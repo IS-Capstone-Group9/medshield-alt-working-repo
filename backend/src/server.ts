@@ -9,10 +9,13 @@ import { readPredictiveRelease, PredictiveInputError } from './predictiveRelease
 import { readPredictiveResearch, PredictiveResearchInputError } from './predictiveResearch'
 import { readCurrentSourceResearch } from './originalResearch'
 import { readRollingResearch } from './rollingResearch'
+import { readTournamentResearch } from './tournamentResearch'
+import { readAbcResearch } from './abcResearch'
 import { readUnitResearch } from './unitBaselineResearch'
 import { readRegionalReview } from './regionalSalesReview'
 import { readAreaPriorityReview } from './areaPriorityReview'
 import { readRegionalStl } from './regionalStlReview'
+import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
 import path from 'node:path'
 import { existsSync } from 'node:fs'
@@ -723,10 +726,28 @@ app.get('/api/sales/regional-stl-review', requireAuth, async (req: Request, res:
   catch { return res.status(503).json({code:'REGIONAL_STL_UNAVAILABLE',error:'Source-matched regional STL is unavailable or inconsistent. No substitute components were used.'}) }
 })
 
+app.get('/api/sales/regional-decision-board', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DECISION_BOARD_SCOPE',error:'The decision board has fixed confirmed-delivery scope. Analysis filters do not apply.'})
+  try { return res.json(await readRegionalDecisionBoard()) }
+  catch { return res.status(503).json({code:'REGIONAL_DECISION_BOARD_UNAVAILABLE',error:'Source-matched regional review is unavailable or inconsistent. No substitute or previous values were used.'}) }
+})
+
 app.get('/api/sales/rolling-source-research', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Rolling research has fixed itemized, all-buyers PHP scope. Choose lead within the research panel.'})
   try { return res.json(await readRollingResearch()) }
   catch { return res.status(503).json({code:'ROLLING_RESEARCH_UNAVAILABLE',error:'Source-matched rolling research is unavailable or inconsistent. No substitute results were used.'}) }
+})
+
+app.get('/api/sales/tournament-research', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Tournament research has fixed itemized, all-buyers PHP scope. Choose stage and lead within the panel.'})
+  try { return res.json(await readTournamentResearch()) }
+  catch { return res.status(503).json({code:'TOURNAMENT_RESEARCH_UNAVAILABLE',error:'Source-matched tournament research is unavailable or inconsistent. No substitute results were used.'}) }
+})
+
+app.get('/api/sales/abc-research', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'ABC research uses a fixed source-label financial population. Choose stage, model and cohort within the panel.'})
+  try { return res.json(await readAbcResearch()) }
+  catch { return res.status(503).json({code:'ABC_RESEARCH_UNAVAILABLE',error:'Source-matched ABC research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/current-source-research', requireAuth, async (req: Request, res: Response) => {

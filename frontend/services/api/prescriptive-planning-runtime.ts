@@ -94,6 +94,7 @@ export const PLANNING_MARKUP = String.raw`
     </label>
     <label>Allocation method<select id="planAllocationMethod" onchange="invalidatePlan(true)"><option value="balanced">Balance fulfillment (greedy)</option><option value="weighted">Weighted priority (integer packs)</option></select></label>
   </div>
+  <details><summary>Optional shared purchase capacity</summary><p>Limit newly purchased units across products with the same entered unit. Leave the cap blank to apply no shared limit; zero permits no purchases. Enter a matching unit label for every product below. This is a scenario assumption, not verified storage capacity; existing stock is excluded.</p><div class="plan-controls"><label>Shared purchase cap (units)<input id="planPurchaseCapacity" type="number" min="0" max="1000000000" step="1" oninput="invalidatePlan(true)"></label><label>Common unit label<input id="planCapacityUnit" type="text" maxlength="80" placeholder="e.g. ampoules" oninput="invalidatePlan(true)"></label></div></details>
   <details><summary>Weights for weighted allocation</summary><p>Enter integer weights adding to 100. Higher normalized product scores mean higher priority. These are scenario assumptions; outbreak scores are not official alerts. A zero-weight criterion may stay blank in the product scores. Weights are unused in balanced mode.</p><div class="plan-controls"><label>Revenue contribution weight (%)<input id="planRevenueWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Demand growth weight (%)<input id="planGrowthWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Outbreak risk weight (%)<input id="planOutbreakWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label></div></details>
 
   <p id="planSourceStatus" role="status" style="font-weight:600;font-size:12px;color:var(--text-primary);">Loading priority products…</p>
@@ -131,6 +132,7 @@ export const PLANNING_MARKUP = String.raw`
 
   <p id="planResultStatus" role="status" style="font-weight:700;font-size:12px;color:var(--text-primary);margin-top:14px;"></p>
   <p id="planBudgetSummary" style="font-size:11px;color:var(--text-secondary);"></p>
+  <p id="planCapacitySummary" role="status" style="font-size:11px;color:var(--text-secondary);"></p>
   <p id="planBaselineSummary" style="font-size:12px;line-height:1.6;"></p>
   <p id="planOptimizationSummary" role="status" style="font-size:12px;line-height:1.6;"></p>
   <p id="planFeasibilitySummary" role="status" style="font-size:12px;line-height:1.6;"></p>
@@ -190,6 +192,7 @@ function clearPlanningResult(message) {
   planningResult = null;
   el('planResultStatus').textContent = message || '';
   el('planBudgetSummary').textContent = '';
+  if (el('planCapacitySummary')) el('planCapacitySummary').textContent = '';
   if (el('planBaselineSummary')) el('planBaselineSummary').textContent = '';
   if (el('planBaselineTable')) el('planBaselineTable').textContent = '';
   el('planResults').textContent = '';
@@ -275,6 +278,8 @@ function setPlanningData(data, error) {
   el('planSourceDetails').textContent = '';
   el('planSolve').disabled = true;
   el('planAcknowledged').checked = false;
+  el('planPurchaseCapacity').value = '';
+  el('planCapacityUnit').value = '';
 
   const chart = Chart.getChart(el('planParetoChart'));
   if (chart) chart.destroy();
@@ -307,8 +312,9 @@ function setPlanningData(data, error) {
 
   const policyFields=[['annual_demand','Annual demand (product units)'],['order_cost','Cost per order (₱)'],['holding_cost','Holding cost per unit per year (₱)'],['lead_days','Lead time (calendar days)'],['on_order','Inbound due within lead time (units)'],['backorders','Backordered units'],['shelf_life_days','Optional usable shelf life after receipt (days)']];
   const priorityFields=[['revenue_score','Normalized revenue contribution score'],['growth_score','Normalized demand growth score'],['outbreak_score','Normalized outbreak risk score']];
-  el('planInputs').innerHTML = '<thead><tr><th>Product / Historical Reference</th>' + fields.map(f => '<th>' + f[1] + '</th>').join('') + '<th>EOQ / reorder-point inputs</th></tr></thead><tbody>'
+  el('planInputs').innerHTML = '<thead><tr><th>Product / Historical Reference</th><th>Product unit for shared cap</th>' + fields.map(f => '<th>' + f[1] + '</th>').join('') + '<th>EOQ / reorder-point inputs</th></tr></thead><tbody>'
     + data.products.map((p, i) => '<tr><td><strong>' + esc(p.product) + '</strong><br><small style="color:var(--text-muted);">₱' + fmt(p.revenue) + ' · ' + (typeof p.quantity === 'number' && Number.isFinite(p.quantity) ? fmt(p.quantity) + ' source Qty (unit unverified)' : 'Source Qty unavailable') + ' · ' + p.observed_months + '/12 observed months</small></td>'
+      + '<td><input aria-label="' + esc(p.product + ' scenario unit label') + '" data-plan-index="' + i + '" data-plan-field="unit_label" type="text" maxlength="80" placeholder="Same unit as shared cap" oninput="invalidatePlan(true)"></td>'
       + fields.map(([key, label]) => '<td><input aria-label="' + esc(p.product + ' ' + label) + '" data-plan-index="' + i + '" data-plan-field="' + key + '" type="number" min="' + (key === 'pack_cost' ? '0.01' : ['demand', 'pack'].includes(key) ? '1' : '0') + '" step="' + (key === 'pack_cost' ? '0.01' : '1') + '" oninput="invalidatePlan(true)"></td>').join('')
       + '<td><details><summary>Optional model inputs</summary><p>Leave the first six fields blank to skip. Otherwise enter all six, including explicit zeros. Shelf life and input reference remain optional. Use the same product unit as stock and pack; Safety Reserve supplies the reorder-point safety stock. No values are inferred from sales.</p>'
       + policyFields.map(([key,label])=>'<label style="display:block">'+label+'<input aria-label="'+esc(p.product+' '+label)+'" data-plan-index="'+i+'" data-plan-field="'+key+'" type="number" min="'+(['order_cost','holding_cost'].includes(key)?'0.01':key==='annual_demand'?'1':'0')+'" step="'+(['order_cost','holding_cost'].includes(key)?'0.01':'1')+'" oninput="invalidatePlan(true)"></label>').join('')+'<label style="display:block">Input reference (optional, no personal data)<input aria-label="'+esc(p.product+' policy input reference')+'" data-plan-index="'+i+'" data-plan-field="policy_input_reference" type="text" maxlength="200" oninput="invalidatePlan(true)"></label></details><details><summary>Weighted priority scores</summary><p>Integer 0–100, higher means higher priority. Required only for criteria with positive weights. These do not verify revenue rank, growth or outbreak risk.</p>'+priorityFields.map(([key,label])=>'<label style="display:block">'+label+'<input aria-label="'+esc(p.product+' '+label)+'" data-plan-index="'+i+'" data-plan-field="'+key+'" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label>').join('')+'</details></td></tr>').join('')
@@ -349,10 +355,10 @@ function setPlanningData(data, error) {
   el('planTakeaway').textContent = data.products.length ? 'The historical shortlist captures ' + fmt(data.shortlist_share_pct) + '% of positive-product net sales across ' + data.products.length + ' products. No scenario result has been calculated.' : 'No eligible historical products are available for a scenario in this scope.';
 }
 
-function getPlanningRequest() {
+function getPlanningRequest(forDraft = false) {
   if (!planningData) throw new Error('Load source evidence first');
   const value = id => document.getElementById(id).value;
-  return {
+  const request = {
     scope: planningData.scope,
     checksum: planningData.source.checksum,
     horizon: value('planHorizon'),
@@ -368,6 +374,12 @@ function getPlanningRequest() {
       return row;
     })
   };
+  const capacity = value('planPurchaseCapacity');
+  if (forDraft || capacity !== '') {
+    request.purchase_capacity_units = capacity;
+    request.capacity_unit_label = value('planCapacityUnit');
+  }
+  return request;
 }
 
 function requestPlanSolve() {
@@ -387,6 +399,20 @@ function setPlanningResult(result, error) {
     el('planResultStatus').textContent = 'No scenario allocation calculated: ' + (result.conflicts || []).join('; ');
     el('planTakeaway').textContent = 'Entered constraints did not produce a scenario allocation.';
     el('planReview').textContent = 'Review the reported conflicts and entered budget, stock, supplier limits and minimum fulfillment.';
+    return;
+  }
+  const requestedCapacity = el('planPurchaseCapacity')?.value ?? '';
+  const returnedCapacity = result.purchase_capacity;
+  const validCapacity = requestedCapacity === '' ? !returnedCapacity : returnedCapacity
+    && returnedCapacity.units === Number(requestedCapacity) && returnedCapacity.unit_label === el('planCapacityUnit').value
+    && [returnedCapacity.units,returnedCapacity.used_units,returnedCapacity.remaining_units].every(value => Number.isSafeInteger(value) && value >= 0)
+    && returnedCapacity.used_units + returnedCapacity.remaining_units === returnedCapacity.units
+    && result.rows.every(row => Number.isSafeInteger(row.purchase_units) && row.purchase_units >= 0)
+    && result.rows.reduce((sum,row) => sum + row.purchase_units,0) === returnedCapacity.used_units
+    && returnedCapacity.evidence_label === 'Assumed' && returnedCapacity.physical_storage_verified === false;
+  if (!validCapacity) {
+    el('planResultStatus').textContent = 'Purchase-capacity result does not match your inputs. Reload planning data and calculate again.';
+    el('planTakeaway').textContent = 'No matching capacity result is available.';
     return;
   }
   planningResult = result;
@@ -415,6 +441,10 @@ function setPlanningResult(result, error) {
   el('planReview').textContent = unmet ? 'Review unmet products, pack costs and supplier limits. Validate operational inputs before considering any purchase.' : 'Review costs, packaging and operational inputs before considering any purchase; scenario fulfillment is not a service-level guarantee.';
   el('planResultStatus').textContent = 'Scenario allocation calculated · ' + result.assumptions.horizon + '-month horizon · scenario evidence for review.';
   el('planBudgetSummary').textContent = 'Entered scenario budget: ₱' + fmt(result.budget) + ' · scenario spend: ₱' + fmt(result.spent) + ' · scenario remaining budget: ₱' + fmt(result.remaining) + '. ' + (result.budget_binding ? 'Budget fully used.' : 'Budget not fully used.');
+  const capacity = result.purchase_capacity;
+  if (el('planCapacitySummary')) el('planCapacitySummary').textContent = capacity
+    ? 'Assumed purchase cap: ' + fmt(capacity.units) + ' ' + capacity.unit_label + ' · purchased: ' + fmt(capacity.used_units) + ' · remaining: ' + fmt(capacity.remaining_units) + '. Existing stock is excluded; physical storage is not verified.'
+    : capacity === null ? 'No shared purchase-capacity constraint was applied.' : 'Purchase-capacity status is unavailable in this response; calculate the scenario again.';
   const baselineAvailable = Number.isFinite(result.baseline_mean_fulfillment_pct) && Number.isFinite(result.additional_mean_fulfillment_pp)
     && result.rows.every(r => ['baseline_fulfilled','baseline_unmet','baseline_fulfillment_pct','additional_fulfilled','additional_fulfillment_pct','purchased_units_not_needed_for_entered_demand'].every(key => Number.isFinite(r[key])) && Array.isArray(r.unmet_reasons));
   if (el('planBaselineSummary')) el('planBaselineSummary').textContent = baselineAvailable
@@ -491,6 +521,8 @@ function exportPlanningCSV() {
     ...r.rows.map(p => ['Scenario allocation for review', safe(p.product), r.assumptions.horizon, r.budget, r.assumptions.minimum_pct, p.demand, p.stock, p.reserve, p.pack, p.pack_cost_cents / 100, p.max_packs, p.purchase_packs, p.purchase_units, p.fulfilled, p.unmet, p.ending_stock, p.spend, p.binding.join('; '), r.assumptions.scope.sector, r.assumptions.scope.territory, r.assumptions.checksum,
       p.baseline_fulfilled,p.baseline_unmet,p.baseline_fulfillment_pct,p.additional_fulfilled,p.additional_fulfillment_pct,p.purchased_units_not_needed_for_entered_demand,(p.unmet_reasons || []).join('; '),r.baseline_mean_fulfillment_pct,r.additional_mean_fulfillment_pp,r.assumptions.method,r.assumptions.comparison_policy,false,false,false])
   ];
+  rows[0].push('capacity_constraint_status','shared_purchase_capacity_units','capacity_unit_label','capacity_used_units','capacity_remaining_units','capacity_evidence_label','physical_storage_verified');
+  r.rows.forEach((row,index)=>{const c=r.purchase_capacity;rows[index+1].push(c?'applied':c===null?'not_applied':'unavailable',c?.units??null,safe(c?.unit_label??''),c?.used_units??null,c?.remaining_units??null,c?.evidence_label??null,c?.physical_storage_verified??null);});
   rows[0].push('inventory_policy','annual_demand_units','cost_per_order_php','holding_cost_per_unit_year_php','lead_days','inbound_within_lead_units','backordered_units','days_per_year','continuous_eoq_units','economic_lot_packs','economic_lot_units','annual_ordering_cycle_holding_php','reorder_point_units','inventory_position_units','reorder_triggered','single_lot_budget_fits','single_lot_supplier_fits','policy_review_constraints','policy_recommendation');
   r.rows.forEach((row,index)=>{const p=row.inventory_policy;rows[index+1].push(p?.policy??null,p?.annual_demand??null,p?.order_cost??null,p?.holding_cost??null,p?.lead_days??null,p?.on_order??null,p?.backorders??null,p?.days_per_year??null,p?.continuous_eoq_units??null,p?.economic_lot_packs??null,p?.economic_lot_units??null,p?.annual_ordering_and_cycle_holding_cost??null,p?.reorder_point_units??null,p?.inventory_position_units??null,p?.reorder_triggered??null,p?.budget_covers_single_lot??null,p?.supplier_covers_single_lot??null,p?.review_constraints.join('; ')??null,p?.recommendation??null);});
   rows[0].push('revenue_weight','growth_weight','outbreak_weight','revenue_score','growth_score','outbreak_score','composite_priority_score','priority_evidence','proof_status','weighted_fulfillment_pct','certified_upper_bound_pct','absolute_gap_pp','search_nodes','node_limit','objective_numerator','certified_upper_bound_numerator','objective_denominator');

@@ -2,10 +2,10 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('../node_modules/typescript')
 const root=path.resolve(__dirname,'../..'),out=path.resolve(process.argv[2]||path.join(root,'outputs/weighted_allocation_20261029'))
 const legacy=JSON.parse(fs.readFileSync(path.join(root,'outputs/so5_workflow_review_20261029/full-draft.json'),'utf8'))
-const fields=['demand','stock','reserve','pack','pack_cost','max_packs','annual_demand','order_cost','holding_cost','lead_days','on_order','backorders','revenue_score','growth_score','outbreak_score','shelf_life_days','policy_input_reference']
+const fields=['demand','stock','reserve','pack','pack_cost','max_packs','annual_demand','order_cost','holding_cost','lead_days','on_order','backorders','revenue_score','growth_score','outbreak_score','shelf_life_days','policy_input_reference','unit_label']
 class Node{constructor(){this.listeners={};this.value='';this.checked=true;this.children={};this.style={}}setAttribute(){}querySelector(key){return this.children[key]??=new Node()}addEventListener(name,fn){this.listeners[name]=fn}click(){this.listeners.click?.()}remove(){}}
 const nodes={},inputs=legacy.request.items.map(row=>Object.fromEntries(fields.map(f=>[f,{value:row[f]??''}])))
-for(const id of ['planHorizon','planBudget','planMinimum','planAllocationMethod','planRevenueWeight','planGrowthWeight','planOutbreakWeight','planAcknowledged'])nodes['#'+id]=new Node()
+for(const id of ['planHorizon','planBudget','planMinimum','planPurchaseCapacity','planCapacityUnit','planAllocationMethod','planRevenueWeight','planGrowthWeight','planOutbreakWeight','planAcknowledged'])nodes['#'+id]=new Node()
 nodes['#planHorizon'].value=legacy.request.horizon;nodes['#planBudget'].value=legacy.request.budget;nodes['#planMinimum'].value=legacy.request.minimum_pct
 const current=()=>({...legacy.request,acknowledged:false,horizon:nodes['#planHorizon'].value,budget:nodes['#planBudget'].value,minimum_pct:nodes['#planMinimum'].value,
  allocation_method:nodes['#planAllocationMethod'].value,revenue_weight:nodes['#planRevenueWeight'].value,growth_weight:nodes['#planGrowthWeight'].value,outbreak_weight:nodes['#planOutbreakWeight'].value,

@@ -5,7 +5,7 @@ import platform
 import time
 
 from .contracts import digest, eligible, month, period, validate_input
-from .metrics import compare, interval, interval_metrics, score
+from .metrics import compare, diebold_mariano, interval, interval_metrics, mase_scale, scaled_error, score
 from .models import BENCHMARKS, CHALLENGERS, forecast
 
 DEFAULT_SCHEDULE = dict(training_start='2020-01', development_origins=[
@@ -41,8 +41,9 @@ def validate_schedule(schedule):
 
 
 def evaluate_fold(series, series_id, origin, config, run_id, residuals, stage, seed):
+    training = {p: value for p, value in series.items() if p <= origin}
+    scale = mase_scale(training)
     try:
-        training = {p: value for p, value in series.items() if p <= origin}
         values, reason = forecast(training, origin, list(range(1, 13)), config, seed)
     except (ImportError, ValueError, RuntimeError, ArithmeticError) as exc:
         values, reason = {}, f'{type(exc).__name__}: {exc}'
@@ -53,6 +54,7 @@ def evaluate_fold(series, series_id, origin, config, run_id, residuals, stage, s
                            run_id=run_id, model_id=config['model_id'], origin_period=period(origin),
                            target_period=period(origin + lead), lead_months=lead, prediction=prediction,
                            actual=series.get(origin + lead), stage=stage,
+                           mase_scale=scale['value'], mase_scale_lag_months=scale['lag_months'],
                            missing_reason=reason if prediction is None else None,
                            intervals=[interval(prediction, residuals, origin, lead, level) for level in (.8, .95)]))
     return points
@@ -62,8 +64,9 @@ def grouped_metrics(points, field):
     groups = defaultdict(list)
     for p in points:
         if p['prediction'] is not None and p.get('actual') is not None:
-            groups[str(p[field])].append((p['actual'], p['prediction']))
-    return {name: score(pairs) for name, pairs in sorted(groups.items())}
+            groups[str(p[field])].append(p)
+    return {name: dict(score([(p['actual'], p['prediction']) for p in group]),
+                       scaled_error=scaled_error(group)) for name, group in sorted(groups.items())}
 
 
 def select_model(points, configs):
@@ -162,6 +165,9 @@ def run(data, *, schedule=None, include_challengers=True, code_identity=None, se
         result['evaluations'].append(dict(model_id=model, development=comparisons.get(model),
                                          development_scored=score([(p['actual'], p['prediction']) for p in model_dev if p['actual'] is not None and p['prediction'] is not None]),
                                          audit=score([(p['actual'], p['prediction']) for p in audit if p['actual'] is not None and p['prediction'] is not None]),
+                                         audit_scaled_error=scaled_error(audit),
+                                         dm_vs_seasonal_naive=[diebold_mariano(dev, model, lead=lead) for lead in (1, 3, 6)]
+                                             if model != 'seasonal_naive' else [],
                                          audit_reason=None if audit_complete else 'Incomplete accepted audit coverage',
                                          by_lead=grouped_metrics(model_dev, 'lead_months'), by_origin=grouped_metrics(model_dev, 'origin_period'),
                                          intervals=[interval_metrics(audit, level) for level in (.8, .95)]))

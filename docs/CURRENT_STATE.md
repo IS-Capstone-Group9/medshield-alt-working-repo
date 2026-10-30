@@ -1,5 +1,127 @@
 # MedShield Current State
 
+## Territorial financial research and prospective gate check — 31 October 2026
+
+[Fresh territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+checks Gold source controls and executes a separately registered 22-recipe
+lead-1/3/6 CALABARZON PHP tournament: 81 eligible contiguous months and 1,980
+attempted predictions. Development references are mean_6 at leads 1/3 and
+ridge_direct_a10 at lead 6; later inspected four-case WAPE is 26.14%, 58.56% and
+63.37%. No operational model is promoted. MIMAROPA/Bicol have 56/38 eligible months
+in the same 81-month window, with gaps, so remain unavailable for this protocol.
+This is territorial financial evidence, not medicine-unit demand or a replacement
+for the Decision Board's unavailable regional-unit forecast.
+
+The current source has zero globally approved unit/forecast-eligible records;
+existing BUPIRIGHT confirmation is HOSPITAL-only. At the actual 31 October clock,
+the frozen prospective design's first November window is not open. The active
+source still ends September; the first issue requires a new controlled candidate
+through October. The actual adapter rejects the unregistered current issue month;
+no issue/backdating/new source/model pointer is created. Three required missing
+protocol fixtures were restored with exact preserved bytes, without re-registering.
+Fresh 34 Python tests, script types and 29,524 independent checks pass; prior
+backend/frontend/broad-study receipts retain their own dates. Charts/CSVs are
+prepared offline, not runtime fallback or publication/human acceptance.
+
+## ABC classifier research integration — 31 October 2026
+
+[New ABC research integration](../outputs/wp6_abc_ui_20261031/README.md) adds immutable
+Gold candidate readback, fresh product/year/month controls, authenticated gateway
+and a separate Product review with metrics/cases CSVs. It reconciles 1,032 retained
+cases and 40 cohort groups; the selected baseline stays prior_abc. Unassessed
+held-out challengers, empty cohorts, calibration absence and unreviewed source
+provenance remain explicit. The partial-2026 baseline has only 16% A recall and
+all 210 label cases carry unreviewed-export target provenance; no model promotion,
+SKU-family/clinical/unit approval, new fitting or objective-score change. The
+Product renderer now preserves marked research tables. Existing dated capacity,
+sales priorities and PHP research remain retained. Longer eligible territorial/
+unit, prospective and real-domain evaluations, full native QA and human acceptance
+remain open.
+
+## Sales/external implementation execution — 30 October 2026
+
+The [lead-1/3/6 PHP tournament continuation](../outputs/wp4_tournament_ui_20261030/README.md)
+adds controlled immutable Gold candidate staging/readback, authenticated gateway
+validation and a separate Forecast chart/table/CSV. Fresh monthly inputs match
+the retained execution; 1,980 predictions and 198 score groups retain unavailable
+recipes and development-only references. Lead 1 references `mean_6`; leads 3/6
+retain `seasonal_naive`. The four-case inspected extension still has substantial
+errors; this is not new fitting, untouched prospective assessment, regional/unit
+forecasting or model acceptance. Existing model selections/pointers and objective
+scores are unchanged. Eligible territorial/unit/
+prospective/real-domain evaluations remain open.
+
+The [regional product-priority continuation](../outputs/wp2_regional_product_priority_20261030/README.md)
+connects a new bounded Gold-derived sales ranking to Decision Board v2 and CSV.
+Fresh 1,329 area/month/product aggregate groups reconcile to regional controls;
+CALABARZON has a nine-month 2025/2026 comparison. Distinct normalized source
+labels remain distinct; missing prior product records and unsupported regional
+comparisons remain unavailable. This is recorded-sales review, not verified
+SKU quantity, clinical urgency, stock need or accepted forecast/classifier output.
+V1 client compatibility remains checked. No warehouse/model/publication write
+or objective-score change; remaining research adapters and real evaluations
+remain engineering/model-owner work.
+
+[Package status](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md) and
+[integration evidence](../outputs/sales_external_implementation_20261030/README.md)
+record new offline methods, retained-source regional/financial/forecast/ABC
+reports, Gold-derived STL strength API/table/CSV, and explicit official-bulletin
+unavailability. Continuation adds a new 22-recipe lead-1/3/6 PHP tournament,
+fixture-executed external surge/ablation workflow, exact five-case solver parity
+and integrated authenticated 18-row Decision Board with missing-domain states.
+The scoped BUPIRIGHT continuation adds 2,500 scenario sensitivity rows, unit
+forecast error-scale translations and a bounded 27,000-policy-run simulation
+(12 training months/six evaluated months). These use recorded sales with explicit
+operating assumptions; higher simulated fill trades against lower turnover, and
+zero short-window expiry is not measured company benefit or full WP11 acceptance.
+The diagnostic continuation adds an actual matched-month BUPIRIGHT unit bridge
+(₱2,450.00 signed net change) and five freshly read Gold anomaly ledgers, 863 rows,
+exact monthly controls and top-five area/DR groups. October 2020 negative entries
+remain signed; ledger localization is not causal or verified customer evidence.
+Metadata-only stats/property maintenance is now accepted only through a complete
+bounded history review; analytical Delta-0 pins and full source checks remain.
+See [WP3 live receipt and limits](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md).
+WP10 now has a runnable normalization/AHP/sensitivity job, 31 executed synthetic
+probes, independent arithmetic and a source-bound real-data unavailable report.
+The retained company capture does not bind reviewed clinical/availability and
+criterion/judgment contracts; synthetic stability is not company performance.
+See [WP10 evidence](../outputs/wp10_ahp_mcda_sensitivity_20261030/README.md).
+WP9 adds optional common-unit purchase capacity to both gateway allocators and
+a42-case frontier with exact/three-model parity. Its source-bound BUPIRIGHT
+scenario retains assumed operating inputs, nonbinding throughput proxies and no
+weighted-versus-balanced improvement or measured benefit. [Versioned evidence](../outputs/wp9_capacity_budget_frontier_20261030/README.md)
+includes a fresh five-proof rerun; historical captures remain unchanged.
+The planning UI now carries optional capacity through request/draft/result/CSV,
+preserving blanks/zero and rejecting mismatched returned constraints.33 compiled
+cases and47 independent checks pass. [UI parity and limitations](../outputs/wp9_capacity_ui_20261030/README.md)
+retained unverified native signed-in/layout/download review because browser
+discovery was disabled during that earlier ordinary-interface execution.
+Subsequent gateway implementation now enforces joint purchase capacity in dated
+fixed review and quantity selection:144 synthetic cases/2,264 independent checks.
+Existing five solver proofs were freshly rerun in that earlier execution.
+[Versioned evidence](../outputs/wp9_dated_capacity_20261030/README.md).
+The dated UI continuation now adds template/help/import validation, full-pack
+capacity/selected-input readback and provenance-bearing JSON review records.
+[New scoped evidence](../outputs/wp9_dated_capacity_ui_20261030/README.md) records
+58 compiled dated cases,33 ordinary regression cases,45 focused backend tests,
+frontend types/lint and72 independent enumeration checks. Fresh browser access
+is available: signed-in dated zero/capped/uncapped, invalid-unit recovery,
+input invalidation, ordinary capacity/draft/CSV and Decision Board downloads
+were exercised;151 independent download/table checks pass. Earlier182 backend,
+149 Python and17 packet receipts remain inherited, not fresh executions.
+Exact device viewport/full responsive/accessibility, controlled cloud rollback
+and client/SUS/adviser acceptance remain open. The walkthrough now includes
+capacity tasks and blank SUS preparation; a bounded primary-source citation
+check preserves A1–A9 as researcher assumptions without changing policy values.
+Restored required migration fixtures retain exact original bytes.
+Passing local tests and independent arithmetic are scoped evidence, not full
+project completion. D1–D4 reviews, historical vintages, full source-bound
+real-data domain evaluations, prospective outcomes, signed-in visual
+QA and attributable client/adviser acceptance remain open; original scores and
+operational/model/source approvals are unchanged. Next engineering/model owners
+close the explicit implementation/evaluation exits; source/adviser/client owners
+retain their respective factual and acceptance decisions.
+
 ## Source-page recheck delivered — 30 October 2026
 
 [Implemented and verified source recheck](../outputs/source_recheck_20261030/README.md)

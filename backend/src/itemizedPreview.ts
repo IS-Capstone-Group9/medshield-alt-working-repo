@@ -51,12 +51,36 @@ function validateBinding(binding: ItemizedBinding) {
   decimalMicros(binding.expectedNet)
 }
 
+/** Later commits may maintain metadata; analytical data remains pinned to Delta 0.
+ * Inspect the complete bounded chain so a later stats commit cannot hide a write.
+ */
+export function assertMetadataOnlySourceHistory(rows:Row[],latestVersion:number){
+  assert.ok(Number.isSafeInteger(latestVersion)&&latestVersion>=1&&latestVersion<=25,'Source history exceeds bounded metadata review')
+  assert.equal(rows.length,latestVersion+1,'Original source changed after staging: source history is incomplete')
+  const allowed=new Set(['SET TBLPROPERTIES','COMPUTE STATS'])
+  for(let i=0;i<rows.length;i++){
+    assert.equal(rows[i].version,String(latestVersion-i),'Source history is missing, duplicated or out of order')
+    if(i<latestVersion)assert.ok(allowed.has(rows[i].operation??''),'Source data/schema operation requires separate reconciliation')
+  }
+}
+
+async function validateSourceHistory(table:string,latest:DatabricksStatementResult,execute:Execute){
+  assert.equal(latest.rows.length,1,'Source latest history is unavailable or ambiguous')
+  const value=latest.rows[0].version
+  assert.match(value??'',/^(0|[1-9]\d*)$/,'Source history version is invalid')
+  if(value==='0')return
+  const version=Number(value)
+  assert.ok(Number.isSafeInteger(version)&&version<=25,'Source history exceeds bounded metadata review')
+  const complete=await execute(`DESCRIBE HISTORY ${table} LIMIT ${version+1}`,{rowLimit:version+1})
+  assertMetadataOnlySourceHistory(complete.rows,version)
+}
+
 /** Pins are guard values only. Every measure is read from Gold; failures never return them. */
 export async function readItemizedPreviewSource(execute: Execute = executeDatabricksStatement, binding: ItemizedBinding = ITEMIZED_PREVIEW_BINDING) {
   validateBinding(binding)
   const fact = tableSql(binding.itemizedTable), receipt = tableSql(binding.receiptTable)
   const histories = await Promise.all([fact, receipt].map(table => execute(`DESCRIBE HISTORY ${table} LIMIT 1`, {rowLimit: 1})))
-  assert.ok(histories.every(result => result.rows.length === 1 && result.rows[0].version === '0'), 'Itemized source or receipt changed after staging')
+  await Promise.all([fact,receipt].map((table,index)=>validateSourceHistory(table,histories[index],execute)))
   const envelope = (await execute(`SELECT dataset_id, record_id, payload_sha256, payload_b64 FROM ${receipt} VERSION AS OF 0`, {rowLimit: 2})).rows
   assert.equal(envelope.length, 1, 'Ambiguous original Gold receipt')
   assert.equal(envelope[0].dataset_id, binding.datasetId)

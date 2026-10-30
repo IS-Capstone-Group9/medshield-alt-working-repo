@@ -1,5 +1,23 @@
 # Predictive operation and review
 
+## Current territorial research and issue readiness — 31 October 2026
+
+[Current read-only evidence](../outputs/wp4_territorial_research_20261031/README.md)
+extends supported CALABARZON recorded-PHP research at leads 1/3/6. This result
+is offline and unpublished, with no regional-unit, clinical or operational
+activation. Other regions fail this registered continuous-history window.
+
+The real clock check at 31 October uses the existing frozen November-first unit
+issue design. The actual extractor rejects `Unregistered issue month` before
+requesting any issue query. No future clock, issue file or prospective score is
+created. The current active source is still its historical predecessor through
+September; a November issue requires a new reconciled controlled candidate
+through October and retained HOSPITAL-only confirmation. Do not reuse old Delta0,
+relabel a channel as territory, backdate a missed issue or request unavailable
+operating records again. The later-window actual extraction/issuance/assessment
+remains unperformed. Fresh synthetic extraction/issue regressions are separate
+from that actual nonissuance observation.
+
 ## Controlled unit extraction adapter — 29 October 2026
 
 [Implementation and run boundary](../outputs/unit_gold_adapter_20261029/README.md)

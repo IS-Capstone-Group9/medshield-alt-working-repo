@@ -15,6 +15,7 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
 @media(max-width:700px){[data-external-regression] .chart-header{flex-wrap:wrap}[data-external-regression] select{max-width:100%}}
 </style>
 <div class="chart-card" data-external-regression>
+ <p id="officialBulletinStatus" role="status" data-status="OFFICIAL_LIVE_BULLETIN_UNAVAILABLE"><strong>Official live bulletin unavailable.</strong> No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.</p>
  <div class="chart-header"><div><div class="chart-title">DOH &amp; weather: context and regression</div><div class="chart-subtitle">Inspect sales beside earlier disease and weather observations; review model readiness before interpreting predictions.</div></div><button id="regExport" class="btn btn-secondary" onclick="exportExternalRegressionCSV()" disabled>Export regression CSV</button></div>
  <div class="reg-controls">
  <label>Buyer cluster<select id="regSector" onchange="changeRegressionScope('sector')"><option>Unknown</option><option>Government</option><option selected>Private</option><option>Internal</option></select></label>
@@ -123,10 +124,10 @@ function exportExternalContextCSV(){
  const d=externalRegressionData,c=d&&d.context;if(!c||!Array.isArray(c.rows))return;
  const safe=v=>typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:v;
  const q=v=>'"'+String(safe(v)??'').replace(/"/g,'""')+'"';
- const headers=['sales_month','net_sales_php','sector','territory','product','context_status','checksum','source_rows','original_source_rows','adjusted_estimated_rows','sales_dataset_id','fact_delta_version','sales_policy'];
+ const headers=['sales_month','net_sales_php','sector','territory','product','context_status','checksum','source_rows','original_source_rows','adjusted_estimated_rows','sales_dataset_id','fact_delta_version','sales_policy','official_bulletin_status','official_alert'];
  const descriptors=c.rows[0]?.signals||[];
  descriptors.forEach((s,i)=>headers.push(...['provider','signal','unit','lag_months','signal_month','value','mapping_status','observation_status','station','join_ready','source_dataset_version','external_dataset_id'].map(k=>'signal_'+(i+1)+'_'+k)));
- const rows=[headers,...c.rows.map(r=>[r.period,r.sales,d.scope.sector,d.scope.territory,d.scope.product,c.status,c.checksum,r.source_rows,r.original_source_rows,r.adjusted_estimated_rows,d.sales_source.release?.dataset_id,d.sales_source.release?.fact_delta_version,d.sales_source.release?.policy_version,...r.signals.flatMap(s=>[s.provider,s.signal,s.unit,s.lag,s.period,s.value,s.mapping_status,s.observation_status,s.station,s.join_ready,s.source_dataset_version,s.external_dataset_id])])];
+ const rows=[headers,...c.rows.map(r=>[r.period,r.sales,d.scope.sector,d.scope.territory,d.scope.product,c.status,c.checksum,r.source_rows,r.original_source_rows,r.adjusted_estimated_rows,d.sales_source.release?.dataset_id,d.sales_source.release?.fact_delta_version,d.sales_source.release?.policy_version,'OFFICIAL_LIVE_BULLETIN_UNAVAILABLE',false,...r.signals.flatMap(s=>[s.provider,s.signal,s.unit,s.lag,s.period,s.value,s.mapping_status,s.observation_status,s.station,s.join_ready,s.source_dataset_version,s.external_dataset_id])])];
  const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='external-context.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 

@@ -2,8 +2,11 @@ import { installStlPanel } from '@/services/api/stl-panel'
 import { installSo1Panel } from '@/services/api/so1-panel'
 import { installHistoricalComparisonPanel } from '@/services/api/historical-comparison-panel'
 import { installCurrentResearchPanel } from '@/services/api/current-research-panel'
+import { installTournamentResearch } from '@/services/api/tournament-research'
+import { installAbcResearch } from '@/services/api/abc-research-panel'
 import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
 import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
+import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -52,8 +55,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeHistorical = () => {}
     let disposeCurrentResearch = () => {}
     let disposeRollingResearch = () => {}
+    let disposeTournamentResearch = () => {}
+    let disposeAbcResearch = () => {}
     let disposeUnitResearch = () => {}
     let disposeRegionalSales = () => {}
+    let disposeDecisionBoard = () => {}
     let disposeAreaPriority = () => {}
     let disposePlanningDrafts = () => {}
     let disposeOperatingInputs = () => {}
@@ -139,10 +145,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         installSalesOutputSections(root)
         disposeSo1 = installSo1Panel(root)
         disposeRegionalSales = installRegionalSalesPanel(root)
+        disposeDecisionBoard = installRegionalDecisionBoard(root)
         disposeAreaPriority = installAreaPriorityPanel(root)
         disposeHistorical = installHistoricalComparisonPanel(root)
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
+        disposeTournamentResearch = installTournamentResearch(root)
+        disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeOperatingInputs = installOperatingInputReview(root,body=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),body=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))
@@ -179,10 +188,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeStl()
       disposeSo1()
       disposeRegionalSales()
+      disposeDecisionBoard()
       disposeAreaPriority()
       disposeHistorical()
       disposeCurrentResearch()
       disposeRollingResearch()
+      disposeTournamentResearch()
+      disposeAbcResearch()
       disposeUnitResearch()
       disposePlanningDrafts()
       disposeOperatingInputs()

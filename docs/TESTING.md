@@ -1,5 +1,173 @@
 # Database migration regressions — 16 October 2026
 
+## Territorial research checks — 31 October 2026
+
+[Territorial research evidence](../outputs/wp4_territorial_research_20261031/README.md)
+retains fresh read-only source capture, registered actual fits, 34 Python tests
+and backend script types. The six new tests cover actual coverage, missing versus
+observed zero, duplicate/changed inputs, origin-only adapter inputs, future-target
+mutation invariance, unavailable recipes and current-clock nonissuance. Existing
+unit extraction/issue tests remain synthetic method evidence; no real future
+outcome is inferred. Required frozen protocol fixtures were restored byte-for-byte.
+
+```powershell
+python -X utf8 -m unittest services.tests.test_territorial_forecast services.tests.test_sales_external_tournament services.tests.test_predictive_sales_external_metrics services.tests.test_unit_gold_extraction services.tests.test_unit_prospective_issue -v
+python -X utf8 outputs/wp4_territorial_research_20261031/verify.py
+```
+
+The separate verifier imports no model/evaluation code and recomputes Decimal
+source controls, eligibility, transparent baselines, errors/scales/selection,
+exploratory HLN/Bartlett-HAC DM statistics and CSVs. Exact keys/counts/nulls and
+1e-8 absolute/1e-10 relative numerical tolerances are checked. Fit warnings are
+retained; a completed fit is not acceptance. No frontend/Next build or unchanged
+backend suite was required for this offline/script extension.
+
+## ABC research integration checks — 31 October 2026
+
+[ABC integration evidence](../outputs/wp6_abc_ui_20261031/README.md) records 52 scoped
+backend tests (13 new), 19 Python tests, workspace/script types, frontend lint,
+60 compiled actual-handler scopes and the existing Decision Board check. Fresh
+Gold aggregate identity, candidate readback/retry, confusion/cohort arithmetic,
+CSV provenance and native Admin states are retained separately from older receipts.
+The Product renderer initially removed the new panel; its cleanup now preserves
+explicitly marked research tables. The actual cleanup regression test and native
+remount are included. A first cleanup mock returned the marker for all tables;
+that failed test and its corrected rerun are retained rather than relabeled.
+
+```powershell
+node frontend/e2e/abc-research-contracts.cjs outputs/wp6_abc_ui_20261031/stage-final/response.json outputs/new_abc_ui_check
+python -X utf8 outputs/wp6_abc_ui_20261031/verify.py
+```
+
+Use a new destination for compiled exports. The verifier independently recomputes
+counts/Fraction metrics, frozen selection and compiled/native table/CSV equality;
+it imports no application or model calculations. Current receipts and code hashes
+are `checked-checks.json`; earlier `checks.json` and `final-checks.json` preserve
+pre-refinement/failed attempts. Full role/responsive/accessibility/rollback QA,
+model publication and attributable human acceptance remain separate.
+
+## Sales/external implementation checks — 30 October 2026
+
+[PHP tournament integration evidence](../outputs/wp4_tournament_ui_20261030/README.md)
+adds 12 focused tests for exact artifact/current Gold controls, source drift,
+duplicate/missing candidates, actual protected route behavior and compiled client
+rejection/export consistency. `checks.json` retains the broader scoped regression,
+types and lint command receipts. The new compiled production-handler harness
+exercises all 198 window/lead/model views and 1,980 exported rows, null predictions,
+source invalidation, malformed/outage recovery, concurrency and disposal races.
+Its isolated DOM is separate from retained native Admin checks. Reproduce using
+a fresh output destination:
+
+```powershell
+node frontend/e2e/tournament-research-contracts.cjs outputs/wp4_tournament_ui_20261030/staging/response.json outputs/new_tournament_ui_check
+python -X utf8 outputs/wp4_tournament_ui_20261030/verify.py
+```
+
+The separate numerical verifier recomputes source identity, origin training
+scales, errors, group support, development selection and compiled/native export
+parity without importing gateway/model calculations. Prepare/apply/verify inserted
+one immutable candidate, with exact readback and zero-insert retry; no source/
+model-pointer change or operational approval. Older rolling/unit suites require
+absent retained fixtures and are not claimed as freshly executed here.
+
+[Regional product-priority evidence](../outputs/wp2_regional_product_priority_20261030/README.md)
+adds `backend/tests/regionalProductPriority.test.ts`: current-source/month controls,
+signed offsets, missing product periods, duplicated/partial/foreign data,
+frontend/CSV contract rejection and optional-domain failure. The focused regional/
+STL/source suite passes 29 tests. Both workspace types, backend script types and
+frontend lint pass. The compiled board harness now accepts an optional fixture
+path and output directory, retaining its historical v1 default. V2 checks exercise
+actual panel rendering/export, source invalidation, malformed-priority rejection,
+recovery, concurrency and disposal. Use new output directories:
+
+```powershell
+node frontend/e2e/regional-decision-board-contracts.cjs outputs/wp2_regional_product_priority_20261030/live-final/board.json outputs/new_priority_ui_check
+python -X utf8 outputs/wp2_regional_product_priority_20261030/verify.py
+```
+
+The Python verifier imports no gateway calculation and separately groups Decimal
+amounts from the fresh read-only Gold capture, checking controls, ranking, absence,
+source/code/query hashes and compiled/native CSV/table equality. Synthetic method
+tests and real captured product findings are labeled separately. Exact-device/
+all-role/accessibility, model promotion and client acceptance remain unverified.
+
+[Dated-capacity UI and native receipts](../outputs/wp9_dated_capacity_ui_20261030/README.md)
+retain58 compiled handler/gateway cases,33 ordinary regressions,45 focused
+backend tests, frontend types/lint,72 independent enumeration checks and151
+checks over actual signed-in JSON/CSV/Decision Board downloads. Reproduce into
+new destinations: from `backend/`, run
+`node --import tsx ../frontend/e2e/dated-capacity-contracts.cjs ../outputs/new_dated_ui_capture`.
+The packet's `verify.py` checks its sealed compiled capture/code; `verify_native.py`
+checks retained actual downloads. Native flow evidence does not establish exact
+device viewport, all-role/accessibility acceptance, physical operating facts or
+client acceptance. No Next build ran with the owned Next dev service.
+
+[Integration verification](../outputs/sales_external_implementation_20261030/README.md)
+retains actual command results and checked file hashes. [Package status](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md)
+distinguishes implemented methods from full acceptance. Independent packet
+verifiers are runnable from the repository root; numerical fixtures, retained
+captures and compiled DOM models are not fresh live or native-browser evidence.
+Frontend has no `typecheck` package script: use
+`node frontend/node_modules/typescript/bin/tsc -p frontend/tsconfig.json --noEmit`.
+For compiled regional checks, set `REGIONAL_STL_TEST=1` and
+`REGIONAL_OUTPUT_DIRECTORY=outputs/wp1_regional_stl_20261030/compiled` before
+`node frontend/e2e/regional-sales-contracts.cjs`; keep fresh receipts outside
+historical artifact directories. Missing retained fixtures must be recovered
+byte-for-byte or reported as unavailable; do not weaken their tests.
+
+The unit planning continuation adds `services.tests.test_unit_planning_pilot`
+and `services.tests.test_unit_forecast_consequences`; these test temporal isolation,
+scoped units, complete job roundtrip and overwrite protection. The new WP8/WP11
+and unit-consequence `verify.py` scripts independently recompute source totals,
+EOQ/ROP costs, run/summary metrics and error translations. Monte Carlo generation
+is not repeated by every regression test; its registered completed run and
+retained per-run/ledger evidence are checked separately.
+
+The diagnostic continuation adds `services.tests.test_unit_pvm` (including signed
+adjustments/confirmation isolation) and `services.tests.test_anomaly_ledgers`
+(signed controls, exact area/DR grouping, missing IDs and invalid inputs).
+`backend/tests/sourceMetadataHistory.test.ts` exercises the actual reader with
+complete stats/property history and rejects hidden data writes, bad receipts,
+full-source control mismatches and incomplete/unknown histories. All analytical
+SELECTs must retain `VERSION AS OF 0`. WP3 packet verifiers independently check
+Fraction PVM arithmetic and all 863 freshly captured anomaly rows; native UI and
+human acceptance are separate. The first expanded backend attempt exposed an
+error-message compatibility check plus five missing preserved fixtures; its logs
+and exact fixture restoration hashes are retained before the affected rerun.
+
+WP10 adds `services.tests.test_ahp_mcda_job`: five tests cover normalized bounds,
+CR rejection, constant/tied ranks, explicit signed exclusions, missing disease
+evidence, common closed-month populations, provenance and overwrite protection.
+Its packet verifier independently checks 177 conditions using power iteration,
+percentile interpolation and Pearson correlation of average ranks. Fixture
+stability is separate from actual-source readiness and business acceptance.
+Only Python/affected evidence checks are rerun for this offline-only addition;
+prior unchanged backend/types/lint/compiled UI receipts remain dated evidence.
+
+WP9 adds `backend/tests/purchaseCapacity.test.ts` and
+`services.tests.test_milp_frontier`: mixed packs, zero/minimum service, matching
+unit declarations, exhaustive capacity/stock cells, model APIs, training-only
+source inputs and actual offline gateway/CSV roundtrip. Its independent verifier
+checks675 conditions/42 cases. The earlier five-proof verifier accepts an explicit
+versioned execution and checks its complete code identity; historical results
+are not overwritten when shared code changes.
+
+`frontend/e2e/planning-capacity-contracts.cjs`, launched with `node --import tsx`
+from backend, compiles actual renderer/draft modules and invokes the gateway
+solver in an isolated DOM model.33 cases cover blank/zero, source/input clearing,
+API/CSV reconciliation, malformed/legacy/incomplete drafts and text/formula safety.
+The new packet's independent verifier checks47 arithmetic/provenance/CSV conditions.
+Use explicit new output paths for legacy baseline/draft scripts to preserve
+historical receipts. Native browser discovery is disabled; these are not signed-in
+responsive/click/download or client-usability checks.
+
+`backend/tests/datedCapacity.test.ts` adds five tests including144 exhaustive
+timing/budget/capacity/minimum cells. Optional `DATED_CAPACITY_EVIDENCE_DIRECTORY`
+captures new cases with overwrite rejection. The packet verifier independently
+checks2,264 conditions with Fraction objectives, minimum spend and daily stock/
+expiry reconstruction. The current legacy three-solver proof execution is now
+`outputs/wp9_dated_capacity_20261030/legacy-proofs-current`; old runs stay intact.
+
 ## Source recheck — 30 October 2026
 
 [Implementation, commands, actual narrow-panel verification and SO5 limits](../outputs/source_recheck_20261030/README.md). Next: consolidated system release-readiness handoff; original gates/scores unchanged.

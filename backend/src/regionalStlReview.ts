@@ -5,6 +5,19 @@ import {monthIndex,monthLabel} from './forecastEvidence'
 export const REGIONAL_STL_BINDING={table:'workspace.medshield_original_gold_20261026.regional_stl_b681c59b6fa1365d_candidate',
   artifactSha256:'b681c59b6fa1365d82c5a5b04d740ff43b6c3bdba661d6877b158f5b5d0e712f'} as const
 type Json=Record<string,any>
+export function regionalStrengthSummary(series:Json[]){
+  const variance=(values:number[])=>{const mean=values.reduce((a,b)=>a+b,0)/values.length;return values.reduce((sum,value)=>sum+(value-mean)**2,0)/values.length}
+  return series.flatMap(s=>s.fitted_segments.map((segment:Json)=>{
+    const points=s.components.filter((p:Json)=>p.segment_start===segment.start&&p.segment_end===segment.end)
+    assert.equal(points.length,segment.months);assert.ok(points.length>0)
+    const residual=variance(points.map((p:Json)=>p.residual_php))
+    const strength=(field:string)=>{const denominator=variance(points.map((p:Json)=>p[field]+p.residual_php));return denominator===0?null:Math.max(0,1-residual/denominator)}
+    return {region:s.region,start:segment.start,end:segment.end,months:points.length,
+      trend_strength:strength('trend_php'),seasonal_strength:strength('seasonal_php'),
+      evidence_label:'Derived',method_version:'stl_strength_v1',assumption_ids:['D4'],
+      interpretation:'full_segment_retrospective_not_origin_safe_forecast_feature'}
+  }))
+}
 export function validateRegionalStl(raw:string,current:Awaited<ReturnType<typeof readRegionalReview>>):Json{
   assert.ok(Buffer.byteLength(raw)<300_000);assert.equal(regionalHash(raw),REGIONAL_STL_BINDING.artifactSha256)
   const data:Json=JSON.parse(raw)
@@ -57,7 +70,8 @@ export function validateRegionalStl(raw:string,current:Awaited<ReturnType<typeof
       assert.ok(Math.abs(Object.values<number>(b.component_changes_php).reduce((a,b)=>a+b,0)-Number(b.recorded_change_php))<1e-6)
     }else assert.equal(s.components.length,0)
   }
-  return {...data,status:'regional_stl_review',artifact_sha256:REGIONAL_STL_BINDING.artifactSha256,candidate_table:REGIONAL_STL_BINDING.table,candidate_version:0}
+  const strengths=regionalStrengthSummary(data.series).map(row=>({...row,dataset_id:data.source.dataset_id,policy_version:data.source.policy_version}))
+  return {...data,strength_summary:strengths,status:'regional_stl_review',artifact_sha256:REGIONAL_STL_BINDING.artifactSha256,candidate_table:REGIONAL_STL_BINDING.table,candidate_version:0}
 }
 export async function readRegionalStl(execute=executeDatabricksStatement,sourceReader=()=>readRegionalReview()){
   const current=await sourceReader()
