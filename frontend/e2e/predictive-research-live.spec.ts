@@ -1,0 +1,65 @@
+import { test, expect } from '@playwright/test'
+import { readFile, writeFile } from 'node:fs/promises'
+import { signInToReadyDashboard } from './helpers/dashboard'
+
+test('live Gold experiment, dashboard comparison and exported origin keys agree', async ({ page }, testInfo) => {
+  test.setTimeout(240000)
+  await signInToReadyDashboard(page)
+  await page.locator('[data-dashboard-page="forecast"]').click()
+  await page.locator('#predictiveResearchDetails > summary').click()
+  const panel = page.locator('[data-predictive-research]')
+  await expect(page.locator('#researchStatus')).toContainText('Unpublished research candidate', { timeout: 90000 })
+  await expect(page.locator('#researchRun option:checked')).toContainText('21 configurations')
+  await expect(page.locator('#researchModel option')).toHaveCount(21)
+  await page.selectOption('#researchModel', 'last_value')
+  await page.selectOption('#researchStage', 'development')
+  await page.selectOption('#researchLead', '12')
+  await expect(page.locator('#researchComparison tbody tr')).toHaveCount(21)
+  await expect(page.locator('#researchPoints tbody tr')).toHaveCount(60)
+  await expect(page.locator('#researchScope')).toContainText('24 distinct target months')
+  const developmentKeys = await page.locator('#researchPoints tbody tr').evaluateAll(rows => rows.map(row => {
+    const cells = row.querySelectorAll('td')
+    return { origin: cells[0].textContent, target: cells[1].textContent, lead: cells[2].textContent }
+  }))
+  expect(new Set(developmentKeys.map(row => `${row.origin}|${row.target}|${row.lead}`)).size).toBe(60)
+  expect(new Set(developmentKeys.map(row => row.target)).size).toBe(24)
+
+  await page.selectOption('#researchStage', 'retrospective_audit')
+  const reference = page.locator('#researchComparison tbody tr').filter({ hasText: 'Last observed value' })
+  await expect(reference).toContainText('₱5,834,383.00')
+  await expect(reference).toContainText('37.76%')
+  await expect(page.locator('#researchPoints tbody tr')).toHaveCount(12)
+  const downloadPromise = page.waitForEvent('download')
+  await page.locator('#researchExport').click()
+  const download = await downloadPromise
+  const csv = await readFile((await download.path())!, 'utf8')
+  const records = csv.trim().replace(/^\uFEFF/, '').split('\r\n').map(line => [...line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(match => match[1].replace(/""/g, '"')))
+  const headers = records.shift()!
+  const rows = records.map(record => Object.fromEntries(headers.map((name, index) => [name, record[index]])))
+  expect(rows).toHaveLength(12)
+  expect(rows.every(row => row.fact_delta_version === '20' && row.evidence_role === 'retrospective_audit' && row.model_id === 'last_value')).toBe(true)
+  expect(rows.every(row => row.run_id === 'experiment_9889baea07a1f222edc9d2d2576fefc0d2be4bc8e52dc4d9a3ff9919e0056f45')).toBe(true)
+  expect(rows.every(row => row.publication_approved === 'false' && row.activation_allowed === 'false')).toBe(true)
+  expect(Number(rows.find(row => row.target_period === '2025-03')?.absolute_error_php)).toBeCloseTo(14132675.41, 2)
+  await writeFile(testInfo.outputPath('live-audit.csv'), csv)
+
+  await page.selectOption('#researchLead', '3')
+  await expect(page.locator('#researchPoints tbody tr')).toHaveCount(3)
+  await panel.screenshot({ path: testInfo.outputPath('live-research-desktop.png') })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await panel.screenshot({ path: testInfo.outputPath('live-research-mobile.png') })
+
+  await page.selectOption('#researchStage', 'projections')
+  await expect(page.locator('#researchScope')).toContainText('Archived projections from 2025-12 are hidden')
+  await expect(page.locator('#researchScope')).toContainText('recorded sales now extend through 2026-09')
+  await expect(page.locator('#researchPoints tbody tr')).toHaveCount(0)
+  await expect(page.locator('#researchExport')).toBeDisabled()
+  await panel.screenshot({path:testInfo.outputPath('live-archived-projections-hidden.png')})
+  await testInfo.attach('live-source-and-key-check', {body:JSON.stringify({source:'live Databricks via authenticated gateway', fact_version:20, model_count:21, development_cases:developmentKeys.length, development_distinct_targets:24, audit_export_rows:rows.length, obsolete_projection_rows:0, operational_activation:false}), contentType:'application/json'})
+  await page.route('**/api/sales/predictive-research*', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'PREDICTIVE_RESEARCH_UNAVAILABLE' }) }))
+  await page.locator('#researchRefresh').click()
+  await expect(page.locator('#researchStatus')).toContainText('unavailable from Databricks Gold')
+  await expect(page.locator('#researchPoints tbody tr')).toHaveCount(0)
+  await expect(page.locator('#researchExport')).toBeDisabled()
+})

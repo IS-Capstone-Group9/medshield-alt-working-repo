@@ -1,0 +1,134 @@
+# MedShield client acceptance walkthrough
+
+**Operator execution, 29 October 2026:** [A1–A6 engineering self-review passed](../outputs/client_acceptance_20261029/operator/README.md)
+in the named signed-in Admin selections, with nine actual CSVs checked. This
+supplements preparation; client outcomes remain not_run until an actual client
+review is recorded. Original scores and release/operational gates are unchanged.
+
+Prepared 29 October 2026. This is a review procedure, not a completed client test
+or an approval request. Use the working dashboard and the evidence linked below.
+The available-data implementation can be reviewed while original requirements
+remain open. [Current source/gates](CURRENT_STATE.md) and the
+[objective register](OBJECTIVE_EVIDENCE_REGISTER.md) take precedence.
+
+## Before the review
+
+Identify the reviewer first. A developer/researcher can record a project review;
+actual client acceptance requires an attributable MedShield client representative.
+Do not infer that role from an Admin login or from “continue.” Use one task at a
+time, let the reviewer explain the result before offering help, and record any
+explanation or hint provided. A correct answer after coaching is assisted
+understanding, not an unaided usability result. The short questions below are
+facilitator prompts, not completed answers or numerical acceptance thresholds.
+
+Use an existing authorized account. Record its role, review date and displayed
+source identity; do not record credentials. The retained technical browser checks
+used Admin, so other-role acceptance must be demonstrated separately.
+
+Open **Data Source → Current source evidence**. The checked original itemized
+candidate uses dataset `e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10`,
+fact Delta0 and policy `original_source_layers_v1_candidate_only`. Source ends
+September 2026. A different release requires matching evidence; older figures
+must not be forced to pass. Do not rerun Bronze/Silver/Gold for this walkthrough.
+
+Set financial scope to **Exclude Contracts** for the following tasks. Product,
+area, diagnostic and model analyses remain itemized-only regardless of the
+financial scope control. Each panel's local dates, year, region or channel are
+the authoritative selection for that panel; changing Analysis filters does not
+necessarily change those independent panels. Missing observations remain unknown.
+
+Allow about 30 minutes for the six tasks. The reviewer should explain the result
+in their own words and retain the relevant CSV/screenshot or defect reference.
+Record outcomes in the [prepared review form](../outputs/client_acceptance_20261029/review-record.json).
+Every client result starts **not_run**. A generic “approved” must not silently
+activate a financial release, forecast, procurement order or amended objective.
+
+## Tasks and observable results
+
+| Task | What the reviewer does | Expected behavior and decision question | Evidence already checked |
+|---|---|---|---|
+| A1 · SO1 Sales Diagnostics | Open **Territory baseline**, then the confirmed regional review; select CALABARZON and 2026. Expand **Compare regional totals and export data**, download **Export regional findings**, then compare MIMAROPA/Bicol. | CALABARZON compares the same nine recorded months; the retained snapshot is +2.21%. Other regions' 2026 comparison is unavailable with the last recorded month explained, not zero sales. Can the reviewer distinguish recorded change from complete regional demand? | [Regional findings](../outputs/so1_regional_completion_20261029/FINDINGS.md); [actual final UI/CSV review](../outputs/live_browser_completion_20261029/README.md). |
+| A2 · SO2 Product Prioritization | In **Commercial review**, choose Medical and January–September 2026. Review contributors, declines, negative supported profit and margin gaps; export the selected review and inspect a source product. | Date/category/focus and supported-profit basis agree between table, CSV and inspected evidence. Unavailable costs do not become zero. Can the reviewer identify a sales-review lead without interpreting it as stock on hand, clinical priority or a purchase order? | [Actual product tasks and nine CSVs](../outputs/so2_client_review_20261029/README.md). |
+| A3 · SO2 Area Prioritization | Select 2026 and All confirmed regions; inspect ranking, **Matching-month growth and cost support**, and **Unallocated labels and evidence limits**; use **Export area findings**. | Confirmed delivery labels, observed area-net ABC and unallocated labels remain distinct. A missing regional period is unavailable. Can the reviewer explain which places are supported by the records and which remain unassigned? | [Area implementation/findings](../outputs/so2_area_completion_20261029/README.md); [actual selected scopes/exports](../outputs/live_browser_completion_20261029/README.md). |
+| A4 · SO3 Forecast Modeling | Open **BUPIRIGHT unit research · HOSPITAL channel**. Review both leads, errors, calendar bounds and recorded-versus-baseline chart. Open **How consistent was the comparison?** and export the review. | HOSPITAL stays a channel and units stay ampoules. Lowest observed MAEs are 13.17 (six lead-one targets) and 9.75 (four lead-three targets). Seasonal naive stays lowest in 5/6 and 2/4 checks omitting one scored month. These reuse fixed predictions; they are not new forecasts or confidence intervals. Leads have different cohorts; chart choice does not approve a model. This artifact supplies no December prediction. Can the reviewer explain the error, sample sensitivity and research status? | [Research results](../outputs/so3_research_review_20261029/README.md); [actual chart controls/exports](../outputs/live_browser_completion_20261029/README.md); [verified consistency panel and downloads](../outputs/forecast_robustness_20261029/README.md). |
+| A5 · SO4 Prescriptive Planning | Use All/all, horizon3, minimum0. Enter the explicitly synthetic example below, review assumptions, calculate and inspect **What do the scenario purchases add?**; export CSV. Then try budget0/minimum100. | Checked example spends ₱24 of ₱25, with mean fulfillment 23.20%→33.07% (+9.87 percentage points); ₱1 cannot afford another pack. Units stay product-specific. Infeasible constraints show no allocation/export. Can the reviewer explain the stock-only baseline, remaining gaps and pack excess without treating them as verified replenishment or expiry benefit? | [Calculations, actual table/CSV and infeasible state](../outputs/so4_baseline_review_20261029/README.md). |
+| A6 · SO5 Draft and source workflow | Save an incomplete input draft containing a blank and zero. Change entries and load it; inspect cleared results/acknowledgment, review again and calculate. Open Data Source and explain who validates candidates and release decisions. | Blanks/zeros survive. Loading clears calculated outputs and requires review; invalid or mismatched files leave existing inputs intact. CSV sales ingestion remains controlled in Databricks; JSON drafts are not sales uploads. Can the reviewer resume a scenario and explain why pipeline PASS does not authorize publication? | [Actual draft/rejection/recovery and keyboard module checks](../outputs/so5_workflow_review_20261029/README.md). |
+
+### Synthetic example for A5
+
+This is a calculation demonstration, not MedShield inventory or supplier data.
+Use the exact current five-label All/all shortlist; stop this example if it
+differs. Budget ₱25, horizon3, minimum0. For each product: usable stock6,
+reserve2, units per pack4, supplier maximum20 packs.
+
+| Product | Entered horizon demand | Entered cost per pack (₱) |
+|---|---:|---:|
+| SPEEDA | 10 | 5 |
+| SHARJVAX | 15 | 6 |
+| SEROALBUMIN | 20 | 7 |
+| SHARJVAX 1500IU/0.7ML | 25 | 8 |
+| MONOWEL 1G IV | 30 | 9 |
+
+Use **Save input draft** to retain only assumptions. A draft has no approval or
+calculated allocation. A different release/checksum is a new evidence context;
+do not edit old identity fields to bypass rejection.
+
+## Record the review
+
+### Ask in plain language
+
+| Task | Reviewer question |
+|---|---|
+| A1 | What does this regional sales total cover, and what sales or places could still be missing? |
+| A2 | Which product would you investigate first, what evidence supports that choice, and what must you know before buying stock? |
+| A3 | Which delivery areas are supported by these records, and what does “unallocated” mean? |
+| A4 | Does the lowest historical error mean this method is ready to order medicine? Explain using the scored months and consistency check. |
+| A5 | What changes when you enter different stock or budget assumptions, and which inputs are examples rather than verified company facts? |
+| A6 | What is saved in a planning draft, and who still needs to validate new sales data or approve a release? |
+
+The facilitator checks responses against each task's evidence/limits above.
+Keep the reviewer's own interpretation and any help given. If the reviewer
+cannot explain a limitation, record the confusion and request a wording or
+workflow change instead of silently supplying an accepted result. Record task
+time only if actually measured; do not infer satisfaction, time saved or user
+success from the earlier engineering walkthrough.
+
+The prospective protocol, offline writer and Gold adapter are separate
+engineering preparation. Their local tests do not produce a future forecast in
+the dashboard or replace A4's research-status question. See [current state](CURRENT_STATE.md)
+for live-execution and source-dependent work. The client can review the supported
+screens now without waiting for October data or the annual prospective study.
+
+For each task, record reviewer/role/date, selections, what was understood, result,
+and evidence or a defect. Allowed client results are `not_run`,
+`accepted_with_scope`, `changes_requested`, or `not_applicable_with_reason`.
+Accepting a screen's bounded available-data use does not complete its original
+objective. A defect needs expected/observed behavior, source identity and owner;
+fix and rerun the affected task before marking its result accepted.
+
+The form records **client review only**. Finance/source owners retain financial
+release decisions; model/business owners retain intended use and error-policy
+acceptance; procurement owners retain operating decisions; adviser/panel retains
+academic scope acceptance. No service reads this form to enable publication.
+Do not send review records or business CSVs outside the authorized project.
+
+## Original requirements still open
+
+| Objective | Retained rubric coverage | What this walkthrough cannot establish |
+|---|---:|---|
+| SO1 | 3/5 · 60% | Complete territorial history/completeness, source-supported attribution for unresolved labels, accepted forecasting scope. |
+| SO2 | 3/7 · 42.9% | Complete stable account/SKU linkage, stocked slow movers and all original predictive/operational criteria. |
+| SO3 | 2/8 · 25% | Supported territorial future medicine demand, origin-known external regressors/urgency targets and operational model acceptance. |
+| SO4 | 2/8 · 25% | Verified inventory position/units/suppliers/lead times/expiry, EOQ/ROP/LP and measured expiry/turnover outcomes. |
+| SO5 | 1.5/5 · 30% | Accepted ingestion retry/correction/publication, official live Signal-2 and evaluated collaborative filtering. |
+
+These are the unchanged [original-clause scores](../outputs/objective_progress_20261027/README.md),
+not software test pass rates. No whole original objective is accepted complete;
+the aggregate 11.5/33 (34.8%) must not be described as the percentage of screens
+that work. Historical weather context is not an official current warning, and
+commercial ranking is not collaborative filtering.
+
+After the walkthrough, engineering fixes reproducible defects; client reviews
+bounded findings; input owners address the named factual gaps. Adviser/client
+scope decisions require their own explicit record. There is no new operational
+approval in preparing or opening this guide.
