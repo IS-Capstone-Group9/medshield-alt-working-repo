@@ -6,7 +6,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from analytics_service import company_php_forward as f
+from services.analytics_service import company_php_forward as f
 
 
 class ForwardTests(unittest.TestCase):

@@ -4,8 +4,8 @@ import json
 import unittest
 from decimal import Decimal
 
-from analytics_service import company_php_forward as f
-from analytics_service import company_php_snapshot as s
+from services.analytics_service import company_php_forward as f
+from services.analytics_service import company_php_snapshot as s
 
 
 class SnapshotTests(unittest.TestCase):
