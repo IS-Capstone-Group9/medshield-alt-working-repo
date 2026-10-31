@@ -1,3 +1,4 @@
+import { installRegionalForecastResearch } from '@/services/api/regional-forecast-research'
 import { installStlPanel } from '@/services/api/stl-panel'
 import { installSo1Panel } from '@/services/api/so1-panel'
 import { installHistoricalComparisonPanel } from '@/services/api/historical-comparison-panel'
@@ -16,6 +17,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import Chart from 'chart.js/auto'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
 import {
+  DASHBOARD_GLOBAL_HANDLERS,
   getExecutableDashboardScript,
   runDashboardScript,
   ListenerRecord,
@@ -56,6 +58,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeCurrentResearch = () => {}
     let disposeRollingResearch = () => {}
     let disposeTournamentResearch = () => {}
+    let disposeRegionalForecastResearch = () => {}
     let disposeAbcResearch = () => {}
     let disposeUnitResearch = () => {}
     let disposeRegionalSales = () => {}
@@ -67,6 +70,12 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeOverviewComparison = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
+    const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
+    const destroyRootCharts = () => {
+      root.querySelectorAll<HTMLCanvasElement>('canvas').forEach((canvas) => {
+        ChartConstructor.getChart(canvas)?.destroy()
+      })
+    }
 
     root.dataset.sourceState = 'loading'
     root.setAttribute('aria-busy', 'true')
@@ -74,11 +83,12 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     resetDashboardDeferredLoads()
 
     const showDatabricksUnavailable = (error?: unknown) => {
-      if (disposed) return
+      if (disposed || root.dataset.sourceState === 'unavailable') return
       const authenticationUnavailable = error instanceof ApiRequestError && error.code === 'AUTHENTICATION_UNAVAILABLE'
       root.dataset.sourceState = 'unavailable'
       root.removeAttribute('aria-busy')
       root.style.visibility = 'visible'
+      destroyRootCharts()
       root.innerHTML = `
         <main role="alert" style="max-width:760px;margin:10vh auto;padding:32px;border:1px solid #d9e2e8;border-radius:14px;background:#fff;color:#12384e;font-family:Arial,sans-serif">
           <h1 style="margin:0 0 12px;font-size:24px">${authenticationUnavailable ? 'Authentication service is unavailable' : 'Databricks data is unavailable'}</h1>
@@ -103,7 +113,6 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     }
 
     // Ensure robust Chart constructor resolution
-    const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
     ;(window as any).Chart = (window as any).Chart || ChartConstructor
 
     root.innerHTML = MEDSHIELD_MARKUP
@@ -151,21 +160,33 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
         disposeTournamentResearch = installTournamentResearch(root)
+        disposeRegionalForecastResearch = installRegionalForecastResearch(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
         disposePlanningDrafts = installPlanningDrafts(root)
-        disposeOperatingInputs = installOperatingInputReview(root,body=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),body=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))
+        disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
 
+        let sourceReady = false
+        const markSourceReady = () => {
+          if (disposed || sourceReady) return
+          sourceReady = true
+          root.dataset.sourceState = 'ready'
+          root.removeAttribute('aria-busy')
+          root.style.visibility = 'visible'
+          loadingOverlay.remove()
+          disposeStl = installStlPanel(root)
+        }
+        // A financial-scope refresh may replace the initial request. Only the
+        // successful publication for this root can finish its loading shell.
+        const sourceError = (event: Event) => showDatabricksUnavailable((event as CustomEvent<unknown>).detail)
+        root.addEventListener('medshield:source-error', sourceError)
+        activeListeners.push({ target: root, type: 'medshield:source-error', listener: sourceError })
+        root.addEventListener('medshield:source-ready', markSourceReady)
+        activeListeners.push({ target: root, type: 'medshield:source-ready', listener: markSourceReady })
         void refreshDashboardFromGateway()
-          .then(() => {
-            if (disposed) return
-            root.dataset.sourceState = 'ready'
-            root.removeAttribute('aria-busy')
-            root.style.visibility = 'visible'
-            loadingOverlay.remove()
-            disposeStl = installStlPanel(root)
-          })
+          .then((applied) => { if (applied !== false) markSourceReady() })
           .catch((error) => {
+            if (disposed) return
             if (error instanceof ApiRequestError) console.warn('Dashboard request unavailable:', error.message)
             else console.error('Live Databricks dashboard load failed:', error)
             showDatabricksUnavailable(error)
@@ -185,6 +206,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
 
     return () => {
       disposed = true
+      resetDashboardDeferredLoads()
       disposeStl()
       disposeSo1()
       disposeRegionalSales()
@@ -194,6 +216,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeCurrentResearch()
       disposeRollingResearch()
       disposeTournamentResearch()
+      disposeRegionalForecastResearch()
       disposeAbcResearch()
       disposeUnitResearch()
       disposePlanningDrafts()
@@ -204,18 +227,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       for (const { target, type, listener, options } of activeListeners) {
         target.removeEventListener(type, listener, options)
       }
+      // Legacy charts belong to this mount, too. Removing their canvases alone
+      // leaves Chart.js instances and responsive listeners alive across remounts.
+      destroyRootCharts()
       root.innerHTML = ''
       document.getElementById('medshield-dashboard-styles')?.remove()
       
-      const handlers = [
-        'showPage', 'toggleTheme', 'openHelp', 'closeNavigation', 'toggleNavigation', 'setOverviewSectorData', 'getOverviewComparisonScope',
-        'setComparisonMode', 'setYear', 'setYoYYear', 'setDescriptivePeriod', 'refreshComparison', 'applyDatasetPatch', 'buildCharts',
-        'setPlanningData', 'setPlanningResult', 'getPlanningRequest', 'invalidatePlan', 'changePlanningScope', 'requestPlanSolve', 'exportPlanningCSV', 'setPrescriptivePreset', 'resetPlanningDefaults', 'setExternalRegressionData', 'renderExternalRegression', 'changeRegressionScope', 'exportExternalRegressionCSV', 'exportExternalContextCSV', 'setForecastValidationData', 'renderForecastValidation', 'changeForecastScope', 'exportForecastValidationCSV', 'setSalesSectorsData', 'renderSalesSectors', 'setSalesHeatmapData', 'changeHeatmapCategory', 'renderSalesHeatmap', 'exportSalesHeatmapCSV',
-        'renderProductPrioritizationTimeline', 'configureProductYearControls',
-        'setPredictiveResearchData', 'renderPredictiveResearch', 'changePredictiveResearch', 'exportPredictiveResearchCSV',
-        'openDiagnosticDrilldown', 'getDiagnosticScope', 'exportAreaRankingCSV'
-      ]
-      for (const name of handlers) {
+      for (const name of DASHBOARD_GLOBAL_HANDLERS) {
         delete (window as any)[name]
       }
       delete (window as any).__medshieldAuditInstalled

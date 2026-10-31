@@ -27,3 +27,7 @@ outputs/catalog_deployment/** -text
 databricks/medshield_project/references/catalog_publication.json -text
 databricks/medshield_project/references/category_acceptance.json -text
 outputs/predictive_validation/2026-09-27T14-30-12-921Z/** -text
+
+# Exact retained offline test-fixture package.
+tests/fixtures/retained/fixtures.tar.gz binary
+tests/fixtures/retained/manifest.json text eol=lf

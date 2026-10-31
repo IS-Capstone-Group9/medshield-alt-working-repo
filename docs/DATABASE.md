@@ -1,5 +1,18 @@
 # Data Stores
 
+## Regional PHP research candidate — 31 October 2026
+
+The existing Gold `workspace.medshield_gold.fact_forecast_run_candidate` contains
+one immutable `regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1`
+row. `backend/scripts/stage-regional-forecast-research.ts` prepare/apply/verify
+checks the retained artifact/registration/code and fresh regional Gold inputs,
+then uses insert-only MERGE with exact byte readback. One insertion and an
+identical zero-insert retry were verified. The 1.82 MB payload uses the existing
+byte-preserving SQL literal path; metadata uses named parameters. No schema,
+source fact, mapping, model pointer or approval changed. Runtime reads Gold and
+fresh source controls only; local files are packaging/evidence, never fallback.
+[Receipts and rollback boundary](../outputs/wp4_regional_php_ui_20261031/README.md).
+
 ## ABC research candidate — 31 October 2026
 
 The existing Gold `fact_forecast_run_candidate` now has one immutable

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('../node_modules/typescript')
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'outputs/supply_timeline_20261029');fs.mkdirSync(out,{recursive:true})
-const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{exports:api,Intl,Date})
+const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{AbortController,exports:api,Intl,Date})
 const current={checksum:'synthetic',scope:{sector:'All',territory:'all'},items:[{product:'Test',stock:'8',reserve:'1'}]}
 const fixture=()=>({schema_version:1,classification:'entered_unverified_operating_snapshot',as_of:'2026-10-29',input_reference:'Synthetic daily QA',checksum:'synthetic',scope:current.scope,
  products:[{product:'Test',unit_label:'entered units',stock_total:8,protected_reserve:1,

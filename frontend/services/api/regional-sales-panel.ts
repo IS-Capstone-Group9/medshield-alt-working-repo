@@ -35,7 +35,8 @@ export function installRegionalSalesPanel(root:HTMLElement):()=>void{
     target.replaceChildren();const head=target.createTHead().insertRow();for(const label of headers){const th=document.createElement('th');th.textContent=label;th.scope='col';head.append(th)}
     const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}
   }
-  const clearStl=()=>{stl=null;stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el<HTMLButtonElement>('regionalStlExport').disabled=true;for(const id of ['regionalStlChange','regionalStlPoints','regionalStlLimits','regionalStlStrength'])el(id).replaceChildren()}
+  let stlController:AbortController|null=null
+  const clearStl=()=>{stlController?.abort();++stlSequence;stl=null;stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el<HTMLButtonElement>('regionalStlExport').disabled=true;for(const id of ['regionalStlChange','regionalStlPoints','regionalStlLimits','regionalStlStrength'])el(id).replaceChildren()}
   const clear=()=>{for(const id of ['regionalNet','regionalProfit','regionalMargin'])el(id).textContent='Unavailable';data=null;chart?.destroy();chart=null;clearStl();stlSequence++;el<HTMLButtonElement>('regionalStlLoad').disabled=true;el('regionalStlStatus').textContent='Load decomposition after regional sales are available.';el('regionalChartWrap').hidden=true;download.disabled=true;totalsDownload.disabled=true;findingsDownload.disabled=true;region.disabled=true;year.disabled=true;
     el('regionalJuneReview').hidden=true
     for(const id of ['regionalJuneAmounts','regionalJuneCosts','regionalJuneDates','regionalTakeaway','regionalQuality','regionalUnallocated','regionalCoverage','regionalSummary','regionalYoy','regionalComparisons','regionalTotals','regionalMonths','regionalMappings','regionalSource','regionalLimits'])el(id).replaceChildren()}
@@ -90,12 +91,13 @@ export function installRegionalSalesPanel(root:HTMLElement):()=>void{
     el('regionalSource').textContent=`Gold ${data.source.fact_table} @ ${data.source.fact_version}; dataset ${data.source.dataset_id}; mapping ${data.source.mapping_table} @ 0, SHA-256 ${data.source.mapping_sha256}; monthly controls ${data.source.current_monthly_sha256}.`
     el('regionalLimits').textContent=data.limitations.join(' ');region.disabled=false;year.disabled=false;download.disabled=false;totalsDownload.disabled=false;findingsDownload.disabled=false;el<HTMLButtonElement>('regionalStlLoad').disabled=false;renderStl()
   }
+  let loadController: AbortController | null = null
   const load=async()=>{
-    if(disposed||loading)return;loading=true;loaded=true;const request=++sequence,previousYear=year.value;clear();el('regionalStatus').textContent='Loading source-matched regional sales…'
-    try{const value=await getJson<RegionalData>('/api/sales/regional-source-review');if(disposed||request!==sequence)return;if(!validRegionalData(value))throw Error('Invalid regional source');data=value;
+    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;const request=++sequence,previousYear=year.value;clear();el('regionalStatus').textContent='Loading source-matched regional sales…'
+    try{const value=await getJson<RegionalData>('/api/sales/regional-source-review',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validRegionalData(value))throw Error('Invalid regional source');data=value;
       const years=[...new Set(value.months.map(m=>m.period.slice(0,4)))].sort();year.replaceChildren();year.add(new Option('Full observed history','all'));for(const y of years)year.add(new Option(y,y));year.value=years.includes(previousYear)||previousYear==='all'?previousYear:years.at(-1)!;render()}
     catch{if(!disposed&&request===sequence){clear();el('regionalStatus').textContent='Regional review unavailable. Reload to retry; no substitute values were used.'}}
-    finally{loading=false}
+    finally{if(!disposed&&request===sequence)loading=false}
   }
   const exportCsv=(totals:boolean)=>{if(!data||download.disabled)return;const records=totals?regionalTotalsCsvRecords(data,year.value):regionalCsvRecords(data,region.value,year.value),quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';
     const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`medshield-regional-${totals?'totals':region.value}-${year.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -106,8 +108,8 @@ export function installRegionalSalesPanel(root:HTMLElement):()=>void{
     const link=document.createElement('a');link.href=url;link.download=`medshield-regional-findings-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   })
   el('regionalStlLoad').addEventListener('click',async()=>{
-    if(!data)return;const current=data,request=++stlSequence;clearStl();el('regionalStlStatus').textContent='Loading source-matched decomposition…';el<HTMLButtonElement>('regionalStlLoad').disabled=true
-    try{const value=await getJson<RegionalStl>('/api/sales/regional-stl-review');if(disposed||request!==stlSequence||data!==current)return;if(!validRegionalStl(value,current))throw Error('Invalid STL source');stl=value;renderStl()}
+    if(!data)return;const current=data;clearStl();const request=stlSequence;stlController=new AbortController();el('regionalStlStatus').textContent='Loading source-matched decomposition…';el<HTMLButtonElement>('regionalStlLoad').disabled=true
+    try{const value=await getJson<RegionalStl>('/api/sales/regional-stl-review',{signal:stlController.signal});if(disposed||request!==stlSequence||data!==current)return;if(!validRegionalStl(value,current))throw Error('Invalid STL source');stl=value;renderStl()}
     catch{if(!disposed&&request===stlSequence){clearStl();el('regionalStlStatus').textContent='Regional decomposition unavailable. No substitute components were used; recorded financial values remain separate.'}}
     finally{if(!disposed&&request===stlSequence&&data)el<HTMLButtonElement>('regionalStlLoad').disabled=false}
   })
@@ -119,5 +121,5 @@ export function installRegionalSalesPanel(root:HTMLElement):()=>void{
   region.addEventListener('change',render);year.addEventListener('change',render);download.addEventListener('click',()=>exportCsv(false));totalsDownload.addEventListener('click',()=>exportCsv(true));el('regionalReload').addEventListener('click',()=>void load())
   const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load();else chart?.resize()}
   root.addEventListener('medshield:sales-output-change',activate)
-  return()=>{disposed=true;sequence++;stlSequence++;chart?.destroy();stlChart?.destroy();root.removeEventListener('medshield:sales-output-change',activate);panel.remove()}
+  return()=>{disposed=true;loadController?.abort();stlController?.abort();sequence++;stlSequence++;chart?.destroy();stlChart?.destroy();root.removeEventListener('medshield:sales-output-change',activate);panel.remove()}
 }

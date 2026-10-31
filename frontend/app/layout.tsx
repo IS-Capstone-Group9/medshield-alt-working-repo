@@ -1,18 +1,20 @@
 import type { Metadata } from 'next'
-import { Inter, League_Spartan } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import './overrides.css'
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const inter = localFont({
+  src: './fonts/Inter-variable.ttf',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
   variable: '--font-inter',
 })
 
-const leagueSpartan = League_Spartan({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+const leagueSpartan = localFont({
+  src: './fonts/LeagueSpartan-variable.ttf',
+  weight: '100 900',
+  style: 'normal',
   display: 'swap',
   variable: '--font-league-spartan',
 })

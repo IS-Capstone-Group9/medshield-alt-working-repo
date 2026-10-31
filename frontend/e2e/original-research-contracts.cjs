@@ -1,7 +1,7 @@
 // Isolated compiled UI + DOM/Chart models. No browser, session access or live fallback.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'../..'),ts=require('../node_modules/typescript')
-const output=path.join(root,'outputs/original_research_connection_20261027')
+const output=path.resolve(root,process.env.QA_EVIDENCE_DIRECTORY||'outputs/original_research_connection_20261027')
 const original=JSON.parse(fs.readFileSync(path.join(output,'actual-response.json'),'utf8'))
 const plain=value=>JSON.parse(JSON.stringify(value))
 const checks=[],charts=[],blobs=[],downloads=[]
@@ -29,7 +29,7 @@ class NodeModel{
 }
 class ChartModel{constructor(canvas,config){this.config=config;charts.push(this)}destroy(){this.destroyed=true}}
 const exportsModel={}
-const context=vm.createContext({exports:exportsModel,require:name=>{
+const context=vm.createContext({AbortController,exports:exportsModel,require:name=>{
   if(name==='chart.js/auto')return {__esModule:true,default:ChartModel}
   assert.equal(name,'./api-client')
   return {getJson:async endpoint=>{
@@ -50,7 +50,7 @@ const el=id=>mounted.ids[id]
 const settle=()=>new Promise(resolve=>setImmediate(resolve))
 function install(){
   const anchor={before:panel=>{mounted=panel},closest:()=>({classList:{contains:()=>true}})}
-  return exportsModel.installCurrentResearchPanel({querySelector:()=>anchor})
+  return exportsModel.installCurrentResearchPanel({addEventListener(){},removeEventListener(){},querySelector:()=>anchor})
 }
 const money=value=>value===null?'Unavailable':'₱'+value.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
 async function main(){

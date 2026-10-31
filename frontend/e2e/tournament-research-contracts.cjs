@@ -18,7 +18,7 @@ const host={before:n=>panel=n,closest:()=>({classList:{contains:()=>false}})}
 const rootModel={querySelector:()=>host,addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
 class Chart{constructor(canvas,config){lastChart=config}destroy(){}}
 const api={getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return malformed?{...fixture,publication_approved:true}:fixture}}
-const exportsModel={};const context=vm.createContext({exports:exportsModel,require:n=>n==='chart.js/auto'?{default:Chart}:api,
+const exportsModel={};const context=vm.createContext({AbortController,exports:exportsModel,require:n=>n==='chart.js/auto'?{default:Chart}:api,
  document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
  MutationObserver:class{observe(){}disconnect(){}},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}})
 vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/tournament-research.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,context)

@@ -32,6 +32,8 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
+      - name: Restore and verify retained regression fixtures
+        run: python3 ../scripts/restore_test_fixtures.py
       - run: npm run build
       - name: Run gateway regression tests
         run: node --import tsx --test tests/*.test.ts
@@ -68,10 +70,21 @@ jobs:
     timeout-minutes: 20
     env:
       USE_SUPABASE: 'false'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install gateway dependencies for cross-language solver tests
+        run: npm ci
+        working-directory: backend
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -83,6 +96,8 @@ jobs:
       - name: Install offline test dependencies
         run: python -m pip install -r .github/requirements-ci.txt
       - run: python -m pip check
+      - name: Restore and verify retained regression fixtures
+        run: python scripts/restore_test_fixtures.py
       - name: Test Python services
         run: python -m unittest discover -s services/tests -v
       - name: Test Databricks transformations offline

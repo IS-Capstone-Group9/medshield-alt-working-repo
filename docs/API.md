@@ -1,5 +1,27 @@
 # API Gateway
 
+## Regional PHP forecast research review — 31 October 2026
+
+Authenticated `GET /api/sales/regional-php-research` accepts no query parameters
+(400 `INVALID_RESEARCH_SCOPE`). It reads one immutable Gold `regional_php_<hash>`
+candidate and freshly validates the existing confirmed-delivery regional Gold
+source/mapping. Exact artifact bytes, source identity, 81-month coverage, target
+values/quality counts, origin-local seasonal MASE scales, 198 score groups and
+three development-only references are reconciled. Missing/duplicate/conflicting
+candidate or source returns sanitized 503 `REGIONAL_PHP_RESEARCH_UNAVAILABLE`.
+No fitting, local artifact fallback or model activation occurs on a request.
+
+The `regional_php_research_review_v1` response contains three coverage records;
+only CALABARZON has the complete Jan 2020–Sep 2026 history and 1,980 retained cases.
+MIMAROPA/Bicol expose 56/38 eligible months, missing-month arrays and empty
+points/groups/selections, never zero-filled sales. The separate Forecast panel
+selects region, window, lead and recipe, independently of Analysis filters.
+CSV exports include exact predictions/errors, availability reasons, source and
+training quality, source/mapping/artifact identity, and false publication,
+activation, financial-release, operational and territorial-unit flags. Reload,
+source invalidation and failures clear displayed results and exports.
+[Implementation and actual verification](../outputs/wp4_regional_php_ui_20261031/README.md).
+
 ## ABC classifier research review — 31 October 2026
 
 Authenticated `GET /api/sales/abc-research` accepts no query parameters (400

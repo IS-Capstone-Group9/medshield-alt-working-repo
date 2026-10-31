@@ -15,46 +15,69 @@ import { updateDashboardProvenance } from './dashboard-enhancements'
 import { setDecisionSupportChartData } from './dashboard-decision-charts'
 import { getJson, authenticatedJson } from './api-client'
 import { publishedForecastEvidence } from './published-forecast-adapter'
+import {getSalesLedgerExport} from './sales.service'
+import { installDashboardHelp } from './dashboard-help'
+
+// These controllers belong to this dashboard runtime, never to the shared API
+// client. Replacing one family must not cancel a different panel's transport.
+type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source' | 'ledger' | 'weather' | 'weather-refresh' | 'ledger-export'
+const dashboardRequestControllers = new Map<DashboardRequestFamily, AbortController>()
+function beginDashboardRequest(family: DashboardRequestFamily) {
+  dashboardRequestControllers.get(family)?.abort()
+  const controller = new AbortController()
+  dashboardRequestControllers.set(family, controller)
+  return controller
+}
+function finishDashboardRequest(family: DashboardRequestFamily, controller: AbortController) {
+  if (dashboardRequestControllers.get(family) === controller) dashboardRequestControllers.delete(family)
+}
 
 let heatmapRequest = 0
 export async function refreshSalesHeatmap(): Promise<boolean> {
   const request = ++heatmapRequest
+  const controller = beginDashboardRequest('heatmap')
   const apply = (window as any).setSalesHeatmapData
-  if (typeof apply !== 'function') return false
+  if (typeof apply !== 'function') { finishDashboardRequest('heatmap', controller); return false }
   apply(null, 'Loading product-level quantities…')
   try {
-    const data = await getJson('/api/sales/heatmap')
+    const data = await getJson('/api/sales/heatmap', { signal: controller.signal })
     if (request !== heatmapRequest || (window as any).setSalesHeatmapData !== apply) return false
     apply(data)
     return true
   } catch {
-    if (request === heatmapRequest) apply(null, 'Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.')
+    if (request === heatmapRequest && (window as any).setSalesHeatmapData === apply) apply(null, 'Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.')
     return false
+  } finally {
+    finishDashboardRequest('heatmap', controller)
   }
 }
 
 let sectorRequest = 0
 export async function refreshSalesSectors(): Promise<boolean> {
   const request = ++sectorRequest
+  const controller = beginDashboardRequest('sectors')
   const apply = (window as any).setSalesSectorsData
-  if (typeof apply !== 'function') return false
+  if (typeof apply !== 'function') { finishDashboardRequest('sectors', controller); return false }
   apply(null, 'Loading buyer-sector analysis…')
   try {
-    const data = await getJson('/api/sales/sectors')
+    const data = await getJson('/api/sales/sectors', { signal: controller.signal })
     if (request !== sectorRequest || (window as any).setSalesSectorsData !== apply) return false
     apply(data)
     return true
   } catch {
-    if (request === sectorRequest) apply(null, 'Buyer-sector analysis unavailable from Databricks Gold; no local or demonstration classifications were substituted.')
+    if (request === sectorRequest && (window as any).setSalesSectorsData === apply) apply(null, 'Buyer-sector analysis unavailable from Databricks Gold; no local or demonstration classifications were substituted.')
     return false
+  } finally {
+    finishDashboardRequest('sectors', controller)
   }
 }
 
 let forecastRequest = 0
 export async function refreshForecastValidation(): Promise<boolean> {
   const request = ++forecastRequest
+  const controller = beginDashboardRequest('forecast')
   const apply = (window as any).setForecastValidationData
-  if (typeof apply !== 'function') return false
+  if (typeof apply !== 'function') { finishDashboardRequest('forecast', controller); return false }
   const value = (id: string) => (document.getElementById(id) as HTMLSelectElement | null)?.value ?? ''
   const params = new URLSearchParams({ sector: value('forecastSector') || 'Unknown', product: value('forecastProduct'), metric: value('forecastMetric') || 'revenue' })
   apply(null, 'Loading source-backed forecast evidence…')
@@ -62,7 +85,7 @@ export async function refreshForecastValidation(): Promise<boolean> {
     let publicationNote = ''
     if (params.get('sector') === 'All' && !params.get('product') && params.get('metric') === 'revenue') {
       try {
-        const release: any = await getJson('/api/forecasts?schema_version=2&horizon=12')
+        const release: any = await getJson('/api/forecasts?schema_version=2&horizon=12', { signal: controller.signal })
         const evidence = publishedForecastEvidence(release)
         if (evidence) {
           if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
@@ -70,9 +93,13 @@ export async function refreshForecastValidation(): Promise<boolean> {
           return true
         }
         publicationNote = release.reason || 'No published model release.'
-      } catch { publicationNote = 'Published model storage is unavailable; the following is separately computed retrospective benchmark evidence.' }
+      } catch {
+        if (controller.signal.aborted) return false
+        publicationNote = 'Published model storage is unavailable; the following is separately computed retrospective benchmark evidence.'
+      }
     }
-    const data = await getJson(`/api/sales/forecast-validation?${params}`)
+    if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
+    const data = await getJson(`/api/sales/forecast-validation?${params}`, { signal: controller.signal })
     if (publicationNote && data && typeof data === 'object') (data as any).limitations = [...((data as any).limitations || []), publicationNote]
     if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
     apply(data)
@@ -80,6 +107,8 @@ export async function refreshForecastValidation(): Promise<boolean> {
   } catch {
     if (request === forecastRequest && (window as any).setForecastValidationData === apply) apply(null, 'Forecast evidence unavailable from Databricks Gold for the selected scope; no example forecasts were substituted.')
     return false
+  } finally {
+    finishDashboardRequest('forecast', controller)
   }
 }
 
@@ -88,14 +117,15 @@ let predictiveResearchRequest = 0
 
 export async function refreshPredictiveResearch(runId?: string): Promise<boolean> {
   const request = ++predictiveResearchRequest
+  const controller = beginDashboardRequest('research')
   const apply = (window as any).setPredictiveResearchData
-  if (typeof apply !== 'function') return false
+  if (typeof apply !== 'function') { finishDashboardRequest('research', controller); return false }
   const selected = runId ?? (document.getElementById('researchRun') as HTMLSelectElement | null)?.value ?? ''
   const params = new URLSearchParams()
   if (selected) params.set('run_id', selected)
   apply(null, 'Loading stored research evidence from Databricks Gold…')
   try {
-    const data = await getJson(`/api/sales/predictive-research${params.size ? `?${params}` : ''}`)
+    const data = await getJson(`/api/sales/predictive-research${params.size ? `?${params}` : ''}`, { signal: controller.signal })
     if (request !== predictiveResearchRequest || (window as any).setPredictiveResearchData !== apply) return false
     apply(data)
     return true
@@ -104,13 +134,16 @@ export async function refreshPredictiveResearch(runId?: string): Promise<boolean
       apply(null, 'Stored research evidence unavailable from Databricks Gold; no local model results substituted.')
     }
     return false
+  } finally {
+    finishDashboardRequest('research', controller)
   }
 }
 
 export async function refreshExternalRegression(): Promise<boolean> {
   const request = ++regressionRequest
+  const controller = beginDashboardRequest('regression')
   const apply = (window as any).setExternalRegressionData
-  if (typeof apply !== 'function') return false
+  if (typeof apply !== 'function') { finishDashboardRequest('regression', controller); return false }
   const fields: Record<string, string> = { sector: 'regSector', territory: 'regTerritory', product: 'regProduct', metric: 'regMetric', mode: 'regMode', provider: 'regProvider', disease: 'regDisease', lag: 'regLag', rainfall_lag: 'regRainLag' }
   const params = new URLSearchParams()
   for (const [key, id] of Object.entries(fields)) {
@@ -119,49 +152,69 @@ export async function refreshExternalRegression(): Promise<boolean> {
   }
   apply(null, 'Loading matched sales and external evidence…')
   try {
-    const data = await getJson(`/api/sales/external-regression?${params}`)
+    const data = await getJson(`/api/sales/external-regression?${params}`, { signal: controller.signal })
     if (request !== regressionRequest || (window as any).setExternalRegressionData !== apply) return false
     apply(data)
     return true
   } catch {
     if (request === regressionRequest && (window as any).setExternalRegressionData === apply) apply(null, 'Regression evidence unavailable from Databricks Gold for the selected scope; no demonstration results were substituted.')
     return false
+  } finally {
+    finishDashboardRequest('regression', controller)
   }
 }
 
 let planningRequest = 0, planningSolve = 0
+let planningLoadController: AbortController | null = null
+let planningSolveController: AbortController | null = null
+
+function cancelPlanningSolve() {
+  ++planningSolve
+  planningSolveController?.abort()
+  planningSolveController = null
+}
+
 export async function refreshPlanning(): Promise<boolean> {
   const request = ++planningRequest
-  ++planningSolve
+  planningLoadController?.abort()
+  cancelPlanningSolve()
   const apply = (window as any).setPlanningData
   if (typeof apply !== 'function') return false
+  const controller = new AbortController()
+  planningLoadController = controller
   const value = (id: string) => (document.getElementById(id) as HTMLSelectElement)?.value
   const params = new URLSearchParams({ sector: value('planSector') || 'All', territory: value('planTerritory') || 'all' })
   apply(null, 'Loading source-ranked products…')
   try {
-    const data = await getJson(`/api/sales/planning-shortlist?${params}`)
+    const data = await getJson(`/api/sales/planning-shortlist?${params}`, { signal: controller.signal })
     if (request !== planningRequest || (window as any).setPlanningData !== apply) return false
     apply(data)
     return true
   } catch {
     if (request === planningRequest && (window as any).setPlanningData === apply) apply(null, 'Shortlist unavailable from Databricks Gold; no demonstration products were substituted.')
     return false
+  } finally {
+    if (planningLoadController === controller) planningLoadController = null
   }
 }
 
 async function solvePlanning() {
-  const request = ++planningSolve
+  cancelPlanningSolve()
+  const request = planningSolve
   const apply = (window as any).setPlanningResult
   if (typeof apply !== 'function') return
+  const controller = new AbortController()
+  planningSolveController = controller
   try {
     const body = (window as any).getPlanningRequest()
-    const result = await authenticatedJson('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    const result = await authenticatedJson('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal })
     if (request === planningSolve && (window as any).setPlanningResult === apply) apply(result)
   } catch (error) { if (request === planningSolve && (window as any).setPlanningResult === apply) apply(null, error instanceof Error ? error.message : 'Planning failed') }
+  finally { if (planningSolveController === controller) planningSolveController = null }
 }
 
 export function installCommonInteractions(root: HTMLElement, activeListeners: any[] = []) {
-  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': () => { ++planningSolve } })) {
+  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': cancelPlanningSolve })) {
     window.addEventListener(type, listener)
     activeListeners.push({ target: window, type, listener })
   }
@@ -174,17 +227,7 @@ export function installCommonInteractions(root: HTMLElement, activeListeners: an
   const refreshResearch = (event: Event) => { void refreshPredictiveResearch((event as CustomEvent<{run_id?: string}>).detail?.run_id) }
   window.addEventListener('medshield:predictive-research-change', refreshResearch)
   activeListeners.push({ target: window, type: 'medshield:predictive-research-change', listener: refreshResearch })
-  const backdrop = root.querySelector<HTMLElement>('#dashboardHelpBackdrop') || root.querySelector<HTMLElement>('#helpGuidanceModal')
-  root.querySelector('#closeDashboardHelpButton')?.addEventListener('click', () => {
-    backdrop?.classList.remove('is-open')
-    if (backdrop) backdrop.style.display = 'none'
-  })
-  backdrop?.addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) {
-      backdrop.classList.remove('is-open')
-      backdrop.style.display = 'none'
-    }
-  })
+  installDashboardHelp(root, activeListeners)
 }
 
 const loadedDeferredPages = new Set<string>()
@@ -202,7 +245,12 @@ export function resetDashboardDeferredLoads() {
   ++predictiveResearchRequest
   ++regressionRequest
   ++planningRequest
-  ++planningSolve
+  planningLoadController?.abort()
+  planningLoadController = null
+  cancelPlanningSolve()
+  ++dashboardRequestRevision
+  for (const controller of dashboardRequestControllers.values()) controller.abort()
+  dashboardRequestControllers.clear()
 }
 
 export function refreshDashboardModulesForPage(pageName: string): Promise<boolean> {
@@ -233,60 +281,76 @@ export function refreshDashboardModulesForPage(pageName: string): Promise<boolea
 let dashboardRequestRevision=0
 export async function refreshDashboardFromGateway() {
   const request=++dashboardRequestRevision
+  const controller=beginDashboardRequest('source')
   const selection=financialScopeSelection()
   const applyDatasetPatch = (window as any).applyDatasetPatch
   if (typeof applyDatasetPatch !== 'function') {
+    finishDashboardRequest('source', controller)
     throw new Error('Dashboard live-data adapter is unavailable')
   }
 
-  const data=await loadDashboardData(selection.scope)
-  if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)) return
-  const sectors=data.financialSectors
-  if (!data.dataStatus?.release || !Object.keys(data.dataStatus.release).every(key=>JSON.stringify(sectors.source?.release?.[key])===JSON.stringify((data.dataStatus!.release as any)[key]))) {
-    throw new Error('Buyer-sector and dashboard source releases differ. Reload before comparing.')
-  }
-  ;(window as any).setOverviewSectorData(sectors)
-  const root = document.querySelector<HTMLElement>('.medshield-root')
-  if (root) {
-    updateDashboardProvenance(root, data.dataStatus, data.yearSummary.map((row) => row.year))
-    const currency = new Intl.NumberFormat('en-PH', {
-      style: 'currency',
-      currency: 'PHP',
-      notation: 'compact',
-      maximumFractionDigits: 1,
+  try {
+    const data=await loadDashboardData(selection.scope, { signal: controller.signal })
+    if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)||(window as any).applyDatasetPatch!==applyDatasetPatch) return false
+    const sectors=data.financialSectors
+    if (!data.dataStatus?.release || !Object.keys(data.dataStatus.release).every(key=>JSON.stringify(sectors.source?.release?.[key])===JSON.stringify((data.dataStatus!.release as any)[key]))) {
+      throw new Error('Buyer-sector and dashboard source releases differ. Reload before comparing.')
+    }
+    ;(window as any).setOverviewSectorData(sectors)
+    const root = document.querySelector<HTMLElement>('.medshield-root')
+    if (root) {
+      updateDashboardProvenance(root, data.dataStatus, data.yearSummary.map((row) => row.year))
+      const currency = new Intl.NumberFormat('en-PH', {
+        style: 'currency',
+        currency: 'PHP',
+        notation: 'compact',
+        maximumFractionDigits: 1,
+      })
+      const integer = new Intl.NumberFormat('en-PH', { maximumFractionDigits: 0 })
+      const metrics: Record<string, string> = {
+        kpiOverviewTotalRevenue: data.summary.total_revenue == null ? 'Unavailable' : currency.format(data.summary.total_revenue),
+        kpiOverviewGrossProfit: data.summary.total_income == null ? 'Unavailable' : currency.format(data.summary.total_income),
+        kpiOverviewTransactions: integer.format(data.summary.total_transactions),
+        kpiOverviewGrossMargin: data.summary.avg_margin == null
+          ? 'Unavailable'
+          : `${data.summary.avg_margin.toFixed(2)}%`,
+      }
+      for (const [id, value] of Object.entries(metrics)) {
+        const element = root.querySelector<HTMLElement>(`#${id}`)
+        if (element) element.textContent = value
+      }
+    }
+    applyDatasetPatch({
+      release: data.dataStatus?.release,
+      monthly: data.monthly,
+      by_area: data.byArea,
+      top_products: data.products,
+      year_summary: data.yearSummary,
+      seasonality: data.seasonality,
     })
-    const integer = new Intl.NumberFormat('en-PH', { maximumFractionDigits: 0 })
-    const metrics: Record<string, string> = {
-      kpiOverviewTotalRevenue: data.summary.total_revenue == null ? 'Unavailable' : currency.format(data.summary.total_revenue),
-      kpiOverviewGrossProfit: data.summary.total_income == null ? 'Unavailable' : currency.format(data.summary.total_income),
-      kpiOverviewTransactions: integer.format(data.summary.total_transactions),
-      kpiOverviewGrossMargin: data.summary.avg_margin == null
-        ? 'Unavailable'
-        : `${data.summary.avg_margin.toFixed(2)}%`,
-    }
-    for (const [id, value] of Object.entries(metrics)) {
-      const element = root.querySelector<HTMLElement>(`#${id}`)
-      if (element) element.textContent = value
-    }
+    if (root) setDecisionSupportChartData(root, data)
+    root?.dispatchEvent(new Event('medshield:source-ready'))
+    return true
+  } catch (error) {
+    if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)||(window as any).applyDatasetPatch!==applyDatasetPatch) return false
+    const root = document.querySelector<HTMLElement>('.medshield-root')
+    if (root?.dataset.sourceState === 'loading') root.dispatchEvent(new CustomEvent('medshield:source-error', { detail: error }))
+    throw error
+  } finally {
+    finishDashboardRequest('source', controller)
   }
-  applyDatasetPatch({
-    release: data.dataStatus?.release,
-    monthly: data.monthly,
-    by_area: data.byArea,
-    top_products: data.products,
-    year_summary: data.yearSummary,
-    seasonality: data.seasonality,
-  })
-  if (root) setDecisionSupportChartData(root, data)
 }
 
 export async function loadSalesDataView(root: HTMLElement, state: any) {
+  cancelSalesViewRequests()
+  const controller=beginDashboardRequest('ledger')
   const selection=financialScopeSelection()
   const requestRevision = state.requestRevision = (state.requestRevision || 0) + 1
   const evidence = { financialScope:selection.scope, startDate: state.startDate, endDate: state.endDate, productId: state.productId,
     area: state.area, sector: state.sector, region: state.region, territory: state.territory, category: state.category }
+  try {
   const [datasetStatus, page, summary] = await Promise.all([
-    getSalesDatasetStatus(selection.scope),
+    getSalesDatasetStatus(selection.scope,{signal:controller.signal}),
     getSalesTransactions({
       ...evidence,
       year: state.year,
@@ -294,15 +358,15 @@ export async function loadSalesDataView(root: HTMLElement, state: any) {
       pageSize: state.pageSize,
       search: state.search,
       qualityStatus: state.qualityStatus,
-    }),
+    },{signal:controller.signal}),
     getSalesSummary({
       ...evidence,
       year: state.year,
       search: state.search,
       qualityStatus: state.qualityStatus,
-    }),
+    },{signal:controller.signal}),
   ])
-  if (requestRevision !== state.requestRevision || !financialSelectionIsCurrent(selection) || !root.isConnected) return
+  if (controller.signal.aborted || requestRevision !== state.requestRevision || !financialSelectionIsCurrent(selection) || !root.isConnected) return
   if(page.release?.financial_scope?.id!==selection.scope || summary.release?.financial_scope?.id!==selection.scope) throw new Error("Ledger and summary financial scopes differ")
   if (state.release) {
     const sameRelease = (actual: Record<string, unknown> | undefined) => actual &&
@@ -315,10 +379,27 @@ export async function loadSalesDataView(root: HTMLElement, state: any) {
   renderSalesDatasetStatus(root, datasetStatus)
   renderSalesComputation(root, summary, state.computation)
   renderSalesPage(root, page)
+  } catch(error) {
+    if(controller.signal.aborted || requestRevision!==state.requestRevision || !root.isConnected)return
+    controller.abort() // Stop sibling reads after a genuine failure.
+    throw error
+  } finally {finishDashboardRequest('ledger',controller)}
+}
+
+export function cancelSalesViewRequests(){
+  for(const family of ['ledger','ledger-export'] as const){dashboardRequestControllers.get(family)?.abort();dashboardRequestControllers.delete(family)}
+}
+
+export async function loadSalesLedgerExport(params:Parameters<typeof getSalesLedgerExport>[0]) {
+  const controller=beginDashboardRequest('ledger-export')
+  try {const blob=await getSalesLedgerExport(params,{signal:controller.signal});return controller.signal.aborted?null:blob}
+  catch(error){if(controller.signal.aborted)return null;throw error}
+  finally{finishDashboardRequest('ledger-export',controller)}
 }
 
 const weatherRequests = new WeakMap<HTMLElement, number>()
 export async function loadWeatherEffectView(root: HTMLElement) {
+  const controller=beginDashboardRequest('weather')
   const request = (weatherRequests.get(root) ?? 0) + 1
   weatherRequests.set(root, request)
   const year = root.querySelector<HTMLSelectElement>('#weatherYear')?.value ?? '2024'
@@ -334,16 +415,21 @@ export async function loadWeatherEffectView(root: HTMLElement) {
   if (loadingCount) loadingCount.textContent = 'Loading…'
   if (status) status.textContent = `Loading ${weatherProviderLabel(provider)} records from Databricks Gold…`
   try {
-    const result = await getWeatherEffects({ year, area, grain, provider })
-    if (weatherRequests.get(root) === request) renderWeatherEffects(root, result)
+    const result = await getWeatherEffects({ year, area, grain, provider },{signal:controller.signal})
+    if (!controller.signal.aborted && root.isConnected && weatherRequests.get(root) === request) renderWeatherEffects(root, result)
   } catch (error) {
-    if (weatherRequests.get(root) === request) {
+    if (!controller.signal.aborted && root.isConnected && weatherRequests.get(root) === request) {
       table?.replaceChildren()
       if (status) status.textContent = error instanceof Error ? error.message : 'Weather observations unavailable.'
       const count = root.querySelector<HTMLElement>('#weatherEffectCount')
       if (count) count.textContent = 'Unavailable'
     }
-  }
+  } finally {finishDashboardRequest('weather',controller)}
+}
+
+export function cancelSelectedWeatherRefresh(){
+  dashboardRequestControllers.get('weather-refresh')?.abort()
+  dashboardRequestControllers.delete('weather-refresh')
 }
 
 export async function refreshSelectedWeatherData(root: HTMLElement) {
@@ -353,6 +439,9 @@ export async function refreshSelectedWeatherData(root: HTMLElement) {
   }
   const year = root.querySelector<HTMLSelectElement>('#weatherYear')?.value ?? '2024'
   const area = root.querySelector<HTMLSelectElement>('#weatherArea')?.value ?? 'all'
+  const controller=beginDashboardRequest('weather-refresh')
+  const scope=()=>['weatherProvider','weatherYear','weatherArea'].map(id=>root.querySelector<HTMLSelectElement>('#'+id)?.value).join('|')
+  const selectedScope=scope()
   const status = root.querySelector<HTMLElement>('#weatherEffectStatus')
   const button = root.querySelector<HTMLButtonElement>('#weatherRefresh')
   const originallyDisabled = button?.disabled ?? true
@@ -366,10 +455,12 @@ export async function refreshSelectedWeatherData(root: HTMLElement) {
       ...weatherRefreshPeriod(year),
       areas: area === 'all' ? [] : [area],
       provider,
-    })
-    await loadWeatherEffectView(root)
+    },{signal:controller.signal})
+    if(!controller.signal.aborted&&root.isConnected&&scope()===selectedScope)await loadWeatherEffectView(root)
+  } catch(error){if(!controller.signal.aborted&&root.isConnected&&scope()===selectedScope)throw error
   } finally {
-    if (button) {
+    finishDashboardRequest('weather-refresh',controller)
+    if (!controller.signal.aborted&&root.isConnected&&button) {
       button.disabled = originallyDisabled || !isWeatherApiProvider(root.querySelector<HTMLSelectElement>('#weatherProvider')?.value ?? 'PAGASA')
       button.textContent = 'Refresh selected API'
     }

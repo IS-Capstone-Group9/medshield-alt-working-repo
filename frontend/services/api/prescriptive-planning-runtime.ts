@@ -11,6 +11,7 @@ export const PLANNING_MARKUP = String.raw`
 [data-planning] .plan-controls label > input, [data-planning] select { display: block; }
 [data-planning] canvas { max-width: 100%; }
 [data-planning] .plan-scroll { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--border); }
+[data-planning] .plan-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [data-planning] .plan-hero-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
 [data-planning] .plan-hero-card { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
 [data-planning] .plan-hero-card .hero-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
@@ -109,7 +110,7 @@ export const PLANNING_MARKUP = String.raw`
     Share of historical positive-product net sales · Commercial ranking only.
   </p>
 
-  <div class="plan-scroll">
+  <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario input table, scroll horizontally for all fields">
     <table id="planInputs" class="product-table" aria-label="Product evidence and required scenario inputs"></table>
   </div>
 
@@ -146,17 +147,17 @@ export const PLANNING_MARKUP = String.raw`
   </div>
 
   <div id="planCalculatedResults" hidden>
-  <details><summary>Lead-time and expiry checks</summary><p>Constant-rate screens from entered annual demand. Lead-time gaps protect reserve and deduct backorders. Inbound timing is unverified. Shelf capacity is a gross upper ceiling for the new lot after receipt; competing stock and batch expiry dates are not modeled. These screens do not constrain the allocation, prove expiry safety or measure wastage.</p><div class="plan-scroll"><table id="planFeasibilityTable" class="product-table" aria-label="Entered lead-time and gross expiry capacity screens"></table></div></details>
-  <details><summary>What do the scenario purchases add?</summary><p>Compare the same entered demand with usable stock after protecting the reserve, first without new purchases and then with scenario purchases. Units stay product-specific. Demand and stock are entered assumptions; fulfillment is not a service guarantee. Review the selected method's proof status separately.</p><div class="plan-scroll"><table id="planBaselineTable" class="product-table" aria-label="Entered-stock baseline and additional scenario coverage"></table></div></details>
-  <details><summary>EOQ and reorder-point review</summary><p>Optional entered-input model: constant annual demand, a 365-day year and fixed calendar lead time. The safety reserve is added once to the reorder point; inventory position includes usable stock, inbound due within lead time and backorders. EOQ lot checks compare one lot with the total budget and supplier cap; they do not reserve budget across products. Inbound and backorders affect this review only, not the allocation above. Ordering/cycle-holding cost excludes purchases, reserve holding cost and expiry. No expiry benefit or service level is estimated.</p><div class="plan-scroll"><table id="planPolicyTable" class="product-table" aria-label="Entered-input EOQ and reorder-point review"></table></div></details>
+  <details><summary>Lead-time and expiry checks</summary><p>Constant-rate screens from entered annual demand. Lead-time gaps protect reserve and deduct backorders. Inbound timing is unverified. Shelf capacity is a gross upper ceiling for the new lot after receipt; competing stock and batch expiry dates are not modeled. These screens do not constrain the allocation, prove expiry safety or measure wastage.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Lead-time and expiry table, scroll horizontally"><table id="planFeasibilityTable" class="product-table" aria-label="Entered lead-time and gross expiry capacity screens"></table></div></details>
+  <details><summary>What do the scenario purchases add?</summary><p>Compare the same entered demand with usable stock after protecting the reserve, first without new purchases and then with scenario purchases. Units stay product-specific. Demand and stock are entered assumptions; fulfillment is not a service guarantee. Review the selected method's proof status separately.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario baseline table, scroll horizontally"><table id="planBaselineTable" class="product-table" aria-label="Entered-stock baseline and additional scenario coverage"></table></div></details>
+  <details><summary>EOQ and reorder-point review</summary><p>Optional entered-input model: constant annual demand, a 365-day year and fixed calendar lead time. The safety reserve is added once to the reorder point; inventory position includes usable stock, inbound due within lead time and backorders. EOQ lot checks compare one lot with the total budget and supplier cap; they do not reserve budget across products. Inbound and backorders affect this review only, not the allocation above. Ordering/cycle-holding cost excludes purchases, reserve holding cost and expiry. No expiry benefit or service level is estimated.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="EOQ and reorder-point table, scroll horizontally"><table id="planPolicyTable" class="product-table" aria-label="Entered-input EOQ and reorder-point review"></table></div></details>
   <h3 class="chart-title">Scenario fulfillment by product</h3>
   <p class="chart-subtitle">Fulfilled and unmet demand add to 100% for each scenario product. Exact assumptions and results are in the tables.</p>
   <div class="chart-wrap plan-chart-wrap h280" style="position:relative;margin:16px 0;">
     <canvas id="planFulfillmentChart" role="img" aria-label="Scenario fulfilled and unmet demand percentages per product"></canvas>
   </div>
 
-  <div class="plan-scroll">
-    <table id="planResults" class="product-table"></table>
+  <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario allocation table, scroll horizontally">
+    <table id="planResults" class="product-table" aria-label="Calculated scenario allocation"></table>
   </div>
   </div>
 
@@ -295,7 +296,15 @@ function setPlanningData(data, error) {
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = v => Number(v).toLocaleString('en-PH', { maximumFractionDigits: 2 });
 
-  el('planTerritory').replaceChildren(new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t)));
+  const territoryOptions = [new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t))];
+  // Preserve the requested scope when refreshed evidence no longer offers it.
+  // An explicit unavailable choice must not silently become the all-territory scope.
+  if (data.scope.territory !== 'all' && !data.territories.includes(data.scope.territory)) {
+    const unavailable = new Option(data.scope.territory + ' — unavailable in current source', data.scope.territory);
+    unavailable.disabled = true;
+    territoryOptions.push(unavailable);
+  }
+  el('planTerritory').replaceChildren(...territoryOptions);
   el('planTerritory').value = data.scope.territory;
   el('planSourceStatus').textContent = data.products.length ? 'Source-ranked shortlist · scenario inputs required' : 'No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.';
   el('planShortlistScope').textContent = data.products.length ? data.period_start + ' to ' + data.period_end + ' · ' + data.products.length + ' of ' + data.eligible_products + ' positive-revenue products · ' + fmt(data.shortlist_share_pct) + '% of positive-product revenue. ' + (data.months_stale ? data.months_stale + ' closed months behind current history.' : '') : '';

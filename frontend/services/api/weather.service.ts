@@ -8,7 +8,7 @@ export function getWeatherEffects(
     area?: string
     grain?: 'daily' | 'monthly'
     provider?: WeatherProvider
-  } = {}
+  } = {}, options:Pick<RequestInit,'signal'>={}
 ): Promise<WeatherEffects> {
   const query = new URLSearchParams({
     year: params.year ?? 'all',
@@ -16,7 +16,7 @@ export function getWeatherEffects(
     grain: params.grain ?? 'monthly',
     provider: params.provider ?? 'PAGASA',
   })
-  return getJson<WeatherEffects>(`/api/weather/effects?${query.toString()}`)
+  return getJson<WeatherEffects>(`/api/weather/effects?${query.toString()}`,options)
 }
 
 export function refreshWeatherData(input: {
@@ -24,8 +24,9 @@ export function refreshWeatherData(input: {
   end: string
   areas: string[]
   provider: WeatherApiProvider
-}): Promise<Record<string, unknown>> {
+}, options:Pick<RequestInit,'signal'>={}): Promise<Record<string, unknown>> {
   return authenticatedJson<Record<string, unknown>>('/api/weather/refresh', {
+    signal:options.signal,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),

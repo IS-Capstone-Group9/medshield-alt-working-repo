@@ -78,8 +78,8 @@ function assertDashboardCoreData(data: DashboardData, source: string): Dashboard
   return data
 }
 
-export async function loadDashboardData(scope:FinancialScope=financialScopeSelection().scope): Promise<DashboardData & {financialSectors:any}> {
-  const {snapshot,sectors}=await getJson<any>('/api/financial/dashboard?financial_scope='+scope)
+export async function loadDashboardData(scope:FinancialScope=financialScopeSelection().scope, options:Pick<RequestInit, 'signal'> = {}): Promise<DashboardData & {financialSectors:any}> {
+  const {snapshot,sectors}=await getJson<any>('/api/financial/dashboard?financial_scope='+scope, options)
   const dataStatus=snapshot.data_status
   if(dataStatus.source!=='databricks'||dataStatus.mode!=='live'||dataStatus.release?.financial_scope?.id!==scope)
     throw new Error('The gateway did not return a live Databricks data contract for the requested financial scope')

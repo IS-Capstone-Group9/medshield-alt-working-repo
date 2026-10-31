@@ -13,7 +13,7 @@ class Node{
 }
 const api={},events={},blobs=[],passed=[],captures=[]
 vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{
- exports:api,document:{createElement:()=>new Node()},window:{getPlanningRequest:()=>{if(sourceDown)throw Error('Source unavailable');return current},addEventListener:(n,fn)=>events[n]=fn,removeEventListener:n=>delete events[n]},
+ AbortController,exports:api,document:{createElement:()=>new Node()},window:{getPlanningRequest:()=>{if(sourceDown)throw Error('Source unavailable');return current},addEventListener:(n,fn)=>events[n]=fn,removeEventListener:n=>delete events[n]},
  Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL(){}},setTimeout:fn=>fn(),Intl,Date
 })
 const today=api.manilaToday(),next=new Date(Date.parse(today)+86400000).toISOString().slice(0,10)
@@ -23,10 +23,12 @@ function fixture(cap){return {schema_version:1,classification:'entered_unverifie
  purchase_constraints:{units_per_pack:i?2:3,pack_cost:i?2:3,supplier_max_packs:2,maximum_projected_expired_units:0,minimum_fulfillment_pct:0,selection_max_packs:2,selection_weight:100}}))}}
 const shortlist=()=>({source:{checksum:current.checksum},scope:current.scope,products:current.items})
 let mutateFixed=r=>r,mutateSelect=r=>r,pending=null
-const dispose=api.installOperatingInputReview(new Node(),async body=>{
+const reviewSignals=[],selectSignals=[]
+const dispose=api.installOperatingInputReview(new Node(),async (body,options)=>{
+ reviewSignals.push(options.signal)
  if(pending)return pending(body)
  return mutateFixed(structuredClone(reviewDatedPlan(body,shortlist(),today)))
-},async body=>mutateSelect(structuredClone(selectDatedPlan(body,shortlist(),today))))
+},async (body,options)=>{selectSignals.push(options.signal);return mutateSelect(structuredClone(selectDatedPlan(body,shortlist(),today)))})
 const el=s=>panel.querySelector(s),file=el('[data-supply-file]'),exportButton=el('[data-supply-export]'),fixed=panel.nodes.find(n=>n.textContent==='Check dated plan against budget and limits'),select=panel.nodes.find(n=>n.textContent==='Select dated purchase quantities')
 const tick=()=>new Promise(resolve=>setImmediate(resolve)),allText=n=>n.textContent+' '+n.nodes.map(allText).join(' ')
 async function load(data){file.files=[{size:JSON.stringify(data).length,text:async()=>JSON.stringify(data)}];file.listeners.change();await tick()}
@@ -76,8 +78,9 @@ async function main(){
  await check('Changed/imported input clears both previous results',async()=>{await load(fixture(5));fixed.click();select.click();await tick();await load(fixture(0));const r=exported();assert.equal(r.server_dated_plan_review,null);assert.equal(r.server_dated_purchase_selection,null);assert.equal(r.purchase_capacity_constraint.units,0)})
  await check('Planning/source invalidation clears results and prevents exports',async()=>{await load(fixture(5));fixed.click();select.click();await tick();events['medshield:plan-invalidated']();assert.equal(exportButton.disabled,true);assert.equal(fixed.disabled,true);assert.equal(select.disabled,true);assert.equal(el('[data-supply-findings]').nodes.length,0)})
  await check('Source failure and changed source detected at export',async()=>{for(const failure of [true,false]){await load(fixture(5));if(failure)sourceDown=true;else current={...current,checksum:'changed'};const n=blobs.length;exportButton.click();assert.equal(blobs.length,n);assert.equal(exportButton.disabled,true);sourceDown=false;current={...current,checksum:'synthetic_dated_capacity'}}})
- await check('In-flight gateway result discarded after invalidation',async()=>{await load(fixture(5));let done;pending=body=>new Promise(resolve=>done=()=>resolve(reviewDatedPlan(body,shortlist(),today)));fixed.click();events['medshield:plan-invalidated']();done();await tick();assert.equal(exportButton.disabled,true);assert.equal(fixed.disabled,true);pending=null})
+ await check('In-flight gateway result discarded after invalidation',async()=>{await load(fixture(5));let done;pending=body=>new Promise(resolve=>done=()=>resolve(reviewDatedPlan(body,shortlist(),today)));fixed.click();const signal=reviewSignals.at(-1);assert.equal(signal.aborted,false);events['medshield:plan-invalidated']();assert.equal(signal.aborted,true);done();await tick();assert.equal(exportButton.disabled,true);assert.equal(fixed.disabled,true);pending=null})
  await check('Unit text remains literal text and JSON in summaries/export',async()=>{const d=fixture(5);d.capacity_unit_label='<img src=x onerror=alert(1)>';d.products.forEach(p=>p.unit_label=d.capacity_unit_label);await load(d);fixed.click();await tick();assert.equal(exported().purchase_capacity_constraint.unit_label,d.capacity_unit_label);assert.ok(allText(panel).includes(d.capacity_unit_label))})
+ await check('Owned review/select signals survive each other and abort on input invalidation',async()=>{await load(fixture(5));fixed.click();select.click();await tick();const r=reviewSignals.at(-1),s=selectSignals.at(-1);assert.equal(r.aborted,false);assert.equal(s.aborted,false);events['medshield:plan-invalidated']();assert.equal(r.aborted,true);assert.equal(s.aborted,true);assert.equal(exportButton.disabled,true)})
  dispose()
  fs.writeFileSync(path.join(out,'captures.json'),JSON.stringify(captures,null,2)+'\n')
  const files=['frontend/services/api/operating-input-review.ts','frontend/e2e/dated-capacity-contracts.cjs','backend/src/datedPlanReview.ts','backend/src/datedPlanSelection.ts']

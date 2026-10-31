@@ -1,5 +1,41 @@
 # Predictive operation and review
 
+## Forward-snapshot export adapter prepared — 31 October 2026
+
+[Source-bound snapshot adapter](../outputs/company_php_snapshot_20261031/README.md) adds an offline pinned-Delta SQL planner and operator-receipt/export converter for the separate company-PHP comparison. It reconciles monthly/whole-window counts and signed financial components, retains source-quality labels, and rejects mixed identities, missing history and changed registered observations. Eight new tests/all19 forward tests pass;287 independent checks and the earlier229 checks pass. Registered forecast code/protocol and paper files are unchanged.
+
+The SQL has not been executed against Databricks in this turn, and operator receipt truth/custody is not independently attested. Available preserved history ends September2026; a controlled October extraction is still needed for November1–3. No real issue, future score, accuracy gain or runtime/source/model/publication change is established. The controlled data/model operator owns that extraction and custody handoff. FINAL QA remains deferred.
+
+## Company-PHP forward comparison registered — 31 October 2026
+
+[Forward comparison tool and runbook](../outputs/company_php_forward_20261031/README.md) implement a separate offline protocol, exclusive grouped issue writer, consistency validator and mature-outcome scorer. Six fixed methods are compared across 12 monthly issues (November2026–October2027). Calendar leads1/3/6 correspond to source-relative leads2/4/7 with previous-month history; they are distinct from earlier historical1/3/6 experiments and the HOSPITAL unit protocol.
+
+11 focused tests and229 independent checks pass;202 pre-existing tracked files are preserved. The actual October31 readiness check finds the issue window closed; no controlled snapshot was checked, real issue created or accuracy measured. November1–3 issuance requires a verified controlled October extraction, while the preserved source ends September. Source receipts/operator verification and local hashes do not independently attest warehouse truth or pre-target creation; independent custody remains an owner responsibility. No runtime/source/model/publication change or activation occurs. One-month/ABC improvement remains unresolved; FINAL QA and paper work remain deferred.
+
+## Signed-component accuracy hypothesis evaluated — 31 October 2026
+
+[Component study](../outputs/component_accuracy_20261031/README.md) executes12 fixed signed-sales recipes/480 points,including90 same-window mean controls. None meets the one-month improvement gate;mean6 remains selected. The best development WAPE58.82% trades against−22.30% bias and worse later errors. Changing only correction windows yields negligible gains. Corrections are0.2956% of positive recorded sales across81 months,but reach25.58% inOctober2020;source negatives remain intact.
+
+8 tests/4697 independent source,prediction,metric/CSV and preservation checks pass. Existing3/6 research,ABC results,frozen/runtime/source/model/publication/score/paper remain unchanged. One-month/ABC accuracy is still unresolved. Analyst/model owner next freezes the tested registry and prepares a distinct company-PHP forward-evaluation contract before new controlled months are used;no future issue/actual created. FINAL QA stays deferred.
+
+## Lagged activity / portfolio features evaluated — 31 October 2026
+
+[Feature experiment](../outputs/accuracy_features_20261031/README.md) executes six one-month activity regressors and six prior-portfolio ABC candidates. None meets the predeclared overall selection guard. Development one-month WAPE68.08% improves on mean6 71.66%,but bias−10.24% fails≤5% and later errors worsen. ABC logistic macroF1 .5414 versus.5367 misses required+.02;higher XGBoost accuracy worsens A recall. Existing selections remain unchanged;prior lead3/6 research is retained separately.
+
+18 tests/86579 independent source,as-of feature,metric/cohort/CSV checks pass over300 forecasts,1014 ABC cases and3175 feature receipts.41/83 validation cases have identical input features with mixed actual classes.81 existing positive-sales/negative-correction monthly components reconcile to the forecast source;component modeling is the next input-ready hypothesis,not an executed gain. No runtime/source/model/publication/score/paper change;FINAL QA deferred.
+
+## Development-only accuracy improvement — 31 October 2026
+
+[Accuracy experiment](../outputs/accuracy_improvement_20261031/README.md) implements ten origin-local error-adaptation recipes and four prior-state/class-balanced XGBoost challengers,registered before fitting. Development-selected bias corrections lower WAPE versus existing selected seasonal-naive references at leads3/6:audit63.97→59.72% and68.92→57.49%;inspected extension48.81→32.65% and53.22→40.27%.One-month/ABC selection is unchanged. Other simple baselines still outperform both new choices on audit;all alternatives/regressions are retained. No untouched-test or overall solved-accuracy claim.
+
+1260 forecast points/126 score groups and848 ABC cases/40 groups reconcile through25121 independent checks;19 focused tests pass. New candidates do not establish the original absolute-bias≤5% promotion gate. Source/frozen selections/runtime/warehouse/model/approval/score/paper are unchanged. FINAL QA remains deferred;analyst/model owner retains one-month/ABC improvement and prospective/stronger-baseline evaluation.
+
+## Model audit and versioned ETS correction — 31 October 2026
+
+[Model repair evidence](../outputs/model_error_repairs_20261031/README.md) checks the user-supplied audit against retained runs and repairs a reproduced ETS numerical defect through new offline `scale_conditioned_ets_v1` recipes: origin-local reversible scaling and failed/missing-convergence rejection. Existing frozen adapters/artifacts/default model selections are unchanged.60 corrected fits converge;720 comparison points reconcile independently. Accuracy changes are mixed,including worse audit results;neither corrected ETS meets the development promotion guard.18 focused tests and4597 independent assertions pass. This is numerical reliability,not a solved forecast-error target.
+
+The PDF mixes unsupported WAPE,small validation cohorts,synthetic external/AHP results and simulated operating outcomes. In particular,ABC100% established accuracy is2/2 validation cases,not held-out performance;forecast error is not stockout/expiry/solver/CR. Source-bound corrections and remaining model/data limitations are in the packet. No fresh warehouse read,source/model/publication switch,runtime change,original-score increase or paper edit. FINAL QA remains deferred.
+
 ## Current territorial research and issue readiness — 31 October 2026
 
 [Current read-only evidence](../outputs/wp4_territorial_research_20261031/README.md)

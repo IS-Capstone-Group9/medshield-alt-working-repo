@@ -88,6 +88,7 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
   const table=find<HTMLTableElement>('overviewSectorContributionTable'), status=find('overviewComparisonStatus'), finding=find('overviewComparisonFinding'), method=find('overviewComparisonMethod')
   const exportButton=find<HTMLButtonElement>('overviewContributionExport'), retry=find<HTMLButtonElement>('overviewContributionRetry')
   let disposed=false, revision=0, current:DiagnosticScope|null=null, exportRows:Record<string,unknown>[]=[]
+  const controllers=new Map<string,AbortController>()
   const cache=new Map<string,SalesDiagnostics>(), pending=new Map<string,Promise<SalesDiagnostics>>()
   const render=async(scope:DiagnosticScope, force=false)=>{
     const request=++revision; current={...scope}; find('overviewComparisonNotes').hidden=true; exportRows=[]; exportButton.disabled=true; table.replaceChildren(); find('overviewContributionVisual').replaceChildren(); find('overviewContributionVisual').hidden=true; finding.textContent=''; method.textContent=''; retry.hidden=true
@@ -96,13 +97,14 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
     find('overviewComparisonTitle').textContent='Itemized sales · '+(spansYears?'Which sector contributed most to the selected-period change?':`Which sector contributed most to the ${year} change?`)
     status.textContent=`Loading ${selected}: ${scope.start_date} – ${scope.end_date} versus the same dates one year earlier…`
     const allScope={...scope,sector:'All'}, key=JSON.stringify({...allScope,label:undefined})
+    for(const [old,controller] of controllers){if(force||old!==key){controller.abort();controllers.delete(old);pending.delete(old)}}
     try {
       if(force)cache.delete(key)
       let data=cache.get(key)
       if(!data){
         let work=pending.get(key)
-        if(!work){work=getSalesDiagnostics(allScope);pending.set(key,work);void work.finally(()=>pending.delete(key)).catch(()=>undefined)}
-        data=await work; cache.set(key,data)
+        if(!work){const controller=new AbortController();controllers.set(key,controller);work=getSalesDiagnostics(allScope,{signal:controller.signal});pending.set(key,work);const owned=work;void work.finally(()=>{if(pending.get(key)===owned){pending.delete(key);controllers.delete(key)}}).catch(()=>undefined)}
+        data=await work; if(disposed||request!==revision)return;cache.set(key,data)
       }
       if(disposed||request!==revision)return
       if(scope.expected_release&&!Object.keys(scope.expected_release).every(k=>JSON.stringify(scope.expected_release![k])===JSON.stringify(data!.release[k])))throw new Error('The source release changed. Refresh before comparing.')
@@ -154,5 +156,5 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
     const csv=[keys,...scopedRows.map(row=>keys.map(k=>row[k]))].map(row=>row.map(cell).join(',')).join('\r\n')
     const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='medshield-sector-contribution-All.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
-  return()=>{disposed=true;revision++;window.removeEventListener('medshield:overview-scope',onScope);section.remove()}
+  return()=>{disposed=true;revision++;for(const controller of controllers.values())controller.abort();controllers.clear();pending.clear();cache.clear();window.removeEventListener('medshield:overview-scope',onScope);section.remove()}
 }

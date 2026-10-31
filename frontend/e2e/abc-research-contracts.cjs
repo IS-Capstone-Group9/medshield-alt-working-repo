@@ -16,7 +16,7 @@ let panel,calls=0,hold,offline=false,malformed=false
 const events={},blobs=[],host=new NodeModel('host');host.append=n=>panel=n
 const rootModel={querySelector:()=>host,addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
 const api={getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return malformed?{...fixture,activation_allowed:true}:fixture}}
-const model={},panelModule={};const common={document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
+const model={},panelModule={};const common={AbortController,document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
  MutationObserver:class{observe(){}disconnect(){}},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}}
 const compile=(name,exports,require)=>vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/'+name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{...common,exports,require})
 compile('abc-research-model',model,()=>({}));compile('abc-research-panel',panelModule,n=>n==='./abc-research-model'?model:api)

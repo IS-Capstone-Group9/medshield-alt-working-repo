@@ -52,10 +52,13 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     root.querySelector<HTMLButtonElement>('[data-sales-output-tab="diagnostics"]')?.click()
     section.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }
+  let controller:AbortController|null=null
   const request = async (next: DiagnosticScope, remember = true) => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(next.start_date) || !/^\d{4}-\d{2}-\d{2}$/.test(next.end_date) || next.start_date > next.end_date) {
       status.textContent = 'Choose valid dates with From on or before Through.'; return
     }
+    if(disposed)return
+    controller?.abort();controller=new AbortController()
     if (remember && scope) history.push(scope)
     investigationNotes = ''
     scope = { ...next }; result = null; page = 1
@@ -67,7 +70,7 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     find('diagnosticBreadcrumb').textContent = [scope.start_date + ' – ' + scope.end_date, scope.product_id && 'Product ID: ' + scope.product_id, scope.label, scope.area && 'Raw area: ' + scope.area, scope.sector && 'Buyer sector: ' + scope.sector, scope.region, scope.territory, scope.category].filter(Boolean).join(' › ')
     status.textContent = 'Loading version-bound contribution evidence…'; section.setAttribute('aria-busy', 'true')
     try {
-      const data = await getSalesDiagnostics(scope)
+      const data = await getSalesDiagnostics(scope,{signal:controller.signal})
       if (disposed || revision !== requestRevision) return
       if (scope.expected_release && !Object.keys(scope.expected_release).every(key => JSON.stringify(data.release[key]) === JSON.stringify(scope!.expected_release![key]))) {
         throw new Error('The source release changed since these charts loaded. Refresh the dashboard before investigating this selection.')
@@ -154,5 +157,5 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     const target = root.querySelector('#page-' + pageId); if (!target) continue
     const shortcut = button('Investigate recorded sales for selected dates', useDashboardScope); target.prepend(shortcut); shortcuts.push(shortcut)
   }
-  return () => { disposed = true; revision++; destroyChart(); window.removeEventListener('medshield:diagnostic-open', open); section.remove(); shortcuts.forEach(node => node.remove()) }
+  return () => { disposed = true; controller?.abort(); revision++; destroyChart(); window.removeEventListener('medshield:diagnostic-open', open); section.remove(); shortcuts.forEach(node => node.remove()) }
 }

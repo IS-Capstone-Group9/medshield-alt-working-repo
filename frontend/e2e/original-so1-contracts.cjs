@@ -22,7 +22,7 @@ class NodeModel{
 class ChartModel{constructor(canvas,config){this.canvas=canvas;this.config=config;charts.push(this)}destroy(){this.destroyed=true}resize(){}}
 const host=new NodeModel('host'),rootModel={querySelector:()=>host,addEventListener:(name,fn)=>listeners[name]=fn,removeEventListener:name=>delete listeners[name]}
 const moduleExports={}
-const context=vm.createContext({exports:moduleExports,require:name=>{
+const context=vm.createContext({AbortController,exports:moduleExports,require:name=>{
  if(name==='chart.js/auto')return{__esModule:true,default:ChartModel}
  assert.equal(name,'./api-client');return{getJson:async endpoint=>{
   const url=new URL(endpoint,'http://isolated.test'),a=url.searchParams.get('area'),y=url.searchParams.get('year')

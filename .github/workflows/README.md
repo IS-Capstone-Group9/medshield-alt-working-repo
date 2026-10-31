@@ -14,6 +14,21 @@ Runs on PRs to any branch, all branch pushes, merge queues, and manual dispatch.
 
 Baseline CI uses no repository secrets, does not call live Supabase/Databricks services, and does not deploy or publish images. Live browser and warehouse acceptance remain separate; see [TESTING.md](../../docs/TESTING.md). The YAML is authoritative for exact commands and triggers.
 
+Install Python CI dependencies from `.github/requirements-ci.txt`, including the
+scikit-learn, XGBoost, PuLP, highspy and threadpoolctl adapters exercised by the
+offline tests. NumPy, SciPy, scikit-learn and XGBoost match the exact frozen ABC
+registration versions; changing those pins requires reviewing that contract.
+Run discovery from the repository root; tests import through the
+`services.analytics_service` package without a custom `PYTHONPATH`. Full
+model-generation jobs and Prophet remain outside baseline CI.
+The Python job also installs the backend Node dependencies: its bounded solver
+parity test invokes the actual TypeScript gateway through `node --import tsx`.
+Jobs have separate filesystems, so the backend job's install cannot supply it.
+
+The frontend bundles Inter and League Spartan with `next/font/local`;
+production and Docker builds do not fetch fonts from Google. Font sources,
+checksums and license notices live in [`frontend/app/fonts`](../../frontend/app/fonts/README.md).
+
 ## `codeql.yml`
 
 Supplementary JavaScript/TypeScript and Python security analysis on `main` pushes, PRs targeting `main`, and the configured weekly schedule. Public repositories run it automatically. Private repositories must enable GitHub Code Security support before setting the repository Actions variable `CODEQL_ENABLED` to `true`.

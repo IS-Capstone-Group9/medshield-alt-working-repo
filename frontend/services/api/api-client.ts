@@ -28,12 +28,16 @@ export async function authHeaders(extra?: HeadersInit): Promise<Headers> {
   return headers
 }
 
-export async function getJson<T>(path: string): Promise<T> {
+export async function getJson<T>(path: string, options: Pick<RequestInit, 'signal'> = {}): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     cache: 'no-store',
     headers: await authHeaders(),
+    signal: options.signal,
   })
-  if (!response.ok) throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(() => null))
+  if (!response.ok) throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(error => {
+    if (options.signal?.aborted) throw error
+    return null
+  }))
   return (await response.json()) as T
 }
 
@@ -43,7 +47,10 @@ export async function authenticatedJson<T>(path: string, init: RequestInit): Pro
     cache: 'no-store',
     headers: await authHeaders(init.headers),
   })
-  const body = await response.json().catch(() => ({}))
+  const body = await response.json().catch(error => {
+    if (init.signal?.aborted) throw error
+    return {}
+  })
   if (!response.ok) {
     throw new Error(String(body?.error ?? `Request failed: ${response.status}`))
   }

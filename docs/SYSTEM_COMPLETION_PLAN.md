@@ -1,5 +1,9 @@
 # System completion and recommendations — 29 October 2026
 
+## Active direction — 31 October 2026
+
+Adrian defers remaining FINAL QA and directs continuing supported system implementation. See [current state](CURRENT_STATE.md#final-qa-deferred-by-user--31-october-2026). Preserve previous QA evidence and unverified acceptance gates; do not treat skipped checks as passing. Paper remains deferred. Focused checks for future implementation changes still apply; no new feature, deployment or approval is inferred from this scheduling change.
+
 ## Source recheck — 30 October 2026
 
 [Implementation, commands, actual narrow-panel verification and SO5 limits](../outputs/source_recheck_20261030/README.md). Next: consolidated system release-readiness handoff; original gates/scores unchanged.

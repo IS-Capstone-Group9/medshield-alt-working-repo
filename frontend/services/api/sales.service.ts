@@ -20,8 +20,8 @@ function addEvidenceFilters(query: URLSearchParams, params: SalesEvidenceFilters
   }
 }
 
-export function getSalesDatasetStatus(scope:FinancialScope=financialScopeSelection().scope): Promise<SalesDatasetStatus> {
-  return getJson<SalesDatasetStatus>('/api/sales/status?financial_scope='+scope)
+export function getSalesDatasetStatus(scope:FinancialScope=financialScopeSelection().scope, options:Pick<RequestInit,'signal'>={}): Promise<SalesDatasetStatus> {
+  return getJson<SalesDatasetStatus>('/api/sales/status?financial_scope='+scope,options)
 }
 
 export function getSalesTransactions(params: {
@@ -30,7 +30,7 @@ export function getSalesTransactions(params: {
   pageSize?: number
   search?: string
   qualityStatus?: string
-} & SalesEvidenceFilters): Promise<SalesPage> {
+} & SalesEvidenceFilters, options:Pick<RequestInit,'signal'>={}): Promise<SalesPage> {
   const query = new URLSearchParams({
     year: params.year ?? 'all',
     page: String(params.page ?? 1),
@@ -39,27 +39,27 @@ export function getSalesTransactions(params: {
     quality_status: params.qualityStatus ?? 'all',
   })
   addEvidenceFilters(query, params)
-  return getJson<SalesPage>(`/api/sales/transactions?${query.toString()}`)
+  return getJson<SalesPage>(`/api/sales/transactions?${query.toString()}`,options)
 }
 
 export function getSalesSummary(params: {
   year?: string
   search?: string
   qualityStatus?: string
-} & SalesEvidenceFilters): Promise<SalesSummary> {
+} & SalesEvidenceFilters, options:Pick<RequestInit,'signal'>={}): Promise<SalesSummary> {
   const query = new URLSearchParams({
     year: params.year ?? 'all',
     search: params.search ?? '',
     quality_status: params.qualityStatus ?? 'all',
   })
   addEvidenceFilters(query, params)
-  return getJson<SalesSummary>(`/api/sales/summary?${query.toString()}`)
+  return getJson<SalesSummary>(`/api/sales/summary?${query.toString()}`,options)
 }
 
-export async function getSalesLedgerExport(params:SalesEvidenceFilters & {year?:string;search?:string;qualityStatus?:string}):Promise<Blob> {
+export async function getSalesLedgerExport(params:SalesEvidenceFilters & {year?:string;search?:string;qualityStatus?:string}, options:Pick<RequestInit,'signal'>={}):Promise<Blob> {
   const query=new URLSearchParams({year:params.year??'all',search:params.search??'',quality_status:params.qualityStatus??'all'})
   addEvidenceFilters(query,params)
-  const response=await fetch(API_BASE_URL+'/api/sales/financial-export?'+query,{cache:'no-store',headers:await authHeaders()})
+  const response=await fetch(API_BASE_URL+'/api/sales/financial-export?'+query,{cache:'no-store',headers:await authHeaders(),signal:options.signal})
   if(!response.ok) {
     const body=await response.json().catch(()=>null)
     throw new Error(body?.error??'Financial export unavailable.')

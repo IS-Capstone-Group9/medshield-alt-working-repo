@@ -1,3 +1,4 @@
+import { readRegionalForecastResearch } from './regionalForecastResearch'
 import {authorizeFinancialScope, withFinancialScope, FinancialScopeError} from './financialScope'
 import { catalogProducts, parseCatalogCategory, CatalogInputError } from './catalogContract'
 import { invalidScalarQueryKey } from './monthlyQuery'
@@ -736,6 +737,12 @@ app.get('/api/sales/rolling-source-research', requireAuth, async (req: Request, 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Rolling research has fixed itemized, all-buyers PHP scope. Choose lead within the research panel.'})
   try { return res.json(await readRollingResearch()) }
   catch { return res.status(503).json({code:'ROLLING_RESEARCH_UNAVAILABLE',error:'Source-matched rolling research is unavailable or inconsistent. No substitute results were used.'}) }
+})
+
+app.get('/api/sales/regional-php-research', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Regional PHP research has fixed confirmed-delivery, all-buyers scope. Choose region, window and lead within the panel.'})
+  try { return res.json(await readRegionalForecastResearch()) }
+  catch { return res.status(503).json({code:'REGIONAL_PHP_RESEARCH_UNAVAILABLE',error:'Source-matched regional PHP research is unavailable or inconsistent. No substitute results were used.'}) }
 })
 
 app.get('/api/sales/tournament-research', requireAuth, async (req: Request, res: Response) => {

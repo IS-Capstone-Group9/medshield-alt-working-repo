@@ -32,19 +32,20 @@ export function installAbcResearch(root:HTMLElement):()=>void{
     el('source').textContent=`Gold ${d.source.storage_id} · Dataset ${d.source.dataset_id} · Fact Delta ${d.source.fact_version} · Protocol SHA-256 ${d.source.protocol_sha256} · Artifact SHA-256 ${d.source.artifact_sha256}`
     el('limits').textContent=d.limitations.join(' ');metricsExport.disabled=false;caseExport.disabled=!v.cases.length
   }
+  let loadController: AbortController | null = null
   const load=async()=>{
-    if(disposed||loading)return;loading=true;loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched ABC research…'
-    try{const value=await getJson<unknown>('/api/sales/abc-research');if(disposed||request!==sequence)return;if(!validAbcResearch(value))throw Error('Invalid ABC research');data=value
+    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched ABC research…'
+    try{const value=await getJson<unknown>('/api/sales/abc-research',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validAbcResearch(value))throw Error('Invalid ABC research');data=value
       for(const v of ABC_STAGES)stage.add(new Option(v.replaceAll('_',' '),v));for(const v of ABC_MODELS)model.add(new Option(v,v));for(const v of ABC_COHORTS)cohort.add(new Option(v.replaceAll('_',' '),v))
       stage.value='retrospective_test_2025';model.value=value.selection.model_id;cohort.value='all';for(const s of [stage,model,cohort])s.disabled=false;render()
     }catch{if(!disposed&&request===sequence){clear();el('status').textContent='ABC research unavailable. Reload to retry; no substitute or previous values are shown.'}}
     finally{if(!disposed&&request===sequence){loading=false;reload.disabled=false}}
   }
   const download=(kind:'metrics'|'cases')=>{if(!data||loading||(kind==='metrics'?metricsExport:caseExport).disabled)return;const records=(kind==='metrics'?abcMetricCsvRecords:abcCaseCsvRecords)(data,stage.value,model.value,cohort.value);const url=URL.createObjectURL(new Blob([abcCsv(records)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`medshield-abc-${kind}-${stage.value}-${model.value}-${cohort.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  const invalidate=()=>{sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload ABC research before review or export.'}
+  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload ABC research before review or export.'}
   const maybeLoad=()=>{if(!loaded&&host.classList.contains('active'))void load()}
   const observer=new MutationObserver(maybeLoad);observer.observe(host,{attributes:true,attributeFilter:['class']})
   for(const s of [stage,model,cohort])s.addEventListener('change',render)
   reload.addEventListener('click',()=>void load());metricsExport.addEventListener('click',()=>download('metrics'));caseExport.addEventListener('click',()=>download('cases'));root.addEventListener('medshield:source-reloaded',invalidate);maybeLoad()
-  return()=>{disposed=true;sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
+  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
 }

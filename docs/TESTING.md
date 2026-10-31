@@ -1,5 +1,295 @@
 # Database migration regressions — 16 October 2026
 
+## Company-PHP source snapshot adapter — 31 October 2026
+
+[Adapter evidence/runbook](../outputs/company_php_snapshot_20261031/README.md) records8 new tests and19 total forward tests, plus287 independent decimal/source/preservation checks. Run:
+
+```powershell
+$env:PYTHONPATH='services'
+python -X utf8 -m unittest discover -s services/tests -p 'test_company_php_*.py' -v
+python -X utf8 outputs/company_php_snapshot_20261031/verify.py
+```
+
+Checks cover pinned read-only SQL shape, input identifier/version validation, exact signed controls, operator-receipt/query/export hash binding, pending receipts, mixed provenance, quality-count inconsistencies, missing/duplicate months and synthetic conversion-to-issue roundtrips. Cloud SQL execution and warehouse/receipt attestation remain unverified; no real October data or measured accuracy is inferred.
+
+## Company-PHP forward comparison — 31 October 2026
+
+[Runbook and evidence](../outputs/company_php_forward_20261031/README.md) record11 focused tests/229 independent formula and preservation checks. Run from the repository:
+
+```powershell
+$env:PYTHONPATH='services'
+python -X utf8 -m unittest discover -s services/tests -p test_company_php_forward.py -v
+python -X utf8 outputs/company_php_forward_20261031/verify.py
+```
+
+Coverage includes hand-derived lead2/4/7 predictions, issue windows, signed/zero actuals, cohort tampering, future/pending and missing outcomes, retained-history changes, duplicate issues, concurrent exclusive writes, complete12-issue research assessment and zero-error baseline guards. Fixtures use synthetic future dates and outcomes; they do not establish prospective performance, external source verification or timestamp attestation. Existing FINAL QA remains deferred.
+
+## Signed-component forecast experiment — 31 October 2026
+
+[Component evidence](../outputs/component_accuracy_20261031/README.md) binds exact signed source conservation,pre-execution registration,development-only choices and all unsuccessful candidates. Run:
+
+```powershell
+python -X utf8 -m unittest services.tests.test_component_forecast services.tests.test_report_forecast_metrics -v
+python -X utf8 outputs/component_accuracy_20261031/verify.py
+```
+
+8 tests/4697 independent checks pass over81 source months,480 forecast points,90 direct-mean algebraic controls and48 score groups/CSV. Source identity/date/sign/gap failures reject;future mutation cannot affect origin predictions. Same-window component means must equal direct net means and do not count as predictive improvements. No candidate passes the development gain/bias gate;this negative accuracy result is separate from correct software/evidence checks. FINAL QA remains deferred and no model/source/publication or score changes follow.
+
+## Origin-known activity / portfolio feature study — 31 October 2026
+
+[Feature experiment](../outputs/accuracy_features_20261031/README.md) retains all successful/unsuccessful candidates,pre-fit registration,choices frozen before later scoring,and the corrected component-source calendar reconciliation. Focused checks:
+
+```powershell
+python -X utf8 -m unittest services.tests.test_asof_features services.tests.test_abc_evaluation services.tests.test_report_forecast_metrics -v
+python -X utf8 outputs/accuracy_features_20261031/verify.py
+```
+
+18 tests/86579 independent checks pass. New tests cover hand financial/activity and portfolio share/growth features,future mutation,calendar/source cutoffs,missing-history semantics,training-only imputation/scaling and selectors rejecting audit inputs. Verification independently reconstructs3175 feature receipts,300 forecast cases,1014 classifier cases/50 groups,CSV parity and81-month signed-component readiness. Neither new candidate family passes its overall selection rule. This is a negative accuracy finding with valid software/evidence checks,not a model promotion or resumed FINAL QA. New registration/output directories are required for any further experiment.
+
+## Adaptive forecast / prior-state ABC experiment — 31 October 2026
+
+[Actual accuracy evidence](../outputs/accuracy_improvement_20261031/README.md) records the fixed pre-fit grid,development-only selection freeze,later-stage results and stronger-baseline caveats. Run:
+
+```powershell
+python -X utf8 -m unittest services.tests.test_accuracy_improvement services.tests.test_abc_evaluation services.tests.test_report_forecast_metrics -v
+python -X utf8 outputs/accuracy_improvement_20261031/verify.py
+```
+
+19 tests/25121 independent checks pass. New tests cover inner-target cutoff,future mutation,currency scaling,convex weights,hand bias correction,missing calendars,prior-state/current-target feature isolation,training class weights and selectors rejecting audit inputs. Independent arithmetic covers1260 forecasts/848 classifier cases. Method correctness does not establish prospective accuracy or release approval. One-month and ABC gains remain unmet;lead3/6 gains are versus frozen selected references and not every alternative. Register new executions into new directories and preserve all inspected-outcome limitations. FINAL QA remains deferred.
+
+## Corrective ETS research — 31 October 2026
+
+[Execution and limits](../outputs/model_error_repairs_20261031/README.md) retains source-bound before/after metrics and independent arithmetic. Focused verification (not FINAL QA):
+
+```powershell
+python -X utf8 -m unittest services.tests.test_stable_ets services.tests.test_stable_ets_review services.tests.test_sales_external_tournament services.tests.test_abc_evaluation -v
+python -X utf8 outputs/model_error_repairs_20261031/verify.py
+```
+
+18 tests pass after correcting a synthetic mutation fixture's MASE scale; the first failed log is retained.4597 independent checks reconcile720 points/60 corrected fits and preserved sources. The two new ETS recipes require successful convergence,finite/contiguous origin-known inputs and leads1–12. Currency scaling must not alter restored forecasts; failed optimization emits unavailable predictions. Mixed forecast changes are not a blanket accuracy improvement. Existing frozen adapters/research identities stay unchanged; register any new study before execution and use a new output directory. No build/browser FINAL QA or publication is implied.
+
+## Final-source sidebar native acceptance — 31 October 2026
+
+[Final sidebar evidence](../outputs/final_qa_sidebar_20261031/README.md) supersedes the prior disabled-browser limitation for this session. Existing Admin checks pass the repaired preview link at measured1706×960 expanded/collapsed,824×1024 tablet and392×844 phone: icon/one-line label or collapsed icon, name/focus, actual keyboard route and expanded pointer route. All9 normal SPA routes remain separate; departure/remount retains one owner and blank Planning assumptions/unchecked acknowledgment/disabled export. Actual screenshots and failed attempts retained; no new product repair or repeated unchanged numerical/type/build suite.
+
+Adrian identifies himself as reviewer and asks QA to execute. Native/AX checks are self-review; no actual spoken screen-reader output or human signoff is supplied. Remaining full visual/expanded/filter/device, real non-Admin and final-source/hosted rollback acceptance stay open. Approved actual target/artifacts/operator/recovery remain unidentified; unchanged hosting discovery was not repeated. No account/CORS/source/model/approval/score/paper change, deployment or original-checkout write. FINAL QA remains open.
+
+## Expanded branch/date QA and sidebar follow-up —31 October 2026
+
+[Branch QA evidence](../outputs/final_qa_branches_20261031/README.md) records129 enabled keyboard-open/close cases, one deliberately disabled quantity picker,11 analytical-tab key transitions and six grouped native date/filter cases. An actual10-row daily CSV passes scope/prior-year/missing-value/false-approval metadata and rounded-total parity. Loaded Planning retains90 blank inputs; no operating facts invented. Those native checks precede the final narrow sidebar repair.
+
+The plain Itemized sales preview link clipped in the collapsed rail; it now reuses standard nav-item/icon/nav-label markup with explicit name/title. Final types/lint, navigation and current hook checks pass; known prior-hook failure stays recorded. That packet’s final browser attempt refused local use with “Local browser use is disabled in Work settings”; the subsequent final-sidebar packet above supersedes this access limitation and closes its scoped native check. No bypass. Full visual/spoken screen-reader/real non-Admin/final-source/hosted rollback gates stay open. No source/model/role/CORS/approval/paper change, build alongside dev, commit/push or deployment.
+
+## Nine default desktop focus paths —31 October 2026
+
+[Focus-path evidence](../outputs/final_qa_focus_paths_20261031/README.md) contains actual native Tab sequences from Source details through each current/default page to the Next.js development-tool boundary. Nine saved sequences total345 observations; all120 Overview month buttons traversed. No observed inactive/inert/disabled focus; sampled app controls have outlines. Diagnostic label/text fallbacks are not independent accessible-name or spoken-announcement validation. Planning unavailable scope, collapsed details and other branches are explicitly separated; source/protected hashes remain unchanged, so no unrelated type/numerical/build rerun.
+
+An available reviewer can use the prepared [screen-reader checklist](../outputs/final_qa_focus_paths_20261031/SCREEN_READER_CHECKLIST.md), recording actual environment/release identity and results. All spoken cases remain NOT VERIFIED. Recovered CDP failures and the short full-page source capture are retained; complete visual/expanded/device/real-role/release acceptance remains open.
+
+## Research scroll-region accessibility continuation — 31 October 2026
+
+[Fresh accessibility evidence](../outputs/final_qa_accessibility_20261031/README.md) retains actual Overview/Planning keyboard traces and7 final-source research-table tests. On a measured352×760 viewport, open the fixed-origin/monthly-refresh monthly/model summaries and unit baseline/sensitivity/prediction tables; Tab into each named region, then Right Arrow. All7 remain focused, display a solid outline and scroll0→53.33px with loaded rows. Explicit role/tabindex/names replace reliance on Chromium's automatic unnamed-wrapper focus; original scrolling already worked in that browser.
+
+After final markup edits, frontend types/lint and the existing13-configuration `node frontend/e2e/panel-request-lifetimes.cjs outputs/new_installer_lifetimes.json` pass. No calculations/exports changed or unrelated full suites repeated. Failed long batches, transient smooth-scroll geometry and capture artifacts remain visible. Bounded focus/region checks do not certify all keyboard paths, reliable full-page visuals or actual spoken screen-reader announcements. Real roles and final-source/hosted rollback remain open.
+
+## Remaining panel lifetime regression and native sample — 31 October 2026
+
+[Panel QA packet](../outputs/final_qa_panels_20261031/README.md) retains before/final source identities, a failing startup signal assertion, final commands/logs, native measurements and actual downloads. Run from repository root, choosing new output destinations:
+
+```powershell
+node frontend/e2e/panel-request-lifetimes.cjs outputs/new_panel_lifetimes.json
+node frontend/e2e/ledger-weather-lifetimes.cjs outputs/new_ledger_weather.json
+node --import ./backend/node_modules/tsx/dist/loader.mjs frontend/e2e/dated-capacity-contracts.cjs outputs/new_dated_lifetimes
+```
+
+The first checks 13 production-installer configurations with modeled DOM/Chart and deliberately unabortable responses; the second verifies nine grouped actual loopback HTTP cases using production clients/services/interactions, synthetic source only and renderer spies. Dated checks pass59 cases including independent review/select signals and invalidation. Final shared runtime, tournament/ABC/regional, types/lint checks pass; known prior-hook failure remains. Historical current/rolling numerical suites were not run because a required retained fixture is absent. Native Admin checks cover actual downloads, pending departure/remount,27 measured viewport/page samples, phone table focus/scroll and help Tab/Escape. Loading samples, screenshot artifacts and actual screen-reader/real-role/release acceptance remain separate open checks. No build alongside dev or live provider refresh was performed.
+
+## Common request ownership and source completion — 31 October 2026
+
+[Runtime QA packet](../outputs/final_qa_runtime_20261031/README.md) retains a
+before-fix heatmap-reset timeout and27 grouped passing real loopback HTTP checks.
+Run from the migration repository root:
+
+```powershell
+node frontend/e2e/common-request-cancellation.cjs outputs/new_common_requests.json
+node frontend/e2e/request-cancellation-contracts.cjs outputs/new_planning_requests.json
+node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/new_runtime_lifecycle.json
+```
+
+The new harness compiles production client, dashboard reader and common refreshes;
+uses ephemeral Node HTTP/fetch with synthetic local source/auth and renderer spies;
+and closes its server in `finally`. It checks reset/replacement stream closure,
+recovery, independent families, cache/deduplication, absent/replaced handlers,
+ignored-abort stale data, publication cancellation without benchmark follow-up,
+genuine publication-outage benchmark recovery, main source zero/null/failure and
+cross-release rejection. It does not observe browser networking or warehouse jobs.
+The hook model adds replaced-initial-load ready/error events and single panel
+installation, retaining listener/style/chart/global teardown assertions. Eight
+reported phases include one known prior-HEAD failure and seven passing current/
+reapply cases; no hosted/artifact rollback claim. Eleven earlier transport checks
+were rerun, with frontend types/lint passing after final production edits.
+
+Native access initially worked but later refused browser inventory after the user
+reported enabling it. Only a bounded ready-state DOM/log observation was captured;
+no new final-source screenshot/download/full accessibility pass is claimed.
+Required real roles, remaining independent request families and final release/
+hosted/assistive-technology checks remain open. Full unrelated suites, hosted CI
+and production build were not rerun.
+
+## Owned request cancellation and settled native checks — 31 October 2026
+
+[Continuation evidence](../outputs/final_qa_continuation_20261031/README.md)
+retains an initially failing GET-abort regression and eleven grouped passing
+real loopback HTTP/client/Planning checks. From repository root:
+
+```powershell
+node frontend/e2e/request-cancellation-contracts.cjs outputs/new_cancellation.json
+node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json
+node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/new_hook_lifecycle.json
+```
+
+The first command uses compiled production code, real Node fetch/streams and an
+ephemeral127.0.0.1 server, with synthetic local auth/source only. It proves GET/
+POST body cancellation, pre-auth no-send, preserved success/non-JSON/error
+behavior, replacement/recovery and owned cancellation without aborting another
+panel. It is not a browser network trace or Databricks job-cancellation test.
+Regional198-view checks now assert source/disposal signals plus stale guards;
+hook checks require request reset at both mount and teardown. Types/lint pass.
+
+Actual Admin pending Planning invalidation/recalculation and regional reload →
+route-away/remount pass. Fresh Planning/regional CSVs exactly match prior actual
+source-bound downloads. Nine desktop/18 tablet-phone cases inspect named controls,
+status semantics, tables/charts and document geometry; ledger loading captures
+are replaced with settled states. Phone commercial scrolling, keyboard horizon,
+help focus/Tab/Escape and available-menu return pass. Exact per-case dimensions
+and screenshot scaling artifacts remain in the packet. Only Admin exists, and
+full screen-reader/role/final-release/hosted rollback acceptance stays unverified.
+No full unrelated suites, hosted CI or Next production build were rerun.
+
+## FINAL QA native and lifecycle continuation — 31 October 2026
+
+[Fresh scoped QA](../outputs/final_qa_20261031/README.md) retains actual Admin
+unavailable-territory/All recovery, incomplete/complete JSON round-trips, four
+atomic invalid imports, legacy/weighted/capacity fields, five actual CSVs/24 rows,
+and source/scope clearing. The independent stdlib verifier passes 460 checks.
+
+From repository root:
+
+```powershell
+node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/new_hook_receipt.json
+node frontend/e2e/dashboard-help-contracts.cjs
+node frontend/e2e/planning-scope-recovery.cjs
+python -X utf8 outputs/final_qa_20261031/verify_downloads.py
+```
+
+The actual-hook model checks owned-chart/global-export cleanup, current/reapply,
+early disposal, late source response and unavailable replacement; the prior HEAD
+hook retains its chart-leak finding. Hook dependencies are modeled, so this is
+not native network-abort or hosted rollback proof. Actual native help focus,
+Tab/Shift+Tab, Escape/return and phone ArrowRight table scrolling pass. Four scope,
+eight-valid/87-rejected draft, 33 ordinary/58 dated capacity and 198 regional
+compiled cases also pass; final frontend TypeScript/lint pass. Prior full-suite
+fixture receipts are inherited, not newly rerun; hosted CI was not run.
+
+Measured CSS viewports:1440×900,770×1024,391×844. All nine pages switch by keyboard
+with no document overflow; some analytical panels were loading. Screenshot paint/
+scale artifacts  keep full visual/pointer/
+accessibility acceptance open. Only Admin exists per user; other real-role/RLS
+checks remain unverified. Actual isolated frontend current/prior/reapply mounts
+fail visibly at the unchanged gateway origin boundary; full source-backed/native
+release rollback and transport cancellation are unverified. No approved hosted
+target/releases/operator/recovery were supplied. FINAL QA is not complete.
+
+Final pointer recheck exposed a761–1024px script/CSS drawer mismatch. The script
+now matches CSS at1024px, hides closed-drawer focus targets and returns toggle
+focus. Native pointer recovery at824px/770px, nine breakpoint regressions and
+all27 expected keyboard routes pass after repair. Earlier isolated rollback
+snapshots predate this final navigation patch; final-source rollback remains open.
+
+## Reproducible retained regression fixtures — 31 October 2026
+
+The versioned [fixture package](../tests/fixtures/retained/README.md) contains 58
+exact retained inputs with per-file sizes/hashes and a pinned compressed archive.
+CI restores it before backend/Python tests. It supplies offline regression inputs
+only; runtime analytics still use Gold. Restore preflight rejects changed archives,
+unsafe/duplicate members, links/junctions and any conflicting destination before
+writing missing files. Identical existing evidence is preserved; no raw source,
+protocol, approval or expected numerical value is regenerated to make tests pass.
+
+```powershell
+# From repository root; safe to repeat, or use --check for verification only.
+python scripts/restore_test_fixtures.py
+python scripts/restore_test_fixtures.py --check
+python -m unittest services.tests.test_retained_fixture_restore -v
+# Then use the normal documented backend/Python test commands.
+```
+
+[Clean-workspace evidence](../outputs/ci_fixture_packaging_20261031/README.md)
+starts without any outputs directory, restores all 58 entries and runs the full
+suites. This supersedes the earlier missing-fixture limitation for these commands;
+it does not retrospectively change their failed logs or imply hosted CI ran.
+The rolling-protocol test now separately proves code-drift rejection and exercises
+its mocked-forecast scheduling/cache behavior with a test-only identity handshake.
+Production frozen-source/code checks and historical registrations are unchanged.
+Offline CI numerical libraries use one thread to avoid excess thread-pool creation;
+this is not a runtime/model configuration or performance acceptance claim.
+
+## Integrated role, Planning recovery and rollback QA — 31 October 2026
+
+[QA packet](../outputs/wp13_integrated_qa_20261031/README.md) retains 287 synthetic
+identity observations through actual gateway middleware and four-phase actual
+Express code rollback/reapply in a secret-free scratch copy (21 tests, no skips).
+Eight research routes and two dated routes are included in denied-session
+coverage; linked roles reach validation/source failure without real external
+calls. Gateway code rehearsal is not hosted/data/frontend-native rollback.
+
+```powershell
+# backend/
+npx tsx --test --test-concurrency=1 tests/role-matrix.test.ts tests/regionalCodeRollback.test.ts
+# repository root
+node frontend/e2e/planning-scope-recovery.cjs
+```
+
+The new scope regression is portable and compiles the production renderer. It
+checks absent/available/all territory choices, selected scope, unavailable labels,
+calculation/export disabling and acknowledgment clearing. Existing local-packet
+harnesses also pass draft validation (8 valid/87 rejected), weighted/legacy round-
+trip, source/research boundary and ordinary/dated capacity (33/58 cases).
+Frontend types/lint and backend scripts types pass. Initial harness dependency
+failure and correction are retained. Native Admin reproduced the defect before
+the repair; final repaired-state/draft/download/responsive verification remains
+open because a fresh browser check reported automation disabled after interruption.
+Earlier native receipts do not validate this changed renderer. Live all-role/RLS,
+cloud recovery/rollback and human acceptance are not inferred from fixtures.
+
+## Regional PHP integration checks — 31 October 2026
+
+[Regional PHP evidence](../outputs/wp4_regional_php_ui_20261031/README.md) retains
+35 focused regressions, workspace/script types and frontend lint. New tests have
+portable byte-pin/reader/route failure checks; company-packet reconciliation
+checks explicitly skip when the retained local packet is absent. Such a skip is
+not live/company acceptance. Existing unrelated fixture-dependent CI failures
+are not claimed repaired by this task.
+
+```powershell
+# From backend/
+npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts
+# From repository root; use a new compiled-output destination
+node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/new_regional_php_check
+python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py
+```
+
+The compiled harness exercises actual panel handlers over all 198 model/window/
+lead scopes, unavailable regions, source invalidation, malformed responses,
+recovery, races and disposal. Native evidence covers Admin only, eight states
+and seven real downloads. Narrow layouts were measured at 520 and 391 CSS px
+under current browser scaling; the final 391 CSS px check confirms intact number
+cells and no panel overflow. Full-page screenshot capture paints at different
+geometry; DOM measurements, not screenshot pixel dimensions, own these claims. Full all-role/accessibility/rollback QA remains open. No Next build ran
+while Next dev was active. The independent stdlib verifier imports no application
+or model code and checks exact keys/nulls/CSV bytes, with numerical tolerance
+1e-7 absolute or 1e-10 relative.
+
 ## Territorial research checks — 31 October 2026
 
 [Territorial research evidence](../outputs/wp4_territorial_research_20261031/README.md)
@@ -1524,7 +1814,7 @@ Run the packet's `playwright.config.cjs` for live source-backed verification and
 alongside nextdev. Local server start/restart was authorized for this repair;
 do not infer broader data/model/release acceptance from these checks.
 
-## Native synthetic backup/restore rehearsal —17 October2026
+## Native synthetic backup/restore rehearsal —17 October 2026
 
 [The backup/restore packet](../outputs/backup_restore_20261017/README.md) records
 23 passing checks in `supabase/tests/test_backup_restore.py`: a new loopback-only
@@ -1544,7 +1834,7 @@ access-denial expectations. Stopped cluster-folder deletion was policy-rejected;
 directories are retained. No real account/source/model/dependency change or app
 build. Full managed recovery scope remains in [the runbook](BACKUP_RESTORE.md).
 
-## Isolated selected-Supabase gateway role matrix —17 October2026
+## Isolated selected-Supabase gateway role matrix —17 October 2026
 
 The [role matrix](../outputs/role_matrix_20261017/README.md) adds
 `backend/tests/role-matrix.test.ts` and its synthetic fixture.135 HTTP observations
@@ -1567,7 +1857,7 @@ old fixture. Temporary child/path cleanup verified; running app preserved.
 No build necessary for tests-only changes. Real all-role token/RLS/browser,
 revocation/load and backup restoration remain separate acceptance scopes.
 
-## T09 step5 audit readback and consolidated handoff —17 October2026
+## T09 step5 audit readback and consolidated handoff —17 October 2026
 
 [The consolidated handoff](../outputs/t09_modules_20261017/step5-WALKTHROUGH_HANDOFF.md)
 links all five dated walkthrough steps without summing overlapping checks.
