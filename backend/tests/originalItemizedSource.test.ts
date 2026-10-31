@@ -81,7 +81,7 @@ test('old trained releases and frozen research stay unavailable until a full ori
     const sourceFixture=fixture()
     const release=await readDescriptiveRelease(descriptiveBinding({DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'}),sourceFixture.execute)
     await assert.rejects(readExtensionResearch(execute,async()=>release,'a'.repeat(64)))
-    await assert.rejects(readSo1Diagnostics({},{DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1',DATABRICKS_SO1_SHA256:'a'.repeat(64)},sourceFixture.execute),/rebuild bound/)
+    await assert.rejects(readSo1Diagnostics({},{DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1',DATABRICKS_SO1_SHA256:'a'.repeat(64)},async(sql)=>sql.includes('a'.repeat(16))?execute():sql.startsWith('SELECT record_key,')?{rows:[{record_key:'!manifest',payload_json:'{}',payload_sha256:pin.receiptSha256},{record_key:'COMPANY',payload_json:'{}',payload_sha256:pin.receiptSha256}],columns:[]}:sourceFixture.execute(sql)),/checksum mismatch|manifest mismatch/)
     assert.equal(reads,0)
   }finally{
     if(previous===undefined)delete process.env.DATABRICKS_DESCRIPTIVE_ADAPTER

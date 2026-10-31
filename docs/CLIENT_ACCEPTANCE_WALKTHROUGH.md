@@ -73,6 +73,51 @@ Use **Save input draft** to retain only assumptions. A draft has no approval or
 calculated allocation. A different release/checksum is a new evidence context;
 do not edit old identity fields to bypass rejection.
 
+### Optional capacity follow-up for A5–A6 — 30 October 2026
+
+Keep the original A5 example uncapped. For a separate explicitly synthetic
+capacity task, use All/all, horizon 1, budget ₱100, minimum 0, balanced allocation;
+enter demand 4, stock 0, reserve 0, pack 2, cost ₱1/pack and supplier maximum 2 packs
+for each of the same five labels. Declare every unit as `synthetic QA units`;
+this label is a test assumption, not a medicine-unit mapping. Enter shared cap 6
+and the same common label. The displayed/CSV purchased total is 6 units, spend ₱3,
+and mean fulfillment 30%. Cap 0 must preserve zero purchases. A blank cap omits
+the constraint. Save/load the actual draft and verify restored fields, cleared
+results/export and unchecked acknowledgment.
+
+For dated review, download the current source-bound snapshot template. Use its
+same five labels and `synthetic QA units`, stock/reserve 0, no batches/expected
+receipts, today's snapshot/end date, explicit demand 4 today, and one proposed
+receipt of 2 units today expiring 2099-01-01 per product. Enter budget 100, cap 6,
+matching capacity label, pack 2/cost 1/supplier maximum 2, expiry maximum 0, minimum 0,
+selection maximum 2/weight 100. Fixed review reports 10/6 units and remaining −4;
+selection reports 6/6, remaining 0, spend ₱3 and weighted fulfillment 30%. Test cap 0,
+omission, incompatible unit rejection and recovery. Input/source changes must
+clear the dated review/export. These values are QA examples only.
+
+[Dated and ordinary capacity engineering evidence](../outputs/wp9_dated_capacity_ui_20261030/README.md)
+contains actual signed-in downloads and independent checks. It does not supply
+client responses. The facilitator asks the reviewer to explain full packs,
+explicit zero, incompatible units and why a scenario does not approve purchasing.
+
+### SUS administration preparation
+
+After tasks, administer the complete ten-item SUS using a fixed instrument and
+record its version/language; do not omit or paraphrase items during a session.
+Record participant attribution/role, context, task assistance and ten actual
+responses on the 1–5 agreement scale. Leave absent responses and the score null;
+do not score an incomplete form. For item responses x1…x10, calculate
+`2.5 × [Σodd(xi − 1) + Σeven(5 − xi)]`. Report the 0–100 score as a scale value,
+not a percentage. The plan's 68 target is a declared project review target,
+not automatic client acceptance. [Brooke (2013), author-posted full text](https://www.researchgate.net/publication/285811057_SUS_a_retrospective)
+explains scoring and interpretation; the original journal links returned 404
+during the 30 October source check.
+
+[Prepared capacity/SUS supplement](../outputs/wp9_dated_capacity_ui_20261030/review-preparation.json)
+has no participant, responses, score or acceptance. Keep it separate from the
+canonical client review record. Researcher/facilitator conducts the session;
+client/adviser records their own decisions.
+
 ## Record the review
 
 ### Ask in plain language
@@ -114,18 +159,18 @@ Do not send review records or business CSVs outside the authorized project.
 
 ## Original requirements still open
 
-| Objective | Retained rubric coverage | What this walkthrough cannot establish |
-|---|---:|---|
-| SO1 | 3/5 · 60% | Complete territorial history/completeness, source-supported attribution for unresolved labels, accepted forecasting scope. |
-| SO2 | 3/7 · 42.9% | Complete stable account/SKU linkage, stocked slow movers and all original predictive/operational criteria. |
-| SO3 | 2/8 · 25% | Supported territorial future medicine demand, origin-known external regressors/urgency targets and operational model acceptance. |
-| SO4 | 2/8 · 25% | Verified inventory position/units/suppliers/lead times/expiry, EOQ/ROP/LP and measured expiry/turnover outcomes. |
-| SO5 | 1.5/5 · 30% | Accepted ingestion retry/correction/publication, official live Signal-2 and evaluated collaborative filtering. |
+| Objective | What this walkthrough cannot establish |
+|---|---|
+| SO1 | Complete territorial history/completeness, source-supported attribution for unresolved labels, accepted forecasting scope. |
+| SO2 | Complete stable account/SKU linkage, stocked slow movers and all original predictive/operational criteria. |
+| SO3 | Supported territorial future medicine demand, origin-known external regressors/urgency targets and operational model acceptance. |
+| SO4 | Verified inventory position/units/suppliers/lead times/expiry and measured expiry/turnover outcomes. |
+| SO5 | Accepted ingestion retry/correction/publication, official live Signal-2 and evaluated collaborative filtering. |
 
-These are the unchanged [original-clause scores](../outputs/objective_progress_20261027/README.md),
-not software test pass rates. No whole original objective is accepted complete;
-the aggregate 11.5/33 (34.8%) must not be described as the percentage of screens
-that work. Historical weather context is not an official current warning, and
+The [objective/evidence register](OBJECTIVE_EVIDENCE_REGISTER.md) owns current
+dated clause scores; this walkthrough does not duplicate changing totals or
+change them. They are not software test pass rates. No whole original objective
+is accepted complete. Historical weather context is not an official current warning, and
 commercial ranking is not collaborative filtering.
 
 After the walkthrough, engineering fixes reproducible defects; client reviews

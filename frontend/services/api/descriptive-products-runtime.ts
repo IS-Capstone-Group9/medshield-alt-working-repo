@@ -110,6 +110,7 @@ function renderProductPrioritizationTimeline() {
   page.querySelectorAll('[data-aggregate-scope]').forEach(node => node.remove());
   // The reference markup contains illustrative recommendation rows, not warehouse evidence.
   page.querySelectorAll('table').forEach(table => {
+    if (table.closest('[data-abc-research]')) return;
     if (table.id !== 'productTable' && table.id !== 'productCommercialReviewTable') {
       const card = table.closest('.chart-card');
       if (card?.previousElementSibling?.classList.contains('section-title')) card.previousElementSibling.remove();

@@ -1,6 +1,6 @@
 import Chart from 'chart.js/auto'
 import {getJson} from './api-client'
-import {REGION_NAMES,regionalView,regionalCoverage,regionalComparisons,regionalComparisonCsvRecords,regionalJuneReview,regionalCsvRecords,regionalTotalsCsvRecords,validRegionalData,validRegionalStl,regionalStlCsvRecords,type RegionalData,type RegionalStl} from './regional-sales-model'
+import {REGION_NAMES,regionalView,regionalCoverage,regionalComparisons,regionalComparisonCsvRecords,regionalJuneReview,regionalCsvRecords,regionalTotalsCsvRecords,validRegionalData,validRegionalStl,regionalStlCsvRecords,regionalStlStrengths,type RegionalData,type RegionalStl} from './regional-sales-model'
 
 const money=(v:string|null)=>v===null?'Unavailable':'₱'+Number(v).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
 const pct=(v:number|null)=>v===null?'Unavailable':v.toFixed(2)+'%'
@@ -24,6 +24,7 @@ export function installRegionalSalesPanel(root:HTMLElement):()=>void{
     <details id="regionalSeasonalDetails"><summary>Explore historical patterns · research detail</summary><h3>Retrospective regional seasonality</h3><p>Recorded net sales in PHP. Full-segment STL uses later observations; components are diagnostic, not forecast-time inputs or evidence of disease/weather causes. Missing months are never filled.</p>
     <button id="regionalStlLoad" type="button" class="btn btn-secondary" disabled>Load seasonal decomposition</button> <button id="regionalStlExport" type="button" class="btn btn-secondary" disabled>Export selected components</button>
     <p id="regionalStlStatus" role="status">Load decomposition after regional sales are available.</p><p id="regionalStlChange"></p>
+    <p>Strength uses the whole fitted segment (0–1), independently of the selected display year. It describes the recorded series; it does not establish a cause or future predictability.</p><div class="regional-scroll"><table id="regionalStlStrength" class="product-table" aria-label="Full-segment retrospective STL strength"></table></div>
     <div id="regionalStlChartWrap" class="regional-chart" hidden><canvas id="regionalStlChart" role="img" aria-label="Retrospective regional trend seasonal and residual components in pesos"></canvas></div>
     <details><summary>Exact fitted components and limitations</summary><div class="regional-scroll"><table id="regionalStlPoints" class="product-table"></table></div><p id="regionalStlLimits"></p></details></details>`
   host.prepend(panel)
@@ -34,18 +35,19 @@ export function installRegionalSalesPanel(root:HTMLElement):()=>void{
     target.replaceChildren();const head=target.createTHead().insertRow();for(const label of headers){const th=document.createElement('th');th.textContent=label;th.scope='col';head.append(th)}
     const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}
   }
-  const clearStl=()=>{stl=null;stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el<HTMLButtonElement>('regionalStlExport').disabled=true;for(const id of ['regionalStlChange','regionalStlPoints','regionalStlLimits'])el(id).replaceChildren()}
+  const clearStl=()=>{stl=null;stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el<HTMLButtonElement>('regionalStlExport').disabled=true;for(const id of ['regionalStlChange','regionalStlPoints','regionalStlLimits','regionalStlStrength'])el(id).replaceChildren()}
   const clear=()=>{for(const id of ['regionalNet','regionalProfit','regionalMargin'])el(id).textContent='Unavailable';data=null;chart?.destroy();chart=null;clearStl();stlSequence++;el<HTMLButtonElement>('regionalStlLoad').disabled=true;el('regionalStlStatus').textContent='Load decomposition after regional sales are available.';el('regionalChartWrap').hidden=true;download.disabled=true;totalsDownload.disabled=true;findingsDownload.disabled=true;region.disabled=true;year.disabled=true;
     el('regionalJuneReview').hidden=true
     for(const id of ['regionalJuneAmounts','regionalJuneCosts','regionalJuneDates','regionalTakeaway','regionalQuality','regionalUnallocated','regionalCoverage','regionalSummary','regionalYoy','regionalComparisons','regionalTotals','regionalMonths','regionalMappings','regionalSource','regionalLimits'])el(id).replaceChildren()}
   const renderStl=()=>{
     if(!data||!stl)return
-    stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el('regionalStlChange').replaceChildren();el('regionalStlPoints').replaceChildren();el<HTMLButtonElement>('regionalStlExport').disabled=true
+    stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el('regionalStlChange').replaceChildren();el('regionalStlPoints').replaceChildren();el('regionalStlStrength').replaceChildren();el<HTMLButtonElement>('regionalStlExport').disabled=true
     const series=stl.series.find(s=>s.region===region.value),points=series?.components.filter(p=>year.value==='all'||p.period.startsWith(year.value+'-'))??[]
     el('regionalStlLimits').textContent=stl.limitations.join(' ')
     if(!series){el('regionalStlStatus').textContent='Choose a confirmed region for decomposition. No company or unallocated fit is substituted.';return}
     if(!points.length){el('regionalStlStatus').textContent=`No fitted components in this selection. Maximum contiguous observed history: ${series.maximum_contiguous_observed_months} months; the method requires 36. Qualifying segments: ${series.fitted_segments.map(s=>s.start+'–'+s.end).join(', ')||'none'}.`;return}
     el('regionalStlStatus').textContent=`${REGION_NAMES[region.value]} · ${points.length} fitted monthly components in this selection · Retrospective diagnostic only; no forecast approval.`
+    table(el<HTMLTableElement>('regionalStlStrength'),['Full fitting segment','Months','Trend strength','Seasonal strength','Evidence'],regionalStlStrengths(stl).filter(s=>s.region===region.value).map(s=>[s.start+'–'+s.end,String(s.months),s.trend_strength===null?'Unavailable':s.trend_strength.toFixed(4),s.seasonal_strength===null?'Unavailable':s.seasonal_strength.toFixed(4),'Derived']))
     const bridge=series.matched_change
     if(bridge&&(year.value==='all'||year.value==='2026'))el('regionalStlChange').textContent=`Jan–Sep 2025 → 2026 recorded net change ${money(bridge.recorded_change_php)}: trend change ${money(String(bridge.component_changes_php.trend_php))}, seasonal change ${money(String(bridge.component_changes_php.seasonal_php))}, residual change ${money(String(bridge.component_changes_php.residual_php))}. This accounting bridge is not a causal explanation.`
     table(el<HTMLTableElement>('regionalStlPoints'),['Month','Recorded net','Trend','Seasonal','Residual','Whole fitting segment'],points.map(p=>[p.period,money(p.observed_net_sales_php),money(String(p.trend_php)),money(String(p.seasonal_php)),money(String(p.residual_php)),p.segment_start+'–'+p.segment_end]))

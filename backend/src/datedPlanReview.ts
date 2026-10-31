@@ -15,12 +15,16 @@ export function reviewDatedPlan(body:Record<string,unknown>,shortlist:Scope,toda
  if(snapshot.checksum!==shortlist.source.checksum||scope.sector!==shortlist.scope.sector||scope.territory!==shortlist.scope.territory)throw new PlanningScenarioInputError('Dated snapshot source or scope changed; reload shortlist')
  const asOf=day(snapshot.as_of);if(asOf>day(today))throw new PlanningScenarioInputError('Future stock snapshots are not supported')
  const reference=txt(snapshot.input_reference),budget=BigInt(cents(snapshot.purchase_budget,'Dated purchase budget',0))
+ const purchaseCapacity=snapshot.purchase_capacity_units===undefined?null:units(snapshot.purchase_capacity_units)
+ if(purchaseCapacity===null&&snapshot.capacity_unit_label!==undefined)throw new PlanningScenarioInputError('Dated capacity unit requires an explicit purchase cap')
+ const capacityUnit=purchaseCapacity===null?null:txt(snapshot.capacity_unit_label)
  const products=list(snapshot.products,5),expected=new Set(shortlist.products.map(p=>p.product)),seen=new Set<string>()
  if(!products.length||products.length!==expected.size)throw new PlanningScenarioInputError('Dated snapshot must match every shortlisted product')
  let totalSpend=0n;const conflicts:string[]=[]
  const rows=products.map(raw=>{
   const p=obj(raw),product=txt(p.product);if(!expected.has(product)||seen.has(product))throw new PlanningScenarioInputError('Unknown or duplicated dated product');seen.add(product)
   const unit=txt(p.unit_label),stock=units(p.stock_total),reserve=units(p.protected_reserve),end=day(p.horizon_end)
+  if(purchaseCapacity!==null&&unit!==capacityUnit)throw new PlanningScenarioInputError('Dated purchase capacity requires matching product units')
   const days=(Date.parse(end)-Date.parse(asOf))/86400000+1
   if(days<1||days>366)throw new PlanningScenarioInputError('Dated horizon must be 1–366 days')
   type Lot={id:string;quantity:number;expiry:string;arrival:string;proposed:boolean}
@@ -80,7 +84,10 @@ export function reviewDatedPlan(body:Record<string,unknown>,shortlist:Scope,toda
   return {product,unit_label:unit,proposed_packs:proposalPacks,spend_php:php(spend),constraints:{units_per_pack:pack,pack_cost_php:php(cost),supplier_max_packs:cap,maximum_projected_expired_units:maxExpiry,minimum_fulfillment_pct:minimum},baseline,candidate,conflicts:rowConflicts}
  })
  if(totalSpend>budget)conflicts.push('Shared dated purchase budget exceeded')
+ const purchased=rows.reduce((sum,row)=>sum+row.proposed_packs*row.constraints.units_per_pack,0)
+ if(purchaseCapacity!==null&&purchased>purchaseCapacity)conflicts.push('Shared dated purchase capacity exceeded')
  return {status:conflicts.length?'DATED_FIXED_PLAN_INFEASIBLE':'DATED_FIXED_PLAN_FEASIBLE',policy:'server_fixed_dated_plan_feasibility_v1',checksum:shortlist.source.checksum,scope:shortlist.scope,as_of:asOf,reviewed_on:today,input_reference:reference,budget_php:php(budget),spend_php:php(totalSpend),rows,conflicts,
-  constraints_checked:['shared_budget','whole_packs','supplier_caps','entered_aggregate_fulfillment_minimum','entered_absolute_projected_expiry_units'],
+  purchase_capacity:purchaseCapacity===null?null:{units:purchaseCapacity,unit_label:capacityUnit,used_units:purchased,remaining_units:purchaseCapacity-purchased,evidence_label:'Assumed',physical_storage_verified:false},
+  constraints_checked:['shared_budget','whole_packs','supplier_caps','entered_aggregate_fulfillment_minimum','entered_absolute_projected_expiry_units',...(purchaseCapacity===null?[]:['shared_purchase_capacity'])],
   objective_optimized:false,source_inputs_verified:false,procurement_execution_approved:false,expiry_outcome_measured:false}
 }

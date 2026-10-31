@@ -11,6 +11,9 @@ const rain = { ...signal, period: '2024-11', source: 'PAGASA', signal: 'RAINFALL
 
 test('context aligns lags without multiplying sales, preserves zero/signed/null and pending mapping', () => {
   const c = buildExternalContext(sales, [signal, rain], scope)
+  assert.equal(c.official_bulletin.status, 'OFFICIAL_LIVE_BULLETIN_UNAVAILABLE')
+  assert.equal(c.official_bulletin.available, false)
+  assert.equal(c.official_bulletin.official_alert, false)
   assert.equal(c.rows.length, 108)
   assert.equal(c.sales_months, 2)
   assert.equal(c.coobserved_months, 1)

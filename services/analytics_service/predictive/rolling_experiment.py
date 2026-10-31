@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .contracts import digest, eligible, month, period, validate_input
 from .engine import package_versions
-from .metrics import compare, score
+from .metrics import compare, diebold_mariano, mase_scale, score
 from .models import BENCHMARKS, CHALLENGERS, forecast
 
 
@@ -54,9 +54,11 @@ def evaluate(data, specification, predictor=forecast):
                     except (ImportError, ValueError, RuntimeError, ArithmeticError) as exc:
                         cache[origin] = ({}, f'{type(exc).__name__}: {exc}')
                 predictions, reason = cache[origin]
+                scale = mase_scale({p: v for p, v in series.items() if p <= origin})
                 points.append(dict(series_id=series_id, target_name='net_sales', model_id=config['model_id'],
                                    schedule=schedule, origin_period=period(origin), target_period=period(target),
                                    lead_months=lead, actual=series[target], prediction=predictions.get(lead),
+                                   mase_scale=scale['value'], mase_scale_lag_months=scale['lag_months'],
                                    missing_reason=reason))
     evaluations = {}
     for schedule in specification['schedules']:
@@ -64,6 +66,8 @@ def evaluate(data, specification, predictor=forecast):
         complete = [c['model_id'] for c in specification['configurations'] if sum(
             p['model_id'] == c['model_id'] and p['prediction'] is not None for p in subset) == end - first + 1]
         evaluations[schedule] = dict(complete_models=complete, comparisons=compare(subset, complete),
+                                    dm_vs_seasonal_naive=[diebold_mariano(subset, model, lead=1) for model in complete
+                                        if model != 'seasonal_naive'] if schedule == 'monthly_one_step' else [],
                                     by_year={model: {year: score([(p['actual'], p['prediction']) for p in subset
                                         if p['model_id'] == model and p['target_period'].startswith(year)])
                                         for year in ('2023', '2024')} for model in complete})

@@ -1,6 +1,12 @@
 import { createHash } from 'node:crypto'
 
 type Row = Record<string, string | null>
+export const OFFICIAL_BULLETIN = Object.freeze({
+  status: 'OFFICIAL_LIVE_BULLETIN_UNAVAILABLE',
+  available: false,
+  official_alert: false,
+  reason: 'No verified official live bulletin connector is configured.',
+})
 export type ExternalContextScope = { mode: string; disease: string; provider: string; lag: number; rainfallLag: number; metric: string }
 const index = (period: string) => {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) throw new Error('Invalid external context period')
@@ -53,7 +59,7 @@ export function buildExternalContext(sales: Row[], signals: Row[], scope: Extern
   })
   const observed = rows.filter(row => row.sales !== null)
   const paired = observed.filter(row => row.signals.every(signal => signal.value !== null))
-  return { status: 'historical_context_candidate', start: '2017-01', end: '2025-12',
+  return { status: 'historical_context_candidate', official_bulletin: OFFICIAL_BULLETIN, start: '2017-01', end: '2025-12',
     sales_unit: '₱ net sales', sales_months: observed.length, coobserved_months: paired.length,
     join_ready_months: paired.filter(row => row.signals.every(signal => signal.join_ready)).length,
     limitations: [

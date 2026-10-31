@@ -114,8 +114,9 @@ export function regionalComparisonCsvRecords(data:RegionalData,year:string){
       data.source.fact_version,data.source.mapping_sha256,data.source.current_monthly_sha256,'unknown',true,false,false,view.lastRecordedMonth])]
 }
 export type RegionalStlPoint={period:string;observed_net_sales_php:string;trend_php:number;seasonal_php:number;residual_php:number;segment_start:string;segment_end:string}
+export type StlStrength={region:string;start:string;end:string;months:number;trend_strength:number|null;seasonal_strength:number|null}
 export type RegionalStl={status:string;artifact_sha256:string;candidate_table:string;candidate_version:number;source:RegionalData['source'];
-  protocol:{period:number;seasonal_window:number;minimum_contiguous_months:number;missing_policy:string;interpretation:string};forecast_approved:boolean;financial_publication_approved:boolean;external_join_approved:boolean;future_forecasts_generated:boolean;
+  strength_summary?:StlStrength[];protocol:{period:number;seasonal_window:number;minimum_contiguous_months:number;missing_policy:string;interpretation:string};forecast_approved:boolean;financial_publication_approved:boolean;external_join_approved:boolean;future_forecasts_generated:boolean;
   series:Array<{region:string;maximum_contiguous_observed_months:number;components:RegionalStlPoint[];fitted_segments:Array<{start:string;end:string;months:number}>;
     matched_change:null|{recorded_change_php:string;component_changes_php:{trend_php:number;seasonal_php:number;residual_php:number}}}>;limitations:string[]}
 export function validRegionalStl(data:RegionalStl,current:RegionalData){
@@ -129,9 +130,34 @@ export function validRegionalStl(data:RegionalStl,current:RegionalData){
       &&current.months.some(m=>m.region===s.region&&m.period===p.period&&m.net_sales_php===p.observed_net_sales_php)
       &&Math.abs(Number(p.observed_net_sales_php)-p.trend_php-p.seasonal_php-p.residual_php)<1e-6))
     &&Array.isArray(data.limitations)&&data.limitations.length>0
+    &&validRegionalStrengthSummary(data)
+}
+function validRegionalStrengthSummary(data:RegionalStl){
+  if(data.strength_summary===undefined)return true
+  if(!Array.isArray(data.strength_summary))return false
+  const expected=regionalStlStrengths(data)
+  if(data.strength_summary.length!==expected.length)return false
+  return data.strength_summary.every((row,i)=>{
+    const reference=expected[i]
+    if(JSON.stringify([row.region,row.start,row.end,row.months])!==JSON.stringify([reference.region,reference.start,reference.end,reference.months]))return false
+    return (['trend_strength','seasonal_strength'] as const).every(key=>{
+      const actual=row[key],value=reference[key]
+      return actual===null?value===null:typeof actual==='number'&&Number.isFinite(actual)&&value!==null&&Math.abs(actual-value)<1e-12
+    })
+  })
+}
+export function regionalStlStrengths(data:RegionalStl):StlStrength[]{
+  const variance=(values:number[])=>{const mean=values.reduce((sum,x)=>sum+x,0)/values.length;return values.reduce((sum,x)=>sum+(x-mean)**2,0)/values.length}
+  return data.series.flatMap(series=>series.fitted_segments.map(segment=>{
+    const points=series.components.filter(p=>p.segment_start===segment.start&&p.segment_end===segment.end)
+    const residual=variance(points.map(p=>p.residual_php))
+    const strength=(field:'trend_php'|'seasonal_php')=>{const denominator=variance(points.map(p=>p[field]+p.residual_php));return denominator===0||!points.length?null:Math.max(0,1-residual/denominator)}
+    return {region:series.region,start:segment.start,end:segment.end,months:points.length,trend_strength:strength('trend_php'),seasonal_strength:strength('seasonal_php')}
+  }))
 }
 export function regionalStlCsvRecords(data:RegionalStl,region:string,year:string){
   const points=data.series.find(s=>s.region===region)?.components.filter(p=>year==='all'||p.period.startsWith(year+'-'))??[]
-  return [['region','selected_year','period','recorded_net_sales_php','trend_php','seasonal_php','residual_php','segment_start','segment_end','interpretation','dataset_id','mapping_sha256','source_monthly_sha256','analysis_sha256','forecast_approved'],
-    ...points.map(p=>[region,year,p.period,p.observed_net_sales_php,p.trend_php,p.seasonal_php,p.residual_php,p.segment_start,p.segment_end,'retrospective_not_origin_safe_forecast_feature',data.source.dataset_id,data.source.mapping_sha256,data.source.current_monthly_sha256,data.artifact_sha256,false])]
+  const strengths=regionalStlStrengths(data)
+  return [['region','selected_year','period','recorded_net_sales_php','trend_php','seasonal_php','residual_php','segment_start','segment_end','interpretation','dataset_id','mapping_sha256','source_monthly_sha256','analysis_sha256','forecast_approved','full_segment_trend_strength','full_segment_seasonal_strength','evidence_label','assumption_ids','policy_version'],
+    ...points.map(p=>{const strength=strengths.find(s=>s.region===region&&s.start===p.segment_start&&s.end===p.segment_end);return [region,year,p.period,p.observed_net_sales_php,p.trend_php,p.seasonal_php,p.residual_php,p.segment_start,p.segment_end,'retrospective_not_origin_safe_forecast_feature',data.source.dataset_id,data.source.mapping_sha256,data.source.current_monthly_sha256,data.artifact_sha256,false,strength?.trend_strength??null,strength?.seasonal_strength??null,'Derived','D4',data.source.policy_version]})]
 }

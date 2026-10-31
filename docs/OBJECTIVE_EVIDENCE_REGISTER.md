@@ -1,5 +1,85 @@
 # MedShield objective, scope and evidence register
 
+## Territorial financial research extension — 31 October 2026
+
+[Source-bound territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+adds a new registered CALABARZON PHP model execution, 1,980 attempted lead-1/3/6
+predictions, source-quality/coverage evidence, tables and figures. Development-only
+references have substantial longer-lead extension errors; those four-case results
+are already inspected. MIMAROPA/Bicol gaps remain missing, not zero-filled. This
+is no therapeutic/unit forecast, calibrated interval, accepted operational model,
+untouched prospective outcome or clinical signal. Current-clock nonissuance
+retains the November window/new-source gates. Original O3/O5 scores, data/model
+publication decisions and attributable human acceptance remain unchanged.
+
+## ABC research consumer evidence — 31 October 2026
+
+[ABC Gold/gateway/Product review integration](../outputs/wp6_abc_ui_20261031/README.md)
+connects retained research results, fresh source-control reconciliation, confusion/
+cohort/source-quality tables and current CSVs. The selected prior-year ABC baseline
+has limited A recall, especially in partial 2026, and no held-out probabilities.
+No held-out XGBoost result, calibrated probability or accepted future classifier
+is invented. Frozen features are prior-year financial/support values, and the
+split is exact-label-disjoint, not verified SKU-family-disjoint. This bounded
+consumer does not satisfy those stronger plan specifications or close O2.06;
+original clause scores, publication and business/adviser acceptance are unchanged.
+
+## Sales/external implementation evidence — 30 October 2026
+
+[PHP tournament runtime integration](../outputs/wp4_tournament_ui_20261030/README.md)
+connects existing registered retrospective lead-1/3/6 results through an immutable
+Gold candidate, fresh input reconciliation, gateway and Forecast table/chart/CSV.
+Research references, unsupported models and substantial errors remain explicit.
+This is no new fitting, accepted medicine/unit/territory model, untouched
+prospective outcome or model promotion; original clause scores remain unchanged.
+
+[Regional product sales-priority integration](../outputs/wp2_regional_product_priority_20261030/README.md)
+adds fresh Gold-derived source-label priorities, Decision Board v2 table/CSV and
+independent reconciliation on matched regional months. It does not resolve
+SKU/unit/clinical/account identity, supply an ABC classifier or future territorial
+forecast, establish company completeness, or authorize procurement. Native Admin
+engineering review is not attributable client acceptance. No clause score changes.
+
+[Execution status and owners](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md) links the
+actual source-bound and retained-prediction reports, new offline methods and
+runtime strength/bulletin checks. [Integration evidence](../outputs/sales_external_implementation_20261030/README.md)
+records independent arithmetic, tests and migration-fixture recovery. This is
+partial delivery against the requested WP0–WP14 plan; no clause score is upgraded.
+The [scoped unit PVM](../outputs/wp3_unit_pvm_20261030/README.md) and
+[fresh anomaly ledgers](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md)
+add signed source reconciliation, not company-wide PVM, clinical CCF, causal
+explanations, verified customer identities or client-task acceptance.
+The [WP10 method execution](../outputs/wp10_ahp_mcda_sensitivity_20261030/README.md)
+adds normalized criteria, explicit AHP and 31 synthetic sensitivity probes.
+Company rankings and stability remain unavailable without bound reviewed
+criteria/clinical/availability/judgment evidence; no O4.07 score or acceptance changes.
+The [WP9 capacity/frontier packet](../outputs/wp9_capacity_budget_frontier_20261030/README.md)
+adds checked constraints, source-bound single-product scenarios and a current-code
+rerun of earlier proofs. Nonbinding proxies and assumed operating inputs do not
+prove physical feasibility, measured benefit or full O4.01/O4.06/O4.08 acceptance.
+The [capacity interface packet](../outputs/wp9_capacity_ui_20261030/README.md)
+adds request/draft/UI/CSV parity and legacy/mismatch handling. Compiled functional
+checks do not establish native usability, client acceptance or a score upgrade.
+The [dated-capacity gateway evidence](../outputs/wp9_dated_capacity_20261030/README.md)
+adds144 synthetic joint-constraint cases and independent daily/objective checks.
+It does not establish real operating capacity, measured benefit, dedicated dated
+UI acceptance or an original-objective score change.
+The [dated interface/native evidence](../outputs/wp9_dated_capacity_ui_20261030/README.md)
+now adds actual compiled-handler/gateway parity, request/selection readback and
+signed-in dated/ordinary/draft/Decision Board downloads. Technical scenario
+verification is distinct from exact-device visual QA, operating facts, client
+SUS, adviser acceptance and measured benefit. No objective score changes.
+Reviewed units/accounts/clinical joins, complete new evaluations and applicable
+human acceptance remain separate. The draft amendment is not a recorded decision.
+
+The [bounded unit planning pilot](../outputs/wp11_unit_planning_pilot_20261030/README.md),
+[scenario sensitivity](../outputs/wp8_unit_policy_sensitivity_20261030/README.md)
+and [unit error translations](../outputs/wp4_unit_error_consequences_20261030/README.md)
+add verified scoped research. They retain six evaluated months, assumed operating
+inputs, non-geographic HOSPITAL scope and no accepted unit-model selection.
+Zero simulated expiry within that window does not establish actual wastage
+reduction or amend the original 84-month/territorial/outcome requirements.
+
 ## Available-data descriptive delivery checked — 30 October 2026
 
 [Descriptive checklist and evidence](../outputs/descriptive_closeout_20261030/README.md)

@@ -2,6 +2,58 @@ export type OperatingScope={checksum:string;scope:{sector:string;territory:strin
 const object=(v:unknown):Record<string,unknown>=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Expected a structured input record.');return v as Record<string,unknown>}
 const text=(v:unknown,label:string)=>{if(typeof v!=='string'||!v.trim()||v.length>200||/[\u0000-\u001f]/.test(v))throw Error(label+' must be nonblank text up to 200 characters.');return v.trim()}
 const count=(v:unknown,label:string,positive=false)=>{if(typeof v!=='number'||!Number.isSafeInteger(v)||v<(positive?1:0)||v>1e9)throw Error(label+' must be an explicit whole-number quantity.');return v}
+const canonical=(v:unknown):unknown=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b)).map(([k,value])=>[k,canonical(value)])):v
+const sameInput=(a:unknown,b:unknown)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b))
+function snapshotCapacity(data:Record<string,unknown>){
+ if(data.purchase_capacity_units===undefined){if(data.capacity_unit_label!==undefined)throw Error('Capacity unit requires an explicit purchase capacity.');return null}
+ const units=count(data.purchase_capacity_units,'Purchase capacity'),unit_label=text(data.capacity_unit_label,'Capacity unit')
+ if(!Array.isArray(data.products)||!data.products.every(p=>text(object(p).unit_label,'Product unit')===unit_label))throw Error('Purchase capacity requires matching declared product units; no automatic conversion is applied.')
+ return {units,unit_label,evidence_label:'Assumed',physical_storage_verified:false}
+}
+/** Reconcile requested capacity against gateway full-pack readback before showing success. */
+function capacityReadback(value:unknown,snapshot:unknown,selection:boolean){
+ const data=object(snapshot),r=object(value),requested=snapshotCapacity(data)
+ const capacity=r.purchase_capacity,constraint=r.purchase_capacity_constraint
+ if(!requested){
+  if(capacity!=null||selection&&constraint!=null)throw Error('Gateway applied an unrequested dated capacity.')
+  return capacity===null||selection&&constraint===null?'Purchase capacity not applied.':'Purchase capacity unavailable in this legacy response.'
+ }
+ const matches=(raw:unknown)=>{const c=object(raw);if(c.units!==requested.units||c.unit_label!==requested.unit_label||c.evidence_label!=='Assumed'||c.physical_storage_verified!==false)throw Error('Dated capacity response differs from the requested constraint.');return c}
+ if(selection)matches(constraint)
+ if(selection&&r.status==='DATED_SELECTION_INFEASIBLE')return 'Entered purchase capacity '+requested.units+' '+requested.unit_label+' (Assumed); no feasible selected plan.'
+ const c=matches(capacity),products=data.products as Array<Record<string,unknown>>
+ if(!Array.isArray(r.rows)||r.rows.length!==products.length)throw Error('Missing dated capacity product readback.')
+ const seen=new Set<string>();let used=0
+ for(const raw of r.rows){
+  const row=object(raw),p=products.find(p=>text(p.product,'Product')===row.product)
+  if(!p||seen.has(String(row.product))||row.unit_label!==requested.unit_label)throw Error('Dated capacity rows do not match the declared products/units.')
+  seen.add(String(row.product))
+  const input=object(p.purchase_constraints),pack=Number(input.units_per_pack),returnedPack=object(row.constraints).units_per_pack,packs=count(row.proposed_packs,'Returned packs')
+  if(!Number.isSafeInteger(pack)||pack<1||returnedPack!==pack)throw Error('Dated capacity pack size differs from the input.')
+  if(selection){
+   if(packs>Number(input.selection_max_packs)||packs>Number(input.supplier_max_packs))throw Error('Selected packs exceed the requested domain.')
+  }else{
+   const receipts=p.proposed_receipts===undefined?[]:p.proposed_receipts
+   if(!Array.isArray(receipts)||receipts.reduce((sum,raw)=>sum+count(object(raw).units,'Proposed receipt units',true),0)!==packs*pack)throw Error('Fixed-plan capacity does not match proposed full-pack units.')
+  }
+  used+=packs*pack
+ }
+ if(!Number.isSafeInteger(used)||c.used_units!==used||c.remaining_units!==requested.units-used)throw Error('Dated capacity used/remaining units do not reconcile to full packs.')
+ if(selection){
+  if(used>requested.units||r.full_plan_verification_status!=='DATED_FIXED_PLAN_FEASIBLE')throw Error('Selected plan violates dated capacity or lacks full-plan verification.')
+  const selected=object(r.selected_snapshot);matches(snapshotCapacity(selected))
+  if(!Array.isArray(selected.products)||selected.products.length!==products.length)throw Error('Missing selected dated inputs.')
+  const restored={...selected,products:products.map(p=>{
+   const chosen=selected.products as Array<Record<string,unknown>>,sp=chosen.find(v=>v.product===p.product),row=(r.rows as Array<Record<string,unknown>>).find(v=>v.product===text(p.product,'Product'))!
+   if(!sp||!Array.isArray(sp.proposed_receipts))throw Error('Missing selected product receipts.')
+   const original=p.proposed_receipts as Array<Record<string,unknown>>,packs=Number(row.proposed_packs),expected=packs?[{...original[0],units:packs*Number(object(p.purchase_constraints).units_per_pack)}]:[]
+   if(!sameInput(sp.proposed_receipts,expected))throw Error('Selected receipt units or dates differ from selected full packs.')
+   return {...sp,proposed_receipts:p.proposed_receipts}
+  })}
+  if(!sameInput(restored,data))throw Error('Selected snapshot changed the requested dated inputs.')
+ }else if(used>requested.units&&(r.status!=='DATED_FIXED_PLAN_INFEASIBLE'||!Array.isArray(r.conflicts)||!r.conflicts.includes('Shared dated purchase capacity exceeded')))throw Error('Fixed-plan capacity violation was not reported.')
+ return 'Purchase capacity: '+used+' / '+requested.units+' '+requested.unit_label+'; remaining '+c.remaining_units+' (Assumed; physical storage unverified).'
+}
 const date=(v:unknown,label:string)=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw Error(label+' must be a valid YYYY-MM-DD date.');return v}
 export const manilaToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
 type TimelineBatch={batch_id:string;units:number;expires_on:string;eligible_as_of:boolean}
@@ -96,6 +148,7 @@ export function reviewOperatingInputs(value:unknown,current:OperatingScope,today
  if(data.checksum!==current.checksum||object(data.scope).sector!==current.scope.sector||object(data.scope).territory!==current.scope.territory)throw Error('Snapshot source or planning scope differs; reload its original shortlist.')
  const asOf=date(data.as_of,'Snapshot date');date(today,'Review date');if(asOf>today)throw Error('Snapshot date cannot be in the future.')
  const reference=text(data.input_reference,'Input reference')
+ const purchase_capacity_constraint=snapshotCapacity(data)
  if(!current.items.length||!Array.isArray(data.products)||data.products.length!==current.items.length)throw Error('Snapshot must contain each shortlisted product exactly once.')
  const seen=new Set<string>()
  const products=data.products.map(raw=>{
@@ -135,13 +188,14 @@ export function reviewOperatingInputs(value:unknown,current:OperatingScope,today
   return {product,unit_label:unit,declared_stock_units:total,released_unexpired_units:usable,expired_as_of_units:expired,held_unexpired_units:held,protected_reserve_units:reserve,available_after_reserve_units:usable-reserve,entered_expected_receipt_units:inbound,batches,receipts,mismatches,timeline,purchase_comparison}
  })
  return {status:'STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT',policy:'dated_supply_snapshot_review_v1',as_of:asOf,reviewed_on:today,
-  snapshot_age_days:Math.round((Date.parse(today)-Date.parse(asOf))/86400000),input_reference:reference,checksum:current.checksum,scope:current.scope,products,
+  snapshot_age_days:Math.round((Date.parse(today)-Date.parse(asOf))/86400000),input_reference:reference,checksum:current.checksum,scope:current.scope,products,purchase_capacity_constraint,
   source_documents_verified:false,unit_mapping_approved:false,procurement_execution_approved:false,expiry_outcome_measured:false,planning_values_changed:false}
 }
 
 export function operatingTemplate(current:OperatingScope,today=manilaToday()){
  if(!current.items.length)throw Error('Load a historical shortlist first.')
  return {schema_version:1,classification:'entered_unverified_operating_snapshot',as_of:today,input_reference:'',checksum:current.checksum,scope:current.scope,purchase_budget:null,
+  capacity_help:'Optional: add purchase_capacity_units (numeric whole number 0–1000000000) and capacity_unit_label at the snapshot root. Omit both for no cap; null is invalid and zero is a real zero cap. Every product unit_label must match the trimmed capacity_unit_label. Counts all proposed full-pack purchase units, excludes stock/expected receipts; no automatic conversion or verified physical storage. Ordinary planning capacity is separate.',
   products:current.items.map(row=>({product:row.product,unit_label:'',stock_total:null,protected_reserve:null,batches:[],receipts:[],horizon_end:null,demand_calendar:[],proposed_receipts:[],purchase_constraints:null}))}
 }
 
@@ -157,7 +211,7 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
  let disposed=false,sequence=0,review:ReturnType<typeof reviewOperatingInputs>|null=null,signature='',snapshot:unknown=null,serverResult:unknown=null,selectionResult:unknown=null
  const serverButton=document.createElement('button');serverButton.type='button';serverButton.className='btn btn-secondary';serverButton.textContent='Check dated plan against budget and limits';serverButton.disabled=true
  const serverStatus=document.createElement('p');serverStatus.setAttribute('role','status');panel.append(serverButton,serverStatus)
- const serverHelp=document.createElement('p');serverHelp.textContent='Optional server review sends the entered snapshot to the authenticated gateway for calculation only. Add purchase_budget and, for every product, purchase_constraints with units_per_pack, pack_cost, supplier_max_packs, maximum_projected_expired_units and minimum_fulfillment_pct. Complete daily timelines are required. Values remain assumptions; no purchases or source records are written.';panel.append(serverHelp)
+ const serverHelp=document.createElement('p');serverHelp.textContent='Optional server review sends the entered snapshot to the authenticated gateway for calculation only. Add purchase_budget and, for every product, purchase_constraints with units_per_pack, pack_cost, supplier_max_packs, maximum_projected_expired_units and minimum_fulfillment_pct. Complete daily timelines are required. Optionally add snapshot purchase_capacity_units (numeric whole number, zero included) and capacity_unit_label matching every product unit_label. Omit both for no cap; null is invalid. Capacity counts all proposed full-pack purchase units, excluding stock and expected receipts. No automatic unit conversion, transfer from ordinary capacity, or verified physical storage. Values remain assumptions; no purchases or source records are written.';panel.append(serverHelp)
  const selectButton=document.createElement('button');selectButton.type='button';selectButton.className='btn btn-secondary';selectButton.textContent='Select dated purchase quantities';selectButton.disabled=true
  const selectStatus=document.createElement('p');selectStatus.setAttribute('role','status');panel.append(selectButton,selectStatus)
  const selectHelp=document.createElement('p');selectHelp.textContent='Selection requires exactly one proposed dated receipt slot per product. Add selection_max_packs (0–20, within supplier cap) and selection_weight (0–100) in each purchase_constraints record. It searches quantities within those bounds to maximize entered-weighted fulfillment, then minimize spend. It does not optimize dates/suppliers or change planning inputs. Unverified assumptions; no procurement approval.';panel.append(selectHelp)
@@ -188,7 +242,7 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
      for(const lot of c.proposed_lot_results){const line=document.createElement('p');line.textContent=lot.receipt_id+' in combined scenario: '+lot.consumed_units+' consumed, '+lot.projected_expired_units+' projected expired, '+lot.ending_units+' remaining, '+lot.outside_horizon_units+' outside horizon '+row.unit_label+'.';box.append(line)}
      li.append(box)
     }findings.append(li)}
-   status.textContent='Structural checks passed; source documents and product units remain unverified. Snapshot age: '+result.snapshot_age_days+' days. Planning values unchanged.';exportButton.disabled=false
+   status.textContent='Structural checks passed; source documents and product units remain unverified. Snapshot age: '+result.snapshot_age_days+' days. Planning values unchanged. '+(result.purchase_capacity_constraint?'Entered purchase capacity: '+result.purchase_capacity_constraint.units+' '+result.purchase_capacity_constraint.unit_label+' (Assumed); gateway checks full-pack usage with budget, expiry and service limits.':'Purchase capacity not entered; no shared dated cap.');exportButton.disabled=false
   }catch(e){if(!disposed&&turn===sequence){review=null;findings.replaceChildren();exportButton.disabled=true;status.textContent=e instanceof Error?e.message:'Snapshot review failed'}}finally{file.value=''}
  })()})
  serverButton.addEventListener('click',()=>{void(async()=>{const turn=sequence;serverResult=null;serverStatus.textContent='Checking the fixed plan against current source, budget and entered limits…';serverButton.disabled=true
@@ -196,10 +250,12 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
    if(!review||!snapshot||!serverReview||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before server review.')
    const result=await serverReview({acknowledged:true,snapshot})
    if(disposed||turn!==sequence)return
-   if(JSON.stringify(request())!==signature)throw Error('Planning inputs changed; reimport dated snapshot.')
+   if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
    const r=result as {status?:string;checksum?:string;spend_php?:string;budget_php?:string;conflicts?:string[];objective_optimized?:boolean;procurement_execution_approved?:boolean;source_inputs_verified?:boolean;expiry_outcome_measured?:boolean}
    if(!['DATED_FIXED_PLAN_FEASIBLE','DATED_FIXED_PLAN_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||!/^\d+\.\d{2}$/.test(r.spend_php??'')||!/^\d+\.\d{2}$/.test(r.budget_php??'')||!Array.isArray(r.conflicts)||!r.conflicts.every(v=>typeof v==='string')||r.objective_optimized!==false||r.procurement_execution_approved!==false||r.source_inputs_verified!==false||r.expiry_outcome_measured!==false)throw Error('Invalid dated-plan response.')
-   serverResult=result;serverStatus.textContent=r.status+' · entered spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+(r.conflicts?.join('; ')||'Fixed plan satisfies the entered constraints; no optimum or operational approval.')
+   if((r.status==='DATED_FIXED_PLAN_FEASIBLE')!==!r.conflicts.length)throw Error('Inconsistent dated-plan feasibility and conflicts.')
+   const capacitySummary=capacityReadback(result,snapshot,false)
+   serverResult=result;serverStatus.textContent=r.status+' · entered spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+capacitySummary+' '+(r.conflicts?.join('; ')||'Fixed plan satisfies the entered constraints; no optimum or operational approval.')
   }catch(error){if(!disposed&&turn===sequence){serverResult=null;serverStatus.textContent=(error instanceof Error?error.message:'Server dated review unavailable')+' No prior server result substituted.'}}
   finally{if(!disposed&&turn===sequence)serverButton.disabled=!review||!serverReview}
  })()})
@@ -208,19 +264,20 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
    if(!review||!snapshot||!serverSelect||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before selection.')
    const result=await serverSelect({acknowledged:true,snapshot})
    if(disposed||turn!==sequence)return
-   if(JSON.stringify(request())!==signature)throw Error('Planning inputs changed; reimport dated snapshot.')
+   if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
    const r=result as {status?:string;checksum?:string;proof_status?:string;weighted_fulfillment_pct?:number;absolute_gap_pp?:number;spend_php?:string;budget_php?:string;rows?:Array<{product:string;proposed_packs:number}>;conflicts?:string[];source_inputs_verified?:boolean;procurement_execution_approved?:boolean;expiry_outcome_measured?:boolean}
    if(!['DATED_SELECTION_RESULT','DATED_SELECTION_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||r.source_inputs_verified!==false||r.procurement_execution_approved!==false||r.expiry_outcome_measured!==false||!Array.isArray(r.rows)||!Array.isArray(r.conflicts)||!['optimal','feasible_bound','infeasible'].includes(r.proof_status??''))throw Error('Invalid dated selection response.')
-   selectionResult=result
-   if(r.status==='DATED_SELECTION_INFEASIBLE'){if(r.proof_status!=='infeasible'||r.rows.length)throw Error('Inconsistent dated infeasibility response.');selectStatus.textContent='No feasible purchase quantities in the entered search domain: '+r.conflicts.join('; ')}
+   const capacitySummary=capacityReadback(result,snapshot,true)
+   if(r.status==='DATED_SELECTION_INFEASIBLE'){if(r.proof_status!=='infeasible'||r.rows.length)throw Error('Inconsistent dated infeasibility response.');selectStatus.textContent='No feasible purchase quantities in the entered search domain: '+r.conflicts.join('; ')+'. '+capacitySummary}
    else{
     if(!['optimal','feasible_bound'].includes(r.proof_status??'')||!Number.isFinite(r.weighted_fulfillment_pct)||!Number.isFinite(r.absolute_gap_pp)||Number(r.absolute_gap_pp)<0||!/^\d+\.\d{2}$/.test(r.spend_php??'')||!/^\d+\.\d{2}$/.test(r.budget_php??'')||r.rows.length!==request().items.length||!r.rows.every(row=>typeof row.product==='string'&&request().items.some(item=>item.product===row.product)&&Number.isSafeInteger(row.proposed_packs)&&row.proposed_packs>=0&&row.proposed_packs<=20)||new Set(r.rows.map(row=>row.product)).size!==r.rows.length)throw Error('Invalid dated selection metrics or rows.')
-    selectStatus.textContent=(r.proof_status==='optimal'?'Optimal within the entered quantity domain. ':'Feasible selection; optimality not proved. ')+'Weighted fulfillment '+Number(r.weighted_fulfillment_pct).toFixed(2)+'%; gap '+(Number(r.absolute_gap_pp)>0&&Number(r.absolute_gap_pp)<.01?'<0.01':Number(r.absolute_gap_pp).toFixed(2))+' percentage points; spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+r.rows.map(row=>row.product+': '+row.proposed_packs+' packs').join('; ')+'. Entered assumptions; no order is placed. Export includes selected dated inputs.'
+    selectStatus.textContent=(r.proof_status==='optimal'?'Optimal within the entered quantity domain. ':'Feasible selection; optimality not proved. ')+'Weighted fulfillment '+Number(r.weighted_fulfillment_pct).toFixed(2)+'%; gap '+(Number(r.absolute_gap_pp)>0&&Number(r.absolute_gap_pp)<.01?'<0.01':Number(r.absolute_gap_pp).toFixed(2))+' percentage points; spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+r.rows.map(row=>row.product+': '+row.proposed_packs+' packs').join('; ')+'. '+capacitySummary+' Entered assumptions; no order is placed. Export includes selected dated inputs.'
    }
+   selectionResult=result
   }catch(error){if(!disposed&&turn===sequence){selectionResult=null;selectStatus.textContent=(error instanceof Error?error.message:'Dated selection unavailable')+' No previous selection substituted.'}}
   finally{if(!disposed&&turn===sequence)selectButton.disabled=!review||!serverSelect}
  })()})
- exportButton.addEventListener('click',()=>{try{if(!review)return;if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on){clear();return}download({...review,server_dated_plan_review:serverResult,server_dated_purchase_selection:selectionResult},'medshield-operating-snapshot-review.json')}catch{clear();status.textContent='Current planning source is unavailable; restore it and reimport the snapshot.'}})
+ exportButton.addEventListener('click',()=>{try{if(!review)return;if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on){clear();return}download({...review,entered_snapshot:snapshot,server_dated_plan_review:serverResult,server_dated_purchase_selection:selectionResult},'medshield-operating-snapshot-review.json')}catch{clear();status.textContent='Current planning source is unavailable; restore it and reimport the snapshot.'}})
  window.addEventListener('medshield:plan-invalidated',clear)
  return()=>{disposed=true;clear();window.removeEventListener('medshield:plan-invalidated',clear);panel.remove()}
 }

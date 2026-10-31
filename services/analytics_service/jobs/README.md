@@ -1,5 +1,42 @@
 # Analytics Jobs
 
+## Sales/external candidate jobs — 30 October 2026
+
+See the [execution status](../../../docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md)
+for actual completed checks and remaining package gates. All jobs run offline
+from the repository root with `python -m services.analytics_service.jobs.<name>`;
+use `--help` for exact arguments. They do not supply runtime analytical fallbacks.
+
+| Job | Inputs / output |
+|---|---|
+| `run_territorial_forecast` | Fresh source-validated regional capture → register, then execute eligible regional PHP lead-1/3/6 comparisons, coverage and actual-clock prospective gate record; no territorial-unit inference or runtime activation. See [evidence](../../../outputs/wp4_territorial_research_20261031/README.md). |
+| `run_regional_summary` | Retained regional Gold capture → annual/coverage/strength CSVs and figures. Frozen 36-month STL rule retained. |
+| `report_priority_readiness` | Retained assessed SO2 capture → signed financial ABC and explicit unavailable XYZ/account readiness. |
+| `report_forecast_metrics` | Source, registration and retained forecasts → origin-local MASE and paired monthly DM; no fit or reselection. |
+| `run_sales_external_tournament` | Register then execute a separate 22-recipe lead-1/3/6 retrospective study; existing frozen protocols/operational pointer unchanged. |
+| `run_external_surge_evaluation` | Explicit reviewed unit/clinical/geographic cohort → same-case external ablations and validation-threshold surge evaluation. Fixture and real research statuses are separate. |
+| `run_solver_parity` | Five synthetic proof cases → actual gateway TypeScript, SciPy and PuLP/HiGHS comparison against exact enumeration. |
+| `run_milp_frontier_and_hand_checks` | Same-unit budget/capacity scenarios → actual gateway weighted/balanced methods, SciPy/PuLP models and enumeration. Synthetic input or hash-checked BUPIRIGHT mode; assumed inventory/throughput is not operating fact. |
+| `report_abc_evaluation` | Frozen retained cases → per-class/cohort and validation-only reliability reports; no refit. |
+| `build_account_and_abc_xyz_review` | Explicit assessed records and reviewed alias map → noninflating account/ABC-XYZ candidate review. |
+| `run_diagnostic_drivers` | Bound matched-period unit cohorts, fitted residual segments and scoped monthly external cohorts → exploratory diagnostic JSON. |
+| `report_residual_anomalies` | Retained validated components → robust residual flags; DR, PVM and external-cohort gaps remain explicit. |
+| `report_unit_pvm` | Retained source plus exact BUPIRIGHT unit confirmation → matched April–September 2025/2026 signed accounting bridge and source ledger; no company-wide or causal claim. |
+| `report_anomaly_ledgers` | Fresh read-only pinned Gold capture plus hash-matched residual report → signed monthly controls, top five exact area/DR groups and full ledger; no customer merge or causal claim. |
+| `run_eoq_rop_sensitivity` | Explicit scenario inputs and opt-in register grids → scenario JSON/CSV, source/code/register hashes. |
+| `run_inventory_simulation` | Complete unit-reviewed monthly history (or explicit synthetic fixture), policies and A1–A7 → simulated Monte Carlo JSON/CSV. No default company inputs. |
+| `run_ahp_mcda_sensitivity` | Explicit twelve-month/common-month financial criteria, reviewed disease linkage, DII scale and AHP matrix → normalized rankings and 31 sensitivity probes; separate synthetic and declared-reviewed modes. `--readiness-source` keeps unbound actual company criteria unavailable. No weight/clinical/operational approval. |
+| `run_unit_planning_pilot` | Exact retained BUPIRIGHT source/user confirmation → fixed 12-month training/six-month retrospective simulation and 2,500 EOQ/ROP scenarios. No territorial, inventory-burn-in or approved forecast/DII claim. |
+| `plot_unit_planning_pilot` | Executed pilot/sensitivity tables → static scenario figures retaining short-window and assumed-input wording. |
+| `report_unit_forecast_consequences` | Frozen unit-baseline protocol/candidate → all-method lead-1/3 error translations using fixed training-only daily rate/acquisition value; no selected method or measured loss. |
+| `evaluate_early_warning_signals` | Explicit origin-aligned signal/event records → retrospective confusion metrics; fixed next-month horizon, no official live warning. |
+
+`python -m services.analytics_service.external_indices --help` exposes the separate
+DII/RSI helper; `python -m services.analytics_service.collaborative_recommender --help`
+exposes reviewed-account temporal recommendation evaluation. Actual known release
+dates can delay availability; modeled publication lag does not verify historical
+vintages. Scenario register values never automatically populate dashboard fields.
+
 ## Executed SO1 monthly primary / daily sensitivity — 25 October 2026
 
 `run_so1_policy.py` implements monthly recorded-sales baseline, conditional daily

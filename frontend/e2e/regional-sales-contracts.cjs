@@ -111,6 +111,14 @@ async function main(){
       el('Region').value=region;el('Year').value=year;el('Year').listeners.change()
       const expected=originalStl.series.find(s=>s.region===region).components.filter(p=>year==='all'||p.period.startsWith(year+'-'))
       const csv=model.regionalStlCsvRecords(originalStl,region,year);assert.equal(csv.length,expected.length+1);stlViews++
+      if(expected.length){
+        const strengths=model.regionalStlStrengths(originalStl).filter(s=>s.region===region)
+        assert.equal(rows(el('StlStrength')).length,strengths.length)
+        assert.equal(rows(el('StlStrength'))[0][2],strengths[0].trend_strength.toFixed(4))
+        assert.equal(rows(el('StlStrength'))[0][3],strengths[0].seasonal_strength.toFixed(4))
+        assert.equal(csv[1][15],strengths[0].trend_strength)
+        assert.equal(csv[1][16],strengths[0].seasonal_strength)
+      }
       if(!expected.length){assert.equal(el('StlExport').disabled,true);assert.equal(el('StlPoints').children.length,0);assert.match(el('StlStatus').textContent,/No fitted components/);continue}
       const values=rows(el('StlPoints')),config=charts.at(-1).config;assert.equal(values.length,expected.length)
       expected.forEach((p,i)=>{

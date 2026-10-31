@@ -1,6 +1,159 @@
 # API Gateway
 
+## ABC classifier research review — 31 October 2026
+
+Authenticated `GET /api/sales/abc-research` accepts no query parameters (400
+`INVALID_RESEARCH_SCOPE`). It selects one immutable `abc_<artifact_sha256>` Gold
+candidate, validates exact bytes, original dataset/fact/receipt/key/catalog/
+policy/Delta-0 identity, and fresh complete product/year and comparison-month
+aggregates against frozen hashes (8,872 and 4,182 groups). It reconciles 1,032
+retained cases to 433 protocol members, prior-year cutoffs, source quality,
+confusion counts, per-class metrics, 40 cohort groups and validation-only selection.
+Missing, duplicate, conflicting or changed source/candidate returns safe 503
+`ABC_RESEARCH_UNAVAILABLE`; no local result, new fitting or analytical fallback.
+
+The response `abc_research_review_v1` is financial source-label research, independent
+of Analysis filters. Four models have 2024 validation results; only `majority` and
+selected `prior_abc` have 2025 test and partial-2026 results. Missing held-out
+XGBoost results are not zero performance. An empty evaluated cohort has zero
+support and null rates; an unassessed model has unavailable support/rates. Selected
+baseline held-out probabilities/calibration remain unavailable. The Product panel
+checks identities, cases, metrics and selection, preserves these distinct states,
+and exports metrics plus supported evaluated labels with target/feature provenance,
+raw validation-only uncalibrated probabilities and false publication/activation/
+identity/unit flags. Reload/source change/failure clears prior results and exports.
+[Actual staging, handler and native evidence](../outputs/wp6_abc_ui_20261031/README.md).
+
+## Optional shared purchase capacity — 30 October 2026
+
+`POST /api/sales/planning-solve` retains authentication/current-source shortlist
+validation. Optional `purchase_capacity_units` is a nonnegative integer (zero is
+explicit); `capacity_unit_label` is required and every item must supply the exact
+matching `unit_label`. Missing/mixed declarations reject. Labels remain entered
+assumptions, not verified conversions. Capacity limits newly purchased units,
+excluding existing stock. Weighted and balanced methods both honor it; minimum
+service that cannot fit returns infeasible. Omission preserves prior behavior.
+
+Successful responses include `purchase_capacity` (null if absent), entered
+units/label, used/remaining units, `evidence_label: Assumed` and
+`physical_storage_verified:false`. Unmet reasons identify a next pack that cannot
+fit. Expiry screens remain separate. The weighted solver retains its enclosing
+budget-relaxation bound while restricting each incumbent/branch by capacity;
+exhaustion retains an honest gap. No UI default, verified operating fact or
+procurement approval is added. [Execution and limits](../outputs/wp9_capacity_budget_frontier_20261030/README.md).
+
+The planning UI now exposes these blank optional controls and per-product labels.
+Input drafts preserve incomplete/zero values; legacy drafts clear new fields.
+Results reject a missing/inconsistent requested-capacity response. CSV carries
+`capacity_constraint_status` (`applied`, `not_applied`, `unavailable`), shared cap,
+unit, used/remaining units and evidence/storage flags. Draft fields remain entered
+assumptions, never source conversions. [Compiled parity and native-QA limits](../outputs/wp9_capacity_ui_20261030/README.md).
+
+## PHP lead-1/3/6 tournament review — 30 October 2026
+
+Authenticated `GET /api/sales/tournament-research` accepts no query parameters
+(400 `INVALID_RESEARCH_SCOPE`). The fixed itemized/all-buyers/PHP contract reads
+one immutable `tournament_<artifact_sha256>` Gold candidate, checks exact bytes,
+current original release/receipt/key/policy/Delta-0 identity and all 107 monthly
+controls, then validates 1,980 origin/target/lead cases and recomputes 198 score
+groups, origin-local seasonal-naive MASE scales and development-only selection.
+The response `tournament_research_review_v1` includes 22 recipes, leads 1/3/6,
+19 development, seven retrospective-audit and four inspected-extension origins
+per lead; unavailable predictions remain null. Target windows differ by lead.
+No DM significance, calibrated intervals, future forecasts or operational
+selection are supplied. Required-source failure returns safe 503
+`TOURNAMENT_RESEARCH_UNAVAILABLE`, with no local/old-source fallback or fitting.
+
+The separate Forecast panel checks identities, calendars, groups and selection
+before chart/table/CSV display. Changing lead selects its development reference;
+model/window controls remain independent of Analysis filters. Reload, failed
+validation and source changes clear stale results and exports. CSV retains
+actual/prediction/error, training MASE scale, support, development reference and
+source/artifact/registration identities, with false approval/activation flags.
+[Staging/readback and consumer evidence](../outputs/wp4_tournament_ui_20261030/README.md)
+does not change existing frozen/operational readers or the Decision Board's
+unavailable regional-unit forecast domain.
+
+## Sales/external research additions — 30 October 2026
+
+The original itemized source validator accepts a complete bounded post-Delta-0
+history only for `SET TBLPROPERTIES`/`COMPUTE STATS` (maximum 25 later commits).
+Every analytical query still reads Delta 0 and validates its full receipt,
+dataset/policy, keys, row counts, eligibility and signed net. Missing, noncontiguous,
+data/schema or unknown histories fail closed. This prevents metadata maintenance
+from disabling an unchanged analytical snapshot and does not approve new data.
+[Fresh read and rejection evidence](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md).
+
+`GET /api/sales/regional-stl-review` derives `strength_summary` from its validated
+Gold component artifact, retaining its source and frozen 36-month rule. Each
+summary has full-segment start/end, months, trend/seasonal strengths (0–1 or null),
+`evidence_label: Derived`, dataset/policy, D4 and method version. The selected UI
+year changes visible components; it does not refit or change full-segment strength.
+CSV carries the same full-segment values and source policy.
+
+`GET /api/sales/regional-decision-board` requires authentication and rejects
+query filters. Its `regional_decision_board_v2` response composes one validated
+financial source, matching STL artifact and independently reconciled recorded
+product sales priorities into 18 region/domain rows. Exact source/policy/mapping
+identity remains mandatory. The client also accepts historical v1 responses.
+Missing or invalid optional product detail remains unavailable; required source failure
+returns `503 REGIONAL_DECISION_BOARD_UNAVAILABLE`. The installed panel/export
+clears stale results during reload/failure and preserves official unavailability.
+
+Product-priority policy `matched_regional_recorded_product_net_sales_v1` reads
+only the pinned itemized Gold fact (`VERSION AS OF 0`) for the latest recorded
+year and prior year, and the nine confirmed delivery labels. Complete region/month
+record, eligible-record, signed-net and paired-margin controls must reconcile
+before ranking. Only months observed in both regional years enter the comparison.
+Each region retains signed positive/nonpositive product totals and the five
+highest positive current-period normalized source labels; no SKU alias merge,
+quantity conversion, clinical score or inventory need is inferred. Missing prior
+product records yield null prior/change, never fabricated zero demand.
+`target_records`/`base_records` count net-sales-eligible records, and observed
+product-month counts remain explicit. JSON `product_priority` retains these
+details, source identity, query/aggregate SHA-256 and false approval flags.
+Regional `base_unreviewed_records`/`target_unreviewed_records` count all
+unreviewed-export records in the matched windows and are visible in the board
+explanation; without a matched comparison they remain null.
+V2 CSV adds board contract, priority policy and query/aggregate hashes to its
+existing columns. [Fresh Gold, compiled/native table/export and independent
+checks](../outputs/wp2_regional_product_priority_20261030/README.md) do not grant
+financial, unit, clinical, model or procurement approval.
+
+Historical external context includes `official_bulletin.status:
+OFFICIAL_LIVE_BULLETIN_UNAVAILABLE`, `available:false`, `official_alert:false`.
+The panel and export retain that state independently of historical/proxy values.
+No official live bulletin connector, new model publication or Python HTTP
+training path is introduced. [Scope, actual checks and open exits](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md).
+
 ## Dated finite-domain purchase selection — 29 October 2026
+
+30 October extension: both dated review and selection accept optional snapshot
+`purchase_capacity_units` (numeric integer0–1e9) and nonblank
+`capacity_unit_label`. The cap requires matching product unit labels and limits
+total newly proposed whole-pack units. Existing stock/receipts are excluded;
+capacity remains Assumed and `physical_storage_verified:false`. Omission keeps
+legacy behavior; null/string/Boolean/fractional caps reject.
+
+Fixed review adds `shared_purchase_capacity` to checked constraints and a shared
+conflict if exceeded. Its `purchase_capacity.remaining_units` can be negative for
+an infeasible fixed candidate. Selection returns the declared
+`purchase_capacity_constraint`, enforces it throughout search and returns checked
+`purchase_capacity` with used/remaining units only for a selected result. Both
+retain budget, service, supplier and expiry rules. No physical-space conversion
+or transfer from the ordinary planning cap occurs. [Gateway evidence and limits](../outputs/wp9_dated_capacity_20261030/README.md).
+
+The dated snapshot template now includes `capacity_help` explaining the optional
+root fields; both remain omitted until explicitly entered. Structural import
+rejects invalid/orphan/mixed-unit capacity. The UI reconciles the requested cap,
+Assumed/storage flags, full-pack row usage and remaining units before retaining
+a gateway result. Selection also checks the declared constraint, selected dated
+snapshot, receipt quantities/dates and full-plan verification. A fixed capacity
+violation appears alongside other conflicts. JSON review exports retain
+`purchase_capacity_constraint`, `entered_snapshot` and only validated current
+server review/selection records. Input/source changes clear them. [Compiled and
+actual signed-in download checks](../outputs/wp9_dated_capacity_ui_20261030/README.md)
+are separate from physical-unit approval, full responsive QA and client acceptance.
 
 `POST /api/sales/planning-dated-select` accepts the same authenticated
 `{acknowledged:true,snapshot}` as dated fixed-plan review. Every product requires

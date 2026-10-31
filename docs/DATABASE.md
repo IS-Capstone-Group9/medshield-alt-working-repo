@@ -1,5 +1,55 @@
 # Data Stores
 
+## ABC research candidate — 31 October 2026
+
+The existing Gold `fact_forecast_run_candidate` now has one immutable
+`abc_5620b4d9af3b79258d0f687b00d102e7e3ea3625c78d70906c0ec460ba453dac`
+row. Offline packaging verifies exact retained protocol/prediction/registration/
+selection/report hashes; controlled `backend/scripts/stage-abc-research.ts`
+prepare/apply/verify checks current original Gold inputs before an insert-only
+MERGE. Exact readback and a zero-insert identical retry passed. This is a new
+research artifact, not a schema/source/reference/model-pointer change. Runtime
+reads only that fixed Gold key and fresh pinned Delta-0 aggregates; repository
+packaging files never provide dashboard fallback values. Namespaces for existing
+forecast research remain separate. [Receipts](../outputs/wp6_abc_ui_20261031/README.md).
+
+## PHP tournament research candidate — 30 October 2026
+
+The existing `workspace.medshield_gold.fact_forecast_run_candidate` now has one
+insert-only `tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d`
+row for the registered lead-1/3/6 retrospective PHP artifact. Controlled
+`backend/scripts/stage-tournament-research.ts` prepare/apply/verify checks exact
+registration/code/artifact identity and fresh original Gold monthly controls.
+An identical retry inserts no row; missing, duplicate or conflicting content
+rejects. No schema, source fact, category/mapping approval or operational model
+pointer changes. Runtime reads Gold only; local preparation artifacts are never
+fallback measures. [Receipts and limitations](../outputs/wp4_tournament_ui_20261030/README.md).
+
+## Regional recorded-product sales priorities — 30 October 2026
+
+No new table, schema, mapping, model row or publication pointer is created.
+The gateway reads the current original itemized Gold fact pinned to Delta 0,
+grouped by recorded area, calendar month and `normalized_product`, restricted
+to the latest two recorded years and the nine confirmed delivery labels.
+Values are encoded SQL literals; no browser-supplied identifier or join is used.
+The complete bounded detail query must reconcile to the validated regional/month
+record counts, signed net, supported gross profit and matching margin basis.
+The gateway then derives the matched-month source-label ranking; other labels
+remain unallocated, and product absence is not imputed as zero demand.
+Query/aggregate hashes, existing dataset/policy/mapping identity and false
+identity/unit/clinical/publication/procurement approvals travel with the result.
+[Read-only evidence and limitations](../outputs/wp2_regional_product_priority_20261030/README.md).
+
+## Original source metadata maintenance — 30 October 2026
+
+The original itemized fact/receipt remain analytical Delta-0 contracts. Gateway
+validation permits later `SET TBLPROPERTIES`/`COMPUTE STATS` commits only after
+reading the complete contiguous descending chain to v0, bounded at 25 later
+commits. Unknown, data/schema-changing, missing or excessive history rejects;
+existing receipt hashes, source keys and full measure/count checks remain.
+No migration or table write is introduced. The observed fact v1/v2 maintenance
+and fresh v0 read are retained in [WP3 evidence](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md).
+
 ## Confirmed-area derived API — 29 October 2026
 
 The confirmed-area review adds no warehouse or application table. It reads the

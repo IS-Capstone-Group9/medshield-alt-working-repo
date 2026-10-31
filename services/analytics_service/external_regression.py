@@ -17,6 +17,7 @@ from services.analytics_service.jobs.prepare_external_sources import (
 )
 from services.analytics_service.jobs.prepare_regression_sources import ROOT, DOH, AREA_MAP, OUTPUT, DISEASES, sha
 from services.analytics_service.sales_sectors import load_sectors
+from services.analytics_service.external_indices import external_index
 
 LAGS = (1, 2, 3, 6, 8, 12)
 
@@ -112,7 +113,9 @@ def ols(train_x, train_y, predict_x):
     return predictions.tolist(), [float(intercept), *coefficients.tolist()]
 
 
-def build_regression(sales, signals, sources, sector='Unknown', territory='Quezon', product='', metric='quantity', mode='disease', provider='NASA POWER', disease='Dengue', lag=1, rainfall_lag=1, today=None):
+def build_regression(sales, signals, sources, sector='Unknown', territory='Quezon', product='', metric='quantity', mode='disease', provider='NASA POWER', disease='Dengue', lag=1, rainfall_lag=1, today=None, external_transform='raw'):
+    if external_transform not in ('raw', 'indices'):
+        raise ValueError('External transform must be raw or indices')
     if sector not in {'Government', 'Private', 'Internal', 'Unknown'} or metric not in {'quantity', 'revenue'} or mode not in {'disease', 'rainfall', 'combined'} or provider not in {'NASA POWER', 'PAGASA'} or disease not in DISEASES or lag not in LAGS or rainfall_lag not in LAGS:
         raise ValueError('Invalid regression scope')
     population = [r for r in sales['rows'] if r['sector'] == sector and r['territory'] == territory]
@@ -125,6 +128,8 @@ def build_regression(sales, signals, sources, sector='Unknown', territory='Quezo
     response = {'status': 'blocked', 'reason': '', 'scope': dict(sector=sector, territory=territory, product=product, metric=metric, mode=mode, provider=provider, disease=disease, lag=lag, rainfall_lag=rainfall_lag, unit=unit),
                 'products': products, 'territories': sorted({r['territory'] for r in sales['rows'] if r['territory'] != 'Unassigned geography'}), 'sources': sources, 'sales_source': sales['source'], 'coefficients': [], 'evaluation': [], 'metrics': {}, 'coverage': {}}
     today = today or datetime.now(ZoneInfo('Asia/Manila')).date()
+    response['scope']['external_transform'] = external_transform
+    response['external_feature_evidence'] = []
     end_closed = today.year * 12 + today.month - 2
     target = defaultdict(float)
     for r in population:
@@ -148,11 +153,28 @@ def build_regression(sales, signals, sources, sector='Unknown', territory='Quezo
         return response
     start, end = min(target), max(target)
     aligned = []
+    index_sources = {}
+    if external_transform == 'indices':
+        for provider_name, _, _, _ in external:
+            matches = [s for s in sources if s.get('provider') == provider_name]
+            if len(matches) != 1 or not matches[0].get('dataset_id') or not matches[0].get('policy_version'):
+                raise ValueError('DII/RSI require one external source dataset/policy identity per provider')
+            index_sources[provider_name] = matches[0]
     for p in sorted(target):
-        values = [lookup.get((provider_name, signal, p - lead)) for provider_name, signal, _, lead in external]
+        if p - 1 not in target:
+            continue
+        if external_transform == 'indices':
+            features = [external_index(signals, provider=provider_name, signal=signal, territory=territory,
+                        feature_period=period_name(p - lead), origin_period=period_name(p - 1),
+                        dataset_id=index_sources[provider_name]['dataset_id'], policy_version=index_sources[provider_name]['policy_version'])
+                        for provider_name, signal, _, lead in external]
+            response['external_feature_evidence'].extend(features)
+            values = [feature['value'] for feature in features]
+        else:
+            values = [lookup.get((provider_name, signal, p - lead)) for provider_name, signal, _, lead in external]
         if p - 1 not in target or any(v is None or not math.isfinite(v) for v in values):
             continue
-        x = [(p - start) / 12, math.sin(2 * math.pi * (p % 12) / 12), math.cos(2 * math.pi * (p % 12) / 12), target[p - 1], *[v / 100 for v in values]]
+        x = [(p - start) / 12, math.sin(2 * math.pi * (p % 12) / 12), math.cos(2 * math.pi * (p % 12) / 12), target[p - 1], *[v / (100 if external_transform == 'raw' else 1) for v in values]]
         aligned.append({'period': p, 'actual': target[p], 'x': x, 'signal_period': '; '.join(prov+' '+period_name(p-lead) for prov, _, _, lead in external)})
     cutoff = end - 12
     training = [r for r in aligned if r['period'] <= cutoff]
@@ -177,6 +199,8 @@ def build_regression(sales, signals, sources, sector='Unknown', territory='Quezo
         response['reason'] = str(error)
         return response
     for i, (_, _, label, lead) in enumerate(external):
+        if external_transform == 'indices':
+            label = 'DII' if external[i][0] == 'DOH' else 'RSI'
         response['coefficients'].append({'predictor': label + f' ({lead}-month lag)', 'coefficient': coefficients[5 + i], 'unit': unit})
     for model in ('baseline', 'augmented'):
         response['metrics'][model] = score([(r['actual'], r[model]) for r in response['evaluation']])
@@ -184,6 +208,8 @@ def build_regression(sales, signals, sources, sector='Unknown', territory='Quezo
     response['mae_improvement_pct'] = 100 * (baseline - response['metrics']['augmented']['mae']) / baseline if baseline else None
     response['status'] = 'exploratory'
     response['reason'] = 'Retrospective one-month rolling evaluation using final revised signals. Publication dates are unavailable: this is not proof of operational forecast improvement or causality.'
+    if external_transform == 'indices':
+        response['reason'] += ' DII/RSI use origin-local calendar-month statistics and an assumed publication lag; historical vintages remain unverified.'
     return response
 
 
