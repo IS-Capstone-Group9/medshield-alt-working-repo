@@ -21,6 +21,9 @@ registration versions; changing those pins requires reviewing that contract.
 Run discovery from the repository root; tests import through the
 `services.analytics_service` package without a custom `PYTHONPATH`. Full
 model-generation jobs and Prophet remain outside baseline CI.
+The Python job also installs the backend Node dependencies: its bounded solver
+parity test invokes the actual TypeScript gateway through `node --import tsx`.
+Jobs have separate filesystems, so the backend job's install cannot supply it.
 
 The frontend bundles Inter and League Spartan with `next/font/local`;
 production and Docker builds do not fetch fonts from Google. Font sources,
