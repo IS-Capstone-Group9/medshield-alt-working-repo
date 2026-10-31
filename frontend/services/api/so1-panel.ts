@@ -134,11 +134,14 @@ export function installSo1Panel(root: HTMLElement): () => void {
     el('so1Limits').textContent = data.interpretation + ' ' + data.limits.join(' ')
     renderDaily()
   }
+  let loadController: AbortController | null = null
   async function load() {
+    if(disposed)return
+    loadController?.abort();loadController=new AbortController()
     const request = ++sequence, expectedArea = area.value, expectedYear = year.value
     data = null; clear(); el('so1Status').textContent = 'Loading validated Databricks territory diagnostics…'
     try {
-      const response = await getJson<So1Response>('/api/sales/so1?area=' + encodeURIComponent(expectedArea) + '&year=' + encodeURIComponent(expectedYear))
+      const response = await getJson<So1Response>('/api/sales/so1?area=' + encodeURIComponent(expectedArea) + '&year=' + encodeURIComponent(expectedYear),{signal:loadController.signal})
       if (disposed || request !== sequence) return
       if (response.schema_version !== 'medshield.so1.view.v1' || response.scope.area !== expectedArea || response.scope.year !== expectedYear || response.scope.buyer_scope !== 'All' ||
         response.source.system_of_record !== 'databricks' || response.source.source_reconciled !== true || !response.months.length) throw Error('Wrong SO1 source/scope')
@@ -169,5 +172,5 @@ export function installSo1Panel(root: HTMLElement): () => void {
   el('so1FinancialExport').addEventListener('click',()=>{if(!data?.financial_yoy?.length)return;csv('medshield-matched-profit-'+area.value+'-'+year.value+'.csv',['base_year','target_year','common_margin_months','base_supported_gross_profit_php','base_matching_margin_revenue_php','base_margin_pct','base_margin_eligible_records','target_supported_gross_profit_php','target_matching_margin_revenue_php','target_margin_pct','target_margin_eligible_records','supported_profit_change_php',...identityHeaders],data.financial_yoy.map(r=>[r.base_year,r.target_year,r.common_margin_months.join(';'),r.base.gross_profit_php,r.base.margin_revenue_basis_php,r.base.margin_pct,r.base.margin_eligible_records,r.target.gross_profit_php,r.target.margin_revenue_basis_php,r.target.margin_pct,r.target.margin_eligible_records,r.gross_profit_change_php,...identity()]))})
   el('so1ContributionExport').addEventListener('click',()=>{if(!data?.contributions?.length)return;csv('medshield-company-signed-contributions-'+year.value+'.csv',['comparison_base_year','comparison_target_year','recorded_label','company_common_months','base_recorded_php','target_recorded_php','signed_change_php','company_signed_change_php','missing_label_months','basis',...identityHeaders],data.contributions.map(r=>[r.base_year,r.target_year,r.area,r.common_months.join(';'),r.base_revenue,r.target_revenue,r.change,r.company_change,r.missing_label_months.join(';'),r.basis,...identity()]))});area.addEventListener('change', load); year.addEventListener('change', load); segment.addEventListener('change', renderDaily)
   el('so1Reload').addEventListener('click', load); exportButton.addEventListener('click', exportMonthly); el('so1DailyExport').addEventListener('click', exportDaily)
-  return () => { disposed = true; ++sequence; clear(); root.removeEventListener('medshield:sales-output-change', activate); section.remove() }
+  return () => { disposed = true;loadController?.abort(); ++sequence; clear(); root.removeEventListener('medshield:sales-output-change', activate); section.remove() }
 }

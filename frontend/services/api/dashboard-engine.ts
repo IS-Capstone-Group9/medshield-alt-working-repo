@@ -28,7 +28,7 @@ export type ListenerRecord = {
   options?: boolean | AddEventListenerOptions
 }
 
-const DASHBOARD_GLOBAL_HANDLERS = [
+export const DASHBOARD_GLOBAL_HANDLERS = [
   'openDiagnosticDrilldown',
   'getDiagnosticScope',
   'setOverviewSectorData', 'getOverviewComparisonScope',

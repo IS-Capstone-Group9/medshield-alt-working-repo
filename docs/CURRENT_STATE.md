@@ -1,5 +1,198 @@
 # MedShield Current State
 
+## Forward-snapshot export adapter prepared — 31 October 2026
+
+[Source-bound snapshot adapter](../outputs/company_php_snapshot_20261031/README.md) adds an offline pinned-Delta SQL planner and operator-receipt/export converter for the separate company-PHP comparison. It reconciles monthly/whole-window counts and signed financial components, retains source-quality labels, and rejects mixed identities, missing history and changed registered observations. Eight new tests/all19 forward tests pass;287 independent checks and the earlier229 checks pass. Registered forecast code/protocol and paper files are unchanged.
+
+The SQL has not been executed against Databricks in this turn, and operator receipt truth/custody is not independently attested. Available preserved history ends September2026; a controlled October extraction is still needed for November1–3. No real issue, future score, accuracy gain or runtime/source/model/publication change is established. The controlled data/model operator owns that extraction and custody handoff. FINAL QA remains deferred.
+
+## Company-PHP forward comparison registered — 31 October 2026
+
+[Forward comparison tool and runbook](../outputs/company_php_forward_20261031/README.md) implement a separate offline protocol, exclusive grouped issue writer, consistency validator and mature-outcome scorer. Six fixed methods are compared across 12 monthly issues (November2026–October2027). Calendar leads1/3/6 correspond to source-relative leads2/4/7 with previous-month history; they are distinct from earlier historical1/3/6 experiments and the HOSPITAL unit protocol.
+
+11 focused tests and229 independent checks pass;202 pre-existing tracked files are preserved. The actual October31 readiness check finds the issue window closed; no controlled snapshot was checked, real issue created or accuracy measured. November1–3 issuance requires a verified controlled October extraction, while the preserved source ends September. Source receipts/operator verification and local hashes do not independently attest warehouse truth or pre-target creation; independent custody remains an owner responsibility. No runtime/source/model/publication change or activation occurs. One-month/ABC improvement remains unresolved; FINAL QA and paper work remain deferred.
+
+## Signed-component accuracy hypothesis evaluated — 31 October 2026
+
+[Component study](../outputs/component_accuracy_20261031/README.md) executes12 fixed signed-sales recipes/480 points,including90 same-window mean controls. None meets the one-month improvement gate;mean6 remains selected. The best development WAPE58.82% trades against−22.30% bias and worse later errors. Changing only correction windows yields negligible gains. Corrections are0.2956% of positive recorded sales across81 months,but reach25.58% inOctober2020;source negatives remain intact.
+
+8 tests/4697 independent source,prediction,metric/CSV and preservation checks pass. Existing3/6 research,ABC results,frozen/runtime/source/model/publication/score/paper remain unchanged. One-month/ABC accuracy is still unresolved. Analyst/model owner next freezes the tested registry and prepares a distinct company-PHP forward-evaluation contract before new controlled months are used;no future issue/actual created. FINAL QA stays deferred.
+
+## Lagged activity / portfolio features evaluated — 31 October 2026
+
+[Feature experiment](../outputs/accuracy_features_20261031/README.md) executes six one-month activity regressors and six prior-portfolio ABC candidates. None meets the predeclared overall selection guard. Development one-month WAPE68.08% improves on mean6 71.66%,but bias−10.24% fails≤5% and later errors worsen. ABC logistic macroF1 .5414 versus.5367 misses required+.02;higher XGBoost accuracy worsens A recall. Existing selections remain unchanged;prior lead3/6 research is retained separately.
+
+18 tests/86579 independent source,as-of feature,metric/cohort/CSV checks pass over300 forecasts,1014 ABC cases and3175 feature receipts.41/83 validation cases have identical input features with mixed actual classes.81 existing positive-sales/negative-correction monthly components reconcile to the forecast source;component modeling is the next input-ready hypothesis,not an executed gain. No runtime/source/model/publication/score/paper change;FINAL QA deferred.
+
+## Development-only accuracy improvement — 31 October 2026
+
+[Accuracy experiment](../outputs/accuracy_improvement_20261031/README.md) implements ten origin-local error-adaptation recipes and four prior-state/class-balanced XGBoost challengers,registered before fitting. Development-selected bias corrections lower WAPE versus existing selected seasonal-naive references at leads3/6:audit63.97→59.72% and68.92→57.49%;inspected extension48.81→32.65% and53.22→40.27%.One-month/ABC selection is unchanged. Other simple baselines still outperform both new choices on audit;all alternatives/regressions are retained. No untouched-test or overall solved-accuracy claim.
+
+1260 forecast points/126 score groups and848 ABC cases/40 groups reconcile through25121 independent checks;19 focused tests pass. New candidates do not establish the original absolute-bias≤5% promotion gate. Source/frozen selections/runtime/warehouse/model/approval/score/paper are unchanged. FINAL QA remains deferred;analyst/model owner retains one-month/ABC improvement and prospective/stronger-baseline evaluation.
+
+## Model audit and versioned ETS correction — 31 October 2026
+
+[Model repair evidence](../outputs/model_error_repairs_20261031/README.md) checks the user-supplied audit against retained runs and repairs a reproduced ETS numerical defect through new offline `scale_conditioned_ets_v1` recipes: origin-local reversible scaling and failed/missing-convergence rejection. Existing frozen adapters/artifacts/default model selections are unchanged.60 corrected fits converge;720 comparison points reconcile independently. Accuracy changes are mixed,including worse audit results;neither corrected ETS meets the development promotion guard.18 focused tests and4597 independent assertions pass. This is numerical reliability,not a solved forecast-error target.
+
+The PDF mixes unsupported WAPE,small validation cohorts,synthetic external/AHP results and simulated operating outcomes. In particular,ABC100% established accuracy is2/2 validation cases,not held-out performance;forecast error is not stockout/expiry/solver/CR. Source-bound corrections and remaining model/data limitations are in the packet. No fresh warehouse read,source/model/publication switch,runtime change,original-score increase or paper edit. FINAL QA remains deferred.
+
+## FINAL QA deferred by user — 31 October 2026
+
+Adrian directs skipping the remaining FINAL QA and continuing system work. FINAL QA is **deferred**, with unfinished checks still **not verified**. Retain the [final sidebar evidence](../outputs/final_qa_sidebar_20261031/README.md) and earlier scoped results; do not repeat the final-QA loop or request its screen-reader, role or rollback prerequisites merely to continue implementation. Necessary focused verification of future implementation changes remains separate.
+
+Active priority: continue source-supported system implementation under [the existing completion plan](SYSTEM_COMPLETION_PLAN.md) and [sales/external implementation status](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md); paper remains deferred. This scheduling decision does not complete an original objective, raise scores, supply missing operating facts or grant release/business/model/publication approval. No application change or new test execution in this reprioritization turn.
+
+## Final-source sidebar native acceptance — 31 October 2026
+
+[Final sidebar evidence](../outputs/final_qa_sidebar_20261031/README.md) supersedes the prior disabled-browser limitation for this session. Existing Admin checks pass the repaired preview link at measured1706×960 expanded/collapsed,824×1024 tablet and392×844 phone: icon/one-line label or collapsed icon, name/focus, actual keyboard route and expanded pointer route. All9 normal SPA routes remain separate; departure/remount retains one owner and blank Planning assumptions/unchecked acknowledgment/disabled export. Actual screenshots and failed attempts retained; no new product repair or repeated unchanged numerical/type/build suite.
+
+Adrian identifies himself as reviewer and asks QA to execute. Native/AX checks are self-review; no actual spoken screen-reader output or human signoff is supplied. Remaining full visual/expanded/filter/device, real non-Admin and final-source/hosted rollback acceptance stay open. Approved actual target/artifacts/operator/recovery remain unidentified; unchanged hosting discovery was not repeated. No account/CORS/source/model/approval/score/paper change, deployment or original-checkout write. FINAL QA remains open.
+
+## Expanded branch/date QA and sidebar follow-up —31 October 2026
+
+[Branch QA evidence](../outputs/final_qa_branches_20261031/README.md) records129 enabled keyboard-open/close cases, one deliberately disabled quantity picker,11 analytical-tab key transitions and six grouped native date/filter cases. An actual10-row daily CSV passes scope/prior-year/missing-value/false-approval metadata and rounded-total parity. Loaded Planning retains90 blank inputs; no operating facts invented. Those native checks precede the final narrow sidebar repair.
+
+The plain Itemized sales preview link clipped in the collapsed rail; it now reuses standard nav-item/icon/nav-label markup with explicit name/title. Final types/lint, navigation and current hook checks pass; known prior-hook failure stays recorded. That packet’s final browser attempt refused local use with “Local browser use is disabled in Work settings”; the subsequent final-sidebar packet above supersedes this access limitation and closes its scoped native check. No bypass. Full visual/spoken screen-reader/real non-Admin/final-source/hosted rollback gates stay open. No source/model/role/CORS/approval/paper change, build alongside dev, commit/push or deployment.
+
+## Default focus paths and read-only staging discovery —31 October 2026
+
+[Remaining-focus QA](../outputs/final_qa_focus_paths_20261031/README.md) records all9 current/default desktop paths reaching the development-tool boundary:345 saved observations, including the complete120-button Overview calendar, with no inactive/inert/disabled focus and a computed outline on each sampled app control. Planning was in its current unavailable buyer-scope state; expanded/input/device paths remain separately scoped. No application code changed or unchanged numerical/type suites rerun.
+
+Adrian confirms a reviewer can run actual screen-reader checks; the concrete checklist is ready but unexecuted. Asked to check staging directly, QA read both configured repositories' GitHub deployment/environment/release records (all200/empty), named hosting metadata in both checkouts (none), and accessible Vercel project names/Git links (no MedShield match). Docker daemon unavailable. No actual staging target/artifacts/operator/recovery binding was identified in these bounded sources; other accounts/providers remain unknown. Full visual/actual screen-reader/branch/device, real non-Admin and final-source/hosted rollback gates remain open. No source/model/role/CORS/publication/score/paper or original-checkout write.
+
+## Named research table keyboard regions — 31 October 2026
+
+[Accessibility continuation](../outputs/final_qa_accessibility_20261031/README.md) gives current/rolling and unit research tables7 distinct named scroll regions with explicit tabindex and focus styling. Chromium already auto-focused the prior unnamed wrapper; the repair improves explicit navigation semantics rather than proving a prior inability to scroll. Fresh final-source native Tab/Right Arrow checks pass all7 loaded tables at measured352×760. Types/lint and13 installer lifecycle configurations pass; actual before/final identities and failures are retained.
+
+Additional Overview/Planning/expanded-field focus walks are bounded samples. Screenshot scaling/clipping, complete visual/focus-path/actual screen-reader review, real non-Admin and final-source/hosted rollback acceptance stay open. Only Admin exists; release operator still supplies approved origin/target/artifacts/access/recovery. No analytical formula/export/source/model/role/CORS/approval/score/paper or original-checkout change. FINAL QA remains open.
+
+## Remaining panel transport and fresh Admin QA — 31 October 2026
+
+[Panel QA evidence](../outputs/final_qa_panels_20261031/README.md) extends owned cancellation to independent research/diagnostic/region/SO1/STL panels, ledger/weather reads/exports and dated Planning review/select. Current/rolling stale errors cannot erase a newer load; reset/disposal and input invalidation retain generation guards. Thirteen installer configurations, nine grouped real HTTP ledger/weather checks, 59 dated cases, tournament/ABC/regional regressions, common/client/hook checks and final frontend types/lint pass. Known prior-hook failure remains retained.
+
+Fresh browser access works. Admin scenario/download/departure/remount and measured three-viewport nine-page samples pass their bounded checks; actual Planning CSV reconciles 50 synthetic units/₱25 and regional CSV matches prior source-bound bytes. Source loading resolves to ready, one style owner/no duplicate IDs; no QA inputs/results remain. Screenshot clipping/scale artifacts, full visual/focus-order and actual assistive-technology review remain open. Missing historical current/rolling numerical fixtures are explicit unrun checks. Only Admin exists; real non-Admin and final-source/frontend/hosted rollback remain unverified pending identities and release operator's approved origin/target/artifacts/access/recovery. No role/CORS/source/model/publication/score/paper or original-workspace change. FINAL QA stays open.
+
+## Common runtime cancellation extended — 31 October 2026
+
+[Latest runtime QA](../outputs/final_qa_runtime_20261031/README.md) adds owned
+transport cancellation for the main financial dashboard, heatmap, sector,
+forecast-validation/publication check, stored research and external regression.
+Replacement/reset preserves generation/handler guards, unrelated requests and
+explicit source failures. A cancelled publication check cannot launch a benchmark;
+a genuine publication outage still uses the separately labeled retrospective path.
+Root-scoped completion/error events keep the loading shell attached to the current
+source request when the initial load is replaced. Financial-scope continuation
+stops on a superseded result.
+
+Twenty-seven grouped loopback HTTP checks, eleven client/Planning checks, current
+hook lifecycle cases, frontend types and lint pass. The retained prior hook still
+fails its known chart-cleanup check; this is not a passed rollback. Admin reached
+ready with one style owner before access changed. Browser tools subsequently report
+local browser use disabled, including after the user reported enabling it and a
+fresh tool session. Further native checks/screenshots/downloads were unavailable.
+Other module/ledger/weather/dated-review request families, actual screen-reader
+review, real non-Admin identities and final-source/hosted rollback stay unverified.
+Earlier native downloads/screenshots remain inherited evidence. No production,
+source/model/publication, account/CORS, score, paper or original-workspace change.
+
+## Request cancellation and settled native QA — 31 October 2026
+
+[Continued QA evidence](../outputs/final_qa_continuation_20261031/README.md)
+repairs owned Planning/regional request lifetime: scope/input/reset/disposal abort
+transport, while generation guards still reject late results. Real loopback HTTP
+checks verify stream closure, pre-auth cancellation, error compatibility and an
+unrelated panel request surviving Planning reset. Aborted POST body reads no
+longer become an empty successful object. Regional compiled views, hook lifecycle,
+frontend types/lint pass; actual Planning/regional CSVs remain byte-identical.
+
+Nine desktop and18 tablet/phone view cases now retain controls/status/chart/table
+inspection, with settled ledger replacements, named visible controls and no
+measured document overflow. Phone keyboard scroll, selector invalidation and help
+geometry/focus/Escape pass; native regional Loading → route-away → clean remount
+is retained. DOM geometry, screenshot artifacts and actual screen-reader review
+remain distinct. Only Admin exists; full final-source rollback/all request
+families/real roles/hosted/assistive-technology acceptance remain open. Previous
+isolated snapshots predate these changes. No account/CORS/source/model/publication,
+score or paper change; no Next build, commit, push or deployment.
+
+## FINAL QA continuation — 31 October 2026
+
+[Scoped final-QA evidence](../outputs/final_qa_20261031/README.md) verifies the
+repaired unavailable Planning scope and explicit All recovery in the existing
+Admin browser. Actual incomplete/complete drafts, four atomic import rejections,
+weighted/zero-capacity/legacy downloads and source/scope clearing pass. Five actual
+CSVs/24 rows pass 460 independent checks. Repairs add owned-chart/global-handler
+teardown, help dialog focus/Escape and named keyboard-scrollable Planning tables;
+focused compiled/lifecycle checks, frontend types and lint pass.
+
+Nine-page keyboard navigation at measured 1440×900, 770×1024 and 391×844 has no
+document overflow; loading panels and screenshot paint/scale artifacts prevent
+full visual/accessibility acceptance. User confirms only one Admin user/session.
+Real other-role/RLS acceptance remains unverified. Actual isolated Next dev
+current/prior/reapply starts but port3101 is rejected by the unchanged gateway
+CORS policy; each fails visibly. Full source-backed frontend rollback/pending-
+network cancellation and hosted rollback remain unverified; no approved target/
+release/operator was supplied. Owned isolated services stopped; automatic review
+blocked scratch cleanup. Original services/source/models/publication/roles/scores
+and paper are unchanged. FINAL QA and WP13 account study are not complete.
+
+Final pointer recheck exposed a761–1024px script/CSS drawer mismatch. The script
+now matches CSS at1024px, hides closed-drawer focus targets and returns toggle
+focus. Native pointer recovery at824px/770px, nine breakpoint regressions and
+all27 expected keyboard routes pass after repair. Earlier isolated rollback
+snapshots predate this final navigation patch; final-source rollback remains open.
+
+## Retained test fixtures packaged — 31 October 2026
+
+[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
+provides a versioned 58-file retained regression package, exact hashes and safe
+create-only restoration before backend/Python CI jobs. Clean-workspace verification
+starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
+pass with zero skips. Backend build/script types also pass.
+Tests for restoration safety cover corruption, traversal, links, conflicts and
+idempotence. The frozen rolling method test separates code-drift rejection from
+mocked scheduling; production guards and retained study bytes are unchanged.
+This closes the missing-fixture engineering task for the checked suites. Hosted
+CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
+and human acceptance gates remain separate. No dashboard analytical fallback,
+warehouse/source/model pointer, approval or original-objective score change.
+
+## Role/recovery and isolated rollback QA — 31 October 2026
+
+[Scoped QA and Planning repair](../outputs/wp13_integrated_qa_20261031/README.md)
+extends actual middleware coverage to the newer research/Decision Board/dated
+routes: 287 synthetic-identity HTTP observations and a four-phase isolated
+regional-route code rollback/reapply pass (21 combined tests). Compiled checks
+cover four Planning scope cases, eight valid/87 rejected drafts, weighted/legacy
+round-trip, 33 ordinary capacity and 58 dated capacity cases. Types/lint pass.
+Native Admin inspection found a blank territory selector when the requested
+scope vanished from refreshed choices; the renderer now preserves an explicit
+unavailable option instead of silently selecting All. Final compiled regression
+passes; native verification of the repaired state remains open. After an
+interruption, fresh browser access reported disabled in Work settings. Broader
+native/device/all-role/hosted rollback and human/publication gates remain open;
+no original-objective score, real identity, warehouse or approval change.
+
+## Gold-backed regional PHP review completed — 31 October 2026
+
+[Regional PHP integration](../outputs/wp4_regional_php_ui_20261031/README.md)
+completes the previously handed-off research consumer: immutable Gold candidate,
+fresh-source gateway reconciliation, authenticated API, separate Forecast panel
+and attributable review CSV. One candidate insertion, exact readback and a
+zero-insert retry passed. CALABARZON retains 1,980 retrospective cases and 198
+score groups; incomplete MIMAROPA/Bicol remain unavailable. The panel exposes
+842 unreviewed source records in the registered CALABARZON window and preserves
+missing recipes, development-only selection and unpublished status.
+
+Fresh checks: 35 scoped backend/compiled frontend regressions, workspace/script
+types, frontend lint, 198 actual-handler views, eight native Admin states and
+seven actual CSV downloads (including narrow view). The independent receipt
+records numerical/export reconciliation. Earlier 34 Python tests and 29,524
+territorial-study assertions remain dated evidence, not newly executed here.
+This closes the regional PHP review implementation, not territorial medicine-unit
+forecasting, operational activation, broad all-role/rollback QA, publication,
+client/SUS or adviser acceptance. No original-objective score is increased.
+
 ## Territorial financial research and prospective gate check — 31 October 2026
 
 [Fresh territorial research](../outputs/wp4_territorial_research_20261031/README.md)
@@ -3363,7 +3556,7 @@ business/model/academic gates remain open. Next project lead reviews the repaire
 workflow; writing owner integrates consistent Chapters1–5 while separate data/
 model work retains its current owners and dependencies.
 
-## Step3 pilot revalidated; historical evidence still required —17 October2026
+## Step3 pilot revalidated; historical evidence still required —17 October 2026
 
 [Fresh pilot packet](../outputs/pilot_evidence_step3_20261017/README.md) revalidates
 TRIVASC35MG MR ×QUEZON in pinned fact20:165 original2021–2023 rows,164 positive
@@ -3377,7 +3570,7 @@ presentation/date range. Step3 is NOT complete until actual evidence decisions
 exist; no quantity fit/input publication follows from assessment completion.
 No master/source/schema/model/server or remote writes. Root Analyst self-review.
 
-## Step2 independent approval software bridge complete —17 October2026
+## Step2 independent approval software bridge complete —17 October 2026
 
 [Bridge/evidence](../outputs/product_approval_bridge_20261017/README.md) carries
 5 separate controlled-master states and scoped evidence into4561 offline current-
@@ -3396,7 +3589,7 @@ Step2 software contract done; actual Step3 owner evidence and governed deploymen
 remain open. Input is exact prior Step1 fact20 capture, not a fresh warehouse
 query. No data/model/app/server/remote mutation. Root Analyst self-review.
 
-## Step1 current-Gold product-policy adapter complete —17 October2026
+## Step1 current-Gold product-policy adapter complete —17 October 2026
 
 [Implementation/evidence](../outputs/current_gold_product_adapter_20261017/README.md)
 provides a reusable offline adapter/job and fresh pinned fact20 capture.
@@ -3529,7 +3722,7 @@ review of original-versus-implemented scope and named source/acceptance inputs.
 Backup/tooling/deployment gates remain separate release work, not the default
 next analytics prerequisite. Root sequential Analyst/QA self-review.
 
-## Local backup/restore rehearsal passes; managed recovery gate open —17 October2026
+## Local backup/restore rehearsal passes; managed recovery gate open —17 October 2026
 
 The [rehearsal](../outputs/backup_restore_20261017/README.md) passes23 native
 PostgreSQL16.15 synthetic checks: actual migration chain, full custom archive,
@@ -3549,7 +3742,7 @@ protected full backup/storage/access and RPO/RTO decisions remain needed before
 managed recovery acceptance. Broader release, T05 and original study/model gates
 are unchanged. Root sequential DevOps/Database/QA self-review.
 
-## Isolated gateway role matrix verified —17 October2026
+## Isolated gateway role matrix verified —17 October 2026
 
 The [role matrix packet](../outputs/role_matrix_20261017/README.md) verifies
 135 new HTTP requests across admin/manager/analyst/viewer, absent/invalid/unlinked/
@@ -3568,7 +3761,7 @@ revocation/load/restore acceptance. Next QA/release/database outcome is isolated
 backup/restore readiness. T05 upstream and original medicine/model/business/
 academic gates remain open; measured predictive performance is unchanged.
 
-## Post-walkthrough tooling reassessed; role matrix next —17 October2026
+## Post-walkthrough tooling reassessed; role matrix next —17 October 2026
 
 The [remaining-release review](../outputs/release_next_20261017/README.md)
 freshly verifies frontend/backend production audits at zero known vulnerabilities.
@@ -3586,7 +3779,7 @@ and business/academic acceptance retain separate owners/gates. Five guided local
 steps remain done; full T09/project release remains open. No new application tests
 or builds were necessary for this read-only registry/evidence review.
 
-## Five guided walkthrough steps complete; release gates remain —17 October2026
+## Five guided walkthrough steps complete; release gates remain —17 October 2026
 
 The [Step5 consolidated handoff](../outputs/t09_modules_20261017/step5-WALKTHROUGH_HANDOFF.md)
 closes the five-step local walkthrough within its implemented scope. Fresh14

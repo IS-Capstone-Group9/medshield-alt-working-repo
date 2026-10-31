@@ -199,7 +199,7 @@ export function operatingTemplate(current:OperatingScope,today=manilaToday()){
   products:current.items.map(row=>({product:row.product,unit_label:'',stock_total:null,protected_reserve:null,batches:[],receipts:[],horizon_end:null,demand_calendar:[],proposed_receipts:[],purchase_constraints:null}))}
 }
 
-export function installOperatingInputReview(root:HTMLElement,serverReview?:(body:unknown)=>Promise<unknown>,serverSelect?:(body:unknown)=>Promise<unknown>){
+export function installOperatingInputReview(root:HTMLElement,serverReview?:(body:unknown,options:{signal:AbortSignal})=>Promise<unknown>,serverSelect?:(body:unknown,options:{signal:AbortSignal})=>Promise<unknown>){
  const target=root.querySelector('#planInputs');if(!target)return()=>{}
  const panel=document.createElement('details');panel.style.cssText='margin:16px 0;line-height:1.6;max-width:100%;overflow-wrap:anywhere'
  panel.innerHTML='<summary>Dated stock, receipt and demand timeline review</summary><p>Download a template for this shortlist and enter batch/receipt records in one stated product unit. Optionally set horizon_end and demand_calendar with one explicit quantity for every day from the snapshot date, including zeros (maximum 366 days). Add up to five proposed_receipts per product (receipt_id, units, expected_on, expires_on) to compare each lot alone and all lots together against the same baseline. Individual effects must not be added. Costs, budget and supplier limits are not checked by this comparison. Import for structural review and a FEFO timeline scenario. Expiry is unavailable from the start of its date; expected receipts are assumed released at the start of their date. Daily demand consumes earliest-expiring stock while protecting reserve; unmet demand is not carried forward. This does not verify inputs, change allocation, measure expiry losses or approve purchases. Keep personal data and secrets out of references.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" data-supply-template>Download snapshot template</button><button type="button" class="btn btn-secondary" data-supply-import>Review entered snapshot</button><button type="button" class="btn btn-secondary" data-supply-export disabled>Export review record</button><input type="file" data-supply-file accept=".json,application/json" hidden></div><p data-supply-status role="status"></p><ul data-supply-findings></ul>'
@@ -215,7 +215,8 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
  const selectButton=document.createElement('button');selectButton.type='button';selectButton.className='btn btn-secondary';selectButton.textContent='Select dated purchase quantities';selectButton.disabled=true
  const selectStatus=document.createElement('p');selectStatus.setAttribute('role','status');panel.append(selectButton,selectStatus)
  const selectHelp=document.createElement('p');selectHelp.textContent='Selection requires exactly one proposed dated receipt slot per product. Add selection_max_packs (0–20, within supplier cap) and selection_weight (0–100) in each purchase_constraints record. It searches quantities within those bounds to maximize entered-weighted fulfillment, then minimize spend. It does not optimize dates/suppliers or change planning inputs. Unverified assumptions; no procurement approval.';panel.append(selectHelp)
- const clear=()=>{sequence++;review=null;snapshot=null;serverResult=null;selectionResult=null;signature='';serverButton.disabled=true;selectButton.disabled=true;serverStatus.textContent='';selectStatus.textContent='';findings.replaceChildren();exportButton.disabled=true;status.textContent='No current dated-input review. Reimport after changing planning inputs or scope.'}
+ let reviewController:AbortController|null=null,selectController:AbortController|null=null
+ const clear=()=>{sequence++;reviewController?.abort();selectController?.abort();reviewController=null;selectController=null;review=null;snapshot=null;serverResult=null;selectionResult=null;signature='';serverButton.disabled=true;selectButton.disabled=true;serverStatus.textContent='';selectStatus.textContent='';findings.replaceChildren();exportButton.disabled=true;status.textContent='No current dated-input review. Reimport after changing planning inputs or scope.'}
  const download=(data:unknown,name:string)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  el('[data-supply-template]').addEventListener('click',()=>{try{download(operatingTemplate(request()),'medshield-operating-snapshot-template.json')}catch(e){status.textContent=e instanceof Error?e.message:'Template unavailable'}})
  el('[data-supply-import]').addEventListener('click',()=>file.click())
@@ -245,25 +246,25 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
    status.textContent='Structural checks passed; source documents and product units remain unverified. Snapshot age: '+result.snapshot_age_days+' days. Planning values unchanged. '+(result.purchase_capacity_constraint?'Entered purchase capacity: '+result.purchase_capacity_constraint.units+' '+result.purchase_capacity_constraint.unit_label+' (Assumed); gateway checks full-pack usage with budget, expiry and service limits.':'Purchase capacity not entered; no shared dated cap.');exportButton.disabled=false
   }catch(e){if(!disposed&&turn===sequence){review=null;findings.replaceChildren();exportButton.disabled=true;status.textContent=e instanceof Error?e.message:'Snapshot review failed'}}finally{file.value=''}
  })()})
- serverButton.addEventListener('click',()=>{void(async()=>{const turn=sequence;serverResult=null;serverStatus.textContent='Checking the fixed plan against current source, budget and entered limits…';serverButton.disabled=true
+ serverButton.addEventListener('click',()=>{void(async()=>{reviewController?.abort();const controller=new AbortController();reviewController=controller;const turn=sequence;serverResult=null;serverStatus.textContent='Checking the fixed plan against current source, budget and entered limits…';serverButton.disabled=true
   try{
    if(!review||!snapshot||!serverReview||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before server review.')
-   const result=await serverReview({acknowledged:true,snapshot})
-   if(disposed||turn!==sequence)return
+   const result=await serverReview({acknowledged:true,snapshot},{signal:controller.signal})
+   if(disposed||controller.signal.aborted||turn!==sequence)return
    if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
    const r=result as {status?:string;checksum?:string;spend_php?:string;budget_php?:string;conflicts?:string[];objective_optimized?:boolean;procurement_execution_approved?:boolean;source_inputs_verified?:boolean;expiry_outcome_measured?:boolean}
    if(!['DATED_FIXED_PLAN_FEASIBLE','DATED_FIXED_PLAN_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||!/^\d+\.\d{2}$/.test(r.spend_php??'')||!/^\d+\.\d{2}$/.test(r.budget_php??'')||!Array.isArray(r.conflicts)||!r.conflicts.every(v=>typeof v==='string')||r.objective_optimized!==false||r.procurement_execution_approved!==false||r.source_inputs_verified!==false||r.expiry_outcome_measured!==false)throw Error('Invalid dated-plan response.')
    if((r.status==='DATED_FIXED_PLAN_FEASIBLE')!==!r.conflicts.length)throw Error('Inconsistent dated-plan feasibility and conflicts.')
    const capacitySummary=capacityReadback(result,snapshot,false)
    serverResult=result;serverStatus.textContent=r.status+' · entered spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+capacitySummary+' '+(r.conflicts?.join('; ')||'Fixed plan satisfies the entered constraints; no optimum or operational approval.')
-  }catch(error){if(!disposed&&turn===sequence){serverResult=null;serverStatus.textContent=(error instanceof Error?error.message:'Server dated review unavailable')+' No prior server result substituted.'}}
-  finally{if(!disposed&&turn===sequence)serverButton.disabled=!review||!serverReview}
+  }catch(error){if(!disposed&&!controller.signal.aborted&&turn===sequence){serverResult=null;serverStatus.textContent=(error instanceof Error?error.message:'Server dated review unavailable')+' No prior server result substituted.'}}
+  finally{if(!disposed&&!controller.signal.aborted&&turn===sequence)serverButton.disabled=!review||!serverReview}
  })()})
- selectButton.addEventListener('click',()=>{void(async()=>{const turn=sequence;selectionResult=null;selectButton.disabled=true;selectStatus.textContent='Selecting dated quantities under the entered constraints…'
+ selectButton.addEventListener('click',()=>{void(async()=>{selectController?.abort();const controller=new AbortController();selectController=controller;const turn=sequence;selectionResult=null;selectButton.disabled=true;selectStatus.textContent='Selecting dated quantities under the entered constraints…'
   try{
    if(!review||!snapshot||!serverSelect||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before selection.')
-   const result=await serverSelect({acknowledged:true,snapshot})
-   if(disposed||turn!==sequence)return
+   const result=await serverSelect({acknowledged:true,snapshot},{signal:controller.signal})
+   if(disposed||controller.signal.aborted||turn!==sequence)return
    if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
    const r=result as {status?:string;checksum?:string;proof_status?:string;weighted_fulfillment_pct?:number;absolute_gap_pp?:number;spend_php?:string;budget_php?:string;rows?:Array<{product:string;proposed_packs:number}>;conflicts?:string[];source_inputs_verified?:boolean;procurement_execution_approved?:boolean;expiry_outcome_measured?:boolean}
    if(!['DATED_SELECTION_RESULT','DATED_SELECTION_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||r.source_inputs_verified!==false||r.procurement_execution_approved!==false||r.expiry_outcome_measured!==false||!Array.isArray(r.rows)||!Array.isArray(r.conflicts)||!['optimal','feasible_bound','infeasible'].includes(r.proof_status??''))throw Error('Invalid dated selection response.')
@@ -274,8 +275,8 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
     selectStatus.textContent=(r.proof_status==='optimal'?'Optimal within the entered quantity domain. ':'Feasible selection; optimality not proved. ')+'Weighted fulfillment '+Number(r.weighted_fulfillment_pct).toFixed(2)+'%; gap '+(Number(r.absolute_gap_pp)>0&&Number(r.absolute_gap_pp)<.01?'<0.01':Number(r.absolute_gap_pp).toFixed(2))+' percentage points; spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+r.rows.map(row=>row.product+': '+row.proposed_packs+' packs').join('; ')+'. '+capacitySummary+' Entered assumptions; no order is placed. Export includes selected dated inputs.'
    }
    selectionResult=result
-  }catch(error){if(!disposed&&turn===sequence){selectionResult=null;selectStatus.textContent=(error instanceof Error?error.message:'Dated selection unavailable')+' No previous selection substituted.'}}
-  finally{if(!disposed&&turn===sequence)selectButton.disabled=!review||!serverSelect}
+  }catch(error){if(!disposed&&!controller.signal.aborted&&turn===sequence){selectionResult=null;selectStatus.textContent=(error instanceof Error?error.message:'Dated selection unavailable')+' No previous selection substituted.'}}
+  finally{if(!disposed&&!controller.signal.aborted&&turn===sequence)selectButton.disabled=!review||!serverSelect}
  })()})
  exportButton.addEventListener('click',()=>{try{if(!review)return;if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on){clear();return}download({...review,entered_snapshot:snapshot,server_dated_plan_review:serverResult,server_dated_purchase_selection:selectionResult},'medshield-operating-snapshot-review.json')}catch{clear();status.textContent='Current planning source is unavailable; restore it and reimport the snapshot.'}})
  window.addEventListener('medshield:plan-invalidated',clear)

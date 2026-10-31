@@ -49,6 +49,12 @@ export function validTournamentResearch(input:unknown):input is TournamentResear
       ||!['last_value','seasonal_naive','mean_6'].every(m=>d.models.includes(m))
       ||!Array.isArray(d.points)||d.points.length!==1980||!Array.isArray(d.groups)||d.groups.length!==198
       ||!Array.isArray(d.limitations)||!d.limitations.every(v=>typeof v==='string')||!Array.isArray(d.selections)||d.selections.length!==3)return false
+    return validTournamentScores(d)
+  }catch{return false}
+}
+/** Shared calendar, score and development-selection validation for PHP research panels. */
+export function validTournamentScores(d:Pick<TournamentResearch,'points'|'models'|'leads'|'stages'|'groups'|'selections'>):boolean{
+ try{
     const seen=new Set<string>(),actuals=new Map<string,number>()
     for(const p of d.points){
       if(!p||!d.models.includes(p.model_id)||!stages.includes(p.stage)||!d.leads.includes(p.lead_months)
@@ -130,17 +136,18 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
     el('source').textContent=`Gold ${d.source.storage_id} · Dataset ${d.source.dataset_id} · Fact Delta ${d.source.fact_version} · Artifact SHA-256 ${d.source.artifact_sha256} · Registration SHA-256 ${d.source.registration_sha256} · Execution ${d.source.execution_at}`
     el('limits').textContent=d.limitations.join(' ');download.disabled=false
   }
+  let loadController: AbortController | null = null
   const load=async()=>{
-    if(disposed||loading)return;loading=true;loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched tournament research…'
-    try{const value=await getJson<unknown>('/api/sales/tournament-research');if(disposed||request!==sequence)return;if(!validTournamentResearch(value))throw Error('Invalid tournament');data=value;
+    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched tournament research…'
+    try{const value=await getJson<unknown>('/api/sales/tournament-research',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validTournamentResearch(value))throw Error('Invalid tournament');data=value;
       for(const s of stages)stage.add(new Option(stageLabels[s],s));stage.value='inspected_extension';lead.value='1';for(const m of data.models)model.add(new Option(m,m));model.value=data.selections[0].model_id;stage.disabled=false;lead.disabled=false;model.disabled=false;render()
     }catch{if(!disposed&&request===sequence){clear();el('status').textContent='Tournament research unavailable. Reload to retry; no substitute or previous results are shown.'}}
     finally{if(!disposed&&request===sequence){loading=false;reload.disabled=false}}
   }
   const exportCsv=()=>{if(!data||download.disabled||loading)return;const records=tournamentCsvRecords(data,stage.value as Stage,Number(lead.value),model.value);const quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`medshield-tournament-${stage.value}-lead-${lead.value}-${model.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  const invalidate=()=>{sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload tournament research before review or export.'}
+  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload tournament research before review or export.'}
   const maybeLoad=()=>{if(!loaded&&host.closest('.page')?.classList.contains('active'))void load()}
   const observer=new MutationObserver(maybeLoad);observer.observe(host.closest('.page')??host,{attributes:true,attributeFilter:['class']})
   stage.addEventListener('change',render);lead.addEventListener('change',()=>{if(data)model.value=data.selections.find(s=>s.lead_months===Number(lead.value))!.model_id;render()});model.addEventListener('change',render);reload.addEventListener('click',()=>void load());download.addEventListener('click',exportCsv);root.addEventListener('medshield:source-reloaded',invalidate);maybeLoad()
-  return()=>{disposed=true;sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
+  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
 }

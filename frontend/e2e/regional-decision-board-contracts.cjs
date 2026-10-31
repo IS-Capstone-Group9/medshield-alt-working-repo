@@ -14,7 +14,7 @@ class NodeModel{
 }
 let panel,offline=false,hold,calls=0;const events={},blobs=[]
 const rootModel={querySelector:()=>({append:n=>{panel=n}}),addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
-const model={};const context=vm.createContext({exports:model,require:()=>({getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return fixture}}),
+const model={};const context=vm.createContext({AbortController,exports:model,require:()=>({getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return fixture}}),
  document:{createElement:t=>new NodeModel(t)},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}})
 vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/regional-decision-board.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,context)
 const el=n=>panel.querySelector('[data-board-'+n+']'),settle=()=>new Promise(r=>setImmediate(r))

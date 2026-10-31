@@ -66,11 +66,12 @@ export function installAreaPriorityPanel(root:HTMLElement){
     el('Source').textContent=`Gold ${source.fact_table} @ ${source.fact_version}; dataset ${source.dataset_id}; mapping ${source.mapping_sha256}; monthly controls ${source.current_monthly_sha256}. Nine delivery-label confirmations are retained; channel labels are not promoted to geography. Financial publication and forecasting remain unapproved.`
     year.disabled=false;region.disabled=false;download.disabled=false
   }
+  let loadController: AbortController | null = null
   const load=async()=>{
     if(disposed||loading)return
-    loading=true;const request=++sequence,previousYear=year.value;clear();el('Status').textContent='Loading confirmed area source…'
+    loading=true;loadController?.abort();loadController=new AbortController();const request=++sequence,previousYear=year.value;clear();el('Status').textContent='Loading confirmed area source…'
     try{
-      const value=await getJson<AreaPriorityData>('/api/sales/confirmed-area-priority')
+      const value=await getJson<AreaPriorityData>('/api/sales/confirmed-area-priority',{signal:loadController.signal})
       if(disposed||request!==sequence)return
       if(!validAreaPriority(value))throw Error('Invalid area source')
       data=value;year.replaceChildren();year.add(new Option('Full recorded history','all'))
@@ -78,7 +79,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
       year.value=previousYear==='all'||years.includes(previousYear)?previousYear:years.at(-1)!
       render()
     }catch{if(!disposed&&request===sequence){clear();el('Status').textContent='Confirmed area review unavailable. Reload to retry; no legacy, local or demonstration values were substituted.'}}
-    finally{loading=false}
+    finally{if(!disposed&&request===sequence)loading=false}
   }
   year.addEventListener('change',render);region.addEventListener('change',render);el('Reload').addEventListener('click',()=>void load())
   download.addEventListener('click',()=>{if(!data||download.disabled)return;const url=URL.createObjectURL(new Blob([areaPriorityCsv(data,year.value,region.value)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-confirmed-areas-${region.value}-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
@@ -86,5 +87,5 @@ export function installAreaPriorityPanel(root:HTMLElement){
   root.addEventListener('click',activate)
   root.addEventListener('keydown',activate)
   if(host.classList.contains('active'))void load()
-  return()=>{disposed=true;sequence++;root.removeEventListener('click',activate);root.removeEventListener('keydown',activate);panel.remove();if(legacy){legacy.hidden=wasHidden??false;if(previousDisplay)legacy.style.setProperty('display',previousDisplay,previousPriority);else legacy.style.removeProperty('display')}}
+  return()=>{disposed=true;loadController?.abort();sequence++;root.removeEventListener('click',activate);root.removeEventListener('keydown',activate);panel.remove();if(legacy){legacy.hidden=wasHidden??false;if(previousDisplay)legacy.style.setProperty('display',previousDisplay,previousPriority);else legacy.style.removeProperty('display')}}
 }

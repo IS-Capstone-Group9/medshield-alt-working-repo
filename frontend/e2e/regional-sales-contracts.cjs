@@ -25,8 +25,8 @@ class NodeModel{
 }
 class ChartModel{constructor(canvas,config){this.config=config;charts.push(this)}destroy(){this.destroyed=true}resize(){}}
 const compile=(file,context)=>vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,file),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,context)
-const model={};compile('frontend/services/api/regional-sales-model.ts',vm.createContext({exports:model}))
-const api={},context=vm.createContext({exports:api,require:name=>{
+const model={};compile('frontend/services/api/regional-sales-model.ts',vm.createContext({AbortController,exports:model}))
+const api={},context=vm.createContext({AbortController,exports:api,require:name=>{
   if(name==='chart.js/auto')return {__esModule:true,default:ChartModel}
   if(name==='./regional-sales-model')return model
   assert.equal(name,'./api-client');return{getJson:async endpoint=>{if(hold)await hold;if(endpoint==='/api/sales/regional-stl-review'){assert.ok(stlMode);if(stlOffline)throw Error('STL unavailable');return stlResponse}assert.equal(endpoint,'/api/sales/regional-source-review');if(offline)throw Error('warehouse offline');return response}}

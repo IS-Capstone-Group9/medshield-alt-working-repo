@@ -152,12 +152,13 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
   const table=panel.querySelector<HTMLTableElement>('[data-board-table]')!
   let data:DecisionBoardResponse|null=null,loading=false,loaded=false,disposed=false,sequence=0
   const clear=()=>{data=null;exportButton.disabled=true;table.replaceChildren();source.replaceChildren();limits.replaceChildren()}
+  let loadController: AbortController | null = null
   const load=async()=>{
     if(disposed||loading)return
-    loading=true;loaded=true;loadButton.disabled=true;clear();status.textContent='Loading source-matched regional review…'
+    loading=true;loadController?.abort();loadController=new AbortController();loaded=true;loadButton.disabled=true;clear();status.textContent='Loading source-matched regional review…'
     const request=++sequence
     try{
-      const value=await getJson<unknown>('/api/sales/regional-decision-board')
+      const value=await getJson<unknown>('/api/sales/regional-decision-board',{signal:loadController.signal})
       if(disposed||request!==sequence)return
       if(!validRegionalDecisionBoard(value))throw Error('Invalid decision board')
       data=value
@@ -182,9 +183,9 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
     setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load()}
-  const invalidate=()=>{sequence++;loading=false;loaded=false;loadButton.disabled=false;clear();status.textContent='Source changed. Reload the decision board before reviewing or exporting.'}
+  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;loadButton.disabled=false;clear();status.textContent='Source changed. Reload the decision board before reviewing or exporting.'}
   loadButton.addEventListener('click',load);exportButton.addEventListener('click',download)
   root.addEventListener('medshield:sales-output-change',activate);root.addEventListener('medshield:source-reloaded',invalidate)
-  return()=>{disposed=true;sequence++;clear();root.removeEventListener('medshield:sales-output-change',activate);
+  return()=>{disposed=true;loadController?.abort();sequence++;clear();root.removeEventListener('medshield:sales-output-change',activate);
     root.removeEventListener('medshield:source-reloaded',invalidate);panel.remove()}
 }

@@ -102,10 +102,13 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
     const identity=document.createElement('p');identity.textContent='Sales dataset '+data.release.dataset_id+' · source fact '+data.release.fact_delta_version+' · financial release '+(data.release.financial_publication?.publication_id??'candidate')+'. PAGASA version '+data.sources.pagasa.version+'. Context checksum '+data.checksum+'. NASA last fetched '+(data.sources.nasa.last_fetched_at??'Unavailable')+'.';sources.append(identity)
     exportButton.disabled=false
   }
+  let loadController: AbortController | null = null
   async function refresh(){
+    if(disposed)return
+    loadController?.abort();loadController=new AbortController()
     const request=++sequence;data=null;clear();element('historicalContextStatus').textContent='Loading historical sources from Databricks…'
     try{
-      const value=await getJson<HistoricalComparison>('/api/sales/historical-context')
+      const value=await getJson<HistoricalComparison>('/api/sales/historical-context',{signal:loadController.signal})
       if(disposed||request!==sequence)return
       if(value.scope?.territory!=='Quezon'||value.scope.buyer_scope!=='All'||value.scope.start!=='2017-01'||value.scope.end!=='2025-12'||value.scope.alignment!=='same_calendar_month'||value.rows?.length!==108||!value.sources||!value.release)throw new Error('Invalid historical contract')
       const expected=Array.from({length:108},(_,i)=>(2017+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0'))
@@ -117,5 +120,5 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
   const onExport=()=>{if(!data)return;const url=URL.createObjectURL(new Blob([historicalComparisonCsv(data,select.value)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='medshield-historical-Quezon-'+select.value+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   select.addEventListener('change',onYear);exportButton.addEventListener('click',onExport);element('historicalContextReload').addEventListener('click',onReload)
   root.addEventListener('medshield:sales-output-change',onTab)
-  return()=>{disposed=true;++sequence;clear();select.removeEventListener('change',onYear);exportButton.removeEventListener('click',onExport);element('historicalContextReload').removeEventListener('click',onReload);root.removeEventListener('medshield:sales-output-change',onTab);section.remove()}
+  return()=>{disposed=true;loadController?.abort();++sequence;clear();select.removeEventListener('change',onYear);exportButton.removeEventListener('click',onExport);element('historicalContextReload').removeEventListener('click',onReload);root.removeEventListener('medshield:sales-output-change',onTab);section.remove()}
 }

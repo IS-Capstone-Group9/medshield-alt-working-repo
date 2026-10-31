@@ -47,7 +47,18 @@ class OriginalRollingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'development cases only'):
             rolling.select_development(contaminated, configs)
 
-    def test_actual_schedule_isolates_origin_inputs_freezes_before_audits_and_reuses_only_identical_fits(self):
+    def test_frozen_registration_rejects_adapter_drift_before_any_fit(self):
+        protocol = json.loads(PROTOCOL.read_bytes())
+        changed = dict(protocol['existing_adapter_code_hashes'], **{'engine.py': '0' * 64})
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'not-created'
+            with patch.object(rolling, 'code_hashes', return_value=changed), patch.object(rolling, 'forecast') as forecast:
+                with self.assertRaisesRegex(ValueError, 'source/code identity differs'):
+                    rolling.prepare(PROTOCOL, SOURCE, LIVE, output)
+                forecast.assert_not_called()
+            self.assertFalse(output.exists())
+
+    def test_mocked_schedule_isolates_origin_inputs_freezes_before_audits_and_reuses_only_identical_fits(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             calls = []
@@ -65,7 +76,16 @@ class OriginalRollingTests(unittest.TestCase):
                     return {}, 'optimizer_failed_explicit_test'
                 return {lead: training[origin] for lead in leads}, None
 
-            with patch.object(rolling, 'forecast', fake_forecast), redirect_stdout(io.StringIO()):
+            # This is a scheduling/failure/cache test with fake forecasts, not a new
+            # execution of the historical registered adapters. Exercise the exact
+            # frozen guard separately above; register the ACTUAL current runner
+            # identity so run/readback verification still detects code drift.
+            frozen_adapters = json.loads(PROTOCOL.read_bytes())['existing_adapter_code_hashes']
+            current_runner = rolling.runner_hashes()
+            with patch.object(rolling, 'forecast', fake_forecast), \
+                    patch.object(rolling, 'code_hashes', return_value=frozen_adapters), \
+                    patch.object(rolling, 'runner_hashes', return_value=current_runner), \
+                    redirect_stdout(io.StringIO()):
                 rolling.prepare(PROTOCOL, SOURCE, LIVE, output)
                 rolling.run(SOURCE, LIVE, output)
             report = json.loads((output / 'evaluation.json').read_bytes())

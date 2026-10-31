@@ -53,7 +53,20 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     observations.push({ actor, method, route, status: response.status })
     return { status: response.status, body: await response.json() as Record<string, any> }
   }
+  // New sales/external consumers share ordinary linked-role read access.
+  const researchRoutes = {
+    '/api/sales/regional-source-review': 'REGIONAL_REVIEW_UNAVAILABLE',
+    '/api/sales/regional-stl-review': 'REGIONAL_STL_UNAVAILABLE',
+    '/api/sales/regional-decision-board': 'REGIONAL_DECISION_BOARD_UNAVAILABLE',
+    '/api/sales/current-source-research': 'CURRENT_RESEARCH_UNAVAILABLE',
+    '/api/sales/rolling-source-research': 'ROLLING_RESEARCH_UNAVAILABLE',
+    '/api/sales/tournament-research': 'TOURNAMENT_RESEARCH_UNAVAILABLE',
+    '/api/sales/abc-research': 'ABC_RESEARCH_UNAVAILABLE',
+    '/api/sales/regional-php-research': 'REGIONAL_PHP_RESEARCH_UNAVAILABLE',
+  }
   const protectedRoutes: [string, string, unknown?][] = [
+    ...Object.keys(researchRoutes).map(route => ['GET', route] as [string, string]),
+    ['POST', '/api/sales/planning-dated-review', {}], ['POST', '/api/sales/planning-dated-select', {}],
     ['GET', '/api/summary'], ['GET', '/api/monthly'], ['GET', '/api/sales/sectors'], ['GET', '/api/sales/sector-trend'], ['GET', '/api/sales/predictive-research'],
     ['GET', '/api/sales/planning-shortlist'], ['POST', '/api/sales/planning-solve', {}], ['GET', '/api/audit'], ['POST', '/api/audit', {}],
     ['GET', '/api/integrations/databricks/status'], ['GET', '/api/integrations/databricks/external/status'],
@@ -118,6 +131,24 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
       const weather = await request(actor, '/api/weather/refresh', 'POST', { provider: 'invalid-fixture-provider' })
       assert.equal(weather.status, ['admin', 'analyst'].includes(actor) ? 400 : 403)
       if (weather.status === 403) assert.equal(weather.body.code, 'FORBIDDEN_ROLE')
+    })
+  }
+  for (const actor of ['admin', 'manager', 'analyst', 'viewer', 'metadata_admin']) {
+    await t.test(`${actor}: research reads fail closed and dated inputs validate without external writes`, async () => {
+      const before = await counts(child)
+      for (const [route, code] of Object.entries(researchRoutes)) {
+        const result = await request(actor, route)
+        assert.equal(result.status, 503, route); assert.equal(result.body.code, code)
+        assert.deepEqual(Object.keys(result.body).sort(), ['code', 'error'])
+        assert.ok(!JSON.stringify(result.body).includes('synthetic-publishable'))
+        assert.equal((await request(actor, route+'?year=2026')).status, 400)
+      }
+      for (const route of ['/api/sales/planning-dated-review', '/api/sales/planning-dated-select']) {
+        const result=await request(actor, route, 'POST', {})
+        assert.equal(result.status, 400); assert.equal(result.body.code, 'INVALID_DATABRICKS_QUERY')
+      }
+      const after=await counts(child)
+      for(const key of ['auditRead','auditAppend','authWrite','external'] as const) assert.equal(after[key],before[key])
     })
   }
   await t.test('metadata admin claim cannot elevate linked viewer role', async () => {

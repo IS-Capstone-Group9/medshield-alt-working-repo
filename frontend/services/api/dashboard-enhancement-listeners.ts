@@ -1,9 +1,11 @@
 import {financialScopeSelection, financialSelectionIsCurrent} from './financial-scope'
-import {getSalesLedgerExport} from './sales.service'
 import {
   loadSalesDataView,
+  cancelSalesViewRequests,
+  loadSalesLedgerExport,
   loadWeatherEffectView,
   refreshSelectedWeatherData,
+  cancelSelectedWeatherRefresh,
   refreshDashboardFromGateway,
   refreshDashboardModulesForPage,
   installCommonInteractions,
@@ -103,9 +105,17 @@ export function installDashboardEnhancements(
     if (nav && !nav.querySelector('[data-itemized-preview-link]')) {
       const link = document.createElement('a')
       link.href = '/itemized-preview'
-      link.textContent = 'Itemized sales preview'
+      link.className = 'nav-item'
+      link.setAttribute('aria-label', 'Itemized sales preview')
+      link.title = 'Itemized sales preview'
+      const icon = root.querySelector('#salesDataNavItem .nav-icon')?.cloneNode(true)
+      if (icon) link.append(icon)
+      const label = document.createElement('span')
+      label.className = 'nav-label'
+      label.textContent = 'Itemized sales preview'
+      link.append(label)
       link.dataset.itemizedPreviewLink = 'true'
-      Object.assign(link.style, {display: 'block', padding: '10px 12px', marginTop: '12px', color: '#cbd5e1', fontSize: '12px', borderTop: '1px solid #334155'})
+      Object.assign(link.style, {marginTop: '12px', textDecoration: 'none', borderTop: '1px solid #334155'})
       nav.append(link)
     }
   }
@@ -210,11 +220,12 @@ export function installDashboardEnhancements(
     const selection=financialScopeSelection()
     const pages=[...root.querySelectorAll<HTMLElement>('#page-overview,#page-revenue')]
     pages.forEach(page=>{page.style.visibility='hidden';page.setAttribute('aria-busy','true')})
+    cancelSalesViewRequests()
     salesState.requestRevision=(salesState.requestRevision||0)+1
     setSalesViewError(root,'Loading selected financial scope…')
     try {
-      await refreshDashboardFromGateway()
-      if(!financialSelectionIsCurrent(selection)) return
+      const applied = await refreshDashboardFromGateway()
+      if(applied === false || !financialSelectionIsCurrent(selection)) return
       pages.forEach(page=>{page.style.visibility='';page.removeAttribute('aria-busy')})
       updateSalesScopeStatus(root,(selection.scope==='combined_unreconciled'
         ?'Unreconciled arithmetic sum of itemized and contract entries. Overlap and additivity are unverified; this is not confirmed company sales. '
@@ -241,13 +252,13 @@ export function installDashboardEnhancements(
       const fingerprint=JSON.stringify(salesState)
       button.disabled=true
       try {
-        const blob=await getSalesLedgerExport(filters)
-        if(!financialSelectionIsCurrent(selection)||JSON.stringify(salesState)!==fingerprint) return
+        const blob=await loadSalesLedgerExport(filters)
+        if(!blob||!root.isConnected||!financialSelectionIsCurrent(selection)||JSON.stringify(salesState)!==fingerprint) return
         const url=URL.createObjectURL(blob),link=document.createElement('a')
         link.href=url;link.download='medshield-financial-ledger-'+selection.scope+'.csv';link.click()
         window.setTimeout(()=>URL.revokeObjectURL(url),1000)
       } catch(error) {
-        if(financialSelectionIsCurrent(selection)) {
+        if(root.isConnected&&financialSelectionIsCurrent(selection)&&JSON.stringify(salesState)===fingerprint) {
           const status=root.querySelector('#salesDataStatus')
           if(status) status.textContent=error instanceof Error?error.message:'Financial export unavailable.'
         }
@@ -417,6 +428,8 @@ export function installDashboardEnhancements(
 
   // Weather page controls and refresh triggers
   const refreshWeatherView = () => {
+    cancelSelectedWeatherRefresh()
+    syncProviderControls()
     loadWeatherEffectView(root).catch((error: unknown) => {
       const status = root.querySelector<HTMLElement>('#weatherEffectStatus')
       if (status) status.textContent = error instanceof Error ? error.message : 'Weather data could not be loaded.'

@@ -23,8 +23,8 @@ class NodeModel{
 }
 const exportsModel={}
 const robustnessModel={}
-vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/unit-research-robustness.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{exports:robustnessModel})
-const context=vm.createContext({exports:exportsModel,require:name=>{if(name==='chart.js/auto')return{__esModule:true,default:ChartModel};if(name==='./unit-research-robustness')return robustnessModel;assert.equal(name,'./api-client');return{getJson:async endpoint=>{
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/unit-research-robustness.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{AbortController,exports:robustnessModel})
+const context=vm.createContext({AbortController,exports:exportsModel,require:name=>{if(name==='chart.js/auto')return{__esModule:true,default:ChartModel};if(name==='./unit-research-robustness')return robustnessModel;assert.equal(name,'./api-client');return{getJson:async endpoint=>{
   assert.equal(endpoint,'/api/sales/unit-baseline-research');requests++;if(hold)await hold;if(offline)throw Error('source offline');return response
 }}},document:{createElement:tag=>new NodeModel(tag)},MutationObserver:class{observe(){}disconnect(){}},
   Blob:class{constructor(parts){this.parts=parts;blobs.push(this)}},URL:{createObjectURL:()=> 'isolated-csv',revokeObjectURL:()=>{}},setTimeout:()=>0})

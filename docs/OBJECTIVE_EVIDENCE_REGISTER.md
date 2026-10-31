@@ -1,5 +1,16 @@
 # MedShield objective, scope and evidence register
 
+## Regional PHP runtime evidence — 31 October 2026
+
+[Regional PHP review integration](../outputs/wp4_regional_php_ui_20261031/README.md)
+connects the retained territorial financial study to immutable Gold storage,
+fresh-source gateway validation and an authenticated Forecast chart/table/CSV.
+This closes its engineering consumer handoff. CALABARZON has 81 eligible months;
+MIMAROPA/Bicol remain incomplete. Source-quality counts, unavailable recipes,
+retrospective/partial evaluation and false approval/unit flags remain visible.
+Technical, native Admin and independent numerical/export evidence are retained;
+original O1–O5 clause scores and publication/human acceptance remain unchanged.
+
 ## Territorial financial research extension — 31 October 2026
 
 [Source-bound territorial research](../outputs/wp4_territorial_research_20261031/README.md)

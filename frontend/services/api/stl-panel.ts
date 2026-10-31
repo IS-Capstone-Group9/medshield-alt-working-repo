@@ -27,9 +27,10 @@ export function installStlPanel(root: HTMLElement): () => void {
   const title = document.createElement('h2'); title.textContent = 'Sales patterns across the full history — STL'
   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Checking validated Databricks STL…'
   section.append(title, status); host.append(section)
+  const controller = new AbortController()
   let disposed = false
   const charts: Chart[] = []
-  void getJson<StlResponse>('/api/seasonality/stl').then(data => {
+  void getJson<StlResponse>('/api/seasonality/stl',{signal:controller.signal}).then(data => {
     if (disposed) return
     const view = stlViewModel(data.rows)
     const investigate = (period: string) => {
@@ -108,5 +109,5 @@ export function installStlPanel(root: HTMLElement): () => void {
     for (const row of data.rows) { const tr = body.insertRow(); for (const value of [row.period, row.observed, row.trend, row.seasonal, row.residual]) tr.insertCell().textContent = typeof value === 'number' ? value.toLocaleString('en-PH', { maximumFractionDigits: 2 }) : value }
     scroll.append(table); details.append(summary, scroll); section.append(details)
   }).catch(() => { if (!disposed) status.textContent = 'STL is unavailable for this dataset version. Calendar-month averages are not STL. Financial reporting remains available; an authorized operator must publish validated components in Databricks.' })
-  return () => { disposed = true; charts.forEach(chart => chart.destroy()); section.remove() }
+  return () => { disposed = true; controller.abort(); charts.forEach(chart => chart.destroy()); section.remove() }
 }
