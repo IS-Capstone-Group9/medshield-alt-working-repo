@@ -82,7 +82,7 @@ export const DATABRICKS_SOURCE_PAGE = `
     <p id="sourcePageStatus" role="status">Source verification pending.</p>
     <button id="sourceRecheck" class="sales-primary-button" type="button" aria-describedby="sourceRecheckHelp">Recheck source</button>
     <p id="sourceRecheckHelp">Reloads this dashboard to check its configured data source. Save any entered scenario inputs first.</p>
-    <p>Sales files are loaded through the controlled Databricks pipeline. Direct dashboard uploads are unavailable.</p>
+    <p>Sales files are loaded through the controlled Databricks pipeline. Authorized users can submit a separate review candidate below when intake is configured.</p>
     <ol class="source-ingestion-steps">
       <li>The data operator validates files and preserves the source evidence.</li>
       <li>The pipeline prepares candidate records and runs quality checks.</li>
@@ -98,7 +98,7 @@ export const WEATHER_VALIDATION_PAGE = `
     <section class="uploaded-data-panel" aria-labelledby="weatherEffectTitle">
       <div class="uploaded-data-header">
         <div>
-          <div class="uploaded-data-title" id="weatherEffectTitle">Weather API Validation</div>
+          <h2 class="uploaded-data-title" id="weatherEffectTitle" style="margin:0;">Weather API Validation</h2>
           <div class="uploaded-data-copy">Compare PAGASA history with labeled NASA POWER / Open-Meteo proxies. Historical agreement does not establish forecast accuracy.</div>
         </div>
         <div class="sales-header-actions"><button class="sales-primary-button" id="weatherRefresh" type="button" disabled>Refresh selected API</button></div>
@@ -111,7 +111,7 @@ export const WEATHER_VALIDATION_PAGE = `
         <div class="uploaded-data-field"><label for="weatherColumns">Columns</label><select id="weatherColumns"><option value="compact">Compact</option><option value="full">Full evidence</option></select></div>
       </div>
       <div class="sales-note" id="weatherEffectStatus" aria-live="polite">Loading PAGASA observations from Databricks Gold.</div>
-      <div class="uploaded-data-table-wrap"><table class="uploaded-data-table" id="weatherEffectTable"><tbody><tr><td class="uploaded-data-empty">Loading Weather Metrics...</td></tr></tbody></table></div>
+      <div class="uploaded-data-table-wrap" role="region" tabindex="0" aria-label="Weather observations, scroll for all columns"><table class="uploaded-data-table" id="weatherEffectTable"><tbody><tr><td class="uploaded-data-empty">Loading Weather Metrics...</td></tr></tbody></table></div>
       <div class="uploaded-data-footer"><div class="uploaded-data-status" id="weatherEffectCount">Loading...</div></div>
       <details><summary>Coverage and interpretation</summary><p id="weatherEffectEvidence"></p><p>Compact shows available weather measurements. Full evidence includes empty measurements, derived indicators and sales matches. Missing values remain unavailable; historical agreement does not establish forecast accuracy.</p></details>
     </section>

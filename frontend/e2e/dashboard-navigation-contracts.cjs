@@ -25,7 +25,11 @@ for(const width of [390,760,769,824,1024,1025,1180,1181,1440]){
   assert.equal(sidebar.inert,true);assert.equal(attrs['aria-expanded'],'false')
   vm.runInContext('toggleNavigation()',context);assert.equal(classes.has('nav-open'),true);assert.equal(sidebar.inert,false);assert.equal(attrs['aria-expanded'],'true')
   document.activeElement=navItem;vm.runInContext('closeNavigation()',context);assert.equal(sidebar.inert,true);assert.equal(document.activeElement,button);assert.equal(attrs['aria-expanded'],'false')
- }else assert.equal(sidebar.inert,false)
+ }else {
+  assert.equal(sidebar.inert,false)
+  document.activeElement=navItem;vm.runInContext('closeNavigation()',context)
+  assert.equal(document.activeElement,navItem,'desktop close must preserve the available help opener')
+ }
  cases++
 }
 console.log(JSON.stringify({status:'PASS_COMPILED_NAVIGATION_BREAKPOINTS',cases,css_drawer_boundary:1024,checks:['script/CSS boundary parity','drawer toggle','closed drawer inert','expanded state','focus return on close']}))

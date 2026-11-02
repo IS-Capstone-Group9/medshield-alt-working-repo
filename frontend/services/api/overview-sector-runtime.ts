@@ -19,7 +19,7 @@ export function overviewSectorMonths(rows: SectorDay[], sector: string) {
 export const OVERVIEW_SECTOR_SCRIPT = `const overviewSectorMonths = ${overviewSectorMonths.toString()};` + String.raw`
 let overviewSectorData = null;
 let overviewBuyerSector = 'All';
-const overviewStudy = { startYear: 2017, endYear: 2025, label: 'Study period · 2017–2025' };
+const overviewStudy = { startYear: 2017, endYear: 2026, label: 'Study · Jan 2017–Sep 2026 (partial 2026)' };
 function overviewStudyActive() { return dashboardPageIsActive('overview') && descriptivePeriod === 'all' && Boolean(overviewSectorData); }
 function overviewScopedDays(sector = overviewBuyerSector) { if(dashboardPageIsActive('revenue')) sector='All'; return (overviewSectorData?.daily || []).filter(row => row.sector === sector); }
 function overviewScopedMonths(sector = overviewBuyerSector) { if(dashboardPageIsActive('revenue')) sector='All'; return overviewSectorMonths(overviewSectorData?.daily || [], sector); }
@@ -55,7 +55,8 @@ function overviewExportRows(sector = overviewBuyerSector) {
     comparison_mode: comparisonMode, displayed_measure: overviewTrendMeasure,
     mapping_status: 'proposed_review_pending',
     dataset_id: DATA.release?.dataset_id, fact_version: DATA.release?.fact_delta_version, policy_version: DATA.release?.policy_version,
-    study_scope: document.getElementById('analysisScopeSelect')?.value === 'capstone' ? 'Study 2017–2025' : 'All available years', selected_period: descriptivePeriodLabel(), recorded_data_scope: overviewStudy.label,
+    study_scope: document.getElementById('analysisScopeSelect')?.value === 'capstone' ? 'Study Jan 2017–Sep 2026' : 'All available years', selected_period: descriptivePeriodLabel(), recorded_data_scope: overviewStudy.label,
+    study_start: '2017-01-01', study_end: '2026-09-30', study_2026_status: 'partial_january_september', missing_observation_policy: 'unavailable_not_zero',
     source_review_status: overviewSectorData?.observations?.source_review_status || 'existing_source_contract' }));
 }
 function downloadOverviewCSV(rows, filename) {
@@ -71,7 +72,7 @@ function installOverviewSectorControls() {
   if (!page || document.getElementById('overviewBuyerSector')) return;
   const panel = document.createElement('section'); panel.id='overviewSectorControls'; panel.className='chart-card';
   panel.setAttribute('aria-label','Overview buyer sector and study scope');
-  panel.innerHTML='<div class="diagnostic-controls"><label id="overviewBuyerSectorControl">Buyer sector <select id="overviewBuyerSector"><option value="All">All sectors</option><option>Government</option><option>Private</option><option>Internal</option></select></label><strong id="overviewStudyPeriod">Study period · 2017–2025</strong><button type="button" class="btn btn-secondary" id="overviewTrendExport">Export sector CSV</button></div><p id="overviewSectorScope" role="status"></p><p>Buyer mapping · Review pending · 2026 actuals pending</p><details class="chart-method"><summary>Data and buyer mapping notes</summary><p>Totals use the client-provided sales records. Recorded sales and profit month counts are shown in the values tables. 2026 actual sales are pending client confirmation.</p><p>Buyer assignments are proposed and review pending. Geographic labels such as Quezon and Batangas currently map to Private; this does not verify individual buyer ownership. Original and adjusted-source records retain their provenance.</p></details>';
+  panel.innerHTML='<div class="diagnostic-controls"><label id="overviewBuyerSectorControl">Buyer sector <select id="overviewBuyerSector"><option value="All">All sectors</option><option>Government</option><option>Private</option><option>Internal</option></select></label><strong id="overviewStudyPeriod">Study · Jan 2017–Sep 2026 (partial 2026)</strong><button type="button" class="btn btn-secondary" id="overviewTrendExport">Export sector CSV</button></div><p id="overviewSectorScope" role="status"></p><p>Buyer mapping · Review pending · Study ends September 2026</p><details class="chart-method"><summary>Data and buyer mapping notes</summary><p>Totals use the client-provided sales records. Recorded sales and profit month counts are shown in the values tables. The study includes January–September 2026 only; missing observations remain unavailable, not zero. Recorded coverage does not establish complete company sales.</p><p>Buyer assignments are proposed and review pending. Geographic labels such as Quezon and Batangas currently map to Private; this does not verify individual buyer ownership. Original and adjusted-source records retain their provenance.</p></details>';
   const notes = page.querySelector('[data-overview-trend-notes]');
   if (notes) {
     panel.classList.remove('chart-card');
@@ -92,7 +93,7 @@ function renderOverviewSectorScope() {
     const notes = panel.querySelectorAll(':scope > p');
     if (notes[1]) notes[1].textContent = 'Buyer mapping · Review pending' + (overviewSectorData.observations.source_review_status === 'includes_unreviewed_source' ? ' · New source includes records awaiting review' : '');
     const detail = panel.querySelector('details p');
-    if (detail) detail.textContent = 'Totals use recorded delivery dates. Original study: 2017–2025. New source observations are descriptive candidates; reporting completeness and new product labels remain subject to review.';
+    if (detail) detail.textContent = 'Totals use recorded delivery dates. Current study: January 2017–September 2026; 2026 is partial and missing months remain unavailable. Source observations are descriptive candidates; reporting completeness and new product labels remain subject to review.';
   }
   const buyer=document.getElementById('overviewBuyerSector');
   if(buyer) {buyer.disabled=overviewSectorData?.source?.release?.financial_scope?.id!=='itemized';buyer.value=overviewBuyerSector;}

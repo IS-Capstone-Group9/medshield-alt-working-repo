@@ -77,6 +77,42 @@ MedShield should be treated as a SaaS-style decision-support system. Even during
 
 ## Current Controls
 
+Optional controlled intake (1 November 2026): Admin/Analyst routes under
+`/api/sales/ingestions` validate bounded UTF-8 CSV, audit intent before remote
+writes, preserve private immutable source evidence, and enforce owner/Admin
+readback. Reports require candidate/source identity and SHA256/byte checks;
+provider details are sanitized. Server-only configuration defaults disabled.
+Private volume/Job/schema ACLs and real role/cloud recovery still require
+deployment evidence. This is single-organization access, not a new tenant-isolation
+control; candidates cannot publish or replace a serving period. See
+[controlled intake](CONTROLLED_SALES_INTAKE.md).
+
+Read-only correction review additionally requires two same-owner candidate
+manifests, matching reference/policy, verified source bytes and reconciled report
+totals. Output contains aggregate controls and hashes only. The route has a4KiB
+JSON limit and10 reviews/15min; it does not write a provider, release approval or
+persisted attestation. Source completeness remains an explicitly unverified
+operator assertion. Browser downloads reject unknown/raw fields and mismatched
+financial/monthly controls. Real cloud/role acceptance remains separate.
+
+The offline `backend/scripts/verify-intake-correction.ts` command bounds saved JSON
+reads and validates nested fields,exact proposal controls and canonical SHA256.
+It does not load credentials,call providers,write acceptance or change its input.
+Pass is explicitly local integrity only;self-consistent rehashing cannot establish
+authentic source identity/completeness or approval. Retain fresh authenticated
+source/run/Delta and actual decision evidence separately. See the
+[handoff instructions](CONTROLLED_SALES_INTAKE.md#verify-a-saved-correction-handoff).
+
+Authenticated correction revalidation accepts at most2MiB saved-review JSON and
+10 requests/15min. It verifies integrity before reading private provider evidence,
+then recalculates using both current candidates and compares the plan hash.
+Owner/Admin access and same-source-account rules remain mandatory. Saved data
+never supplies a failed-source fallback; reads explicitly use no-store. No provider,
+release or acceptance write occurs. A matching response verifies only candidate
+source/controls during that request; completeness and serving-release/approval
+flags stay false. Browser state/receipt/downloads clear when inputs/source fail
+or change. The receipt is editable and is not a signed durable attestation.
+
 | Area | Control |
 |---|---|
 | Login | Frontend uses Supabase Auth email/password when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are configured. The gateway requires Supabase Auth by default and fails startup if its URL/key are incomplete. Local demo auth requires explicit `USE_SUPABASE=false` outside production. |

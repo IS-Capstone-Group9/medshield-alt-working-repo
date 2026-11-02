@@ -1,5 +1,405 @@
 # MedShield Current State
 
+## Proposed SO5 local integrated acceptance complete — 2 November 2026
+
+[Final integrated evidence](../outputs/so5_acceptance_20261102/README.md) binds one
+stable application-source snapshot, current Gold/model reader identities and
+18 distinct authenticated browser cases (17 initial passes plus the corrected
+settled-accessibility rerun).97 gateway fixture/auth checks and 11,283 independent
+source/model/native-CSV assertions pass; frontend/backend types and full lint pass.
+The only source drift is a test-only finite-animation/font wait for reliable
+contrast measurement; all runtime files remain unchanged. Proposed-scope SO5 now
+has 5/5 checklist credits; all five proposed bounded delivery rows total 25/25=100%.
+This does not accept original objectives, source completeness, model activation,
+operational benefit, production deployment or actual adviser/client signoff.
+Existing dashboard ABC remains its original frozen run; the separate SO2 extension
+is offline evidence, not a new runtime publication.
+
+
+## Proposed SO2 comparative evaluation closed — 2 November 2026
+
+The [separately declared retrospective extension](../outputs/so2_closeout_20261102/README.md)
+fits both original fixed XGBoost recipes on the original training-label partition
+through 2024 and reports the same 2025/partial-2026 cohorts as both baselines.
+Two saved fits, 1,400 predictions, 40 cohort summaries, 21 passing tests and 8,514
+independent checks are recorded. Depth-2's small 2025 macro-F1 gain accompanies
+lower A recall; partial-2026 class predictions equal persistence. Original
+validation selection remains prior_abc; source/runtime/model approvals unchanged.
+Proposed-scope SO2 checklist delivery is now 5/5; overall provisional proposed
+checklist is 24.5/25 (98%). Original objectives/scores and human acceptance remain
+separate. The existing dashboard binding represents the original run; the new
+extension is offline/report evidence, not a runtime update.
+
+## Delivery-area diagnostics and separate area STL — 2 November 2026
+
+The [all-nine-area overview and acceptance packet](../outputs/all_area_acceptance_20261102/README.md)
+adds visible coverage and keyboard history actions for every confirmed label,
+coverage CSVs, source-owner gap/mapping review inventory and working Chapter4/5
+integration. Its checks and release limitations are recorded separately from the
+earlier implementation evidence below. Source facts, mappings and approvals remain
+unchanged; unresolved coverage meaning remains with the source owner.
+
+[Implementation and evidence](../outputs/delivery_area_20261102/README.md) connect
+nine confirmed delivery labels to area-first Sales Diagnostic, common-period
+historical/YoY comparisons, paired margin/coverage and native CSVs. Three executed
+offline area/province STL windows have a separate immutable Gold candidate and
+authenticated source-validating reader. Weak/zero seasonality findings are retained.
+Fresh Gold conservation, focused tests, independent Decimal/STL/export checks and
+authenticated desktop/mobile browser flows are distinguished in the packet.
+Source/model pointers and false approval gates remain unchanged. No operational
+benefit, forecast activation, original-objective amendment or actual client/adviser
+acceptance is inferred.
+
+[Fresh area/STL QA follow-up](../outputs/area_stl_verification_20261102/README.md)
+waited for the concurrent implementation to finish, then checked its stable completed
+source snapshot: 30 focused backend cases, six distinct live
+desktop/mobile browser cases, 8,665 independent source/calendar/STL checks and
+480 current pair/STL downloaded-CSV assertions pass. All-nine-area history/coverage
+exports additionally pass 17,052 assertions and 1,200 checks over 90 comparison
+cases; overlapping categories are not a combined unique count. Named keyboard-focusable scroll
+regions repair the expanded area table accessibility defect. Backend/frontend
+types and frontend lint pass; the latest affected-source checkpoint is stable.
+This closes the prior named area/STL integration gap for that snapshot while
+human/full-release acceptance and all source/model publication gates remain open.
+
+## Current authenticated local dashboard verified — 2 November 2026
+
+[Integrated live evidence](../outputs/live_dashboard_acceptance_20261102/README.md)
+records 14 passing browser cases across current local sign-in/Gold checks:
+nine tabs at three widths, settled screenshots, keyboard/accessibility,
+browser-only source failure/recovery, API/chart/table/native CSV parity,
+January–September matched comparisons, diagnostic/complete-ledger exports and
+an explicit synthetic planning solve.
+Two presentation defects were repaired: definition-list semantics and forecast
+table-heading contrast. Types/lint and scoped evidence checks pass. Original
+dataset/version0 and all analytical/model/publication boundaries remain intact.
+This closes the named local source/browser/export verification gap, not production
+deployment, all-role/full-release or actual client/adviser acceptance. The
+[human review checklist](../outputs/live_dashboard_acceptance_20261102/REVIEW_CHECKLIST.md)
+is prepared and pending actual decisions. One earlier ABC export wait timed out;
+diagnostic/final runs pass, but its earlier transient cause was not established.
+QA investigates if it recurs. Existing services were preserved; paper deferred.
+The earlier source-hash check detected concurrent area/STL additions; they were
+preserved as dated drift. The fresh scoped follow-up above verifies the newer
+bound area/STL snapshot. Any subsequent edits retain their own affected checks.
+
+## Pinned original Gold read restored — 2 November 2026
+
+[Guarded retention recovery](../outputs/snapshot_retention_20261102/README.md)
+extends both retention properties of the original itemized table to 365 days.
+One metadata-only commit (version 3) preserves analytical version 0 and all
+receipt/source-key/count/financial identities. All nine checked live gateway
+readers pass; 28 focused tests and script/source types pass. An identical retry
+performs no write. This supersedes the earlier live Gold retention blocker below.
+Data operator reviews preservation by 26 September 2027. The current local
+signed-in/browser/native-export check is now recorded above; broader full-release
+and human acceptance remain separate gates;
+no data/model/pin/publication or manuscript change occurred.
+
+## System-first study alignment and verification — 2 November 2026
+
+[Implementation/evidence packet](../outputs/system_first_20261102/README.md)
+aligns the study preset and sector exports to January 2017–September 2026 while
+retaining dynamic later-year analysis and frozen historical experiments. Forecast
+tables now display actual saved unavailability reasons. Fresh retained-source,
+model-metric and synthetic planning checks plus isolated browser, gateway,
+type/lint and lifecycle checks pass within their named scopes. Exact results,
+dirty-tree identity, initial environment failures and verification-artifact side
+effects are recorded in the packet. The configured read-only live Gold status
+probe failed; a [read-only follow-up](../outputs/system_first_20261102/gold-diagnosis.md)
+identifies `DELTA_UNSUPPORTED_TIME_TRAVEL_BEYOND_DELETED_FILE_RETENTION_DURATION`
+with a 168-hour window. HTTP requests reached Databricks; a pinned snapshot read
+was rejected. Actual file deletion and current-table availability were not checked.
+The current local authenticated source-to-browser/export check is now recorded
+above; broader complete-release acceptance remains unverified. The retention
+outage is resolved by the recovery above. No source/model/pin/publication,
+original-objective score or manuscript change; paper remains deferred.
+
+## Five-surge investigation and advance-signal readiness — 2 November 2026
+
+[Executed investigation](../outputs/surge_signal_investigation_20261101/README.md)
+reconciles81months/243 exact financial,count and eligibility controls plus20
+signed dimension/day checks. Five requested months now have9,669 product,
+buyer/channel and joint contributions,74 daily aggregates and a30-label review
+queue;11 labels have prior brand-candidate evidence,none gains new identity/unit
+approval. SPEEDA contributesPHP7.92m to April2026's miss;SHARJVAX1500IU/0.7ML
+contributesPHP3.81975m to February2026. These localize recorded financial change,
+not business causes,verified customers or unconstrained demand.
+
+No verified advance-order/known-at/cancellation history was found in inspected
+original inputs. A header-only template and tested as-of validator are prepared;
+no timing-feature fit occurred. Fresh November2 readiness confirms the existing
+November1–3 window requires October history;no verified successor snapshot/custody
+is available in inspected evidence. No issue created. The occurrence candidate
+is absent from the existing frozen protocol;separate reviewed pre-issue design
+is required.23 focused tests and22,623 separate aggregate/hash checks pass.
+Source/business owner supplies permitted dated evidence;data operator supplies
+controlled snapshot/custody;model owner registers a distinct future comparison.
+Source/model/runtime/publication/paper/original scores and unmet10%/5% remain.
+
+## Completed-error occurrence calibration — 1 November 2026
+
+[Registered calibration study](../outputs/occurrence_calibration_20261101/README.md)
+tests mean/median residual and bounded-ratio correction of fixed alpha.3/beta.1
+using only completed prior targets. All90 new forecasts/240 points/24 groups
+complete without failure;69 monthly base forecasts are reconstructed from source.
+Development WAPE71.54/61.98/70.66% fails the unchanged gain/bias guard: median
+bias−35.84%, other gains insufficient. Inspected four-case extension mean/ratio
+WAPE53.39/54.27% improves on baseline56.53%, but audit worsens and later results
+cannot select a failed-development recipe. No new calibrator qualifies; earlier
+uncalibrated research candidate and runtime mean6 remain unchanged,10%/5% unmet.
+Ten tests and17,767 separate Decimal/source/cache/correction/metric checks pass,
+rebuilding161,413 product states. No fresh source/custody/prospective issue,
+runtime/source/model/publication/paper/score change. Analyst/model owner retains
+full results and later limits; prospective and input/identity gates remain open.
+
+## Occurrence initialization and rate follow-ups — 1 November 2026
+
+[Sequential exploratory studies](../outputs/occurrence_rates_20261101/README.md)
+test elapsed-financial-history initialization, then four separately registered
+rates after a68.28% WAPE/4.72% improvement near miss. TSB alpha.3/beta.1 passes
+the development guard: WAPE71.66→67.11%, MAE−6.3456%, normalized bias−2.84%.
+It is only a frozen research candidate: later audit WAPE60.17% vs baseline58.23%
+and extension70.02% vs56.53% regress, with large negative bias. Runtime mean6
+stays unchanged;10%/5% targets remain unmet. All recipes are retained, including
+lower-WAPE variants rejected for bias. These are repeated development/inspected
+historical comparisons, not untouched or prospective evidence. Eighteen tests
+pass; separate Decimal checks1,750,900/2,329,098 reconstruct both studies' states,
+210/240 points and21/24 full groups with zero failures. Previous405 source
+controls are inherited; current source/code hashes and sums verified, no new
+warehouse/custody attestation. No source/model/default/runtime/publication/paper/
+score change. Analyst/model owner retains exploratory candidate plus later
+regressions; prospective issue, data identity and acceptance gates remain open.
+
+## Product-occurrence forecast continuation — 1 November 2026
+
+[Registered positive-PHP occurrence study](../outputs/product_occurrence_20261101/README.md)
+executes three new TSB/SBA-style adapters at exact recorded product-label grain,
+then adds signed company corrections. All90 new forecasts/210 total points/21
+groups complete; development WAPE348.27/336.20/1293.21% is worse than mean6
+71.66%, so no promotion or10%/5% attainment. Fixed first-positive initialization
+and singleton-label forecast contributions remain explicit; this rejects these
+adapters, not every intermittent method or initialization. Original-source
+reconstruction passes405 exact controls across81 months. Eleven tests and
+1,750,900 separate Decimal/source/state/metric checks pass, including247,686
+saved product states. No fresh warehouse/prospective issue, source/model/runtime/
+publication/paper/score change. Analyst/model owner retains mean6; legitimate
+issue-time information and reviewed identity remain the next evidence needs.
+
+## Category forecast alternatives and scenarios executed — 1 November 2026
+
+[Source-bound offline study](../outputs/forecast_alternatives_20261101/README.md)
+tests three category recipes on the unchanged19/7/4 one-month PHP cases:
+240 points/24 groups, zero failures. Best development WAPE60.44% versus mean6
+71.66%, but −21.85% normalized bias fails the guard and later audit WAPE66.83%
+is worse than baseline58.23%. No challenger qualifies or reaches10%/5%; selection
+stays mean6. Advance order/contract timing and historical availability are not
+verified in inspected inputs; no timing-feature fit occurred. Live source read
+failed HTTP400 BAD_REQUEST. Explicit offline original-layer reconstruction
+reconciles all81 months/243 amount/count controls to retained Gold; category
+mapping remains retrospective. Twelve tests, backend script types and29,199
+separate numerical checks pass. Thirty-one exported ±25% PHP scenarios are
+assumptions, not intervals or orders; latest-history October2026 illustration
+is not a current/backdated issue. No runtime/source/model/publication/paper or
+original-score change. Analyst/model owner retains the failed target and needs
+legitimate issue-time inputs; data operator resolves source access and custody.
+
+## Price-list review and error concentration — 1 November 2026
+
+[Step 1 diagnostic](../outputs/forecast_error_concentration_20261101/README.md)
+retains all30 frozen one-month mean6 cases: the five largest misses account for
+42.19% of absolute error and are underforecasts. Raw GOVERNMENT/HOSPITAL labels
+dominate gross component errors, with cancellation explicitly retained; this is
+localization, not a business-cause or approved geographic claim. All81 monthly
+group sums and30 signed case contributions reconcile;3 tests and94 independent
+CSV checks pass. No cases removed or model/source/runtime pointer changed.
+
+[2026 price-list review](../outputs/pricelist_model_readiness_20261101/README.md)
+confirms the upload duplicates existing evidence:96 presentation rows,87 complete
+price pairs and9 missing pairs. It helps reviewed product/pack matching;265 prior
+candidate labels remain pending. Brand-only matching is unsafe, and2026 prices
+cannot become known-at-origin historical features without dated evidence. No
+accuracy gain or low-error target is established by this document.
+
+[Step 2 grouped experiment](../outputs/grouped_sales_forecast_20261101/README.md)
+registers three origin-local raw-label expert-selection recipes before fitting:
+90 new forecasts plus120 baseline controls,210 points,21 complete report groups,
+zero failures. Development WAPE85.26/91.97/75.79% versus mean6 71.66%;none passes
+the frozen improvement/bias guard or10%/5% targets. Mean6 remains selected.
+All81 source months reconcile exactly for net,retained and eligible counts.
+Twelve fresh combined audit/group tests and8,385 independently rebuilt
+group-choice/prediction/metric checks pass. Later windows remain inspected
+retrospective evidence. Next:model/source owners need dated order/customer/tender
+information and reviewed identity/units,then a distinct preregistered test and
+genuine prospective evaluation;no accuracy improvement or original acceptance.
+
+## Requested below10%/5% forecast target tested — 1 November 2026
+
+[Bounded experiment and independent check](../outputs/forecast_target_feasibility_20261101/README.md)
+execute90 new joint-affine fits,210 total points and21 full-cohort groups with
+zero failures. Three development WAPEs86.92/78.12/79.22% are worse than retained
+research mean6 at71.66%;no improvement guard or requested target passes. Mean6,
+ABC/source/runtime/model pointers and original scores remain unchanged.19 focused
+tests pass;14,303 independent source/trace/constraint/metric checks agree.
+An explicitly hindsight,family-specific error floor is16.95% development and
+27.78/31.62% in already-inspected later windows,so this bounded family cannot
+reach10/5% on these cases. This is not a universal forecastability bound or
+untouched/prospective evidence. Analyst/model owner needs a distinct preregistered
+hypothesis and legitimate as-of information;source owner retains verified new
+history/input/custody and applicable publication/operational gates.
+
+## Correction candidate source revalidation — 1 November 2026
+
+[Source-check implementation](../outputs/correction_source_recheck_20261101/README.md)
+connects local review integrity to fresh owner-authorized provider reads and
+recomputed correction controls,with a separate point-in-time receipt. A validly
+rehashed invented handoff is rejected when it differs from current candidate
+controls.558 full gateway and102 final focused tests,13 isolated browser cases,
+backend source/script and frontend types/focused lint pass. Existing health200
+and anonymous source-check401 pass. No source/pin/model/environment write or
+objective amendment. Tests simulate provider evidence;real Databricks intake/
+ACL/correction and serving-release acceptance remain unverified under inherited
+403/configuration gates. Operator/QA owns those prerequisites and actual checks.
+
+## Saved correction handoff integrity — 1 November 2026
+
+[Local handoff verifier](../outputs/correction_handoff_integrity_20261101/README.md)
+checks saved review schema,exact financial/monthly/full-period controls and canonical
+SHA256 without changing the input or contacting a provider.94 focused tests pass,
+including24 new verifier cases and an actual correction-service response;source
+and script types pass. The synthetic CLI smoke passes with source/completeness/
+release flags explicitly false. No runtime endpoint/UI,source/model/pin or approval
+change. Prior cloud403/configuration gates remain inherited,not rechecked;operator/
+QA still owns real-source and serving-release evidence. Original scores unchanged.
+
+## Controlled correction review implemented locally — 1 November 2026
+
+[Correction evidence](../outputs/intake_correction_20261101/README.md) adds a
+read-only,source-bound complete-period preview and downloadable JSON handoff.
+Same-owner verified candidates are reconciled as before−removed+added=after,
+retaining signed money,missing gross-profit counts,duplicate multiplicity and
+outside-period records. No raw rows or release authority are exported.525 full
+gateway cases pass;70 final focused cases include one further bound test added
+after that full run. Nine browser cases,backend/frontend types and focused lint
+pass. Actual gateway health200 and anonymous correction401 pass. No live cloud
+review,source/model switch or objective score increase. Previous403 volume/Jobs
+and configuration gates remain inherited,not rechecked. Operator/QA owns approved
+target/access and real source-bound correction/release evidence; completeness
+assertion,actual publication and client acceptance remain separate.
+
+## Controlled CSV candidate intake implemented locally — 1 November 2026
+
+[Intake implementation/evidence](../outputs/controlled_intake_20261101/README.md)
+adds Admin/Analyst Data source controls, immutable Databricks submission/retry,
+candidate status and hash-verified issue/category downloads, plus strict notebook
+validation and full candidate-envelope readback.496 gateway regressions,2 actual
+Python-to-gateway report checks,15 offline pipeline cases and5 isolated browser
+cases pass; backend/frontend types and frontend lint pass. No build alongside dev.
+Local inspection finds intake disabled and volume/job ID absent. No real upload,
+Job deployment/ACL check, period replacement, publication or client acceptance
+occurred. Existing source/model pins and original scores remain unchanged.
+Read-only Jobs and intended candidate-volume metadata checks return403 with the
+current credential. Final task inspection found the original dev servers absent;
+both were restarted with existing commands/environment. Gateway health/login
+respond200 and anonymous intake401; original Gold validation is unavailable,
+so live analytical readiness is not certified by that startup check.
+Data/release operator next configures the approved private volume/Job under the
+[runbook](CONTROLLED_SALES_INTAKE.md), then QA verifies real source-bound retries,
+correction/reconciliation and separate release decisions. SO5 remains partial.
+
+## Selected QA candidate published; hosted CI passes — 1 November 2026
+
+[Candidate receipt](../outputs/release_candidate_20261101/README.md) records18 QA
+source/test files on `codex/qa-closure-20261101` at2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6,
+[draft PR3](https://github.com/IS-Capstone-Group9/medshield-dss-project/pull/3) into
+`medshield/update_02`. Push41221043956 and PR41221091850 both pass backend,frontend,
+Python,Docker and CI required. The isolated candidate also passes456 local gateway
+tests,frontend types/lint and backend types. Unfinished controlled-ingestion code,
+its gateway mount/assertions,and raw/local evidence are excluded;shared checkout,
+index and existing services preserved. This supersedes the missing hosted-CI gate
+for this selected candidate only. No merge/deployment or full QA/business approval.
+Adrian/reviewer assesses PR3;missing real-role/session and operational restore gates
+remain open under current silent-only accessibility scope.
+
+
+## Final local revision checks pass — 1 November 2026
+
+[Fresh verification](../outputs/final_revision_checks_20261101/README.md) records
+passing frontend TypeScript/lint, backend source/script types and456 gateway tests
+with zero failures/skips on the current dirty working tree. Logs and source hashes
+are retained. No Next build ran alongside development; services and unrelated
+work remain unchanged. These local results do not replace matching hosted CI,
+real-role/session or operational restore checks, or reviewer acceptance.
+
+
+## Engineering evidence consolidated; acceptance open — 1 November 2026
+
+[Consolidated closure review](../outputs/step6_consolidation_20261101/README.md)
+links all six steps, bounded results and remaining owners. Fresh identity checks
+match291/291 Step4 and161/161 Step5 source hashes; earlier Step3 markup drift is
+explicitly scoped against later silent verification. No new runtime test/CI pass
+is inferred. Current dirty changes still need release-bound hosted CI; spoken
+AT remains unverified under the current silent-only scope, real non-Admin/session
+and operational rollback/restore gates remain open, and reviewer acceptance has
+not been recorded. Consolidation is delivered; Step6 final closure is not granted.
+
+
+## Step 5 local recovery checks — 1 November 2026
+
+[Recovery evidence](../outputs/step5_recovery_20261101/README.md) records passing
+isolated gateway rollback/reapply, two browser-only source failure/recovery cases,
+11 loopback cancellation checks, 13 installer configurations, four Planning-scope
+cases and a synthetic source-version pin test. Existing services and cloud data
+remain unchanged. These do not certify hosted artifacts, identical live source
+versions, controlled data correction/retry or managed backup/restore. The release/
+data operator still supplies the approved isolated target, artifact/backup/source
+identities and recovery procedure before full Step 5 acceptance. Step 6 closure
+must retain these unverified gates and real-role/reviewer limitations.
+
+
+## Step 4 permission verification — 1 November 2026
+
+[Scoped role evidence](../outputs/step4_role_permissions_20261101/README.md)
+records 28 passing live local HTTP observations: legitimate refreshable Admin
+login and linked-role readback, permitted reads, disabled upload/incomplete
+Planning rejection, anonymous/invalid-token denials, and anonymous frontend login
+redirects. The existing Admin browser reaches nine pages and exposes the expected
+scope/provider controls without running provider refresh. Thirty-eight isolated
+tests cover role/session/identity recovery, explicit provider-expiry rejection and
+exact development-session expiry boundaries. Live and synthetic receipts remain
+separate. Only Admin exists per Adrian; real Manager/Viewer, actually expired or
+unlinked Supabase sessions, direct RLS and full role UI/API acceptance remain
+NOT VERIFIED. No role/account/source/model/publication changes or Step 4 closure.
+Identity owner supplies legitimate test identities if required; reviewer may
+explicitly defer unavailable role scope without converting it to a pass.
+
+## Visual acceptance continuation — 31 October 2026
+
+[Visual review and verified repairs](../outputs/step3_acceptance_review_20261031/README.md)
+inspect66 native-pixel sheets from36 retained captures and add a fresh settled
+27-page/viewport audit. Four repairs: compact phone Financial scope selector,
+whole ledger summary amounts, warning contrast and Weather keyboard-scroll region.
+Three fresh live tests, types/lint and whitespace checks pass; tested settled
+states have zero automated WCAG violations. This is implementer self-review;
+full human/physical-device acceptance is not inferred. Native tooling failed
+initialization twice (including reset/retry), so actual AT01–AT10 spoken checks
+remain NOT VERIFIED and full Step3 acceptance remains open. No analytical score,
+source/model/publication or role change. QA/Adrian owns actual screen-reader
+execution; engineering obtains matching hosted CI after publishing local patches.
+
+## Step 3 scoped accessibility repairs verified — 31 October 2026
+
+[QA receipt](../outputs/step3_ui_accessibility_20261031/README.md) records fresh
+live Chromium responsive/expanded/blank-Planning and browser-only failure/recovery
+checks after accessible-region/chart-name/focus repairs. 27 default, six research
+and three Planning viewport cases have zero automated WCAG rule violations;
+two failure/recovery cases and focused types/lint/contracts pass. This user-requested
+scoped continuation does not close complete human visual/spoken-screen-reader,
+real-role or hosted recovery acceptance. No analytical score/publication change.
+QA/Adrian owns actual AT/visual review; engineering obtains hosted CI when the
+local frontend patches are published. Earlier passing CI certifies HEAD7ee2fd6,
+not these dirty changes. Existing source/model/operating-input gates remain.
+
 ## Forward-snapshot export adapter prepared — 31 October 2026
 
 [Source-bound snapshot adapter](../outputs/company_php_snapshot_20261031/README.md) adds an offline pinned-Delta SQL planner and operator-receipt/export converter for the separate company-PHP comparison. It reconciles monthly/whole-window counts and signed financial components, retains source-quality labels, and rejects mixed identities, missing history and changed registered observations. Eight new tests/all19 forward tests pass;287 independent checks and the earlier229 checks pass. Registered forecast code/protocol and paper files are unchanged.

@@ -28,7 +28,7 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(script => new Function(script)(), getExecutableDashboardScript())
 })
 
-test('filters belong above dashboard content and retain period and navigation behavior', async ({ page }) => {
+test('filters belong above dashboard content and retain period and navigation behavior', async ({ page },testInfo) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => { if (message.type() === 'error' && !message.text().includes('503')) errors.push(message.text()) })
@@ -59,10 +59,10 @@ test('filters belong above dashboard content and retain period and navigation be
   await expect(page.locator('#filterBar')).toBeVisible()
   await page.waitForTimeout(250)
   expect(errors).toEqual([])
-  await page.screenshot({ path: 'test-results-filter-placement/desktop.png' })
+  await page.screenshot({ path: testInfo.outputPath('desktop.png') })
 })
 
-test('overview calendar and trend retain observed values, negative sales and missing profit', async ({ page }) => {
+test('overview calendar and trend retain observed values, negative sales and missing profit', async ({ page },testInfo) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => { if (message.type() === 'error' && !message.text().includes('503')) errors.push(message.text()) })
@@ -89,10 +89,10 @@ test('overview calendar and trend retain observed values, negative sales and mis
   const values = await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('overviewBaselineChart')).data.datasets.map((d:any)=>d.data.filter((value:number|null)=>value!==null)))
   expect(values).toEqual([[100,0,-20,50],[20,0,-5]])
   expect(errors).toEqual([])
-  await page.locator('#overviewAnalyticalViews').screenshot({ path: 'test-results-filter-placement/overview-analytics.png' })
+  await page.locator('#overviewAnalyticalViews').screenshot({ path: testInfo.outputPath('overview-analytics.png') })
 })
 
-test('filter card fits a narrow screen including custom dates', async ({ page }) => {
+test('filter card fits a narrow screen including custom dates', async ({ page },testInfo) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await page.evaluate(() => {
@@ -112,7 +112,7 @@ test('filter card fits a narrow screen including custom dates', async ({ page })
   expect(chartSize!.width).toBeLessThanOrEqual(375)
   expect(chartSize!.height).toBeLessThanOrEqual(300)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
-  await page.screenshot({ path: 'test-results-filter-placement/mobile.png' })
+  await page.screenshot({ path: testInfo.outputPath('mobile.png') })
 })
 
 async function load2026FilterFixture(page: Page) {
@@ -124,7 +124,7 @@ async function load2026FilterFixture(page: Page) {
       const weight = sector === 'All' ? 1 : sector === 'Government' ? 0.6 : 0.4
       return {...row,date:row.period+'-15',sector,revenue:row.revenue*weight,income:row.income*weight,margin_revenue_basis:row.margin_revenue_basis*weight}
     }))
-    const release={dataset_id:'filter-fixture',fact_delta_version:0,policy_version:'filter-fixture'}
+    const release={dataset_id:'filter-fixture',fact_delta_version:0,policy_version:'filter-fixture',financial_scope:{id:'itemized',label:'Itemized'}}
     app.setOverviewSectorData({daily,source:{release},observations:{start:'2024-01-15',end:'2026-09-30'}})
     app.applyDatasetPatch({monthly,release,year_summary:[]})
     app.showPage('overview')
@@ -139,7 +139,7 @@ test('36 filter combinations preserve selected dates, real totals and prior-year
     await page.selectOption('#analysisScopeSelect',scope)
     for (const months of [3,6,12]) {
       await page.selectOption('#descriptivePeriodSelect',String(months))
-      const lastIndex=scope==='extended'?32:23
+      const lastIndex=32
       const total=Array.from({length:months},(_,i)=>(lastIndex-i+1)*10).reduce((a,b)=>a+b,0)
       for (const grain of ['auto','monthly','yearly']) {
         await page.selectOption('#chartGranularitySelect',grain)
@@ -150,7 +150,7 @@ test('36 filter combinations preserve selected dates, real totals and prior-year
             return {scope:(window as any).getDiagnosticScope(),firstPeriod:document.querySelector('#overviewSelectedTrendValues tbody tr td')?.textContent,sum:chart.data.datasets[0].data.reduce((a:number,b:number|null)=>a+(b??0),0),prior:chart.data.datasets.some((d:any)=>d.label.startsWith('Prior-year'))}
           })
           expect(value.sum,`${scope}/${months}/${grain}/${compare}`).toBe(total)
-          expect(value.scope.end_date).toBe(scope==='extended'?'2026-09-30':'2025-12-31')
+          expect(value.scope.end_date).toBe('2026-09-30')
           const startIndex=lastIndex-months+1
           expect(value.scope.start_date).toBe(`${2024+Math.floor(startIndex/12)}-${String(startIndex%12+1).padStart(2,'0')}-01`)
           expect(value.prior).toBe(compare==='yoy')
@@ -171,9 +171,9 @@ test('all recorded dates and monthly/yearly grouping remain independent of data 
     for(const grain of ['monthly','yearly']) {
       await page.selectOption('#chartGranularitySelect',grain)
       const chart=await page.evaluate(()=>{const c=(window as any).Chart.getChart(document.getElementById('overviewBaselineChart'));return {labels:c.data.labels,total:c.data.datasets[0].data.reduce((a:number,b:number|null)=>a+(b??0),0)}})
-      expect(chart.total).toBe(scope==='extended'?5610:3000)
-      expect(chart.labels).toHaveLength(grain==='monthly'?(scope==='extended'?33:24):(scope==='extended'?3:2))
-      await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText(scope==='extended'?'33/33':'24/24')
+      expect(chart.total).toBe(5610)
+      expect(chart.labels).toHaveLength(grain==='monthly'?33:3)
+      await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('33/33')
       await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
       await expect(page.locator('#descriptivePeriodSelect option[value="all"]')).not.toContainText('Yearly')
     }
@@ -185,19 +185,19 @@ test('custom dates honor permanent study bounds and reject invalid dates visibly
   await page.selectOption('#overviewBuyerSector','All')
   await page.selectOption('#descriptivePeriodSelect','custom')
   await page.keyboard.press('Escape')
-  await page.evaluate(()=>(window as any).setCustomDateRange('2025-02-01','2026-06-30'))
+  await page.evaluate(()=>(window as any).setCustomDateRange('2025-02-01','2026-10-01'))
   await page.selectOption('#analysisScopeSelect','capstone')
   await expect(page.locator('#customDateStart')).toHaveValue('2025-02-01')
-  await expect(page.locator('#customDateEnd')).toHaveValue('2025-12-31')
-  for(const dates of [['2025-02-30','2025-03-31'],['2025-04-01','2025-03-31'],['2025-01-01','2026-01-01']]) {
+  await expect(page.locator('#customDateEnd')).toHaveValue('2026-09-30')
+  for(const dates of [['2025-02-30','2025-03-31'],['2025-04-01','2025-03-31'],['2025-01-01','2026-10-01']]) {
     expect(await page.evaluate(([start,end])=>(window as any).setCustomDateRange(start,end),dates)).toBe(false)
     await expect(page.locator('#customDateError')).toContainText('Choose valid dates')
-    await expect(page.locator('#customDateEnd')).toHaveValue('2025-12-31')
+    await expect(page.locator('#customDateEnd')).toHaveValue('2026-09-30')
   }
   await page.evaluate(()=>(window as any).setCustomDateRange('2025-01-01','2025-12-31'))
   await expect(page.locator('#customDateError')).toBeEmpty()
   await page.selectOption('#descriptivePeriodSelect','6')
-  await expect(page.locator('#dashboardFilterSummary')).toContainText('31 Dec 2025')
+  await expect(page.locator('#dashboardFilterSummary')).toContainText('30 Sep 2026')
   await page.selectOption('#analysisScopeSelect','extended')
   await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('6')
   await expect(page.locator('#dashboardFilterSummary')).toContainText('30 Sep 2026')
@@ -229,9 +229,9 @@ test('cross-year comparisons keep every selected month and entering Custom canno
   await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('12')
   await page.selectOption('#descriptivePeriodSelect','custom')
   await page.keyboard.press('Escape')
-  await expect(page.locator('#customDateEnd')).toHaveValue('2025-12-31')
+  await expect(page.locator('#customDateEnd')).toHaveValue('2026-09-30')
   const scope=await page.evaluate(()=>(window as any).getDiagnosticScope())
-  expect(scope.start_date>='2017-01-01'&&scope.end_date<='2025-12-31').toBe(true)
+  expect(scope.start_date>='2017-01-01'&&scope.end_date<='2026-09-30').toBe(true)
 })
 
 test('comparison only appears where supported and empty buyers keep the company date anchor',async({page},testInfo)=>{
@@ -249,4 +249,23 @@ test('comparison only appears where supported and empty buyers keep the company 
   await page.setViewportSize({width:390,height:844})
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await page.locator('#filterBar').screenshot({path:testInfo.outputPath('repaired-filters-mobile.png')})
+})
+
+
+test('study cutoff stays fixed while all available years accepts future recorded years', async ({page}) => {
+  await load2026FilterFixture(page)
+  await page.clock.setFixedTime(new Date('2028-02-15T04:00:00Z'))
+  await page.evaluate(() => {
+    const app=window as any
+    const monthly=[{period:'2026-09',revenue:100,income:20,margin_revenue_basis:100},{period:'2027-12',revenue:300,income:60,margin_revenue_basis:300}]
+    const release={dataset_id:'future-filter-fixture',fact_delta_version:0,policy_version:'candidate',financial_scope:{id:'itemized',label:'Itemized'}}
+    app.setOverviewSectorData({daily:monthly.map(row=>({...row,date:row.period+'-15',sector:'All'})),source:{release},observations:{start:'2026-09-15',end:'2027-12-31'}})
+    app.applyDatasetPatch({monthly,release,year_summary:[]})
+    app.setDescriptivePeriod('all',false)
+  })
+  await page.selectOption('#analysisScopeSelect','extended')
+  expect(await page.evaluate(()=>(window as any).getDiagnosticScope())).toMatchObject({end_date:'2027-12-31'})
+  await page.selectOption('#analysisScopeSelect','capstone')
+  expect(await page.evaluate(()=>(window as any).getDiagnosticScope())).toMatchObject({end_date:'2026-09-30'})
+  await expect(page.locator('#analysisScopeSelect option[value="capstone"]')).toHaveText('Study · Jan 2017–Sep 2026')
 })

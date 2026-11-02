@@ -37,7 +37,7 @@ export function patchDashboardNavigation(script: string): string {
 
 function closeNavigation() {
   const sidebar = document.querySelector('.sidebar');
-  const returnFocus = sidebar && sidebar.contains(document.activeElement);
+  const returnFocus = getResponsiveNavState() === 'hidden' && sidebar && sidebar.contains(document.activeElement);
   document.body.classList.remove('nav-open');
   const backdrop = document.getElementById('sidebarBackdrop');
   if (backdrop) backdrop.style.display = 'none';

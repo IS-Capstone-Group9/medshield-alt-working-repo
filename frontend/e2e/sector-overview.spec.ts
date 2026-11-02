@@ -23,14 +23,15 @@ test.beforeEach(async({page})=>{
       all.set(String(date),total)
     }
     daily.push(...all.values())
-    const release={dataset_id:'isolated-sector-fixture',fact_delta_version:1,policy_version:'fixture'}
-    app.setOverviewSectorData({daily,source:{release}})
+    const release={dataset_id:'isolated-sector-fixture',fact_delta_version:1,policy_version:'fixture',financial_scope:{id:'itemized',label:'Itemized'}}
+    app.setOverviewSectorData({daily,source:{release},observations:{start:'2017-01-15',end:'2025-02-28'}})
     app.applyDatasetPatch({release,monthly:[...all.values()].map(r=>({...r,period:r.period})),year_summary:[]})
     app.showPage('overview');app.setDescriptivePeriod('all')
   })
+  await page.selectOption('#overviewBuyerSector','Government')
 })
 
-test('dense monthly comparison hides repetitive markers and retains isolated observations',async({page})=>{
+test('dense monthly comparison hides repetitive markers and retains isolated observations',async({page},testInfo)=>{
   await page.setViewportSize({width:1440,height:1000})
   await page.evaluate(()=>(window as any).setDescriptiveGranularity('monthly'))
   const result=await page.evaluate(()=>{
@@ -52,26 +53,26 @@ test('dense monthly comparison hides repetitive markers and retains isolated obs
   await expect(page.locator('#overviewTrendComparison > .chart-header .chart-subtitle')).not.toContainText('Shared peso scale')
   await expect(page.locator('#overviewSelectedCoverage')).not.toContainText('All Time')
   expect(await page.locator('#overviewSelectedPanel .chart-wrap').evaluate(node=>getComputedStyle(node).borderTopWidth)).toBe('0px')
-  await page.locator('#overviewTrendComparison').screenshot({path:'test-results-chart-cleanup/desktop.png'})
+  await page.locator('#overviewTrendComparison').screenshot({path:testInfo.outputPath('desktop.png')})
   await page.setViewportSize({width:390,height:844})
-  await page.locator('#overviewTrendComparison').screenshot({path:'test-results-chart-cleanup/mobile.png'})
+  await page.locator('#overviewTrendComparison').screenshot({path:testInfo.outputPath('mobile.png')})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
 })
 
-test('2017–2025 study default, sector totals and matching margin denominator remain coherent',async({page})=>{
+test('recorded source period within the study, sector totals and matching margin denominator remain coherent',async({page})=>{
   await expect(page.locator('#overviewHistoryView')).toHaveCount(0)
-  await expect(page.locator('#overviewStudyPeriod')).toHaveText('Study period · 2017–2025')
+  await expect(page.locator('#overviewStudyPeriod')).toHaveText('Recorded data · 2017–2025')
   expect(await page.locator('#overviewTrendValues tbody tr').count()).toBe(9)
   await expect(page.locator('#overviewTrendValues')).toContainText('2018')
   await expect(page.locator('#overviewSectorControls')).toContainText('Quezon and Batangas currently map to Private')
-  await expect(page.locator('#overviewSectorControls')).toContainText('Totals use the client-provided sales records')
+  await expect(page.locator('#overviewSectorControls')).toContainText('Recorded sales and profit month counts are shown in the values tables')
   await expect(page.locator('#overviewSectorControls')).not.toContainText('Partial')
   await page.selectOption('#overviewBuyerSector','Government')
   await expect(page.locator('#kpiOverviewTotalRevenue')).toHaveText('₱400')
   await expect(page.locator('#kpiOverviewGrossProfit')).toHaveText('₱35')
   await expect(page.locator('#kpiOverviewMatchedGrowth')).toHaveText('0.0%')
   await expect(page.locator('#overviewMatchedGrowthNote')).toContainText('₱100 → ₱100')
-  await expect(page.locator('#overviewObservationCoverageNote')).toContainText('105 months without sales records')
+  await expect(page.locator('#overviewObservationCoverageNote')).toContainText('95 months without sales records')
   const charts=await page.evaluate(()=>{
     const app=window as any,trend=app.Chart.getChart(document.getElementById('overviewBaselineChart')),margin=app.Chart.getChart(document.getElementById('overviewMarginChart'))
     return{trend:trend.data.datasets.map((d:any)=>d.data),margin:margin.data.datasets[0].data,labels:margin.data.labels}
@@ -118,12 +119,12 @@ test('exact-date and matched annual overlays keep sector and matching margin bas
   await expect(page.locator('#overviewTrendValues')).toContainText('1/12 observed months')
 })
 
-test('comparison retains sector in inspection and clears stale results on failure before same-scope retry',async({page})=>{
+test('comparison retains sector in inspection and clears stale results on failure before same-scope retry',async({page},testInfo)=>{
   const compiled=ts.transpileModule(await readFile(path.resolve('services/api/overview-sector-comparison.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText
   await page.evaluate(compiled=>{
     const app=window as any;app.__comparisonFail=false;app.__inspections=[]
     window.addEventListener('medshield:diagnostic-open',(event:Event)=>app.__inspections.push((event as CustomEvent).detail))
-    const release={dataset_id:'isolated-sector-fixture',fact_delta_version:1,policy_version:'fixture'}
+    const release={dataset_id:'isolated-sector-fixture',fact_delta_version:1,policy_version:'fixture',financial_scope:{id:'itemized',label:'Itemized'}}
     const financial=(revenue:number)=>({revenue,income:10,margin_revenue_basis:50,margin_pct:20,rows:1,net_sales_eligible_rows:1,gross_margin_eligible_rows:1,original_source_rows:0,adjusted_estimated_rows:1,unresolved_product_rows:1,negative_sales:0})
     const sectors=[['Government',100,300],['Private',100,0],['Internal',0,-10]].map(([key,prior,current])=>({key,label:key,prior,current,delta:Number(current)-Number(prior),contribution_pct:(Number(current)-Number(prior))/90*100,prior_financial:financial(Number(prior)),current_financial:financial(Number(current))}))
     const compiledModule={exports:{} as any}
@@ -168,11 +169,11 @@ test('comparison retains sector in inspection and clears stale results on failur
   await expect(page.getByRole('button',{name:'Inspect Government',exact:true})).toBeVisible()
   await page.locator('#overviewContributionDetails > summary').click()
   await page.setViewportSize({width:1440,height:1100})
-  await page.locator('#overviewSectorComparison').screenshot({path:'../outputs/sector_contribution_visual_20261025/desktop.png'})
+  await page.locator('#overviewSectorComparison').screenshot({path:testInfo.outputPath('desktop.png')})
   await page.setViewportSize({width:390,height:844})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
   await expect(page.locator('.contribution-row[data-sector=Government]')).toBeVisible()
-  await page.locator('#overviewSectorComparison').screenshot({path:'../outputs/sector_contribution_visual_20261025/mobile.png'})
+  await page.locator('#overviewSectorComparison').screenshot({path:testInfo.outputPath('mobile.png')})
 })
 
 test('one graph follows all buyer selections and preserves the filter on measure changes',async({page})=>{

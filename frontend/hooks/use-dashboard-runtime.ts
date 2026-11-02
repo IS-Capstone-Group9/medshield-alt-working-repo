@@ -7,9 +7,11 @@ import { installTournamentResearch } from '@/services/api/tournament-research'
 import { installAbcResearch } from '@/services/api/abc-research-panel'
 import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
 import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
+import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
 import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
+import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
 import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
 import { installSalesOutputSections } from '@/services/api/sales-output-sections'
@@ -32,6 +34,7 @@ import { hydrateSidebarAccountCard } from '@/lib/sidebar-account-card'
 import type { User } from '@/lib/auth-tokens'
 import { ApiRequestError, authenticatedJson } from '@/services/api/api-client'
 import { installOverviewSectorComparison } from '@/services/api/overview-sector-comparison'
+import { installAnalyticsOutputHub } from '@/services/api/analytics-output-hub'
 
 export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | null) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -41,6 +44,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
   const installRuntimeEnhancements = useEffectEvent((root: HTMLElement, activeListeners: ListenerRecord[]) => {
     installDashboardEnhancements(root, activeListeners, user)
   })
+  const installIntake = useEffectEvent((root: HTMLElement) => installSalesIntake(root, user?.role ?? ''))
 
   useEffect(() => {
     const root = rootRef.current
@@ -65,9 +69,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeDecisionBoard = () => {}
     let disposeAreaPriority = () => {}
     let disposePlanningDrafts = () => {}
+    let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
+    let disposeAnalyticsOutputs = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
     const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
@@ -153,7 +159,15 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeOverviewComparison = installOverviewSectorComparison(root)
         installSalesOutputSections(root)
         disposeSo1 = installSo1Panel(root)
-        disposeRegionalSales = installRegionalSalesPanel(root)
+        const disposeRegions = installRegionalSalesPanel(root)
+        const regionalSummary = document.createElement('details')
+        const regionalSummaryLabel = document.createElement('summary')
+        regionalSummaryLabel.textContent = 'Optional regional summary and historical regional experiments'
+        regionalSummary.append(regionalSummaryLabel)
+        const regionalPanel = root.querySelector('.regional-review')
+        if (regionalPanel) { regionalPanel.before(regionalSummary); regionalSummary.append(regionalPanel) }
+        const disposeAreas = installDeliveryAreaPanel(root)
+        disposeRegionalSales = () => { disposeAreas(); disposeRegions(); regionalSummary.remove() }
         disposeDecisionBoard = installRegionalDecisionBoard(root)
         disposeAreaPriority = installAreaPriorityPanel(root)
         disposeHistorical = installHistoricalComparisonPanel(root)
@@ -164,7 +178,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
         disposePlanningDrafts = installPlanningDrafts(root)
+        disposeSalesIntake = installIntake(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
+        disposeAnalyticsOutputs = installAnalyticsOutputHub(root)
 
         let sourceReady = false
         const markSourceReady = () => {
@@ -220,9 +236,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeAbcResearch()
       disposeUnitResearch()
       disposePlanningDrafts()
+      disposeSalesIntake()
       disposeOperatingInputs()
       disposeDiagnostics()
       disposeOverviewComparison()
+      disposeAnalyticsOutputs()
       setPortalContainer(null)
       for (const { target, type, listener, options } of activeListeners) {
         target.removeEventListener(type, listener, options)

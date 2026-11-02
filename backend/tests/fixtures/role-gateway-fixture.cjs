@@ -11,6 +11,7 @@ globalThis.fetch = async (input, init = {}) => {
   if (url.pathname === '/auth/v1/user') {
     counts.auth++
     const token = new Headers(init.headers).get('Authorization')?.replace(/^Bearer /, '')
+    if (token === 'synthetic-role-expired') return Response.json({ code: 'bad_jwt', message: 'JWT expired' }, { status: 401 })
     const actor = tokenActor.get(token)
     if (!actor) return Response.json({ error: 'Synthetic invalid session' }, { status: 401 })
     if (actor === 'auth_outage') return Response.json({}, { status: 503 })

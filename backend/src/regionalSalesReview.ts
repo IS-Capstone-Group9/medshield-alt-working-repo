@@ -74,6 +74,7 @@ export function validateRegionalReview(raw:string,release:DescriptiveRelease,row
       current_monthly_sha256:regionalHash(JSON.stringify(rows)),calendar_start:periods[0],calendar_end:periods.at(-1)!,source_months:periods.length},
     mappings:mapping.mappings,unallocated_labels:[...labels].filter(l=>!assignments.has(l)).sort(),company,summaries,months,
     area_summaries:[...rawAreas].map(([area,rs])=>({recorded_label:area,...total(rs,rs[0].region)})),
+    area_months:[...rawAreas].flatMap(([area,rs])=>rs.map(row=>({area,...row}))),
     coverage:{confirmed_labels:9,total_labels:22,mapped_records:mapped.records,retained_records:company.records,
       mapped_eligible_records:mapped.net_eligible_records,eligible_records:company.net_eligible_records,
       mapped_record_pct:100*mapped.records/company.records,mapped_signed_net_sales_php:mapped.net_sales_php},

@@ -1,5 +1,26 @@
 # Current Databricks workspace — databricks_updated_2
 
+## Pinned itemized retention recovery — 2 November 2026
+
+The [guarded maintenance runbook](../outputs/snapshot_retention_20261102/README.md)
+and [exact SQL](medshield_project/maintenance/original_itemized_snapshot_retention.sql)
+record the applied metadata-only 365-day log/data retention repair. Original
+itemized version 0 and its source identity remain unchanged; nine live gateway
+readers pass. Use the prepare/apply CLI and its history/source checks rather than
+running the SQL alone. No BSG rerun or new publication is required. Data operator
+reviews preservation by 26 September 2027.
+
+## Optional client candidate intake — 1 November 2026
+
+`medshield_project/controlled_sales_intake.py` prepares isolated private
+Bronze/Silver/Gold candidate envelopes and hash-bound reports from the optional
+gateway handoff. It does not run the historical sales chain, change current
+source/model pins, approve a release or replace a period. Local offline/fake-Spark
+tests are distinct from a deployed Job. Configure the private volume, isolated
+`<catalog>.medshield_intake` schema, pinned accepted category reference and Job
+parameters through the [controlled-intake runbook](../docs/CONTROLLED_SALES_INTAKE.md).
+No cloud target, Job or serving change is implied by the notebook's presence.
+
 Selected by Adrian on 26 October 2026. Make future local Databricks changes here.
 `databricks_updated/` is the prior workspace, retained for evidence; `databricks/`
 is the older archive. Remote paths remain `/Workspace/medshield/` with the same

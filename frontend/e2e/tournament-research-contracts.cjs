@@ -35,6 +35,7 @@ async function main(){
   assert.equal(table('points').length,expected.length);assert.equal(table('groups').length,22)
   assert.deepEqual(Array.from(lastChart.data.datasets[0].data),expected.map(p=>p.actual))
   assert.deepEqual(Array.from(lastChart.data.datasets[1].data),expected.map(p=>p.prediction))
+  assert.deepEqual(table('points').map(row=>row[6]),expected.map(p=>p.prediction===null?'Unavailable: '+p.missing_reason:'Retrospective prediction'))
   const before=blobs.length;el('export').click();assert.equal(blobs.length,before+1)
   const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"'
   assert.equal(blobs.at(-1),'\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n')

@@ -1,5 +1,122 @@
 # Predictive operation and review
 
+## Separate SO2 comparator extension — 2 November 2026
+
+[Declared and executed fixed-recipe extension](../outputs/so2_closeout_20261102/README.md)
+adds 2025 and January–September 2026 reports for both original XGBoost recipes,
+trained on the original training-label partition through 2024. It is an inspected
+retrospective comparison with no reselection, tuning or activation. The original
+run remains validation-only for its challengers; do not relabel its missing cells
+as extension results. Source/code/environment hashes, same-case baseline
+reproduction, saved-model reload and independent metrics are retained. Runtime
+integration would require a separate warehouse candidate and gateway binding;
+this offline report does not supply dashboard values from local files.
+
+## Consolidated study reporting — 2 November 2026
+
+[Fresh retained-result verification](../outputs/system_first_20261102/models/README.md)
+provides a source-hash-bound series/model/stage/lead matrix and an ABC comparison
+matrix. Saved company unavailability reasons now agree between table and export.
+Predictions are inherited; arithmetic and current isolated consumer checks are
+fresh. XGBoost conclusions remain validation-only; later baseline windows are
+not held-out challenger results. Substantial forecast errors and unavailable
+recipes/regions remain visible. No fitting, runtime model selection, source or
+publication change occurred. Current live Gold and authenticated full delivery
+remain unverified; model/source owners retain prospective and external-data gates.
+
+## Surge-to-signal handoff — 2 November 2026
+
+[Investigation and comparison handoff](../outputs/surge_signal_investigation_20261101/README.md)
+trace five high-error months through signed product,raw buyer/channel,joint and
+daily aggregates. Advance inputs remain unavailable in inspected sources;do not
+use delivery dates or references as order/customer knowledge. New as-of validation
+requires real dated confirmed-order revisions,compatible financial linkage and
+custody;an empty event template is not zero demand or evidence of feature benefit.
+Current frozen forward design stays unchanged. November2 readiness requires
+October successor history and custody;no issue or future score was created.
+The newer occurrence research candidate needs a separate reviewed future design
+before issuance. Preserve all windows/outcomes and report missed issues honestly.
+
+## Origin-local occurrence calibration — 1 November 2026
+
+[Completed-error calibration evidence](../outputs/occurrence_calibration_20261101/README.md)
+fixes the previously selected occurrence base and learns correction only from
+completed prior targets. No new calibrator passes the development gain/bias rule.
+Later correction improvements are inspected four-case evidence, not a new model
+selection or prospective result. Prior raw research choice, runtime mean6 and all
+source/model/publication gates remain unchanged. Source/cache/inner cutoff and
+current/future actual isolation are independently reconstructed in the packet.
+
+## Elapsed-history initialization and rate exploration — 1 November 2026
+
+[Two registered follow-ups](../outputs/occurrence_rates_20261101/README.md)
+preserve prior failed states and test an explicit elapsed-financial-history
+initialization before a separately registered rate comparison. One recipe meets
+the development gain/bias guard, but its later audit/extension worsen. It remains
+exploratory only; runtime mean6 and all release/operational gates stay unchanged.
+Repeated selection on inspected history is not untouched confirmation. Financial
+empty-set exposure is not certified product availability or physical zero demand.
+Exact results, all alternatives, check receipts and no-current-issue boundaries
+are retained in the packet; no new data/provider/source approval is inferred.
+
+## Product-occurrence research continuation — 1 November 2026
+
+[Executed TSB/SBA-style financial experiment](../outputs/product_occurrence_20261101/README.md)
+adds three fixed positive-PHP occurrence/size recipes with signed negative
+corrections. All fail the existing development guard and requested error targets;
+mean6 and all runtime/source/model/publication pointers remain unchanged. The
+packet records explicit first-positive initialization, full states and its severe
+overforecast consequences. Recorded-label financial empty sets are not verified
+zero demand or SKU/stockout/obsolescence evidence. All original cases remain;
+later windows are inspected retrospective evidence. Source/identity/availability
+and prospective gates remain open; no fresh provider read occurred.
+
+## Category alternatives and planning scenarios — 1 November 2026
+
+[Executed alternatives](../outputs/forecast_alternatives_20261101/README.md)
+retain the fixed company-PHP target, calendar cases, signed observations and
+development-only selection. No category challenger passes the strongest-baseline
+and bias guard. The linked packet owns exact metrics, input hashes, unavailable
+advance timing evidence and the failed HTTP400 live read. Offline reconstruction
+is explicitly research and reconciled to retained Gold, never a runtime fallback
+or historical-vintage attestation. The31 scenario rows use entered ±25%
+assumptions with null probability coverage and false operational/procurement
+approval. September history's October illustration is not a current November
+issue. Current forward-snapshot/custody requirements below remain authoritative.
+No model/source/default/approval changes; original accuracy targets remain unmet.
+
+## Requested error audit and price-list assessment — 1 November 2026
+
+[Error concentration](../outputs/forecast_error_concentration_20261101/README.md)
+reconciles the frozen mean6 error to raw area/channel financial components;
+five of30 months explain42.19% of company absolute error. Keep all cases and
+signed returns. This diagnosis does not establish causal order timing or select
+a model using inspected later periods. [Price-list evidence](../outputs/pricelist_model_readiness_20261101/README.md)
+is an identical prior source, with unresolved product/pack identities and as-of
+validity. No2026 price/brand feature may be backfilled into earlier origins on
+this evidence alone; no source mapping or deployment approval is implied.
+
+[Grouped evaluation](../outputs/grouped_sales_forecast_20261101/README.md)
+uses separately origin-local past12/past24 inner-origin baseline selection per
+raw label and a fixed half-blend with company mean6. Ninety new predictions and
+120 same-cohort controls are retained. All recipes fail the development guard;
+mean6 remains selected. Identical linear recipes summed across groups are
+algebraic controls,not accuracy gains. Three new development WAPEs are85.26%,
+91.97%,75.79%;no low-error target passes. Inspected audit/extension scores cannot
+rescue failed selection. No mapping,price feature,model activation or business
+approval follows;the next useful dependency is legitimate as-of order information.
+
+## Below10%/5% target attempt — 1 November 2026
+
+[Joint-affine experiment and family-specific feasibility](../outputs/forecast_target_feasibility_20261101/README.md)
+records the new registered narrow extension after earlier convex blends were
+identified as already tested. All cases/results are retained;no candidate passes
+the frozen development gate or requested WAPE targets. Existing mean6 research
+selection and all source/model/publication pointers remain unchanged. Hindsight
+interval bounds are diagnostic only,never forecast scores or selection inputs.
+Later windows were inspected previously and remain retrospective. No real future
+issue,new-source query,activation or original-objective acceptance occurred.
+
 ## Forward-snapshot export adapter prepared — 31 October 2026
 
 [Source-bound snapshot adapter](../outputs/company_php_snapshot_20261031/README.md) adds an offline pinned-Delta SQL planner and operator-receipt/export converter for the separate company-PHP comparison. It reconciles monthly/whole-window counts and signed financial components, retains source-quality labels, and rejects mixed identities, missing history and changed registered observations. Eight new tests/all19 forward tests pass;287 independent checks and the earlier229 checks pass. Registered forecast code/protocol and paper files are unchanged.
