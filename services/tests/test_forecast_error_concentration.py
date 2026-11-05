@@ -1,5 +1,5 @@
 import unittest
-from analytics_service.jobs.audit_forecast_error_concentration import concentration
+from services.analytics_service.jobs.audit_forecast_error_concentration import concentration
 
 
 class ErrorConcentrationTests(unittest.TestCase):

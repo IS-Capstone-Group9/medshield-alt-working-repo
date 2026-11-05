@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import statsmodels
 from statsmodels.tsa.seasonal import STL
-from analytics_service.regional_stl import PROTOCOL, month_id, label
+from .regional_stl import PROTOCOL, month_id, label
 
 AREAS=['QUEZON','BATANGAS','CAVITE','LOWER CAVITE','LAGUNA','MARINDUQUE','ALBAY','CAM NORTE','CAM SUR','CAVITE PROVINCE']
 

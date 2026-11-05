@@ -1,5 +1,5 @@
 import unittest
-from analytics_service.predictive.surge_investigation import contributions, as_of_events
+from services.analytics_service.predictive.surge_investigation import contributions, as_of_events
 
 
 class SurgeTests(unittest.TestCase):

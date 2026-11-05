@@ -1,6 +1,6 @@
 import copy,json,unittest
 from pathlib import Path
-from analytics_service.delivery_area_stl import analyze
+from services.analytics_service.delivery_area_stl import analyze
 
 ROOT=Path(__file__).resolve().parents[2]
 class DeliveryAreaStlTests(unittest.TestCase):
