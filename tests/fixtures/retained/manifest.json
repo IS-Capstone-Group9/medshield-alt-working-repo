@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "purpose": "offline_regression_only",
-  "archive_sha256": "6f1a96a41934fba5d10c6acf4c9866b425c257e3b31ab7a3ffe5bb692375e4eb",
-  "uncompressed_bytes": 62369565,
+  "archive_sha256": "9c820cf6b7bd4eb8c7b3c185da32916968261395c2187e3da88ffbbbde6ace04",
+  "uncompressed_bytes": 62555622,
   "files": [
     {
       "path": "outputs/2025_databricks_final/medshield_data_2025.csv",
@@ -63,6 +63,11 @@
       "path": "outputs/delivery_area_20261102/live-source.json",
       "bytes": 883865,
       "sha256": "42646e772fbf41d7f47b67b79ee09b14ac69e431b8a2c9f5da046e86f38801e9"
+    },
+    {
+      "path": "outputs/delivery_area_20261102/stl-analysis.json",
+      "bytes": 186057,
+      "sha256": "b048eddb4de40a23596b8b1392f33dc86ca8b89ce9171b5c7b72fdc04f1dba1f"
     },
     {
       "path": "outputs/descriptive_closure_20261017/unit-review-decisions.json",
