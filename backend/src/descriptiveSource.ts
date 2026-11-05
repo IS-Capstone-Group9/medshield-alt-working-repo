@@ -3,6 +3,7 @@ import { readFinancialPublication, type FinancialPublication } from './financial
 import type { AnalyticalTruth } from './analyticalTruth'
 import {ORIGINAL_ITEMIZED_ADAPTER,readOriginalItemizedRelease,type OriginalItemizedSource} from './originalItemizedSource'
 import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
+import {withoutRequestCancellation} from './requestContext'
 
 export const CATALOG_POLICIES = new Set(['sales_restart_gold_v7_independent_catalog', 'sales_restart_gold_v8_isolated_source_rebuild'])
 export const SOURCE_REBUILD_POLICY = 'sales_restart_gold_v8_isolated_source_rebuild'
@@ -93,6 +94,6 @@ let researchPromise: Promise<DescriptiveRelease> | undefined
 export function researchRelease() {
   const configured = process.env.DATABRICKS_RESEARCH_FACT_VERSION?.trim() || undefined
   if (configured !== undefined && !/^(0|[1-9][0-9]*)$/.test(configured)) return Promise.reject(new Error('Invalid research fact version'))
-  researchPromise ??= readDescriptiveRelease({schema: 'medshield_gold', table: qualifiedTable('medshield_gold', 'sales_restart_fact_candidate'), version: configured === undefined ? undefined : Number(configured)}).catch(error => {researchPromise = undefined; throw error})
+  researchPromise ??= withoutRequestCancellation(()=>readDescriptiveRelease({schema: 'medshield_gold', table: qualifiedTable('medshield_gold', 'sales_restart_fact_candidate'), version: configured === undefined ? undefined : Number(configured)})).catch(error => {researchPromise = undefined; throw error})
   return researchPromise
 }

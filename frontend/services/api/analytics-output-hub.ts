@@ -197,6 +197,8 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
   let disposed = false
   let frame = 0
   const bindings: Array<{ hub: HTMLElement; dispose: () => void; refresh: () => void }> = []
+  const refreshByPage = new Map<HTMLElement, () => void>()
+  const pendingRefreshes = new Set<() => void>()
   const visible = (element: HTMLElement | null): element is HTMLElement =>
     Boolean(element?.isConnected && !element.closest('[hidden], [aria-hidden="true"]') && element.getClientRects().length)
   const sourceReady = () => !disposed && root.dataset.sourceState === 'ready'
@@ -338,18 +340,31 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     }
     hub.addEventListener('click', click)
     bindings.push({ hub, refresh, dispose: () => { hub.removeEventListener('click', click); hub.remove() } })
+    refreshByPage.set(page, refresh)
   }
-  const schedule = () => {
-    if (disposed || frame) return
+  const schedule = (refresh?: () => void) => {
+    if (disposed) return
+    if (refresh) pendingRefreshes.add(refresh)
+    else bindings.forEach(binding => pendingRefreshes.add(binding.refresh))
+    if (frame) return
     frame = window.requestAnimationFrame(() => {
       frame = 0
-      bindings.forEach(binding => binding.refresh())
+      const current = [...pendingRefreshes]
+      pendingRefreshes.clear()
+      current.forEach(update => update())
     })
   }
   const observer = new MutationObserver(records => {
-    if (records.some(record => !(record.target instanceof Element
-      ? record.target.closest('.analytics-output-hub')
-      : record.target.parentElement?.closest('.analytics-output-hub')))) schedule()
+    // Page-local findings and controls cannot change another page's companion.
+    // Source/root changes remain global; navigation dirties both departing and arriving pages.
+    for (const target of new Set(records.map(record => record.target))) {
+      const element = target instanceof Element ? target : target.parentElement
+      if (element?.closest('.analytics-output-hub')) continue
+      const page = element?.closest<HTMLElement>('.page')
+      const refresh = page ? refreshByPage.get(page) : undefined
+      schedule(refresh)
+      if (!refresh) return
+    }
   })
   observer.observe(root, {
     subtree: true, childList: true, characterData: true, attributes: true,
@@ -361,6 +376,8 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     disposed = true
     observer.disconnect()
     if (frame) window.cancelAnimationFrame(frame)
+    pendingRefreshes.clear()
+    refreshByPage.clear()
     bindings.forEach(binding => binding.dispose())
     style.remove()
     if (installations.get(root) === dispose) installations.delete(root)

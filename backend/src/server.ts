@@ -1,4 +1,5 @@
 import { readRegionalForecastResearch } from './regionalForecastResearch'
+import {createGatewayHttpServer} from './httpServer'
 import { salesIngestionRouter } from './salesIngestionRoutes'
 import {authorizeFinancialScope, withFinancialScope, FinancialScopeError} from './financialScope'
 import { catalogProducts, parseCatalogCategory, CatalogInputError } from './catalogContract'
@@ -76,6 +77,7 @@ import {
   SupabaseServerSecretMissingError,
 } from './supabaseIdentity'
 import { SupabaseWarehouseError, supabaseWarehouseConfigured } from './supabaseWarehouse'
+import { requestContextMiddleware } from './requestContext'
 
 function loadEnvironment(): void {
   const candidates = [
@@ -101,6 +103,7 @@ const authenticationMode = resolveAuthenticationMode()
 
 const app = express()
 const port = Number(process.env.PORT ?? '5000')
+app.use(requestContextMiddleware)
 
 // C-2 fix: restrict CORS to known frontend origins instead of wildcard.
 // Set CORS_ALLOWED_ORIGINS to a comma-separated list for production
@@ -127,6 +130,7 @@ app.use(
     },
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'],
+    exposedHeaders: ['X-Request-ID', 'Server-Timing'],
   }),
 )
 app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
@@ -1131,7 +1135,7 @@ app.get('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respon
   }
 })
 
-app.listen(port, () => {
+createGatewayHttpServer(app).listen(port, () => {
   console.log(`MedShield TypeScript API listening on port ${port}`)
   if(process.env.DATABRICKS_DESCRIPTIVE_ADAPTER==='original_itemized_v1') {
     void descriptiveRelease().then(release=>console.log(JSON.stringify({event:'original_itemized_source_validated',

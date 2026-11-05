@@ -1,5 +1,15 @@
 # Deployment
 
+## Local-only validation continuation — 5 November 2026
+
+The user explicitly chose to keep deployment local. The [Compose rehearsal](../outputs/compose_recovery_20261105/README.md) passed using immutable image IDs, loopback bindings and an isolated audit volume. An invalid adapter produced analytical 503 without substituted data; restoring the valid configuration recovered identical catalog rows and native exports. All owned project resources were removed. This is configuration recovery, not an approved artifact rollback or hosted release. Hosted work is deferred while data/model validation continues locally.
+
+## Local load and image verification — 5 November 2026
+
+Local backend/frontend image builds and three critical container browser flows passed. Compose profile forwarding and build-context exclusions were corrected. These were isolated `docker run` checks, not Compose orchestration or a hosted rollout.
+
+The [release handoff](../outputs/load_release_review_20261105/release-handoff.json) binds the local image IDs; approved hosted target/origin, operator and rollback image are still unset. The release operator supplies those bindings before hosted authentication/roles, CORS/proxy, source/model/publication parity and rollback/reapply checks. Local technical passes do not grant analytical publication or procurement approval. [Current evidence and limits](CURRENT_STATE.md#local-load-and-image-verification--5-november-2026).
+
 ## Delivery-area candidate boundary — 2 November 2026
 
 The [isolated release candidate](../outputs/area_release_20261102/README.md) now

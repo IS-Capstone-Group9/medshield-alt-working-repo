@@ -25,7 +25,7 @@ async function phase(source, name, early = false, pending = false, unavailable =
     querySelector(selector) {return selector === '#sidebarLogoutBtn' ? button : null},
     querySelectorAll(selector) {return selector === 'canvas' ? [canvas] : []}, innerHTML: ''}
   const button = {addEventListener(type, listener) {liveListeners.add(listener)}, removeEventListener(type, listener) {liveListeners.delete(listener)}}
-  const document = {createElement() {return {setAttribute() {}, remove() {styles.delete(this)}, style: {}}},
+  const document = {createElement() {return {children: [], append(...children) {this.children.push(...children)}, setAttribute() {}, remove() {styles.delete(this)}, style: {}}},
     head: {appendChild(style) {styles.add(style)}},
     getElementById(id) {return [...styles].find(style => style.id === id)},
     body: {classList: {remove() {}}, dataset: {}}, querySelectorAll() {return []}}

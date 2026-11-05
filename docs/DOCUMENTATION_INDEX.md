@@ -59,6 +59,9 @@ The repository contains more than 100 Markdown files across product documentatio
 
 | Document | Status | Purpose |
 |---|---|---|
+| [Analytics evidence matrix](ANALYTICS_EVIDENCE_MATRIX.md) | Dated proposed-scope crosswalk, 5 November 2026 | All 25 proposed deliverables mapped to implementation, inherited verification, findings, remaining gates and owners |
+| [Model status and four-layer explanation](MODEL_EXPLAINER.md) | Evidence-backed interpretation guide, 5 November 2026 | Descriptive/diagnostic/predictive/prescriptive progression, proposed-objective mapping, current model summary, client meaning and remaining owners |
+| [Four-layer completion plan](ANALYTICAL_COMPLETION_STEPS.md) | Current plan/progress and bounded closeout, 5 November 2026; older handoffs dated below | Existing layer delivery, targeted Forecast improvements, observable exit checks, inherited versus fresh evidence and separate source/client/operational gates |
 | [Controlled sales intake](CONTROLLED_SALES_INTAKE.md) | Local implementation/runbook, 1 November 2026; cloud target and acceptance open | Private candidate submission/retry/report integrity and read-only complete-period correction preview; separate release and completeness gates |
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Canonical | Implemented architecture, data coverage, publication state, and open gates |
 | [CLIENT_ACCEPTANCE_WALKTHROUGH.md](CLIENT_ACCEPTANCE_WALKTHROUGH.md) | Current review procedure, 29 October 2026; client execution not_run | Six source-bound SO1–SO5 tasks, expected behavior, linked actual technical evidence and explicit approval limits |

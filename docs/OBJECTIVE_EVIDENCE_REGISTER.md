@@ -1,5 +1,18 @@
 # MedShield objective, scope and evidence register
 
+## Proposed-objective analytics evidence matrix — 5 November 2026
+
+The [consolidated matrix](ANALYTICS_EVIDENCE_MATRIX.md) maps all 25 proposed
+deliverables to implementations, dated verification, findings, open gates and
+owners. It includes the later model studies and records code drift since the
+2 November integrated checkpoint. Its document verification retains the
+existing scope and acceptance records.
+
+The [current production integration recheck](../outputs/current_integration_20261105/README.md)
+passes the defined local G3 scope after repairing a CSV-helper binding defect.
+The matrix retains the new evidence separately from the 2 November checkpoint.
+Formal objective/client approval and stronger future model evidence remain open.
+
 ## Proposed-scope local technical checklist closed — 2 November 2026
 
 The [SO5 common-snapshot acceptance](../outputs/so5_acceptance_20261102/README.md)

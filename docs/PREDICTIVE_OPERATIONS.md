@@ -1,5 +1,75 @@
 # Predictive operation and review
 
+## SO3 one-month sales forecast preflight — 5 November 2026
+
+The active model accuracy priority is the one-month company itemized PHP
+forecast. Five underforecast months contribute 42.19% of the absolute error in
+the 30-case baseline audit. Investigate which confirmed orders were available
+before issuance. The delivery data establishes when sales were recorded.
+[Error concentration](../outputs/forecast_error_concentration_20261101/README.md)
+
+From repository root, run the [read-only preflight](../services/analytics_service/company_php_preflight.py):
+
+```powershell
+python -B -X utf8 -m services.analytics_service.company_php_preflight --design outputs/company_php_forward_20261031/protocol.json
+```
+
+The November 1–3 window has closed. The next window is December 1–3 in
+Asia/Manila. It requires controlled November history and a December extraction.
+The one-month target is January 2027, two months after the source history ends.
+Use `--snapshot <path>` with the output of the
+[controlled snapshot adapter](../outputs/company_php_snapshot_20261031/README.md).
+The preflight applies the existing writer's scope, history and timing checks.
+If the operator confirms a November issue was missed, record it as unissued.
+The original complete-cohort rule requires all 12 scheduled issues.
+
+Review any advance evidence separately with `--event-export <csv>` and
+`--event-receipt <json>`. Use the existing
+[advance-event header](../outputs/surge_signal_investigation_20261101/advance_events.csv)
+and `original_itemized_sales_contracts_excluded` scope. The order archive must
+cover the target as of the declared cutoff, including cancellations and
+reschedules. Use anonymous evidence identifiers, confirmed orders, true
+custody/linkage flags and the compatible PHP financial basis. The source
+operator supplies an attributable receipt with these fields:
+
+| Field | Value |
+|---|---|
+| `schema_version`, `status` | `1` and `OPERATOR_VERIFIED_ORDER_ARCHIVE` |
+| `scope`, `target_month` | The same sales scope and the calendar month after the cutoff month |
+| `cutoff_at`, `verified_at` | Timezone-aware timestamps, with cutoff within a registered issue window and verification at or after cutoff |
+| `export_sha256`, `source_receipt_sha256` | Exact CSV byte hash and retained lineage receipt hash |
+| `complete_target_scope` | `true` only after the operator verifies target coverage at the cutoff |
+
+An unavailable archive produces an unknown count. A verified complete archive
+can report zero confirmed target orders. Future captures and revisions are
+excluded at the cutoff. The local checks establish consistency. The operator
+retains source completeness, linkage, receipt and timestamp evidence.
+
+The model owner registers a separate comparison when enough verified
+origin-time order and outcome evidence is available. Compare the sales-only
+methods and the order-informed candidate on the same new months with MAE,
+WAPE and signed bias. The existing registered writer remains the route for
+issuing the six frozen sales-only methods. Preflight performs local reads and
+reports eligibility. [Executed checks](../outputs/so3_one_month_preflight_20261105/verification.json)
+
+## Client understanding and new bounded evidence — 2 November 2026
+
+[Current packet](../outputs/client_model_evidence_20261102/README.md) records
+three separate new offline studies and their registered decisions. The fixed
+company-PHP empirical interval candidate fails its development score/coverage
+guard; mean6 point predictions stay unchanged. The fixed ABC transition learner
+has no class-prediction gain over persistence. The fixed unit median lowers MAE
+relative to mean6 by 5.36%/4.00% but seasonal naive remains better at both leads;
+no unit method is selected. Previously inspected histories are not new holdouts.
+
+Current dashboard explanations use existing source-validating gateway values,
+not these local experiment artifacts. Updated [model interpretation](MODEL_EXPLAINER.md)
+and [client tasks](CLIENT_ACCEPTANCE_WALKTHROUGH.md#model-understanding-supplement--2-november-2026)
+distinguish error, class support and small unit cohorts. Actual client results
+and acceptable-use/error limits remain unset until recorded by their owners.
+No future issue, new warehouse extraction, source/model pointer, activation,
+procurement authority or original-objective acceptance is created here.
+
 ## Separate SO2 comparator extension — 2 November 2026
 
 [Declared and executed fixed-recipe extension](../outputs/so2_closeout_20261102/README.md)
@@ -153,6 +223,50 @@ The SQL has not been executed against Databricks in this turn, and operator rece
 
 The PDF mixes unsupported WAPE,small validation cohorts,synthetic external/AHP results and simulated operating outcomes. In particular,ABC100% established accuracy is2/2 validation cases,not held-out performance;forecast error is not stockout/expiry/solver/CR. Source-bound corrections and remaining model/data limitations are in the packet. No fresh warehouse read,source/model/publication switch,runtime change,original-score increase or paper edit. FINAL QA remains deferred.
 
+## Offline prospective unit scoring — 5 November 2026
+
+The [unit study scorer](../services/analytics_service/unit_prospective_score.py)
+uses the sealed [protocol](../outputs/unit_prospective_protocol_20261029/protocol.json)
+and the matching issue-writer code and Python version. Keep issued files in one
+directory using their writer-generated names. The scorer accepts operator-prepared
+monthly actuals for the registered BUPIRIGHT HOSPITAL ampoule scope.
+
+Use the first eligible controlled Gold snapshot after the target month closes in
+Asia/Manila. The snapshot uses schema version `1`, the protocol's exact `scope`,
+`target_month`, the same six `source` lineage fields as the issue snapshot,
+and timezone-aware `extracted_at` and `verified_at` timestamps. Include the
+`controlled_successor_reconciliation_sha256` for evidence covering each issued
+history for that target, the signed decimal-string `ampoules` total,
+`source_records`, `unreviewed_source_records`, and `source_data_status` as a list
+of quality flags. Use `zero_evidence_sha256` only for an explicitly verified zero
+with no source rows. Otherwise set it to null. Leave absent or ineligible months
+unpinned. Retain the source receipt and the actual extraction and review evidence.
+The scorer checks local content and chronology. The data operator verifies source
+completeness and first-eligible-snapshot selection.
+
+From the repository root, with the issue files and operator-verified actual:
+
+```powershell
+python -X utf8 -m services.analytics_service.unit_prospective_score --issues <issue-dir> --actuals <actual-dir> pin-actual --snapshot <actual.json>
+python -X utf8 -m services.analytics_service.unit_prospective_score --issues <issue-dir> --actuals <actual-dir> score --out <new-report.json>
+```
+
+Add `--restatement` to the pin command for a later controlled revision. The
+revision links to the first pin's file hash. Each command creates a new file
+atomically. The report uses the first pins and retains all 24 issue/lead cases.
+It reports paired metrics for all four methods separately by lead, plus explicit
+counts for missing, unissued and pending cases. Decimal metrics are stored as
+strings at computation precision. Null WAPE and normalized bias indicate a zero
+absolute-actual denominator or no paired cases. The annual comparison requires
+12 scored cases per lead. Interim results remain descriptive.
+
+[Verification](../outputs/unit_prospective_score_20261105/verification.json)
+uses synthetic issue and actual fixtures. The retained source evidence ends in
+September 2026. The model owner still needs a verified controlled October
+successor to issue in the November window. The first eligible target actual
+comes after December close. The workflow is offline research with separate
+business and release acceptance.
+
 ## Current territorial research and issue readiness — 31 October 2026
 
 [Current read-only evidence](../outputs/wp4_territorial_research_20261031/README.md)
@@ -220,8 +334,8 @@ November issue requires October history not yet accepted here.
 The registration is a local sealed design, with no issued prediction or new
 actual. The subsequent offline writer/validator implementation above freezes
 source/code/value hashes and all four methods before target access and rejects
-late/incomplete cohorts. Actuals/revisions need a separate future scoring path. No scheduled
-job or serving integration is installed. Report all methods; operating MAE and
+late/incomplete cohorts. The separate offline scorer above pins actuals and
+revisions once controlled outcomes are available. Report all methods. Operating MAE and
 WAPE limits remain null and cannot pass business acceptance. A later protocol
 change needs a separate version and cannot recycle consumed targets as untouched.
 

@@ -1,5 +1,20 @@
 # Analytics presentation and tab outputs
 
+## Current explanation and production QA — 5 November 2026
+
+The [model and four-layer guide](MODEL_EXPLAINER.md) connects the descriptive,
+diagnostic, predictive and prescriptive decision questions to the proposed
+objectives, supported findings, model results and remaining owners. The
+[evidence matrix](ANALYTICS_EVIDENCE_MATRIX.md) retains exact criterion-level
+traceability. Main manuscript revision and actual client review remain deferred.
+
+The [current local production QA](../outputs/current_integration_20261105/README.md)
+records a repaired optimized CSV-helper binding and passing native output,
+source recovery, model-readout, keyboard and responsive cases. Its 40 cases
+comprise 20 authenticated live and 20 isolated/pure checks, with separate
+gateway/numerical verification. This guide update inherits that dated execution;
+it does not rerun the application or change analytical calculations.
+
 ## Current authenticated verification — 2 November 2026
 
 [Current local live evidence](../outputs/live_dashboard_acceptance_20261102/README.md)

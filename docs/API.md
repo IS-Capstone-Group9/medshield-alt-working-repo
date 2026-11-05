@@ -1,5 +1,54 @@
 # API Gateway
 
+## HTTP keep-alive idle-close grace — 5 November 2026
+
+The gateway advertises a five-second keep-alive lifetime and waits ten idle
+seconds before closing persistent connections. This bounded grace addresses
+the reproduced Node 22.14 pooled-read race during large catalog reads.
+Explicit `Connection: close` remains honored. Header/request deadlines and
+Databricks statement/queue budgets remain unchanged.
+
+`backend/src/httpServer.ts` controls connection lifecycle only. Authentication,
+response bodies, source validation and publication gates are unchanged. Build
+new gateway processes from the updated source; older compiled servers retain
+the previous behavior. Hosted rollout and sustained-load acceptance are separate.
+
+[Diagnosis and checks](../outputs/connection_recovery_20261105/README.md).
+[Node HTTP timing reference](https://nodejs.org/download/release/v22.14.0/docs/api/http.html#serverkeepalivetimeout).
+
+## Request timing and Databricks execution limits
+
+The gateway generates an `X-Request-ID` for each request. JSON responses also
+include `Server-Timing` entries for elapsed application work, cumulative warehouse
+and queue time, statement submissions, and cache events. Parallel work contributes
+to cumulative time, so those entries can exceed application elapsed time. Response
+body transfer happens after these timings are captured. Approved CORS origins can
+read both headers.
+
+Databricks statements share a bounded FIFO queue within each gateway process.
+The statement budget starts before admission and covers submission, polling,
+response bodies and result chunks. The default budget is 60 seconds. An HTTP
+disconnect cancels work owned by that caller when the SQL is a conservatively
+recognized read. An explicit caller signal can end other local waits. A known
+running read receives a best-effort Databricks cancel request. Unknown statement
+IDs and uncertain SQL, including generic `WITH` statements, stay outside automatic
+remote cancellation. A cancel receipt acknowledges the request. Remote execution
+may take additional time to finish. See the [Databricks cancel contract](https://docs.databricks.com/api/statement-execution/v1/cancel-statement).
+
+Shared snapshot and source-validation promises use their own execution budget.
+The query cache detaches a cancelled consumer while other consumers continue to
+wait. Cache keys bind the financial scope and resolved query/source identity.
+Expired entries are pruned and failed or abandoned loads are excluded. Capacity
+and deadline errors follow the route's existing unavailable response contract.
+Configuration defaults are listed in [Setup](SETUP.md#gateway-execution-settings).
+
+Overlapping HTTP readers of the pinned original itemized Gold source share a
+single active source validation. Each research reader then checks its own
+artifact and supporting data. The shared validation can finish if its first
+caller disconnects. A completed or failed validation releases the in-flight
+entry, so a later reader starts fresh. Explicit offline executors use their
+own validation calls.
+
 ## Delivery-area diagnostics — 2 November 2026
 
 Authenticated, no-store GET `/api/sales/delivery-area-review` returns validated

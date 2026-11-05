@@ -5,11 +5,12 @@ import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
 import {currentFinancialScope, type FinancialScope} from './financialScope'
 import {readContractReviewSource} from './contractReview'
 import {decimalMicros} from './itemizedPreview'
+import {currentRequestSignal, recordRequestMetric, withoutRequestCancellation} from './requestContext'
 
 let contractValidation:Promise<unknown>|undefined
 export async function validateFinancialScope(scope=currentFinancialScope()) {
   if(scope==='itemized') return
-  contractValidation ??= validateCombinedFinancialSource().catch(error=>{contractValidation=undefined;throw error})
+  contractValidation ??= withoutRequestCancellation(()=>validateCombinedFinancialSource()).catch(error=>{contractValidation=undefined;throw error})
   await contractValidation
 }
 
@@ -34,7 +35,7 @@ export const ORIGINAL_ITEMIZED_ADAPTER='original_itemized_v1'
 export type OriginalItemizedSource=Omit<Awaited<ReturnType<typeof readItemizedPreviewSource>>,'note'|'live_serving_changed'> & {note:string;application_connection:'main_dashboard_candidate'}
 
 /** A typed Gold adapter is a source-bound candidate connection, never finance/SKU approval. */
-export async function readOriginalItemizedRelease(execute=executeDatabricksStatement):Promise<DescriptiveRelease>{
+async function validateOriginalItemizedRelease(execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease> {
   const source=await readItemizedPreviewSource(execute)
   const {note:_previewNote,live_serving_changed:_previewFlag,...identity}=source
   return {fact_delta_version:0,dataset_id:source.dataset_id,policy_version:source.policy_version,
@@ -42,6 +43,26 @@ export async function readOriginalItemizedRelease(execute=executeDatabricksState
     publication_status:'CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE',source_table:source.source_table,
     source_audit_table:ITEMIZED_PREVIEW_BINDING.receiptTable,
     original_itemized:{...identity,application_connection:'main_dashboard_candidate',note:'Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance.'}}
+}
+
+let originalReleaseInFlight: Promise<DescriptiveRelease> | undefined
+
+export function readOriginalItemizedRelease(execute = executeDatabricksStatement): Promise<DescriptiveRelease> {
+  const caller = currentRequestSignal()
+  if (execute !== executeDatabricksStatement) {
+    return validateOriginalItemizedRelease(execute)
+  }
+  if (caller?.aborted) return Promise.reject(caller.reason)
+  if (originalReleaseInFlight) {
+    recordRequestMetric('cacheSharedLoads')
+    return originalReleaseInFlight
+  }
+  // HTTP and gateway-owned background readers share overlapping validation of
+  // the same pinned Gold. Absence of caller cancellation must not duplicate it.
+  // The shared read has its own deadline and releases both successes and failures.
+  originalReleaseInFlight = withoutRequestCancellation(() => validateOriginalItemizedRelease(execute))
+    .finally(() => { originalReleaseInFlight = undefined })
+  return originalReleaseInFlight
 }
 
 /** Only supported aliases/derived dates are projected. Missing identity/unit/geo facts stay null. */

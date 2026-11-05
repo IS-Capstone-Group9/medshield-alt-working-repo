@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {deflateSync} from 'node:zlib'
+import {EventEmitter} from 'node:events'
+import type {Request, Response as ExpressResponse, NextFunction} from 'express'
 import {ITEMIZED_PREVIEW_BINDING as pin} from '../src/itemizedPreviewBinding'
 import {descriptiveBinding,readDescriptiveRelease} from '../src/descriptiveSource'
-import {originalItemizedFactSql} from '../src/originalItemizedSource'
+import {originalItemizedFactSql,readOriginalItemizedRelease} from '../src/originalItemizedSource'
+import {requestContextMiddleware,withoutRequestCancellation} from '../src/requestContext'
 import {catalogProjection} from '../src/catalogContract'
 import {requireUncorrectedResearchEligible} from '../src/analyticalTruth'
 import {readPredictiveRelease} from '../src/predictiveRelease'
@@ -42,6 +45,72 @@ test('original adapter rejects unknown configuration and mismatched original sou
   assert.throws(()=>descriptiveBinding({DATABRICKS_DESCRIPTIVE_ADAPTER:'unknown'}))
   await assert.rejects(readDescriptiveRelease(descriptiveBinding({DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'}),fixture('1').execute))
   await assert.rejects(readDescriptiveRelease(descriptiveBinding({DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'}),async()=>{throw new Error('offline')}),/offline/)
+})
+
+test('overlapping HTTP readers share fresh original validation across a caller disconnect', async () => {
+  const f = fixture()
+  const env = {DATABRICKS_HOST:'https://source.fixture.invalid', DATABRICKS_TOKEN:'fixture-token', DATABRICKS_SQL_WAREHOUSE_ID:'fixture-id'}
+  const saved = Object.fromEntries(Object.keys(env).map(name => [name, process.env[name]]))
+  const savedFetch = globalThis.fetch
+  Object.assign(process.env, env)
+  let proceed!: () => void, began!: () => void
+  const gate = new Promise<void>(resolve => { proceed = resolve })
+  const started = new Promise<void>(resolve => { began = resolve })
+  let unavailable = false
+  globalThis.fetch = (async (_input, init) => {
+    const {statement} = JSON.parse(String(init?.body))
+    const result = await f.execute(statement)
+    began()
+    await gate
+    assert.equal(init?.signal?.aborted, false)
+    if (unavailable) return Response.json({}, {status:503})
+    return Response.json({statement_id:'fixture', status:{state:'SUCCEEDED'},
+      manifest:{total_row_count:result.rows.length, schema:{columns:result.columns.map((name, position) => ({name, position}))}},
+      result:{data_array:result.rows.map(row => result.columns.map(name => row[name]))}})
+  }) as typeof fetch
+  function request(abandoned = false) {
+    const req = new EventEmitter()
+    const res = Object.assign(new EventEmitter(), {writableEnded:false, json() { return this }, setHeader() {}})
+    const release = new Promise<Awaited<ReturnType<typeof readOriginalItemizedRelease>>>((resolve, reject) => {
+      const next = (() => {
+        if (abandoned) res.emit('close')
+        readOriginalItemizedRelease().then(resolve, reject)
+      }) as NextFunction
+      requestContextMiddleware(req as unknown as Request, res as unknown as ExpressResponse, next)
+    })
+    return {res, release}
+  }
+  try {
+    await assert.rejects(request(true).release, /disconnected/)
+    assert.equal(f.calls.length, 0)
+    const first = request()
+    await started
+    const second = request()
+    const background = withoutRequestCancellation(() => readOriginalItemizedRelease())
+    first.res.emit('close')
+    proceed()
+    const [a,b,c] = await Promise.all([first.release,second.release,background])
+    assert.equal(a, b)
+    assert.equal(a, c)
+    assert.equal(a.dataset_id, pin.datasetId)
+    assert.equal(f.calls.length, 4)
+
+    unavailable = true
+    const failed = await Promise.allSettled([request().release,request().release])
+    assert.ok(failed.every(r => r.status === 'rejected' && /HTTP 503/.test(String(r.reason))))
+    assert.equal(f.calls.length, 6, 'A completed success cannot substitute for a failed fresh read')
+
+    unavailable = false
+    assert.equal((await request().release).dataset_id, pin.datasetId)
+    assert.equal(f.calls.length, 10, 'A failed shared read must be evicted')
+  } finally {
+    proceed()
+    globalThis.fetch = savedFetch
+    for (const [name, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[name]
+      else process.env[name] = value
+    }
+  }
 })
 test('compatibility projection aliases recorded fields and preserves unsupported facts as unavailable',async()=>{
   const release=await readDescriptiveRelease(descriptiveBinding({DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'}),fixture().execute)
