@@ -117,6 +117,64 @@ function executor(clock: FakeClock, send: typeof fetch, admission = new Statemen
       warehouseId: 'synthetic-warehouse', catalog: 'workspace', schema: 'medshield_gold' }) }), admission }
 }
 
+const connectTimeout = () => new TypeError('synthetic connection failure', {cause:{code:'UND_ERR_CONNECT_TIMEOUT'}})
+
+test('one connection-establishment retry recovers a safe read and is visible in request metrics',async()=>{
+  const clock=new FakeClock();let calls=0
+  const {execute,admission}=executor(clock,(async()=>{
+    if(++calls===1)throw connectTimeout()
+    return providerResponse(success([['0']]))
+  }) as typeof fetch)
+  await inRequest(async(_res,headers)=>{
+    const pending=execute('SELECT 0')
+    await clock.flush();await clock.tick(100)
+    assert.deepEqual((await pending).rows,[{result:'0'}])
+    ;(_res as unknown as ExpressResponse).json({ok:true})
+    assert.match(String(headers.get('Server-Timing')),/connectretry;desc="1"/)
+  })
+  assert.equal(calls,2)
+  assert.deepEqual(admission.counts,{active:0,queued:0})
+  assert.equal(clock.timers,0)
+})
+
+test('retry is capped; mutations, uncertain reads, resets and HTTP outages never receive a retry',async()=>{
+  for(const [sql,kind,expected] of [
+    ['SELECT 1','connect',2],['INSERT INTO fact VALUES (1)','connect',1],
+    ['WITH x AS (SELECT 1) SELECT * FROM x','connect',1],['SELECT 1','reset',1],['SELECT 1','http',1],
+  ] as const){
+    const clock=new FakeClock();let calls=0
+    const {execute}=executor(clock,(async()=>{
+      calls++
+      if(kind==='http')return {ok:false,status:503,json:async()=>({})} as Response
+      if(kind==='reset')throw new TypeError('synthetic reset',{cause:{code:'ECONNRESET'}})
+      throw connectTimeout()
+    }) as typeof fetch)
+    const denied=assert.rejects(execute(sql))
+    await clock.flush();await clock.tick(100);await denied
+    assert.equal(calls,expected,sql+' '+kind)
+    assert.equal(clock.timers,0)
+  }
+})
+
+test('retry backoff cannot extend the original deadline or ignore a caller abort',async()=>{
+  for(const cancel of [false,true]){
+    const clock=new FakeClock(),controller=new AbortController();let calls=0
+    const {execute,admission}=executor(clock,(async()=>{
+      calls++
+      if(!cancel)await new Promise(resolve=>clock.setTimeout(resolve,4900))
+      throw connectTimeout()
+    }) as typeof fetch)
+    const denied=assert.rejects(execute('SELECT 1',{timeoutMs:5000,signal:controller.signal}),
+      (error:any)=>error.code===(cancel?'DATABRICKS_ABORTED':'DATABRICKS_DEADLINE_EXCEEDED'))
+    await clock.flush()
+    if(cancel)controller.abort()
+    await clock.tick(cancel?100:5000);await denied
+    assert.equal(calls,1)
+    assert.deepEqual(admission.counts,{active:0,queued:0})
+    assert.equal(clock.timers,0)
+  }
+})
+
 test('actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel', async () => {
   const clock = new FakeClock(), calls: Array<{ url: string; at: number }> = []
   const send = (async (url: string | URL | Request) => {

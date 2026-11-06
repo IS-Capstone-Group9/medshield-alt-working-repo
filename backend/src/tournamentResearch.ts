@@ -3,7 +3,7 @@ import {executeDatabricksStatement} from './databricks'
 import {descriptiveBinding,readDescriptiveRelease,type DescriptiveRelease} from './descriptiveSource'
 import {ITEMIZED_PREVIEW_BINDING as binding} from './itemizedPreviewBinding'
 import {decimalMicros} from './itemizedPreview'
-import {ORIGINAL_RESEARCH_BINDING,ORIGINAL_RESEARCH_MONTHLY_SQL,originalResearchDigest as hash} from './originalResearch'
+import {ORIGINAL_RESEARCH_BINDING,readOriginalResearchMonthly,originalResearchDigest as hash} from './originalResearch'
 import {forecastMetrics,monthIndex} from './forecastEvidence'
 
 export const TOURNAMENT_BINDING={table:ORIGINAL_RESEARCH_BINDING.table,
@@ -124,7 +124,7 @@ export async function readTournamentResearch(execute=executeDatabricksStatement,
   const [saved,monthly]=await Promise.all([
     execute(`SELECT run_id,artifact_hash,payload_json FROM ${pin.table} WHERE run_id=:candidate_id`,
       {rowLimit:2,parameters:[{name:'candidate_id',value:pin.storageId,type:'STRING'}]}),
-    execute(ORIGINAL_RESEARCH_MONTHLY_SQL,{rowLimit:2400}),
+    readOriginalResearchMonthly(execute),
   ])
   assert.equal(saved.rows.length,1)
   const row=saved.rows[0];assert.equal(row.run_id,pin.storageId);assert.equal(row.artifact_hash,pin.artifactSha256)

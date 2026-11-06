@@ -6,6 +6,7 @@ import {EXTENSION_RESEARCH_TABLE,readExtensionResearch} from './extensionResearc
 import {ITEMIZED_PREVIEW_BINDING as binding} from './itemizedPreviewBinding'
 import {decimalMicros} from './itemizedPreview'
 import {forecastMetrics,monthIndex} from './forecastEvidence'
+import {currentRequestSignal,recordRequestMetric,withoutRequestCancellation} from './requestContext'
 
 // Validation identities only. Runtime values always come from Databricks.
 export const ORIGINAL_RESEARCH_BINDING={table:EXTENSION_RESEARCH_TABLE,
@@ -26,6 +27,23 @@ export const ORIGINAL_RESEARCH_MONTHLY_SQL=`SELECT DATE_FORMAT(date_delivered,'y
   CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN net_sales END) AS STRING) AS matching_margin_revenue_php
   FROM ${binding.itemizedTable.split('.').map(part=>'`'+part+'`').join('.')} VERSION AS OF 0
   WHERE record_kind='itemized_sale' GROUP BY DATE_FORMAT(date_delivered,'yyyy-MM') ORDER BY month`
+
+let monthlyInFlight: ReturnType<typeof executeDatabricksStatement> | undefined
+
+/** Same immutable Gold target, shared only while readers overlap; never a stale fallback. */
+export function readOriginalResearchMonthly(execute=executeDatabricksStatement) {
+  if (execute!==executeDatabricksStatement) return execute(ORIGINAL_RESEARCH_MONTHLY_SQL,{rowLimit:2400})
+  const caller=currentRequestSignal()
+  if (caller?.aborted) return Promise.reject(caller.reason)
+  if (monthlyInFlight) {
+    recordRequestMetric('cacheSharedLoads')
+    return monthlyInFlight
+  }
+  // The bounded SQL operation owns its lifetime, not the first HTTP reader.
+  monthlyInFlight=withoutRequestCancellation(()=>execute(ORIGINAL_RESEARCH_MONTHLY_SQL,{rowLimit:2400}))
+    .finally(()=>{monthlyInFlight=undefined})
+  return monthlyInFlight
+}
 
 function six(value:string|null){
   const n=decimalMicros(value??''),a=n<0n?-n:n
@@ -129,7 +147,7 @@ export async function readOriginalResearch(release:DescriptiveRelease,execute=ex
   assert.ok(release.original_itemized,'Original itemized release required')
   const [saved,monthly]=await Promise.all([
     execute(`SELECT run_id,artifact_hash,payload_json FROM ${ORIGINAL_RESEARCH_BINDING.table} WHERE run_id='${originalResearchStorageId}'`,{rowLimit:2}),
-    execute(ORIGINAL_RESEARCH_MONTHLY_SQL,{rowLimit:2400}),
+    readOriginalResearchMonthly(execute),
   ])
   assert.equal(saved.rows.length,1)
   const row=saved.rows[0]
