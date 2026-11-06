@@ -1,5 +1,13 @@
 # Chapter 4 and Chapter 5 Evidence Plan
 
+## Local final integration evidence — 6 November 2026
+
+Use the [Phase 5 packet](../outputs/improvement_phase5_20261106/README.md) for current local engineering evidence: frontend/backend/offline cases, five 9.020–15.513-second Forecast loads, explicit failure probes, identity reconciliation and cleanup. These measurements support local implementation verification only, not future forecast accuracy, operational benefit, production capacity or formal acceptance. Preserve PD2 negative findings and PD3 pre-2026 sensitivity failure in any results discussion; no model was activated. Formal original 37.9%, proposed technical credit and adviser decisions remain separate. No manuscript text was rewritten; human/data/prospective gates remain open.
+
+## Page interpretation evidence — 6 November 2026
+
+The [Phase 4 evidence packet](../outputs/improvement_phase4_20261106/README.md) supplies a page/module-to-proposed-objective map, original partial-clause limits, mobile/desktop wording screenshots and 41 passing selected fixture checks. Use this as interface/interpretation evidence only. The page introductions and Help separate evidence classes, scenario assumptions and formal 37.9% from proposed technical credit; they do not establish an adviser amendment, future forecast accuracy, business impact or manuscript acceptance. No chapter text was rewritten; separate reviewer/live interpretation remains unverified. Historical evidence boundaries below retain their actual dates and populations.
+
 > **Current evidence boundary (2026-09-25):** Use the 37,728-row checksum-bound sales candidate and the current DOH/PAGASA/NASA Databricks candidates. Earlier Section 8 evidence is historical and must retain its original counts. See [CURRENT_STATE.md](CURRENT_STATE.md).
 
 ## Purpose

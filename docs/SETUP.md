@@ -57,7 +57,7 @@ describe the response headers and cancellation ownership.
 
 ## Main original itemized source — 27 October 2026
 
-The ignored local gateway profile now selects
+The ignored local gateway profile and `.env.example` select
 `DATABRICKS_DESCRIPTIVE_ADAPTER=original_itemized_v1`. Normal backend startup
 validates the immutable original Gold receipt/source. Existing source/financial/
 truth settings are preserved for rollback; no browser environment copy is used.

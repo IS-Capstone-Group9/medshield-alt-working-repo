@@ -1,5 +1,15 @@
 # API Gateway
 
+## Forecast read sharing and connection recovery — 6 November 2026
+
+Current-source, rolling and tournament research readers share an overlapping read of their identical, pinned original-itemized monthly Gold input. Each reader still validates its own artifact, source identity and scores. The shared promise releases on success or failure; subsequent requests read again. A disconnected first consumer cannot cancel that shared read, and injected executors remain isolated. This is not a retained analytical snapshot or an outage fallback.
+
+The SQL executor retries `UND_ERR_CONNECT_TIMEOUT` once per statement, only for conservatively recognized read-only SQL. The 100 ms retry delay and all attempts remain inside the original operation/admission budget. Mutations, uncertain SQL, connection resets, HTTP errors and response-body failures are not retried. `Server-Timing` includes `connectretry`; timing logs include `connectionRetries`. With `GATEWAY_REQUEST_METRICS=1`, an abandoned request also emits one `gateway_request_aborted` event with route template and counters, never query strings, bodies, SQL or credentials.
+
+From `backend/`, `node --import tsx scripts/inspect-forecast-warehouse.ts` performs GET-only warehouse/history inspection and prints allowlisted configuration and up to 20 recent query metrics. Optional `--explain-monthly` also submits a fixed `EXPLAIN FORMATTED` of the pinned monthly SELECT and retains only operator presence and input/plan hashes. It excludes SQL/plan text, account/query identifiers and credentials; missing metrics stay absent. It does not resize, start or stop a warehouse, execute the underlying SELECT for the plan, rebuild data or publish a source/model. Uses the configured backend environment or `MEDSHIELD_ENV_FILE`.
+
+[Checks and original failed sample](../outputs/improvement_step3_20261106/README.md). Five final direct bursts and five browser loads succeeded on active Forecast routes in that bounded sample. Following the user's continuation of the recommended removal, the obsolete Stored predictive research section is no longer mounted or automatically requested. Its historical renderer remains in explicit fixtures; the authenticated gateway route retains its intentional unavailable contract for older callers. [Removal, plan inspection and current verification](../outputs/improvement_step3_closeout_20261106/README.md). No latency SLA or general outage fix is established.
+
 ## HTTP keep-alive idle-close grace — 5 November 2026
 
 The gateway advertises a five-second keep-alive lifetime and waits ten idle

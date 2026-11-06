@@ -1,5 +1,17 @@
 # Database migration regressions — 16 October 2026
 
+## Phase 5 integration verification — 6 November 2026
+
+The [Phase 5 commands and receipts](../outputs/improvement_phase5_20261106/README.md) record 67 frontend fixtures, 100 backend cases, 35 offline Python cases and five authenticated live Forecast repetitions passing. Types, lint, generated bindings, loopback cancellation and frozen-study hashes pass. Live login helpers now require MEDSHIELD_E2E_USERNAME and MEDSHIELD_E2E_PASSWORD; no default account or password fallback is allowed. Keep values in temporary process environment variables, never retained files. Direct route checks preserve the initial omitted-field failure and the two-route metadata recovery; fresh numeric repeat equality is separate from inherited older before/after parity. Own source services were stopped; no frontend build ran alongside Next dev.
+
+## Analytics reading-guide contracts — 6 November 2026
+
+From frontend/, run `npx playwright test e2e/dashboard-filter-placement.spec.ts e2e/overview-analytics-sections.spec.ts e2e/graph-clarity.spec.ts e2e/chart-initialization-contract.spec.ts e2e/forecast-validation.spec.ts --workers=2`. All 41 passed in the [Phase 4 run](../outputs/improvement_phase4_20261106/README.md); TypeScript and lint also passed. New contracts cover all page introductions at 390/1440 px, idempotent installation, external-summary preservation and original/proposed objective separation in Help. The isolated enhancement fixture passes the reading-guide installer explicitly after stripping imports. These checks preserve missing/zero/negative/error and export behavior in fixture scope; they do not prove live-provider or actual-user acceptance.
+
+## Local source-review continuation — 6 November 2026
+
+The source triage uses the canonical original-source parser offline, validates the accepted-category package and compares source counts, Decimal signed totals and the reconstructed runtime record-key checksum against pinned controls. Changed CSV field content and a false digest are rejected; a valid checksum still leaves the business review flag unapproved. No Spark/provider calls or source writes occur. An initial BOM-only audit assumption failed; its code/receipt is retained alongside the successful hash-verified newline/BOM review. [Actual evidence](../outputs/source_review_20261106/README.md).
+
 ## Local-only validation continuation — 5 November 2026
 
 Fresh independent Decimal/Fraction validation, source conservation, origin/lead checks, transparent baseline and seasonal-scale reconstruction are retained in the [local data/model packet](../outputs/local_data_model_validation_20261105/README.md). The [Compose rehearsal](../outputs/compose_recovery_20261105/README.md) checks healthy startup, CORS/auth, explicit analytical 503 under an invalid adapter, restored source parity and a native-export flow. Neither is a full browser rerun or approval of model accuracy. The first regional capture used an incorrect route; that failed attempt and the corrected capture are retained separately.

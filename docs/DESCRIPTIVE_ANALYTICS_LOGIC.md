@@ -1,5 +1,15 @@
 # Descriptive Analytics Logic
 
+## Loading and Overview clarity — 6 November 2026
+
+Forecast evidence now distinguishes not loaded, loading, available and failed-source states. Pending requests show “Loading (can take up to a minute)” with an indeterminate progress cue; exports remain disabled with a visible reason. A genuine failure clears previous values and shows an explicit source-unavailable message. This wording does not promise a one-minute deadline or repair gateway reliability.
+
+The Overview predictive chart shows up to 18 recent calendar months with larger prediction markers and fewer date ticks; the detailed Forecast chart, tables and CSV retain their original history. The historical error headline includes its scored count and does not establish future accuracy. The planning-review coverage tile counts observed selected months, including zero/negative sales, against selected elapsed calendar months; it does not certify complete reporting or procurement readiness. Output guides include key-term definitions and export labels beginning with a verb.
+
+[Implementation, fixture/live checks and remaining limits](../outputs/improvement_step2_20261106/README.md). No analytical values, source pins, models or approval status changed.
+
+The obsolete Stored predictive research section and its automatic request have been removed from Forecast Modeling. Historical renderer tests explicitly mount an archival fixture; the current monthly, company, regional, tournament and unit research panels retain their own evidence and limits. [Removal and verification](../outputs/improvement_step3_closeout_20261106/README.md).
+
 ## Area-first Sales Diagnostic — 2 November 2026
 
 The all-area overview always lists all nine confirmed labels in source-label order,

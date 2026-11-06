@@ -1,5 +1,13 @@
 # MedShield objective, scope and evidence register
 
+## Local improvement integration verification — 6 November 2026
+
+The [Phase 5 verification and gate table](../outputs/improvement_phase5_20261106/README.md) supplies fresh local frontend/backend/offline and authenticated Forecast evidence after the wording and gateway changes. Engineering checks pass; an initial route-metadata projection defect and its scoped recovery are retained. This does not alter original 12.5/33 (37.9%), proposed technical credit, adviser amendment, source/model approval or operational benefit. PD2 remains negative; PD3 remains a narrow retrospective guard pass with failed pre-2026 sensitivity, not future calibration. Independent live interpretation, actual-user acceptance and named data/prospective gates remain unverified.
+
+## Page meaning and proposed-objective wording — 6 November 2026
+
+The [Phase 4 module map and checks](../outputs/improvement_phase4_20261106/README.md) connect each dashboard page and external-research module to proposed SO1–SO5 and the original clauses it only partly supports. UI introductions distinguish observed, derived, proxy, forecast, retrospective and scenario evidence and name their limits. Help preserves original 12.5/33 (37.9%), separates proposed 25/25 delivery credit and states that amendment approval is not recorded. This is a wording/presentation change only: no score, source/model approval, measured business benefit or original-objective acceptance changed. Selected fixture checks pass; separate live/user interpretation remains open.
+
 ## Proposed-objective analytics evidence matrix — 5 November 2026
 
 The [consolidated matrix](ANALYTICS_EVIDENCE_MATRIX.md) maps all 25 proposed
