@@ -78,7 +78,8 @@ test('combined relation validates both immutable partitions, key uniqueness and 
 
 test('snapshot cache and in-flight loads are keyed by scope; failed load is evicted',async()=>{
   let reads=0,fail=true
-  const context=vm.createContext({exports:{},Date,Map,require:(name:string)=>name==='./financialScope'?{currentFinancialScope}:{loadDatabricksDashboardSnapshot:async()=>{
+  const requestContext = await import('../src/requestContext')
+  const context=vm.createContext({exports:{},Date,Map,require:(name:string)=>name==='./financialScope'?{currentFinancialScope}:name==='./requestContext'?requestContext:{loadDatabricksDashboardSnapshot:async()=>{
     reads++;const scope=currentFinancialScope();await Promise.resolve()
     if(scope==='contracts'&&fail) throw new Error('required source offline')
     return {scope}

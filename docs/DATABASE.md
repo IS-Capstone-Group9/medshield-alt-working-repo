@@ -1,5 +1,32 @@
 # Data Stores
 
+## Delivery-area retrospective STL candidate — 2 November 2026
+
+`backend/scripts/stage-delivery-area-stl.ts` follows prepare/apply/verify for a
+separate immutable Delta0 candidate, with exact source/artifact/code preflight
+and payload/history readback. Source tables and mappings are unchanged. Runtime
+revalidates Gold inputs, calendar/windows, reconstruction and strengths.
+[Exact table, hashes and receipts](../outputs/delivery_area_20261102/README.md).
+Research staging does not grant financial/model activation approval.
+
+## Original itemized snapshot retention — 2 November 2026
+
+The bound original itemized candidate now explicitly retains Delta logs and
+deleted files for 365 days. Metadata version 3 is `SET TBLPROPERTIES`; analytical
+readers remain pinned to version 0. Receipt and contract tables were not changed.
+The [guarded maintenance/evidence runbook](../outputs/snapshot_retention_20261102/README.md)
+records preflight controls, exact SQL, live readback and idempotence. Data operator
+reviews preservation by 26 September 2027; retention is not archival backup.
+
+Optional controlled intake uses a separate `<catalog>.medshield_intake` schema
+with `bronze_sales_candidate`, `silver_sales_candidate` and `gold_sales_candidate`.
+Envelope keys are `(ingestion_id,record_key)`; source/account/policy hashes identify
+the immutable file snapshot, not business transaction uniqueness across files.
+Insert-only MERGE and full-envelope/decimal readback precede a verified report.
+The tables are not dashboard analytical sources or an automatic replacement
+path. Provisioning/permissions and actual Delta versions require operator evidence.
+See [contract/setup](CONTROLLED_SALES_INTAKE.md).
+
 ## Regional PHP research candidate — 31 October 2026
 
 The existing Gold `workspace.medshield_gold.fact_forecast_run_candidate` contains

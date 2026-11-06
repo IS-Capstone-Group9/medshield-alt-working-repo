@@ -1,5 +1,112 @@
 # API Gateway
 
+## HTTP keep-alive idle-close grace — 5 November 2026
+
+The gateway advertises a five-second keep-alive lifetime and waits ten idle
+seconds before closing persistent connections. This bounded grace addresses
+the reproduced Node 22.14 pooled-read race during large catalog reads.
+Explicit `Connection: close` remains honored. Header/request deadlines and
+Databricks statement/queue budgets remain unchanged.
+
+`backend/src/httpServer.ts` controls connection lifecycle only. Authentication,
+response bodies, source validation and publication gates are unchanged. Build
+new gateway processes from the updated source; older compiled servers retain
+the previous behavior. Hosted rollout and sustained-load acceptance are separate.
+
+[Diagnosis and checks](../outputs/connection_recovery_20261105/README.md).
+[Node HTTP timing reference](https://nodejs.org/download/release/v22.14.0/docs/api/http.html#serverkeepalivetimeout).
+
+## Request timing and Databricks execution limits
+
+The gateway generates an `X-Request-ID` for each request. JSON responses also
+include `Server-Timing` entries for elapsed application work, cumulative warehouse
+and queue time, statement submissions, and cache events. Parallel work contributes
+to cumulative time, so those entries can exceed application elapsed time. Response
+body transfer happens after these timings are captured. Approved CORS origins can
+read both headers.
+
+Databricks statements share a bounded FIFO queue within each gateway process.
+The statement budget starts before admission and covers submission, polling,
+response bodies and result chunks. The default budget is 60 seconds. An HTTP
+disconnect cancels work owned by that caller when the SQL is a conservatively
+recognized read. An explicit caller signal can end other local waits. A known
+running read receives a best-effort Databricks cancel request. Unknown statement
+IDs and uncertain SQL, including generic `WITH` statements, stay outside automatic
+remote cancellation. A cancel receipt acknowledges the request. Remote execution
+may take additional time to finish. See the [Databricks cancel contract](https://docs.databricks.com/api/statement-execution/v1/cancel-statement).
+
+Shared snapshot and source-validation promises use their own execution budget.
+The query cache detaches a cancelled consumer while other consumers continue to
+wait. Cache keys bind the financial scope and resolved query/source identity.
+Expired entries are pruned and failed or abandoned loads are excluded. Capacity
+and deadline errors follow the route's existing unavailable response contract.
+Configuration defaults are listed in [Setup](SETUP.md#gateway-execution-settings).
+
+Overlapping HTTP readers of the pinned original itemized Gold source share a
+single active source validation. Each research reader then checks its own
+artifact and supporting data. The shared validation can finish if its first
+caller disconnects. A completed or failed validation releases the in-flight
+entry, so a later reader starts fresh. Explicit offline executors use their
+own validation calls.
+
+## Delivery-area diagnostics — 2 November 2026
+
+Authenticated, no-store GET `/api/sales/delivery-area-review` returns validated
+area-month PHP/count/paired-margin inputs, first/latest/observed/missing-month
+coverage, a replacement Cavite province rollup, common matched January–September
+2025/2026 study summaries, and source/mapping/policy identities. Arbitrary
+supported years and historical common periods use those same rows in the client.
+Query overrides return400; source failure503 `DELIVERY_AREA_UNAVAILABLE`.
+Scope remains itemized/all-buyers/contracts-excluded, independent of topbar filters.
+
+Authenticated, no-store GET `/api/sales/delivery-area-stl` reads the separate
+immutable Gold area candidate, validates fresh source/calendar/windows/components
+and returns full-window strengths and candidate identity. Query overrides400;
+failed reads503 `DELIVERY_AREA_STL_UNAVAILABLE`. No local fallback, regional
+relabeling or request-time fitting. Existing linked-role authentication applies.
+See [exact contracts, matrix and evidence](../outputs/delivery_area_20261102/README.md).
+
+## Optional controlled sales intake — 1 November 2026
+
+Admin/Analyst-only `/api/sales/ingestions` adds a private Databricks Job submission
+and candidate review workflow. It never replaces `/api/sales/upload` (still409)
+or changes the serving release. Missing configuration returns503
+`INGESTION_NOT_CONFIGURED`; no provider call or local analytical fallback follows.
+
+| Method and path | Contract |
+|---|---|
+| GET `/api/sales/ingestions/configuration` | enabled,max_bytes,policy_version; server-only host/token/volume/job never returned |
+| GET `/api/sales/ingestions/template` | exact UTF-8 CSV header; no source records |
+| POST `/api/sales/ingestions?filename=<name.csv>` | authenticated audited raw `text/csv`,10MiB maximum;202 candidate ID/run ID/QUEUED; rate limit10 per15min; identical account/policy/source bytes retry same candidate |
+| GET `/api/sales/ingestions/:id` | 64hex candidate ID; owner or Admin; queued/processing/incomplete/failed or verified NEEDS_REVIEW/READY_FOR_APPROVAL; always candidate-only/unpublished |
+| GET `/api/sales/ingestions/:id/reports/:kind` | `issues` or `classifications`; owner/Admin, valid report identity and exact SHA256/byte match required;409 when not ready |
+| POST `/api/sales/ingestions/:id/correction-review` | read-only previous/corrected snapshot reconciliation;4KiB `application/json`,no query;10 reviews/15min; body `{corrected_ingestion_id,period_start,period_end,complete_period_asserted:true}`; dates are inclusive YYYY-MM |
+| POST `/api/sales/ingestions/:id/correction-review/revalidate` | authenticated source recheck of the complete saved review object;2MiB JSON,no query;10 checks/15min; verifies local integrity then rereads both candidate sources/reports and recomputes the proposal |
+
+No route approves/publishes a candidate or performs complete-period replacement.
+Correction review validates both owners/source hashes/reports and retains all
+previous rows outside the declared months. It returns exact signed record-set
+before/removed/added/after controls, observed-month union and deterministic plan
+hash; no raw rows, provider writes or signed completeness attestation. Both
+sources must have zero rejected rows and identical category-reference hashes.
+Unresolved category review remains unapproved. All release flags stay false;
+the previous snapshot is not claimed to be the live release. Both periods and
+observed-month union are bounded at1,200 months, with explicit failure rather
+than truncation. Missing reports return409; invalid review400;size413;type415;
+provider/identity failures502. Existing auth/role/disabled-config contracts apply.
+Revalidation returns `MATCHES_CURRENT_CANDIDATE_CONTROLS` with the same plan hash,
+server `checked_at` and `source_revalidated:true` only when fresh source controls
+match. Scope is `intake_candidate_sources_and_correction_controls`; completeness,
+serving-release verification,release authorization and publication stay false.
+Changed controls return409 `INGESTION_CORRECTION_CHANGED`; invalid saved review400;
+other existing source/permission/configuration failures remain explicit. The
+gateway uses no-store file reads,no saved totals as fallback and no provider write.
+This is neither a source-completeness finding nor a comparison to the live serving
+release. The receipt is an editable,point-in-time response,not a signed attestation.
+Provider/identity failures are sanitized; gateway role checks are authoritative.
+See [setup, fields, corrections and recovery](CONTROLLED_SALES_INTAKE.md).
+Local tests do not establish deployed Job/volume permission or live source acceptance.
+
 ## Regional PHP forecast research review — 31 October 2026
 
 Authenticated `GET /api/sales/regional-php-research` accepts no query parameters

@@ -46,9 +46,10 @@ test('navigation stays named, keyboard usable and synchronized with the drawer',
   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('body')).not.toHaveClass(/nav-open/)
   await page.setViewportSize({ width: 800, height: 900 })
-  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'collapsed')
+  // Tablet widths use the same off-canvas drawer as phones (CSS boundary 1024px).
+  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'hidden')
   await page.locator('.nav-toggle').click()
-  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'expanded')
+  await expect(page.locator('body')).toHaveClass(/nav-open/)
   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true')
 })
 

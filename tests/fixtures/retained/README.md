@@ -2,8 +2,8 @@
 
 This package makes the existing backend/Python regression suites reproducible
 without a local evidence vault, warehouse connection or original workspace.
-`manifest.json` lists all 58 required files, exact byte sizes and SHA-256 hashes;
-`fixtures.tar.gz` stores those exact retained bytes (4.7 MB compressed).
+`manifest.json` lists all 67 required files, exact byte sizes and SHA-256 hashes;
+`fixtures.tar.gz` stores those exact retained bytes (4.8 MB compressed).
 
 From the repository root, run:
 
@@ -50,3 +50,8 @@ are not reissued or labeled as current model execution.
 
 See [testing guidance](../../../docs/TESTING.md) and
 [packaging evidence](../../../outputs/ci_fixture_packaging_20261031/README.md).
+
+The 5 November update adds nine exact inputs required by delivery-area coverage/STL
+and frozen ABC comparator tests: the two `live-source.json` snapshots, retained `stl-analysis.json`, and the
+comparator declaration, predictions, preprocessing, results and two refit models.
+These retain their recorded scope and do not establish new model acceptance.

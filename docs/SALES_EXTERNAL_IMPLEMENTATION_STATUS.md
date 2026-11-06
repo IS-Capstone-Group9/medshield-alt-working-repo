@@ -1,5 +1,41 @@
 # Sales and external-data implementation status
 
+## Surge-source investigation delivered;future inputs open — 2 November 2026
+
+[Five-month investigation](../outputs/surge_signal_investigation_20261101/README.md)
+adds fully reconciled product/channel/joint/day evidence and prioritized pending
+identity review. Advance-event template/validator and comparison handoff are
+implemented;real order availability/cancellation evidence and October controlled
+snapshot/custody remain unavailable in inspected sources. No timing-feature fit,
+new future issue or accuracy gain is established.23 tests and22,623 separate
+checks pass;model/source/runtime/publication and original scores stay unchanged.
+Source/business,data operator and model owner retain the named input,registration
+and prospective gates respectively.
+
+## Requested error audit and grouped test completed — 1 November 2026
+
+[Error audit](../outputs/forecast_error_concentration_20261101/README.md) localizes
+all30 frozen mean6 errors;[grouped study](../outputs/grouped_sales_forecast_20261101/README.md)
+tests three registered origin-safe raw-label recipes. No candidate beats the
+development guard;mean6 remains selected and10%/5% targets remain unmet.
+[Price-list review](../outputs/pricelist_model_readiness_20261101/README.md)
+confirms duplicate prior evidence,useful for pending identity/pack review but
+insufficient for historical demand timing. Source identity,financial population,
+runtime/model/defaults,original scores and publication gates stay unchanged.
+Model/source owners next require verified as-of order information and prospective
+evidence;do not repeat failed recipes or backfill2026prices into historical origins.
+
+## Requested forecast-error target evaluated — 1 November 2026
+
+[New bounded experiment](../outputs/forecast_target_feasibility_20261101/README.md)
+tests the joint-affine extension without repeating prior ordinary convex blends.
+It does not attain10%/5% WAPE or improve the development baseline. Independent
+trace/metric and family-bound diagnostics pass as documented;no statistical or
+operational improvement follows. Prior model/source/runtime/approval and original
+objective scores remain unchanged. Analyst/model owner next requires a distinct
+origin-safe hypothesis or genuine new inputs,not more tuning of this same bounded
+family or relabelling inspected periods as unseen.
+
 ## Signed-component accuracy hypothesis evaluated — 31 October 2026
 
 [Component study](../outputs/component_accuracy_20261031/README.md) executes12 fixed signed-sales recipes/480 points,including90 same-window mean controls. None meets the one-month improvement gate;mean6 remains selected. The best development WAPE58.82% trades against−22.30% bias and worse later errors. Changing only correction windows yields negligible gains. Corrections are0.2956% of positive recorded sales across81 months,but reach25.58% inOctober2020;source negatives remain intact.

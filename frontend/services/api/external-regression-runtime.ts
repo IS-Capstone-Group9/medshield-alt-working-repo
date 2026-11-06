@@ -35,7 +35,7 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
  <p>Each external point shows the selected earlier month aligned with the sales month. Separate axes retain pesos, reported cases and millimetres. Co-observation does not establish a cause or an approved model join.</p>
  <div class="reg-charts" id="regContextCharts"></div>
  <button id="regContextExport" class="btn btn-secondary" onclick="exportExternalContextCSV()" disabled>Export displayed context CSV</button>
- <details><summary>Monthly context values and mapping status</summary><div style="overflow-x:auto;max-height:420px"><table class="product-table" id="regContextTable"></table></div></details>
+ <details><summary>Monthly context values and mapping status</summary><div role="region" tabindex="0" aria-label="Monthly external context and mapping status" style="overflow-x:auto;max-height:420px"><table class="product-table" id="regContextTable"></table></div></details>
  </section>
  <p>Regression estimates conditional associations, not causality. Revenue is a financial target; use one product's delivered units to investigate fulfilled demand. Different drug families and pack sizes are not interchangeable.</p>
  <p id="regResult"></p>
@@ -43,9 +43,9 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
   <div><h3>Holdout: predicted versus actual</h3><div class="reg-wrap"><canvas id="regPredictionChart"></canvas></div></div>
   <div><h3>Earlier signal coefficient</h3><div class="reg-wrap"><canvas id="regCoefficientChart"></canvas></div></div>
  </div>
- <div style="overflow-x:auto"><table class="product-table" id="regMetrics"></table></div>
- <details style="margin-top:16px"><summary>Source readiness and coverage</summary><div style="overflow-x:auto"><table class="product-table" id="regSources"></table></div></details>
- <details style="margin-top:16px"><summary>Holdout observations and residuals</summary><div style="overflow-x:auto"><table class="product-table" id="regEvidence"></table></div></details>
+ <div role="region" tabindex="0" aria-label="External regression model metrics" style="overflow-x:auto"><table class="product-table" id="regMetrics"></table></div>
+ <details style="margin-top:16px"><summary>Source readiness and coverage</summary><div role="region" tabindex="0" aria-label="External source readiness and coverage" style="overflow-x:auto"><table class="product-table" id="regSources"></table></div></details>
+ <details style="margin-top:16px"><summary>Holdout observations and residuals</summary><div role="region" tabindex="0" aria-label="External regression holdout observations and residuals" style="overflow-x:auto"><table class="product-table" id="regEvidence"></table></div></details>
  <details style="margin-top:16px"><summary>Model specification and limits</summary>
  <p>Sales-only regression: intercept + time trend + annual sine/cosine seasonality + previous-month sales. The augmented regression adds the selected earlier disease count (per 100 cases), rainfall (per 100 mm), or both. A lag of 8 means March's signal is paired with November's sales.</p>
  <p>At least 36 matched pre-holdout months and 6 observations in the last 12 calendar months are required. Both models use identical training and evaluation observations. Each held-out month is predicted using an expanding fit ending before that month; this is one-month rolling evaluation, not a fixed 12-month forecast. No missing observations are imputed as zero.</p>

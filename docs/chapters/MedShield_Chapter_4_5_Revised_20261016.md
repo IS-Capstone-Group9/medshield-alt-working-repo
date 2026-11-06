@@ -778,6 +778,80 @@ backend/frontend TypeScript checks, ESLint and compiled regional checks passed) 
   PAGASA/DOH bulletin contract explicitly remains `unavailable` across gateway API,
   UI and CSV exports [E55].
 
+#### SO5 final integrated local checkpoint — 2 November 2026
+
+The [final common-snapshot acceptance](../../outputs/so5_acceptance_20261102/README.md)
+checks the integrated Sales Diagnostic, Product/Area Prioritization, Forecast
+Modeling and Prescriptive Planning modules on the existing local application.
+It retains source identity, filter/partial-year correctness, unavailable-not-zero
+notices, actual native exports and explicitly assumed planning inputs. Eighteen
+distinct authenticated browser cases pass across the combined run and corrected
+settled-animation accessibility rerun; 97 gateway checks and 11,283 independent
+source/model/CSV assertions pass. All runtime source hashes remain stable. The
+only verification repair waits for finite page-entry animations/fonts before
+contrast measurement; the initial failure is retained. No product styling,
+financial values, model selection or approval was changed.
+
+For Chapter 5, the supported conclusion is local technical integration and bounded
+delivery of the proposed objectives. The25/25 checklist percentage does not establish
+formal academic/client acceptance, certified source completeness, improved
+operations, production rollout or model activation. Browser-injected failures
+prove scoped stale-state clearing/recovery, not a managed disaster-restoration
+drill. The separate SO2 comparator extension remains offline research; the live
+ABC module correctly retains its original frozen run. Recommend maintaining
+source-bound regression checks, obtaining source-owner mapping/completeness
+attestations and recording real adviser/client decisions before broader claims.
+
+### 4.0.21 Supported delivery-area coverage and separate STL evaluation — 2 November 2026
+#### SO2 addendum: separately declared retrospective comparison — 2 November 2026The [SO2 comparator extension](../../outputs/so2_closeout_20261102/README.md) nowreports both original XGBoost recipes on the same 140 eligible 2025 cases and210 January–September 2026 cases as majority and prior-year ABC. It uses 2,742original training-partition samples through 2024, training-only preprocessingand fixed configurations. This is an inspected retrospective test-labelevaluation, not a blind test; no tuning, reselection or activation followed.It is separate from the original selected-only run described in earlier sections.| Method | 2025 macro-F1 | 2025 A recall | Partial-2026 macro-F1 | Partial-2026 A recall ||---|---:|---:|---:|---:|| Majority | 0.2481 | 0.00% | 0.2667 | 0.00% || Prior-year ABC | 0.4379 | 42.11% | 0.3664 | 16.00% || XGBoost depth 2 | 0.4496 | 31.58% | 0.3664 | 16.00% || XGBoost depth 3 | 0.4348 | 31.58% | 0.3664 | 16.00% |The modest depth-2 macro-F1 increase in 2025 comes with lower A-class recall;both 2026 challengers produce persistence's class predictions. The originalvalidation selection remains prior-year ABC. Evaluation completion does notestablish XGBoost superiority, verified SKU-family generalization or inventorydecision suitability. Twenty-one tests and 8,514 independent metric/source/casechecks pass. New results are offline report/CSV evidence; the existing dashboardbinding correctly retains the original run and its unavailable challenger audits.For Chapter 5, the supported conclusion is that source-label commercial reviewand comparative ABC evaluation are delivered, with limited classifier gains andimportant A-class misses retained. Recommend review of recorded product identity,coverage and prospective cohorts before operational use, rather than replacingthe selected model from inspected extension scores. Formal adviser/client andmodel-publication decisions remain separate from the proposed-SO2 technicalchecklist completion.#### Delivery-area findings
+The current Sales Diagnostic presents all nine confirmed source delivery labels,
+representing eight provinces, rather than limiting descriptive analysis to the
+series eligible for STL. The all-area overview shows first/latest eligible
+observations, observed-month counts, longest continuous history and selected-period
+availability. A historical-view action and coverage/monthly CSVs retain access to
+areas without recent observations. These are source-coverage measures, not a
+ranking of unequal lifetime sales or evidence of complete territorial demand.
+
+| Recorded delivery label | Eligible observed months | Latest observation | Longest continuous history |
+|---|---:|---|---:|
+| QUEZON | 103 | September 2026 | 76 |
+| BATANGAS | 104 | September 2026 | 81 |
+| CAVITE | 60 | February 2023 | 35 |
+| LOWER CAVITE | 48 | August 2023 | 26 |
+| LAGUNA | 40 | October 2023 | 19 |
+| MARINDUQUE | 79 | October 2025 | 19 |
+| ALBAY | 25 | February 2022 | 12 |
+| CAM NORTE | 58 | September 2023 | 19 |
+| CAM SUR | 54 | February 2023 | 19 |
+
+Quezon and Batangas support the same nine January–September months in 2025 and
+2026. Recorded eligible net sales changed from PHP2,869,780.21 to PHP4,176,874.21
+for Quezon (+45.55%) and from PHP2,784,651.01 to PHP1,602,265.30 for Batangas
+(−42.46%). Their 2026 supported gross profit was PHP2,179,143.97 and
+PHP1,107,183.76 respectively; paired-population gross margins were 61.04% and 69.10%.
+These amounts exclude contract summaries and do not measure medicine-unit demand.
+Other area comparisons use actual common observations and matched base-year months;
+missing observations remain unavailable rather than zero.
+
+Separate offline STL evaluation used period 12, seasonal window 13, robust fitting
+and at least 36 uninterrupted observed months, splitting history at gaps. The
+actual fitted windows were Quezon June 2020–September 2026 (76 months), Batangas
+January 2020–September 2026 (81 months), and the replacement Cavite province rollup
+January 2020–February 2023 (38 months). Their seasonal strengths were 0.0000, 0.0737
+and 0.2985; trend strengths were 0.0431, 0.6367 and 0.5631. Weak findings are retained.
+Cavite province combines Cavite and Lower Cavite without adding the rollup again
+to source totals. Marinduque's 79 observed months do not satisfy the continuous
+history rule because its longest uninterrupted run is 19 months. History eligibility
+and actual fitting are distinct; regional STL results remain regional experiments.
+
+The gateway validates the original Gold source and the separate immutable area-STL
+candidate. It does not fit models during dashboard requests or substitute local
+files on failure. [Implementation, independent financial/STL checks and receipts](../../outputs/delivery_area_20261102/README.md)
+and the [all-nine-area acceptance record](../../outputs/all_area_acceptance_20261102/README.md)
+provide source/version/mapping identities, browser/export evidence and limitations.
+These retrospective findings do not establish disease causation, forecast
+activation, operational improvement or formal financial/client/adviser acceptance.
+
 ### 4.1 Historical source correction and analytical scope — 25 October population
 
 The historical assessment in Sections 4.1–4.4 is retained for traceability. Its
@@ -941,8 +1015,16 @@ remain necessary for stronger recommendations. Technical checks and a review
 queue do not themselves complete original SO2 or demonstrate a business benefit.
 [E22]
 
-### 5.1 Conclusions
-
+### 5.1 Conclusions**Delivery-area update — 2 November 2026.** Recorded-sales analysis is supported
+for all nine confirmed labels on their actual observations. The number of STL
+fits does not define descriptive geographic coverage. Current matched comparisons
+are strongest for Quezon and Batangas, while the other labels retain historical
+analytical value. The separate STL findings show weak or zero measured seasonal
+strength under the declared method; they do not support a general claim of strong
+territorial seasonality or medicine-demand forecast readiness. See Section 4.0.21.
+
+
+
 The current available-data DSS supports recorded itemized sales analysis across
 2017–September 2026. Its original Gold candidate contains 40,171 itemized records;
 39,286 are technically net-eligible, summing to ₱638,015,351.53. Supported gross
@@ -1016,8 +1098,18 @@ for reviewing recorded financial/commercial evidence, inspecting research errors
 and testing explicit planning assumptions. No measured procurement benefit,
 operational forecasting approval or overall capstone completion follows.
 
-### 5.2 Recommendations
-
+### 5.2 Recommendations**Delivery-area follow-up — 2 November 2026.** Review every supported area's
+coverage before interpretation. The source owner should establish whether missing
+months reflect missing submissions or recorded absence of deliveries, and obtain
+delivery evidence before resolving ambiguous labels such as BICOL, MINDORO, EAST
+and EASTERN. Do not infer those facts from a last observation or fill gaps with
+zeros to obtain model eligibility. Engineering/QA should retain all-area browser,
+CSV and source-failure regression checks when releasing the dashboard. Original
+objective wording, historical experiments and approval records remain retained;
+the proposed comparison wording is “differences across supported delivery areas.”
+
+
+
 1. Use the current original-source population and matching eligibility basis for
    each financial measure. Preserve older correction populations as dated
    evidence. Equivalent CSV content does not require another Bronze/Silver/Gold

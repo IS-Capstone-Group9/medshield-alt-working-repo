@@ -34,7 +34,7 @@ export function installDashboardFilterPanel(root: HTMLElement) {
     dateRange.append(error)
   }
   const optionLabels: Record<string, Record<string,string>> = {
-    analysisScopeSelect: {extended:'All available years',capstone:'Study years · 2017–2025'},
+    analysisScopeSelect: {extended:'All available years',capstone:'Study · Jan 2017–Sep 2026'},
     descriptivePeriodSelect: {all:'All recorded dates'},
     descriptiveComparisonSelect: {single:'No prior-year overlay',yoy:'Same dates last year'},
     chartGranularitySelect: {auto:'Automatic',monthly:'Monthly',yearly:'Yearly'},
@@ -91,7 +91,7 @@ export const DASHBOARD_FILTER_PANEL_STYLE = `
 .sales-scope-control { grid-column: 1 / -1; display: flex; align-items: end; flex-wrap: wrap; gap: 10px 14px; min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .sales-scope-control label { display: flex; flex: 0 1 310px; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-secondary); min-width: 0; max-width: 100%; }
 .sales-scope-control p { flex: 1 1 220px; font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
-.sales-scope-control .topbar-select { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; }
+.sales-scope-control .topbar-select { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; flex: none; }
 .sales-scope-control .btn { min-height: 38px; }
 .sales-scope-control :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sales-scope-ledger { margin-bottom: 14px; }

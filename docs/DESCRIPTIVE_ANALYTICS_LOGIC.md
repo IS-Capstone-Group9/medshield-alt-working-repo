@@ -1,5 +1,64 @@
 # Descriptive Analytics Logic
 
+## Area-first Sales Diagnostic — 2 November 2026
+
+The all-area overview always lists all nine confirmed labels in source-label order,
+with first/latest eligible observation, total observed and longest continuous months,
+selected-period coverage and each area's own matched-year count. These counts are
+not a shared comparison cohort or sales ranking. The native View history action
+selects that label alone in historical mode; all-area coverage CSVs retain the
+source identities and selected scope. The optional Cavite rollup is excluded from
+the nine-label overview to avoid adding a duplicate population. History eligibility
+is explicitly distinguished from an executed STL fit. [Checks and evidence](../outputs/all_area_acceptance_20261102/README.md).
+
+Delivery area is primary in Territory baseline; regional summaries are optional.
+Quezon/Batangas default to January–September2026 versus2025. KPI/table totals
+intersect observed eligible months across selected areas; YoY also intersects
+both base-year month populations. Chart/CSV retain actual observations and
+common/matched flags. Missing months remain null/blank. Historical mode compares
+common periods, never unequal lifetime rankings. Cavite province replaces its two
+labels without duplicate totals. Gross margin uses paired supported revenue.
+The [verified packet](../outputs/delivery_area_20261102/README.md) retains coverage,
+exclusions and separate retrospective area STL findings; PHP is not medicine demand.
+
+## Current study preset — 2 November 2026
+
+The Study preset is January 2017–30 September 2026; 2026 is partial. All available
+years remains source-driven and supports later years. Sector exports retain the
+selected period/release and explicit study dates, partial-year status and
+unavailable-not-zero policy. Recorded coverage does not certify complete company
+sales. Frozen research windows retain their own controls. [Implementation and
+fresh checks](../outputs/system_first_20261102/filters/README.md) distinguish
+retained-source/isolated evidence from unverified current live-source acceptance.
+
+## Overview analytics sections — 2 November 2026
+
+Overview places four chart-bearing analytics sections in a two-column grid that stacks below
+900px, with 24px desktop and 20px narrow gaps/padding. Descriptive plots monthly
+observed net sales with missing months left blank and summarizes month coverage;
+existing KPIs, sales/profit trends, margin, averages and calendar remain below.
+Diagnostic plots signed changes and identifies the largest absolute change between adjacent observed,
+closed months in that selection. Gaps are never bridged, zero and signed sales
+remain observations, and partial boundary-month comparisons retain a warning.
+This localizes change without claiming a verified business cause. Investigation
+uses the existing selected-date/buyer scope and itemized source-release contract.
+
+Predictive automatically requests the existing gateway-backed forecast evidence
+when Overview opens and plots the same observed/backtest/future series as Forecast
+Modeling. A refresh button retries unavailable evidence. It can also open
+Forecast Modeling. Its buyer/product/model/horizon scope is independent of Overview
+filters. It shows historical error and the first available prediction with its
+published/unapproved/unpublished-baseline label; failed evidence clears the value.
+Approval requires the existing published status, approval, run and release IDs.
+Prescriptive shows observed/unavailable months as a planning-readiness coverage
+chart, clearly separate from inventory allocation, offers coverage-dependent review steps and links to Planning, whose
+entered assumptions, operational-input requirements and procurement gates remain.
+Neither section starts offline training, supplies local fallback measures, or
+grants publication or purchase authorization. Checks and limitations are recorded
+in [the chart refinement evidence](../outputs/overview_charts_20261102/README.md).
+Chart scope and interpretation appear in disclosures; unavailable evidence clears
+charts and displays a labelled empty state instead of illustrative values.
+
 ## Current SO2 period and comparison logic — 25 October 2026
 
 Use available 2017–2026 data, including processed January–September 2026 sales. [Current SO2 results](../outputs/so2_2026_update_20261025/README.md) separate full-history and observed-2026 contribution/ABC populations and compare matching 2025/2026 months. Qty means counts of sales in source units; retain provenance without inferring pack conversions or cross-label physical comparability. Missing observations are not zeros; partial-year revenue is not an annual total. Raw Area rankings do not establish accounts. This policy supersedes older date/availability assumptions below; historical receipts retain their checked scope. Descriptive calculations do not grant classifier, forecast or procurement acceptance.

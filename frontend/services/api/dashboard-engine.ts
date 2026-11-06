@@ -413,7 +413,7 @@ function resizeCharts() {
     console.error(error);
   }
 }
-${analyticalScopeCsv.toString()}
+const analyticalScopeCsv = ${analyticalScopeCsv.toString()};
 ${SALES_DIAGNOSTICS_SCRIPT}
 ${DIAGNOSTIC_DRILLDOWN_SCRIPT}
 ${CURRENT_YEAR_SCRIPT}

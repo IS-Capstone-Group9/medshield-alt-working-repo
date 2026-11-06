@@ -1,5 +1,25 @@
 # Documentation Index and Status Policy
 
+Analytics tab presentation (2 November 2026): [nine-page readout and output companions](ANALYTICS_TAB_OUTPUTS.md)
+and [proposed Chapter 1–5 objective-change guide](chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md).
+Presentation code and a conditional paper companion are delivered; original objectives,
+manuscript, data/model approvals and complete-release acceptance remain separately scoped.
+
+Occurrence calibration (1 November 2026): [completed-error calibration, full results and separate source/cache verification](../outputs/occurrence_calibration_20261101/README.md).
+No new recipe passes development; inspected later benefits do not authorize selection.
+
+Occurrence follow-ups (1 November 2026): [elapsed-history initialization and registered rate exploration](../outputs/occurrence_rates_20261101/README.md).
+A development-qualified research candidate regresses later; baseline/runtime
+and publication gates remain unchanged. Full failed and improved results retained.
+
+Product-occurrence continuation (1 November 2026): [registered TSB/SBA-style PHP experiment and verified failed results](../outputs/product_occurrence_20261101/README.md).
+All three adapters are rejected; initialization, financial-record scope and
+unchanged accuracy/acceptance gates remain explicit.
+
+Forecast alternatives (1 November 2026): [category experiments, timing-input readiness and explicit planning scenarios](../outputs/forecast_alternatives_20261101/README.md).
+Executed offline research; no replacement passes selection or the10%/5% targets.
+Failed live read, retained-source reconciliation and scenario/issue limits remain explicit.
+
 Figure/evaluation alignment (29 October 2026): [captions and original-criteria reconciliation](chapters/MedShield_Figure_Evaluation_Alignment_20261029.md)
 and [three verified editable diagrams](../outputs/figure_evaluation_alignment_20261029/README.md).
 Prepared for insertion; complete manuscript/prototype/citation integration remains open.
@@ -39,6 +59,10 @@ The repository contains more than 100 Markdown files across product documentatio
 
 | Document | Status | Purpose |
 |---|---|---|
+| [Analytics evidence matrix](ANALYTICS_EVIDENCE_MATRIX.md) | Dated proposed-scope crosswalk, 5 November 2026 | All 25 proposed deliverables mapped to implementation, inherited verification, findings, remaining gates and owners |
+| [Model status and four-layer explanation](MODEL_EXPLAINER.md) | Evidence-backed interpretation guide, 5 November 2026 | Descriptive/diagnostic/predictive/prescriptive progression, proposed-objective mapping, current model summary, client meaning and remaining owners |
+| [Four-layer completion plan](ANALYTICAL_COMPLETION_STEPS.md) | Current plan/progress and bounded closeout, 5 November 2026; older handoffs dated below | Existing layer delivery, targeted Forecast improvements, observable exit checks, inherited versus fresh evidence and separate source/client/operational gates |
+| [Controlled sales intake](CONTROLLED_SALES_INTAKE.md) | Local implementation/runbook, 1 November 2026; cloud target and acceptance open | Private candidate submission/retry/report integrity and read-only complete-period correction preview; separate release and completeness gates |
 | [CURRENT_STATE.md](CURRENT_STATE.md) | Canonical | Implemented architecture, data coverage, publication state, and open gates |
 | [CLIENT_ACCEPTANCE_WALKTHROUGH.md](CLIENT_ACCEPTANCE_WALKTHROUGH.md) | Current review procedure, 29 October 2026; client execution not_run | Six source-bound SO1–SO5 tasks, expected behavior, linked actual technical evidence and explicit approval limits |
 | [Revised Chapters 4–5](chapters/MedShield_Chapter_4_5_Revised_20261016.md) | Working chapter revision, 16 October; sector update 19 October 2026 | Source-backed results, sector bridge and nested diagnostic findings, five-objective conclusions; [sector evidence](../outputs/sector_diagnostic_20261019/FINDINGS.md) and [original revision record](../outputs/paper_revision_20261016/REVISION_RECORD.md); complete-paper/Word integration and formal acceptance remain open |

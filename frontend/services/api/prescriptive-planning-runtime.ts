@@ -27,10 +27,10 @@ export const PLANNING_MARKUP = String.raw`
 <div class="chart-card" data-planning>
   <div class="chart-header">
     <div>
-      <div class="chart-title" style="display:flex;align-items:center;gap:8px;">
+      <h2 class="chart-title" style="display:flex;align-items:center;gap:8px;margin:0;">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         Purchase allocation scenario
-      </div>
+      </h2>
       <div class="chart-subtitle">Enter demand, stock, packaging and supplier costs.</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">

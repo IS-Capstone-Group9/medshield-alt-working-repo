@@ -1,5 +1,60 @@
 # MedShield Project Setup
 
+## Local load and image verification — 5 November 2026
+
+Compose now forwards the source adapter, query concurrency, CORS and seven optional analytical selectors. Resolve the explicitly selected profile with `docker compose --env-file backend/.env config --quiet`; the bare root profile still requires a validated fact pin. Optional selectors do not grant publication approval. Both build contexts now exclude local environment files and generated artifacts. Browser-public settings are build-time inputs; the tested QA image uses the loopback API address. Use the actual approved origin/API settings for a hosted image.
+
+Local image checks passed. [Current scope and limits](CURRENT_STATE.md#local-load-and-image-verification--5-november-2026) and [image/configuration receipts](../outputs/load_release_review_20261105/README.md) own the results. Docker Desktop remains running; named QA containers were removed and images retained.
+
+## HTTP connection lifecycle — 5 November 2026
+
+Gateway startup uses `createGatewayHttpServer`: advertised keep-alive is five
+seconds, with a bounded ten-second idle-close timeout. Explicit close requests
+remain supported; request/header and warehouse budgets are unchanged. Build
+from the updated source before starting a gateway process. Existing compiled
+artifacts retain their original behavior. No hosted deployment is implied.
+
+[HTTP contract](API.md#http-keep-alive-idle-close-grace--5-november-2026)
+and [verification](../outputs/connection_recovery_20261105/README.md).
+
+## Catalog paging and shared validation — 5 November 2026
+
+The verified original-source profile uses `DATABRICKS_QUERY_CONCURRENCY=6`
+in the gateway environment. The generic unset default remains 3; the example
+environment and this workspace’s local gateway setting explicitly use 6. This
+changes process admission only, not warehouse size. Retain the 30-second queue
+limit and 60-second statement budget. Re-measure under target multi-user load.
+
+The sectors catalog reads at most four ordered pages concurrently (2,000 records per page), rather than
+submitting its entire page list to statement admission. Active pages drain before
+a failed load is evicted; partial catalogs are not returned. The existing source
+record-count reconciliation is unchanged. HTTP and gateway-owned background
+readers share overlapping original itemized source validation, including when
+the background reader has no caller cancellation signal. Validation results are
+not retained by this in-flight sharing after completion. Custom executors remain
+isolated. Queue/statement time budgets, source pins and publication gates are unchanged.
+
+## Gateway execution settings
+
+Set these positive integer values in the backend environment before gateway
+startup. Defaults apply when values are absent or invalid.
+
+| Setting | Default | Controls |
+|---|---:|---|
+| `DATABRICKS_QUERY_CONCURRENCY` | 3 | Active statement operations per process |
+| `DATABRICKS_QUERY_MAX_QUEUED` | 100 | Waiting statement operations per process |
+| `DATABRICKS_QUERY_QUEUE_TIMEOUT_MS` | 30000 | Queue wait limit, subject to the statement budget |
+| `DATABRICKS_QUERY_CACHE_TTL_MS` | 60000 | Descriptive query result retention |
+| `DATABRICKS_QUERY_CACHE_MAX_ENTRIES` | 256 | Cached results per process |
+| `DATABRICKS_QUERY_CACHE_MAX_BYTES` | 33554432 | Serialized key and result byte budget |
+| `DATABRICKS_QUERY_CACHE_MAX_PENDING` | 128 | Distinct pending descriptive queries |
+
+Set `GATEWAY_REQUEST_METRICS=1` to emit one timing event per completed HTTP
+request. Events contain the generated request ID, method, route template,
+status, elapsed time and counters. Keep tokens, SQL, request bodies and query
+strings out of timing logs. [API timing details](API.md#request-timing-and-databricks-execution-limits)
+describe the response headers and cancellation ownership.
+
 ## Main original itemized source — 27 October 2026
 
 The ignored local gateway profile now selects

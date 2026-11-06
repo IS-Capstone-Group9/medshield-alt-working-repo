@@ -1,5 +1,149 @@
 # Analytical layer completion: ordered logic and exit checks
 
+## Local-only validation continuation — 5 November 2026
+
+The user selected local-only historical validation. The latest [data/model packet](../outputs/local_data_model_validation_20261105/README.md) supplies a source review queue and complete model-score table, preserving inspected windows, original choices and unscored regions. [Current State](CURRENT_STATE.md#local-data-model-validation--5-november-2026) owns changing counts and findings. Next: source/catalog owners resolve the listed coverage, review and unit/identity gates; model owner pre-registers any further development-only work. Numerical validation does not establish improved accuracy or operational benefit.
+
+## Verified local capacity recovery — 5 November 2026
+
+The local capacity recovery passed: cold concurrent sectors/ABC/STL returned 200; the complete sectors catalog contained 40,171 rows and took about 128 seconds. Fresh gateway compilation, 148 gateway tests and all three previously failing focused live browser cases passed. Four bounded 2,000-record page readers, overlapping HTTP/background validation sharing and the explicit six-slot local admission profile were used. Queue/statement time budgets remain unchanged.
+
+This is one cold concurrent trial and focused regression evidence, not sustained multi-user or full 43-case release verification. Cold catalog latency remains high. No warehouse resize, hosted deployment, model improvement, client acceptance or operational pilot is established.
+
+Backend/QA next measures cold-load latency and sustained concurrent load using the documented six-slot profile, then runs the source-matched full release suite. Client review and verified pilot inputs remain separate client/operations gates.
+
+[Recovery evidence](../outputs/capacity_fix_20261105/README.md). Earlier failure receipts below remain dated history.
+
+## Operational readiness steps 1–6 — 5 November 2026
+
+The [six-step execution packet](../outputs/operational_steps_20261105/README.md)
+records fresh production verification, data profiling, historical target review,
+explanation checks, a client-review record and a human-reviewed pilot protocol.
+The isolated optimized frontend build and 146 gateway tests passed. The first
+live browser suite passed five cases and failed one native Product export flow.
+An isolated sectors request returned 503 with a Databricks capacity-wait timeout;
+a later ABC request succeeded. Production readiness remains **needs fix**.
+Final browser totals are 40 passed and 3 failed across 43 cases. Both live
+model-understanding cases also failed (successful ABC response/visible readout
+not obtained). Their exact cause is not separately proven by those assertions;
+the isolated capacity probe is retained as source-reliability evidence. Exact
+commands are in the packet. Prior passes do not override these failures, and
+no queue timeout was relaxed.
+
+Fresh independent reconciliation passed 11,283 checks, including 18 delivery-area
+CSV downloads. The source covers 107 observed months through September 2026.
+A descriptive screen of 90 complete historical development groups found zero
+meeting illustrative WAPE <=10% and absolute normalized bias <=5% thresholds.
+These are not accepted business limits or a new selection rule. No new model
+fit, error improvement, promotion or 90–95% accuracy is established.
+
+Client tasks and the narrow pilot protocol are prepared, with actual responses,
+verified operating inputs and outcomes left unfilled. Business/source/model
+acceptance and procurement authorization remain open. Backend/operations owns
+resolving measured source capacity and repeating the failed live flow; the
+model/business owner sets acceptable error and decision costs. Actual client
+review and main manuscript revision remain deferred.
+
+## Current four-layer implementation plan — 5 November 2026
+
+Accountable role is Orchestrator. The user requests all four analytics layers
+finished under the proposed objectives, using available historical evidence.
+This section supersedes older execution ordering below for this bounded work.
+Original objective wording and formal acceptance remain in the
+[objective register](OBJECTIVE_EVIDENCE_REGISTER.md). Main manuscript revision
+and actual client review remain deferred.
+
+Completion here means source-bound historical reporting, diagnostic findings,
+an honest historical model comparison, explicit-input planning scenarios and
+tested client-facing interactions. Model error can remain high after a valid
+evaluation. Future validation remains separate future work; operational
+procurement and measured inventory/expiry benefits require their own evidence.
+
+### Checked progress
+
+The [progress recheck](../outputs/four_layer_completion_plan_20261105/progress-audit.json)
+matched all 426 application/test/configuration files to the latest local QA
+snapshot before the next change. Prior QA execution is inherited, not rerun by
+this assessment. Later documentation edits explain the old receipt hash drift;
+runtime files had no drift. The 2 November proposed checklist remains 25/25
+bounded delivery credits. That score is not a fresh percentage of four-layer
+operational readiness or an accuracy score.
+
+| Layer | Implemented and verified scope | Current conclusion | Remaining closeout |
+|---|---|---|---|
+| Descriptive — SO1/SO2 | Recorded sales, paired margins, matched periods, positive-contribution ABC, nine delivery-label histories and CSVs | Available-data delivery verified in the named local QA | Keep scope/coverage/identity notices and missing-versus-zero behavior in final walkthrough |
+| Diagnostic — SO1/SO2 | Signed contributions, common-period area comparisons, eligible STL and source-linked financial error ledgers | Bounded investigations verified; business causes can remain unresolved | Present observed change, evidence and next check without a causal claim |
+| Predictive — SO2/SO3 | 551 historical score rows with same-case baselines, original choices, errors/bias/A recall and failed candidates | Historical comparison complete; model quality is mixed/weak | Open the company panel on development evidence, retain explicit audit/extension navigation and show limits |
+| Prescriptive — SO4 | EOQ/ROP, whole-pack allocation, dated receipt/expiry, no-purchase comparison and 44-case scenario book | Entered-assumption software/methods verified | Preserve blank inputs, feasibility warnings and scenario labels in final walkthrough |
+| Cross-layer delivery — SO5 | Forty local browser cases, comprising 20 authenticated live and 20 isolated/pure cases; separate gateway/numerical checks | Latest named local integration scope passed | Recheck the affected Forecast change; inherit unchanged flows with explicit dates |
+
+Evidence comes from the [matrix](ANALYTICS_EVIDENCE_MATRIX.md),
+[historical benchmark](../outputs/historical_model_benchmark_20261105/README.md),
+[local production QA](../outputs/current_integration_20261105/README.md) and
+[scenario casebook](../outputs/system_first_20261102/planning/README.md).
+Counts from overlapping suites are not added into a new sample size.
+
+### Execution order, ownership and acceptance
+
+| ID | Work and allowed files | Owner and dependency | Observable acceptance | Status |
+|---|---|---|---|---|
+| FL0 | Check evidence/source/runtime identity; this plan and outputs/four_layer_completion_plan_20261105/ | Orchestrator; canonical matrix and receipts | All 426 runtime/test/configuration hashes match; all 25 proposed criteria and actual receipt scopes identified | PASS before implementation |
+| FL1 | Make company Forecast open on development at lead 1; frontend/services/api/tournament-research.ts | Frontend Engineer; unchanged validated gateway response | Default shows 19 development cases; audit 7 and inspected extension 4 remain selectable; original reference, scores, provenance and approval flags unchanged | PASS in targeted captured-response replay |
+| FL2 | Check all four layer examples against existing source-bound evidence; outputs/four_layer_completion_plan_20261105/ | Orchestrator with analytical self-review; existing QA, benchmark and casebook | Recorded sales/coverage, localized change, historical forecast error and feasible/infeasible entered scenario each have an example and retained evidence | See current closeout verification |
+| FL3 | Verify changed Forecast UI and its related checks; frontend/e2e/tournament-opening.spec.ts and frontend/e2e/model-understanding.spec.ts | QA responsibilities performed as self-review; FL1 | Default/each window, chart/table/native CSV parity, keyboard/narrow layout, unavailable model and failed-source clearing/recovery pass; affected existing checks stay consistent | PASS: 6 browser/pure checks and 198 compiled-handler views |
+| FL4 | Finalize plan status, current documentation and linked evidence; docs/ANALYTICAL_COMPLETION_STEPS.md, docs/CURRENT_STATE.md, docs/DOCUMENTATION_INDEX.md and output packet | Orchestrator/Technical Writer; FL2/FL3 | Record fresh versus inherited checks and exact source changes; verify links, types/lint and memory; state each remaining gate and owner | See current closeout verification |
+
+The first expected client view is the original company lead-one mean6
+development result, 19/19 cases, with WAPE 71.66%. Selecting the audit shows
+7 cases and 58.23%; selecting the inspected extension shows 4 and 56.53%.
+These are the existing named run values, not a newly selected winner. A failed
+source must clear the evidence and disable export. Unavailable recipes must
+retain missing predictions and unavailable metrics rather than zero error.
+
+Execution added a narrow-table repair after screenshot review showed wrapped
+dates and amounts. The panel now uses a horizontally scrollable minimum-width
+table with single-line values and keyboard instructions. The mobile regression
+checks focus and arrow-key scrolling while the document fits the viewport.
+The first default-view and mobile-scroll failures remain in the output packet.
+
+The [current closeout packet](../outputs/four_layer_completion_plan_20261105/README.md)
+records actual completion evidence for FL1–FL4, including fresh focused checks
+and the four-layer retained-source examples. The latest full production QA
+remains the earlier named snapshot. Its unchanged flows are inherited; this
+panel change has not had a fresh full production/hosted integration run.
+
+### Architecture, verification and remaining gates
+
+No new schema, authentication, analytical source, model selection or supplier
+contract is required for this closeout. Gold supplies the authenticated
+gateway, and the browser renders its validated evidence. Offline studies stay
+offline. Saved captures used by tests are replay evidence only, never a runtime
+fallback. Additional publication of the latest offline comparison would require
+a separate candidate contract, warehouse validation and corresponding consumers;
+it is not implied by this display-default change.
+
+Run focused panel browser/contract checks and frontend types/lint for FL1.
+Reuse unaffected runtime checks only while their source still matches. A new
+complete production/hosted run is not implied by focused fixture checks.
+Do not run a build alongside Next development. Plan/receipt link checks cover
+the documentation. This plan does not authorize a remote deployment.
+
+Source/catalog owners retain completeness/identity coverage (G2). Model owner
+retains stronger future validity and promotion (G4). Operations retains actual
+stock/supplier/lead/expiry inputs and outcome measurement (G5). Facilitator/client
+retains actual understanding and intended-use acceptance (G6). Research
+team/adviser retains proposed objective acceptance (G1); writer retains separately
+resumed manuscript integration (G7). Client/input-dependent steps stay deferred
+without inventing responses or operating facts.
+
+Applied guidance includes product-management for bounded priorities,
+business-analysis for observable acceptance, architecture-patterns for runtime
+boundaries, analytics-frameworks for claims/units/cohorts, frontend/coding for
+the assigned display change, testing for targeted regressions and inherited
+evidence, DevOps for process isolation and documentation for current versus
+dated instructions. One agent owns integration; specialist responsibilities
+are performed sequentially and reviewed as self-review.
+
 ## Latest system handoff — 25 October 2026
 
 The user requested continued implementation and will perform manual QA later.

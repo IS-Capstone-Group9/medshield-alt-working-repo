@@ -66,6 +66,8 @@ function renderProductPerformanceTable() {
     details.className = 'product-catalog-evidence'; summary.textContent = 'View evidence'; summary.setAttribute('aria-label', 'View evidence for ' + row.name); details.append(summary);
     cell.dataset.label = 'Details';
     const evidence = document.createElement('dl');
+    evidence.tabIndex = 0;
+    evidence.style.setProperty('outline-offset', '3px');
     for (const [name, value] of [
       ['Positive amounts', productTableBasisAvailable ? formatCurrency(row.positiveSales) : 'Unavailable: contribution basis does not reconcile'],
       ['Negative adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable: contribution basis does not reconcile'],
@@ -180,7 +182,7 @@ function renderProductPrioritizationTimeline() {
     select.add(new Option(text, value, false, String(productCohortPercent) === value));
   }
   select.onchange = () => setProductCohort(select.value);
-  const exportButton = document.createElement('button'); exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
+  const exportButton = document.createElement('button'); exportButton.id = 'productPriorityExport'; exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
   exportButton.textContent = 'Export selected rows'; exportButton.onclick = exportProductPriorityCSV;
   exportButton.disabled = !hasSource || !productExportRows.length;
   const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
@@ -244,6 +246,8 @@ function renderProductPrioritizationTimeline() {
     canvas.style.minHeight = '0';
     canvas.style.maxWidth = '100%';
     canvas.setAttribute('role', 'img');
+    const chartNames = { abcChart: 'Candidate ABC source-label counts for the selected period and category', paretoCurveChart: 'Cumulative positive-sales share across the selected product cohort', productBubbleChart: 'Net sales and months with source records for top product labels' };
+    if (chartNames[id]) canvas.setAttribute('aria-label', chartNames[id]);
     const old = Chart.getChart(canvas); if (old) old.destroy();
     const wrap = canvas.closest('.chart-wrap');
     if (wrap) wrap.hidden = result.products.length === 0;

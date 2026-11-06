@@ -58,7 +58,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
   <section id="forecastEstimatePanel" hidden aria-label="Unpublished revenue baseline estimates">
     <h3 class="chart-title">Revenue baseline estimates · Unpublished</h3>
     <p id="forecastEstimateSummary" role="status"></p>
-    <div style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
+    <div role="region" tabindex="0" aria-label="Missing-month revenue estimates" style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
   </section>
   <div class="forecast-hero-grid" id="forecastMetrics">
     <div class="forecast-hero-card"><div class="hero-label">Historical MAE</div><div class="hero-val" id="kpiForecastMae">Unavailable</div><div class="hero-sub">Mean absolute error in target units</div></div>
@@ -70,10 +70,10 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
   <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
   <details><summary>Compare historical models</summary>
   <p class="chart-subtitle">Compare errors on common evaluation keys. A lower historical error does not establish future accuracy or model approval.</p>
-  <div style="overflow-x:auto"><table id="forecastBenchmarkTable" class="product-table" aria-label="Models compared on common evaluation keys"></table></div>
+  <div role="region" tabindex="0" aria-label="Historical model comparison" style="overflow-x:auto"><table id="forecastBenchmarkTable" class="product-table" aria-label="Models compared on common evaluation keys"></table></div>
   </details>
-  <details><summary>Backtest error and bias by forecast lead</summary><div style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
-  <details><summary>Monthly actuals, predictions and historical errors</summary><div style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
+  <details><summary>Backtest error and bias by forecast lead</summary><div role="region" tabindex="0" aria-label="Backtest errors by forecast lead" style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
+  <details><summary>Monthly actuals, predictions and historical errors</summary><div role="region" tabindex="0" aria-label="Monthly actuals predictions and historical errors" style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
   <details class="analytical-output-notes"><summary>Validation methods, coverage and source</summary>
     <p id="forecastWindow"></p>
     <p id="forecastAssumptions">Historical error is retrospective evidence. Revenue measures commercial sales; source units require product eligibility.</p>
@@ -145,6 +145,11 @@ function setForecastValidationData(data, error) {
 }
 
 function renderForecastValidation(error) {
+  try { renderForecastValidationContent(error); }
+  finally { if (typeof renderOverviewPredictiveSummary === 'function') renderOverviewPredictiveSummary(); }
+}
+
+function renderForecastValidationContent(error) {
   const el = id => document.getElementById(id);
   if (!el('forecastStatus')) return;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

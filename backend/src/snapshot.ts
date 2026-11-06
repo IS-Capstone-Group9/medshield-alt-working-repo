@@ -1,5 +1,6 @@
 import {currentFinancialScope} from './financialScope'
 import { loadDatabricksDashboardSnapshot } from './databricksDashboard'
+import { recordRequestMetric, withoutRequestCancellation } from './requestContext'
 
 export interface DashboardSnapshot {
   data_status: {
@@ -42,15 +43,21 @@ const loads = new Map<string,Promise<DashboardSnapshot>>()
 export async function loadSnapshot(): Promise<DashboardSnapshot> {
   const scope=currentFinancialScope()
   const cached=snapshots.get(scope)
-  if(cached && cached.expiresAt>Date.now()) return cached.data
+  if(cached && cached.expiresAt>Date.now()) {
+    recordRequestMetric('cacheHits')
+    return cached.data
+  }
   let pending=loads.get(scope)
   if(!pending) {
-    pending=loadDatabricksDashboardSnapshot().then(data=>{
+    recordRequestMetric('cacheMisses')
+    pending=withoutRequestCancellation(loadDatabricksDashboardSnapshot).then(data=>{
       const snapshot=data as DashboardSnapshot
       snapshots.set(scope,{data:snapshot,expiresAt:Date.now()+SNAPSHOT_CACHE_TTL_MS})
       return snapshot
     }).finally(()=>loads.delete(scope))
     loads.set(scope,pending)
+  } else {
+    recordRequestMetric('cacheSharedLoads')
   }
   return pending
 }

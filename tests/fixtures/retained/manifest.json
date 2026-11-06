@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "purpose": "offline_regression_only",
-  "archive_sha256": "699d104953a1c0010ce090f851f5dd49ba1738210cf3b261261d1ef95b534dac",
-  "uncompressed_bytes": 59433773,
+  "archive_sha256": "9c820cf6b7bd4eb8c7b3c185da32916968261395c2187e3da88ffbbbde6ace04",
+  "uncompressed_bytes": 62555622,
   "files": [
     {
       "path": "outputs/2025_databricks_final/medshield_data_2025.csv",
@@ -13,6 +13,11 @@
       "path": "outputs/analytics_completion_20261024/evaluated/164d72c531ff068749b43ae976f47584013d8aa465359d6f8b28ed9dbad37fbd/extension-run.json",
       "bytes": 1660443,
       "sha256": "529e2f0e5649c78be09185759ead2f9ce70d5a14f8e6c8664fc8299e2de5fe91"
+    },
+    {
+      "path": "outputs/area_stl_verification_20261102/live-source.json",
+      "bytes": 902323,
+      "sha256": "56844f75ebc95cfe4db6a3c152f933b98e218d157716b2991bfefc1a13a75736"
     },
     {
       "path": "outputs/bupiright_lineage_20261027/baseline-protocol.json",
@@ -53,6 +58,16 @@
       "path": "outputs/commercial_case_review_20261027/source.json",
       "bytes": 135746,
       "sha256": "72d6b4f95577435d4c0f8c420b9b34d6360167295c83f0ac7d30ee843c67e4f5"
+    },
+    {
+      "path": "outputs/delivery_area_20261102/live-source.json",
+      "bytes": 883865,
+      "sha256": "42646e772fbf41d7f47b67b79ee09b14ac69e431b8a2c9f5da046e86f38801e9"
+    },
+    {
+      "path": "outputs/delivery_area_20261102/stl-analysis.json",
+      "bytes": 186057,
+      "sha256": "b048eddb4de40a23596b8b1392f33dc86ca8b89ce9171b5c7b72fdc04f1dba1f"
     },
     {
       "path": "outputs/descriptive_closure_20261017/unit-review-decisions.json",
@@ -178,6 +193,36 @@
       "path": "outputs/so1_regional_stl_20261028/source.json",
       "bytes": 129535,
       "sha256": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e"
+    },
+    {
+      "path": "outputs/so2_closeout_20261102/declaration.json",
+      "bytes": 2280,
+      "sha256": "7e9c6d796ee5906ecde63a030b656f2290a47ee77bf1cf82151e61616552603e"
+    },
+    {
+      "path": "outputs/so2_closeout_20261102/predictions.json",
+      "bytes": 550342,
+      "sha256": "0068622e7e10471e3a64e6177fecf7fb722d6dc115646de701abf9121145475f"
+    },
+    {
+      "path": "outputs/so2_closeout_20261102/preprocessing.json",
+      "bytes": 738,
+      "sha256": "9abb1216fccb9254bf6c09e4b64f121c80f61a040d42103cac220c601994619d"
+    },
+    {
+      "path": "outputs/so2_closeout_20261102/results.json",
+      "bytes": 49591,
+      "sha256": "778766191a15929d98c3f04adebc0c61c0cfe55ef1b710b14a916d38446b953b"
+    },
+    {
+      "path": "outputs/so2_closeout_20261102/xgb_depth_2_refit.json",
+      "bytes": 221333,
+      "sha256": "9c01709f2a49bd45e29188f3e92de2e3dbe5aa2b762c17aa8b3b7800020779b7"
+    },
+    {
+      "path": "outputs/so2_closeout_20261102/xgb_depth_3_refit.json",
+      "bytes": 325320,
+      "sha256": "68082cea1174024fc45befdfd85c4657c8520e5215c68328c10a35630a3bdd74"
     },
     {
       "path": "outputs/trivasc_box_forecast_20261025/results.json",

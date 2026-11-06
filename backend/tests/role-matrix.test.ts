@@ -30,7 +30,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     env: { ...process.env, NODE_ENV: 'production', USE_SUPABASE: 'true', PORT: String(port), MEDSHIELD_ENV_FILE: emptyEnvironment,
       MEDSHIELD_AUDIT_LOG_PATH: path.join(temporary, 'audit.jsonl'), SUPABASE_URL: 'https://identity.fixture.invalid',
       SUPABASE_ANON_KEY: 'synthetic-publishable', SUPABASE_SECRET_KEY: 'sb_secret_synthetic_fixture', SUPABASE_SERVICE_ROLE_KEY: '',
-      DATABRICKS_HOST: '', DATABRICKS_TOKEN: '', DATABRICKS_SQL_WAREHOUSE_ID: '', CORS_ALLOWED_ORIGINS: 'https://allowed.fixture.invalid' },
+      DATABRICKS_HOST: '', DATABRICKS_TOKEN: '', DATABRICKS_SQL_WAREHOUSE_ID: '', DATABRICKS_INGESTION_ENABLED: 'false', CORS_ALLOWED_ORIGINS: 'https://allowed.fixture.invalid' },
   })
   t.after(async () => {
     if (child.exitCode === null) await new Promise<void>(resolve => { child.once('exit', () => resolve()); child.kill() })
@@ -56,6 +56,8 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
   // New sales/external consumers share ordinary linked-role read access.
   const researchRoutes = {
     '/api/sales/regional-source-review': 'REGIONAL_REVIEW_UNAVAILABLE',
+    '/api/sales/delivery-area-review': 'DELIVERY_AREA_UNAVAILABLE',
+    '/api/sales/delivery-area-stl': 'DELIVERY_AREA_STL_UNAVAILABLE',
     '/api/sales/regional-stl-review': 'REGIONAL_STL_UNAVAILABLE',
     '/api/sales/regional-decision-board': 'REGIONAL_DECISION_BOARD_UNAVAILABLE',
     '/api/sales/current-source-research': 'CURRENT_RESEARCH_UNAVAILABLE',
@@ -71,7 +73,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     ['GET', '/api/sales/planning-shortlist'], ['POST', '/api/sales/planning-solve', {}], ['GET', '/api/audit'], ['POST', '/api/audit', {}],
     ['GET', '/api/integrations/databricks/status'], ['GET', '/api/integrations/databricks/external/status'],
     ['POST', '/api/integrations/databricks/sync/yearly', {}], ['POST', '/api/weather/refresh', { provider: 'invalid-fixture-provider' }],
-    ['POST', '/api/sales/upload', {}], ['GET', '/api/procurement_orders'],
+    ['POST', '/api/sales/upload', {}], ['GET', '/api/procurement_orders'], ['GET', '/api/sales/ingestions/configuration'],
   ]
   await t.test('identity outages fail closed with a distinct 503 code after bounded retries', async () => {
     for (const actor of ['auth_outage', 'account_outage']) {
@@ -94,7 +96,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     assert.equal(after.auth - before.auth, 3)
     assert.equal(after.account - before.account, 1)
   })
-  for (const actor of ['absent', 'invalid', 'unlinked', 'inactive', 'reset']) {
+  for (const actor of ['absent', 'invalid', 'expired', 'unlinked', 'inactive', 'reset']) {
     await t.test(`${actor}: all protected routes reject before service side effects`, async () => {
       const before = await counts(child)
       for (const [method, route, body] of protectedRoutes) {
@@ -116,6 +118,9 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
       const audit = await request(actor, '/api/audit'); assert.equal(audit.status, ['admin', 'manager'].includes(actor) ? 200 : 403)
       const auditWrite = await request(actor, '/api/audit', 'POST', {}); assert.equal(auditWrite.status, 400)
       assert.equal((await request(actor, '/api/sales/upload', 'POST', {})).status, 409)
+      const intake = await request(actor, '/api/sales/ingestions/configuration')
+      assert.equal(intake.status, ['admin', 'analyst'].includes(actor) ? 503 : 403)
+      assert.equal(intake.body.code, ['admin', 'analyst'].includes(actor) ? 'INGESTION_NOT_CONFIGURED' : 'FORBIDDEN_ROLE')
       const plan = await request(actor, '/api/sales/planning-solve', 'POST', {})
       assert.equal(plan.status, 400); assert.equal(plan.body.code, 'INVALID_DATABRICKS_QUERY')
       for (const route of ['/api/integrations/databricks/status', '/api/integrations/databricks/external/status']) {
@@ -157,7 +162,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
     assert.equal((await request('metadata_admin', '/api/integrations/databricks/status')).status, 403)
   })
   await t.test('reset-exception endpoints still reject invalid and unlinked sessions', async () => {
-    for (const actor of ['absent', 'invalid', 'unlinked', 'inactive']) {
+    for (const actor of ['absent', 'invalid', 'expired', 'unlinked', 'inactive']) {
       assert.equal((await request(actor, '/api/auth/me')).status, 401)
       assert.equal((await request(actor, '/api/auth/logout', 'POST', {})).status, 401)
       assert.equal((await request(actor, '/api/auth/complete-password-reset', 'POST', {})).status, 401)

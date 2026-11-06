@@ -243,7 +243,7 @@ function descriptiveLatestObservedMonth() {
 function descriptiveAllowedDateBounds() {
   const capstone = document.getElementById('analysisScopeSelect')?.value === 'capstone';
   const today = descriptivePhtDate();
-  return {start:'2017-01-01',end:capstone && today > '2025-12-31' ? '2025-12-31' : today};
+  return {start:'2017-01-01',end:capstone && today > '2026-09-30' ? '2026-09-30' : today};
 }
 
 function syncDescriptiveFilterControls() {

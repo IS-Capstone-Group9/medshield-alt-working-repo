@@ -1,5 +1,111 @@
 # MedShield objective, scope and evidence register
 
+## Proposed-objective analytics evidence matrix — 5 November 2026
+
+The [consolidated matrix](ANALYTICS_EVIDENCE_MATRIX.md) maps all 25 proposed
+deliverables to implementations, dated verification, findings, open gates and
+owners. It includes the later model studies and records code drift since the
+2 November integrated checkpoint. Its document verification retains the
+existing scope and acceptance records.
+
+The [current production integration recheck](../outputs/current_integration_20261105/README.md)
+passes the defined local G3 scope after repairing a CSV-helper binding defect.
+The matrix retains the new evidence separately from the 2 November checkpoint.
+Formal objective/client approval and stronger future model evidence remain open.
+
+## Proposed-scope local technical checklist closed — 2 November 2026
+
+The [SO5 common-snapshot acceptance](../outputs/so5_acceptance_20261102/README.md)
+closes the final local integration criterion after all-nine-area/SO2 work. The
+[dated score snapshot](../outputs/so5_acceptance_20261102/updated-proposed-scorecard.json)
+is 25/25=100% for the five proposed bounded implementation/evaluation objectives.
+Original-objective clause scores and all formal approval records are unchanged.
+This provisional technical checklist is not capstone completion, model accuracy,
+source/operational certification or measured business impact. Earlier96%/98%
+snapshots retain their historical scope.
+
+
+## Proposed SO2 reporting closeout — 2 November 2026
+
+[Separate frozen-recipe retrospective comparison](../outputs/so2_closeout_20261102/README.md)
+supplies the later-stage challenger comparison without changing the original
+selected-only run. Same-cohort baselines, weak findings and inspected-test limits
+are retained. Proposed-scope delivery credit is now SO2 5/5, raising that explicitly
+provisional checklist from 96% to 98% overall. This does not change original-objective
+clause scores, accept original SO2, approve SKU identity/models, or claim formal
+adviser/client acceptance or operational benefit.
+
+## Supported delivery-area O1 implementation — 2 November 2026
+
+The [verified packet](../outputs/delivery_area_20261102/README.md) records area-first
+current/historical comparisons and three separate area/province STL evaluations,
+including weak/zero seasonal strength. These are recorded PHP findings and
+retrospective methods, separate from planning assumptions and operational outcomes.
+Proposed SO1 retains “differences across supported delivery areas.” Original
+objectives, historical regional experiments and formal approval records remain
+unchanged; no objective-completion or score claim is added.
+
+## SO3/SO4 accuracy work:requested steps1–2 — 1 November 2026
+
+[Diagnostic audit](../outputs/forecast_error_concentration_20261101/README.md),
+[grouped forecast experiment](../outputs/grouped_sales_forecast_20261101/README.md)
+and[price-list assessment](../outputs/pricelist_model_readiness_20261101/README.md)
+deliver the requested investigation and reproducible offline implementation.
+All cases remain retained;the grouped recipes fail the development acceptance
+guard. No demonstrated accuracy gain,10%/5% target achievement,operational benefit,
+model activation,objective amendment or score increase follows. Original
+objectives remain partial. Analyst/model and source/business owners retain
+new-information,prospective evaluation and applicable acceptance gates.
+
+## SO5 correction source recheck — 1 November 2026
+
+[Source revalidation evidence](../outputs/correction_source_recheck_20261101/README.md)
+adds owner-authorized candidate rereads/recomputation and a point-in-time review
+receipt. Local consistency alone cannot supply saved totals as current evidence.
+Gateway/browser/tests pass in isolated provider scope;the receipt explicitly
+denies completeness,serving-release verification and publication/approval.
+Real cloud/private-volume/Job and serving-release checks remain open under the
+existing access/configuration dependency. This is engineering progress,not an
+objective amendment,score increase or actual client/adviser acceptance.
+
+## SO5 correction-review engineering — 1 November 2026
+
+[Read-only correction preview](../outputs/intake_correction_20261101/README.md)
+now reconciles two validated intake snapshots against declared months and an
+explicitly unverified completeness assertion. Dashboard controls and JSON handoff
+preserve identities,money/record controls,missing values and false release flags.
+Local gateway/browser/type checks pass; this advances O5.03 review preparation
+without proving actual period completeness,serving replacement,cloud recovery or
+release/client acceptance. Original12.5/33 coverage remains unchanged. Data/release
+operator resolves the existing access/configuration dependency; QA then obtains
+real source/run/Delta and separately approved publication evidence.
+
+## SO5 controlled candidate-intake engineering — 1 November 2026
+
+[Fresh local implementation](../outputs/controlled_intake_20261101/README.md)
+connects the optional gateway handoff and Databricks notebook to Data source
+submission/status/report controls. Source evidence remains immutable, candidate
+reports are hash-bound, and repeated identical bytes share one identity/run.
+Focused transport, real offline-Python/gateway, pipeline and browser checks pass.
+This is progress on O5.03,not a new clause score or whole-objective acceptance.
+Intake remains disabled locally without volume/job configuration; no live cloud
+submission, complete-period correction/replacement, approved release, official
+warning or collaborative-filtering acceptance follows. Operator/QA owns deployed
+source-bound evidence; client/adviser retains actual acceptance. Original12.5/33
+coverage and all original commitments are retained.
+
+## Assessment artifacts recovered — 31 October 2026
+
+[Recovery receipt and read-only verifier](../outputs/objective_evidence_recovery_20261031/README.md)
+restore the missing dated scorecards and direct assessment evidence from the
+preserved workspace. 62 files restored without overwriting existing files;
+33-clause arithmetic reproduces 12.5/33 = 37.9%. 42/45 historical input hashes
+match; current weighted planning, planning UI and Databricks README differ.
+The original receipts remain historical, with no current runtime certification,
+score increase, new test pass or acceptance inferred. Broader narrative links
+are not all migrated. Next Frontend/QA completes scoped current UI/accessibility
+checks; analyst/QA retains hash drift when interpreting the historical score.
+
 ## Regional PHP runtime evidence — 31 October 2026
 
 [Regional PHP review integration](../outputs/wp4_regional_php_ui_20261031/README.md)

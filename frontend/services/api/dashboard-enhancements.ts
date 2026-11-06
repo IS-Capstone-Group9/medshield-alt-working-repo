@@ -99,7 +99,7 @@ function installDescriptivePeriodControls(root: HTMLElement) {
     select.className = 'topbar-select'
     select.setAttribute('aria-label', 'Analysis scope')
     select.add(new Option('All available years', 'extended', true, true))
-    select.add(new Option('Study years · 2017–2025', 'capstone'))
+    select.add(new Option('Study · Jan 2017–Sep 2026', 'capstone'))
     selector.prepend(label, select)
   }
 

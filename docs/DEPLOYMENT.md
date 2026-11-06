@@ -1,5 +1,73 @@
 # Deployment
 
+## Local-only validation continuation — 5 November 2026
+
+The user explicitly chose to keep deployment local. The [Compose rehearsal](../outputs/compose_recovery_20261105/README.md) passed using immutable image IDs, loopback bindings and an isolated audit volume. An invalid adapter produced analytical 503 without substituted data; restoring the valid configuration recovered identical catalog rows and native exports. All owned project resources were removed. This is configuration recovery, not an approved artifact rollback or hosted release. Hosted work is deferred while data/model validation continues locally.
+
+## Local load and image verification — 5 November 2026
+
+Local backend/frontend image builds and three critical container browser flows passed. Compose profile forwarding and build-context exclusions were corrected. These were isolated `docker run` checks, not Compose orchestration or a hosted rollout.
+
+The [release handoff](../outputs/load_release_review_20261105/release-handoff.json) binds the local image IDs; approved hosted target/origin, operator and rollback image are still unset. The release operator supplies those bindings before hosted authentication/roles, CORS/proxy, source/model/publication parity and rollback/reapply checks. Local technical passes do not grant analytical publication or procurement approval. [Current evidence and limits](CURRENT_STATE.md#local-load-and-image-verification--5-november-2026).
+
+## Delivery-area candidate boundary — 2 November 2026
+
+The [isolated release candidate](../outputs/area_release_20261102/README.md) now
+provides a feature-only baseline patch, exact-hash forward/reverse verification,
+isolated frontend/gateway builds, candidate auth/offline tests and a Windows
+standalone login/static-asset smoke. Unrelated dirty changes are excluded.
+This closes the named local build/package gap only. Target choice, target-specific
+configuration/authenticated acceptance, hosted CI and deployment remain separate;
+the local/demo Windows artifact is not a production or Linux release.
+
+[Release dependency assessment](../outputs/area_release_readiness_20261102/README.md)
+rechecks the completed QA hashes and inventories candidate paths. Six test fixture
+references point into untracked aggregate evidence folders; reviewed fixture
+packaging and clean-checkout checks remain required before reproducible CI.
+The assessment is not a deployable bundle or a target deployment.
+
+
+The [all-area closeout packet](../outputs/all_area_acceptance_20261102/README.md)
+identifies the exact overview/model/test/manuscript changes, local regression
+receipts and remaining release/source-owner actions. No production deployment
+target or new publication approval is established by this local acceptance work.
+
+The local area-first implementation and separate immutable area-STL Gold candidate
+are [verified here](../outputs/delivery_area_20261102/README.md). Deploy the scoped
+gateway/frontend files together; no source reingestion or forecast-pointer change
+is required. A rollback removes the area routes/panel connection while retaining
+the immutable research candidate and prior regional experiments. Do not drop source
+tables or rewrite historical evidence. Environment-specific release and actual
+business/academic approvals remain separate from these local checks.
+
+## Selected QA candidate published; hosted CI passes — 1 November 2026
+
+[Candidate receipt](../outputs/release_candidate_20261101/README.md) records18 QA
+source/test files on `codex/qa-closure-20261101` at2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6,
+[draft PR3](https://github.com/IS-Capstone-Group9/medshield-dss-project/pull/3) into
+`medshield/update_02`. Push41221043956 and PR41221091850 both pass backend,frontend,
+Python,Docker and CI required. The isolated candidate also passes456 local gateway
+tests,frontend types/lint and backend types. Unfinished controlled-ingestion code,
+its gateway mount/assertions,and raw/local evidence are excluded;shared checkout,
+index and existing services preserved. This supersedes the missing hosted-CI gate
+for this selected candidate only. No merge/deployment or full QA/business approval.
+Adrian/reviewer assesses PR3;missing real-role/session and operational restore gates
+remain open under current silent-only accessibility scope.
+
+
+## Step 5 local recovery checks — 1 November 2026
+
+[Recovery evidence](../outputs/step5_recovery_20261101/README.md) records passing
+isolated gateway rollback/reapply, two browser-only source failure/recovery cases,
+11 loopback cancellation checks, 13 installer configurations, four Planning-scope
+cases and a synthetic source-version pin test. Existing services and cloud data
+remain unchanged. These do not certify hosted artifacts, identical live source
+versions, controlled data correction/retry or managed backup/restore. The release/
+data operator still supplies the approved isolated target, artifact/backup/source
+identities and recovery procedure before full Step 5 acceptance. Step 6 closure
+must retain these unverified gates and real-role/reviewer limitations.
+
+
 ## Final-source sidebar native acceptance — 31 October 2026
 
 [Final sidebar evidence](../outputs/final_qa_sidebar_20261031/README.md) supersedes the prior disabled-browser limitation for this session. Existing Admin checks pass the repaired preview link at measured1706×960 expanded/collapsed,824×1024 tablet and392×844 phone: icon/one-line label or collapsed icon, name/focus, actual keyboard route and expanded pointer route. All9 normal SPA routes remain separate; departure/remount retains one owner and blank Planning assumptions/unchecked acknowledgment/disabled export. Actual screenshots and failed attempts retained; no new product repair or repeated unchanged numerical/type/build suite.

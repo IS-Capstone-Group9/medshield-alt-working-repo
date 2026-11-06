@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto'
+import { currentRequestSignal, recordRequestMetric } from './requestContext'
+import { OperationDeadline, StatementAdmission, isSafelyCancellableRead, runtimeClock, type RuntimeClock } from './databricksRuntime'
 
 const YEARLY_DASHBOARD_VIEW = 'vw_dashboard_yearly_sales_candidate'
 const EXTERNAL_SIGNALS_VIEW = 'vw_dss_external_signals_candidate'
@@ -148,7 +150,7 @@ export interface DatabricksExternalConnectionStatus {
   checked_at: string
 }
 
-interface DatabricksConfiguration {
+export interface DatabricksConfiguration {
   host: string
   token: string
   warehouseId: string
@@ -164,6 +166,10 @@ export interface DatabricksStatementResult {
 export interface DatabricksStatementOptions {
   rowLimit?: number
   timeoutMs?: number
+  /** Defaults to the exclusive HTTP caller signal; shared loaders supply their own signal. */
+  signal?: AbortSignal
+  /** Mutating/uncertain SQL is never automatically cancelled, regardless of this option. */
+  cancellation?: 'safe-read' | 'never'
   /** Values are sent separately from SQL, using Databricks named parameters. */
   parameters?: Array<{ name: string; value: string; type: 'STRING' | 'DATE' }>
 }
@@ -242,37 +248,6 @@ export function databricksConfigured(): boolean {
   )
 }
 
-async function databricksFetch(
-  url: string,
-  token: string,
-  init: RequestInit,
-  timeoutMs = 55_000,
-): Promise<StatementResponse> {
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), timeoutMs)
-  const headers = new Headers(init.headers)
-  headers.set('Authorization', `Bearer ${token}`)
-  headers.set('Content-Type', 'application/json')
-
-  try {
-    const response = await fetch(url, {
-      ...init,
-      headers,
-      signal: controller.signal,
-    })
-    const body = (await response.json().catch(() => ({}))) as StatementResponse
-    if (!response.ok) {
-      const detail = [body.error_code, body.message].filter(Boolean).join(': ')
-      throw new Error(
-        `Databricks request returned HTTP ${response.status}${detail ? ` (${detail})` : ''}`,
-      )
-    }
-    return body
-  } finally {
-    clearTimeout(timeout)
-  }
-}
-
 function statementError(response: StatementResponse): Error {
   const state = response.status?.state ?? 'UNKNOWN'
   const code = response.status?.error?.error_code
@@ -281,107 +256,142 @@ function statementError(response: StatementResponse): Error {
   return new Error(`Databricks SQL statement did not succeed${detail ? ` (${detail})` : ''}`)
 }
 
-function delay(milliseconds: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds))
+function positiveInteger(name: string, fallback: number): number {
+  const value = Number(process.env[name])
+  return Number.isInteger(value) && value > 0 ? value : fallback
 }
+
+let sharedAdmission: StatementAdmission | undefined
+function statementAdmission(): StatementAdmission {
+  return sharedAdmission ??= new StatementAdmission(positiveInteger('DATABRICKS_QUERY_CONCURRENCY', 3),
+    positiveInteger('DATABRICKS_QUERY_MAX_QUEUED', 100), positiveInteger('DATABRICKS_QUERY_QUEUE_TIMEOUT_MS', 30_000))
+}
+
+export interface StatementExecutorDependencies {
+  configuration?: () => DatabricksConfiguration
+  fetch?: typeof fetch
+  clock?: RuntimeClock
+  admission?: StatementAdmission
+}
+
+/** The factory makes real request sequencing testable without a live warehouse. */
+export function createDatabricksStatementExecutor(dependencies: StatementExecutorDependencies = {}) {
+  const clock = dependencies.clock ?? runtimeClock
+  const send: typeof fetch = dependencies.fetch ?? ((input, init) => globalThis.fetch(input, init))
+  return async (statement: string, options: DatabricksStatementOptions = {}): Promise<DatabricksStatementResult> => {
+    const config = (dependencies.configuration ?? configuration)()
+    const endpoint = `${config.host}/api/2.0/sql/statements`
+    const rowLimit = Math.min(Math.max(options.rowLimit ?? 100, 1), 50_000)
+    const timeoutMs = Math.min(Math.max(options.timeoutMs ?? 60_000, 5_000), 120_000)
+    const canCancel = options.cancellation !== 'never' && isSafelyCancellableRead(statement)
+    const operation = new OperationDeadline(timeoutMs, clock, options.signal ?? (canCancel ? currentRequestSignal() : undefined))
+    const admission = dependencies.admission ?? statementAdmission()
+    let release: (() => void) | undefined
+    let statementId: string | undefined
+    let running = false
+    let warehouseStarted: number | undefined
+
+    const request = async (url: string, init: RequestInit): Promise<StatementResponse> => {
+      const headers = new Headers(init.headers)
+      headers.set('Authorization', `Bearer ${config.token}`)
+      headers.set('Content-Type', 'application/json')
+      const response = await operation.run(() => send(url, { ...init, headers, signal: operation.signal }))
+      const body = await operation.run(() => response.json().catch(() => ({}))) as StatementResponse
+      if (!response.ok) {
+        const detail = [body.error_code, body.message].filter(Boolean).join(': ')
+        throw new Error(`Databricks request returned HTTP ${response.status}${detail ? ` (${detail})` : ''}`)
+      }
+      return body
+    }
+
+    const cancelOwnedRead = () => {
+      if (!canCancel || !statementId || !running) return
+      // A receipt only acknowledges the request, not terminal remote cancellation.
+      // Independent bounded cleanup must not extend the caller's expired budget.
+      const cleanup = new AbortController()
+      const timer = clock.setTimeout(() => cleanup.abort(), 2000)
+      try {
+        void send(`${endpoint}/${encodeURIComponent(statementId)}/cancel`, { method: 'POST',
+          headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
+          body: '{}', signal: cleanup.signal }).then(response => response.body?.cancel()).catch(() => undefined)
+          .finally(() => clock.clearTimeout(timer))
+      } catch { clock.clearTimeout(timer) }
+    }
+
+    try {
+      const queuedAt = clock.now()
+      try { release = await admission.acquire(operation) }
+      finally { recordRequestMetric('queueWaitMs', clock.now() - queuedAt) }
+      operation.check()
+      warehouseStarted = clock.now()
+      recordRequestMetric('warehouseStatements')
+      const waitSeconds = Math.min(50, Math.floor(operation.remaining()/1000)-1)
+      let response = await request(endpoint, { method: 'POST', body: JSON.stringify({
+        warehouse_id: config.warehouseId, catalog: config.catalog, schema: config.schema, statement,
+        ...(options.parameters?.length ? { parameters: options.parameters } : {}),
+        wait_timeout: waitSeconds >= 5 ? `${waitSeconds}s` : '0s', on_wait_timeout: 'CONTINUE',
+        format: 'JSON_ARRAY', disposition: 'INLINE', row_limit: rowLimit,
+      }) })
+      statementId = response.statement_id
+      running = Boolean(statementId && !TERMINAL_STATES.has(response.status?.state as StatementState))
+      while (response.status?.state && !TERMINAL_STATES.has(response.status.state)) {
+        if (!statementId) throw new Error('Databricks did not return a statement ID')
+        await operation.sleep(750)
+        response = await request(`${endpoint}/${encodeURIComponent(statementId)}`, { method: 'GET' })
+        running = !TERMINAL_STATES.has(response.status?.state as StatementState)
+      }
+      if (response.status?.state !== 'SUCCEEDED') throw statementError(response)
+      running = false
+      if (response.manifest?.truncated === true)
+        throw new Error(`Databricks result exceeded the ${rowLimit}-row safety limit; narrow the requested scope`)
+      const manifestColumns = [...(response.manifest?.schema?.columns ?? [])].sort((left, right) => left.position-right.position)
+      if (!manifestColumns.length) {
+        if ((response.manifest?.total_row_count ?? 0) === 0) return { columns: [], rows: [] }
+        throw new Error('Databricks returned rows without a result schema')
+      }
+      if (!statementId) throw new Error('Databricks did not return a statement ID')
+      const data = [...(response.result?.data_array ?? [])]
+      const expectedRows = response.manifest?.total_row_count ?? data.length
+      if (!Number.isSafeInteger(expectedRows) || expectedRows < 0 || expectedRows > rowLimit)
+        throw new Error(`Databricks result manifest exceeds the ${rowLimit}-row safety limit`)
+      let nextChunkLink = response.result?.next_chunk_internal_link
+      let nextChunkIndex = 1
+      const chunkPrefix = `/api/2.0/sql/statements/${encodeURIComponent(statementId)}/result/chunks/`
+      while (data.length < expectedRows) {
+        operation.check()
+        const chunkUrl = new URL(nextChunkLink || `${chunkPrefix}${nextChunkIndex}`, config.host)
+        if (chunkUrl.origin !== config.host || !chunkUrl.pathname.startsWith(chunkPrefix))
+          throw new Error('Databricks returned an invalid result chunk path')
+        const chunk = await request(chunkUrl.toString(), { method: 'GET' })
+        const chunkRows = ((chunk as StatementResponse & { data_array?: Array<Array<string | null>> }).data_array
+          ?? chunk.result?.data_array ?? [])
+        if (!chunkRows.length) break
+        data.push(...chunkRows)
+        nextChunkLink = (chunk as StatementResponse & { next_chunk_internal_link?: string }).next_chunk_internal_link
+          ?? chunk.result?.next_chunk_internal_link
+        nextChunkIndex += 1
+      }
+      operation.check()
+      if (data.length !== expectedRows)
+        throw new Error(`Databricks returned ${data.length} rows but the result manifest declared ${expectedRows}`)
+      return { columns: manifestColumns.map(column => column.name), rows: data.map(values => Object.fromEntries(
+        manifestColumns.map((column, index) => [column.name, values[index] ?? null]))) }
+    } finally {
+      if (operation.signal.aborted) cancelOwnedRead()
+      if (warehouseStarted !== undefined) recordRequestMetric('warehouseMs', clock.now()-warehouseStarted)
+      release?.()
+      operation.dispose()
+    }
+  }
+}
+
+const executeStatement = createDatabricksStatementExecutor()
 
 export async function executeDatabricksStatement(
   statement: string,
   options: DatabricksStatementOptions = {},
 ): Promise<DatabricksStatementResult> {
-  const config = configuration()
-  const endpoint = `${config.host}/api/2.0/sql/statements`
-  const rowLimit = Math.min(Math.max(options.rowLimit ?? 100, 1), 50_000)
-  const timeoutMs = Math.min(Math.max(options.timeoutMs ?? 60_000, 5_000), 120_000)
-  let response = await databricksFetch(endpoint, config.token, {
-    method: 'POST',
-    body: JSON.stringify({
-      warehouse_id: config.warehouseId,
-      catalog: config.catalog,
-      schema: config.schema,
-      statement,
-      ...(options.parameters?.length ? { parameters: options.parameters } : {}),
-      wait_timeout: '50s',
-      on_wait_timeout: 'CONTINUE',
-      format: 'JSON_ARRAY',
-      disposition: 'INLINE',
-      row_limit: rowLimit,
-    }),
-  })
-
-  const deadline = Date.now() + timeoutMs
-  while (
-    response.status?.state &&
-    !TERMINAL_STATES.has(response.status.state) &&
-    Date.now() < deadline
-  ) {
-    if (!response.statement_id) {
-      throw new Error('Databricks did not return a statement ID')
-    }
-    await delay(750)
-    response = await databricksFetch(
-      `${endpoint}/${encodeURIComponent(response.statement_id)}`,
-      config.token,
-      { method: 'GET' },
-      15_000,
-    )
-  }
-
-  if (response.status?.state !== 'SUCCEEDED') {
-    throw statementError(response)
-  }
-  if (response.manifest?.truncated === true) {
-    throw new Error(
-      `Databricks result exceeded the ${rowLimit}-row safety limit; narrow the requested scope`,
-    )
-  }
-
-  const manifestColumns = [...(response.manifest?.schema?.columns ?? [])].sort(
-    (left, right) => left.position - right.position,
-  )
-  if (manifestColumns.length === 0) {
-    // Successful DDL/DML statements do not return a tabular schema. Treat
-    // those as an empty result while retaining strict schema checks for
-    // statements that claim to have returned rows.
-    if ((response.manifest?.total_row_count ?? 0) === 0) {
-      return { columns: [], rows: [] }
-    }
-    throw new Error('Databricks returned rows without a result schema')
-  }
-
-  const statementId = response.statement_id
-  if (!statementId) {
-    throw new Error('Databricks did not return a statement ID')
-  }
-
-  const data = [...(response.result?.data_array ?? [])]
-  const expectedRows = response.manifest?.total_row_count ?? data.length
-  let nextChunkLink = response.result?.next_chunk_internal_link
-  let nextChunkIndex = 1
-
-  while (data.length < expectedRows) {
-    const chunkPath = nextChunkLink || `${endpoint}/${encodeURIComponent(statementId)}/result/chunks/${nextChunkIndex}`
-    const chunkUrl = new URL(chunkPath, config.host).toString()
-    const chunk = await databricksFetch(chunkUrl, config.token, { method: 'GET' }, 15_000)
-    const chunkRows = ((chunk as any).data_array ?? chunk.result?.data_array ?? []) as Array<Array<string | null>>
-    if (chunkRows.length === 0) break
-    data.push(...chunkRows)
-    nextChunkLink = (chunk as any).next_chunk_internal_link ?? chunk.result?.next_chunk_internal_link
-    nextChunkIndex += 1
-  }
-  if (data.length !== expectedRows) {
-    throw new Error(
-      `Databricks returned ${data.length} rows but the result manifest declared ${expectedRows}`,
-    )
-  }
-  return {
-    columns: manifestColumns.map((column) => column.name),
-    rows: data.map((values) =>
-      Object.fromEntries(
-        manifestColumns.map((column, index) => [column.name, values[index] ?? null]),
-      ),
-    ),
-  }
+  return executeStatement(statement, options)
 }
 
 function numberValue(row: Record<string, string | null>, column: string): number {

@@ -100,6 +100,43 @@ contains actual signed-in downloads and independent checks. It does not supply
 client responses. The facilitator asks the reviewer to explain full packs,
 explicit zero, incompatible units and why a scenario does not approve purchasing.
 
+### Model understanding supplement — 2 November 2026
+
+The Forecast/Product research panels now explain the current target, unit,
+baseline error and permitted review action. This supplement checks understanding
+of **all three** model families using the actual current gateway values. New
+offline experiments in the [model evidence packet](../outputs/client_model_evidence_20261102/README.md)
+are separate from the frozen dashboard runs. Do not expect the new offline ABC
+or unit candidate to appear in the old dashboard artifact.
+
+Use the [model-understanding record](../outputs/client_model_evidence_20261102/client-understanding-review.json)
+alongside A1–A6. Identify an attributable reviewer and role, actual date,
+viewport/device, panel selections and displayed source/run identity. Leave
+responses, timing, rubric scores and decisions empty until observed. Let the
+reviewer answer in their own words before giving corrective explanations.
+
+| Task | Ask the reviewer | Observable understanding |
+|---|---|---|
+| M1 · Monthly sales | Open the company tournament readout. What is being forecast, what does the current WAPE/bias say, and does changing the main Analysis period change this frozen experiment? | Separates PHP sales from units; treats WAPE as aggregate error and bias as direction; identifies the displayed lead/cohort/period and independent experiment scope. Does not compute an accuracy percentage as 100−WAPE. |
+| M2 · Product priorities | Open ABC research and its plain-language details. What do macro-F1 and A recall tell you that overall accuracy does not? Is an observed ABC chart the same as predicting next year's class? | Distinguishes observed contribution from predicted class; checks A support/misses and the selected history cohort; does not infer clinical urgency, verified SKU identity or calibrated individual confidence. |
+| M3 · Physical units | Select both leads and a method in BUPIRIGHT unit research. What is the unit, how many targets were scored, and is the lowest historical error enough to order stock? | Identifies ampoules, confirmed product scope and HOSPITAL channel; reads six/four target counts and lead-specific errors; explains that a small retrospective comparison supplies neither a future forecast nor procurement approval. |
+| M4 · Missing evidence | Use a browser-only simulated unavailable-source case under QA supervision, then restore it. What does the unavailable state mean? | Distinguishes unknown from observed zero, sees old readouts/exports clear and real-source recovery. Never disrupt the warehouse to demonstrate this task. |
+
+Score each applicable dimension only after observing the answer: 0 incorrect,
+1 partial/assisted, 2 correct unassisted. Dimensions are target/unit, evaluation
+scope, error meaning and safe decision/next action. Record the actual assistance
+and any critical interpretation mistake. All applicable dimensions need 2 and
+no critical mistake for this task rubric to pass; a later coached retry is
+recorded separately from the first attempt. Missing/unrun answers stay null,
+not zero or passed. This is a local comprehension rubric, not a validated
+psychometric score, SUS replacement or automatic formal acceptance.
+
+Record business tolerances separately: named intended decision and allowable
+sales error/bias, minimum A recall/review capacity, and allowable unit error per
+lead. The prepared record leaves these unset. Clients/model owners choose them
+before prospective acceptance; engineering must not infer them from a favorable
+historical result or invent unavailable stock/supplier data.
+
 ### SUS administration preparation
 
 After tasks, administer the complete ten-item SUS using a fixed instrument and

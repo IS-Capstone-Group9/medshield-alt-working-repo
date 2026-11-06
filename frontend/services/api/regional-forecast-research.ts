@@ -60,8 +60,8 @@ export function installRegionalForecastResearch(root:HTMLElement):()=>void{
   <div class="regional-php-controls"><label>Confirmed delivery region<select data-regional-php-region disabled></select></label><label>Research window<select data-regional-php-stage disabled></select></label><label>Months ahead<select data-regional-php-lead disabled><option>1</option><option>3</option><option>6</option></select></label><label>Model<select data-regional-php-model disabled></select></label><button type="button" class="btn btn-secondary" data-regional-php-reload>Reload regional PHP research</button><button type="button" class="btn btn-secondary" data-regional-php-export disabled>Export regional PHP review</button></div>
   <p role="status" data-regional-php-status>Open Forecast to load the regional PHP review.</p><p data-regional-php-selection></p><p data-regional-php-metrics></p>
   <div class="regional-php-chart" hidden><canvas data-regional-php-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
-  <div class="regional-php-scroll" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
-  <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
+  <div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
+  <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
   <p data-regional-php-source></p><p data-regional-php-limits></p>`
   host.before(panel)
   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-regional-php-'+name+']')!

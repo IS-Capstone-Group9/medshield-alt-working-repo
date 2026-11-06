@@ -1,5 +1,401 @@
 # Database migration regressions — 16 October 2026
 
+## Local-only validation continuation — 5 November 2026
+
+Fresh independent Decimal/Fraction validation, source conservation, origin/lead checks, transparent baseline and seasonal-scale reconstruction are retained in the [local data/model packet](../outputs/local_data_model_validation_20261105/README.md). The [Compose rehearsal](../outputs/compose_recovery_20261105/README.md) checks healthy startup, CORS/auth, explicit analytical 503 under an invalid adapter, restored source parity and a native-export flow. Neither is a full browser rerun or approval of model accuracy. The first regional capture used an incorrect route; that failed attempt and the corrected capture are retained separately.
+
+## Local load and image verification — 5 November 2026
+
+The [fresh load/image packet](../outputs/load_release_review_20261105/README.md) retains the four-client catalog envelope, two mixed analytics journeys, safe Compose forwarding checks and three critical browser flows against production-mode Docker images. It includes commands, image identities, earlier failures, secret-file exclusions and cleanup receipts. The preceding gateway tests are inherited; the complete browser suite was not rerun this turn.
+
+Use the uniquely scoped scripts and archive their fixed-name investigative receipts before a retry. Require free test ports and source-matched compiled artifacts. This one-identity finite load envelope does not establish production capacity, distinct-role acceptance or a latency SLA. [Current results and remaining gates](CURRENT_STATE.md#local-load-and-image-verification--5-november-2026).
+
+## HTTP connection recovery verified — 5 November 2026
+
+The repeated-read ECONNRESET is resolved in the tested local scope. A large-response synthetic control reproduced the idle-close race without Databricks: three baseline trials failed, while three matched trials using the compiled fix passed. The gateway now advertises five seconds of keep-alive and waits ten idle seconds before closing. All 150 gateway tests and ten authenticated catalog reads across five two-client rounds passed. Every catalog contained the same 40,171 ordered rows as the prior evidence; anonymous access returned 401.
+
+Cold client reads took about 81–82 seconds and warm reads 1.5–3.5 seconds in this run. This is two clients using one test identity, not sustained target-load or production-proxy acceptance. The earlier 43 browser passes precede this listener change and are not a fresh browser rerun. No hosted deployment, analytical/model change, client acceptance or operational pilot is established.
+
+Backend/QA owns agreed-load and cold-latency verification, followed by deployment-environment/release checks. Source/catalog owner retains coverage, identity and unit/pack evidence gates; client/operations retains actual review and pilot inputs.
+
+[Actual diagnosis, implementation and checks](../outputs/connection_recovery_20261105/README.md). Earlier failure receipts remain dated evidence.
+
+## Fresh full browser/gateway QA — 5 November 2026
+
+Fresh local verification: 43/43 browser cases passed, 0 failed; 148 gateway tests and 11,283 independent reconciliation checks passed. Frontend types, lint and CSV-binding checks passed. Four authenticated Gold source reads returned 200 and anonymous research returned 401. The checked isolated frontend/gateway builds were inherited with source hashes matched; all named test executions and source captures are fresh. Bounded two-client catalog check: FAILED_BOUNDED_LOAD; cold client durations (ms): [78130, 79510]; warm durations (ms): [2038, 3429]. This uses one authenticated test identity. The first attempt failed with a fetch transport error before round 3 completed; this remains an open load-test finding. Diagnostic retry: FAILED_BOUNDED_LOAD. The retry recorded ECONNRESET while the gateway remained running and a fresh health read returned 200. Root cause remains unproven.
+
+The 43 cases include live integration and isolated fixture/pure tests; this is not every repository test or sustained multi-user load verification. No new runtime change, hosted deployment, actual client acceptance, model promotion or accuracy improvement is established. Cold-load latency and target-load acceptance remain open.
+
+QA/Backend first diagnoses the bounded-load transport failure (retaining the diagnostic retry), then owns cold-catalog latency measurement and sustained-load testing against agreed targets. Source/catalog owner owns the remaining coverage, product identity and unit/pack evidence checks. Client review and verified pilot operating inputs remain separate gates.
+
+[Actual execution and receipts](../outputs/fresh_full_qa_20261105/README.md). Earlier assessments retain their original dated scope.
+
+## Item 2 browser-flow closeout — 5 November 2026
+
+Item 2 is closed for the verified local scope: Product/area/forecast native exports, live model-readout scope/keyboard/responsive behavior, and model source-failure clearing/recovery all passed in the capacity-recovery run. A fresh hash check confirms 80 backend source files, 80 compiled files, 150 frontend runtime files and four test/helper/configuration files still match that evidence, with the six-slot local setting intact. No additional runtime change or test rerun was needed. Full release-suite, sustained-load and cold-latency work remain open.
+
+[Scoped closeout receipt](../outputs/browser_flow_closeout_20261105/README.md).
+
+## Verified local capacity recovery — 5 November 2026
+
+The local capacity recovery passed: cold concurrent sectors/ABC/STL returned 200; the complete sectors catalog contained 40,171 rows and took about 128 seconds. Fresh gateway compilation, 148 gateway tests and all three previously failing focused live browser cases passed. Four bounded 2,000-record page readers, overlapping HTTP/background validation sharing and the explicit six-slot local admission profile were used. Queue/statement time budgets remain unchanged.
+
+This is one cold concurrent trial and focused regression evidence, not sustained multi-user or full 43-case release verification. Cold catalog latency remains high. No warehouse resize, hosted deployment, model improvement, client acceptance or operational pilot is established.
+
+Backend/QA next measures cold-load latency and sustained concurrent load using the documented six-slot profile, then runs the source-matched full release suite. Client review and verified pilot inputs remain separate client/operations gates.
+
+[Recovery evidence](../outputs/capacity_fix_20261105/README.md). Earlier failure receipts below remain dated history.
+
+## Production dashboard CSV binding — 5 November 2026
+
+From the repository root, run
+`node frontend/e2e/dashboard-script-bindings.cjs`.
+The regression loads the actual dashboard engine with a renamed CSV helper,
+checks its generated local binding, parses the generated script and exercises
+scope/provenance/approval metadata. Its negative probe of the original expression
+fails before the repair. Production optimization can rename a function's
+`toString()` declaration; explicitly bind helpers referenced by generated code.
+
+Verify native downloads against a source-matched production artifact using
+`e2e/system-first-live.spec.ts`, then the affected integration suites. A source
+or development-only check cannot establish that optimized exports work.
+The [current integration packet](../outputs/current_integration_20261105/README.md)
+records the production defect, first failed attempt, repair, actual current
+checks, reused gateway evidence and remaining acceptance limits. Its temporary
+servers are isolated from the working frontend build cache. Inspect running
+tasks before building and never build alongside Next development mode.
+
+## Gateway and dashboard optimization — 5 November 2026
+
+From `backend/`, run `node --import tsx --test --test-concurrency=1
+tests/databricks-runtime.test.ts tests/query-cache.test.ts
+tests/request-context.test.ts tests/financialScope.test.ts tests/http-boundaries.test.ts`
+for queue, deadline, cancellation, cache and response boundaries. The [final
+gateway receipt](../outputs/optimization_steps_20261102/backend/verified.tap)
+also covers linked roles and source-matched analytical readers.
+
+The [optimization packet](../outputs/optimization_steps_20261102/README.md)
+records the repeated native output hub benchmark, actual local browser checks,
+isolated lifecycle fixtures, exact-parity offline profile and separate production
+build checks. To collect a fresh comparison, copy `profile-live.cjs` into a new
+directory directly under `outputs/` and pass `before` or `after` on the named
+local verification target. Treat end-to-end
+timings as descriptive when service state or upstream availability differs.
+
+## Model understanding and accuracy evidence — 2 November 2026
+
+The [current packet](../outputs/client_model_evidence_20261102/README.md) binds
+the three panel changes, new offline studies, original-line-ending patch,
+registered input/code identities and actual check results. From repository root:
+
+```powershell
+python -X utf8 -m unittest services.tests.test_company_accuracy_evidence services.tests.test_report_forecast_metrics -v
+python -X utf8 -m unittest services.tests.test_abc_accuracy_evidence services.tests.test_abc_protocol services.tests.test_abc_evaluation services.tests.test_abc_comparator_extension -v
+python -X utf8 -m unittest services.tests.test_unit_accuracy_evidence -v
+```
+
+From `frontend/`, run `npm run lint` and
+`node node_modules/typescript/bin/tsc --noEmit --incremental false`.
+The three synthetic explanation fixtures run with
+`node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --grep-invert live --workers=1 --trace=off --output=<new destination>`.
+For authenticated source-backed readouts, explicitly set
+`MEDSHIELD_MODEL_EVIDENCE_LIVE=1` and omit `--grep-invert live`. Native details
+keyboard checks, 320/390/824/1440px and 720 CSS-pixel desktop-reflow equivalent,
+real gateway metric parity, browser-only503/recovery and source invalidation
+remain separate from fixtures. A 720px viewport is not proof of native200% zoom;
+human screen-reader/client acceptance is also separate. Retain environment
+failures and only claim live checks that actually completed.
+
+Offline verifiers independently reconstruct company intervals/baselines, ABC
+fits/confusion metrics and all unit predictions/paired metrics. Their receipts
+do not prove fresh warehouse truth or future accuracy; use absent output paths
+where verifiers intentionally create receipts exclusively. A test pass does
+not rescue a failed model-selection guard. Never repeat execution into an
+existing registered study or change its protocol to obtain a favorable result.
+
+## Final proposed SO5 local acceptance — 2 November 2026
+
+[Current integrated receipt](../outputs/so5_acceptance_20261102/README.md) combines
+system-first-live, step3-accessibility-live, step3-visual-acceptance,
+all-delivery-areas-live and delivery-area-integration suites against the existing
+localhost target. The immediate contrast audit now waits for finite page-entry
+animations and fonts, matching the settled visual suite; it does not lower contrast
+thresholds or omit pages. Initial failure and full rerun are preserved. Final source
+hashes allow only that documented test-file correction; runtime files are stable.
+Fresh gateway fixtures, types/lint and independent source/model/export arithmetic
+are distinct from live browser evidence. Automated WCAG rules do not replace human
+assistive-technology/client acceptance.
+
+
+## Delivery-area/STL follow-up — 2 November 2026
+
+[Current scoped QA evidence](../outputs/area_stl_verification_20261102/README.md)
+records fresh live source/candidate readback, common-window/rollup/paired-margin
+reconciliation, independent reconstruction/strength calculations, native CSV
+parity and source/STL-only failures. Reproduce with backend
+`node --import tsx --test tests/deliveryAreaReview.test.ts tests/regionalSalesReview.test.ts tests/areaPriorityReview.test.ts tests/regionalStlReview.test.ts tests/delivery-area-coverage-review.test.ts`
+and frontend `node node_modules/@playwright/test/cli.js test e2e/delivery-area-live.spec.ts e2e/delivery-area-integration.spec.ts e2e/all-delivery-areas-live.spec.ts --workers=1 --trace=off --output=<fresh destination>`.
+The new integration regression covers named focusable scroll regions, arrow-key
+movement and expanded-panel accessibility. Historical serialization and first
+failed attempts remain distinct from current passes; exact counts/hashes/commands
+and full release/human limitations are in the packet/current-state record.
+
+## Authenticated current local dashboard verification — 2 November 2026
+
+[Integrated evidence and reproduction](../outputs/live_dashboard_acceptance_20261102/README.md)
+records 14 distinct passing browser cases across `system-first-live.spec.ts`,
+`step3-accessibility-live.spec.ts` and `step3-visual-acceptance.spec.ts`. Scope:
+actual configured local sign-in/gateway/Gold, API/chart/table/native CSV parity,
+matched partial years, entered-assumption solve, source outage/recovery and
+1440/824/390px accessibility/settled layouts (selected320px checks). Finite
+page-entry animations and fonts settle before visual contrast measurement.
+Traces/video are disabled; raw exports are not copied into evidence. Types/lint
+pass. Initial defects, failed attempts and an unexplained earlier ABC export wait
+are preserved alongside successful diagnostic/final runs. Human acceptance and
+broader production/role/release checks remain separate.
+The final manifest retains checked hashes plus concurrent gateway area/STL source
+drift; earlier passes must not certify those newer changes without their checks.
+
+## Original snapshot retention recovery — 2 November 2026
+
+From backend run `node --import tsx --test tests/snapshot-retention-plan.test.ts
+tests/itemizedPreview.test.ts tests/originalItemizedSource.test.ts
+tests/contractReview.test.ts tests/financialScope.test.ts` (28 passing cases),
+then `node node_modules/typescript/bin/tsc -p tsconfig.scripts.json --noEmit`.
+The [recovery packet](../outputs/snapshot_retention_20261102/README.md) records
+actual metadata-only apply/readback, zero-write retry and all nine live pinned
+gateway reader checks. Authenticated browser/full-release acceptance is separate.
+
+## Surge investigation and advance-event checks — 2 November 2026
+
+With `PYTHONPATH=services`,run
+`python -X utf8 -m unittest services.tests.test_surge_investigation services.tests.test_company_php_forward services.tests.test_company_php_snapshot -v`.
+[Fresh packet](../outputs/surge_signal_investigation_20261101/README.md) records23
+passes,263 source/conservation checks and22,623 separate Decimal/hash/export
+checks. Tests cover signed attribution,future revision invariance,backfilled
+capture exclusion and unverified/incompatible/duplicate event denial,alongside
+existing frozen forward/snapshot contracts. These are local tests and aggregate
+reconciliation,not fresh warehouse/custody attestation or a prospective issue.
+Reproduction jobs use new absent evidence destinations;retained receipts are not
+overwritten. No runtime build or service restart was required.
+
+## Occurrence completed-error calibration — 1 November 2026
+
+From root: `python -X utf8 -m unittest services.tests.test_occurrence_calibration services.tests.test_report_forecast_metrics -v`
+and `python -X utf8 outputs/occurrence_calibration_20261101/verify.py`.
+[Actual evidence](../outputs/occurrence_calibration_20261101/README.md):10 tests
+and17,767 separate numeric/source/hash/cache/correction/CSV checks pass, rebuilding
+161,413 product states/69 monthly base forecasts/240 points/24 complete groups.
+Current/future actual mutation, calendar gaps/duplicates, signed/scaled inputs,
+caps/ratio denominator, drift and partial overwrite are checked. Technical checks
+pass while the new calibrator selection guard fails; no runtime/prospective claim.
+
+## Occurrence initialization/rate follow-ups — 1 November 2026
+
+From root: `python -X utf8 -m unittest services.tests.test_occurrence_initialization services.tests.test_occurrence_rates services.tests.test_report_forecast_metrics -v`.
+Eighteen tests pass. Separate verifiers:
+`python -X utf8 outputs/occurrence_initialization_20261101/verify.py` and
+`python -X utf8 outputs/occurrence_rates_20261101/verify.py` pass1,750,900 and
+2,329,098 checks respectively, with first receipts preserved. [Evidence](../outputs/occurrence_rates_20261101/README.md)
+records source/code drift, paired hand initialization, future vocabulary,
+signed/calendar/scaling/gate and overwrite checks. One development guard passes
+while later errors regress; no runtime/prospective/business acceptance claim.
+
+## Product-occurrence forecast adapters — 1 November 2026
+
+From root: `python -X utf8 -m unittest services.tests.test_product_occurrence services.tests.test_report_forecast_metrics -v`
+and `python -X utf8 outputs/product_occurrence_20261101/verify.py`.
+[Actual evidence](../outputs/product_occurrence_20261101/README.md):11 tests pass,
+405 exact source controls reconcile and1,750,900 separate numerical checks
+rebuild247,686 product states/210 forecasts/21 groups. Source/code drift and
+partial-output overwrite reject; future mutations/labels, hand state updates,
+signed corrections and selection gates are covered. Technical checks pass while
+forecast performance fails; no runtime/browser/build/prospective approval claim.
+
+## Category forecast alternatives — 1 November 2026
+
+From root: `python -X utf8 -m unittest services.tests.test_category_alternatives services.tests.test_report_forecast_metrics -v`
+and `python -X utf8 outputs/forecast_alternatives_20261101/verify.py`.
+From backend: `npm run typecheck:scripts`. Actual results:12 tests/types pass;
+29,199 separate source/hash/as-of/group/metric/scenario/CSV checks pass over240
+points/24 groups. [Evidence and limitations](../outputs/forecast_alternatives_20261101/README.md)
+retain the failed HTTP400 live-source read, exact offline reconciliation,
+development bias failure, unmet10%/5% targets and no current forecast issue.
+Tests cover future mutation, sparse category residuals, missing company history,
+signed/scaled values, selection gates, registration drift and overwrite refusal.
+No runtime/consumer change; no browser/build/prospective acceptance claimed.
+
+## Forecast-error concentration — 1 November 2026
+
+Run `python services/analytics_service/jobs/audit_forecast_error_concentration.py`
+from root, then set `PYTHONPATH=services` and run
+`python -m unittest services.tests.test_forecast_error_concentration -v`.
+[Evidence](../outputs/forecast_error_concentration_20261101/README.md):3 tests,
+81 exact monthly net reconciliations,30 frozen case and signed attribution
+reconciliations,94 separate CSV arithmetic/share checks pass. Zero-error and
+empty percentage denominators remain undefined. Offline source-bound research;
+no fresh warehouse query, runtime change or accuracy-improvement claim.
+
+Grouped source/forecast tests:with `PYTHONPATH=services`,run
+`python -m unittest services.tests.test_grouped_sales_forecast services.tests.test_forecast_error_concentration -v`.
+All12 pass,including future-label/value invariance,missing-month denial,source
+identity/count/net mismatches,duplicate cells,typed labels and signed linear
+conservation. Run `python outputs/forecast_error_concentration_20261101/verify_grouped.py`
+for a separate stdlib source-based recomputation:8,385 checks pass over all90
+grouped predictions and21 reports. It writes a scoped verification receipt.
+The [registered experiment](../outputs/grouped_sales_forecast_20261101/README.md)
+has zero failed predictions but no acceptable accuracy gain. No app build or
+service restart is needed for this offline-only change.
+
+## Joint-affine forecast-error target experiment — 1 November 2026
+
+From root:`python -X utf8 -m unittest services.tests.test_online_baseline_ensemble services.tests.test_accuracy_improvement services.tests.test_report_forecast_metrics -v`.
+[Execution/evidence](../outputs/forecast_target_feasibility_20261101/README.md)
+records8 new tests before fitting and19 combined tests afterward,90 successful
+fits and14,303 separate stdlib source/trace/metric/constraint checks. Four simple
+interval assertions and exact retained-source/baseline controls support the
+family-specific hindsight error floor. These checks prove method implementation
+and numerical consistency,not the requested low error:both10%/5% targets fail.
+No consumer/runtime change;no app build/browser rerun or live-source/prospective
+acceptance was performed. Recheck with the linked verifier's `--check-only` mode
+to preserve the dated verification receipt.
+
+## Correction source revalidation — 1 November 2026
+
+[Fresh evidence](../outputs/correction_source_recheck_20261101/README.md):558 full
+gateway tests sequentially pass;102 final focused cases include8 new source-check
+tests and stronger real HTTP route checks. The final focused run adds the explicit
+no-store assertion after the full run,without product changes. A recomputed
+forged proposal passes local integrity then fails actual service/provider-mock
+comparison;ownership,changed/missing source/report/reference,bad hash and path
+fail closed with no provider writes.13 browser cases check exact receipt/review
+downloads,stale/failure clearing and existing intake flows. Types/focused lint
+pass. Real cloud/business acceptance is not inferred. Local health200/anonymous
+source-check401 verifies only availability/denial of that running gateway.
+
+## Saved correction handoff verifier — 1 November 2026
+
+From backend run `node --import tsx --test tests/correction-review-integrity.test.ts tests/intake-correction.test.ts tests/sales-ingestion.test.ts tests/sales-ingestion-pipeline.test.ts`.
+[Fresh evidence](../outputs/correction_handoff_integrity_20261101/README.md):94pass,
+including24 new integrity/file/CLI cases. Actual service response compatibility,
+exact monetary/month controls,altered digest/approval/raw-field failures,property
+reordering,read-only file handling,bounded malformed input and sanitized CLI exit
+are checked. Source/script TypeScript and a synthetic standalone CLI smoke pass.
+No fresh browser/full-gateway/cloud/human acceptance is inferred.
+
+## Complete-period correction review — 1 November 2026
+
+[Fresh evidence](../outputs/intake_correction_20261101/README.md):525 full gateway
+tests pass sequentially;70 final focused tests include28 correction checks plus40
+intake and2 Python/gateway checks. One new observed-month bound test was added
+after the full run;its pass belongs to the final focused run. Nine isolated
+browser cases,backend/frontend types and focused lint pass. One browser fixture
+failed because a role locator excluded a control inside closed details;its log is
+retained and the corrected locator plus focused/full reruns pass. No production
+build,live cloud correction or human approval is inferred. See the
+[runbook](CONTROLLED_SALES_INTAKE.md#correction-recovery-and-publication).
+
+## Controlled sales intake — 1 November 2026
+
+[Fresh local evidence](../outputs/controlled_intake_20261101/README.md) records496
+gateway tests,2 cross-layer real Python-report/gateway tests,15 offline notebook
+tests and5 isolated browser cases passing; backend/frontend types and full
+frontend lint pass. The initial unconstrained gateway run did not complete and
+Windows process startup failed during overlapping checks; the full gateway suite
+was rerun with `--test-concurrency=1` and passes. No fresh live-cloud or user
+acceptance is inferred. [Runbook](CONTROLLED_SALES_INTAKE.md#local-verification)
+lists the focused commands and candidate-only correction/publication limits.
+
+## Selected QA candidate published; hosted CI passes — 1 November 2026
+
+[Candidate receipt](../outputs/release_candidate_20261101/README.md) records18 QA
+source/test files on `codex/qa-closure-20261101` at2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6,
+[draft PR3](https://github.com/IS-Capstone-Group9/medshield-dss-project/pull/3) into
+`medshield/update_02`. Push41221043956 and PR41221091850 both pass backend,frontend,
+Python,Docker and CI required. The isolated candidate also passes456 local gateway
+tests,frontend types/lint and backend types. Unfinished controlled-ingestion code,
+its gateway mount/assertions,and raw/local evidence are excluded;shared checkout,
+index and existing services preserved. This supersedes the missing hosted-CI gate
+for this selected candidate only. No merge/deployment or full QA/business approval.
+Adrian/reviewer assesses PR3;missing real-role/session and operational restore gates
+remain open under current silent-only accessibility scope.
+
+
+## Final local revision checks pass — 1 November 2026
+
+[Fresh verification](../outputs/final_revision_checks_20261101/README.md) records
+passing frontend TypeScript/lint, backend source/script types and456 gateway tests
+with zero failures/skips on the current dirty working tree. Logs and source hashes
+are retained. No Next build ran alongside development; services and unrelated
+work remain unchanged. These local results do not replace matching hosted CI,
+real-role/session or operational restore checks, or reviewer acceptance.
+
+
+## Engineering evidence consolidated; acceptance open — 1 November 2026
+
+[Consolidated closure review](../outputs/step6_consolidation_20261101/README.md)
+links all six steps, bounded results and remaining owners. Fresh identity checks
+match291/291 Step4 and161/161 Step5 source hashes; earlier Step3 markup drift is
+explicitly scoped against later silent verification. No new runtime test/CI pass
+is inferred. Current dirty changes still need release-bound hosted CI; spoken
+AT remains unverified under the current silent-only scope, real non-Admin/session
+and operational rollback/restore gates remain open, and reviewer acceptance has
+not been recorded. Consolidation is delivered; Step6 final closure is not granted.
+
+
+## Step 5 local recovery checks — 1 November 2026
+
+[Recovery evidence](../outputs/step5_recovery_20261101/README.md) records passing
+isolated gateway rollback/reapply, two browser-only source failure/recovery cases,
+11 loopback cancellation checks, 13 installer configurations, four Planning-scope
+cases and a synthetic source-version pin test. Existing services and cloud data
+remain unchanged. These do not certify hosted artifacts, identical live source
+versions, controlled data correction/retry or managed backup/restore. The release/
+data operator still supplies the approved isolated target, artifact/backup/source
+identities and recovery procedure before full Step 5 acceptance. Step 6 closure
+must retain these unverified gates and real-role/reviewer limitations.
+
+
+## Step 4 role and session checks — 1 November 2026
+
+[Permission QA receipt](../outputs/step4_role_permissions_20261101/README.md)
+separates 28 real local HTTP checks and nine existing-Admin browser destinations
+from 38 isolated Node tests. Test additions cover provider-expired rejection and
+ordinary/remembered development-session expiry boundaries; the matrix also checks
+the current controlled-intake configuration role gate with ingestion disabled.
+Real Manager/Viewer/unlinked/expired Supabase sessions and direct RLS remain
+unverified because only Admin exists. Normal login uses existing authorized test
+credentials; receipts contain no tokens/raw account or business records. See the
+receipt for commands, source hashes, failed attempts and explicit limitations.
+
+## Visual acceptance continuation — 31 October 2026
+
+[Visual review and verified repairs](../outputs/step3_acceptance_review_20261031/README.md)
+inspect66 native-pixel sheets from36 retained captures and add a fresh settled
+27-page/viewport audit. Four repairs: compact phone Financial scope selector,
+whole ledger summary amounts, warning contrast and Weather keyboard-scroll region.
+Three fresh live tests, types/lint and whitespace checks pass; tested settled
+states have zero automated WCAG violations. This is implementer self-review;
+full human/physical-device acceptance is not inferred. Native tooling failed
+initialization twice (including reset/retry), so actual AT01–AT10 spoken checks
+remain NOT VERIFIED and full Step3 acceptance remains open. No analytical score,
+source/model/publication or role change. QA/Adrian owns actual screen-reader
+execution; engineering obtains matching hosted CI after publishing local patches.
+
+## Step 3 scoped UI/accessibility checks — 31 October 2026
+
+[Current evidence and repairs](../outputs/step3_ui_accessibility_20261031/README.md)
+record 27 default page/viewport cases, six expanded research cases, three blank
+Planning cases, two browser-only core-failure/recovery cases and zero automated
+WCAG rule violations in those tested states. Seven named research regions, eight
+Forecast/external overflow regions, three chart names, product evidence focus and
+desktop Help focus return were repaired. Types/lint, nine compiled navigation
+widths, help and 13 installer configurations pass. Native CUA failed to initialize;
+these are Playwright Chromium checks and sampled screenshot self-review.
+Actual spoken screen-reader/full human visual, real-role and hosted recovery
+acceptance remain open. No original objective score/approval change. New local
+patches have not yet obtained hosted CI; prior Step1 CI is revision-bound.
+
 ## Company-PHP source snapshot adapter — 31 October 2026
 
 [Adapter evidence/runbook](../outputs/company_php_snapshot_20261031/README.md) records8 new tests and19 total forward tests, plus287 independent decimal/source/preservation checks. Run:
@@ -2370,6 +2766,28 @@ separate from executed passes. Do not build into `.next` while `next dev` is run
 
 # Testing
 
+## Delivery-area analytics — 2 November 2026
+
+Focused tests: `backend/tests/deliveryAreaReview.test.ts`,
+`services/tests/test_delivery_area_stl.py`, and
+`frontend/e2e/delivery-area-live.spec.ts`. These cover conservation, common/matched
+populations, partial years, paired margin, null/zero, source/candidate failure,
+authenticated native exports, keyboard and responsive behavior. The role matrix
+includes both new endpoints. [Executed commands and evidence scopes](../outputs/delivery_area_20261102/README.md)
+distinguish fixtures, fresh Gold, independent arithmetic and local browser checks.
+
+## System-first study verification — 2 November 2026
+
+The [current evidence packet](../outputs/system_first_20261102/README.md) records
+the study-date/filter/export regression, retained-source Decimal reconciliation,
+forecast/ABC matrices, synthetic procurement casebook and isolated integrated
+browser/gateway checks. It includes exact commands, logs, source hashes, initial
+environment failures and recovered runs. Combined frontend/backend types and
+frontend lint pass. The read-only configured Gold probe failed; no fresh
+authenticated live-source/browser or whole-release acceptance is inferred.
+Paper revision remains deferred. Reproduce scoped checks from the packet and
+use fresh output destinations to preserve dated historical verification files.
+
 ## Current descriptive remediation checks
 
 - `python -m unittest discover -s databricks_updated_2/medshield_project/tests` — canonical
@@ -2647,3 +3065,7 @@ prior-year matches, nonpositive denominators, buyer-specific amounts, selected
 scope notes, coverage counts and desktop/mobile KPI fit. See
 [scoped evidence](../outputs/overview_kpi_contents_20261025/README.md); isolated
 fixtures do not establish fresh authenticated live-source validation.
+
+## Silent accessibility verification — 1 November 2026
+
+[Fresh existing-session browser/keyboard evidence](../outputs/final_qa_focus_paths_20261031/SILENT_VERIFICATION_20261101.md) records nine navigation activations, seven measured research scroll regions, blank Planning/validation, desktop/drawer Help and settled ledger filter/revisit checks. Types, focused lint, nine navigation and four Planning fixture cases plus isolated Help pass. Intermediate source-recheck busy state remains NOT VERIFIED; requested/actual viewport sizes differ. No new spoken, full device, role or hosted acceptance claim. Adrian requests silent verification without reader setup.

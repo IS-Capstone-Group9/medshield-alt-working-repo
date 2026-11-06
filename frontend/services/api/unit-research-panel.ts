@@ -63,6 +63,16 @@ export function unitResearchReadout(data:UnitResearch,lead:number){
     decemberPredictionAvailable:data.points.some(point=>point.target_month==='2026-12'),
     operationalForecastingApproved:false,selectedOperationalMethod:null}
 }
+/** The selected chart baseline is an inspection choice, never an operational selection. */
+export function unitUnderstanding(data:UnitResearch,lead:number,method:string){
+  const metric=data.metrics.find(row=>row.lead===lead&&row.method===method)
+  const points=data.points.filter(point=>point.lead===lead&&point.method===method).sort((a,b)=>a.target_month.localeCompare(b.target_month))
+  const amount=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?number(value):'Unavailable'
+  return {
+    summary:`Predicts recorded fulfilled ampoules for ${data.scope.product} in the ${data.scope.recorded_channel} channel. ${names[method]??method} at ${lead} month(s) ahead: average absolute miss ${amount(metric?.mae)} ampoules across ${metric?.n??0} historical target months. One product/channel pilot; operational forecasting is not approved.`,
+    detail:`Scored target months: ${points[0]?.target_month??'Unavailable'}–${points.at(-1)?.target_month??'Unavailable'}; source history ends ${data.evidence.research_window_end}. Current chart baseline: ${names[method]??method}; changing it only changes the historical comparison. WAPE ${metric?.wape==null?'Unavailable':amount(metric.wape)+'%'} is aggregate absolute error relative to recorded ampoules, not percent correct. A short retrospective comparison does not establish reliability for other medicines or future months. No operational method is selected. Model owner reviews prospective errors; source owner verifies product/unit coverage and inventory, supplier, lead-time and expiry inputs before operating use.`,
+  }
+}
 export function unitResearchCsvRecords(data:UnitResearch,lead:number){
   const readout=unitResearchReadout(data,lead)
   const robustness=researchRobustness(data.points,lead)
@@ -87,6 +97,7 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
     <p>Recorded fulfilled ampoules · Contracts excluded · Independent of Analysis filters. HOSPITAL is a recorded channel, not a verified delivery territory.</p>
     <p><strong>Research display authorized. Operational forecasting is not approved.</strong> No operational model is selected and no future forecast or reorder instruction is supplied.</p>
     <p id="unitResearchStatus" role="status">Open Forecast to load the comparison.</p>
+    <div id="unitResearchUnderstandingBox" hidden role="note" aria-label="How to use the medicine-unit evidence"><p id="unitResearchUnderstanding"></p><details><summary>What does this result mean for medicine units?</summary><p id="unitResearchUnderstandingDetail"></p></details></div>
     <div class="unit-controls"><label>Forecast lead <select id="unitResearchLead" disabled><option value="1">1 month ahead</option><option value="3">3 months ahead</option></select></label><button id="unitResearchReload" type="button" class="btn btn-secondary">Reload comparison</button><button id="unitResearchExport" type="button" class="btn btn-secondary" disabled>Export comparison CSV</button></div>
     <p id="unitResearchCoverage"></p><p>MAE, RMSE and bias are in ampoules. WAPE is aggregate absolute error relative to actual recorded ampoules. Positive bias means overprediction. The comparison CSV includes all four baselines at the selected lead.</p>
     <p id="unitResearchTakeaway"></p><p id="unitResearchCalendar"></p>
@@ -104,11 +115,13 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
     for(const label of headers){const th=document.createElement('th');th.textContent=label;th.scope='col';header.append(th)}
     const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}
   }
-  const clear=()=>{data=null;download.disabled=true;lead.disabled=true;method.disabled=true;chart?.destroy();chart=null;el('unitResearchChartWrap').hidden=true;for(const id of ['unitResearchCoverage','unitResearchMetrics','unitResearchPoints','unitResearchSource','unitResearchLimits','unitResearchTakeaway','unitResearchCalendar','unitResearchRobustness','unitResearchRobustnessSummary'])el(id).replaceChildren()}
+  const clear=()=>{data=null;download.disabled=true;lead.disabled=true;method.disabled=true;chart?.destroy();chart=null;el('unitResearchChartWrap').hidden=true;el('unitResearchUnderstandingBox').hidden=true;for(const id of ['unitResearchUnderstanding','unitResearchUnderstandingDetail','unitResearchCoverage','unitResearchMetrics','unitResearchPoints','unitResearchSource','unitResearchLimits','unitResearchTakeaway','unitResearchCalendar','unitResearchRobustness','unitResearchRobustnessSummary'])el(id).replaceChildren()}
   const renderChart=()=>{
     chart?.destroy();chart=null;el('unitResearchChartWrap').hidden=true
     if(!data)return
     if(!methods.includes(method.value))method.value='last_value'
+    const understanding=unitUnderstanding(data,Number(lead.value),method.value)
+    el('unitResearchUnderstanding').textContent=understanding.summary;el('unitResearchUnderstandingDetail').textContent=understanding.detail;el('unitResearchUnderstandingBox').hidden=false
     const points=data.points.filter(point=>point.lead===Number(lead.value)&&point.method===method.value).sort((a,b)=>a.target_month.localeCompare(b.target_month))
     const first=monthIndex(points[0].target_month),last=monthIndex(points.at(-1)!.target_month)
     const months=Array.from({length:last-first+1},(_,offset)=>{const i=first+offset;return Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0')}),lookup=new Map(points.map(point=>[point.target_month,point]))
@@ -152,6 +165,8 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
     const a=document.createElement('a');a.href=url;a.download=`medshield-bupiright-HOSPITAL-research-lead-${lead.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   })
   const maybeLoad=()=>{if(!loaded&&existing.closest('.page')?.classList.contains('active'))void load()}
+  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;clear();el('unitResearchStatus').textContent='Source changed. Reload unit research before review or export.'}
+  root.addEventListener?.('medshield:source-reloaded',invalidate)
   const observer=new MutationObserver(maybeLoad);observer.observe(existing.closest('.page')??existing,{attributes:true,attributeFilter:['class']});maybeLoad()
-  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();chart?.destroy();panel.remove()}
+  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener?.('medshield:source-reloaded',invalidate);chart?.destroy();panel.remove()}
 }

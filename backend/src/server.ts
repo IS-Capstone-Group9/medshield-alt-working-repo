@@ -1,4 +1,6 @@
 import { readRegionalForecastResearch } from './regionalForecastResearch'
+import {createGatewayHttpServer} from './httpServer'
+import { salesIngestionRouter } from './salesIngestionRoutes'
 import {authorizeFinancialScope, withFinancialScope, FinancialScopeError} from './financialScope'
 import { catalogProducts, parseCatalogCategory, CatalogInputError } from './catalogContract'
 import { invalidScalarQueryKey } from './monthlyQuery'
@@ -14,6 +16,8 @@ import { readTournamentResearch } from './tournamentResearch'
 import { readAbcResearch } from './abcResearch'
 import { readUnitResearch } from './unitBaselineResearch'
 import { readRegionalReview } from './regionalSalesReview'
+import { readDeliveryAreaReview } from './deliveryAreaReview'
+import { readAreaStl } from './deliveryAreaStl'
 import { readAreaPriorityReview } from './areaPriorityReview'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
@@ -73,6 +77,7 @@ import {
   SupabaseServerSecretMissingError,
 } from './supabaseIdentity'
 import { SupabaseWarehouseError, supabaseWarehouseConfigured } from './supabaseWarehouse'
+import { requestContextMiddleware } from './requestContext'
 
 function loadEnvironment(): void {
   const candidates = [
@@ -98,6 +103,7 @@ const authenticationMode = resolveAuthenticationMode()
 
 const app = express()
 const port = Number(process.env.PORT ?? '5000')
+app.use(requestContextMiddleware)
 
 // C-2 fix: restrict CORS to known frontend origins instead of wildcard.
 // Set CORS_ALLOWED_ORIGINS to a comma-separated list for production
@@ -124,6 +130,7 @@ app.use(
     },
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'],
+    exposedHeaders: ['X-Request-ID', 'Server-Timing'],
   }),
 )
 app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
@@ -657,6 +664,10 @@ app.get('/api/model_evaluation', requireAuth, async (_req: Request, res: Respons
   return withDashboardSnapshot(res, (snapshot) => res.json(snapshot.model_evaluation ?? []))
 })
 
+app.use('/api/sales/ingestions', salesIngestionRouter(requireAuth, requireRole(['analyst']), async (actor, id) => persistAuditLog({
+  username: `account:${actor.account_id}`, action: 'sales_ingestion_requested', detail: id,
+  ip_address: '', user_agent: '', created_at: new Date().toISOString(),
+})))
 app.use('/api/sales/itemized-preview', itemizedPreviewRouter(requireAuth, requireRole(['analyst'])))
 app.use('/api/sales/contract-review', contractReviewRouter(requireAuth, requireRole(['analyst'])))
 
@@ -713,6 +724,20 @@ app.get('/api/sales/confirmed-area-priority', requireAuth, async (req: Request, 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_SCOPE',error:'Use the year and region controls inside the confirmed-area panel.'})
   try { return res.json(await readAreaPriorityReview()) }
   catch { return res.status(503).json({code:'AREA_PRIORITY_UNAVAILABLE',error:'Confirmed area source is unavailable or inconsistent. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control','no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DELIVERY_AREA_STL_SCOPE',error:'Area STL has fixed source and historical fitting windows.'})
+  try { return res.json(await readAreaStl()) }
+  catch { return res.status(503).json({code:'DELIVERY_AREA_STL_UNAVAILABLE',error:'Verified area STL unavailable. No local or regional components substituted.'}) }
+})
+
+app.get('/api/sales/delivery-area-review', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control','no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DELIVERY_AREA_SCOPE',error:'Select delivery areas and periods inside the panel; fixed itemized all-buyers scope.'})
+  try { return res.json(await readDeliveryAreaReview()) }
+  catch { return res.status(503).json({code:'DELIVERY_AREA_UNAVAILABLE',error:'Validated delivery-area source unavailable or inconsistent. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/regional-source-review', requireAuth, async (req: Request, res: Response) => {
@@ -1110,7 +1135,7 @@ app.get('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respon
   }
 })
 
-app.listen(port, () => {
+createGatewayHttpServer(app).listen(port, () => {
   console.log(`MedShield TypeScript API listening on port ${port}`)
   if(process.env.DATABRICKS_DESCRIPTIVE_ADAPTER==='original_itemized_v1') {
     void descriptiveRelease().then(release=>console.log(JSON.stringify({event:'original_itemized_source_validated',

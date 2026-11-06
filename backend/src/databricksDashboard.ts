@@ -1,4 +1,5 @@
 import { benchmarkNames, benchmarkView, evaluationProtocol, manilaMonth, reconciledPages } from './forecastEvidence'
+import {readCatalogPages} from './catalogPages'
 import { readAnalyticalTruth, truthTable } from './analyticalTruth'
 import { readTruthStl } from './truthStl'
 import {readOriginalStl} from './originalStl'
@@ -13,6 +14,8 @@ import { buildExternalContext } from './externalContext'
 import { parseMonthlyYear } from './monthlyQuery'
 import { createHash } from 'node:crypto'
 import { databricksConfigured, executeDatabricksStatement } from './databricks'
+import { BoundedQueryCache } from './databricksRuntime'
+import { currentRequestSignal, recordRequestMetric, withoutRequestCancellation } from './requestContext'
 import { databricksLiteral } from './databricksLiteral'
 import { financialHash, financialTableSql } from './financialPublication'
 import { buildHistoricalComparison } from './historicalComparison'
@@ -81,25 +84,14 @@ function positiveIntegerEnvironment(name: string, fallback: number): number {
   return Number.isInteger(value) && value > 0 ? value : fallback
 }
 
-const QUERY_CACHE_TTL_MS = positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_TTL_MS', 60_000)
-const QUERY_CONCURRENCY = positiveIntegerEnvironment('DATABRICKS_QUERY_CONCURRENCY', 3)
-const queryCache = new Map<string, { rows: Row[]; expiresAt: number }>()
-const queryLoads = new Map<string, Promise<Row[]>>()
-const queryWaiters: Array<() => void> = []
-let activeQueries = 0
-
-async function acquireQuerySlot(): Promise<void> {
-  if (activeQueries < QUERY_CONCURRENCY) {
-    activeQueries += 1
-    return
-  }
-  await new Promise<void>((resolve) => queryWaiters.push(resolve))
-}
-
-function releaseQuerySlot(): void {
-  const next = queryWaiters.shift()
-  if (next) next()
-  else activeQueries = Math.max(0, activeQueries - 1)
+let queryCache: BoundedQueryCache<Row[]> | undefined
+function descriptiveQueryCache(): BoundedQueryCache<Row[]> {
+  return queryCache ??= new BoundedQueryCache<Row[]>({
+    ttlMs: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_TTL_MS', 60_000),
+    maxEntries: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_ENTRIES', 256),
+    maxBytes: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_BYTES', 32 * 1024 * 1024),
+    maxPending: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_PENDING', 128),
+  }, undefined, event => recordRequestMetric(event === 'hit' ? 'cacheHits' : event === 'shared' ? 'cacheSharedLoads' : 'cacheMisses'))
 }
 
 function numberValue(value: string | null | undefined, fallback = 0): number {
@@ -193,12 +185,12 @@ function requireDatabricksSource(): void {
 /** Pin every descriptive fact read for this gateway process; activation requires a restart. */
 export function descriptiveRelease(): Promise<DescriptiveRelease> {
   requireDatabricksSource()
-  if (!releasePromise) releasePromise = (async () => {
+  if (!releasePromise) releasePromise = withoutRequestCancellation(async () => {
     activeRelease = await readDescriptiveRelease(descriptiveBinding())
     const truth = activeRelease.original_itemized ? undefined : await readAnalyticalTruth(activeRelease)
     if (truth) activeRelease = {...activeRelease, analytical_integrity: truth}
     return activeRelease
-  })().catch(error => { releasePromise = undefined; throw error })
+  }).catch(error => { releasePromise = undefined; throw error })
   return releasePromise
 }
 
@@ -221,28 +213,16 @@ async function query(statement: string, rowLimit = 1000, parameters?: Diagnostic
       ? `${financialTableSql(approval.serving_table)} VERSION AS OF ${approval.serving_version}`
       : `${qualifiedTable(schema, table)} VERSION AS OF ${release.fact_delta_version}`)
   }
-  const cacheKey = `${rowLimit}:${statement}:${JSON.stringify(parameters || [])}`
-  const cached = queryCache.get(cacheKey)
-  if (cached && cached.expiresAt > Date.now()) return cached.rows
-  const existing = queryLoads.get(cacheKey)
-  if (existing) return existing
-
-  const load = (async () => {
-    await acquireQuerySlot()
+  const cacheKey = JSON.stringify([currentFinancialScope(), activeRelease?.dataset_id, activeRelease?.policy_version,
+    activeRelease?.source_table, activeRelease?.fact_delta_version, rowLimit, statement, parameters || []])
+  return descriptiveQueryCache().getOrLoad(cacheKey, async signal => {
     try {
-      const rows = (await executeDatabricksStatement(statement, { rowLimit, parameters })).rows
-      queryCache.set(cacheKey, { rows, expiresAt: Date.now() + QUERY_CACHE_TTL_MS })
-      return rows
+      return (await executeDatabricksStatement(statement, { rowLimit, parameters, signal })).rows
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unknown Databricks error'
       throw new DatabricksSourceUnavailableError(message)
-    } finally {
-      releaseQuerySlot()
     }
-  })().finally(() => queryLoads.delete(cacheKey))
-
-  queryLoads.set(cacheKey, load)
-  return load
+  }, currentRequestSignal())
 }
 
 function databricksSource(rows: unknown, extra: Record<string, unknown> = {}) {
@@ -756,7 +736,8 @@ export async function getDatabricksSalesHeatmap(category = 'All') {
 // Failed loads are evicted; no local/offline substitute is used.
 let catalogLoad: ReturnType<typeof loadDatabricksCatalog> | undefined
 export async function getDatabricksSalesSectors(category = 'All') {
-  catalogLoad ??= withFinancialScope('itemized',()=>loadDatabricksCatalog()).catch(error => { catalogLoad = undefined; throw error })
+  catalogLoad ??= withoutRequestCancellation(() => withFinancialScope('itemized',()=>loadDatabricksCatalog()))
+    .catch(error => { catalogLoad = undefined; throw error })
   const data = await catalogLoad
   const rows = data.rows.filter(row => category === 'All' || row.category === category)
   return {...data, rows, coverage: {...data.coverage, category_scope: category,
@@ -864,8 +845,7 @@ async function loadDatabricksCatalog() {
       statements.push(`${catalogSql} AND calendar_year = ${year} ORDER BY source_record_id LIMIT 2000 OFFSET ${offset}`)
     }
   }
-  const pages = await Promise.all(statements.map(statement => query(statement, 2000)))
-  const rows = pages.flat()
+  const rows = await readCatalogPages(statements, statement => query(statement, 2000))
   if (rows.reduce((sum,row)=>sum+numberValue(row.row_count),0) !== counts.reduce((sum,row)=>sum+numberValue(row.n),0)) {
     throw new DatabricksSourceUnavailableError('Incomplete catalog fact retrieval')
   }
