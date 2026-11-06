@@ -42,6 +42,7 @@ export function installSalesScopeControl(root:HTMLElement,listeners:ListenerReco
     const warningId=ledger?'salesScopeLedgerWarning':'salesScopeContextWarning'
     const label=document.createElement('label');label.htmlFor=id;label.textContent='Financial scope'
     const select=document.createElement('select');select.id=id;select.className='topbar-select'
+    select.title='Exclude Contracts shows itemized sales only; contracts without product detail are excluded. This is not complete company revenue.'
     select.setAttribute('aria-describedby',descriptionId+' '+warningId)
     for(const scope of Object.keys(SCOPE_LABELS) as FinancialScope[]) {
       if(scope==='itemized'||canReview) select.add(new Option(SCOPE_LABELS[scope],scope))

@@ -31,7 +31,9 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
 [data-forecast-validation] .forecast-buyer-options input:focus-visible { outline: 2px solid var(--accent,#0ea5e9); outline-offset: 3px; }
 </style>
 <div class="chart-card" data-forecast-validation>
-  <div class="chart-header"><div><div class="chart-title">Monthly forecast evidence</div><div class="chart-subtitle">Observed sales, historical evaluation and publication status</div></div><button class="btn btn-secondary" id="forecastExport" onclick="exportForecastValidationCSV()" disabled>Export displayed evidence CSV</button></div>
+  <div class="chart-header"><div><div class="chart-title">Monthly forecast evidence</div><div class="chart-subtitle">Observed sales, historical evaluation and publication status</div></div><button class="btn btn-secondary" id="forecastExport" onclick="exportForecastValidationCSV()" aria-describedby="forecastExportReason" disabled>Export displayed evidence CSV</button></div>
+  <p id="forecastExportReason">Load source evidence to enable this export.</p>
+  <progress id="forecastLoadingProgress" aria-label="Loading forecast evidence" hidden></progress>
   <div class="forecast-controls">
     <fieldset class="forecast-buyer-scope"><legend>Buyer scope</legend>
       <input type="hidden" id="forecastSector" value="All">
@@ -62,9 +64,9 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
   </section>
   <div class="forecast-hero-grid" id="forecastMetrics">
     <div class="forecast-hero-card"><div class="hero-label">Historical MAE</div><div class="hero-val" id="kpiForecastMae">Unavailable</div><div class="hero-sub">Mean absolute error in target units</div></div>
-    <div class="forecast-hero-card"><div class="hero-label">Historical WAPE</div><div class="hero-val" id="kpiForecastWape">Unavailable</div><div class="hero-sub">Absolute error / absolute actuals</div></div>
+    <div class="forecast-hero-card"><div class="hero-label" title="Total absolute prediction error divided by total absolute actual sales; lower is better.">Historical WAPE</div><div class="hero-val" id="kpiForecastWape">Unavailable</div><div class="hero-sub">Absolute error / absolute actuals</div></div>
     <div class="forecast-hero-card"><div class="hero-label">Historical RMSE</div><div class="hero-val" id="kpiForecastRmse">Unavailable</div><div class="hero-sub">Root mean squared error in target units</div></div>
-    <div class="forecast-hero-card"><div class="hero-label">Historical signed bias</div><div class="hero-val" id="kpiForecastBias">Unavailable</div><div class="hero-sub">Mean prediction minus actual in target units</div></div>
+    <div class="forecast-hero-card"><div class="hero-label" title="Mean prediction minus actual: positive means overforecast; negative means underforecast.">Historical signed bias</div><div class="hero-val" id="kpiForecastBias">Unavailable</div><div class="hero-sub">Mean prediction minus actual in target units</div></div>
   </div>
   <div class="chart-wrap forecast-chart-wrap chart-hero" style="position:relative"><canvas id="forecastChart" role="img" aria-label="Observed actuals, historical backtests and available future predictions"></canvas></div>
   <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
@@ -89,6 +91,8 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
 
 export const FORECAST_VALIDATION_SCRIPT = String.raw`
 let forecastValidationData = null;
+let forecastValidationState = 'idle';
+let forecastValidationMessage = '';
 let forecastValidationExport = [];
 let forecastValidationModel = '';
 
@@ -129,6 +133,8 @@ function setForecastValidationData(data, error) {
     error = 'Forecast evidence rejected: actuals must be valid closed calendar months before the source as-of month.';
   }
   forecastValidationData = data && data.views && data.scope && data.source && data.models ? data : null;
+  forecastValidationState = forecastValidationData ? 'ready' : /^Loading/i.test(error || '') ? 'loading' : error ? 'unavailable' : 'idle';
+  forecastValidationMessage = error || '';
   if (forecastValidationData) {
     syncForecastBuyerScope(data.scope.sector);
     ['metric'].forEach(key => {
@@ -164,14 +170,25 @@ function renderForecastValidationContent(error) {
   el('forecastTakeaway').textContent = 'Forecast evidence unavailable.';
   el('forecastReview').textContent = 'Review validation and publication status before using any prediction.';
   ['kpiForecastMae','kpiForecastWape','kpiForecastRmse','kpiForecastBias'].forEach(id => el(id).textContent = 'Unavailable');
+  el('forecastMetrics').querySelectorAll('.hero-sub').forEach(node => { node.textContent = node.textContent.replace(/ · n=.*$/, ''); });
   forecastValidationExport = [];
   forecastValidationModel = '';
   el('forecastExport').disabled = true;
   const data = forecastValidationData;
+  const loading = !data && forecastValidationState === 'loading';
+  el('forecastLoadingProgress').hidden = !loading;
+  el('forecastStatus').closest('[data-forecast-validation]').setAttribute('aria-busy', String(loading));
+  el('forecastExportReason').textContent = loading ? 'Export disabled while source evidence loads.' : 'Load source evidence to enable this export.';
+  el('forecastExport').title = el('forecastExportReason').textContent;
   if (!data) {
-    el('forecastModel').replaceChildren(new Option('Unavailable', ''));
+    const message = loading ? 'Loading (can take up to a minute)' : forecastValidationState === 'unavailable'
+      ? 'Source unavailable: ' + (forecastValidationMessage || error || 'Forecast evidence could not be loaded.').replace(/^Source unavailable[:.]?\s*/i, '')
+      : 'Forecast evidence not loaded. Refresh the forecast chart or open Forecast Modeling to load it.';
+    el('forecastTakeaway').textContent = message;
+    el('forecastUseSummary').textContent = loading ? 'Waiting for source evidence before evaluating a forecast.' : 'Forecast use unavailable.';
+    el('forecastModel').replaceChildren(new Option(loading ? 'Loading…' : forecastValidationState === 'idle' ? 'Not loaded' : 'Unavailable', ''));
     el('forecastModel').disabled = true;
-    el('forecastStatus').textContent = error || 'Forecast evidence unavailable. No example forecasts substituted.';
+    el('forecastStatus').textContent = message;
     el('forecastReview').textContent = 'Restore source evidence before evaluating or using a forecast.';
     if (el('overviewForecastStatus')) el('overviewForecastStatus').textContent = el('forecastStatus').textContent;
     return;
@@ -188,6 +205,7 @@ function renderForecastValidationContent(error) {
   const key = el('forecastModel').value;
   forecastValidationModel = key;
   const name = data.models[key] || key;
+  el('forecastModel').title = key === 'last_value' ? 'Repeats the latest recorded value available at the forecast origin.' : 'Choose a model to review its historical evidence.';
   const protocol = view?.evaluation_protocol || data.evaluation_protocol || 'Unavailable';
   const scope = data.scope.sector.split(',').join(' + ') + ' · ' + (data.scope.product || 'All products') + ' · ' + data.scope.unit;
   const approved = data.status === 'published' && data.publication_status === 'approved' && !!data.run_id && !!data.release_id;
@@ -253,7 +271,18 @@ function renderForecastValidationContent(error) {
   const plotted = datasets.filter(dataset => dataset.data.some(finite));
   const plotEnd = all.findLastIndex((period, index) => plotted.some(dataset => finite(dataset.data[index])));
   const plotLabels = all.slice(0, plotEnd + 1);
-  ['forecastChart','overviewForecastChart'].forEach(id => { if(el(id)) new Chart(el(id), {type:'line',data:{labels:plotLabels,datasets:plotted.map(d => ({...d,data:d.data.slice(0,plotEnd + 1)}))},options}); });
+  ['forecastChart','overviewForecastChart'].forEach(id => {
+    if (!el(id)) return;
+    const overview = id === 'overviewForecastChart';
+    // The overview shows recent context; the detailed chart/table/CSV retain all months.
+    const start = overview ? Math.max(0, plotLabels.length - 18) : 0;
+    const chartOptions = overview ? {...options, scales: {...options.scales, x: {...options.scales.x, ticks: {maxTicksLimit: 5, maxRotation: 0}}},
+      plugins: {...options.plugins, legend: {...options.plugins.legend, labels: {...options.plugins.legend.labels, usePointStyle: true, filter: item => !/interval lower/.test(item.text)}}}} : options;
+    new Chart(el(id), {type:'line',data:{labels:plotLabels.slice(start),datasets:plotted.map(d => ({...d,
+      pointRadius: overview && !d.label.includes('interval') ? (d.label.startsWith('Observed') ? 2 : 5) : d.pointRadius,
+      pointStyle: d.label.includes('historical backtest') ? 'rectRot' : d.label.includes('baseline estimate') || d.label.includes('future prediction') ? 'triangle' : 'circle',
+      data:d.data.slice(start,plotEnd + 1)}))},options:chartOptions});
+  });
   const m = result.metrics || {};
   const pesoTarget = data.scope.metric === 'revenue' || data.scope.unit === 'PHP';
   const targetUnit = esc(pesoTarget ? '₱' : data.scope.unit);
@@ -269,6 +298,9 @@ function renderForecastValidationContent(error) {
   el('kpiForecastWape').textContent = finite(m.wape) ? fmt(m.wape) + '%' : 'Unavailable';
   el('kpiForecastRmse').textContent = fmtTarget(m.rmse);
   el('kpiForecastBias').textContent = fmtTarget(m.bias);
+  el('forecastMetrics').querySelectorAll('.hero-sub').forEach(node => {
+    node.textContent = node.textContent.replace(/ · n=.*$/, '') + ' · n=' + (m.n ?? 0);
+  });
   const explained = backtest.filter(point => finite(point.actual) && finite(point.prediction) && actual.get(point.period) === point.actual);
   el('forecastUseSummary').textContent = approved
     ? 'Published forecast · Review supported scope, leads and source freshness. Historical error does not guarantee future accuracy.'
@@ -341,6 +373,8 @@ function renderForecastValidationContent(error) {
   el('forecastLeadTable').innerHTML = '<thead><tr><th>Lead</th><th>Target month</th><th>Absolute error (' + targetUnit + ')</th><th>Signed error (' + targetUnit + ')</th><th>Scored observations</th><th>Error unavailable reason</th></tr></thead><tbody>' + forecastValidationExport.filter(r => r.phase === 'Historical backtest').map(r => '<tr><td>' + fmt(r.lead) + '</td><td>' + esc(r.period) + '</td><td>' + fmt(r.absolute_error_target_units) + '</td><td>' + fmt(r.signed_error_target_units) + '</td><td>' + (r.signed_error_target_units === null ? 0 : 1) + '</td><td>' + esc((r.error_unavailable_reason || '').replace(/_/g, ' ')) + '</td></tr>').join('') + '</tbody>';
   el('forecastEvidenceTable').innerHTML = '<thead><tr><th>Month</th><th>Evidence</th><th>Actual (' + targetUnit + ')</th><th>Prediction (' + targetUnit + ')</th><th>Absolute error (' + targetUnit + ')</th><th>Signed error (' + targetUnit + ')</th><th>Lower (' + targetUnit + ')</th><th>Upper (' + targetUnit + ')</th><th>Origin</th><th>Lead</th><th>Unavailable reason</th><th>Error unavailable reason</th></tr></thead><tbody>' + forecastValidationExport.map(r => '<tr><td>' + esc(r.period) + '</td><td>' + r.phase + '</td><td>' + fmt(r.actual) + '</td><td>' + fmt(r.prediction) + '</td><td>' + fmt(r.absolute_error_target_units) + '</td><td>' + fmt(r.signed_error_target_units) + '</td><td>' + fmt(r.lower) + '</td><td>' + fmt(r.upper) + '</td><td>' + esc(r.origin) + '</td><td>' + fmt(r.lead) + '</td><td>' + esc([r.reason,r.interval_reason].filter(Boolean).join('; ')) + '</td><td>' + esc((r.error_unavailable_reason || '').replace(/_/g, ' ')) + '</td></tr>').join('') + '</tbody>';
   el('forecastExport').disabled = !forecastValidationExport.length;
+  el('forecastExportReason').textContent = forecastValidationExport.length ? 'Export includes the displayed scope, source identity and historical evidence.' : 'Export disabled: no evidence rows for this scope.';
+  el('forecastExport').title = el('forecastExportReason').textContent;
 }
 
 function exportForecastValidationCSV() {

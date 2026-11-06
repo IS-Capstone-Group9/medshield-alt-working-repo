@@ -146,10 +146,29 @@ test('scope changes and failures clear old model metrics and charts', async ({ p
   await expect(page.locator('#forecastExport')).toBeDisabled()
   expect(await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('forecastChart'))===undefined)).toBe(true)
   await page.evaluate(()=>(window as any).setForecastValidationData(null,'Source unavailable'))
-  await expect(page.locator('#forecastStatus')).toHaveText('Source unavailable')
+  await expect(page.locator('#forecastStatus')).toContainText('Source unavailable:')
   await expect(page.locator('#forecastModel')).toHaveText('Unavailable')
   await expect(page.locator('#forecastUseSummary')).toHaveText('Forecast use unavailable.')
   await expect(page.locator('#forecastErrorContext')).toBeEmpty()
+})
+
+test('pending evidence stays loading, disables exports and then exposes a real failure', async ({page}) => {
+  await page.evaluate(() => (window as any).setForecastValidationData(null, 'Loading source-backed forecast evidence…'))
+  await expect(page.locator('#forecastStatus')).toHaveText('Loading (can take up to a minute)')
+  await expect(page.locator('#forecastTakeaway')).not.toContainText('unavailable')
+  await expect(page.locator('[data-forecast-validation]')).toHaveAttribute('aria-busy', 'true')
+  await expect(page.locator('#forecastLoadingProgress')).toBeVisible()
+  await expect(page.locator('#forecastExport')).toBeDisabled()
+  await expect(page.locator('#forecastExportReason')).toHaveText('Export disabled while source evidence loads.')
+  // Changing display controls must not turn a pending request into an error.
+  await page.evaluate(() => (window as any).renderForecastValidation())
+  await expect(page.locator('#forecastStatus')).toHaveText('Loading (can take up to a minute)')
+  await page.evaluate(() => (window as any).setForecastValidationData(null, 'Warehouse returned 503'))
+  await expect(page.locator('#forecastStatus')).toHaveText('Source unavailable: Warehouse returned 503')
+  await expect(page.locator('#forecastLoadingProgress')).toBeHidden()
+  await expect(page.locator('[data-forecast-validation]')).toHaveAttribute('aria-busy', 'false')
+  await expect(page.locator('#kpiForecastWape')).toHaveText('Unavailable')
+  await expect(page.locator('#forecastExport')).toBeDisabled()
 })
 
 test('future years are supported and open-month actuals are rejected', async ({page}) => {

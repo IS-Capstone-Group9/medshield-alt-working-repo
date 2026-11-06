@@ -187,6 +187,14 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
 
 const installations = new WeakMap<HTMLElement, () => void>()
 
+const ANALYTICS_GLOSSARY = [
+  ['Exclude Contracts', 'Shows itemized sales; contracts without product detail are excluded, so this is not complete company revenue.'],
+  ['WAPE', 'Total absolute prediction error divided by total absolute actual sales, expressed as a percentage; lower is better.'],
+  ['Bias', 'Mean prediction minus actual in target units: positive means overforecast, negative means underforecast.'],
+  ['Approval pending', 'The required reviewer has not recorded acceptance; technical checks alone do not grant approval.'],
+  ['Last observed value', 'A baseline that repeats the latest recorded value available at the forecast origin.'],
+] as const
+
 /** Explain existing outputs; never calculate replacement measures or activate models. */
 export function installAnalyticsOutputHub(root: HTMLElement) {
   installations.get(root)?.()
@@ -253,7 +261,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       const button = document.createElement('button')
       button.type = 'button'
       button.dataset.analyticsNativeOutput = output.selector
-      button.textContent = output.label
+      button.textContent = /^(Export|Download)\b/.test(output.label) ? output.label : 'Export ' + output.label
       actions.append(button)
       return { output, button }
     })
@@ -274,7 +282,25 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     const interpretation = document.createElement('p')
     interpretation.textContent = definition.interpretation
     details.append(detailsTitle, interpretation)
-    hub.append(evidence, title, scope, readings, actions, note, details)
+    const glossary = document.createElement('details')
+    glossary.id = 'analyticsGlossary-' + definition.page
+    const glossaryTitle = document.createElement('summary')
+    glossaryTitle.textContent = 'Key terms'
+    glossary.append(glossaryTitle)
+    for (const [term, meaning] of ANALYTICS_GLOSSARY) {
+      const line = document.createElement('p')
+      const label = document.createElement('strong')
+      label.textContent = term + ': '
+      label.title = meaning
+      line.append(label, meaning)
+      glossary.append(line)
+    }
+    const glossaryLink = document.createElement('a')
+    glossaryLink.href = '#' + glossary.id
+    glossaryLink.textContent = 'Read key terms'
+    glossaryLink.addEventListener('click', () => { glossary.open = true })
+    details.append(glossaryLink)
+    hub.append(evidence, title, scope, readings, actions, note, details, glossary)
     page.prepend(hub)
 
     const collect = () => fields.map(({ reading }) => {
@@ -285,9 +311,13 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       if (!hub.isConnected || disposed) return
       const ready = sourceReady()
       const current = ready ? collect() : []
+      const loading = (!ready && root.dataset.sourceState !== 'unavailable') || current.some(item => /^Loading\b/i.test(item.text))
       fields.forEach(({ value }, index) => setText(value, current[index]?.text
-        || (ready ? 'No current readout in this panel yet. Use the controls below.' : 'Waiting for source evidence.')))
-      setDisabled(summaryButton, !ready || !current.some(item => item.text))
+        || (ready ? 'No current readout in this panel yet. Use the controls below.' : loading ? 'Loading (can take up to a minute)' : 'Source unavailable. Reload to retry.')))
+      hub.setAttribute('aria-busy', String(loading))
+      setDisabled(summaryButton, !ready || loading || !current.some(item => item.text))
+      summaryButton.title = summaryButton.disabled ? (loading ? 'Export disabled while source evidence loads.' : 'Export disabled: no displayed evidence.') : 'Download the displayed findings and their limitations.'
+      setText(note, loading ? 'Exports disabled while source evidence loads.' : !ready ? 'Exports disabled: source evidence is unavailable.' : 'The summary captures displayed text. Use each source-specific export for full values, identities and method details.')
       for (const { output, button } of outputButtons) {
         const target = page.querySelector<HTMLButtonElement>(output.selector)
         const enabled = ready && visible(target) && !target.disabled && target.getAttribute('aria-disabled') !== 'true'

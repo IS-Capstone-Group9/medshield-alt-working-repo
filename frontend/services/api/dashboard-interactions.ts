@@ -116,6 +116,8 @@ let regressionRequest = 0
 let predictiveResearchRequest = 0
 
 export async function refreshPredictiveResearch(runId?: string): Promise<boolean> {
+  // Retained for isolated archival fixtures, not the current dashboard.
+  if (!document.querySelector('[data-predictive-research]')) return false
   const request = ++predictiveResearchRequest
   const controller = beginDashboardRequest('research')
   const apply = (window as any).setPredictiveResearchData
@@ -224,9 +226,6 @@ export function installCommonInteractions(root: HTMLElement, activeListeners: an
   const refreshForecast = () => { void refreshForecastValidation() }
   window.addEventListener('medshield:forecast-change', refreshForecast)
   activeListeners.push({ target: window, type: 'medshield:forecast-change', listener: refreshForecast })
-  const refreshResearch = (event: Event) => { void refreshPredictiveResearch((event as CustomEvent<{run_id?: string}>).detail?.run_id) }
-  window.addEventListener('medshield:predictive-research-change', refreshResearch)
-  activeListeners.push({ target: window, type: 'medshield:predictive-research-change', listener: refreshResearch })
   installDashboardHelp(root, activeListeners)
 }
 
@@ -263,7 +262,7 @@ export function refreshDashboardModulesForPage(pageName: string): Promise<boolea
   if (pageName === 'revenue') loaders = [refreshSalesHeatmap]
   if (pageName === 'products') loaders = [refreshSalesSectors]
   if (pageName === 'territory') loaders = [refreshSalesSectors]
-  if (pageName === 'forecast') loaders = [refreshForecastValidation, refreshExternalRegression, refreshPredictiveResearch]
+  if (pageName === 'forecast') loaders = [refreshForecastValidation, refreshExternalRegression]
   if (pageName === 'inventory') loaders = [refreshPlanning]
   if (!loaders.length) return Promise.resolve(false)
 

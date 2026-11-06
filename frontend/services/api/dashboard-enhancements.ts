@@ -7,6 +7,7 @@ import {
 } from './dashboard-markup'
 import { DashboardDataStatus } from '@/types/api.types'
 import { installDashboardFilterPanel } from './dashboard-filter-panel'
+import { installAnalyticsReadingGuide } from './analytics-reading-guide'
 
 const UNSUPPORTED_DASHBOARD_LABELS = new Map([
   ['Execute Purchase Order', 'Save Draft Plan'],
@@ -207,6 +208,7 @@ export function updateDashboardProvenance(
     statusBar.replaceChildren()
     const summary = document.createElement('div')
     summary.textContent = `${original ? (scope?.label??'Original Gold itemized sales') : truth ? 'Itemized sales · Original-source correction' : financialApproved ? 'Financial scope approved' : 'Candidate data'} · ${years.length ? `${years[years.length - 1]}–${years[0]}` : 'Years unavailable'}${truth || financialApproved ? '' : ' · Approval pending'}`
+    summary.title = summary.textContent.includes('Approval pending') ? 'Approval pending: the required reviewer has not recorded acceptance; technical checks do not grant approval.' : 'Review source details for coverage and publication limits.'
     const details = document.createElement('div')
     details.textContent = `Loaded: ${loadedLabel} PHT${truth ? ` · ${truth.removed_rows.toLocaleString()} unmatched replacement rows excluded` : ''}`
     statusBar.append(summary)
@@ -419,4 +421,5 @@ export function enhanceDashboardContent(root: HTMLElement) {
       content.insertAdjacentHTML('beforeend', WEATHER_VALIDATION_PAGE)
     }
   }
+  installAnalyticsReadingGuide(root)
 }

@@ -134,9 +134,18 @@ function renderOverviewPredictiveSummary() {
   const empty = document.getElementById('overview-predictive-empty');
   if (empty) empty.hidden = hasPlot;
   const loaded = typeof forecastValidationData !== 'undefined' && forecastValidationData;
+  const loading = typeof forecastValidationState !== 'undefined' && forecastValidationState === 'loading';
+  output.setAttribute('aria-busy', String(loading));
   output.textContent = loaded ? document.getElementById('forecastTakeaway').textContent
-    : 'Forecast evidence unavailable here. Load the forecast summary or open Forecast Modeling to review source-backed evidence.';
-  limit.textContent = 'Independent Forecast Modeling scope; Overview filters do not change it. ' + (loaded
+    : document.getElementById('forecastStatus').textContent;
+  if (loaded) {
+    const result = loaded.views[document.getElementById('forecastHorizon').value]?.models?.[document.getElementById('forecastModel').value];
+    const metrics = result?.metrics;
+    if (Number.isFinite(metrics?.wape)) output.textContent = 'Past forecasts missed by ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1})
+      + '% of the observed total (' + (metrics.n ?? 0) + ' scored observations checked). Historical WAPE; future accuracy is not established.';
+  }
+  if (empty) empty.textContent = loading ? 'Loading (can take up to a minute)' : loaded ? 'No numerical evidence for this chart.' : output.textContent;
+  limit.textContent = 'Independent Forecast Modeling scope; Overview filters do not change it. Chart shows up to 18 recent calendar months; full history remains in Forecast Modeling and CSV. ' + (loaded
     ? document.getElementById('forecastStatus').textContent
     : 'No approved published forecast is established by this overview. Research and baseline estimates require separate model acceptance.');
   if (loaded) {
@@ -174,6 +183,13 @@ function renderOverviewAnalyticsSections(page, summary) {
         + '<details class="overview-analytics-notes"><summary>Scope and interpretation</summary><p class="overview-analytics-limit" id="overview-' + key + '-limit"></p></details>'
         + '<button type="button" class="overview-analytics-action">' + action + '</button>';
       card.querySelector('.overview-analytics-question').textContent = question;
+      if (key === 'prescriptive') {
+        const tile = document.createElement('div');
+        tile.className = 'overview-coverage-tile';
+        tile.innerHTML = '<p id="overview-coverage-count" style="font-size:24px;font-weight:700;margin:16px 0 8px"></p><progress id="overview-prescriptive-chart" aria-label="Selected elapsed months with sales records" style="width:100%;height:10px;accent-color:#1E3A5F"></progress><p>Observed sales records; this does not certify complete reporting.</p>';
+        card.querySelector('.overview-inline-chart').replaceWith(tile);
+        card.querySelector('.overview-inline-empty').remove();
+      }
       card.querySelector('button').addEventListener('click', () => {
         if (key === 'descriptive') {
           document.getElementById('overviewBaselineChart')?.closest('.chart-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -221,16 +237,14 @@ function renderOverviewAnalyticsSections(page, summary) {
     canvas.closest('.overview-inline-chart').hidden = !hasValues;
     document.getElementById('overview-' + key + '-empty').hidden = hasValues;
     if (!hasValues) { Chart.getChart(canvas)?.destroy(); return; }
-    const coverage = key === 'prescriptive';
     canvas.setAttribute('aria-label', key === 'diagnostic' ? 'Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.'
-      : coverage ? 'Observed and unavailable selected months; review coverage before planning.' : 'Observed monthly net sales in pesos; missing months remain gaps.');
+      : 'Observed monthly net sales in pesos; missing months remain gaps.');
     createChart(canvas.id, { type: key === 'descriptive' ? 'line' : 'bar', data: { labels, datasets },
       options: { responsive: true, maintainAspectRatio: false, animation: false, spanGaps: false,
-        indexAxis: coverage ? 'y' : 'x',
-        plugins: { legend: { display: coverage, position: 'bottom' } },
+        plugins: { legend: { display: false } },
         datasets: { bar: { maxBarThickness: 48 } },
-        scales: { x: { stacked: coverage, grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } },
-          y: { stacked: coverage, beginAtZero: true, title: { display: !coverage, text: axis } } } } });
+        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } },
+          y: { beginAtZero: true, title: { display: true, text: axis } } } } });
   };
   const periods = summary.coverage.flatMap(row => Array.from({length: 12}, (_, index) => row.year + '-' + String(index + 1).padStart(2, '0')))
     .filter(period => descriptivePeriodIncludes(period) && !descriptiveIsFuturePeriod(period));
@@ -238,7 +252,12 @@ function renderOverviewAnalyticsSections(page, summary) {
   draw('descriptive', periods, [{ label: 'Observed net sales (₱)', data: periods.map(period => sales.get(period) ?? null), borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', pointRadius: 2, tension: 0 }], 'Net sales (₱)', observed > 0);
   const chronological = [...changes].sort((a, b) => a.to.period.localeCompare(b.to.period));
   draw('diagnostic', chronological.map(row => row.to.period), [{ label: 'Change vs preceding month (₱)', data: chronological.map(row => row.change), backgroundColor: chronological.map(row => row.change < 0 ? '#B45309' : '#1E3A5F'), borderRadius: 3 }], 'Change (₱)', changes.length > 0);
-  draw('prescriptive', ['Selected months'], [{ label: 'Observed', data: [observed], backgroundColor: '#1E3A5F' }, { label: 'Unavailable', data: [missing], backgroundColor: '#CBD5E1' }], 'Months', total > 0);
+  document.getElementById('overview-coverage-count').textContent = observed + ' of ' + total + ' months observed';
+  const coverageBar = document.getElementById('overview-prescriptive-chart');
+  coverageBar.max = total || 1;
+  coverageBar.value = observed;
+  coverageBar.setAttribute('aria-valuetext', observed + ' of ' + total + ' months observed');
+  coverageBar.hidden = !total;
   document.getElementById('overview-prescriptive-chart').setAttribute('aria-description', 'Data-readiness review only; not an inventory allocation or procurement recommendation.');
   output('diagnostic').textContent = largest
     ? 'Largest adjacent-month sales change: ' + largest.from.period + ' → ' + largest.to.period + ' · ' + (largest.change > 0 ? '+' : '') + formatCurrency(largest.change) + '.'

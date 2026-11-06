@@ -57,17 +57,20 @@ test('summaries preserve observed zero, gaps, selected scope and unavailable for
   await expect(page.locator('#overview-descriptive-chart')).toBeVisible()
   await expect(page.locator('#overview-diagnostic-chart')).toBeVisible()
   await expect(page.locator('#overview-prescriptive-chart')).toBeVisible()
-  const values = await page.evaluate(() => ['descriptive', 'diagnostic', 'prescriptive'].map(key => {
+  const values = await page.evaluate(() => ['descriptive', 'diagnostic'].map(key => {
     const chart = (window as any).Chart.getChart(document.getElementById('overview-' + key + '-chart'))
     return chart.data.datasets.map((dataset: any) => dataset.data)
   }))
-  expect(values).toEqual([[[100, 0, null, 500]], [[-100]], [[3], [1]]])
+  expect(values).toEqual([[[100, 0, null, 500]], [[-100]]])
+  await expect(page.locator('#overview-coverage-count')).toHaveText('3 of 4 months observed')
+  await expect(page.locator('#overview-prescriptive-chart')).toHaveAttribute('max', '4')
+  await expect(page.locator('#overview-prescriptive-chart')).toHaveAttribute('value', '3')
   await expect(page.locator('#overview-descriptive-output')).toHaveText('₱600 recorded net sales · 3/4 months observed.')
   await expect(page.locator('#overview-diagnostic-output')).toContainText('2025-01 → 2025-02 · -₱100')
   await expect(page.locator('#overview-diagnostic-output')).not.toContainText('₱500')
   await expect(page.locator('#overview-diagnostic-limit')).toContainText('not its business cause')
   await expect(page.locator('#overview-prescriptive-output')).toContainText('1 month without sales records')
-  await expect(page.locator('#overview-predictive-output')).toContainText('Forecast evidence unavailable')
+  await expect(page.locator('#overview-predictive-output')).toContainText('Forecast evidence not loaded')
   await expect(page.locator('#overview-predictive-limit')).toContainText('Overview filters do not change it')
   await page.evaluate(() => (window as any).setCustomDateRange('2025-03-01', '2025-03-31'))
   await expect(page.locator('#overview-descriptive-output')).toContainText('unavailable')
@@ -95,7 +98,7 @@ test('forecast approval requires identity and failed evidence clears the overvie
     app.setForecastValidationData(null, 'Source unavailable')
     app.showPage('overview')
   })
-  await expect(page.locator('#overview-predictive-output')).toContainText('Forecast evidence unavailable')
+  await expect(page.locator('#overview-predictive-output')).toContainText('Source unavailable')
   await expect(page.locator('#overview-predictive-limit')).not.toContainText('Private')
 })
 
@@ -103,7 +106,10 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
   await page.evaluate(() => window.addEventListener('medshield:forecast-change', () => {
     const app = window as any
     app.setForecastValidationData({ status: 'retrospective_benchmark_evidence', publication_status: 'unpublished',
-      actuals: [{ period: '2025-04', actual: 100 }], origin: '2025-04', source: { as_of: '2025-05-01' },
+      actuals: Array.from({length: 24}, (_, index) => {
+        const date = new Date(Date.UTC(2023, 4 + index, 1))
+        return {period: date.toISOString().slice(0, 7), actual: 100}
+      }), origin: '2025-04', source: { as_of: '2025-05-01' },
       scope: { sector: 'Private', product: '', metric: 'revenue', unit: 'PHP' }, products: [],
       models: { last_value: 'Last value' }, views: { '3': { models: { last_value: {
         candidate_estimates: [{ period: '2025-05', prediction: 100, actual: null, origin: '2025-04', lead: 1,
@@ -114,11 +120,25 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
   await page.getByRole('button', { name: 'Refresh forecast chart', exact: true }).click()
   await expect(page.locator('#page-overview')).toBeVisible()
   await expect(page.locator('#overviewForecastChart')).toBeVisible()
+  const chart = await page.evaluate(() => {
+    const small = (window as any).Chart.getChart('overviewForecastChart')
+    const full = (window as any).Chart.getChart('forecastChart')
+    return {smallMonths: small.data.labels.length, fullMonths: full.data.labels.length,
+      legend: small.legend.legendItems.map((item: any) => item.text),
+      markers: small.data.datasets.map((series: any) => series.pointRadius),
+      tickLimit: small.options.scales.x.ticks.maxTicksLimit}
+  })
+  expect(chart.smallMonths).toBe(18)
+  expect(chart.fullMonths).toBe(25)
+  expect(new Set(chart.legend).size).toBe(chart.legend.length)
+  expect(chart.legend).toEqual(['Observed actuals (PHP)', 'Last value unpublished baseline estimate'])
+  expect(chart.markers).toEqual([2, 5])
+  expect(chart.tickLimit).toBe(5)
   const bounds = await page.locator('#overviewForecastChart').boundingBox()
   expect(bounds!.width).toBeGreaterThan(100)
   expect(bounds!.height).toBeGreaterThan(200)
   await page.locator('#overviewAnalyticsSections').screenshot({ path: testInfo.outputPath('loaded-forecast.png'), style: '.topbar { visibility: hidden !important; }' })
-  await expect(page.locator('#overview-predictive-output')).toContainText('20% historical WAPE')
+  await expect(page.locator('#overview-predictive-output')).toContainText('Past forecasts missed by 20% of the observed total (3 scored observations checked)')
   await expect(page.locator('#overview-predictive-output')).toContainText('First available unpublished baseline estimate: 2025-05 · 100 PHP')
   await expect(page.locator('#overview-predictive-limit')).toContainText('Private')
   await page.evaluate(() => (window as any).setForecastValidationData(null, 'Source failed'))

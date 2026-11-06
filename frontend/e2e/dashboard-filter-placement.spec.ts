@@ -6,6 +6,52 @@ import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
 import * as markup from '../services/api/dashboard-markup'
 import { installDashboardFilterPanel } from '../services/api/dashboard-filter-panel'
 import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+import { installAnalyticsReadingGuide } from '../services/api/analytics-reading-guide'
+
+for (const width of [390, 1440]) {
+  test(`page reading guides preserve evidence limits and fit at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 })
+    const ids = await page.locator('.page').evaluateAll(nodes => nodes.map(node => node.id))
+    expect(ids.length).toBeGreaterThanOrEqual(9)
+    for (const id of ids) {
+      await page.evaluate(id => {
+        document.querySelectorAll('.page').forEach(node => node.classList.toggle('active', node.id === id))
+      }, id)
+      const guide = page.locator(`#${id} > [data-analytics-reading]`)
+      await expect(guide).toBeVisible()
+      await expect(guide.locator('h2')).not.toBeEmpty()
+      for (const label of ['Evidence type:', 'Use this page to:', 'Limit:', 'Where to check:']) {
+        await expect(guide).toContainText(label)
+      }
+      const box = await guide.boundingBox()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
+    }
+    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Previously inspected errors do not establish future accuracy')
+    await expect(page.locator('[data-analytics-reading="inventory"]')).toContainText('not an approved purchase')
+    await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('not verified disease risk')
+    await expect(page.locator('#externalRegressionDetails > summary')).toBeAttached()
+    await expect(page.locator('#externalRegressionDetails > [data-analytics-reading="external"]')).toContainText('reviewed joins and issue-time data vintages')
+    await page.evaluate(() => {
+      document.querySelectorAll('.page').forEach(node => node.classList.toggle('active', node.id === 'page-forecast'))
+    })
+    await page.locator('#page-forecast > [data-analytics-reading]').screenshot({ path: testInfo.outputPath(`reading-${width}.png`) })
+  })
+}
+
+test('reading guide is idempotent and keeps original and proposed objective credit separate', async ({ page }) => {
+  const count = await page.locator('[data-analytics-reading]').count()
+  await page.evaluate(installAnalyticsReadingGuide, await page.$('body') as any)
+  expect(await page.locator('[data-analytics-reading]').count()).toBe(count)
+  await page.locator('#helpGuidanceModal').evaluate(node => { (node as HTMLElement).style.display = 'flex' })
+  const status = page.locator('[data-objective-status]')
+  await status.locator('summary').click()
+  await expect(status.locator('p')).toBeVisible()
+  await expect(status).toContainText('12.5/33 (37.9%)')
+  await expect(status).toContainText('proposed 25/25 technical delivery checklist is separate')
+  await expect(status).toContainText('Adviser approval of this amendment is not recorded')
+  for (const objective of ['SO1', 'SO2', 'SO3', 'SO4', 'SO5']) await expect(status).toContainText(objective)
+})
 
 test.beforeEach(async ({ page }) => {
   await page.route('http://medshield.test/**', route => route.fulfill({ contentType: 'text/html', body: '<html><body></body></html>' }))
@@ -16,14 +62,14 @@ test.beforeEach(async ({ page }) => {
   const script = ts.transpileModule(source.replace(/import[\s\S]*?from ['"][^'"]+['"]\s*/g, '').replace(/export /g, ''), {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None },
   }).outputText
-  await page.evaluate(({ script, markup, installer, sourcePage }) => {
+  await page.evaluate(({ script, markup, installer, sourcePage, readingInstaller }) => {
     const install = new Function(`return (${installer})`)()
-    const enhance = new Function('SALES_DATA_NAV_ITEM', 'WEATHER_VALIDATION_NAV_ITEM', 'SALES_DATA_PAGE', 'WEATHER_VALIDATION_PAGE', 'installDashboardFilterPanel', 'DATABRICKS_SOURCE_PAGE', `${script}; return enhanceDashboardContent`)(
-      markup.SALES_DATA_NAV_ITEM, markup.WEATHER_VALIDATION_NAV_ITEM, markup.SALES_DATA_PAGE, markup.WEATHER_VALIDATION_PAGE, install, sourcePage,
+    const enhance = new Function('SALES_DATA_NAV_ITEM', 'WEATHER_VALIDATION_NAV_ITEM', 'SALES_DATA_PAGE', 'WEATHER_VALIDATION_PAGE', 'installDashboardFilterPanel', 'DATABRICKS_SOURCE_PAGE', 'installAnalyticsReadingGuide', `${script}; return enhanceDashboardContent`)(
+      markup.SALES_DATA_NAV_ITEM, markup.WEATHER_VALIDATION_NAV_ITEM, markup.SALES_DATA_PAGE, markup.WEATHER_VALIDATION_PAGE, install, sourcePage, new Function(`return (${readingInstaller})`)(),
     )
     enhance(document.body)
     window.fetch = async () => new Response('{}', { status: 503 })
-  }, { script, markup, installer: installDashboardFilterPanel.toString(), sourcePage:markup.DATABRICKS_SOURCE_PAGE })
+  }, { script, markup, installer: installDashboardFilterPanel.toString(), sourcePage:markup.DATABRICKS_SOURCE_PAGE, readingInstaller: installAnalyticsReadingGuide.toString() })
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
   await page.evaluate(script => new Function(script)(), getExecutableDashboardScript())
 })
