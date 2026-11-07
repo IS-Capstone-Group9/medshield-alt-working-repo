@@ -203,6 +203,8 @@ export function installSalesIntake(root: HTMLElement, role: string, send: Reques
     const value = await (await call(endpoint + '/configuration', {})).json()
     if (disposed) return
     if (value.enabled !== true || value.policy_version !== 'client_sales_csv_v1' || value.max_bytes !== 10 * 1024 * 1024) throw new IntakePanelError('Intake configuration is incompatible. Contact the administrator.')
+    const fileHelp = panel.querySelector('#intakeFileHelp')
+    if (fileHelp && value.client_exports === true) fileHelp.textContent = 'Use the CSV template or a supported modern client export. Preserve original DR numbers and legitimate repeated transactions.'
     enabled = true
     feedback.textContent = 'Controlled intake is available. Candidates require data review and a separate release decision.'
   }) })
@@ -248,10 +250,18 @@ export function installSalesIntake(root: HTMLElement, role: string, send: Reques
     if (value.ingestion_id !== candidate || value.candidate_only !== true || value.published !== false || !statuses.includes(value.status)) throw new IntakePanelError('Candidate status is invalid. Contact the data operator.')
     const complete = ['NEEDS_REVIEW', 'READY_FOR_APPROVAL'].includes(value.status)
     const items: [string, string][] = [['Candidate', candidate], ['Status', value.status.replaceAll('_', ' ')], ['Published', 'No — dashboard release unchanged']]
+    if (value.stages !== undefined) {
+      // Stage rows come only from verified Databricks receipts; absent evidence is shown as such, never guessed.
+      const names = ['bronze', 'silver', 'gold']
+      if (!Array.isArray(value.stages) || value.stages.length !== names.length || value.stages.some((stage: { name?: string; state?: string }, index: number) => stage?.name !== names[index] || !['SUCCEEDED', 'NO_EVIDENCE_YET'].includes(stage?.state ?? ''))) throw new IntakePanelError('Candidate stage evidence is invalid. Contact the data operator.')
+      for (const stage of value.stages as { name: string; state: string }[]) items.push([`Stage: ${stage.name}`, stage.state === 'SUCCEEDED' ? 'Done' : 'No evidence yet'])
+    }
     if (complete) {
       const c = value.counts
-      if (!c || !['received', 'accepted', 'rejected', 'category_review'].every(k => Number.isSafeInteger(c[k]) && c[k] >= 0) || c.received !== c.accepted + c.rejected || c.category_review > c.received || c.received < 1) throw new IntakePanelError('Candidate counts are invalid.')
-      for (const key of ['received', 'accepted', 'rejected', 'category_review']) items.push([key.replaceAll('_', ' '), String(c[key])])
+      const keys = ['received', 'accepted', 'rejected', 'category_review']
+      if (c?.non_transaction !== undefined) keys.push('non_transaction')
+      if (!c || !keys.every(k => Number.isSafeInteger(c[k]) && c[k] >= 0) || c.received !== c.accepted + c.rejected + (c.non_transaction ?? 0) || c.category_review > c.received || c.received < 1) throw new IntakePanelError('Candidate counts are invalid.')
+      for (const key of keys) items.push([key.replaceAll('_', ' '), String(c[key])])
       verifiedId = candidate
     }
     result.replaceChildren()

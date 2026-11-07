@@ -85,15 +85,20 @@ or changes the serving release. Missing configuration returns503
 
 | Method and path | Contract |
 |---|---|
-| GET `/api/sales/ingestions/configuration` | enabled,max_bytes,policy_version; server-only host/token/volume/job never returned |
+| GET `/api/sales/ingestions/configuration` | enabled,max_bytes,policy_version,client_exports; server-only host/token/volume/job never returned |
 | GET `/api/sales/ingestions/template` | exact UTF-8 CSV header; no source records |
 | POST `/api/sales/ingestions?filename=<name.csv>` | authenticated audited raw `text/csv`,10MiB maximum;202 candidate ID/run ID/QUEUED; rate limit10 per15min; identical account/policy/source bytes retry same candidate |
-| GET `/api/sales/ingestions/:id` | 64hex candidate ID; owner or Admin; queued/processing/incomplete/failed or verified NEEDS_REVIEW/READY_FOR_APPROVAL; always candidate-only/unpublished |
+| GET `/api/sales/ingestions/:id` | 64hex candidate ID; owner or Admin; queued/processing/incomplete/failed or verified NEEDS_REVIEW/READY_FOR_APPROVAL; always candidate-only/unpublished. Adds `stages:[{name,state,counts}]` (bronze/silver/gold, `SUCCEEDED` or `NO_EVIDENCE_YET`) only from hash-chained Job receipts; a tampered, out-of-order or foreign receipt returns 502 `INGESTION_REPORT_INVALID`. A successfully terminated run with no verified report returns `FAILED` with `evidence_missing:true` |
 | GET `/api/sales/ingestions/:id/reports/:kind` | `issues` or `classifications`; owner/Admin, valid report identity and exact SHA256/byte match required;409 when not ready |
 | POST `/api/sales/ingestions/:id/correction-review` | read-only previous/corrected snapshot reconciliation;4KiB `application/json`,no query;10 reviews/15min; body `{corrected_ingestion_id,period_start,period_end,complete_period_asserted:true}`; dates are inclusive YYYY-MM |
 | POST `/api/sales/ingestions/:id/correction-review/revalidate` | authenticated source recheck of the complete saved review object;2MiB JSON,no query;10 checks/15min; verifies local integrity then rereads both candidate sources/reports and recomputes the proposal |
 
 No route approves/publishes a candidate or performs complete-period replacement.
+With modern client export intake enabled, the manifest count covers physical
+lines, including headers, continuations and the final empty line after a
+newline. The verified report reconciles received lines to accepted, rejected
+and non-transaction lines. The correction-review API applies to template
+submissions. Use the Databricks promotion preview for client export periods.
 Correction review validates both owners/source hashes/reports and retains all
 previous rows outside the declared months. It returns exact signed record-set
 before/removed/added/after controls, observed-month union and deterministic plan

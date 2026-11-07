@@ -1,5 +1,30 @@
 # Data Stores
 
+## Staged upload pipeline and warehouse release model — 7 November 2026
+
+Provisioned and run live on 7 November 2026. Current head `5df98130b9ec13ef` holds the itemized 2017–2026 history seeded from pinned Gold (39,286 rows, ₱638,015,351.53 net); three earlier
+synthetic test releases remain in the chain but no longer contribute rows. Dashboard reads are unchanged. Candidate stages live in `<catalog>.medshield_intake`
+(`wh_bronze_lines`, `wh_silver_rows`, `wh_gold_fact_sales_line`, `wh_gold_dim_date`, `wh_gold_dim_area`,
+`wh_gold_dim_product`, `wh_gold_mart_monthly`): insert-only envelopes keyed `(ingestion_id, record_key)`.
+A promoted release is a new set of **typed** tables in `<catalog>.medshield_warehouse`, never an in-place update:
+
+| Table | Grain / key |
+|---|---|
+| `release_<id>_fact_sales_line` | one accepted line; `sales_line_id` = hash of date, area, DR, product, measures and occurrence index; decimals `DECIMAL(24,6)` |
+| `release_<id>_dim_date` | every day of every month from first to last sale; `has_sales` shows months without sales, which stay unknown and are not zero |
+| `release_<id>_dim_area` | `area_key`; province, region, PSGC code and `territory_id` come only from the confirmed mapping `4c5f4401…`; every other label stays `unallocated`, with no inference; `is_external_join_ready=false` |
+| `release_<id>_dim_product` | `product_key` (sha256 of normalized label); category and `category_status` (`approved`, `approved_unclassified`) |
+| `release_<id>_mart_monthly` | `(calendar_month, product_category)`; records and net, plus margin measures over one eligible population (`margin_record_count`, `margin_net_sales`, `gross_margin`) |
+| `release_<id>_mart_area_monthly` | `(calendar_month, area_key, product_category)` with `territory_id` and the same measures; reconciled to the fact |
+| `release_pointer` | insert-only; the current release is the one no later row names as `previous_release_id`; written last |
+
+Fact rows carry `candidate_only`, `forecast_eligible=false`, `source_unit_approved=false`,
+`financial_release_approved=false`. Joins are by key only; the mart and dimensions are derived from the fact and
+checked to reconcile (net sales and key integrity) before any write. External DOH/PAGASA/NASA signals are not
+joined (mapping review is open); a future signal table must join by `territory_id` and month with an explicit
+`external_join_ready` gate. Replacement is by declared month window with conservation checks. See
+[staged pipeline](CONTROLLED_SALES_INTAKE.md#staged-pipeline-and-versioned-promotion) and [decision 010](DECISIONS.md).
+
 ## Delivery-area retrospective STL candidate — 2 November 2026
 
 `backend/scripts/stage-delivery-area-stl.ts` follows prepare/apply/verify for a

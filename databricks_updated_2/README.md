@@ -1,5 +1,16 @@
 # Current Databricks workspace — databricks_updated_2
 
+## Staged upload pipeline and versioned promotion — prepared 7 November 2026
+
+New, offline-tested files (not uploaded or executed in Databricks): `medshield_project/warehouse_pipeline.py`
+(pure rules), `warehouse_runners.py` (Spark runners), notebooks `intake_stage_bronze.py`, `intake_stage_silver.py`,
+`intake_stage_gold.py`, `intake_promote.py`, and Job templates in `jobs/`. They process an uploaded CSV
+Bronze → Silver → Gold one stage per Job task in the isolated intake schema, then promote an approved plan into a new
+versioned release that replaces only the declared months. Historical `01`–`03`, the original chain and the pinned Gold
+objects are untouched. Operator steps, limits and what remains open are in the
+[staged pipeline runbook](../docs/CONTROLLED_SALES_INTAKE.md#staged-pipeline-and-versioned-promotion).
+`controlled_sales_intake.py` gained shared helpers (`load_submission`, `merge_layer`) with unchanged behavior.
+
 ## Pinned itemized retention recovery — 2 November 2026
 
 The [guarded maintenance runbook](../outputs/snapshot_retention_20261102/README.md)

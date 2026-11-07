@@ -70,6 +70,29 @@ sum with unverified economic additivity. UI authorization does not establish no
 overlap or financial release approval. Separate review pages remain optional.
 See [actual implementation and evidence](../outputs/unified_sales_scope_20261027/README.md).
 
+## 010. Stage uploads, then promote a versioned warehouse release
+
+**Decision (7 November 2026, Adrian chose these options while planning the Databricks
+upload pipeline):** (1) An uploaded CSV is processed Bronze → Silver → Gold, one Job task
+per stage, into the isolated `<catalog>.medshield_intake` schema and stays candidate-only.
+It reaches the analytical warehouse only through a separate, explicitly approved
+promotion that writes a NEW versioned release in `<catalog>.medshield_warehouse`.
+(2) Promotion **replaces only the declared months** and keeps every other month; it never
+appends two snapshots. (3) The upload accepts the client export layouts used by the
+2017–2026 files as well as the eight-column template.
+
+**Consequence:** Existing original/historical Gold objects and the gateway pins are not
+overwritten. Promotion needs every product in the approved category reference, the
+current base release, the exact plan hash from a read-only `plan` run, and an explicit
+acknowledgement of any plan warnings. **Amended 7 November 2026** after a replay showed no real
+file could meet the original `READY_FOR_APPROVAL` and zero-rejected rule: held rows, recorded
+`unclassified` rows and months shrinking over 20% are now hash-bound warnings, not silent
+passes or dead ends. A declared month with existing rows and none in the file is refused. A created release
+is not business, financial, SKU/unit or model approval, and the dashboard gateway does not
+read the release schema until a separate reviewed integration changes that. Source
+completeness of a replaced period remains a data-owner attestation.
+See [staged pipeline](CONTROLLED_SALES_INTAKE.md#staged-pipeline-and-versioned-promotion).
+
 ## 011. Show primary dashboard evidence first
 
 Keep the question, decision limits and primary output visible on entry.
@@ -86,3 +109,14 @@ on Sales and 696px on Products, and View Sales Data's first KPI starts at 658px.
 Further cuts would risk evidence labels or remove controls. The user accepted
 this on 7 November 2026. See the
 [verification packet](../outputs/ui_simplification_20261107/README.md).
+
+## 011. Original itemized is the official sales fact; the warehouse seed is itemized only
+
+**Decision (7 November 2026, Adrian):** The pinned original itemized Gold table (Delta version 0) is the official
+sales fact. The warehouse history seed holds itemized rows only. Contract rows stay in their separate table.
+
+**Consequence:** Release `5df98130b9ec13ef` holds the 39,286 technically eligible rows, ₱638,015,351.53 net. The other 885
+rows stay held, not zero-filled. Contract overlap remains unverified, so contract value is not added to this fact. Other
+sales fact tables remain in the workspace as history and are not retired or deleted by this decision. This names a technical
+source of record; it is not financial release, SKU/unit or model approval, and dashboard reads did not change.
+See the [audit](../outputs/warehouse_audit_20261107/README.md).

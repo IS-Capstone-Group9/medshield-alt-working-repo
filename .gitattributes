@@ -31,3 +31,4 @@ outputs/predictive_validation/2026-09-27T14-30-12-921Z/** -text
 # Exact retained offline test-fixture package.
 tests/fixtures/retained/fixtures.tar.gz binary
 tests/fixtures/retained/manifest.json text eol=lf
+databricks_updated_2/medshield_project/references/regional_delivery_mapping_*.json -text
