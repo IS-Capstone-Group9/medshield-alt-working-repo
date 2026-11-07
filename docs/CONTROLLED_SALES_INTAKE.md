@@ -114,7 +114,9 @@ March 2025: release `ef462b5c6933035d` (8 records, 360.00 net) on top of `acc946
 and out-of-date-base runs all refused. A file's source year is its most common delivery year; rows dated in another year stay held.
 Later the same day, release `16fbf69189702e7a` replaced a month that already had rows (4 rows / 180.00 replaced by 1 row / 40.00, other months unchanged), and these were refused live:
 a shrink without acknowledgement, a declared month with rows but none in the file, an unmapped product, a malformed file, and another account reading a candidate. Two uploads ran
-concurrently through the queue. Not run live: route-level role denial through an authenticated gateway, or any real client file. History is seeded (release `5df98130b9ec13ef`, [decision 011](DECISIONS.md)) through `warehouse_seed.py` and Job `medshield-seed-warehouse`, which refuses to replace any non-synthetic row. Intake stays disabled until Adrian enables it.
+concurrently through the queue. Not run live: route-level role denial through an authenticated gateway, or any real client file. History is seeded (release `5df98130b9ec13ef`, [decision 011](DECISIONS.md)) through `warehouse_seed.py` and Job `medshield-seed-warehouse`, which refuses to replace any non-synthetic row. Adrian enabled intake with client exports in the local gateway configuration on 7 November 2026; it takes effect when the gateway restarts. The real 2026 export then ran through the
+gateway code (candidate `7f68e32f…c89f`: 3,322 accepted, 100 held, ₱140,199,402.67), and a read-only plan against the seeded head replaced 2026-01 to 2026-09 with exactly the same
+3,322 line keys and net, so it was not applied.
 
 | Task | Notebook (under `/Workspace/medshield/medshield_project/`) | Writes |
 |---|---|---|
