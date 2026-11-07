@@ -43,18 +43,39 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       evidence: 'The research panel reports source availability, validation scope and any explicit unavailable reason.' },
   ]
 
+  const financialPages = new Set(['overview', 'revenue', 'products', 'sales-data'])
   pages.forEach(({ id, title, kind, meaning, limit, evidence }) => {
     const page = root.querySelector<HTMLElement>(id === 'external' ? '#externalRegressionDetails' : `#page-${id}`)
     if (!page || page.querySelector('[data-analytics-reading]')) return
-    const guide = document.createElement('section')
-    guide.className = 'chart-card'
+    // The evidence type and limit stay on screen; the rest is one click away.
+    const guide = document.createElement('details')
+    guide.className = 'analytics-reading-guide'
     guide.dataset.analyticsReading = id
-    guide.setAttribute('aria-label', 'How to read this page')
+    const summary = document.createElement('summary')
+    const types = document.createElement('span')
+    types.className = 'analytics-reading-guide__types'
+    for (const type of kind.split(' · ')) {
+      const tag = document.createElement('span')
+      tag.className = 'analytics-evidence-tag'
+      tag.textContent = type
+      types.append(tag)
+    }
+    const limitLine = document.createElement('span')
+    limitLine.className = 'analytics-reading-guide__limit'
+    const limitLabel = document.createElement('strong')
+    limitLabel.textContent = 'Limit: '
+    limitLine.append(limitLabel, limit)
+    const more = document.createElement('span')
+    more.className = 'analytics-reading-guide__more'
+    more.textContent = 'About this page'
+    summary.append(types, limitLine, more)
     const heading = document.createElement('h2')
     heading.className = 'chart-title'
     heading.textContent = title
-    guide.appendChild(heading)
-    for (const [label, value] of [['Evidence type', kind], ['Use this page to', meaning], ['Limit', limit], ['Where to check', evidence]]) {
+    guide.append(summary, heading)
+    const lines = [['Evidence type', kind], ['Use this page to', meaning], ['Where to check', evidence]]
+    if (financialPages.has(id)) lines.push(['Financial scope', 'Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.'])
+    for (const [label, value] of lines) {
       const paragraph = document.createElement('p')
       paragraph.className = 'chart-subtitle'
       const name = document.createElement('strong')
@@ -66,15 +87,4 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
     else page.prepend(guide)
   })
 
-  const help = root.querySelector('#helpGuidanceModal .custom-modal-body')
-  if (help && !help.querySelector('[data-objective-status]')) {
-    const details = document.createElement('details')
-    details.dataset.objectiveStatus = ''
-    const summary = document.createElement('summary')
-    summary.textContent = 'Objectives and evidence status'
-    const text = document.createElement('p')
-    text.textContent = 'Proposed objectives: SO1 recorded sales analysis; SO2 product and area commercial review; SO3 forecast evaluation; SO4 planning scenarios; SO5 dashboard integration. Adviser approval of this amendment is not recorded. The original formal assessment remains 12.5/33 (37.9%). The proposed 25/25 technical delivery checklist is separate; it does not establish accuracy, business benefit or approval.'
-    details.append(summary, text)
-    help.appendChild(details)
-  }
 }

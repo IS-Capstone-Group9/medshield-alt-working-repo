@@ -23,8 +23,11 @@ function installOverviewTrendComparison(card) {
     + '<p id="overviewSelectedEmpty" class="overview-trend-empty" role="status" hidden></p><div class="overview-trend-actions"></div>'
     + '<details class="overview-trend-values"><summary>Values and coverage</summary><p id="overviewTrendReading" class="analytical-finding"></p><div class="overview-trend-table-scroll" role="region" tabindex="0" aria-label="Selected sector trend values"><table id="overviewSelectedTrendValues" class="product-table"></table></div></details></article>';
   const selected = panels.querySelector('#overviewSelectedPanel');
-  selected.querySelector('.overview-trend-panel-header').append(document.getElementById('overviewBuyerSectorControl'));
+  const buyerControl = document.getElementById('overviewBuyerSectorControl');
+  buyerControl.classList.add('descriptive-measure-control');
+  card.querySelector('.chart-header').append(buyerControl);
   selected.querySelector('#overviewSelectedEmpty').before(document.getElementById('overviewBaselineChart').closest('.chart-wrap'));
+  selected.querySelector('#overviewSelectedEmpty').after(selected.querySelector('#overviewSelectedCoverage'));
   selected.querySelector('.overview-trend-actions').append(document.getElementById('overviewTrendExport'));
   const cue = document.createElement('p'); cue.id = 'overviewTrendReadCue'; cue.className = 'analytical-review-prompt';
   const help = document.createElement('details'); help.className = 'chart-method';
@@ -35,9 +38,12 @@ function installOverviewTrendComparison(card) {
   const style = document.createElement('style');
   style.textContent = [
     '#overviewTrendComparison{min-width:0}',
-    '#overviewTrendPanels{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:14px}',
-    '#overviewTrendPanels .overview-trend-panel{min-width:0;padding:16px;border:1px solid var(--border,#c8d8e6);border-radius:10px;background:var(--bg-surface,#fff)}',
-    '#overviewTrendPanels .overview-trend-panel-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}',
+    '#overviewTrendPanels,#overviewTrendPanels .overview-trend-panel{display:contents}',
+    '#overviewTrendPanels .overview-trend-panel-header{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}',
+    '#overviewTrendComparison>.chart-header{margin-bottom:var(--space-1,4px)}',
+    '#overviewSelectedCoverage{margin:var(--space-1,4px) 0 0}',
+    '#overviewTrendComparison details,#overviewTrendComparison .overview-trend-actions{display:inline-block;vertical-align:middle;margin:var(--space-2,8px) var(--space-4,16px) 0 0}',
+    '#overviewTrendComparison details[open]{display:block;margin-right:0}',
     '#overviewTrendPanels h3{font-size:15px;margin:0}',
     '#overviewTrendPanels label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px}',
     '#overviewTrendPanels select{max-width:100%;padding:7px;border:1px solid var(--border,#c8d8e6);border-radius:5px;background:var(--bg-surface,#fff);color:var(--text-primary)}',
@@ -61,10 +67,8 @@ function installOverviewTrendComparison(card) {
     '#overviewTrendPanels .analytical-finding{min-height:0}',
     '#overviewTrendPanels .chart-subtitle{min-height:0}',
     '}',
-    '@media(max-width:540px){#overviewTrendPanels{gap:14px}',
-    '#overviewTrendPanels .overview-trend-panel{padding:12px}',
+    '@media(max-width:540px){',
     '#overviewTrendPanels .chart-wrap{height:260px!important}',
-    '#overviewTrendPanels .overview-trend-panel-header{min-height:0}',
     '#overviewTrendComparison>.chart-header{gap:12px}',
     '#overviewTrendPanels .overview-trend-empty{min-height:260px}',
     '}'

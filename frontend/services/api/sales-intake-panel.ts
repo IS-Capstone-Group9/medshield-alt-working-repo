@@ -96,7 +96,8 @@ export function installSalesIntake(root: HTMLElement, role: string, send: Reques
   panel.innerHTML = `
     <h3 id="intakeTitle">Submit sales for review</h3>
     <p>Send a CSV to the controlled Databricks pipeline. This creates a separate candidate; the dashboard release stays unchanged.</p>
-    <p id="intakeFileHelp">Use the template header. Source record ID is a unique row reference within this file, not a customer or SKU ID. Keep original DR numbers and repeated legitimate transactions. For a correction, prepare the complete affected period and give both candidate IDs to the data operator; this form does not replace published records.</p>
+    <p id="intakeFileHelp">Use the template header. Keep original DR numbers and repeated legitimate transactions.</p>
+    <details><summary>File rules</summary><p>Source record ID is a unique row reference within this file, not a customer or SKU ID. Give the candidate ID to the data operator for period review.</p><p>For a correction, prepare the complete affected period and give both candidate IDs to the data operator. This form does not replace published records.</p></details>
     <div class="intake-actions"><button type="button" data-intake-config>Check intake availability</button><button type="button" data-intake-template disabled>Download CSV template</button></div>
     <label for="intakeFile">Sales CSV (UTF-8, up to 10 MiB)</label>
     <input id="intakeFile" data-intake-file type="file" accept=".csv,text/csv" aria-describedby="intakeFileHelp" disabled>

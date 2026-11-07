@@ -83,7 +83,14 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
 @media(max-width:600px){#overviewSectorComparison .contribution-summary{grid-template-columns:1fr;gap:16px}#overviewSectorComparison .contribution-row{grid-template-columns:85px minmax(30px,1fr) 95px;gap:8px;padding:12px 4px}#overviewSectorComparison .contribution-axis{grid-template-columns:85px minmax(30px,1fr) 95px;gap:8px;padding:0 4px}#overviewSectorComparison .contribution-value{font-size:12px}#overviewSectorComparison .contribution-sector{font-size:11px}#overviewSectorComparison .contribution-value small{font-size:9px}}
 `
   section.append(style)
-  page.querySelector('#overviewBaselineChart')?.closest('.chart-card')?.after(section)
+  const evidence = document.createElement('details')
+  evidence.id = 'overviewSectorDetails'
+  evidence.className = 'dashboard-supporting-evidence'
+  evidence.setAttribute('name', 'overview-sales-evidence')
+  const summary = document.createElement('summary')
+  summary.textContent = 'Sales change by buyer sector'
+  evidence.append(summary, section)
+  page.append(evidence)
   const find=<T extends HTMLElement>(id:string)=>section.querySelector<T>('#'+id)!
   const table=find<HTMLTableElement>('overviewSectorContributionTable'), status=find('overviewComparisonStatus'), finding=find('overviewComparisonFinding'), method=find('overviewComparisonMethod')
   const exportButton=find<HTMLButtonElement>('overviewContributionExport'), retry=find<HTMLButtonElement>('overviewContributionRetry')
@@ -156,5 +163,5 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
     const csv=[keys,...scopedRows.map(row=>keys.map(k=>row[k]))].map(row=>row.map(cell).join(',')).join('\r\n')
     const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='medshield-sector-contribution-All.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
-  return()=>{disposed=true;revision++;for(const controller of controllers.values())controller.abort();controllers.clear();pending.clear();cache.clear();window.removeEventListener('medshield:overview-scope',onScope);section.remove()}
+  return()=>{disposed=true;revision++;for(const controller of controllers.values())controller.abort();controllers.clear();pending.clear();cache.clear();window.removeEventListener('medshield:overview-scope',onScope);evidence.remove()}
 }

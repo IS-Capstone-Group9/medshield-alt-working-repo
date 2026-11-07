@@ -406,6 +406,13 @@ export function enhanceDashboardContent(root: HTMLElement) {
       }
       item.removeAttribute('onclick')
     })
+    const sourceNav = navigation.querySelector('[data-dashboard-page="data"]')
+    if (sourceNav && !navigation.querySelector('.nav-evidence-label')) {
+      const label = document.createElement('div')
+      label.className = 'nav-evidence-label'
+      label.textContent = 'Data & evidence'
+      sourceNav.before(label)
+    }
   }
 
   const content = root.querySelector('.content')

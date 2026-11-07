@@ -3081,3 +3081,44 @@ fixtures do not establish fresh authenticated live-source validation.
 ## Silent accessibility verification — 1 November 2026
 
 [Fresh existing-session browser/keyboard evidence](../outputs/final_qa_focus_paths_20261031/SILENT_VERIFICATION_20261101.md) records nine navigation activations, seven measured research scroll regions, blank Planning/validation, desktop/drawer Help and settled ledger filter/revisit checks. Types, focused lint, nine navigation and four Planning fixture cases plus isolated Help pass. Intermediate source-recheck busy state remains NOT VERIFIED; requested/actual viewport sizes differ. No new spoken, full device, role or hosted acceptance claim. Adrian requests silent verification without reader setup.
+
+## Dashboard layout audit — 7 November 2026
+
+Run `frontend/e2e/ui-simplification-audit.spec.ts` with the documented
+environment-only test account. Use `MEDSHIELD_AUDIT_OUT` to retain the
+desktop and phone results. Budget enforcement also requires
+`MEDSHIELD_AUDIT_ENFORCE=1` and `MEDSHIELD_AUDIT_BASELINE` pointing to
+the corresponding before-change live audit. A fixture result cannot
+substitute for that baseline.
+
+The manual authenticated audit found one initial chart on Overview,
+Forecast and Products. Desktop height samples were 2,072 px on Overview,
+1,924 px on Forecast and 2,551 px on Products. These exceed the design
+targets. The browser review confirmed keyboard switching between Forecast
+studies and keyboard access to Products commercial review. Full live
+budget enforcement and before/after word-count parity remain open.
+
+`e2e/helpers/dashboard-harness.ts` runs the real dashboard runtime with
+synthetic gateway responses, which needs no sign-in. Unknown gateway paths
+answer 503, as in an outage. `e2e/ui-simplification-structure.spec.ts` uses
+it for page order and disclosure checks. Set `MEDSHIELD_AUDIT_MODE=fixture`
+to run the audit on it while developing layout. Fixture heights are not
+evidence for the live budgets, and a fixture run refuses to enforce them.
+
+Live and fixture results are in the
+[verification packet](../outputs/ui_simplification_20261107/README.md).
+The live visual, accessibility and system suites passed 14 of 14 on the
+final code. The enforced audit fails on 9 recorded target misses.
+`e2e/ui-value-sample.spec.ts` records displayed values so two versions can
+be compared; set `MEDSHIELD_SAMPLE_OUT`. Its 12 samples matched `36aa42b`.
+
+The final fixture suite recorded 212 passed, 5 skipped and 37 failed across
+42 spec files. All 37 are outside
+this change: 27 also fail on an export of `36aa42b`, 9 need
+retained evidence files absent from this checkout, and 1 compares against a
+frozen hub copy that already differed from `36aa42b`.
+
+Of the 33 contract scripts, 26 pass. Five of those need their documented
+fixture path or tsx loader. Six cannot run without retained evidence. The
+`source-recheck` contract and `qa-remediation-live.spec.ts:33` still expect
+wording already removed at `36aa42b`, and their owner should update them.

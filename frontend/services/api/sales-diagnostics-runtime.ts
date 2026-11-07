@@ -33,7 +33,9 @@ function installSalesMeasureControls() {
     const heading = document.createElement('summary'); heading.textContent = 'About this sales view';
     const text = document.createElement('p');
     text.textContent = 'Historical sales only. Weather and disease data are excluded. This view does not establish causes or inventory recommendations.';
-    notes.append(heading, text); scopeBanner.replaceWith(notes);
+    notes.append(heading, text);
+    const salesOutputs = document.getElementById('salesOutputSections');
+    if (salesOutputs) { scopeBanner.remove(); salesOutputs.after(notes); } else scopeBanner.replaceWith(notes);
   }
   const trendCard = document.getElementById('revenueDetailChart')?.closest('.chart-card');
   const growthCanvas = document.getElementById('growthChart');
@@ -52,13 +54,13 @@ function installSalesMeasureControls() {
   ]) {
     if (!card || document.getElementById(id)) continue;
     const control = document.createElement('label'); control.className = 'sales-measure-control';
-    control.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;margin-bottom:12px;';
+    control.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;';
     control.append(document.createTextNode(label));
     const select = document.createElement('select'); select.id = id; select.className = 'sales-secondary-button';
     select.style.cssText = 'max-width:100%;font:inherit;color:var(--text-primary);background:white;border:1px solid var(--border);border-radius:6px;padding:7px 9px;';
     select.append(...choices.map(([value,text]) => new Option(text,value)));
     select.addEventListener('change', () => renderSalesDiagnostics(baseChartOptions()));
-    control.append(select); card.querySelector('.chart-header')?.after(control);
+    control.append(select); card.querySelector('.chart-header')?.append(control);
   }
   for (const [card, id] of [[trendCard,'salesTrendReadCue'],[growthCard,'salesGrowthReadCue']]) {
     if (!card || document.getElementById(id)) continue;
@@ -126,7 +128,7 @@ function salesTrendReading(rows, metric) {
   if (descriptiveYearNeedsCoverageNote(first.period) || descriptiveYearNeedsCoverageNote(last.period)) return 'Recorded ' + label + ' totals: ' + descriptivePointLabel(first.period) + ' ' + diagnosticCurrency(first[metric]) + '; ' + descriptivePointLabel(last.period) + ' ' + diagnosticCurrency(last[metric]) + '. Totals use client-provided records; compare years using matched recorded months.';
   return 'From ' + descriptivePointLabel(first.period) + ' to ' + descriptivePointLabel(last.period) + ', recorded ' + label
     + (delta === 0 ? ' stayed at ' + diagnosticCurrency(first[metric]) : (delta > 0 ? ' rose by ' : ' fell by ') + diagnosticCurrency(Math.abs(delta)))
-    + '. This compares the endpoints; it does not describe every intervening period.';
+    + '.';
 }
 
 function renderSalesMovement(opts) {
@@ -153,7 +155,7 @@ function renderSalesMovement(opts) {
   const rows = diagnosticMonthlyMovement(source, periods);
   const matches = rows.filter(row => row.delta !== null);
   document.getElementById('salesMovementCaption').textContent = matches.length
-    ? matches.length + ' adjacent observed month pairs · ' + descriptivePeriodLabel() + '. Blue = increase; red = decrease.'
+    ? matches.length + ' adjacent observed month pairs. Blue = increase; red = decrease.'
     : 'No adjacent observed full-month pairs in this selection. Missing months remain unavailable.';
   const movementCanvas = document.getElementById('salesMovementChart');
   movementCanvas.closest('.chart-wrap').hidden = !matches.length;
@@ -309,7 +311,7 @@ function renderSalesDiagnostics(opts) {
   installSalesOutputSections(document);
   installSalesMeasureControls();
   const outputScope = document.getElementById('salesOutputScope');
-  if (outputScope) outputScope.textContent = 'Analysis filters: ' + descriptivePeriodLabel() + ' · Money in Philippine pesos · Each review states its own filter scope.';
+  if (outputScope) outputScope.textContent = descriptivePeriodLabel() + ' · Philippine pesos';
   const grainLabel = descriptiveUsesYearlyGrain() ? 'Yearly' : descriptiveUsesDailyGrain() ? 'Daily' : 'Monthly';
   const salesTitle = document.getElementById('salesComparisonSubtitle')?.parentElement?.querySelector('.chart-title');
   const trendSelect = document.getElementById('salesTrendMeasureSelect');
@@ -373,9 +375,11 @@ function renderSalesDiagnostics(opts) {
     revenue: diagnosticAxis(detailDatasets.filter(dataset => !dataset.hidden).flatMap(dataset => dataset.data), trendLabel + ' (₱)', getColor(), 'left', true)
   };
   const trendCue = document.getElementById('salesTrendReadCue');
-  if (trendCue) trendCue.textContent = 'Higher points mean larger peso amounts; gaps stay blank when records are unavailable.'
+  if (trendCue) trendCue.textContent = 'Higher points mean larger peso amounts; gaps stay blank when records are unavailable. The trend summary compares the endpoints; it does not describe every intervening period.'
     + (trendMeasure === 'both' ? ' Sales and gross profit share one peso scale.' : '')
     + (daily ? ' Daily views show sales only; dated gross-profit evidence is unavailable.' : '');
+  const trendNotes = trendCue?.closest('.chart-card')?.querySelector('details:last-of-type');
+  if (trendNotes && !trendNotes.contains(trendCue)) trendNotes.append(trendCue);
   const trendReading = document.getElementById('salesTrendReading');
   if (trendReading) trendReading.textContent = trendMeasure === 'both'
     ? salesTrendReading(selectedRows,'revenue') + ' ' + salesTrendReading(selectedRows,'income')
@@ -386,7 +390,8 @@ function renderSalesDiagnostics(opts) {
     ? 'Daily transaction data is unavailable for the selected period; monthly totals are not expanded into synthetic days.'
     : (yearly
       ? 'Annual revenue and gross profit for ' + descriptivePeriodLabel() + '; totals use only observed source months and incomplete latest years are identified.'
-      : (descriptiveUsesDailyGrain() ? 'Daily' : 'Monthly') + ' revenue and gross profit for ' + descriptivePeriodLabel() + '; gaps mean unavailable observations, not zero sales.')
+      : (daily ? 'Daily sales' : 'Monthly revenue and gross profit') + ' for ' + descriptivePeriodLabel() + '; gaps mean unavailable observations, not zero sales.'
+        + (daily ? ' Dated gross-profit evidence is unavailable.' : ''))
       + (predictedCount ? ' Connected dashed sections and triangle points are weighted gap estimates and are excluded from observed totals and YoY.' : '');
   if (subtitle && descriptivePeriod === 'custom' && !descriptiveUsesDailyGrain()) subtitle.textContent += ' Historical partial months require dated transactions; whole-month totals are not assigned to partial dates.';
   if (subtitle && yearly && comparisonMode === 'yoy') subtitle.textContent += ' Both yearly lines use only matched observed months; KPI totals retain the full selected observed scope.';
@@ -403,6 +408,7 @@ function renderSalesDiagnostics(opts) {
     if (notes) notes.querySelector('p').textContent = subtitle.textContent;
     subtitle.textContent = dailyUnavailable ? 'Daily observations are unavailable for this selection.'
       : descriptivePeriodLabel() + ' · Values in pesos; blank periods are unavailable.'
+        + (daily ? ' Sales only; dated gross-profit evidence is unavailable.' : '')
         + (predictedCount ? ' Dashed sections and triangles mark gap estimates.' : '')
         + (yearly && comparisonMode === 'yoy' ? ' Yearly lines use matched observed months.' : '')
         + (descriptiveUsesDailyGrain() && priorDisplayRows.some(row => row.alignment_note) ? ' Leap-day alignment counts each prior-year day once.' : '');
@@ -415,6 +421,8 @@ function renderSalesDiagnostics(opts) {
       plugins: {
         ...opts.plugins,
         legend: {
+          // Estimates and prior-year overlays add series, so the legend returns whenever it carries meaning.
+          display: detailDatasets.filter(dataset => !dataset.hidden).length > 1,
           position: 'top',
           align: 'start',
           onClick: () => {},

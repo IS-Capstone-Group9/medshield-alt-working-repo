@@ -61,14 +61,23 @@ test('live tabs and analytical charts fit desktop, tablet and mobile', async ({p
         await page.screenshot({path:path.join(output,`${name}-${width}.png`),fullPage:true})
         const preview = name==='overview' ? page.locator('.overview-descriptive-grid') : name==='revenue' ? page.locator('#salesMovementCard') : name==='products' ? page.locator('#productAbcShareCard') : name==='territory' ? page.locator('.area-chart-grid') : null
         if (preview) {
-          if (name==='overview') await setDetailsOpen(page.locator('#overviewPatternDetails'), true)
+          if (name==='overview') await setDetailsOpen(page.locator('#overviewSalesDetails'), true)
+          if (name==='products') {
+            await setDetailsOpen(page.locator('#productConcentrationDetails'), true)
+            const share = page.locator('#productAbcShareChart')
+            await expect(share).toBeVisible()
+            await expect.poll(() => share.evaluate(canvas => {
+              const plot = (window as any).Chart?.getChart(canvas)?.chartArea
+              return plot?.width > 65 && plot?.height > 80
+            })).toBe(true)
+          }
           await preview.evaluate(element=>{element.scrollIntoView({block:'start'});window.scrollBy(0,-90)})
           await expect.poll(async()=> (await preview.boundingBox())?.height || 0).toBeGreaterThan(200)
           await preview.screenshot({path:path.join(output,`${name}-charts-${width}.png`)})
         }
       }
       if (name==='overview') {
-        await setDetailsOpen(page.locator('#overviewPatternDetails'), true)
+        await setDetailsOpen(page.locator('#overviewSalesDetails'), true)
         await expect(page.locator('#overviewMonthAverageChart')).toBeVisible()
         await expect.poll(()=>page.locator('#overviewMonthAverageChart').evaluate(canvas=>{
           const chart=(window as any).Chart?.getChart(canvas)
@@ -76,7 +85,7 @@ test('live tabs and analytical charts fit desktop, tablet and mobile', async ({p
         })).toBe(true)
       }
       if (name==='revenue') await expect(page.locator('#salesMovementChart')).toBeVisible()
-      if (name==='products') await expect(page.locator('#productAbcShareChart')).toBeVisible()
+      if (name==='products') await expect(page.locator('#productBarChart')).toBeVisible()
       if (name==='territory') await expect(page.locator('#sectorBuyerChart')).toBeVisible()
       if (name==='revenue') {
         for (const [key,label] of [['growth','Growth'],['quantities','Quantities'],['seasonality','Seasonality']]) {
@@ -110,7 +119,8 @@ test('live tabs and analytical charts fit desktop, tablet and mobile', async ({p
         })).toBe(true)
         await setDetailsOpen(detail, false)
       }
-      if (name==='overview') await setDetailsOpen(page.locator('#overviewPatternDetails'), false)
+      if (name==='overview') await setDetailsOpen(page.locator('#overviewSalesDetails'), false)
+      if (name==='products') await setDetailsOpen(page.locator('#productConcentrationDetails'), false)
       if (name==='revenue') await page.getByRole('tab',{name:'Sales Trend',exact:true}).click()
     }
   }

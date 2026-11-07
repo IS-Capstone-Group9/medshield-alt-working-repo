@@ -14,7 +14,8 @@ export const DESCRIPTIVE_CHART_STYLE = String.raw`
 .chart-card .chart-method .table-responsive-wrap { max-height: 320px; overflow: auto; }
 #salesMovementCard { margin-bottom: 20px; }
 #page-products .chart-grid-2 { align-items: start; }
-.analytical-output-summary { padding: 16px 18px; margin: 0 0 20px; border: 1px solid #cbd9e6; border-left: 4px solid #1e3a5f; border-radius: 8px; background: #f5f9fc; }
+.analytical-output-summary .analytical-output-scope { margin: 0 0 var(--space-1, 4px); line-height: 1.5; }
+.analytical-output-summary { padding: var(--space-3, 12px) var(--space-4, 16px); margin: 0 0 var(--space-3, 12px); border: 1px solid #cbd9e6; border-left: 4px solid #1e3a5f; border-radius: 8px; background: #f5f9fc; }
 .analytical-output-takeaway, .analytical-finding { font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--text-primary); overflow-wrap: anywhere; }
 .analytical-output-scope, .analytical-output-review, .analytical-review-prompt { font-size: 12px; line-height: 1.6; color: var(--text-secondary); margin-top: 6px; overflow-wrap: anywhere; }
 .analytical-output-notes { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
@@ -25,14 +26,20 @@ export const DESCRIPTIVE_CHART_STYLE = String.raw`
 #page-overview .overview-decision-kpis .kpi-card-header { margin-bottom: 0; }
 #page-overview .overview-decision-kpis .overview-kpi-note,
 #page-overview .overview-decision-kpis #overviewRevenueEvidence { display: none; }
-#page-overview .overview-decision-kpis .kpi-label { font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+#page-overview .overview-decision-kpis .kpi-label { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 #page-overview .overview-decision-kpis .kpi-value { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.3; overflow-wrap: anywhere; }
-.overview-kpi-note { font-size: 11px; line-height: 1.6; color: var(--text-secondary); margin-top: 10px; overflow-wrap: anywhere; }
-.overview-publication-strip { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; padding: 12px 16px; border: 1px solid var(--border-color, #dce4ec); border-radius: 8px; font-size: 11px; line-height: 1.6; margin-bottom: 16px; background: white; }
-.overview-publication-strip details { flex: 1 0 100%; }
+.overview-kpi-note { font-size: 12px; line-height: 1.5; color: var(--text-secondary); margin-top: var(--space-1, 4px); overflow-wrap: anywhere; }
+.overview-publication-strip { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1, 4px) var(--space-5, 20px); padding: 0 var(--space-1, 4px); border: 0; border-radius: 0; font-size: 12px; line-height: 1.5; margin-bottom: 0; background: transparent; }
+.overview-publication-strip details[open] { flex: 1 0 100%; }
 .overview-publication-strip summary { cursor: pointer; }
 .overview-publication-strip details p { margin-top: 8px; max-width: 100ch; }
-#page-products .product-analytical-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+#page-products .product-analytical-layout { margin-bottom: var(--space-3, 12px); }
+#productPriorityScope details { margin-left: auto; }
+#productPriorityScope details[open] { flex: 1 1 100%; margin-left: 0; }
+#page-products .product-analytical-layout details { display: inline-block; vertical-align: top; margin: var(--space-2, 8px) var(--space-4, 16px) 0 0; }
+#page-products .product-analytical-layout details[open] { display: block; margin-right: 0; }
+#productTable th, #productTable td { padding-block: var(--space-2, 8px); }
+#productTable summary { font-size: 12px; }
 #page-products .product-analytical-layout > .chart-card { min-width: 0; margin: 0; }
 #page-products .product-abc-stack { display: grid; gap: 20px; min-width: 0; }
 #page-products .product-abc-stack > .chart-card { min-width: 0; margin: 0; }
@@ -43,15 +50,15 @@ export const DESCRIPTIVE_CHART_STYLE = String.raw`
 #page-products .product-catalog-evidence dl { margin-top: 8px; max-height: 240px; overflow: auto; }
 #page-products .product-catalog-evidence dt { font-weight: 600; }
 #page-products .product-catalog-evidence dd { margin: 0 0 6px; }
-.sales-output-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; padding: 8px; border: 1px solid #dce4ec; border-radius: 8px; background: white; }
-.sales-output-nav button { flex: 1 1 120px; border: 1px solid transparent; background: transparent; padding: 10px 14px; border-radius: 5px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
+.sales-output-nav { display: flex; flex-wrap: wrap; gap: var(--space-1, 4px); margin-bottom: var(--space-2, 8px); padding: var(--space-1, 4px); border: 1px solid #dce4ec; border-radius: 8px; background: white; }
+.sales-output-nav button { flex: 1 1 120px; border: 1px solid transparent; background: transparent; padding: var(--space-2, 8px) var(--space-3, 12px); border-radius: 5px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
 .sales-output-nav button[aria-selected="true"] { background: #1e3a5f; color: white; }
 .sales-output-nav button:focus-visible { outline: 3px solid #f1b84b; outline-offset: 2px; }
-#salesOutputScope { margin: 0 0 16px; }
+#salesOutputScope, .sales-output-heading { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #salesOutputSections [data-sales-output-panel][hidden] { display: none !important; }
-.sales-output-heading { font-size: 16px; margin: 0 0 4px; }
-.sales-output-description { font-size: 12px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 16px; }
+.sales-output-description { font-size: 13px; line-height: 1.5; color: var(--text-secondary); margin: var(--space-2, 8px) 0; }
 #salesOutputSections [data-sales-output-panel] { min-width: 0; }
+#salesOutputPanel-trend .chart-wrap { height: 300px !important; }
 #salesMovementCard .descriptive-movement-wrap { height: 280px !important; min-width: 0; }
 #page-revenue #revenueDetailChart, #page-revenue #quantityTrendChart { max-width: 100%; }
 #descriptiveStlPanel h2 { font-size: 16px; line-height: 1.4; margin-bottom: 8px; }

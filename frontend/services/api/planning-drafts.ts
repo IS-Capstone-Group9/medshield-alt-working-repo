@@ -28,7 +28,7 @@ export function installPlanningDrafts(root:HTMLElement):()=>void {
   const table=root.querySelector<HTMLElement>('#planInputs')
   if(!table)return()=>{}
   const panel=document.createElement('section');panel.setAttribute('aria-label','Planning draft files');panel.style.cssText='margin:16px 0;line-height:1.6'
-  panel.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" data-draft-save>Save input draft</button><button type="button" class="btn btn-secondary" data-draft-load>Load input draft</button><input type="file" accept=".json,application/json" data-draft-file hidden></div><p style="font-size:12px">Save incomplete inputs for later review. Drafts contain entered assumptions and product labels. Loading requires the same source and shortlist; it clears calculated results and your review acknowledgment.</p><p data-draft-status role="status" style="font-size:12px"></p>'
+  panel.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" data-draft-save>Save input draft</button><button type="button" class="btn btn-secondary" data-draft-load>Load input draft</button><input type="file" accept=".json,application/json" data-draft-file hidden></div><p style="font-size:12px">Save incomplete inputs for later. Loading needs the same source and shortlist; it clears calculated results and your review acknowledgment.</p><p data-draft-status role="status" style="font-size:12px"></p>'
   table.closest('.plan-scroll')!.after(panel)
   const status=panel.querySelector<HTMLElement>('[data-draft-status]')!,file=panel.querySelector<HTMLInputElement>('[data-draft-file]')!
   let disposed=false

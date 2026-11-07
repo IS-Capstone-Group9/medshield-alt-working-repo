@@ -6,6 +6,7 @@ import { installCurrentResearchPanel } from '@/services/api/current-research-pan
 import { installTournamentResearch } from '@/services/api/tournament-research'
 import { installAbcResearch } from '@/services/api/abc-research-panel'
 import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
+import { installDashboardPageLayout } from '@/services/api/page-layout'
 import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
 import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
 import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
@@ -74,6 +75,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
+    let disposePageLayout: () => void = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
     const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
@@ -120,6 +122,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
 
     // Ensure robust Chart constructor resolution
     ;(window as any).Chart = (window as any).Chart || ChartConstructor
+    // Next renames its local font, so read the resolved family instead of naming it here.
+    const chartFont = document.body && typeof window.getComputedStyle === 'function' ? window.getComputedStyle(document.body).fontFamily : ''
+    if (chartFont && ChartConstructor.defaults?.font) ChartConstructor.defaults.font.family = chartFont
 
     root.innerHTML = MEDSHIELD_MARKUP
     enhanceDashboardContent(root)
@@ -177,6 +182,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeRegionalForecastResearch = installRegionalForecastResearch(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
+        disposePageLayout = installDashboardPageLayout(root)
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
@@ -241,6 +247,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeDiagnostics()
       disposeOverviewComparison()
       disposeAnalyticsOutputs()
+      disposePageLayout()
       setPortalContainer(null)
       for (const { target, type, listener, options } of activeListeners) {
         target.removeEventListener(type, listener, options)

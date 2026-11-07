@@ -57,6 +57,22 @@
 @media (prefers-reduced-motion: reduce) {
   .dashboard-loading-spinner { animation: none; }
 }
+/* One spacing and text scale for shared layout. Panel-specific rules migrate as they are touched. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+}
 :root,
 :root[data-theme="light"] {
   --bg-base: #e8f1f7;
@@ -400,8 +416,8 @@ body .topbar {
 }
 .kpi-card {
   position: relative !important;
-  min-height: 136px;
-  padding: 20px 22px 18px 22px !important;
+  min-height: 0;
+  padding: var(--space-3) var(--space-4) !important;
   background: #FFFFFF !important;
   border: 1px solid var(--border) !important;
   border-radius: 12px !important;
@@ -925,7 +941,7 @@ body .topbar {
   flex-wrap: wrap;
 }
 #page-sales-data .sales-section-heading h3 { margin: 0; color: var(--text-primary); font-size: 13px; font-weight: 700; }
-#page-sales-data .sales-section-heading p { margin: 4px 0 0; color: var(--text-secondary); font-size: 11px; line-height: 1.4; }
+#page-sales-data .sales-section-heading p { margin: 4px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.4; }
 #page-sales-data .sales-inline-field { display: flex; align-items: center; gap: 8px; min-width: 0; }
 #page-sales-data .sales-inline-field label { white-space: nowrap; }
 #page-sales-data .sales-inline-field select { width: auto; }
@@ -1440,7 +1456,7 @@ body.nav-collapsed .logout-text {
 .kpi-grid {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
-  gap: 16px !important;
+  gap: var(--space-3) !important;
 }
 
 .kpi-value {
@@ -1460,7 +1476,7 @@ body.nav-collapsed .logout-text {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  padding: 20px 22px;
+  padding: var(--space-4) var(--space-5);
   background: #FFFFFF !important;
   border: 1px solid var(--border) !important;
   border-radius: 12px;
@@ -2137,4 +2153,108 @@ body.nav-collapsed .sidebar-account-content {
   body .kpi-tag, body .chart-badge { white-space: normal !important; overflow-wrap: anywhere; max-width: 100%; }
   body .chart-card { min-width: 0 !important; }
   body .data-freshness-bar { flex-wrap: wrap !important; overflow-wrap: anywhere; }
+}
+.dashboard-supporting-evidence {
+  margin-block: var(--space-4, 16px);
+  min-width: 0;
+}
+
+#page-overview > .dashboard-supporting-evidence {
+  margin-block: 0;
+}
+
+/* For text the page header already shows: kept for assistive technology and the header's readout. */
+.dashboard-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+/* Labels and notes stay readable at 12px; only shared classes are listed here. */
+.medshield-root :is(.chart-subtitle, .kpi-label, .kpi-sub, .hero-label, .hero-sub, .chart-badge, .status-pill, .sales-note, .uploaded-data-copy, .uploaded-data-status, .scenario-chip, .sales-primary-button, .sales-secondary-button, .uploaded-data-page-button, .btn, .figure-note, .overview-calendar-key),
+.medshield-root .content :is(th, label, legend),
+/* Status and evidence labels follow the 12px floor; so do tables and disclosures on phones. */
+#page-sales-data .sales-status-label,
+#page-sales-data .sales-row-evidence,
+#page-sales-data .sales-quality { font-size: 12px !important; }
+@media (max-width: 700px) {
+  .medshield-root td,
+  .medshield-root summary { font-size: 12px !important; }
+}
+
+#salesReconciliationStatus {
+  font-size: var(--text-xs) !important;
+}
+
+/* A chart already sits on a card, so a second box around the plot only adds noise. */
+.medshield-root .chart-card .chart-wrap {
+  background: transparent;
+  border: 0;
+}
+
+.medshield-root .forecast-chart-wrap {
+  height: 300px;
+}
+
+.dashboard-supporting-evidence > summary {
+  padding: var(--space-3, 12px) var(--space-4, 16px);
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--text-primary);
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 10px);
+  font-weight: 600;
+}
+
+.dashboard-supporting-evidence > summary:focus-visible {
+  outline: 2px solid var(--accent, #117c80);
+  outline-offset: 2px;
+}
+
+.dashboard-supporting-evidence[open] > summary {
+  margin-bottom: var(--space-4, 16px);
+}
+
+.overview-chart-detail > summary {
+  cursor: pointer;
+  font-size: var(--text-xs, 12px);
+}
+
+.nav-evidence-label {
+  margin: var(--space-4, 16px) var(--space-3, 12px) var(--space-2, 8px);
+  color: #d5e4ec;
+  font-size: var(--text-xs, 12px);
+  font-weight: 600;
+}
+
+body.nav-collapsed .nav-evidence-label {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  #page-overview #overviewAnalyticsSections {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4, 16px);
+  }
+}
+
+@media (max-width: 480px) {
+  #page-overview .overview-decision-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--space-2, 8px);
+  }
+
+  #page-overview .overview-decision-kpis .kpi-card {
+    padding: var(--space-3, 12px);
+  }
+
+  #page-overview .overview-decision-kpis .kpi-value {
+    font-size: clamp(16px, 4.6vw, 22px);
+    overflow-wrap: anywhere;
+  }
 }

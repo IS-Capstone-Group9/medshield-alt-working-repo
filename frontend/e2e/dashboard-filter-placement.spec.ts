@@ -39,18 +39,13 @@ for (const width of [390, 1440]) {
   })
 }
 
-test('reading guide is idempotent and keeps original and proposed objective credit separate', async ({ page }) => {
+test('reading guide is idempotent and Help omits capstone scoring', async ({ page }) => {
   const count = await page.locator('[data-analytics-reading]').count()
   await page.evaluate(installAnalyticsReadingGuide, await page.$('body') as any)
   expect(await page.locator('[data-analytics-reading]').count()).toBe(count)
   await page.locator('#helpGuidanceModal').evaluate(node => { (node as HTMLElement).style.display = 'flex' })
-  const status = page.locator('[data-objective-status]')
-  await status.locator('summary').click()
-  await expect(status.locator('p')).toBeVisible()
-  await expect(status).toContainText('12.5/33 (37.9%)')
-  await expect(status).toContainText('proposed 25/25 technical delivery checklist is separate')
-  await expect(status).toContainText('Adviser approval of this amendment is not recorded')
-  for (const objective of ['SO1', 'SO2', 'SO3', 'SO4', 'SO5']) await expect(status).toContainText(objective)
+  await expect(page.locator('#helpGuidanceModal')).toBeVisible()
+  await expect(page.locator('[data-objective-status]')).toHaveCount(0)
 })
 
 test.beforeEach(async ({ page }) => {
@@ -86,9 +81,8 @@ test('filters belong above dashboard content and retain period and navigation be
   })
   await expect(page.locator('.topbar select')).toHaveCount(0)
   await expect(page.locator('.content > #filterBar')).toBeVisible()
-  const welcome = await page.locator('#overviewWelcomeHeading').boundingBox()
-  const filters = await page.locator('#filterBar').boundingBox()
-  expect(welcome!.y + welcome!.height).toBeLessThan(filters!.y)
+  // The topbar shows the page title, so this heading is for assistive technology and precedes the filters in reading order.
+  await expect(page.locator('.content > #overviewWelcomeHeading + #filterBar')).toHaveCount(1)
   await expect(page.getByRole('region', { name: 'Analysis filters' })).toBeVisible()
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await expect(page.locator('#customDateStart')).toBeVisible()
@@ -124,6 +118,7 @@ test('overview calendar and trend retain observed values, negative sales and mis
     app.buildCharts()
     app.buildCharts()
   })
+  await page.locator('#overviewSalesDetails > summary').click()
   await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-01: ₱100 observed net sales"]')).toBeVisible()
   await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
   await expect(page.locator('#overviewCalendarMethod')).toContainText('All Time')
@@ -152,7 +147,7 @@ test('filter card fits a narrow screen including custom dates', async ({ page },
     expect(box!.x).toBeGreaterThanOrEqual(0)
     expect(box!.x + box!.width).toBeLessThanOrEqual(375)
   }
-  await page.locator('#dashboardFilterTitle').click()
+  await page.locator('#dashboardFilterSummary').click()
   await expect(page.locator('#overviewBaselineChart')).toBeVisible()
   const chartSize = await page.locator('#overviewBaselineChart').boundingBox()
   expect(chartSize!.width).toBeLessThanOrEqual(375)

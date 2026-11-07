@@ -88,6 +88,17 @@ async function openPage(page: Page, name: string) {
     await expect.poll(inViewport, { timeout: 1000 }).toBe(true)
   }).toPass({ timeout: 10000, intervals: [250] })
   await target.click({ timeout: 10000 })
+  if (name === 'forecast' || name === 'products') {
+    const research = page.locator(name === 'forecast' ? '#forecastResearchDetails' : '#productResearchDetails')
+    if (!await research.evaluate((details: HTMLDetailsElement) => details.open)) {
+      await research.locator('> summary').click()
+    }
+  }
+}
+
+async function openForecastEvidence(page: Page, selector: string) {
+  const panel = page.locator(`#forecastResearchDetails > details:has(${selector})`)
+  if (await panel.getAttribute('open') === null) await panel.locator('> summary').click()
 }
 
 test('live existing gateway evidence readouts retain scope, keyboard access and narrow-screen fit', async ({ page }, info) => {
@@ -110,11 +121,13 @@ test('live existing gateway evidence readouts retain scope, keyboard access and 
   const unitResponse = page.waitForResponse(response => response.url().includes('/api/sales/unit-baseline-research') && response.ok())
   await openPage(page, 'forecast')
   const [tournament, unit] = await Promise.all([tournamentResponse.then(r => r.json() as Promise<TournamentResearch>), unitResponse.then(r => r.json() as Promise<UnitResearch>)])
+  await openForecastEvidence(page, '[data-tournament-understandingbox]')
   await expect(page.locator('[data-tournament-understandingbox]')).toBeVisible({ timeout: 90000 })
-  await expect(page.locator('#unitResearchUnderstandingBox')).toBeVisible({ timeout: 90000 })
   const selected = tournament.selections.find(selection => selection.lead_months === 1)!.model_id
   const group = tournament.groups.find(row => row.stage === 'development' && row.lead_months === 1 && row.model_id === selected)!
   await expect(page.locator('[data-tournament-understanding]')).toContainText(`₱${group.mae!.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`)
+  await openForecastEvidence(page, '#unitResearchUnderstandingBox')
+  await expect(page.locator('#unitResearchUnderstandingBox')).toBeVisible({ timeout: 90000 })
   await page.locator('#unitResearchChartDetails > summary').click()
   await expect(page.locator('#unitResearchMethod')).toBeVisible()
   await page.selectOption('#unitResearchMethod', 'mean_3')
@@ -129,6 +142,7 @@ test('live existing gateway evidence readouts retain scope, keyboard access and 
       await openPage(page, tab)
       const selectors = tab === 'products' ? ['[data-abc-understandingbox]'] : ['[data-tournament-understandingbox]', '#unitResearchUnderstandingBox']
       for (const selector of selectors) {
+        if (tab === 'forecast') await openForecastEvidence(page, selector)
         const note = page.locator(selector)
         const summary = note.locator('summary')
         await summary.focus()
@@ -160,6 +174,7 @@ test('live panel failures and source changes clear all model understanding reado
   ]
   for (const panel of panels) {
     await openPage(page, panel.tab)
+    if (panel.tab === 'forecast') await openForecastEvidence(page, panel.box)
     await expect(page.locator(panel.box)).toBeVisible({ timeout: 90000 })
     await page.route(panel.endpoint, route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"Browser-only source failure probe"}' }))
     await page.locator(panel.reload).click()

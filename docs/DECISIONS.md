@@ -69,3 +69,20 @@ contract dimensions fail explicitly. The combined value is a recorded arithmetic
 sum with unverified economic additivity. UI authorization does not establish no
 overlap or financial release approval. Separate review pages remain optional.
 See [actual implementation and evidence](../outputs/unified_sales_scope_20261027/README.md).
+
+## 011. Show primary dashboard evidence first
+
+Keep the question, decision limits and primary output visible on entry.
+Use native disclosures for supporting charts and research. Keep evidence
+status next to the applicable result and retain access to source exports.
+Use the existing gateway data, publication gates and planning acknowledgement.
+See [dashboard output contracts](ANALYTICS_TAB_OUTPUTS.md).
+
+## 012. Accept the remaining dashboard reading targets
+
+Accept the measured results of the dashboard simplification without further
+trimming. Six pages stay above the per-page 50% word cut, charts start at 789px
+on Sales and 696px on Products, and View Sales Data's first KPI starts at 658px.
+Further cuts would risk evidence labels or remove controls. The user accepted
+this on 7 November 2026. See the
+[verification packet](../outputs/ui_simplification_20261107/README.md).

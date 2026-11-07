@@ -62,7 +62,7 @@ export function installRegionalForecastResearch(root:HTMLElement):()=>void{
   <div class="regional-php-chart" hidden><canvas data-regional-php-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
   <div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
   <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
-  <p data-regional-php-source></p><p data-regional-php-limits></p>`
+  <details><summary>Source and limitations</summary><p data-regional-php-source></p><p data-regional-php-limits></p></details>`
   host.before(panel)
   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-regional-php-'+name+']')!
   const region=el<HTMLSelectElement>('region'),stage=el<HTMLSelectElement>('stage'),lead=el<HTMLSelectElement>('lead'),model=el<HTMLSelectElement>('model'),reload=el<HTMLButtonElement>('reload'),download=el<HTMLButtonElement>('export')

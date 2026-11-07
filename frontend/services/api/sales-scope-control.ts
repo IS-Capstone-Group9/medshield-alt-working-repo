@@ -8,7 +8,7 @@ const UNRECONCILED_WARNING='Unreconciled recorded sum. Contract overlap and addi
 
 /** Keep both presentations and the persistent KPI context on the same request state. */
 export function updateSalesScopeStatus(root:HTMLElement,message:string,state:'loading'|'ready'|'unavailable'='ready') {
-  root.querySelectorAll<HTMLElement>('[data-financial-scope-description]').forEach(node=>{node.textContent=message})
+  root.querySelectorAll<HTMLElement>('[data-financial-scope-description]').forEach(node=>{node.textContent=message;node.dataset.scopeState=state})
   const status=root.querySelector<HTMLElement>('#salesScopeContextStatus')
   if(status) status.textContent=state==='loading'?'Loading…':state==='unavailable'?'Unavailable':''
 }
@@ -50,7 +50,7 @@ export function installSalesScopeControl(root:HTMLElement,listeners:ListenerReco
     selects.push(select)
     const description=document.createElement('p');description.id=descriptionId
     description.setAttribute('data-financial-scope-description','');description.setAttribute('role','status')
-    description.textContent=SCOPE_GUIDANCE
+    description.textContent=SCOPE_GUIDANCE;description.dataset.scopeState='guidance'
     const onChange=()=>change(select.value as FinancialScope)
     select.addEventListener('change',onChange)
     listeners.push({target:select,type:'change',listener:onChange})

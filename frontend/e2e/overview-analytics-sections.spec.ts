@@ -38,8 +38,11 @@ for (const width of [1440, 824, 390]) {
       return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom, padding: getComputedStyle(node).padding }
     }))
     expect(cards.every(card => card.x >= 0 && card.right <= width)).toBe(true)
-    expect(cards.every(card => card.padding === (width <= 540 ? '20px' : '24px'))).toBe(true)
-    if (width > 900) {
+    expect(cards.every(card => card.padding === '16px')).toBe(true)
+    if (width >= 1280) {
+      expect(new Set(cards.map(card => card.y)).size).toBe(1)
+      expect(new Set(cards.map(card => card.bottom)).size).toBe(1)
+    } else if (width > 900) {
       expect(cards[0].y).toBe(cards[1].y)
       expect(cards[0].bottom).toBe(cards[1].bottom)
       expect(cards[2].y - cards[0].bottom).toBe(24)
@@ -54,8 +57,15 @@ for (const width of [1440, 824, 390]) {
 }
 
 test('summaries preserve observed zero, gaps, selected scope and unavailable forecasts', async ({ page }) => {
+  await expect(page.locator('#overviewBaselineChart')).toBeVisible()
+  await expect(page.locator('#overview-descriptive-chart')).toBeHidden()
+  await expect(page.locator('#overview-diagnostic-chart')).toBeHidden()
+  await page.locator('.overview-chart-detail:has(#overview-descriptive-chart) > summary').press('Enter')
   await expect(page.locator('#overview-descriptive-chart')).toBeVisible()
+  await page.locator('.overview-chart-detail:has(#overview-diagnostic-chart) > summary').press('Enter')
+  await expect(page.locator('#overview-descriptive-chart')).toBeHidden()
   await expect(page.locator('#overview-diagnostic-chart')).toBeVisible()
+  await page.locator('.overview-chart-detail:has(#overview-prescriptive-chart) > summary').press('Enter')
   await expect(page.locator('#overview-prescriptive-chart')).toBeVisible()
   const values = await page.evaluate(() => ['descriptive', 'diagnostic'].map(key => {
     const chart = (window as any).Chart.getChart(document.getElementById('overview-' + key + '-chart'))
@@ -119,6 +129,8 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
   }))
   await page.getByRole('button', { name: 'Refresh forecast chart', exact: true }).click()
   await expect(page.locator('#page-overview')).toBeVisible()
+  const preview = page.locator('.overview-chart-detail:has(#overviewForecastChart)')
+  if (await preview.getAttribute('open') === null) await preview.locator('> summary').click()
   await expect(page.locator('#overviewForecastChart')).toBeVisible()
   const chart = await page.evaluate(() => {
     const small = (window as any).Chart.getChart('overviewForecastChart')
@@ -139,7 +151,7 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
   expect(bounds!.height).toBeGreaterThan(200)
   await page.locator('#overviewAnalyticsSections').screenshot({ path: testInfo.outputPath('loaded-forecast.png'), style: '.topbar { visibility: hidden !important; }' })
   await expect(page.locator('#overview-predictive-output')).toContainText('Past forecasts missed by 20% of the observed total (3 scored observations checked)')
-  await expect(page.locator('#overview-predictive-output')).toContainText('First available unpublished baseline estimate: 2025-05 · 100 PHP')
+  await expect(page.locator('#overview-predictive-limit')).toContainText('First available unpublished baseline estimate: 2025-05 · 100 PHP')
   await expect(page.locator('#overview-predictive-limit')).toContainText('Private')
   await page.evaluate(() => (window as any).setForecastValidationData(null, 'Source failed'))
   await expect(page.locator('#overviewForecastChart')).toBeHidden()

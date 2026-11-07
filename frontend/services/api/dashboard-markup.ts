@@ -82,13 +82,15 @@ export const DATABRICKS_SOURCE_PAGE = `
     <p id="sourcePageStatus" role="status">Source verification pending.</p>
     <button id="sourceRecheck" class="sales-primary-button" type="button" aria-describedby="sourceRecheckHelp">Recheck source</button>
     <p id="sourceRecheckHelp">Reloads this dashboard to check its configured data source. Save any entered scenario inputs first.</p>
-    <p>Sales files are loaded through the controlled Databricks pipeline. Authorized users can submit a separate review candidate below when intake is configured.</p>
+    <p>Authorized users can submit sales files for review when intake is configured.</p>
+    <details><summary>How sales data is reviewed</summary>
     <ol class="source-ingestion-steps">
       <li>The data operator validates files and preserves the source evidence.</li>
       <li>The pipeline prepares candidate records and runs quality checks.</li>
       <li>Reviewers resolve data issues and record the required release decisions.</li>
     </ol>
-    <p>New candidate data is shown only after it is available through the gateway. Pipeline checks do not grant business approval.</p>
+    </details>
+    <p>Candidate data appears after it reaches the gateway. Business approval is separate.</p>
     <details><summary>Current source evidence</summary><p id="sourcePageEvidence">Release identity unavailable.</p></details>
   </section>`
 

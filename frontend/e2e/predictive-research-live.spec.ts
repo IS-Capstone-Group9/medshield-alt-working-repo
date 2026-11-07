@@ -30,7 +30,7 @@ test('current Forecast omits retired research and never requests its unavailable
   await expect(page.locator('[data-forecast-validation]')).toBeVisible()
   await expect(page.locator('#page-forecast > [data-analytics-reading] h2')).toHaveText('Review the sales outlook and past forecast errors')
   await expect(page.locator('#page-forecast > [data-analytics-reading]')).toContainText('Previously inspected errors do not establish future accuracy')
-  await expect(page.locator('[data-objective-status]')).toContainText('12.5/33 (37.9%)')
+  await expect(page.locator('[data-objective-status]')).toHaveCount(0)
   expect(retiredRequests).toEqual([])
   expect(responses.filter(response => response.status >= 400)).toEqual([])
   for(const path of ['/api/forecasts','/api/sales/forecast-validation','/api/sales/external-regression',

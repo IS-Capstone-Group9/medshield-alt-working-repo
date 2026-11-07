@@ -114,6 +114,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect(salesDeepDive).not.toBeVisible();
     await page.selectOption('#planSector', 'Private');
     await expect(page.locator('#planInputs tbody tr')).toHaveCount(5, { timeout: 20000 });
+    await page.locator('#planSalesContribution > summary').click();
     await expectChartRendered(page, 'planParetoChart');
     await expect(page.locator('#planExport')).toBeDisabled();
 

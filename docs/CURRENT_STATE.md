@@ -1,5 +1,28 @@
 # MedShield Current State
 
+## Dashboard layout continuation — 7 November 2026
+
+Overview, Forecast and Products now show one initial chart. Supporting
+charts and research open on demand, with one Forecast study open at a
+time. An earlier manual authenticated audit confirmed these chart counts
+and sampled desktop and phone layouts.
+
+A later density pass moved KPIs and charts higher, cut header rows and
+applied a 12px text floor. Live measurement against `36aa42b` shows all
+six page-height targets met, for example Forecast 6,682 to 1,663px and
+Overview 5,416 to 1,592px, and 54% fewer visible words overall. Sampled
+KPIs, chart data, tables and CSVs are identical, and the live visual,
+accessibility and system suites pass. The user accepted the remaining
+misses in [decision 012](DECISIONS.md): six pages stay above the per-page 50%
+word cut, charts start at 789px on Sales and 696px on Products against 650px,
+and View Sales Data's first KPI starts at 658px against 480px. The user
+opted to skip the client walkthrough. Help no
+longer shows the objectives section, so the 12.5/33 assessment, the
+proposed 25/25 checklist and the unrecorded adviser approval are stated
+only in this document and the capstone records.
+See [the dashboard audit](TESTING.md#dashboard-layout-audit--7-november-2026)
+and the [verification packet](../outputs/ui_simplification_20261107/README.md).
+
 ## Phase 5 local technical verification — 6 November 2026
 
 The [Phase 5 packet](../outputs/improvement_phase5_20261106/README.md) records 67 frontend fixture cases (65 affected plus two environment-login checks), 100 backend cases and 35 offline Python cases passing, along with frontend/backend types, lint, bindings, cancellation and frozen-study integrity. Five authenticated Forecast loads pass in 9.020–15.513 seconds, all observed gateway GETs 200 and no retired-route request. All eight direct numerical repeat checks and prior source-identity checks pass after repairing two omitted metadata fields in the checking harness; the initial failed receipt is retained. Both owned service trees stopped, ports 3000/5000 free. Test-helper login fallbacks were removed; login requires temporary environment variables. No source/model activation, accuracy improvement, approval, formal score or deployment change. Separate reviewer/user-role acceptance, D1/D2/D3, source/catalog inputs and prospective gates keep the overall project open.

@@ -1,5 +1,6 @@
 type Control = { label: string; selector: string }
-type Reading = { label: string; selectors: string[] }
+// includeCollapsed: the panel keeps this reading in a closed method note, so the header is where it shows.
+type Reading = { label: string; selectors: string[]; includeCollapsed?: boolean }
 type TabPresentation = {
   page: string; name: string; evidence: string; question: string; scope: string
   readings: Reading[]; outputs: Control[]; sections: Control[]; interpretation: string
@@ -18,6 +19,8 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     sections: [
       { label: 'Explore sales patterns', selector: '#overviewBaselineChart' },
       { label: 'Review the four analytics outputs', selector: '#overviewAnalyticsSections' },
+      { label: 'Open sales change by buyer sector', selector: '#overviewSectorDetails' },
+      { label: 'Open more sales patterns and coverage', selector: '#overviewSalesDetails' },
     ],
     interpretation: 'Observation coverage describes recorded months. Forecast evidence is a separate evaluation; planning readiness does not calculate a purchase order.',
   },
@@ -27,8 +30,8 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     scope: 'Use the seven output tabs below. Disease & weather and Territory baseline state their own historical controls.',
     readings: [
       { label: 'Selected output', selectors: ['#salesOutputScope'] },
-      { label: 'Current finding', selectors: [
-        '#diagnosticStatus', '#so1Summary', '#so1FinancialSummary', '#so1Status',
+      { label: 'Current finding', includeCollapsed: true, selectors: [
+        '#salesTrendReading', '#diagnosticStatus', '#so1Summary', '#so1FinancialSummary', '#so1Status',
         '#salesMovementCaption', '#heatmapInsight', '#heatmapStatus',
         '#descriptiveStlPanel > p[role="status"]', '#regContextSummary', '#regStatus',
       ] },
@@ -57,6 +60,8 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     ],
     sections: [
       { label: 'Inspect product contribution', selector: '#productPriorityScope' },
+      { label: 'Open commercial review', selector: '#productCommercialDetails' },
+      { label: 'Open ABC classifier research', selector: '#productResearchDetails' },
       { label: 'Read the product table', selector: '#productTable' },
     ],
     interpretation: 'Pareto and descriptive ABC use the declared positive-sales population before display filtering. A source label is not automatically a verified SKU; classifier performance does not authorize procurement.',
@@ -82,7 +87,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     scope: 'Check target, unit, evaluation window and actual lead. Fixed company, regional and unit research use their own controls.',
     readings: [
       { label: 'Model evaluation', selectors: ['#forecastTakeaway', '#forecastStatus', '[data-tournament-status]'] },
-      { label: 'Evaluation scope', selectors: ['#forecastEvaluationScope', '#unitResearchStatus'] },
+      { label: 'Evaluation scope', selectors: ['#forecastEvaluationScope', '#unitResearchStatus'], includeCollapsed: true },
     ],
     outputs: [
       { label: 'Forecast evaluation CSV', selector: '#forecastExport' },
@@ -93,6 +98,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     sections: [
       { label: 'Read forecast errors', selector: '#forecastMetrics' },
       { label: 'Inspect target dates', selector: '#forecastCalendar' },
+      { label: 'Open historical forecast research', selector: '#forecastResearchDetails' },
     ],
     interpretation: 'PHP sales and ampoules are different targets. Lower error must be judged on comparable cases; unavailable models are not zero-error models. Historical evaluation is not an approved operating forecast.',
   },
@@ -164,25 +170,35 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
 ]
 
 export const ANALYTICS_OUTPUT_HUB_STYLE = [
-  '.analytics-output-hub { margin: 0 0 24px; padding: 20px 22px; border: 1px solid var(--border); border-radius: var(--radius-md, 10px); background: var(--bg-surface); color: var(--text-primary); min-width: 0; }',
-  '.analytics-output-hub__evidence { margin: 0 0 6px; font-size: 11px; font-weight: 700; color: var(--accent, #117c80); }',
-  '.analytics-output-hub h2 { font-size: 20px; line-height: 1.35; margin: 0 0 8px; }',
-  '.analytics-output-hub__scope, .analytics-output-hub details p, .analytics-output-hub__export-note { font-size: 12px; line-height: 1.6; color: var(--text-secondary); margin: 0; }',
-  '.analytics-output-hub__readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }',
-  '.analytics-output-hub__reading { border-left: 3px solid var(--border); padding-left: 12px; min-width: 0; }',
-  '.analytics-output-hub dt { font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }',
-  '.analytics-output-hub dd { font-size: 13px; line-height: 1.55; margin: 0; overflow-wrap: anywhere; }',
-  '.analytics-output-hub__actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }',
-  '.analytics-output-hub button { border: 1px solid var(--border); border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 12px; line-height: 1.4; padding: 9px 12px; cursor: pointer; min-height: 38px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }',
-  '.analytics-output-hub button:hover:not(:disabled) { border-color: var(--accent, #117c80); color: var(--accent, #117c80); }',
-  '.analytics-output-hub button:focus-visible, .analytics-output-hub summary:focus-visible { outline: 2px solid var(--accent, #117c80); outline-offset: 3px; }',
-  '.analytics-output-hub button:disabled { opacity: .55; cursor: not-allowed; }',
-  '.analytics-output-hub__summary { font-weight: 700 !important; }',
-  '.analytics-output-hub details { margin-top: 13px; border-top: 1px solid var(--border); padding-top: 11px; }',
-  '.analytics-output-hub summary { cursor: pointer; font-size: 12px; font-weight: 600; }',
-  '.analytics-output-hub details p { margin-top: 8px; }',
-  '.analytics-output-hub__export-note { margin-top: 10px; }',
-  '@media (max-width: 700px) { .analytics-output-hub { padding: 18px; margin-bottom: 20px; } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__readings { grid-template-columns: 1fr; } .analytics-output-hub button { min-height: 44px; } }',
+  '.analytics-output-hub { margin: 0 0 var(--space-3, 12px); padding: var(--space-4, 16px) var(--space-5, 20px); border: 1px solid var(--border); border-radius: var(--radius-md, 10px); background: var(--bg-surface); color: var(--text-primary); min-width: 0; }',
+  '.analytics-output-hub__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4, 16px); }',
+  '.analytics-output-hub__heading > div { min-width: 0; }',
+  '.analytics-output-hub__evidence { margin: 0 0 var(--space-1, 4px); font-size: 12px; font-weight: 600; color: var(--accent, #117c80); }',
+  '.analytics-output-hub h2 { font-size: 20px; line-height: 1.3; margin: 0; }',
+  '.analytics-output-hub details p, .analytics-output-hub__export-note { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin: 0; }',
+  '.analytics-output-hub__readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4, 16px); margin: var(--space-3, 12px) 0; }',
+  '.analytics-output-hub__reading { border-left: 3px solid var(--border); padding-left: var(--space-3, 12px); min-width: 0; }',
+  '.analytics-output-hub dt { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-1, 4px); }',
+  '.analytics-output-hub dd { font-size: 14px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }',
+  '.analytics-output-hub__menu { position: relative; flex: none; }',
+  '.analytics-output-hub__menu > summary { list-style: none; display: inline-flex; align-items: center; gap: var(--space-2, 8px); min-height: 38px; padding: var(--space-2, 8px) var(--space-3, 12px); border: 1px solid var(--border-strong, var(--border)); border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }',
+  '.analytics-output-hub__menu > summary::-webkit-details-marker { display: none; }',
+  ".analytics-output-hub__menu > summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }",
+  '.analytics-output-hub__menu[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }',
+  '.analytics-output-hub__menu-panel { position: absolute; right: 0; z-index: 20; width: 300px; max-width: calc(100vw - 48px); margin-top: var(--space-1, 4px); padding: var(--space-2, 8px); display: grid; gap: var(--space-1, 4px); border: 1px solid var(--border); border-radius: var(--radius-md, 10px); background: var(--bg-surface); box-shadow: var(--shadow-md, 0 6px 16px rgba(15, 23, 42, .12)); }',
+  '.analytics-output-hub__menu-label { margin: var(--space-1, 4px) var(--space-2, 8px) 0; font-size: 12px; font-weight: 600; color: var(--text-secondary); }',
+  '.analytics-output-hub button { border: 0; border-radius: 6px; background: transparent; color: var(--text-primary); font: inherit; font-size: 13px; line-height: 1.4; padding: var(--space-2, 8px); cursor: pointer; min-height: 36px; width: 100%; overflow-wrap: anywhere; text-align: left; }',
+  '.analytics-output-hub button:hover:not(:disabled) { background: var(--bg-subtle, rgba(17, 124, 128, .08)); color: var(--accent, #117c80); }',
+  '.analytics-output-hub button:focus-visible, .analytics-output-hub summary:focus-visible { outline: 2px solid var(--accent, #117c80); outline-offset: 2px; }',
+  '.analytics-output-hub button:disabled { color: var(--text-secondary); opacity: .7; cursor: not-allowed; }',
+  '.analytics-output-hub__summary { font-weight: 600 !important; }',
+  '.analytics-output-hub__export-note { padding: var(--space-1, 4px) var(--space-2, 8px); font-size: 12px; }',
+  '.analytics-output-hub__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2, 8px) var(--space-4, 16px); flex: none; max-width: 100%; }',
+  '.analytics-output-hub__more > details:not(.analytics-output-hub__menu) { position: relative; }',
+  '.analytics-output-hub__more > details:not(.analytics-output-hub__menu) > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary); }',
+  '.analytics-output-hub__popover { position: absolute; right: 0; z-index: 20; width: 380px; max-width: calc(100vw - 48px); margin-top: var(--space-1, 4px); padding: var(--space-3, 12px); display: grid; gap: var(--space-2, 8px); border: 1px solid var(--border); border-radius: var(--radius-md, 10px); background: var(--bg-surface); box-shadow: var(--shadow-md, 0 6px 16px rgba(15, 23, 42, .12)); }',
+  '.analytics-output-hub__popover a { font-size: 13px; }',
+  '@media (max-width: 700px) { .analytics-output-hub { padding: var(--space-4, 16px); } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__heading { flex-direction: column; gap: var(--space-2, 8px); } .analytics-output-hub__more { justify-content: flex-start; flex: 1 1 auto; } .analytics-output-hub__menu-panel, .analytics-output-hub__popover { left: 0; right: auto; } .analytics-output-hub__readings { grid-template-columns: 1fr; gap: var(--space-3, 12px); } .analytics-output-hub button { min-height: 44px; } }',
 ].join('\n')
 
 const installations = new WeakMap<HTMLElement, () => void>()
@@ -209,6 +225,9 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
   const pendingRefreshes = new Set<() => void>()
   const visible = (element: HTMLElement | null): element is HTMLElement =>
     Boolean(element?.isConnected && !element.closest('[hidden], [aria-hidden="true"]') && element.getClientRects().length)
+  // A closed disclosure still has layout rects, so a finding inside one is not "displayed".
+  // Exports stay reachable from there: they act on the current panel state, not on what is on screen.
+  const displayed = (element: HTMLElement | null): element is HTMLElement => visible(element) && element.checkVisibility()
   const sourceReady = () => !disposed && root.dataset.sourceState === 'ready'
   const setText = (element: HTMLElement, value: string) => {
     if (element.textContent !== value) element.textContent = value
@@ -247,10 +266,15 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       readings.append(item)
       return { reading, value }
     })
+    const menu = document.createElement('details')
+    menu.className = 'analytics-output-hub__menu'
+    const menuTitle = document.createElement('summary')
+    menuTitle.textContent = 'Exports and links'
     const actions = document.createElement('div')
-    actions.className = 'analytics-output-hub__actions'
+    actions.className = 'analytics-output-hub__menu-panel'
     actions.setAttribute('role', 'group')
     actions.setAttribute('aria-label', definition.name + ' outputs')
+    menu.append(menuTitle, actions)
     const summaryButton = document.createElement('button')
     summaryButton.type = 'button'
     summaryButton.className = 'analytics-output-hub__summary'
@@ -265,6 +289,14 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       actions.append(button)
       return { output, button }
     })
+    const note = document.createElement('p')
+    note.className = 'analytics-output-hub__export-note'
+    note.textContent = 'The summary captures displayed text. Use each source-specific export for full values, identities and method details.'
+    actions.append(note)
+    const jumpLabel = document.createElement('p')
+    jumpLabel.className = 'analytics-output-hub__menu-label'
+    jumpLabel.textContent = 'Go to'
+    actions.append(jumpLabel)
     const sectionButtons = definition.sections.map(section => {
       const button = document.createElement('button')
       button.type = 'button'
@@ -273,38 +305,53 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       actions.append(button)
       return { section, button }
     })
-    const note = document.createElement('p')
-    note.className = 'analytics-output-hub__export-note'
-    note.textContent = 'The summary captures displayed text. Use each source-specific export for full values, identities and method details.'
     const details = document.createElement('details')
+    details.setAttribute('name', 'analytics-help-' + definition.page)
     const detailsTitle = document.createElement('summary')
     detailsTitle.textContent = 'How to interpret these outputs'
     const interpretation = document.createElement('p')
     interpretation.textContent = definition.interpretation
-    details.append(detailsTitle, interpretation)
+    const detailsPanel = document.createElement('div')
+    detailsPanel.className = 'analytics-output-hub__popover'
+    detailsPanel.append(scope, interpretation)
+    details.append(detailsTitle, detailsPanel)
     const glossary = document.createElement('details')
     glossary.id = 'analyticsGlossary-' + definition.page
+    glossary.setAttribute('name', 'analytics-help-' + definition.page)
     const glossaryTitle = document.createElement('summary')
     glossaryTitle.textContent = 'Key terms'
-    glossary.append(glossaryTitle)
+    const glossaryPanel = document.createElement('div')
+    glossaryPanel.className = 'analytics-output-hub__popover'
+    glossary.append(glossaryTitle, glossaryPanel)
     for (const [term, meaning] of ANALYTICS_GLOSSARY) {
       const line = document.createElement('p')
       const label = document.createElement('strong')
       label.textContent = term + ': '
       label.title = meaning
       line.append(label, meaning)
-      glossary.append(line)
+      glossaryPanel.append(line)
     }
     const glossaryLink = document.createElement('a')
     glossaryLink.href = '#' + glossary.id
     glossaryLink.textContent = 'Read key terms'
     glossaryLink.addEventListener('click', () => { glossary.open = true })
-    details.append(glossaryLink)
-    hub.append(evidence, title, scope, readings, actions, note, details, glossary)
+    detailsPanel.append(glossaryLink)
+    const heading = document.createElement('div')
+    heading.className = 'analytics-output-hub__heading'
+    const headingText = document.createElement('div')
+    headingText.append(evidence, title)
+    const more = document.createElement('div')
+    more.className = 'analytics-output-hub__more'
+    more.append(details, glossary, menu)
+    heading.append(headingText, more)
+    hub.append(heading, readings)
     page.prepend(hub)
+    // The diagnostic shortcut is a page action, so it belongs with the other page actions.
+    const shortcut = page.querySelector<HTMLButtonElement>(':scope > [data-diagnostic-shortcut]')
+    if (shortcut) actions.append(shortcut)
 
     const collect = () => fields.map(({ reading }) => {
-      const target = reading.selectors.map(selector => page.querySelector<HTMLElement>(selector)).find(visible)
+      const target = reading.selectors.map(selector => page.querySelector<HTMLElement>(selector)).find(reading.includeCollapsed ? visible : displayed)
       return { label: reading.label, text: target?.textContent?.replace(/\s+/g, ' ').trim() ?? '' }
     })
     const refresh = () => {
@@ -332,19 +379,31 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       const native = button.dataset.analyticsNativeOutput
       if (native) {
         const target = page.querySelector<HTMLButtonElement>(native)
-        if (visible(target) && !target.disabled && target.getAttribute('aria-disabled') !== 'true') target.click()
+        if (visible(target) && !target.disabled && target.getAttribute('aria-disabled') !== 'true') {
+          menu.open = false
+          menuTitle.focus()
+          target.click()
+        }
         return
       }
       const section = button.dataset.analyticsSection
       if (section) {
         const target = page.querySelector<HTMLElement>(section)
         if (!target) return
+        for (let closed = target.closest('details:not([open])'); closed; closed = target.closest('details:not([open])')) (closed as HTMLDetailsElement).open = true
+        menu.open = false
         target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-        if (!target.hasAttribute('tabindex')) target.tabIndex = -1
-        target.focus({ preventScroll: true })
+        const focusTarget = target instanceof HTMLDetailsElement
+          ? target.querySelector<HTMLElement>(':scope > summary') ?? target
+          : target
+        if (focusTarget === target && !target.hasAttribute('tabindex')) target.tabIndex = -1
+        focusTarget.focus({ preventScroll: true })
         return
       }
-      if (!button.dataset.analyticsSummary) return
+      if (!button.dataset.analyticsSummary) {
+        menu.open = false
+        return
+      }
       const current = collect()
       if (!current.some(item => item.text)) return
       const snapshot = {
@@ -367,9 +426,33 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       link.download = 'medshield-' + definition.page + '-displayed-summary.json'
       link.click()
       window.setTimeout(() => URL.revokeObjectURL(url), 0)
+      menu.open = false
+      menuTitle.focus()
     }
     hub.addEventListener('click', click)
-    bindings.push({ hub, refresh, dispose: () => { hub.removeEventListener('click', click); hub.remove() } })
+    const closeOverlays = (event: Event) => {
+      for (const overlay of [menu, details, glossary]) {
+        if (!overlay.open) continue
+        if (event instanceof KeyboardEvent) {
+          if (event.key !== 'Escape') continue
+          const focused = document.activeElement
+          overlay.open = false
+          // Focus falls to the body after a click on a disabled item; other controls keep theirs.
+          if (overlay.contains(focused) || focused === document.body) overlay.querySelector<HTMLElement>(':scope > summary')?.focus()
+        } else if (!overlay.contains(event.target as Node) && event.target !== glossaryLink) {
+          overlay.open = false
+        }
+      }
+    }
+    document.addEventListener('click', closeOverlays)
+    document.addEventListener('keydown', closeOverlays)
+    bindings.push({ hub, refresh, dispose: () => {
+      hub.removeEventListener('click', click)
+      document.removeEventListener('click', closeOverlays)
+      document.removeEventListener('keydown', closeOverlays)
+      if (shortcut?.isConnected) page.prepend(shortcut)
+      hub.remove()
+    } })
     refreshByPage.set(page, refresh)
   }
   const schedule = (refresh?: () => void) => {
@@ -398,7 +481,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
   })
   observer.observe(root, {
     subtree: true, childList: true, characterData: true, attributes: true,
-    attributeFilter: ['class', 'hidden', 'disabled', 'aria-disabled', 'data-source-state'],
+    attributeFilter: ['class', 'hidden', 'disabled', 'aria-disabled', 'data-source-state', 'open'],
   })
   bindings.forEach(binding => binding.refresh())
   const dispose = () => {
