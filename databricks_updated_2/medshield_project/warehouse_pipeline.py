@@ -568,3 +568,74 @@ def derived_marts(facts, regions, signals):
     require(sum((Decimal(r["net_sales"]) for r in territory), Decimal(0)) == located, "Territory mart does not reconcile to located facts")
     return dict(mart_yearly=yearly, mart_yoy=mart_yoy(facts), mart_seasonal=mart_seasonal(facts), mart_territory_monthly=territory,
                 territory_signal_monthly=signal_snapshot(signals))
+
+
+# ---------------------------------------------------------------- Signal indices (decision 012)
+POPULATION_HASH = "d74e41b97e6c9bf2bb34bedebab0a65d8218c63eb759f6f91eeacb84d6829314"
+# Adrian approved these PAGASA stations on 10 November 2026; the other territories have none and use NASA POWER.
+APPROVED_STATIONS = {"PH-PROVINCE-BATANGAS": "Ambulong", "PH-PROVINCE-CAVITE": "Sangley Point", "PH-PROVINCE-CAMARINES-NORTE": "Daet", "PH-PROVINCE-QUEZON": "Tayabas"}
+
+
+def load_population(data, expected_hash=POPULATION_HASH):
+    """Mid-year population per territory and year, from PSA census counts (OpenSTAT 0211A6DAPG0)."""
+    require(hashlib.sha256(data).hexdigest() == expected_hash, "Population reference hash mismatch")
+    rows = list(csv.DictReader(io.StringIO(data.decode("utf-8"))))
+    return {(r["territory_id"], int(r["year"])): (Decimal(r["mid_year_population"]), r["basis"]) for r in rows}
+
+
+def signal_row(base, **fields):
+    row = {name: None for name in SIGNAL_FIELDS}
+    row.update(base)
+    row.update(fields)
+    return row
+
+
+def apply_station_decision(signals):
+    """Approved stations become join-ready; unapproved alternatives are dropped; disease rows keep their own status."""
+    out = []
+    for row in signals:
+        if row["signal_family"] == "WEATHER" and row.get("source") == "PAGASA":
+            approved = APPROVED_STATIONS.get(row["territory_id"])
+            if approved != row.get("station_name"):
+                continue
+            row = dict(row, mapping_status="approved_station_20261110", is_external_join_ready=True)
+        out.append(row)
+    return out
+
+
+def dii_rows(signals, population):
+    """DII = reported cases per 100,000 people (PSA mid-year population). Months without a population stay out."""
+    out = []
+    for row in signals:
+        if row["signal_family"] != "DISEASE":
+            continue
+        people = population.get((row["territory_id"], int(row["calendar_month"][:4])))
+        if not people:
+            continue
+        value = (Decimal(row["signal_value"]) / people[0] * 100000).quantize(SIX)
+        out.append(signal_row(row, signal_family="DISEASE_INTENSITY", signal=f"{row['signal']} DII per 100k", signal_value=format(value, "f"),
+                              unit="reported cases per 100,000 population", source="DOH/PSA", station_name=None,
+                              observation_status=f"population_{people[1]}"))
+    return out
+
+
+def rsi_rows(nasa_rows, regions):
+    """RSI = the NASA POWER rainfall severity proxy (approved as RSI on 10 November 2026). Territories outside the mapping are skipped."""
+    ids = {v["province"]: v["territory_id"] for v in (regions or {}).values()}
+    out = []
+    for row in nasa_rows:
+        territory = ids.get(row["territory"])
+        if territory is None or row.get("rainfall_severity_proxy") is None:
+            continue
+        month = str(row["period_start"])[:7]
+        out.append(signal_row({}, territory_id=territory, calendar_month=month, period=month, signal_family="WEATHER_INDEX", signal="RSI (NASA rainfall severity proxy)",
+                              signal_value=fixed(row["rainfall_severity_proxy"]), unit="index", source="NASA_POWER", observation_status="OBSERVED",
+                              mapping_status="approved_proxy_20261110", is_external_join_ready=True))
+    return out
+
+
+def signals_v2(raw_signals, nasa_rows, population, regions):
+    base = apply_station_decision(signal_snapshot(raw_signals))
+    rows = base + dii_rows(base, population) + rsi_rows(nasa_rows, regions)
+    require(len({(r["territory_id"], r["calendar_month"], r["signal_family"], r["signal"], r["source"], r["station_name"]) for r in rows}) == len(rows), "Duplicate signal rows")
+    return rows

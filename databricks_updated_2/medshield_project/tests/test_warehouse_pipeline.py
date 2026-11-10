@@ -355,6 +355,40 @@ class DerivedMartTests(unittest.TestCase):
         self.assertEqual(Decimal("340.00"), sum(Decimal(r["net_sales"]) for r in marts["mart_yearly"]))
 
 
+class SignalIndexTests(unittest.TestCase):
+    POP = {("PH-PROVINCE-BATANGAS", 2024): (Decimal("2994795"), "census_count")}
+    REGIONS = wp.load_regions((PROJECT / "references/regional_delivery_mapping_4c5f44013464395e.json").read_bytes())
+
+    def raw(self, **fields):
+        base = dict(territory_id="PH-PROVINCE-BATANGAS", period="2024-07", signal_family="DISEASE", signal="Dengue", signal_value=Decimal("359"), unit="cases",
+                    source="DOH", station_name=None, observation_status="OBSERVED", mapping_status="pending", is_external_join_ready=False)
+        base.update(fields)
+        return base
+
+    def test_population_reference_is_pinned_and_covers_all_territories(self):
+        population = wp.load_population((PROJECT / "references/territory_population_2017_2026.csv").read_bytes())
+        self.assertEqual(80, len(population))  # 8 territories x 2017-2026
+        self.assertEqual((Decimal("2994795"), "census_count"), population[("PH-PROVINCE-BATANGAS", 2024)])
+        with self.assertRaisesRegex(wp.PipelineError, "hash mismatch"):
+            wp.load_population(b"x")
+
+    def test_dii_is_cases_per_100k(self):
+        (row,) = wp.dii_rows(wp.signal_snapshot([self.raw()]), self.POP)
+        self.assertEqual(("11.987465", "DISEASE_INTENSITY", False), (row["signal_value"], row["signal_family"], row["is_external_join_ready"]))  # 359 / 2,994,795 x 100,000
+        self.assertEqual([], wp.dii_rows(wp.signal_snapshot([self.raw(period="2030-01")]), self.POP))  # no population, no invented value
+
+    def test_only_approved_stations_become_join_ready(self):
+        rows = wp.apply_station_decision(wp.signal_snapshot([self.raw(signal_family="WEATHER", signal="RAINFALL_TOTAL_MM", source="PAGASA", station_name="Ambulong", signal_value=Decimal("120")),
+                                                             self.raw(territory_id="PH-PROVINCE-QUEZON", signal_family="WEATHER", signal="RAINFALL_TOTAL_MM", source="PAGASA", station_name="Alabat", signal_value=Decimal("90")),
+                                                             self.raw()]))
+        self.assertEqual([("Ambulong", True), (None, False)], [(r["station_name"], r["is_external_join_ready"]) for r in rows])
+
+    def test_rsi_maps_named_territories_and_skips_unmapped(self):
+        rows = wp.rsi_rows([dict(territory="Batangas", period_start="2024-03-01", rainfall_severity_proxy=Decimal("0.4412")),
+                            dict(territory="Metro Manila", period_start="2024-03-01", rainfall_severity_proxy=Decimal("0.5"))], self.REGIONS)
+        self.assertEqual([("PH-PROVINCE-BATANGAS", "2024-03", "0.441200", True)], [(r["territory_id"], r["calendar_month"], r["signal_value"], r["is_external_join_ready"]) for r in rows])
+
+
 class CategoryParityTests(unittest.TestCase):
     ROW = template("r1,2026-10-01,DR-1,Mystery,Bicol,1,10.00,2.00")
 

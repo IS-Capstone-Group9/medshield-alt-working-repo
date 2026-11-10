@@ -120,3 +120,15 @@ rows stay held, not zero-filled. Contract overlap remains unverified, so contrac
 sales fact tables remain in the workspace as history and are not retired or deleted by this decision. This names a technical
 source of record; it is not financial release, SKU/unit or model approval, and dashboard reads did not change.
 See the [audit](../outputs/warehouse_audit_20261107/README.md).
+
+## 012. RSI from NASA POWER, approved PAGASA stations, and DII from PSA population
+
+**Decision (10 November 2026, Adrian):** RSI is the NASA POWER `rainfall_severity_proxy`, labeled as a proxy (2021–2025).
+PAGASA stations approved per territory: Batangas Ambulong, Cavite Sangley Point, Camarines Norte Daet, Quezon Tayabas
+(Alabat not used). Camarines Sur, Laguna and Marinduque have no station and rely on NASA POWER. DII is reported DOH cases
+per 100,000 people, using PSA census counts (OpenSTAT table 0211A6DAPG0: 2015, 2020, 2024) interpolated to mid-year,
+with 2025–2026 extrapolated; each year carries its basis.
+
+**Consequence:** Warehouse table `territory_signal_monthly_v2` (release `5df98130b9ec13ef`) marks approved-station weather
+and RSI rows join-ready. DOH disease and DII rows keep their pending territory status. The source audit tables are not
+rewritten. This approves inputs for analysis, not a forecast model or business decision.

@@ -363,3 +363,44 @@ def run_marts(spark, dbutils):
     summary = {"release_id": latest, "tables": {name: len(rows) for name, rows in marts.items()}, "dashboard_serving_changed": False}
     dbutils.notebook.exit(json.dumps(summary))
     return summary
+
+
+# ---- signal indices v2 (DII, RSI, approved stations)
+NASA_VIEW = "workspace.medshield_gold.vw_weather_nasa_power_monthly_candidate"
+DERIVED_COLUMNS["territory_signal_monthly_v2"] = DERIVED_COLUMNS["territory_signal_monthly"]
+DERIVED_COLUMNS["territory_population_yearly"] = (("territory_id", "string"), ("year", "int"), ("mid_year_population", "decimal"), ("basis", "string"))
+
+
+def read_nasa(spark):
+    return [row.asDict() for row in spark.sql(f"SELECT territory, period_start, rainfall_severity_proxy FROM {NASA_VIEW}").collect()]
+
+
+def load_population(volume):
+    return wp.load_population((Path(volume) / "references" / "territory_population.csv").read_bytes())
+
+
+_base_derived_marts = wp.derived_marts
+
+
+def _derived_with_indices(facts, regions, signals, nasa=None, population=None):
+    marts = _base_derived_marts(facts, regions, signals)
+    if population is not None:
+        marts["territory_signal_monthly_v2"] = wp.signals_v2(signals, nasa or [], population, regions)
+        marts["territory_population_yearly"] = [dict(territory_id=t, year=y, mid_year_population=wp.fixed(v[0]), basis=v[1]) for (t, y), v in sorted(population.items())]
+    return marts
+
+
+def run_marts(spark, dbutils):  # noqa: F811  (extends the earlier definition with indices)
+    for key in ("volume", "release_schema"):
+        dbutils.widgets.text(key, "")
+    volume, release_schema = dbutils.widgets.get("volume"), dbutils.widgets.get("release_schema")
+    require(re.fullmatch(r"[A-Za-z_]\w*\.medshield_warehouse", release_schema or ""), "Invalid release schema")
+    _, latest = current_head(spark, release_schema)
+    require(latest, "No current release")
+    facts = [from_tuple(r, FACT_COLUMNS) for r in spark.table(release_table(release_schema, latest, "fact_sales_line")).collect()]
+    marts = _derived_with_indices(facts, load_regions(volume), read_signals(spark), read_nasa(spark), load_population(volume))
+    for name, columns in DERIVED_COLUMNS.items():
+        create_or_verify(spark, release_table(release_schema, latest, name), marts[name], columns)
+    summary = {"release_id": latest, "tables": {name: len(rows) for name, rows in marts.items()}, "dashboard_serving_changed": False}
+    dbutils.notebook.exit(json.dumps(summary))
+    return summary
