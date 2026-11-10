@@ -492,3 +492,79 @@ def seed_replacement(base_rows, facts, held):
     controls = {"declared_first_month": months[0], "declared_last_month": months[-1], "before": _controls(base_rows), "removed": _controls(base_rows),
                 "added": _controls(facts), "after": _controls(facts), "warnings": warnings}
     return sorted(facts, key=lambda r: (r["calendar_month"], r["sales_line_id"])), controls
+
+
+# ---------------------------------------------------------------- Analytical marts (derived from one release)
+SIGNAL_FIELDS = ("territory_id", "period", "signal_family", "signal", "signal_value", "unit", "source", "station_name", "observation_status", "mapping_status", "is_external_join_ready")
+
+
+def mart_yearly(facts):
+    """Year x category totals, with the months that actually had sales (no zero-filled months)."""
+    months = defaultdict(set)
+    for f in facts:
+        months[(f["calendar_month"][:4], f["product_category"])].add(f["calendar_month"])
+    return [dict(year=int(k[0]), product_category=k[1], months_with_sales=len(months[k]), **cell)
+            for k, cell in rollup(facts, lambda f: (f["calendar_month"][:4], f["product_category"]))]
+
+
+def mart_yoy(facts):
+    """Year over year on the SAME months only. Months missing in either year are excluded, never treated as zero."""
+    by_month = defaultdict(lambda: Decimal(0))
+    for f in facts:
+        by_month[f["calendar_month"]] += Decimal(f["net_sales"])
+    years = sorted({int(m[:4]) for m in by_month})
+    rows = []
+    for year in years:
+        if year - 1 not in years:
+            continue
+        shared = sorted(m[5:] for m in by_month if m[:4] == str(year) and f"{year - 1}-{m[5:]}" in by_month)
+        current = sum((by_month[f"{year}-{m}"] for m in shared), Decimal(0))
+        previous = sum((by_month[f"{year - 1}-{m}"] for m in shared), Decimal(0))
+        pct = None if not shared or previous == 0 else ((current - previous) / previous * 100).quantize(Decimal("0.01"))
+        rows.append(dict(year=year, compared_months=len(shared), months_list=",".join(shared), net_sales=fixed(current), previous_net_sales=fixed(previous),
+                         change_pct=None if pct is None else format(pct, "f")))
+    return rows
+
+
+def mart_seasonal(facts):
+    """Average net per calendar month over the years that had sales in that month; years_observed shows the evidence."""
+    by_month = defaultdict(lambda: Decimal(0))
+    for f in facts:
+        by_month[f["calendar_month"]] += Decimal(f["net_sales"])
+    rows = []
+    for month in range(1, 13):
+        values = [v for k, v in by_month.items() if int(k[5:]) == month]
+        if values:
+            rows.append(dict(month_of_year=month, years_observed=len(values), average_net_sales=fixed(sum(values, Decimal(0)) / len(values)),
+                             min_net_sales=fixed(min(values)), max_net_sales=fixed(max(values))))
+    return rows
+
+
+def mart_territory_monthly(facts, regions):
+    """Sales per confirmed territory and month. Unallocated areas are excluded here and reported separately."""
+    regions = regions or {}
+    located = [f for f in facts if regions.get(f["area"])]
+    return [dict(territory_id=k[0], calendar_month=k[1], **cell) for k, cell in rollup(located, lambda f: (regions[f["area"]]["territory_id"], f["calendar_month"]))]
+
+
+def signal_snapshot(rows):
+    """Copy of the external signals at build time, one row per territory, month and signal. Join flags are kept, never upgraded."""
+    out = []
+    for row in rows:
+        if not row.get("territory_id") or row.get("signal_value") is None:
+            continue
+        out.append({**{name: row.get(name) for name in SIGNAL_FIELDS}, "signal_value": fixed(row["signal_value"]), "calendar_month": str(row["period"])[:7],
+                    "is_external_join_ready": bool(row.get("is_external_join_ready"))})
+    require(len({(r["territory_id"], r["calendar_month"], r["signal_family"], r["signal"], r["source"], r["station_name"]) for r in out}) == len(out), "Duplicate external signal rows")
+    return out
+
+
+def derived_marts(facts, regions, signals):
+    """All derived marts for one release, with reconciliation checks before anything is written."""
+    total = sum((Decimal(f["net_sales"]) for f in facts), Decimal(0))
+    yearly, territory = mart_yearly(facts), mart_territory_monthly(facts, regions)
+    require(sum((Decimal(r["net_sales"]) for r in yearly), Decimal(0)) == total, "Yearly mart does not reconcile to fact")
+    located = sum((Decimal(f["net_sales"]) for f in facts if (regions or {}).get(f["area"])), Decimal(0))
+    require(sum((Decimal(r["net_sales"]) for r in territory), Decimal(0)) == located, "Territory mart does not reconcile to located facts")
+    return dict(mart_yearly=yearly, mart_yoy=mart_yoy(facts), mart_seasonal=mart_seasonal(facts), mart_territory_monthly=territory,
+                territory_signal_monthly=signal_snapshot(signals))

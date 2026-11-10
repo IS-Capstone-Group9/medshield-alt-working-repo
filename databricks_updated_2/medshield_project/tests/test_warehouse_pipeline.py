@@ -312,6 +312,49 @@ class SeedTests(unittest.TestCase):
             wp.seed_replacement(synthetic + [{"sales_line_id": "r", "calendar_month": "2026-01", "net_sales": "1.000000", "dr_number": "DR-1"}], facts, held)
 
 
+def sale(month, net, area="BATANGAS", category="medicine"):
+    return dict(calendar_month=month, net_sales=net, area=area, product_category=category, is_margin_eligible=False, gross_margin_amount=None)
+
+
+class DerivedMartTests(unittest.TestCase):
+    FACTS = [sale("2024-01", "100.00"), sale("2024-02", "50.00"), sale("2025-01", "150.00"), sale("2025-03", "40.00", area="GOVERNMENT")]
+    REGIONS = {"BATANGAS": {"territory_id": "PH-PROVINCE-BATANGAS"}}
+
+    def test_yoy_compares_only_months_present_in_both_years(self):
+        (row,) = wp.mart_yoy(self.FACTS)  # 2025 has Jan and Mar; 2024 has Jan and Feb; only January is shared
+        self.assertEqual((2025, 1, "01", "150.000000", "100.000000", "50.00"), (row["year"], row["compared_months"], row["months_list"], row["net_sales"], row["previous_net_sales"], row["change_pct"]))
+
+    def test_yoy_with_zero_base_has_no_percentage(self):
+        (row,) = wp.mart_yoy([sale("2024-01", "0.00"), sale("2025-01", "10.00")])
+        self.assertIsNone(row["change_pct"])
+
+    def test_seasonal_averages_only_observed_years(self):
+        january = wp.mart_seasonal(self.FACTS)[0]
+        self.assertEqual((1, 2, "125.000000"), (january["month_of_year"], january["years_observed"], january["average_net_sales"]))
+        self.assertEqual([1, 2, 3], [r["month_of_year"] for r in wp.mart_seasonal(self.FACTS)])  # no row is invented for empty months
+
+    def test_yearly_counts_months_with_sales(self):
+        rows = {(r["year"], r["product_category"]): r for r in wp.mart_yearly(self.FACTS)}
+        self.assertEqual((2, "150.000000"), (rows[(2024, "medicine")]["months_with_sales"], rows[(2024, "medicine")]["net_sales"]))
+
+    def test_territory_mart_excludes_unallocated_and_reconciles(self):
+        rows = wp.mart_territory_monthly(self.FACTS, self.REGIONS)
+        self.assertEqual(3, len(rows))
+        self.assertEqual(Decimal("300.00"), sum(Decimal(r["net_sales"]) for r in rows))  # the 40.00 GOVERNMENT row is not located
+
+    def test_signals_keep_join_flags_and_refuse_duplicates(self):
+        row = dict(territory_id="PH-PROVINCE-BATANGAS", period="2024-01", signal_family="DISEASE", signal="Dengue", signal_value=Decimal("12"), unit="cases", source="DOH",
+                   station_name=None, observation_status="OBSERVED", mapping_status="pending", is_external_join_ready=False)
+        (snap,) = wp.signal_snapshot([row, dict(row, territory_id=None)])
+        self.assertEqual(("2024-01", False, "12.000000"), (snap["calendar_month"], snap["is_external_join_ready"], snap["signal_value"]))
+        with self.assertRaisesRegex(wp.PipelineError, "Duplicate external signal"):
+            wp.signal_snapshot([row, row])
+
+    def test_derived_marts_reconcile(self):
+        marts = wp.derived_marts(self.FACTS, self.REGIONS, [])
+        self.assertEqual(Decimal("340.00"), sum(Decimal(r["net_sales"]) for r in marts["mart_yearly"]))
+
+
 class CategoryParityTests(unittest.TestCase):
     ROW = template("r1,2026-10-01,DR-1,Mystery,Bicol,1,10.00,2.00")
 

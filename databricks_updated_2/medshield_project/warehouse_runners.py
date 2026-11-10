@@ -329,3 +329,37 @@ def run_seed(spark, dbutils):
     pointer.write.format("delta").mode("append").saveAsTable(f"{release_schema}.release_pointer")  # last: makes the release current
     dbutils.notebook.exit(json.dumps(summary))
     return summary
+
+
+# ---- derived analytical marts for the current release
+DERIVED_COLUMNS = {
+    "mart_yearly": (("year", "int"), ("product_category", "string"), ("months_with_sales", "int"), *MART_MEASURES),
+    "mart_yoy": (("year", "int"), ("compared_months", "int"), ("months_list", "string"), ("net_sales", "decimal"), ("previous_net_sales", "decimal"), ("change_pct", "decimal")),
+    "mart_seasonal": (("month_of_year", "int"), ("years_observed", "int"), ("average_net_sales", "decimal"), ("min_net_sales", "decimal"), ("max_net_sales", "decimal")),
+    "mart_territory_monthly": (("territory_id", "string"), ("calendar_month", "string"), *MART_MEASURES),
+    "territory_signal_monthly": (("territory_id", "string"), ("calendar_month", "string"), ("period", "string"), ("signal_family", "string"), ("signal", "string"),
+                                 ("signal_value", "decimal"), ("unit", "string"), ("source", "string"), ("station_name", "string"), ("observation_status", "string"),
+                                 ("mapping_status", "string"), ("is_external_join_ready", "bool")),
+}
+SIGNALS_VIEW = "workspace.medshield_gold.vw_dss_external_signals_candidate"
+
+
+def read_signals(spark):
+    return [row.asDict() for row in spark.sql(f"SELECT {', '.join(wp.SIGNAL_FIELDS)} FROM {SIGNALS_VIEW}").collect()]
+
+
+def run_marts(spark, dbutils):
+    """Build the derived marts for the current release. Read-only on facts and signals; new tables only; pointer unchanged."""
+    for key in ("volume", "release_schema"):
+        dbutils.widgets.text(key, "")
+    volume, release_schema = dbutils.widgets.get("volume"), dbutils.widgets.get("release_schema")
+    require(re.fullmatch(r"[A-Za-z_]\w*\.medshield_warehouse", release_schema or ""), "Invalid release schema")
+    _, latest = current_head(spark, release_schema)
+    require(latest, "No current release")
+    facts = [from_tuple(r, FACT_COLUMNS) for r in spark.table(release_table(release_schema, latest, "fact_sales_line")).collect()]
+    marts = wp.derived_marts(facts, load_regions(volume), read_signals(spark))
+    for name, columns in DERIVED_COLUMNS.items():
+        create_or_verify(spark, release_table(release_schema, latest, name), marts[name], columns)
+    summary = {"release_id": latest, "tables": {name: len(rows) for name, rows in marts.items()}, "dashboard_serving_changed": False}
+    dbutils.notebook.exit(json.dumps(summary))
+    return summary
