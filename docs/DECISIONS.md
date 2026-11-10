@@ -132,3 +132,16 @@ with 2025–2026 extrapolated; each year carries its basis.
 **Consequence:** Warehouse table `territory_signal_monthly_v2` (release `5df98130b9ec13ef`) marks approved-station weather
 and RSI rows join-ready. DOH disease and DII rows keep their pending territory status. The source audit tables are not
 rewritten. This approves inputs for analysis, not a forecast model or business decision.
+
+## 013. Dashboard stays on pinned Gold; the warehouse serves analysis
+
+**Decision (10 November 2026, Adrian):** The dashboard keeps reading pinned original itemized Gold (Delta version 0) through
+`originalItemizedFactSql`. The warehouse release serves the marts, year-over-year, seasonality, territory signals, DII and RSI.
+
+**Reason:** The release holds only the 39,286 net-eligible itemized lines. The dashboard also needs the other 885 lines,
+separate gross/cost eligibility flags, quality rule codes, and contract rows for the scope switch (decision 009).
+Switching now would change counts and gross/cost totals and break that switch. The release reconciles to Gold to the
+centavo, so dashboard numbers are the same either way.
+
+**Revisit when:** a full-fidelity release exists (all 40,171 lines with eligibility flags and quality codes, plus a separate
+contracts fact) and an adapter shows identical page totals before and after.
