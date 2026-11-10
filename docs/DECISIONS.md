@@ -157,5 +157,10 @@ row-hash sum) and fails closed with no fallback if not. On 10 November 2026, bot
 (0 differing rows), and 18 dashboard-style aggregates (3 contract scopes x 6 cuts) matched exactly in both modes.
 Only the source tables change; every projection, eligibility rule and contract scope is unchanged.
 
-**Limit:** the copies represent the seeded history. A later promoted upload is not in them, so the setting must stay on a
-release whose copies cover the months served.
+**Limit and guard:** the copies represent the seeded history. The gateway also refuses to serve when the configured release
+is not the current release, so a later promotion makes the dashboard unavailable until copies are refreshed, never silently stale.
+
+**Endpoint check (10 November 2026):** two isolated gateways (gold and warehouse, local test sessions) returned identical
+responses on 17 of 18 dashboard endpoint calls, including all three contract scopes; the only difference was `so1`
+`source.sql_sha256`, a hash of the SQL text, which correctly reflects the new table name. A repeat gold run was identical.
+The sector-trend query gained `ORDER BY` because its checksum depended on arbitrary row order.

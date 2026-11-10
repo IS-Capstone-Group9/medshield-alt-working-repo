@@ -177,8 +177,10 @@ test('warehouse mode reads the release copies with the same projection', () => {
     assert.ok(!sql.includes('original_gold_20261026'))
   } finally { process.env = env }
 })
-test('a copy that differs from gold is refused, never served', async () => {
-  await verifyWarehouseCopy('5df98130b9ec13ef', (async () => ({rows:[{same:'true'}]})) as any)
-  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', (async () => ({rows:[{same:'false'}]})) as any), /differs from pinned Gold/)
-  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', (async () => ({rows:[]})) as any), /differs from pinned Gold/)
+test('a copy that differs from gold, or a stale release, is refused, never served', async () => {
+  const fake = (same: string, head = '5df98130b9ec13ef') => (async (sql: string) => ({rows: sql.includes('release_pointer') ? [{release_id: head}] : [{same}]})) as any
+  await verifyWarehouseCopy('5df98130b9ec13ef', fake('true'))
+  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', fake('false')), /differs from pinned Gold/)
+  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', fake('true', 'aaaaaaaaaaaaaaaa')), /not the current release/)
+  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', (async () => ({rows: []})) as any), /not the current release/)
 })

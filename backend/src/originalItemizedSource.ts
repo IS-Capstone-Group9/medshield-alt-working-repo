@@ -55,6 +55,10 @@ export async function verifyWarehouseCopy(releaseId:string,execute=executeDatabr
   const profile=(table:string,version:string)=>`SELECT COUNT(*) AS n, COUNT(DISTINCT source_record_id) AS ids,
     CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net,
     CAST(SUM(CAST(XXHASH64(*) AS DECIMAL(38,0))) AS STRING) AS h FROM ${table}${version}`
+  // A newer promoted release would hold months these copies lack; refuse rather than serve a silently stale history.
+  const head=(await execute(`SELECT release_id FROM workspace.medshield_warehouse.release_pointer p
+    WHERE NOT EXISTS (SELECT 1 FROM workspace.medshield_warehouse.release_pointer q WHERE q.previous_release_id=p.release_id)`,{rowLimit:2})).rows
+  if(head.length!==1||head[0].release_id!==releaseId) throw new Error('Configured warehouse release is not the current release; refresh its copies before serving')
   for(const [source,copy] of pairs){
     const rows=(await execute(`SELECT a.n=b.n AND a.ids=b.ids AND a.net<=>b.net AND a.h=b.h AS same FROM (${profile(source,' VERSION AS OF 0')}) a CROSS JOIN (${profile(quote(copy),' VERSION AS OF 0')}) b`,{rowLimit:1})).rows
     if(rows.length!==1||String(rows[0].same)!=='true') throw new Error('Warehouse copy differs from pinned Gold; refusing to serve it')

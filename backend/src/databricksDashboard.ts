@@ -755,7 +755,8 @@ export async function getDatabricksSectorTrend() {
       SUM(CASE WHEN is_gross_margin_eligible THEN gross_margin_amount END) AS income,
       SUM(CASE WHEN is_gross_margin_eligible THEN net_sales END) AS margin_revenue_basis
       FROM ${FACT} WHERE ${OBSERVED_FACT} GROUP BY date_delivered,
-      CASE WHEN record_kind='contract_summary' THEN 'Unknown' ELSE ${DIAGNOSTIC_SECTOR} END`,20000)
+      CASE WHEN record_kind='contract_summary' THEN 'Unknown' ELSE ${DIAGNOSTIC_SECTOR} END
+      ORDER BY date, sector`,20000)  // fixed order keeps the source checksum stable across runs and sources
     const daily=buildSectorTrend(rows.map(row=>({date:row.date,sector:row.sector,
       row_count:numberValue(row.row_count),revenue:nullableNumber(row.revenue),income:nullableNumber(row.income),
       margin_revenue_basis:nullableNumber(row.margin_revenue_basis),transaction_evidence:'original_source_detail'})))
