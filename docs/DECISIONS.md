@@ -145,3 +145,17 @@ centavo, so dashboard numbers are the same either way.
 
 **Revisit when:** a full-fidelity release exists (all 40,171 lines with eligibility flags and quality codes, plus a separate
 contracts fact) and an adapter shows identical page totals before and after.
+
+## 014. Dashboard reads exact warehouse copies of pinned Gold (supersedes 013)
+
+**Decision (10 November 2026, Adrian):** With `DATABRICKS_ITEMIZED_SOURCE=warehouse` and `DATABRICKS_WAREHOUSE_RELEASE_ID`,
+the gateway reads `release_<id>_gold_itemized_v0` and `release_<id>_gold_contracts_v0` instead of the original Gold tables.
+These are exact copies of pinned Gold Delta version 0 stored with release `5df98130b9ec13ef`. The default stays `gold`.
+
+**Safeguards:** before serving, the gateway proves each copy equals pinned Gold (row count, distinct keys, eligible net and
+row-hash sum) and fails closed with no fallback if not. On 10 November 2026, both copies were identical row for row
+(0 differing rows), and 18 dashboard-style aggregates (3 contract scopes x 6 cuts) matched exactly in both modes.
+Only the source tables change; every projection, eligibility rule and contract scope is unchanged.
+
+**Limit:** the copies represent the seeded history. A later promoted upload is not in them, so the setting must stay on a
+release whose copies cover the months served.

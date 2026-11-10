@@ -31,12 +31,53 @@ export async function validateCombinedFinancialSource(execute=executeDatabricksS
   return {records:row.records,eligible_records:row.eligible_records,eligible_net:row.eligible_net,additivity:'unverified'}
 }
 
+/** Where the itemized fact rows are read from. 'warehouse' reads exact copies stored with a warehouse release (decision 014). */
+export function itemizedFactSource(env=process.env):{mode:'gold'}|{mode:'warehouse';releaseId:string}{
+  const mode=env.DATABRICKS_ITEMIZED_SOURCE?.trim()||'gold'
+  if(mode==='gold') return {mode}
+  const releaseId=env.DATABRICKS_WAREHOUSE_RELEASE_ID?.trim()??''
+  if(mode!=='warehouse'||!/^[a-f0-9]{16}$/.test(releaseId)) throw new Error('Invalid itemized fact source configuration')
+  return {mode,releaseId}
+}
+
+export function warehouseCopyTables(releaseId:string){
+  const prefix=`workspace.medshield_warehouse.release_${releaseId}_gold_`
+  return {itemized:prefix+'itemized_v0',contracts:prefix+'contracts_v0'}
+}
+
+const quote=(name:string)=>name.split('.').map(part=>'`'+part+'`').join('.')
+let copyVerification:{key:string;check:Promise<void>}|undefined
+
+/** The copies must equal pinned Gold row for row (count, keys, eligible net, row-hash sum); otherwise fail closed, never fall back. */
+export async function verifyWarehouseCopy(releaseId:string,execute=executeDatabricksStatement){
+  const gold=quote(ITEMIZED_PREVIEW_BINDING.itemizedTable)
+  const pairs=[[gold,warehouseCopyTables(releaseId).itemized],[gold.replace('_itemized_candidates`','_contract_candidates`'),warehouseCopyTables(releaseId).contracts]]
+  const profile=(table:string,version:string)=>`SELECT COUNT(*) AS n, COUNT(DISTINCT source_record_id) AS ids,
+    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net,
+    CAST(SUM(CAST(XXHASH64(*) AS DECIMAL(38,0))) AS STRING) AS h FROM ${table}${version}`
+  for(const [source,copy] of pairs){
+    const rows=(await execute(`SELECT a.n=b.n AND a.ids=b.ids AND a.net<=>b.net AND a.h=b.h AS same FROM (${profile(source,' VERSION AS OF 0')}) a CROSS JOIN (${profile(quote(copy),' VERSION AS OF 0')}) b`,{rowLimit:1})).rows
+    if(rows.length!==1||String(rows[0].same)!=='true') throw new Error('Warehouse copy differs from pinned Gold; refusing to serve it')
+  }
+}
+
+function ensureWarehouseCopy(releaseId:string,execute:typeof executeDatabricksStatement){
+  if(execute!==executeDatabricksStatement) return verifyWarehouseCopy(releaseId,execute)
+  if(copyVerification?.key!==releaseId){
+    const check=withoutRequestCancellation(()=>verifyWarehouseCopy(releaseId,execute)).catch(error=>{copyVerification=undefined;throw error})
+    copyVerification={key:releaseId,check}
+  }
+  return copyVerification.check
+}
+
 export const ORIGINAL_ITEMIZED_ADAPTER='original_itemized_v1'
 export type OriginalItemizedSource=Omit<Awaited<ReturnType<typeof readItemizedPreviewSource>>,'note'|'live_serving_changed'> & {note:string;application_connection:'main_dashboard_candidate'}
 
 /** A typed Gold adapter is a source-bound candidate connection, never finance/SKU approval. */
 async function validateOriginalItemizedRelease(execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease> {
   const source=await readItemizedPreviewSource(execute)
+  const factSource=itemizedFactSource()
+  if(factSource.mode==='warehouse') await ensureWarehouseCopy(factSource.releaseId,execute)
   const {note:_previewNote,live_serving_changed:_previewFlag,...identity}=source
   return {fact_delta_version:0,dataset_id:source.dataset_id,policy_version:source.policy_version,
     area_mapping_sha256:null,product_master_sha256:ITEMIZED_PREVIEW_BINDING.expectedGoldReceipt.accepted_master_sha256,
@@ -69,8 +110,10 @@ export function readOriginalItemizedRelease(execute = executeDatabricksStatement
 export function originalItemizedFactSql(release:DescriptiveRelease,scope:FinancialScope='itemized'){
   if(!release.original_itemized||release.source_table!==ITEMIZED_PREVIEW_BINDING.itemizedTable||release.fact_delta_version!==0)
     throw new Error('Original itemized adapter requires the checked source binding')
-  const table=release.source_table.split('.').map(part=>'`'+part+'`').join('.')
-  const contractTable=table.replace('_itemized_candidates`','_contract_candidates`')
+  const factSource=itemizedFactSource()
+  const copies=factSource.mode==='warehouse'?warehouseCopyTables(factSource.releaseId):undefined
+  const table=copies?quote(copies.itemized):quote(release.source_table)
+  const contractTable=copies?quote(copies.contracts):table.replace('_itemized_candidates`','_contract_candidates`')
   const from=scope==='itemized'?`${table} VERSION AS OF 0`:scope==='contracts'?`${contractTable} VERSION AS OF 0`:
     `(SELECT * FROM ${table} VERSION AS OF 0 UNION ALL SELECT * FROM ${contractTable} VERSION AS OF 0)`
   return `(SELECT f.*,
