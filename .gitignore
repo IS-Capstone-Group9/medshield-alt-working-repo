@@ -88,3 +88,9 @@ outputs/contract_backward_allocation_20260623/yearly_daily/
 
 # Private live Supabase recovery metadata (contains schema/ACL definitions)
 /outputs/supabase_live_migration_20261017/private/
+
+# Live dashboard evidence: real client sales figures and the signed-in account's email
+/outputs/ui_simplification_20261107/live-before/
+/outputs/ui_simplification_20261107/live-final/
+/outputs/ui_simplification_20261107/live-before-values/
+/outputs/ui_simplification_20261107/live-final-values/

@@ -98,3 +98,115 @@ node node_modules/typescript/bin/tsc --noEmit
 ```
 
 The browser suite exercises actual compiled intake handlers and authenticated-fetch transport against isolated HTTP responses, including desktop/phone layout. It is not a legitimate-user/live-cloud acceptance test. [Dated evidence and remaining gates](../outputs/controlled_intake_20261101/README.md) distinguish those scopes.
+
+## Staged pipeline and versioned promotion
+
+Prepared 7 November 2026 under [decision 010](DECISIONS.md). **Live status (7 November 2026):** provisioned in workspace `dbc-470e400f-fa68` (schema and volume
+`workspace.medshield_intake` / `.raw`, pinned reference, notebooks and files, upload Job `487013522149255`, promote Job
+`46234348141857`, serverless). One synthetic template CSV passed Bronze → Silver → Gold through the real gateway code
+(`READY_FOR_APPROVAL`, 4 of 4 accepted, net 180.00, identical retry resolved to the same run, both reports digest-verified).
+Promotion also ran live (plan, then apply with the exact approved hash): release `acc946d4d553ada8` in `workspace.medshield_warehouse` holds 4 records / 180.00 net, an independent SQL readback matched, and `business_approval` and `dashboard_serving_changed` are false. See the audit status below for later live checks. Intake stays disabled in `.env` (`DATABRICKS_INGESTION_ENABLED=false`). Local fake-Spark tests check orchestration,
+not Delta execution. [Live evidence](../outputs/databricks_staged_pipeline_20261107/README.md).
+
+**Audit status (7 November 2026):** the source-year, promotion-gate, category and completeness defects found by the
+[audit](../outputs/warehouse_audit_20261107/README.md) are fixed, redeployed and checked live with a synthetic client-layout file dated
+March 2025: release `ef462b5c6933035d` (8 records, 360.00 net) on top of `acc946d4d553ada8`, with wrong-hash, missing-acknowledgement
+and out-of-date-base runs all refused. A file's source year is its most common delivery year; rows dated in another year stay held.
+Later the same day, release `16fbf69189702e7a` replaced a month that already had rows (4 rows / 180.00 replaced by 1 row / 40.00, other months unchanged), and these were refused live:
+a shrink without acknowledgement, a declared month with rows but none in the file, an unmapped product, a malformed file, and another account reading a candidate. Two uploads ran
+concurrently through the queue. Not run live: route-level role denial through an authenticated gateway, or any real client file. History is seeded (release `5df98130b9ec13ef`, [decision 011](DECISIONS.md)) through `warehouse_seed.py` and Job `medshield-seed-warehouse`, which refuses to replace any non-synthetic row. Adrian enabled intake with client exports in the local gateway configuration on 7 November 2026; it takes effect when the gateway restarts. The real 2026 export then ran through the
+gateway code (candidate `7f68e32f…c89f`: 3,322 accepted, 100 held, ₱140,199,402.67), and a read-only plan against the seeded head replaced 2026-01 to 2026-09 with exactly the same
+3,322 line keys and net, so it was not applied.
+
+| Task | Notebook (under `/Workspace/medshield/medshield_project/`) | Writes |
+|---|---|---|
+| `bronze` | `intake_stage_bronze.py` | `wh_bronze_lines` — raw lines (client export) or CSV records (template) with format evidence |
+| `silver` | `intake_stage_silver.py` | `wh_silver_rows` — both layouts in one schema; every row ACCEPTED, REJECTED (reason) or NON_TRANSACTION |
+| `gold` | `intake_stage_gold.py` | `wh_gold_fact_sales_line`, `wh_gold_dim_date/area/product`, `wh_gold_mart_monthly`, then the existing gateway `report.json` last |
+| `promote` (separate Job) | `intake_promote.py` | `<catalog>.medshield_warehouse.release_<id>_*` typed tables, then `release_pointer` last |
+
+Job templates are in [`databricks_updated_2/jobs/`](../databricks_updated_2/jobs/). Replace their
+`<PLACEHOLDER>` defaults and attach compute per workspace policy. Install the notebooks **and**
+`warehouse_pipeline.py`, `warehouse_runners.py`, `controlled_sales_intake.py` and
+an identical file copy of the Silver parser named `original_source_20261026/silver_parser_20261026.py` (the generated notebook of
+the other name cannot coexist as a file) as workspace *files* (the stages import them
+and reuse the reviewed Silver parser rather than copying it). Also place the pinned [regional mapping](../databricks_updated_2/medshield_project/references/regional_delivery_mapping_4c5f44013464395e.json) at `<volume>/references/regional_delivery_mapping.json`. Queueing is enabled so a concurrent
+submission waits instead of being SKIPPED.
+
+Each stage writes an immutable receipt to `<volume>/submissions/<id>/stages/stage_<name>.json`, hash-chained to the
+previous one. The gateway status response adds `stages:[{name,state,counts}]` from those receipts only
+(`SUCCEEDED` or `NO_EVIDENCE_YET`); an invalid, out-of-order or tampered chain returns
+`INGESTION_REPORT_INVALID`. A run that terminates successfully without a verified report is returned as `FAILED` with
+`evidence_missing:true`. Stage rows appear on **Data source** after **Check candidate status**.
+
+**Rules enforced in the pure library (`warehouse_pipeline.py`):** accepted rows need a net value with cent precision
+(never rounded), a delivery date not after the run's as-of date, and no contract-parent label (held for the financial-scope
+review). Exact repeated lines in a client export are held for review, not collapsed or dropped. Unmapped categories stay
+`unclassified`/`review_required`. A fact row key is `sha256(date, area, DR, product, measures, occurrence index)`: repeated
+transactions stay distinct and the key ignores the file-local row reference and row order.
+
+**Promotion.** Run the promote Job with `mode=plan` first: it is read-only and records `promotions/plan_<hash>.json` with the
+exact before/removed/added/after record and signed-net controls (overall and per month). An operator who approves that plan
+runs `mode=apply` with the same `approved_plan_sha256` and the current `base_release_id` (`NONE` for the first release). Apply
+requires the saved preview to match the recomputed plan byte for byte. The
+hash binds the target schema, base release and exact base and candidate rows.
+Held rows (with reason, known net and unknown-net count), recorded `unclassified` rows and months losing over 20% of records or net
+appear as plan warnings bound into the hash, and apply then also needs `acknowledge_warnings=true`.
+Apply
+fails closed when a product is missing from the approved reference, a declared month has existing rows and none in the file, the candidate contains months outside the declared window,
+collides with a retained line key, is not based on the current release, or the recomputed hash differs. It never overwrites a
+release table, writes the pointer last, and treats a retry of a completed promotion as an idempotent replay. Keep
+`max_concurrent_runs` at 1 (single-writer pointer).
+
+Set server-only `DATABRICKS_INGESTION_CLIENT_EXPORTS=true` after verifying that
+the configured Job runs the three staged tasks. The default supports the
+eight-column template. The flag also enables `modern_12`, `modern_13` and
+`modern_grouped_17` uploads. The gateway records the physical-line count,
+including headers and blank lines, and the stages verify it before writing
+the terminal report. The template keeps its CSV data-record count. Legacy
+2017–2019 layouts remain tied to their original source years.
+
+Promotion runs through the operator Job. Dashboard reads still use the
+existing serving contracts. The itemized history is seeded and reconciled to pinned Gold; contract rows are not in the warehouse fact.
+
+### Workspace acceptance
+
+1. The workspace admin verifies access to the configured upload Job and private
+   volume with the gateway identity, and separately verifies the stage and promotion
+   run-as grants. A 7 November read-only Jobs list probe with the configured gateway
+   credential returned HTTP 403. Check the specific upload Job once its ID is known.
+2. The data operator submits a synthetic template and a synthetic modern export
+   using an approved category label and a test target. Retain candidate and Job
+   run IDs, all three receipts, the terminal report hash, and Delta table readbacks.
+   Reconcile counts and signed net sales. Retry identical bytes and verify that the
+   candidate and run IDs remain the same.
+3. In the test target, preview and apply a declared month. Confirm the versioned
+   fact and monthly mart reconcile and that the pointer appears after the release
+   tables. Apply a correction and confirm the adjacent month is preserved. Replay
+   the approved request and verify that it returns the same release ID.
+4. The data owner signs off on the historical seed population, period coverage,
+   and treatment of contract and repeated lines. Reconcile a seed release to the
+   pinned original Gold before considering a separately reviewed dashboard cutover.
+
+### Historical seed baseline
+
+From `backend/`, run `npx tsx scripts/preview-databricks-warehouse-seed.ts`
+with the gateway SQL warehouse configuration. This read-only command validates
+the pinned original Gold receipt and source keys at Delta version 0, then
+reconciles monthly counts and signed eligible net sales to the same pin.
+It emits aggregate controls and a reproducible baseline hash. Preserve the
+result with the seed review. Missing months are absent from the output, and
+observed months with no eligible net have a null eligible amount.
+
+The 7 November 2026 SQL run reconciled 40,171 itemized source rows, of which
+39,286 qualified for technical net-sales aggregation (₱638,015,351.53).
+The 885 remaining rows are counted separately. The 107 observed months span
+January 2017 through September 2026. The scope excludes contract summaries.
+Baseline SHA256:
+`1fea3e772ded36ecb7d5394cea80c4a1094220e2dec7be1398907d360d521854`.
+
+Use the baseline to review which rows and measures enter the first release
+and where excluded evidence remains queryable. Compare the resulting fact
+and mart to the agreed monthly population, including signed returns. A
+matching SQL baseline establishes source read access and conservation. The
+Jobs, volume, Delta write and publication acceptance checks remain separate.

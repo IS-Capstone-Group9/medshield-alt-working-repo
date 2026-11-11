@@ -2,8 +2,8 @@
 
 This package makes the existing backend/Python regression suites reproducible
 without a local evidence vault, warehouse connection or original workspace.
-`manifest.json` lists all 67 required files, exact byte sizes and SHA-256 hashes;
-`fixtures.tar.gz` stores those exact retained bytes (4.8 MB compressed).
+`manifest.json` lists all 73 required files, exact byte sizes and SHA-256 hashes;
+`fixtures.tar.gz` stores those exact retained bytes (5.0 MB compressed).
 
 From the repository root, run:
 
@@ -55,3 +55,9 @@ The 5 November update adds nine exact inputs required by delivery-area coverage/
 and frozen ABC comparator tests: the two `live-source.json` snapshots, retained `stl-analysis.json`, and the
 comparator declaration, predictions, preprocessing, results and two refit models.
 These retain their recorded scope and do not establish new model acceptance.
+
+The 6 November update adds six exact inputs required by `databricks_updated_2` tests,
+now run in CI: three pre-regeneration notebook layouts, two retained user-output
+records and the adjusted 2025 archive CSV. That CSV is byte-identical to the
+`outputs/2025_databricks_final` copy already in this package, so no new records
+are added. See the [change record](../../../outputs/outdated_files_fix_20261106/README.md).

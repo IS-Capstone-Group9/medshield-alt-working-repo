@@ -5,9 +5,12 @@ import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
 import { correctOverviewEvidence } from '../services/api/dashboard-enhancements'
 import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
   await page.route('http://medshield.test/**', route => route.fulfill({ contentType: 'text/html', body: '<html><body></body></html>' }))
   await page.goto('http://medshield.test/')
+  if (testInfo.tags.includes('@october-clock')) {
+    await page.clock.setFixedTime(new Date('2026-10-03T04:00:00Z'))
+  }
   await page.setContent(`<style>${MEDSHIELD_STYLE}</style><div class="medshield-root">${MEDSHIELD_MARKUP}</div>`)
   const root = await page.$('.medshield-root')
   await page.evaluate(correctOverviewEvidence, root!)
@@ -34,7 +37,7 @@ test('overview and help show publication limits without fabricated alerts or for
   await expect(help).not.toContainText(/Prophet|12\.4%|weather-disease cross-correlations|All models feature live tuning/)
 })
 
-test('overview leads with compact metrics and keeps averages and coverage visible', async ({ page }, testInfo) => {
+test('overview leads with compact metrics and trend, with supporting charts on demand', async ({ page }, testInfo) => {
   await page.evaluate(() => {
     const app = window as any
     app.applyDatasetPatch({ monthly: Array.from({ length: 24 }, (_, index) => ({
@@ -44,15 +47,19 @@ test('overview leads with compact metrics and keeps averages and coverage visibl
     app.showPage('overview'); app.setDescriptivePeriod('all')
   })
   await expect(page.locator('#page-overview .overview-decision-kpis .kpi-label')).toHaveText(['Net sales', 'Gross profit', 'Latest-year sales growth', 'Sales record coverage'])
-  await page.locator('.overview-decision-kpis').screenshot({path:'../outputs/overview_kpi_contents_20261025/desktop.png'})
+  await page.locator('.overview-decision-kpis').screenshot({path:testInfo.outputPath('kpis-desktop.png')})
   await page.setViewportSize({width:390,height:844})
-  await page.locator('.overview-decision-kpis').screenshot({path:'../outputs/overview_kpi_contents_20261025/mobile.png'})
+  await page.locator('.overview-decision-kpis').screenshot({path:testInfo.outputPath('kpis-mobile.png')})
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
   await page.setViewportSize({width:1280,height:900})
   await expect(page.locator('#overviewPeriodCaption, #overviewOutputSummary')).toHaveCount(0)
   await expect(page.locator('[data-overview-trend-notes] #overviewSectorControls')).not.toBeVisible()
   await expect(page.locator('#page-overview > #overviewSectorControls')).toHaveCount(0)
-  await expect(page.locator('#overviewMonthAverageChart')).toBeVisible()
+  await expect(page.locator('.chart-card:has(#overviewBaselineChart) + #overviewPublicationStrip + #overviewAnalyticsSections')).toHaveCount(1)
+  await expect(page.locator('#overviewMonthAverageChart')).not.toBeVisible()
+  await page.locator('#overviewSalesDetails > summary').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#overviewSalesDetails')).toHaveAttribute('open', '')
   await expect(page.locator('#overviewCoverageChart')).toBeVisible()
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
   await expect(page.locator('details#overviewPatternDetails, #overviewPatternDetails > summary')).toHaveCount(0)
@@ -255,8 +262,7 @@ test('overview withholds incomplete profit and growth with a nonpositive prior t
   await expect(page.locator('#overviewMatchedGrowthNote')).toContainText('positive prior sales')
 })
 
-test('overview matched growth excludes an open month instead of comparing a partial snapshot to a full month', async ({page}) => {
-  await page.clock.install({time:new Date('2026-10-03T04:00:00Z')})
+test('overview matched growth excludes an open month instead of comparing a partial snapshot to a full month', { tag: '@october-clock' }, async ({page}) => {
   await page.evaluate(() => {
     const app = window as any
     app.applyDatasetPatch({monthly:[

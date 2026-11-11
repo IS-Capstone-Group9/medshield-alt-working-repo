@@ -1,5 +1,15 @@
 # Descriptive Analytics Logic
 
+## Loading and Overview clarity — 6 November 2026
+
+Forecast evidence now distinguishes not loaded, loading, available and failed-source states. Pending requests show “Loading (can take up to a minute)” with an indeterminate progress cue; exports remain disabled with a visible reason. A genuine failure clears previous values and shows an explicit source-unavailable message. This wording does not promise a one-minute deadline or repair gateway reliability.
+
+The Overview predictive chart shows up to 18 recent calendar months with larger prediction markers and fewer date ticks; the detailed Forecast chart, tables and CSV retain their original history. The historical error headline includes its scored count and does not establish future accuracy. The planning-review coverage tile counts observed selected months, including zero/negative sales, against selected elapsed calendar months; it does not certify complete reporting or procurement readiness. Output guides include key-term definitions and export labels beginning with a verb.
+
+[Implementation, fixture/live checks and remaining limits](../outputs/improvement_step2_20261106/README.md). No analytical values, source pins, models or approval status changed.
+
+The obsolete Stored predictive research section and its automatic request have been removed from Forecast Modeling. Historical renderer tests explicitly mount an archival fixture; the current monthly, company, regional, tournament and unit research panels retain their own evidence and limits. [Removal and verification](../outputs/improvement_step3_closeout_20261106/README.md).
+
 ## Area-first Sales Diagnostic — 2 November 2026
 
 The all-area overview always lists all nine confirmed labels in source-label order,
@@ -461,3 +471,9 @@ captions retain comparison/period availability, while detailed matched-period
 summary and method explanations remain expandable. The concurrent single-peso
 growth view and combined exact-values/CSV card are preserved. No analytical
 calculation, source, approval or publication change is introduced by this styling.
+
+## Known source limitation: absent and thin 2017–2019 months — 6 November 2026
+
+The recorded ledger has no source records in 10 calendar months (2017-05 to 2017-08, 2017-10, 2018-01, 2018-02 and 2019-10 to 2019-12). These remain unavailable, never zero. Three further months count as observed but are nearly empty: 2017-09, 2017-11 and 2017-12 hold 1, 9 and 9 records against a post-2020 median of 289. The matched-period comparison already excludes absent months. It does not exclude those three thin months, so a 2018-versus-2017 comparison for September, November or December compares a normal month with a near-empty one, and the 2017 baseline there should not be read as business performance. The default Jan–Sep 2026 versus 2025 study and every comparison from 2021 onward are unaffected.
+
+Decision recorded: disclose and retain approved matched-period semantics. Excluding thin months is not implemented. It would change published definitions, needs a threshold decision from the business owner and requires record counts to be carried through the gateway, API and UI. The [audit helper](../services/analytics_service/seasonality_diagnostics.py) lists the affected pairs and can support that change if later approved. The cause of the absent months (export boundary versus no sales) is unverified and needs the source steward. See the [seasonality evidence](DIAGNOSTIC_ANALYTICS.md#seasonality-evidence-and-thin-month-audit--6-november-2026).

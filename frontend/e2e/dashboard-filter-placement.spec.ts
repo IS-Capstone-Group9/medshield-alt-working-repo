@@ -6,6 +6,47 @@ import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
 import * as markup from '../services/api/dashboard-markup'
 import { installDashboardFilterPanel } from '../services/api/dashboard-filter-panel'
 import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+import { installAnalyticsReadingGuide } from '../services/api/analytics-reading-guide'
+
+for (const width of [390, 1440]) {
+  test(`page reading guides preserve evidence limits and fit at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 1000 })
+    const ids = await page.locator('.page').evaluateAll(nodes => nodes.map(node => node.id))
+    expect(ids.length).toBeGreaterThanOrEqual(9)
+    for (const id of ids) {
+      await page.evaluate(id => {
+        document.querySelectorAll('.page').forEach(node => node.classList.toggle('active', node.id === id))
+      }, id)
+      const guide = page.locator(`#${id} > [data-analytics-reading]`)
+      await expect(guide).toBeVisible()
+      await expect(guide.locator('h2')).not.toBeEmpty()
+      for (const label of ['Evidence type:', 'Use this page to:', 'Limit:', 'Where to check:']) {
+        await expect(guide).toContainText(label)
+      }
+      const box = await guide.boundingBox()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
+    }
+    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Past error shows how forecasts did on months already checked')
+    await expect(page.locator('[data-analytics-reading="inventory"]')).toContainText('not an approved purchase')
+    await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('not verified disease risk')
+    await expect(page.locator('#externalRegressionDetails > summary')).toBeAttached()
+    await expect(page.locator('#externalRegressionDetails > [data-analytics-reading="external"]')).toContainText('reviewed joins and issue-time data vintages')
+    await page.evaluate(() => {
+      document.querySelectorAll('.page').forEach(node => node.classList.toggle('active', node.id === 'page-forecast'))
+    })
+    await page.locator('#page-forecast > [data-analytics-reading]').screenshot({ path: testInfo.outputPath(`reading-${width}.png`) })
+  })
+}
+
+test('reading guide is idempotent and Help omits capstone scoring', async ({ page }) => {
+  const count = await page.locator('[data-analytics-reading]').count()
+  await page.evaluate(installAnalyticsReadingGuide, await page.$('body') as any)
+  expect(await page.locator('[data-analytics-reading]').count()).toBe(count)
+  await page.locator('#helpGuidanceModal').evaluate(node => { (node as HTMLElement).style.display = 'flex' })
+  await expect(page.locator('#helpGuidanceModal')).toBeVisible()
+  await expect(page.locator('[data-objective-status]')).toHaveCount(0)
+})
 
 test.beforeEach(async ({ page }) => {
   await page.route('http://medshield.test/**', route => route.fulfill({ contentType: 'text/html', body: '<html><body></body></html>' }))
@@ -16,14 +57,14 @@ test.beforeEach(async ({ page }) => {
   const script = ts.transpileModule(source.replace(/import[\s\S]*?from ['"][^'"]+['"]\s*/g, '').replace(/export /g, ''), {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None },
   }).outputText
-  await page.evaluate(({ script, markup, installer, sourcePage }) => {
+  await page.evaluate(({ script, markup, installer, sourcePage, readingInstaller }) => {
     const install = new Function(`return (${installer})`)()
-    const enhance = new Function('SALES_DATA_NAV_ITEM', 'WEATHER_VALIDATION_NAV_ITEM', 'SALES_DATA_PAGE', 'WEATHER_VALIDATION_PAGE', 'installDashboardFilterPanel', 'DATABRICKS_SOURCE_PAGE', `${script}; return enhanceDashboardContent`)(
-      markup.SALES_DATA_NAV_ITEM, markup.WEATHER_VALIDATION_NAV_ITEM, markup.SALES_DATA_PAGE, markup.WEATHER_VALIDATION_PAGE, install, sourcePage,
+    const enhance = new Function('SALES_DATA_NAV_ITEM', 'WEATHER_VALIDATION_NAV_ITEM', 'SALES_DATA_PAGE', 'WEATHER_VALIDATION_PAGE', 'installDashboardFilterPanel', 'DATABRICKS_SOURCE_PAGE', 'installAnalyticsReadingGuide', `${script}; return enhanceDashboardContent`)(
+      markup.SALES_DATA_NAV_ITEM, markup.WEATHER_VALIDATION_NAV_ITEM, markup.SALES_DATA_PAGE, markup.WEATHER_VALIDATION_PAGE, install, sourcePage, new Function(`return (${readingInstaller})`)(),
     )
     enhance(document.body)
     window.fetch = async () => new Response('{}', { status: 503 })
-  }, { script, markup, installer: installDashboardFilterPanel.toString(), sourcePage:markup.DATABRICKS_SOURCE_PAGE })
+  }, { script, markup, installer: installDashboardFilterPanel.toString(), sourcePage:markup.DATABRICKS_SOURCE_PAGE, readingInstaller: installAnalyticsReadingGuide.toString() })
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
   await page.evaluate(script => new Function(script)(), getExecutableDashboardScript())
 })
@@ -40,9 +81,8 @@ test('filters belong above dashboard content and retain period and navigation be
   })
   await expect(page.locator('.topbar select')).toHaveCount(0)
   await expect(page.locator('.content > #filterBar')).toBeVisible()
-  const welcome = await page.locator('#overviewWelcomeHeading').boundingBox()
-  const filters = await page.locator('#filterBar').boundingBox()
-  expect(welcome!.y + welcome!.height).toBeLessThan(filters!.y)
+  // The topbar shows the page title, so this heading is for assistive technology and precedes the filters in reading order.
+  await expect(page.locator('.content > #overviewWelcomeHeading + #filterBar')).toHaveCount(1)
   await expect(page.getByRole('region', { name: 'Analysis filters' })).toBeVisible()
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await expect(page.locator('#customDateStart')).toBeVisible()
@@ -78,6 +118,7 @@ test('overview calendar and trend retain observed values, negative sales and mis
     app.buildCharts()
     app.buildCharts()
   })
+  await page.locator('#overviewSalesDetails > summary').click()
   await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-01: ₱100 observed net sales"]')).toBeVisible()
   await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
   await expect(page.locator('#overviewCalendarMethod')).toContainText('All Time')
@@ -106,7 +147,7 @@ test('filter card fits a narrow screen including custom dates', async ({ page },
     expect(box!.x).toBeGreaterThanOrEqual(0)
     expect(box!.x + box!.width).toBeLessThanOrEqual(375)
   }
-  await page.locator('#dashboardFilterTitle').click()
+  await page.locator('#dashboardFilterSummary').click()
   await expect(page.locator('#overviewBaselineChart')).toBeVisible()
   const chartSize = await page.locator('#overviewBaselineChart').boundingBox()
   expect(chartSize!.width).toBeLessThanOrEqual(375)

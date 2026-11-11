@@ -6,10 +6,13 @@ import { installCurrentResearchPanel } from '@/services/api/current-research-pan
 import { installTournamentResearch } from '@/services/api/tournament-research'
 import { installAbcResearch } from '@/services/api/abc-research-panel'
 import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
+import { installDashboardPageLayout } from '@/services/api/page-layout'
 import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
 import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
 import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
+import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
+import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -68,12 +71,15 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeRegionalSales = () => {}
     let disposeDecisionBoard = () => {}
     let disposeAreaPriority = () => {}
+    let disposeSalesStreams = () => {}
+    let disposeFamilyAbc = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
+    let disposePageLayout: () => void = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
     const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
@@ -120,6 +126,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
 
     // Ensure robust Chart constructor resolution
     ;(window as any).Chart = (window as any).Chart || ChartConstructor
+    // Next renames its local font, so read the resolved family instead of naming it here.
+    const chartFont = document.body && typeof window.getComputedStyle === 'function' ? window.getComputedStyle(document.body).fontFamily : ''
+    if (chartFont && ChartConstructor.defaults?.font) ChartConstructor.defaults.font.family = chartFont
 
     root.innerHTML = MEDSHIELD_MARKUP
     enhanceDashboardContent(root)
@@ -175,8 +184,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
         disposeTournamentResearch = installTournamentResearch(root)
         disposeRegionalForecastResearch = installRegionalForecastResearch(root)
+        disposeSalesStreams = installSalesStreamsPanel(root)
+        disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
+        disposePageLayout = installDashboardPageLayout(root)
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
@@ -233,6 +245,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeRollingResearch()
       disposeTournamentResearch()
       disposeRegionalForecastResearch()
+      disposeSalesStreams()
+      disposeFamilyAbc()
       disposeAbcResearch()
       disposeUnitResearch()
       disposePlanningDrafts()
@@ -241,6 +255,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeDiagnostics()
       disposeOverviewComparison()
       disposeAnalyticsOutputs()
+      disposePageLayout()
       setPortalContainer(null)
       for (const { target, type, listener, options } of activeListeners) {
         target.removeEventListener(type, listener, options)

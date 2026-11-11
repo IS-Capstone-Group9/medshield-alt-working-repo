@@ -1,7 +1,6 @@
 import { PLANNING_MARKUP } from '../services/api/prescriptive-planning-runtime'
 import { EXTERNAL_REGRESSION_MARKUP } from '../services/api/external-regression-runtime'
 import { FORECAST_VALIDATION_MARKUP } from '../services/api/forecast-validation-runtime'
-import { PREDICTIVE_RESEARCH_MARKUP } from '../services/api/predictive-research-runtime'
 import { SALES_SECTORS_MARKUP } from '../services/api/sales-sectors-runtime'
 import { SALES_HEATMAP_MARKUP } from '../services/api/sales-heatmap-runtime'
 import { DASHBOARD_FILTER_PANEL_STYLE } from '../services/api/dashboard-filter-panel'
@@ -349,7 +348,7 @@ export const MEDSHIELD_MARKUP = LEGACY_MEDSHIELD_MARKUP
   )
   .replace('<!-- SALES_QUANTITY_HEATMAP -->', SALES_HEATMAP_MARKUP)
   .replace('<!-- SALES_SECTORS -->', SALES_SECTORS_MARKUP)
-  .replace('<!-- FORECAST_VALIDATION -->', FORECAST_VALIDATION_MARKUP + '<details class="analytical-section" id="predictiveResearchDetails"><summary>Stored predictive research · Unpublished</summary>' + PREDICTIVE_RESEARCH_MARKUP + '</details>')
+  .replace('<!-- FORECAST_VALIDATION -->', FORECAST_VALIDATION_MARKUP)
   .replace('<!-- EXTERNAL_REGRESSION -->', '<details class="analytical-section" id="externalRegressionDetails"><summary>Disease and weather analysis · Mapping review required</summary>' + EXTERNAL_REGRESSION_MARKUP + '</details>')
   .replace('<!-- PLANNING_SCENARIO -->', PLANNING_MARKUP)
   .replace(

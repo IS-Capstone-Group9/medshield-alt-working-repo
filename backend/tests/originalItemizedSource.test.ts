@@ -157,3 +157,30 @@ test('old trained releases and frozen research stay unavailable until a full ori
     else process.env.DATABRICKS_DESCRIPTIVE_ADAPTER=previous
   }
 })
+
+// ---- warehouse fact source (decision 014)
+import {itemizedFactSource,verifyWarehouseCopy,warehouseCopyTables} from '../src/originalItemizedSource'
+test('fact source defaults to gold and validates warehouse settings', () => {
+  assert.deepEqual(itemizedFactSource({}), {mode:'gold'})
+  assert.deepEqual(itemizedFactSource({DATABRICKS_ITEMIZED_SOURCE:'warehouse',DATABRICKS_WAREHOUSE_RELEASE_ID:'5df98130b9ec13ef'}), {mode:'warehouse',releaseId:'5df98130b9ec13ef'})
+  for (const env of [{DATABRICKS_ITEMIZED_SOURCE:'warehouse'},{DATABRICKS_ITEMIZED_SOURCE:'warehouse',DATABRICKS_WAREHOUSE_RELEASE_ID:'x; DROP'},{DATABRICKS_ITEMIZED_SOURCE:'other'}])
+    assert.throws(() => itemizedFactSource(env as any))
+})
+test('warehouse mode reads the release copies with the same projection', () => {
+  const env = process.env
+  process.env = {...env, DATABRICKS_ITEMIZED_SOURCE:'warehouse', DATABRICKS_WAREHOUSE_RELEASE_ID:'5df98130b9ec13ef'}
+  try {
+    const release = {original_itemized:{}, source_table:'workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates', fact_delta_version:0} as any
+    const sql = originalItemizedFactSql(release, 'combined_unreconciled')
+    const {itemized, contracts} = warehouseCopyTables('5df98130b9ec13ef')
+    assert.ok(sql.includes('`' + itemized.split('.').join('`.`') + '`') && sql.includes('`' + contracts.split('.').join('`.`') + '`'))
+    assert.ok(!sql.includes('original_gold_20261026'))
+  } finally { process.env = env }
+})
+test('a copy that differs from gold, or a stale release, is refused, never served', async () => {
+  const fake = (same: string, head = '5df98130b9ec13ef') => (async (sql: string) => ({rows: sql.includes('release_pointer') ? [{release_id: head}] : [{same}]})) as any
+  await verifyWarehouseCopy('5df98130b9ec13ef', fake('true'))
+  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', fake('false')), /differs from pinned Gold/)
+  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', fake('true', 'aaaaaaaaaaaaaaaa')), /not the current release/)
+  await assert.rejects(verifyWarehouseCopy('5df98130b9ec13ef', (async () => ({rows: []})) as any), /not the current release/)
+})

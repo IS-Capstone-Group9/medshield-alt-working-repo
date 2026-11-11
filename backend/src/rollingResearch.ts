@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {executeDatabricksStatement} from './databricks'
 import {descriptiveBinding,readDescriptiveRelease,type DescriptiveRelease} from './descriptiveSource'
 import {ITEMIZED_PREVIEW_BINDING as binding} from './itemizedPreviewBinding'
-import {ORIGINAL_RESEARCH_BINDING,ORIGINAL_RESEARCH_MONTHLY_SQL,originalResearchDigest as hash} from './originalResearch'
+import {ORIGINAL_RESEARCH_BINDING,readOriginalResearchMonthly,originalResearchDigest as hash} from './originalResearch'
 import {decimalMicros} from './itemizedPreview'
 import {forecastMetrics,monthIndex,monthLabel} from './forecastEvidence'
 
@@ -107,7 +107,7 @@ export async function readRollingResearch(execute=executeDatabricksStatement,rel
   const pin=ROLLING_RESEARCH_BINDING
   const [saved,monthly]=await Promise.all([
     execute(`SELECT run_id,artifact_hash,payload_json FROM ${pin.table} WHERE run_id='${pin.storageId}'`,{rowLimit:2}),
-    execute(ORIGINAL_RESEARCH_MONTHLY_SQL,{rowLimit:2400}),
+    readOriginalResearchMonthly(execute),
   ])
   assert.equal(saved.rows.length,1);const row=saved.rows[0]
   assert.equal(row.run_id,pin.storageId);assert.equal(row.artifact_hash,pin.artifactSha256)

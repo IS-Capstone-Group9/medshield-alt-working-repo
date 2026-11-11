@@ -1,5 +1,15 @@
 # API Gateway
 
+## Forecast read sharing and connection recovery — 6 November 2026
+
+Current-source, rolling and tournament research readers share an overlapping read of their identical, pinned original-itemized monthly Gold input. Each reader still validates its own artifact, source identity and scores. The shared promise releases on success or failure; subsequent requests read again. A disconnected first consumer cannot cancel that shared read, and injected executors remain isolated. This is not a retained analytical snapshot or an outage fallback.
+
+The SQL executor retries `UND_ERR_CONNECT_TIMEOUT` once per statement, only for conservatively recognized read-only SQL. The 100 ms retry delay and all attempts remain inside the original operation/admission budget. Mutations, uncertain SQL, connection resets, HTTP errors and response-body failures are not retried. `Server-Timing` includes `connectretry`; timing logs include `connectionRetries`. With `GATEWAY_REQUEST_METRICS=1`, an abandoned request also emits one `gateway_request_aborted` event with route template and counters, never query strings, bodies, SQL or credentials.
+
+From `backend/`, `node --import tsx scripts/inspect-forecast-warehouse.ts` performs GET-only warehouse/history inspection and prints allowlisted configuration and up to 20 recent query metrics. Optional `--explain-monthly` also submits a fixed `EXPLAIN FORMATTED` of the pinned monthly SELECT and retains only operator presence and input/plan hashes. It excludes SQL/plan text, account/query identifiers and credentials; missing metrics stay absent. It does not resize, start or stop a warehouse, execute the underlying SELECT for the plan, rebuild data or publish a source/model. Uses the configured backend environment or `MEDSHIELD_ENV_FILE`.
+
+[Checks and original failed sample](../outputs/improvement_step3_20261106/README.md). Five final direct bursts and five browser loads succeeded on active Forecast routes in that bounded sample. Following the user's continuation of the recommended removal, the obsolete Stored predictive research section is no longer mounted or automatically requested. Its historical renderer remains in explicit fixtures; the authenticated gateway route retains its intentional unavailable contract for older callers. [Removal, plan inspection and current verification](../outputs/improvement_step3_closeout_20261106/README.md). No latency SLA or general outage fix is established.
+
 ## HTTP keep-alive idle-close grace — 5 November 2026
 
 The gateway advertises a five-second keep-alive lifetime and waits ten idle
@@ -75,15 +85,20 @@ or changes the serving release. Missing configuration returns503
 
 | Method and path | Contract |
 |---|---|
-| GET `/api/sales/ingestions/configuration` | enabled,max_bytes,policy_version; server-only host/token/volume/job never returned |
+| GET `/api/sales/ingestions/configuration` | enabled,max_bytes,policy_version,client_exports; server-only host/token/volume/job never returned |
 | GET `/api/sales/ingestions/template` | exact UTF-8 CSV header; no source records |
 | POST `/api/sales/ingestions?filename=<name.csv>` | authenticated audited raw `text/csv`,10MiB maximum;202 candidate ID/run ID/QUEUED; rate limit10 per15min; identical account/policy/source bytes retry same candidate |
-| GET `/api/sales/ingestions/:id` | 64hex candidate ID; owner or Admin; queued/processing/incomplete/failed or verified NEEDS_REVIEW/READY_FOR_APPROVAL; always candidate-only/unpublished |
+| GET `/api/sales/ingestions/:id` | 64hex candidate ID; owner or Admin; queued/processing/incomplete/failed or verified NEEDS_REVIEW/READY_FOR_APPROVAL; always candidate-only/unpublished. Adds `stages:[{name,state,counts}]` (bronze/silver/gold, `SUCCEEDED` or `NO_EVIDENCE_YET`) only from hash-chained Job receipts; a tampered, out-of-order or foreign receipt returns 502 `INGESTION_REPORT_INVALID`. A successfully terminated run with no verified report returns `FAILED` with `evidence_missing:true` |
 | GET `/api/sales/ingestions/:id/reports/:kind` | `issues` or `classifications`; owner/Admin, valid report identity and exact SHA256/byte match required;409 when not ready |
 | POST `/api/sales/ingestions/:id/correction-review` | read-only previous/corrected snapshot reconciliation;4KiB `application/json`,no query;10 reviews/15min; body `{corrected_ingestion_id,period_start,period_end,complete_period_asserted:true}`; dates are inclusive YYYY-MM |
 | POST `/api/sales/ingestions/:id/correction-review/revalidate` | authenticated source recheck of the complete saved review object;2MiB JSON,no query;10 checks/15min; verifies local integrity then rereads both candidate sources/reports and recomputes the proposal |
 
 No route approves/publishes a candidate or performs complete-period replacement.
+With modern client export intake enabled, the manifest count covers physical
+lines, including headers, continuations and the final empty line after a
+newline. The verified report reconciles received lines to accepted, rejected
+and non-transaction lines. The correction-review API applies to template
+submissions. Use the Databricks promotion preview for client export periods.
 Correction review validates both owners/source hashes/reports and retains all
 previous rows outside the declared months. It returns exact signed record-set
 before/removed/added/after controls, observed-month union and deterministic plan
@@ -535,6 +550,33 @@ appends evaluation bounds, source endpoint, original December target/calendar
 lead, absence of its prediction, null operational selection and source policy;
 existing column positions remain intact. [Evidence](../outputs/so3_research_review_20261029/README.md).
 
+
+## Family ABC–XYZ (candidate) — 11 November 2026
+
+Authenticated `GET /api/sales/family-abc-xyz` accepts no query parameters (400). It reads the hash-pinned family mapping
+row (decision 015; must be Delta version 0 with SHA-256 `8b96ff67…edcf`) and classifies 2025 original itemized Gold net
+sales by family: ABC on 80/95% cumulative positive net, XYZ on the coefficient of variation of 12 monthly values. Any
+unmapped Gold label, malformed row or changed mapping returns a safe 503. Response: families with class, net, share, months
+with sales, CV and a handling suggestion, plus a class grid. `stock_rule_approved: false`, `forecast_approved: false`.
+
+## Routine and large-order sales split — 11 November 2026
+
+Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold
+(contracts excluded) it returns, per recorded month, base (documents under ₱500,000 plus rows without a DR) and large
+(documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,
+or the route returns a safe 503. It also returns a 6-month mean reference for routine sales and retrospective lead-1
+WAPE/bias for base and total over recorded months. `forecast_approved: false`; months without records are not filled.
+`large_order_patterns` lists, per recorded area/channel label, large documents, share of the last 24 recorded months
+with one, median gap, last month and average large-order month; their document total must equal the split's count
+(else 503). Labels are not verified buyers; this is descriptive frequency, not a forecast.
+
+## Territory rainfall severity context — 11 November 2026
+
+Authenticated `GET /api/sales/territory-signals` accepts no query parameters (400). It finds the single current
+warehouse release from `release_pointer` and returns its join-ready RSI rows (NASA POWER rainfall severity proxy,
+decision 012) by territory and month, plus per-territory counts of DII rows withheld while their DOH territory mapping
+is pending. Status `territory_signal_context`, `forecast_approved: false`. RSI is planning context only, not demand or
+a forecast input. A missing or ambiguous release returns a safe 503 with no substitute values.
 
 ## Confirmed delivery-area prioritization — 29 October 2026
 

@@ -51,6 +51,26 @@ async function install(page: import('@playwright/test').Page, role = 'Admin') {
   await page.evaluate(role => { (window as any).disposeIntake = (window as any).intake.installSalesIntake(document.querySelector('main'), role) }, role)
 }
 
+test('modern export status displays verified stages and non-transaction counts', async ({ page }) => {
+  await page.route('**/api/sales/ingestions/configuration', r => r.fulfill({ json: {
+    enabled: true, policy_version: 'client_sales_csv_v1', max_bytes: 10 * 1024 * 1024, client_exports: true,
+  } }))
+  await page.route(`**/api/sales/ingestions/${candidate}`, r => r.fulfill({ json: {
+    ...ready,
+    counts: { ...ready.counts, received: 3, non_transaction: 2 },
+    stages: ['bronze', 'silver', 'gold'].map(name => ({ name, state: 'SUCCEEDED', counts: {} })),
+  } }))
+  await install(page)
+  await page.getByRole('button', { name: 'Check intake availability' }).click()
+  await expect(page.getByText('Use the CSV template or a supported modern client export.', { exact: false })).toBeVisible()
+  await page.getByLabel('Candidate ID', { exact: true }).fill(candidate)
+  await page.getByRole('button', { name: 'Check candidate status' }).click()
+  for (const stage of ['bronze', 'silver', 'gold']) {
+    await expect(page.getByText(`Stage: ${stage}`, { exact: true }).locator('+ dd')).toHaveText('Done')
+  }
+  await expect(page.getByText('non transaction', { exact: true }).locator('+ dd')).toHaveText('2')
+})
+
 async function correctionInputs(page: import('@playwright/test').Page) {
   await page.getByRole('button', { name: 'Check intake availability' }).click()
   await expect(page.getByLabel('Sales CSV')).toBeEnabled()

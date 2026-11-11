@@ -212,12 +212,13 @@ def write_artifacts(base, artifacts):
             raise ValueError("Report readback identity conflict")
 
 
-def run_intake(spark, dbutils):
-    for key in ("ingestion_id", "volume", "candidate_schema"):
-        dbutils.widgets.text(key, "")
-    ingestion_id, volume, schema = [dbutils.widgets.get(k) for k in ("ingestion_id", "volume", "candidate_schema")]
+def valid_parameters(ingestion_id, volume, schema):
     if not re.fullmatch(r"[a-f0-9]{64}", ingestion_id) or not re.fullmatch(r"/Volumes/[A-Za-z_]\w*/[A-Za-z_]\w*/[A-Za-z_]\w*", volume) or not re.fullmatch(r"[A-Za-z_]\w*\.medshield_intake", schema):
         raise ValueError("Invalid intake job parameters")
+
+
+def load_submission(volume, ingestion_id):
+    """Read and verify the immutable submission written by the gateway; shared by every pipeline stage."""
     base = Path(volume) / "submissions" / ingestion_id
     manifest = json.loads((base / "manifest.json").read_text("utf-8"))
     data = (base / "source.csv").read_bytes()
@@ -230,13 +231,41 @@ def run_intake(spark, dbutils):
         raise ValueError("Source evidence identity mismatch")
     if digest(f'{POLICY}:{manifest["account_id"]}:{source_hash}'.encode()) != ingestion_id:
         raise ValueError("Source owner identity mismatch")
+    return base, manifest, data, source_hash
+
+
+def envelope_fields():
+    from pyspark.sql.types import StructType, StructField, StringType, DecimalType
+    return StructType([StructField("ingestion_id", StringType(), False), StructField("record_key", StringType(), False), StructField("source_sha256", StringType(), False), StructField("policy_version", StringType(), False), StructField("category_reference_sha256", StringType(), False), StructField("payload_sha256", StringType(), False), StructField("payload_json", StringType(), False), StructField("net_sales", DecimalType(24, 2), True)])
+
+
+def merge_layer(spark, table, fields, envelopes, ingestion_id):
+    """Insert-only MERGE of one submission's immutable envelopes, with conflict check and exact readback."""
+    frame = spark.createDataFrame(envelopes, fields)
+    frame.createOrReplaceTempView("intake_current_layer")
+    spark.sql(f"CREATE TABLE IF NOT EXISTS {table} (ingestion_id STRING, record_key STRING, source_sha256 STRING, policy_version STRING, category_reference_sha256 STRING, payload_sha256 STRING, payload_json STRING, net_sales DECIMAL(24,2)) USING DELTA")
+    conflict = spark.sql(f"SELECT 1 FROM {table} t JOIN intake_current_layer s ON t.ingestion_id=s.ingestion_id AND t.record_key=s.record_key WHERE t.payload_sha256<>s.payload_sha256 LIMIT 1").count()
+    if conflict:
+        raise ValueError("Existing candidate conflicts with immutable intake")
+    spark.sql(f"MERGE INTO {table} t USING intake_current_layer s ON t.ingestion_id=s.ingestion_id AND t.record_key=s.record_key WHEN NOT MATCHED THEN INSERT *")
+    # Read back exact row payload identities and decimal totals before issuing the report.
+    saved = spark.table(table).where(f"ingestion_id = '{ingestion_id}'").select(*fields.fieldNames()).collect()
+    if len(saved) != len(envelopes) or {tuple(r) for r in saved} != set(envelopes):
+        raise ValueError("Candidate readback failed")
+
+
+def run_intake(spark, dbutils):
+    for key in ("ingestion_id", "volume", "candidate_schema"):
+        dbutils.widgets.text(key, "")
+    ingestion_id, volume, schema = [dbutils.widgets.get(k) for k in ("ingestion_id", "volume", "candidate_schema")]
+    valid_parameters(ingestion_id, volume, schema)
+    base, manifest, data, source_hash = load_submission(volume, ingestion_id)
     categories = load_categories((Path(volume) / "references" / "accepted_product_master.csv").read_bytes())
     result = assess(data, categories)
     if result["counts"]["received"] != manifest["record_count"]:
         raise ValueError("Source count mismatch")
     # Each envelope is an immutable record within ONE submission snapshot, not an append to live sales.
-    from pyspark.sql.types import StructType, StructField, StringType, DecimalType
-    fields = StructType([StructField("ingestion_id", StringType(), False), StructField("record_key", StringType(), False), StructField("source_sha256", StringType(), False), StructField("policy_version", StringType(), False), StructField("category_reference_sha256", StringType(), False), StructField("payload_sha256", StringType(), False), StructField("payload_json", StringType(), False), StructField("net_sales", DecimalType(24, 2), True)])
+    fields = envelope_fields()
     for layer in ("bronze", "silver", "gold"):
         table = f"{schema}.{layer}_sales_candidate"
         envelopes = []
@@ -244,17 +273,7 @@ def run_intake(spark, dbutils):
             encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
             amount = Decimal(payload["net_sales"]) if layer == "gold" or (layer == "silver" and payload["quality_status"] == "VALID") else None
             envelopes.append((ingestion_id, str(ordinal), source_hash, POLICY, MASTER_HASH, digest(encoded.encode()), encoded, amount))
-        frame = spark.createDataFrame(envelopes, fields)
-        frame.createOrReplaceTempView("intake_current_layer")
-        spark.sql(f"CREATE TABLE IF NOT EXISTS {table} (ingestion_id STRING, record_key STRING, source_sha256 STRING, policy_version STRING, category_reference_sha256 STRING, payload_sha256 STRING, payload_json STRING, net_sales DECIMAL(24,2)) USING DELTA")
-        conflict = spark.sql(f"SELECT 1 FROM {table} t JOIN intake_current_layer s ON t.ingestion_id=s.ingestion_id AND t.record_key=s.record_key WHERE t.payload_sha256<>s.payload_sha256 LIMIT 1").count()
-        if conflict:
-            raise ValueError("Existing candidate conflicts with immutable intake")
-        spark.sql(f"MERGE INTO {table} t USING intake_current_layer s ON t.ingestion_id=s.ingestion_id AND t.record_key=s.record_key WHEN NOT MATCHED THEN INSERT *")
-        # Read back exact row payload identities and decimal totals before issuing the report.
-        saved = spark.table(table).where(f"ingestion_id = '{ingestion_id}'").select(*fields.fieldNames()).collect()
-        if len(saved) != len(envelopes) or {tuple(r) for r in saved} != set(envelopes):
-            raise ValueError("Candidate readback failed")
+        merge_layer(spark, table, fields, envelopes, ingestion_id)
     report, artifacts = report_artifacts(result, ingestion_id, source_hash)
     write_artifacts(base, artifacts)
     dbutils.notebook.exit(json.dumps(report))

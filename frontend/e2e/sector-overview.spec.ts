@@ -136,6 +136,7 @@ test('comparison retains sector in inspection and clears stale results on failur
   },compiled)
   await expect(page.locator('#overviewSectorContributionTable tbody tr')).toHaveCount(3)
   await expect(page.locator('#overviewSectorContributionTable tbody tr').last()).toContainText('Internal')
+  await page.locator('#overviewSectorDetails > summary').click()
   await page.selectOption('#overviewBuyerSector','Government')
   await expect(page.locator('#overviewSectorContributionTable tbody tr')).toHaveCount(3)
   await expect(page.locator('#overviewContributionVisual')).toBeVisible()
@@ -184,7 +185,7 @@ test('one graph follows all buyer selections and preserves the filter on measure
   await expect(page.locator('[data-overview-trend-notes] #overviewSectorControls')).not.toBeVisible()
   await expect(page.locator('#overviewOutputSummary, #overviewPeriodCaption')).toHaveCount(0)
   await expect(page.locator('#overviewOverallPanel')).toHaveCount(0)
-  await expect(page.locator('#overviewSelectedPanel #overviewBuyerSector')).toHaveCount(1)
+  await expect(page.locator('#overviewTrendComparison #overviewBuyerSector')).toHaveCount(1)
   for(const sector of ['All','Government','Private','Internal']){
     await page.selectOption('#overviewBuyerSector',sector)
     await expect(page.locator('#overviewSelectedTitle')).toHaveText(sector==='All'?'All sectors':sector)

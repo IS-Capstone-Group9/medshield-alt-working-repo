@@ -290,12 +290,29 @@ export function createDatabricksStatementExecutor(dependencies: StatementExecuto
     let statementId: string | undefined
     let running = false
     let warehouseStarted: number | undefined
+    let connectionRetries = 0
 
     const request = async (url: string, init: RequestInit): Promise<StatementResponse> => {
       const headers = new Headers(init.headers)
       headers.set('Authorization', `Bearer ${config.token}`)
       headers.set('Content-Type', 'application/json')
-      const response = await operation.run(() => send(url, { ...init, headers, signal: operation.signal }))
+      let response: Response
+      while (true) {
+        try {
+          response = await operation.run(() => send(url, { ...init, headers, signal: operation.signal }))
+          break
+        } catch (error) {
+          const code = (error as {cause?: {code?: string}})?.cause?.code
+          // Connection establishment failed before a response; retry only a
+          // conservative read, once per statement, inside the original budget.
+          // Resets, response/body failures, HTTP errors and mutations are not retried.
+          if (!canCancel || code !== 'UND_ERR_CONNECT_TIMEOUT' || connectionRetries >= 1) throw error
+          operation.check()
+          connectionRetries++
+          recordRequestMetric('connectionRetries')
+          await operation.sleep(100)
+        }
+      }
       const body = await operation.run(() => response.json().catch(() => ({}))) as StatementResponse
       if (!response.ok) {
         const detail = [body.error_code, body.message].filter(Boolean).join(': ')

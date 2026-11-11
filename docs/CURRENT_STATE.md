@@ -1,5 +1,72 @@
 # MedShield Current State
 
+## Dashboard layout continuation — 7 November 2026
+
+Overview, Forecast and Products now show one initial chart. Supporting
+charts and research open on demand, with one Forecast study open at a
+time. An earlier manual authenticated audit confirmed these chart counts
+and sampled desktop and phone layouts.
+
+A later density pass moved KPIs and charts higher, cut header rows and
+applied a 12px text floor. Live measurement against `36aa42b` shows all
+six page-height targets met, for example Forecast 6,682 to 1,663px and
+Overview 5,416 to 1,592px, and 54% fewer visible words overall. Sampled
+KPIs, chart data, tables and CSVs are identical, and the live visual,
+accessibility and system suites pass. The user accepted the remaining
+misses in [decision 012](DECISIONS.md): six pages stay above the per-page 50%
+word cut, charts start at 789px on Sales and 696px on Products against 650px,
+and View Sales Data's first KPI starts at 658px against 480px. The user
+opted to skip the client walkthrough. Help no
+longer shows the objectives section, so the 12.5/33 assessment, the
+proposed 25/25 checklist and the unrecorded adviser approval are stated
+only in this document and the capstone records.
+See [the dashboard audit](TESTING.md#dashboard-layout-audit--7-november-2026)
+and the [verification packet](../outputs/ui_simplification_20261107/README.md).
+
+## Phase 5 local technical verification — 6 November 2026
+
+The [Phase 5 packet](../outputs/improvement_phase5_20261106/README.md) records 67 frontend fixture cases (65 affected plus two environment-login checks), 100 backend cases and 35 offline Python cases passing, along with frontend/backend types, lint, bindings, cancellation and frozen-study integrity. Five authenticated Forecast loads pass in 9.020–15.513 seconds, all observed gateway GETs 200 and no retired-route request. All eight direct numerical repeat checks and prior source-identity checks pass after repairing two omitted metadata fields in the checking harness; the initial failed receipt is retained. Both owned service trees stopped, ports 3000/5000 free. Test-helper login fallbacks were removed; login requires temporary environment variables. No source/model activation, accuracy improvement, approval, formal score or deployment change. Separate reviewer/user-role acceptance, D1/D2/D3, source/catalog inputs and prospective gates keep the overall project open.
+
+## Analytics page meaning and objective alignment — 6 November 2026
+
+The [Phase 4 packet](../outputs/improvement_phase4_20261106/README.md) records plain-language introductions for all nine dashboard pages and nested external research: decision, evidence type, limit and evidence location. Help visibly separates original 12.5/33 (37.9%) from proposed 25/25 technical delivery credit and unrecorded adviser approval. Forty-one selected Chromium fixture checks, TypeScript and lint pass; Forecast-guide screenshots were reviewed at 390/1440 px. No analytical values, formulas, exports, source pins, model activation or approval changed. Separate reviewer interpretation remains unverified; the subsequent Phase 5 local technical result is recorded above.
+
+## Registered volatility-scaled interval retry — 6 November 2026
+
+The single [PD3 retrospective attempt](../outputs/volatility_intervals_20261106/README.md) meets its unchanged aggregate guard narrowly: mean coverage 75.7081%, with 12/15 cells in 70–90%. Same-case recent-24 conformal reaches 76.1247% and 11/15 cells. Candidate ranges are broader relative to their point forecasts (191.65% versus 164.54% mean width/forecast). Company lead 6 covers only 13/24 cases; HOSPITAL and three-area lead 6 each cover 11/17. Pre-2026 sensitivity fails (11/15 cells in band). This is a retrospective candidate, not uniform/future calibration or a point-accuracy improvement; no runtime activation or publication is authorized.
+
+Twenty-nine tests passed before freezing/scoring; separate Decimal reconstruction passed 5,593 checks under same-agent self-review. Frozen inputs, implementation and references remain unchanged. The programme now records two new recipes across 19 cell evaluations, zero point-estimator fits; PD2 remains negative. Stop the PD3 search. Subsequent Phase 4 wording and Phase 5 local verification are recorded above; D1/D2/D3, controlled all-recorded/base inputs and prospective calendar gates remain with their named owners. Formal objective scores and adviser status are unchanged.
+
+## CI target and setup profile aligned — 6 November 2026
+
+CI now tests `databricks_updated_2`, and `.env.example` selects `original_itemized_v1`. Six named inputs joined the retained fixture package (73 files) so the suite runs on a clean checkout with no test skipped. A clean Windows replica in CI order passed 215 Databricks, 10 fixture and 3 STL tests. Hosted CI has not run on this change and nothing is committed. `lessons/` is absent from this repository, so six guidance links are broken here. [Changes and limits](../outputs/outdated_files_fix_20261106/README.md).
+
+## PD0 measurement and registered stable-total comparison — 6 November 2026
+
+The offline [PD0/PD2 packet](../outputs/improvement_step4_20261106/README.md) reconstructs 18 itemized reference cells and reproduces the company mean_6 lead-1 WAPE of 49.6729% on 57 cases. One fixed halfway-shrunk growth recipe was registered and hashed before evaluation on four BATANGAS/QUEZON 6/12-month total cells. None passed the registered uncertainty, bias and two-period guards. BATANGAS 12-month point WAPE fell but its bias exceeded 5%, its interval crossed zero and its later-period difference reversed; it is not a qualifying result. The reference methods and source/model publication state remain unchanged.
+
+Twenty-one tests and 1,336 separate Decimal/case/bootstrap recomputations passed; the same agent performed self-review. No model estimator was fitted, source/Gold/dashboard runtime/pin changed, or adviser/business decision recorded. All outcomes are retrospective. [D1/D2/D3 target packet](../outputs/improvement_step4_20261106/TARGET_DECISION.md) is ready for the named owners. All-recorded sensitivity is inherited aggregate evidence; fresh per-case scoring remains unverified without controlled monthly inputs. Base-series work retains its target/input gates; the subsequent PD3 result is recorded above. Original objective scores are unchanged.
+
+## Analytical improvement plan and workbook reconciliation — 6 November 2026
+
+A 25-page [implementation plan](../output/pdf/MedShield_Analytical_Improvement_Plan_2026-11-06.pdf) now covers all four analytics layers under proposed SO1–SO5. A new read-only profile fitted no model and changed no source, Gold table, runtime code, score or approval. All outcomes were already inspected, so its findings are hypotheses for registered tests.
+
+Every stated workbook net total for 2020–2026 reconciles to rows held, residual ₱0.00 (2018 −₱0.04, 2019 −₱0.08; 2017 has no footer). The itemized series behind forecasts and ABC holds 83.4/99.6/99.7/83.1/48.5/47.7/98.5% of stated sales for 2020–2026. The remainder is 352 contract rows (₱118.3M) and withheld rows, including 651 no-product rows (₱32.3M, mostly GOVERNMENT, 2023–2025 files) that are outside the 6 November queues. The “2024 dip” and much of the “2026 jump” are therefore recording effects, and company year-over-year on the itemized scope compares unlike populations from 2023 through 2026. Stated totals are source figures, not audited, and overlap between row types is unverified.
+
+An all-recorded sensitivity moves mean_6 bias from −27.7% to −0.5% for 2026 targets, but raises overall WAPE from 49.7% to 53.3%. Target inconsistency explains much of the recent bias; document size explains WAPE: 231 documents of ₱500,000 or more (2.6%) carry 44.6% of net, and 77% of log monthly variance is mean document value. For ABC, 35–61% of actual A labels had no prior-year sales under the same text. No accuracy improvement is established.
+
+Adrian and the adviser own the error-target wording (D1). Adrian, the client and the source steward own the reporting and forecast target series (D2). Model owner starts the PD0 harness; data steward reviews the 651 no-product rows, then the existing queues. [Evidence, method and limits](../outputs/analytical_improvement_plan_20261106/README.md).
+
+## Source technical triage — 6 November 2026
+
+Local source technical triage passed on base revision 2292400: all 62,065 physical lines were preserved through canonical parsing; the 40,171 itemized rows, eligible signed totals and reconstructed pinned runtime record-key checksum matched. All six buckets covering 3,343 unreviewed itemized records reproduced exactly. The technical sweep found 416 priority itemized rows: five net-measure exclusions, 87 financial checks, 32 quantity-meaning checks and 292 date checks. A separate 77 physical lines remain withheld by existing parser dispositions (29 identity review, 48 possible-repeat review). These are review findings, not automatic source corrections.
+
+Three source copies have exact-hash-verified newline/BOM differences from the runtime manifest. Normalized content agrees, but local byte/dataset identity is different; source files and runtime pins were not rewritten. Sixteen 2025-dated itemized entries in the 2026 export remain backfill candidates; no exact cross-file repeats involving the kept review population were found. That does not close the withheld duplicate-review lines. Recognized physical-unit/SKU identity fields were absent in the inspected 2026 header schema. Business source review and unit/model acceptance remain open; no accuracy improvement or approval is inferred.
+
+Data steward/source owner reviews the five net-measure exclusions first using the supplied file/physical-row locators and supporting evidence, then the other priority and withheld-line queues. Catalog owner confirms billed unit/pack and stable SKU meaning. Accepted corrections require controlled new-candidate ingestion and model/source re-evaluation; existing pinned Gold and historical model targets stay unchanged.
+
+[Exact controls, locators and limitations](../outputs/source_review_20261106/README.md). No runtime, warehouse, raw-source or approval changes occurred.
+
 ## Local data/model validation — 5 November 2026
 
 User direction is to keep deployment local and continue historical data/model validation. Fresh validation passed 29,876 checks across all 551 retained score rows; 444 served groups matched current API captures. Origin-local checks covered 720 transparent baseline predictions and 3,960 seasonal scales. No model was fitted, selected anew, promoted or shown to improve accuracy.

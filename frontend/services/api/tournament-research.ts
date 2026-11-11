@@ -129,7 +129,7 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
   <p>Scroll tables sideways on narrow screens to read every column. Keyboard users can focus a table region and use the arrow keys.</p>
   <div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament prediction table"><table class="cluster-table" data-tournament-points></table></div>
   <details><summary>All models at this window and lead</summary><div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament model comparison"><table class="cluster-table" data-tournament-groups></table></div></details>
-  <p data-tournament-source></p><p data-tournament-limits></p>`
+  <details><summary>Source and limitations</summary><p data-tournament-source></p><p data-tournament-limits></p></details>`
   host.before(panel)
   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-tournament-'+name+']')!
   const stage=el<HTMLSelectElement>('stage'),lead=el<HTMLSelectElement>('lead'),model=el<HTMLSelectElement>('model'),reload=el<HTMLButtonElement>('reload'),download=el<HTMLButtonElement>('export')

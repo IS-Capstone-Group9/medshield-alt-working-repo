@@ -7,7 +7,7 @@ export const PLANNING_MARKUP = String.raw`
 [data-planning] .plan-controls { display: flex; gap: 14px; flex-wrap: wrap; margin: 16px 0; align-items: flex-end; }
 [data-planning] input[type=number] { width: 110px; }
 [data-planning] input, [data-planning] select { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; max-width: 100%; background: var(--bg-card,#fff); color: var(--text-primary); font-size: 12px; margin-top: 4px; }
-[data-planning] label { font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+[data-planning] label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
 [data-planning] .plan-controls label > input, [data-planning] select { display: block; }
 [data-planning] canvas { max-width: 100%; }
 [data-planning] .plan-scroll { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--border); }
@@ -16,9 +16,9 @@ export const PLANNING_MARKUP = String.raw`
 [data-planning] .plan-hero-card { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
 [data-planning] .plan-hero-card .hero-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 [data-planning] .plan-hero-card .hero-val { font-size: 19px; font-weight: 800; color: var(--text-primary); margin: 4px 0 2px 0; }
-[data-planning] .plan-hero-card .hero-sub { font-size: 11px; color: var(--text-secondary); }
+[data-planning] .plan-hero-card .hero-sub { font-size: 12px; color: var(--text-secondary); }
 [data-planning] .scenario-bar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; background: var(--bg-elevated,#f8fafc); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); align-items: center; }
-[data-planning] .scenario-chip { padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card,#fff); color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; }
+[data-planning] .scenario-chip { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--bg-card,#fff); color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; }
 [data-planning] .scenario-chip.active { background: var(--accent,#1e3a5f); color: #fff; border-color: var(--accent,#1e3a5f); }
 @media(max-width:900px){[data-planning] .plan-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){[data-planning] .plan-hero-grid{grid-template-columns:1fr}[data-planning] .chart-header{flex-wrap:wrap}}
@@ -34,7 +34,7 @@ export const PLANNING_MARKUP = String.raw`
       <div class="chart-subtitle">Enter demand, stock, packaging and supplier costs.</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
-      <button class="btn btn-secondary" id="planExport" onclick="exportPlanningCSV()" disabled style="font-size:11px;padding:5px 12px;">
+      <button class="btn btn-secondary" id="planExport" onclick="exportPlanningCSV()" disabled style="font-size:12px;padding:5px 12px;">
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Export scenario CSV
       </button>
@@ -49,7 +49,7 @@ export const PLANNING_MARKUP = String.raw`
 
   <!-- Illustrative scenario inputs; these are not verified operational data. -->
   <div class="scenario-bar">
-    <span style="font-size:11px;font-weight:700;color:var(--text-primary);margin-right:8px;">Fill blank inputs with examples:</span>
+    <span style="font-size:12px;font-weight:700;color:var(--text-primary);margin-right:8px;">Fill blank inputs with examples:</span>
     <button type="button" class="scenario-chip active" id="chipScenarioNormal" onclick="setPrescriptivePreset('normal')">
       Base example
     </button>
@@ -60,8 +60,6 @@ export const PLANNING_MARKUP = String.raw`
       Higher demand example (1.20&times;)
     </button>
   </div>
-
-  <p class="chart-subtitle">Examples fill blank fields only.</p>
 
   <div class="plan-controls">
     <label>Buyer Cluster
@@ -99,17 +97,20 @@ export const PLANNING_MARKUP = String.raw`
   <details><summary>Weights for weighted allocation</summary><p>Enter integer weights adding to 100. Higher normalized product scores mean higher priority. These are scenario assumptions; outbreak scores are not official alerts. A zero-weight criterion may stay blank in the product scores. Weights are unused in balanced mode.</p><div class="plan-controls"><label>Revenue contribution weight (%)<input id="planRevenueWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Demand growth weight (%)<input id="planGrowthWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Outbreak risk weight (%)<input id="planOutbreakWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label></div></details>
 
   <p id="planSourceStatus" role="status" style="font-weight:600;font-size:12px;color:var(--text-primary);">Loading priority products…</p>
-  <p id="planShortlistScope" style="font-size:11px;color:var(--text-muted);"></p>
+  <p id="planShortlistScope" style="font-size:12px;color:var(--text-muted);"></p>
 
-  <h3 class="chart-title">Historical sales contribution</h3>
+  <details id="planSalesContribution">
+  <summary>Historical sales contribution</summary>
   <div class="chart-wrap plan-chart-wrap h260" style="position:relative;margin:14px 0;">
     <canvas id="planParetoChart" role="img" aria-label="Historical shortlisted product shares of positive-product net sales"></canvas>
   </div>
 
-  <p style="font-size:11px;color:var(--text-muted);line-height:1.5;">
+  <p style="font-size:12px;color:var(--text-muted);line-height:1.5;">
     Share of historical positive-product net sales · Commercial ranking only.
   </p>
+  </details>
 
+  <h3 class="chart-title">Review scenario inputs</h3>
   <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario input table, scroll horizontally for all fields">
     <table id="planInputs" class="product-table" aria-label="Product evidence and required scenario inputs"></table>
   </div>
@@ -132,8 +133,8 @@ export const PLANNING_MARKUP = String.raw`
   </div>
 
   <p id="planResultStatus" role="status" style="font-weight:700;font-size:12px;color:var(--text-primary);margin-top:14px;"></p>
-  <p id="planBudgetSummary" style="font-size:11px;color:var(--text-secondary);"></p>
-  <p id="planCapacitySummary" role="status" style="font-size:11px;color:var(--text-secondary);"></p>
+  <p id="planBudgetSummary" style="font-size:12px;color:var(--text-secondary);"></p>
+  <p id="planCapacitySummary" role="status" style="font-size:12px;color:var(--text-secondary);"></p>
   <p id="planBaselineSummary" style="font-size:12px;line-height:1.6;"></p>
   <p id="planOptimizationSummary" role="status" style="font-size:12px;line-height:1.6;"></p>
   <p id="planFeasibilitySummary" role="status" style="font-size:12px;line-height:1.6;"></p>
@@ -163,7 +164,7 @@ export const PLANNING_MARKUP = String.raw`
 
   <details class="analytical-output-notes" style="margin-top:16px;background:var(--bg-elevated,#f8fafc);border:1px solid var(--border);border-radius:8px;padding:10px 14px;">
     <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--text-primary);">Scenario assumptions, allocation method and source</summary>
-    <div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-top:10px;">
+    <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;margin-top:10px;">
       <p id="planAssumptions">Scenario only · Product-specific units and entered costs. Operational inventory, expiry and clinical priority are unverified. No purchase is executed.</p>
       <p id="planPresetNote">Examples fill blanks only. Demand, stock and supplier values are unverified assumptions.</p>
       <p id="planReview">Review demand, usable stock, reserve, packaging and supplier costs before solving.</p>

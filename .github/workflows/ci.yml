@@ -101,7 +101,7 @@ jobs:
       - name: Test Python services
         run: python -m unittest discover -s services/tests -v
       - name: Test Databricks transformations offline
-        run: python -m unittest discover -s databricks_updated/medshield_project/tests -v
+        run: python -m unittest discover -s databricks_updated_2/medshield_project/tests -v
       - name: Test descriptive STL
         run: python -m unittest services.analytics_service.jobs.test_descriptive_stl -v
 

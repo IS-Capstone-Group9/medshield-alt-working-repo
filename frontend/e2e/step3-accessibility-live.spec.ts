@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Locator } from '@playwright/test'
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { signInToReadyDashboard, waitForReadyDashboard } from './helpers/dashboard'
@@ -87,6 +87,21 @@ for (const failure of ['503', 'network'] as const) {
   })
 }
 
+/** Opens every section by keyboard. Exclusive groups and header popovers would close each other, so they are lifted first. */
+async function expandForAudit(active: Locator) {
+  await active.evaluate(element => element.querySelectorAll('details[name]').forEach(details => details.removeAttribute('name')))
+  const closed = active.locator('details:not([open]):not(.analytics-output-hub details) > summary:visible')
+  let opened = 0
+  // Responsive rendering can replace evidence rows; rediscover each summary.
+  while (await closed.count()) {
+    expect(opened, 'bounded expansion must finish').toBeLessThan(100)
+    await closed.first().press('Enter')
+    opened++
+  }
+  await active.evaluate(element => element.querySelectorAll<HTMLDetailsElement>('.analytics-output-hub details').forEach(details => { details.open = true }))
+  return opened
+}
+
 test('Step 3 blank Planning expanded fields retain names and keyboard access', async ({ page }, info) => {
   test.setTimeout(180000)
   page.setDefaultTimeout(15000)
@@ -98,12 +113,7 @@ test('Step 3 blank Planning expanded fields retain names and keyboard access', a
   for (const width of [1440, 824, 390]) {
     await page.setViewportSize({ width, height: 900 })
     const active = page.locator('#page-inventory')
-    let opened = 0
-    while (await active.locator('details:not([open]) > summary:visible').count()) {
-      expect(opened).toBeLessThan(100)
-      await active.locator('details:not([open]) > summary:visible').first().press('Enter')
-      opened++
-    }
+    const opened = await expandForAudit(active)
     const inputs = page.locator('#planInputs input')
     expect(await inputs.evaluateAll(nodes => nodes.every(n => (n as HTMLInputElement).value === ''))).toBe(true)
     await expect(page.locator('#planAcknowledged')).not.toBeChecked()
@@ -138,13 +148,7 @@ test('Step 3 expanded research regions and help keyboard behavior', async ({ pag
       if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
       await page.locator(`[data-dashboard-page="${id}"]`).click()
       const active = page.locator(`#page-${id}`)
-      let expanded = 0
-      // Responsive rendering can replace evidence rows; rediscover each summary.
-      while (await active.locator('details:not([open]) > summary:visible').count()) {
-        expect(expanded, 'bounded expansion must finish').toBeLessThan(100)
-        await active.locator('details:not([open]) > summary:visible').first().press('Enter')
-        expanded++
-      }
+      const expanded = await expandForAudit(active)
       await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
       const violations = await active.evaluate(async element => {
         const result = await (window as any).axe.run(element, {

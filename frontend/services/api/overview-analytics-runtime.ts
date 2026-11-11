@@ -134,9 +134,18 @@ function renderOverviewPredictiveSummary() {
   const empty = document.getElementById('overview-predictive-empty');
   if (empty) empty.hidden = hasPlot;
   const loaded = typeof forecastValidationData !== 'undefined' && forecastValidationData;
+  const loading = typeof forecastValidationState !== 'undefined' && forecastValidationState === 'loading';
+  output.setAttribute('aria-busy', String(loading));
   output.textContent = loaded ? document.getElementById('forecastTakeaway').textContent
-    : 'Forecast evidence unavailable here. Load the forecast summary or open Forecast Modeling to review source-backed evidence.';
-  limit.textContent = 'Independent Forecast Modeling scope; Overview filters do not change it. ' + (loaded
+    : document.getElementById('forecastStatus').textContent;
+  if (loaded) {
+    const result = loaded.views[document.getElementById('forecastHorizon').value]?.models?.[document.getElementById('forecastModel').value];
+    const metrics = result?.metrics;
+    if (Number.isFinite(metrics?.wape)) output.textContent = 'Past forecasts missed by ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1})
+      + '% of the observed total (' + (metrics.n ?? 0) + ' scored observations checked). Historical WAPE; future accuracy is not established.';
+  }
+  if (empty) empty.textContent = loading ? 'Loading (can take up to a minute)' : loaded ? 'No numerical evidence for this chart.' : output.textContent;
+  limit.textContent = 'Independent Forecast Modeling scope; Overview filters do not change it. Chart shows up to 18 recent calendar months; full history remains in Forecast Modeling and CSV. ' + (loaded
     ? document.getElementById('forecastStatus').textContent
     : 'No approved published forecast is established by this overview. Research and baseline estimates require separate model acceptance.');
   if (loaded) {
@@ -146,7 +155,7 @@ function renderOverviewPredictiveSummary() {
     const approved = loaded.status === 'published' && loaded.publication_status === 'approved' && loaded.run_id && loaded.release_id;
     const estimates = approved ? [] : result?.candidate_estimates || [];
     const first = (estimates.length ? estimates : result?.forecast || []).find(point => typeof point.prediction === 'number' && Number.isFinite(point.prediction));
-    if (first) output.textContent += ' First available ' + (estimates.length ? 'unpublished baseline estimate' : approved ? 'published prediction' : 'unapproved prediction')
+    if (first) limit.textContent += ' First available ' + (estimates.length ? 'unpublished baseline estimate' : approved ? 'published prediction' : 'unapproved prediction')
       + ': ' + first.period + ' · ' + first.prediction.toLocaleString('en-PH', { maximumFractionDigits: 2 }) + ' ' + loaded.scope.unit + '.';
   }
 }
@@ -168,12 +177,19 @@ function renderOverviewAnalyticsSections(page, summary) {
       card.setAttribute('aria-labelledby', 'overview-' + key + '-title');
       card.innerHTML = '<header><p class="overview-analytics-question"></p><h2 id="overview-' + key + '-title">' + title + '</h2></header>'
         + '<p class="overview-analytics-output" id="overview-' + key + '-output"></p>'
-        + '<p class="overview-chart-caption">' + ({ descriptive: 'Monthly net sales', diagnostic: 'Change from the preceding observed month', predictive: 'Observed history and available forecast evidence', prescriptive: 'Sales-record coverage · planning readiness' })[key] + '</p>'
+        + '<details class="overview-chart-detail" name="overview-analytics-chart"><summary>' + ({ descriptive: 'Monthly net sales', diagnostic: 'Monthly sales change', predictive: 'Forecast evidence chart', prescriptive: 'Sales-record coverage' })[key] + '</summary>'
         + '<div class="overview-inline-chart" hidden><canvas id="' + (key === 'predictive' ? 'overviewForecastChart' : 'overview-' + key + '-chart') + '" role="img" aria-label="' + title + ' analytics chart; scope and interpretation below"></canvas></div>'
-        + '<p class="overview-inline-empty" id="overview-' + key + '-empty" role="status">Source evidence unavailable for this chart.</p>'
+        + '<p class="overview-inline-empty" id="overview-' + key + '-empty" role="status">Source evidence unavailable for this chart.</p></details>'
         + '<details class="overview-analytics-notes"><summary>Scope and interpretation</summary><p class="overview-analytics-limit" id="overview-' + key + '-limit"></p></details>'
         + '<button type="button" class="overview-analytics-action">' + action + '</button>';
       card.querySelector('.overview-analytics-question').textContent = question;
+      if (key === 'prescriptive') {
+        const tile = document.createElement('div');
+        tile.className = 'overview-coverage-tile';
+        tile.innerHTML = '<p id="overview-coverage-count" style="font-size:24px;font-weight:700;margin:16px 0 8px"></p><progress id="overview-prescriptive-chart" aria-label="Selected elapsed months with sales records" style="width:100%;height:10px;accent-color:#1E3A5F"></progress><p>Observed sales records; this does not certify complete reporting.</p>';
+        card.querySelector('.overview-inline-chart').replaceWith(tile);
+        card.querySelector('.overview-inline-empty').remove();
+      }
       card.querySelector('button').addEventListener('click', () => {
         if (key === 'descriptive') {
           document.getElementById('overviewBaselineChart')?.closest('.chart-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -189,7 +205,10 @@ function renderOverviewAnalyticsSections(page, summary) {
       if (key === 'predictive') {
         const load = document.createElement('button');
         load.type = 'button'; load.className = 'overview-analytics-action'; load.textContent = 'Refresh forecast chart';
-        load.addEventListener('click', () => window.dispatchEvent(new CustomEvent('medshield:forecast-change')));
+        load.addEventListener('click', () => {
+          card.querySelector('.overview-chart-detail').open = true;
+          window.dispatchEvent(new CustomEvent('medshield:forecast-change'));
+        });
         card.append(load);
       }
       const actions = document.createElement('div'); actions.className = 'overview-analytics-actions';
@@ -221,16 +240,14 @@ function renderOverviewAnalyticsSections(page, summary) {
     canvas.closest('.overview-inline-chart').hidden = !hasValues;
     document.getElementById('overview-' + key + '-empty').hidden = hasValues;
     if (!hasValues) { Chart.getChart(canvas)?.destroy(); return; }
-    const coverage = key === 'prescriptive';
     canvas.setAttribute('aria-label', key === 'diagnostic' ? 'Adjacent closed-month net-sales changes in pesos. Missing months excluded; not verified causes.'
-      : coverage ? 'Observed and unavailable selected months; review coverage before planning.' : 'Observed monthly net sales in pesos; missing months remain gaps.');
+      : 'Observed monthly net sales in pesos; missing months remain gaps.');
     createChart(canvas.id, { type: key === 'descriptive' ? 'line' : 'bar', data: { labels, datasets },
       options: { responsive: true, maintainAspectRatio: false, animation: false, spanGaps: false,
-        indexAxis: coverage ? 'y' : 'x',
-        plugins: { legend: { display: coverage, position: 'bottom' } },
+        plugins: { legend: { display: false } },
         datasets: { bar: { maxBarThickness: 48 } },
-        scales: { x: { stacked: coverage, grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } },
-          y: { stacked: coverage, beginAtZero: true, title: { display: !coverage, text: axis } } } } });
+        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0 } },
+          y: { beginAtZero: true, title: { display: true, text: axis } } } } });
   };
   const periods = summary.coverage.flatMap(row => Array.from({length: 12}, (_, index) => row.year + '-' + String(index + 1).padStart(2, '0')))
     .filter(period => descriptivePeriodIncludes(period) && !descriptiveIsFuturePeriod(period));
@@ -238,7 +255,12 @@ function renderOverviewAnalyticsSections(page, summary) {
   draw('descriptive', periods, [{ label: 'Observed net sales (₱)', data: periods.map(period => sales.get(period) ?? null), borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', pointRadius: 2, tension: 0 }], 'Net sales (₱)', observed > 0);
   const chronological = [...changes].sort((a, b) => a.to.period.localeCompare(b.to.period));
   draw('diagnostic', chronological.map(row => row.to.period), [{ label: 'Change vs preceding month (₱)', data: chronological.map(row => row.change), backgroundColor: chronological.map(row => row.change < 0 ? '#B45309' : '#1E3A5F'), borderRadius: 3 }], 'Change (₱)', changes.length > 0);
-  draw('prescriptive', ['Selected months'], [{ label: 'Observed', data: [observed], backgroundColor: '#1E3A5F' }, { label: 'Unavailable', data: [missing], backgroundColor: '#CBD5E1' }], 'Months', total > 0);
+  document.getElementById('overview-coverage-count').textContent = observed + ' of ' + total + ' months observed';
+  const coverageBar = document.getElementById('overview-prescriptive-chart');
+  coverageBar.max = total || 1;
+  coverageBar.value = observed;
+  coverageBar.setAttribute('aria-valuetext', observed + ' of ' + total + ' months observed');
+  coverageBar.hidden = !total;
   document.getElementById('overview-prescriptive-chart').setAttribute('aria-description', 'Data-readiness review only; not an inventory allocation or procurement recommendation.');
   output('diagnostic').textContent = largest
     ? 'Largest adjacent-month sales change: ' + largest.from.period + ' → ' + largest.to.period + ' · ' + (largest.change > 0 ? '+' : '') + formatCurrency(largest.change) + '.'
@@ -276,7 +298,7 @@ function installOverviewDecisionLayout(page) {
   const status = document.createElement('aside'); status.id = 'overviewPublicationStrip';
   status.className = 'overview-publication-strip'; status.setAttribute('aria-label', 'Evidence and publication status');
   status.innerHTML = '<span data-financial-status><strong>Sales</strong> · Candidate</span><span class="kpi-card-forecast"><strong>Forecast</strong> · Unpublished</span><span><strong>Planning</strong> · Scenarios only</span><details><summary>Publication limits</summary><p data-publication-limits>Sales approval is being checked. Historical disease and weather context is available in Sales Diagnostics. Forecast publication and operational planning retain their separate requirements.</p></details>';
-  grid.before(status);
+  grid.after(status);
   for (const title of ['Evidence and publication status', 'Planning review', 'Model Publication Status', 'Active Decision Focus']) {
     const heading = Array.from(page.querySelectorAll('.chart-title')).find(node => node.textContent.trim() === title);
     const card = heading?.closest('.chart-card'); const parent = card?.parentElement;
@@ -360,10 +382,14 @@ function renderOverviewAnalytics() {
       + '<section class="chart-card" aria-labelledby="overviewCoverageTitle"><div class="chart-header"><div><h2 class="chart-title" id="overviewCoverageTitle">Observed months by year</h2><p class="chart-subtitle" id="overviewCoverageNote"></p></div></div><div class="chart-wrap overview-summary-chart"><canvas id="overviewCoverageChart" role="img" aria-label="Observed and unavailable months by year within the selected elapsed period; exact counts in the table below"></canvas></div><p id="overviewCoverageEmpty" class="overview-empty-note" role="status" hidden></p><details class="overview-chart-notes"><summary>Coverage denominator and values</summary><p>Each denominator counts calendar months intersecting the selected period through the current Philippine month. Future months are excluded. A month is observed when it has a finite source net-sales total, including zero or negative sales. Current and boundary months may be partial. These counts do not prove complete reporting within a month. Display grain and Y/Y matching do not change this selected-scope summary.</p><div class="overview-summary-table"><table id="overviewCoverageTable" class="product-table" aria-label="Observed and unavailable month counts with selected-period denominators"></table></div></details></section></div></section>'
       + '<div class="chart-card"><div class="chart-header"><div><h2 class="chart-title">Monthly sales calendar</h2><p class="chart-subtitle" id="overviewCalendarNote"></p></div></div><div id="overviewSalesCalendar"></div><p class="overview-calendar-key"><span>Blue: sales</span><span>Red: negative sales</span><span>White: zero</span><span>Gray: unavailable</span></p><details class="overview-chart-notes"><summary>How to read this calendar</summary><p>Monthly net sales use the same color scale across the selection. Darker cells show larger absolute amounts. Select a month for its value. Estimates are excluded. Gray cells have no observation in the selected scope. Partial months and coverage differences can affect comparisons; this is not a seasonality index. Display grain and Y/Y matching do not change this selected-scope calendar.</p><p id="overviewCalendarMethod"></p></details></div>'
       + '<section id="overviewProfitExplore" class="chart-card overview-profit-explore"><div class="chart-header"><div><h2 class="chart-title">How did gross margin change over time?</h2><p class="chart-subtitle" id="overviewProfitNote"></p></div></div><div class="chart-wrap"><canvas id="overviewMarginChart" role="img" aria-label="Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below"></canvas></div><details class="chart-method"><summary>Margin calculation, values and coverage</summary><p id="overviewProfitMethod" class="overview-chart-notes"></p><div class="overview-summary-table" tabindex="0" role="region" aria-label="Scrollable trend values"><table id="overviewTrendValues" class="product-table" aria-label="Selected sector trend values and coverage"></table></div></details></section>';
-    const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
-    if (document.getElementById('overviewSectorComparison')) document.getElementById('overviewSectorComparison').after(section);
-    else if (trendCard) trendCard.after(section);
-    else page.append(section);
+    const details = document.createElement('details');
+    details.id = 'overviewSalesDetails';
+    details.className = 'dashboard-supporting-evidence';
+    details.setAttribute('name', 'overview-sales-evidence');
+    const label = document.createElement('summary');
+    label.textContent = 'More sales patterns and coverage';
+    details.append(label, section);
+    page.append(details);
   }
   const monthlySource = descriptivePeriod === 'custom' ? descriptiveCustomMonthlyRows(customDateStart, customDateEnd) : dashboardMonthlyRows();
   const source = monthlySource.filter(row => descriptivePeriodIncludes(row.period)
@@ -376,6 +402,13 @@ function renderOverviewAnalytics() {
   const summary = overviewDescriptiveSummary(source, selectedMonths);
   renderOverviewDecisionSummary(page, summary, source);
   renderOverviewAnalyticsSections(page, summary);
+  const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
+  const analyticsSections = document.getElementById('overviewAnalyticsSections');
+  const publicationStrip = document.getElementById('overviewPublicationStrip');
+  if (publicationStrip && analyticsSections && analyticsSections.previousElementSibling !== publicationStrip) analyticsSections.before(publicationStrip);
+  // Moving a card that is already in place would detach it and drop focus from its controls.
+  const afterTrend = publicationStrip || analyticsSections;
+  if (trendCard && afterTrend && afterTrend.previousElementSibling !== trendCard) afterTrend.before(trendCard);
   const months = new Map(summary.months.map(row => [row.period, row.revenue]));
   const calendar = document.getElementById('overviewSalesCalendar');
   calendar.replaceChildren();
@@ -480,12 +513,12 @@ function renderOverviewAnalytics() {
 `
 
 export const OVERVIEW_ANALYTICS_STYLE = `
-#page-overview.active { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+#page-overview.active { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3, 12px); }
 #page-overview > * { min-width: 0; margin-bottom: 0 !important; }
 #page-overview .overview-analytics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-#page-overview .overview-analytics-card { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; margin: 0; padding: 24px; overflow-wrap: anywhere; }
+#page-overview .overview-analytics-card { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; margin: 0; padding: 16px; overflow-wrap: anywhere; }
 .overview-analytics-card header { display: flex; flex-direction: column; gap: 6px; }
-.overview-analytics-card h2 { margin: 0; font-size: 18px; line-height: 1.3; color: var(--text-primary); }
+.overview-analytics-card h2 { margin: 0; font-size: 16px; line-height: 1.3; color: var(--text-primary); }
 .overview-analytics-card p { margin: 0; line-height: 1.6; }
 #page-overview .overview-inline-chart { position: relative; height: 240px; min-height: 240px; min-width: 0; margin: 8px 0; }
 #page-overview .overview-inline-chart canvas { max-width: 100%; }
@@ -502,8 +535,9 @@ export const OVERVIEW_ANALYTICS_STYLE = `
 .overview-analytics-action { align-self: flex-start; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; }
 .overview-analytics-action:hover { border-color: var(--text-secondary); }
 .overview-analytics-action:focus-visible { outline: 2px solid #D97706; outline-offset: 3px; }
-#page-overview .overview-decision-kpis { gap: 20px; }
-#page-overview .overview-decision-kpis .kpi-card { min-width: 0; padding: 20px; }
+#page-overview .overview-decision-kpis { gap: var(--space-3, 12px); grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+#page-overview .overview-decision-kpis .kpi-card { min-width: 0; padding: var(--space-3, 12px) var(--space-4, 16px); }
+@media (max-width: 1231px) { #page-overview .overview-decision-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 #overviewAnalyticalViews { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 20px; }
 #overviewAnalyticalViews > .chart-card { min-width: 0; min-height: 0; margin-bottom: 0; }
 #overviewPatternTitle { font-size: 13px; font-weight: 700; color: var(--text-primary); }
@@ -524,14 +558,15 @@ export const OVERVIEW_ANALYTICS_STYLE = `
 #overviewProfitExplore > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text-primary); }
 .overview-profit-content { margin-top: 18px; }
 #overviewProfitExplore .chart-wrap { height: 320px !important; min-height: 0 !important; }
-#page-overview .chart-card:has(#overviewBaselineChart) .chart-wrap { height: clamp(280px, 30vw, 380px) !important; min-height: 0 !important; }
+#page-overview .chart-card:has(#overviewBaselineChart) .chart-wrap { height: 300px !important; min-height: 0 !important; }
+#overviewTrendComparison > .chart-header .chart-subtitle { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 900px) {
   #page-overview .overview-analytics-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   #overviewAnalyticalViews .overview-descriptive-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 540px) {
   #page-overview.active { gap: 20px; }
-  #page-overview .overview-analytics-card { padding: 20px; }
+  #page-overview .overview-analytics-card { padding: 16px; }
   #overviewAnalyticalViews .overview-summary-chart { height: 230px !important; }
   #overviewProfitExplore .chart-wrap { height: 260px !important; }
   #page-overview .chart-card:has(#overviewBaselineChart) .chart-wrap { height: 280px !important; }

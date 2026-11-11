@@ -1,9 +1,12 @@
 import { expect, type Page } from '@playwright/test'
 
 export async function signInToReadyDashboard(page: Page) {
+  const username = process.env.MEDSHIELD_E2E_USERNAME
+  const password = process.env.MEDSHIELD_E2E_PASSWORD
+  if (!username || !password) throw new Error('Supply MEDSHIELD_E2E_USERNAME and MEDSHIELD_E2E_PASSWORD through the process environment')
   await page.goto('/login')
-  await page.fill('#username', process.env.MEDSHIELD_E2E_USERNAME || 'admin')
-  await page.fill('#password', process.env.MEDSHIELD_E2E_PASSWORD || 'Medshield!2025')
+  await page.fill('#username', username)
+  await page.fill('#password', password)
   await page.getByRole('button', { name: 'Login', exact: true }).click()
   await page.waitForURL('**/', { timeout: 30000 })
   await waitForReadyDashboard(page)

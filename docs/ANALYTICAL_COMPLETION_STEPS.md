@@ -1,5 +1,9 @@
 # Analytical layer completion: ordered logic and exit checks
 
+## Local source-review continuation — 6 November 2026
+
+The [source-review packet](../outputs/source_review_20261106/README.md) completes local canonical reparse, source-to-runtime key reconciliation and technical triage. [Current State](CURRENT_STATE.md#source-technical-triage--6-november-2026) owns the counts and findings. The priority and withheld-line CSVs provide exact source locators and blank owner/evidence fields; business dispositions remain pending. Resolve these inputs before claiming source corrections or further model improvement. Hosted work remains deferred under the user’s local-only direction.
+
 ## Local-only validation continuation — 5 November 2026
 
 The user selected local-only historical validation. The latest [data/model packet](../outputs/local_data_model_validation_20261105/README.md) supplies a source review queue and complete model-score table, preserving inspected windows, original choices and unscored regions. [Current State](CURRENT_STATE.md#local-data-model-validation--5-november-2026) owns changing counts and findings. Next: source/catalog owners resolve the listed coverage, review and unit/identity gates; model owner pre-registers any further development-only work. Numerical validation does not establish improved accuracy or operational benefit.

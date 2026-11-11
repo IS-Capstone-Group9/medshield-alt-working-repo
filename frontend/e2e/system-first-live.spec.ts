@@ -133,6 +133,8 @@ test('live product, area and forecast native outputs retain current source and v
   }
   receipts.push({name:'area',...area.receipt,rows:area.rows.length})
   await page.locator('[data-dashboard-page="forecast"]').click()
+  await page.locator('#forecastResearchDetails > summary').click()
+  await page.locator('#forecastResearchDetails > details:has([data-tournament-export]) > summary').click()
   const company=await download(page,page.locator('[data-tournament-export]'))
   await expect.poll(()=>!!tournament,{timeout:90000}).toBe(true)
   expect(company.rows.length).toBeGreaterThan(0)
@@ -153,6 +155,7 @@ test('live product, area and forecast native outputs retain current source and v
   expect(forecastChart.actual).toEqual(expected.map((p:any)=>p.actual));expect(forecastChart.prediction).toEqual(expected.map((p:any)=>p.prediction))
   receipts.push({name:'company_tournament',...company.receipt,rows:company.rows.length,api_table_csv:true})
   for(const [name,selector] of [['regional_forecast','[data-regional-php-export]'],['unit_pilot','#unitResearchExport']] as const){
+    await page.locator(`#forecastResearchDetails > details:has(${selector}) > summary`).click()
     const output=await download(page,page.locator(selector));expect(output.rows.length).toBeGreaterThan(0)
     for(const row of output.rows){
       if(name==='regional_forecast'){

@@ -155,7 +155,7 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
   const shortcuts: HTMLElement[] = []
   for (const pageId of ['overview', 'products', 'territory']) {
     const target = root.querySelector('#page-' + pageId); if (!target) continue
-    const shortcut = button('Investigate recorded sales for selected dates', useDashboardScope); target.prepend(shortcut); shortcuts.push(shortcut)
+    const shortcut = button('Investigate recorded sales for selected dates', useDashboardScope); shortcut.dataset.diagnosticShortcut = ''; target.prepend(shortcut); shortcuts.push(shortcut)
   }
   return () => { disposed = true; controller?.abort(); revision++; destroyChart(); window.removeEventListener('medshield:diagnostic-open', open); section.remove(); shortcuts.forEach(node => node.remove()) }
 }

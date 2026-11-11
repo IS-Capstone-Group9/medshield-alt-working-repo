@@ -4,6 +4,7 @@ import path from 'node:path'
 import ts from 'typescript'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
 import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+import { PREDICTIVE_RESEARCH_MARKUP } from '../services/api/predictive-research-runtime'
 
 const EXPERIMENT_21 = 'experiment_' + 'a'.repeat(64)
 const EXPERIMENT_6 = 'experiment_' + 'b'.repeat(64)
@@ -74,6 +75,14 @@ test.beforeEach(async ({ page }) => {
   await page.goto('http://medshield.test/')
   const overrides = await readFile('app/overrides.css', 'utf8')
   await page.setContent(`<style>${MEDSHIELD_STYLE}\n${overrides}</style>${MEDSHIELD_MARKUP}`)
+  // Historical renderer contracts remain reproducible in an explicit archive
+  // fixture. The production dashboard no longer mounts this retired panel.
+  await page.locator('#page-forecast').evaluate((element, markup) => {
+    const archive = document.createElement('details')
+    archive.id = 'predictiveResearchDetails'
+    archive.innerHTML = '<summary>Archived predictive research fixture</summary>' + markup
+    element.append(archive)
+  }, PREDICTIVE_RESEARCH_MARKUP)
   await page.evaluate(() => { window.fetch = async () => new Response('{}', { status: 503 }) })
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
   await page.evaluate(script => new Function(script)(), getExecutableDashboardScript())

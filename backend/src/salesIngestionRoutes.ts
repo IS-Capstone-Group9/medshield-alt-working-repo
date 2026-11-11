@@ -12,7 +12,7 @@ export function salesIngestionRouter(auth: RequestHandler, role: RequestHandler,
     return res.status(502).json({ error: 'Intake operation failed. No dashboard release was changed.', code: 'INGESTION_OPERATION_FAILED' })
   }
   router.get('/configuration', (_req, res) => {
-    try { intakeConfig(); res.json({ enabled: true, max_bytes: INTAKE_LIMIT, policy_version: INTAKE_POLICY }) }
+    try { const config = intakeConfig(); res.json({ enabled: true, max_bytes: INTAKE_LIMIT, policy_version: INTAKE_POLICY, client_exports: config.clientExports === true }) }
     catch (error) { failure(res, error) }
   })
   router.get('/template', (_req, res) => res.type('text/csv').attachment('medshield-sales-template.csv').send(INTAKE_COLUMNS.join(',') + '\r\n'))

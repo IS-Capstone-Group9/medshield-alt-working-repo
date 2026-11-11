@@ -2,10 +2,23 @@ import { productCommercialQueue, productCommercialReview, productCommercialRecom
 
 export const PRODUCT_COMMERCIAL_SCRIPT = 'const productCommercialReview = '+productCommercialReview.toString()+';\nconst productCommercialQueue = '+productCommercialQueue.toString()+';\nconst productCommercialRecommendation = '+productCommercialRecommendation.toString()+';' + String.raw`
 let productCommercialFocus = 'contributors';
-function renderProductCommercialReview(scopeCard, selectedRows, sourceRows, category, dateScope, release, hasSource) {
+function renderProductCommercialReview(anchor, selectedRows, sourceRows, category, dateScope, release, hasSource) {
   let section = document.getElementById('productCommercialReview');
-  if (!section) { section = document.createElement('section'); section.id = 'productCommercialReview'; section.className = 'chart-card'; }
-  scopeCard.after(section); section.replaceChildren(); section.setAttribute('aria-labelledby','productCommercialTitle');
+  if (!section) {
+    const details = document.createElement('details');
+    details.id = 'productCommercialDetails';
+    details.className = 'dashboard-supporting-evidence';
+    const label = document.createElement('summary');
+    label.textContent = 'Commercial review';
+    section = document.createElement('section');
+    section.id = 'productCommercialReview';
+    section.className = 'chart-card';
+    details.append(label, section);
+    anchor.after(details);
+  }
+  const commercialDisclosure = section.parentElement;
+  if (anchor.nextElementSibling !== commercialDisclosure) anchor.after(commercialDisclosure);
+  section.replaceChildren(); section.setAttribute('aria-labelledby','productCommercialTitle');
   const style = document.createElement('style');
   style.textContent = '#productCommercialReview .commercial-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}#productCommercialReview dt{font-size:12px;color:var(--text-muted)}#productCommercialReview dd{margin:5px 0 0;font-weight:600;overflow-wrap:anywhere}#productCommercialReview .commercial-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}#productCommercialReview .commercial-scroll{overflow:auto;max-height:470px}#productCommercialReview table{min-width:850px;width:100%}#productCommercialReview td{vertical-align:top}#productCommercialReview .commercial-note{font-size:12px;line-height:1.55;color:var(--text-secondary)}@media(max-width:700px){#productCommercialReview .commercial-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}';
   const title = document.createElement('h3'); title.id = 'productCommercialTitle'; title.className = 'chart-title'; title.textContent = 'Commercial review';

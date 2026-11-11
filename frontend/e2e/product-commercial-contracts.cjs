@@ -25,6 +25,8 @@ assert.equal(recommend({...prototype,grossProfit:-1,change:-2,marginCoveragePct:
 assert.equal(recommend({...prototype,change:-2,marginCoveragePct:50}).code,'investigate_sales_decline')
 class NodeModel{
  constructor(tag){this.tag=tag;this.children=[];this.textContent='';this.attributes={}}
+ get parentElement(){return this.parent}
+ get nextElementSibling(){return this.parent?.children[this.parent.children.indexOf(this)+1]}
  append(...nodes){for(const n of nodes){n.remove?.();n.parent=this;this.children.push(n)}}
  replaceChildren(...nodes){for(const n of this.children)n.parent=null;this.children=[];this.textContent='';this.append(...nodes)}
  remove(){if(this.parent){this.parent.children=this.parent.children.filter(n=>n!==this);this.parent=null}}
@@ -126,7 +128,8 @@ assert.equal(parseCsv(blobs.at(-1).parts.join('').replace(/^\uFEFF/,''))[1][0],"
 const engine=moduleAt(root+'/frontend/services/api/dashboard-engine.ts')
 new Function(engine.getExecutableDashboardScript())
 const script=engine.getExecutableDashboardScript()
-assert.ok(script.includes('renderProductCommercialReview(scope, rows, source, productCategory'))
+assert.ok(script.includes('renderProductCommercialReview(tableCard || analyticalLayout, rows, source, productCategory'))
+assert.equal(el('productCommercialDetails').tag,'details')
 assert.ok(script.includes("table.id !== 'productCommercialReviewTable'"))
 const report={status:'PASS_PRODUCT_COMMERCIAL_COMPILED_DOM_TABLE_CSV',scope_focus_combinations:combinations,csv_rows:csvRows,
  inspect_cases:inspectCases,policy_boundary_cases:12,leading_actions_match:true,action_exports_match:true,unavailable_clears_stale_values:true,recovery:true,full_engine_syntax:true,warehouse_writes:0,

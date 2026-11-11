@@ -77,7 +77,8 @@ test('all nine pages show truthful companions before source readiness, including
   for (const name of ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'data', 'sales-data', 'weather-validation']) {
     await activate(page, name)
     const hub = page.locator('[data-analytics-tab="' + name + '"]')
-    await expect(hub.locator('dd').first()).toHaveText('Waiting for source evidence.')
+    await expect(hub.locator('dd').first()).toHaveText('Loading (can take up to a minute)')
+    await hub.locator('.analytics-output-hub__menu > summary').click()
     await expect(hub.getByRole('button', { name: 'Download displayed summary' })).toBeDisabled()
     await expect(hub.locator('button:not(:disabled)')).toHaveCount(0)
   }
@@ -95,7 +96,8 @@ test('summaries update from current visible readouts and preserve zero, missingn
   await page.evaluate(() => { document.querySelector<HTMLElement>('#overview-descriptive-output')!.hidden = true })
   await expect(hub.locator('dd').first()).toContainText('No current readout')
   await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'loading' })
-  await expect(hub.locator('dd').first()).toHaveText('Waiting for source evidence.')
+  await expect(hub.locator('dd').first()).toHaveText('Loading (can take up to a minute)')
+  await hub.locator('.analytics-output-hub__menu > summary').click()
   await expect(hub.getByRole('button', { name: 'Download displayed summary' })).toBeDisabled()
   await expect(hub).not.toContainText('₱17')
 })
@@ -103,7 +105,9 @@ test('summaries update from current visible readouts and preserve zero, missingn
 test('native exports honor changing disabled, hidden, source and run states', async ({ page }) => {
   await setup(page)
   await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready' })
-  const proxy = page.locator('[data-analytics-tab="overview"]').getByRole('button', { name: 'Trend CSV', exact: true })
+  const menu = page.locator('[data-analytics-tab="overview"] .analytics-output-hub__menu > summary')
+  await menu.click()
+  const proxy = page.locator('[data-analytics-tab="overview"] [data-analytics-native-output="#overviewTrendExport"]')
   await expect(proxy).toBeEnabled()
   await proxy.press('Enter')
   expect(await page.evaluate(() => (window as any).nativeClicks)).toEqual([{ tab: 'overview', selector: '#overviewTrendExport', run: 'run-A' }])
@@ -111,6 +115,7 @@ test('native exports honor changing disabled, hidden, source and run states', as
   await expect(proxy).toBeDisabled()
   await page.evaluate(() => { (document.querySelector('#overviewTrendExport') as HTMLButtonElement).disabled = false })
   await expect(proxy).toBeEnabled()
+  await menu.click()
   await proxy.click()
   expect((await page.evaluate(() => (window as any).nativeClicks))[1].run).toBe('run-B')
   await page.evaluate(() => { document.querySelector<HTMLElement>('#overviewTrendExport')!.hidden = true })
@@ -123,27 +128,112 @@ test('native exports honor changing disabled, hidden, source and run states', as
   expect(await page.evaluate(() => (window as any).nativeClicks.length)).toBe(2)
 })
 
+test('glossary explains key terms and pending panel exports remain disabled', async ({ page }) => {
+  await setup(page)
+  await activate(page, 'forecast')
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready'
+    document.querySelector('#forecastTakeaway')!.textContent = 'Loading (can take up to a minute)'
+  })
+  const hub = page.locator('[data-analytics-tab="forecast"]')
+  await hub.locator('.analytics-output-hub__menu > summary').click()
+  await expect(hub.getByRole('button', {name: 'Download displayed summary'})).toBeDisabled()
+  await expect(hub.locator('.analytics-output-hub__export-note')).toContainText('Exports disabled while source evidence loads')
+  await hub.getByText('How to interpret these outputs', {exact: true}).click()
+  await hub.getByRole('link', {name: 'Read key terms'}).click()
+  await expect(hub.locator('#analyticsGlossary-forecast')).toHaveAttribute('open', '')
+  for (const term of ['Exclude Contracts:', 'WAPE:', 'Bias:', 'Approval pending:', 'Last observed value:']) {
+    await expect(hub.getByText(term, {exact: true})).toBeVisible()
+  }
+  await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'unavailable' })
+  await expect(hub.locator('dd').first()).toHaveText('Source unavailable. Reload to retry.')
+})
+
+test('a finding inside a closed section is not reported as displayed, but its export still works', async ({ page }) => {
+  await setup(page)
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready'
+    const closed = document.createElement('details')
+    document.querySelector('#page-overview .fixture-native')!.append(closed)
+    closed.append(document.querySelector('#overview-descriptive-output')!, document.querySelector('#overviewTrendExport')!)
+  })
+  const hub = page.locator('[data-analytics-tab="overview"]')
+  await expect(hub.locator('dd').first()).toContainText('No current readout')
+  await hub.locator('.analytics-output-hub__menu > summary').click()
+  await hub.locator('[data-analytics-native-output="#overviewTrendExport"]').click()
+  await expect(hub.locator('.analytics-output-hub__menu > summary')).toBeFocused()
+  expect(await page.evaluate(() => (window as any).nativeClicks.length)).toBe(1)
+  await page.evaluate(() => { document.querySelector<HTMLDetailsElement>('#page-overview details:not(.analytics-output-hub details)')!.open = true })
+  await expect(hub.locator('dd').first()).toContainText('₱0')
+})
+
+test('the Forecast evaluation scope stays in the header while its method note is closed', async ({ page }) => {
+  await setup(page)
+  await activate(page, 'forecast')
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready'
+    const closed = document.createElement('details')
+    document.querySelector('#page-forecast .fixture-native')!.append(closed)
+    const scope = document.querySelector('#forecastEvaluationScope')!
+    scope.textContent = 'Protocol: fixed_origin_multi_step'
+    closed.append(scope)
+  })
+  const hub = page.locator('[data-analytics-tab="forecast"]')
+  await expect(hub.locator('[data-analytics-readout="Evaluation scope"]')).toHaveText('Protocol: fixed_origin_multi_step')
+})
+
+test('header popovers and the export menu close predictably', async ({ page }) => {
+  await setup(page)
+  await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready' })
+  const hub = page.locator('[data-analytics-tab="overview"]')
+  const help = hub.locator('.analytics-output-hub__more > details').first()
+  const helpTitle = hub.getByText('How to interpret these outputs', { exact: true })
+  const menu = hub.locator('.analytics-output-hub__menu')
+  await helpTitle.click()
+  await page.keyboard.press('Escape')
+  await expect(help).not.toHaveAttribute('open', '')
+  await expect(helpTitle).toBeFocused()
+  await helpTitle.click()
+  await page.mouse.click(5, 5)
+  await expect(help).not.toHaveAttribute('open', '')
+  await menu.locator('> summary').click()
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+  await page.keyboard.press('Escape')
+  await expect(menu).not.toHaveAttribute('open', '')
+  await expect(menu.locator('> summary')).toBeFocused()
+  await menu.locator('> summary').click()
+  const download = page.waitForEvent('download')
+  await hub.getByRole('button', { name: 'Download displayed summary' }).click()
+  await download
+  await expect(menu).not.toHaveAttribute('open', '')
+  await expect(menu.locator('> summary')).toBeFocused()
+})
+
 test('Sales Diagnostic readouts follow the visible output panel', async ({ page }) => {
   await setup(page)
   await page.evaluate(() => {
     const root = document.querySelector<HTMLElement>('.medshield-root')!
     root.dataset.sourceState = 'ready'
-    const diagnosis = document.querySelector<HTMLElement>('#diagnosticStatus')!
+    const native = document.querySelector('#page-revenue .fixture-native')!
+    const diagnosis = document.createElement('p')
+    diagnosis.id = 'diagnosticStatus'
     const panel = document.createElement('div')
     panel.id = 'fixtureDiagnosis'
     panel.hidden = true
-    diagnosis.parentElement!.append(panel)
+    native.append(panel)
     panel.append(diagnosis)
-    const trend = document.createElement('p')
-    trend.id = 'salesMovementCaption'
+    // The trend reading lives in a closed summary, and the header still shows it.
+    const closed = document.createElement('details')
+    native.append(closed)
+    const trend = document.querySelector<HTMLElement>('#salesTrendReading')!
     trend.textContent = 'Fixture trend — ₱0 signed change; two missing months.'
-    document.querySelector('#page-revenue .fixture-native')!.append(trend)
+    closed.append(trend)
   })
   await activate(page, 'revenue')
   const finding = page.locator('[data-analytics-tab="revenue"] dd').nth(1)
   await expect(finding).toContainText('Fixture trend')
   await page.evaluate(() => {
-    document.querySelector<HTMLElement>('#salesMovementCaption')!.hidden = true
+    document.querySelector<HTMLElement>('#salesTrendReading')!.hidden = true
     document.querySelector<HTMLElement>('#fixtureDiagnosis')!.hidden = false
     document.querySelector('#diagnosticStatus')!.textContent = 'Fixture investigation — current matched-period contribution.'
   })
@@ -156,6 +246,7 @@ test('every tab downloads only current displayed text and clearly incomplete pro
   await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready' })
   for (const name of ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'data', 'sales-data', 'weather-validation']) {
     await activate(page, name)
+    await page.locator('[data-analytics-tab="' + name + '"] .analytics-output-hub__menu > summary').click()
     const button = page.locator('[data-analytics-tab="' + name + '"]').getByRole('button', { name: 'Download displayed summary' })
     await expect(button).toBeEnabled()
     const downloadPromise = page.waitForEvent('download')

@@ -85,3 +85,25 @@ test('request abort propagates and helpers outside HTTP context are harmless', a
     assert.equal(signal.aborted, true)
   })
 })
+
+test('disconnect metrics are emitted once and contain no request queries or bodies',async()=>{
+  const previous=process.env.GATEWAY_REQUEST_METRICS
+  const info=console.info,events:Record<string,unknown>[]=[]
+  process.env.GATEWAY_REQUEST_METRICS='1'
+  console.info=(line:string)=>{events.push(JSON.parse(line))}
+  try {
+    await enter(async(req,res)=>{
+      Object.assign(req,{url:'/api/scoped/private?secret=synthetic',body:{password:'synthetic'}})
+      recordRequestMetric('cacheSharedLoads')
+      req.emit('aborted');res.emit('close')
+    })
+    assert.equal(events.length,1)
+    assert.equal(events[0].event,'gateway_request_aborted')
+    assert.equal(events[0].route,'/api/scoped/:id')
+    assert.equal(events[0].cacheSharedLoads,1)
+    assert.doesNotMatch(JSON.stringify(events),/private|secret|password|synthetic/)
+  } finally {
+    console.info=info
+    if(previous===undefined)delete process.env.GATEWAY_REQUEST_METRICS;else process.env.GATEWAY_REQUEST_METRICS=previous
+  }
+})

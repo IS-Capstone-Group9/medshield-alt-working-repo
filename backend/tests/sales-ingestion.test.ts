@@ -9,7 +9,7 @@ const csv = Buffer.from(INTAKE_COLUMNS.join(',') + '\r\nr1,2026-10-01,DR1,Drug,Q
 const actor = { account_id: 1, role: 'analyst' };
 const config = { host: 'https://warehouse.invalid', token: 'secret-fixture-only', volume: '/Volumes/workspace/medshield_intake/raw', jobId: 7 };
 const code = (expected: string) => (e: unknown) => e instanceof IntakeError && e.code === expected && !e.message.includes(config.token);
-function fixture() {
+function fixture(clientExports = false) {
     const files = new Map<string, Buffer>();
     const calls: {
         path: string;
@@ -47,12 +47,52 @@ function fixture() {
         }
         return Response.json({ job_id: 7, run_id: 23, state: { life_cycle_state: 'RUNNING' }, secret: config.token });
     }) as typeof fetch;
-    const service = createIntakeService(config, request);
+    const service = createIntakeService({ ...config, clientExports }, request);
     const base = (id: string) => config.volume + '/submissions/' + id;
     function report(id: string, mutate: (r: any) => void = () => { }) { const bytes = Buffer.from('row_number,source_record_id,issue\r\n'); const value = { schema_version: 1, ingestion_id: id, source_sha256: hash(csv), policy_version: 'client_sales_csv_v1', category_reference_sha256: 'a'.repeat(64), candidate_only: true, published: false, status: 'READY_FOR_APPROVAL', counts: { received: 1, accepted: 1, rejected: 0, category_review: 0 }, net_sales_candidate: '10.00', reports: { issues: { sha256: hash(bytes), bytes: bytes.length }, classifications: { sha256: hash(bytes), bytes: bytes.length } }, message: config.token, secret: config.token }; mutate(value); files.set(base(id) + '/report.json', Buffer.from(JSON.stringify(value))); files.set(base(id) + '/issues.csv', bytes); files.set(base(id) + '/classifications.csv', bytes); }
     return { files, calls, service, base, report, fail: () => { fail = true; }, run: (x: any) => { run = x; }, override: (x: typeof override) => { override = x; } };
 }
 test('CSV preserves UTF8 BOM, quoted commas/quotes and multiline fields', () => { assert.equal(parseIntakeCsv(csv).length, 2); const text = '\uFEFF' + INTAKE_COLUMNS.join(',') + '\r\nr1,2026-10-01,DR1,"Drug, ""A""\r\n₱",Quezon,1,10,2\r\n'; assert.equal(parseIntakeCsv(Buffer.from(text))[1][3], 'Drug, "A"\r\n₱'); });
+
+test('staged client export binds physical line count and reconciles non-transaction evidence', async () => {
+    const source = Buffer.from('Area,DR Number,Date Delivered,Product,Qty,CP,Total CP,Disc,Net CP,TP Unit,Total TP,Net Income\r\nBicol,DR-1,10/01/2026,Medicine,1,10,10,0,10,8,8,2\r\n');
+    await assert.rejects(fixture().service.submit(source, 'client.csv', actor), IntakeError);
+    const f = fixture(true);
+    await assert.rejects(f.service.submit(Buffer.from('unknown,header\nx,y'), 'unknown.csv', actor), IntakeError);
+    const { ingestion_id: id } = await f.service.submit(source, 'client.csv', actor);
+    const manifest = JSON.parse(f.files.get(f.base(id) + '/manifest.json')!.toString());
+    assert.equal(manifest.source_format, 'client_export');
+    assert.equal(manifest.record_count, 3);
+    assert.deepEqual(f.files.get(f.base(id) + '/source.csv'), source);
+    f.report(id, report => {
+        report.source_sha256 = hash(source);
+        Object.assign(report.counts, { received: 3, non_transaction: 2 });
+    });
+    const result = await f.service.status(id, actor);
+    assert.equal(result.status, 'READY_FOR_APPROVAL');
+    assert.deepEqual(result.counts, { received: 3, accepted: 1, rejected: 0, category_review: 0, non_transaction: 2 });
+    f.report(id, report => {
+        report.source_sha256 = hash(source);
+        Object.assign(report.counts, { received: 3, non_transaction: 1 });
+    });
+    await assert.rejects(f.service.status(id, actor), code('INGESTION_REPORT_INVALID'));
+});
+
+test('staged upload recognizes modern percentage and grouped headers', async () => {
+    const modern = 'Area,DR Number,Date Delivered,Product,Qty,CP,Total CP,Disc,Net CP,TP Unit,Total TP,Net Income,%';
+    const grouped = 'MO,DATE,AREA,DR NUMBER,DATE DELIVERED,DOCTOR,PRODUCT,GROSS SALES,,,NET SALES,,,COST OF SALES,,,GROSS INCOME';
+    const subheader = ',,,,,,,QUANTITY,CP UNIT,TOTAL SALES,% DISCOUNT,DISCOUNT,NET SALES,QUANTITY,TP UNIT,TOTAL COST,';
+    const cases = [
+        { text: modern + '\nr,1,2026-10-01,p,1,10,10,0,10,8,8,2,20%', lines: 2 },
+        { text: grouped + '\n' + subheader + '\n1,2,a,3,2026-10-01,d,"medicine\nlabel",1,10,10,0,0,10,1,8,8,2\n', lines: 5 },
+    ];
+    const f = fixture(true);
+    for (const { text, lines } of cases) {
+        const { ingestion_id: id } = await f.service.submit(Buffer.from(text), 'client.csv', actor);
+        assert.equal(JSON.parse(f.files.get(f.base(id) + '/manifest.json')!.toString()).record_count, lines);
+    }
+    await assert.rejects(f.service.submit(Buffer.from(grouped + '\nmissing subheader\n1,2'), 'client.csv', actor), IntakeError);
+});
 for (const [label, value] of Object.entries({ empty: Buffer.alloc(0), size: Buffer.alloc(INTAKE_LIMIT + 1), utf8: Buffer.from([0xc0, 0xaf]), binary: Buffer.from('x\0'), header: Buffer.from('wrong\n1'), headerOnly: Buffer.from(INTAKE_COLUMNS.join(',')), unclosed: Buffer.from(csv.toString().replace('Drug', '"Drug')), strayQuote: Buffer.from(csv.toString().replace('Drug', 'Dr"ug')), afterQuote: Buffer.from(csv.toString().replace('Drug', '"Drug"x')), columns: Buffer.from(csv.toString().replace('Drug', 'Drug,x')), blank: Buffer.from(csv.toString() + '\n'), field: Buffer.from(csv.toString().replace('Drug', 'x'.repeat(10001))) }))
     test('CSV rejects ' + label, () => assert.throws(() => parseIntakeCsv(value), IntakeError));
 test('renamed retry keeps immutable bytes and idempotency token with no publication', async () => { const f = fixture(); const first = await f.service.submit(csv, 'one.csv', actor); assert.deepEqual(await f.service.submit(csv, 'two.csv', actor), first); assert.equal(f.files.size, 3); for (const c of f.calls.filter(c => c.path.endsWith('/run-now')))
@@ -125,3 +165,61 @@ test('manifest identity, malformed JSON, missing objects and run identity fail c
     await assert.rejects(f.service.status(id, actor), code('INGESTION_REPORT_INVALID'));
 });
 test('provider advertised oversize rejected without returning its contents', async () => { const f = fixture(); f.override(url => url.pathname.endsWith('/run-now') ? new Response(config.token, { headers: { 'Content-Length': '100000000' } }) : undefined); await assert.rejects(f.service.submit(csv, 'one.csv', actor), code('INGESTION_REPORT_INVALID')); });
+
+// ---- per-stage evidence (Databricks Job receipts) ----
+const stageReceipt = (id: string, stage: string, previous: string | null, extra: Record<string, unknown> = {}) => Buffer.from(JSON.stringify({ schema_version: 1, stage, state: 'SUCCEEDED', ingestion_id: id, source_sha256: hash(csv), candidate_only: true, published: false, previous_receipt_sha256: previous, counts: { records: 1, received: 1, accepted: 1, rejected: 0, ignored: 99 }, ...extra }));
+function writeStages(f: ReturnType<typeof fixture>, id: string, names: string[], mutate: (stage: string, value: Buffer) => Buffer = (_s, v) => v) {
+    let previous: string | null = null;
+    for (const name of names) { const bytes = stageReceipt(id, name, previous); f.files.set(f.base(id) + '/stages/stage_' + name + '.json', mutate(name, bytes)); previous = hash(bytes); }
+}
+test('status reports only evidence-backed stages with allowlisted counts', async () => {
+    const f = fixture(); const { ingestion_id: id } = await f.service.submit(csv, 'one.csv', actor);
+    const before: any = await f.service.status(id, actor);
+    assert.deepEqual(before.stages.map((s: any) => s.state), ['NO_EVIDENCE_YET', 'NO_EVIDENCE_YET', 'NO_EVIDENCE_YET']);
+    writeStages(f, id, ['bronze', 'silver']);
+    const value: any = await f.service.status(id, actor);
+    assert.equal(value.status, 'PROCESSING');
+    assert.deepEqual(value.stages.map((s: any) => [s.name, s.state]), [['bronze', 'SUCCEEDED'], ['silver', 'SUCCEEDED'], ['gold', 'NO_EVIDENCE_YET']]);
+    assert.deepEqual(value.stages[0].counts, { records: 1, received: 1, accepted: 1, rejected: 0 });
+    assert.ok(!JSON.stringify(value).includes(config.token));
+});
+test('verified report status also carries all three stage receipts', async () => {
+    const f = fixture(); const { ingestion_id: id } = await f.service.submit(csv, 'one.csv', actor);
+    writeStages(f, id, ['bronze', 'silver', 'gold']); f.report(id);
+    const value: any = await f.service.status(id, actor);
+    assert.equal(value.status, 'READY_FOR_APPROVAL'); assert.equal(value.published, false);
+    assert.deepEqual(value.stages.map((s: any) => s.state), ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']);
+});
+type Fx = ReturnType<typeof fixture>;
+const swap = (from: string, to: string) => (_s: string, v: Buffer) => Buffer.from(v.toString().replace(from, to));
+for (const [label, setup] of Object.entries({
+    'a later stage without its predecessor': (f: Fx, id: string) => writeStages(f, id, ['gold']),
+    'a broken hash chain': (f: Fx, id: string) => { writeStages(f, id, ['bronze']); f.files.set(f.base(id) + '/stages/stage_silver.json', stageReceipt(id, 'silver', 'f'.repeat(64))); },
+    'a receipt for another source': (f: Fx, id: string) => writeStages(f, id, ['bronze'], swap(hash(csv), 'e'.repeat(64))),
+    'a published stage': (f: Fx, id: string) => writeStages(f, id, ['bronze'], swap('"published":false', '"published":true')),
+    'a failed stage state': (f: Fx, id: string) => writeStages(f, id, ['bronze'], swap('SUCCEEDED', 'FAILED')),
+    'negative counts': (f: Fx, id: string) => writeStages(f, id, ['bronze'], swap('"records":1', '"records":-1')),
+    'a receipt named for another stage': (f: Fx, id: string) => f.files.set(f.base(id) + '/stages/stage_bronze.json', stageReceipt(id, 'silver', null)),
+    'malformed JSON': (f: Fx, id: string) => f.files.set(f.base(id) + '/stages/stage_bronze.json', Buffer.from('{')),
+})) {
+    test('stage evidence rejects ' + label, async () => {
+        const f = fixture(); const { ingestion_id: id } = await f.service.submit(csv, 'one.csv', actor); setup(f, id);
+        await assert.rejects(f.service.status(id, actor), code('INGESTION_REPORT_INVALID'));
+    });
+}
+test('terminated-successful run without a verified report is reported as missing evidence', async () => {
+    const f = fixture(); const { ingestion_id: id } = await f.service.submit(csv, 'one.csv', actor);
+    f.override(url => url.pathname.endsWith('/runs/get') ? Response.json({ job_id: 7, run_id: 23, state: { life_cycle_state: 'TERMINATED', result_state: 'SUCCESS' } }) : undefined);
+    const value: any = await f.service.status(id, actor);
+    assert.equal(value.status, 'FAILED'); assert.equal(value.evidence_missing, true); assert.equal(value.published, false);
+    f.override(url => url.pathname.endsWith('/runs/get') ? Response.json({ job_id: 7, run_id: 23, state: { life_cycle_state: 'TERMINATED', result_state: 'FAILED' } }) : undefined);
+    const failed: any = await f.service.status(id, actor);
+    assert.equal(failed.status, 'FAILED'); assert.equal(failed.evidence_missing, undefined);
+});
+test('a report that appears during a status read still shows its final stage', async () => {
+    const f = fixture(); const { ingestion_id: id } = await f.service.submit(csv, 'one.csv', actor);
+    writeStages(f, id, ['bronze', 'silver', 'gold']); const gold = f.base(id) + '/stages/stage_gold.json'; const saved = f.files.get(gold)!; f.files.delete(gold); f.report(id);
+    f.override(url => { if (url.pathname.endsWith('report.json')) f.files.set(gold, saved); return undefined; });
+    const value: any = await f.service.status(id, actor);
+    assert.deepEqual(value.stages.map((s: any) => s.state), ['SUCCEEDED', 'SUCCEEDED', 'SUCCEEDED']);
+});

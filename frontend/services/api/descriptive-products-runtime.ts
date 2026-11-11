@@ -44,8 +44,8 @@ function renderProductPerformanceTable() {
   const table = document.getElementById('productTable'); if (!table) return;
   const query = productTableSearch.trim().toLocaleLowerCase();
   const filtered = productExportRows.filter(row => !query || [row.name, ...row.aliases].some(value => String(value).toLocaleLowerCase().includes(query)));
-  const pages = Math.max(1, Math.ceil(filtered.length / 20)); productTablePage = Math.min(pages, Math.max(1, productTablePage));
-  const start = (productTablePage - 1) * 20, displayed = filtered.slice(start, start + 20);
+  const pages = Math.max(1, Math.ceil(filtered.length / 10)); productTablePage = Math.min(pages, Math.max(1, productTablePage));
+  const start = (productTablePage - 1) * 10, displayed = filtered.slice(start, start + 10);
   const status = document.getElementById('productTableStatus');
   if (status) status.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + (start + displayed.length) + ' of ' + filtered.length + (query ? ' matching names' : ' selected names') + '. Export includes all ' + productExportRows.length + ' selected names.' : !productTableHasSource ? 'Product data is loading or unavailable.' : query ? 'No product names match this search. Export still includes the complete selected cohort.' : 'No observed product sales for the selected scope.';
   const previous = document.getElementById('productTablePrevious'), next = document.getElementById('productTableNext');
@@ -147,18 +147,21 @@ function renderProductPrioritizationTimeline() {
   let scope = document.getElementById('productPriorityScope');
   if (!scope) {
     scope = document.createElement('section'); scope.id = 'productPriorityScope'; scope.className = 'chart-card';
-    scope.style.cssText = 'margin-bottom:20px;font-size:14px;line-height:1.6';
-    page.prepend(scope);
+    scope.style.cssText = 'margin-bottom:12px;font-size:13px;line-height:1.5';
+    const guide = page.querySelector(':scope > [data-analytics-reading]');
+    if (guide) guide.after(scope);
+    else page.prepend(scope);
   }
   scope.replaceChildren();
-  const title = document.createElement('h2'); title.textContent = 'Product sales and catalog review'; title.style.fontSize = '18px';
-  const finding = document.createElement('p'); finding.id = 'productFinding'; finding.className = 'analytical-finding';
+  // The page header shows the title, finding and next check, so they are not repeated on screen here.
+  const title = document.createElement('h2'); title.textContent = 'Product sales and catalog review'; title.className = 'dashboard-visually-hidden';
+  const finding = document.createElement('p'); finding.id = 'productFinding'; finding.className = 'analytical-finding dashboard-visually-hidden';
   finding.textContent = !hasSource ? 'Product data is loading or unavailable.'
     : !result.products.length ? 'No observed product sales in the selected period and category.'
       : !result.abcAvailable ? 'Positive-sales concentration is unavailable until the contribution basis is reconciled.'
         : thresholdLabel ? thresholdLabel.rank + ' of ' + result.products.length + ' product names account for ' + thresholdLabel.cumulativeShare.toFixed(1) + '% of positive amounts.'
           : 'No positive-sales concentration can be reported for this selection.';
-  const reviewPrompt = document.createElement('p'); reviewPrompt.id = 'productReviewPrompt'; reviewPrompt.className = 'analytical-review-prompt';
+  const reviewPrompt = document.createElement('p'); reviewPrompt.id = 'productReviewPrompt'; reviewPrompt.className = 'analytical-review-prompt dashboard-visually-hidden';
   reviewPrompt.textContent = !hasSource || !result.products.length ? 'Select a period with observed source records to review the portfolio.'
     : 'Review ' + (result.unresolvedCount ? result.unresolvedCount + ' unresolved source-label groups' : 'catalog identities')
       + (returnLabels ? ' and ' + returnLabels + ' names with negative adjustments' : '') + ' before using the ranking for inventory decisions.';
@@ -191,39 +194,41 @@ function renderProductPrioritizationTimeline() {
   const categorySelect = document.createElement('select'); categorySelect.id = 'productCategorySelect'; categorySelect.className = 'topbar-select';
   ['All','Medical','Non-Medical','Unclassified'].forEach(value => categorySelect.add(new Option(value,value,false,value===productCategory)));
   categorySelect.onchange = () => { productCategory = categorySelect.value; renderProductPrioritizationTimeline(); };
-  const controls=document.createElement('div');controls.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0';controls.append(categoryLabel,categorySelect,label,select,exportButton);
+  const controls=document.createElement('div');controls.style.cssText='display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:8px 0 0';controls.append(categoryLabel,categorySelect,label,select,exportButton);
   const evidenceDetails = document.createElement('details');
   const evidenceSummary = document.createElement('summary'); evidenceSummary.textContent = 'Evidence, ABC method and display limits';
   evidenceDetails.append(evidenceSummary, note);
-  evidenceDetails.append(reviewPrompt, readCue, displayNote);
+  evidenceDetails.append(readCue, displayNote);
   const limits = document.createElement('p'); limits.id = 'productPublicationLimits';
   limits.textContent = 'Product-region recommendations are not published. Product identity, clinical classification, disease effects, inventory and procurement require separate validated evidence.';
   evidenceDetails.append(limits);
-  scope.append(title, finding, summaryNote, policyNote, controls, evidenceDetails);
-  // Keep the primary sales and full-population share comparisons side by side.
+  controls.append(evidenceDetails);
+  scope.append(title, finding, reviewPrompt, summaryNote, policyNote, controls);
+  // Lead with the ranking. The class distribution is supporting evidence.
   let analyticalLayout = document.getElementById('productAnalyticalLayout');
   if (!analyticalLayout) {
     analyticalLayout = document.createElement('section'); analyticalLayout.id = 'productAnalyticalLayout';
     analyticalLayout.className = 'product-analytical-layout'; analyticalLayout.setAttribute('aria-label', 'Product ranking and ABC concentration');
     scope.after(analyticalLayout);
   }
-  let abcStack = document.getElementById('productAbcStack');
-  if (!abcStack) { abcStack = document.createElement('div'); abcStack.id = 'productAbcStack'; abcStack.className = 'product-abc-stack'; }
   const rankingCard = document.getElementById('productBarChart')?.closest('.chart-card');
   const abcCard = document.getElementById('abcChart')?.closest('.chart-card');
   const previousGrid = rankingCard?.closest('.chart-grid-2');
   if (rankingCard && rankingCard.parentElement !== analyticalLayout) analyticalLayout.append(rankingCard);
-  if (abcStack.parentElement !== analyticalLayout) analyticalLayout.append(abcStack);
   let concentration = document.getElementById('productConcentrationDetails');
   if (!concentration) {
     concentration = document.createElement('details'); concentration.id = 'productConcentrationDetails';
     const summary = document.createElement('summary'); summary.textContent = 'Supporting detail: product counts and cumulative sales'; concentration.append(summary);
-    concentration.addEventListener('toggle', () => { if (concentration.open) requestAnimationFrame(() => ['abcChart','paretoCurveChart'].forEach(id => Chart.getChart(document.getElementById(id))?.resize())); });
+    concentration.addEventListener('toggle', () => { if (concentration.open) requestAnimationFrame(() => ['productAbcShareChart','abcChart','paretoCurveChart'].forEach(id => Chart.getChart(document.getElementById(id))?.resize())); });
     analyticalLayout.after(concentration);
   }
   if (abcCard && abcCard.parentElement !== concentration) concentration.append(abcCard);
   const paretoCard = document.getElementById('paretoCurveChart')?.closest('.chart-card');
   if (paretoCard && paretoCard.parentElement !== concentration) concentration.append(paretoCard);
+  const bubbleCard = document.getElementById('productBubbleChart')?.closest('.chart-card');
+  const bubbleGrid = bubbleCard?.parentElement;
+  if (bubbleCard && bubbleGrid !== concentration) concentration.append(bubbleCard);
+  if (bubbleGrid?.classList.contains('chart-grid-2') && !bubbleGrid.children.length) bubbleGrid.remove();
   if (previousGrid && !previousGrid.children.length) previousGrid.remove();
   const setTitle = (id, heading, sub, fullNote) => {
     const card = document.getElementById(id)?.closest('.chart-card');
@@ -260,7 +265,7 @@ function renderProductPrioritizationTimeline() {
   const tooltipWidth = compact ? 34 : 64;
   const barLow = Math.min(0, ...top.map(row => row.returnsValue));
   const barHigh = Math.max(0, ...top.map(row => row.positiveSales));
-  if (barWrap) barWrap.style.setProperty('height', Math.max(240, top.length * (compact ? 44 : 40) + 94) + 'px', 'important');
+  if (barWrap) barWrap.style.setProperty('height', Math.max(240, top.length * (compact ? 34 : 28) + 80) + 'px', 'important');
   if (barCanvas) barCanvas.setAttribute('aria-label', 'Top ' + top.length + ' product names: positive amounts and negative adjustments. Exact values follow the chart.');
   // Horizontal bar chart — product names as readable left-side row labels
   chart('productBarChart', {
@@ -321,7 +326,7 @@ function renderProductPrioritizationTimeline() {
     const details = document.createElement('details'); details.id = 'productAbcShareValues';
     shareCard.append(header, wrap, status, key, details);
   }
-  if (shareCard.parentElement !== abcStack) abcStack.append(shareCard);
+  if (shareCard.parentElement !== concentration) concentration.querySelector('summary').after(shareCard);
   shareCard.querySelector('.chart-header .chart-subtitle').textContent = distribution.salesAvailable
     ? 'Full selected population · each bar has its own 100% total.'
     : distribution.population ? 'Full selected population · label shares available; sales shares unavailable.' : 'No class shares available for this selection.';
@@ -414,9 +419,13 @@ function renderProductPrioritizationTimeline() {
   const insight = page.querySelector('.dss-insight-card');
   if (insight) insight.remove();
   const sub = document.getElementById('topbar-sub'); if (sub) sub.textContent = 'Descriptive product sales · Databricks candidate data';
-  renderProductCommercialReview(scope, rows, source, productCategory,
+  const tableCard = table?.closest('.chart-card');
+  if (tableCard && analyticalLayout.nextElementSibling !== tableCard) analyticalLayout.after(tableCard);
+  renderProductCommercialReview(tableCard || analyticalLayout, rows, source, productCategory,
     typeof getDiagnosticScope === 'function' ? getDiagnosticScope() : null,
     salesSectorsData?.source?.release || {}, hasSource);
+  const commercial = document.getElementById('productCommercialDetails');
+  if (commercial && commercial.nextElementSibling !== concentration) commercial.after(concentration);
 }
 
 function setProductCohort(value) {

@@ -37,6 +37,23 @@ filters and approval contracts retain their existing implementation.
 
 ## Presentation and downloads
 
+Overview opens with the recorded sales trend. The four analytics cards link to
+their next actions and keep their chart previews closed. Buyer sector change
+and additional sales patterns are available on demand.
+
+Forecast opens with monthly validation and places estimates after the chart.
+Historical forecast research opens one study at a time. Products leads with
+the ranking and searchable table, followed by disclosures for commercial
+review, concentration and retrospective ABC research. The export menu keeps links and native
+downloads available from those sections. It also holds "Investigate recorded sales
+for selected dates" on Overview, Products and Area.
+
+A finding inside a closed section is not treated as displayed, so it is left out
+of the header readout and the displayed-summary download. Its export stays
+available. The one exception is Forecast's "Evaluation scope", which the panel
+keeps in a closed method note, so the header is where it shows. The Products table shows ten rows per page; its export still covers
+the full selected cohort.
+
 | Page | Readout and output meaning |
 |---|---|
 | Overview | Recorded performance/change and trend output; forecast and planning retain their separate scopes. |

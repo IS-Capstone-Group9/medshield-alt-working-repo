@@ -6,12 +6,14 @@ import { ReviewIntegrityError, verifyCorrectionReview } from './correctionReview
 export const INTAKE_POLICY = 'client_sales_csv_v1'
 export const INTAKE_COLUMNS = ['source_record_id', 'delivery_date', 'dr_number', 'product', 'area', 'quantity', 'net_sales', 'gross_profit'] as const
 export const INTAKE_LIMIT = 10 * 1024 * 1024
+const STAGE_NAMES = ['bronze', 'silver', 'gold'] as const
+const STAGE_COUNT_KEYS = ['records', 'received', 'accepted', 'rejected', 'non_transaction', 'category_review'] as const
 export class IntakeError extends Error {
   constructor(message: string, readonly status = 400, readonly code = 'INVALID_SALES_INTAKE') { super(message) }
 }
 type Fetch = typeof fetch
 export interface IntakeActor { account_id: number; role: string }
-export interface IntakeConfig { host: string; token: string; volume: string; jobId: number }
+export interface IntakeConfig { host: string; token: string; volume: string; jobId: number; clientExports?: boolean }
 const sha = (value: string | Buffer) => createHash('sha256').update(value).digest('hex')
 export function intakeConfig(): IntakeConfig {
   const env = process.env
@@ -25,11 +27,11 @@ export function intakeConfig(): IntakeConfig {
   if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash || !token || !/^\/Volumes\/[A-Za-z_]\w*\/[A-Za-z_]\w*\/[A-Za-z_]\w*$/.test(volume) || !Number.isSafeInteger(jobId) || jobId <= 0) {
     throw new IntakeError('Complete the server-only ingestion workspace, volume and job configuration.', 503, 'INGESTION_NOT_CONFIGURED')
   }
-  return { host: url.origin, token, volume, jobId }
+  return { host: url.origin, token, volume, jobId, ...(env.DATABRICKS_INGESTION_CLIENT_EXPORTS === 'true' && { clientExports: true }) }
 }
 
 /** RFC-style quoted CSV parsing; no splitting records on embedded newlines. */
-export function parseIntakeCsv(bytes: Buffer): string[][] {
+function scanIntakeCsv(bytes: Buffer, maxColumns: number) {
   if (!bytes.length || bytes.length > INTAKE_LIMIT) throw new IntakeError('Select a nonempty CSV no larger than 10 MiB.', 413)
   let text: string
   try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/^\uFEFF/, '') } catch { throw new IntakeError('The CSV must use UTF-8 encoding.') }
@@ -43,7 +45,7 @@ export function parseIntakeCsv(bytes: Buffer): string[][] {
       else field += ch
     } else if (ch === ',' || ch === '\n' || ch === '\r') {
       row.push(field); field = ''; closed = false
-      if (row.length > INTAKE_COLUMNS.length) throw new IntakeError('CSV has too many columns.')
+      if (row.length > maxColumns) throw new IntakeError('CSV has too many columns.')
       if (ch !== ',') { if (ch === '\r' && text[i + 1] === '\n') i++; rows.push(row); row = [] }
     } else if (ch === '"' && !field && !closed) quoted = true
     else { if (closed || ch === '"') throw new IntakeError('Malformed CSV quoting. Use the supplied template.'); field += ch }
@@ -51,9 +53,43 @@ export function parseIntakeCsv(bytes: Buffer): string[][] {
   }
   if (quoted) throw new IntakeError('The CSV has an unclosed quoted field.')
   if (field || row.length || closed) { row.push(field); rows.push(row) }
+  if (rows.some(r => r.length > maxColumns)) throw new IntakeError('CSV has too many columns.')
+  return { rows, text }
+}
+
+function templateRows(rows: string[][]) {
   if (JSON.stringify(rows[0]) !== JSON.stringify(INTAKE_COLUMNS)) throw new IntakeError(`Required header: ${INTAKE_COLUMNS.join(',')}`)
   if (rows.length < 2 || rows.length > 100001 || rows.slice(1).some(r => r.length !== INTAKE_COLUMNS.length)) throw new IntakeError('Provide 1–100,000 records with the template columns. Remove blank lines.')
   return rows
+}
+
+export function parseIntakeCsv(bytes: Buffer): string[][] {
+  return templateRows(scanIntakeCsv(bytes, INTAKE_COLUMNS.length).rows)
+}
+
+// Normalized headers from the reviewed Databricks Silver parser.
+const modernHeader = 'area,drnumber,datedelivered,product,qty,cp,totalcp,disc,netcp,tpunit,totaltp,netincome'
+const groupedHeader = 'mo,date,area,drnumber,datedelivered,doctor,product,grosssales,,,netsales,,,costofsales,,,grossincome'
+const groupedSubheader = ',,,,,,,quantity,cpunit,totalsales,%discount,discount,netsales,quantity,tpunit,totalcost,'
+const headerTokens = (row: string[]) => row.map(value => value.toLowerCase().replace(/[^a-z0-9%]/g, ''))
+
+function describeUpload(bytes: Buffer, clientExports?: boolean) {
+  if (!clientExports) return { record_count: parseIntakeCsv(bytes).length - 1 }
+  const { rows, text } = scanIntakeCsv(bytes, 32)
+  if (JSON.stringify(rows[0]) === JSON.stringify(INTAKE_COLUMNS)) return { record_count: templateRows(rows).length - 1 }
+  const layouts = rows.flatMap((row, index) => {
+    const tokens = headerTokens(row)
+    while (tokens.length && tokens.at(-1) === '') tokens.pop()
+    const header = tokens.join(',')
+    return [modernHeader, modernHeader + ',%', groupedHeader].includes(header) ? [{ header, index }] : []
+  })
+  const first = layouts[0]
+  if (!first || layouts.some(layout => layout.header !== first.header)) throw new IntakeError('Use one supported modern client export layout or the CSV template.')
+  const grouped = first.header === groupedHeader
+  if (grouped && headerTokens(rows[first.index + 1] ?? []).join(',') !== groupedSubheader) throw new IntakeError('The grouped client export is missing its sales and cost subheader.')
+  const record_count = text.split(/\r\n|\r|\n/).length
+  if (record_count > 100000 || rows.length <= first.index + (grouped ? 2 : 1)) throw new IntakeError('Provide client data within the 100,000 physical-line limit.')
+  return { record_count, source_format: 'client_export' }
 }
 
 export function createIntakeService(config: IntakeConfig, request: Fetch = fetch) {
@@ -124,7 +160,7 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
     if (!bytes) throw new IntakeError('Upload not found.', 404, 'INGESTION_NOT_FOUND')
     const value = parse(bytes)
     if (value.account_id !== actor.account_id && actor.role.toLowerCase() !== 'admin') throw new IntakeError('Upload not found.', 404, 'INGESTION_NOT_FOUND')
-    if (value.schema_version !== 1 || value.ingestion_id !== id || value.policy_version !== INTAKE_POLICY || !Number.isSafeInteger(value.account_id) || value.account_id <= 0 || !/^[a-f0-9]{64}$/.test(value.source_sha256) || sha(`${INTAKE_POLICY}:${value.account_id}:${value.source_sha256}`) !== id || !Number.isSafeInteger(value.source_bytes) || value.source_bytes < 1 || value.source_bytes > INTAKE_LIMIT || !Number.isSafeInteger(value.record_count) || value.record_count < 1 || value.record_count > 100000) throw invalidReport()
+    if (value.schema_version !== 1 || value.ingestion_id !== id || value.policy_version !== INTAKE_POLICY || !Number.isSafeInteger(value.account_id) || value.account_id <= 0 || !/^[a-f0-9]{64}$/.test(value.source_sha256) || sha(`${INTAKE_POLICY}:${value.account_id}:${value.source_sha256}`) !== id || !Number.isSafeInteger(value.source_bytes) || value.source_bytes < 1 || value.source_bytes > INTAKE_LIMIT || !Number.isSafeInteger(value.record_count) || value.record_count < 1 || value.record_count > 100000 || (value.source_format !== undefined && value.source_format !== 'client_export')) throw invalidReport()
     return value
   }
   async function verifiedReport(id: string, source: Record<string, any>) {
@@ -133,7 +169,8 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
     const report = parse(bytes)
     if (report.schema_version !== 1 || report.ingestion_id !== id || report.source_sha256 !== source.source_sha256 || report.policy_version !== INTAKE_POLICY || report.candidate_only !== true || report.published !== false || !['NEEDS_REVIEW', 'READY_FOR_APPROVAL'].includes(report.status) || !/^[a-f0-9]{64}$/.test(report.category_reference_sha256) || typeof report.net_sales_candidate !== 'string' || !/^-?\d+(?:\.\d{1,2})?$/.test(report.net_sales_candidate)) throw invalidReport()
     const counts = object(report.counts)
-    if (['received','accepted','rejected','category_review'].some(key => !Number.isSafeInteger(counts[key]) || counts[key] < 0 || counts[key] > source.record_count) || counts.received !== source.record_count || counts.accepted + counts.rejected !== counts.received || (report.status === 'READY_FOR_APPROVAL' && (counts.rejected || counts.category_review))) throw invalidReport()
+    const nonTransaction = counts.non_transaction === undefined ? 0 : counts.non_transaction
+    if (['received','accepted','rejected','category_review'].some(key => !Number.isSafeInteger(counts[key]) || counts[key] < 0 || counts[key] > source.record_count) || !Number.isSafeInteger(nonTransaction) || nonTransaction < 0 || nonTransaction > source.record_count || (source.source_format !== 'client_export' && nonTransaction !== 0) || counts.received !== source.record_count || counts.accepted + counts.rejected + nonTransaction !== counts.received || (report.status === 'READY_FOR_APPROVAL' && (counts.rejected || counts.category_review))) throw invalidReport()
     const reports = object(report.reports)
     const resultReports: Record<string, { sha256: string; bytes: number }> = {}
     for (const kind of ['issues', 'classifications']) {
@@ -142,8 +179,32 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
       resultReports[kind] = { sha256: entry.sha256, bytes: entry.bytes }
     }
     return { schema_version: 1, ingestion_id: id, source_sha256: source.source_sha256, policy_version: INTAKE_POLICY, category_reference_sha256: report.category_reference_sha256, candidate_only: true, published: false, status: report.status as string,
-      counts: { received: counts.received, accepted: counts.accepted, rejected: counts.rejected, category_review: counts.category_review }, net_sales_candidate: report.net_sales_candidate as string, reports: resultReports,
+      counts: { received: counts.received, accepted: counts.accepted, rejected: counts.rejected, category_review: counts.category_review, ...(source.source_format === 'client_export' && { non_transaction: nonTransaction }) }, net_sales_candidate: report.net_sales_candidate as string, reports: resultReports,
       message: 'Candidate staged. Review issues and record release approval; the dashboard release has not changed.' }
+  }
+  /** Evidence-backed stage progress from immutable, hash-chained receipts written by the Databricks Job. Never guessed from run state. */
+  async function stageEvidence(id: string, source: Record<string, any>) {
+    const files = await Promise.all(STAGE_NAMES.map(name => read(base(id) + `/stages/stage_${name}.json`, true, 64 * 1024)))
+    const stages: { name: string; state: 'SUCCEEDED' | 'NO_EVIDENCE_YET'; counts?: Record<string, number> }[] = []
+    let previous: string | null = null
+    let gap = false
+    for (const [index, name] of STAGE_NAMES.entries()) {
+      const bytes = files[index]
+      if (!bytes) { gap = true; stages.push({ name, state: 'NO_EVIDENCE_YET' }); continue }
+      if (gap) throw invalidReport()
+      const receipt = parse(bytes)
+      if (receipt.schema_version !== 1 || receipt.stage !== name || receipt.state !== 'SUCCEEDED' || receipt.ingestion_id !== id || receipt.source_sha256 !== source.source_sha256 || receipt.candidate_only !== true || receipt.published !== false || receipt.previous_receipt_sha256 !== previous) throw invalidReport()
+      const raw = object(receipt.counts)
+      const counts: Record<string, number> = {}
+      for (const key of STAGE_COUNT_KEYS) {
+        if (!(key in raw)) continue
+        if (!Number.isSafeInteger(raw[key]) || raw[key] < 0) throw invalidReport()
+        counts[key] = raw[key]
+      }
+      previous = sha(bytes)
+      stages.push({ name, state: 'SUCCEEDED', counts })
+    }
+    return stages
   }
   async function correctionReview(id: string, actor: IntakeActor, input: unknown) {
     try {
@@ -151,6 +212,7 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
       if (id === request.corrected_ingestion_id) throw new CorrectionReviewError('Choose two distinct candidates for correction review.')
       const previous = await manifest(id, actor)
       const corrected = await manifest(request.corrected_ingestion_id, actor)
+      if (previous.source_format || corrected.source_format) throw new CorrectionReviewError('Use the Databricks promotion preview to compare client export periods.')
       if (previous.account_id !== corrected.account_id) throw new CorrectionReviewError('Correction candidates must belong to the same source account.')
       const previousReport = await verifiedReport(id, previous)
       const correctedReport = await verifiedReport(request.corrected_ingestion_id, corrected)
@@ -196,11 +258,11 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
     async submit(bytes: Buffer, filename: string, actor: IntakeActor) {
       actorCheck(actor)
       if (!/^[^\\/\x00-\x1f\x7f]{1,120}\.csv$/i.test(filename)) throw new IntakeError('Choose a CSV filename of at most 124 characters without path separators.')
-      const rows = parseIntakeCsv(bytes)
+      const upload = describeUpload(bytes, config.clientExports)
       const sourceHash = sha(bytes)
       const id = sha(`${INTAKE_POLICY}:${actor.account_id}:${sourceHash}`)
       // Filename is descriptive only; retry identity is stable across renames.
-      const descriptor = { schema_version: 1, policy_version: INTAKE_POLICY, ingestion_id: id, account_id: actor.account_id, source_sha256: sourceHash, source_bytes: bytes.length, record_count: rows.length - 1 }
+      const descriptor = { schema_version: 1, policy_version: INTAKE_POLICY, ingestion_id: id, account_id: actor.account_id, source_sha256: sourceHash, source_bytes: bytes.length, ...upload }
       const directory = await call('/api/2.0/fs/directories' + base(id).split('/').map(encodeURIComponent).join('/'), { method: 'PUT' })
       if (!directory.ok) providerFailure(directory)
       await immutable(base(id) + '/source.csv', bytes)
@@ -212,10 +274,12 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
     },
     async status(id: string, actor: IntakeActor) {
       const source = await manifest(id, actor)
+      // Report first: the Job writes the last receipt before the report, so this order cannot show a finished run missing its final stage.
       const report = await verifiedReport(id, source)
-      if (report) return report
+      const stages = await stageEvidence(id, source)
+      if (report) return { ...report, stages }
       const receiptBytes = await read(base(id) + '/run.json', true)
-      if (!receiptBytes) return { ingestion_id: id, status: 'SUBMISSION_INCOMPLETE', candidate_only: true, published: false, message: 'Retry the identical CSV to resume job submission.' }
+      if (!receiptBytes) return { ingestion_id: id, status: 'SUBMISSION_INCOMPLETE', candidate_only: true, published: false, stages, message: 'Retry the identical CSV to resume job submission.' }
       const receipt = parse(receiptBytes)
       if (receipt.job_id !== config.jobId || !Number.isSafeInteger(receipt.run_id) || receipt.run_id <= 0) throw invalidReport()
       const run = await json(`/api/2.2/jobs/runs/get?run_id=${receipt.run_id}`)
@@ -223,7 +287,10 @@ export function createIntakeService(config: IntakeConfig, request: Fetch = fetch
       const state = run.state?.life_cycle_state
       if (!['PENDING','RUNNING','TERMINATING','TERMINATED','SKIPPED','INTERNAL_ERROR','BLOCKED','WAITING_FOR_RETRY','QUEUED'].includes(state)) throw invalidReport()
       const failed = ['TERMINATED', 'SKIPPED', 'INTERNAL_ERROR'].includes(state)
-      return { ingestion_id: id, run_id: receipt.run_id as number, status: failed ? 'FAILED' : state === 'RUNNING' ? 'PROCESSING' : 'QUEUED', candidate_only: true, published: false, message: failed ? 'Processing did not produce a verified report. Ask the data operator to inspect the job run.' : 'Processing in Databricks.' }
+      // A run that reports success but left no verified report is missing evidence, not a clean result.
+      const evidenceMissing = state === 'TERMINATED' && run.state?.result_state === 'SUCCESS'
+      return { ingestion_id: id, run_id: receipt.run_id as number, status: failed ? 'FAILED' : state === 'RUNNING' ? 'PROCESSING' : 'QUEUED', candidate_only: true, published: false, stages, ...(evidenceMissing ? { evidence_missing: true } : {}),
+        message: evidenceMissing ? 'Databricks finished the job but no verified report exists. Ask the data operator to inspect the run.' : failed ? 'Processing did not produce a verified report. Ask the data operator to inspect the job run.' : 'Processing in Databricks.' }
     },
     async report(id: string, actor: IntakeActor, kind: 'issues' | 'classifications') {
       if (kind !== 'issues' && kind !== 'classifications') throw new IntakeError('Unknown report.')

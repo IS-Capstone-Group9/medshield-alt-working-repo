@@ -97,7 +97,7 @@ const RESPONSIVE_OVERVIEW_CHART = `  const overviewRows = getDescriptiveDisplayR
       labels: monthlyDataForMode.labels,
       datasets: overviewDatasets
     },
-    options: { ...opts, plugins: { ...opts.plugins, legend: { position: 'bottom' }, tooltip: { ...opts.plugins.tooltip, callbacks: { label: descriptiveEvidenceTooltip } } } }
+    options: { ...opts, plugins: { ...opts.plugins, legend: { display: overviewDatasets.filter(dataset => !dataset.hidden).length > 1, position: 'bottom' }, tooltip: { ...opts.plugins.tooltip, callbacks: { label: descriptiveEvidenceTooltip } } } }
   });
 
   if (overviewCanvas) {

@@ -1,5 +1,17 @@
 # Database migration regressions — 16 October 2026
 
+## Phase 5 integration verification — 6 November 2026
+
+The [Phase 5 commands and receipts](../outputs/improvement_phase5_20261106/README.md) record 67 frontend fixtures, 100 backend cases, 35 offline Python cases and five authenticated live Forecast repetitions passing. Types, lint, generated bindings, loopback cancellation and frozen-study hashes pass. Live login helpers now require MEDSHIELD_E2E_USERNAME and MEDSHIELD_E2E_PASSWORD; no default account or password fallback is allowed. Keep values in temporary process environment variables, never retained files. Direct route checks preserve the initial omitted-field failure and the two-route metadata recovery; fresh numeric repeat equality is separate from inherited older before/after parity. Own source services were stopped; no frontend build ran alongside Next dev.
+
+## Analytics reading-guide contracts — 6 November 2026
+
+From frontend/, run `npx playwright test e2e/dashboard-filter-placement.spec.ts e2e/overview-analytics-sections.spec.ts e2e/graph-clarity.spec.ts e2e/chart-initialization-contract.spec.ts e2e/forecast-validation.spec.ts --workers=2`. All 41 passed in the [Phase 4 run](../outputs/improvement_phase4_20261106/README.md); TypeScript and lint also passed. New contracts cover all page introductions at 390/1440 px, idempotent installation, external-summary preservation and original/proposed objective separation in Help. The isolated enhancement fixture passes the reading-guide installer explicitly after stripping imports. These checks preserve missing/zero/negative/error and export behavior in fixture scope; they do not prove live-provider or actual-user acceptance.
+
+## Local source-review continuation — 6 November 2026
+
+The source triage uses the canonical original-source parser offline, validates the accepted-category package and compares source counts, Decimal signed totals and the reconstructed runtime record-key checksum against pinned controls. Changed CSV field content and a false digest are rejected; a valid checksum still leaves the business review flag unapproved. No Spark/provider calls or source writes occur. An initial BOM-only audit assumption failed; its code/receipt is retained alongside the successful hash-verified newline/BOM review. [Actual evidence](../outputs/source_review_20261106/README.md).
+
 ## Local-only validation continuation — 5 November 2026
 
 Fresh independent Decimal/Fraction validation, source conservation, origin/lead checks, transparent baseline and seasonal-scale reconstruction are retained in the [local data/model packet](../outputs/local_data_model_validation_20261105/README.md). The [Compose rehearsal](../outputs/compose_recovery_20261105/README.md) checks healthy startup, CORS/auth, explicit analytical 503 under an invalid adapter, restored source parity and a native-export flow. Neither is a full browser rerun or approval of model accuracy. The first regional capture used an incorrect route; that failed attempt and the corrected capture are retained separately.
@@ -3069,3 +3081,44 @@ fixtures do not establish fresh authenticated live-source validation.
 ## Silent accessibility verification — 1 November 2026
 
 [Fresh existing-session browser/keyboard evidence](../outputs/final_qa_focus_paths_20261031/SILENT_VERIFICATION_20261101.md) records nine navigation activations, seven measured research scroll regions, blank Planning/validation, desktop/drawer Help and settled ledger filter/revisit checks. Types, focused lint, nine navigation and four Planning fixture cases plus isolated Help pass. Intermediate source-recheck busy state remains NOT VERIFIED; requested/actual viewport sizes differ. No new spoken, full device, role or hosted acceptance claim. Adrian requests silent verification without reader setup.
+
+## Dashboard layout audit — 7 November 2026
+
+Run `frontend/e2e/ui-simplification-audit.spec.ts` with the documented
+environment-only test account. Use `MEDSHIELD_AUDIT_OUT` to retain the
+desktop and phone results. Budget enforcement also requires
+`MEDSHIELD_AUDIT_ENFORCE=1` and `MEDSHIELD_AUDIT_BASELINE` pointing to
+the corresponding before-change live audit. A fixture result cannot
+substitute for that baseline.
+
+The manual authenticated audit found one initial chart on Overview,
+Forecast and Products. Desktop height samples were 2,072 px on Overview,
+1,924 px on Forecast and 2,551 px on Products. These exceed the design
+targets. The browser review confirmed keyboard switching between Forecast
+studies and keyboard access to Products commercial review. Full live
+budget enforcement and before/after word-count parity remain open.
+
+`e2e/helpers/dashboard-harness.ts` runs the real dashboard runtime with
+synthetic gateway responses, which needs no sign-in. Unknown gateway paths
+answer 503, as in an outage. `e2e/ui-simplification-structure.spec.ts` uses
+it for page order and disclosure checks. Set `MEDSHIELD_AUDIT_MODE=fixture`
+to run the audit on it while developing layout. Fixture heights are not
+evidence for the live budgets, and a fixture run refuses to enforce them.
+
+Live and fixture results are in the
+[verification packet](../outputs/ui_simplification_20261107/README.md).
+The live visual, accessibility and system suites passed 14 of 14 on the
+final code. The enforced audit fails on 9 recorded target misses.
+`e2e/ui-value-sample.spec.ts` records displayed values so two versions can
+be compared; set `MEDSHIELD_SAMPLE_OUT`. Its 12 samples matched `36aa42b`.
+
+The final fixture suite recorded 212 passed, 5 skipped and 37 failed across
+42 spec files. All 37 are outside
+this change: 27 also fail on an export of `36aa42b`, 9 need
+retained evidence files absent from this checkout, and 1 compares against a
+frozen hub copy that already differed from `36aa42b`.
+
+Of the 33 contract scripts, 26 pass. Five of those need their documented
+fixture path or tsx loader. Six cannot run without retained evidence. The
+`source-recheck` contract and `qa-remediation-live.spec.ts:33` still expect
+wording already removed at `36aa42b`, and their owner should update them.

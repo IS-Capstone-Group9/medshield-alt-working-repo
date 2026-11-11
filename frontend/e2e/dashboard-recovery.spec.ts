@@ -26,8 +26,9 @@ test('financial publication status follows scoped gateway evidence and clears on
     return {accepted,pending,wrongScope:document.body.dataset.financialPublication}
   },await browserModule('services/api/dashboard-enhancements.ts'))
   expect(result.accepted.badge).toContain('Financial scope approved')
-  expect(result.accepted.limits).toContain('No approved trained forecast or live disease alert')
-  expect(result.accepted.source).toContain('Approved financial release')
+  expect(result.accepted.limits).toContain('Forecast research remains unpublished')
+  expect(result.accepted.limits).toContain('does not execute purchases')
+  expect(result.accepted.source).toContain('Financial scope approved')
   expect(result.pending.badge).toBe('Sales · Candidate')
   expect(result.pending.limits).toContain('Sales business approval is pending')
   expect(result.wrongScope).toBe('candidate')
@@ -98,24 +99,47 @@ test('all deferred modules retry after transient failure and successful pages st
     for (const [pageName, setter] of [['revenue', 'setSalesHeatmapData'], ['territory', 'setSalesSectorsData'], ['forecast', 'setForecastValidationData'], ['inventory', 'setPlanningData']]) {
       const failed = await module.exports.refreshDashboardModulesForPage(pageName)
       const failedDisplay = state[setter]
+      const failedRegression = state.setExternalRegressionData
       await module.exports.refreshDashboardModulesForPage('overview')
       const recovered = await module.exports.refreshDashboardModulesForPage(pageName)
       const recoveredDisplay = state[setter]
       const cached = await module.exports.refreshDashboardModulesForPage(pageName)
-      reports.push({ pageName, failed, failedDisplay, recovered, recoveredDisplay, cached })
+      reports.push({ pageName, failed, failedDisplay, failedRegression, recovered, recoveredDisplay, cached })
     }
     return { reports, counts }
   }, interactions)
   for (const report of result.reports) {
     expect(report.failed, report.pageName).toBe(false)
-    expect(report.failedDisplay.data, report.pageName).toBeNull()
-    expect(report.failedDisplay.message, report.pageName).toContain('unavailable')
+    if (report.pageName === 'forecast') {
+      // Overview already recovered the monthly forecast. Its successful data
+      // must stay available when the independent regression panel fails.
+      expect(report.failedDisplay.data).toEqual({rows:[],recovered:true})
+      expect(report.failedRegression.data).toBeNull()
+      expect(report.failedRegression.message).toContain('unavailable')
+    } else {
+      expect(report.failedDisplay.data, report.pageName).toBeNull()
+      expect(report.failedDisplay.message, report.pageName).toContain('unavailable')
+    }
     expect(report.recovered, report.pageName).toBe(true)
     expect(report.recoveredDisplay.data, report.pageName).toEqual({ rows: [], recovered: true })
     expect(report.cached, report.pageName).toBe(true)
   }
-  expect(result.counts).toEqual({ '/api/sales/heatmap': 2, '/api/sales/sectors': 2, '/api/sales/forecast-validation': 2, '/api/sales/external-regression': 2, '/api/sales/planning-shortlist': 2, '/api/sales/predictive-research': 2 })
+  expect(result.counts).toEqual({ '/api/sales/heatmap': 2, '/api/sales/sectors': 2, '/api/sales/forecast-validation': 4, '/api/sales/external-regression': 2, '/api/sales/planning-shortlist': 2 })
   expect(errors).toEqual([])
+})
+
+test('archival helper without a mounted panel cannot issue a request',async({page})=>{
+  const result=await page.evaluate(async script=>{
+    const calls:string[]=[]
+    const app=window as any
+    app.setPredictiveResearchData=()=>{throw new Error('Retired panel setter must not run')}
+    const module={exports:{} as any}
+    new Function('require','module','exports',script)((name:string)=>name==='./api-client'
+      ? {getJson:async(path:string)=>{calls.push(path);return {}}}: {},module,module.exports)
+    const result=await module.exports.refreshPredictiveResearch('archived-run')
+    return {result,calls}
+  },await browserModule('services/api/dashboard-interactions.ts'))
+  expect(result).toEqual({result:false,calls:[]})
 })
 
 test('deferred requests deduplicate and reset cannot cache or render a stale response', async ({ page }) => {
