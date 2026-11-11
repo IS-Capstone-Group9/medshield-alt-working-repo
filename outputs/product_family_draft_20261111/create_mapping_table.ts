@@ -4,7 +4,8 @@
  *   cd backend && npx tsx ../outputs/product_family_draft_20261111/create_mapping_table.ts
  * New table only; refuses to overwrite. The gateway accepts it only at Delta version 0 with the pinned hash.
  */
-import 'dotenv/config'
+// The script lives outside backend/, so load dotenv from the backend's node_modules (it reads backend/.env from the cwd).
+import '../../backend/node_modules/dotenv/config'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import path from 'node:path'
