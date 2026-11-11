@@ -50,6 +50,23 @@ reassigned (2 merges; HYCLENS split into GARGLE, SKIN CLEANSER, WOUND CARE and O
 lines kept as drafted. SANOMAX FA and XED are logged as catalog category corrections; the accepted master is not edited.
 Output: `family_mapping_v1_candidate.csv`, still a candidate and not applied to Gold or models.
 
+## Validation of candidate v1 (11 November 2026)
+
+1. **Random-grouping check (`../family_rerun_20261111/null_check.py`, pre-registered): passed.** ABC–XYZ A-X value kept is
+   81.9% for the mapping, against 60.2% mean (95th percentile 77.4%) for 200 random size-matched groupings, and 59.4% (95th
+   percentile 73.4%) when shuffled within category. Only 3.5% and 2.5% of random groupings reach it. Labels alone score 51.8%.
+   About 8 points of the gain come from group size; about 22 points come from grouping real products.
+2. **Spot-check sheet (`spot_check_50.csv`): needs a human verdict.** 25 top-value and 25 random multi-label families with
+   blank `reviewer_verdict`. An informal read (not validation) finds about 47 of 50 to be one product line. Doubtful:
+   ANIN 50 vs ANIN 50 PLUS (combination product), DEXTROSE PLAIN (labels describe 0.9% sodium chloride; likely a source
+   naming issue) and LACTAMOX (tablets and suspensions merged).
+3. **Generic worksheet (`generic_worksheet_top100.csv`): needs the catalog owner.** The product master has no generic
+   names, so the top 100 medicine families (51.5% of net) have a blank `generic_name` for FDA Philippines-backed entry. No
+   generic name was guessed.
+
+**Open definition:** is a family a brand product line (all strengths and forms) or a generic plus dosage form? v1 is the
+former. Planning in units probably needs the latter.
+
 `family_review_top150.csv` has empty `reviewer_decision` and `reviewer_note` columns to fill in.
 
 ## Review
