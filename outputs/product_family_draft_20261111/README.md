@@ -84,6 +84,19 @@ Most value sits in erratic high-value families (AZ), consistent with large order
 suit only the 8 AX families (for example ENHAMOX, HYCLENS WOUND CARE, EMZART); AZ families need order-based planning and
 manual review. Handling notes in the file are suggestions to review, not stock rules.
 
+## AI-assisted spot-check verdicts (`ai_verdicts.py`)
+
+Adrian could not give verdicts and asked for help, so Claude recorded verdicts in `claude_verdict` (`reviewer_verdict`
+stays blank). **This is not independent validation**: the same agent built the mapping, and verdicts check label
+consistency under definition A, not brand identity against FDA Philippines records.
+
+- 48 judged, 2 unknown (MUSHROOM, ACRYLIC OR).
+- v1: 46/48 correct (95.8%); ANIN and TRIVASC were partly wrong (combination and modified-release versions merged).
+- v1.1 fixes both: 48/48 on this sample.
+- Missed merges are not measured (for example AMBUBAG vs AMBU BAG stay separate).
+
+Definition A (brand line) is used, as recommended; Adrian did not choose otherwise.
+
 **Open definition:** is a family a brand product line (all strengths and forms) or a generic plus dosage form? v1 is the
 former. Planning in units probably needs the latter.
 
