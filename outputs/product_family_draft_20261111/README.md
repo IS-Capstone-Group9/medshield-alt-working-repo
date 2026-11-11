@@ -30,6 +30,23 @@ generic** (for example, AMBLOSYL is not linked to amlodipine), and different pro
 Grouping lowers churn in every year except 2022, where it is unchanged, but 25–62% of A families are still new each year.
 Real portfolio change or remaining naming variation is not yet separated.
 
+## Automated first pass (`review.py`)
+
+Top 150 families cover 63.0% of net. 126 have no flag (LIKELY_OK); 24 need a decision. Rule-based flags; nothing is approved.
+Suggested decisions for the reviewer:
+
+| Families | Suggestion |
+|---|---|
+| HAIXONE + HAIXONE WITH DILUENT; EPIX + EPIX BY | Merge (same product, naming variant) |
+| HYCLENS (wound spray, gargle, skin cleanser in one family) | Split by product line; merge HYCLENS WOUND SPRAY and SKIN CLEANSER into those lines |
+| PPE SET, PPE COVER ALL SET, PPE LAB, PPE COLORED | Decide one PPE family or keep separate by type |
+| IV CANNULA (40 labels), SYRINGE (54), GLOVES (37) | Keep as supply families for planning; split by size only if stock is managed by size |
+| BENERVA PLUS vs BENERVA FORTE | Keep separate (different formulations) |
+| SANOMAX FA, XED | Same product with inconsistent category in the master; correct the category |
+| FACE MASK, ALCOHOL ETHYL, MICROPORE, CENDALEX | Likely fine; confirm |
+
+`family_review_top150.csv` has empty `reviewer_decision` and `reviewer_note` columns to fill in.
+
 ## Review
 
 `family_draft.csv` lists every label under its draft family, sorted by family net (largest first), with

@@ -27,6 +27,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
     <p id="areaReviewAllocation" class="dashboard-visually-hidden"></p><p id="areaReviewTakeaway" class="dashboard-visually-hidden"></p>
     <div class="area-review-scroll" tabindex="0" role="region" aria-label="Confirmed delivery area ranking"><table id="areaReviewTable" class="product-table"></table></div>
     <section aria-labelledby="areaReviewActionsHeading"><h3 id="areaReviewActionsHeading">Recommended next actions</h3><p>Sales follow-ups for up to three areas with positive net sales. Benefits are unmeasured.</p><div id="areaReviewActions" class="area-review-actions"></div></section>
+    <section aria-labelledby="areaReviewSignalsHeading"><h3 id="areaReviewSignalsHeading">Rainfall severity by area (proxy)</h3><p>RSI is the NASA POWER rainfall severity proxy approved on 10 November 2026. It is context for planning reviews, not observed rainfall, demand or a forecast input. Disease intensity (DII) is withheld until its DOH territory mapping is approved.</p><p id="areaReviewSignalStatus" role="status">Loads with the area source.</p><div class="area-review-scroll" tabindex="0" role="region" aria-label="Rainfall severity by delivery area"><table id="areaReviewSignals" class="product-table"></table></div></section>
     <details><summary>Matching-month growth and cost support</summary><p>Each area compares its own matching observed months. Different month sets cannot be combined into a company growth figure or a like-for-like regional ranking. Missing records are not zero demand. Gross profit is before operating expenses and uses its matching supported revenue.</p><div class="area-review-scroll"><table id="areaReviewChanges" class="product-table"></table></div></details>
     <details><summary>Unallocated labels and evidence limits</summary><p>Allocation cards cover all labels in the selected year, independently of the region ranking filter. Signed shares may exceed 100% with offsetting returns.</p><p>These amounts remain outside the confirmed-area ranks. A channel or label resembling a region does not establish delivery geography.</p><div class="area-review-scroll"><table id="areaReviewUnallocated" class="product-table"></table></div><p id="areaReviewSource"></p><p>Observed ABC uses each area's positive selected-period signed net total, sorted descending with label ties in alphabetical order. The row crossing 80% stays A; the row crossing 95% stays B. Negative and zero totals remain visible but are not assigned A/B/C. Returns are retained in signed net; this concentration basis is not positive transaction sales. ABC is descriptive, not the XGBoost research classifier. Reporting completeness, client identities, stocking availability and business causes are unknown. No clinical, procurement or forecast approval follows.</p></details>`
   const guide = host.querySelector(':scope > [data-analytics-reading]')
@@ -66,11 +67,41 @@ export function installAreaPriorityPanel(root:HTMLElement){
     const source=data.regional.source
     el('Source').textContent=`Gold ${source.fact_table} @ ${source.fact_version}; dataset ${source.dataset_id}; mapping ${source.mapping_sha256}; monthly controls ${source.current_monthly_sha256}. Nine delivery-label confirmations are retained; channel labels are not promoted to geography. Financial publication and forecasting remain unapproved.`
     year.disabled=false;region.disabled=false;download.disabled=false
+    renderSignals()
+  }
+  type SignalData={release_id:string;rsi:{area:string;month:string;rsi:number}[];dii_pending:{area:string}[]}
+  let signals:SignalData|null=null,signalError=false
+  const renderSignals=()=>{
+    const target=el<HTMLTableElement>('Signals'),status=el('SignalStatus')
+    if(signalError){target.replaceChildren();status.textContent='Rainfall severity unavailable. No substitute values were used.';return}
+    if(!signals||!data)return
+    const regionOf=new Map(data.regional.mappings.map((row:{recorded_label:string;region:string})=>[row.recorded_label,row.region]))
+    const areas=[...new Set(signals.rsi.map(row=>row.area))].filter(area=>region.value==='ALL'||regionOf.get(area)===region.value).sort()
+    const rows=areas.map(area=>{
+      const all=signals!.rsi.filter(row=>row.area===area),picked=year.value==='all'?all:all.filter(row=>row.month.startsWith(year.value))
+      const mean=(list:typeof all)=>list.reduce((sum,row)=>sum+row.rsi,0)/list.length
+      if(!picked.length)return [area,REGION_NAMES[regionOf.get(area)??'']??'Unconfirmed','0','Unavailable','Unavailable','Unavailable',mean(all).toFixed(3)]
+      const peak=picked.reduce((top,row)=>row.rsi>top.rsi?row:top)
+      return [area,REGION_NAMES[regionOf.get(area)??'']??'Unconfirmed',String(picked.length),mean(picked).toFixed(3),peak.rsi.toFixed(3),peak.month,mean(all).toFixed(3)]
+    })
+    // Own table build so this section does not depend on the shared helper's signature.
+    target.replaceChildren();const signalHead=target.createTHead().insertRow()
+    ;['Delivery label','Region','Months with RSI','Average RSI','Peak RSI','Peak month','All-years average'].forEach((label,index)=>{const th=document.createElement('th');th.scope='col';th.textContent=label;th.classList.toggle('num',[2,3,4,6].includes(index));signalHead.append(th)})
+    const signalBody=target.createTBody();for(const row of rows){const tr=signalBody.insertRow();row.forEach((value,index)=>{const td=tr.insertCell();td.textContent=value;td.classList.toggle('num',[2,3,4,6].includes(index))})}
+    const months=signals.rsi.map(row=>row.month).sort()
+    status.textContent=`Warehouse release ${signals.release_id} · RSI ${months[0]} to ${months.at(-1)} · ${areas.length} areas. Areas without a mapped territory show no RSI. DII withheld for ${signals.dii_pending.length} areas pending mapping approval.`
+  }
+  const loadSignals=async(signal:AbortSignal)=>{
+    signals=null;signalError=false;el('SignalStatus').textContent='Loading rainfall severity…'
+    try{signals=await getJson<SignalData>('/api/sales/territory-signals',{signal});if(!Array.isArray(signals?.rsi)||!signals.rsi.length)throw Error('Invalid signals')}
+    catch{if(signal.aborted)return;signals=null;signalError=true}
+    if(!disposed)renderSignals()
   }
   let loadController: AbortController | null = null
   const load=async()=>{
     if(disposed||loading)return
     loading=true;loadController?.abort();loadController=new AbortController();const request=++sequence,previousYear=year.value;clear();el('Status').textContent='Loading confirmed area source…'
+    void loadSignals(loadController.signal)
     try{
       const value=await getJson<AreaPriorityData>('/api/sales/confirmed-area-priority',{signal:loadController.signal})
       if(disposed||request!==sequence)return
