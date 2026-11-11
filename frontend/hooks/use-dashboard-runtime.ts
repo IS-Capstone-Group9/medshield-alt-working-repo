@@ -11,6 +11,7 @@ import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
 import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
 import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
+import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -69,6 +70,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeRegionalSales = () => {}
     let disposeDecisionBoard = () => {}
     let disposeAreaPriority = () => {}
+    let disposeSalesStreams = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
@@ -180,6 +182,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
         disposeTournamentResearch = installTournamentResearch(root)
         disposeRegionalForecastResearch = installRegionalForecastResearch(root)
+        disposeSalesStreams = installSalesStreamsPanel(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
         disposePageLayout = installDashboardPageLayout(root)
@@ -239,6 +242,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeRollingResearch()
       disposeTournamentResearch()
       disposeRegionalForecastResearch()
+      disposeSalesStreams()
       disposeAbcResearch()
       disposeUnitResearch()
       disposePlanningDrafts()

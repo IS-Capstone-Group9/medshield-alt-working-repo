@@ -20,6 +20,7 @@ import { readDeliveryAreaReview } from './deliveryAreaReview'
 import { readAreaStl } from './deliveryAreaStl'
 import { readAreaPriorityReview } from './areaPriorityReview'
 import { readTerritorySignals } from './territorySignals'
+import { readSalesStreams } from './salesStreams'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -731,6 +732,12 @@ app.get('/api/sales/territory-signals', requireAuth, async (req: Request, res: R
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_TERRITORY_SIGNAL_SCOPE',error:'Territory signals have fixed approved scope. Use the year control inside the panel.'})
   try { return res.json(await readTerritorySignals()) }
   catch { return res.status(503).json({code:'TERRITORY_SIGNALS_UNAVAILABLE',error:'Approved territory signals are unavailable. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/sales-streams', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SALES_STREAM_SCOPE',error:'The base and large-order split has fixed itemized scope and threshold.'})
+  try { return res.json(await readSalesStreams()) }
+  catch { return res.status(503).json({code:'SALES_STREAMS_UNAVAILABLE',error:'Base and large-order split is unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {

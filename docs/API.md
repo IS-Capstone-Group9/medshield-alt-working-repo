@@ -551,6 +551,14 @@ lead, absence of its prediction, null operational selection and source policy;
 existing column positions remain intact. [Evidence](../outputs/so3_research_review_20261029/README.md).
 
 
+## Routine and large-order sales split — 11 November 2026
+
+Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold
+(contracts excluded) it returns, per recorded month, base (documents under ₱500,000 plus rows without a DR) and large
+(documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,
+or the route returns a safe 503. It also returns a 6-month mean reference for routine sales and retrospective lead-1
+WAPE/bias for base and total over recorded months. `forecast_approved: false`; months without records are not filled.
+
 ## Territory rainfall severity context — 11 November 2026
 
 Authenticated `GET /api/sales/territory-signals` accepts no query parameters (400). It finds the single current
