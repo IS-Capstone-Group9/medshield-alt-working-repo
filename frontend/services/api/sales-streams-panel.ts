@@ -23,7 +23,7 @@ export function installSalesStreamsPanel(root: HTMLElement) {
     #salesStreams dd{margin:5px 0;font-size:20px;font-weight:600}#salesStreams .streams-scroll{overflow:auto;max-width:100%}
     #salesStreams th,#salesStreams td{padding:8px 10px;font-size:12px;white-space:nowrap}#salesStreams .streams-bar{display:flex;height:10px;min-width:120px;border-radius:3px;overflow:hidden;background:var(--border)}
     #salesStreams .streams-bar span:first-child{background:var(--accent,#2563eb)}#salesStreams .streams-bar span:last-child{background:repeating-linear-gradient(45deg,var(--text-secondary,#64748b) 0 3px,transparent 3px 6px)}
-    @media(max-width:650px){#salesStreams{padding:14px}}</style>
+    #salesStreams h3{margin:22px 0 6px}@media(max-width:650px){#salesStreams{padding:14px}}</style>
     <h2>Routine sales and large orders</h2>
     <p>Original itemized sales, contracts excluded. A delivery document of ₱500,000 or more counts as a large order. Routine sales follow a steadier pattern and suit replenishment planning; large orders arrive irregularly and need a dated order or tender list, not a statistical forecast.</p>
     <p id="salesStreamsStatus" role="status">Open Forecast to load the split.</p>

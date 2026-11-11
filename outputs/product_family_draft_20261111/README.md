@@ -45,6 +45,11 @@ Suggested decisions for the reviewer:
 | SANOMAX FA, XED | Same product with inconsistent category in the master; correct the category |
 | FACE MASK, ALCOHOL ETHYL, MICROPORE, CENDALEX | Likely fine; confirm |
 
+**Candidate v1 applied (`apply_v1.py`, on Adrian's instruction to accept the suggestions):** 3,507 families; 43 labels
+reassigned (2 merges; HYCLENS split into GARGLE, SKIN CLEANSER, WOUND CARE and OB WASH). PPE, supply families and BENERVA
+lines kept as drafted. SANOMAX FA and XED are logged as catalog category corrections; the accepted master is not edited.
+Output: `family_mapping_v1_candidate.csv`, still a candidate and not applied to Gold or models.
+
 `family_review_top150.csv` has empty `reviewer_decision` and `reviewer_note` columns to fill in.
 
 ## Review

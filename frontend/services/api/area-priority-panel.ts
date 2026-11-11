@@ -75,7 +75,8 @@ export function installAreaPriorityPanel(root:HTMLElement){
     const target=el<HTMLTableElement>('Signals'),status=el('SignalStatus')
     if(signalError){target.replaceChildren();status.textContent='Rainfall severity unavailable. No substitute values were used.';return}
     if(!signals||!data)return
-    const regionOf=new Map(data.regional.mappings.map((row:{recorded_label:string;region:string})=>[row.recorded_label,row.region]))
+    // RSI uses full province names (CAMARINES NORTE); delivery labels can be abbreviated (CAM NORTE), so match on province.
+    const regionOf=new Map(data.regional.mappings.map((row:{recorded_label:string;region:string;province?:string})=>[(row.province??row.recorded_label).toUpperCase(),row.region]))
     const areas=[...new Set(signals.rsi.map(row=>row.area))].filter(area=>region.value==='ALL'||regionOf.get(area)===region.value).sort()
     const rows=areas.map(area=>{
       const all=signals!.rsi.filter(row=>row.area===area),picked=year.value==='all'?all:all.filter(row=>row.month.startsWith(year.value))
