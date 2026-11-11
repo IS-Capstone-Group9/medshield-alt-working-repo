@@ -551,6 +551,14 @@ lead, absence of its prediction, null operational selection and source policy;
 existing column positions remain intact. [Evidence](../outputs/so3_research_review_20261029/README.md).
 
 
+## Family ABC–XYZ (candidate) — 11 November 2026
+
+Authenticated `GET /api/sales/family-abc-xyz` accepts no query parameters (400). It reads the hash-pinned family mapping
+row (decision 015; must be Delta version 0 with SHA-256 `8b96ff67…edcf`) and classifies 2025 original itemized Gold net
+sales by family: ABC on 80/95% cumulative positive net, XYZ on the coefficient of variation of 12 monthly values. Any
+unmapped Gold label, malformed row or changed mapping returns a safe 503. Response: families with class, net, share, months
+with sales, CV and a handling suggestion, plus a class grid. `stock_rule_approved: false`, `forecast_approved: false`.
+
 ## Routine and large-order sales split — 11 November 2026
 
 Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold

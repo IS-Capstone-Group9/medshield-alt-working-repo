@@ -164,3 +164,15 @@ is not the current release, so a later promotion makes the dashboard unavailable
 responses on 17 of 18 dashboard endpoint calls, including all three contract scopes; the only difference was `so1`
 `source.sql_sha256`, a hash of the SQL text, which correctly reflects the new table name. A repeat gold run was identical.
 The sector-trend query gained `ORDER BY` because its checksum depended on arbitrary row order.
+
+## 015. Product family mapping v1.1 as a candidate for family ABC–XYZ
+
+**Decision (11 November 2026, Adrian):** approve family mapping v1.1 as a *candidate* (brand-line definition: all strengths,
+sizes and forms of one brand or product type) for the Products page ABC–XYZ view. Validation: a pre-registered random-grouping
+check passed (81.9% A-X value kept vs 60.2% for size-matched random groupings) and an AI-assisted spot check (v1 46/48,
+v1.1 48/48 on the sample). It is **not** expert-validated: catalog owner confirmation and generic names remain open.
+
+**Consequence:** the mapping is stored as one hash-pinned row (`reference_product_family_8b96ff67b9134688_candidate`,
+SHA-256 `8b96ff67…edcf`); `GET /api/sales/family-abc-xyz` classifies 2025 Gold sales by family and returns 503 if the row
+is missing, changed or a Gold label is unmapped. Handling notes are suggestions; no stock rule, forecast or procurement
+approval follows. Gold, the product master and existing models are unchanged.

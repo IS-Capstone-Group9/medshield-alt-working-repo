@@ -21,6 +21,7 @@ import { readAreaStl } from './deliveryAreaStl'
 import { readAreaPriorityReview } from './areaPriorityReview'
 import { readTerritorySignals } from './territorySignals'
 import { readSalesStreams } from './salesStreams'
+import { readFamilyAbcXyz } from './familyAbcXyz'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -738,6 +739,12 @@ app.get('/api/sales/sales-streams', requireAuth, async (req: Request, res: Respo
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SALES_STREAM_SCOPE',error:'The base and large-order split has fixed itemized scope and threshold.'})
   try { return res.json(await readSalesStreams()) }
   catch { return res.status(503).json({code:'SALES_STREAMS_UNAVAILABLE',error:'Base and large-order split is unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/family-abc-xyz', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_FAMILY_ABC_SCOPE',error:'Family ABC-XYZ has fixed year, mapping and itemized scope.'})
+  try { return res.json(await readFamilyAbcXyz()) }
+  catch { return res.status(503).json({code:'FAMILY_ABC_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {
