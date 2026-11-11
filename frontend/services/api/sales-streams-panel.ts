@@ -4,7 +4,9 @@ type StreamMonth = {period: string; base_php: number; large_php: number; large_d
 type Score = {cases: number; wape_pct: number; bias_pct: number} | null
 type StreamData = {threshold_php: number; months: StreamMonth[]; source: {dataset_id: string; fact_version: number}
   totals: {base_php: number; large_php: number; total_php: number; large_documents: number}
-  base_next_month_reference_php: number | null; retrospective_lead1: {base: Score; total: Score}}
+  base_next_month_reference_php: number | null; retrospective_lead1: {base: Score; total: Score}
+  large_order_patterns?: {area: string; documents: number; net_php: number; months_with_large: number; recent24_share_pct: number
+    median_gap_recorded_months: number | null; last_month: string; typical_large_php: number | null}[]}
 
 const peso = (value: number | null) => value === null ? 'Unavailable' : '₱' + Math.round(value).toLocaleString('en-PH')
 const pct = (value: number) => value.toFixed(1) + '%'
@@ -31,6 +33,9 @@ export function installSalesStreamsPanel(root: HTMLElement) {
       <div><dt>Routine next-month reference (6-month mean)</dt><dd id="salesStreamsRef">Unavailable</dd></div>
       <div><dt>Past 1-month error: routine vs total</dt><dd id="salesStreamsError">Unavailable</dd></div></dl>
     <div class="streams-scroll" tabindex="0" role="region" aria-label="Routine and large-order sales by month"><table id="salesStreamsTable" class="product-table"></table></div>
+    <h3>How often large orders came, by channel or area</h3>
+    <p>Share of the last 24 recorded months with at least one large order, from past records only. Labels are channels or delivery areas, not verified buyers. Use this to keep stock and cash ready, not as a prediction: in a retrospective check it was only a weak guide to whether an order came the next month, and order amounts were not predictable (85–95% error).</p>
+    <div class="streams-scroll" tabindex="0" role="region" aria-label="Large-order frequency by label"><table id="salesStreamsPatterns" class="product-table"></table></div>
     <p class="chart-subtitle"><strong>Limit:</strong> the reference is an average of recorded months, not an approved forecast or a purchase quantity. Past error is retrospective, over recorded months only; months without records are not zero sales.</p>`
   const guide = host.querySelector(':scope > [data-analytics-reading]')
   if (guide) guide.after(panel); else host.prepend(panel)
@@ -60,6 +65,21 @@ export function installSalesStreamsPanel(root: HTMLElement) {
       bar.className = 'streams-bar'; bar.title = `Routine ${pct(share)}`; bar.setAttribute('aria-label', `Routine ${pct(share)} of recorded net`)
       baseSpan.style.width = share + '%'; largeSpan.style.width = (100 - share) + '%'
       bar.append(baseSpan, largeSpan); tr.insertCell().append(bar)
+    }
+    const patterns = el('Patterns') as HTMLTableElement
+    patterns.replaceChildren()
+    const patternHead = patterns.createTHead().insertRow()
+    for (const [label, num] of [['Label', false], ['Large orders', true], ['Months with large orders, last 24', true], ['Usual gap (recorded months)', true], ['Last large order', false], ['Average large-order month, last 24', true]] as const) {
+      const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; th.classList.toggle('num', num); patternHead.append(th)
+    }
+    const patternBody = patterns.createTBody()
+    for (const row of data.large_order_patterns ?? []) {
+      const tr = patternBody.insertRow()
+      for (const [value, num] of [[row.area, false], [String(row.documents), true], [pct(row.recent24_share_pct), true],
+        [row.median_gap_recorded_months === null ? 'Single occurrence' : String(row.median_gap_recorded_months), true], [row.last_month, false],
+        [row.typical_large_php === null ? 'None in last 24' : peso(row.typical_large_php), true]] as const) {
+        const td = tr.insertCell(); td.textContent = value; td.classList.toggle('num', num)
+      }
     }
     const first = data.months[0]?.period, last = data.months.at(-1)?.period
     el('Status').textContent = `${data.months.length} recorded months, ${first} to ${last} · last 12 shown · dataset ${data.source.dataset_id.slice(0, 12)}… v${data.source.fact_version}. Retrospective; no forecast approval.`

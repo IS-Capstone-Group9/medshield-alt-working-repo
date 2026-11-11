@@ -558,6 +558,9 @@ Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). 
 (documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,
 or the route returns a safe 503. It also returns a 6-month mean reference for routine sales and retrospective lead-1
 WAPE/bias for base and total over recorded months. `forecast_approved: false`; months without records are not filled.
+`large_order_patterns` lists, per recorded area/channel label, large documents, share of the last 24 recorded months
+with one, median gap, last month and average large-order month; their document total must equal the split's count
+(else 503). Labels are not verified buyers; this is descriptive frequency, not a forecast.
 
 ## Territory rainfall severity context — 11 November 2026
 
