@@ -64,6 +64,26 @@ Output: `family_mapping_v1_candidate.csv`, still a candidate and not applied to 
    names, so the top 100 medicine families (51.5% of net) have a blank `generic_name` for FDA Philippines-backed entry. No
    generic name was guessed.
 
+## Candidate v1.1 and 2025 family ABC–XYZ (`apply_v1_1.py`)
+
+v1.1 moves 4 labels that are a different formulation into their own family: TRIVASC MR, ANIN PLUS, AMBRODAY SR, GLUCRON MR
+(3,508 families). Adult/pediatric size variants (25 families) stay together under the brand-line definition. DEXTROSE PLAIN
+is logged as a source naming question.
+
+`family_abc_xyz_2025.csv` classes 728 families with positive 2025 net:
+
+| Class | Families | Share of 2025 net |
+|---|---|---|
+| AX steady, high value | 8 | 3.4% |
+| AY variable, high value | 13 | 3.8% |
+| AZ erratic, high value | 91 | 72.8% |
+| BX / BY / BZ | 4 / 15 / 158 | 0.5% / 1.5% / 13.0% |
+| CY / CZ | 2 / 437 | 0.1% / 5.0% |
+
+Most value sits in erratic high-value families (AZ), consistent with large orders driving sales. Tight reorder rules
+suit only the 8 AX families (for example ENHAMOX, HYCLENS WOUND CARE, EMZART); AZ families need order-based planning and
+manual review. Handling notes in the file are suggestions to review, not stock rules.
+
 **Open definition:** is a family a brand product line (all strengths and forms) or a generic plus dosage form? v1 is the
 former. Planning in units probably needs the latter.
 
