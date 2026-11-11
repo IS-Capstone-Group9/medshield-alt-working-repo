@@ -19,6 +19,7 @@ import { readRegionalReview } from './regionalSalesReview'
 import { readDeliveryAreaReview } from './deliveryAreaReview'
 import { readAreaStl } from './deliveryAreaStl'
 import { readAreaPriorityReview } from './areaPriorityReview'
+import { readTerritorySignals } from './territorySignals'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -724,6 +725,12 @@ app.get('/api/sales/confirmed-area-priority', requireAuth, async (req: Request, 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_SCOPE',error:'Use the year and region controls inside the confirmed-area panel.'})
   try { return res.json(await readAreaPriorityReview()) }
   catch { return res.status(503).json({code:'AREA_PRIORITY_UNAVAILABLE',error:'Confirmed area source is unavailable or inconsistent. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/territory-signals', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_TERRITORY_SIGNAL_SCOPE',error:'Territory signals have fixed approved scope. Use the year control inside the panel.'})
+  try { return res.json(await readTerritorySignals()) }
+  catch { return res.status(503).json({code:'TERRITORY_SIGNALS_UNAVAILABLE',error:'Approved territory signals are unavailable. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {

@@ -19,7 +19,7 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       evidence: 'Use the area comparison, mapping notes and separate priority-model scope before interpreting a rank.' },
     { id: 'forecast', title: 'Review the sales outlook and past forecast errors', kind: 'Forecast · Retrospective evaluation',
       meaning: 'Compare sales-only forecasts with their historical errors at the stated leads and number of scored cases.',
-      limit: 'PHP revenue is not medicine-unit demand. Previously inspected errors do not establish future accuracy or procurement readiness.',
+      limit: 'These forecasts estimate pesos of sales, not how many units of each medicine are needed. Past error shows how forecasts did on months already checked, not how they will do in the future, so do not use them alone to decide what to buy.',
       evidence: 'The selected-scope evidence table, model comparison and downloadable evidence identify the forecast periods and case counts.' },
     { id: 'inventory', title: 'Compare planning choices under entered assumptions', kind: 'Scenario · Derived',
       meaning: 'Explore reorder, allocation and dated supply options using the assumptions you enter.',

@@ -99,6 +99,42 @@ function renderOverviewTrendComparison(chart, card) {
   const selectedRows = getDescriptiveDisplayRows();
   const selectedPrior = getDescriptivePriorDisplayRows();
   const labels = selectedRows.map(row => /^\d{4}$/.test(row.period) ? row.period : descriptivePointLabel(row.period));
+  // Missing-record estimates: chart-only dashed bridges, linear between the recorded months on both
+  // sides of a gap. Never added to rows, tables, exports, coverage counts or totals. A gap without a
+  // recorded month on both sides stays a gap rather than being extrapolated.
+  chart.data.datasets = chart.data.datasets.filter(dataset => !dataset.missingRecordEstimate);
+  if (!daily && !descriptiveUsesYearlyGrain()) {
+    for (const base of chart.data.datasets.slice()) {
+      if (!/^(Net Sales Revenue|Gross Profit)/.test(String(base.label || ''))) continue;
+      const values = base.data.map(value => value == null || !Number.isFinite(Number(value)) ? null : Number(value));
+      const estimate = values.map(() => null), anchor = values.map(() => false);
+      let bridged = false;
+      for (let i = 0; i < values.length; i++) {
+        if (values[i] != null) continue;
+        let end = i;
+        while (end < values.length && values[end] == null) end++;
+        const start = i - 1;
+        if (start >= 0 && end < values.length) {
+          for (let k = i; k < end; k++) estimate[k] = values[start] + (values[end] - values[start]) * (k - start) / (end - start);
+          estimate[start] = values[start]; estimate[end] = values[end];
+          anchor[start] = true; anchor[end] = true;
+          bridged = true;
+        }
+        i = end;
+      }
+      if (bridged) chart.data.datasets.push({
+        label: 'Estimated ' + base.label + ' (missing records)', data: estimate, missingRecordEstimate: true, estimateAnchor: anchor,
+        borderColor: base.borderColor, backgroundColor: 'transparent', borderDash: [6, 4], fill: false, tension: 0, spanGaps: false,
+      });
+    }
+  }
+  const tooltip = chart.options.plugins.tooltip || (chart.options.plugins.tooltip = {});
+  if (!tooltip.missingRecordFilter) {
+    const previous = tooltip.filter;
+    tooltip.filter = (item, ...rest) => !(item.dataset.missingRecordEstimate && item.dataset.estimateAnchor?.[item.dataIndex])
+      && (previous ? previous(item, ...rest) : true);
+    tooltip.missingRecordFilter = true;
+  }
   const visibleValues = [];
   for (const current of [chart]) {
     current.data.labels = labels;

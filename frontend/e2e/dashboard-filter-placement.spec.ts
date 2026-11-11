@@ -27,7 +27,7 @@ for (const width of [390, 1440]) {
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
     }
-    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Previously inspected errors do not establish future accuracy')
+    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Past error shows how forecasts did on months already checked')
     await expect(page.locator('[data-analytics-reading="inventory"]')).toContainText('not an approved purchase')
     await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('not verified disease risk')
     await expect(page.locator('#externalRegressionDetails > summary')).toBeAttached()

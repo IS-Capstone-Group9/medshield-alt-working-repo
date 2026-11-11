@@ -551,6 +551,14 @@ lead, absence of its prediction, null operational selection and source policy;
 existing column positions remain intact. [Evidence](../outputs/so3_research_review_20261029/README.md).
 
 
+## Territory rainfall severity context — 11 November 2026
+
+Authenticated `GET /api/sales/territory-signals` accepts no query parameters (400). It finds the single current
+warehouse release from `release_pointer` and returns its join-ready RSI rows (NASA POWER rainfall severity proxy,
+decision 012) by territory and month, plus per-territory counts of DII rows withheld while their DOH territory mapping
+is pending. Status `territory_signal_context`, `forecast_approved: false`. RSI is planning context only, not demand or
+a forecast input. A missing or ambiguous release returns a safe 503 with no substitute values.
+
 ## Confirmed delivery-area prioritization — 29 October 2026
 
 Authenticated `GET /api/sales/confirmed-area-priority` accepts no query parameters

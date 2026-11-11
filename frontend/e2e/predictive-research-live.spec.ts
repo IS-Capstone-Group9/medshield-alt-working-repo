@@ -29,7 +29,7 @@ test('current Forecast omits retired research and never requests its unavailable
   await expect(page.locator('#predictiveResearchDetails, [data-predictive-research]')).toHaveCount(0)
   await expect(page.locator('[data-forecast-validation]')).toBeVisible()
   await expect(page.locator('#page-forecast > [data-analytics-reading] h2')).toHaveText('Review the sales outlook and past forecast errors')
-  await expect(page.locator('#page-forecast > [data-analytics-reading]')).toContainText('Previously inspected errors do not establish future accuracy')
+  await expect(page.locator('#page-forecast > [data-analytics-reading]')).toContainText('Past error shows how forecasts did on months already checked')
   await expect(page.locator('[data-objective-status]')).toHaveCount(0)
   expect(retiredRequests).toEqual([])
   expect(responses.filter(response => response.status >= 400)).toEqual([])
