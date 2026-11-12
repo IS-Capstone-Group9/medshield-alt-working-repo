@@ -13,7 +13,7 @@ test('weather refresh calendar uses closed Manila months beyond 2025', () => {
 })
 
 test('new models read through gateway, refresh explicitly and clear stale rows on source failure', async ({ page }) => {
-  const files = ['weather-provider-helpers', 'weather-view-helpers', 'dashboard-interactions']
+  const files = ['weather-provider-helpers', 'weather-view-helpers', 'dashboard-interactions', 'dashboard-loading']
   const scripts = Object.fromEntries(await Promise.all(files.map(async name => [name, ts.transpileModule(
     await readFile(`services/api/${name}.ts`, 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText])))
   await page.setContent(`<main id="root">${WEATHER_VALIDATION_PAGE}</main>`)
@@ -36,7 +36,13 @@ test('new models read through gateway, refresh explicitly and clear stale rows o
         rows: [{ period: '2024-01', area: 'Quezon', provider: query.provider, rainfall_mm: 0, rainy_days: 0, avg_temperature_c: null, avg_relative_humidity_pct: null,
           max_wind_speed_kph: null, rainfall_severity_proxy: null, weather_alert_level: 'unavailable', sales_revenue: null, planning_demand_uplift_pct: null }] }
     }, refreshWeatherData: async (input: any) => { calls.push({ kind: 'refresh', ...input }); return {} } }
-    const interactions = load(scripts['dashboard-interactions'], name => name === '@/lib/api' ? api : name === './weather-view-helpers' ? view : name === './weather-provider-helpers' ? helpers : {})
+    const modules = {
+      '@/lib/api': api,
+      './weather-view-helpers': view,
+      './weather-provider-helpers': helpers,
+      './dashboard-loading': load(scripts['dashboard-loading'], () => ({})),
+    }
+    const interactions = load(scripts['dashboard-interactions'], name => modules[name as keyof typeof modules] ?? {})
     const root = document.querySelector<HTMLElement>('#root')!
     const provider = root.querySelector<HTMLSelectElement>('#weatherProvider')!
     const area = root.querySelector<HTMLSelectElement>('#weatherArea')!

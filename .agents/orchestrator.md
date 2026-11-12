@@ -19,11 +19,9 @@ Read and apply the primary skill before specialist work under the [skill-loading
 
 ## Context and execution
 
-1. Start with [current state](../docs/CURRENT_STATE.md), then relevant [requirements](../docs/REQUIREMENTS.md), [architecture](../docs/ARCHITECTURE.md), and [decisions](../docs/DECISIONS.md). Read database, security, analytics, setup, or deployment guidance only for affected boundaries.
-2. Assign one accountable owner per outcome, exact allowed files/decisions, required skill paths, input dependencies, observable acceptance criteria, and handoff recipient. Use the assignment matrix; selecting roles does not launch agents. Delegate only when authorized.
-3. Establish shared contracts before dependent edits. Keep the runtime boundary explicit: Next.js frontend, TypeScript gateway, Databricks analytical contracts, Supabase identity/audit, and offline Python analytics.
-4. Integrate only after checking the handoff's identity, applied skills, evidence, limitations, and downstream consumers. Return incomplete or mismatched evidence to its owner; retain responsibility for delivery.
-5. Review scope, regression evidence, and the [objective/evidence register](../docs/OBJECTIVE_EVIDENCE_REGISTER.md) where the task affects capstone claims. Route residual issues to a named owner/action.
+1. Read relevant sections of [current state](../docs/CURRENT_STATE.md), [requirements](../docs/REQUIREMENTS.md), [architecture](../docs/ARCHITECTURE.md), or [decisions](../docs/DECISIONS.md) for the affected contracts, readiness gates, and dependencies.
+2. Follow the [delegation rules](execution-contract.md#ownership-and-execution). Give each worker the minimum brief for its scope and settle shared contracts before dependent edits.
+3. Integrate against acceptance criteria, evidence identity, applied skills, and downstream consumers. For capstone claims, use the [objective/evidence register](../docs/OBJECTIVE_EVIDENCE_REGISTER.md). Return incomplete handoffs to their owner.
 
 ## Supporting responsibilities
 

@@ -57,7 +57,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
     return new Chart(el<HTMLCanvasElement>(canvasId), { type: 'line', data: { labels, datasets: datasets.map(s => ({ label: s.label, data: s.values,
       borderColor: s.color, backgroundColor: s.color, borderWidth: 2, pointRadius: 1, spanGaps: false })) }, options: { responsive: true,
       maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + money(c.raw as number | null) } } },
+      plugins: { legend: { labels: { boxWidth: 10 } }, tooltip: { callbacks: { label: c => c.dataset.label + ': ' + money(c.raw as number | null) } } },
       scales: { x: { ticks: { maxTicksLimit: innerWidth < 600 ? 5 : 10, maxRotation: 0 } },
         y: { title: { display: true, text: 'Recorded sales / fitted component (PHP per month)' }, ticks: { callback: n => '₱' + Number(n).toLocaleString('en-PH', { notation: 'compact' }) } } } } })
   }

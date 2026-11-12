@@ -33,7 +33,7 @@ Apply the framing concepts from Chapters 1–2 through a brief scaled to the req
 - Separate technical/analytical acceptance from business impact. Passing a model test or delivering a dashboard does not prove reduced wastage or stockouts; that needs measured operational outcomes and a defensible evaluation design.
 - Named implementation owner and applicable decision/approval owner. Reuse accepted scope and session authorization; classroom framing checkpoints do not add a permission gate for routine work.
 
-Use [analytics frameworks](analytics-frameworks.md) for method/metric contracts and [the lesson review](../lessons/REVIEW.md) for corrected examples. For teaching rather than implementation, use [analytics lesson coaching](analytics-lesson-coaching/SKILL.md).
+Use [analytics frameworks](analytics-frameworks.md) for method and metric contracts. Use [analytics lesson coaching](analytics-lesson-coaching/SKILL.md) for teaching and practice examples.
 
 ## Project Use
 - Keep requirements tied to MedShield business value.

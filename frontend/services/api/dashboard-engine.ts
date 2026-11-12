@@ -1,5 +1,6 @@
 import { PLANNING_SCRIPT } from './prescriptive-planning-runtime'
 import { analyticalScopeCsv } from './analytical-scope-csv'
+import { appendTableSkeletonRows } from './dashboard-loading'
 import { DIAGNOSTIC_DRILLDOWN_SCRIPT } from './diagnostic-drilldown-runtime'
 import { EXTERNAL_REGRESSION_SCRIPT } from './external-regression-runtime'
 import { FORECAST_VALIDATION_SCRIPT } from './forecast-validation-runtime'
@@ -143,8 +144,13 @@ const PAGE_META`,
     .replace(/window\.([a-zA-Z0-9_]+)\s*=\s*\1;?/g, "if (typeof $1 !== 'undefined') window.$1 = $1;")
     .replace("window.addEventListener('DOMContentLoaded', async () => {", `(async () => {\n${globalHandlerBridge}\n`)
     .replaceAll("'#335F78'", "dashboardThemeColor('--chart-label', '#335F78')")
-    .replaceAll("'#67879A'", "dashboardThemeColor('--chart-muted', '#67879A')")
-    .replaceAll("'rgba(201,219,229,0.65)'", "dashboardThemeColor('--chart-grid', 'rgba(201,219,229,0.65)')")
+    .replaceAll("color: '#67879A', ", "")
+    .replaceAll("          color: '#67879A',\n", "")
+    .replace("grid: { color: 'rgba(201,219,229,0.65)' }", "grid: {}")
+    .replaceAll("legend: { position: 'bottom' }", "legend: {}")
+    .replaceAll(/(legend:\s*\{\s*)position: 'bottom',\s*/g, '$1')
+    // A page rebuild does not start data requests for every mounted chart.
+    .replaceAll(/^[ \t]*setAllChartWrapStates\('loading'\);\n/gm, '')
     .replace(
       `    } else {
       buildCharts();
@@ -152,7 +158,6 @@ const PAGE_META`,
     }`,
       `    } else {
       // The Databricks adapter performs the first render after live rows arrive.
-      setAllChartWrapStates('loading');
     }`,
     )
     // Filter changes can rebuild several large historical series. Keep those
@@ -367,18 +372,6 @@ function applyTheme(theme) {
 function ensureMockFallbackData() {
   // Handled by static DATA structure initialization
 }
-function setAllChartWrapStates(state) {
-  try {
-    document.querySelectorAll('.chart-wrap').forEach((wrap) => {
-      wrap.setAttribute('data-state', state);
-      if (wrap.dataset) {
-        wrap.dataset.state = state;
-      }
-    });
-  } catch (error) {
-    console.error(error);
-  }
-}
 function updateFilterBar(name) {
   try {
     const bar = document.getElementById('filterBar');
@@ -414,6 +407,7 @@ function resizeCharts() {
   }
 }
 const analyticalScopeCsv = ${analyticalScopeCsv.toString()};
+const appendTableSkeletonRows = ${appendTableSkeletonRows.toString()};
 ${SALES_DIAGNOSTICS_SCRIPT}
 ${DIAGNOSTIC_DRILLDOWN_SCRIPT}
 ${CURRENT_YEAR_SCRIPT}

@@ -10,6 +10,7 @@ import {
 import { renderSalesComputation, renderSalesDatasetStatus } from './sales-view-helpers'
 import { renderSalesPage, setSalesViewError } from './sales-page-helpers'
 import { renderWeatherEffects, weatherProviderLabel } from './weather-view-helpers'
+import { appendTableSkeletonRows } from './dashboard-loading'
 import { isWeatherApiProvider, weatherRefreshPeriod, WeatherProvider } from './weather-provider-helpers'
 import { updateDashboardProvenance } from './dashboard-enhancements'
 import { setDecisionSupportChartData } from './dashboard-decision-charts'
@@ -408,11 +409,19 @@ export async function loadWeatherEffectView(root: HTMLElement) {
   const provider = (root.querySelector<HTMLSelectElement>('#weatherProvider')?.value ?? 'PAGASA') as WeatherProvider
   const status = root.querySelector<HTMLElement>('#weatherEffectStatus')
   const table = root.querySelector<HTMLTableElement>('#weatherEffectTable')
-  table?.replaceChildren()
+  const wrapper = table?.parentElement
+  wrapper?.setAttribute('aria-busy', 'true')
+  if (table) {
+    table.replaceChildren()
+    appendTableSkeletonRows(table, 1)
+  }
   const loadingCount = root.querySelector<HTMLElement>('#weatherEffectCount')
   const weatherEvidence = root.querySelector<HTMLElement>('#weatherEffectEvidence')
   if (weatherEvidence) weatherEvidence.textContent = ''
-  if (loadingCount) loadingCount.textContent = 'Loading…'
+  if (loadingCount) {
+    loadingCount.textContent = 'Loading…'
+    loadingCount.classList.add('skeleton', 'skeleton-value')
+  }
   if (status) status.textContent = `Loading ${weatherProviderLabel(provider)} records from Databricks Gold…`
   try {
     const result = await getWeatherEffects({ year, area, grain, provider },{signal:controller.signal})
@@ -424,7 +433,14 @@ export async function loadWeatherEffectView(root: HTMLElement) {
       const count = root.querySelector<HTMLElement>('#weatherEffectCount')
       if (count) count.textContent = 'Unavailable'
     }
-  } finally {finishDashboardRequest('weather',controller)}
+  } finally {
+    if (weatherRequests.get(root) === request) {
+      wrapper?.removeAttribute('aria-busy')
+      table?.querySelector('.table-loading-rows')?.remove()
+      loadingCount?.classList.remove('skeleton', 'skeleton-value')
+    }
+    finishDashboardRequest('weather',controller)
+  }
 }
 
 export function cancelSelectedWeatherRefresh(){

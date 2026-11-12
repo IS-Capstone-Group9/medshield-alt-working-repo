@@ -12,10 +12,11 @@ from zoneinfo import ZoneInfo
 
 SHARED = {"worker-operating-model.md", "execution-contract.md", "README.md"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+EXTERNAL_LINK = re.compile(r"^[a-zA-Z]+://")
 
 
 def links(content):
-    return [target for target in LINK.findall(content) if not re.match(r"^[a-zA-Z]+://", target)]
+    return [target for target in LINK.findall(content) if not EXTERNAL_LINK.match(target)]
 
 
 def section(content, heading):
@@ -25,6 +26,13 @@ def section(content, heading):
 
 def resolve(path, target):
     return (path.parent / unquote(target.split("#", 1)[0].strip("<>"))).resolve()
+
+
+def is_skill_file(root, path, target):
+    if EXTERNAL_LINK.match(target):
+        return False
+    resolved = resolve(path, target)
+    return resolved.is_relative_to(root / ".skills") and resolved.suffix == ".md" and resolved.is_file()
 
 
 def check(root, roles_only=False):
@@ -38,19 +46,21 @@ def check(root, roles_only=False):
         content = path.read_text(encoding="utf-8")
         required = section(content, "Required skills")
         primary_lines = [line for line in required.splitlines() if line.startswith("- **Primary:**")]
-        primary = links(primary_lines[0]) if len(primary_lines) == 1 else []
+        primary = LINK.findall(primary_lines[0]) if len(primary_lines) == 1 else []
         if len(primary) != 1:
             errors.append(f"{path.name}: require exactly one primary skill link in Required skills")
         for target in primary:
-            resolved = resolve(path, target)
-            if not resolved.is_relative_to(root / ".skills") or not resolved.is_file():
+            if not is_skill_file(root, path, target):
                 errors.append(f"{path.name}: invalid/missing primary skill {target}")
         if required and "execution-contract.md#skill-loading-contract" not in required:
             errors.append(f"{path.name}: Required skills must link the shared skill-loading contract")
         conditional = []
         for line in required.splitlines():
             if line.startswith("- **Conditional:**"):
-                conditional.extend(links(line))
+                conditional.extend(LINK.findall(line))
+        for target in conditional:
+            if not is_skill_file(root, path, target):
+                errors.append(f"{path.name}: invalid/missing conditional skill {target}")
         records.append({"role": path.name, "primary": primary, "conditional": conditional})
     if not roles_only:
         # Validate owned instructions and their direct targets, without treating

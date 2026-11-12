@@ -1,5 +1,90 @@
 # MedShield Current State
 
+## Databricks warehouse, upload pipeline and signals — 10 November 2026
+
+Branch `medshield/update_05`, pushed through `3c94366`. Details: [audit](../outputs/warehouse_audit_20261107/README.md),
+[decisions 010–014](DECISIONS.md), [intake runbook](CONTROLLED_SALES_INTAKE.md), [database](DATABASE.md).
+
+- **Upload pipeline:** CSV → Bronze → Silver → Gold as separate Job tasks, live in workspace `dbc-470e400f-fa68`.
+  The real 2026 export reproduced the seeded months exactly (3,322 line keys, 0 different). Intake is enabled locally.
+- **Warehouse:** current release `5df98130b9ec13ef` holds the itemized 2017–2026 history (39,286 rows, ₱638,015,351.53),
+  reconciled to pinned Gold in all 107 months, with marts, territory signals, DII (PSA population) and RSI (NASA proxy).
+- **Dashboard source:** `DATABRICKS_ITEMIZED_SOURCE=warehouse` reads exact copies of pinned Gold stored with that release,
+  proven equal before serving and refused if stale (decision 014). Endpoint responses matched Gold mode.
+- **Analysis:** with the multi-year trend removed, DII and RSI show no significant association with monthly sales in the
+  8 confirmed territories ([findings](../outputs/signal_analysis_20261110/README.md)). Only 18.1% of net has a territory.
+- **Workspace cleanup:** 37 unused objects dropped (recoverable); in-use generations kept.
+- **Open:** browser check of warehouse-backed pages; tokens rotated but not least-privilege (service principals pending);
+  contracts unreconciled; no delivery location for Government/Hospital sales.
+
+## D3 large-document split and territory RSI — 11 November 2026
+
+[Offline split study](../outputs/large_document_split_20261111/README.md) at ₱500,000 per document (231 documents,
+44.6% of net): the base series reaches 37.1–38.4% lead-1 WAPE against 49.7% for the total, but forecasting the total as
+base plus trailing large-order mean fails the unchanged win rule at leads 1/3/6. mean_6 stays selected. The Territory page
+gains an RSI proxy table from the current warehouse release (`GET /api/sales/territory-signals`); DII stays withheld
+pending DOH territory mapping approval. Gateway suite 633/633; browser check pending; uncommitted.
+
+[Models 1–5 test](../outputs/models_1_to_5_20261111/README.md): base-series ranges (69–71% coverage) and 95% safety stock
+(82% achieved) miss their registered rules; ABC–XYZ persistence passes narrowly but is unstable; TSB is much worse than
+mean_6 on 366 intermittent products; reconciliation is a no-op on linear mean_6 forecasts. No model is activated. Shared
+blockers: product-family mapping and unit/order-timing data.
+
+Forecast page gains a routine vs large-order panel (`GET /api/sales/sales-streams`, reconciled to the cent; base 36.7% vs
+total 46.6% retrospective lead-1 WAPE over recorded months). [Product-family draft](../outputs/product_family_draft_20261111/README.md):
+3,515 rule-based families from 5,623 labels, awaiting catalog review. Commits `85e8888`, `f818fd5`; gateway 637/637.
+
+Decision 015: family mapping v1.1 (3,508 families, AI-reviewed candidate) is stored in
+`reference_product_family_8b96ff67b9134688_candidate` (version 0, hash verified, created by Adrian 11 Nov). The Products
+page family ABC–XYZ (`GET /api/sales/family-abc-xyz`) reads it live: 728 families in 2025; 8 AX (3.4% of net), 91 AZ
+(72.8%). Catalog-owner confirmation and generic names remain open. Commits `b3977a2`, `81c584d`; gateway 641/641.
+
+## Dashboard presentation QA — 10 November 2026
+
+The phased UI audit is implemented and rechecked on the local signed-in
+Databricks dashboard at branch `medshield/update_05`, base `d32df95`. The
+[audit](UI_QA_AUDIT_20261110.md) records 37 fixed and five partly fixed issues.
+The settled probe covers nine pages at five widths and records no page overflow,
+numeric typography flags, or table alignment mismatches. All 12 before/after
+value sets match byte for byte.
+
+TypeScript, lint, generated bindings, and the production build passed. The
+fixture group passed 35 cases with four existing skips. All 14 live cases
+passed across the full run and a focused rerun of the visual timeout. The
+[verification entry](TESTING.md#dashboard-presentation-qa--10-november-2026)
+records the remaining presentation limits and local evidence location.
+
+The Overview follow-up gives each analytics card one chart control. The
+selected chart, scope notes and actions open together below the card row.
+At 1440px the closed section shrank from 333px to 210px and the diagnostic
+chart widened from 238px to 1,102px. The [follow-up checks](TESTING.md#overview-analytics-disclosures)
+confirm exact before/after matches for the Overview and cross-page samples.
+
+The padding follow-up uses 16px insets on regular dashboard cards and 12px
+vertical by 16px horizontal insets on compact cards and filters. Compact
+cards use 12px all around at 540px and below. Product Performance search
+now has 12px of horizontal padding and stacks above paging at 680px and
+below. The [padding checks](TESTING.md#dashboard-padding-and-product-search)
+cover all nine views and confirm exact value parity.
+
+## Quezon September sales and drivers — 10 November 2026
+
+Adrian confirmed September as the 2026 collection month. The [corrected Quezon report](../outputs/quezon_september_20261110/README.md) compares September 2025 with September 2026 on original itemized Gold v0. Recorded net sales fell from ₱309,424.00 to ₱212,303.09 (−₱97,120.91, −31.39%). Paired gross margin moved from 63.37% to 59.77%. The fresh month, product and delivery reads reconcile to the same totals. September 2026 retains its unreviewed source flag, and exact product labels differ between the two months.
+
+The [January–September warehouse comparison](../outputs/quezon_analytics_20261110/README.md) is superseded for reporting. Its 535 earlier dated 2026 Quezon lines remain separate, with unreviewed provenance. The source steward reconciles the earlier rows and verifies label equivalence with the catalog owner before broader reporting. Adrian and the source steward verify collection coverage for any controlled November-close forecast snapshot.
+
+The [output and spike audit](../outputs/quezon_spike_diagnosis_20261110/README.md) reconciles all nine chart pairs and their underlying gross profit, eligibility, product and delivery figures. The earlier dated 2026 Quezon records share the September source-file hash and unreviewed status. June 9's nine references and August's 21.40-point margin drop lead the source-review questions. Each month has a recorded-evidence question and an owner. September remains the confirmed collection scope.
+
+## Model accuracy assessment scorecard — 10 November 2026
+
+The [offline assessment](../outputs/model_scorecard_20261107/README.md) covers 79 model cells and 5,123 paired rows across company PHP, area totals, the confirmed ampoule pilot, company intervals and ABC. The 7 November pinned Databricks reads reconciled 39,286 eligible itemized rows and ₱638,015,351.53 to the frozen histories. The lead-1 company reference reproduced 49.67% WAPE. The two longer-lead bias recipes lowered WAPE by 19.60% and 18.47% relative to seasonal naive on inspected analogues. Both underforecast by over 36% and their paired intervals cross zero. The lowest WAPE was 18.10% on BATANGAS 12-month totals. The below-15% target was **not met** on assessed cases. The prospective gate is **not yet verifiable**.
+
+The 10 November recheck reproduced the pinned Gold controls and passed 86 focused tests, 5,393 independent metric comparisons, 293 independent prediction checks, five verifier failure probes and the one-shot run guard. Adrian reviews the [sealed addenda](../outputs/model_scorecard_20261107/prospective-addenda.json), confirms the November issue disposition and prepares the controlled November-close snapshot for December 1–3. The proposed 12-window cohort needs a versioned calendar extension. The client and source steward own the dated order archive. [Verification receipt](../outputs/model_scorecard_20261107/verification.json).
+
+## Forecast accuracy study, company PHP lead 1 — 7 November 2026
+
+Offline development research in `outputs/forecast_accuracy_study_20261107/`; no production, gateway, dashboard or model-pointer change. Live read-only check reconciled pinned original itemized v0 (39,286 eligible rows, ₱638,015,351.53; frozen series diff ₱0) and reproduced `mean_6` exactly (57 cases, WAPE 49.67%, bias −10.76%); it remains the strongest simple reference. Two registered sales-only challengers (seasonal index, damped level) failed (−0.16% and −0.43% relative WAPE change; intervals span zero). PAGASA, DOH and NASA POWER fail readiness (unapproved mappings, coverage ending 2024/2025, no issue-time vintage); no order/tender object exists. The 15% goal is **not yet verifiable**: no untouched cases remain, and the remaining error looks like institutional purchase timing that needs a dated order archive (client via source steward). Next: run the existing forward protocol from the 1–3 Dec 2026 window.
+
 ## Dashboard layout continuation — 7 November 2026
 
 Overview, Forecast and Products now show one initial chart. Supporting
@@ -22,6 +107,12 @@ proposed 25/25 checklist and the unrecorded adviser approval are stated
 only in this document and the capstone records.
 See [the dashboard audit](TESTING.md#dashboard-layout-audit--7-november-2026)
 and the [verification packet](../outputs/ui_simplification_20261107/README.md).
+
+## Per-model accuracy table — 6 November 2026
+
+The [offline accuracy table](../outputs/model_accuracy_table_20261106/README.md) reports each model separately, retrospectively, from retained cases. It adds one new descriptive measure, the on-target rate: the share of predictions within ±15% of the actual. This is a reporting band, not an agreed client tolerance. Across the 15 scored recipes, 90 pooled predictions per scope land on target 6.7–15.6% of the time for company PHP and 28.9–46.7% for CALABARZON. Lowest pooled WAPE is 61.1% and 24.9% respectively, so the 10–15% target remains unmet. ABC pooled accuracy is 61.9–64.7% against a 61.7% majority floor, with pooled A recall 25.5–36.4%.
+
+All 284 forecast rows and 21 ABC rows reconcile to the retained 551-row table, and 3,834 separate exact-fraction checks pass under same-agent self-review. No model was fitted or selected. No source, score, runtime or approval changed, and no live read was run. Prospective accuracy remains unmeasured, and Prophet, external-signal, MIMAROPA/Bicol and territory-unit models have no current score. Existing model, source and D1 owners are unchanged.
 
 ## Phase 5 local technical verification — 6 November 2026
 

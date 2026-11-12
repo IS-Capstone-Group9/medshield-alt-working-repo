@@ -36,7 +36,7 @@ export function installSalesScopeControl(root:HTMLElement,listeners:ListenerReco
     window.dispatchEvent(new CustomEvent('medshield:financial-scope-change'))
   }
   const createControl=(ledger:boolean)=>{
-    const field=document.createElement('div');field.className='sales-scope-control'+(ledger?' sales-scope-ledger':'')
+    const field=document.createElement('div');field.className='sales-scope-control'+(ledger?' sales-scope-ledger dashboard-filter-panel':'')
     const id=ledger?'salesScopeLedgerSelect':'salesScopeSelect'
     const descriptionId=ledger?'salesScopeLedgerDescription':'salesScopeDescription'
     const warningId=ledger?'salesScopeLedgerWarning':'salesScopeContextWarning'

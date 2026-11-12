@@ -48,11 +48,17 @@ If the connection, folder, or expected notes are unavailable or invalid, say so 
 
 Keep `INDEX.md`, `PROGRESS.md`, `TASKS.md`, `CONTEXT.md` and workstream notes as compact current summaries. Replace superseded current facts/next actions in place; do not append the same long handoff to every overview. Preserve dated detail once in turn/evidence notes or linked history snapshots. History is read only when relevant and never supplies an active task without checking later canonical evidence. Do not silently discard unresolved gates or original evidence when summarizing.
 
-At the start of each project turn, read `INDEX.md`, `PROGRESS.md`, and `TASKS.md`, then only the affected workstream/context/source notes. The accountable agent owns the turn record; supporting agents report findings to that owner. Include steering received during the same active turn in its request summary.
+### Scoped reading and worker briefs
+
+At the start of each project turn, the accountable agent consults `INDEX.md`, `PROGRESS.md`, and `TASKS.md`, then opens the affected workstream, context, and source notes. For long notes, start with the current overview and look up headings and task terms such as the component, objective, or dataset. Read the relevant sections in full and follow open gates and dependencies to their canonical evidence. Broaden the search when ownership or acceptance is unclear.
+
+A display-only dashboard correction can start with the affected Graphs entry and UI evidence. A KPI definition change can also require the Pipeline handoff and Paper claim links. Give delegated workers the relevant facts, source links, and open gates in their assignment. They follow those links as needed for their scope and report findings to the accountable agent.
 
 For capstone system/paper completion, also read `completion/START_HERE.md`, `completion/BOARD.md` and the selected objective card. Select the first ready outcome consistent with the request, check current canonical evidence, and update the affected task/evidence/chapter links after real work. Keep implementation, verification, paper integration and actual acceptance distinct. The board's tasks are a working view, not a second objective/approval register. The user directed use of relevant repository sources; preparing manuscript assembly does not depend on requesting another source file.
 
-Before the final response, complete the hook-created record, or create `turns/YYYY-MM-DD-HHmmss-unique-suffix.md` if no hook supplied one. Use `Asia/Manila` dates and timestamps. Keep these fields concise:
+### Turn record
+
+Before the final response, the accountable agent completes the hook-created record, or creates `turns/YYYY-MM-DD-HHmmss-unique-suffix.md` if no hook supplied one. Include steering received during the same turn in the request summary. Use `Asia/Manila` dates and timestamps. Keep these fields concise:
 
 - Request summary and affected workstream(s).
 - Outcome: question answered, decision recorded, work changed, verification performed, no project change, or work incomplete. Multiple outcomes may apply.

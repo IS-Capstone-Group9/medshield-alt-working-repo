@@ -177,6 +177,15 @@ function renderForecastValidationContent(error) {
   el('forecastExport').disabled = true;
   const data = forecastValidationData;
   const loading = !data && forecastValidationState === 'loading';
+  const mainWrap = el('forecastChart').closest('.chart-wrap');
+  if (mainWrap) {
+    mainWrap.classList.toggle('skeleton', loading);
+    mainWrap.hidden = !loading;
+  }
+  el('forecastMetrics').querySelectorAll('.hero-val').forEach(node => {
+    node.classList.toggle('skeleton', loading);
+    node.classList.toggle('skeleton-value', loading);
+  });
   el('forecastLoadingProgress').hidden = !loading;
   el('forecastStatus').closest('[data-forecast-validation]').setAttribute('aria-busy', String(loading));
   el('forecastExportReason').textContent = loading ? 'Export disabled while source evidence loads.' : 'Load source evidence to enable this export.';
@@ -267,12 +276,16 @@ function renderForecastValidationContent(error) {
     datasets.push({label:'Published interval lower',data:all.map(p => supported(next.get(p) || {}) ? next.get(p).lower : null),borderColor:'transparent',pointRadius:0});
   }
   const compact = value => Number(value).toLocaleString('en-PH',{notation:'compact',maximumFractionDigits:1});
-  const options = {responsive:true,maintainAspectRatio:false,spanGaps:false,interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:window.innerWidth < 600 ? 7 : 14,maxRotation:0},title:{display:true,text:'Calendar month'}},y:{ticks:{callback:compact},title:{display:true,text:data.scope.unit}}},plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:context => context.dataset.label + ': ' + fmt(context.raw)}}}};
+  const options = {responsive:true,maintainAspectRatio:false,spanGaps:false,interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:window.innerWidth < 600 ? 7 : 14,maxRotation:0},title:{display:false,text:'Calendar month'}},y:{ticks:{callback:compact},title:{display:true,text:data.scope.unit}}},plugins:{legend:{labels:{boxWidth:12}},tooltip:{callbacks:{label:context => context.dataset.label + ': ' + fmt(context.raw)}}}};
   // Keep the full requested calendar in evidence/CSV, but plot only numerical series.
   // Interior missing months remain gaps; an entirely unavailable future is not a legend item.
   const plotted = datasets.filter(dataset => dataset.data.some(finite));
   const plotEnd = all.findLastIndex((period, index) => plotted.some(dataset => finite(dataset.data[index])));
   const plotLabels = all.slice(0, plotEnd + 1);
+  const firstForecastMonth = all.indexOf(future[0]?.period);
+  const lastActual = all.slice(0, Math.max(0, firstFuture)).findLastIndex(period => finite(actual.get(period)));
+  const estimateIndex = plotted.indexOf(datasets[2]);
+  const actualIndex = plotted.indexOf(datasets[0]);
   ['forecastChart','overviewForecastChart'].forEach(id => {
     if (!el(id)) return;
     const overview = id === 'overviewForecastChart';
@@ -280,10 +293,46 @@ function renderForecastValidationContent(error) {
     const start = overview ? Math.max(0, plotLabels.length - 18) : 0;
     const chartOptions = overview ? {...options, scales: {...options.scales, x: {...options.scales.x, ticks: {maxTicksLimit: 5, maxRotation: 0}}},
       plugins: {...options.plugins, legend: {...options.plugins.legend, labels: {...options.plugins.legend.labels, usePointStyle: true, filter: item => !/interval lower/.test(item.text)}}}} : options;
-    new Chart(el(id), {type:'line',data:{labels:plotLabels.slice(start),datasets:plotted.map(d => ({...d,
+    const forecastPresentation = {
+      id: 'forecastPresentation',
+      beforeDatasetsDraw(chart) {
+        if (firstForecastMonth < 0 || estimateIndex < 0 || !chart.isDatasetVisible(estimateIndex)) return;
+        const { ctx, chartArea: area, scales: { x } } = chart;
+        const startOfMonth = firstForecastMonth - start - 0.5;
+        const left = Math.max(area.left, x.getPixelForValue(startOfMonth));
+        ctx.save();
+        ctx.fillStyle = 'rgba(18, 109, 161, 0.05)';
+        ctx.fillRect(left, area.top, area.right - left, area.bottom - area.top);
+        ctx.restore();
+      },
+      afterDatasetsDraw(chart) {
+        // Bridge just the visible boundary, keeping the missing month and source datasets intact.
+        if (joinsActual || lastActual < start || estimateIndex < 0 || actualIndex < 0
+          || !chart.isDatasetVisible(estimateIndex) || !chart.isDatasetVisible(actualIndex)) return;
+        const observed = chart.getDatasetMeta(actualIndex).data[lastActual - start];
+        const estimate = chart.getDatasetMeta(estimateIndex).data[firstFuture - start];
+        const { ctx, data: { datasets } } = chart;
+        const series = datasets[estimateIndex];
+        ctx.save();
+        ctx.strokeStyle = series.borderColor;
+        ctx.setLineDash(series.borderDash);
+        ctx.beginPath();
+        ctx.moveTo(observed.x, observed.y);
+        ctx.lineTo(estimate.x, estimate.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+    const canvas = el(id);
+    new Chart(canvas, {type:'line',plugins:[forecastPresentation],data:{labels:plotLabels.slice(start),datasets:plotted.map(d => ({...d,
       pointRadius: overview && !d.label.includes('interval') ? (d.label.startsWith('Observed') ? 2 : 5) : d.pointRadius,
       pointStyle: d.label.includes('historical backtest') ? 'rectRot' : d.label.includes('baseline estimate') || d.label.includes('future prediction') ? 'triangle' : 'circle',
       data:d.data.slice(start,plotEnd + 1)}))},options:chartOptions});
+    const wrap = canvas.closest('.chart-wrap');
+    if (wrap) {
+      wrap.hidden = !plotted.length;
+      wrap.dataset.state = 'ready';
+    }
   });
   const m = result.metrics || {};
   const pesoTarget = data.scope.metric === 'revenue' || data.scope.unit === 'PHP';
@@ -299,7 +348,18 @@ function renderForecastValidationContent(error) {
   el('kpiForecastMae').textContent = fmtTarget(m.mae);
   el('kpiForecastWape').textContent = finite(m.wape) ? fmt(m.wape) + '%' : 'Unavailable';
   el('kpiForecastRmse').textContent = fmtTarget(m.rmse);
-  el('kpiForecastBias').textContent = fmtTarget(m.bias);
+  const bias = fmtTarget(m.bias);
+  const biasValue = el('kpiForecastBias');
+  if (bias.startsWith('₱-')) {
+    const signedPeso = document.createElement('span');
+    signedPeso.className = 'forecast-signed-peso';
+    const minus = document.createElement('span');
+    minus.textContent = '-';
+    signedPeso.append('₱', minus, bias.slice(2));
+    biasValue.replaceChildren(signedPeso);
+  } else {
+    biasValue.textContent = bias;
+  }
   el('forecastMetrics').querySelectorAll('.hero-sub').forEach(node => {
     node.textContent = node.textContent.replace(/ · n=.*$/, '') + ' · n=' + (m.n ?? 0);
   });

@@ -150,5 +150,6 @@ test('Overview chart controls keep their names and keep focus through a change',
   await page.waitForTimeout(300)
   await expect(sector).toBeFocused()
   await expect(page.locator('#overviewTrendComparison')).toHaveAttribute('data-same-card', 'yes')
-  await expect(page.locator('#overviewTrendComparison + #overviewPublicationStrip + #overviewAnalyticsSections')).toHaveCount(1)
+  await expect(page.locator('#overviewTrendComparison > footer#overviewPublicationStrip')).toBeVisible()
+  await expect(page.locator('#overviewTrendComparison + #overviewAnalyticsSections')).toHaveCount(1)
 })

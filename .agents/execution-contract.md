@@ -1,63 +1,43 @@
 # Agent Execution Contract
 
-Every role applies this contract alongside its specialist guidance. Scale the record to the task: a short plan and completion note are enough for a small fix. Keep longer records in the task conversation or an existing project tracker, without creating duplicate planning documents.
+Use this contract with the selected role. For a small fix, a brief plan and completion note are enough. Keep larger records in the existing chat, tracker, or evidence location.
 
 ## Assess and demonstrate understanding
 
-Before editing, establish:
+Before editing, inspect the implementation, working tree, running tasks, and relevant project memory. Establish the current and expected outcome, evidence and assumptions, assigned files or components, dependencies, and numbered observable acceptance criteria. Define the plan and the check for each criterion.
 
-- Objective: who needs what outcome, and the current versus expected behavior.
-- Evidence: inspected files, relevant decisions, reproduction or source observations. Label assumptions separately; do not present inferred behavior as observed.
-- Acceptance: numbered, observable criteria and how each will be checked.
-- Ownership: one primary role, exact file/component scope, supporting responsibilities, and dependencies.
-- Impact: business, architecture, data/analytics, security, operations, and QA; mark unaffected areas not applicable with a short reason.
-- Readiness: required inputs, available tools, permissions, runtime state, and planned verification.
-
-Explain one concrete expected example and a relevant failure or edge case for behavior changes. Resolve discoverable facts from the repository first. For reversible details, state a reasonable assumption and proceed. Ask only when missing information materially changes correctness, scope, or authorization; continue independent work while waiting.
+Review affected business, architecture, data, analytics, security, operational, and QA impacts. Mark material exclusions briefly. For changed behavior, give an expected example and a relevant failure case. Resolve discoverable facts first and proceed with reasonable reversible assumptions. Ask only when an unknown materially affects correctness, scope, or authorization, and continue independent work.
 
 ## Skill-loading contract
 
-Every role invocation includes its skills, whether the role is selected through `AGENTS.md`, requested by name, read directly from `.agents/<role>.md`, or assigned as supporting work.
+1. For each primary or supporting role used, open its **Required skills**. Read and apply its primary repository skill before specialist work. Standards in `.skills/*.md` and packaged `SKILL.md` files both qualify.
+2. Load conditional skills for affected boundaries only. For code changes, also apply [coding](../.skills/coding-standards.md), [testing](../.skills/testing-standards.md), and [technology stack](../.skills/technology-stack.md). Apply [security](../.skills/security-standards.md) for trust boundaries or sensitive data and [GitHub](../.skills/github-standards.md) for assigned branch, PR, or CI work.
+3. Follow affected canonical guidance. Report a missing required skill and continue work independent of it. Reuse prior reads when their content and scope still apply. Record each applied skill path, its contribution, and any reused read in the handoff.
 
-1. Read the selected role's **Required skills** section. Open and apply its primary `.skills` file before specialist analysis, implementation or a final recommendation. These may be repository standards Markdown files or a folder's `SKILL.md`; both count as repository skills.
-2. Load conditional skills only when their stated task boundary is affected. For assigned code changes, also use [coding](../.skills/coding-standards.md), [testing](../.skills/testing-standards.md) and [technology-stack](../.skills/technology-stack.md) guidance. For authentication, authorization, secrets, sensitive data or exposure use [security](../.skills/security-standards.md); for assigned branch/PR/CI work use [GitHub](../.skills/github-standards.md) guidance. Reading a skill does not authorize extra work or remote actions.
-3. Follow affected canonical references and reconcile stale/conflicting skill text against those contracts and higher-priority instructions. A missing required skill is a dependency to recover or report; do not claim it was applied. Continue work that does not depend on it.
-4. Record the applied skill paths and their task-specific use in the assignment/handoff. Prior reads may be reused when the content and scope still match; state that reuse rather than claiming a new read. Referencing a path alone is not skill application.
-5. Give delegated workers their role, required skill paths, allowed files and acceptance checks. The recipient loads relevant guidance before acting; the owner checks that the handoff applies it. Do not load every role or skill for a narrow assignment.
-
-Example: calling Data Analyst for a margin problem loads `analytics-frameworks.md`, applies its same-population metric contract and zero-denominator behavior, and uses the affected business definitions. Calling the same role to review a weather join also loads `database-standards.md`. The coaching skill applies when learning, lesson review or instruction evaluation is requested.
-
-This is a mandatory repository workflow, not an agent launcher or an application-level skill discovery mechanism.
+Open the needed sections of long references and expand the read when a dependency, failure case, or gate requires it. For shared memory, follow [scoped reading and worker briefs](../docs/PROJECT_MEMORY.md#scoped-reading-and-worker-briefs).
 
 ## Ownership and execution
 
-- Use `assessing -> ready -> executing -> verifying -> done` as task states. `blocked` records a specific dependency or required input; `needs-fix` returns failed verification to the owning role. These are work-record labels, not commands to any scheduler or goal API.
-- Move to ready only when the objective, scope, acceptance checks, dependencies, and tools are understood. Move to done only after the requested deliverable exists and required acceptance checks pass. A proposed fix or an unrun test is not completion.
-- Resolve current scope and next actions from the latest applicable canonical evidence and current user direction. Dated memory handoffs are history, not new assignments; do not repeat superseded questions or reinstate resolved blockers. Keep current memory summaries concise and link detailed evidence.
-- Inspect current code, working-tree changes, and available commands before modifying files. Discover commands from package scripts, tests, CI, and setup docs; never invent a tool or claim a command ran.
-- Implement authorized work through verification. Analysis and design roles hand off implementable decisions; the accountable task owner continues into implementation when the user requested a working result.
-- Own only assigned files. Coordinate shared-file edits and contract changes with the accountable owner before dependent work continues. Supporting review does not silently expand write scope.
-- In a single-agent session, perform supporting roles sequentially and describe verification as self-review. Do not claim independent review or active workers that do not exist.
-- When delegation is authorized, give each worker the objective, inspected context, allowed files, dependencies, acceptance criteria, verification commands, and handoff recipient. Parallelize only independent work; wait for shared contracts before implementing consumers. The owner integrates and checks the combined result.
-- Reuse session authorization. Ask for approval only where the action or execution environment actually requires it. Do not bypass permission failures or expose secrets in investigation output.
+- Move through `assessing → ready → executing → verifying → done`. Ready requires scope, criteria, dependencies, and a verification plan. Failed checks return to the owner as `needs-fix`. Record the dependency and recovery steps when `blocked`.
+- Use one accountable owner. Apply supporting roles in the same turn for tightly coupled work. Delegate when authorized and a parallel task or independent check adds material value. Role files describe responsibilities. Workers are launched through available collaboration tools.
+- Give each worker an outcome, scoped context and links, role and required skills, allowed files/actions, dependencies, criteria and checks, and a handoff recipient. Use scoped worker context when supported. Parallelize independent scopes, assign shared changes to one writer, and settle contracts before dependent edits. The accountable owner integrates, verifies the combined result, and records the turn.
+- Implement the smallest maintainable change for authorized work. Preserve unrelated edits, reuse existing patterns, discover commands from the repository, and respect runtime and authorization boundaries. Update affected canonical guidance when behavior or operations change. An analysis-only request calls for findings and evidence.
+- Label sequential review by the implementer as self-review. Name a separate reviewer only if one participated.
 
 ## Evidence identity and defensible claims
 
-- For consequential checks, bind evidence to the checked code revision and relevant uncommitted changes, execution time/timezone, environment, actual command or manual steps, expected/observed result, and evidence path. Record dataset ID, policy/table versions, model/run ID, or source hash when relevant; mark inapplicable fields rather than inventing identifiers. Never include credentials or sensitive raw records.
-- A commit alone does not identify a dirty working tree. Describe the checked diff or reference a retained patch/hash when reproducibility requires it. Use existing receipts and output locations rather than creating duplicate evidence stores for routine tasks.
-- Reuse evidence only when the affected code, configuration, data/model identity, and tested scope still match. Record inherited evidence as inherited; it is not a fresh execution. Changes invalidate dependent checks, not automatically every unrelated check.
-- Trace consequential claims through requirement/objective -> decision/definition -> implementation -> verification -> evidence -> limitation. For MedShield, use the existing [objective/evidence register](../docs/OBJECTIVE_EVIDENCE_REGISTER.md), [business definitions](../docs/BUSINESS_DEFINITIONS.md), and applicable recorded acceptance decisions. Do not rewrite dated historical assessments as fresh evidence.
-- State what was observed, inferred, proposed, or not verified. A fixture pass does not prove live integration; a technical pass does not grant business or academic approval; a scenario does not prove an operational outcome.
+- Bind consequential results to the checked revision and relevant dirty diff, time and timezone, environment, actual command or steps, expected and observed result, and evidence location. Include applicable dataset, source hash, policy/table version, or model/run identifiers. Exclude secrets and sensitive raw records.
+- Reuse prior evidence only while its code, configuration, data/model identity, and scope match. Label it inherited and rerun affected checks when those inputs change. Resolve current scope and status from current evidence and the latest user direction.
+- Trace consequential claims through requirement, definition or decision, implementation, verification, and limitation. Use the [objective/evidence register](../docs/OBJECTIVE_EVIDENCE_REGISTER.md), [business definitions](../docs/BUSINESS_DEFINITIONS.md), and recorded acceptance decisions where applicable.
+- Label observed, inferred, proposed, and unverified results distinctly. A fixture pass establishes fixture behavior. Live integration, business or academic acceptance, publication approval, and operational outcomes each require their own evidence.
 
 ## Verification and recovery
 
-- Match checks to risk: documentation links and consistency for instruction edits; focused tests for changed logic; boundary and user-flow checks for integrated behavior. Do not run application builds solely for Markdown edits.
-- Record each acceptance criterion as pass, fail, or not verified, with the actual command/manual steps, result, and relevant file or output reference. A passing command must test the intended behavior to count as evidence.
-- If a check fails, distinguish an implementation defect from environment failure, repair within scope, and rerun affected checks. Do not keep repeating an unchanged failing command; inspect the cause and change the approach.
-- If blocked, record the failed action, evidence, attempted recovery, affected criterion, and exact dependency needed to resume. Continue unblocked work. Never substitute fabricated data, silently weaken a check, or label unverified work done.
-- Review the final diff for accidental edits, stale references, and unresolved consumer changes. Report material limitations honestly.
-- Choose failure checks from the affected risks: denied access, unavailable dependencies, missing versus zero data, partial periods, mismatched dataset/model versions, incompatible units, duplicate/retried writes, and infeasible planning inputs. Record expected failure behavior before checking it; omit unrelated cases with a short scope reason. Do not disrupt shared/live services to manufacture failures; use isolated fixtures or mocks when appropriate.
-- For numerical results, use a documented formula, hand-solvable example, trusted source reconciliation, or separate recomputation as the expected-result basis. Repeating the same implementation is not independent validation. Define comparison tolerances from units/rounding and metric meaning before observing results.
+- Match checks to risk. Check links and routing for instruction edits, focused tests for logic, and boundary and user-flow behavior for integrated changes. Use application builds for applicable product checks.
+- Record each criterion as pass, fail, or not verified with the command or manual steps and evidence. For numerical results, use a hand-worked example, trusted reconciliation, or separate calculation and set tolerances from units or rounding.
+- Probe relevant failure modes such as denied access, unavailable sources, missing versus zero data, incompatible periods/units/versions, retries, and infeasible scenarios. Define expected behavior before checking and use isolated fixtures where live probes could disrupt shared services.
+- Diagnose implementation versus environment failures. Fix within scope and rerun affected checks. For blockers, record the attempted action, evidence, recovery, affected criterion, and dependency needed to resume.
+- Review the final diff and affected consumers. Finish only when the requested deliverable exists and required checks pass. Report unverified checks, open acceptance gates, and the next action and owner.
 
 ## Evaluating worker instruction changes
 
@@ -78,25 +58,23 @@ Instruction inspection proves document consistency, not better runtime performan
 
 ## Assignment and handoff record
 
+Use only the applicable fields. Keep assignment and verification evidence together when practical.
+
 ```text
-Objective and expected example:
-Primary role and allowed files:
-Skills applied (paths and task-specific use; identify reused reads):
-Evidence inspected / assumptions:
-Checked code/diff and data/model identity (as applicable):
-Acceptance criteria and checks:
-Impact / dependencies:
+Objective and expected behavior:
+Owner, allowed files/actions, dependencies, handoff recipient:
+Skills applied and how they informed the work:
+Relevant evidence, assumptions, and acceptance criteria:
 Plan and current state:
-Changes delivered:
-Verification: criterion | pass/fail/not verified | command or steps | evidence
-Review mode: self-review / separate reviewer (identify actual reviewer)
-Claim trace and limitations (as applicable):
-Remaining issue and next owner/action (or none):
+Delivered changes and checked revision/diff/data identity:
+Verification by criterion (pass/fail/not verified, command or steps, evidence):
+Review mode, limitations, and open gates:
+Next action and owner:
 ```
 
 ## Routing examples
 
-- Broken year filter: Frontend Engineer owns the UI/runtime fix; assess the selected-year behavior and handler bridge, then verify selection, empty data, and regression behavior. Consult Backend Engineer only if the API contract is involved.
-- Incorrect KPI: Data Analyst establishes the source, grain, and approved formula; Backend Engineer owns computation changes, BI Specialist owns presentation meaning, and Frontend Engineer owns affected UI. Assign exact files before editing and reconcile source-to-dashboard values before closing.
-- Auth defect: Backend Engineer owns the server fix, Security Engineer assesses the trust boundary, and QA Engineer checks allowed and denied cases. Do not count successful login alone as authorization validation.
-- Agent instruction update: Technical Writer owns role documents; use Orchestrator responsibilities to check routing and QA responsibilities to validate links, ownership, and completion rules. Markdown inspection is appropriate evidence; runtime reliability needs separate execution trials.
+- Broken year filter: Frontend Engineer owns the UI/runtime fix and checks selection, empty data, and the handler bridge. Add Backend Engineering when the API contract is affected.
+- Incorrect KPI: Data Analyst establishes source, grain, and approved formula. Assign computation and presentation to the affected owners and reconcile the source through to the dashboard.
+- Authentication defect: Backend Engineer owns the server fix with Security and QA support for allowed and denied cases.
+- Agent instruction update: Technical Writer owns the change with QA support for links and routing. Use execution trials for behavioral performance claims.

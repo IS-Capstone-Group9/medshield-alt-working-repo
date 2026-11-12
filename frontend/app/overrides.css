@@ -2258,3 +2258,630 @@ body.nav-collapsed .nav-evidence-label {
     overflow-wrap: anywhere;
   }
 }
+
+/* UI QA 2026-11-10 */
+:root {
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --control-h: 36px;
+  --chart-sm: 240px;
+  --chart-md: 300px;
+  --chart-lg: 360px;
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+  --text-title: 20px;
+  --text-card-title: 16px;
+  --text-section: 14px;
+}
+
+.medshield-root .content :is(
+  .kpi-card, .chart-card, .analytics-output-hub, .dashboard-filter-panel,
+  .forecast-hero-card, .plan-hero-card, .decomp-card, .dss-insight-card, .insight-card,
+  .uploaded-data-panel, .analytical-output-summary, .sales-output-nav,
+  .forecast-buyer-options, .scenario-bar, .plan-scroll, .uploaded-data-table-wrap,
+  .analytical-output-notes, .sales-status-grid
+),
+.medshield-root .content #productConcentrationDetails,
+.medshield-root .content #confirmedAreaReview .area-review-actions article {
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+.medshield-root .content :is(.chart-wrap, .area-chart-wrap, .reg-wrap) {
+  height: var(--chart-md) !important;
+  min-height: 0 !important;
+}
+
+.medshield-root .content :is(.chart-wrap.h260, .chart-wrap.h280, .reg-wrap),
+.medshield-root .content [data-chart-size="small"],
+.medshield-root .content #productAbcShareCard .chart-wrap,
+.medshield-root .content #page-products .product-abc-stack .chart-wrap,
+.medshield-root .content #overviewAnalyticalViews .overview-summary-chart,
+.medshield-root .content #descriptiveStlPanel .stl-component-wrap {
+  height: var(--chart-sm) !important;
+}
+
+.medshield-root .content .chart-wrap.h300,
+.medshield-root .content [data-chart-size="medium"],
+.medshield-root .content #overviewProfitExplore .chart-wrap,
+.medshield-root .content #descriptiveStlPanel .stl-trend-wrap,
+.medshield-root .content :is([data-sales-growth-chart], #salesMarginDetails) .chart-wrap,
+.medshield-root .content #overviewTrendPanels .chart-wrap,
+.medshield-root .content #salesMovementCard .descriptive-movement-wrap {
+  height: var(--chart-md) !important;
+}
+
+.medshield-root .content .chart-wrap.h360,
+.medshield-root .content [data-chart-size="large"],
+.medshield-root .content #page-products .chart-wrap:has(> #productBarChart) {
+  height: var(--chart-lg) !important;
+}
+
+.medshield-root .content .chart-wrap.chart-hero,
+.medshield-root .content #salesOutputPanel-trend .chart-wrap.chart-hero,
+.medshield-root .content #page-overview .chart-card:has(#overviewBaselineChart) .chart-wrap {
+  height: clamp(260px, 26vw, var(--chart-lg)) !important;
+}
+
+.medshield-root .content :where(*) {
+  line-height: var(--lh-body) !important;
+}
+
+.medshield-root :is(.topbar .page-title, .content :where(h1, h2, h3, h4, h5, h6, .section-title, .chart-title, .insight-title)) {
+  font-family: var(--font-inter, var(--font-body)) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-tight) !important;
+}
+
+.medshield-root :is(.topbar .page-title, .content h1, .content .analytics-output-hub h2) {
+  font-size: var(--text-title) !important;
+}
+
+.medshield-root .content :is(h2, .chart-title, .insight-title, .uploaded-data-title) {
+  font-size: var(--text-card-title) !important;
+}
+
+.medshield-root .content :is(h3, h4, h5, h6, .section-title):not(.chart-title, .insight-title) {
+  font-size: var(--text-section) !important;
+}
+
+.medshield-root .content :is(button, label, th, dt, .kpi-label, .hero-label, [class$="-status-label"], [class$="-metric-label"]) {
+  font-weight: 600 !important;
+}
+
+.medshield-root .content :is(.kpi-value, .hero-val, [class$="-status-value"], [class$="-metric-value"], .area-review-metrics dd) {
+  font-family: var(--font-inter, var(--font-body)) !important;
+  font-weight: 700 !important;
+  line-height: var(--lh-tight) !important;
+}
+
+.medshield-root .content :is(.kpi-value, .area-review-metrics dd),
+.medshield-root .content #page-overview .overview-decision-kpis .kpi-value {
+  font-size: var(--text-2xl) !important;
+}
+
+.medshield-root .content .hero-val {
+  font-size: var(--text-title) !important;
+}
+
+.medshield-root .content [class$="-status-value"] {
+  font-size: var(--text-card-title) !important;
+}
+
+.medshield-root .content :is(th, td, label, legend, .kpi-label, .hero-label),
+.medshield-root .content #planInputs small {
+  font-size: var(--text-xs) !important;
+}
+
+@media (max-width: 560px) {
+  .medshield-root .content #page-overview .overview-decision-kpis .kpi-value {
+    font-size: var(--text-card-title) !important;
+  }
+}
+
+.medshield-root .content,
+.medshield-root .content :is(
+  .kpi-value, .hero-val, [class*="status-value"], [class*="metric-value"], .area-review-metrics dd, th, td
+) {
+  font-variant-numeric: tabular-nums !important;
+}
+
+.medshield-root .content :is(#productTable, #confirmedAreaReview table) :is(th, td) {
+  text-align: left !important;
+}
+
+.medshield-root .content :is(#productTable, #confirmedAreaReview table) :is(th, td).num {
+  text-align: right !important;
+}
+
+.medshield-root .content :is(th, label, legend) {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.medshield-root .content tbody tr:hover,
+.medshield-root .content tbody tr:hover td {
+  background: #f1f6fa !important;
+}
+
+@media (min-width: 561px) {
+  .medshield-root .content #page-products #productTable {
+    table-layout: fixed;
+    min-width: 836px;
+  }
+
+  .medshield-root .content #page-products #productTable :is(th, td) {
+    padding-inline: 6px;
+  }
+
+  .medshield-root .content #page-products #productTable th {
+    padding-block: 1px;
+    height: 39px;
+    vertical-align: middle;
+  }
+
+  .medshield-root .content #page-products #productTable th:nth-child(1) { width: 56px; }
+  .medshield-root .content #page-products #productTable th:nth-child(2) { width: auto; }
+  .medshield-root .content #page-products #productTable th:nth-child(3) { width: 140px; }
+  .medshield-root .content #page-products #productTable th:nth-child(4) { width: 120px; }
+  .medshield-root .content #page-products #productTable th:nth-child(5) { width: 180px; }
+  .medshield-root .content #page-products #productTable th:nth-child(6) { width: 120px; }
+}
+
+@media (max-width: 560px) {
+  .medshield-root .content #productTable td.num::before {
+    text-align: left;
+  }
+}
+
+.medshield-root .chart-wrap[data-state="ready"]::after {
+  content: none;
+}
+
+/* Keep the original signed value copyable while placing the minus before the peso symbol. */
+.forecast-signed-peso {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.forecast-signed-peso > span {
+  order: -1;
+  position: relative;
+  width: 0.8em;
+  color: transparent;
+}
+
+.forecast-signed-peso > span::before {
+  position: absolute;
+  inset-inline-start: 0;
+  content: '−' / '';
+  color: var(--text-primary);
+}
+
+.medshield-root .content :is(button, select, input:not([type="checkbox"], [type="radio"], [type="hidden"])) {
+  box-sizing: border-box;
+  height: var(--control-h) !important;
+  min-height: var(--control-h) !important;
+  padding-block: var(--space-1) !important;
+  border-radius: var(--radius-control) !important;
+}
+
+.medshield-root .content summary {
+  color: var(--text-primary) !important;
+  font-size: var(--text-sm) !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.medshield-root .content summary:hover {
+  color: var(--accent) !important;
+}
+
+.medshield-root .content select {
+  border: 1px solid var(--border) !important;
+  cursor: pointer;
+}
+
+.medshield-root .content select:not(:disabled):hover {
+  border-color: var(--border-strong) !important;
+}
+
+.medshield-root .content [role="tab"][aria-selected="false"]:hover {
+  background: var(--bg-elevated) !important;
+}
+
+.medshield-root .content .kpi-card:hover {
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+.medshield-root .content .kpi-card:hover .kpi-icon-badge {
+  color: var(--text-muted) !important;
+  opacity: 0.65 !important;
+}
+
+.medshield-root .content button:disabled {
+  background: var(--bg-elevated) !important;
+  color: var(--text-muted) !important;
+  cursor: not-allowed;
+  opacity: 1 !important;
+}
+
+.medshield-root .content :is(.analytics-evidence-tag, .kpi-tag, .chart-badge, .status-pill, .sales-row-evidence, .sales-quality) {
+  border-radius: 999px !important;
+}
+
+.skeleton {
+  background: var(--bg-elevated) !important;
+  border-radius: var(--radius-control);
+  animation: ui-qa-skeleton-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes ui-qa-skeleton-pulse {
+  to { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
+
+.skeleton-value {
+  color: transparent !important;
+  min-block-size: 1lh;
+}
+
+.skeleton-table-row {
+  display: block;
+  height: 1lh;
+}
+
+.chart-wrap.skeleton::after {
+  content: none;
+}
+
+.chart-wrap.skeleton canvas {
+  visibility: hidden;
+}
+
+.dashboard-loading-card {
+  width: min(100%, 880px);
+}
+
+.dashboard-loading-figures {
+  display: grid;
+  width: 100%;
+  gap: var(--space-3);
+}
+
+.dashboard-loading-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.dashboard-loading-kpis .skeleton {
+  height: var(--control-h);
+}
+
+.dashboard-loading-chart {
+  height: var(--chart-sm);
+}
+
+.medshield-root .content #page-weather-validation .uploaded-data-table-wrap {
+  min-height: 0;
+}
+
+.medshield-root .content .uploaded-data-table-wrap[aria-busy="true"] table {
+  min-width: 0;
+}
+
+.medshield-root .content .page.active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.medshield-root .content .page.active > :is(
+  .analytics-output-hub, .analytics-reading-guide, .chart-card, .kpi-grid,
+  .chart-grid-2, .chart-grid-3, .product-analytical-layout, .dashboard-supporting-evidence,
+  .uploaded-data-panel, .analytical-section, .dashboard-filter-panel, #productConcentrationDetails
+) {
+  margin-block: 0 !important;
+}
+
+.medshield-root .content :is(
+  .kpi-grid, .chart-grid-2, .chart-grid-3, .overview-analytics-grid, .overview-descriptive-grid,
+  .forecast-hero-grid, .decomp-grid, .plan-hero-grid, .area-kpi-grid, .area-review-actions, .area-review-metrics
+) {
+  gap: var(--space-4) !important;
+}
+
+.medshield-root .content :is(.overview-analytics-grid, .area-review-actions) {
+  align-items: start;
+}
+
+.medshield-root .content .overview-analytics-actions {
+  margin-top: 0;
+}
+
+.medshield-root .content :is(#salesOutputPanel-trend, #overviewAnalyticalViews, .product-abc-stack) {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.medshield-root .content :is(#salesOutputPanel-trend, #overviewAnalyticalViews, .product-abc-stack) > .chart-card {
+  margin-block: 0 !important;
+}
+
+.medshield-root .content #overviewPublicationStrip {
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-3);
+  padding: var(--space-3) 0 0;
+}
+
+.medshield-root .content .dashboard-supporting-evidence.chart-card {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.medshield-root .content .dashboard-supporting-evidence.chart-card > details {
+  margin-block: 0;
+}
+
+.medshield-root .content #page-sales-data .sales-scope-ledger {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: var(--space-3) var(--space-4);
+}
+
+.medshield-root .content #page-sales-data .sales-scope-ledger > label {
+  max-width: 320px;
+}
+
+.medshield-root .content #page-data > .chart-card,
+.medshield-root .content .sales-intake-panel,
+.medshield-root .content .sales-intake-panel :is(.intake-field, .intake-section),
+.medshield-root .content .sales-intake-panel details[open] {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.medshield-root .content #page-data .source-ingestion-steps,
+.medshield-root .content .sales-intake-panel :is(label, .intake-actions, [data-intake-submit]) {
+  margin-block: 0;
+}
+
+.medshield-root .content #page-data #sourceRecheck,
+.medshield-root .content .sales-intake-panel [data-intake-submit] {
+  justify-self: start;
+}
+
+.medshield-root .content .sales-intake-panel input:not([type="checkbox"]) {
+  max-width: 560px;
+}
+
+.medshield-root .content .sales-intake-panel .btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.medshield-root .content .plan-section-title {
+  font-size: var(--text-section) !important;
+  margin-top: var(--space-6) !important;
+}
+
+.medshield-root .content #planInputs {
+  width: 100%;
+  min-width: 827px;
+  table-layout: fixed;
+}
+
+.medshield-root .content #planInputs:has(.table-loading-rows) {
+  min-width: 0;
+}
+
+.medshield-root .content #planInputs :is(th, td) {
+  padding-inline: var(--space-2);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.medshield-root .content #planInputs :is(th, td):first-child:not([colspan]),
+.medshield-root .content #planResults :is(th, td):first-child:not([colspan]) {
+  position: sticky;
+  text-align: left;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+}
+
+.medshield-root .content #planInputs th:first-child {
+  width: 168px;
+  background: var(--bg-elevated);
+}
+
+.medshield-root .content #planInputs input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.medshield-root .content #page-sales-data .uploaded-data-table[data-detail="compact"] .sales-cell-product {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .medshield-root .content #page-sales-data .uploaded-data-table[data-detail="compact"] :is(th, td) {
+    padding-inline: var(--space-2);
+  }
+
+  .medshield-root .content #page-sales-data .uploaded-data-table[data-detail="compact"] .sales-cell-product {
+    width: 22%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .medshield-root .content [data-scroll-cue] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  }
+}
+
+/* Overview analytics disclosures */
+#page-overview #overviewAnalyticsSections {
+  grid-auto-flow: dense;
+}
+
+#overviewAnalyticsSections [hidden] {
+  display: none !important;
+}
+
+#overviewAnalyticsSections .overview-analytics-output {
+  font-weight: 400;
+}
+
+#overviewAnalyticsSections .overview-analytics-toggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  margin-inline-start: calc(-1 * var(--space-1));
+  padding-inline: var(--space-1);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+#overviewAnalyticsSections .overview-analytics-toggle::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+#overviewAnalyticsSections .overview-analytics-toggle[aria-expanded="true"]::after {
+  transform: translateY(1px) rotate(225deg);
+}
+
+#overviewAnalyticsSections .overview-analytics-toggle:is(:hover, [aria-expanded="true"]) {
+  background: var(--accent-light);
+}
+
+#overviewAnalyticsSections .overview-analytics-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#overviewAnalyticsSections .overview-analytics-detail {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+#overviewAnalyticsSections .overview-analytics-detail p,
+#overviewAnalyticsSections .overview-inline-chart {
+  margin: 0;
+}
+
+#overviewAnalyticsSections .overview-analytics-notes {
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
+}
+
+#overviewAnalyticsSections .overview-analytics-limit {
+  max-width: 90ch;
+  padding-top: var(--space-1);
+}
+
+#overviewAnalyticsSections .overview-inline-empty {
+  justify-content: flex-start;
+  min-height: 0;
+  padding: var(--space-3);
+  text-align: start;
+}
+
+/* Dashboard padding and Product Performance controls */
+.medshield-root .content :is(.chart-card, .analytics-output-hub):not(:where(.analytical-section > .chart-card)),
+.medshield-root .content #confirmedAreaReview {
+  padding: var(--space-4);
+}
+
+.medshield-root .content {
+  --compact-card-inline-padding: var(--space-4);
+}
+
+.medshield-root .content :is(.kpi-card, .forecast-hero-card, .plan-hero-card, .dashboard-filter-panel),
+.medshield-root .content #page-overview .overview-decision-kpis .kpi-card {
+  padding: var(--space-3) var(--compact-card-inline-padding) !important;
+}
+
+.medshield-root .content :is(input:not([type]), input[type="text"], input[type="search"], textarea) {
+  padding-inline: var(--space-3);
+}
+
+.medshield-root .content :is(select, input[type="date"], input[type="number"]),
+.medshield-root .content #filterBar :is(select, input[type="date"]).topbar-select {
+  padding-inline: var(--space-2);
+}
+
+.medshield-root .content input[type="search"] {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.medshield-root .content input[type="search"]::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.medshield-root .content input[type="search"]:hover:not(:disabled) {
+  border-color: var(--text-secondary);
+}
+
+.medshield-root .content input[type="search"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.medshield-root .content #page-products .product-table-controls {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 20rem) repeat(2, max-content);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block: var(--space-3);
+}
+
+.medshield-root .content #page-products .product-table-controls > input {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .medshield-root .content #page-products .product-table-controls {
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+  }
+
+  .medshield-root .content #page-products .product-table-controls > :is(label, input) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 540px) {
+  .medshield-root .content {
+    --compact-card-inline-padding: var(--space-3);
+  }
+}

@@ -138,7 +138,7 @@ Everything under `outputs/**` is evidence for the source, policy, and generation
 
 - `AGENTS.md`, `.agents/**`, and `.skills/**` define repository work practices.
 - [Project memory](PROJECT_MEMORY.md) defines the local Obsidian progress map, four workstreams, per-turn records, and optional lifecycle capture; canonical project contracts and acceptance evidence remain authoritative.
-- [Analytics lesson review](../lessons/REVIEW.md) assesses the five course decks for helper/agent learning, including corrected examples and review limits; it is educational reference, not a runtime contract.
+- [Coaching source guidance](../.skills/analytics-lesson-coaching/SKILL.md#source-material) covers deck-specific review and checked-in practice cases. Deck-specific claims require the corresponding course material.
 - [Analytics Learning Coach](../.agents/analytics-learning-coach.md) and [coaching skill](../.skills/analytics-lesson-coaching/SKILL.md) define applied lesson practice and evaluation responsibilities.
 - `README.md` is the contributor entry point.
 - `references/README.md`, `datasources/README.md`, and `services/analytics_service/jobs/README.md` explain their directory contents.

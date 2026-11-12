@@ -48,4 +48,4 @@ For MedShield, retain gross-margin terminology, original/adjusted evidence, cand
 
 ## Lesson-based learning
 
-For helper/agent coaching or applied analytics practice, use the [Analytics Learning Coach](../.agents/analytics-learning-coach.md) and [analytics lesson coaching skill](analytics-lesson-coaching/SKILL.md). The [lesson review](../lessons/REVIEW.md) maps the five chapters to repository work and identifies examples that require correction. Canonical project definitions and acceptance gates control production use.
+For helper/agent coaching or applied analytics practice, use the [Analytics Learning Coach](../.agents/analytics-learning-coach.md) and [analytics lesson coaching skill](analytics-lesson-coaching/SKILL.md). Canonical project definitions and acceptance gates control production use.

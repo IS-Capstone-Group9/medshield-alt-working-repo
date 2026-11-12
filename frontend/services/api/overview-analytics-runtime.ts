@@ -96,7 +96,7 @@ function renderOverviewTrendSelection() {
     if (visible) visibleValues.push(...dataset.data.filter(value => value != null && Number.isFinite(Number(value))).map(Number));
   });
   const axisTitle = overviewTrendMeasure === 'both' ? 'Sales and gross profit (₱)' : overviewTrendMeasure === 'profit' ? 'Gross profit (₱)' : 'Net sales (₱)';
-  chart.options.scales.y = diagnosticAxis(visibleValues, axisTitle, getColor(), 'left', true);
+  chart.options.scales.y = diagnosticAxis(visibleValues, axisTitle, 'left', true);
   chart.options.plugins.legend.display = chart.data.datasets.filter((_, index) => chart.isDatasetVisible(index)).length > 1;
   // The selector controls visibility, bounds and narrative together. The legend is a key.
   chart.options.plugins.legend.labels.filter = item => chart.isDatasetVisible(item.datasetIndex);
@@ -166,31 +166,41 @@ function renderOverviewAnalyticsSections(page, summary) {
     sections = document.createElement('div');
     sections.id = 'overviewAnalyticsSections';
     sections.className = 'overview-analytics-grid';
-    for (const [key, title, question, action] of [
-      ['descriptive', 'Descriptive', 'What happened?', 'Explore current metrics and trends'],
-      ['diagnostic', 'Diagnostic', 'What changed, and what needs investigation?', 'Investigate recorded change'],
-      ['predictive', 'Predictive', 'What could happen next?', 'Review forecasts'],
-      ['prescriptive', 'Prescriptive', 'What should we review or do next?', 'Review planning assumptions']
+    for (const [key, title, question, chartLabel, action] of [
+      ['descriptive', 'Descriptive', 'What happened?', 'Monthly net sales', 'Explore current metrics and trends'],
+      ['diagnostic', 'Diagnostic', 'What changed, and what needs investigation?', 'Monthly sales change', 'Investigate recorded change'],
+      ['predictive', 'Predictive', 'What could happen next?', 'Forecast evidence chart', 'Review forecasts'],
+      ['prescriptive', 'Prescriptive', 'What should we review or do next?', 'Sales-record coverage', 'Review planning assumptions']
     ]) {
       const card = document.createElement('section');
       card.className = 'chart-card overview-analytics-card';
       card.setAttribute('aria-labelledby', 'overview-' + key + '-title');
-      card.innerHTML = '<header><p class="overview-analytics-question"></p><h2 id="overview-' + key + '-title">' + title + '</h2></header>'
+      const triggerId = 'overview-' + key + '-chart-toggle';
+      const detail = document.createElement('section');
+      detail.className = 'chart-card overview-analytics-detail';
+      detail.id = 'overview-' + key + '-detail';
+      detail.hidden = true;
+      detail.setAttribute('aria-labelledby', triggerId);
+
+      card.innerHTML = '<h2 id="overview-' + key + '-title">' + title + '</h2>'
         + '<p class="overview-analytics-output" id="overview-' + key + '-output"></p>'
-        + '<details class="overview-chart-detail" name="overview-analytics-chart"><summary>' + ({ descriptive: 'Monthly net sales', diagnostic: 'Monthly sales change', predictive: 'Forecast evidence chart', prescriptive: 'Sales-record coverage' })[key] + '</summary>'
+        + '<button type="button" class="overview-analytics-toggle" id="' + triggerId + '" aria-expanded="false" aria-controls="' + detail.id + '">' + chartLabel + '</button>';
+      detail.innerHTML = '<p class="overview-analytics-question">' + question + '</p>'
         + '<div class="overview-inline-chart" hidden><canvas id="' + (key === 'predictive' ? 'overviewForecastChart' : 'overview-' + key + '-chart') + '" role="img" aria-label="' + title + ' analytics chart; scope and interpretation below"></canvas></div>'
-        + '<p class="overview-inline-empty" id="overview-' + key + '-empty" role="status">Source evidence unavailable for this chart.</p></details>'
-        + '<details class="overview-analytics-notes"><summary>Scope and interpretation</summary><p class="overview-analytics-limit" id="overview-' + key + '-limit"></p></details>'
-        + '<button type="button" class="overview-analytics-action">' + action + '</button>';
-      card.querySelector('.overview-analytics-question').textContent = question;
+        + '<p class="overview-inline-empty" id="overview-' + key + '-empty" role="status">Source evidence unavailable for this chart.</p>'
+        + '<div class="overview-analytics-notes"><strong>Scope and interpretation</strong><p class="overview-analytics-limit" id="overview-' + key + '-limit"></p></div>'
+        + '<div class="overview-analytics-actions"><button type="button" class="overview-analytics-action">' + action + '</button></div>';
+
       if (key === 'prescriptive') {
         const tile = document.createElement('div');
         tile.className = 'overview-coverage-tile';
         tile.innerHTML = '<p id="overview-coverage-count" style="font-size:24px;font-weight:700;margin:16px 0 8px"></p><progress id="overview-prescriptive-chart" aria-label="Selected elapsed months with sales records" style="width:100%;height:10px;accent-color:#1E3A5F"></progress><p>Observed sales records; this does not certify complete reporting.</p>';
-        card.querySelector('.overview-inline-chart').replaceWith(tile);
-        card.querySelector('.overview-inline-empty').remove();
+        detail.querySelector('.overview-inline-chart').replaceWith(tile);
+        detail.querySelector('.overview-inline-empty').remove();
       }
-      card.querySelector('button').addEventListener('click', () => {
+
+      const actions = detail.querySelector('.overview-analytics-actions');
+      actions.querySelector('button').addEventListener('click', () => {
         if (key === 'descriptive') {
           document.getElementById('overviewBaselineChart')?.closest('.chart-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
           document.getElementById('overviewTrendMeasureSelect')?.focus({ preventScroll: true });
@@ -205,15 +215,25 @@ function renderOverviewAnalyticsSections(page, summary) {
       if (key === 'predictive') {
         const load = document.createElement('button');
         load.type = 'button'; load.className = 'overview-analytics-action'; load.textContent = 'Refresh forecast chart';
-        load.addEventListener('click', () => {
-          card.querySelector('.overview-chart-detail').open = true;
-          window.dispatchEvent(new CustomEvent('medshield:forecast-change'));
-        });
-        card.append(load);
+        load.addEventListener('click', () => window.dispatchEvent(new CustomEvent('medshield:forecast-change')));
+        actions.append(load);
       }
-      const actions = document.createElement('div'); actions.className = 'overview-analytics-actions';
-      actions.append(...card.querySelectorAll('button')); card.append(actions);
-      sections.append(card);
+
+      const trigger = card.querySelector('button');
+      trigger.addEventListener('click', () => {
+        const previous = sections.querySelector('.overview-analytics-toggle[aria-expanded="true"]');
+        if (previous) {
+          document.getElementById(previous.getAttribute('aria-controls')).hidden = true;
+          previous.setAttribute('aria-expanded', 'false');
+        }
+        if (previous === trigger) return;
+        detail.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        const canvas = detail.querySelector('canvas');
+        if (canvas) requestAnimationFrame(() => Chart.getChart(canvas)?.resize());
+      });
+      // Keep the panel next in keyboard order. The grid places it after the card's visual row.
+      sections.append(card, detail);
     }
     page.querySelector('.overview-decision-kpis').after(sections);
     if (typeof renderForecastValidation === 'function') renderForecastValidation();
@@ -295,7 +315,7 @@ function installOverviewDecisionLayout(page) {
     card.innerHTML = '<div class="kpi-label">'+title+'</div><div class="kpi-value" id="kpiOverview'+id+'">Unavailable</div><p class="overview-kpi-note" id="overview'+id+'Note">'+note+'</p>';
     grid.append(card);
   }
-  const status = document.createElement('aside'); status.id = 'overviewPublicationStrip';
+  const status = document.createElement('footer'); status.id = 'overviewPublicationStrip';
   status.className = 'overview-publication-strip'; status.setAttribute('aria-label', 'Evidence and publication status');
   status.innerHTML = '<span data-financial-status><strong>Sales</strong> · Candidate</span><span class="kpi-card-forecast"><strong>Forecast</strong> · Unpublished</span><span><strong>Planning</strong> · Scenarios only</span><details><summary>Publication limits</summary><p data-publication-limits>Sales approval is being checked. Historical disease and weather context is available in Sales Diagnostics. Forecast publication and operational planning retain their separate requirements.</p></details>';
   grid.after(status);
@@ -405,10 +425,9 @@ function renderOverviewAnalytics() {
   const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
   const analyticsSections = document.getElementById('overviewAnalyticsSections');
   const publicationStrip = document.getElementById('overviewPublicationStrip');
-  if (publicationStrip && analyticsSections && analyticsSections.previousElementSibling !== publicationStrip) analyticsSections.before(publicationStrip);
+  if (trendCard && publicationStrip && publicationStrip.parentElement !== trendCard) trendCard.append(publicationStrip);
   // Moving a card that is already in place would detach it and drop focus from its controls.
-  const afterTrend = publicationStrip || analyticsSections;
-  if (trendCard && afterTrend && afterTrend.previousElementSibling !== trendCard) afterTrend.before(trendCard);
+  if (trendCard && analyticsSections && analyticsSections.previousElementSibling !== trendCard) analyticsSections.before(trendCard);
   const months = new Map(summary.months.map(row => [row.period, row.revenue]));
   const calendar = document.getElementById('overviewSalesCalendar');
   calendar.replaceChildren();
@@ -443,7 +462,7 @@ function renderOverviewAnalytics() {
     type:'bar', data:{labels:summary.coverage.map(row=>row.year+(row.year===descriptivePhtDate().slice(0,4)?' YTD':row.total<12?' · selected months':'')),datasets:[{label:'Observed',data:summary.coverage.map(row=>row.observed),backgroundColor:'#1E3A5F',borderRadius:2},{label:'Unavailable',data:summary.coverage.map(row=>row.unavailable),backgroundColor:'#CBD5E1',borderRadius:2}]},
     options: {
       responsive:true, maintainAspectRatio:false, animation:false,
-      plugins: {legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:11}}},tooltip:{callbacks:{afterLabel:context=>{
+      plugins: {legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{afterLabel:context=>{
         const row=summary.coverage[context.dataIndex];return row.observed+'/'+row.total+' selected elapsed months observed';
       }}}},
       scales: {x:{stacked:true,grid:{display:false},ticks:{maxRotation:0}},y:{stacked:true,beginAtZero:true,max:12,ticks:{stepSize:3},title:{display:true,text:'Selected calendar months'}}}

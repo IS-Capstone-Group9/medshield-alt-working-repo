@@ -74,7 +74,7 @@ export const PLANNING_MARKUP = String.raw`
     <label>Territory Scope
       <select id="planTerritory" onchange="changePlanningScope()">
         <option>Quezon</option>
-        <option value="all">All within selected cluster</option>
+        <option value="all" selected>All within selected cluster</option>
       </select>
     </label>
     <label>Planning Horizon
@@ -110,7 +110,7 @@ export const PLANNING_MARKUP = String.raw`
   </p>
   </details>
 
-  <h3 class="chart-title">Review scenario inputs</h3>
+  <h3 class="chart-title plan-section-title">Review scenario inputs</h3>
   <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario input table, scroll horizontally for all fields">
     <table id="planInputs" class="product-table" aria-label="Product evidence and required scenario inputs"></table>
   </div>
@@ -182,7 +182,7 @@ export const PLANNING_SCRIPT = String.raw`
 const planningChartLabel = ${productChartLabel.toString()};
 function planningChartRows(id, count) {
   const wrap = document.getElementById(id)?.closest('.chart-wrap');
-  if (wrap) wrap.style.setProperty('height', Math.max(240, count * 44 + 70) + 'px', 'important');
+  if (wrap) wrap.dataset.chartSize = count <= 3 ? 'small' : count <= 5 ? 'medium' : 'large';
 }
 let planningData = null;
 let planningResult = null;
@@ -283,8 +283,16 @@ function setPlanningData(data, error) {
   el('planPurchaseCapacity').value = '';
   el('planCapacityUnit').value = '';
 
-  const chart = Chart.getChart(el('planParetoChart'));
+  const canvas = el('planParetoChart');
+  const chart = Chart.getChart(canvas);
   if (chart) chart.destroy();
+  const loading = !planningData && /^Loading/i.test(error || '');
+  const wrap = canvas?.closest?.('.chart-wrap');
+  if (wrap) {
+    wrap.classList.toggle('skeleton', loading);
+    wrap.hidden = !loading && !planningData?.products.length;
+  }
+  if (loading) appendTableSkeletonRows(el('planInputs'), 1);
 
   if (!planningData) {
     el('planSourceStatus').textContent = error || 'Shortlist unavailable; no demo products substituted.';
@@ -328,6 +336,7 @@ function setPlanningData(data, error) {
       + fields.map(([key, label]) => '<td><input aria-label="' + esc(p.product + ' ' + label) + '" data-plan-index="' + i + '" data-plan-field="' + key + '" type="number" min="' + (key === 'pack_cost' ? '0.01' : ['demand', 'pack'].includes(key) ? '1' : '0') + '" step="' + (key === 'pack_cost' ? '0.01' : '1') + '" oninput="invalidatePlan(true)"></td>').join('')
       + '<td><details><summary>Optional model inputs</summary><p>Leave the first six fields blank to skip. Otherwise enter all six, including explicit zeros. Shelf life and input reference remain optional. Use the same product unit as stock and pack; Safety Reserve supplies the reorder-point safety stock. No values are inferred from sales.</p>'
       + policyFields.map(([key,label])=>'<label style="display:block">'+label+'<input aria-label="'+esc(p.product+' '+label)+'" data-plan-index="'+i+'" data-plan-field="'+key+'" type="number" min="'+(['order_cost','holding_cost'].includes(key)?'0.01':key==='annual_demand'?'1':'0')+'" step="'+(['order_cost','holding_cost'].includes(key)?'0.01':'1')+'" oninput="invalidatePlan(true)"></label>').join('')+'<label style="display:block">Input reference (optional, no personal data)<input aria-label="'+esc(p.product+' policy input reference')+'" data-plan-index="'+i+'" data-plan-field="policy_input_reference" type="text" maxlength="200" oninput="invalidatePlan(true)"></label></details><details><summary>Weighted priority scores</summary><p>Integer 0–100, higher means higher priority. Required only for criteria with positive weights. These do not verify revenue rank, growth or outbreak risk.</p>'+priorityFields.map(([key,label])=>'<label style="display:block">'+label+'<input aria-label="'+esc(p.product+' '+label)+'" data-plan-index="'+i+'" data-plan-field="'+key+'" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label>').join('')+'</details></td></tr>').join('')
+    + (data.products.length ? '' : '<tr><td colspan="' + (fields.length + 3) + '">No products in this scope.</td></tr>')
     + '</tbody>';
 
   if (data.products.length) {
@@ -501,7 +510,7 @@ function setPlanningResult(result, error) {
         x: { stacked: true, min: 0, max: 100, ticks: { callback: value => value + '%' }, title: { display: true, text: 'Scenario demand (%)' } }
       },
       plugins: {
-        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+        legend: { labels: { boxWidth: 10 } },
         tooltip: { callbacks: { title: contexts => planningChartLabel(result.rows[contexts[0]?.dataIndex]?.product, window.innerWidth < 600 ? 34 : 64, Number.MAX_SAFE_INTEGER), label: context => context.dataset.label + ': ' + Number(context.raw).toFixed(1) + '%' } }
       }
     }

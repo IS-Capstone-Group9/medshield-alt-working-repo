@@ -162,7 +162,25 @@ test('table search and paging preserve charts and complete-cohort export; scope 
 })
 
 test('product controls and expanded row evidence fit a mobile viewport', async ({ page }, testInfo) => {
-  await page.setViewportSize({width:375,height:850})
+  await page.evaluate(() => document.body.classList.add('medshield-root'))
+  const search = page.getByRole('searchbox', { name: 'Search product names' })
+  await expect(search).toHaveCSS('padding', '4px 12px')
+  await expect(search).toHaveCSS('border-top-style', 'solid')
+  await search.press('Tab')
+  await page.keyboard.press('Shift+Tab')
+  await expect(search).toBeFocused()
+  await expect(search).toHaveCSS('outline-width', '2px')
+
+  for (const width of [561, 375]) {
+    await page.setViewportSize({ width, height: 850 })
+    await expect.poll(() => search.evaluate((node: HTMLInputElement) => {
+      const input = node.getBoundingClientRect()
+      const label = node.labels![0].getBoundingClientRect()
+      const toolbar = node.parentElement!.getBoundingClientRect()
+      const previous = document.getElementById('productTablePrevious')!.getBoundingClientRect()
+      return { labelGap: input.top - label.bottom, pagingGap: previous.top - input.bottom, fillsToolbar: input.width === toolbar.width }
+    })).toEqual({ labelGap: 8, pagingGap: 8, fillsToolbar: true })
+  }
   await page.locator('#productTable tbody tr').first().locator('summary').click()
   await expect(page.locator('#productTable tbody tr').first().locator('details')).toHaveAttribute('open','')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
