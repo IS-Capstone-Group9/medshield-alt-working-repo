@@ -43,6 +43,12 @@ least 12 months after September 2026 are loaded ([queue](../outputs/retest_queue
 | ETS | Fitted to routine sales instead of the total | Standard win rule vs mean_6 |
 | 80% prediction ranges | Built on routine sales instead of the total | Coverage 75–85% |
 | TSB | Approved families, discontinued families dropped | Standard win rule vs mean_6 |
+| 4-method blend, routine sales (addendum R4) | New candidate from the exploratory search: 37.3% vs 37.8% | Standard win rule vs mean_6 |
+| Growth-adjusted 6-month mean for budgeting (addendum R5) | New candidate: bias +0.4% vs −11.9% at 51.2% vs 49.4% error | Bias within ±5% and error at most 3 points above mean_6 |
+
+R4 and R5 come from an [exploratory search](../outputs/exploration_20261112/report.html) on inspected months, where each
+method choice used only errors known at the forecast date. Exploratory figures are not evidence; only the queued test on
+new months can confirm them.
 
 ## Research only (shown on the dashboard, labelled "not approved")
 
