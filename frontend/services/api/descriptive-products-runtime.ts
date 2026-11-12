@@ -26,16 +26,24 @@ function installProductClarityStyles() {
   document.head.append(style);
 }
 
-// Draw only labels that fit inside a bar. The visible exact-value keys retain small values.
 const productDirectValues = { id: 'productDirectValues', afterDatasetsDraw(chart) {
-  const ctx = chart.ctx; ctx.save(); ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const shareChart = chart.canvas.id === 'productAbcShareChart';
+  const ctx = chart.ctx; ctx.save(); ctx.font = '12px ' + Chart.defaults.font.family; ctx.textBaseline = 'middle';
   chart.data.datasets.forEach((dataset, datasetIndex) => {
     if (!chart.isDatasetVisible(datasetIndex)) return;
     chart.getDatasetMeta(datasetIndex).data.forEach((bar, index) => {
       const value = dataset.data[index]; if (value == null || !Number.isFinite(Number(value)) || Number(value) === 0) return;
-      const text = chart.canvas.id === 'productAbcShareChart' ? Number(value).toFixed(1) + '%' : productChartCurrency(value);
-      const width = Math.abs(bar.x - bar.base); if (width < ctx.measureText(text).width + 10) return;
-      ctx.fillStyle = datasetIndex === 3 ? '#1E293B' : '#FFFFFF'; ctx.fillText(text, (bar.x + bar.base) / 2, bar.y);
+      if (shareChart) {
+        const text = Number(value).toFixed(1) + '%';
+        if (Math.abs(bar.x - bar.base) < ctx.measureText(text).width + 10) return;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = datasetIndex === 3 ? '#1E293B' : '#FFFFFF';
+        ctx.fillText(text, (bar.x + bar.base) / 2, bar.y);
+      } else if (Number(value) > 0) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#12384e';
+        ctx.fillText(productChartCurrency(value), bar.x + 6, bar.y);
+      }
     });
   }); ctx.restore();
 } };
@@ -55,13 +63,31 @@ function renderProductPerformanceTable() {
   const caption = table.createCaption(); caption.className = 'sr-only'; caption.textContent = 'Selected product names ranked by positive sales. Search and paging affect only this table.';
   const head = table.createTHead().insertRow();
   const headings = ['Rank','Product name from sales records','Net sales (₱)','Share of positive amounts (%)','Sales group (ABC)','Details'];
-  headings.forEach(text => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = text; head.append(th); });
+  const numericColumns = [0, 2, 3];
+  headings.forEach((text, index) => {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = text;
+    th.classList.toggle('num', numericColumns.includes(index));
+    head.append(th);
+  });
+  const loading = !productTableHasSource && /^Loading/i.test(salesSectorsError || '');
+  table.setAttribute('aria-busy', String(loading));
+  if (loading) {
+    appendTableSkeletonRows(table, headings.length);
+    return;
+  }
   const body = table.createTBody();
   const money = value => Number(value).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const release = salesSectorsData?.source?.release || {};
   for (const row of displayed) {
     const tr = body.insertRow();
-    [row.rank, row.name, money(row.revenue), productTableBasisAvailable && row.share != null ? row.share.toFixed(2) : 'Unavailable', productSalesGroupNames[row.abc] || productSalesGroupNames.Unclassified].forEach((value,index) => { const cell = tr.insertCell(); cell.textContent = String(value); cell.dataset.label = headings[index]; });
+    [row.rank, row.name, money(row.revenue), productTableBasisAvailable && row.share != null ? row.share.toFixed(2) : 'Unavailable', productSalesGroupNames[row.abc] || productSalesGroupNames.Unclassified].forEach((value, index) => {
+      const cell = tr.insertCell();
+      cell.textContent = String(value);
+      cell.dataset.label = headings[index];
+      cell.classList.toggle('num', numericColumns.includes(index));
+    });
     const cell = tr.insertCell(), details = document.createElement('details'), summary = document.createElement('summary');
     details.className = 'product-catalog-evidence'; summary.textContent = 'View evidence'; summary.setAttribute('aria-label', 'View evidence for ' + row.name); details.append(summary);
     cell.dataset.label = 'Details';
@@ -120,6 +146,7 @@ function renderProductPrioritizationTimeline() {
     }
   });
   const hasSource = Boolean(salesSectorsData && Array.isArray(salesSectorsData.rows));
+  const loading = !hasSource && /^Loading/i.test(salesSectorsError || '');
   const source = hasSource ? salesSectorsData.rows : [];
   // Preserve the source grain. A monthly aggregate cannot satisfy a partial-month filter.
   let unboundedRows = 0;
@@ -188,7 +215,7 @@ function renderProductPrioritizationTimeline() {
   const exportButton = document.createElement('button'); exportButton.id = 'productPriorityExport'; exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
   exportButton.textContent = 'Export selected rows'; exportButton.onclick = exportProductPriorityCSV;
   exportButton.disabled = !hasSource || !productExportRows.length;
-  const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
+  const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.hidden = !hasSource; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
   const readCue = document.createElement('p'); readCue.id = 'productSalesReadCue'; readCue.textContent = 'Positive amounts plus signed negative adjustments give net sales. Negative adjustments are financial records, not verified physical returns.';
   const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productCategorySelect'; categoryLabel.textContent = 'Category ';
   const categorySelect = document.createElement('select'); categorySelect.id = 'productCategorySelect'; categorySelect.className = 'topbar-select';
@@ -245,7 +272,7 @@ function renderProductPrioritizationTimeline() {
       details.replaceChildren(summary, body);
     }
   };
-  const options = { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { size: 11 } } } } };
+  const options = { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { labels: { usePointStyle: true, boxWidth: 8, padding: 12 } } } };
   const chart = (id, config) => {
     const canvas = document.getElementById(id); if (!canvas) return;
     canvas.style.minHeight = '0';
@@ -255,9 +282,13 @@ function renderProductPrioritizationTimeline() {
     if (chartNames[id]) canvas.setAttribute('aria-label', chartNames[id]);
     const old = Chart.getChart(canvas); if (old) old.destroy();
     const wrap = canvas.closest('.chart-wrap');
-    if (wrap) wrap.hidden = result.products.length === 0;
+    if (wrap) {
+      wrap.classList.toggle('skeleton', loading);
+      wrap.hidden = !loading && result.products.length === 0;
+    }
     if (!result.products.length) return;
     new Chart(canvas, config);
+    if (wrap) wrap.dataset.state = 'ready';
   };
   const barCanvas = document.getElementById('productBarChart');
   const barWrap = barCanvas?.closest('.chart-wrap');
@@ -265,7 +296,6 @@ function renderProductPrioritizationTimeline() {
   const tooltipWidth = compact ? 34 : 64;
   const barLow = Math.min(0, ...top.map(row => row.returnsValue));
   const barHigh = Math.max(0, ...top.map(row => row.positiveSales));
-  if (barWrap) barWrap.style.setProperty('height', Math.max(240, top.length * (compact ? 34 : 28) + 80) + 'px', 'important');
   if (barCanvas) barCanvas.setAttribute('aria-label', 'Top ' + top.length + ' product names: positive amounts and negative adjustments. Exact values follow the chart.');
   // Horizontal bar chart — product names as readable left-side row labels
   chart('productBarChart', {
@@ -281,6 +311,7 @@ function renderProductPrioritizationTimeline() {
     options: {
       ...options,
       indexAxis: 'y',
+      layout: { padding: { right: 64 } },
       onClick: (event, elements) => {
         const row = top[elements[0]?.index];
         if (row && !result.missingContributionRows) openDiagnosticDrilldown({ product_id: row.id, category: productCategory, label: row.name });
@@ -290,12 +321,12 @@ function renderProductPrioritizationTimeline() {
         label: context => context.dataset.label + ': ' + formatCurrency(Number(context.raw))
       } } },
       scales: {
-        x: { beginAtZero: true, stacked: true, min: barLow * 1.08, max: barHigh > 0 ? barHigh * 1.08 : barLow < 0 ? 0 : 1, ticks: { callback: productChartCurrency, maxTicksLimit: compact ? 4 : 6 }, grid: { display: true }, title: { display: true, text: 'Sales value (₱)' } },
-        y: { stacked: true, ticks: { font: { size: 11 }, autoSkip: false, callback: function(value) { return productChartLabel(this.getLabelForValue(value), this.chart.width < 560 ? 20 : 34); } }, grid: { display: false } }
+        x: { beginAtZero: true, stacked: true, min: context => !result.missingContributionRows && context.chart.isDatasetVisible(1) && barLow < 0 ? barLow * 1.08 : 0, max: barHigh > 0 ? barHigh * 1.08 : barLow < 0 ? 0 : 1, ticks: { callback: productChartCurrency, maxTicksLimit: compact ? 4 : 6 }, grid: { display: true }, title: { display: true, text: 'Sales value (₱)' } },
+        y: { stacked: true, ticks: { autoSkip: false, callback: function(value) { return productChartLabel(this.getLabelForValue(value), this.chart.width < 560 ? 20 : 34); } }, grid: { display: false } }
       }
     }
   });
-  setTitle('productBarChart', 'Which product names contribute the most sales?', 'Top ' + top.length + ' selected names, ranked by positive amounts.', 'Up to 10 names from the selected cohort. Positive amounts and negative adjustments share one row; their signed sum is net sales. Source identities require review. Values are unavailable when the contribution basis does not reconcile.');
+  setTitle('productBarChart', 'Which product names contribute the most sales?', loading ? '' : 'Top ' + top.length + ' selected names, ranked by positive amounts.', 'Up to 10 names from the selected cohort. Positive amounts and negative adjustments share one row; their signed sum is net sales. Source identities require review. Values are unavailable when the contribution basis does not reconcile.');
   let salesValues = document.getElementById('productSalesValues');
   if (!salesValues) {
     const details = document.createElement('details'); details.id = 'productExactAmounts'; details.className = 'chart-method';
@@ -319,7 +350,7 @@ function renderProductPrioritizationTimeline() {
     const heading = document.createElement('h3'); heading.id = 'productAbcShareTitle'; heading.className = 'chart-title'; heading.textContent = 'How concentrated are sales across product names?';
     const subtitle = document.createElement('p'); subtitle.className = 'chart-subtitle'; subtitle.textContent = 'Full selected population · two independent 100% totals.';
     headingGroup.append(heading, subtitle); header.append(headingGroup);
-    const wrap = document.createElement('div'); wrap.className = 'chart-wrap'; wrap.style.setProperty('height', '250px', 'important');
+    const wrap = document.createElement('div'); wrap.className = 'chart-wrap';
     const canvas = document.createElement('canvas'); canvas.id = 'productAbcShareChart'; canvas.setAttribute('aria-describedby', 'productAbcShareStatus productSalesGroupKey productAbcShareValues'); wrap.append(canvas);
     const status = document.createElement('p'); status.id = 'productAbcShareStatus'; status.className = 'chart-subtitle'; status.setAttribute('role', 'status');
     const key = document.createElement('ul'); key.id = 'productSalesGroupKey'; key.className = 'product-exact-values';
@@ -363,7 +394,7 @@ function renderProductPrioritizationTimeline() {
       } } } },
       scales: {
         x: { stacked: true, min: 0, max: 100, ticks: { callback: value => value + '%', stepSize: 25 }, title: { display: true, text: 'Share of each full-population total (%)' } },
-        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
+        y: { stacked: true, grid: { display: false } }
       }
     }
   });

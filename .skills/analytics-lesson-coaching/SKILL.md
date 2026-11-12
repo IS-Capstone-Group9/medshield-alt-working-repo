@@ -1,15 +1,17 @@
 ---
 name: analytics-lesson-coaching
-description: Review the MedShield analytics lessons, coach helpers and agents through applied analytical exercises, and assess lesson-informed instruction changes. Use for curriculum or analytical learning work; ordinary analytics implementation stays with the existing specialist roles.
+description: Coach MedShield helpers with analytics practice cases, review supplied course decks, or assess lesson-informed worker instructions. Use for analytical learning and curriculum work.
 ---
 
 # Analytics lesson coaching
 
-Turn the five PowerPoint lessons in `lessons/` into source-traceable practice for MedShield workers. Use the [Analytics Learning Coach](../../.agents/analytics-learning-coach.md) for ownership and the [execution contract](../../.agents/execution-contract.md) for evidence and evaluation. This repository skill is referenced by worker guidance; its presence alone does not prove application-level automatic discovery.
+Use the [Analytics Learning Coach](../../.agents/analytics-learning-coach.md) for ownership and the [execution contract](../../.agents/execution-contract.md) for evidence and evaluation.
 
-Read [the lesson review](../../lessons/REVIEW.md) for chapter coverage, source identity and corrections. Select only the relevant concepts. Lessons supply educational methods; [architecture](../../docs/ARCHITECTURE.md), [decisions](../../docs/DECISIONS.md), [business definitions](../../docs/BUSINESS_DEFINITIONS.md) and [current state](../../docs/CURRENT_STATE.md) control project behavior and approval status.
+## Source material
 
-If the review is missing or its source hashes no longer match, identify the gap and inspect the affected source before claiming slide verification. Independent coaching can continue from available canonical contracts with that limitation stated; a fresh lesson-review assignment must regenerate its missing source evidence.
+- For a deck-specific task, look for the supplied decks and review, conventionally under `lessons/` with a `lessons/REVIEW.md` index. Use the review for coverage, source hashes, and known corrections. Inspect the relevant source when the review is absent or its hashes differ. Verify a slide claim only against available source material and identify missing sources when the task depends on them.
+- For general coaching, use the checked-in [practice cases](references/practice-cases.md) and applicable [business definitions](../../docs/BUSINESS_DEFINITIONS.md). Report any source limits. A fresh deck review requires the decks and new source evidence.
+- The [architecture](../../docs/ARCHITECTURE.md), [decisions](../../docs/DECISIONS.md), and [current state](../../docs/CURRENT_STATE.md) govern project behavior and approvals.
 
 ## Choose the learning outcome
 

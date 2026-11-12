@@ -98,23 +98,31 @@ export function installSalesIntake(root: HTMLElement, role: string, send: Reques
     <p>Send a CSV to the controlled Databricks pipeline. This creates a separate candidate; the dashboard release stays unchanged.</p>
     <p id="intakeFileHelp">Use the template header. Keep original DR numbers and repeated legitimate transactions.</p>
     <details><summary>File rules</summary><p>Source record ID is a unique row reference within this file, not a customer or SKU ID. Give the candidate ID to the data operator for period review.</p><p>For a correction, prepare the complete affected period and give both candidate IDs to the data operator. This form does not replace published records.</p></details>
-    <div class="intake-actions"><button type="button" data-intake-config>Check intake availability</button><button type="button" data-intake-template disabled>Download CSV template</button></div>
-    <label for="intakeFile">Sales CSV (UTF-8, up to 10 MiB)</label>
-    <input id="intakeFile" data-intake-file type="file" accept=".csv,text/csv" aria-describedby="intakeFileHelp" disabled>
-    <button type="button" data-intake-submit disabled>Submit candidate</button>
-    <p data-intake-selection role="status">No file selected.</p>
-    <label for="intakeId">Candidate ID</label>
-    <input id="intakeId" data-intake-id type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="64-character candidate ID">
-    <div class="intake-actions"><button type="button" data-intake-status disabled>Check candidate status</button><button type="button" data-intake-issues disabled>Download issues</button><button type="button" data-intake-classifications disabled>Download categories</button></div>
+    <div class="intake-actions btn-row"><button type="button" data-intake-config>Check intake availability</button><button type="button" data-intake-template disabled>Download CSV template</button></div>
+    <div class="intake-section">
+      <div class="intake-field">
+        <label for="intakeFile">Sales CSV (UTF-8, up to 10 MiB)</label>
+        <input id="intakeFile" data-intake-file type="file" accept=".csv,text/csv" aria-describedby="intakeFileHelp" disabled>
+      </div>
+      <button type="button" data-intake-submit disabled>Submit candidate</button>
+      <p data-intake-selection role="status">No file selected.</p>
+    </div>
+    <div class="intake-section">
+      <div class="intake-field">
+        <label for="intakeId">Candidate ID</label>
+        <input id="intakeId" data-intake-id type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="64-character candidate ID">
+      </div>
+      <div class="intake-actions btn-row"><button type="button" data-intake-status disabled>Check candidate status</button><button type="button" data-intake-issues disabled>Download issues</button><button type="button" data-intake-classifications disabled>Download categories</button></div>
+    </div>
     <p data-intake-feedback role="status" aria-live="polite">Check availability before submitting. No file is sent until you choose Submit candidate.</p>
     <dl data-intake-result hidden></dl>
     <details data-intake-correction><summary>Review a complete-period correction</summary>
       <p>Use the Candidate ID above as the previous snapshot. Enter the new corrected candidate below. This preview replaces the entire declared period in a proposed row set; it does not append both snapshots, publish data or verify that the source period is complete.</p>
-      <label for="intakeCorrectedId">Corrected candidate ID</label><input id="intakeCorrectedId" data-intake-corrected-id type="text" maxlength="64" autocomplete="off" spellcheck="false">
-      <label for="intakePeriodStart">First replacement month</label><input id="intakePeriodStart" data-intake-period-start type="month" min="2017-01">
-      <label for="intakePeriodEnd">Last replacement month</label><input id="intakePeriodEnd" data-intake-period-end type="month" min="2017-01">
+      <div class="intake-field"><label for="intakeCorrectedId">Corrected candidate ID</label><input id="intakeCorrectedId" data-intake-corrected-id type="text" maxlength="64" autocomplete="off" spellcheck="false"></div>
+      <div class="intake-field"><label for="intakePeriodStart">First replacement month</label><input id="intakePeriodStart" data-intake-period-start type="month" min="2017-01"></div>
+      <div class="intake-field"><label for="intakePeriodEnd">Last replacement month</label><input id="intakePeriodEnd" data-intake-period-end type="month" min="2017-01"></div>
       <label for="intakeComplete"><input id="intakeComplete" data-intake-complete type="checkbox" style="display:inline-block;width:auto;margin-right:8px">I assert that the corrected file contains the complete declared period. This is my assertion, not verified completeness or release approval.</label>
-      <div class="intake-actions"><button type="button" data-intake-preview disabled>Preview correction</button><button type="button" data-intake-review-download disabled>Download correction review JSON</button><button type="button" data-intake-recheck disabled>Recheck candidate evidence</button><button type="button" data-intake-recheck-download disabled>Download source-check receipt JSON</button></div>
+      <div class="intake-actions btn-row"><button type="button" data-intake-preview disabled>Preview correction</button><button type="button" data-intake-review-download disabled>Download correction review JSON</button><button type="button" data-intake-recheck disabled>Recheck candidate evidence</button><button type="button" data-intake-recheck-download disabled>Download source-check receipt JSON</button></div>
       <p data-intake-correction-feedback role="status" aria-live="polite">No correction review loaded. Both candidate files must already be validated.</p>
       <dl data-intake-correction-result hidden></dl>
       <p data-intake-recheck-feedback role="status" aria-live="polite">No point-in-time candidate source check loaded. A recheck does not verify period completeness, the serving release or publication approval.</p>

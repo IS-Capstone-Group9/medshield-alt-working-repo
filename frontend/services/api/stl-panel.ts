@@ -58,7 +58,7 @@ export function installStlPanel(root: HTMLElement): () => void {
       responsive: true, maintainAspectRatio: false, animation: false as const,
       interaction: { mode: 'index' as const, intersect: false },
       onClick: (_: unknown, elements: { index: number }[]) => { if (elements[0]) investigate(view.labels[elements[0].index]) },
-      plugins: { legend: { position: 'bottom' as const, labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+      plugins: { legend: { labels: { boxWidth: 10, padding: 12 } },
         tooltip: { callbacks: { label: (context: { dataset: { label?: string }; raw: unknown }) => (context.dataset.label || '') + ': ' + money(Number(context.raw)) } } },
       scales: { x: { ticks: { autoSkip: true, maxTicksLimit: window.innerWidth < 600 ? 5 : 12, maxRotation: 0 } },
         y: { ticks: { callback: compactMoney }, title: { display: true, text: 'Revenue (₱)' } } },

@@ -15,9 +15,9 @@ function polishSalesGrowthChart(id, config) {
     dataset.backgroundColor=id==='marginChart'?'#B59B4F':dataset.data.map(value=>value<0?'#B4534B':'#365D80');
   });
   const scales=config.options.scales;
-  scales.x={...scales.x,border:{display:false},grid:{display:false},ticks:{...scales.x?.ticks,maxRotation:0,autoSkip:true,maxTicksLimit:window.innerWidth<600?5:12,font:{size:11},padding:8}};
+  scales.x={...scales.x,border:{display:false},grid:{display:false},ticks:{...scales.x?.ticks,maxRotation:0,autoSkip:true,maxTicksLimit:window.innerWidth<600?5:12}};
   const axis=id==='growthChart'?'growth':'y';
-  scales[axis]={...scales[axis],border:{display:false},grid:{color:context=>context.tick.value===0?'#94A3B8':'#EEF2F6'},ticks:{...scales[axis]?.ticks,maxTicksLimit:6,padding:8},title:{display:false}};
+  scales[axis]={...scales[axis],border:{display:false},grid:{color:context=>context.tick.value===0?'#94A3B8':Chart.defaults.scale.grid.color},ticks:{...scales[axis]?.ticks,maxTicksLimit:6},title:{display:false}};
 }
 
 function installSalesMeasureControls() {
@@ -34,8 +34,11 @@ function installSalesMeasureControls() {
     const text = document.createElement('p');
     text.textContent = 'Historical sales only. Weather and disease data are excluded. This view does not establish causes or inventory recommendations.';
     notes.append(heading, text);
+    const supportingEvidence = document.getElementById('salesSupportingEvidence');
     const salesOutputs = document.getElementById('salesOutputSections');
-    if (salesOutputs) { scopeBanner.remove(); salesOutputs.after(notes); } else scopeBanner.replaceWith(notes);
+    if (supportingEvidence) { scopeBanner.remove(); supportingEvidence.append(notes); }
+    else if (salesOutputs) { scopeBanner.remove(); salesOutputs.after(notes); }
+    else scopeBanner.replaceWith(notes);
   }
   const trendCard = document.getElementById('revenueDetailChart')?.closest('.chart-card');
   const growthCanvas = document.getElementById('growthChart');
@@ -160,7 +163,10 @@ function renderSalesMovement(opts) {
   const movementCanvas = document.getElementById('salesMovementChart');
   movementCanvas.closest('.chart-wrap').hidden = !matches.length;
   if (!matches.length) Chart.getChart(movementCanvas)?.destroy();
-  else createChart('salesMovementChart', { type:'bar', data:{labels:rows.map(row=>row.period),datasets:[{label:'Month-to-month change (₱)',data:rows.map(row=>row.delta),backgroundColor:rows.map(row=>row.delta < 0 ? getRed(.8) : getColor(.8)),borderRadius:3}]}, options:{...opts,plugins:{...opts.plugins,legend:{display:false},tooltip:{callbacks:{label:context=>diagnosticCurrency(context.raw),afterBody:contexts=>{const row=rows[contexts[0]?.dataIndex];return row ? [row.previousPeriod+': '+diagnosticCurrency(row.previous),row.period+': '+diagnosticCurrency(row.current),'Change: '+diagnosticRate(row.rate)] : [];}}}},scales:{x:{ticks:{autoSkip:true,maxTicksLimit:window.innerWidth < 600 ? 6 : 12,maxRotation:0}},y:diagnosticAxis(rows.map(row=>row.delta),'Net sales change (₱)',getColor(),'left',true)}} });
+  else createChart('salesMovementChart', { type:'bar', data:{labels:rows.map(row=>row.period),datasets:[{label:'Month-to-month change (₱)',data:rows.map(row=>row.delta),backgroundColor:rows.map(row=>row.delta < 0 ? getRed(.8) : getColor(.8)),borderRadius:3}]}, options:{...opts,plugins:{...opts.plugins,legend:{display:false},tooltip:{callbacks:{label:context=>diagnosticCurrency(context.raw),afterBody:contexts=>{const row=rows[contexts[0]?.dataIndex];return row ? [row.previousPeriod+': '+diagnosticCurrency(row.previous),row.period+': '+diagnosticCurrency(row.current),'Change: '+diagnosticRate(row.rate)] : [];}}}},scales:{x:{ticks:{autoSkip:false,maxRotation:0,callback:function(value) {
+    const label = this.getLabelForValue(value);
+    return label.endsWith('-01') ? label.slice(0, 4) : undefined;
+  }}},y:diagnosticAxis(rows.map(row=>row.delta),'Net sales change (₱)','left',true)}} });
   const table = document.getElementById('salesMovementTable'); table.replaceChildren();
   const head = table.createTHead().insertRow();
   ['Month','Previous month','Previous sales (₱)','Current sales (₱)','Change (₱)','Change (%)'].forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);});
@@ -291,7 +297,7 @@ function diagnosticRate(value) {
   return value == null ? 'Unavailable' : value.toFixed(1) + '%';
 }
 
-function diagnosticAxis(values, title, color, position, grid) {
+function diagnosticAxis(values, title, position, grid) {
   const finite = values.filter(value => value != null && Number.isFinite(value));
   const low = Math.min(0, ...finite), high = Math.max(0, ...finite);
   const rawStep = (high - low || 1) / 5;
@@ -302,8 +308,8 @@ function diagnosticAxis(values, title, color, position, grid) {
     min: Math.floor(low / step) * step,
     max: Math.ceil(high / step) * step || step,
     grid: { drawOnChartArea: grid },
-    ticks: { color, stepSize: step, callback: value => formatCompactCurrency(Number(value)) },
-    title: { display: true, text: title, color }
+    ticks: { stepSize: step, callback: value => formatCompactCurrency(Number(value)) },
+    title: { display: true, text: title }
   };
 }
 
@@ -372,7 +378,7 @@ function renderSalesDiagnostics(opts) {
   });
   const detailScales = {
     x: opts.scales.x,
-    revenue: diagnosticAxis(detailDatasets.filter(dataset => !dataset.hidden).flatMap(dataset => dataset.data), trendLabel + ' (₱)', getColor(), 'left', true)
+    revenue: diagnosticAxis(detailDatasets.filter(dataset => !dataset.hidden).flatMap(dataset => dataset.data), trendLabel + ' (₱)', 'left', true)
   };
   const trendCue = document.getElementById('salesTrendReadCue');
   if (trendCue) trendCue.textContent = 'Higher points mean larger peso amounts; gaps stay blank when records are unavailable. The trend summary compares the endpoints; it does not describe every intervening period.'
@@ -524,7 +530,7 @@ function renderSalesDiagnostics(opts) {
             maxTicksLimit: window.innerWidth < 600 ? 5 : 10
           }
         },
-        growth: diagnosticAxis(growthValues, 'YoY net sales change (₱)', getColor(), 'left', true)
+        growth: diagnosticAxis(growthValues, 'YoY net sales change (₱)', 'left', true)
       }
     }
   });

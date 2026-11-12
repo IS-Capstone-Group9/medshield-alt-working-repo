@@ -40,13 +40,16 @@ test('Settled nine-page captures support scoped visual acceptance', async ({ pag
       await page.locator(`[data-dashboard-page="${id}"]`).click()
       const active = page.locator(`#page-${id}`)
       await expect(active).toHaveClass(/active/)
-      await expect.poll(() => active.locator('p').evaluateAll(nodes => nodes.filter(n =>
-        n.getClientRects().length > 0 && /^Loading[ .…]/i.test(n.textContent?.trim() || '')
-      ).map(n => n.textContent)), { timeout: 90000, message: `${id} must settle before visual capture` }).toEqual([])
-      // Page-entry opacity changes transiently affect contrast. Audit the settled page.
-      await active.evaluate(element => Promise.all(element.getAnimations({subtree:true})
-        .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
-        .map(animation => animation.finished.catch(() => undefined))))
+      await expect.poll(() => active.locator('p, .skeleton, [aria-busy="true"]').evaluateAll(nodes => nodes.filter(node =>
+        node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+        && (node.matches('.skeleton, [aria-busy="true"]') || /^Loading[ .…]/i.test(node.textContent?.trim() || ''))
+      ).length), { timeout: 90000, message: `${id} must settle before visual capture` }).toBe(0)
+      // Match the screenshot's settled styles before testing contrast.
+      await active.evaluate(element => {
+        for (const animation of element.getAnimations({ subtree: true })) {
+          if (animation.playbackRate !== 0 && Number.isFinite(animation.effect?.getComputedTiming().endTime)) animation.finish()
+        }
+      })
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
       await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
       const audit = await page.evaluate(async () => {

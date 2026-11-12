@@ -1,4 +1,5 @@
 import {getJson} from './api-client'
+import { appendTableSkeletonRows } from './dashboard-loading'
 import {areaPriorityView,areaPriorityCsv,areaRecommendation,validAreaPriority,type AreaPriorityData} from './area-priority-model'
 import {REGION_NAMES} from './regional-sales-model'
 
@@ -36,10 +37,25 @@ export function installAreaPriorityPanel(root:HTMLElement){
   const el=<T extends HTMLElement>(id:string)=>panel.querySelector<T>('#areaReview'+id)!
   const year=el<HTMLSelectElement>('Year'),region=el<HTMLSelectElement>('Region'),download=el<HTMLButtonElement>('Export')
   let data:AreaPriorityData|null=null,disposed=false,loading=false,sequence=0
-  const table=(target:HTMLTableElement,headers:string[],rows:string[][])=>{
-    target.replaceChildren();const head=target.createTHead().insertRow()
-    for(const label of headers){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th)}
-    const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}
+  const table = (target: HTMLTableElement, headers: string[], rows: string[][], numericColumns: number[]) => {
+    target.replaceChildren()
+    const head = target.createTHead().insertRow()
+    headers.forEach((label, index) => {
+      const th = document.createElement('th')
+      th.scope = 'col'
+      th.textContent = label
+      th.classList.toggle('num', numericColumns.includes(index))
+      head.append(th)
+    })
+    const body = target.createTBody()
+    for (const row of rows) {
+      const tr = body.insertRow()
+      row.forEach((value, index) => {
+        const td = tr.insertCell()
+        td.textContent = value
+        td.classList.toggle('num', numericColumns.includes(index))
+      })
+    }
   }
   const clear=()=>{data=null;year.disabled=true;region.disabled=true;download.disabled=true;for(const id of ['Company','Confirmed','Share'])el(id).textContent='Unavailable';for(const id of ['Allocation','Takeaway','Table','Changes','Unallocated','Source','Actions'])el(id).replaceChildren()}
   const render=()=>{
@@ -50,7 +66,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
     el('Company').textContent=money(view.company.net_sales_php);el('Confirmed').textContent=money(view.confirmed.net_sales_php);el('Share').textContent=percent(view.confirmed_share_pct)
     el('Allocation').textContent=`Unallocated recorded net: ${money(view.unallocated.net_sales_php)}. Assigned records: ${view.confirmed.records.toLocaleString()} / ${view.company.records.toLocaleString()}. This is allocation, not completeness.`
     el('Takeaway').textContent=positiveRows.length?`${positive.length} of ${positiveRows.length} positive-net confirmed labels contribute ${percent(share)} of positive area net. Review them first; this does not instruct capital or stock changes.`:'No positive-net confirmed area observations in this selection. Missing values remain unavailable; choose another year or inspect unallocated labels.'
-    table(el<HTMLTableElement>('Table'),['Delivery label','Region','Recorded net sales','Positive-area share','Observed ABC'],view.rows.map(row=>[row.area,REGION_NAMES[row.region],money(row.net_sales_php),percent(row.share_pct),row.abc]))
+    table(el<HTMLTableElement>('Table'),['Delivery label','Region','Recorded net sales','Positive-area share','Observed ABC'],view.rows.map(row=>[row.area,REGION_NAMES[row.region],money(row.net_sales_php),percent(row.share_pct),row.abc]),[2,3])
     const actions=el('Actions');actions.replaceChildren()
     const leading=view.rows.filter(row=>row.net_sales_php!==null&&Number(row.net_sales_php)>0).slice(0,3)
     for(const row of leading){
@@ -62,8 +78,8 @@ export function installAreaPriorityPanel(root:HTMLElement){
       actions.append(card)
     }
     if(!leading.length)actions.textContent='Confirm reporting and eligible sales before recommending an area sales target. Missing observations are not zero demand.'
-    table(el<HTMLTableElement>('Changes'),['Delivery label','Supported gross profit','Matching margin revenue','Supported / retained records','Matched months','Prior net','Current net','Change','Growth','Last recorded month'],view.rows.map(row=>[row.area,money(row.gross_profit_php),money(row.margin_revenue_basis_php),row.margin_eligible_records+' / '+row.records,year.value==='all'?'Select a year':row.matched.map(pair=>pair.month).join(', ')||'Unavailable',money(row.previous),money(row.current),money(row.change),percent(row.growth_pct),row.lastRecordedMonth??'Unavailable']))
-    table(el<HTMLTableElement>('Unallocated'),['Raw label','Recorded net sales','Retained records'],view.unresolved.map(row=>[row.area,money(row.net_sales_php),String(row.records)]))
+    table(el<HTMLTableElement>('Changes'),['Delivery label','Supported gross profit','Matching margin revenue','Supported / retained records','Matched months','Prior net','Current net','Change','Growth','Last recorded month'],view.rows.map(row=>[row.area,money(row.gross_profit_php),money(row.margin_revenue_basis_php),row.margin_eligible_records+' / '+row.records,year.value==='all'?'Select a year':row.matched.map(pair=>pair.month).join(', ')||'Unavailable',money(row.previous),money(row.current),money(row.change),percent(row.growth_pct),row.lastRecordedMonth??'Unavailable']),[1,2,3,5,6,7,8])
+    table(el<HTMLTableElement>('Unallocated'),['Raw label','Recorded net sales','Retained records'],view.unresolved.map(row=>[row.area,money(row.net_sales_php),String(row.records)]),[1,2])
     const source=data.regional.source
     el('Source').textContent=`Gold ${source.fact_table} @ ${source.fact_version}; dataset ${source.dataset_id}; mapping ${source.mapping_sha256}; monthly controls ${source.current_monthly_sha256}. Nine delivery-label confirmations are retained; channel labels are not promoted to geography. Financial publication and forecasting remain unapproved.`
     year.disabled=false;region.disabled=false;download.disabled=false
@@ -102,6 +118,10 @@ export function installAreaPriorityPanel(root:HTMLElement){
   const load=async()=>{
     if(disposed||loading)return
     loading=true;loadController?.abort();loadController=new AbortController();const request=++sequence,previousYear=year.value;clear();el('Status').textContent='Loading confirmed area source…'
+    panel.setAttribute('aria-busy', 'true')
+    const metrics = panel.querySelectorAll('.area-review-metrics dd')
+    metrics.forEach(metric => metric.classList.add('skeleton', 'skeleton-value'))
+    appendTableSkeletonRows(el<HTMLTableElement>('Table'), 1)
     void loadSignals(loadController.signal)
     try{
       const value=await getJson<AreaPriorityData>('/api/sales/confirmed-area-priority',{signal:loadController.signal})
@@ -112,7 +132,13 @@ export function installAreaPriorityPanel(root:HTMLElement){
       year.value=previousYear==='all'||years.includes(previousYear)?previousYear:years.at(-1)!
       render()
     }catch{if(!disposed&&request===sequence){clear();el('Status').textContent='Confirmed area review unavailable. Reload to retry; no legacy, local or demonstration values were substituted.'}}
-    finally{if(!disposed&&request===sequence)loading=false}
+    finally {
+      if (!disposed && request === sequence) {
+        loading = false
+        panel.removeAttribute('aria-busy')
+        metrics.forEach(metric => metric.classList.remove('skeleton', 'skeleton-value'))
+      }
+    }
   }
   year.addEventListener('change',render);region.addEventListener('change',render);el('Reload').addEventListener('click',()=>void load())
   download.addEventListener('click',()=>{if(!data||download.disabled)return;const url=URL.createObjectURL(new Blob([areaPriorityCsv(data,year.value,region.value)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-confirmed-areas-${region.value}-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})

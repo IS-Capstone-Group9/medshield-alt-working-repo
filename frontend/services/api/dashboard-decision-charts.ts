@@ -252,7 +252,7 @@ function renderDiseaseDemandChart(root: HTMLElement, data: DashboardData) {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+        legend: { labels: { usePointStyle: true, boxWidth: 8 } },
         tooltip: {
           callbacks: {
             label: (context) => context.dataset.yAxisID === 'sales'
@@ -372,7 +372,7 @@ function renderTerritoryRadarChart(root: HTMLElement, data: DashboardData) {
       maintainAspectRatio: false,
       interaction: { mode: 'nearest', intersect: false },
       plugins: {
-        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+        legend: { labels: { usePointStyle: true, boxWidth: 8 } },
         tooltip: {
           callbacks: {
             label: (context) => `${context.dataset.label}: ${Number(context.raw).toFixed(1)}/100`,

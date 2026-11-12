@@ -11,6 +11,7 @@ import {
   installCommonInteractions,
 } from './dashboard-interactions'
 import { setSalesViewError } from './sales-page-helpers'
+import { appendTableSkeletonRows } from './dashboard-loading'
 import { applyWeatherColumns, weatherProviderLabel } from './weather-view-helpers'
 import { isWeatherApiProvider, populateWeatherYears } from './weather-provider-helpers'
 import { applyScenarioSafetyLabels } from './dashboard-enhancements'
@@ -195,6 +196,7 @@ export function installDashboardEnhancements(
       const cell = table.createTBody().insertRow().insertCell()
       cell.className = 'uploaded-data-empty'
       cell.textContent = 'Loading transactions…'
+      appendTableSkeletonRows(table, 1)
     }
     root.querySelector('#salesDataTableWrap')?.setAttribute('aria-busy', 'true')
     root.querySelector('#salesComputationGrid')?.replaceChildren()

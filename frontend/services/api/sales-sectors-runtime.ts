@@ -7661,7 +7661,7 @@ function renderSalesSectors(error) {
   const canvas=el(canvasId);
   if(!canvas)return;
   const wrap=canvas.closest('.area-chart-wrap');
-  if(wrap)wrap.style.setProperty('height',Math.max(200,Math.min(270,120+rows.length*36))+'px','important');
+  if (wrap) wrap.dataset.chartSize = rows.length <= 3 ? 'small' : 'medium';
   const wrapLabel=text=>{
    const words=String(text).split(/\s+/),lines=[];let line='';
    words.forEach(word=>{if(line&&line.length+word.length+1>15){lines.push(line);line=word;}else line+=(line?' ':'')+word;});
@@ -7679,9 +7679,9 @@ function renderSalesSectors(error) {
      if(!row||selected.datasetIndex!==0)return;
      openDiagnosticDrilldown({product_id:product||undefined,category,sector:canvasId==='sectorBuyerChart'?row.name:cluster,region:canvasId==='sectorRevenueChart'?row.name:region==='All'?undefined:region,label:row.name});
     },
-    scales:{x:{stacked:true,beginAtZero:true,grid:{color:'#E5EBF0'},ticks:{maxTicksLimit:4,font:{size:10},callback:value=>fmtCompact(value)}},
-     y:{stacked:true,grid:{display:false},ticks:{autoSkip:false,font:{size:11},callback:function(value){return wrapLabel(this.getLabelForValue(value));}}}},
-    plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,font:{size:10},padding:12}},
+    scales:{x:{stacked:true,beginAtZero:true,ticks:{maxTicksLimit:4,callback:value=>fmtCompact(value)}},
+     y:{stacked:true,grid:{display:false},ticks:{autoSkip:false,callback:function(value){return wrapLabel(this.getLabelForValue(value));}}}},
+    plugins:{legend:{display:true,labels:{boxWidth:10,boxHeight:10,usePointStyle:true,padding:12}},
      tooltip:{callbacks:{label:context=>context.dataset.label+': '+fmtCurrency(context.raw),footer:items=>items.length?'Net sales: '+fmtCurrency(rows[items[0].dataIndex].revenue):''}}}
    }
   });
@@ -7717,7 +7717,7 @@ function renderSalesSectors(error) {
   let cumulative=0;const paretoRows=[...regionalGroups].sort((left,right)=>right.revenue-left.revenue||left.name.localeCompare(right.name));
   const cumulativeShare=paretoRows.map(row=>{cumulative+=row.revenue;return regionalSharesAvailable?cumulative/regionalRevenue*100:null;});
   el('areaParetoNote').textContent=regionalSharesAvailable?'Cumulative share of selected mapped regional net sales.':'Concentration unavailable: negative regional net totals or a nonpositive total.';
-  new Chart(el('sectorParetoChart'),{data:{labels:paretoRows.map(row=>row.name),datasets:[{type:'bar',label:'Regional-group net sales',data:paretoRows.map(row=>row.revenue),backgroundColor:'#D6E1E9',borderColor:'#7890A2',borderWidth:1,yAxisID:'revenue'},{type:'line',label:'Cumulative share',data:cumulativeShare,borderColor:'#D97706',backgroundColor:'#D97706',pointRadius:3,pointHoverRadius:5,tension:.18,yAxisID:'share'},{type:'line',label:'80% reference',data:paretoRows.map(()=>regionalSharesAvailable?80:null),borderColor:'#9CA3AF',borderDash:[5,5],borderWidth:1,pointRadius:0,yAxisID:'share'}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:25,minRotation:0}},revenue:{type:'linear',position:'left',beginAtZero:true,ticks:{callback:value=>fmtCompact(value)}},share:{type:'linear',position:'right',min:0,max:100,grid:{drawOnChartArea:false},ticks:{callback:value=>value+'%'}}},plugins:{legend:{display:true,position:'bottom'},tooltip:{callbacks:{label:context=>context.dataset.yAxisID==='share'?context.dataset.label+': '+fmtPct(context.raw):context.dataset.label+': '+fmtCurrency(context.raw)}}}}});
+  new Chart(el('sectorParetoChart'),{data:{labels:paretoRows.map(row=>row.name),datasets:[{type:'bar',label:'Regional-group net sales',data:paretoRows.map(row=>row.revenue),backgroundColor:'#D6E1E9',borderColor:'#7890A2',borderWidth:1,yAxisID:'revenue'},{type:'line',label:'Cumulative share',data:cumulativeShare,borderColor:'#D97706',backgroundColor:'#D97706',pointRadius:3,pointHoverRadius:5,tension:.18,yAxisID:'share'},{type:'line',label:'80% reference',data:paretoRows.map(()=>regionalSharesAvailable?80:null),borderColor:'#9CA3AF',borderDash:[5,5],borderWidth:1,pointRadius:0,yAxisID:'share'}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:25,minRotation:0}},revenue:{type:'linear',position:'left',beginAtZero:true,ticks:{callback:value=>fmtCompact(value)}},share:{type:'linear',position:'right',min:0,max:100,grid:{drawOnChartArea:false},ticks:{callback:value=>value+'%'}}},plugins:{legend:{display:true},tooltip:{callbacks:{label:context=>context.dataset.yAxisID==='share'?context.dataset.label+': '+fmtPct(context.raw):context.dataset.label+': '+fmtCurrency(context.raw)}}}}});
  }
 
  const rowsHtml=ranked.map((row,index)=>{

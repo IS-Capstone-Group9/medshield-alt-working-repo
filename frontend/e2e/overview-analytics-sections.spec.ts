@@ -29,30 +29,64 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
-for (const width of [1440, 824, 390]) {
+for (const width of [1440, 1024, 824, 390]) {
   test(`analytics sections align without overflow at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 })
+    // Let the sidebar's viewport transition settle before comparing card heights.
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      for (const animation of document.getAnimations()) {
+        if (animation instanceof CSSTransition) animation.finish()
+      }
+    })
     await expect(page.locator('#overviewAnalyticsSections h2')).toHaveText(['Descriptive', 'Diagnostic', 'Predictive', 'Prescriptive'])
-    const cards = await page.locator('.overview-analytics-card').evaluateAll(nodes => nodes.map(node => {
+    const measureCards = () => page.locator('.overview-analytics-card').evaluateAll(nodes => nodes.map(node => {
       const rect = node.getBoundingClientRect()
-      return { x: rect.x, y: rect.y, right: rect.right, bottom: rect.bottom, padding: getComputedStyle(node).padding }
+      const gridTop = node.parentElement!.getBoundingClientRect().top
+      return { x: rect.x, y: rect.y - gridTop, right: rect.right, bottom: rect.bottom - gridTop, height: rect.height, padding: getComputedStyle(node).padding }
     }))
+    const cards = await measureCards()
     expect(cards.every(card => card.x >= 0 && card.right <= width)).toBe(true)
     expect(cards.every(card => card.padding === '16px')).toBe(true)
+    const grid = page.locator('#overviewAnalyticsSections')
+    await expect(grid).toHaveCSS('align-items', 'start')
+    await expect(grid).toHaveCSS('gap', '16px')
+    await expect(grid.getByRole('button')).toHaveCount(4)
+    await expect(grid.locator('.overview-analytics-detail:visible')).toHaveCount(0)
     if (width >= 1280) {
       expect(new Set(cards.map(card => card.y)).size).toBe(1)
-      expect(new Set(cards.map(card => card.bottom)).size).toBe(1)
+      expect(cards.slice(1).map((card, index) => card.x - cards[index].right)).toEqual([16, 16, 16])
     } else if (width > 900) {
       expect(cards[0].y).toBe(cards[1].y)
-      expect(cards[0].bottom).toBe(cards[1].bottom)
-      expect(cards[2].y - cards[0].bottom).toBe(24)
+      expect(cards[2].y - Math.max(cards[0].bottom, cards[1].bottom)).toBe(16)
     } else {
-      expect(cards[1].y - cards[0].bottom).toBe(20)
+      expect(cards.slice(1).map((card, index) => card.y - cards[index].bottom)).toEqual([16, 16, 16])
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     await page.locator('#overviewAnalyticsSections').screenshot({ path: testInfo.outputPath(`analytics-${width}.png`), style: '.topbar { visibility: hidden !important; }' })
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.screenshot({ path: testInfo.outputPath(`overview-${width}.png`), fullPage: true })
+
+    const toggle = grid.getByRole('button', { name: 'Monthly sales change', exact: true })
+    await toggle.press('Enter')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const detail = grid.getByRole('region', { name: 'Monthly sales change', exact: true })
+    await expect(detail).toBeVisible()
+    await expect(detail.locator('.overview-analytics-actions')).toHaveCSS('margin-top', '0px')
+    const expandedCards = await measureCards()
+    const detailBounds = await detail.evaluate(node => {
+      const rect = node.getBoundingClientRect()
+      const grid = node.parentElement!.getBoundingClientRect()
+      return { y: rect.y - grid.y, width: rect.width, gridWidth: grid.width }
+    })
+    expect(detailBounds.width).toBe(detailBounds.gridWidth)
+    expect(detailBounds.y - Math.max(...expandedCards.filter(card => card.y === expandedCards[1].y).map(card => card.bottom))).toBe(16)
+    expect(expandedCards.map(card => card.height)).toEqual(cards.map(card => card.height))
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+
+    await toggle.press('Enter')
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(detail).toBeHidden()
   })
 }
 
@@ -60,12 +94,17 @@ test('summaries preserve observed zero, gaps, selected scope and unavailable for
   await expect(page.locator('#overviewBaselineChart')).toBeVisible()
   await expect(page.locator('#overview-descriptive-chart')).toBeHidden()
   await expect(page.locator('#overview-diagnostic-chart')).toBeHidden()
-  await page.locator('.overview-chart-detail:has(#overview-descriptive-chart) > summary').press('Enter')
+  const sales = page.getByRole('button', { name: 'Monthly net sales', exact: true })
+  const changes = page.getByRole('button', { name: 'Monthly sales change', exact: true })
+  await sales.press('Enter')
   await expect(page.locator('#overview-descriptive-chart')).toBeVisible()
-  await page.locator('.overview-chart-detail:has(#overview-diagnostic-chart) > summary').press('Enter')
+  await changes.press('Enter')
+  await expect(sales).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('#overview-descriptive-chart')).toBeHidden()
   await expect(page.locator('#overview-diagnostic-chart')).toBeVisible()
-  await page.locator('.overview-chart-detail:has(#overview-prescriptive-chart) > summary').press('Enter')
+  await expect(page.locator('#overview-diagnostic-limit')).toBeVisible()
+  await page.getByRole('button', { name: 'Sales-record coverage', exact: true }).press('Enter')
+  await expect(changes).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('#overview-prescriptive-chart')).toBeVisible()
   const values = await page.evaluate(() => ['descriptive', 'diagnostic'].map(key => {
     const chart = (window as any).Chart.getChart(document.getElementById('overview-' + key + '-chart'))
@@ -86,8 +125,13 @@ test('summaries preserve observed zero, gaps, selected scope and unavailable for
   await expect(page.locator('#overview-descriptive-output')).toContainText('unavailable')
   await expect(page.locator('#overview-prescriptive-output')).toContainText('Restore source evidence')
   await expect(page.locator('#overview-diagnostic-output')).toContainText('No adjacent')
+  await sales.press('Enter')
   await expect(page.locator('#overview-descriptive-chart')).toBeHidden()
+  await expect(page.locator('#overview-descriptive-empty')).toHaveText('Source evidence unavailable for this chart.')
+  await expect(page.locator('#overview-descriptive-empty')).toBeVisible()
+  await changes.press('Enter')
   await expect(page.locator('#overview-diagnostic-chart')).toBeHidden()
+  await expect(page.locator('#overview-diagnostic-empty')).toBeVisible()
 })
 
 test('forecast approval requires identity and failed evidence clears the overview summary', async ({ page }) => {
@@ -113,7 +157,15 @@ test('forecast approval requires identity and failed evidence clears the overvie
 })
 
 test('forecast summary loads in place, labels estimates and clears them on source failure', async ({ page }, testInfo) => {
+  await page.getByRole('button', { name: 'Forecast evidence chart', exact: true }).click()
   await page.evaluate(() => window.addEventListener('medshield:forecast-change', () => {
+    (window as any).setForecastValidationData(null, 'Loading (can take up to a minute)')
+  }, { once: true }))
+  await page.getByRole('button', { name: 'Refresh forecast chart', exact: true }).click()
+  await expect(page.locator('#overview-predictive-output')).toHaveAttribute('aria-busy', 'true')
+  await expect(page.locator('#overview-predictive-empty')).toHaveText('Loading (can take up to a minute)')
+  await expect(page.locator('#overviewForecastChart')).toBeHidden()
+  await page.evaluate(() => {
     const app = window as any
     app.setForecastValidationData({ status: 'retrospective_benchmark_evidence', publication_status: 'unpublished',
       actuals: Array.from({length: 24}, (_, index) => {
@@ -126,11 +178,8 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
           evidence_role: 'unpublished_baseline_estimate', publication_approved: false, activation_allowed: false }],
         backtest: [], metrics: { wape: 20, n: 3 },
       } } } } })
-  }))
-  await page.getByRole('button', { name: 'Refresh forecast chart', exact: true }).click()
+  })
   await expect(page.locator('#page-overview')).toBeVisible()
-  const preview = page.locator('.overview-chart-detail:has(#overviewForecastChart)')
-  if (await preview.getAttribute('open') === null) await preview.locator('> summary').click()
   await expect(page.locator('#overviewForecastChart')).toBeVisible()
   const chart = await page.evaluate(() => {
     const small = (window as any).Chart.getChart('overviewForecastChart')
@@ -157,6 +206,8 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
   await expect(page.locator('#overviewForecastChart')).toBeHidden()
   await expect(page.locator('#overview-predictive-output')).not.toContainText('100 PHP')
   await expect(page.locator('#overview-predictive-output')).toContainText('unavailable')
+  await expect(page.locator('#overview-predictive-empty')).toContainText('unavailable')
+  await expect(page.locator('#overview-predictive-empty')).toBeVisible()
 })
 
 test('diagnostic change excludes the open Philippine month', async ({ page }) => {
@@ -178,17 +229,23 @@ test('actions retain diagnostic scope, navigate by keyboard and do not duplicate
   await page.evaluate(() => window.addEventListener('medshield:diagnostic-open', event => {
     (window as any).capturedDiagnostic = (event as CustomEvent).detail
   }))
-  await page.getByRole('button', { name: 'Investigate recorded change', exact: true }).click()
+  await page.getByRole('button', { name: 'Monthly sales change', exact: true }).press('Enter')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Investigate recorded change', exact: true })).toBeFocused()
+  await page.keyboard.press('Enter')
   expect(await page.evaluate(() => (window as any).capturedDiagnostic)).toMatchObject({ start_date: '2025-01-01', end_date: '2025-04-30' })
+  await page.getByRole('button', { name: 'Forecast evidence chart', exact: true }).click()
   const forecast = page.getByRole('button', { name: 'Review forecasts', exact: true })
   await forecast.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('#page-forecast')).toBeVisible()
   await page.evaluate(() => (window as any).showPage('overview'))
+  await page.getByRole('button', { name: 'Sales-record coverage', exact: true }).click()
   await page.getByRole('button', { name: 'Review planning assumptions', exact: true }).click()
   await expect(page.locator('#page-inventory')).toBeVisible()
   await page.evaluate(() => (window as any).showPage('overview'))
   await expect(page.locator('#overviewAnalyticsSections')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Monthly net sales', exact: true }).click()
   await page.getByRole('button', { name: 'Explore current metrics and trends', exact: true }).click()
   await expect(page.locator('#overviewTrendMeasureSelect')).toBeFocused()
 })

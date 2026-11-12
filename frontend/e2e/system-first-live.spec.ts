@@ -251,6 +251,7 @@ test('live partial-year comparison uses January through September in both years'
 test('live Overview forecast refresh loads separate source-backed evidence',async({page},info)=>{
   test.setTimeout(150000)
   await signInToReadyDashboard(page)
+  await page.getByRole('button',{name:'Forecast evidence chart',exact:true}).click()
   await page.getByRole('button',{name:'Refresh forecast chart',exact:true}).click()
   await expect(page.locator('#overview-predictive-output')).not.toContainText('Forecast evidence unavailable here',{timeout:90000})
   await expect.poll(()=>page.locator('#overviewForecastChart').evaluate(canvas=>{
@@ -258,8 +259,9 @@ test('live Overview forecast refresh loads separate source-backed evidence',asyn
   }),{timeout:90000}).toBe(true)
   await expect(page.locator('#overview-predictive-limit')).toContainText('Overview filters do not change it')
   await page.setViewportSize({width:390,height:844})
-  const card=page.locator('[aria-labelledby="overview-predictive-title"]')
-  await card.screenshot({path:info.outputPath('overview-forecast-mobile.png'),animations:'disabled'})
+  const detail=page.getByRole('region',{name:'Forecast evidence chart',exact:true})
+  await expect(detail.locator('#overviewForecastChart')).toBeVisible()
+  await detail.screenshot({path:info.outputPath('overview-forecast-mobile.png'),animations:'disabled'})
   await writeFile(info.outputPath('overview-forecast.json'),JSON.stringify({live_refresh:true,has_chart:true,independent_scope:true,readout:await page.locator('#overview-predictive-output').innerText(),publication_approval:false},null,2))
 })
 

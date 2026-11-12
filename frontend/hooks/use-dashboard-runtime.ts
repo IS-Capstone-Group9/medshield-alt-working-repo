@@ -129,6 +129,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     // Next renames its local font, so read the resolved family instead of naming it here.
     const chartFont = document.body && typeof window.getComputedStyle === 'function' ? window.getComputedStyle(document.body).fontFamily : ''
     if (chartFont && ChartConstructor.defaults?.font) ChartConstructor.defaults.font.family = chartFont
+    Chart.defaults.color = '#3f6377'
+    Chart.defaults.font.size = 12
+    Chart.defaults.set('scale.ticks', { padding: 8, font: { size: 12 } })
+    Chart.defaults.set('scale.grid', { color: '#e3ecf2' })
+    Chart.defaults.set('plugins.legend', { position: 'top', align: 'end' })
 
     root.innerHTML = MEDSHIELD_MARKUP
     enhanceDashboardContent(root)
@@ -139,11 +144,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     loadingOverlay.setAttribute('aria-live', 'polite')
     loadingOverlay.innerHTML = `
       <div class="dashboard-loading-card">
-        <svg class="dashboard-loading-spinner" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle class="dashboard-loading-spinner-track" cx="24" cy="24" r="19" />
-          <path class="dashboard-loading-spinner-arc" d="M24 5a19 19 0 0 1 19 19" />
-        </svg>
         <strong class="dashboard-loading-title">Loading MedShield</strong>
+        <div class="dashboard-loading-figures" aria-hidden="true">
+          <div class="dashboard-loading-kpis">${'<span class="skeleton"></span>'.repeat(4)}</div>
+          <div class="skeleton dashboard-loading-chart"></div>
+        </div>
       </div>`
     root.appendChild(loadingOverlay)
 
@@ -179,13 +184,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeRegionalSales = () => { disposeAreas(); disposeRegions(); regionalSummary.remove() }
         disposeDecisionBoard = installRegionalDecisionBoard(root)
         disposeAreaPriority = installAreaPriorityPanel(root)
+        disposeSalesStreams = installSalesStreamsPanel(root)
+        disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeHistorical = installHistoricalComparisonPanel(root)
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
         disposeTournamentResearch = installTournamentResearch(root)
         disposeRegionalForecastResearch = installRegionalForecastResearch(root)
-        disposeSalesStreams = installSalesStreamsPanel(root)
-        disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
         disposePageLayout = installDashboardPageLayout(root)
@@ -240,13 +245,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeRegionalSales()
       disposeDecisionBoard()
       disposeAreaPriority()
+      disposeSalesStreams()
+      disposeFamilyAbc()
       disposeHistorical()
       disposeCurrentResearch()
       disposeRollingResearch()
       disposeTournamentResearch()
       disposeRegionalForecastResearch()
-      disposeSalesStreams()
-      disposeFamilyAbc()
       disposeAbcResearch()
       disposeUnitResearch()
       disposePlanningDrafts()

@@ -19,7 +19,7 @@ Read and apply the primary skill before specialist work under the [skill-loading
 
 ## Curriculum and practice
 
-Use the repository [analytics lesson coaching skill](../.skills/analytics-lesson-coaching/SKILL.md). Consult the [lesson review](../lessons/REVIEW.md) before reusing a slide's example or image.
+Use the [coaching skill's source guidance](../.skills/analytics-lesson-coaching/SKILL.md#source-material) before reusing a slide's example or image. Use the checked-in practice cases for coaching that does not depend on a specific deck.
 
 1. Identify a concrete analytical decision or observed worker error. Choose the relevant lesson section rather than loading all decks for every task.
 2. Establish the source meaning, data grain, units, coverage and evidence status using the affected canonical docs. Resolve conflicts in favor of project contracts; retain the lesson's conflicting claim as a correction note.

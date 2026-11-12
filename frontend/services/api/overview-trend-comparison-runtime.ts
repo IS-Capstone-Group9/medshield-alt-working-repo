@@ -147,7 +147,6 @@ function renderOverviewTrendComparison(chart, card) {
   }
   const axisTitle = overviewTrendMeasure === 'both' ? 'Sales and gross profit (₱)' : overviewTrendMeasure === 'profit' ? 'Gross profit (₱)' : 'Net sales (₱)';
   for (const current of [chart]) {
-    const muted = getComputedStyle(card).getPropertyValue('--text-secondary').trim() || '#64748b';
     current.data.datasets.forEach(dataset => {
       // Keep isolated observations visible even when a long series hides its markers.
       dataset.pointRadius = context => {
@@ -159,16 +158,15 @@ function renderOverviewTrendComparison(chart, card) {
       dataset.pointHitRadius = 10;
       dataset.borderWidth = 2;
     });
-    current.options.scales.y = diagnosticAxis(visibleValues, axisTitle, muted, 'left', true);
-    current.options.scales.y.grid = { color: 'rgba(100,116,139,0.12)', drawTicks: false };
+    current.options.scales.y = diagnosticAxis(visibleValues, axisTitle, 'left', true);
+    current.options.scales.y.grid = { drawTicks: false };
     current.options.scales.y.border = { display: false };
-    current.options.scales.x.ticks = { ...current.options.scales.x.ticks, color: muted, autoSkip: true, autoSkipPadding: 20, maxTicksLimit: 5, maxRotation: 0, minRotation: 0 };
+    current.options.scales.x.ticks = { ...current.options.scales.x.ticks, autoSkip: true, autoSkipPadding: 20, maxTicksLimit: 5, maxRotation: 0, minRotation: 0 };
     current.options.scales.x.grid = { display: false };
     current.options.scales.x.border = { display: false };
     current.options.plugins.legend.display = current.data.datasets.filter((_, i) => current.isDatasetVisible(i)).length > 1;
     current.options.plugins.legend.labels.usePointStyle = true;
     current.options.plugins.legend.labels.pointStyle = 'line';
-    current.options.plugins.legend.labels.color = muted;
     current.options.plugins.legend.labels.padding = 18;
     current.options.plugins.legend.labels.filter = item => current.isDatasetVisible(item.datasetIndex);
     current.options.plugins.legend.onClick = () => {};

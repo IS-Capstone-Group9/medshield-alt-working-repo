@@ -129,7 +129,7 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
     chart=new Chart(el<HTMLCanvasElement>('unitResearchChart'),{type:'line',data:{labels:months,datasets:[
       {label:'Recorded ampoules',data:months.map(month=>lookup.get(month)?.actual??null),borderColor:'#335f78',spanGaps:false},
       {label:'Historical baseline',data:months.map(month=>lookup.get(month)?.prediction??null),borderColor:'#a16d33',borderDash:[5,4],spanGaps:false}]},
-      options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'bottom'}},scales:{y:{title:{display:true,text:'Recorded ampoules'}}}}})
+      options:{responsive:true,maintainAspectRatio:false,animation:false,scales:{y:{title:{display:true,text:'Recorded ampoules'}}}}})
     el('unitResearchChartWrap').hidden=false;method.disabled=false
   }
   const render=()=>{

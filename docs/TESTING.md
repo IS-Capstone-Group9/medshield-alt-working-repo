@@ -1,5 +1,87 @@
 # Database migration regressions — 16 October 2026
 
+## Dashboard presentation QA — 10 November 2026
+
+Run the live probe and value sample from `frontend/` with the configured
+loopback frontend and gateway. Use separate external destinations for the
+before and after runs. The probe waits for visible busy states to clear, and
+the sampler waits for the Area readout before capturing its values.
+
+```powershell
+$qaOut = Join-Path ([IO.Path]::GetTempPath()) ('medshield-ui-qa-' + (Get-Date -Format yyyyMMdd-HHmmss))
+$env:MEDSHIELD_QA_OUT = Join-Path $qaOut 'probe'
+$env:MEDSHIELD_SAMPLE_OUT = Join-Path $qaOut 'values'
+node --env-file=.env.e2e.local node_modules/@playwright/test/cli.js test e2e/ui-qa-probe.spec.ts --workers=1 --output="$qaOut\probe-run"
+node --env-file=.env.e2e.local node_modules/@playwright/test/cli.js test e2e/ui-value-sample.spec.ts --workers=1 --output="$qaOut\values-run"
+```
+
+The 10 November run records 90 screenshots before and 90 after across nine
+pages and five widths. The settled probe found 300 card surfaces at 10px with
+no shadows, 620 controls at 36px with 6px corners, and zero mismatches across
+220 measured header/cell pairs. All 12 sampled sets match byte for byte. The
+compact ledger fits at 1024px. The expanded Full Ledger uses its separate
+scroll region, as required by its existing regression case.
+
+All Phase 6 commands ran. TypeScript, lint, generated script bindings and the
+production build passed. Next dev was stopped for the build and restarted with
+`npm run dev`. The fixture group had 35 passes and four pre-existing skips.
+The full live run passed 13 cases. The visual case timed out on finite Chromium
+transitions and passed on focused retry with all 27 captures and the original
+contrast and viewport assertions. The source failure cases cleared stale data
+and recovered after browser-only 503 and network simulations.
+
+Earlier receipts retain the Windows host interruption, transient gateway
+503s, old fixture layout pins, and the premature Area sample that captured
+skeleton rows. The settled retry uses the original before sample and identical
+comparison. Raw screenshots, samples and logs are outside Git in the local
+temporary folder `medshield-ui-qa-20261110-797e5fd3`. See the
+[per-ID audit](UI_QA_AUDIT_20261110.md#verification-result--10-november-2026)
+for the five partially met items.
+
+### Overview analytics disclosures
+
+The authenticated follow-up used the probe and sampler above at 1440px.
+All nine pages had zero horizontal overflow and all 12 sampled sets matched
+byte for byte. A focused check also matched all four Overview readouts,
+scope notes, chart series and the coverage count before and after.
+
+The closed Overview had four controls, down from 13, and measured 210px,
+down from 333px at 1440px. The diagnostic chart widened from 238px to
+1,102px. The open section measured 695px, up from 521px, because the chart
+and scope now occupy their own row. At 1024px and 390px the selected panel
+also spanned the grid with zero horizontal overflow. Enter toggled each
+panel, opening a second closed the first, and Tab reached the detail action.
+
+The affected fixture suite passed 58 cases, including number-free forecast
+loading, unavailable evidence, and geometry at 1440, 1024, 824 and 390px.
+The focused live Overview forecast refresh, TypeScript, lint and generated
+bindings also passed. The production build was not rerun while Next dev
+served the live checks. Screenshots, samples and logs are outside Git in
+the local temporary folder `medshield-overview-qa-20261110-8065a885`.
+
+### Dashboard padding and Product search
+
+The live probe checked all nine dashboard views at 1440, 1024 and 390px
+before and after. All 27 checks had zero document overflow. The 78 regular
+and 51 compact surface observations use the three intended padding
+combinations, down from nine. The Product table header remains 39px at
+1440 and 1024px, and the compact Sales Ledger still fits at 1024px. All
+12 sampled dashboard value sets matched byte for byte.
+
+The focused live Product check verified 12px of horizontal padding, a
+36px control height, solid border and 2px keyboard focus outline. Search
+and paging still work. The placeholder fits at 390, 561, 600, 680, 681,
+1024 and 1440px after moving the stack to 680px. The Forecast dropdown
+width estimates improved but still flag possible truncation for some
+long selected labels.
+
+The 55-case browser group passed after running the narrow-filter case
+with the E2E environment. All eight Product fixtures passed again after
+the breakpoint adjustment. TypeScript, lint and generated bindings
+passed. The production build was not rerun while Next dev was serving.
+Live captures and logs are outside Git in the local temporary folder
+`medshield-padding-qa-20261110-a644c9cb`.
+
 ## Phase 5 integration verification — 6 November 2026
 
 The [Phase 5 commands and receipts](../outputs/improvement_phase5_20261106/README.md) record 67 frontend fixtures, 100 backend cases, 35 offline Python cases and five authenticated live Forecast repetitions passing. Types, lint, generated bindings, loopback cancellation and frozen-study hashes pass. Live login helpers now require MEDSHIELD_E2E_USERNAME and MEDSHIELD_E2E_PASSWORD; no default account or password fallback is allowed. Keep values in temporary process environment variables, never retained files. Direct route checks preserve the initial omitted-field failure and the two-route metadata recovery; fresh numeric repeat equality is separate from inherited older before/after parity. Own source services were stopped; no frontend build ran alongside Next dev.
