@@ -548,13 +548,25 @@ async function salesDetailFilters(input: SalesDetailInput) {
   return {filters, scopeFilters, dates, release, catalog, parameters}
 }
 
+export const LEDGER_EXPORT_CHUNK_ROWS = 8000
+/** The complete ledger can exceed Databricks' 25 MB inline result limit as one statement, so it is read in ordered chunks.
+ *  The ordering ends in a unique key, so chunks neither overlap nor skip; the caller still verifies the full row count. */
+export async function readLedgerInChunks<T>(page: (limit: number, skip: number) => Promise<T[]>, cap: number, chunkRows = LEDGER_EXPORT_CHUNK_ROWS): Promise<T[]> {
+  const collected: T[] = []
+  for (let skip = 0; collected.length <= cap; skip += chunkRows) {
+    const chunk = await page(chunkRows, skip)
+    collected.push(...chunk)
+    if (chunk.length < chunkRows) break
+  }
+  return collected
+}
+
 export async function getDatabricksSalesTransactions(input: SalesDetailInput & {page?: unknown; pageSize?: unknown}, exportAll=false) {
   const page = integerValue(input.page ?? 1, 'page', 1, 100_000)
   const pageSize = exportAll ? 49999 : integerValue(input.pageSize ?? 25, 'page_size', 1, 100)
   const {filters, scopeFilters, dates, release, catalog, parameters} = await salesDetailFilters(input)
   const offset = (page - 1) * pageSize
-  const [countRows, rows, metadata] = await Promise.all([
-    query(`SELECT COUNT(*) AS total_rows FROM ${FACT} WHERE ${filters.where}`, 5, parameters),
+  const ledgerPage = (limit: number, skip: number) =>
     query(`SELECT ${release.original_itemized?'record_kind':"'itemized_sale'"} AS record_kind, calendar_year, source_record_id, ${catalog.product} AS canonical_group_id,
       normalized_area AS raw_area, area_raw AS original_area, ${DIAGNOSTIC_SECTOR} AS sector,
       ${DIAGNOSTIC_REGION} AS region, ${DIAGNOSTIC_TERRITORY} AS territory,
@@ -574,7 +586,10 @@ export async function getDatabricksSalesTransactions(input: SalesDetailInput & {
       CAST(NULL AS STRING) AS source_sheet, source_layout, source_row_number
       FROM ${FACT} WHERE ${filters.where}
       ORDER BY date_delivered DESC, source_workbook, source_record_id
-      LIMIT ${pageSize} OFFSET ${offset}`, pageSize + 1, parameters),
+      LIMIT ${limit} OFFSET ${skip}`, limit + 1, parameters)
+  const [countRows, rows, metadata] = await Promise.all([
+    query(`SELECT COUNT(*) AS total_rows FROM ${FACT} WHERE ${filters.where}`, 5, parameters),
+    exportAll ? readLedgerInChunks(ledgerPage, pageSize) : ledgerPage(pageSize, offset),
     getDatabricksSalesStatus(),
   ])
   const totalRows = numberValue(countRows[0]?.total_rows)

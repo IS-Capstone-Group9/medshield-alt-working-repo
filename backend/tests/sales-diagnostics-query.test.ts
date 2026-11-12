@@ -74,3 +74,23 @@ test('gateway binds exact scope and lineage reads to one release; distinct scope
     }
   }
 })
+
+// ---- complete ledger export is read in ordered chunks (inline result size limit)
+import { readLedgerInChunks } from '../src/databricksDashboard'
+const fakePage = (total: number, calls: Array<[number, number]> = []) => async (limit: number, skip: number) => {
+  calls.push([limit, skip])
+  return Array.from({ length: Math.max(0, Math.min(limit, total - skip)) }, (_, i) => skip + i)
+}
+test('chunked ledger read returns every row once, in order, across chunk boundaries', async () => {
+  for (const total of [0, 1, 7, 8, 9, 15, 16, 17, 23]) {
+    const calls: Array<[number, number]> = []
+    const rows = await readLedgerInChunks(fakePage(total, calls), 49999, 8)
+    assert.deepEqual(rows, Array.from({ length: total }, (_, i) => i), `total ${total}`)
+    assert.equal(calls.length, Math.floor(total / 8) + 1, `queries for ${total}`)  // an exact multiple costs one extra empty probe
+    assert.ok(calls.every(([limit, skip], i) => limit === 8 && skip === i * 8))
+  }
+})
+test('chunked ledger read stops past the cap so the completeness check can refuse it', async () => {
+  const rows = await readLedgerInChunks(fakePage(1000), 20, 8)
+  assert.ok(rows.length > 20 && rows.length < 1000)  // caller sees rows.length !== total and throws; no partial export is built
+})
