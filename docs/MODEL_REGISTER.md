@@ -33,6 +33,17 @@ normalized bias of 5% or less, and the gain present in both halves of the cases.
 | Day-15 mid-month estimate | Bias −5.4%; one registered retry made it −9.6%; final | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | DII and RSI as forecast inputs | No significant association with sales; used as context only | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
 
+## Queued for re-test (registered 12 November 2026)
+
+Retired models with a stated reason to expect a different result on unseen months. Plans are frozen; each runs once at
+least 12 months after September 2026 are loaded ([queue](../outputs/retest_queue_20261112/README.md)). Status today: pending.
+
+| Model | Change from the failed test | Pass rule |
+|---|---|---|
+| ETS | Fitted to routine sales instead of the total | Standard win rule vs mean_6 |
+| 80% prediction ranges | Built on routine sales instead of the total | Coverage 75–85% |
+| TSB | Approved families, discontinued families dropped | Standard win rule vs mean_6 |
+
 ## Research only (shown on the dashboard, labelled "not approved")
 
 | Model | Status |
