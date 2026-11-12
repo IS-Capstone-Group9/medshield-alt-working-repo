@@ -47,3 +47,8 @@ evaluation: 33.9% vs 32.7%, 34.9% vs 36.9%, 46.1% vs 41.9%, all with bias below 
 One new candidate passes its rule: a **day-20 mid-month estimate** of the total (28.8% vs 41.8% WAPE, −2.3% bias).
 It is a nowcast, not a forecast, and needs timely data entry to be usable. Unit forecasts and alternative routine methods do
 not help with current data. Nothing is activated.
+
+## Day-15 retry (one pre-registered attempt, final)
+
+`day15_retry.py` (registration SHA-256 `431c3d25…`) divided the day-15 estimate by a rolling 12-month median bias. It made
+bias worse (−9.6% vs −5.4%) and WAPE 29.5% vs 27.8%. **Not met; the day-15 estimate is retired.**
