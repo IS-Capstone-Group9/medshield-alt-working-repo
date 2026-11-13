@@ -19,19 +19,38 @@ normalized bias of 5% or less, and the gain present in both halves of the cases.
 | Day-20 mid-month estimate | Estimate of the current month's total | 28.8% vs 41.8% WAPE, bias −2.3%; passed | Not on dashboard; needs timely sales entry | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | Large-order frequency | Stock and cash readiness, not prediction | Brier 5.8–9.5% better than all-history; narrow pass, amounts unpredictable | Forecast page | [patterns](../outputs/large_order_patterns_20261111/README.md) |
 
+## Comparison benchmarks (in use, as comparators only)
+
+These failed as forecasters, but their job in the evaluation is to be compared against. Each supports only the claim
+listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_accuracy_table_20261106/README.md).
+
+| Benchmark | Result | Claim it supports |
+|---|---|---|
+| Seasonal naive | 68.6% WAPE vs 49.7% for mean_6 | Seasonality is too weak to forecast from |
+| Last value, 12-month mean, 6-month median, simple combinations, routine-sales alternatives | None beat mean_6 under the win rule | The reference was not cherry-picked |
+| SARIMA | 63.3–76.9% WAPE | Classical seasonal models do not beat a simple average here |
+| Ridge, HistGBDT | 77.3–85.2% WAPE, the highest | Machine learning needs more history than 81 months |
+
+## Waiting for data
+
+| Model | Result so far | Needs |
+|---|---|---|
+| Hierarchical reconciliation | No change while every level uses mean_6 | New months with different methods per level |
+| Company-level 80% prediction ranges | 69–71% coverage (rule 75–85%) | New months (routine version queued as R2) |
+| Unit (quantity) forecasts | 18% worse than pesos | Verified units and pack sizes |
+| TSB for intermittent products | Worse than mean_6 at label and family level | New months (family version queued as R3) |
+
 ## Retired
 
 | Model | Result | Evidence |
 |---|---|---|
-| Split forecast (routine plus large orders) for the total | Total not better than mean_6 at leads 1/3/6 | [D3](../outputs/large_document_split_20261111/README.md) |
-| Seasonal naive, ETS, SARIMA, Ridge, HistGBDT and other tournament recipes | None met the win rule; ML had the highest error | [accuracy table](../outputs/model_accuracy_table_20261106/README.md) |
-| Routine-sales methods (median_6, SES, combination) | Did not beat mean_6 on evaluation | [round 2](../outputs/accuracy_round2_20261111/README.md) |
-| TSB for intermittent products | Worse than mean_6 at label and family level | [models 1–5](../outputs/models_1_to_5_20261111/README.md), [family rerun](../outputs/family_rerun_20261111/README.md) |
-| Unit (quantity) forecasts | 18% worse than pesos; pack meaning unverified | [round 2](../outputs/accuracy_round2_20261111/README.md) |
-| Hierarchical reconciliation | No change: mean_6 forecasts already add up | [models 1–5](../outputs/models_1_to_5_20261111/README.md) |
-| Company-level 80% prediction ranges | 69–71% coverage (rule 75–85%) | [models 1–5](../outputs/models_1_to_5_20261111/README.md) |
+| Split forecast (routine plus large orders) for the total | Total not better than mean_6 at leads 1/3/6; the split itself is in use | [D3](../outputs/large_document_split_20261111/README.md) |
 | Day-15 mid-month estimate | Bias −5.4%; one registered retry made it −9.6%; final | [round 2](../outputs/accuracy_round2_20261111/README.md) |
-| DII and RSI as forecast inputs | No significant association with sales; used as context only | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
+| DII and RSI as forecast inputs | No significant association with sales; RSI is used as territory context | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
+
+**DII vs disease-linked medicine units** (decision 016): not testable. 4 territory-months with linked units for dengue,
+0 for the other diseases (60 required). Needs generic names for brand labels and delivery locations for Government and
+Hospital orders. [Test](../outputs/disease_units_test_20261112/README.md).
 
 ## Queued for re-test (registered 12 November 2026)
 

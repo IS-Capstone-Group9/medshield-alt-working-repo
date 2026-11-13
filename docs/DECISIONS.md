@@ -176,3 +176,13 @@ v1.1 48/48 on the sample). It is **not** expert-validated: catalog owner confirm
 SHA-256 `8b96ff67…edcf`); `GET /api/sales/family-abc-xyz` classifies 2025 Gold sales by family and returns 503 if the row
 is missing, changed or a Gold label is unmapped. Handling notes are suggestions; no stock rule, forecast or procurement
 approval follows. Gold, the product master and existing models are unchanged.
+
+## 016. DOH territory mapping approved for analysis
+
+**Decision (12 November 2026, Adrian):** the DOH disease rows in `territory_signal_monthly_v2` (release
+`5df98130b9ec13ef`) and the derived DII (reported cases per 100,000, PSA mid-year population) are approved for
+**analysis use**, matching the scope of decision 012 for weather.
+
+**Consequence:** DII may be used in offline, pre-registered analysis. It does not approve a forecast input, a dashboard
+display, or any business decision; the source audit tables are not rewritten. Disease-to-medicine links used in tests are
+stated assumptions for adviser confirmation, not clinical findings.

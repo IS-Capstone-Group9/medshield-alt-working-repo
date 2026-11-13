@@ -1,0 +1,89 @@
+# Defense guide: models and results
+
+For the MedShield team presenting to the capstone panel. Every figure here is in the model register and the evidence
+packets; quote them as written.
+
+## The core message (memorize this)
+
+> We built a decision-support system that tells MedShield what its sales data can and cannot support. We tested 37 models
+> and methods against rules we fixed before testing. Simple methods won, data quality mattered more than model choice, and
+> the system only shows results that passed.
+
+## 60-second summary
+
+1. **The problem:** MedShield needs to plan inventory under seasonal disease surges, using ten years of sales records.
+2. **What we found:** from 2020 to 2026, 231 large institutional orders, 2.6% of documents, carry 44.6% of sales. They make monthly totals
+   irregular, so no model reaches the 10–15% error target. The best forecast before the month is about 49% error.
+3. **What works:** separating routine sales (37% error) from large orders; a day-20 estimate that cuts error from 41.8% to
+   28.8%; grouping product names into families, which raised classification stability from 52% to 82%.
+4. **How we kept it honest:** every pass/fail rule was set before testing; failed models were retired, not retuned; the
+   dashboard shows an explicit "unavailable" state instead of substitute data.
+5. **What it delivers:** an integrated dashboard covering all five objectives, with 643 automated tests and CI passing.
+
+## Likely questions and answers
+
+**"Why didn't you use more advanced models like machine learning?"**
+We did. Ridge regression and gradient boosting had the highest error, 77–85%, against 49.7% for a 6-month average. With 81
+monthly data points, ML has too little history. We keep them as benchmarks because they prove complexity doesn't help here.
+
+**"Your accuracy is low. Is the system useful?"**
+The error comes from the data, not the method: erratic high-value product families carry 73% of sales. The system is useful
+because it separates what can be planned (routine sales, 37% error; the current month by day 20, 29%) from what can't
+(large orders, which need readiness, not forecasts). Showing the limit honestly is part of decision support.
+
+**"How did you choose your models? Isn't picking the best one cherry-picking?"**
+We used a four-gate funnel with rules fixed in advance: valid data, beat the benchmark, bias within 5% and stable in both
+halves, and answers an objective. Models were eliminated by those rules, never by choosing the top score. The rules were
+saved with a fingerprint before each test ran.
+
+**"Why call failed models 'benchmarks'? Isn't that spin?"**
+Each benchmark supports one stated claim only. Seasonal naive at 68.6% error shows seasonality is weak. We never claim it
+forecasts our sales. Using comparison models this way is standard practice in forecast evaluation.
+
+**"Your data starts in 2017, so why do forecasts start in 2020?"**
+The descriptive analysis uses all of 2017–2026. All ten missing months fall before 2020, and forecast methods need
+consecutive months. We don't fill gaps with zeros, because that would invent sales that didn't happen.
+
+**"These results are on months you'd already seen. How do you know they'll hold?"**
+We don't claim they will. All forecast results are labelled retrospective. A forward test on unseen months is built and
+registered, but no sales after September 2026 have arrived. Five candidates are queued to be tested once 12 new months exist.
+
+**"Did you use the weather and disease data?"**
+Yes. Rainfall severity is shown as territory context. Disease and rainfall showed no link to monthly peso sales. A
+targeted test against units of disease-linked medicines wasn't feasible: medicines are recorded by brand, and most of those
+sales go to Government and Hospital buyers with no delivery location. We report that as a limitation with a clear fix.
+
+**"How do you know the product-family grouping is right?"**
+Two checks. A random-grouping test: the families scored 82% against 60% for random groups of the same sizes. And a review
+of 50 sampled families: 95.8% correct, 100% after two fixes. It is not yet confirmed by the client's catalog owner, which we
+state as a limitation.
+
+**"Are the EOQ and reorder-point results real stock policy?"**
+No. They are correct calculations on inputs the user enters. MedShield has no inventory data in the system, so they are
+planning scenarios. We don't claim reduced stockouts or expiry.
+
+**"What would you do with more time or data?"**
+Three things, in order: generic names for product brands; delivery locations for Government and Hospital orders; and new
+monthly sales to run the queued forward tests. Each one unlocks a specific retired or waiting model.
+
+## Things to avoid saying
+
+- "Our model predicts sales with X% accuracy." Say "error" and "retrospective".
+- "The model recommends buying..." Nothing in the system authorizes procurement.
+- "Seasonal naive is one of our models." Say it is a benchmark.
+- "Disease drives our sales." The data doesn't show that.
+- "We improved accuracy by 42%." The correct figure is 31% (41.8% to 28.8% on the same months).
+
+## Numbers to have ready
+
+| Figure | Value |
+|---|---|
+| Net sales analysed | ₱638,015,351.53, 39,286 lines, Jan 2017 – Sep 2026 |
+| Months recorded | 107 of 117; forecast window 81 consecutive months from Jan 2020 |
+| Large orders | 2020–2026: 231 documents ≥ ₱500,000 = 2.6% of documents, 44.6% of sales. Full history 2017–2026 (dashboard): 267 documents, 40.0% of sales |
+| Monthly forecast error | 49.7% total; 36.7% routine sales |
+| Day-20 estimate | 28.8% vs 41.8%, bias −2.3% |
+| Family ABC–XYZ stability | 82% vs 52% labels, 60% random |
+| Erratic high-value families | 91 families, 72.8% of 2025 sales |
+| Models assessed | 37; 22 reliable in their role; 20 integrated |
+| Tests | 643 gateway tests; CI 12/12 |

@@ -12,9 +12,30 @@ Every confirmatory test was pre-registered: the method, parameters, evaluation m
 hashed before any result was computed. The standard rule required a 90% block-bootstrap interval of the paired error
 difference wholly below zero, absolute bias of 5% or less, and the improvement present in both halves of the evaluation
 period. Because all months had been inspected by earlier studies, results are retrospective; the exploratory search in
-Section 4.6 selected methods at each forecast date using only errors known at that date.
+Section 4.7 selected methods at each forecast date using only errors known at that date.
 
-## 4.2 Baseline: simple averages are hard to beat
+## 4.2 Sales structure (SO1)
+
+Eight descriptive views were computed directly from the itemized records, January 2017 to September 2026 (2026 covers
+January to September); each is a count or ratio with no estimation.
+
+| View | Finding |
+|---|---|
+| Order size | The median delivery document rose from ₱3,150 (2017) to ₱15,260 (2026). Documents of ₱500,000 or more grew from 0% of sales (2017) to 49% (2025) and 60% (January–September 2026) |
+| Buyer channel mix | Government and Hospital labels carry most sales since 2019, but the split swings, for example Government 69% in 2023 and 19% in 2024 |
+| Category mix and margin | Medicine is 64–85% of sales each year; its recorded gross margin fell from 73.4% (2019) to 51.5% (2025) |
+| Portfolio change | 23–55% of each year's sales comes from product families with no sales the year before |
+| Concentration | Top-10 family share ranges from 22% (2023) to 42% (2026); every year is unconcentrated (HHI below 1,500) |
+| Returns and adjustments | At most 2.2% of sales (2020), near zero since |
+| Discounts | Fell from 1.7% of gross sales (2018) to 0.2% (2026) |
+| Within-month timing | By day 20, the median month has delivered 59–74% of its sales, except 2025 (36%) |
+
+The order-size shift is the descriptive counterpart of the forecasting result in Section 4.4: MedShield moved from many
+small orders to fewer, larger institutional ones, which makes monthly totals harder to predict. Channel labels follow
+source-workbook conventions that changed between years, and margin uses only rows whose cost and sales pass quality
+checks, before operating expenses.
+
+## 4.3 Baseline: simple averages are hard to beat
 
 Across a tournament of fifteen methods (simple averages, seasonal naive, ETS, SARIMA, Ridge regression and gradient
 boosting), no method met the pre-registered rule against the six-month mean (mean_6). Company-level WAPE ranged from
@@ -23,7 +44,7 @@ boosting), no method met the pre-registered rule against the six-month mean (mea
 WAPE with −10.8% bias. Accuracy is much higher in the CALABARZON regional series (24.9–31.7% WAPE), where sales are less
 dominated by single large orders.
 
-## 4.3 The source of error: large institutional orders
+## 4.4 The source of error: large institutional orders
 
 A decomposition of monthly variance showed that document size, not document count, explains 77% of the variation in
 log monthly sales. The 231 delivery documents of ₱500,000 or more (2.6% of documents) carry 44.6% of net sales. Removing
@@ -33,7 +54,7 @@ rebuilding the total from routine forecasts plus a large-order allowance did not
 frequency analysis showed large orders arrived in 71% of recent months for Government and Hospital buyers, but timing was
 only weakly predictable (Brier score 5.8–9.5% better than the long-run rate) and amounts were not (84–95% WAPE).
 
-## 4.4 Data quality outweighed model choice
+## 4.5 Data quality outweighed model choice
 
 Product-level analysis was initially limited by label churn: 35–61% of top-value product labels each year were new. A
 rule-based product-family mapping grouped 5,623 labels into 3,508 families. At family level, the share of top steady
@@ -46,7 +67,7 @@ although TSB still did not beat mean_6.
 The 2025 family ABC–XYZ classification shows why total sales resist forecasting: 91 high-value families with erratic
 monthly sales carry 72.8% of net sales, while only 8 steady high-value families (3.4%) suit automatic reorder rules.
 
-## 4.5 The largest accuracy gain: day-level data
+## 4.6 The largest accuracy gain: day-level data
 
 Delivery dates allow an estimate of the current month before it closes. A blend of month-to-date sales, scaled by the
 usual share delivered by that day, and the six-month mean, with the blend weight fixed on 2022–2023 data, was evaluated on
@@ -55,7 +76,7 @@ WAPE and −24.2% bias for the forecast available before the month (a 31% reduct
 day-15 estimate was similarly accurate (27.8%) but missed the bias limit (−5.4%); its single registered retry worsened
 bias to −9.6%, and it was retired.
 
-## 4.6 Exploratory search for well-fitting models
+## 4.7 Exploratory search for well-fitting models
 
 Fourteen methods and four selection or blending schemes were compared with no-hindsight selection on 2022–2026 targets.
 Gains over mean_6 were modest:
@@ -70,14 +91,27 @@ Gains over mean_6 were modest:
 ETS, Theta, trend extrapolation and automatic method selection added little or increased bias. These figures are
 exploratory; the blend and the growth-adjusted mean are queued for confirmation on new months.
 
-## 4.7 Model status
+## 4.8 Model selection
 
-Of all models assessed, five are in use because they passed their pre-registered rules: the six-month mean as the
-reference forecast, family ABC–XYZ, per-family safety stock at a 95% service level (96.2% achieved, though buffers average
-about 2.3 times the forecast), the day-20 estimate, and large-order frequency for readiness. Failed models were retired
-rather than retuned. Five candidates (ETS and prediction ranges on routine sales, TSB on approved families, the routine
-blend, and the growth-adjusted budget mean) are registered for one confirmatory test once twelve months beyond September
-2026 are available.
+Models were selected through a four-gate funnel with criteria fixed before testing: (1) valid data exists for the
+model's target; (2) the model beats the six-month mean under the pre-registered win rule; (3) absolute bias is at most 5%
+and the gain holds in both halves of the evaluation period; (4) the model answers a specific objective and the system can
+serve it with provenance. Models were eliminated by these rules, never by choosing the best score on inspected months.
+
+Of 37 models and methods assessed, 22 are reliable, defensible and meaningful in the role they are used for, and 20 of
+these are part of the integrated system or its evaluation. The selected model per job is: financial summaries and
+matched-period year-over-year (SO1); STL as a seasonality diagnostic (SO1); Pareto/ABC and family ABC–XYZ (SO2); the
+six-month mean as the monthly forecast, the day-20 estimate for the current month, and large-order frequency for readiness
+(SO3); per-family safety stock and the EOQ, reorder-point, allocation and FEFO scenarios (SO4); and the integrated
+dashboard (SO5).
+
+Models that failed as forecasters but were evaluated on identical cases serve as comparison benchmarks, each supporting
+one claim: seasonal naive (68.6% WAPE) shows seasonality is too weak to forecast from; nearby simple rules show the
+reference was not cherry-picked; SARIMA (63.3–76.9%) and machine-learning models (77.3–85.2%) show that added complexity
+does not help on 81 monthly observations. Three models have no remaining role and are retired: the split total forecast,
+the day-15 estimate, and disease or rainfall indices as forecast inputs. A test of disease intensity against units of
+disease-linked medicines was not feasible, because medicines are recorded by brand and most such sales lack a delivery
+location. Five candidates are registered for one confirmatory test once twelve months beyond September 2026 exist.
 
 # Chapter 5. Limitations
 
