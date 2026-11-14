@@ -91,6 +91,14 @@ We tested it. June, February and September look higher, but the test gives p = 0
 Each month is compared with the 12 months before it. Of 15 unusually high months, 11 were mainly large orders, and routine
 spikes were usually new products. It also found a data gap: December 2017 is nearly empty.
 
+**"You collected disease data. Did you really test it properly?"**
+Yes, at three levels. Brands, product families, and finally therapeutic categories: we grouped the top 200 products
+into antibacterials, fever medicines, respiratory, vaccines and so on, and matched them to nine DOH diseases, in our
+regions and nationally. None of 64 tests held up after correcting for multiple tests. The best pairs made medical sense
+(COVID-19 and enoxaparin, typhoid and antibacterials, dengue and fever medicines), so there may be a weak link, but our
+five years of data can't confirm it. The literature finds the link in retail pharmacy sales; MedShield sells to
+hospitals and government offices that buy in batches, which is the likely reason.
+
 **"Do new products last?"**
 Mostly not. Of new product lines since 2020, about 1 in 4 still sells in its second year, and half sell in one month
 only. But there is an early sign: a product that sells in at least 3 of its first 6 months survives at 52% against 19%,
@@ -125,6 +133,7 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Readiness estimates | Chance: Brier 0.216 vs 0.25 coin flip; range coverage 83% / 73%, misses all on the high side |
 | Readiness reserve | Selected rule (p90, last 12 months) 69.7% coverage vs 70% bar: failed; trade-off table only |
 | Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
+| Category disease test | 9 DOH diseases × categories, 64 tests: 0 supported after Holm; best COVID-19 → enoxaparin ρ 0.34; 0 of 18 categories seasonal |
 | Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
 | Models assessed | 37; 22 reliable in their role; 20 integrated |
 | Tests | 643 gateway tests; CI 12/12 |

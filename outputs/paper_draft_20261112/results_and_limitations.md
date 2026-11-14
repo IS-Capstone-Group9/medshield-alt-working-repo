@@ -177,6 +177,26 @@ WAPE and −24.2% bias for the forecast available before the month (a 31% reduct
 day-15 estimate was similarly accurate (27.8%) but missed the bias limit (−5.4%); its single registered retry worsened
 bias to −9.6%, and it was retired.
 
+### 4.6.1 Disease and therapeutic categories
+
+Earlier tests of the disease link used brands and product families. To give the hypothesis its strongest fair test,
+the top 200 product families (68.7% of sales) were mapped to therapeutic categories from their label names, strengths
+and forms (174 with high or medium confidence; candidate, not verified against FDA registrations). The mapping shows
+that programme and hospital products (vaccines and immune sera 10.3%, obstetric 4.4%, critical care, anaesthetics,
+anticoagulants) carry 27.8% of sales, infection-related categories 20.7% (antibacterials 17.1%), and chronic-disease
+categories only 4.6%. Nine DOH diseases were matched in advance to plausible categories (ILI and SARI to respiratory and
+antibacterial medicines; COVID-19 to PPE, critical care and anticoagulants; dengue and chikungunya to fever and pain
+medicines; typhoid, diarrhoeal disease and leptospirosis to antibacterials; rabies to vaccines and immune sera). Each pair
+was tested on month-to-month changes in routine sales, 2021–2025, in MedShield's regions and nationally, at the same
+month and one month later (`outputs/category_disease_test_20261115/`; rules fixed before running).
+
+None of the 64 tests was supported after Holm correction. The strongest pairs were medically plausible (COVID-19 to
+enoxaparin one month later, ρ = 0.34, raw p = 0.005; typhoid to antibacterials, ρ = 0.26; dengue to fever medicines,
+ρ = 0.25), but none survived correction. No category's routine sales were seasonal (0 of 18, smallest raw p = 0.12). The
+disease link has therefore been tested at brand, family and category level with the same result. This contrasts with
+retail studies, where over-the-counter sales track disease within weeks, and is consistent with institutional buyers
+purchasing in batches for stock and programmes.
+
 ## 4.7 Exploratory search for well-fitting models
 
 Fourteen methods and four selection or blending schemes were compared with no-hindsight selection on 2022–2026 targets.

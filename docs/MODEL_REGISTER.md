@@ -58,6 +58,7 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Day-15 mid-month estimate | Bias −5.4%; one registered retry made it −9.6%; final | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | DII and RSI as forecast inputs | No significant association with sales; RSI is used as territory context | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
 | Large-order readiness reserve (90th percentile of last 12 months; 15 Nov) | 69.7% coverage on 2024–2026 vs 70% rule; kept only as a user-chosen trade-off table, no default amount | [readiness](../outputs/readiness_sizing_20261115/README.md) |
+| Disease link at therapeutic-category level (15 Nov) | 9 DOH diseases, 64 pre-registered tests, 0 supported after Holm (best COVID-19 → anticoagulants ρ 0.34, raw p 0.005); no category seasonal (0 of 18) | [category test](../outputs/category_disease_test_20261115/README.md) |
 | Calendar timing of large orders (15 Nov) | Within-year permutation test p = 0.134 (rule p < 0.05) | [profile](../outputs/large_order_profile_20261115/README.md) |
 
 **DII vs disease-linked medicine units** (decision 016): not testable. 4 territory-months with linked units for dengue,
