@@ -72,6 +72,19 @@ drop may be smaller. We describe the change; we don't judge the business.
 Large orders and new products. In January–September 2026, sales rose ₱75.7M: large orders +₱51.0M, new product families
 +₱36.2M, and the same routine products only +₱0.7M. That is why we plan for big orders instead of forecasting them.
 
+**"If you can't forecast large orders, what good is the system for them?"**
+We describe them so MedShield can be ready. Since 2025 there has been a large order almost every month (20 of 21). A month
+with large orders is typically ₱3M, and 1 in 10 goes above ₱9M. The products change too much to pre-stock, so readiness
+means cash, supplier access and delivery capacity. Our history-based estimates passed their tests narrowly but run low,
+so we present them as a floor, not a prediction.
+
+**"Is there a season for large orders?"**
+We tested it. June, February and September look higher, but the test gives p = 0.134, so we don't claim a season.
+
+**"How do you spot an unusual month?"**
+Each month is compared with the 12 months before it. Of 15 unusually high months, 11 were mainly large orders, and routine
+spikes were usually new products. It also found a data gap: December 2017 is nearly empty.
+
 **"What would you do with more time or data?"**
 Three things, in order: generic names for product brands; delivery locations for Government and Hospital orders; and new
 monthly sales to run the queued forward tests. Each one unlocks a specific retired or waiting model.
@@ -97,5 +110,8 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Erratic high-value families | 91 families, 72.8% of 2025 sales |
 | Margin 2019 → 2025 | 70.7% → 49.4%; by family mix −17.1 pts, rate −4.2 pts; cost coverage 65.9% vs 90.3% |
 | 2026 growth (Jan–Sep vs 2025) | +₱75.7M: large orders +₱51.0M, new families +₱36.2M, continuing +₱0.7M, lost −₱12.2M |
+| Large-order profile | 20 of 21 months since Jan 2025 had one; typical month ₱3.0M (80% range ₱0.8–9.0M); no calendar pattern (p = 0.134) |
+| Readiness estimates | Chance: Brier 0.216 vs 0.25 coin flip; range coverage 83% / 73%, misses all on the high side |
+| Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
 | Models assessed | 37; 22 reliable in their role; 20 integrated |
 | Tests | 643 gateway tests; CI 12/12 |

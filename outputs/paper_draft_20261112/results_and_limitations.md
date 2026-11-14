@@ -73,6 +73,18 @@ Section 4.4: from steady sales of established, high-margin products to tender-dr
 supports SO1 (explain what drives sales) and is the reason the system treats large orders as a readiness question rather
 than a forecasting one.
 
+### 4.2.2 Unusual months
+
+Each recorded month was compared with the median of the 12 recorded months before it and flagged when it lay at least 3
+robust standard deviations (1.4826 × MAD) away (`outputs/unusual_months_20261115/`; rule fixed before running). Each
+flagged month's gap was split into large orders and routine sales by family. Of 101 scorable months, 16 were flagged in
+total sales. One was a data gap: December 2017 holds only ₱3,900 against a usual ₱2.4M and should be treated as missing.
+Of the 15 unusually high months, 11 were explained mainly by large orders, and 5 fell in 2025. In routine sales,
+13 months were flagged. The spikes were usually driven by newly introduced products (for example pandemic supplies in
+July–August 2021, and CUROXIM, MONOWEL, GENVAC B and EPOGEN in 2025). The two unusually low months, October and November
+2024, were spread across many products, consistent with the 2024 losses in Section 4.2.1. The flags are retrospective
+descriptions, not alerts.
+
 ## 4.3 Baseline: simple averages are hard to beat
 
 Across a tournament of fifteen methods (simple averages, seasonal naive, ETS, SARIMA, Ridge regression and gradient
@@ -91,6 +103,30 @@ WAPE of 36.7–38.4% against 49.7%. Large orders on their own were not predictab
 rebuilding the total from routine forecasts plus a large-order allowance did not beat mean_6 (50.8–58.0%). A
 frequency analysis showed large orders arrived in 71% of recent months for Government and Hospital buyers, but timing was
 only weakly predictable (Brier score 5.8–9.5% better than the long-run rate) and amounts were not (84–95% WAPE).
+
+### 4.4.1 Large-order profile: planning for readiness
+
+Since large orders cannot be forecast, a separate pre-registered analysis described how they behave
+(`outputs/large_order_profile_20261115/`; all 267 documents of ₱500,000 or more, 2017 to September 2026).
+
+- **Frequency.** Large orders were occasional until 2024 (3 of 12 months) and became a monthly event afterwards: 20 of
+  the 21 months from January 2025 had at least one, and January–September 2026 has 74 large documents, more than any full
+  year. Their share of sales rose from 16% (2018) to 60% (2026).
+- **Size.** A typical document is ₱846k (90th percentile ₱1.56M, maximum ₱4.89M). A month with large orders typically
+  has 3 documents totalling ₱3.0M, with 80% of such months between ₱0.8M and ₱9.0M.
+- **Timing.** Calendar-month differences were not reliable (within-year permutation test, p = 0.134 against a 0.05 rule).
+- **Content.** Large orders spanned 1,001 product families; the top 10 carry only 28.5% of their value, and only 29–48%
+  of each year's large-order value was in families seen in earlier large orders. Pre-stocking specific products is
+  therefore not supported.
+
+Two history-based readiness estimates were forward-tested from January 2021, each using only earlier months. The chance
+of at least one large order next month (long-run share, selected on 2021–2023) scored a Brier score of 0.216 on 2024 to
+September 2026 against 0.25 for a coin flip, predicting 61% against 70% observed. The range of next month's large-order
+total (10th to 90th percentile of the previous 24 months) contained the actual value in 83% (2021–2023) and 73% (2024–2026)
+of months, inside the pre-registered 70–90% band. Both pass narrowly and both run low: all 15 range misses were above
+the range, and the unselected last-12-months share would have scored better on the holdout (0.161), which we report
+without switching. These estimates are kept as benchmarks that give a floor for readiness. Readiness is framed as
+working capital, supplier access and delivery capacity sized to the large-order range, not as stock of specific products.
 
 ## 4.5 Data quality outweighed model choice
 
