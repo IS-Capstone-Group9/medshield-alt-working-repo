@@ -30,6 +30,16 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Last value, 12-month mean, 6-month median, simple combinations, routine-sales alternatives | None beat mean_6 under the win rule | The reference was not cherry-picked |
 | SARIMA | 63.3–76.9% WAPE | Classical seasonal models do not beat a simple average here |
 | Ridge, HistGBDT | 77.3–85.2% WAPE, the highest | Machine learning needs more history than 81 months |
+| Large-order chance (long-run share since 2020; added 15 Nov) | Holdout 2024–2026: Brier 0.216 vs 0.25 coin flip; predicted 61% vs 70% observed; narrow pass | A floor for the chance of a large order next month ([profile](../outputs/large_order_profile_20261115/README.md)) |
+| Large-order range (10th–90th percentile of last 24 months; added 15 Nov) | Coverage 83% (2021–2023) and 73% (2024–2026), rule 70–90%; all 15 misses above the range | A floor for next month's large-order value ([profile](../outputs/large_order_profile_20261115/README.md)) |
+
+## Diagnostic rules (descriptive, no forecast claim; added 15 November 2026)
+
+| Rule | Result | Claim it supports |
+|---|---|---|
+| Margin mix/rate split and yearly sales-change bridge | Exact accounting identities; family mix −17.1 pts of the −21.3 pt margin fall (2019–2025) | Why margin fell and where growth came from ([breakdowns](../outputs/diagnostic_breakdowns_20261115/README.md)) |
+| Unusual-month flag (robust z ≥ 3 against the previous 12 recorded months) | 16 of 101 months flagged; 11 of 15 high months mainly large orders; December 2017 data gap | Which past months were unusual and why; not an alert ([unusual months](../outputs/unusual_months_20261115/README.md)) |
+| New-product early signal (sold in ≥ 3 of first 6 months) | Year-2 survival 52% vs 19%, same direction in 5 of 5 cohorts | Early repeat sales mark products more likely to last; not a calibrated forecast ([survival](../outputs/product_survival_20261115/README.md)) |
 
 ## Waiting for data
 
@@ -47,6 +57,8 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Split forecast (routine plus large orders) for the total | Total not better than mean_6 at leads 1/3/6; the split itself is in use | [D3](../outputs/large_document_split_20261111/README.md) |
 | Day-15 mid-month estimate | Bias −5.4%; one registered retry made it −9.6%; final | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | DII and RSI as forecast inputs | No significant association with sales; RSI is used as territory context | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
+| Large-order readiness reserve (90th percentile of last 12 months; 15 Nov) | 69.7% coverage on 2024–2026 vs 70% rule; kept only as a user-chosen trade-off table, no default amount | [readiness](../outputs/readiness_sizing_20261115/README.md) |
+| Calendar timing of large orders (15 Nov) | Within-year permutation test p = 0.134 (rule p < 0.05) | [profile](../outputs/large_order_profile_20261115/README.md) |
 
 **DII vs disease-linked medicine units** (decision 016): not testable. 4 territory-months with linked units for dengue,
 0 for the other diseases (60 required). Needs generic names for brand labels and delivery locations for Government and
