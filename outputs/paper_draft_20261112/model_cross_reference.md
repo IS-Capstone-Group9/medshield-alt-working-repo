@@ -1,7 +1,9 @@
 # Model and formula cross-reference
 
-MedShield DSS capstone, 12 November 2026. Every model and analytical method assessed, cross-referenced to its formula,
-data, test, integration and specific objective (SO1–SO5), with a verdict on four criteria.
+MedShield DSS capstone, 12 November 2026, updated 15 November 2026 with the descriptive extensions, diagnostic
+breakdowns, large-order profile, readiness sizing, product survival and category-level disease test. Every model and
+analytical method assessed, cross-referenced to its formula, data, test, integration and specific objective (SO1–SO5),
+with a verdict on four criteria.
 
 ## Criteria
 
@@ -23,8 +25,8 @@ rules, never by picking the best score on inspected months.
 
 | Gate | Question | Eliminated here |
 |---|---|---|
-| 1. Data validity | Does valid data exist for the model's target? | Unit forecasts (pack sizes unverified); DII/RSI as forecast inputs (no valid link); disease-to-medicine test (not testable) |
-| 2. Beats the benchmark | Does it beat the 6-month mean under the pre-registered win rule? | Seasonal naive, SARIMA, ETS, Ridge, HistGBDT, TSB, split total, routine alternatives |
+| 1. Data validity | Does valid data exist for the model's target? | Unit forecasts (pack sizes unverified); price-based pack inference (v1 and its retry failed); DII/RSI as forecast inputs (no valid link); disease-to-medicine units (not testable); disease link at category level (0 of 64 tests) |
+| 2. Beats the benchmark or meets its rule | Does it beat the 6-month mean under the pre-registered win rule, or meet its own registered rule? | Seasonal naive, SARIMA, ETS, Ridge, HistGBDT, TSB, split total, routine alternatives; readiness reserve (69.7% vs 70% coverage); calendar timing of large orders (p = 0.134) |
 | 3. Bias and stability | Bias within ±5% and the gain present in both halves? | Day-15 estimate (−5.4%), 6-month median (−14.8%) |
 | 4. Integration and meaning | Does it answer an objective, and can the system serve it with provenance? | Models answering no business question stay research only |
 
@@ -37,7 +39,11 @@ rules, never by picking the best score on inspected months.
 | Product and area priority | Pareto/ABC; family ABC–XYZ | 82% year-to-year stability vs 60% for random groupings | SO2 |
 | Monthly forecast | 6-month mean | No challenger met the rule in more than 15 attempts | SO3 |
 | Current-month estimate | Day-20 estimate | 28.8% vs 41.8% WAPE, bias −2.3% | SO3 |
-| Large orders | Frequency for readiness | 5.8–9.5% better than baseline; amounts unpredictable | SO3 |
+| Large orders | Frequency for readiness; large-order profile; chance and range benchmarks | 5.8–9.5% better than baseline; amounts unpredictable; chance and range pass narrowly as floors | SO3/SO4 |
+| Why margin fell and where growth came from | Mix/rate decomposition; sales-change bridge | Exact identities; add up to the total change | SO1 |
+| Which months were unusual and why | Robust z-score against the previous 12 months | Rule fixed before running; 11 of 15 high months were large orders | SO1 |
+| Whether a new product will last | 3-of-first-6-months signal | 52% vs 19% year-2 survival, same direction in 5 of 5 cohorts | SO2 |
+| Readiness amount | Trade-off table (no default) | Selected rule failed narrowly, so the user chooses the risk level | SO4 |
 | Evidence for the findings | Benchmarks: seasonal naive, simple rules, SARIMA, ML | Each supports one stated claim | SO3 |
 | Stock buffers | Per-family safety stock at 95% | 96.2% service (rule 90–98%) | SO4 |
 | Planning scenarios | EOQ, reorder point, pack allocation, FEFO | Correct on entered inputs | SO4 |
@@ -90,6 +96,14 @@ They passed the test for that job: they were run on identical cases under the sa
 |---|---|---|---|---|
 | Day-20 mid-month estimate | F = w·(MTD / s̄₂₀) + (1 − w)·mean_6, w = 0.75; s̄₂₀ = median share delivered by day 20 over the prior 24 months | Pre-registered: 28.8% vs 41.8% WAPE, bias −2.3% (passed) | Sales entered within days of delivery | SO3 |
 | Per-family safety stock, 95% | Level = mean_6 + 95th percentile of the last 24 lead-1 errors | 96.2% service (rule 90–98%); median buffer about 2.3× forecast | Verified units and pack sizes; real stock data | SO4 |
+| Descriptive extensions D1–D8 (13 Nov) | Counts and ratios: order size, channel mix, category margin, portfolio change, concentration, returns, discounts, within-month timing | Deterministic; reconcile to the source | Dashboard panels (after the other session's work) | SO1 |
+| Margin mix/rate decomposition (15 Nov) | ΔGM = Σ Δshareₛ·m̄ₛ (mix) + Σ Δmₛ·w̄ₛ (rate), m̄ and w̄ = two-year averages | Exact identity (asserted); 2019→2025 by family: mix −17.1, rate −4.2 pts | Diagnostics panel | SO1 |
+| Sales-change bridge (15 Nov) | Δnet = Δlarge + Δcontinuing + new − lost (+ adjustments), matched months only | Exact identity (asserted); 2025→2026: +₱75.7M = large +51.0, new +36.2, continuing +0.7, lost −12.2 | Diagnostics panel | SO1 |
+| Unusual-month flag (15 Nov) | z = (y − median₁₂) / (1.4826·MAD₁₂); flag at abs(z) ≥ 3; cause split by large orders and family deviations | Rule fixed before running; 16 of 101 months flagged; 11 of 15 highs mainly large orders; found the December 2017 data gap | Monthly diagnostics view | SO1 |
+| Product survival and 3-in-6 signal (15 Nov) | Survival to year k = share of new families with sales in months 12k+1…12(k+1); signal = sales in ≥ 3 of first 6 months | 23% survive to year 2; signal 52% vs 19%, consistent in 5 of 5 cohorts (registered consistency rule) | Products view | SO2 |
+| Large-order profile (15 Nov) | Frequency, size quantiles, within-year permutation test, content shares | Descriptive; timing not supported (p = 0.134) | Forecast readiness panel | SO3/SO4 |
+| Large-order chance benchmark (15 Nov) | p = share of months since 2020 with ≥ 1 large order; Brier = mean (p − o)² | Holdout 2024–2026: Brier 0.216 vs 0.25, gap −9 pts (rule ≤ 10): narrow pass, runs low | Readiness panel, as a floor | SO3 |
+| Large-order range benchmark (15 Nov) | [Q₁₀, Q₉₀] of the previous 24 monthly totals | Coverage 83% / 73% (rule 70–90%): narrow pass; all misses above | Readiness trade-off table | SO3/SO4 |
 
 ## Tier 4: Research or exploratory (shown or recorded, not used for decisions)
 
@@ -104,6 +118,7 @@ They passed the test for that job: they were run on identical cases under the sa
 | Volatility-scaled ranges (PD3) | Conformal ranges scaled by recent volatility | 75.7% coverage, 12/15 cells; pre-2026 check failed | Research only |
 | Ampoule unit baseline | Simple baselines on BUPIRIGHT ampoule counts | 30–54% WAPE on 4–6 cases | Research only |
 | External-variable regression | Sales on lagged DII and rainfall | Joins and issue-time data not approved | Research only |
+| Therapeutic category mapping v0 (15 Nov) | Brand → likely generic → category → demand driver, from label name, strength and form | Top 200 families (68.7% of sales), 174 high or medium confidence; AI-inferred, not verified against FDA or the client catalog | Candidate grouping for planning views |
 
 ## Tier 5: Waiting for data (a real job exists; it needs inputs MedShield does not yet have)
 
@@ -120,6 +135,11 @@ They passed the test for that job: they were run on identical cases under the sa
 | Split total forecast | Routine forecast + trailing large-order mean | 50.8–58.0% vs 49.7% | Large orders cannot be predicted from history; the split itself is already core |
 | Day-15 mid-month estimate | As day 20 with w = 0.5 | Bias −5.4%; single retry −9.6%; final | Day 20 does the same job and passed |
 | DII and RSI as forecast inputs | Lagged regressors | No association with detrended sales | Their valid job, territory context, is already Tier 2 (RSI); as inputs they need unit data for disease-linked medicines |
+| Price-based pack-size inference (14 Nov) | Pack factor = price level / family base price | V1 defect; single retry failed all four checks (e.g. demand CV 2.96 → 3.34) | Price levels also reflect strength, form and buyer; the candidates became a client yes/no sheet |
+| Readiness reserve (15 Nov) | Reserve = Q₉₀ of the previous 12 monthly large-order totals | 69.7% holdout coverage vs 70% rule | Its job is served by the trade-off table, with no default amount |
+| Calendar timing of large orders (15 Nov) | Variance of calendar-month means vs within-year permutation | p = 0.134 (rule p < 0.05) | No calendar pattern to plan around |
+| Disease link at therapeutic-category level (15 Nov) | Spearman on Δlog monthly routine sales vs Δlog DOH cases, lag 0–1, Holm over 64 tests | 0 of 64 supported; best COVID-19 → anticoagulants ρ 0.34 (raw p 0.005, Holm 0.30) | Tested at brand, family and category level with the same result |
+| Category seasonality (15 Nov) | Within-year permutation of calendar-month means, Holm over 18 categories | 0 of 18 seasonal | Consistent with the weak seasonality found by STL and seasonal naive |
 
 **DII vs disease-linked medicine units (decision 016, 12 Nov):** the pre-registered test was **not testable**. Linked
 medicines appear in 4 territory-months for dengue and 0 for typhoid, leptospirosis and cholera (60 required). Medicines are
@@ -133,14 +153,15 @@ names and delivery locations ([test](../disease_units_test_20261112/README.md)).
 | 1 Core: operational | 9 | Main results and the system's operational content |
 | 1 Core: comparison benchmarks | 4 | Evidence for the main findings (weak seasonality; simple beats complex) |
 | 2 Defensible, integrated, limited | 7 | Supporting results with explicit limits |
-| 3 Validated, not integrated | 2 | Results plus implementation requirements |
-| 4 Research or exploratory | 9 | Transparency and future work |
+| 3 Validated, not integrated | 10 | Results plus implementation requirements (8 added 13–15 Nov) |
+| 4 Research or exploratory | 10 | Transparency and future work (category mapping added) |
 | 5 Waiting for data | 3 | Future work with named data requirements |
-| 6 Retired | 3 | Negative findings |
+| 6 Retired | 8 | Negative findings (5 added 14–15 Nov) |
 
-**37 models and methods in total. 22 are reliable, defensible and meaningful in the role they are used for (Tiers 1–3);
+**51 models and methods in total. 30 are reliable, defensible and meaningful in the role they are used for (Tiers 1–3);
 20 of them are part of the integrated system or its evaluation (Tiers 1–2).** Benchmarks are core only as comparators:
-no benchmark is used to forecast. The remaining 15 are research candidates, waiting for data, or retired.
+no benchmark is used to forecast. The remaining 21 are research candidates, waiting for data, or retired. The 10 Tier 3
+items are the main integration backlog: they are validated offline and need dashboard panels.
 
 All forecast results are retrospective (months already inspected); prospective accuracy is unmeasured because no sales
 after September 2026 are available. No model authorizes procurement.

@@ -5,7 +5,7 @@ packets; quote them as written.
 
 ## The core message (memorize this)
 
-> We built a decision-support system that tells MedShield what its sales data can and cannot support. We tested 37 models
+> We built a decision-support system that tells MedShield what its sales data can and cannot support. We tested 51 models
 > and methods against rules we fixed before testing. Simple methods won, data quality mattered more than model choice, and
 > the system only shows results that passed.
 
@@ -135,5 +135,5 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
 | Category disease test | 9 DOH diseases × categories, 64 tests: 0 supported after Holm; best COVID-19 → enoxaparin ρ 0.34; 0 of 18 categories seasonal |
 | Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
-| Models assessed | 37; 22 reliable in their role; 20 integrated |
+| Models assessed | 51; 30 reliable in their role; 20 integrated; 10 validated offline awaiting panels |
 | Tests | 643 gateway tests; CI 12/12 |

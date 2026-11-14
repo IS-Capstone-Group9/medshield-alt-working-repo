@@ -219,8 +219,8 @@ model's target; (2) the model beats the six-month mean under the pre-registered 
 and the gain holds in both halves of the evaluation period; (4) the model answers a specific objective and the system can
 serve it with provenance. Models were eliminated by these rules, never by choosing the best score on inspected months.
 
-Of 37 models and methods assessed, 22 are reliable, defensible and meaningful in the role they are used for, and 20 of
-these are part of the integrated system or its evaluation. The selected model per job is: financial summaries and
+Of 51 models and methods assessed, 30 are reliable, defensible and meaningful in the role they are used for, and 20 of
+these are part of the integrated system or its evaluation; the other 10 are validated offline and await dashboard panels. The selected model per job is: financial summaries and
 matched-period year-over-year (SO1); STL as a seasonality diagnostic (SO1); Pareto/ABC and family ABC–XYZ (SO2); the
 six-month mean as the monthly forecast, the day-20 estimate for the current month, and large-order frequency for readiness
 (SO3); per-family safety stock and the EOQ, reorder-point, allocation and FEFO scenarios (SO4); and the integrated
