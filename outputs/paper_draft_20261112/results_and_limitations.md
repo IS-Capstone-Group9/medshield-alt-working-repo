@@ -35,6 +35,44 @@ small orders to fewer, larger institutional ones, which makes monthly totals har
 source-workbook conventions that changed between years, and margin uses only rows whose cost and sales pass quality
 checks, before operating expenses.
 
+### 4.2.1 Why margin fell and where growth came from (diagnostic)
+
+Two accounting breakdowns explain the changes above (`outputs/diagnostic_breakdowns_20261115/`). Both are exact
+identities on recorded figures: the parts add up to the total change, and no model or estimate is involved.
+
+**Margin.** Gross margin on margin-eligible rows fell from 70.7% (2019) to 49.4% (2025), a drop of 21.3 points. Each
+change splits into a mix effect (selling different things) and a rate effect (lower margin on the same things):
+
+| Breakdown by | Mix effect | Rate effect |
+|---|---|---|
+| Product category | −2.1 pts | −19.2 pts |
+| Channel label | −3.4 pts | −17.9 pts |
+| Product family | −17.1 pts | −4.2 pts |
+
+At category level the fall looks like a rate drop. At family level, the finest grouping, it is mostly mix: high-margin
+families shrank or stopped (SPEEDA 9.2% → 2.6% of eligible sales, EVAPROST 6.4% → 1.0%, EUROXONE 2.9% → 0.0%, LACTAMOX
+3.2% → 0.1%), and newer families carry lower margins. A few same-family margins also fell sharply (SPEEDA 86% → 33%,
+ZINACARE 92% → 48%), which points to price or cost changes the records cannot separate. Cost coverage limits this result:
+65.9% of 2019 sales had usable cost data against 90.3% in 2025, so if the 2019 rows without cost had lower margins, the
+true decline is smaller.
+
+**Sales change.** Each year's change was split into large orders (documents of ₱500,000 or more) and routine sales from
+continuing, new and lost families, comparing only months recorded in both years:
+
+| Years (matched months) | Change | Large orders | Continuing | New families | Lost families |
+|---|---|---|---|---|---|
+| 2023→2024 (12) | −₱33.8M | −₱16.3M | −₱5.2M | +₱5.5M | −₱17.9M |
+| 2024→2025 (12) | +₱60.1M | +₱36.7M | +₱7.3M | +₱21.1M | −₱5.1M |
+| 2025→2026 (Jan–Sep) | +₱75.7M | +₱51.0M | +₱0.7M | +₱36.2M | −₱12.2M |
+
+Recent growth came from large orders and new families. Continuing routine families grew by only ₱0.7M in
+January–September 2026. Across 2019–2026, new families add ₱5–36M a year and lost families remove ₱5–18M.
+
+Both breakdowns describe the same structural shift seen in Section 4.2 and confirmed by the forecast results in
+Section 4.4: from steady sales of established, high-margin products to tender-driven institutional business. This
+supports SO1 (explain what drives sales) and is the reason the system treats large orders as a readiness question rather
+than a forecasting one.
+
 ## 4.3 Baseline: simple averages are hard to beat
 
 Across a tournament of fifteen methods (simple averages, seasonal naive, ETS, SARIMA, Ridge regression and gradient

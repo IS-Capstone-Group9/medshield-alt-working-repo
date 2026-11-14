@@ -62,6 +62,16 @@ state as a limitation.
 No. They are correct calculations on inputs the user enters. MedShield has no inventory data in the system, so they are
 planning scenarios. We don't claim reduced stockouts or expiry.
 
+**"Why did the margin fall? Is the business getting worse?"**
+We split the change exactly. From 2019 to 2025 margin fell from 70.7% to 49.4%. By product family, 17.1 of the 21.3 points
+come from mix: high-margin products like SPEEDA and EVAPROST now sell much less, and newer products earn less. Only 4.2
+points come from lower margins on the same products. One caution: 2019 had cost data for only 66% of sales, so the real
+drop may be smaller. We describe the change; we don't judge the business.
+
+**"Where is the growth coming from?"**
+Large orders and new products. In January–September 2026, sales rose ₱75.7M: large orders +₱51.0M, new product families
++₱36.2M, and the same routine products only +₱0.7M. That is why we plan for big orders instead of forecasting them.
+
 **"What would you do with more time or data?"**
 Three things, in order: generic names for product brands; delivery locations for Government and Hospital orders; and new
 monthly sales to run the queued forward tests. Each one unlocks a specific retired or waiting model.
@@ -85,5 +95,7 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Day-20 estimate | 28.8% vs 41.8%, bias −2.3% |
 | Family ABC–XYZ stability | 82% vs 52% labels, 60% random |
 | Erratic high-value families | 91 families, 72.8% of 2025 sales |
+| Margin 2019 → 2025 | 70.7% → 49.4%; by family mix −17.1 pts, rate −4.2 pts; cost coverage 65.9% vs 90.3% |
+| 2026 growth (Jan–Sep vs 2025) | +₱75.7M: large orders +₱51.0M, new families +₱36.2M, continuing +₱0.7M, lost −₱12.2M |
 | Models assessed | 37; 22 reliable in their role; 20 integrated |
 | Tests | 643 gateway tests; CI 12/12 |
