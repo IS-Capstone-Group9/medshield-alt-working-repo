@@ -85,6 +85,11 @@ We tested it. June, February and September look higher, but the test gives p = 0
 Each month is compared with the 12 months before it. Of 15 unusually high months, 11 were mainly large orders, and routine
 spikes were usually new products. It also found a data gap: December 2017 is nearly empty.
 
+**"Do new products last?"**
+Mostly not. Of new product lines since 2020, about 1 in 4 still sells in its second year, and half sell in one month
+only. But there is an early sign: a product that sells in at least 3 of its first 6 months survives at 52% against 19%,
+and that held in every yearly group. Products that arrive through a large order rarely repeat their value (9%).
+
 **"What would you do with more time or data?"**
 Three things, in order: generic names for product brands; delivery locations for Government and Hospital orders; and new
 monthly sales to run the queued forward tests. Each one unlocks a specific retired or waiting model.
@@ -113,5 +118,6 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Large-order profile | 20 of 21 months since Jan 2025 had one; typical month ₱3.0M (80% range ₱0.8–9.0M); no calendar pattern (p = 0.134) |
 | Readiness estimates | Chance: Brier 0.216 vs 0.25 coin flip; range coverage 83% / 73%, misses all on the high side |
 | Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
+| Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
 | Models assessed | 37; 22 reliable in their role; 20 integrated |
 | Tests | 643 gateway tests; CI 12/12 |

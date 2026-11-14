@@ -85,6 +85,20 @@ July–August 2021, and CUROXIM, MONOWEL, GENVAC B and EPOGEN in 2025). The two 
 2024, were spread across many products, consistent with the 2024 losses in Section 4.2.1. The flags are retrospective
 descriptions, not alerts.
 
+### 4.2.3 Product survival
+
+New product families (first sold 2020–2025, with no sales in any earlier recorded month) were followed from their first
+month (`outputs/product_survival_20261115/`; rules fixed before running). Of the 1,526 families whose second year is
+known, 23% still sold in year 2 and 16% in year 3. 53% sold in a single month only. As a group they kept 27% of their
+first-year sales in year 2. The 2021 cohort kept only 8%, consistent with pandemic supplies that were not reordered.
+A simple early signal separated lasting products: families that sold in at least 3 of their first 6 months survived to
+year 2 at 52% against 19% for the rest, and the direction held in all five cohorts. Families introduced mainly through
+large orders kept only 9% of their first-year value in year 2, against 49% for routine starts, although whether they
+kept selling at all did not differ consistently. The 2023 cohort (626 families, about twice the usual) likely includes
+label variants not merged by the candidate family mapping, which would make products look newer and shorter-lived.
+Together with Sections 4.2.1 and 4.4.1, this shows that growth depends on a steady inflow of new products and large
+orders rather than on a stable, growing product range.
+
 ## 4.3 Baseline: simple averages are hard to beat
 
 Across a tournament of fifteen methods (simple averages, seasonal naive, ETS, SARIMA, Ridge regression and gradient
