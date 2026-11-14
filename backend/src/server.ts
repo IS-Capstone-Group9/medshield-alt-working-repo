@@ -22,6 +22,7 @@ import { readAreaPriorityReview } from './areaPriorityReview'
 import { readTerritorySignals } from './territorySignals'
 import { readSalesStreams } from './salesStreams'
 import { readFamilyAbcXyz } from './familyAbcXyz'
+import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -745,6 +746,12 @@ app.get('/api/sales/family-abc-xyz', requireAuth, async (req: Request, res: Resp
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_FAMILY_ABC_SCOPE',error:'Family ABC-XYZ has fixed year, mapping and itemized scope.'})
   try { return res.json(await readFamilyAbcXyz()) }
   catch { return res.status(503).json({code:'FAMILY_ABC_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
+})
+
+app.get('/api/sales/diagnostic-breakdowns', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DIAGNOSTIC_BREAKDOWN_SCOPE',error:'Diagnostic breakdowns use the fixed registered rules, itemized scope and family mapping.'})
+  try { return res.json(await readDiagnosticBreakdowns()) }
+  catch { return res.status(503).json({code:'DIAGNOSTIC_BREAKDOWNS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {
