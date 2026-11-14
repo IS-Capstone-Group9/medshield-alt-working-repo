@@ -78,6 +78,12 @@ with large orders is typically ₱3M, and 1 in 10 goes above ₱9M. The products
 means cash, supplier access and delivery capacity. Our history-based estimates passed their tests narrowly but run low,
 so we present them as a floor, not a prediction.
 
+**"So how much should MedShield keep ready for large orders?"**
+We tested eight rules based on past months. The one our rule picked covered 23 of 33 recent months (69.7%), just
+under our 70% bar, so we don't claim a recommended amount. Instead we show the trade-off: for example, being ready for
+the biggest month of the past year covered 79% of months but left ₱4.5M unused on average. The client chooses the risk
+level. Advance notice of big orders would beat any of these rules.
+
 **"Is there a season for large orders?"**
 We tested it. June, February and September look higher, but the test gives p = 0.134, so we don't claim a season.
 
@@ -117,6 +123,7 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | 2026 growth (Jan–Sep vs 2025) | +₱75.7M: large orders +₱51.0M, new families +₱36.2M, continuing +₱0.7M, lost −₱12.2M |
 | Large-order profile | 20 of 21 months since Jan 2025 had one; typical month ₱3.0M (80% range ₱0.8–9.0M); no calendar pattern (p = 0.134) |
 | Readiness estimates | Chance: Brier 0.216 vs 0.25 coin flip; range coverage 83% / 73%, misses all on the high side |
+| Readiness reserve | Selected rule (p90, last 12 months) 69.7% coverage vs 70% bar: failed; trade-off table only |
 | Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
 | Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
 | Models assessed | 37; 22 reliable in their role; 20 integrated |

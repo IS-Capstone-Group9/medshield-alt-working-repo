@@ -142,6 +142,19 @@ the range, and the unselected last-12-months share would have scored better on t
 without switching. These estimates are kept as benchmarks that give a floor for readiness. Readiness is framed as
 working capital, supplier access and delivery capacity sized to the large-order range, not as stock of specific products.
 
+### 4.4.2 Readiness sizing
+
+A follow-up pre-registered test asked how much large-order value to be ready for each month
+(`outputs/readiness_sizing_20261115/`). Eight options set the reserve to a percentile (50th, 75th, 90th or maximum) of
+the previous 12 or 24 monthly large-order totals. The cheapest option covering at least 80% of months on 2021–2023 was
+the 90th percentile of the last 12 months (81%). On January 2024 to September 2026 it covered 23 of 33 months (69.7%),
+narrowly failing the 70% rule, so no default reserve is claimed. Every option lost coverage in the holdout as large
+orders grew; the only options above 75% held the highest past month, leaving ₱4.5–6.4M unused in an average month. The
+system therefore presents readiness as a trade-off table for the user to choose a risk level (for October 2026,
+₱7.8–15.2M of large-order value, or about ₱3.9–7.7M of cash at the 2025 cost share), not as a recommendation. The result
+reinforces that advance notice of large orders, which only the client can provide, would add more than any
+history-based rule.
+
 ## 4.5 Data quality outweighed model choice
 
 Product-level analysis was initially limited by label churn: 35–61% of top-value product labels each year were new. A
