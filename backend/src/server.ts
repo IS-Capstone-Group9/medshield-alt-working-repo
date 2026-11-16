@@ -23,6 +23,8 @@ import { readTerritorySignals } from './territorySignals'
 import { readSalesStreams } from './salesStreams'
 import { readFamilyAbcXyz } from './familyAbcXyz'
 import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
+import { readDescriptiveExtensions } from './descriptiveExtensions'
+import { readDemandProfile } from './demandProfile'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -752,6 +754,18 @@ app.get('/api/sales/diagnostic-breakdowns', requireAuth, async (req: Request, re
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DIAGNOSTIC_BREAKDOWN_SCOPE',error:'Diagnostic breakdowns use the fixed registered rules, itemized scope and family mapping.'})
   try { return res.json(await readDiagnosticBreakdowns()) }
   catch { return res.status(503).json({code:'DIAGNOSTIC_BREAKDOWNS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/descriptive-extensions', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DESCRIPTIVE_EXTENSION_SCOPE',error:'Yearly sales structure has fixed itemized scope and family mapping.'})
+  try { return res.json(await readDescriptiveExtensions()) }
+  catch { return res.status(503).json({code:'DESCRIPTIVE_EXTENSIONS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DEMAND_PROFILE_SCOPE',error:'The demand profile has fixed rules, windows and mappings.'})
+  try { return res.json(await readDemandProfile()) }
+  catch { return res.status(503).json({code:'DEMAND_PROFILE_UNAVAILABLE',error:'Category mapping, family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {

@@ -118,7 +118,8 @@ They passed the test for that job: they were run on identical cases under the sa
 | Volatility-scaled ranges (PD3) | Conformal ranges scaled by recent volatility | 75.7% coverage, 12/15 cells; pre-2026 check failed | Research only |
 | Ampoule unit baseline | Simple baselines on BUPIRIGHT ampoule counts | 30–54% WAPE on 4–6 cases | Research only |
 | External-variable regression | Sales on lagged DII and rainfall | Joins and issue-time data not approved | Research only |
-| Therapeutic category mapping v0 (15 Nov) | Brand → likely generic → category → demand driver, from label name, strength and form | Top 200 families (68.7% of sales), 174 high or medium confidence; AI-inferred, not verified against FDA or the client catalog | Candidate grouping for planning views |
+| Therapeutic category mapping v0 (15 Nov) | Brand → likely generic → category → demand driver, from label name, strength and form | Top 200 families (68.7% of sales), 174 high or medium confidence; AI-inferred, not verified against FDA or the client catalog. v0.1 adds two classifications, corrects one, and adds ATC groups (176 high or medium) | Candidate grouping for planning views |
+| Demand profile per product group (15 Nov) | Class by fixed rules: large orders ≥ 50% of sales; else by CV of routine monthly sales (≤ 0.5 steady, ≤ 1.0 uneven, else erratic) | Registered check: forecast-error order held (54.3% < 93.2%); stability failed (7 of 13 kept class, rule 60%) | Description only; on the Products page once the category table exists |
 
 ## Tier 5: Waiting for data (a real job exists; it needs inputs MedShield does not yet have)
 
@@ -154,14 +155,15 @@ names and delivery locations ([test](../disease_units_test_20261112/README.md)).
 | 1 Core: comparison benchmarks | 4 | Evidence for the main findings (weak seasonality; simple beats complex) |
 | 2 Defensible, integrated, limited | 7 | Supporting results with explicit limits |
 | 3 Validated, not integrated | 10 | Results plus implementation requirements (8 added 13–15 Nov) |
-| 4 Research or exploratory | 10 | Transparency and future work (category mapping added) |
+| 4 Research or exploratory | 11 | Transparency and future work (category mapping and demand profile added) |
 | 5 Waiting for data | 3 | Future work with named data requirements |
 | 6 Retired | 8 | Negative findings (5 added 14–15 Nov) |
 
-**51 models and methods in total. 30 are reliable, defensible and meaningful in the role they are used for (Tiers 1–3);
+**52 models and methods in total. 30 are reliable, defensible and meaningful in the role they are used for (Tiers 1–3);
 20 of them are part of the integrated system or its evaluation (Tiers 1–2).** Benchmarks are core only as comparators:
-no benchmark is used to forecast. The remaining 21 are research candidates, waiting for data, or retired. The 10 Tier 3
-items are the main integration backlog: they are validated offline and need dashboard panels.
+no benchmark is used to forecast. The remaining 22 are research candidates, waiting for data, or retired. The 10 Tier 3
+items now have gateway endpoints and dashboard panels (15–16 Nov: live figures match the offline results, and the panels
+render in a test page); they move to Tier 1–2 once checked in the signed-in dashboard.
 
 All forecast results are retrospective (months already inspected); prospective accuracy is unmeasured because no sales
 after September 2026 are available. No model authorizes procurement.

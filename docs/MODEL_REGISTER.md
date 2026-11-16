@@ -39,6 +39,7 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 |---|---|---|
 | Margin mix/rate split and yearly sales-change bridge | Exact accounting identities; family mix −17.1 pts of the −21.3 pt margin fall (2019–2025) | Why margin fell and where growth came from ([breakdowns](../outputs/diagnostic_breakdowns_20261115/README.md)) |
 | Unusual-month flag (robust z ≥ 3 against the previous 12 recorded months) | 16 of 101 months flagged; 11 of 15 high months mainly large orders; December 2017 data gap | Which past months were unusual and why; not an alert ([unusual months](../outputs/unusual_months_20261115/README.md)) |
+| Demand profile per product group (planning classes; 15 Nov) | Forecast error rises across classes as expected (uneven 54.3% < erratic 93.2%), but only 7 of 13 groups kept their class (53.8% vs 60% rule): failed as a planning guide | Describes how each product group behaves; half of recent sales sit in groups driven by large orders ([profile](../outputs/demand_profile_20261115/README.md)) |
 | New-product early signal (sold in ≥ 3 of first 6 months) | Year-2 survival 52% vs 19%, same direction in 5 of 5 cohorts | Early repeat sales mark products more likely to last; not a calibrated forecast ([survival](../outputs/product_survival_20261115/README.md)) |
 
 ## Waiting for data
@@ -58,7 +59,7 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Day-15 mid-month estimate | Bias −5.4%; one registered retry made it −9.6%; final | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | DII and RSI as forecast inputs | No significant association with sales; RSI is used as territory context | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
 | Large-order readiness reserve (90th percentile of last 12 months; 15 Nov) | 69.7% coverage on 2024–2026 vs 70% rule; kept only as a user-chosen trade-off table, no default amount | [readiness](../outputs/readiness_sizing_20261115/README.md) |
-| Disease link at therapeutic-category level (15 Nov) | 9 DOH diseases, 64 pre-registered tests, 0 supported after Holm (best COVID-19 → anticoagulants ρ 0.34, raw p 0.005); no category seasonal (0 of 18) | [category test](../outputs/category_disease_test_20261115/README.md) |
+| Disease link at therapeutic-category level (15 Nov) | 9 DOH diseases, 64 pre-registered tests, 0 supported after Holm (best COVID-19 → anticoagulants ρ 0.34, raw p 0.005); no category seasonal (0 of 18); sensitivity rerun with corrected mapping v0.1 unchanged (0 of 64, 0 of 19) | [category test](../outputs/category_disease_test_20261115/README.md) |
 | Calendar timing of large orders (15 Nov) | Within-year permutation test p = 0.134 (rule p < 0.05) | [profile](../outputs/large_order_profile_20261115/README.md) |
 
 **DII vs disease-linked medicine units** (decision 016): not testable. 4 territory-months with linked units for dengue,

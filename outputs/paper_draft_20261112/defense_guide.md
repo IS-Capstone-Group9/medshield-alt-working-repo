@@ -5,7 +5,7 @@ packets; quote them as written.
 
 ## The core message (memorize this)
 
-> We built a decision-support system that tells MedShield what its sales data can and cannot support. We tested 51 models
+> We built a decision-support system that tells MedShield what its sales data can and cannot support. We tested 52 models
 > and methods against rules we fixed before testing. Simple methods won, data quality mattered more than model choice, and
 > the system only shows results that passed.
 
@@ -96,8 +96,17 @@ Yes, at three levels. Brands, product families, and finally therapeutic categori
 into antibacterials, fever medicines, respiratory, vaccines and so on, and matched them to nine DOH diseases, in our
 regions and nationally. None of 64 tests held up after correcting for multiple tests. The best pairs made medical sense
 (COVID-19 and enoxaparin, typhoid and antibacterials, dengue and fever medicines), so there may be a weak link, but our
-five years of data can't confirm it. The literature finds the link in retail pharmacy sales; MedShield sells to
-hospitals and government offices that buy in batches, which is the likely reason.
+five years of data can't confirm it. The literature finds the link in retail pharmacy sales, and 87% of Philippine
+medicine sales go through drugstores. MedShield is in the other channel: it sells to hospitals and government offices
+that buy in batches and under programmes, which is the likely reason. Only 4.6% of its sales are chronic-disease
+medicines.
+
+**"So how should MedShield plan each product group?"**
+We profiled each group over the last 24 months. Half of sales are in groups driven by large orders, like antibacterials
+and vaccines, where the answer is readiness, not a forecast. Only 2.3% are in steady groups that suit a simple reorder
+rule. We checked whether these classes hold up as a planning guide: forecast error did rise from steady to erratic
+groups, but only 7 of 13 groups kept their class over two years, under our 60% bar. So we present it as a description
+of how groups behave now, not a rule.
 
 **"Do new products last?"**
 Mostly not. Of new product lines since 2020, about 1 in 4 still sells in its second year, and half sell in one month
@@ -134,6 +143,8 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Readiness reserve | Selected rule (p90, last 12 months) 69.7% coverage vs 70% bar: failed; trade-off table only |
 | Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
 | Category disease test | 9 DOH diseases × categories, 64 tests: 0 supported after Holm; best COVID-19 → enoxaparin ρ 0.34; 0 of 18 categories seasonal |
+| Market channel | Philippines 2016: 87.2% of medicine sales via drugstores, 12.8% via hospitals (Reyes & Tabuga, 2020). MedShield: programme and hospital products 28.4%, infection 21.3%, chronic 4.6% (mapping v0.1) |
+| Demand profile | Recent sales by class: large-order groups 50.0%, uneven 39.2%, erratic 8.5%, steady 2.3%; 7 of 13 groups kept class (rule 60%): description only |
 | Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
-| Models assessed | 51; 30 reliable in their role; 20 integrated; 10 validated offline awaiting panels |
+| Models assessed | 52; 30 reliable in their role; 20 integrated; 10 validated offline awaiting panels |
 | Tests | 643 gateway tests; CI 12/12 |

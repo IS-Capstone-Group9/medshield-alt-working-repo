@@ -197,6 +197,27 @@ disease link has therefore been tested at brand, family and category level with 
 retail studies, where over-the-counter sales track disease within weeks, and is consistent with institutional buyers
 purchasing in batches for stock and programmes.
 
+A sensitivity rerun with a corrected mapping (v0.1) gave the same result. Three families changed: JUBI-R was classified
+as remdesivir, CORBAL as a probable hydrocortisone injection, and DROXISUR was corrected from an antibiotic to
+hydrocortisone after a registry lookup. With the same rules and pairs, 0 of 64 tests were supported and 0 of 19
+categories were seasonal; five correlations moved by 0.02 or more, all involving critical care. Antiviral sales
+(remdesivir and aciclovir, ₱6.2M) occurred in only four months of 2021–2022, during the pandemic, which is too few
+months to test. With the corrected mapping, programme and hospital products are 28.4% of sales, infection-related
+categories 21.3% and chronic-disease categories 4.6%; 24 of the top 200 families (4.4% of sales) remain unclassified.
+
+**Table 4.x. Expectations from the literature (Table 2.x) against MedShield's records**
+
+| Expectation from the literature | Observed in MedShield |
+|---|---|
+| Most medicine sales go through drugstores (87.2% nationally) | Government and Hospital labels carry most sales since 2019; large orders are 60% of January–September 2026 sales |
+| Chronic-disease medicines form a large, steady base | Chronic-disease categories are 4.6% of sales |
+| Infection medicines rise in the rainy season | No category is seasonal (0 of 18; 0 of 19 in the sensitivity rerun) |
+| Disease activity moves medicine sales within weeks | 0 of 64 disease–category tests supported |
+| Steady, high-value items suit automatic reordering | 8 steady high-value families carry 3.4% of 2025 sales; 91 erratic ones carry 72.8% |
+
+MedShield therefore sits in the smaller institutional channel of the Philippine market, and the retail-based
+expectations do not describe it.
+
 ## 4.7 Exploratory search for well-fitting models
 
 Fourteen methods and four selection or blending schemes were compared with no-hindsight selection on 2022–2026 targets.
@@ -219,7 +240,7 @@ model's target; (2) the model beats the six-month mean under the pre-registered 
 and the gain holds in both halves of the evaluation period; (4) the model answers a specific objective and the system can
 serve it with provenance. Models were eliminated by these rules, never by choosing the best score on inspected months.
 
-Of 51 models and methods assessed, 30 are reliable, defensible and meaningful in the role they are used for, and 20 of
+Of 52 models and methods assessed, 30 are reliable, defensible and meaningful in the role they are used for, and 20 of
 these are part of the integrated system or its evaluation; the other 10 are validated offline and await dashboard panels. The selected model per job is: financial summaries and
 matched-period year-over-year (SO1); STL as a seasonality diagnostic (SO1); Pareto/ABC and family ABC–XYZ (SO2); the
 six-month mean as the monthly forecast, the day-20 estimate for the current month, and large-order frequency for readiness
@@ -233,6 +254,34 @@ does not help on 81 monthly observations. Three models have no remaining role an
 the day-15 estimate, and disease or rainfall indices as forecast inputs. A test of disease intensity against units of
 disease-linked medicines was not feasible, because medicines are recorded by brand and most such sales lack a delivery
 location. Five candidates are registered for one confirmatory test once twelve months beyond September 2026 exist.
+
+## 4.9 Demand profile by product group
+
+The results above were brought together in one table per therapeutic category (`outputs/demand_profile_20261115/`;
+rules and check fixed before running). For October 2024 to September 2026, each category was given a class from fixed
+rules: mostly large orders (50% or more of its sales from documents of ₱500,000 or more), or, by the steadiness of its
+regular monthly sales, steady (coefficient of variation up to 0.5), uneven (up to 1.0) or erratic. Each class carries a
+planning approach: plan for readiness, reorder from the six-month mean, reorder with a larger buffer, or order on demand.
+
+| Class | Share of recent sales | Categories |
+|---|---|---|
+| Mostly large orders | 50.0% | Antibacterials, vaccines and immune sera, critical care, blood thinners, respiratory medicines, non-medical goods, epilepsy medicines |
+| Uneven | 39.2% | Unclassified products, childbirth medicines, heart medicines |
+| Erratic | 8.5% | Stomach acid and cramps, anaesthetics, medical supplies, kidney and anaemia products, metronidazole |
+| Steady | 2.3% | Vitamins and minerals; pain and fever medicines |
+
+The classes were then checked as a planning guide by assigning them on October 2022 to September 2024 and judging them
+on the following 24 months. Forecast error for regular sales rose across classes as expected (median one-month-ahead
+error 54.3% for uneven and 93.2% for erratic categories; 26.4% for the single steady one), so the first check passed.
+The second did not: only 7 of 13 categories (53.8%) kept their class, against a rule of 60%. Four of the six changes
+were categories moving into the large-order class. The profile is therefore reported as a description of recent
+behaviour, not as a validated planning rule.
+
+The profile gives the study's answer to the design assumption in Chapter 2 (Table 2.x). MedShield's product groups do
+not divide into steady chronic-disease medicines and seasonal infection medicines: no category is seasonal, none moved
+with disease cases, steady categories carry 2.3% of recent sales, and half of sales sit in categories driven by large
+orders. Planning for this distributor is mainly a question of readiness for large orders, with reorder rules applying
+to a small routine base.
 
 # Chapter 5. Limitations
 

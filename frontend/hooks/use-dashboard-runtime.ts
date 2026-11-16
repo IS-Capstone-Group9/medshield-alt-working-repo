@@ -14,6 +14,7 @@ import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
+import { installDescriptiveProfilePanels } from '@/services/api/descriptive-profile-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -75,6 +76,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeSalesStreams = () => {}
     let disposeFamilyAbc = () => {}
     let disposeBreakdowns = () => {}
+    let disposeDescriptiveProfile = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
@@ -189,6 +191,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeSalesStreams = installSalesStreamsPanel(root)
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
+        disposeDescriptiveProfile = installDescriptiveProfilePanels(root)
         disposeHistorical = installHistoricalComparisonPanel(root)
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
@@ -251,6 +254,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeSalesStreams()
       disposeFamilyAbc()
       disposeBreakdowns()
+      disposeDescriptiveProfile()
       disposeHistorical()
       disposeCurrentResearch()
       disposeRollingResearch()

@@ -561,6 +561,17 @@ with sales, CV and a handling suggestion, plus a class grid. `stock_rule_approve
 
 ## Routine and large-order sales split — 11 November 2026
 
+Authenticated `GET /api/sales/diagnostic-breakdowns`, `GET /api/sales/descriptive-extensions` and
+`GET /api/sales/demand-profile` accept no query parameters (400). All three read pinned original itemized Gold and the
+hash-pinned family mapping, reconcile their queries to recorded net, and return 503 with no substitute values on any
+failure. `diagnostic-breakdowns` returns the margin mix/rate split, the yearly sales-change bridge, unusual months,
+new-product survival, large-order readiness (chance, range, trade-off table with no default amount) and the day-20
+estimate, using the registered rules of the 11–15 November studies. `descriptive-extensions` returns yearly counts and
+ratios (order size, label mix, category margin, product turnover, concentration, returns, discounts, timing).
+`demand-profile` also requires the hash-pinned therapeutic category table (candidate v0.1, created once with
+`outputs/category_mapping_20261115/create_category_table.ts`) and returns a description of each product group; its
+registered stability check failed, so its classes are not a planning rule. None carries forecast or procurement approval.
+
 Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold
 (contracts excluded) it returns, per recorded month, base (documents under ₱500,000 plus rows without a DR) and large
 (documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,

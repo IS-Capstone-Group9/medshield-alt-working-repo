@@ -53,6 +53,18 @@ No category's routine sales showed a reliable calendar pattern (all 18 categorie
 smallest raw p = 0.12 for vitamins and minerals; all Holm-adjusted p = 1.00). Antibacterials, respiratory medicines and
 fever medicines are not seasonal in MedShield's sales, even though the diseases they treat are.
 
+## Sensitivity rerun with mapping v0.1 (not a new registered test)
+
+`sensitivity_v0_1.py` runs `run.py` unchanged with only the mapping swapped (`results_sensitivity_v0_1.json`). Mapping
+v0.1 classifies JUBI-R as remdesivir and CORBAL as a probable hydrocortisone injection, and corrects DROXISUR from an
+antibiotic to hydrocortisone. The registered v0 result stays the result of record.
+
+- **Same answer:** 0 of 64 pairs supported; 0 of 19 categories seasonal (antivirals now pass the ₱1M threshold).
+- Five correlations moved by 0.02 or more, all involving critical care (for example SARI → critical care, regional,
+  one month later: 0.245 → 0.259). The strongest pair is unchanged (COVID-19 → anticoagulants, ρ = 0.34).
+- **Exploratory, not registered:** antiviral sales (remdesivir and aciclovir, ₱6.2M) occurred in only 4 months of
+  2021–2022 and none in 2023–2025. That fits the pandemic, but 4 months cannot be tested, and it counts toward no claim.
+
 ## What this means
 
 1. **The disease link was given its strongest fair test and was not supported.** Brand, family and now category level,
