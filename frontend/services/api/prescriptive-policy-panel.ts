@@ -22,7 +22,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
   panel.className = 'chart-card'
   panel.id = 'stockPolicy'
   panel.innerHTML = `<style>
-    #stockPolicy{min-width:0}#stockPolicy .policy-scroll{overflow:auto;max-width:100%;margin:var(--space-3) 0}
+    #stockPolicy{min-width:0}#stockPolicy [hidden]{display:none!important}#stockPolicy .policy-scroll{overflow:auto;max-width:100%;margin:var(--space-3) 0}
     #stockPolicy th,#stockPolicy td{padding:var(--space-2) var(--space-3);font-size:12px;white-space:nowrap}
     #stockPolicy th:first-child,#stockPolicy td:first-child{min-width:180px;max-width:260px;white-space:normal;overflow-wrap:anywhere}
     #stockPolicy p{line-height:1.5;margin:var(--space-2) 0}
@@ -33,10 +33,34 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     #stockPolicy .policy-card{padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-card);min-width:0}
     #stockPolicy .policy-card span{display:block;font-size:12px;font-weight:600;color:var(--text-secondary)}
     #stockPolicy .policy-card strong{display:block;font-size:20px;margin-top:var(--space-1);color:var(--text-primary);overflow-wrap:anywhere}
+    #stockPolicy .policy-card small{display:block;font-size:11px;color:var(--text-secondary);margin-top:2px}
     #stockPolicy details{margin:var(--space-3) 0}#stockPolicy summary{cursor:pointer;font-weight:600;padding:var(--space-2) 0}
     #stockPolicy :is(button,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    #stockPolicy .policy-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:var(--space-4);align-items:stretch;margin:var(--space-3) 0}
+    #stockPolicy .policy-hero-main{padding:var(--space-4);border-radius:var(--radius-card);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);min-width:0}
+    #stockPolicy .policy-hero-main span{display:block;font-size:12px;font-weight:600;color:var(--text-secondary)}
+    #stockPolicy .policy-hero-main strong{display:block;font-size:32px;line-height:1.15;margin:var(--space-1) 0;color:var(--text-primary);overflow-wrap:anywhere}
+    #stockPolicy .policy-hero-main small{display:block;font-size:12px;color:var(--text-secondary);line-height:1.5}
+    #stockPolicy .policy-hero .policy-cards{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+    #stockPolicy .policy-saving{margin-top:var(--space-2);font-weight:600;color:var(--text-primary)}
+    #stockPolicy .policy-charts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--space-4);margin:var(--space-4) 0}
+    #stockPolicy figure{margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-card);min-width:0}
+    #stockPolicy figcaption{font-weight:600;font-size:13px;color:var(--text-primary)}
+    #stockPolicy figcaption small{display:block;font-weight:400;font-size:12px;color:var(--text-secondary);margin-top:2px}
+    #stockPolicy .bar-row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) auto;gap:var(--space-2);align-items:center;font-size:12px;margin:6px 0}
+    #stockPolicy .bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-primary)}
+    #stockPolicy .bar-track{position:relative;height:14px;border-radius:3px;background:color-mix(in srgb,var(--text-secondary) 12%,transparent);overflow:hidden}
+    #stockPolicy .bar-fill{position:absolute;inset:0 auto 0 0;display:flex;border-radius:3px;overflow:hidden}
+    #stockPolicy .bar-safety{background:var(--accent)}#stockPolicy .bar-cycle{background:color-mix(in srgb,var(--accent) 40%,transparent)}
+    #stockPolicy .bar-target{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text-primary)}
+    #stockPolicy .bar-value{font-variant-numeric:tabular-nums;color:var(--text-secondary);white-space:nowrap}
+    #stockPolicy .cls{display:inline-block;min-width:1.4em;margin-right:6px;padding:0 4px;border-radius:3px;font-size:11px;font-weight:700;text-align:center;color:#fff}
+    #stockPolicy .cls-X{background:#2f7d5b}#stockPolicy .cls-Y{background:#a06a12}#stockPolicy .cls-Z{background:#b23b3b}
+    #stockPolicy .legend{display:flex;flex-wrap:wrap;gap:var(--space-3);font-size:11px;color:var(--text-secondary);margin-top:var(--space-2)}
+    #stockPolicy .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+    @media(max-width:1100px){#stockPolicy .policy-hero,#stockPolicy .policy-charts{grid-template-columns:1fr}}
     @media(max-width:900px){#stockPolicy .policy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:650px){#stockPolicy .policy-cards{grid-template-columns:1fr}}</style>
+    @media(max-width:650px){#stockPolicy .policy-cards,#stockPolicy .policy-hero .policy-cards{grid-template-columns:1fr}#stockPolicy .bar-row{grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto}}</style>
     <h2 class="chart-title">Recommended stock levels from sales history</h2>
     <p>Candidate for review · not a purchase order. Suggested stock levels for high-value product families, in pesos, not packs.</p>
     <details><summary>How these levels are set</summary><p>Expected demand is the six-month average (the forecast no other model beat). Safety stock covers the family's own past forecast misses: 95% of months for steady and variable families, 90% for erratic ones. The supplier lead time is an assumption until the company confirms it.</p></details>
@@ -45,7 +69,19 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
       <button type="button" class="btn btn-secondary" id="stockPolicyExport" disabled>Export CSV</button>
     </div>
     <p id="stockPolicyStatus" role="status">Open Prescriptive Planning to load recommended stock levels.</p>
-    <div class="policy-cards" id="stockPolicyCards" hidden></div>
+    <div class="policy-hero" id="stockPolicyHeroRow" hidden>
+      <div class="policy-hero-main" id="stockPolicyHero"></div>
+      <div class="policy-cards" id="stockPolicyCards" hidden></div>
+    </div>
+    <div class="policy-charts" id="stockPolicyCharts" hidden>
+      <figure><figcaption>Stock to hold by family<small>Largest families first. Dark part is safety stock; light part covers demand over the review period and lead time.</small></figcaption>
+        <div id="stockPolicyFamilyBars" role="list" aria-label="Stock to hold by product family"></div>
+        <div class="legend"><span><i class="bar-safety"></i>Safety stock</span><span><i class="bar-cycle"></i>Demand cover</span><span><b class="cls cls-X">X</b>steady</span><span><b class="cls cls-Y">Y</b>variable</span><span><b class="cls cls-Z">Z</b>erratic</span></div>
+      </figure>
+      <figure><figcaption>Share of demand value covered, past months<small>Bar is the result; black line is the service target. Erratic families fall short because large institutional orders are too big to stock against.</small></figcaption>
+        <div id="stockPolicyClassBars" role="list" aria-label="Share of demand value covered by steadiness class"></div>
+      </figure>
+    </div>
     <p id="stockPolicyBacktest" hidden></p>
     <details id="stockPolicyBacktestMore" hidden><summary>How the past-months test worked</summary><p id="stockPolicyBacktestDetail"></p></details>
     <details id="stockPolicyFamilyDetails" hidden><summary>Stock levels by family</summary>
@@ -82,22 +118,55 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
   }
   const clear = () => {
     data = null; familyPage = 0; exportButton.disabled = true
-    for (const id of ['Cards', 'Backtest', 'BacktestMore', 'FamilyDetails']) el(id).hidden = true
-    for (const id of ['Cards', 'Backtest', 'BacktestDetail', 'Table', 'FamilyStatus']) el(id).replaceChildren()
+    for (const id of ['HeroRow', 'Cards', 'Charts', 'Backtest', 'BacktestMore', 'FamilyDetails']) el(id).hidden = true
+    for (const id of ['Hero', 'Cards', 'FamilyBars', 'ClassBars', 'Backtest', 'BacktestDetail', 'Table', 'FamilyStatus']) el(id).replaceChildren()
     el<HTMLButtonElement>('FamilyPrevious').disabled = true; el<HTMLButtonElement>('FamilyNext').disabled = true
   }
   const render = (value: PolicyData) => {
     data = value
     const t = value.totals, b = value.backtest
+    const node = (tag: string, cls = '', text = '') => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n }
+    const counts = ['X', 'Y', 'Z'].map(x => `${value.families.filter(f => f.xyz_class === x).length} ${CLASS_NAME[x]}`).join(' · ')
+    const cover = t.monthly_demand_php > 0 ? t.order_up_to_php / t.monthly_demand_php : null
+    const hero = el('Hero')
+    hero.replaceChildren(node('span', '', 'Stock to hold (order up to), at sales value'), node('strong', '', peso(t.order_up_to_php)),
+      node('small', '', cover === null ? 'Months of cover unavailable.' : `About ${cover.toFixed(1)} months of expected demand, at a ${value.lead_days}-day lead time (assumption).`))
+    if (b.uniform_rule) hero.append(node('small', 'policy-saving', `${pct(b.uniform_rule.stock_saving)} less stock than a single "keep ${b.uniform_rule.months_of_cover.toFixed(1)} months" rule at the same coverage (exploratory).`))
     const cards = el('Cards')
-    cards.replaceChildren(...([['Families', String(t.families)], ['Expected monthly demand', peso(t.monthly_demand_php)],
-      ['Safety stock', peso(t.safety_stock_php)], ['Stock to hold (order up to)', peso(t.order_up_to_php)]] as const).map(([label, val]) => {
-      const card = document.createElement('div'); card.className = 'policy-card'
-      const span = document.createElement('span'); span.textContent = label
-      const strong = document.createElement('strong'); strong.textContent = val
-      card.append(span, strong); return card
+    cards.replaceChildren(...([['Families', String(t.families), counts], ['Expected monthly demand', peso(t.monthly_demand_php), 'Six-month average'],
+      ['Safety stock', peso(t.safety_stock_php), 'Covers past forecast misses']] as const).map(([label, val, note]) => {
+      const card = node('div', 'policy-card'); card.append(node('span', '', label), node('strong', '', val), node('small', '', note)); return card
     }))
-    cards.hidden = false
+    cards.hidden = false; el('HeroRow').hidden = false
+
+    const top = [...value.families].sort((a, c) => c.order_up_to_php - a.order_up_to_php).slice(0, 10)
+    const max = top[0]?.order_up_to_php || 1
+    el('FamilyBars').replaceChildren(...top.map(f => {
+      const row = node('div', 'bar-row'); row.setAttribute('role', 'listitem')
+      const label = node('span', 'bar-label'); label.title = f.family; label.append(node('b', `cls cls-${f.xyz_class}`, f.xyz_class), document.createTextNode(f.family))
+      const track = node('span', 'bar-track'), fill = node('span', 'bar-fill'); fill.style.width = `${(100 * f.order_up_to_php / max).toFixed(2)}%`
+      const safety = Math.min(1, Math.max(0, f.safety_stock_php / (f.order_up_to_php || 1)))
+      const s = node('span', 'bar-safety'); s.style.width = `${(100 * safety).toFixed(2)}%`; const c = node('span', 'bar-cycle'); c.style.flex = '1'
+      fill.append(s, c); track.append(fill); track.setAttribute('aria-hidden', 'true')
+      const share = t.order_up_to_php > 0 ? ` · ${(100 * f.order_up_to_php / t.order_up_to_php).toFixed(0)}%` : ''
+      row.append(label, track, node('span', 'bar-value', peso(f.order_up_to_php) + share))
+      row.setAttribute('aria-label', `${f.family}, ${CLASS_NAME[f.xyz_class]}: stock to hold ${peso(f.order_up_to_php)}, safety stock ${peso(f.safety_stock_php)}`)
+      return row
+    }))
+    if (value.families.length > top.length) el('FamilyBars').append(node('p', 'bar-value', `Top ${top.length} of ${value.families.length} families. Open "Stock levels by family" for all.`))
+    el('ClassBars').replaceChildren(...Object.entries(b.by_class).map(([x, s]) => {
+      const target = value.families.find(f => f.xyz_class === x)?.service_target ?? null
+      const row = node('div', 'bar-row'); row.setAttribute('role', 'listitem')
+      const label = node('span', 'bar-label'); label.append(node('b', `cls cls-${x}`, x), document.createTextNode(CLASS_NAME[x] ?? x))
+      const track = node('span', 'bar-track'); track.setAttribute('aria-hidden', 'true')
+      const fill = node('span', 'bar-fill'); fill.style.width = `${(100 * (s.fill_rate ?? 0)).toFixed(2)}%`; const f = node('span', 'bar-safety'); f.style.flex = '1'; fill.append(f); track.append(fill)
+      if (target !== null) { const mark = node('span', 'bar-target'); mark.style.left = `calc(${(100 * target).toFixed(2)}% - 1px)`; track.append(mark) }
+      row.append(label, track, node('span', 'bar-value', pct(s.fill_rate)))
+      row.setAttribute('aria-label', `${CLASS_NAME[x] ?? x} families: ${pct(s.fill_rate)} of demand value covered${target === null ? '' : `, target ${pct(target)}`}`)
+      return row
+    }))
+    if (!Object.keys(b.by_class).length) el('ClassBars').append(node('p', 'bar-value', 'Coverage by class is unavailable for this result.'))
+    el('Charts').hidden = false
     const classes = Object.entries(b.by_class).map(([x, s]) => `${CLASS_NAME[x] ?? x} families ${pct(s.fill_rate)}`).join(', ')
     const uniform = b.uniform_rule ? ` A single "keep k months of stock" rule would need ${b.uniform_rule.months_of_cover.toFixed(1)} months of stock for the same coverage; these levels hold ${pct(b.uniform_rule.stock_saving)} less.` : ''
     el('Backtest').textContent = `Tested on past months: these levels covered ${pct(b.cycle_service)} of months (target ${pct(b.pooled_target)}). Exploratory; to be re-tested on new months.`; el('BacktestDetail').textContent = `Checked ${b.first_origin} to ${b.last_origin}, ${b.family_months.toLocaleString('en-PH')} family-months, using only data known at each date. Share of demand value covered: ${classes}.${uniform} Erratic families are often driven by large institutional orders that stock cannot cover; plan those from advance notice and the large-order signal on the Forecast page.`

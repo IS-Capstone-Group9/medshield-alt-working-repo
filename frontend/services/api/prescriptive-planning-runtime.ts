@@ -41,7 +41,8 @@ export const PLANNING_MARKUP = String.raw`
     </div>
   </div>
 
-  <section class="analytical-output-summary" aria-label="Planning finding and evidence quality">
+  <style>#planSummary[data-state="unavailable"]{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--space-3);padding:var(--space-2) var(--space-3);border-left-width:3px;border-left-color:var(--warning,#b7791f)}#planSummary[data-state="unavailable"] p{margin:0;font-size:13px}#planSummary[data-state="unavailable"] .analytical-output-takeaway{font-size:13px;font-weight:600}</style>
+  <section class="analytical-output-summary" id="planSummary" aria-label="Planning finding and evidence quality">
     <p class="analytical-output-takeaway" id="planTakeaway">No scenario has been calculated.</p>
     <p class="analytical-output-scope" id="planScope">Historical shortlist evidence loading. Demand and inventory values are scenario assumptions.</p>
   </section>
@@ -294,6 +295,7 @@ function setPlanningData(data, error) {
   }
   if (loading) appendTableSkeletonRows(el('planInputs'), 1);
 
+  el('planSummary').dataset.state = planningData ? 'ready' : (loading ? 'loading' : 'unavailable');
   if (!planningData) {
     el('planSourceStatus').textContent = error || 'Shortlist unavailable; no demo products substituted.';
     el('planScope').textContent = 'Historical shortlist unavailable · scenario has no source evidence.';
