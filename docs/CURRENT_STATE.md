@@ -1,5 +1,24 @@
 # MedShield Current State
 
+## Warehouse PSGC/contract helpers and offline routing/readiness modules — 17 November 2026
+
+Added offline analytical modules (`horizon_routing.py`, `abc_cold_start_hybrid.py`,
+`tender_snapshots.py`, `external_signal_readiness.py`) with unit tests under
+`services/tests/`, warehouse helpers (`validate_psgc_codes`, `build_contract_facts`)
+with unit tests in `databricks_updated_2/medshield_project/`, and bounded PSA
+reference notes in `docs/DIAGNOSTIC_ANALYTICS.md`,
+`docs/AREA_PRIORITIZATION_AND_BUYER_SECTOR_REFERENCE.md`, and
+`docs/PAPER_REVISION_GUIDE.md`. Under decision 017, `mean_6` remains the
+reference forecast and external signals inform planning only.
+
+Fresh local verification on 17 November 2026:
+- `python scripts/restore_test_fixtures.py`: `PASS_RETAINED_TEST_FIXTURES` (73 files, 63,226,167 bytes).
+- `python -B -X utf8 -m unittest discover -s services/tests -v`: **686 tests passed** in 69.101 s.
+- `python -B -X utf8 -m unittest discover -s databricks_updated/medshield_project/tests -v`: **171 tests passed** in 148.604 s.
+- `python -B -X utf8 -m unittest discover -s databricks_updated_2/medshield_project/tests -v`: **309 tests passed** in 257.029 s.
+
+No runtime source, active forecast selection, publication status, or approval gate changed.
+
 ## Databricks warehouse, upload pipeline and signals — 10 November 2026
 
 Branch `medshield/update_05`, pushed through `3c94366`. Details: [audit](../outputs/warehouse_audit_20261107/README.md),

@@ -298,6 +298,8 @@ Local evidence: [current state](CURRENT_STATE.md), [analytics tracker](ROADMAP.m
 
 Frame the business problem as historical planning support. Literature can motivate seasonality, weather, disease, forecast evaluation, and inventory methods, but must not imply that every cited method is implemented.
 
+When citing supplementary [PSA](https://psa.gov.ph) / [OpenSTAT](https://openstat.psa.gov.ph) datasets beyond the already-used `0211A6DAPG0` census denominators and PSGC codes ([DECISIONS.md](DECISIONS.md) 012 & 016), match each source to its valid analytical role: **Vital Statistics / Leading Causes of Death** and **regional PNHA (`0332B5CREG0.px`, `0342B5CREG1.px`), 2023 FIES Health (`0071E3ATME0.px`), and provincial poverty (`0011F3DF010.px`)** belong to Chapters 1–2 macro public-health and catchment background (annual/triennial/lagged; never substitutes for DOH weekly/monthly surveillance or live alerts); **2024 POPCEN (`0221A6DLPD0.px`, `0191A6DTHP8.px`)** supports verified catchment scaling; and **CPI `0012M4ACP22.px` (`2018=100`, `06.1.1.1` Medicines, vaccines and other pharmaceutical preparations, Jan 2018–Oct 2026)** supports constant-peso diagnostic sensitivity only (never physical SKU demand).
+
 ### Chapter 3
 
 Document:

@@ -83,6 +83,27 @@ def load_regions(data, expected_hash=REGIONAL_MAPPING_HASH):
                                         territory_id="PH-PROVINCE-" + row["province"].upper().replace(" ", "-")) for row in mapping["mappings"]}
 
 
+def validate_psgc_codes(regions, psgc_records=None):
+    """Validate 9/10-digit PSGC codes on confirmed delivery areas; never infer unmapped labels."""
+    by_code = {}
+    if psgc_records is not None:
+        for rec in psgc_records:
+            code = str(rec.get("psgc_code") or "").strip()
+            if code:
+                by_code[code] = rec
+    validated = {}
+    for label, entry in (regions or {}).items():
+        code = str(entry.get("province_psgc_code") or "").strip()
+        require(re.fullmatch(r"\d{9,10}", code), f"Invalid PSGC code format for {label}")
+        if psgc_records is not None:
+            require(code in by_code, f"PSGC code {code} missing from reference table")
+            level = str(by_code[code].get("geographic_level") or "").strip().lower()
+            if level:
+                require(level in ("prov", "province", "huc", "city"), f"Unexpected PSGC level {level} for {code}")
+        validated[label] = code
+    return validated
+
+
 # ---------------------------------------------------------------- Bronze
 def source_text(data):
     require(0 < len(data) <= MAX_SOURCE_BYTES, "CSV size outside intake limit")
@@ -272,6 +293,40 @@ def build_gold(rows, categories, ingestion_id, source_hash, regions=None):
     total = sum((Decimal(r["net_sales"]) for r in accepted), Decimal(0))
     require(sum((Decimal(f["net_sales"]) for f in facts), Decimal(0)) == total, "Gold lost net sales")
     return dict(fact=facts, net_sales_total=total, **derive_dimensions(facts, regions))
+
+
+def build_contract_facts(rows, ingestion_id):
+    """Separate candidate partition for CONTRACT_REVIEW parent rows; never added to itemized fact totals."""
+    contract_rows = [
+        r for r in rows
+        if r.get("quality_status") == "REJECTED"
+        and CONTRACT_REVIEW in (r.get("issues") or [])
+        and r.get("net_sales") is not None
+        and r.get("delivery_date") is not None
+    ]
+    seen, contracts = Counter(), []
+    for row in contract_rows:
+        key = line_key(seen, row)
+        contracts.append(dict(
+            contract_line_id=key,
+            ingestion_id=ingestion_id,
+            source_record_id=row["source_record_id"],
+            delivery_date=row["delivery_date"],
+            calendar_month=row["delivery_date"][:7],
+            date_key=date_key(row["delivery_date"]),
+            area=row["area"],
+            product=row["product"],
+            dr_number=row["dr_number"],
+            **{name: row[name] for name in MEASURES},
+            is_margin_eligible=bool(row.get("is_margin_eligible")),
+            financial_scope="contract_parent_unreconciled",
+            candidate_only=True,
+            publication_status="CANDIDATE_CONTRACT_SEPARATE_SCOPE",
+        ))
+    require(len({c["contract_line_id"] for c in contracts}) == len(contracts), "Contract fact key collision")
+    total = sum((Decimal(r["net_sales"]) for r in contract_rows), Decimal(0))
+    require(sum((Decimal(c["net_sales"]) for c in contracts), Decimal(0)) == total, "Contract fact lost net sales")
+    return dict(contract_fact=contracts, record_count=len(contracts), net_sales_total=total)
 
 
 def calendar(facts):
