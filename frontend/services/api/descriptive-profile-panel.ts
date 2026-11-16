@@ -39,7 +39,7 @@ function table(el: HTMLTableElement, head: [string, boolean][], rows: (string | 
 }
 const scroll = (id: string, label: string) => `<div class="dp-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="${label}"><table id="${id}" class="product-table"></table></div>`
 function section(id: string, title: string, html: string) {
-  const panel = document.createElement('section'); panel.className = 'chart-card dp-panel'; panel.id = id
+  const panel = document.createElement('section'); panel.className = 'chart-card dp-panel'; panel.id = id; panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">${title}</h2>${html}`; return panel
 }
 

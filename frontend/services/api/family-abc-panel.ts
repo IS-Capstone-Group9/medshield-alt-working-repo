@@ -14,6 +14,8 @@ export function installFamilyAbcPanel(root: HTMLElement) {
   const panel = document.createElement('section')
   panel.className = 'chart-card'
   panel.id = 'familyAbc'
+  // Without this marker the Products page cleanup removes the panel as if it were a sample table.
+  panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>
     #familyAbc{padding:20px}#familyAbc .family-scroll{overflow:auto;max-width:100%;margin:10px 0}
     #familyAbc th,#familyAbc td{padding:8px 10px;font-size:12px;white-space:nowrap}#familyAbc td.wrap{white-space:normal;min-width:220px;text-align:left}#familyAbc th:last-child{text-align:left}

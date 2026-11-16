@@ -19,6 +19,10 @@ normalized bias of 5% or less, and the gain present in both halves of the cases.
 | Day-20 mid-month estimate | Estimate of the current month's total | 28.8% vs 41.8% WAPE, bias −2.3%; passed | Not on dashboard; needs timely sales entry | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | Large-order frequency | Stock and cash readiness, not prediction | Brier 5.8–9.5% better than all-history; narrow pass, amounts unpredictable | Forecast page | [patterns](../outputs/large_order_patterns_20261111/README.md) |
 
+Note, 16 November 2026: the family ABC–XYZ panel was being removed from the Products page whenever the page opened, from
+11 November until a fix on 16 November (a page cleanup step deleted runtime panels along with sample tables). Its
+endpoint and figures were correct throughout; a browser test now covers it.
+
 ## Comparison benchmarks (in use, as comparators only)
 
 These failed as forecasters, but their job in the evaluation is to be compared against. Each supports only the claim

@@ -162,8 +162,15 @@ names and delivery locations ([test](../disease_units_test_20261112/README.md)).
 **52 models and methods in total. 30 are reliable, defensible and meaningful in the role they are used for (Tiers 1–3);
 20 of them are part of the integrated system or its evaluation (Tiers 1–2).** Benchmarks are core only as comparators:
 no benchmark is used to forecast. The remaining 22 are research candidates, waiting for data, or retired. The 10 Tier 3
-items now have gateway endpoints and dashboard panels (15–16 Nov: live figures match the offline results, and the panels
-render in a test page); they move to Tier 1–2 once checked in the signed-in dashboard.
+items now have gateway endpoints and dashboard panels. Verified on 15–16 Nov in two halves: live figures match the offline
+results exactly, and an automated browser test (`frontend/e2e/diagnostic-profile-panels.spec.ts`) runs the real dashboard
+with mocked gateway responses (panels load on their pages, show the unavailable state on failure and recover, and fit a
+phone). They move to Tier 1–2 after one signed-in run of that test against the live gateway.
+
+**Correction, 16 November 2026.** The family ABC–XYZ panel (Tier 1) was being removed from the Products page each time
+the page opened, from its release on 11 November until a fix on 16 November: a cleanup step that deletes the reference
+markup's sample tables also deleted panels added by the runtime. The endpoint and its figures were correct throughout.
+The panel is now protected and covered by the same browser test.
 
 All forecast results are retrospective (months already inspected); prospective accuracy is unmeasured because no sales
 after September 2026 are available. No model authorizes procurement.

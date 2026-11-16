@@ -47,7 +47,7 @@ function table(el: HTMLTableElement, head: [string, boolean][], rows: (string | 
 }
 function section(id: string, title: string, html: string) {
   const panel = document.createElement('section')
-  panel.className = 'chart-card dx-panel'; panel.id = id
+  panel.className = 'chart-card dx-panel'; panel.id = id; panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">${title}</h2>${html}`
   return panel
 }

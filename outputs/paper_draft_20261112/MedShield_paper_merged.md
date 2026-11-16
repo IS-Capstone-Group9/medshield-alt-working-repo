@@ -6,9 +6,9 @@
 
 # Chapter 2 supplement. Recent literature (2021–2026)
 
-## 2.x Climate, disease and pharmaceutical demand
+## 2.5 Climate, disease and pharmaceutical demand
 
-### 2.x.1 Climate and disease in the Philippines
+### 2.5.1 Climate and disease in the Philippines
 
 Climate is an established driver of several infectious diseases in the Philippines. A scoping review of 69 Philippine
 climate-health studies published from 2018 to 2023 found that dengue, the most studied disease, was associated with
@@ -29,17 +29,18 @@ leptospirosis and typhoid cases were significantly higher during monsoon weeks t
 Leptospirosis cases rose 43.4% from January to July 2025 compared with the same period in 2024, with outbreaks
 consistently following intense rainfall and flooding (Interior et al., 2025).
 
-### 2.x.2 Disease and medicine use
+### 2.5.2 Disease and medicine use
 
 If disease drives demand, medicine sales should follow disease activity. Over-the-counter drug sales have been shown to
 anticipate influenza-like illness and respiratory hospitalisation surges across 510 Brazilian regions from 2022 to 2025
 (Oliveira et al., 2026). Within hospitals, climate also affects prescribing: in a southern Thai tertiary hospital,
-7,696 antibiotic prescriptions from 2021 to 2023 showed class-specific responses to weather, with beta-lactam use rising
-20–30% within one to two biweeks of warming and tetracycline use rising 45–60% three to four biweeks after temperature
-drops (Pannoi et al., 2026). In retail pharmacy data, sales grouped by ATC therapeutic class show clear seasonal patterns
+7,696 antibiotic prescriptions from 2021 to 2023 responded to weather differently by class: beta-lactam use rose within
+about two biweeks of warming and with heavier rainfall, while tetracycline and macrolide use rose after sudden
+temperature drops (Pannoi et al., 2026). The study covers a single hospital and reports little seasonality for
+tetracyclines. In retail pharmacy data, sales grouped by ATC therapeutic class show clear seasonal patterns
 (Fourkiotis & Tsadiras, 2024).
 
-### 2.x.3 Forecasting and classifying pharmaceutical demand
+### 2.5.3 Forecasting and classifying pharmaceutical demand
 
 Machine learning can improve pharmaceutical demand forecasts, but its advantage over simple methods is often small.
 Fourkiotis and Tsadiras (2024) found XGBoost performed best on about 600,000 single-pharmacy sales records grouped by ATC
@@ -52,7 +53,7 @@ settings. In a public tertiary cancer hospital in northern India, an ABC–XYZ i
 average monthly stock-outs by 88.5% (p < 0.001) during a six-month 2024 pilot, while a 76.5% reduction in wastage cost
 was not statistically significant (Singh et al., 2026).
 
-### 2.x.4 Public procurement of medicines in the Philippines
+### 2.5.4 Public procurement of medicines in the Philippines
 
 The Philippine government is a large and growing buyer of medicines. Direct public procurement more than doubled from
 PhP 7.8 billion in 2014 to PhP 20.1 billion in 2019; among almost 50,000 procurement records in 2019, about a third of
@@ -60,12 +61,12 @@ posted opportunities lacked descriptions sufficient for purchase, and mandated p
 posting periods and more failed procurements (Abrigo et al., 2021). Institutional demand is thus shaped by procurement
 rules, budgets and tender timing, not only by patient need.
 
-### 2.x.5 Disease burden and the Philippine medicine market
+### 2.5.5 Disease burden and the Philippine medicine market
 
-Both chronic and infectious diseases shape medicine demand in the Philippines. In 2023, ischaemic heart diseases caused
-18.6% of registered deaths, neoplasms 10.7% and cerebrovascular diseases 10.0%, while pneumonia, an infectious disease,
-ranked fourth at 6.3% (Philippine Statistics Authority [PSA], 2024a). Households carry much of the cost: out-of-pocket
-payments were 44.4% of current health expenditure in 2023 (PSA, 2024b), and about half of household health spending
+Both chronic and infectious diseases shape medicine demand in the Philippines. Of 694,821 registered deaths in 2023, ischaemic heart diseases caused
+18.6%, neoplasms 10.7% and cerebrovascular diseases 10.0%, while pneumonia, an infectious disease,
+ranked fourth at 6.3% (Philippine Statistics Authority [PSA], 2025). Households carry much of the cost: out-of-pocket
+payments were 44.4% of current health expenditure in 2023 (PSA, 2024), and about half of household health spending
 goes to medicines (Reyes & Tabuga, 2020).
 
 The national market is mainly a retail market. Of PhP 173.1 billion in pharmaceutical sales in 2016, 87.2% went through
@@ -73,8 +74,8 @@ retail outlets such as drugstores and only 12.8% through hospitals (Reyes & Tabu
 products account for about 70% of market value, with over-the-counter products making up the rest (Magno, 2022). Policy
 has aimed at affordability: the Generics Act of 1988 required generic names in prescribing and dispensing, the
 Universally Accessible Cheaper and Quality Medicines Act of 2008 allowed price regulation, and the CREATE Act of 2021
-exempted prescription medicines for diabetes, high cholesterol, hypertension, cancer, mental illness, tuberculosis and
-kidney disease from value-added tax.
+exempted prescription medicines from value-added tax: those for diabetes, high cholesterol and hypertension from
+January 2020, and those for cancer, mental illness, tuberculosis and kidney diseases from January 2021 (Section 12).
 
 The institutional channel works differently. Government hospitals largely buy branded generics (78%), and multinational
 firms supplied 79% of government-procured medicines in 2016 (Magno, 2022). Public buyers purchase through competitive
@@ -85,15 +86,15 @@ of PEP and proximity to ABTCs rather than rabies incidence" (Rysava et al., 2022
 
 Seasons provide the expected timing of infectious disease. PAGASA (n.d.) describes a rainy season from June to November
 and a dry season from December to May, divided into a cool dry season (December to February) and a hot dry season
-(March to May). The disease studies in Section 2.x.1 place dengue, leptospirosis and typhoid peaks in the rainy season.
+(March to May). The disease studies in Section 2.5.1 place dengue, leptospirosis and typhoid peaks in the rainy season.
 
-### 2.x.6 Basis for classifying products
+### 2.5.6 Basis for classifying products
 
 Products can be grouped by what they treat using the WHO Anatomical Therapeutic Chemical (ATC) classification, which
 has five levels from the anatomical main group (14 groups) down to the chemical substance (WHO Collaborating Centre for
 Drug Statistics Methodology, n.d.). This study maps product families to therapeutic categories aligned with ATC groups
 (for example J01 antibacterials, J07 vaccines, B01 antithrombotics) and classifies them by value and demand variability
-with ABC–XYZ (Singh et al., 2026). A common design assumption follows from Sections 2.x.1 to 2.x.5: chronic-disease
+with ABC–XYZ (Singh et al., 2026). A common design assumption follows from Sections 2.5.1 to 2.5.5: chronic-disease
 medicines should sell steadily all year, while infection medicines should surge with the rainy season. Table 2.x states
 these expectations so that Chapter 4 can test them against MedShield's records.
 
@@ -102,12 +103,12 @@ these expectations so that Chapter 4 can test them against MedShield's records.
 | Expectation from the literature | Source | Tested in |
 |---|---|---|
 | Most medicine sales go through drugstores (87.2%); prescription products are about 70% of value | Reyes & Tabuga (2020); Magno (2022) | 4.2, 4.6.1: MedShield's buyer and category mix |
-| Chronic-disease medicines form a large, steady base | PSA (2024a) | 4.6.1: share of chronic-disease categories |
+| Chronic-disease medicines form a large, steady base | PSA (2025) | 4.6.1: share of chronic-disease categories |
 | Infection medicines rise in the rainy season, June to November | PAGASA (n.d.); Tan et al. (2025) | 4.6.1: seasonality of each category |
 | Disease activity moves medicine sales within weeks | Oliveira et al. (2026) | 4.6.1: disease cases against category sales |
 | Steady, high-value items suit automatic reordering | Singh et al. (2026) | 4.5: family ABC–XYZ |
 
-### 2.x.7 Synthesis and research gap
+## 2.6 Synthesis and research gap (additions)
 
 The literature supports a chain from climate to disease to medicine demand: climate drives dengue, leptospirosis,
 typhoid and enteric disease in the Philippines (Cawiding et al., 2025; De Guzman et al., 2025; Seposo et al., 2024; Tan
@@ -475,11 +476,11 @@ https://doi.org/10.1097/ee9.0000000000000460
 Philippine Atmospheric, Geophysical and Astronomical Services Administration. (n.d.). *Climate of the Philippines*.
 https://www.pagasa.dost.gov.ph/information/climate-philippines
 
-Philippine Statistics Authority. (2024a). *Registered deaths in the Philippines, 2023*.
-https://psa.gov.ph/content/registered-deaths-philippines-2023
-
-Philippine Statistics Authority. (2024b). *Households share 44.4 percent of the country's total health spending in
+Philippine Statistics Authority. (2024). *Households share 44.4 percent of the country's total health spending in
 2023* (Philippine National Health Accounts). https://psa.gov.ph/statistics/pnha
+
+Philippine Statistics Authority. (2025). *Registered deaths in the Philippines, 2023*.
+https://psa.gov.ph/content/registered-deaths-philippines-2023
 
 Reyes, C. M., & Tabuga, A. D. (2020). *A profile of the Philippine pharmaceutical industry* (PCC Issues Paper No. 02,
 Series of 2020). Philippine Competition Commission.
@@ -673,17 +674,24 @@ names and delivery locations ([test](../disease_units_test_20261112/README.md)).
 **52 models and methods in total. 30 are reliable, defensible and meaningful in the role they are used for (Tiers 1–3);
 20 of them are part of the integrated system or its evaluation (Tiers 1–2).** Benchmarks are core only as comparators:
 no benchmark is used to forecast. The remaining 22 are research candidates, waiting for data, or retired. The 10 Tier 3
-items now have gateway endpoints and dashboard panels (15–16 Nov: live figures match the offline results, and the panels
-render in a test page); they move to Tier 1–2 once checked in the signed-in dashboard.
+items now have gateway endpoints and dashboard panels. Verified on 15–16 Nov in two halves: live figures match the offline
+results exactly, and an automated browser test (`frontend/e2e/diagnostic-profile-panels.spec.ts`) runs the real dashboard
+with mocked gateway responses (panels load on their pages, show the unavailable state on failure and recover, and fit a
+phone). They move to Tier 1–2 after one signed-in run of that test against the live gateway.
+
+**Correction, 16 November 2026.** The family ABC–XYZ panel (Tier 1) was being removed from the Products page each time
+the page opened, from its release on 11 November until a fix on 16 November: a cleanup step that deletes the reference
+markup's sample tables also deleted panels added by the runtime. The endpoint and its figures were correct throughout.
+The panel is now protected and covered by the same browser test.
 
 All forecast results are retrospective (months already inspected); prospective accuracy is unmeasured because no sales
 after September 2026 are available. No model authorizes procurement.
 
 # Appendix B. Source verification notes
 
-## Sections 2.x.5 and 2.x.6: how the uploaded framework PDF was used
+## Sections 2.5.5 and 2.5.6: how the uploaded framework PDF was used
 
-Sections 2.x.5 and 2.x.6 apply Sections 1–6 of *PH_Pharmaceutical_Distribution_Disease_Analysis_and_RRL.pdf* (uploaded
+Sections 2.5.5 and 2.5.6 apply Sections 1–6 of *PH_Pharmaceutical_Distribution_Disease_Analysis_and_RRL.pdf* (uploaded
 15 November 2026) as background and as stated expectations, after checking each point against its source.
 
 | From the PDF | Used? | Reason |
@@ -692,7 +700,7 @@ Sections 2.x.5 and 2.x.6 apply Sections 1–6 of *PH_Pharmaceutical_Distribution
 | "Non-communicable diseases are 70–72.4% of market value" | Corrected | The source says prescription products are about 70% of value (Magno, 2022); that is not the chronic-disease share. 72.4% was not found |
 | Reyes & Tabuga (2018), PIDS | Corrected | The paper is PCC Issues Paper No. 02, Series of 2020 |
 | Out-of-pocket share 40–45% | Yes | 44.4% in 2023 (PSA) |
-| Generics Act, Cheaper Medicines Act, CREATE Act VAT exemption | Yes | CREATE exemption confirmed through tax-advisory and news sources; read the Act's Section 12 before quoting |
+| Generics Act, Cheaper Medicines Act, CREATE Act VAT exemption | Yes | Section 12 of the Act read in full (16 Nov): it sets both groups of medicines and their start dates |
 | Seasons: hot dry, rainy, cool dry | Yes | Months from PAGASA; the PDF's lag windows (1–4 weeks) had no source and are not used |
 | WHO ATC classification | Yes | Basis for the category mapping |
 | Four analytics tiers; steady chronic vs seasonal infection tracks; ABC–XYZ | Yes, as the design expectation tested in Chapter 4 | ABC–XYZ cut-offs stay at the registered 0.5 and 1.0, not the PDF's 0.2 and 0.5 |
@@ -710,19 +718,19 @@ Sections 2.x.5 and 2.x.6 apply Sections 1–6 of *PH_Pharmaceutical_Distribution
 | De Guzman et al. 2025 | Publisher full text | Record count given as 8,346 and 8,436 in different places; not used |
 | Tan et al. 2025 | PubMed Central full text | Associations by timing only; the authors do not claim causation |
 | Interior et al. 2025 | PubMed Central | 43.4% (abstract says 43.45%) |
-| Oliveira et al. 2026 | Crossref metadata | Findings (510 regions, 2022–2025) from the search abstract; confirm in full text |
-| Pannoi et al. 2026 | Europe PMC abstract | An earlier search snippet suggested the full text questions tetracycline seasonality; cite the abstract figures with care |
+| Oliveira et al. 2026 | Crossref metadata; preprint abstract (Europe PMC) | Published full text is behind a login and was not read. The 2025 preprint confirms 510 regions and that drug sales flagged surges 1 to 3 weeks ahead. Its accuracy figures differ from those reported for the published version, so none is quoted here |
+| Pannoi et al. 2026 | Full text (PMC12875700), read 16 Nov | The article is inconsistent: the abstract reports a January tetracycline peak and a 2 °C drop threshold, while the results and conclusions report minimal tetracycline seasonality and the methods define a drop as 1 °C. The text here states only what both parts support and quotes no percentages |
 | Fourkiotis & Tsadiras 2024 | Crossref abstract | |
 | Liu et al. 2026 | PubMed Central full text | |
 | Singh et al. 2026 | PubMed Central | |
 | Abrigo et al. 2021 | PIDS PDF | Discussion paper: unreviewed, as the series itself states |
 | Reyes & Tabuga 2020 | PCC PDF, read locally | Market figures are for 2016 (IQVIA data); commissioned study, views of the authors |
 | Magno 2022 | PCC PDF, read locally | Discussion paper, not peer-reviewed, as the series states; its 70% figure cites older IMS data |
-| PSA 2024a, 2024b | Search summaries of PSA releases | Open both pages to confirm figures and release year; a provisional table gives neoplasms 10.6% |
+| PSA 2025, 2024 | PSA pages block automated access; figures cross-checked | Deaths: 694,821 total and the four shares match a Xinhua report of the PSA release dated 31 January 2025, hence the year 2025. Health accounts: 44.4% is the title of the PSA page itself; news coverage dates the release to August 2024. Open both pages once by hand to record their reference numbers |
 | PAGASA n.d. | PAGASA page | The page gives the seasons; it does not use the names Habagat or Amihan |
 | WHO Collaborating Centre n.d. | Official ATC page | |
 | Rysava et al. 2022 | Crossref metadata and abstract | Quotation is from the abstract; one province (Albay) |
-| Statutes | RA 12009 text; others by well-known title and number | RA 12009 repealed RA 9184 with a transition period; most of 2017–2024 fell under RA 9184 |
+| Statutes | RA 12009 and RA 11534 (Section 12) texts read; others by well-known title and number | RA 12009 repealed RA 9184 with a transition period; most of 2017–2024 fell under RA 9184 |
 
 Not yet verified and not used in the text above: the Rwanda NCD random-forest study, the Lancet Planetary Health heat
 and kidney study, the extreme-heat and diabetes systematic review, and the IHME and CPBRD burden profiles (listed in
