@@ -1,5 +1,30 @@
 # MedShield Current State
 
+## Surge preparedness, weather tests, readiness, model register and acceptance survey — 17 November 2026
+
+Decision 017 records the logic: DOH/PAGASA/NASA POWER data **inform planning** (risk calendar, risk indicator, buffer
+scenario) and do not drive forecasts. mean_6 stays the reference forecast.
+
+- **Surge preparedness** (`outputs/surge_preparedness_20261117`): observed calendar (Jul–Nov main window); 0 of 8 alerts
+  usable (the diarrhoeal pass is trend-confounded). Planning panel "Outbreak and typhoon season" reads the pinned table;
+  live gateway values match the offline packet.
+- **Weather prediction tests** (`outputs/weather_prediction_tests_20261117`), pre-registered: W1 weather-regime ranges
+  66.1% coverage (rule 75–85%) and W2 typhoon delivery disruption p = 0.43. Both failed.
+- **New prediction targets** (`outputs/new_prediction_targets_20261117`), pre-registered: government large-order range
+  passed (77.8% / 78.8%); late-reorder flag passed (88% vs 7%, inflated by dormant labels; active areas 42% vs 7%,
+  exploratory); segment chance, budget-cycle model and the survival model failed.
+- **Benefit and sensitivity** (`outputs/benefit_sensitivity_20261117`), simulated: 15–52% less stock than a uniform
+  months-of-cover rule at equal service.
+- **Backtest replay** (`outputs/backtest_replay_20261117`): in tender months the day-20 estimate cut error from −62% to
+  +11% (September 2025) and from −51% to +20% (July 2026).
+- **Dashboard:** Forecast Outlook "Month-end estimate and tender readiness" (live: day-20 WAPE 30.3% vs 37.0% over the
+  last 12 months; October 2026 government range up to ₱6.63M); Past accuracy "Models tested" (36 models); Data Source
+  "Client feedback survey" (no responses yet); Overview printable "Management summary".
+- **Objective table:** `docs/OBJECTIVE_EVALUATION_TABLE.md`.
+- **Verification:** 678 gateway tests pass; 25 focused Playwright cases pass (new panels plus the Planning/Forecast
+  workspace suites) with synthetic fixtures; frontend types and lint are clean. Not yet viewed in the running app with a
+  real login; client survey responses, adviser approval and hosted checks remain open.
+
 ## Warehouse PSGC/contract helpers and offline routing/readiness modules — 17 November 2026
 
 Added offline analytical modules (`horizon_routing.py`, `abc_cold_start_hybrid.py`,

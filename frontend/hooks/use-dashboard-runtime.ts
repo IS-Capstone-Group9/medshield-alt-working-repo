@@ -16,6 +16,11 @@ import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
 import { installDescriptiveProfilePanels } from '@/services/api/descriptive-profile-panel'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
+import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
+import { installReadinessPanel } from '@/services/api/readiness-panel'
+import { installModelRegisterPanel } from '@/services/api/model-register-panel'
+import { installAcceptanceSurveyPanel } from '@/services/api/acceptance-survey-panel'
+import { installManagementSummaryPanel } from '@/services/api/management-summary-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installPlanningWorkspace } from '@/services/api/planning-workspace'
 import { installForecastWorkspace } from '@/services/api/forecast-workspace'
@@ -81,6 +86,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeBreakdowns = () => {}
     let disposeDescriptiveProfile = () => {}
     let disposeStockPolicy = () => {}
+    let disposeSurgePrep = () => {}
+    let disposeCapstonePanels = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
@@ -199,6 +206,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         disposeDescriptiveProfile = installDescriptiveProfilePanels(root)
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
+        disposeSurgePrep = installSurgePreparednessPanel(root)
+        {
+          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
+          disposeCapstonePanels = () => disposers.forEach(dispose => dispose())
+        }
         disposeHistorical = installHistoricalComparisonPanel(root)
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
@@ -267,6 +279,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposePlanningWorkspace()
       disposeForecastWorkspace()
       disposeStockPolicy()
+      disposeSurgePrep()
+      disposeCapstonePanels()
       disposeHistorical()
       disposeCurrentResearch()
       disposeRollingResearch()

@@ -26,6 +26,10 @@ import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
 import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
+import { readSurgePreparedness } from './surgePreparedness'
+import { readReadiness } from './readiness'
+import { modelRegister } from './modelRegister'
+import { parseSurvey, summarizeSurveys, susScore, SurveyInputError, SURVEY_ACTION, SUS_ITEMS, USEFULNESS_ITEMS, ROLES } from './acceptanceSurvey'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -769,6 +773,20 @@ app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Resp
   catch { return res.status(503).json({code:'DEMAND_PROFILE_UNAVAILABLE',error:'Category mapping, family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
 })
 
+app.get('/api/sales/readiness', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_READINESS_SCOPE',error:'The day-20 estimate and government readiness range have fixed rules.'})
+  try { return res.json(await readReadiness()) }
+  catch { return res.status(503).json({code:'READINESS_UNAVAILABLE',error:'Gold sales unavailable or inconsistent. No substitute estimate or range was used.'}) }
+})
+
+app.get('/api/models/register', requireAuth, (_req: Request, res: Response) => res.json(modelRegister()))
+
+app.get('/api/sales/surge-preparedness', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SURGE_PREPAREDNESS_SCOPE',error:'The surge calendar, alert results and uplift options are fixed.'})
+  try { return res.json(await readSurgePreparedness()) }
+  catch { return res.status(503).json({code:'SURGE_PREPAREDNESS_UNAVAILABLE',error:'Surge calendar, mappings or Gold sales unavailable or inconsistent. No substitute calendar or values were used.'}) }
+})
+
 app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res: Response) => {
   const keys = Object.keys(req.query), raw = req.query.lead_days
   const leadDays = raw === undefined ? POLICY.defaultLeadDays : Number(raw)
@@ -1185,6 +1203,30 @@ app.get('/api/audit', requireAuth, async (req: AuthenticatedRequest, res: Respon
     console.error('Audit retrieval failed:', error instanceof Error ? error.message : 'Unknown error')
     return res.status(503).json({ error: 'The audit record view is unavailable.', code: 'AUDIT_READ_FAILED' })
   }
+})
+
+app.get('/api/acceptance/survey/questions', requireAuth, (_req: Request, res: Response) => res.json({sus: SUS_ITEMS, usefulness: USEFULNESS_ITEMS, roles: ROLES}))
+
+app.post('/api/acceptance/survey', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  let survey
+  try { survey = parseSurvey(req.body) } catch (error) {
+    if (error instanceof SurveyInputError) return res.status(400).json({code:'INVALID_SURVEY', error: error.message})
+    throw error
+  }
+  try {
+    await persistAuditLog({username: req.user?.username ?? 'unknown', action: SURVEY_ACTION, detail: JSON.stringify(survey),
+      ip_address: String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || ''), user_agent: String(req.headers['user-agent'] || ''), created_at: new Date().toISOString()})
+    return res.status(201).json({saved: true, sus_score: susScore(survey.sus)})
+  } catch { return res.status(503).json({code:'SURVEY_NOT_SAVED', error:'The survey could not be saved. Please try again.'}) }
+})
+
+app.get('/api/acceptance/survey/summary', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  const role = req.user?.role ?? 'viewer'
+  if (role !== 'admin' && role !== 'manager') return res.status(403).json({error:'Access denied: manager or admin role required'})
+  try {
+    const result = await auditStore.read()
+    return res.json(summarizeSurveys(result.entries.filter(e => e.action === SURVEY_ACTION).map(e => String(e.detail ?? ''))))
+  } catch { return res.status(503).json({code:'SURVEY_SUMMARY_UNAVAILABLE', error:'Survey responses are unavailable.'}) }
 })
 
 createGatewayHttpServer(app).listen(port, () => {

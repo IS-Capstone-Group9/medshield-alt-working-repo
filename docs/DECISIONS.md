@@ -186,3 +186,20 @@ approval follows. Gold, the product master and existing models are unchanged.
 **Consequence:** DII may be used in offline, pre-registered analysis. It does not approve a forecast input, a dashboard
 display, or any business decision; the source audit tables are not rewritten. Disease-to-medicine links used in tests are
 stated assumptions for adviser confirmation, not clinical findings.
+
+## 017. Disease and weather inform planning; forecasts stay on mean_6
+
+**Decision (17 November 2026, Adrian):** disease (DOH) and weather (PAGASA, NASA POWER) data **inform planning** (when
+to prepare and what a seasonal buffer would cost). They **do not drive forecasts**. The 6-month mean (mean_6) remains the
+reference forecast.
+
+**Basis:** the link was tested and not supported at brand/family level, therapeutic-category level
+(`outputs/category_disease_test_20261115`, 0 of 64 after Holm), territory level (`outputs/signal_analysis_20261110`) and as
+surge alerts (`outputs/surge_preparedness_20261117`, 0 usable of 8; the diarrhoeal pass is trend-confounded). Weather was also tested, pre-registered, as a driver of forecast uncertainty (W1) and of delivery disruption (W2); both failed (`outputs/weather_prediction_tests_20261117`). Likely
+reason: most demand comes from hospitals and government programmes that order on budget and tender cycles.
+
+**Consequence:** disease and weather feed the risk calendar, the "this month" risk indicator and the planner-chosen buffer
+scenario (`GET /api/sales/surge-preparedness`, table `reference_surge_preparedness_d9874878ecca4f49_candidate`). Do not
+add them as forecast inputs, adjust forecasts with them, or describe the system as disease- or weather-driven forecasting.
+Use "disease- and weather-informed planning". A weather or disease model may replace this only if a new **pre-registered**
+challenger beats mean_6 under the standard win rule on held-out months; exploratory or post-hoc results do not qualify.

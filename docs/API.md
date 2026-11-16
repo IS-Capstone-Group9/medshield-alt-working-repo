@@ -1351,6 +1351,20 @@ These administrator routes validate the sales/external contracts and may maintai
 
 Audit events use Supabase when configured and may fall back to a local audit file. This fallback never supplies dashboard measures.
 
+## Surge preparedness, readiness, model register and acceptance survey — 17 November 2026
+
+All require an authenticated session. Analytical endpoints read pinned Gold only and return `503` with an explicit code on
+failure. No substitute values are returned.
+
+| Method and path | Returns | Errors |
+|---|---|---|
+| `GET /api/sales/surge-preparedness` | Observed DOH/PAGASA risk calendar, retrospective alert results, and the planner-chosen +20/40/60% buffer scenario per exposed category (peso base from Gold routine sales). Reads the hash-pinned table `reference_surge_preparedness_d9874878ecca4f49_candidate` at Delta version 0. Decision 017: inform planning, never forecasts. | `400 INVALID_SURGE_PREPAREDNESS_SCOPE` (any query); `503 SURGE_PREPAREDNESS_UNAVAILABLE` |
+| `GET /api/sales/readiness` | Day-20 month-end estimate track (last 12 months; 0.75 × pace + 0.25 × mean_6) with WAPE vs mean_6, and the government large-order readiness range (P10–P90 of the last 24 months) for the next month. | `400 INVALID_READINESS_SCOPE`; `503 READINESS_UNAVAILABLE` |
+| `GET /api/models/register` | Tested-model register (status kept/failed/waiting/benchmark, result, use, evidence path), mirrored from `docs/MODEL_REGISTER.md`. Evidence metadata, not analytical measures. | — |
+| `GET /api/acceptance/survey/questions` | System Usability Scale items, three usefulness items and roles. | — |
+| `POST /api/acceptance/survey` | Body `{sus: int[10] 1–5, usefulness: int[3] 1–5, role, comment?}`. Stored as audit event `CLIENT_ACCEPTANCE_SURVEY`; returns `201 {saved, sus_score}`. | `400 INVALID_SURVEY`; `503 SURVEY_NOT_SAVED` |
+| `GET /api/acceptance/survey/summary` | Admin/manager only: responses, mean and median SUS, count at or above 68, usefulness means, role counts and recent comments. | `403`; `503 SURVEY_SUMMARY_UNAVAILABLE` |
+
 ## Error rules
 
 | Situation | Expected response |

@@ -77,6 +77,7 @@ CI (`.github/workflows/ci.yml`) runs backend build and tests, frontend lint and 
 9. **Sales ingestion:** `POST /api/sales/upload` returns `409 DATABRICKS_INGESTION_REQUIRED`. New sales data goes through the Databricks pipeline (see `databricks_updated_2/README.md` and `docs/API.md`).
 10. **Evidence gates:** `PASS_CANDIDATE` and passing checks are not business approval. Preserve dataset identity, policy versions, quality status, provenance, and candidate labels. Keep observed, derived, proxy, forecast, and scenario evidence distinct. Candidate results never authorize procurement.
 11. **Python:** Python jobs run offline. Dashboard requests never start Flask or train models.
+12. **Disease and weather logic (decision 017):** DOH/PAGASA/NASA POWER data inform planning (risk calendar, indicator, buffer scenario) and never drive forecasts; mean_6 stays the reference. Only a new pre-registered challenger that beats mean_6 on held-out months can change this.
 
 ## Gateway tuning
 

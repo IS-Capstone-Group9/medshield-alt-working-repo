@@ -36,6 +36,8 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Ridge, HistGBDT | 77.3–85.2% WAPE, the highest | Machine learning needs more history than 81 months |
 | Large-order chance (long-run share since 2020; added 15 Nov) | Holdout 2024–2026: Brier 0.216 vs 0.25 coin flip; predicted 61% vs 70% observed; narrow pass | A floor for the chance of a large order next month ([profile](../outputs/large_order_profile_20261115/README.md)) |
 | Large-order range (10th–90th percentile of last 24 months; added 15 Nov) | Coverage 83% (2021–2023) and 73% (2024–2026), rule 70–90%; all 15 misses above the range | A floor for next month's large-order value ([profile](../outputs/large_order_profile_20261115/README.md)) |
+| Government large-order range (P1, 17 Nov) | Coverage 77.8% (2021–23) and 78.8% (2024–26), rule 70–90%; passed | Readiness amount for government tenders ([new targets](../outputs/new_prediction_targets_20261117/README.md)) |
+| Late-reorder flag per area (P4, 17 Nov) | Late areas lapsed 88% vs 7%; passed, inflated by dormant labels; active-area exploratory 42% vs 7% | Candidate sales follow-up list ([new targets](../outputs/new_prediction_targets_20261117/README.md)) |
 
 ## Diagnostic rules (descriptive, no forecast claim; added 15 November 2026)
 
@@ -65,6 +67,10 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Large-order readiness reserve (90th percentile of last 12 months; 15 Nov) | 69.7% coverage on 2024–2026 vs 70% rule; kept only as a user-chosen trade-off table, no default amount | [readiness](../outputs/readiness_sizing_20261115/README.md) |
 | Disease link at therapeutic-category level (15 Nov) | 9 DOH diseases, 64 pre-registered tests, 0 supported after Holm (best COVID-19 → anticoagulants ρ 0.34, raw p 0.005); no category seasonal (0 of 18); sensitivity rerun with corrected mapping v0.1 unchanged (0 of 64, 0 of 19) | [category test](../outputs/category_disease_test_20261115/README.md) |
 | Calendar timing of large orders (15 Nov) | Within-year permutation test p = 0.134 (rule p < 0.05) | [profile](../outputs/large_order_profile_20261115/README.md) |
+| Weather-regime 80% ranges, W1 (17 Nov) | 66.1% coverage (55.2% / 75.8% by half) vs 75–85% rule; baseline 67.7% | [weather tests](../outputs/weather_prediction_tests_20261117/README.md) |
+| Typhoon delivery-disruption flag, W2 (17 Nov) | 25 TY/STY events: median activity ratio 1.03, p = 0.43 (rule p < 0.05) | [weather tests](../outputs/weather_prediction_tests_20261117/README.md) |
+| Large-order chance by segment and budget-cycle model, P1 (17 Nov) | Government Brier 0.261, Hospital 0.329 (rule < 0.25); calendar model worse than long-run share in all segments | [new targets](../outputs/new_prediction_targets_20261117/README.md) |
+| New-product survival model, P3 (17 Nov) | AUC 0.662 (rule ≥ 0.70); predicted 31% vs 17% observed on 2023–24 cohorts | [new targets](../outputs/new_prediction_targets_20261117/README.md) |
 
 **DII vs disease-linked medicine units** (decision 016): not testable. 4 territory-months with linked units for dengue,
 0 for the other diseases (60 required). Needs generic names for brand labels and delivery locations for Government and
