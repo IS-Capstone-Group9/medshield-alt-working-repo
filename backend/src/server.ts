@@ -25,6 +25,7 @@ import { readFamilyAbcXyz } from './familyAbcXyz'
 import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
 import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readDemandProfile } from './demandProfile'
+import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
@@ -766,6 +767,15 @@ app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Resp
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DEMAND_PROFILE_SCOPE',error:'The demand profile has fixed rules, windows and mappings.'})
   try { return res.json(await readDemandProfile()) }
   catch { return res.status(503).json({code:'DEMAND_PROFILE_UNAVAILABLE',error:'Category mapping, family mapping or Gold sales unavailable or inconsistent. No substitute classes were used.'}) }
+})
+
+app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res: Response) => {
+  const keys = Object.keys(req.query), raw = req.query.lead_days
+  const leadDays = raw === undefined ? POLICY.defaultLeadDays : Number(raw)
+  if (keys.some(k => k !== 'lead_days') || typeof (raw ?? '14') !== 'string' || !(POLICY.leadDays as readonly number[]).includes(leadDays))
+    return res.status(400).json({code:'INVALID_PRESCRIPTIVE_POLICY_SCOPE',error:'Choose a supplier lead time of 7, 14 or 30 days. Other settings are fixed.'})
+  try { return res.json(await readPrescriptivePolicy(leadDays)) }
+  catch { return res.status(503).json({code:'PRESCRIPTIVE_POLICY_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute stock levels were used.'}) }
 })
 
 app.get('/api/sales/delivery-area-stl', requireAuth, async (req: Request, res: Response) => {

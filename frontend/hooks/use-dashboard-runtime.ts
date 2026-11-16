@@ -15,7 +15,10 @@ import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
 import { installDescriptiveProfilePanels } from '@/services/api/descriptive-profile-panel'
+import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
+import { installPlanningWorkspace } from '@/services/api/planning-workspace'
+import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
 import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
@@ -77,6 +80,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeFamilyAbc = () => {}
     let disposeBreakdowns = () => {}
     let disposeDescriptiveProfile = () => {}
+    let disposeStockPolicy = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
@@ -84,6 +88,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
     let disposePageLayout: () => void = () => {}
+    let disposePlanningWorkspace = () => {}
+    let disposeForecastWorkspace = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
     const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
@@ -192,6 +198,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         disposeDescriptiveProfile = installDescriptiveProfilePanels(root)
+        disposeStockPolicy = installPrescriptivePolicyPanel(root)
         disposeHistorical = installHistoricalComparisonPanel(root)
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
@@ -203,6 +210,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
+        disposePlanningWorkspace = installPlanningWorkspace(root)
+        disposeForecastWorkspace = installForecastWorkspace(root)
         disposeAnalyticsOutputs = installAnalyticsOutputHub(root)
 
         let sourceReady = false
@@ -255,6 +264,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeFamilyAbc()
       disposeBreakdowns()
       disposeDescriptiveProfile()
+      disposePlanningWorkspace()
+      disposeForecastWorkspace()
+      disposeStockPolicy()
       disposeHistorical()
       disposeCurrentResearch()
       disposeRollingResearch()
