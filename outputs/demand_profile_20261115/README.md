@@ -65,6 +65,9 @@ equipment) are not profiled.
 
 ## In the system
 
-Served live by `GET /api/sales/demand-profile` (Products page, "How each product group behaves") once the category
-mapping table exists in Databricks. Create it by running, after review:
-`cd backend && npx tsx ../outputs/category_mapping_20261115/create_category_table.ts`
+Served live by `GET /api/sales/demand-profile` (Products page, "How each product group behaves"). The category mapping
+table was created in Databricks on 16 November 2026 with
+`outputs/category_mapping_20261115/create_category_table.ts` (version 0, hash verified). A live read on the same day
+returned the same figures as this study: 17 groups, class shares 50.0 / 39.2 / 8.5 / 2.3%, 7 of 13 groups keeping
+their class, and total recorded net of ₱638,015,351.53. The panel has been rendered in a test page; it has not yet been
+checked in the signed-in dashboard.
