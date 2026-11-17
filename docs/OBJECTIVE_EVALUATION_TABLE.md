@@ -54,9 +54,29 @@ Detailed traceability lives in [ANALYTICS_EVIDENCE_MATRIX.md](ANALYTICS_EVIDENCE
 | SO5 | Client acceptance (SUS + usefulness) | SUS ≥ 68 (average usability) | In-app survey built; responses not yet collected | Open | Survey panel (Data Source page) |
 | SO5 | Hosted deployment, actual screen-reader check | Release checks | Not done | Open | `docs/DEPLOYMENT.md` |
 
+## Unit of analysis: why forecasts and stock levels are in pesos
+
+Demand, forecasts and stock levels are modelled in **pesos (eligible net sales)**, not units. The
+[sales catalog review](../outputs/sales_catalog_review_20261117/README.md) screened all 5,717 recorded product labels
+(2017 to September 2026, reconciled to ₱638,015,351.53):
+
+- **Units unresolved:** 4,504 labels are price-checked but have no resolved billed unit, and the review confirmed
+  **zero** additional billed units. Only BUPIRIGHT (hospital, one ampoule per box) is confirmed; TRIVASC is a box of
+  unknown size.
+- **Prices do not reveal the unit:** across 84 qualifying 2026 price-list comparisons, no label matched the printed
+  single-item or pack price consistently.
+- **Unit forecasts tested worse:** for steady families, quantity forecasts were 18% less accurate than peso forecasts
+  (`outputs/accuracy_round2_20261111`).
+
+Pesos therefore give a consistent, additive measure across products and years. Stock levels are reported at sales value
+and at cost, using a family's recorded acquisition-cost share where available and the company average (0.4097)
+otherwise. Turning stock levels into **packs to order** needs verified billed units, pack sizes and cost per unit. Those
+are requested from the client in the product verification form (v2, "Costs and lead times" sheet: 25 families, 84.8% of
+recommended stock value). Until answered, this is listed as a limitation and as future work.
+
 ## Remaining gaps to close before the defense
 
 1. **Adviser approval** of SO1–SO5 wording (amendment memo).
 2. **Client walkthrough and survey responses** (SO5 acceptance).
-3. **Client operating inputs** (lead time, holding and ordering cost, stock on hand) to replace SO4 assumptions.
+3. **Client operating inputs:** the product verification form v2 (billed units, pack sizes, cost per unit, lead time, minimum order, holding cost) to replace SO4 assumptions and convert stock levels to packs.
 4. **Hosted staging deployment** and one actual screen-reader check.
