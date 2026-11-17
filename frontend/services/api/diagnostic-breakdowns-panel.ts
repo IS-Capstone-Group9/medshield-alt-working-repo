@@ -64,15 +64,19 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
   const panels: HTMLElement[] = []
   const place = (host: HTMLElement | null, panel: HTMLElement) => { if (!host) return; host.append(panel); panels.push(panel) }
 
-  const diag = section('dxDiagnostics', 'Why sales and margin changed', `
+  const diag = section('dxDiagnostics', 'Where sales growth came from', `
     <p id="dxDiagnosticsStatus" role="status">Open Sales Diagnostics to load the breakdowns.</p>
     <p id="dxDiagnosticsFinding" class="analytical-finding"></p>
-    <dl class="dx-metrics"><div><dt>Gross margin</dt><dd id="dxMargin">Unavailable</dd></div>
-      <div><dt>From selling different products (mix)</dt><dd id="dxMix">Unavailable</dd></div>
-      <div><dt>From lower margins on the same products (rate)</dt><dd id="dxRate">Unavailable</dd></div>
-      <div><dt>Unusual months found</dt><dd id="dxUnusualCount">Unavailable</dd></div></dl>
-    <p id="dxMarginNote"></p>
-    <details><summary>Products that pulled margin down most</summary>${scroll('dxDrags', 'Biggest margin drags by product family')}</details>
+    <dl class="dx-metrics"><div><dt>Latest change</dt><dd id="dxGrowth">Unavailable</dd></div>
+      <div><dt>From big orders</dt><dd id="dxFromLarge">Unavailable</dd></div>
+      <div><dt>From new products</dt><dd id="dxFromNew">Unavailable</dd></div>
+      <div><dt>Unusual months</dt><dd id="dxUnusualCount">Unavailable</dd></div></dl>
+    <details><summary>Margin by product family</summary>
+      <p>The margin story is in "Why margin fell"; this splits the same fall by product family.</p>
+      <dl class="dx-metrics"><div><dt>Margin, then → now</dt><dd id="dxMargin">Unavailable</dd></div>
+        <div><dt>From a different product mix</dt><dd id="dxMix">Unavailable</dd></div>
+        <div><dt>From lower margins</dt><dd id="dxRate">Unavailable</dd></div></dl>
+      <p id="dxMarginNote"></p>${scroll('dxDrags', 'Biggest margin drags by product family')}</details>
     <details><summary>Margin change year by year</summary>${scroll('dxMarginYears', 'Year-on-year margin change')}</details>
     <h3>Where each year's sales change came from</h3>
     <p>Only months recorded in both years are compared. Large orders are deliveries of ₱500,000 or more; the rest is split by product family.</p>
@@ -80,13 +84,13 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     <h3>Unusual months</h3>
     <p>A month is unusual when it is far above or below the previous 12 months (3 or more robust standard deviations).</p>
     ${scroll('dxUnusual', 'Unusual months and their main cause')}${LIMIT}`)
-  const surv = section('dxSurvival', 'How long new products keep selling', `
+  const surv = section('dxSurvival', 'Do new products last?', `
     <p id="dxSurvivalStatus" role="status">Open Products to load survival.</p>
     <p id="dxSurvivalFinding" class="analytical-finding"></p>
-    <dl class="dx-metrics"><div><dt>Still selling in year 2</dt><dd id="dxSurvY2">Unavailable</dd></div>
-      <div><dt>Still selling in year 3</dt><dd id="dxSurvY3">Unavailable</dd></div>
-      <div><dt>Sold in one month only</dt><dd id="dxSurvOne">Unavailable</dd></div>
-      <div><dt>Year-2 survival if sold in 3 of first 6 months</dt><dd id="dxSurvSignal">Unavailable</dd></div></dl>
+    <dl class="dx-metrics"><div><dt>Still sold in year 2</dt><dd id="dxSurvY2">Unavailable</dd></div>
+      <div><dt>Still sold in year 3</dt><dd id="dxSurvY3">Unavailable</dd></div>
+      <div><dt>Sold once only</dt><dd id="dxSurvOne">Unavailable</dd></div>
+      <div><dt>Year 2, if sold early and often</dt><dd id="dxSurvSignal">Unavailable</dd></div></dl>
     <p id="dxSurvivalNote"></p>
     ${scroll('dxCohorts', 'Survival by year of introduction')}
     <p class="chart-subtitle"><strong>Limit:</strong> product families come from candidate mapping v1.1; unmerged label variants make products look newer and shorter-lived, especially in 2023. The 3-in-6 signal is a guide, not a forecast.</p>`)
@@ -111,11 +115,11 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
   let request: Promise<Breakdowns> | null = null, disposed = false
   const controller = new AbortController()
   const fetchOnce = () => request ??= getJson<Breakdowns>('/api/sales/diagnostic-breakdowns', {signal: controller.signal}).catch(error => { request = null; throw error })
-  const stamp = (d: Breakdowns) => `Live from Gold · dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version} · ${peso(d.source.total_php)} recorded net. Retrospective.`
+  const stamp = (_d: Breakdowns) => 'Live data · 2017–2026 (2026: Jan–Sep)'
 
   const renderDiagnostics = (d: Breakdowns) => {
     const h = d.margin.headline, cov = new Map(d.margin.coverage.map(c => [c.year, c.cost_coverage_pct]))
-    q('dxMargin')!.textContent = `${pct(h.margin0_pct)} → ${pct(h.margin1_pct)} (${h.from}–${h.to})`
+    q('dxMargin')!.textContent = `${pct(h.margin0_pct, 0)} → ${pct(h.margin1_pct, 0)}`
     q('dxMix')!.textContent = pts(h.mix_pts); q('dxRate')!.textContent = pts(h.rate_pts)
     q('dxUnusualCount')!.textContent = `${d.unusual.total.length} of ${d.unusual.months_scored}`
     q('dxMarginNote')!.textContent = `Margin uses only sales with usable cost data: ${pct(cov.get(h.from))} of ${h.from} sales against ${pct(cov.get(h.to))} of ${h.to}. If the ${h.from} sales without cost had lower margins, the real fall is smaller.`
@@ -130,8 +134,10 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
         u.value_php < 0.01 * u.usual_php ? 'Data gap (nearly empty month)' : u.cause.charAt(0) + u.cause.slice(1).toLowerCase(),
         u.top_families.map(t => t.family + (t.new ? ' (new)' : '')).join(', ')]))
     const high = d.unusual.total.filter(u => u.flag === 'HIGH'), byLarge = high.filter(u => /LARGE/i.test(u.cause)).length
-    q('dxDiagnosticsFinding')!.textContent = `Gross margin went from ${pct(h.margin0_pct)} in ${h.from} to ${pct(h.margin1_pct)} in ${h.to}, mostly from ${Math.abs(h.mix_pts) >= Math.abs(h.rate_pts) ? 'selling different products' : 'lower margins on the same products'} (exact split, by product family).`
-      + (high.length ? ` ${byLarge} of ${high.length} unusually high months were driven mainly by large orders.` : '')
+    const recent = d.bridge.filter(b => b.matched_months >= 9).at(-1), bigNew = recent ? recent.large_orders_php + recent.new_families_php : 0
+    if (recent) { q('dxGrowth')!.textContent = `${mPeso(recent.change_php)} (${recent.from}→${recent.to})`; q('dxFromLarge')!.textContent = mPeso(recent.large_orders_php); q('dxFromNew')!.textContent = mPeso(recent.new_families_php) }
+    q('dxDiagnosticsFinding')!.textContent = recent ? `Sales ${recent.change_php >= 0 ? 'grew' : 'fell'} ${'₱' + (Math.abs(recent.change_php) / 1e6).toFixed(1) + 'M'} from ${recent.from} to ${recent.to}${recent.change_php > 0 && bigNew > 0.5 * recent.change_php ? ', mostly from big orders and new products' : ''}.` : ''
+      + (high.length ? ` Most sales spikes came from big orders (${byLarge} of ${high.length}).` : '')
     q('dxDiagnosticsStatus')!.textContent = stamp(d)
   }
   const renderSurvival = (d: Breakdowns) => {
@@ -143,7 +149,7 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     table(q('dxCohorts') as HTMLTableElement, [['First sold in', false], ['New families', true], ['Still selling, year 2', true], ['Still selling, year 3', true], ['Year-2 sales vs year 1', true], ['One month only', true]],
       s.by_cohort.map(c => [String(c.cohort), c.families.toLocaleString(), c.year2_known ? pct(c.survival_y2_pct) : 'Not yet known', c.survival_y3_pct === null ? 'Not yet known' : pct(c.survival_y3_pct),
         c.value_retention_y2_pct === null ? 'Not yet known' : pct(c.value_retention_y2_pct, 0), c.one_month_pct === null ? 'Not yet known' : pct(c.one_month_pct)]))
-    q('dxSurvivalFinding')!.textContent = `Only ${pct(s.all.survival_y2_pct, 0)} of new product families still sell in their second year, and ${pct(s.all.one_month_pct, 0)} sell in a single month. Families that sold in 3 of their first 6 months lasted far better (${pct(e.yes.survival_y2_pct, 0)} vs ${pct(e.no.survival_y2_pct, 0)}).`
+    q('dxSurvivalFinding')!.textContent = `Most new products don't last: only ${pct(s.all.survival_y2_pct, 0)} still sell in their second year.`
     q('dxSurvivalStatus')!.textContent = stamp(d)
   }
   const renderReadiness = (d: Breakdowns) => {

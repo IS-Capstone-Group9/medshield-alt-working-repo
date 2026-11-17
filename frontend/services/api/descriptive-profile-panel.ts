@@ -50,26 +50,26 @@ function section(id: string, title: string, html: string) {
  */
 export function installDescriptiveProfilePanels(root: HTMLElement) {
   const revenue = root.querySelector<HTMLElement>('#page-revenue'), products = root.querySelector<HTMLElement>('#page-products'), panels: HTMLElement[] = []
-  const structure = section('dpStructure', 'How sales are made up, year by year', `
+  const structure = section('dpStructure', 'How orders changed', `
     <p id="dpStructureStatus" role="status">Open Sales Diagnostics to load the yearly structure.</p>
     <p id="dpStructureFinding" class="analytical-finding"></p>
-    <dl class="dp-metrics"><div><dt>Typical order value (median)</dt><dd id="dpMedian">Unavailable</dd></div>
-      <div><dt>Sales from orders of ₱500K and over</dt><dd id="dpLarge">Unavailable</dd></div>
-      <div><dt>Sales from products new that year</dt><dd id="dpNew">Unavailable</dd></div>
-      <div><dt>Top 10 products' share of sales</dt><dd id="dpTop10">Unavailable</dd></div></dl>
+    <dl class="dp-metrics"><div><dt>Typical order</dt><dd id="dpMedian">Unavailable</dd></div>
+      <div><dt>Big orders (₱500K+)</dt><dd id="dpLarge">Unavailable</dd></div>
+      <div><dt>From new products</dt><dd id="dpNew">Unavailable</dd></div>
+      <div><dt>Top 10 products</dt><dd id="dpTop10">Unavailable</dd></div></dl>
     <h3>Order size and timing</h3>${scroll('dpOrders', 'Order size and within-month timing by year')}
     <h3>Products: new, lost and concentration</h3>${scroll('dpPortfolio', 'Product turnover and concentration by year')}
     <details><summary>Sales by buyer label</summary><p id="dpChannelNote"></p>${scroll('dpChannels', 'Share of sales by recorded label')}</details>
     <details><summary>Sales and margin by product type</summary><p id="dpMarginNote"></p>${scroll('dpCategories', 'Share of sales and gross margin by product type')}</details>
     <details><summary>Returns and discounts</summary>${scroll('dpReturns', 'Returns and discounts by year')}</details>
     <p class="chart-subtitle"><strong>Limit:</strong> recorded figures only. The latest year may be partial, so compare it with care.</p>`)
-  const profile = section('dpProfile', 'How each product group behaves', `
+  const profile = section('dpProfile', 'How product groups sell', `
     <p id="dpProfileStatus" role="status">Open Products to load the profile.</p>
     <p id="dpProfileFinding" class="analytical-finding"></p>
-    <dl class="dp-metrics"><div><dt>Sales in groups driven by large orders</dt><dd id="dpClassLarge">Unavailable</dd></div>
-      <div><dt>Sales in steady groups</dt><dd id="dpClassSteady">Unavailable</dd></div>
-      <div><dt>Groups that kept the same class</dt><dd id="dpStability">Unavailable</dd></div>
-      <div><dt>Seasonal groups · disease links found</dt><dd id="dpTests">Unavailable</dd></div></dl>
+    <dl class="dp-metrics"><div><dt>From big orders</dt><dd id="dpClassLarge">Unavailable</dd></div>
+      <div><dt>Steady sellers</dt><dd id="dpClassSteady">Unavailable</dd></div>
+      <div><dt>Stable over time</dt><dd id="dpStability">Unavailable</dd></div>
+      <div><dt>Seasonal · disease-linked</dt><dd id="dpTests">Unavailable</dd></div></dl>
     <p id="dpProfileNote"></p>
     ${scroll('dpProfileTable', 'Demand profile by product group')}
     <p class="chart-subtitle"><strong>Limit:</strong> a description of the last 24 months, not a planning rule. Product groups come from a candidate mapping inferred from product names and not yet confirmed by the client. Nothing here authorizes a purchase.</p>`)
@@ -81,10 +81,10 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
   const renderStructure = (d: Descriptive) => {
     const ys = d.years, last = ys.at(-1)!, first = ys[0], lastFull = d.latest_year_months < 12 && ys.length > 1 ? ys.at(-2)! : last
     const big = (y: Year) => y.order_size?.band_share_pct['₱500K and over']
-    q('dpMedian')!.textContent = `${peso(first.order_size?.median_php)} → ${peso(last.order_size?.median_php)} (${first.year}–${last.year})`
+    q('dpMedian')!.textContent = `${peso(first.order_size?.median_php)} → ${peso(last.order_size?.median_php)}`
     q('dpLarge')!.textContent = `${pct(big(first), 0)} → ${pct(big(last), 0)}`
-    q('dpNew')!.textContent = `${pct(lastFull.portfolio?.new_net_share_pct, 0)} in ${lastFull.year}`
-    q('dpTop10')!.textContent = `${pct(last.concentration.top10_share_pct, 0)} in ${last.year}`
+    q('dpNew')!.textContent = pct(lastFull.portfolio?.new_net_share_pct, 0)
+    q('dpTop10')!.textContent = pct(last.concentration.top10_share_pct, 0)
     const bands = Object.keys(last.order_size?.band_share_pct ?? {})
     table(q('dpOrders') as HTMLTableElement, [['Year', false], ['Orders', true], ['Typical order', true], ['Average order', true], ...bands.map(b => [b, true] as [string, boolean]), ['Delivered by day 20', true]],
       ys.map(y => [String(y.year), y.order_size?.documents.toLocaleString() ?? '–', peso(y.order_size?.median_php), peso(y.order_size?.mean_php), ...bands.map(b => pct(y.order_size?.band_share_pct[b], 0)), pct(y.timing?.median_by_day20_pct, 0)]))
@@ -97,12 +97,12 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
       ys.map(y => [String(y.year), ...cats.map(c => { const v = y.category.find(k => k.category === c); return v ? `${pct(v.share_pct, 0)} · ${pct(v.margin_pct, 0)}` : '–' })]))
     table(q('dpReturns') as HTMLTableElement, [['Year', false], ['Return lines', true], ['Returns vs sales', true], ['Discount rate', true]],
       ys.map(y => [String(y.year), y.returns.negative_lines.toLocaleString(), pct(y.returns.share_of_positive_pct), pct(y.discount_rate_pct)]))
-    q('dpStructureFinding')!.textContent = `The typical order grew from ${peso(first.order_size?.median_php)} in ${first.year} to ${peso(last.order_size?.median_php)} in ${last.year}, and orders of ₱500K and over went from ${pct(big(first), 0)} to ${pct(big(last), 0)} of sales: fewer, larger institutional orders. The top 10 products made up ${pct(last.concentration.top10_share_pct, 0)} of ${last.year} sales.`
+    q('dpStructureFinding')!.textContent = `Orders got bigger: the typical order grew from ${peso(first.order_size?.median_php)} to ${peso(last.order_size?.median_php)}, and big orders are now ${pct(big(last), 0)} of sales.`
     q('dpChannelNote')!.textContent = d.notes.channel; q('dpMarginNote')!.textContent = d.notes.margin
-    q('dpStructureStatus')!.textContent = `Live from Gold · dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version} · ${peso(d.source.total_php)} recorded net · ${last.year} covers ${d.latest_year_months} month${d.latest_year_months === 1 ? '' : 's'}.`
+    q('dpStructureStatus')!.textContent = `Live data · ${first.year}–${last.year}${d.latest_year_months < 12 ? ` (${last.year}: ${d.latest_year_months} months)` : ''}`
   }
   const renderProfile = (d: Profile) => {
-    q('dpProfileFinding')!.textContent = `${pct(d.current_sales_by_class_pct.LARGE_ORDER ?? 0, 0)} of recent sales sit in product groups driven by large orders and ${pct(d.current_sales_by_class_pct.STEADY ?? 0, 0)} in steady groups. Only ${d.check.same_class} of ${d.check.categories} groups kept their class over time, so read this as a description of recent behaviour, not a rule.`
+    q('dpProfileFinding')!.textContent = `${pct(d.current_sales_by_class_pct.LARGE_ORDER ?? 0, 0)} of recent sales come from big orders; only ${pct(d.current_sales_by_class_pct.STEADY ?? 0, 0)} from steady sellers.`
     q('dpClassLarge')!.textContent = pct(d.current_sales_by_class_pct.LARGE_ORDER ?? 0, 0); q('dpClassSteady')!.textContent = pct(d.current_sales_by_class_pct.STEADY ?? 0, 0)
     q('dpStability')!.textContent = `${d.check.same_class} of ${d.check.categories}`; q('dpTests')!.textContent = `${d.registered.seasonal_categories} · ${d.registered.disease_links}`
     const u = d.check.by_earlier_class
@@ -110,7 +110,7 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
     table(q('dpProfileTable') as HTMLTableElement, [['Product group', false], ['Share of all sales', true], ['Sales, last 24 months', true], ['From large orders', true], ['Regular sales', false], ['Months with regular sales', true], ['From new products, last 12 months', true], ['What it suggests', false]],
       d.profile.map(p => [NAMES[p.category] ?? p.category, pct(p.share_all_sales_pct), peso(p.current_net_php), pct(p.large_share_pct, 0), CLASS[p.planning_class] ?? p.planning_class,
         `${p.active_months} of 24`, pct(p.new_product_share_pct, 0), p.plan + (p.mixed ? '; also keep ready for large orders' : '')]))
-    q('dpProfileStatus')!.textContent = `Live from Gold · dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version} · ${d.windows.current[0]} to ${d.windows.current[1]} · ${d.source.category_mapping_scope}. Description only.`
+    q('dpProfileStatus')!.textContent = `Live data · ${d.windows.current[0]} to ${d.windows.current[1]} · top 200 product families`
   }
   const loader = <T,>(statusId: string, url: string, render: (d: T) => void, label: string) => () => {
     const el = q(statusId); if (!el || el.dataset.loaded === 'true' || el.dataset.loading === 'true') return

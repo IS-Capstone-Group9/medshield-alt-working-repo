@@ -19,12 +19,12 @@ export function installDiseaseSalesPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-weather-validation')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card ds-panel'; panel.id = 'dsDiseaseSales'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Disease cases beside sales</h2>
+  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Do disease outbreaks move sales?</h2>
     <p id="dsStatus" role="status">Open this page to load disease and sales context.</p>
     <p id="dsFinding" class="analytical-finding" data-summary-keep></p>
     <div class="ds-controls" data-summary-keep><label for="dsGroup">Disease</label><select id="dsGroup"></select></div>
-    <dl class="ds-metrics"><div><dt>Cases usually peak in</dt><dd id="dsPeakCases">–</dd></div><div><dt>Matching sales usually peak in</dt><dd id="dsPeakSales">–</dd></div>
-      <div><dt>Month-to-month link</dt><dd id="dsLink">–</dd></div></dl>
+    <dl class="ds-metrics"><div><dt>Cases peak</dt><dd id="dsPeakCases">–</dd></div><div><dt>Related sales peak</dt><dd id="dsPeakSales">–</dd></div>
+      <div><dt>Move together?</dt><dd id="dsLink">–</dd></div></dl>
     <div style="position:relative;height:300px"><canvas id="dsChart" role="img" aria-label="Monthly disease cases and matching product sales"></canvas></div>
     <div class="ds-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly cases and sales"><table id="dsTable" class="product-table"></table></div>
     <p class="chart-subtitle" id="dsNote"></p>`
@@ -36,9 +36,9 @@ export function installDiseaseSalesPanel(root: HTMLElement) {
     const g = data?.groups.find(x => x.disease_group === q<HTMLSelectElement>('dsGroup').value); if (!g || !data) return
     const w = data.window, month = (m: number | null) => m === null ? '–' : MONTHS[m - 1]
     q('dsPeakCases').textContent = month(g.peak_case_month); q('dsPeakSales').textContent = month(g.peak_sales_month)
-    q('dsLink').textContent = `${strength(g.correlation)} (r = ${g.correlation === null ? '–' : g.correlation.toFixed(2)})`
-    q('dsFinding').textContent = `${g.disease_group} cases in ${data.source.regions.split(' (')[0]} usually peak in ${month(g.peak_case_month)}, while sales of ${g.categories.map(cat).join(' and ')} usually peak in ${month(g.peak_sales_month)}. `
-      + `Month to month the two move together ${strength(g.correlation) === 'weak' ? 'only weakly' : strength(g.correlation)} (${w.correlationFrom}–${w.correlationTo}, ${g.months_compared} months), so cases are planning context, not a sales signal.`
+    q('dsLink').textContent = strength(g.correlation) === 'weak' ? 'No' : strength(g.correlation) === 'moderate' ? 'Somewhat' : strength(g.correlation) === 'strong' ? 'Yes' : '–'
+    q('dsFinding').textContent = `${g.disease_group} peaks in ${month(g.peak_case_month)}; related sales peak in ${month(g.peak_sales_month)}. `
+      + (strength(g.correlation) === 'weak' ? 'They do not move together.' : `They move together ${strength(g.correlation) === 'moderate' ? 'somewhat' : 'closely'}.`)
     chart?.destroy()
     chart = new Chart(q<HTMLCanvasElement>('dsChart'), {type: 'line', data: {labels: g.months.map(m => m.period), datasets: [
       {label: 'Cases', data: g.months.map(m => m.cases), borderColor: '#B45309', backgroundColor: '#B45309', yAxisID: 'cases', pointRadius: 0, borderWidth: 2},
@@ -60,7 +60,7 @@ export function installDiseaseSalesPanel(root: HTMLElement) {
       const sel = q<HTMLSelectElement>('dsGroup'); sel.replaceChildren(...d.groups.map(g => new Option(g.disease_group, g.disease_group)))
       if (d.groups.some(g => g.disease_group === 'Dengue')) sel.value = 'Dengue'
       render(); q('dsNote').textContent = `${d.notes.reading} ${d.notes.mapping}`
-      el.textContent = `Live from Gold · DOH monthly cases, ${d.source.regions.split(' (')[0]} · candidate view. Description only; nothing here authorizes a purchase.`; el.dataset.loaded = 'true'
+      el.textContent = 'Live data · DOH cases in CALABARZON, MIMAROPA and Bicol'; el.dataset.loaded = 'true'
     }).catch(() => { if (!disposed && !controller.signal.aborted) el.textContent = 'Disease and sales context unavailable. Reopen the page to retry; no substitute values were used.' })
       .finally(() => { delete el.dataset.loading })
   }

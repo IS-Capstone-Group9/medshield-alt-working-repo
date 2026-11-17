@@ -32,10 +32,10 @@ async function reveal(page: Page) {
 test('Sales Diagnostics explains margin change by buyer and product type', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/sales/margin-drivers': drivers })
   await openRevenue(page); await reveal(page)
-  await expect(page.locator('#mdRange')).toHaveText('60% → 45% (2024–2025)')
-  await expect(page.locator('#mdDrop')).toHaveText('−15.0 pts in 2025')
-  await expect(page.locator('#mdCause')).toContainText('Rate')
-  await expect(page.locator('#mdFinding')).toContainText('The biggest drops: −15.0 pts in 2025')
+  await expect(page.locator('#mdRange')).toHaveText('60% → 45%')
+  await expect(page.locator('#mdDrop')).toHaveText('-15 pts (2025)')
+  await expect(page.locator('#mdCause')).toHaveText('Government margins fell')
+  await expect(page.locator('#mdFinding')).toHaveText('Margin fell from 60% to 45%. Biggest drops: 2025 (Government margins fell).')
   await expect(page.locator('#mdChart')).toBeVisible()
   await expect(page.locator('#mdSegments')).toBeHidden()  // tables sit in the closed Details disclosure
   await page.locator('#mdMarginDriversDetails > summary').click()
@@ -43,7 +43,7 @@ test('Sales Diagnostics explains margin change by buyer and product type', async
   await expect(page.locator('#mdSegments tbody tr').last()).toContainText('−15.0 pts')
   await page.locator('#mdDim').selectOption('by_category')
   await expect(page.locator('#mdSegments tbody tr').first()).toContainText('Medical supply')
-  await expect(page.locator('#mdStatus')).toContainText('2025 covers 9 months')
+  await expect(page.locator('#mdStatus')).toContainText('2025: 9 months')
 })
 
 test('margin drivers show an unavailable state with no values when the gateway fails, and fit a phone', async ({ page }) => {

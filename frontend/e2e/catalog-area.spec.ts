@@ -37,7 +37,7 @@ test('Products shows top products by area and a searchable catalog review', asyn
   await openProducts(page)
   for (const id of ['caAreaProducts', 'caCatalog']) await reveal(page, id)
   await expect(page.locator('#caYear')).toHaveValue('2026')
-  await expect(page.locator('#caAreaSummary')).toContainText('SYNTHETIC G1 led with 10%')
+  await expect(page.locator('#caAreaSummary')).toHaveText('Government: ₱900 in 2026 (90% of sales). Top product: SYNTHETIC G1 (10%).')
   await expect(page.locator('#caAreaChart')).toBeVisible()
   await expect(page.locator('#caAreaTable')).toBeHidden()
   await page.locator('#caAreaProductsDetails > summary').click()

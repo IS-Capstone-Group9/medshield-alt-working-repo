@@ -13,6 +13,7 @@ const pct = (v: number | null | undefined, d = 0) => v === null || v === undefin
 const title = (s: string | null) => s ? s.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase()) : '–'
 const ACTIVITY: Record<string, string> = {ACTIVE_2026: 'Sold before and in 2026', NEW_IN_2026: 'New in 2026', LAST_SOLD_2025: 'Last sold 2025', NOT_SOLD_SINCE_2024_OR_EARLIER: 'Not sold since 2024 or earlier'}
 const PAGE = 50
+const mPeso = (v: number) => Math.abs(v) >= 1e6 ? '₱' + (v / 1e6).toFixed(1) + 'M' : peso(v)
 const STYLE = `.ca-panel{min-width:0}.ca-panel .ca-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-3);margin:var(--space-3) 0}
   .ca-panel dt{font-size:12px;color:var(--text-secondary)}.ca-panel dd{margin:var(--space-1) 0;font-size:20px;font-weight:600}
   .ca-panel .ca-scroll{overflow:auto;max-width:100%;margin:var(--space-3) 0}.ca-panel th,.ca-panel td{padding:var(--space-2) var(--space-3);font-size:12px;white-space:nowrap}
@@ -46,10 +47,10 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     <div style="position:relative;height:300px"><canvas id="caAreaChart" role="img" aria-label="Top products in the selected area by sales"></canvas></div>
     ${scroll('caAreaTable', 'Top products in the selected area and year')}
     <p class="chart-subtitle" id="caAreaNote"></p>`)
-  const catalog = section('caCatalog', 'Product catalog review, 2017–2026', `
+  const catalog = section('caCatalog', 'Product catalog, 2017–2026', `
     <p id="caCatalogStatus" role="status">Open Products to load the catalog review.</p>
-    <dl class="ca-metrics"><div><dt>Product labels</dt><dd id="caLabels">–</dd></div><div><dt>New in 2026</dt><dd id="caNew">–</dd></div>
-      <div><dt>Not sold since 2024 or earlier</dt><dd id="caLapsed">–</dd></div><div><dt>With a product group</dt><dd id="caMapped">–</dd></div></dl>
+    <dl class="ca-metrics"><div><dt>Product names</dt><dd id="caLabels">–</dd></div><div><dt>New in 2026</dt><dd id="caNew">–</dd></div>
+      <div><dt>Not sold since 2024</dt><dd id="caLapsed">–</dd></div><div><dt>Grouped</dt><dd id="caMapped">–</dd></div></dl>
     <div class="ca-controls"><label for="caSearch">Search</label><input id="caSearch" type="search" autocomplete="off" placeholder="Product name">
       <label for="caActivity">Status</label><select id="caActivity"><option value="">All</option>${Object.entries(ACTIVITY).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
     <p id="caCount" aria-live="polite"></p>${scroll('caCatalogTable', 'Product catalog review')}
@@ -66,7 +67,7 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     if (y?.areas.some(a => a.area === keep)) areaSel.value = keep
     const a = y?.areas.find(v => v.area === areaSel.value)
     const lead = a?.products[0], top3 = (a?.products ?? []).slice(0, 3).reduce((n, p) => n + (p.share_pct ?? 0), 0)
-    q('caAreaSummary').textContent = a ? `${title(a.area)} bought ${peso(a.net_php)} in ${y!.year} (${pct(a.share_pct)} of all sales).${lead ? ` ${lead.product} led with ${pct(lead.share_pct)}; the top three made up ${pct(top3)}.` : ''}` : 'No area holds 1% or more of this year.'
+    q('caAreaSummary').textContent = a ? `${title(a.area)}: ${mPeso(a.net_php)} in ${y!.year} (${pct(a.share_pct)} of sales).${lead ? ` Top product: ${lead.product} (${pct(lead.share_pct)}).` : ''}` : 'No area has 1% or more of sales this year.'
     chart?.destroy()
     const ps = a?.products ?? []
     chart = new Chart(q<HTMLCanvasElement>('caAreaChart'), {type: 'bar', data: {labels: ps.map(p => p.product.length > 28 ? p.product.slice(0, 26) + '…' : p.product),
@@ -95,14 +96,14 @@ export function installCatalogAreaPanels(root: HTMLElement) {
   const renderAreaData = (d: AreaProducts) => {
     areaData = d; const sel = q<HTMLSelectElement>('caYear'); sel.replaceChildren(...[...d.years].reverse().map(y => new Option(String(y.year), String(y.year))))
     renderArea(); q('caAreaNote').textContent = d.notes.areas
-    q('caAreaStatus').textContent = `Live from Gold · dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version} · candidate view. Description only; nothing here authorizes a purchase.`
+    q('caAreaStatus').textContent = 'Live data · top 10 products per area'
   }
   const renderCatalogData = (d: Catalog) => {
     cat = d; const s = d.summary, lapsed = s.by_activity.NOT_SOLD_SINCE_2024_OR_EARLIER, mapped = s.by_mapping.FAMILY_AND_CATEGORY
     q('caLabels').textContent = s.labels.toLocaleString(); q('caNew').textContent = (s.by_activity.NEW_IN_2026?.labels ?? 0).toLocaleString()
     q('caLapsed').textContent = (lapsed?.labels ?? 0).toLocaleString(); q('caMapped').textContent = `${(mapped?.labels ?? 0).toLocaleString()} (${pct(100 * (mapped?.net_php ?? 0) / d.source.total_php)} of sales)`
     q('caCatalogNote').textContent = `${d.notes.labels} ${d.notes.category}`; renderCatalog()
-    q('caCatalogStatus').textContent = `Live from Gold · dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version} · ${peso(d.source.total_php)} recorded net, 2017–2026 (2026 is January–September).`
+    q('caCatalogStatus').textContent = 'Live data · 2017–2026 (2026: Jan–Sep)'
   }
   const loader = <T,>(statusId: string, url: string, render: (d: T) => void, label: string) => () => {
     const el = q(statusId); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
