@@ -193,6 +193,27 @@ The study delivers an evidence-bounded decision-support dashboard and shows what
 Source completeness; unreviewed and withheld records; no inventory data; no stable account identity; partial 2026; retrospective evaluation on repeatedly inspected windows; local-only deployment; adviser decision unrecorded.
 
 ## 5.4 Recommendations
+
+**Recommendations to MedShield on data and operations (added 17 November 2026, decision 019).** The analysis could not
+convert stock levels into purchase quantities or measure expiry, because the company does not keep these records. To make
+the DSS operational:
+
+1. **Unit-of-measure master.** Record one billed unit and pack size per product code and use it on every invoice. Within
+   one year the same label was sold at ₱1,600 to ₱9,365 per recorded quantity, which shows units are recorded
+   inconsistently.
+2. **Product master with generic names.** Keep the active ingredient, strength, form and PH FDA registration number per
+   product. Only about a third of labels could be matched to a generic name.
+3. **Purchase and receiving records.** Record order date, supplier, delivery date and quantity received, so actual lead
+   times replace the 7–30 day assumption.
+4. **Batch and expiry tracking.** Record batch numbers and expiry dates at receiving, so expiry exposure (original SO4)
+   can be measured.
+5. **Order (request) dates on sales.** Recording when a customer orders, not only the delivery date, would allow
+   lead-time and disruption analysis.
+6. **Cost parameters.** Estimate the yearly holding cost and the cost per purchase order once, so EOQ and order
+   frequency use company values.
+
+With these records the existing DSS can recommend packs to order, measure expiry, and re-run its sensitivity analysis on
+real inputs without redesign.
 | Audience | Recommendation |
 |---|---|
 | Commercial reviewer | Review high-contribution and changing labels with transaction evidence and known coverage; investigate causes |

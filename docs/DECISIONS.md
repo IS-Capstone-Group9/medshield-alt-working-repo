@@ -215,3 +215,18 @@ preparedness", matching decision 017.
 [OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md). This is the researcher's decision only. **Adviser approval
 is still pending** ([approval memo](ADVISER_OBJECTIVE_APPROVAL_MEMO_20261117.md)), and original-objective clause scores
 (12.5/33) are unchanged until the adviser records a decision.
+
+## 019. Client operating inputs unavailable; SO4 runs on recorded data plus cited assumption ranges
+
+**Decision (17 November 2026, Adrian):** the client confirmed it cannot supply billed units, pack sizes, supplier lead
+times, minimum orders, or holding and ordering costs (product verification form v3 unanswered).
+
+**Consequence:**
+- SO4 uses **recorded** demand, forecast errors and per-family acquisition costs from the sales ledger.
+- Lead time (A3), holding cost (A1) and ordering cost (A2) stay **assumption ranges**, now anchored on cited public
+  sources in [ASSUMPTIONS_REGISTER.md](ASSUMPTIONS_REGISTER.md). Results are reported across those ranges
+  (`outputs/benefit_sensitivity_20261117`: 15–52% less stock than a uniform rule in every setting).
+- Quantities stay in **pesos**. Converting to packs needs a unit-of-measure master the company does not keep (catalog
+  review: 4,504 labels unresolved, 0 confirmed; the same label sold at ₱1,600–₱9,365 per recorded quantity within one
+  year). This becomes a Chapter 5 recommendation, not further project work.
+- The client walkthrough focuses on the demo and the usability survey.

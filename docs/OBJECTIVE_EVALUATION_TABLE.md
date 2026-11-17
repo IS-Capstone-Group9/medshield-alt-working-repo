@@ -47,7 +47,8 @@ Detailed traceability lives in [ANALYTICS_EVIDENCE_MATRIX.md](ANALYTICS_EVIDENCE
 | SO4 | Benefit vs uniform months-of-cover rule | Less stock at equal service | 15–52% less across lead 7–30 days and targets 90–95%; about ₱312k/yr carrying cost at 25% holding, 65 families (illustrative) | Met with limits (simulated) | `outputs/benefit_sensitivity_20261117/` |
 | SO3 | Seasonal preparedness (disease and weather inform planning) | Observed calendar; alerts tested | Jul–Nov window shown on Planning; 0 of 8 alerts usable, kept as reminders | Met (decision 017) | `outputs/surge_preparedness_20261117/` |
 | SO4 | Surge buffer scenario | Planner-chosen +20/40/60% | Extra stock per category in outbreak months | Met (scenario) | `outputs/surge_preparedness_20261117/` |
-| SO4 | Expiry exposure | Measured expiry | Not measurable: no batch or expiry data | Open | Client data request |
+| SO4 | Expiry exposure | Measured expiry | Not measurable: no batch or expiry data; client confirmed unavailable | Limitation (decision 019) | Chapter 5 recommendation |
+| SO4 | Operating inputs (lead time, holding and ordering cost) | Client values | Unavailable; cited assumption ranges with sensitivity; the conclusion holds across all | Met with limits (decision 019) | `docs/ASSUMPTIONS_REGISTER.md`, `outputs/benefit_sensitivity_20261117/` |
 | SO5 | Dashboard integration (9 pages) | Live Gold only, explicit unavailable states | Implemented; no analytical fallbacks | Met | `docs/ARCHITECTURE.md` |
 | SO5 | Provenance, exports, availability notices | Dataset IDs, hashes, CSV per panel | Implemented | Met | `docs/API.md` |
 | SO5 | Automated verification | Gateway and browser suites | 662 gateway tests pass; focused Playwright suites pass | Met | `docs/TESTING.md` |
@@ -70,13 +71,13 @@ Demand, forecasts and stock levels are modelled in **pesos (eligible net sales)*
 
 Pesos therefore give a consistent, additive measure across products and years. Stock levels are reported at sales value
 and at cost, using a family's recorded acquisition-cost share where available and the company average (0.4097)
-otherwise. Turning stock levels into **packs to order** needs verified billed units, pack sizes and cost per unit. Those
-are requested from the client in the product verification form (v2, "Costs and lead times" sheet: 25 families, 84.8% of
-recommended stock value). Until answered, this is listed as a limitation and as future work.
+otherwise. Turning stock levels into **packs to order** needs verified billed units, pack sizes and cost per unit. The
+client confirmed these records do not exist (decision 019). Within one year the same label sold at ₱1,600–₱9,365 per
+recorded quantity (SPEEDA), which shows inconsistent units. This is a limitation and a Chapter 5 recommendation.
 
 ## Remaining gaps to close before the defense
 
 1. **Adviser approval** of SO1–SO5 wording (amendment memo).
 2. **Client walkthrough and survey responses** (SO5 acceptance).
-3. **Client operating inputs:** the product verification form v2 (billed units, pack sizes, cost per unit, lead time, minimum order, holding cost) to replace SO4 assumptions and convert stock levels to packs.
+3. ~~Client operating inputs~~: confirmed unavailable (decision 019). SO4 uses recorded costs plus cited assumption ranges; units stay in pesos.
 4. **Hosted staging deployment** and one actual screen-reader check.

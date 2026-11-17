@@ -12,9 +12,9 @@ validates the register. Offline callers must retain its policy and source hash.
 
 | ID | Base | Sensitivity | Meaning and limitation |
 |---|---|---|---|
-| A1 | 25% annually | 15, 20, 25, 30, 35% | Holding-cost fraction of reviewed acquisition cost; no measured company holding cost. |
-| A2 | ₱1,500/order | ₱500, 1,000, 1,500, 3,000, 5,000 | Assumed administration cost; no verified distributor cost estimate. |
-| A3 | 14 days | 7, 10, 14, 21, 30 | Assumed mean supplier lead time. |
+| A1 | 25% annually | 15, 20, 25, 30, 35% | Holding-cost fraction of reviewed acquisition cost; no measured company holding cost (client confirmed unavailable, decision 019). 25% is the midpoint of the 20–30% range commonly cited for annual carrying cost and the rate used in pharmacy inventory teaching examples [S1, S2]. |
+| A2 | ₱1,500/order | ₱500, 1,000, 1,500, 3,000, 5,000 | Assumed administration cost; no verified distributor cost estimate and no credible public Philippine benchmark found (decision 019). Treated as a wide sensitivity range only. |
+| A3 | 14 days | 7, 10, 14, 21, 30 | Assumed mean supplier lead time (client confirmed unavailable, decision 019). Range anchored on the PHAP estimate of 2–3 days for drugstore replenishment (longer for provinces) [S3] and the ~14-day delivery step after award in DOH procurement [S4]; government tender cycles (~85 days bid to delivery [S5]) are outside replenishment lead time and handled as large-order readiness. |
 | A4 | 3 days | 0, 2, 3, 5, 7 | Assumed lead-time standard deviation. |
 | A5 | 95% | 90, 95, 98, 99% | Assumed cycle-service probability; derive z from the standard normal quantile. |
 | A6 | 365 and 730 days | 180, 365, 540, 730, 1,095 | Assumed remaining shelf life on receipt; no batch observation. |
@@ -58,3 +58,13 @@ Changes require a new policy version and rerun of affected checks. Source/catalo
 owners review D1–D4; the researcher owns A1–A9 and sensitivity reporting; the
 client/adviser own business/academic acceptance. See [business definitions](BUSINESS_DEFINITIONS.md)
 and [current state](CURRENT_STATE.md). No missing operating input becomes zero.
+
+## Sources for A1–A3 (searched 17 November 2026)
+
+- [S1] Industry carrying-cost guidance citing 20–30% of average inventory value per year: [Cleverence, annual inventory carrying cost](https://www.cleverence.com/articles/for-business/annual-inventory-carrying-cost-5729/); [Fishbowl, carrying cost](https://www.fishbowlinventory.com/blog/what-is-carrying-cost). Vendor sources; the range is widely used but not Philippine-specific.
+- [S2] Pharmacy inventory study guide using a 25% carrying-cost rate: [Open Exam Prep](https://open-exam-prep.com/study-guides/ptcb-supply-chain/inventory-kpis/fill-rate-carrying-cost-stockout-cost). Teaching example, not an empirical estimate.
+- [S3] PHAP: replenishing medicine stocks may take 2–3 days, longer in provinces: [GMA News](https://www.gmanetwork.com/news/topstories/nation/817179/pharma-group-replenishing-med-stocks-may-take-2-to-3-days/story).
+- [S4] DOH procurement FAQ (delivery about 14 days after award): [DOH intranet FAQ](https://sites.google.com/doh.gov.ph/intranet/faqs-on-dpcb-procurement-contract-implementation-and-payment). Undated internal page.
+- [S5] UP CIDS assessment of the DOH procurement system (about 85 days from bid opening to delivery): [UP CIDS, 2002](https://cids.up.edu.ph/wp-content/uploads/2022/03/An-Assessment-of-the-DOH-Procurement-System-vol.6-no.1-Jan-June-2002-5.pdf). Dated.
+
+These anchor the ranges; they do not replace MedShield-specific values. Results are reported across the full ranges (`outputs/benefit_sensitivity_20261117`).
