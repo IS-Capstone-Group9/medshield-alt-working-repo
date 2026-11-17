@@ -5,7 +5,7 @@
  * disclosure at the bottom of the card. Nodes are moved, not copied, so ids and renderers keep working.
  * Mark an element with data-summary-keep to leave it visible (e.g. controls that drive the summary chart).
  */
-const PAGES = ['#page-overview', '#page-revenue', '#page-products', '#page-territory', '#page-weather-validation']
+const PAGES = ['#page-overview', '#page-revenue', '#page-products', '#page-territory', '#page-weather-validation', '#page-forecast']
 const CARDS = '[data-runtime-panel], #confirmedAreaReview'
 // Owned elsewhere (the page summary card copies these lines) or long by nature: always detail.
 const ALWAYS_DETAIL = '#areaReviewAllocation, #areaReviewTakeaway, section[aria-labelledby="areaReviewActionsHeading"]'

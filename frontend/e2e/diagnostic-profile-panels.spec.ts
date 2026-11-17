@@ -119,7 +119,9 @@ test('Forecast shows readiness as a trade-off with no recommended amount and fit
   await expect(page.locator('#dxTradeoff tbody tr')).toHaveCount(8)
   await expect(page.locator('#dxTradeoff tbody tr').nth(3)).toContainText('Highest of last 12 months')
   await expect(page.locator('#dxDay20Table')).toBeHidden()
-  await page.locator('#dxReadiness details', { hasText: 'Day-20 estimate' }).locator('> summary').press('Enter')
+  // Tables sit in the card's closed Details disclosure (summary-first rule); the day-20 table has its own toggle inside it.
+  await page.locator('#dxReadinessDetails > summary').press('Enter')
+  await page.locator('#dxReadinessDetails details', { hasText: 'Day-20 estimate of the month' }).locator('> summary').press('Enter')
   await expect(page.locator('#dxDay20Table tbody tr')).toHaveCount(1)
   const region = page.getByRole('region', { name: 'Readiness options and their past coverage', exact: true })
   await region.focus()

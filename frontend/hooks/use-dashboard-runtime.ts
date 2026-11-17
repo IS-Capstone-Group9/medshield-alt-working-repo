@@ -18,6 +18,7 @@ import { installDescriptiveProfilePanels } from '@/services/api/descriptive-prof
 import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
 import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
 import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
+import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
@@ -209,7 +210,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root)]
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
