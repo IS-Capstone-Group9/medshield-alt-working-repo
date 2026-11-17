@@ -15,6 +15,9 @@ import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
 import { installDescriptiveProfilePanels } from '@/services/api/descriptive-profile-panel'
+import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
+import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
+import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
 import { installReadinessPanel } from '@/services/api/readiness-panel'
@@ -204,7 +207,10 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeSalesStreams = installSalesStreamsPanel(root)
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
-        disposeDescriptiveProfile = installDescriptiveProfilePanels(root)
+        {
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root)]
+          disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
+        }
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
         disposeSurgePrep = installSurgePreparednessPanel(root)
         {
@@ -218,7 +224,10 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeRegionalForecastResearch = installRegionalForecastResearch(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
-        disposePageLayout = installDashboardPageLayout(root)
+        {
+          const disposeLayout = installDashboardPageLayout(root), disposeSummary = installDescriptiveSummaryLayout(root)
+          disposePageLayout = () => { disposeSummary(); disposeLayout() }
+        }
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))

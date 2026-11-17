@@ -572,6 +572,22 @@ ratios (order size, label mix, category margin, product turnover, concentration,
 `outputs/category_mapping_20261115/create_category_table.ts`) and returns a description of each product group; its
 registered stability check failed, so its classes are not a planning rule. None carries forecast or procurement approval.
 
+Authenticated `GET /api/sales/margin-drivers` (17 November 2026) accepts no query parameters (400). From pinned original
+itemized Gold it returns yearly gross margin with margin-row coverage, an exact mix/rate split of each consecutive-year
+change by buyer label (six largest, rest grouped) and by product category, the latest year's top products and high-sales
+low-margin labels (top 50 by sales, more than 10 points below the company margin), and order regularity per buyer label
+over the last 24 recorded months. Segment cells must reconcile to the yearly margin totals and order rows to recorded net,
+or it returns 503 `MARGIN_DRIVERS_UNAVAILABLE` with no substitute values. Description only; no forecast or procurement approval.
+
+Authenticated `GET /api/sales/catalog-review` and `GET /api/sales/area-products` (17 November 2026) accept no query
+parameters (400). They read the candidate views `vw_product_catalog_review_candidate` and `vw_area_product_yearly_candidate`
+in `workspace.medshield_descriptive_20261117` ([receipt](../outputs/descriptive_databricks_20261117/README.md)) and reconcile
+them in the same request to pinned itemized Gold v0: the catalog to the total, area totals to each year. `catalog-review`
+returns one compact row per source label (`columns` + `rows`: first/last sold, years active, yearly sales 2017–2026, margin,
+main area, activity and mapping status) with summary counts; `area-products` returns, per year, areas holding at least 1%
+of sales with their ten best-selling labels. Failures return 503 `CATALOG_REVIEW_UNAVAILABLE` / `AREA_PRODUCTS_UNAVAILABLE`
+with no substitute values. Description only; no forecast or procurement approval.
+
 Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold
 (contracts excluded) it returns, per recorded month, base (documents under ₱500,000 plus rows without a DR) and large
 (documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,

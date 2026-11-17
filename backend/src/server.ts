@@ -24,6 +24,8 @@ import { readSalesStreams } from './salesStreams'
 import { readFamilyAbcXyz } from './familyAbcXyz'
 import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
 import { readDescriptiveExtensions } from './descriptiveExtensions'
+import { readMarginDrivers } from './marginDrivers'
+import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
@@ -765,6 +767,24 @@ app.get('/api/sales/descriptive-extensions', requireAuth, async (req: Request, r
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DESCRIPTIVE_EXTENSION_SCOPE',error:'Yearly sales structure has fixed itemized scope and family mapping.'})
   try { return res.json(await readDescriptiveExtensions()) }
   catch { return res.status(503).json({code:'DESCRIPTIVE_EXTENSIONS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/margin-drivers', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_MARGIN_DRIVERS_SCOPE',error:'Margin drivers have fixed itemized scope, segments and rules.'})
+  try { return res.json(await readMarginDrivers()) }
+  catch { return res.status(503).json({code:'MARGIN_DRIVERS_UNAVAILABLE',error:'Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/catalog-review', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_CATALOG_REVIEW_SCOPE',error:'The catalog review has fixed itemized scope and years.'})
+  try { return res.json(await readCatalogReview()) }
+  catch { return res.status(503).json({code:'CATALOG_REVIEW_UNAVAILABLE',error:'Catalog view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/area-products', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_PRODUCTS_SCOPE',error:'Products by area have fixed itemized scope and ranking rules.'})
+  try { return res.json(await readAreaProducts()) }
+  catch { return res.status(503).json({code:'AREA_PRODUCTS_UNAVAILABLE',error:'Area-product view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {

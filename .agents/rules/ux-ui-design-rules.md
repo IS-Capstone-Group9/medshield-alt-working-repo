@@ -27,3 +27,12 @@ This document outlines constraints and design guidelines for creating highly fun
 *   **Semantic HTML:** Write clean, semantic HTML. Do not nest `<div>` tags unnecessarily to avoid "div soup." Use appropriate `<header>`, `<main>`, `<section>`, `<nav>`, `<aside>`, and `<footer>` tags.
 *   **Interactive States:** Explicitly code styles for `:hover`, `:focus`, and `:disabled` states for all buttons and inputs.
 *   **Resilient UI:** Build with empty states, pagination, search results, and loading states in mind, rather than just the "happy path" of perfect data.
+
+## 5. Analytics Sections: Summary First, Detail on Request (adopted 17 Nov 2026)
+Applies to every descriptive analytics section on Overview, Sales Diagnostics, Products and Area Prioritization.
+*   **One question per section.** The card title is the question or plain topic (e.g. "Why gross margin moved").
+*   **Visible by default, in this order:** a status line (source and coverage), at most one or two sentences of finding, three to four headline numbers, and at most one chart. Nothing else is open on load.
+*   **Tables never show by default.** Every table, long breakdown and method note goes in one closed "Details" disclosure at the bottom of its card, with an exact-value table for any chart. Keep element IDs when moving content so renderers and tests still find them.
+*   **Findings come from live data.** Generate the sentence from the response; never hard-code numbers. On failure show the unavailable state with no values.
+*   **One caveat line.** Coverage, candidate status and "nothing here authorizes a purchase" go in a single short line, not paragraphs.
+*   **Enforcement:** `frontend/services/api/descriptive-summary-layout.ts` moves tables and sub-disclosures of descriptive cards into the Details disclosure automatically; new panels need only render a summary and their tables.

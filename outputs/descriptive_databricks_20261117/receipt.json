@@ -1,0 +1,120 @@
+{
+  "run_at": "2026-11-17T12:23:41.609Z",
+  "sql_file": "databricks_updated_2/medshield_project/descriptive_20261117.sql",
+  "sql_sha256": "824062aee422e8b11a623f418d3271ee13d8b7d4d3b4723aa7cb5692d19af41e",
+  "schema": "workspace.medshield_descriptive_20261117",
+  "objects": [
+    "vw_area_product_yearly_candidate",
+    "vw_disease_sales_monthly_candidate",
+    "vw_itemized_eligible_v0",
+    "vw_prescriber_field_audit_candidate",
+    "vw_product_catalog_review_candidate",
+    "vw_product_margin_yearly_candidate"
+  ],
+  "fact": {
+    "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0",
+    "eligible_net_php": 638015351.53,
+    "years": {
+      "2017": 10211167.35,
+      "2018": 51619691.27,
+      "2019": 62542304.49,
+      "2020": 53079522.63,
+      "2021": 77860206.26,
+      "2022": 63234990.04,
+      "2023": 62228966.85,
+      "2024": 28468701.72,
+      "2025": 88570398.25,
+      "2026": 140199402.67
+    }
+  },
+  "checks": [
+    {
+      "check": "vw_itemized_eligible_v0 reconciles to fact by year",
+      "pass": true,
+      "detail": "10 years, ₱638015351.53"
+    },
+    {
+      "check": "vw_product_margin_yearly_candidate reconciles to fact by year",
+      "pass": true,
+      "detail": "10 years, ₱638015351.53"
+    },
+    {
+      "check": "vw_area_product_yearly_candidate reconciles to fact by year",
+      "pass": true,
+      "detail": "10 years, ₱638015351.53"
+    },
+    {
+      "check": "catalog review reconciles to fact total",
+      "pass": true,
+      "detail": "5623 labels, 0 without a family"
+    },
+    {
+      "check": "prescriber audit covers every eligible 2026-workbook line once",
+      "pass": true,
+      "detail": "3338 lines: 3324 blank, 10 name-like (2 values, 0.04% of net), 4 product labels"
+    },
+    {
+      "check": "no prescriber names stored in the schema",
+      "pass": true,
+      "detail": "line table and summary view dropped"
+    },
+    {
+      "check": "disease view keeps unrecorded sales months NULL",
+      "pass": true,
+      "detail": "7 disease groups"
+    },
+    {
+      "check": "territory Dengue 2021–2025 is within 10% of the surge study (weekly source: 221,425)",
+      "pass": true,
+      "detail": "Silver monthly: 221241.0"
+    }
+  ],
+  "disease_coverage": [
+    {
+      "disease_group": "Chikungunya",
+      "a": "2018-01-01",
+      "b": "2026-09-01",
+      "c": "4999.0"
+    },
+    {
+      "disease_group": "Dengue",
+      "a": "2017-01-01",
+      "b": "2026-09-01",
+      "c": "430414.0"
+    },
+    {
+      "disease_group": "Diarrhoeal",
+      "a": "2017-01-01",
+      "b": "2026-09-01",
+      "c": "20198.0"
+    },
+    {
+      "disease_group": "ILI",
+      "a": "2017-01-01",
+      "b": "2026-09-01",
+      "c": "225617.0"
+    },
+    {
+      "disease_group": "Leptospirosis",
+      "a": "2018-01-01",
+      "b": "2026-09-01",
+      "c": "8027.0"
+    },
+    {
+      "disease_group": "SARI",
+      "a": "2018-01-01",
+      "b": "2026-09-01",
+      "c": "20022.0"
+    },
+    {
+      "disease_group": "Typhoid",
+      "a": "2018-01-01",
+      "b": "2026-09-01",
+      "c": "20370.0"
+    }
+  ],
+  "passed": true,
+  "interpretation": "candidate_descriptive_objects_not_business_approved",
+  "forecast_approved": false,
+  "procurement_approved": false
+}
