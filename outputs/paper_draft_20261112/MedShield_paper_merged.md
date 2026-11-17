@@ -185,6 +185,15 @@ ZINACARE 92% → 48%), which points to price or cost changes the records cannot 
 65.9% of 2019 sales had usable cost data against 90.3% in 2025, so if the 2019 rows without cost had lower margins, the
 true decline is smaller.
 
+**Timing of the decline.** Splitting each consecutive pair of years by channel label shows the fall came in two steps
+rather than gradually (`/api/sales/margin-drivers`; same exact identity). In 2023 margin fell 11.3 points (67.4% →
+56.1%), almost all of it a rate effect (−15.0 pts): Government margin dropped from 75% to 55% while its share of
+margin-eligible sales rose from 47% to 69%. Margin held at 56.6% in 2024. In 2025 it fell a further 7.2 points to 49.4%,
+this time mostly mix (−6.7 pts): sales moved away from the Batangas and Quezon territories, whose margins stayed near
+65–69% throughout, toward Government and Hospital. January–September 2026 is 50.1%. Read with the family breakdown, the
+evidence points to institutional business (lower tender prices and a changing product range) rather than weaker selling
+in the territories.
+
 **Sales change.** Each year's change was split into large orders (documents of ₱500,000 or more) and routine sales from
 continuing, new and lost families, comparing only months recorded in both years:
 
@@ -227,6 +236,20 @@ kept selling at all did not differ consistently. The 2023 cohort (626 families, 
 label variants not merged by the candidate family mapping, which would make products look newer and shorter-lived.
 Together with Sections 4.2.1 and 4.4.1, this shows that growth depends on a steady inflow of new products and large
 orders rather than on a stable, growing product range.
+
+### 4.2.4 Catalog, area mix and data limits
+
+Three further descriptive views were built as candidate Databricks views on the same pinned records
+(`outputs/descriptive_databricks_20261117/`; each reconciles to the itemized total of ₱638.0M for 2017–September 2026).
+**Catalog:** the records hold 5,623 distinct product labels; 1,133 first appear in 2026, and about 580 carry a candidate
+therapeutic category. One product often appears under several labels (for example `SPEEDA` and `SPEEDA 2.5IU/0.5ML`),
+so label counts overstate the true range until the product master is approved. **Area mix:** in 2026 Government buying
+is led by SPEEDA (22% of the area's sales) and SHARJVAX, and Hospital by SEROALBUMIN (15%); several of the largest
+Hospital items carry low margins, such as CEFOXITIN at 25%. **Data limits:** the DOCTOR column added in the 2026 workbook
+is blank on 3,324 of 3,338 eligible lines, so prescriber analysis is not possible; four of the filled cells hold product
+names, suggesting column-shifted source rows. Monthly DOH cases in the territory and sales of the matching therapeutic
+categories moved together only weakly in 2021–2025 (correlation −0.13 to 0.30, unadjusted), consistent with
+Section 4.6.1. The dashboard presents these views summary first, with tables on request.
 
 ## 4.3 Baseline: simple averages are hard to beat
 
