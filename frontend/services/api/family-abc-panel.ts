@@ -60,8 +60,7 @@ export function installFamilyAbcPanel(root: HTMLElement) {
     select.value = present[0]; select.disabled = false; renderClass()
     const sum = (k: 'families' | 'share_pct', pre: string) => present.filter(x => x.startsWith(pre)).reduce((n, x) => n + value.grid[x][k], 0)
     const az = value.grid.AZ
-    el('Finding').textContent = `${sum('families', 'A')} of ${value.families.length} families make ${sum('share_pct', 'A').toFixed(0)}% of sales.`
-      + (az ? ` Most of them (${az.families}) sell irregularly.` : '')
+    el('Finding').textContent = az ? `Most top families (${az.families} of ${sum('families', 'A')}) sell irregularly, so plan to be ready rather than reorder on a schedule.` : `${sum('families', 'A')} families make most of the sales.`
     el('Status').textContent = `Live data · ${value.year} · ${value.families.length} families`
   }
   const load = async () => {

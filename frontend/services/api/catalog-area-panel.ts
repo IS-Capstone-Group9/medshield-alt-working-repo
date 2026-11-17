@@ -12,7 +12,6 @@ const peso = (v: number | null | undefined) => v === null || v === undefined || 
 const pct = (v: number | null | undefined, d = 0) => v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d) + '%'
 const title = (s: string | null) => s ? s.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase()) : '–'
 const ACTIVITY: Record<string, string> = {ACTIVE_2026: 'Sold before and in 2026', NEW_IN_2026: 'New in 2026', LAST_SOLD_2025: 'Last sold 2025', NOT_SOLD_SINCE_2024_OR_EARLIER: 'Not sold since 2024 or earlier'}
-const PAGE = 50
 const mPeso = (v: number) => Math.abs(v) >= 1e6 ? '₱' + (v / 1e6).toFixed(1) + 'M' : peso(v)
 const STYLE = `.ca-panel{min-width:0}.ca-panel .ca-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-3);margin:var(--space-3) 0}
   .ca-panel dt{font-size:12px;color:var(--text-secondary)}.ca-panel dd{margin:var(--space-1) 0;font-size:20px;font-weight:600}
@@ -51,14 +50,11 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     <p id="caCatalogStatus" role="status">Open Products to load the catalog review.</p>
     <dl class="ca-metrics"><div><dt>Product names</dt><dd id="caLabels">–</dd></div><div><dt>New in 2026</dt><dd id="caNew">–</dd></div>
       <div><dt>Not sold since 2024</dt><dd id="caLapsed">–</dd></div><div><dt>Grouped</dt><dd id="caMapped">–</dd></div></dl>
-    <div class="ca-controls"><label for="caSearch">Search</label><input id="caSearch" type="search" autocomplete="off" placeholder="Product name">
-      <label for="caActivity">Status</label><select id="caActivity"><option value="">All</option>${Object.entries(ACTIVITY).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
-    <p id="caCount" aria-live="polite"></p>${scroll('caCatalogTable', 'Product catalog review')}
-    <div class="ca-controls"><button type="button" id="caMore" class="btn btn-secondary">Show more</button></div>
+    <div class="ca-controls" data-summary-keep><button type="button" id="caDownload" class="btn btn-secondary" disabled>Download full list (CSV)</button></div>
     <p class="chart-subtitle" id="caCatalogNote"></p>`)
   products.append(area, catalog)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!
-  const controller = new AbortController(); let chart: Chart | null = null, disposed = false, areaData: AreaProducts | null = null, cat: Catalog | null = null, shown = PAGE
+  const controller = new AbortController(); let chart: Chart | null = null, disposed = false, areaData: AreaProducts | null = null, cat: Catalog | null = null
 
   const renderArea = () => {
     if (!areaData) return
@@ -78,20 +74,15 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     table(q<HTMLTableElement>('caAreaTable'), [['Product (source label)', false], ['Rank', true], ['Sales', true], ['Share of area', true], ['Margin', true], ['Product group', false]],
       (a?.products ?? []).map(p => [p.product, p.rank, peso(p.net_php), pct(p.share_pct, 1), pct(p.margin_pct), title(p.therapeutic_category === 'NOT_CLASSIFIED' ? null : p.therapeutic_category)]))
   }
-  const renderCatalog = () => {
+  const csvCell = (v: unknown) => { const t = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t }
+  const downloadCatalog = () => {
     if (!cat) return
-    const c = (k: string) => cat!.columns.indexOf(k), term = q<HTMLInputElement>('caSearch').value.trim().toUpperCase(), act = q<HTMLSelectElement>('caActivity').value
-    const rows = cat.rows.filter(r => (!term || String(r[c('product')]).includes(term))
-      && (!act || (act === 'NOT_SOLD_SINCE_2024_OR_EARLIER' ? String(r[c('activity')]).startsWith('NOT_SOLD_SINCE_') : r[c('activity')] === act)))
-    const recent = cat.years.slice(-4)
-    table(q<HTMLTableElement>('caCatalogTable'), [['Product (source label)', false], ['First sold', false], ['Last sold', false], ['Years', true], ['Sales 2017–2026', true], ['Margin', true],
-      ...recent.map(y => [`Sales ${y}`, true] as [string, boolean]), ['Main area', false], ['Product group', false], ['Status', false]],
-      rows.slice(0, shown).map(r => { const by = r[c('by_year')] as (number | null)[], tc = r[c('therapeutic_category')] as string | null
-        return [String(r[c('product')]), String(r[c('first_sold')] ?? '–'), String(r[c('last_sold')] ?? '–'), Number(r[c('years_active')]), peso(r[c('net_php')] as number), pct(r[c('margin_pct')] as number | null),
-          ...recent.map(y => peso(by[cat!.years.indexOf(y)])), title(r[c('main_area')] as string | null), title(tc === 'NOT_CLASSIFIED' ? null : tc),
-          ACTIVITY[String(r[c('activity')])] ?? 'Not sold since ' + String(r[c('activity')]).slice(-4)] }))
-    q('caCount').textContent = `Showing ${Math.min(shown, rows.length).toLocaleString()} of ${rows.length.toLocaleString()} labels, largest sales first.`
-    q('caMore').style.display = shown >= rows.length ? 'none' : ''
+    const c = (k: string) => cat!.columns.indexOf(k)
+    const head = ['product', 'first_sold', 'last_sold', 'years_active', 'net_php_2017_2026', 'margin_pct', ...cat.years.map(y => `net_php_${y}`), 'main_area', 'product_group', 'status']
+    const lines = cat.rows.map(r => [r[c('product')], r[c('first_sold')], r[c('last_sold')], r[c('years_active')], r[c('net_php')], r[c('margin_pct')], ...(r[c('by_year')] as (number | null)[]),
+      r[c('main_area')], r[c('therapeutic_category')] === 'NOT_CLASSIFIED' ? '' : r[c('therapeutic_category')], ACTIVITY[String(r[c('activity')])] ?? 'Not sold since ' + String(r[c('activity')]).slice(-4)].map(csvCell).join(','))
+    const url = URL.createObjectURL(new Blob(['\ufeff' + [head.join(','), ...lines].join('\r\n')], {type: 'text/csv;charset=utf-8'}))
+    const a = Object.assign(document.createElement('a'), {href: url, download: 'medshield_product_catalog_2017_2026.csv'}); a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   const renderAreaData = (d: AreaProducts) => {
     areaData = d; const sel = q<HTMLSelectElement>('caYear'); sel.replaceChildren(...[...d.years].reverse().map(y => new Option(String(y.year), String(y.year))))
@@ -102,7 +93,7 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     cat = d; const s = d.summary, lapsed = s.by_activity.NOT_SOLD_SINCE_2024_OR_EARLIER, mapped = s.by_mapping.FAMILY_AND_CATEGORY
     q('caLabels').textContent = s.labels.toLocaleString(); q('caNew').textContent = (s.by_activity.NEW_IN_2026?.labels ?? 0).toLocaleString()
     q('caLapsed').textContent = (lapsed?.labels ?? 0).toLocaleString(); q('caMapped').textContent = `${(mapped?.labels ?? 0).toLocaleString()} (${pct(100 * (mapped?.net_php ?? 0) / d.source.total_php)} of sales)`
-    q('caCatalogNote').textContent = `${d.notes.labels} ${d.notes.category}`; renderCatalog()
+    q('caCatalogNote').textContent = `${d.notes.labels} ${d.notes.category}`; q<HTMLButtonElement>('caDownload').disabled = false
     q('caCatalogStatus').textContent = 'Live data · 2017–2026 (2026: Jan–Sep)'
   }
   const loader = <T,>(statusId: string, url: string, render: (d: T) => void, label: string) => () => {
@@ -114,10 +105,8 @@ export function installCatalogAreaPanels(root: HTMLElement) {
   }
   const loadArea = loader<AreaProducts>('caAreaStatus', '/api/sales/area-products', renderAreaData, 'Products by area')
   const loadCatalog = loader<Catalog>('caCatalogStatus', '/api/sales/catalog-review', renderCatalogData, 'Catalog review')
-  const reset = () => { shown = PAGE; renderCatalog() }
   q('caYear').addEventListener('change', renderArea); q('caArea').addEventListener('change', renderArea)
-  q('caSearch').addEventListener('input', reset); q('caActivity').addEventListener('change', reset)
-  q('caMore').addEventListener('click', () => { shown += PAGE; renderCatalog() })
+  q('caDownload').addEventListener('click', downloadCatalog)
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
     if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'products') { loadArea(); loadCatalog() }
