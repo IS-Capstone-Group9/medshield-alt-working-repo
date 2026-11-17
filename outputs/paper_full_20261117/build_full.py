@@ -31,7 +31,7 @@ ch2_body, ch2_synth = ch2_draft.split('## 2.5 Synthesis and research gap')
 supp = cut(merged, '## 2.5 Climate, disease and pharmaceutical demand', '# Chapter 4. Results')
 supp = supp.replace('## 2.6 Synthesis and research gap (additions)', '## 2.5 Synthesis and research gap (additions)')
 supp = headings(supp, lambda m: m.group(1) + ' ' + re.sub(r'^2\.5(?=[. ])', '2.3', m.group(2)) if not m.group(2).startswith('2.5 Synthesis') else m.group(0))
-ch2 = ch2_body.rstrip() + '\n\n' + supp.split('## 2.5 Synthesis and research gap (additions)')[0].strip() + '\n\n## 2.5 Synthesis and research gap' + ch2_synth.rstrip() + '\n\n### 2.4.1 Additions from the recent literature\n' + supp.split('## 2.5 Synthesis and research gap (additions)')[1].strip() + '\n'
+ch2 = ch2_body.rstrip() + '\n\n' + supp.split('## 2.5 Synthesis and research gap (additions)')[0].strip() + '\n\n## 2.4 Synthesis and research gap' + ch2_synth.rstrip() + '\n\n### 2.4.1 Additions from the recent literature\n' + supp.split('## 2.5 Synthesis and research gap (additions)')[1].strip() + '\n'
 ch3 = drop_status(cut(draft, '# Chapter 3 — Methodology', '---\n\n# Chapter 4'))
 ch4 = cut(merged, '# Chapter 4. Results', '# Chapter 5. Limitations').replace('# Chapter 4. Results', '# Chapter 4. Results and Discussion', 1)
 o4 = headings(o4.strip(), lambda m: '#' + m.group(1) + ' ' + re.sub(r'^4\.9(?=[. :])', '4.10', m.group(2)))

@@ -182,7 +182,7 @@ these expectations so that Chapter 4 can test them against MedShield's records.
 | Disease activity moves medicine sales within weeks | Oliveira et al. (2026) | 4.6.1: disease cases against category sales |
 | Steady, high-value items suit automatic reordering | Singh et al. (2026) | 4.5: family ABC–XYZ |
 
-## 2.5 Synthesis and research gap
+## 2.4 Synthesis and research gap
 The reviewed studies motivate analytical methods that may support pharmaceutical distribution decisions, but performance depends on target, source quality, temporal design and operating context. For MedShield, the central need is to connect recorded-sales evidence, comparative model results and planning assumptions in one traceable decision-support workflow. Historical financial observations, verified physical units and operational inventory facts are different evidence and need different interpretation.
 
 The study therefore uses transparent descriptive methods and baselines, evaluates selected statistical and machine-learning candidates on supported time-ordered series, and compares entered planning scenarios under disclosed constraints. Disease/weather literature informs a conditional extension where geography and issue-time data are valid. Literature on alerts and recommenders stays relevant to future development but does not show they are implemented or effective here. The contribution is the evaluated integration, reproducible local findings and explicit availability boundaries, not a presumption that a particular model beats its baseline.
