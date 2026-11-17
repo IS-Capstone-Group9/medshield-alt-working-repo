@@ -1,5 +1,16 @@
 # MedShield Current State
 
+## Descriptive analytics: margin drivers, catalog, products by area, disease beside sales, summary-first layout — 17 November 2026
+
+New authenticated gateway routes (no query parameters; each reconciles in-request to pinned original itemized Gold v0 and returns 503 with no substitute values): `GET /api/sales/margin-drivers` (exact mix/rate split of yearly gross-margin change by buyer label and product type, low-margin products, order regularity), `GET /api/sales/catalog-review`, `GET /api/sales/area-products` and `GET /api/sales/disease-sales`. Their sources are the isolated candidate schema `workspace.medshield_descriptive_20261117`, created from [descriptive_20261117.sql](../databricks_updated_2/medshield_project/descriptive_20261117.sql) and also uploaded to `/Workspace/medshield/medshield_project/`; [receipt](../outputs/descriptive_databricks_20261117/README.md): 8/8 checks, every object equals the fact total ₱638,015,351.53 (2017–September 2026).
+
+Findings (candidate evidence, not business approval): gross margin fell in two steps, 2023 (−11.3 pts, mostly lower Government margins) and 2025 (−7.2 pts, mostly sales shifting from the Batangas and Quezon territories to Government and Hospital); January–September 2026 is 50.1%. The 2026 DOCTOR column is blank on 3,324 of 3,338 eligible lines, so prescriber analysis is not possible; no names are stored. DOH cases and sales of the matching product groups move together only weakly (r −0.13 to 0.30, 2021–2025), consistent with decision 017. The catalog holds 5,623 source labels (1,133 new in 2026; about 580 with a candidate therapeutic category).
+
+Dashboard: [UX rule §5](../.agents/rules/ux-ui-design-rules.md) (summary first, plain and short, one owner per measure) is applied by [descriptive-summary-layout.ts](../frontend/services/api/descriptive-summary-layout.ts) to every runtime analytics card on Overview, Sales Diagnostics, Products and External context: status, a live finding sentence, up to four numbers and one chart stay visible; tables and notes sit in one closed Details disclosure. New cards: "Why margin fell", "Top products in each area", product catalog (numbers plus full-list CSV) and "Do disease outbreaks move sales?". Paper Chapter 4 gained the two-step margin timing (4.2.1) and §4.2.4.
+
+Verification: backend 665 tests with 663 passing in a full parallel run; the two failures were gateway-spawning tests that timed out under load and passed serially (22/22). Frontend harness Playwright 43 passed, 1 skipped; lint and production builds pass; live signed-in check against Gold on all changed cards, which caught and fixed one wrong finding. Not run: the two `ui-simplification-audit` live specs. Area Prioritization now follows the same rule: its ranking table, recommended actions and the allocation line that the page summary already shows move into Details, its three existing disclosures stay in place, and declines read in pesos (₱2,784,651) instead of raw decimals; its harness and live specs pass (43 and 6).
+
+
 ## Surge preparedness, weather tests, readiness, model register and acceptance survey — 17 November 2026
 
 Decision 017 records the logic: DOH/PAGASA/NASA POWER data **inform planning** (risk calendar, risk indicator, buffer

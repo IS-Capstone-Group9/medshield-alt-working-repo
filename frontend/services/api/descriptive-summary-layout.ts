@@ -6,8 +6,11 @@
  * Mark an element with data-summary-keep to leave it visible (e.g. controls that drive the summary chart).
  */
 const PAGES = ['#page-overview', '#page-revenue', '#page-products', '#page-territory', '#page-weather-validation']
-// Area Prioritization (#confirmedAreaReview) already keeps detail in its own disclosures, so it is left as is.
-const CARDS = '[data-runtime-panel]'
+const CARDS = '[data-runtime-panel], #confirmedAreaReview'
+// Owned elsewhere (the page summary card copies these lines) or long by nature: always detail.
+const ALWAYS_DETAIL = '#areaReviewAllocation, #areaReviewTakeaway, section[aria-labelledby="areaReviewActionsHeading"]'
+// Area Prioritization's own compact disclosures stay where they are (their toggles are used directly).
+const KEEP_IN_PLACE = '#confirmedAreaReview > details'
 const TABLE_REGION = '.table-responsive-wrap, [class$="-scroll"], [class*="-scroll "], .area-review-scroll'
 
 const isTable = (el: Element) => el.matches(TABLE_REGION) || el.tagName === 'TABLE' || (!!el.querySelector('table') && !el.querySelector('canvas') && el.tagName !== 'DL')
@@ -18,7 +21,7 @@ export function applySummaryLayout(card: HTMLElement) {
   if (card.dataset.summaryLayout === 'done') return
   const children = [...card.children].filter(el => el.tagName !== 'STYLE' && !el.matches('h2, .chart-title'))
   const move = new Set<Element>()
-  for (const el of children) if (!el.hasAttribute('data-summary-keep') && (isTable(el) || el.tagName === 'DETAILS')) move.add(el)
+  for (const el of children) if (!el.hasAttribute('data-summary-keep') && !el.matches(KEEP_IN_PLACE) && (isTable(el) || el.tagName === 'DETAILS' || el.matches(ALWAYS_DETAIL))) move.add(el)
   // Headings, controls and short notes that introduce a moved table go with it; controls right after a table too.
   for (let i = children.length - 1; i >= 0; i--) { const el = children[i], next = children[i + 1]
     if (!move.has(el) && next && move.has(next) && isLabel(el) && !el.hasAttribute('data-summary-keep') && i > 0) move.add(el) }

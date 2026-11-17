@@ -1,4 +1,5 @@
 import {validRegionalData,sumRegional,type RegionalData,type RegionalMonth} from './regional-sales-model'
+const peso=(v:unknown)=>{const n=Number(v);return Number.isFinite(n)?'₱'+Math.round(n).toLocaleString('en-PH'):String(v)}
 
 export type AreaMonth=RegionalMonth&{area:string}
 export type AreaPriorityData={status:string;regional:RegionalData;area_months:AreaMonth[];interpretation:string;account_identity_available:boolean;forecast_approved:boolean}
@@ -72,7 +73,7 @@ export function areaRecommendation(row:AreaPriorityRow,year:string){
     follow_up:'Reconcile the source entries with finance and record the explanation before setting a sales target.'}
   if(row.change!==null&&n(row.change)<0n)return {...common,code:'investigate_decline',
     action:'Investigate the recorded sales decline',
-    reason:`${row.area}: matched-month net sales fell from PHP ${row.previous} to PHP ${row.current} across ${row.matched.length} observed month pairs.`,
+    reason:`${row.area}: matched-month net sales fell from ${peso(row.previous)} to ${peso(row.current)} across ${row.matched.length} observed month pairs.`,
     follow_up:'Review the matched-period invoices and delivery records; record supported causes and a sales follow-up. No cause is inferred from the decline.'}
   if(row.abc==='A')return {...common,code:'protect_service',
     action:'Prepare a service and customer-requirements review',
