@@ -203,3 +203,15 @@ scenario (`GET /api/sales/surge-preparedness`, table `reference_surge_preparedne
 add them as forecast inputs, adjust forecasts with them, or describe the system as disease- or weather-driven forecasting.
 Use "disease- and weather-informed planning". A weather or disease model may replace this only if a new **pre-registered**
 challenger beats mean_6 under the standard win rule on held-out months; exploratory or post-hoc results do not qualify.
+
+## 018. Proposed objectives SO1–SO5 locked for completion
+
+**Decision (17 November 2026, Adrian):** the proposed objectives SO1–SO5 in the
+[Chapters 1–5 draft](chapters/MedShield_Chapters_1_to_5_Proposed_Objectives_Draft_20261106.md) are locked as the scope the
+project will complete and report against. SO3 now also includes "to use disease and weather data to inform seasonal
+preparedness", matching decision 017.
+
+**Consequence:** new work must map to SO1–SO5. Results are reported in
+[OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md). This is the researcher's decision only. **Adviser approval
+is still pending** ([approval memo](ADVISER_OBJECTIVE_APPROVAL_MEMO_20261117.md)), and original-objective clause scores
+(12.5/33) are unchanged until the adviser records a decision.
