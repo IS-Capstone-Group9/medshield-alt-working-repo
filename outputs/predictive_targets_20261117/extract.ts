@@ -22,7 +22,7 @@ const here = path.resolve(__dirname)
     SELECT period, normalized_product, CASE WHEN dr_number IS NOT NULL AND doc_net >= 500000 THEN 1 ELSE 0 END AS large,
       CAST(SUM(net_sales) AS STRING) AS net_php FROM d GROUP BY 1, 2, 3`
   const rows = (await ex(sql, {rowLimit: 200000})).rows
-  const csv = ['period,normalized_product,large,net_php', ...rows.map(r => [r.period, JSON.stringify(String(r.normalized_product)), r.large, r.net_php].join(','))].join('\n') + '\n'
+  const csv = ['period,normalized_product,large,net_php', ...rows.map(r => [r.period, '"' + String(r.normalized_product).replace(/"/g, '""') + '"', r.large, r.net_php].join(','))].join('\n') + '\n'
   writeFileSync(path.join(here, 'cells.csv'), csv)
   for (const [name, table] of [['family_mapping.json', FAMILY_BINDING.table], ['category_mapping.json', CATEGORY_BINDING.table]] as const) {
     const r = (await ex(`SELECT mapping_sha256, payload_json FROM ${table}`, {rowLimit: 2})).rows[0]

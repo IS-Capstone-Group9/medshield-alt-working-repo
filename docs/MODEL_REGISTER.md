@@ -38,6 +38,8 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Large-order range (10th–90th percentile of last 24 months; added 15 Nov) | Coverage 83% (2021–2023) and 73% (2024–2026), rule 70–90%; all 15 misses above the range | A floor for next month's large-order value ([profile](../outputs/large_order_profile_20261115/README.md)) |
 | Government large-order range (P1, 17 Nov) | Coverage 77.8% (2021–23) and 78.8% (2024–26), rule 70–90%; passed | Readiness amount for government tenders ([new targets](../outputs/new_prediction_targets_20261117/README.md)) |
 | Late-reorder flag per area (P4, 17 Nov) | Late areas lapsed 88% vs 7%; passed, inflated by dormant labels; active-area exploratory 42% vs 7% | Candidate sales follow-up list ([new targets](../outputs/new_prediction_targets_20261117/README.md)) |
+| Top family sells next month (P5, 17 Nov) | Test 2024-01 to 2026-08, 3,448 cases: Brier 0.142 vs 0.244 for "sold last month"; AUC 0.87; predicted 47% vs 42% observed; passed all four checks | Eligible for a dashboard "likely to sell" list for class-A families ([P5/P6](../outputs/predictive_targets_20261117/README.md)) |
+| Routine sales by therapeutic group (P6, 17 Nov) | Test WAPE 70.1% vs 78.5% last value and 73.1% top-down, but the gain was not reliable and bias was −17.9% (limit 5%); failed | Company-level routine forecast stays the reference; groups are description only ([P5/P6](../outputs/predictive_targets_20261117/README.md)) |
 
 ## Diagnostic rules (descriptive, no forecast claim; added 15 November 2026)
 

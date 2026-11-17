@@ -1,0 +1,223 @@
+{
+  "rules_sha256": "c6e61895f3b824c4c763c88682b4fa5c04f0ffab3a41e5887cf76cc7b109968e",
+  "input_manifest": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "5f64c03cad884fd1d44ce8f2f282c8f434d28a494be552b9e23e3356975a0cd7",
+    "family_mapping_sha256": "8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf",
+    "category_table": "workspace.medshield_warehouse.reference_therapeutic_category_410dd95259ffd612_candidate",
+    "extracted_at": "2026-11-17T15:27:58.498Z"
+  },
+  "P5_top_family_sells_next_month": {
+    "development": {
+      "cases": 4122,
+      "origins": 31,
+      "base_rate": 0.37142163998059197,
+      "brier_candidate": 0.14623606663431993,
+      "brier_baseline": 0.227008442503639,
+      "mean_predicted": 0.4581044800258774,
+      "auc_candidate": 0.8710275810277298,
+      "accuracy_at_half": 0.7707423580786026
+    },
+    "test": {
+      "cases": 3448,
+      "origins": 32,
+      "base_rate": 0.42488399071925753,
+      "brier_candidate": 0.1421982985305491,
+      "brier_baseline": 0.24401948955916472,
+      "mean_predicted": 0.46842614075792727,
+      "auc_candidate": 0.8715517048495832,
+      "accuracy_at_half": 0.7848027842227379
+    },
+    "test_halves": [
+      {
+        "cases": 1734,
+        "origins": 16,
+        "base_rate": 0.43829296424452135,
+        "brier_candidate": 0.13170662565679866,
+        "brier_baseline": 0.2085660899653979,
+        "mean_predicted": 0.47990772779700114,
+        "auc_candidate": 0.8907340862422998,
+        "accuracy_at_half": 0.8056516724336793
+      },
+      {
+        "cases": 1714,
+        "origins": 16,
+        "base_rate": 0.411318553092182,
+        "brier_candidate": 0.152812394658369,
+        "brier_baseline": 0.27988658109684944,
+        "mean_predicted": 0.45681057954103466,
+        "auc_candidate": 0.8490071624879629,
+        "accuracy_at_half": 0.7637106184364061
+      }
+    ],
+    "bootstrap_90pct_mean_brier_diff": [
+      -0.12367545964824377,
+      -0.08760329797145035
+    ],
+    "checks": {
+      "bootstrap_below_zero": true,
+      "calibration_within_10pts": true,
+      "better_in_both_halves": true,
+      "auc_at_least_070": true
+    },
+    "passed": true
+  },
+  "P6_routine_sales_by_therapeutic_group": {
+    "groups": [
+      "ANAESTHETIC",
+      "ANALGESIC_ANTIPYRETIC",
+      "ANTIBACTERIAL",
+      "ANTICOAGULANT",
+      "ANTIPROTOZOAL",
+      "ANTISEPTIC",
+      "ANTIVIRAL",
+      "CARDIOVASCULAR",
+      "CNS",
+      "CRITICAL_CARE",
+      "DIABETES",
+      "GI_ACID_ANTISPASMODIC",
+      "MEDICAL_EQUIPMENT",
+      "MEDICAL_SUPPLY",
+      "NON_MEDICAL",
+      "OBSTETRIC",
+      "PPE_INFECTION_CONTROL",
+      "RENAL_ANEMIA",
+      "RESPIRATORY",
+      "VACCINE_IMMUNE_SERUM",
+      "VITAMINS_MINERALS"
+    ],
+    "development": {
+      "c": 69.87213963794454,
+      "b1": 79.91719037370898,
+      "b2": 73.38355522738064
+    },
+    "test": {
+      "c": 70.09864190239811,
+      "b1": 78.53341891378298,
+      "b2": 73.10175963719082
+    },
+    "test_bias_pct_candidate": -17.87176713794061,
+    "vs_last_value": {
+      "bootstrap_90pct_mean_abs_error_diff_php": [
+        -383657.20505208336,
+        37821.789062500015
+      ],
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": true
+      },
+      "passed": false
+    },
+    "vs_top_down": {
+      "bootstrap_90pct_mean_abs_error_diff_php": [
+        -128655.4291084083,
+        20353.86816544063
+      ],
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": true
+      },
+      "passed": false
+    },
+    "per_group": {
+      "ANAESTHETIC": {
+        "test_wape_candidate": 74.07034503964735,
+        "test_routine_php": 1285359.05
+      },
+      "ANALGESIC_ANTIPYRETIC": {
+        "test_wape_candidate": 38.48284348724409,
+        "test_routine_php": 2248668.9
+      },
+      "ANTIBACTERIAL": {
+        "test_wape_candidate": 49.642001997737374,
+        "test_routine_php": 15695169.52
+      },
+      "ANTICOAGULANT": {
+        "test_wape_candidate": 141.2361708093795,
+        "test_routine_php": 1064352.48
+      },
+      "ANTIPROTOZOAL": {
+        "test_wape_candidate": 67.9154946946035,
+        "test_routine_php": 1136368.1
+      },
+      "ANTISEPTIC": {
+        "test_wape_candidate": 67.199246378018,
+        "test_routine_php": 1678004.8399999999
+      },
+      "ANTIVIRAL": {
+        "test_wape_candidate": null,
+        "test_routine_php": 0.0
+      },
+      "CARDIOVASCULAR": {
+        "test_wape_candidate": 44.642512246609435,
+        "test_routine_php": 4221335.05
+      },
+      "CNS": {
+        "test_wape_candidate": 150.0,
+        "test_routine_php": 56338.0
+      },
+      "CRITICAL_CARE": {
+        "test_wape_candidate": 72.4423414978828,
+        "test_routine_php": 2150210.5
+      },
+      "DIABETES": {
+        "test_wape_candidate": null,
+        "test_routine_php": 0.0
+      },
+      "GI_ACID_ANTISPASMODIC": {
+        "test_wape_candidate": 91.17536497935583,
+        "test_routine_php": 4091862.94
+      },
+      "MEDICAL_EQUIPMENT": {
+        "test_wape_candidate": 148.47480513103787,
+        "test_routine_php": 543100.0
+      },
+      "MEDICAL_SUPPLY": {
+        "test_wape_candidate": 127.47445453871204,
+        "test_routine_php": 5254775.600000001
+      },
+      "NON_MEDICAL": {
+        "test_wape_candidate": 220.82380013149245,
+        "test_routine_php": 507000.0
+      },
+      "OBSTETRIC": {
+        "test_wape_candidate": 56.75075172972906,
+        "test_routine_php": 4208898.55
+      },
+      "PPE_INFECTION_CONTROL": {
+        "test_wape_candidate": 156.0958783885834,
+        "test_routine_php": 408295.0
+      },
+      "RENAL_ANEMIA": {
+        "test_wape_candidate": 198.27197034797152,
+        "test_routine_php": 1194836.75
+      },
+      "RESPIRATORY": {
+        "test_wape_candidate": 79.36550647016688,
+        "test_routine_php": 2317373.25
+      },
+      "VACCINE_IMMUNE_SERUM": {
+        "test_wape_candidate": 64.15591038746841,
+        "test_routine_php": 16933488.8
+      },
+      "VITAMINS_MINERALS": {
+        "test_wape_candidate": 24.989461410053416,
+        "test_routine_php": 3170941.29
+      }
+    },
+    "passed": false,
+    "groups_eligible_if_passed": [
+      "ANALGESIC_ANTIPYRETIC",
+      "ANTIBACTERIAL",
+      "CARDIOVASCULAR",
+      "VITAMINS_MINERALS"
+    ]
+  },
+  "forecast_approved": false,
+  "procurement_approved": false
+}
