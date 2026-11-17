@@ -73,16 +73,19 @@ export function installMarginDriversPanel(root: HTMLElement) {
   const render = (d: Drivers) => {
     data = d
     const ys = d.years, first = ys[0], last = ys.at(-1)!, changes = ys.filter(y => y.change)
+    const byRate = (s: NonNullable<Split>) => [...s.segments].sort((a, c) => a.rate_pts - c.rate_pts)[0]
     const drop = changes.reduce<Year | null>((m, y) => !m || y.change!.change_pts < m.change!.change_pts ? y : m, null)
     q('mdRange').textContent = `${pct(first.margin_pct, 0)} → ${pct(last.margin_pct, 0)} (${first.year}–${last.year})`
     if (drop?.change && drop.change.change_pts < 0) {
       q('mdDrop').textContent = `${pts(drop.change.change_pts)} in ${drop.year}`
-      const b = drop.change.by_buyer, top = b?.segments[0]
+      const b = drop.change.by_buyer, top = b ? byRate(b) : undefined
       q('mdCause').textContent = b ? (Math.abs(b.rate_pts) >= Math.abs(b.mix_pts) ? `Rate: margin fell within buyers${top ? ` (mostly ${title(top.segment)})` : ''}` : `Mix: sales shifted to lower-margin buyers`) : '–'
     }
     q('mdLowCount').textContent = `${d.products.low_margin.length} in ${d.products.year}`
-    const drops = changes.filter(y => y.change!.change_pts <= -3).map(y => {
-      const b = y.change!.by_buyer, why = !b ? '' : Math.abs(b.rate_pts) >= Math.abs(b.mix_pts) ? `lower margins within ${b.segments[0] ? title(b.segments[0].segment) : 'buyers'}` : 'more sales to lower-margin buyers'
+    // The two largest drops, in year order; a rate drop names the buyer whose own margin moved most.
+    const drops = changes.filter(y => y.change!.change_pts <= -3).sort((a, c) => a.change!.change_pts - c.change!.change_pts).slice(0, 2).sort((a, c) => a.year - c.year).map(y => {
+      const b = y.change!.by_buyer, seg = b ? byRate(b) : undefined
+      const why = !b ? '' : Math.abs(b.rate_pts) >= Math.abs(b.mix_pts) ? `lower margins within ${seg ? title(seg.segment) : 'buyers'}` : 'more sales to lower-margin buyers'
       return `${pts(y.change!.change_pts)} in ${y.year}${why ? ` (${why})` : ''}` })
     q('mdFinding').textContent = `Gross margin went from ${pct(first.margin_pct, 0)} in ${first.year} to ${pct(last.margin_pct, 0)} in ${last.year}${last.months < 12 ? ` (${last.months} months)` : ''}.`
       + (drops.length ? ` The biggest drops: ${drops.join('; ')}.` : '')
