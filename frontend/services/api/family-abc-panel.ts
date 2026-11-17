@@ -22,12 +22,13 @@ export function installFamilyAbcPanel(root: HTMLElement) {
     #familyAbc label{display:inline-grid;gap:4px;margin:8px 0}#familyAbc select{padding:6px;border:1px solid var(--border);border-radius:5px;background:var(--bg-card,#fff);color:var(--text-primary)}
     #familyAbc h3{margin:18px 0 6px}@media(max-width:650px){#familyAbc{padding:14px}}</style>
     <h2>Product families by value and steadiness (ABC–XYZ)</h2>
-    <p>Candidate · AI-reviewed family mapping, not yet confirmed by the catalog owner. A/B/C = share of the year's sales (top 80%, next 15%, rest). X/Y/Z = how steady monthly sales were (steady, variable, erratic). This is a financial view, not clinical importance; handling notes are suggestions to review, not stock rules.</p>
     <p id="familyAbcStatus" role="status">Open Products to load family classes.</p>
+    <p id="familyAbcFinding" class="analytical-finding"></p>
     <div class="family-scroll" tabindex="0" role="region" aria-label="Families and sales share by class"><table id="familyAbcGrid" class="product-table"></table></div>
     <h3>Families in a class</h3>
     <label>Class<select id="familyAbcClass" disabled></select></label>
-    <div class="family-scroll" tabindex="0" role="region" aria-label="Families in the selected class"><table id="familyAbcTable" class="product-table"></table></div>`
+    <div class="family-scroll" tabindex="0" role="region" aria-label="Families in the selected class"><table id="familyAbcTable" class="product-table"></table></div>
+    <p class="chart-subtitle">Candidate · AI-reviewed family mapping, not yet confirmed by the catalog owner. A/B/C = share of the year's sales (top 80%, next 15%, rest). X/Y/Z = how steady monthly sales were (steady, variable, erratic). This is a financial view, not clinical importance; handling notes are suggestions to review, not stock rules.</p>`
   const guide = host.querySelector(':scope > [data-analytics-reading]')
   if (guide) guide.after(panel); else host.prepend(panel)
   const el = <T extends HTMLElement>(id: string) => panel.querySelector<T>('#familyAbc' + id)!
@@ -57,6 +58,10 @@ export function installFamilyAbcPanel(root: HTMLElement) {
       present.map(c => [c, String(value.grid[c].families), value.grid[c].share_pct.toFixed(1) + '%', value.families.find(f => f.abc_xyz === c)!.handling]), 3)
     select.replaceChildren(...present.map(c => new Option(`${c} (${value.grid[c].families})`, c)))
     select.value = present[0]; select.disabled = false; renderClass()
+    const sum = (k: 'families' | 'share_pct', pre: string) => present.filter(x => x.startsWith(pre)).reduce((n, x) => n + value.grid[x][k], 0)
+    const az = value.grid.AZ
+    el('Finding').textContent = `In ${value.year}, ${sum('families', 'A')} of ${value.families.length} product families made ${sum('share_pct', 'A').toFixed(0)}% of sales (class A).`
+      + (az ? ` ${az.families} of them sell erratically (AZ, ${az.share_pct.toFixed(0)}% of sales), so they need readiness rather than routine reorders.` : '')
     el('Status').textContent = `${value.year} calendar year · ${value.families.length} families with positive sales · mapping ${value.mapping.sha256.slice(0, 12)}… · up to 50 families listed per class.`
   }
   const load = async () => {

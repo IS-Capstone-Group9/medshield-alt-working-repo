@@ -51,8 +51,8 @@ function section(id: string, title: string, html: string) {
 export function installDescriptiveProfilePanels(root: HTMLElement) {
   const revenue = root.querySelector<HTMLElement>('#page-revenue'), products = root.querySelector<HTMLElement>('#page-products'), panels: HTMLElement[] = []
   const structure = section('dpStructure', 'How sales are made up, year by year', `
-    <p>Counts and shares taken straight from the sales records. Contracts are excluded and missing months are not counted as zero.</p>
     <p id="dpStructureStatus" role="status">Open Sales Diagnostics to load the yearly structure.</p>
+    <p id="dpStructureFinding" class="analytical-finding"></p>
     <dl class="dp-metrics"><div><dt>Typical order value (median)</dt><dd id="dpMedian">Unavailable</dd></div>
       <div><dt>Sales from orders of ₱500K and over</dt><dd id="dpLarge">Unavailable</dd></div>
       <div><dt>Sales from products new that year</dt><dd id="dpNew">Unavailable</dd></div>
@@ -64,8 +64,8 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
     <details><summary>Returns and discounts</summary>${scroll('dpReturns', 'Returns and discounts by year')}</details>
     <p class="chart-subtitle"><strong>Limit:</strong> recorded figures only. The latest year may be partial, so compare it with care.</p>`)
   const profile = section('dpProfile', 'How each product group behaves', `
-    <p>For each product group: how much comes from large orders, how steady the regular sales are, and what that suggests for planning.</p>
     <p id="dpProfileStatus" role="status">Open Products to load the profile.</p>
+    <p id="dpProfileFinding" class="analytical-finding"></p>
     <dl class="dp-metrics"><div><dt>Sales in groups driven by large orders</dt><dd id="dpClassLarge">Unavailable</dd></div>
       <div><dt>Sales in steady groups</dt><dd id="dpClassSteady">Unavailable</dd></div>
       <div><dt>Groups that kept the same class</dt><dd id="dpStability">Unavailable</dd></div>
@@ -97,10 +97,12 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
       ys.map(y => [String(y.year), ...cats.map(c => { const v = y.category.find(k => k.category === c); return v ? `${pct(v.share_pct, 0)} · ${pct(v.margin_pct, 0)}` : '–' })]))
     table(q('dpReturns') as HTMLTableElement, [['Year', false], ['Return lines', true], ['Returns vs sales', true], ['Discount rate', true]],
       ys.map(y => [String(y.year), y.returns.negative_lines.toLocaleString(), pct(y.returns.share_of_positive_pct), pct(y.discount_rate_pct)]))
+    q('dpStructureFinding')!.textContent = `The typical order grew from ${peso(first.order_size?.median_php)} in ${first.year} to ${peso(last.order_size?.median_php)} in ${last.year}, and orders of ₱500K and over went from ${pct(big(first), 0)} to ${pct(big(last), 0)} of sales: fewer, larger institutional orders. The top 10 products made up ${pct(last.concentration.top10_share_pct, 0)} of ${last.year} sales.`
     q('dpChannelNote')!.textContent = d.notes.channel; q('dpMarginNote')!.textContent = d.notes.margin
     q('dpStructureStatus')!.textContent = `Live from Gold · dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version} · ${peso(d.source.total_php)} recorded net · ${last.year} covers ${d.latest_year_months} month${d.latest_year_months === 1 ? '' : 's'}.`
   }
   const renderProfile = (d: Profile) => {
+    q('dpProfileFinding')!.textContent = `${pct(d.current_sales_by_class_pct.LARGE_ORDER ?? 0, 0)} of recent sales sit in product groups driven by large orders and ${pct(d.current_sales_by_class_pct.STEADY ?? 0, 0)} in steady groups. Only ${d.check.same_class} of ${d.check.categories} groups kept their class over time, so read this as a description of recent behaviour, not a rule.`
     q('dpClassLarge')!.textContent = pct(d.current_sales_by_class_pct.LARGE_ORDER ?? 0, 0); q('dpClassSteady')!.textContent = pct(d.current_sales_by_class_pct.STEADY ?? 0, 0)
     q('dpStability')!.textContent = `${d.check.same_class} of ${d.check.categories}`; q('dpTests')!.textContent = `${d.registered.seasonal_categories} · ${d.registered.disease_links}`
     const u = d.check.by_earlier_class

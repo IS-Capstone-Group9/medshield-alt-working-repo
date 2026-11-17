@@ -26,6 +26,7 @@ import { readDiagnosticBreakdowns } from './diagnosticBreakdowns'
 import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
+import { readDiseaseSales } from './diseaseSales'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
@@ -785,6 +786,12 @@ app.get('/api/sales/area-products', requireAuth, async (req: Request, res: Respo
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_PRODUCTS_SCOPE',error:'Products by area have fixed itemized scope and ranking rules.'})
   try { return res.json(await readAreaProducts()) }
   catch { return res.status(503).json({code:'AREA_PRODUCTS_UNAVAILABLE',error:'Area-product view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/disease-sales', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_SALES_SCOPE',error:'Disease beside sales has fixed regions, mapping and window.'})
+  try { return res.json(await readDiseaseSales()) }
+  catch { return res.status(503).json({code:'DISEASE_SALES_UNAVAILABLE',error:'Disease view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {

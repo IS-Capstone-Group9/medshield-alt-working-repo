@@ -5,7 +5,7 @@
  * disclosure at the bottom of the card. Nodes are moved, not copied, so ids and renderers keep working.
  * Mark an element with data-summary-keep to leave it visible (e.g. controls that drive the summary chart).
  */
-const PAGES = ['#page-overview', '#page-revenue', '#page-products', '#page-territory']
+const PAGES = ['#page-overview', '#page-revenue', '#page-products', '#page-territory', '#page-weather-validation']
 // Area Prioritization (#confirmedAreaReview) already keeps detail in its own disclosures, so it is left as is.
 const CARDS = '[data-runtime-panel]'
 const TABLE_REGION = '.table-responsive-wrap, [class$="-scroll"], [class*="-scroll "], .area-review-scroll'
