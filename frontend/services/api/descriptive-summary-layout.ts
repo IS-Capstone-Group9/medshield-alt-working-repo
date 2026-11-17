@@ -48,7 +48,10 @@ const STYLE = `.summary-layout-details{margin:var(--space-3,12px) 0 0;border-top
 
 export function installDescriptiveSummaryLayout(root: HTMLElement) {
   const style = document.createElement('style'); style.textContent = STYLE; root.append(style)
-  const scan = () => PAGES.forEach(sel => root.querySelectorAll<HTMLElement>(`${sel} ${CARDS}`).forEach(applySummaryLayout))
+  // The page summary card answers the page's question, so it leads the page (as on Overview); later renders insert above it.
+  const leadSummary = () => { const page = root.querySelector('#page-products'), hub = page?.querySelector(':scope > .analytics-output-hub')
+    if (page && hub && page.firstElementChild !== hub) page.prepend(hub) }
+  const scan = () => { PAGES.forEach(sel => root.querySelectorAll<HTMLElement>(`${sel} ${CARDS}`).forEach(applySummaryLayout)); leadSummary() }
   scan()
   const pages = PAGES.map(sel => root.querySelector(sel)).filter((p): p is Element => !!p)
   let frame = 0
