@@ -1,0 +1,10 @@
+{
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "rows": 21688,
+  "total_net_php": 638015351.53,
+  "cells_sha256": "fe9a677533f8d35d13f419ece61b8adbddb810e67467769917e7093f040f20e7",
+  "family_mapping_sha256": "8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf",
+  "category_table": "workspace.medshield_warehouse.reference_therapeutic_category_410dd95259ffd612_candidate",
+  "extracted_at": "2026-11-17T15:26:00.048Z"
+}
