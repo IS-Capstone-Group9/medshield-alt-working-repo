@@ -44,8 +44,9 @@ before each test.
    disappear after 2023, possibly a recording change.
 6. **Candidate mappings.** The product family and therapeutic category mappings passed statistical checks but are not
    confirmed by the client's catalog owner; only about a third of labels have a generic name.
-7. **Proxies.** Rainfall comes from two Metro Manila stations, and cyclone data cover entry into PAR, not landfall in the
-   territory.
+7. **Proxies.** The surge calendar uses two Metro Manila rainfall stations; the rain–disease tests use NASA POWER grid
+   estimates per territory and four approved PAGASA stations, so three territories rely on modelled rainfall. Cyclone data
+   cover entry into PAR, not landfall in the territory.
 8. **Acceptance pending.** Adviser approval of the revised objectives, the client usability survey, a hosted deployment
    and an assistive-technology check were not complete at the time of writing.
 

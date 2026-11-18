@@ -24,6 +24,16 @@ consistently increased dengue incidence, but found that rainfall's effect depend
 reduced incidence where dry-season length varied little and increased it where it varied greatly (Cawiding et al.,
 2025). Climate effects on disease are therefore real but regional and lagged, not uniform.
 
+The lag between rainfall and disease is short and has been measured in Philippine data. In Manila, hospital admissions
+for leptospirosis peaked two weeks after rainfall, with relative risk rising from 1.53 for moderate to 13.77 for torrential
+weekly rainfall; adjusting for floods weakened the association, placing flooding on the causal pathway (Matsushita et al.,
+2018). Also in Manila, the annual peaks of rainfall, humidity and temperature were followed by the peaks of
+laboratory-confirmed dengue and leptospirosis, which the authors proposed as a basis for epidemic prediction (Sumi et al.,
+2016). Using DOH weekly dengue cases in Davao from 2011 to 2015, Iguchi et al. (2018) found cumulative dengue risk rose
+with rainfall (relative risk 1.67 at 32 mm) and dew point, and recommended these thresholds for an early-warning system.
+At provincial scale, long-term average rainfall was the most important predictor of dengue incidence in a nationwide
+remote-sensing model for 2016 to 2020 (Buebos-Esteve et al., 2024).
+
 Rainfall and flooding drive water- and rodent-borne diseases. In a 2022–2023 Philippine case study, dengue,
 leptospirosis and typhoid cases were significantly higher during monsoon weeks than outside them (Tan et al., 2025).
 Leptospirosis cases rose 43.4% from January to July 2025 compared with the same period in 2024, with outbreaks
@@ -464,6 +474,10 @@ Abrigo, M. R. M., Opiniano, G. A., Tam, Z. C., Yee, S. A., & Estopace, K. M. M. 
 medicines in the Philippines* (PIDS Discussion Paper Series No. 2021-44). Philippine Institute for Development Studies.
 https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsdps2144.pdf
 
+Buebos-Esteve, D. E., & Dagamac, N. H. A. (2024). Spatiotemporal models of dengue epidemiology in the Philippines:
+Integrating remote sensing and interpretable machine learning. *Acta Tropica, 255*, 107225.
+https://doi.org/10.1016/j.actatropica.2024.107225
+
 Cawiding, O. R., Jeon, S., Tubera-Panes, D., de los Reyes, A. A., V, & Kim, J. K. (2025). Disentangling climate's dual
 role in dengue dynamics: A multiregion causal analysis study. *Science Advances, 11*(7), eadq1901.
 https://doi.org/10.1126/sciadv.adq1901
@@ -474,6 +488,9 @@ Climate, 7*, 1594793. https://doi.org/10.3389/fclim.2025.1594793
 
 Fourkiotis, K. P., & Tsadiras, A. (2024). Applying machine learning and statistical forecasting methods for enhancing
 pharmaceutical sales predictions. *Forecasting, 6*(1), 170–186. https://doi.org/10.3390/forecast6010010
+
+Iguchi, J. A., Seposo, X. T., & Honda, Y. (2018). Meteorological factors affecting dengue incidence in Davao, Philippines.
+*BMC Public Health, 18*(1), 629. https://doi.org/10.1186/s12889-018-5532-4
 
 Interior, J. S., Bigay-Iringan, K. J. J., Bondad-Delson, R. N. D., Iringan, R. A. A., Calderon, X. M. S., & Castro, A. G.
 P. (2025). Leptospirosis in the Philippines: Confronting the structural roots of a recurring threat. *Pathogens, 14*(10),
@@ -486,6 +503,11 @@ single-centre, retrospective study. *BMJ Open, 16*(10), e119366. https://doi.org
 Magno, C. (2022). *Pharmaceutical competition in the Philippines* (PCC Discussion Paper No. 01, Series of 2022).
 Philippine Competition Commission.
 https://www.phcc.gov.ph/storage/pdf-resources/1673487756_DP-2022-01-Pharmaceutical-Competition-in-the-Philippines.pdf
+
+Matsushita, N., Ng, C. F. S., Kim, Y., Suzuki, M., Saito, N., Ariyoshi, K., Salva, E. P., Dimaano, E. M., Villarama, J. B.,
+Go, W. S., & Hashizume, M. (2018). The non-linear and lagged short-term relationship between rainfall and leptospirosis and
+the intermediate role of floods in the Philippines. *PLoS Neglected Tropical Diseases, 12*(4), e0006331.
+https://doi.org/10.1371/journal.pntd.0006331
 
 Oliveira, J. F., Cerqueira-Silva, T., Brito, P. A. N., da Silva, N. B., Fiaconne, R. L., Cunha, M. C. S. L., Cunha, G.
 G., Miranda, R. B., Dias, L. M., Filho, F. M. H. S., Penna, G. O., Ramos, P. I. P., Marcilio, I., Barral-Netto, M., &
@@ -521,17 +543,21 @@ Singh, S., Sharma, H., & Aggarwal, V. (2026). Optimizing drug availability and r
 inventory management: Insights from a public tertiary cancer hospital in Northern India. *Indian Journal of
 Pharmacology, 58*(4), 387–390. https://doi.org/10.4103/ijp.ijp_871_25
 
-Tan, B., De Vera, P., Abrazaldo, J., & Ng, C. (2025). Flood-associated disease outbreaks and transmission in Southeast
-Asia. *Frontiers in Microbiology, 16*, 1694246. https://doi.org/10.3389/fmicb.2025.1694246
-
-WHO Collaborating Centre for Drug Statistics Methodology. (n.d.). *ATC: Structure and principles*. Norwegian Institute
-of Public Health. https://atcddd.fhi.no/atc/structure_and_principles/
-
 Statutes (cite by title and number in text; add Official Gazette links when formatting): Generics Act of 1988, Republic
 Act No. 6675 (1988); Government Procurement Reform Act, Republic Act No. 9184 (2003); Anti-Rabies Act of 2007, Republic
 Act No. 9482 (2007); Universally Accessible Cheaper and Quality Medicines Act of 2008, Republic Act No. 9502 (2008);
 Corporate Recovery and Tax Incentives for Enterprises (CREATE) Act, Republic Act No. 11534 (2021); New Government
 Procurement Act, Republic Act No. 12009 (2024), https://lawphil.net/statutes/repacts/ra2024/ra_12009_2024.html
+
+Sumi, A., Telan, E. F. O., Chagan-Yasutan, H., Piolo, M. B., Hattori, T., & Kobayashi, N. (2016). Effect of temperature,
+relative humidity and rainfall on dengue fever and leptospirosis infections in Manila, the Philippines. *Epidemiology and
+Infection, 145*(1), 78–86. https://doi.org/10.1017/S095026881600203X
+
+Tan, B., De Vera, P., Abrazaldo, J., & Ng, C. (2025). Flood-associated disease outbreaks and transmission in Southeast
+Asia. *Frontiers in Microbiology, 16*, 1694246. https://doi.org/10.3389/fmicb.2025.1694246
+
+WHO Collaborating Centre for Drug Statistics Methodology. (n.d.). *ATC: Structure and principles*. Norwegian Institute
+of Public Health. https://atcddd.fhi.no/atc/structure_and_principles/
 
 # Appendix A. Model and formula cross-reference
 
