@@ -1,0 +1,188 @@
+{
+  "rules_sha256": "ef28c306edd61a1285a318a7af46bf31053caa3b7e3a0d99b38e05159f13e9bc",
+  "window": [
+    "2018-01",
+    "2026-07"
+  ],
+  "primary_dengue": [
+    {
+      "rho": 0.1790108344373403,
+      "pairs": 721,
+      "p_one_sided": 0.0001999600079984003,
+      "signal": "Humidity",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": -0.05778269793087258,
+      "pairs": 721,
+      "p_one_sided": 0.9326134773045391,
+      "signal": "Humidity",
+      "lag": 2,
+      "p_holm": 0.9326134773045391
+    },
+    {
+      "rho": 0.15307165795051125,
+      "pairs": 721,
+      "p_one_sided": 0.0001999600079984003,
+      "signal": "Temperature",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.4081398801051813,
+      "pairs": 721,
+      "p_one_sided": 0.0001999600079984003,
+      "signal": "Temperature",
+      "lag": 2,
+      "p_holm": 0.0007998400319936012
+    }
+  ],
+  "PASS": true,
+  "beyond_rainfall_dengue": [
+    {
+      "rho": -0.08148434929372489,
+      "pairs": 721,
+      "p_one_sided": 0.9776044791041791,
+      "signal": "Humidity",
+      "lag": 1,
+      "p_holm": 1.0
+    },
+    {
+      "rho": -0.2312734640121746,
+      "pairs": 721,
+      "p_one_sided": 1.0,
+      "signal": "Humidity",
+      "lag": 2,
+      "p_holm": 1.0
+    },
+    {
+      "rho": 0.18033934204688243,
+      "pairs": 721,
+      "p_one_sided": 0.0001999600079984003,
+      "signal": "Temperature",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.43667533956346133,
+      "pairs": 721,
+      "p_one_sided": 0.0001999600079984003,
+      "signal": "Temperature",
+      "lag": 2,
+      "p_holm": 0.0007998400319936012
+    }
+  ],
+  "beyond_pass": true,
+  "descriptive": [
+    {
+      "signal": "Humidity",
+      "disease": "Dengue",
+      "lag": 0,
+      "rho": 0.3174482683935993
+    },
+    {
+      "signal": "Humidity",
+      "disease": "Dengue",
+      "lag": 1,
+      "rho": 0.1790108344373403
+    },
+    {
+      "signal": "Humidity",
+      "disease": "Dengue",
+      "lag": 2,
+      "rho": -0.05778269793087258
+    },
+    {
+      "signal": "Humidity",
+      "disease": "Leptospirosis",
+      "lag": 0,
+      "rho": 0.43189977263278617
+    },
+    {
+      "signal": "Humidity",
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "rho": 0.3229170456894461
+    },
+    {
+      "signal": "Humidity",
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "rho": 0.07460821699005517
+    },
+    {
+      "signal": "Temperature",
+      "disease": "Dengue",
+      "lag": 0,
+      "rho": -0.08847519540340938
+    },
+    {
+      "signal": "Temperature",
+      "disease": "Dengue",
+      "lag": 1,
+      "rho": 0.15307165795051125
+    },
+    {
+      "signal": "Temperature",
+      "disease": "Dengue",
+      "lag": 2,
+      "rho": 0.4081398801051813
+    },
+    {
+      "signal": "Temperature",
+      "disease": "Leptospirosis",
+      "lag": 0,
+      "rho": -0.11587716839548153
+    },
+    {
+      "signal": "Temperature",
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "rho": 0.11337858536101965
+    },
+    {
+      "signal": "Temperature",
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "rho": 0.30593978476239747
+    },
+    {
+      "signal": "Rainfall (NASA, mm)",
+      "disease": "Dengue",
+      "lag": 0,
+      "rho": 0.2845982648552734
+    },
+    {
+      "signal": "Rainfall (NASA, mm)",
+      "disease": "Dengue",
+      "lag": 1,
+      "rho": 0.32744395729844217
+    },
+    {
+      "signal": "Rainfall (NASA, mm)",
+      "disease": "Dengue",
+      "lag": 2,
+      "rho": 0.1296602250296771
+    },
+    {
+      "signal": "Rainfall (NASA, mm)",
+      "disease": "Leptospirosis",
+      "lag": 0,
+      "rho": 0.40859152844550023
+    },
+    {
+      "signal": "Rainfall (NASA, mm)",
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "rho": 0.4655012129104013
+    },
+    {
+      "signal": "Rainfall (NASA, mm)",
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "rho": 0.22178329640115252
+    }
+  ],
+  "forecast_input_approved": false
+}
