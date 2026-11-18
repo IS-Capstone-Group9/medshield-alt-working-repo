@@ -5,7 +5,8 @@ type Disease = {month: string; dii: number | null; normal_dii: number | null; ra
 type Point = {month: string; rsi: number | null; rain_mm: number | null; dengue_dii: number | null; leptospirosis_dii: number | null}
 type Territory = {territory: string; rain_month: string; rsi: number | null; rain_mm: number | null; rsi_threshold: number | null; rain_flag: boolean
   history_years: number; disease: {Dengue: Disease; Leptospirosis: Disease}; series: Point[]}
-type EarlyWarning = {latest_rain_month: string; latest_disease_month: string; territories: Territory[]}
+type Enso = {month: string; season: string; oni: number; phase: string; strength: string} | null
+type EarlyWarning = {latest_rain_month: string; latest_disease_month: string; territories: Territory[]; enso?: Enso}
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const monthName = (p: string) => `${MONTHS[Number(p.slice(5)) - 1]} ${p.slice(0, 4)}`
@@ -26,11 +27,13 @@ export function installEarlyWarningPanel(root: HTMLElement) {
     <p id="ewStatus" role="status">Open Area Prioritization to load the early warning.</p>
     <p id="ewFinding" class="analytical-finding"></p>
     <dl class="ew-metrics"><div><dt>Territories with heavy rain</dt><dd id="ewFlagged">–</dd></div><div><dt>Latest rain month</dt><dd id="ewRainMonth">–</dd></div>
-      <div><dt>Dengue above normal</dt><dd id="ewDengue">–</dd></div><div><dt>Leptospirosis above normal</dt><dd id="ewLepto">–</dd></div></dl>
+      <div><dt>Dengue above normal</dt><dd id="ewDengue">–</dd></div><div><dt>Leptospirosis above normal</dt><dd id="ewLepto">–</dd></div>
+      <div><dt>Climate (ENSO)</dt><dd id="ewEnso">–</dd></div></dl>
+    <p id="ewEnsoNote" data-summary-keep style="font-size:13px;margin:0"></p>
     <div class="ew-controls" data-summary-keep><label for="ewTerritory">Territory</label><select id="ewTerritory"></select></div>
     <div style="position:relative;height:280px"><canvas id="ewChart" role="img" aria-label="Rainfall severity and disease per 100,000 people, last 24 months"></canvas></div>
     <div class="ew-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Rain and disease by territory"><table id="ewTable" class="product-table"></table></div>
-    <p class="chart-subtitle">Heavy rain means this month's rainfall severity (NASA POWER) is in the top quarter for the same month since 2018. In a pre-registered test, heavy rain was followed by more leptospirosis and dengue in the same territory one to two months later. Disease is DOH reported cases per 100,000 people; "normal" is the median for the same month in earlier years, and the latest month may still rise as late reports arrive. Planning context only: not a sales forecast or a purchase instruction.</p>`
+    <p class="chart-subtitle">Heavy rain means this month's rainfall severity (NASA POWER) is in the top quarter for the same month since 2018. In a pre-registered test, heavy rain was followed by more leptospirosis and dengue in the same territory one to two months later. ENSO is NOAA's Oceanic Niño Index (3-month mean); El Niño at +0.5 or more, La Niña at −0.5 or less. Disease is DOH reported cases per 100,000 people; "normal" is the median for the same month in earlier years, and the latest month may still rise as late reports arrive. Planning context only: not a sales forecast or a purchase instruction.</p>`
   page.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController(); let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null
@@ -66,6 +69,13 @@ export function installEarlyWarningPanel(root: HTMLElement) {
     for (const t of ts) { const r = body.insertRow(); [t.territory, t.rsi === null ? '–' : t.rsi.toFixed(2), t.rsi_threshold === null ? '–' : t.rsi_threshold.toFixed(2), t.rain_flag ? 'Yes' : 'No',
       f1(t.disease.Dengue.dii), f1(t.disease.Dengue.normal_dii), vsNormal(t.disease.Dengue), f1(t.disease.Leptospirosis.dii), f1(t.disease.Leptospirosis.normal_dii), vsNormal(t.disease.Leptospirosis)]
       .forEach((v, i) => { const td = r.insertCell(); td.textContent = v; td.classList.toggle('num', [1, 2, 4, 5, 7, 8].includes(i)) }) }
+    const e = d.enso
+    if (e) {
+      const label = e.phase === 'Neutral' ? 'Neutral' : `${e.strength ? e.strength.charAt(0).toUpperCase() + e.strength.slice(1) + ' ' : ''}${e.phase === 'El Nino' ? 'El Niño' : 'La Niña'}`
+      q('ewEnso').textContent = `${label} (${e.oni > 0 ? '+' : ''}${e.oni.toFixed(1)})`
+      q('ewEnsoNote').textContent = e.phase === 'El Nino' ? `El Niño is under way (${e.season} ${e.month.slice(0, 4)}); it usually brings below-normal rainfall to the Philippines in the following months.`
+        : e.phase === 'La Nina' ? `La Niña is under way (${e.season} ${e.month.slice(0, 4)}); it usually brings above-normal rainfall to the Philippines in the following months.` : ''
+    }
     q('ewStatus').textContent = `Live data · rain to ${monthName(d.latest_rain_month)} · DOH cases to ${monthName(d.latest_disease_month)} · 7 territories`
   }
   q('ewTerritory').addEventListener('change', renderChart)

@@ -1,0 +1,120 @@
+{
+  "note": "Exploratory and descriptive; not pre-registered. Few years (7-8 points), so correlations are indicative only.",
+  "a_margin_vs_medicine_prices": [
+    {
+      "year": 2019,
+      "margin_pct": 70.673536,
+      "margin_change_pts": 7.5560079999999985,
+      "medicines_cpi_yoy_quezon": 1.2439616275257581,
+      "medicines_cpi_yoy_ph": 3.1804575928060075,
+      "all_items_cpi_yoy_quezon": 1.5167930660888507
+    },
+    {
+      "year": 2020,
+      "margin_pct": 70.303464,
+      "margin_change_pts": -0.3700719999999933,
+      "medicines_cpi_yoy_quezon": 4.194000723865865,
+      "medicines_cpi_yoy_ph": 3.5400213771215716,
+      "all_items_cpi_yoy_quezon": 1.4695016829488594
+    },
+    {
+      "year": 2021,
+      "margin_pct": 64.804651,
+      "margin_change_pts": -5.498812999999998,
+      "medicines_cpi_yoy_quezon": 1.7279376414383707,
+      "medicines_cpi_yoy_ph": 3.1340888663015765,
+      "all_items_cpi_yoy_quezon": 4.546925566343041
+    },
+    {
+      "year": 2022,
+      "margin_pct": 67.444002,
+      "margin_change_pts": 2.6393509999999907,
+      "medicines_cpi_yoy_quezon": 4.167013592381341,
+      "medicines_cpi_yoy_ph": 2.5571584646837398,
+      "all_items_cpi_yoy_quezon": 5.370685652375773
+    },
+    {
+      "year": 2023,
+      "margin_pct": 56.141735,
+      "margin_change_pts": -11.302267,
+      "medicines_cpi_yoy_quezon": 3.9134815640628817,
+      "medicines_cpi_yoy_ph": 4.162291317268552,
+      "all_items_cpi_yoy_quezon": 4.340481786133976
+    },
+    {
+      "year": 2024,
+      "margin_pct": 56.582124,
+      "margin_change_pts": 0.44038900000000325,
+      "medicines_cpi_yoy_quezon": -0.3357146100241182,
+      "medicines_cpi_yoy_ph": 2.6761456739613054,
+      "all_items_cpi_yoy_quezon": 3.6249736045611547
+    },
+    {
+      "year": 2025,
+      "margin_pct": 49.366026,
+      "margin_change_pts": -7.216098000000002,
+      "medicines_cpi_yoy_quezon": 0.8299317043272136,
+      "medicines_cpi_yoy_ph": 2.5556847889845358,
+      "all_items_cpi_yoy_quezon": 2.642304034777876
+    }
+  ],
+  "a_spearman_margin_change_vs_quezon_medicines_cpi": -0.03571428571428571,
+  "b_enso_vs_disease": [
+    {
+      "year": 2018,
+      "oni_jun_oct": 0.39399999999999996,
+      "dengue_per_100k": 161.36577454881032,
+      "leptospirosis_per_100k": 2.0327785207543068
+    },
+    {
+      "year": 2019,
+      "oni_jun_oct": 0.398,
+      "dengue_per_100k": 472.33163608106383,
+      "leptospirosis_per_100k": 1.7584657727519868
+    },
+    {
+      "year": 2020,
+      "oni_jun_oct": -0.534,
+      "dengue_per_100k": 48.71206229836135,
+      "leptospirosis_per_100k": 1.3332786541645147
+    },
+    {
+      "year": 2021,
+      "oni_jun_oct": -0.506,
+      "dengue_per_100k": 43.63658043014596,
+      "leptospirosis_per_100k": 1.1334990037107375
+    },
+    {
+      "year": 2022,
+      "oni_jun_oct": -0.794,
+      "dengue_per_100k": 140.95202442903633,
+      "leptospirosis_per_100k": 2.8361692129301512
+    },
+    {
+      "year": 2023,
+      "oni_jun_oct": 1.2440000000000002,
+      "dengue_per_100k": 87.92321155565723,
+      "leptospirosis_per_100k": 2.5029549628000627
+    },
+    {
+      "year": 2024,
+      "oni_jun_oct": -0.022000000000000002,
+      "dengue_per_100k": 225.3278935507134,
+      "leptospirosis_per_100k": 4.046018586702552
+    },
+    {
+      "year": 2025,
+      "oni_jun_oct": -0.278,
+      "dengue_per_100k": 211.4316283628336,
+      "leptospirosis_per_100k": 5.2826211363890065
+    }
+  ],
+  "b_spearman_oni_vs_dengue": 0.42857142857142855,
+  "b_spearman_oni_vs_leptospirosis": 0.07142857142857142,
+  "latest_oni": {
+    "month": "2026-09",
+    "a": "2.46",
+    "phase": "El Nino",
+    "strength": "strong"
+  }
+}

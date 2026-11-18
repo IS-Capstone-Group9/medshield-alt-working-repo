@@ -35,3 +35,20 @@ of rain and therefore with the wet season, which is when disease rises. For dise
 more, so the early-warning card keeps the approved proxy (decision 012). RSI v1 is a validated, transparent "unusual rain"
 indicator (gauge agreement 0.70, 2001–2026) for planning context such as flood-risk months. It was not adjusted to fit disease
 data.
+
+## Loaded into the warehouse (workspace.medshield_warehouse)
+`ext_rsi_v1_monthly` (2,480 rows), `ext_era5_rain_monthly` (2,480), `ext_enso_oni_monthly` (921), `ext_psa_cpi_health_monthly` (1,152);
+row counts and column sums verified ([warehouse_load_receipt.json](clean/warehouse_load_receipt.json); [load_warehouse.ts](scripts/load_warehouse.ts)).
+
+## Context analyses (exploratory, descriptive, not pre-registered; [context_analysis.ts](scripts/context_analysis.ts), [results](clean/context_analysis.json))
+**Margin vs medicine prices.** PSA CPI for medicines, vaccines and pharmaceuticals in Quezon rose −0.3% to +4.2% a year (2019–2025).
+MedShield's yearly margin change was unrelated to it (Spearman −0.04 over 7 years): the 2023 (−11.3 pts) and 2025 (−7.2 pts) drops
+came in ordinary price years, consistent with the buyer-mix and Government-margin explanation (4.2.1). The CPI is a consumer
+price index, not MedShield's purchase cost.
+
+**ENSO vs disease.** Mean June–October ONI vs yearly dengue per 100,000 in the seven territories: Spearman +0.43 (2018–2025, 8 years);
+leptospirosis +0.07. El Niño years tended to have more dengue, but 8 points and pandemic years (2020–21) make this indicative only.
+
+## Early-warning card
+The card now shows the latest ENSO phase from `ext_enso_oni_monthly` (Aug–Oct 2026: strong El Niño, +2.46) with a one-line note that
+El Niño usually brings below-normal Philippine rainfall in the following months. Planning context only (decision 017).

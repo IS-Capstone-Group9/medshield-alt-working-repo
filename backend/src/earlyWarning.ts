@@ -36,6 +36,7 @@ export function earlyWarningSql(releaseId: string) {
       WHERE d.disease_name IN ('Dengue','Leptospirosis') GROUP BY 1, 2, 3`,
     population: `SELECT territory_id, CAST(year AS STRING) AS year, CAST(mid_year_population AS STRING) AS population
       FROM workspace.medshield_warehouse.release_${releaseId}_territory_population_yearly`,
+    enso: `SELECT month, season, CAST(oni_anomaly_c AS STRING) AS oni, phase, strength FROM workspace.medshield_warehouse.ext_enso_oni_monthly ORDER BY month DESC LIMIT 1`,
   }
 }
 
@@ -45,7 +46,7 @@ const median = (xs: number[]) => percentile(xs, 50)
 const monthsBetween = (a: string, b: string) => { const out: string[] = []; let [y, m] = a.split('-').map(Number); const [by, bm] = b.split('-').map(Number)
   while (y < by || (y === by && m <= bm)) { out.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m === 13) { y++; m = 1 } } return out }
 
-export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], population: Row[]) {
+export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], population: Row[], enso: Row[] = []) {
   const pop = new Map(population.map(r => [`${r.territory_id}|${r.year}`, num(r.population)]))
   const rsi = new Map<string, number>(), mm = new Map<string, number>()
   for (const r of rain) { rsi.set(`${r.territory}|${r.month}`, num(r.rsi)); mm.set(`${r.territory}|${r.month}`, num(r.rain_mm)) }
@@ -72,6 +73,8 @@ export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], 
   })
   return {status: 'early_warning_context', source: {warehouse_release: releaseId, rain: 'NASA POWER rainfall severity proxy (decision 012)', disease: 'DOH cases per 100,000, decision-020 mapping'},
     rule: EW_RULE, latest_rain_month: lastRain, latest_disease_month: lastCase, territories: out,
+    enso: enso[0] ? {month: String(enso[0].month), season: String(enso[0].season), oni: num(enso[0].oni), phase: String(enso[0].phase), strength: String(enso[0].strength ?? ''),
+      source: 'NOAA CPC Oceanic Nino Index'} : null,
     evidence: 'outputs/rain_disease_test_20261118 (pre-registered; leptospirosis rho +0.46, dengue +0.25 one month after rain)',
     interpretation: 'planning_context_not_sales_forecast', forecast_approved: false, procurement_approved: false}
 }
@@ -81,6 +84,7 @@ export async function readEarlyWarning(execute = executeDatabricksStatement) {
   const head = (await execute(CURRENT_RELEASE_SQL, {rowLimit: 2})).rows
   if (head.length !== 1 || !head[0].release_id) throw new Error('No single current warehouse release')
   const releaseId = String(head[0].release_id), sql = earlyWarningSql(releaseId)
-  const [rain, cases, population] = await Promise.all([execute(sql.rain, {rowLimit: 5000}), execute(sql.cases, {rowLimit: 20000}), execute(sql.population, {rowLimit: 500})])
-  return buildEarlyWarning(releaseId, rain.rows, cases.rows, population.rows)
+  const [rain, cases, population, enso] = await Promise.all([execute(sql.rain, {rowLimit: 5000}), execute(sql.cases, {rowLimit: 20000}), execute(sql.population, {rowLimit: 500}),
+    execute(sql.enso, {rowLimit: 1}).catch(() => ({rows: []}))])
+  return buildEarlyWarning(releaseId, rain.rows, cases.rows, population.rows, enso.rows)
 }

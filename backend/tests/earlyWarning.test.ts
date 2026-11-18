@@ -20,6 +20,9 @@ test('flags a territory whose latest rain is at or above its 75th percentile for
   assert.equal(q.disease.Dengue.dii, 20); assert.equal(q.disease.Dengue.normal_dii, 10); assert.equal(q.disease.Dengue.ratio, 2)
   assert.equal(q.disease.Leptospirosis.dii, 0)  // a month with no DOH row counts as zero reported cases
   assert.equal(out.forecast_approved, false)
+  assert.equal(out.enso, null)
+  const withEnso = buildEarlyWarning('5df98130b9ec13ef', f.rain, f.cases, f.population, [{month: '2026-09', season: 'ASO', oni: '2.46', phase: 'El Nino', strength: 'strong'}])
+  assert.equal(withEnso.enso?.oni, 2.46); assert.equal(withEnso.enso?.phase, 'El Nino')
 })
 
 test('a territory missing from rainfall fails instead of being left out', () => {
