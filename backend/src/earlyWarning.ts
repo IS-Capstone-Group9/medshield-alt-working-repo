@@ -1,0 +1,86 @@
+import {executeDatabricksStatement} from './databricks'
+
+/**
+ * Rain and disease early warning per territory (planning context only; decision 017).
+ * Evidence: rainfall severity precedes higher leptospirosis and dengue 1-2 months later in the same territory
+ * (outputs/rain_disease_test_20261118, pre-registered, passed). RSI is the NASA POWER rainfall severity proxy
+ * (decision 012), read from Silver so the latest months are included. DII is DOH cases per 100,000 under the decision-020
+ * mapping (region-matched rows only), with PSA mid-year population from the current warehouse release.
+ * Rule (descriptive, fixed here): a territory is flagged when its latest month's RSI is at or above the 75th percentile of
+ * the same calendar month in 2018 and later earlier years. "Normal" disease is the median of the same calendar month in
+ * earlier years. Nothing here is a sales forecast or a purchase instruction.
+ */
+type Row = Record<string, string | null>
+export const EW_TERRITORIES: Record<string, {region: string[]; province: string; label: string}> = {
+  'Batangas': {region: ['REGION IV-A (CALABARZON)'], province: 'BATANGAS', label: 'Batangas'},
+  'Cavite': {region: ['REGION IV-A (CALABARZON)'], province: 'CAVITE', label: 'Cavite'},
+  'Laguna': {region: ['REGION IV-A (CALABARZON)'], province: 'LAGUNA', label: 'Laguna'},
+  'Quezon': {region: ['REGION IV-A (CALABARZON)'], province: 'QUEZON', label: 'Quezon'},
+  'Camarines Norte': {region: ['REGION V (BICOL REGION)'], province: 'CAMARINES NORTE', label: 'Camarines Norte'},
+  'Camarines Sur': {region: ['REGION V (BICOL REGION)'], province: 'CAMARINES SUR', label: 'Camarines Sur'},
+  'Marinduque': {region: ['MIMAROPA REGION', 'REGION IV-B (MIMAROPA)'], province: 'MARINDUQUE', label: 'Marinduque'},
+}
+export const EW_RULE = {rainPercentile: 75, firstYear: 2018, seriesMonths: 24, diseases: ['Dengue', 'Leptospirosis']} as const
+const POPULATION_ID = (t: string) => 'PH-PROVINCE-' + t.toUpperCase().replace(/ /g, '-')
+
+export function earlyWarningSql(releaseId: string) {
+  if (!/^[a-f0-9]{16}$/.test(releaseId)) throw new Error('Invalid warehouse release id')
+  const names = Object.keys(EW_TERRITORIES).map(t => `'${t}'`).join(',')
+  const pairs = Object.entries(EW_TERRITORIES).flatMap(([t, v]) => v.region.map(r => `('${r}','${v.province}','${t}')`)).join(',')
+  return {
+    rain: `SELECT territory, DATE_FORMAT(period_start,'yyyy-MM') AS month, CAST(rainfall_severity_proxy AS STRING) AS rsi, CAST(rainfall_mm AS STRING) AS rain_mm
+      FROM workspace.medshield_silver.weather_nasa_power_monthly_candidate WHERE provider='nasa_power' AND territory IN (${names})`,
+    cases: `WITH m AS (SELECT * FROM VALUES ${pairs} AS m(region, province, territory))
+      SELECT m.territory, DATE_FORMAT(d.date,'yyyy-MM') AS month, d.disease_name AS disease, CAST(SUM(d.case_count) AS STRING) AS cases
+      FROM workspace.medshield_silver.external_restart_doh_monthly_candidate d JOIN m ON TRIM(d.region) = m.region AND UPPER(TRIM(d.province_city)) = m.province
+      WHERE d.disease_name IN ('Dengue','Leptospirosis') GROUP BY 1, 2, 3`,
+    population: `SELECT territory_id, CAST(year AS STRING) AS year, CAST(mid_year_population AS STRING) AS population
+      FROM workspace.medshield_warehouse.release_${releaseId}_territory_population_yearly`,
+  }
+}
+
+const num = (v: string | null | undefined) => { const n = Number(v); if (v === null || v === undefined || v === '' || !Number.isFinite(n)) throw new Error('Invalid number'); return n }
+const percentile = (xs: number[], p: number) => { const s = [...xs].sort((a, b) => a - b); if (!s.length) return null; const i = (s.length - 1) * p / 100, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo) }
+const median = (xs: number[]) => percentile(xs, 50)
+const monthsBetween = (a: string, b: string) => { const out: string[] = []; let [y, m] = a.split('-').map(Number); const [by, bm] = b.split('-').map(Number)
+  while (y < by || (y === by && m <= bm)) { out.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m === 13) { y++; m = 1 } } return out }
+
+export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], population: Row[]) {
+  const pop = new Map(population.map(r => [`${r.territory_id}|${r.year}`, num(r.population)]))
+  const rsi = new Map<string, number>(), mm = new Map<string, number>()
+  for (const r of rain) { rsi.set(`${r.territory}|${r.month}`, num(r.rsi)); mm.set(`${r.territory}|${r.month}`, num(r.rain_mm)) }
+  const caseMap = new Map<string, number>(); let lastCase = ''
+  for (const r of cases) { caseMap.set(`${r.territory}|${r.disease}|${r.month}`, num(r.cases)); if (String(r.month) > lastCase) lastCase = String(r.month) }
+  const territories = Object.keys(EW_TERRITORIES)
+  for (const t of territories) if (![...rsi.keys()].some(k => k.startsWith(t + '|'))) throw new Error('Territory missing from rainfall: ' + t)
+  if (!lastCase) throw new Error('No DOH cases')
+  const lastRain = [...rsi.keys()].map(k => k.split('|')[1]).sort().at(-1)!
+  const dii = (t: string, d: string, m: string) => { const p = pop.get(`${POPULATION_ID(t)}|${m.slice(0, 4)}`); if (p === undefined) return null
+    return m > lastCase ? null : 1e5 * (caseMap.get(`${t}|${d}|${m}`) ?? 0) / p }
+  const out = territories.map(t => {
+    const sameMonth = (m: string) => monthsBetween(`${EW_RULE.firstYear}-01`, lastRain).filter(x => x.slice(5) === m.slice(5) && x < m.slice(0, 4) + '-01')
+    const history = sameMonth(lastRain).map(m => rsi.get(`${t}|${m}`)).filter((v): v is number => v !== undefined)
+    const threshold = percentile(history, EW_RULE.rainPercentile), now = rsi.get(`${t}|${lastRain}`) ?? null
+    const disease = Object.fromEntries(EW_RULE.diseases.map(d => {
+      const latest = dii(t, d, lastCase), normal = median(sameMonth(lastCase).map(m => dii(t, d, m)).filter((v): v is number => v !== null))
+      return [d, {month: lastCase, dii: latest, normal_dii: normal, ratio: latest !== null && normal ? latest / normal : null}]
+    }))
+    const series = monthsBetween('2000-01', lastRain).slice(-EW_RULE.seriesMonths).map(m => ({month: m, rsi: rsi.get(`${t}|${m}`) ?? null, rain_mm: mm.get(`${t}|${m}`) ?? null,
+      dengue_dii: dii(t, 'Dengue', m), leptospirosis_dii: dii(t, 'Leptospirosis', m)}))
+    return {territory: EW_TERRITORIES[t].label, rain_month: lastRain, rsi: now, rain_mm: mm.get(`${t}|${lastRain}`) ?? null, rsi_threshold: threshold,
+      rain_flag: now !== null && threshold !== null && now >= threshold, history_years: history.length, disease, series}
+  })
+  return {status: 'early_warning_context', source: {warehouse_release: releaseId, rain: 'NASA POWER rainfall severity proxy (decision 012)', disease: 'DOH cases per 100,000, decision-020 mapping'},
+    rule: EW_RULE, latest_rain_month: lastRain, latest_disease_month: lastCase, territories: out,
+    evidence: 'outputs/rain_disease_test_20261118 (pre-registered; leptospirosis rho +0.46, dengue +0.25 one month after rain)',
+    interpretation: 'planning_context_not_sales_forecast', forecast_approved: false, procurement_approved: false}
+}
+
+export async function readEarlyWarning(execute = executeDatabricksStatement) {
+  const {CURRENT_RELEASE_SQL} = await import('./territorySignals')
+  const head = (await execute(CURRENT_RELEASE_SQL, {rowLimit: 2})).rows
+  if (head.length !== 1 || !head[0].release_id) throw new Error('No single current warehouse release')
+  const releaseId = String(head[0].release_id), sql = earlyWarningSql(releaseId)
+  const [rain, cases, population] = await Promise.all([execute(sql.rain, {rowLimit: 5000}), execute(sql.cases, {rowLimit: 20000}), execute(sql.population, {rowLimit: 500})])
+  return buildEarlyWarning(releaseId, rain.rows, cases.rows, population.rows)
+}

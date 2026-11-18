@@ -588,6 +588,12 @@ main area, activity and mapping status) with summary counts; `area-products` ret
 of sales with their ten best-selling labels. Failures return 503 `CATALOG_REVIEW_UNAVAILABLE` / `AREA_PRODUCTS_UNAVAILABLE`
 with no substitute values. Description only; no forecast or procurement approval.
 
+Authenticated `GET /api/external/early-warning` (18 November 2026) accepts no query parameters (400). Per decision-020
+territory it returns the latest NASA POWER rainfall severity (decision 012) with a heavy-rain flag (at or above the 75th
+percentile of the same calendar month since 2018), the latest DOH dengue and leptospirosis cases per 100,000 against the
+median of the same month in earlier years, and a 24-month series. Evidence: `outputs/rain_disease_test_20261118`. Planning
+context only (decision 017); 503 `EARLY_WARNING_UNAVAILABLE` with no substitute values on failure.
+
 Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold
 (contracts excluded) it returns, per recorded month, base (documents under ₱500,000 plus rows without a DR) and large
 (documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,
