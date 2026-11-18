@@ -1,0 +1,61 @@
+{
+  "rsi_crosscheck_nasa_vs_era5": {
+    "Batangas": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.691,
+      "corr_monthly_rain": 0.665
+    },
+    "Cavite": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.707,
+      "corr_monthly_rain": 0.878
+    },
+    "Laguna": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.719,
+      "corr_monthly_rain": 0.682
+    },
+    "Quezon": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.716,
+      "corr_monthly_rain": 0.672
+    },
+    "Camarines Norte": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.623,
+      "corr_monthly_rain": 0.773
+    },
+    "Camarines Sur": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.673,
+      "corr_monthly_rain": 0.462
+    },
+    "Marinduque": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.677,
+      "corr_monthly_rain": 0.789
+    },
+    "Albay": {
+      "months": 310,
+      "corr_rsi_nasa_vs_era5": 0.75,
+      "corr_monthly_rain": 0.837
+    }
+  },
+  "rows": {
+    "rsi_v1": 2480,
+    "era5": 2480,
+    "oni": 921,
+    "cpi": 1152
+  },
+  "rsi_period": [
+    "2001-01",
+    "2026-10"
+  ],
+  "oni_latest": {
+    "month": "2026-09",
+    "season": "ASO",
+    "oni_anomaly_c": 2.46,
+    "phase": "El Nino",
+    "strength": "strong"
+  }
+}
