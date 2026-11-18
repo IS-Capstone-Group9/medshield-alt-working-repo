@@ -242,3 +242,19 @@ DII (DOH cases per 100,000, PSA population as in decision 012) may be shown for 
 
 **Consequence:** DII is computed from DOH Silver with this mapping (the warehouse release rows keep their recorded
 status and are not rewritten). Under decision 017, DII and RSI are planning context only, never sales forecast inputs.
+
+## 021. GOVERNMENT and HOSPITAL sales are Quezon Province; area labels classified
+
+**Decision (18 November 2026, Adrian, from a client interview):** all sales labelled GOVERNMENT and HOSPITAL, in every
+year from 2017 to 2026, were delivered in Quezon Province (including Lucena City; not Quezon City). The client list supports
+this: the government accounts are Quezon's district and municipal hospitals, the IPHO and LGU Pagbilao, and the hospital
+accounts are in Lucena and Candelaria. The 22 itemized area labels are classified by province, region and buyer type in
+`workspace.medshield_warehouse.reference_area_classification_v1`, served with pinned Gold v0 rows by
+`vw_itemized_area_classified_v1` (`databricks_updated_2/medshield_project/area_classification_20261118.sql`). Labels whose
+place was not stated (ADMIN, EQUIPMENT, SUPPLIES, SUPPLIES AND EQUIPMENT, PHARMA, EAST, EASTERN, LOSSES, PERSONAL) stay
+unresolved; MINDORO and BICOL are region-only. Contract summaries (no area) stay unresolved.
+
+**Consequence:** a province is known for 93.6% of eligible itemized net sales (was 18.1% with confirmed territory labels);
+Quezon holds 98.1% of 2026 sales. Gold area labels already standardized the raw spellings (verified against original
+Bronze lines: capitalisation was the only variation). The earlier disease/weather-to-sales tests used only the 18.1%, so a
+fresh pre-registered test on Quezon sales is legitimate new evidence; decision 017 stands until such a test passes.
