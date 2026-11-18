@@ -1,0 +1,165 @@
+{
+  "rules_sha256": "88d305c166a5cceaa2d10739b04b78760c449fe4c6dff4d46e3fcc09b211b7b2",
+  "primary_rsi_within_territory_year": [
+    {
+      "rho": 0.24849915869599618,
+      "pairs": 420,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Dengue",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.04181676205414026,
+      "pairs": 420,
+      "p_one_sided": 0.20615876824635074,
+      "disease": "Dengue",
+      "lag": 2,
+      "p_holm": 0.20615876824635074
+    },
+    {
+      "rho": 0.4594945623675277,
+      "pairs": 420,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.23789561331764272,
+      "pairs": 420,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "p_holm": 0.0007998400319936012
+    }
+  ],
+  "PASS": true,
+  "stricter_rsi_anomalies": [
+    {
+      "rho": 0.1983963799468106,
+      "pairs": 420,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Dengue",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.1342992100980431,
+      "pairs": 420,
+      "p_one_sided": 0.003599280143971206,
+      "disease": "Dengue",
+      "lag": 2,
+      "p_holm": 0.007198560287942412
+    },
+    {
+      "rho": 0.2557145254818656,
+      "pairs": 420,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.123644549625172,
+      "pairs": 420,
+      "p_one_sided": 0.0057988402319536095,
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "p_holm": 0.007198560287942412
+    }
+  ],
+  "stricter_pass": true,
+  "confirmation_station_rainfall": [
+    {
+      "rho": 0.37431486884041804,
+      "pairs": 335,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Dengue",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.31554417995167827,
+      "pairs": 335,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Dengue",
+      "lag": 2,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.46911060754016815,
+      "pairs": 335,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "p_holm": 0.0007998400319936012
+    },
+    {
+      "rho": 0.3105693378061483,
+      "pairs": 335,
+      "p_one_sided": 0.0001999600079984003,
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "p_holm": 0.0007998400319936012
+    }
+  ],
+  "confirmation_pass": true,
+  "descriptive": [
+    {
+      "disease": "Dengue",
+      "lag": 0,
+      "rho": 0.294068265849024
+    },
+    {
+      "disease": "Dengue",
+      "lag": 1,
+      "rho": 0.24849915869599618
+    },
+    {
+      "disease": "Dengue",
+      "lag": 2,
+      "rho": 0.04181676205414026
+    },
+    {
+      "disease": "Leptospirosis",
+      "lag": 0,
+      "rho": 0.43308503407669435
+    },
+    {
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "rho": 0.4594945623675277
+    },
+    {
+      "disease": "Leptospirosis",
+      "lag": 2,
+      "rho": 0.23789561331764272
+    },
+    {
+      "disease": "Typhoid Fever",
+      "lag": 0,
+      "rho": 0.1089986691420472
+    },
+    {
+      "disease": "Typhoid Fever",
+      "lag": 1,
+      "rho": 0.05200298584547111
+    },
+    {
+      "disease": "Typhoid Fever",
+      "lag": 2,
+      "rho": -0.08778891161990704
+    }
+  ],
+  "territories": [
+    "PH-PROVINCE-BATANGAS",
+    "PH-PROVINCE-CAMARINES-NORTE",
+    "PH-PROVINCE-CAMARINES-SUR",
+    "PH-PROVINCE-CAVITE",
+    "PH-PROVINCE-LAGUNA",
+    "PH-PROVINCE-MARINDUQUE",
+    "PH-PROVINCE-QUEZON"
+  ],
+  "forecast_input_approved": false
+}
