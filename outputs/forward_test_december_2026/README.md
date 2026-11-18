@@ -10,6 +10,14 @@ extraction existed. Readiness check on 11 Nov 2026 15:31 Manila: `issue_window_o
 `required_history_end: 2026-10`, `controlled_snapshot_checked: false`, `issue_created: false`. The 12-issue gate is not
 relaxed; the November cohort stays missing.
 
+## Closed for the capstone — 18 November 2026
+
+Adrian confirmed that no October, November or December 2026 sales data will be available within the capstone; the dataset
+ends at **September 2026**. The December issue window (1–3 December) therefore cannot be met, and no forward-test issue will
+be created. **Prospective (true future) accuracy is not measured.** All reported accuracy is retrospective, on months already
+inspected. The registered protocol (`outputs/company_php_forward_20261031/protocol.json`) is unchanged and can be run by a
+future operator once new monthly exports are loaded through the Databricks intake.
+
 ## Readiness check, 17 November 2026 23:29 Manila
 
 `issue_window_open: false`, `required_history_end: 2026-10`, `controlled_snapshot_checked: false`, `issue_created: false`.
