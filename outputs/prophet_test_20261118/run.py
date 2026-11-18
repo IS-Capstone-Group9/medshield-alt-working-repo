@@ -13,7 +13,7 @@ Targets: (T) company TOTAL net PHP; (R) company ROUTINE net PHP (big-order lines
 Evaluation: lead-1, expanding window: the forecast for month m uses only recorded months before m. Development target
 months 2022-01..2023-12 (reported only), test target months 2024-01..2026-09. Missing target months are skipped.
 
-Models (fixed; prophet 1.1.6, monthly data):
+Models (fixed; prophet 1.5.0, monthly data):
   REF  mean_6: mean of the last 6 recorded values before m.
   PRO  Prophet(yearly_seasonality=True, weekly_seasonality=False, daily_seasonality=False, seasonality_mode='additive',
        changepoint_prior_scale=0.05, uncertainty_samples=0) fit on recorded months before m (ds = first of month).
