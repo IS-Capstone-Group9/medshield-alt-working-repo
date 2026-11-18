@@ -230,3 +230,15 @@ times, minimum orders, or holding and ordering costs (product verification form 
   review: 4,504 labels unresolved, 0 confirmed; the same label sold at ₱1,600–₱9,365 per recorded quantity within one
   year). This becomes a Chapter 5 recommendation, not further project work.
 - The client walkthrough focuses on the demo and the usability survey.
+
+## 020. DOH territory mapping approved; DII usable as planning context
+
+**Decision (18 November 2026, Adrian):** the DOH province-to-sales-territory mapping is approved for seven territories:
+Batangas, Cavite, Laguna and Quezon (Region IV-A CALABARZON), Camarines Norte and Camarines Sur (Region V Bicol) and
+Marinduque (MIMAROPA; both region spellings "MIMAROPA REGION" and "REGION IV-B (MIMAROPA)" merged). Only rows whose
+region matches the territory's region count, so two DOH entry errors are excluded (Batangas filed under Region I,
+November 2025; Quezon filed under Region V, February 2025). Albay and Oriental/Occidental Mindoro are not mapped yet.
+DII (DOH cases per 100,000, PSA population as in decision 012) may be shown for these territories.
+
+**Consequence:** DII is computed from DOH Silver with this mapping (the warehouse release rows keep their recorded
+status and are not rewritten). Under decision 017, DII and RSI are planning context only, never sales forecast inputs.
