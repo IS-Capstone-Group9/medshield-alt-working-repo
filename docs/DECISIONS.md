@@ -176,3 +176,57 @@ v1.1 48/48 on the sample). It is **not** expert-validated: catalog owner confirm
 SHA-256 `8b96ff67…edcf`); `GET /api/sales/family-abc-xyz` classifies 2025 Gold sales by family and returns 503 if the row
 is missing, changed or a Gold label is unmapped. Handling notes are suggestions; no stock rule, forecast or procurement
 approval follows. Gold, the product master and existing models are unchanged.
+
+## 016. DOH territory mapping approved for analysis
+
+**Decision (12 November 2026, Adrian):** the DOH disease rows in `territory_signal_monthly_v2` (release
+`5df98130b9ec13ef`) and the derived DII (reported cases per 100,000, PSA mid-year population) are approved for
+**analysis use**, matching the scope of decision 012 for weather.
+
+**Consequence:** DII may be used in offline, pre-registered analysis. It does not approve a forecast input, a dashboard
+display, or any business decision; the source audit tables are not rewritten. Disease-to-medicine links used in tests are
+stated assumptions for adviser confirmation, not clinical findings.
+
+## 017. Disease and weather inform planning; forecasts stay on mean_6
+
+**Decision (17 November 2026, Adrian):** disease (DOH) and weather (PAGASA, NASA POWER) data **inform planning** (when
+to prepare and what a seasonal buffer would cost). They **do not drive forecasts**. The 6-month mean (mean_6) remains the
+reference forecast.
+
+**Basis:** the link was tested and not supported at brand/family level, therapeutic-category level
+(`outputs/category_disease_test_20261115`, 0 of 64 after Holm), territory level (`outputs/signal_analysis_20261110`) and as
+surge alerts (`outputs/surge_preparedness_20261117`, 0 usable of 8; the diarrhoeal pass is trend-confounded). Weather was also tested, pre-registered, as a driver of forecast uncertainty (W1) and of delivery disruption (W2); both failed (`outputs/weather_prediction_tests_20261117`). Likely
+reason: most demand comes from hospitals and government programmes that order on budget and tender cycles.
+
+**Consequence:** disease and weather feed the risk calendar, the "this month" risk indicator and the planner-chosen buffer
+scenario (`GET /api/sales/surge-preparedness`, table `reference_surge_preparedness_d9874878ecca4f49_candidate`). Do not
+add them as forecast inputs, adjust forecasts with them, or describe the system as disease- or weather-driven forecasting.
+Use "disease- and weather-informed planning". A weather or disease model may replace this only if a new **pre-registered**
+challenger beats mean_6 under the standard win rule on held-out months; exploratory or post-hoc results do not qualify.
+
+## 018. Proposed objectives SO1–SO5 locked for completion
+
+**Decision (17 November 2026, Adrian):** the proposed objectives SO1–SO5 in the
+[Chapters 1–5 draft](chapters/MedShield_Chapters_1_to_5_Proposed_Objectives_Draft_20261106.md) are locked as the scope the
+project will complete and report against. SO3 now also includes "to use disease and weather data to inform seasonal
+preparedness", matching decision 017.
+
+**Consequence:** new work must map to SO1–SO5. Results are reported in
+[OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md). This is the researcher's decision only. **Adviser approval
+is still pending** ([approval memo](ADVISER_OBJECTIVE_APPROVAL_MEMO_20261117.md)), and original-objective clause scores
+(12.5/33) are unchanged until the adviser records a decision.
+
+## 019. Client operating inputs unavailable; SO4 runs on recorded data plus cited assumption ranges
+
+**Decision (17 November 2026, Adrian):** the client confirmed it cannot supply billed units, pack sizes, supplier lead
+times, minimum orders, or holding and ordering costs (product verification form v3 unanswered).
+
+**Consequence:**
+- SO4 uses **recorded** demand, forecast errors and per-family acquisition costs from the sales ledger.
+- Lead time (A3), holding cost (A1) and ordering cost (A2) stay **assumption ranges**, now anchored on cited public
+  sources in [ASSUMPTIONS_REGISTER.md](ASSUMPTIONS_REGISTER.md). Results are reported across those ranges
+  (`outputs/benefit_sensitivity_20261117`: 15–52% less stock than a uniform rule in every setting).
+- Quantities stay in **pesos**. Converting to packs needs a unit-of-measure master the company does not keep (catalog
+  review: 4,504 labels unresolved, 0 confirmed; the same label sold at ₱1,600–₱9,365 per recorded quantity within one
+  year). This becomes a Chapter 5 recommendation, not further project work.
+- The client walkthrough focuses on the demo and the usability survey.

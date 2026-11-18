@@ -561,6 +561,33 @@ with sales, CV and a handling suggestion, plus a class grid. `stock_rule_approve
 
 ## Routine and large-order sales split — 11 November 2026
 
+Authenticated `GET /api/sales/diagnostic-breakdowns`, `GET /api/sales/descriptive-extensions` and
+`GET /api/sales/demand-profile` accept no query parameters (400). All three read pinned original itemized Gold and the
+hash-pinned family mapping, reconcile their queries to recorded net, and return 503 with no substitute values on any
+failure. `diagnostic-breakdowns` returns the margin mix/rate split, the yearly sales-change bridge, unusual months,
+new-product survival, large-order readiness (chance, range, trade-off table with no default amount) and the day-20
+estimate, using the registered rules of the 11–15 November studies. `descriptive-extensions` returns yearly counts and
+ratios (order size, label mix, category margin, product turnover, concentration, returns, discounts, timing).
+`demand-profile` also requires the hash-pinned therapeutic category table (candidate v0.1, created once with
+`outputs/category_mapping_20261115/create_category_table.ts`) and returns a description of each product group; its
+registered stability check failed, so its classes are not a planning rule. None carries forecast or procurement approval.
+
+Authenticated `GET /api/sales/margin-drivers` (17 November 2026) accepts no query parameters (400). From pinned original
+itemized Gold it returns yearly gross margin with margin-row coverage, an exact mix/rate split of each consecutive-year
+change by buyer label (six largest, rest grouped) and by product category, the latest year's top products and high-sales
+low-margin labels (top 50 by sales, more than 10 points below the company margin), and order regularity per buyer label
+over the last 24 recorded months. Segment cells must reconcile to the yearly margin totals and order rows to recorded net,
+or it returns 503 `MARGIN_DRIVERS_UNAVAILABLE` with no substitute values. Description only; no forecast or procurement approval.
+
+Authenticated `GET /api/sales/catalog-review` and `GET /api/sales/area-products` (17 November 2026) accept no query
+parameters (400). They read the candidate views `vw_product_catalog_review_candidate` and `vw_area_product_yearly_candidate`
+in `workspace.medshield_descriptive_20261117` ([receipt](../outputs/descriptive_databricks_20261117/README.md)) and reconcile
+them in the same request to pinned itemized Gold v0: the catalog to the total, area totals to each year. `catalog-review`
+returns one compact row per source label (`columns` + `rows`: first/last sold, years active, yearly sales 2017–2026, margin,
+main area, activity and mapping status) with summary counts; `area-products` returns, per year, areas holding at least 1%
+of sales with their ten best-selling labels. Failures return 503 `CATALOG_REVIEW_UNAVAILABLE` / `AREA_PRODUCTS_UNAVAILABLE`
+with no substitute values. Description only; no forecast or procurement approval.
+
 Authenticated `GET /api/sales/sales-streams` accepts no query parameters (400). From pinned original itemized Gold
 (contracts excluded) it returns, per recorded month, base (documents under ₱500,000 plus rows without a DR) and large
 (documents of ₱500,000 or more) net PHP, large-document counts and recorded net. Each month must reconcile to the cent,
@@ -1339,6 +1366,20 @@ These administrator routes validate the sales/external contracts and may maintai
 - `GET /api/audit`
 
 Audit events use Supabase when configured and may fall back to a local audit file. This fallback never supplies dashboard measures.
+
+## Surge preparedness, readiness, model register and acceptance survey — 17 November 2026
+
+All require an authenticated session. Analytical endpoints read pinned Gold only and return `503` with an explicit code on
+failure. No substitute values are returned.
+
+| Method and path | Returns | Errors |
+|---|---|---|
+| `GET /api/sales/surge-preparedness` | Observed DOH/PAGASA risk calendar, retrospective alert results, and the planner-chosen +20/40/60% buffer scenario per exposed category (peso base from Gold routine sales). Reads the hash-pinned table `reference_surge_preparedness_d9874878ecca4f49_candidate` at Delta version 0. Decision 017: inform planning, never forecasts. | `400 INVALID_SURGE_PREPAREDNESS_SCOPE` (any query); `503 SURGE_PREPAREDNESS_UNAVAILABLE` |
+| `GET /api/sales/readiness` | Day-20 month-end estimate track (last 12 months; 0.75 × pace + 0.25 × mean_6) with WAPE vs mean_6, and the government large-order readiness range (P10–P90 of the last 24 months) for the next month. | `400 INVALID_READINESS_SCOPE`; `503 READINESS_UNAVAILABLE` |
+| `GET /api/models/register` | Tested-model register (status kept/failed/waiting/benchmark, result, use, evidence path), mirrored from `docs/MODEL_REGISTER.md`. Evidence metadata, not analytical measures. | — |
+| `GET /api/acceptance/survey/questions` | System Usability Scale items, three usefulness items and roles. | — |
+| `POST /api/acceptance/survey` | Body `{sus: int[10] 1–5, usefulness: int[3] 1–5, role, comment?}`. Stored as audit event `CLIENT_ACCEPTANCE_SURVEY`; returns `201 {saved, sus_score}`. | `400 INVALID_SURVEY`; `503 SURVEY_NOT_SAVED` |
+| `GET /api/acceptance/survey/summary` | Admin/manager only: responses, mean and median SUS, count at or above 68, usefulness means, role counts and recent comments. | `403`; `503 SURVEY_SUMMARY_UNAVAILABLE` |
 
 ## Error rules
 

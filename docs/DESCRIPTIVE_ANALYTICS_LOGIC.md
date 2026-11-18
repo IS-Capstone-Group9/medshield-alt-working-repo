@@ -1,5 +1,15 @@
 # Descriptive Analytics Logic
 
+## Summary-first presentation rule — 17 November 2026
+
+All descriptive gateway panels on Overview, Sales Diagnostics and Products follow [UX/UI rule §5](../.agents/rules/ux-ui-design-rules.md): status, a finding sentence generated from live data, three to four headline numbers and at most one chart stay visible; tables, table controls and sub-disclosures move into one closed **Details** disclosure per card (`<card id>Details`). [descriptive-summary-layout.ts](../frontend/services/api/descriptive-summary-layout.ts) applies this to every `[data-runtime-panel]` card; Area Prioritization keeps its own disclosures. The margin panel gained a yearly mix/rate bar chart and the area panel a top-10 bar chart. No values, sources or definitions changed.
+
+## Margin by buyer and product type — 17 November 2026
+
+New Sales Diagnostics panel (`/api/sales/margin-drivers`, [backend/src/marginDrivers.ts](../backend/src/marginDrivers.ts)) complementing the product-family split in *Why sales and margin changed*. For consecutive years, with s = share of margin-eligible net sales and m = margin per segment: mix = Σ(s1 − s0)·m0, rate = Σ s1·(m1 − m0); mix + rate equals the full change exactly, and a segment present in only one year falls wholly into mix. It also lists high-sales low-margin product labels for the latest year and classes each buyer label's ordering over the last 24 recorded months as Regular, Lumpy (monthly sales CV above 1) or Occasional (orders in fewer than half the months).
+
+Live Gold reading on 17 November 2026 (fact v0; candidate, not business-approved): margin was 63–71% in 2017–2022, fell to 56.1% in 2023 (−11.3 pts, mostly rate: Government margin 75% → 55% while its share rose from 47% to 69%), held at 56.6% in 2024, fell to 49.4% in 2025 (−7.2 pts, mostly mix: sales moved from the ~65–69% Batangas and Quezon territories toward Government and Hospital), and is 50.1% for January–September 2026. Margin-row coverage is 87–99% except 2019 (66%) and 2020 (73%). These are recorded ratios before operating expenses; buyer labels are source conventions, not verified customers.
+
 ## Loading and Overview clarity — 6 November 2026
 
 Forecast evidence now distinguishes not loaded, loading, available and failed-source states. Pending requests show “Loading (can take up to a minute)” with an indeterminate progress cue; exports remain disabled with a visible reason. A genuine failure clears previous values and shows an explicit source-unavailable message. This wording does not promise a one-minute deadline or repair gateway reliability.

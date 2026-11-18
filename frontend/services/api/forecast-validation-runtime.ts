@@ -212,6 +212,8 @@ function renderForecastValidationContent(error) {
   el('forecastModel').disabled = !Object.keys(view?.models || {}).length;
   if (el('forecastModel').disabled) el('forecastModel').add(new Option(data.status === 'empty' ? 'No observations' : 'Unavailable', ''));
   if (view?.models[previous]) el('forecastModel').value = previous;
+  // The 6-month mean is the registered reference forecast (MODEL_REGISTER); last value is a comparison benchmark.
+  else if (view?.models.recent_mean_6?.candidate_estimates) el('forecastModel').value = 'recent_mean_6';
   else if (view?.models.last_value?.candidate_estimates) el('forecastModel').value = 'last_value';
   const key = el('forecastModel').value;
   forecastValidationModel = key;

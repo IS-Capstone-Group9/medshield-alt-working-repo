@@ -541,5 +541,41 @@ class ReplaceMonthsTests(unittest.TestCase):
         self.assertNotEqual(one, wp.release_identity("base1", ID, "q" * 64))
 
 
+class Phase1ExtensionsTests(unittest.TestCase):
+    def test_validate_psgc_codes_accepts_valid_and_fails_closed_on_invalid(self):
+        regions = {
+            "BATANGAS": {"province": "Batangas", "region": "CALABARZON", "province_psgc_code": "0401000000", "territory_id": "PH-PROVINCE-BATANGAS"},
+            "QUEZON": {"province": "Quezon", "region": "CALABARZON", "province_psgc_code": "0405600000", "territory_id": "PH-PROVINCE-QUEZON"},
+        }
+        psgc_ref = [
+            {"psgc_code": "0401000000", "name": "Batangas", "geographic_level": "Prov"},
+            {"psgc_code": "0405600000", "name": "Quezon", "geographic_level": "Prov"},
+        ]
+        self.assertEqual({"BATANGAS": "0401000000", "QUEZON": "0405600000"}, wp.validate_psgc_codes(regions, psgc_ref))
+        with self.assertRaisesRegex(wp.PipelineError, "Invalid PSGC code"):
+            wp.validate_psgc_codes({"BAD": {"province_psgc_code": "ABC"}})
+        with self.assertRaisesRegex(wp.PipelineError, "missing from reference"):
+            wp.validate_psgc_codes(regions, [{"psgc_code": "0401000000", "geographic_level": "Prov"}])
+
+    def test_build_contract_facts_isolates_contract_parents_without_mutating_itemized(self):
+        rows = [
+            {"source_record_id": "r1", "quality_status": "REJECTED", "issues": [wp.CONTRACT_REVIEW],
+             "delivery_date": "2026-09-15", "area": "GOVERNMENT", "dr_number": "DR-C1", "product": "CONTRACT 2026",
+             "quantity": "1.000000", "gross_sales": "500000.000000", "discount_amount": "0.000000",
+             "net_sales": "500000.000000", "total_acquisition_cost": "300000.000000", "gross_margin_amount": "200000.000000",
+             "is_margin_eligible": True},
+            {"source_record_id": "r2", "quality_status": "ACCEPTED", "issues": [],
+             "delivery_date": "2026-09-15", "area": "QUEZON", "dr_number": "DR-I1", "product": "BUPIRIGHT",
+             "quantity": "10.000000", "gross_sales": "1000.000000", "discount_amount": "0.000000",
+             "net_sales": "1000.000000", "total_acquisition_cost": "600.000000", "gross_margin_amount": "400.000000",
+             "is_margin_eligible": True},
+        ]
+        out = wp.build_contract_facts(rows, ID)
+        self.assertEqual(1, out["record_count"])
+        self.assertEqual(Decimal("500000.000000"), out["net_sales_total"])
+        self.assertEqual("contract_parent_unreconciled", out["contract_fact"][0]["financial_scope"])
+        self.assertTrue(out["contract_fact"][0]["candidate_only"])
+
+
 if __name__ == "__main__":
     unittest.main()

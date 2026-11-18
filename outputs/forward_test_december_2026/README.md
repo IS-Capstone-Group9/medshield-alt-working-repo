@@ -10,6 +10,15 @@ extraction existed. Readiness check on 11 Nov 2026 15:31 Manila: `issue_window_o
 `required_history_end: 2026-10`, `controlled_snapshot_checked: false`, `issue_created: false`. The 12-issue gate is not
 relaxed; the November cohort stays missing.
 
+## Readiness check, 17 November 2026 23:29 Manila
+
+`issue_window_open: false`, `required_history_end: 2026-10`, `controlled_snapshot_checked: false`, `issue_created: false`.
+Gold still ends at September 2026, so neither October nor November is loaded. To keep the December issue, the operator
+needs the client's October and November 2026 exports loaded through the Databricks intake before 1 December; November
+closes on 30 November, so the window is tight. Newly passed target P5 (top family sells next month,
+`outputs/predictive_targets_20261117/`) is retrospective only; it would need its own registered forward protocol before any
+prospective claim.
+
 ## December window: 1–3 December 2026 (Manila time)
 
 Needs sales history through **November 2026**. Forecast targets: calendar leads 1/3/6, i.e. January, March and June 2027.

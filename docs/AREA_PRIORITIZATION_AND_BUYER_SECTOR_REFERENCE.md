@@ -45,6 +45,11 @@ score = normalized net-sales scale * sales weight
 
 The weights are complementary and sum to 100%; the governed default is 60% sales scale and 40% coverage. Disease risk, weather risk, lead time, stock, and supplier performance do not enter this score until approved territory-level inputs are published.
 
+## Candidate PSA geographic & socioeconomic context (unactivated)
+
+- **Quarterly PSGC updates** ([PSA PSGC portal](https://psa.gov.ph/classification/psgc/), 3Q 2026 release dated 12 October 2026 covering codes as of 30 September 2026, plus `https://psa.gov.ph/classifications-api/psgc`) support standardized province/city/municipality verification alongside `release_<id>_dim_area` when source/client owners review remaining unmapped delivery labels. PSGC cannot resolve channel-only strings (`GOVERNMENT`, `HOSPITAL`).
+- **2024 POPCEN density/households (`0221A6DLPD0.px`, `0191A6DTHP8.px`), regional PNHA (`0332B5CREG0.px` 2014–2021 / `0342B5CREG1.px` 2022–2024), 2023 FIES Health expenditure (`0071E3ATME0.px`), and provincial poverty (`0011F3DF010.px` / `0041F3DF02A.px`, 2018/2021/2023)** ([PSA OpenSTAT](https://openstat.psa.gov.ph)) provide candidate catchment-demand context if a future approved MCDA ranking expands beyond sales and coverage. They do not enter the active commercial area score until territory-level joins and weights are formally approved.
+
 ## Filters and evidence
 
 - Period filters operate on bounded historical dates and All Time covers observed 2017-2025 sales.

@@ -1,5 +1,11 @@
 # Current Databricks workspace — databricks_updated_2
 
+## Descriptive candidate objects — applied 17 November 2026
+
+`medshield_project/descriptive_20261117.sql` created the isolated schema `workspace.medshield_descriptive_20261117`
+(product margin, products by area, catalog review 2017–2026, disease-beside-sales, DOCTOR field audit). Reads pinned
+itemized Gold v0 only; no existing object changed. [Receipt and findings](../outputs/descriptive_databricks_20261117/README.md).
+
 ## Staged upload pipeline and versioned promotion — prepared 7 November 2026
 
 New, offline-tested files (not uploaded or executed in Databricks): `medshield_project/warehouse_pipeline.py`

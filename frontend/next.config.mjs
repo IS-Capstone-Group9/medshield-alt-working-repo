@@ -7,6 +7,9 @@ const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
   outputFileTracingRoot: frontendRoot,
+  experimental: {
+    agentUpgrade: 'security',
+  },
   turbopack: {
     root: frontendRoot,
   },

@@ -13,7 +13,22 @@ import { installRegionalDecisionBoard } from '@/services/api/regional-decision-b
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
 import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
+import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
+import { installDescriptiveProfilePanels } from '@/services/api/descriptive-profile-panel'
+import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
+import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
+import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
+import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
+import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
+import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
+import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
+import { installReadinessPanel } from '@/services/api/readiness-panel'
+import { installModelRegisterPanel } from '@/services/api/model-register-panel'
+import { installAcceptanceSurveyPanel } from '@/services/api/acceptance-survey-panel'
+import { installManagementSummaryPanel } from '@/services/api/management-summary-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
+import { installPlanningWorkspace } from '@/services/api/planning-workspace'
+import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
 import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
@@ -73,6 +88,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeAreaPriority = () => {}
     let disposeSalesStreams = () => {}
     let disposeFamilyAbc = () => {}
+    let disposeBreakdowns = () => {}
+    let disposeDescriptiveProfile = () => {}
+    let disposeStockPolicy = () => {}
+    let disposeSurgePrep = () => {}
+    let disposeCapstonePanels = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
     let disposeOperatingInputs = () => {}
@@ -80,6 +100,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
     let disposePageLayout: () => void = () => {}
+    let disposePlanningWorkspace = () => {}
+    let disposeForecastWorkspace = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
     const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
@@ -186,6 +208,17 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeAreaPriority = installAreaPriorityPanel(root)
         disposeSalesStreams = installSalesStreamsPanel(root)
         disposeFamilyAbc = installFamilyAbcPanel(root)
+        disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
+        {
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root)]
+          disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
+        }
+        disposeStockPolicy = installPrescriptivePolicyPanel(root)
+        disposeSurgePrep = installSurgePreparednessPanel(root)
+        {
+          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
+          disposeCapstonePanels = () => disposers.forEach(dispose => dispose())
+        }
         disposeHistorical = installHistoricalComparisonPanel(root)
         disposeCurrentResearch = installCurrentResearchPanel(root)
         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
@@ -193,10 +226,15 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeRegionalForecastResearch = installRegionalForecastResearch(root)
         disposeAbcResearch = installAbcResearch(root)
         disposeUnitResearch = installUnitResearchPanel(root)
-        disposePageLayout = installDashboardPageLayout(root)
+        {
+          const disposeLayout = installDashboardPageLayout(root), disposeSummary = installDescriptiveSummaryLayout(root)
+          disposePageLayout = () => { disposeSummary(); disposeLayout() }
+        }
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
+        disposePlanningWorkspace = installPlanningWorkspace(root)
+        disposeForecastWorkspace = installForecastWorkspace(root)
         disposeAnalyticsOutputs = installAnalyticsOutputHub(root)
 
         let sourceReady = false
@@ -247,6 +285,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeAreaPriority()
       disposeSalesStreams()
       disposeFamilyAbc()
+      disposeBreakdowns()
+      disposeDescriptiveProfile()
+      disposePlanningWorkspace()
+      disposeForecastWorkspace()
+      disposeStockPolicy()
+      disposeSurgePrep()
+      disposeCapstonePanels()
       disposeHistorical()
       disposeCurrentResearch()
       disposeRollingResearch()

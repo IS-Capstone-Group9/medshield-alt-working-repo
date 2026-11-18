@@ -1,5 +1,60 @@
 # MedShield Current State
 
+## Descriptive analytics: margin drivers, catalog, products by area, disease beside sales, summary-first layout — 17 November 2026
+
+New authenticated gateway routes (no query parameters; each reconciles in-request to pinned original itemized Gold v0 and returns 503 with no substitute values): `GET /api/sales/margin-drivers` (exact mix/rate split of yearly gross-margin change by buyer label and product type, low-margin products, order regularity), `GET /api/sales/catalog-review`, `GET /api/sales/area-products` and `GET /api/sales/disease-sales`. Their sources are the isolated candidate schema `workspace.medshield_descriptive_20261117`, created from [descriptive_20261117.sql](../databricks_updated_2/medshield_project/descriptive_20261117.sql) and also uploaded to `/Workspace/medshield/medshield_project/`; [receipt](../outputs/descriptive_databricks_20261117/README.md): 8/8 checks, every object equals the fact total ₱638,015,351.53 (2017–September 2026).
+
+Findings (candidate evidence, not business approval): gross margin fell in two steps, 2023 (−11.3 pts, mostly lower Government margins) and 2025 (−7.2 pts, mostly sales shifting from the Batangas and Quezon territories to Government and Hospital); January–September 2026 is 50.1%. The 2026 DOCTOR column is blank on 3,324 of 3,338 eligible lines, so prescriber analysis is not possible; no names are stored. DOH cases and sales of the matching product groups move together only weakly (r −0.13 to 0.30, 2021–2025), consistent with decision 017. The catalog holds 5,623 source labels (1,133 new in 2026; about 580 with a candidate therapeutic category).
+
+Dashboard: [UX rule §5](../.agents/rules/ux-ui-design-rules.md) (summary first, plain and short, one owner per measure) is applied by [descriptive-summary-layout.ts](../frontend/services/api/descriptive-summary-layout.ts) to every runtime analytics card on Overview, Sales Diagnostics, Products and External context: status, a live finding sentence, up to four numbers and one chart stay visible; tables and notes sit in one closed Details disclosure. New cards: "Why margin fell", "Top products in each area", product catalog (numbers plus full-list CSV) and "Do disease outbreaks move sales?". Paper Chapter 4 gained the two-step margin timing (4.2.1) and §4.2.4.
+
+Verification: backend 665 tests with 663 passing in a full parallel run; the two failures were gateway-spawning tests that timed out under load and passed serially (22/22). Frontend harness Playwright 43 passed, 1 skipped; lint and production builds pass; live signed-in check against Gold on all changed cards, which caught and fixed one wrong finding. Not run: the two `ui-simplification-audit` live specs. Area Prioritization now follows the same rule: its ranking table, recommended actions and the allocation line that the page summary already shows move into Details, its three existing disclosures stay in place, and declines read in pesos (₱2,784,651) instead of raw decimals; its harness and live specs pass (43 and 6).
+
+
+## Surge preparedness, weather tests, readiness, model register and acceptance survey — 17 November 2026
+
+Decision 017 records the logic: DOH/PAGASA/NASA POWER data **inform planning** (risk calendar, risk indicator, buffer
+scenario) and do not drive forecasts. mean_6 stays the reference forecast.
+
+- **Surge preparedness** (`outputs/surge_preparedness_20261117`): observed calendar (Jul–Nov main window); 0 of 8 alerts
+  usable (the diarrhoeal pass is trend-confounded). Planning panel "Outbreak and typhoon season" reads the pinned table;
+  live gateway values match the offline packet.
+- **Weather prediction tests** (`outputs/weather_prediction_tests_20261117`), pre-registered: W1 weather-regime ranges
+  66.1% coverage (rule 75–85%) and W2 typhoon delivery disruption p = 0.43. Both failed.
+- **New prediction targets** (`outputs/new_prediction_targets_20261117`), pre-registered: government large-order range
+  passed (77.8% / 78.8%); late-reorder flag passed (88% vs 7%, inflated by dormant labels; active areas 42% vs 7%,
+  exploratory); segment chance, budget-cycle model and the survival model failed.
+- **Benefit and sensitivity** (`outputs/benefit_sensitivity_20261117`), simulated: 15–52% less stock than a uniform
+  months-of-cover rule at equal service.
+- **Backtest replay** (`outputs/backtest_replay_20261117`): in tender months the day-20 estimate cut error from −62% to
+  +11% (September 2025) and from −51% to +20% (July 2026).
+- **Dashboard:** Forecast Outlook "Month-end estimate and tender readiness" (live: day-20 WAPE 30.3% vs 37.0% over the
+  last 12 months; October 2026 government range up to ₱6.63M); Past accuracy "Models tested" (36 models); Data Source
+  "Client feedback survey" (no responses yet); Overview printable "Management summary".
+- **Objective table:** `docs/OBJECTIVE_EVALUATION_TABLE.md`.
+- **Verification:** 678 gateway tests pass; 25 focused Playwright cases pass (new panels plus the Planning/Forecast
+  workspace suites) with synthetic fixtures; frontend types and lint are clean. Not yet viewed in the running app with a
+  real login; client survey responses, adviser approval and hosted checks remain open.
+
+## Warehouse PSGC/contract helpers and offline routing/readiness modules — 17 November 2026
+
+Added offline analytical modules (`horizon_routing.py`, `abc_cold_start_hybrid.py`,
+`tender_snapshots.py`, `external_signal_readiness.py`) with unit tests under
+`services/tests/`, warehouse helpers (`validate_psgc_codes`, `build_contract_facts`)
+with unit tests in `databricks_updated_2/medshield_project/`, and bounded PSA
+reference notes in `docs/DIAGNOSTIC_ANALYTICS.md`,
+`docs/AREA_PRIORITIZATION_AND_BUYER_SECTOR_REFERENCE.md`, and
+`docs/PAPER_REVISION_GUIDE.md`. Under decision 017, `mean_6` remains the
+reference forecast and external signals inform planning only.
+
+Fresh local verification on 17 November 2026:
+- `python scripts/restore_test_fixtures.py`: `PASS_RETAINED_TEST_FIXTURES` (73 files, 63,226,167 bytes).
+- `python -B -X utf8 -m unittest discover -s services/tests -v`: **686 tests passed** in 69.101 s.
+- `python -B -X utf8 -m unittest discover -s databricks_updated/medshield_project/tests -v`: **171 tests passed** in 148.604 s.
+- `python -B -X utf8 -m unittest discover -s databricks_updated_2/medshield_project/tests -v`: **309 tests passed** in 257.029 s.
+
+No runtime source, active forecast selection, publication status, or approval gate changed.
+
 ## Databricks warehouse, upload pipeline and signals — 10 November 2026
 
 Branch `medshield/update_05`, pushed through `3c94366`. Details: [audit](../outputs/warehouse_audit_20261107/README.md),

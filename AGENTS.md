@@ -56,6 +56,11 @@ MedShield is an **Enterprise Decision-Support System (DSS)** designed for pharma
    - Distinguish observed, derived, proxy, forecast, and scenario evidence. User-entered planning inputs remain assumptions; derived mappings are not source-recorded facts.
    - Forecast activation and operational replenishment require the applicable approved model/data contracts and verified inventory, supplier, lead-time, and expiry inputs. Candidate results and scenarios do not authorize procurement execution.
 
+7. **Disease and Weather Logic** ([decision 017](docs/DECISIONS.md)):
+   - DOH, PAGASA and NASA POWER data **inform planning** (risk calendar, risk indicator, buffer scenario). They do **not** drive forecasts; mean_6 stays the reference forecast.
+   - Never add disease or weather as forecast inputs or describe MedShield as disease- or weather-driven forecasting. Say "disease- and weather-informed planning".
+   - Only a new pre-registered challenger that beats mean_6 under the standard win rule on held-out months can change this.
+
 ---
 
 ## Technology Stack Standards

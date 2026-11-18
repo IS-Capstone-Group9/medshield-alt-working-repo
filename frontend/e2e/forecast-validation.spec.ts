@@ -41,7 +41,9 @@ test('Q4 baseline estimates use latest actuals with chart, table and CSV parity'
   expect(await page.locator('#forecastHorizon option[value="3"]').evaluate((option: HTMLOptionElement) => option.defaultSelected)).toBe(true)
   await page.selectOption('#forecastHorizon', '3')
   await page.evaluate(data => (window as any).setForecastValidationData(data), evidence('2026-09', '2026-10', true))
-  await expect(page.locator('#forecastModel')).toHaveValue('last_value')
+  // The registered reference (6-month mean) is the default; this test then checks the last-value benchmark explicitly.
+  await expect(page.locator('#forecastModel')).toHaveValue('recent_mean_6')
+  await page.selectOption('#forecastModel', 'last_value')
   await expect(page.locator('#forecastEstimateSummary')).toContainText('2026-10 – 2026-12')
   await expect(page.locator('#forecastEstimateSummary')).toContainText('recorded sales through 2026-09')
   await expect(page.locator('#forecastEstimateTable tbody tr')).toHaveCount(3)
@@ -409,6 +411,7 @@ test('forecast joins the adjacent last actual without inventing evidence or brid
   await page.selectOption('#forecastHorizon','3');
   const payload = evidence('2026-09','2026-10',true);
   await page.evaluate(data => (window as any).setForecastValidationData(data),payload);
+  await page.selectOption('#forecastModel','last_value');
   const chart = await page.evaluate(() => {
     const chart = (window as any).Chart.getChart(document.getElementById('forecastChart'));
     const future = chart.data.datasets.find((d:any) => d.label.includes('unpublished baseline'));
