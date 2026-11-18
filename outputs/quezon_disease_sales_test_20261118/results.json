@@ -1,0 +1,169 @@
+{
+  "rules_sha256": "d6911bc505b949b9824dbbd3c73c4b2d43e1efb47fb9ed216da0500aadc4654c",
+  "months_used": 100,
+  "primary_routine_exposed": [
+    {
+      "rho": 0.09723861493390064,
+      "pairs": 100,
+      "p_one_sided": 0.1825634873025395,
+      "disease": "Dengue",
+      "lag": 0,
+      "categories": [
+        "ANALGESIC_ANTIPYRETIC",
+        "CRITICAL_CARE"
+      ],
+      "p_holm": 0.7270545890821836
+    },
+    {
+      "rho": 0.0987134529930838,
+      "pairs": 100,
+      "p_one_sided": 0.1817636472705459,
+      "disease": "Dengue",
+      "lag": 1,
+      "categories": [
+        "ANALGESIC_ANTIPYRETIC",
+        "CRITICAL_CARE"
+      ],
+      "p_holm": 0.7270545890821836
+    },
+    {
+      "rho": -0.06938559775400767,
+      "pairs": 100,
+      "p_one_sided": 0.732253549290142,
+      "disease": "Leptospirosis",
+      "lag": 0,
+      "categories": [
+        "ANTIBACTERIAL"
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "rho": -0.29057469710044537,
+      "pairs": 100,
+      "p_one_sided": 0.9968006398720256,
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "categories": [
+        "ANTIBACTERIAL"
+      ],
+      "p_holm": 1.0
+    }
+  ],
+  "PASS": false,
+  "secondary_all_exposed": [
+    {
+      "rho": 0.057587917582213,
+      "pairs": 100,
+      "p_one_sided": 0.29574085182963405,
+      "disease": "Dengue",
+      "lag": 0,
+      "categories": [
+        "ANALGESIC_ANTIPYRETIC",
+        "CRITICAL_CARE"
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "rho": 0.0711111130566291,
+      "pairs": 100,
+      "p_one_sided": 0.25934813037392523,
+      "disease": "Dengue",
+      "lag": 1,
+      "categories": [
+        "ANALGESIC_ANTIPYRETIC",
+        "CRITICAL_CARE"
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "rho": 0.005530736052855683,
+      "pairs": 100,
+      "p_one_sided": 0.48150369926014797,
+      "disease": "Leptospirosis",
+      "lag": 0,
+      "categories": [
+        "ANTIBACTERIAL"
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "rho": -0.36950840089683124,
+      "pairs": 100,
+      "p_one_sided": 0.9998000399920016,
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "categories": [
+        "ANTIBACTERIAL"
+      ],
+      "p_holm": 1.0
+    }
+  ],
+  "secondary_pass": false,
+  "descriptive": [
+    {
+      "what": "Dengue DII vs Quezon total routine sales",
+      "lag": 0,
+      "rho": 0.09103774597696589
+    },
+    {
+      "what": "Dengue DII vs Quezon total routine sales",
+      "lag": 1,
+      "rho": -0.02618046101906975
+    },
+    {
+      "what": "Dengue DII vs Quezon total routine sales",
+      "lag": 2,
+      "rho": -0.10748737927746575
+    },
+    {
+      "what": "Leptospirosis DII vs Quezon total routine sales",
+      "lag": 0,
+      "rho": 0.07089398031387739
+    },
+    {
+      "what": "Leptospirosis DII vs Quezon total routine sales",
+      "lag": 1,
+      "rho": -0.09077375936584371
+    },
+    {
+      "what": "Leptospirosis DII vs Quezon total routine sales",
+      "lag": 2,
+      "rho": 0.13146547607619788
+    },
+    {
+      "what": "Quezon rainfall vs routine ANALGESIC_ANTIPYRETIC+CRITICAL_CARE sales",
+      "lag": 0,
+      "rho": 0.16749237504248438
+    },
+    {
+      "what": "Quezon rainfall vs routine ANALGESIC_ANTIPYRETIC+CRITICAL_CARE sales",
+      "lag": 1,
+      "rho": 0.21557171541068798
+    },
+    {
+      "what": "Quezon rainfall vs routine ANALGESIC_ANTIPYRETIC+CRITICAL_CARE sales",
+      "lag": 2,
+      "rho": 0.22186497517528186
+    },
+    {
+      "what": "Quezon rainfall vs routine ANTIBACTERIAL sales",
+      "lag": 0,
+      "rho": -0.07685054219707685
+    },
+    {
+      "what": "Quezon rainfall vs routine ANTIBACTERIAL sales",
+      "lag": 1,
+      "rho": -0.02149532710280374
+    },
+    {
+      "what": "Quezon rainfall vs routine ANTIBACTERIAL sales",
+      "lag": 2,
+      "rho": -0.15243342516069788
+    }
+  ],
+  "routine_exposed_php": {
+    "Dengue": 7857013.3,
+    "Leptospirosis": 40478717.29
+  },
+  "forecast_input_approved": false
+}
