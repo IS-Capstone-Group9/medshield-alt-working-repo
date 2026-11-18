@@ -28,6 +28,7 @@ import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
+import { readAreaClassification } from './areaClassification'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
@@ -799,6 +800,12 @@ app.get('/api/external/early-warning', requireAuth, async (req: Request, res: Re
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_EARLY_WARNING_SCOPE',error:'The early warning has fixed territories, mapping and rule.'})
   try { return res.json(await readEarlyWarning()) }
   catch { return res.status(503).json({code:'EARLY_WARNING_UNAVAILABLE',error:'Rainfall, DOH cases or population unavailable. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/area-classification', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_CLASSIFICATION_SCOPE',error:'The area classification has fixed itemized scope (decision 021).'})
+  try { return res.json(await readAreaClassification()) }
+  catch { return res.status(503).json({code:'AREA_CLASSIFICATION_UNAVAILABLE',error:'Area classification or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {
