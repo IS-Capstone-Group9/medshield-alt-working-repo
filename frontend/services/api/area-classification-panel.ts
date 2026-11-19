@@ -9,6 +9,7 @@ type AreaClassification = {source: {total_php: number}; years: Year[]; provinces
 const pct = (v: number | null | undefined, d = 0) => v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d) + '%'
 const mPeso = (v: number) => '₱' + (v / 1e6).toFixed(1) + 'M'
 const BUYERS: Record<string, string> = {government: 'Government (Quezon)', hospital: 'Hospital (Quezon)', private_accounts: 'Private accounts', business_line: 'Business lines (no place stated)',
+  house_accounts: 'Office / house accounts', business_line_ppe: 'PPE and infection control line', business_line_supplies: 'Medical supplies and equipment line', hospital_pharmacy: 'Hospital pharmacy channel',
   internal_adjustment: 'Internal adjustments', unresolved: 'Unresolved'}
 const STYLE = `.ac-panel .ac-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
   .ac-panel dt{font-size:12px;color:var(--text-secondary)}.ac-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}

@@ -1,0 +1,38 @@
+{
+  "labels": 5717,
+  "with_generic_inn": 2305,
+  "with_atc": 1924,
+  "distinct_inn": 315,
+  "evidence_tiers": {
+    "non_drug": 2479,
+    "registry": 1989,
+    "unresolved": 933,
+    "family_sibling": 222,
+    "inferred_label": 65,
+    "label_text": 20,
+    "known_brand": 9
+  },
+  "top200_resolution": {
+    "family_sibling": 222,
+    "inferred_label": 65,
+    "unresolved": 45,
+    "label_text": 20,
+    "known_brand": 9,
+    "non_drug": 9
+  },
+  "billed_unit_estimates": {
+    "not estimated (no generic or no positive quantity)": 3435,
+    "per piece": 1285,
+    "undetermined": 829,
+    "per pack of 10": 58,
+    "changed over time": 34,
+    "per pack of 20": 29,
+    "per pack of 30": 20,
+    "per pack of 50": 19,
+    "per pack of 100": 8
+  },
+  "validation": {
+    "bupiright_label_years": 14,
+    "bupiright_per_piece": 7
+  }
+}

@@ -2,11 +2,11 @@ import {executeDatabricksStatement} from './databricks'
 
 /**
  * Where sales are delivered, by year, province and buyer type (decision 021): reads
- * workspace.medshield_warehouse.vw_itemized_area_classified_v1 and reconciles it in the same request to pinned itemized
+ * workspace.medshield_warehouse.vw_itemized_area_classified_v2 (decisions 021 and 022) and reconciles it in the same request to pinned itemized
  * Gold v0 (eligible net per year). Unresolved labels stay unresolved. Description only.
  */
 type Row = Record<string, string | null>
-export const AREA_CLASSIFICATION = {view: 'workspace.medshield_warehouse.vw_itemized_area_classified_v1', reference: 'workspace.medshield_warehouse.reference_area_classification_v1', decision: '021'} as const
+export const AREA_CLASSIFICATION = {view: 'workspace.medshield_warehouse.vw_itemized_area_classified_v2', reference: 'workspace.medshield_warehouse.reference_area_classification_v2', decision: '022'} as const
 const GOLD = 'workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0'
 const num = (v: string | null | undefined) => { const n = Number(v); if (v === null || v === undefined || v === '' || !Number.isFinite(n)) throw new Error('Invalid number'); return n }
 const cents = (v: number) => Math.round(v * 100)

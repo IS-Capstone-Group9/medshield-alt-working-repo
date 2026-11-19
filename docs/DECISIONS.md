@@ -258,3 +258,22 @@ unresolved; MINDORO and BICOL are region-only. Contract summaries (no area) stay
 Quezon holds 98.1% of 2026 sales. Gold area labels already standardized the raw spellings (verified against original
 Bronze lines: capitalisation was the only variation). The earlier disease/weather-to-sales tests used only the 18.1%, so a
 fresh pre-registered test on Quezon sales is legitimate new evidence; decision 017 stands until such a test passes.
+
+## 022. Meanings of the business-line and route area labels; catalog v2
+
+**Decision (19 November 2026, Adrian):** the remaining area labels are classified by meaning in
+`reference_area_classification_v2` / `vw_itemized_area_classified_v2`
+(`databricks_updated_2/medshield_project/area_classification_v2_20261119.sql`). ADMIN = office / house accounts;
+EQUIPMENT = PPE and infection-control line (2018–2023); SUPPLIES and SUPPLIES AND EQUIPMENT = medical supplies and equipment
+line; PHARMA = hospital pharmacy channel; EAST and EASTERN = eastern Quezon route (province Quezon). The business lines keep
+no province (`meaning_confirmed_place_unstated`). v1 is unchanged; the area card reads v2.
+
+The catalog is standardized in a new workbook (`MedShield Sales Catalog Review 2017-2026 v2.xlsx`; original untouched) and in
+`reference_generic_v2` / `vw_itemized_generic_v2`: INN, salt, strength, form, WHO ATC (2024), an evidence tier per label
+(registry, family sibling, label text, known brand, inferred from label, non-drug, unresolved), and a billed unit
+**estimated from price, not verified** (per piece / per pack of N / changed over time / undetermined, with confidence).
+Researched rows are user-reviewed candidates, not client-confirmed.
+
+**Consequence:** eligible net sales with a generic rose from 65.1% to 74.0%; 60.4% has an ATC class. The top 200 unresolved
+medicine labels (80% of unresolved medicine value) were researched; 45 stay unresolved because no public record was found.
+Units per generic remain unfit for forecasting until billed units are confirmed by the client.
