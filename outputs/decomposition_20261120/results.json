@@ -4,8 +4,8 @@
    "pair": "2019->2025",
    "margin_from_pct": 73.0,
    "margin_to_pct": 49.0,
-   "mix_pts": -12.0,
-   "rate_pts": -12.0,
+   "mix_pts": -12.3,
+   "rate_pts": -11.7,
    "check_pts": 0.0,
    "top_negative_mix": [
     [
@@ -96,13 +96,13 @@
    "pair": "2025->2026",
    "margin_from_pct": 49.5,
    "margin_to_pct": 49.9,
-   "mix_pts": -2.2,
-   "rate_pts": 2.5,
+   "mix_pts": -2.6,
+   "rate_pts": 3.0,
    "check_pts": 0.0,
    "top_negative_mix": [
     [
      "rabies vaccine | 2.5IU/0.5ML | injection",
-     -2.2
+     -2.5
     ],
     [
      "SPIRODED",
@@ -117,10 +117,6 @@
      -0.66
     ],
     [
-     "cefoxitin | strength not stated | form not stated",
-     -0.53
-    ],
-    [
      "tetanus antitoxin refined | 1500IU/0.7ML | injection",
      -0.35
     ],
@@ -129,58 +125,62 @@
      -0.23
     ],
     [
-     "human albumin | strength not stated | injection",
+     "human albumin | 20% | injection",
      -0.22
+    ],
+    [
+     "meropenem | 500MG | form not stated",
+     -0.19
+    ],
+    [
+     "co-amoxiclav | 500MG/125MG | tablet",
+     -0.17
     ],
     [
      "epoetin alfa | 10,000IU/1ML | injection",
      -0.16
-    ],
-    [
-     "enoxaparin | 6000IU/0.6ML | injection",
-     -0.15
     ]
    ],
    "top_negative_rate": [
     [
-     "clindamycin | 150MG/ML | injection",
-     -0.09
+     "cefoxitin | 1G | injection",
+     -0.35
+    ],
+    [
+     "norepinephrine | 1MG/ML | injection",
+     -0.14
+    ],
+    [
+     "ipratropium + salbutamol | 500MCG | form not stated",
+     -0.12
     ],
     [
      "salbutamol | 1MG/ML | injection",
      -0.07
     ],
     [
-     "ipratropium + salbutamol | 500MCG | form not stated",
-     -0.05
+     "paracetamol | 150MG/ML | injection",
+     -0.06
+    ],
+    [
+     "phytomenadione | 10MG/ML | injection",
+     -0.06
     ],
     [
      "tramadol | 50MG/ML | injection",
      -0.05
     ],
     [
-     "phytomenadione | 10MG/ML | injection",
-     -0.04
-    ],
-    [
      "celecoxib | 200MG | capsule",
      -0.04
     ],
     [
-     "norepinephrine | 1MG/ML | injection",
-     -0.04
+     "clindamycin | 150MG/ML | injection",
+     -0.03
     ],
     [
      "budesonide | 250MCG/ML | injection",
      -0.03
-    ],
-    [
-     "bupivacaine | 5MG/ML | injection",
-     -0.02
-    ],
-    [
-     "trimetazidine | 35MG | form not stated",
-     -0.02
     ]
    ]
   }
@@ -189,33 +189,37 @@
   {
    "pair": "2024->2025",
    "by_buyer_php_m": {
-    "private_accounts": {
-     "no_unit": -0.03,
-     "volume": 0.15,
-     "price": 0.08,
-     "new": 0.56,
-     "lost": -0.67
+    "government": {
+     "volume": 7.64,
+     "price": 0.47,
+     "unit_inconsistent": 0.26,
+     "new": 18.23,
+     "lost": -0.35,
+     "no_unit": 4.12
     },
     "house_accounts": {
-     "volume": -0.07,
-     "price": 0.05,
-     "lost": -0.29,
-     "new": 0.21,
-     "no_unit": -0.18
+     "lost": -0.24,
+     "new": 0.15,
+     "volume": -0.03,
+     "price": -0.03,
+     "unit_inconsistent": 0.03,
+     "no_unit": -0.17
     },
     "hospital": {
-     "lost": -3.99,
-     "new": 9.37,
-     "volume": 18.88,
-     "price": -1.63,
+     "new": 8.92,
+     "volume": 17.56,
+     "price": -0.83,
+     "lost": -3.98,
+     "unit_inconsistent": 0.98,
      "no_unit": 7.22
     },
-    "government": {
-     "new": 18.26,
-     "volume": 7.47,
-     "price": 0.64,
-     "lost": -0.37,
-     "no_unit": 4.38
+    "private_accounts": {
+     "unit_inconsistent": -0.07,
+     "lost": -0.41,
+     "new": 0.15,
+     "volume": 0.29,
+     "price": 0.06,
+     "no_unit": 0.06
     },
     "hospital_pharmacy": {
      "lost": -0.02
@@ -247,14 +251,6 @@
       1.8
      ],
      [
-      "omeprazole | 40MG | injection",
-      1.59
-     ],
-     [
-      "omeprazole | 40MG | form not stated",
-      1.55
-     ],
-     [
       "clindamycin | 150MG/ML | injection",
       1.5
      ],
@@ -265,6 +261,14 @@
      [
       "epoetin alfa | 4000IU/0.4ML | injection",
       1.12
+     ],
+     [
+      "tetanus antitoxin refined | 1500IU/0.7ML | injection",
+      1.01
+     ],
+     [
+      "ceftazidime | 1G | injection",
+      0.96
      ]
     ],
     "new": [
@@ -297,16 +301,16 @@
       0.74
      ],
      [
-      "co-amoxiclav | 500MG/125MG | form not stated",
-      0.73
-     ],
-     [
       "tetanus toxoid | 40IU/0.5ML | vial",
       0.7
      ],
      [
       "epoetin alfa | 10,000IU/1ML | injection",
       0.57
+     ],
+     [
+      "tetanus toxoid vaccine | 0.5ML | injection",
+      0.5
      ]
     ],
     "lost": [
@@ -327,10 +331,6 @@
       -0.17
      ],
      [
-      "carvedilol | 6.25MG | tablet",
-      -0.16
-     ],
-     [
       "bupivacaine | 5MG/ML | injection",
       -0.14
      ],
@@ -349,6 +349,10 @@
      [
       "carboprost | 125MCG/0.5ML | form not stated",
       -0.06
+     ],
+     [
+      "ampicillin | 250MG | injection",
+      -0.05
      ]
     ]
    }
@@ -356,44 +360,44 @@
   {
    "pair": "2025->2026",
    "by_buyer_php_m": {
-    "private_accounts": {
-     "no_unit": 0.43,
-     "volume": -0.96,
-     "price": -0.45,
-     "lost": -1.22,
-     "new": 1.97
-    },
     "government": {
-     "new": 29.92,
-     "volume": 15.82,
-     "price": 2.77,
-     "lost": -10.26,
-     "no_unit": 9.85
-    },
-    "house_accounts": {
-     "volume": -0.37,
-     "price": -0.06,
-     "lost": -0.11,
-     "new": 0.04,
-     "no_unit": 0.02
+     "volume": 18.24,
+     "price": 3.2,
+     "new": 24.93,
+     "lost": -8.85,
+     "unit_inconsistent": 0.66,
+     "no_unit": 9.91
     },
     "hospital": {
-     "volume": -5.89,
-     "price": -1.66,
-     "lost": -10.17,
-     "new": 34.55,
-     "no_unit": 11.48
+     "new": 21.91,
+     "lost": -7.7,
+     "volume": 0.89,
+     "price": 0.55,
+     "unit_inconsistent": 1.19,
+     "no_unit": 11.5
+    },
+    "private_accounts": {
+     "new": 1.79,
+     "lost": -0.78,
+     "volume": -1.37,
+     "price": -0.08,
+     "unit_inconsistent": -0.31,
+     "no_unit": 0.52
+    },
+    "house_accounts": {
+     "volume": -0.33,
+     "price": -0.03,
+     "unit_inconsistent": -0.1,
+     "lost": -0.07,
+     "no_unit": 0.02,
+     "new": 0.01
     }
    },
    "top_products_php_m": {
     "volume": [
      [
       "rabies vaccine | 2.5IU/0.5ML | injection",
-      13.51
-     ],
-     [
-      "cefoxitin | 1G | injection",
-      -2.3
+      15.33
      ],
      [
       "carboprost | 250MCG/ML | injection",
@@ -408,24 +412,28 @@
       -1.64
      ],
      [
-      "tramadol | 50MG/ML | injection",
-      1.3
+      "clindamycin | 150MG/ML | injection",
+      1.55
      ],
      [
-      "salbutamol | 1MG/ML | injection",
-      0.96
+      "meropenem | 500MG | form not stated",
+      1.35
      ],
      [
       "tetanus toxoid | 40IU/0.5ML | injection",
-      0.95
+      1.18
      ],
      [
-      "fluticasone + salmeterol | 25MCG | form not stated",
-      -0.73
+      "nicardipine | 1MG/ML | injection",
+      1.16
      ],
      [
-      "clindamycin | 150MG/ML | injection",
-      -0.54
+      "levetiracetam | 100MG/ML | injection",
+      1.02
+     ],
+     [
+      "cefoxitin | 1G | injection",
+      0.77
      ]
     ],
     "new": [
@@ -434,7 +442,7 @@
       9.88
      ],
      [
-      "human albumin | strength not stated | injection",
+      "human albumin | 20% | injection",
       8.63
      ],
      [
@@ -442,32 +450,32 @@
       4.51
      ],
      [
-      "enoxaparin | strength not stated | injection",
-      3.09
-     ],
-     [
       "rabies vaccine | 2.5IU/0.5ML | injection",
-      3.08
-     ],
-     [
-      "cefoxitin | strength not stated | form not stated",
-      3.07
-     ],
-     [
-      "clindamycin | strength not stated | form not stated",
-      2.62
-     ],
-     [
-      "rabies vaccine | strength not stated | injection",
-      2.4
-     ],
-     [
-      "meropenem | strength not stated | form not stated",
-      2.15
+      3.4
      ],
      [
       "ipratropium + salbutamol | 500MCG | form not stated",
-      1.5
+      2.24
+     ],
+     [
+      "tranexamic acid | 100MG/ML | injection",
+      1.56
+     ],
+     [
+      "hydrocortisone | strength not stated | form not stated",
+      1.27
+     ],
+     [
+      "omeprazole | strength not stated | form not stated",
+      1.04
+     ],
+     [
+      "dried ferrous | 250MG | capsule",
+      0.97
+     ],
+     [
+      "norepinephrine | 1MG/ML | injection",
+      0.95
      ]
     ],
     "lost": [
@@ -478,10 +486,6 @@
      [
       "tetanus antitoxin refined | 1500IU/0.7ML | injection",
       -3.34
-     ],
-     [
-      "enoxaparin | 40MG/0.4ML | injection",
-      -3.17
      ],
      [
       "omeprazole | 40MG | injection",
@@ -510,6 +514,10 @@
      [
       "hepatitis b immunoglobulin | 0.5ML | injection",
       -0.36
+     ],
+     [
+      "fusidic acid | 20MG/G | injection",
+      -0.25
      ]
     ]
    }

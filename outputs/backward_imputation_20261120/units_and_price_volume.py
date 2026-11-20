@@ -12,6 +12,8 @@ B. Price-vs-volume breakdown per year pair (Y-1 -> Y), 2018->2019 ... 2025->2026
    (exact: the two add to the continuing products' net change); new products (pieces in Y only) and lost products
    (Y-1 only) reported separately; products without pieces reported as 'no unit'. 2026 is January-September, so
    2025->2026 compares January-September of both years only. Description, not a forecast input.
+   ADDED AFTER VIEWING (disclosed): a continuing product whose price per piece changes by more than 1.5x between the two
+   years is reported as 'unit inconsistent' instead of volume and price (billing-unit error, e.g. eperisone 50 mg).
 """
 import csv
 import json
@@ -57,19 +59,21 @@ pvm = []
 for y in range(2019, 2027):
     js = y == 2026; prev = {k[0]: v for k, v in agg.items() if k[1] == y - 1 and k[2] == js and k[0] != '__nounit__'}
     cur = {k[0]: v for k, v in agg.items() if k[1] == y and k[2] == js and k[0] != '__nounit__'}
-    vol = price = new = lost = 0.0
+    vol = price = new = lost = incons = 0.0
     for sp in set(prev) | set(cur):
         a, b = prev.get(sp), cur.get(sp)
         if a and b and a['pcs'] > 0 and b['pcs'] > 0:
-            p0, p1 = a['net'] / a['pcs'], b['net'] / b['pcs']; vol += p0 * (b['pcs'] - a['pcs']); price += b['pcs'] * (p1 - p0)
+            p0, p1 = a['net'] / a['pcs'], b['net'] / b['pcs']
+            if max(p0, p1) / min(p0, p1) > 1.5: incons += b['net'] - a['net']; continue
+            vol += p0 * (b['pcs'] - a['pcs']); price += b['pcs'] * (p1 - p0)
         elif b: new += b['net']
         else: lost -= a['net']
     nu0 = agg.get(('__nounit__', y - 1, js), {'net': 0})['net']; nu1 = agg.get(('__nounit__', y, js), {'net': 0})['net']
     pvm.append({'years': f'{y - 1}->{y}' + (' (Jan-Sep)' if js else ''), 'volume_effect_php': round(vol), 'price_effect_php': round(price),
-                'new_products_php': round(new), 'lost_products_php': round(lost), 'no_unit_change_php': round(nu1 - nu0),
-                'total_change_php': round(vol + price + new + lost + nu1 - nu0)})
+                'new_products_php': round(new), 'lost_products_php': round(lost), 'unit_inconsistent_php': round(incons), 'no_unit_change_php': round(nu1 - nu0),
+                'total_change_php': round(vol + price + new + lost + incons + nu1 - nu0)})
 summary = {'value_share_pct': {k: round(100 * v / tot, 1) for k, v in cov.items()}, 'price_volume': pvm,
            'status': 'pieces estimated (decision 023) or imputed from the same product\'s price per piece; description only'}
 json.dump(summary, open(H / 'units_and_price_volume.json', 'w', encoding='utf-8'), indent=1)
 print(json.dumps(summary['value_share_pct']))
-for r in pvm: print(f"{r['years']:20s} vol {r['volume_effect_php'] / 1e6:7.1f}M  price {r['price_effect_php'] / 1e6:6.1f}M  new {r['new_products_php'] / 1e6:6.1f}M  lost {r['lost_products_php'] / 1e6:6.1f}M  no-unit {r['no_unit_change_php'] / 1e6:6.1f}M  total {r['total_change_php'] / 1e6:6.1f}M")
+for r in pvm: print(f"{r['years']:20s} vol {r['volume_effect_php'] / 1e6:7.1f}M  price {r['price_effect_php'] / 1e6:6.1f}M  new {r['new_products_php'] / 1e6:6.1f}M  lost {r['lost_products_php'] / 1e6:6.1f}M  unit-incons {r['unit_inconsistent_php'] / 1e6:5.1f}M  no-unit {r['no_unit_change_php'] / 1e6:6.1f}M  total {r['total_change_php'] / 1e6:6.1f}M")

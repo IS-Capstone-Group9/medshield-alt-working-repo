@@ -1,7 +1,8 @@
 /**
  * Loads catalog_standardized_v2.csv as workspace.medshield_warehouse.reference_generic_v2 and creates vw_itemized_generic_v2
  * (area classification v2 rows + standardized generic, ATC and price-estimated billed unit). Verifies view = Gold total.
- * Run from backend/:  npx tsx ../outputs/catalog_standardization_20261119/load_warehouse.ts
+ * Quotes are backslash-escaped (inline VALUES cannot evaluate the hex helper): Spark reads 'a''b' as 'ab', which dropped the apostrophe from 200 labels
+ * (e.g. 30'S) in loads before 20 Nov 2026 14:30, so those labels did not join. Run from backend/:  npx tsx ../outputs/catalog_standardization_20261119/load_warehouse.ts
  */
 import '../../backend/node_modules/dotenv/config'
 import {readFileSync, writeFileSync} from 'node:fs'
@@ -14,7 +15,7 @@ const splitCsv = (line: string) => { const out: string[] = []; let cur = '', q =
     if (q) { if (c === '"' && line[i + 1] === '"') { cur += '"'; i++ } else if (c === '"') q = false; else cur += c }
     else if (c === '"') q = true; else if (c === ',') { out.push(cur); cur = '' } else cur += c }
   out.push(cur); return out }
-const s = (v: string) => v === '' ? 'NULL' : `'${v.replace(/\\/g, '\\\\').replace(/'/g, "''")}'`
+const s = (v: string) => v === '' ? 'NULL' : `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
 ;(async () => {
   const [head, ...lines] = readFileSync(path.join(here, 'catalog_standardized_v2.csv'), 'utf8').trim().split(/\r?\n/), cols = splitCsv(head)
   const rows = lines.map(splitCsv); if (rows.some(r => r.length !== cols.length)) throw new Error('Bad CSV row')
@@ -30,9 +31,11 @@ const s = (v: string) => v === '' ? 'NULL' : `'${v.replace(/\\/g, '\\\\').replac
     (SELECT CAST(COUNT(*) AS STRING) FROM ${W}.vw_itemized_generic_v2) vn,
     (SELECT CAST(SUM(net_sales) AS STRING) FROM ${W}.vw_itemized_generic_v2 WHERE is_net_sales_technically_eligible) vs,
     (SELECT CAST(ROUND(100 * SUM(CASE WHEN generic_inn IS NOT NULL THEN net_sales END) / SUM(net_sales), 1) AS STRING) FROM ${W}.vw_itemized_generic_v2 WHERE is_net_sales_technically_eligible) gp,
+    (SELECT CAST(SUM(CASE WHEN INSTR(product_label, CHAR(39)) > 0 THEN 1 ELSE 0 END) AS STRING) FROM ${T}) apos,
     (SELECT CAST(ROUND(100 * SUM(CASE WHEN atc_code IS NOT NULL THEN net_sales END) / SUM(net_sales), 1) AS STRING) FROM ${W}.vw_itemized_generic_v2 WHERE is_net_sales_technically_eligible) ap`, {rowLimit: 1})).rows[0]
   const pass = Number(c.n) === rows.length && c.n === c.d && Number(c.vn) === 40171 && Math.round(Number(c.vs) * 100) === 63801535153
-  const receipt = {loaded_at: new Date().toISOString(), table_rows: Number(c.n), unique_labels: Number(c.d), view_rows: Number(c.vn), view_eligible_net: Number(c.vs),
+    && Number(c.apos) === rows.filter(r => r[0].includes("'")).length
+  const receipt = {loaded_at: new Date().toISOString(), table_rows: Number(c.n), unique_labels: Number(c.d), labels_with_apostrophe: Number(c.apos),view_rows: Number(c.vn), view_eligible_net: Number(c.vs),
     net_share_with_generic_pct: Number(c.gp), net_share_with_atc_pct: Number(c.ap), pass}
   writeFileSync(path.join(here, 'warehouse_receipt.json'), JSON.stringify(receipt, null, 2) + '\n'); console.log(receipt)
 })().catch(e => { console.error('ERR', e.message); process.exit(1) })

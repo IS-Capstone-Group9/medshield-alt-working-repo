@@ -69,19 +69,21 @@ continuing, new and lost families, comparing only months recorded in both years:
 
 Converting sales to pieces (estimated units under decision 023, with undetermined periods imputed from the same
 product's price per piece in the nearest year) splits continuing products' change into volume and price. The price
-effect was small in every year (−₱2.0M to +₱2.1M; at most ₱3.5M without imputation), so changes came from volume and from
-new and lost products, not from price increases: 2024→2025 volume +₱39.9M, 2025→2026 (January–September) new products
-+₱57.6M. Pieces cover 73.2% of value (45.1% estimated, 28.1% imputed).
+effect was small in every year (−₱2.0M to +₱4.1M; −₱1.8M to +₱4.2M without imputation), so changes came from volume and
+from new and lost products, not from price increases: 2024→2025 volume +₱40.0M, 2025→2026 (January–September) new
+products +₱37.6M and volume +₱21.4M. Pieces cover 74.1% of value (45.1% estimated, 29.0% imputed). Products whose price
+per piece jumps more than 1.5 times between two years are reported separately as unit-inconsistent (at most ₱4.5M a year;
+rule added after a billing-unit error was found and disclosed).
 
 Applied by product and buyer (`outputs/decomposition_20261120/`; rules fixed before viewing): at standard-product level
-the 2019→2025 margin fall splits about evenly into mix (−12.0 points) and rate (−12.0 points). The largest rate drags are
+the 2019→2025 margin fall splits about evenly into mix (−12.3 points) and rate (−11.7 points). The largest rate drags are
 tender antibiotics and vaccines whose own margins fell (cefoxitin 1 g −3.7 points, cefuroxime 750 mg −1.5, rabies vaccine
 −1.3, ceftriaxone 1 g −1.2); the largest mix drag is the growth of low-margin cefuroxime and enoxaparin. The mix/rate
 split depends on the grouping (family level gave mostly mix), so only the total is robust. By buyer, 2024→2025 growth came
-from Hospital volume (+₱18.9M) and new Government products (+₱18.3M); 2025→2026 (January–September) from Government
-volume (+₱15.8M) and new products in both channels (+₱29.9M Government, +₱34.6M Hospital), while Hospital volume of
-continuing products fell (−₱5.9M). Rabies vaccine alone added ₱13.5M of volume in 2026. Some products counted as new or
-lost are the same item under a label without a stated strength, so new and lost amounts are overstated.
+from Hospital volume (+₱17.6M) and new Government products (+₱18.2M); 2025→2026 (January–September) from Government
+volume (+₱18.2M) and new products in both channels (+₱24.9M Government, +₱21.9M Hospital), while Hospital volume of
+continuing products was flat (+₱0.9M). Rabies vaccine alone added ₱15.3M of volume in 2026. Labels without a stated
+strength or form were first merged into their product where exactly one match existed (156 merges).
 
 Recent growth came from large orders and new families. Continuing routine families grew by only ₱0.7M in
 January–September 2026. Across 2019–2026, new families add ₱5–36M a year and lost families remove ₱5–18M.
@@ -236,13 +238,13 @@ two were rejected because ordinary price changes mimic them. A unit is determine
 families appear billed both per piece and per pack. One-month-ahead estimates of pieces for the top 20 ingredients in
 2026 erred by 67–135%, far above peso forecasts.
 
-Each real item was then given one standard label (generic, strength and form), merging 2,282 recorded labels into 937
-standard products, and the billing-unit estimate was checked by a rule fixed before the results were viewed: a correct
+Each real item was then given one standard label (generic, strength and form), merging 2,282 recorded labels into 781
+standard products (after 156 merges of labels without a stated strength or form), and the billing-unit estimate was checked by a rule fixed before the results were viewed: a correct
 estimate should give one steady price per piece across a product's labels and years. Conversion reduced the median price
-spread within products from 4.85 times (per recorded unit) to 1.16 times (per estimated piece), supporting the method
+spread within products from 5.35 times (per recorded unit) to 1.20 times (per estimated piece), supporting the method
 overall. A product was approved for analysis only with at least two comparable periods, a price-per-piece spread of 1.5
 or less, at least 80% of its value with a determined unit and no low-confidence pack without a matching pack on the
-label. 143 products (12.3% of value) met all four; 260 (62.2%) remain estimates and 534 (25.5%) had a single period and
+label. 132 products (12.3% of value) met all four; 253 (72.3%) remain estimates and 396 (15.4%) had a single period and
 could not be tested. Rabies vaccine, the largest product, has a steady price per piece (spread 1.20) but low-confidence
 box-of-five periods, so it is not approved. Approval is an analytical decision, not client confirmation, and units are
 not procurement quantities. These changes regroup sales but leave company totals unchanged, and

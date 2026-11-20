@@ -282,10 +282,28 @@ Units per generic remain unfit for forecasting until billed units are confirmed 
 
 **Decision (20 November 2026, Adrian):** the client is unavailable to confirm box sizes, so the price-based billing-unit
 estimates (`billed_unit_v2.py`, standard product labels in `product_unit_breakdown.py`) are adopted as the working unit
-basis for analysis. Status per product in `reference_generic_v2.unit_status`: approved for analysis (143 standard
-products, 12.3% of value, strength check passed); working estimate (strength check not passed, or a single period);
+basis for analysis. Status per product in `reference_generic_v2.unit_status`: approved for analysis (132 standard
+products after 156 label merges, 12.3% of value, strength check passed); working estimate (strength check not passed, or a single period);
 undetermined periods carry no pieces. Units remain estimates: they are shown as estimated, never as confirmed, and are
 not procurement quantities.
 
 **Consequence:** unit views may use estimated pieces for 60.4% of value. Peso planning remains primary because unit
 forecasts err by 67–135%. A client box-size confirmation would replace the estimate for that product.
+
+## 024. Ingredient demand segments as candidate planning attributes
+
+**Decision (20 November 2026, Adrian authorized applying the recommendation):** the pre-registered ingredient segment
+study (`outputs/ingredient_segments_20261120`, rules SHA `769d5506aff8…`) is loaded into the warehouse
+(`reference_ingredient_segment_v1`, `reference_ingredient_segment_checks_v1`) and shown on Products. Each active ingredient
+(catalog v2, medicines) carries its ABC value class, Syntetos–Boylan routine demand pattern and large-order lead for
+Oct 2024–Sep 2026, and a fixed planning reading: large orders lead → plan for readiness; smooth → forecast usable;
+erratic → larger buffer; intermittent/lumpy → order on demand and review; fewer than two routine months → not classified.
+
+**Why:** the pattern held between periods (79.1% of value; labels 58.6%), unlike earlier label- or group-level classes.
+Which ingredients are A did not hold (55.7%), so ABC is shown for the current window only and must be refreshed per period.
+
+**Consequence:** readings are candidate suggestions for planning review, not stock rules, forecasts (decision 017 and
+mean_6 unchanged) or purchase instructions. The gateway fails closed unless the table's W2 total equals the live
+warehouse total for the same scope. Fixing the catalog v2 loader (apostrophe labels such as `30'S` had been loaded without
+the apostrophe and did not join) raised eligible net with a generic from 74.0% to 74.7% and with an ATC class from 60.4%
+to 61.0%; figures quoted before 20 November 14:26 use the older values.

@@ -13,6 +13,10 @@ B. Price vs volume by buyer type, 2024->2025 and 2025->2026. Pieces: estimated (
    continuing with pieces both years -> volume = p0 (q1 - q0), price = q1 (p1 - p0); new / lost / no-unit separately.
 C. Top 10 products by contribution to volume, new and lost effects (all buyers), same pairs as B.
 Descriptive identities under stated unit and cost assumptions; not causal, not forecasts.
+ADDED AFTER VIEWING (disclosed, 20 Nov 2026): in B, a continuing product whose price per piece changes by more than 1.5x
+between the two years is reported as 'unit_inconsistent' instead of volume and price, because such a jump reflects a
+billing-unit error (e.g. eperisone 50 mg: PHP 878 vs PHP 44 per estimated piece), the same 1.5x threshold as the unit
+strength check.
 """
 import csv
 import json
@@ -85,7 +89,9 @@ def price_volume(y0, y1):
         a, z = acc.get((b, p, y0)), acc.get((b, p, y1))
         if p == '__nounit__': out[b]['no_unit'] += (z[0] if z else 0) - (a[0] if a else 0); continue
         if a and z:
-            p0, p1 = a[0] / a[1], z[0] / z[1]; v = p0 * (z[1] - a[1]); out[b]['volume'] += v; out[b]['price'] += z[1] * (p1 - p0); contrib['volume'][p] += v
+            p0, p1 = a[0] / a[1], z[0] / z[1]
+            if max(p0, p1) / min(p0, p1) > 1.5: out[b]['unit_inconsistent'] += z[0] - a[0]; continue
+            v = p0 * (z[1] - a[1]); out[b]['volume'] += v; out[b]['price'] += z[1] * (p1 - p0); contrib['volume'][p] += v
         elif z: out[b]['new'] += z[0]; contrib['new'][p] += z[0]
         else: out[b]['lost'] -= a[0]; contrib['lost'][p] -= a[0]
     tops = {k: [(p, round(v / 1e6, 2)) for p, v in sorted(d.items(), key=lambda kv: -abs(kv[1]))[:10]] for k, d in contrib.items()}
@@ -100,5 +106,5 @@ for m in res['margin_mix_rate']:
     print('  rate drags:', '; '.join(f'{p[:38]} {v}' for p, v in m['top_negative_rate'][:6]))
 for r in res['price_volume']:
     print(f"\nPRICE/VOLUME {r['pair']} (₱M)")
-    for b, d in sorted(r['by_buyer_php_m'].items(), key=lambda kv: -sum(abs(x) for x in kv[1].values())): print(f"  {b:24s}", {k: d.get(k, 0) for k in ('volume', 'price', 'new', 'lost', 'no_unit')})
+    for b, d in sorted(r['by_buyer_php_m'].items(), key=lambda kv: -sum(abs(x) for x in kv[1].values())): print(f"  {b:24s}", {k: d.get(k, 0) for k in ('volume', 'price', 'new', 'lost', 'unit_inconsistent', 'no_unit')})
     for k, t in r['top_products_php_m'].items(): print(f"  top {k:6s}:", '; '.join(f'{p[:30]} {v}' for p, v in t[:5]))
