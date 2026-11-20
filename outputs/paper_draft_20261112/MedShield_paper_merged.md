@@ -314,6 +314,13 @@ occurred in only 7 of the 19 months, so the province's total awards mostly refle
 public awards therefore do not time MedShield's large orders; the supplier's own dated order log remains the input that
 could. The test had low power (18 paired months).
 
+An extension with the same rules added 2023 (2026 exports leave award fields empty), giving 30 paired months
+(February 2023 to August 2025; 2,512 line items from 15 quarterly files). It also failed: the only notable link was within
+the same month (ρ +0.36, Holm-adjusted p = 0.09), which gives no advance warning. Among the reported-only analyses, bid
+notices published in a month moved with MedShield's large government deliveries one month later (ρ +0.40, Holm-adjusted
+p = 0.026 across four lags; about 0.10 allowing for all sixteen reported tests), with an opposite-signed neighbouring lag
+that can arise from differencing. This is recorded as a candidate signal to confirm on future months, not a finding.
+
 A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
 would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
 total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
