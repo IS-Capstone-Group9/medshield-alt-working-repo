@@ -1,0 +1,3 @@
+# PhilGEPS quarterly open-data exports (about 300 MB each): keep out of git; the Quezon medicine extract is built from them.
+*.csv
+*.local.json

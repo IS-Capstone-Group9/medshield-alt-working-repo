@@ -1,0 +1,206 @@
+{
+ "files": {
+  "2024_Jan-Mar.csv": {
+   "rows": 440342,
+   "quezon_medical_rows": 283
+  },
+  "2024_Apr-Jun.csv": {
+   "rows": 474381,
+   "quezon_medical_rows": 414
+  },
+  "2024_Jul-Sep.csv": {
+   "rows": 469108,
+   "quezon_medical_rows": 422
+  },
+  "2024_Oct-Dec.csv": {
+   "rows": 512719,
+   "quezon_medical_rows": 465
+  },
+  "2025_(JAN-MAR).csv": {
+   "rows": 469569,
+   "quezon_medical_rows": 399
+  },
+  "2025_(APR-JUN).csv": {
+   "rows": 372122,
+   "quezon_medical_rows": 349
+  },
+  "2025_(JUL-SEPT).csv": {
+   "rows": 361502,
+   "quezon_medical_rows": 407
+  },
+  "2025_Oct-Dec.csv": {
+   "rows": 352091,
+   "quezon_medical_rows": 193
+  }
+ },
+ "line_items": 1513,
+ "duplicates_dropped": 1419,
+ "awards": 1090,
+ "procuring_entities": 72,
+ "by_pe_type": [
+  [
+   "Municipal Government",
+   935
+  ],
+  [
+   "City Government",
+   139
+  ],
+  [
+   "Barangay",
+   123
+  ],
+  [
+   "Government Owned and/or Controlled Corp.(GOCC)",
+   101
+  ],
+  [
+   "Provincial Government",
+   92
+  ],
+  [
+   "Department",
+   62
+  ],
+  [
+   "State Universities or Colleges (SUC)",
+   42
+  ],
+  [
+   "Hospital",
+   19
+  ]
+ ],
+ "by_category": [
+  [
+   "Medical Supplies and Laboratory Instrument",
+   630
+  ],
+  [
+   "Drugs and Medicines",
+   596
+  ],
+  [
+   "General Merchandise",
+   82
+  ],
+  [
+   "Medical and Dental Equipment",
+   63
+  ],
+  [
+   "Veterinary Products and Supplies",
+   38
+  ],
+  [
+   "Hospital / Medical Equipment",
+   21
+  ],
+  [
+   "Laboratory Supplies and Equipment",
+   18
+  ],
+  [
+   "Environmental Health/Safety Equipment",
+   13
+  ],
+  [
+   "Fire Fighting & Rescue and Safety Equipment",
+   6
+  ],
+  [
+   "Hospital / Medical Equipment Services",
+   5
+  ],
+  [
+   "Office Equipment",
+   5
+  ],
+  [
+   "Grocery Items",
+   4
+  ],
+  [
+   "Diagnostic and Laboratory Services",
+   4
+  ],
+  [
+   "Chemicals and Chemical Products",
+   4
+  ],
+  [
+   "Construction Projects",
+   3
+  ],
+  [
+   "Janitorial Supplies",
+   2
+  ],
+  [
+   "Agricultural Products (Seeds, Seedlings, Plants..)",
+   2
+  ],
+  [
+   "Food Stuff",
+   2
+  ],
+  [
+   "Metal Fabrication",
+   2
+  ],
+  [
+   "Safety and Occupational Products",
+   2
+  ],
+  [
+   "Vehicles",
+   1
+  ],
+  [
+   "Hardware and Construction Supplies",
+   1
+  ],
+  [
+   "Pest Control Products",
+   1
+  ],
+  [
+   "Garments",
+   1
+  ],
+  [
+   "Sporting Goods",
+   1
+  ],
+  [
+   "Appliances",
+   1
+  ],
+  [
+   "Construction Materials and Supplies",
+   1
+  ],
+  [
+   "General Repair and Maintenance Services",
+   1
+  ],
+  [
+   "Services",
+   1
+  ],
+  [
+   "Personal Care Products",
+   1
+  ],
+  [
+   "Office Equipment Supplies and Consumables",
+   1
+  ]
+ ],
+ "award_date_range": [
+  "2024-01-24",
+  "2025-09-24"
+ ],
+ "item_budget_php": 864321469.55,
+ "name_key": "local only (git-ignored): data\\medshield\\raw\\philgeps\\pe_code_key.local.json"
+}
