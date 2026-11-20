@@ -73,6 +73,16 @@ effect was small in every year (−₱2.0M to +₱2.1M; at most ₱3.5M without 
 new and lost products, not from price increases: 2024→2025 volume +₱39.9M, 2025→2026 (January–September) new products
 +₱57.6M. Pieces cover 73.2% of value (45.1% estimated, 28.1% imputed).
 
+Applied by product and buyer (`outputs/decomposition_20261120/`; rules fixed before viewing): at standard-product level
+the 2019→2025 margin fall splits about evenly into mix (−12.0 points) and rate (−12.0 points). The largest rate drags are
+tender antibiotics and vaccines whose own margins fell (cefoxitin 1 g −3.7 points, cefuroxime 750 mg −1.5, rabies vaccine
+−1.3, ceftriaxone 1 g −1.2); the largest mix drag is the growth of low-margin cefuroxime and enoxaparin. The mix/rate
+split depends on the grouping (family level gave mostly mix), so only the total is robust. By buyer, 2024→2025 growth came
+from Hospital volume (+₱18.9M) and new Government products (+₱18.3M); 2025→2026 (January–September) from Government
+volume (+₱15.8M) and new products in both channels (+₱29.9M Government, +₱34.6M Hospital), while Hospital volume of
+continuing products fell (−₱5.9M). Rabies vaccine alone added ₱13.5M of volume in 2026. Some products counted as new or
+lost are the same item under a label without a stated strength, so new and lost amounts are overstated.
+
 Recent growth came from large orders and new families. Continuing routine families grew by only ₱0.7M in
 January–September 2026. Across 2019–2026, new families add ₱5–36M a year and lost families remove ₱5–18M.
 
