@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Area label meanings, catalog v2 and demand by active ingredient — 20 November 2026
+
+Decision 022: ADMIN, EQUIPMENT, SUPPLIES, PHARMA, EAST and EASTERN are classified by meaning in `reference_area_classification_v2` / `vw_itemized_area_classified_v2` (SQL uploaded to `/Workspace/medshield/medshield_project/`); the area card reads v2. Catalog v2 (`reference_generic_v2` / `vw_itemized_generic_v2`, workbook `MedShield Sales Catalog Review 2017-2026 v2.xlsx`) standardizes INN, strength, form and WHO ATC: 74.0% of eligible net has a generic (was 65.1%), 60.4% an ATC class; 312 ingredients. Billed unit is estimated from price and not verified. New gateway route `GET /api/sales/active-ingredients` and a Products card rank the top 15 ingredients; products with an unresolved generic and non-drug items are excluded and shown as an excluded share (26.0%). Candidates, not client-confirmed. Tests: `activeIngredientDemand.test.ts` and `areaClassification.test.ts` pass; backend and frontend type-checks clean; the card was not opened in a browser.
+
 ## Historical forecast synthesis finalized — 19 November 2026
 
 [Final comparison](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md) is in Forecast → Research → Historical model comparison and largest misses. Nine methods share33 routine-PHP one-month targets; all settings, monthly errors and five ranked misses with signed buyer/product contributions are inspectable/exportable. Ridge31.7942% versus mean_632.6732% WAPE remains exploratory and fails full guards; weighted averaging remains the overall development choice and mean_6 the reference. Five misses explain56.8136% of reference absolute error. October is unavailable per Adrian; no new accepted month or synthetic actual.
