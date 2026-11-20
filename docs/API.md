@@ -1,5 +1,25 @@
 # API Gateway
 
+## Analytical routes added 17–21 November 2026
+
+All require a signed-in session, accept no query parameters (any parameter returns 400), and fail closed with 503 and no
+substitute values when their stored evidence does not match pinned Gold. Lineage and refresh:
+[NEW_MONTH_REFRESH_RUNBOOK.md](NEW_MONTH_REFRESH_RUNBOOK.md).
+
+| Route | Returns | Reads | Errors |
+|---|---|---|---|
+| `GET /api/sales/quarterly-range` | Next quarter's total and routine sales as a forecast with an 80% range, the 2024Q1–2026Q3 backtest (quarters, coverage, WAPE, width) and the monthly mean_6 reference. Recomputes the pre-registered method (rules SHA `a0464609…`) and refuses to serve unless coverage and WAPE reproduce the registered result. `forecast_approved` is false. | Pinned itemized Gold fact | `400 INVALID_QUARTERLY_RANGE_SCOPE`; `503 QUARTERLY_RANGE_UNAVAILABLE` |
+| `GET /api/sales/area-classification` | Sales by year, province and buyer type; province-known and Quezon shares (decisions 021–022). | `vw_itemized_area_classified_v2`, Gold | `400 INVALID_AREA_CLASSIFICATION_SCOPE`; `503 AREA_CLASSIFICATION_UNAVAILABLE` (unclassified label or total mismatch) |
+| `GET /api/sales/active-ingredients` | Top 15 active ingredients by sales, ATC group, the share with a known ingredient and the excluded share (unresolved and non-drug). | `vw_itemized_generic_v2`, Gold | `400 INVALID_ACTIVE_INGREDIENT_SCOPE`; `503 ACTIVE_INGREDIENT_UNAVAILABLE` |
+| `GET /api/sales/decomposition` | Margin mix vs rate (2019→2025, 2025→2026) with the products that lowered margin most, and sales change by buyer split into volume, price, new, lost, unit-unclear and no-unit (2024→2025, 2025→2026 January–September). | `reference_decomposition_v1` (SHA bound in code), Gold, area v2 | `400 INVALID_DECOMPOSITION_SCOPE`; `503 DECOMPOSITION_UNAVAILABLE` (hash or total mismatch) |
+| `GET /api/external/early-warning` | Rain and DOH disease alerts per territory with El Niño status (planning context, decision 017). | Silver DOH and NASA POWER monthly candidates, `ext_enso_oni_monthly` | `400 INVALID_EARLY_WARNING_SCOPE`; `503 EARLY_WARNING_UNAVAILABLE` |
+
+**Read cache.** Slow pinned reads (sales streams, diagnostic breakdowns, readiness, research outcomes / full model review,
+surge preparedness, prescriptive policy, decomposition, quarterly range, ingredient segments) share one result per key for
+`GATEWAY_READ_CACHE_TTL_MS` (default 300000 ms). Concurrent requests share one Databricks read; a failed read is never
+cached, so an outage still returns 503. The immutable full-model-review payload is fetched once per process; its history
+and Gold controls are checked on every request.
+
 ## Historical model synthesis — 19 November 2026
 
 Authenticated `GET /api/sales/historical-model-review` fixes scope to33 original routine-itemized PHP one-month targets, January2024–September2026. Returns nine matched methods, ten adaptation/reference settings, monthly predictions, five largest mean_6 misses with signed buyer/product contributions, source hashes, October-unavailable attribution and false activation/approval flags. Reads immutable hash-bound Delta0 research evidence and reconciles107 current Gold controls. Any query returns400 `INVALID_HISTORICAL_REVIEW_SCOPE`; source/hash/version/control failure returns503 `HISTORICAL_REVIEW_UNAVAILABLE` without analytical values. `Cache-Control: no-store`; auth/reset denial remains401/403. Requests never train or read offline files. [Packet](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md).
