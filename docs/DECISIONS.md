@@ -277,3 +277,15 @@ Researched rows are user-reviewed candidates, not client-confirmed.
 **Consequence:** eligible net sales with a generic rose from 65.1% to 74.0%; 60.4% has an ATC class. The top 200 unresolved
 medicine labels (80% of unresolved medicine value) were researched; 45 stay unresolved because no public record was found.
 Units per generic remain unfit for forecasting until billed units are confirmed by the client.
+
+## 023. Price-based billing-unit estimates adopted as working estimates
+
+**Decision (20 November 2026, Adrian):** the client is unavailable to confirm box sizes, so the price-based billing-unit
+estimates (`billed_unit_v2.py`, standard product labels in `product_unit_breakdown.py`) are adopted as the working unit
+basis for analysis. Status per product in `reference_generic_v2.unit_status`: approved for analysis (143 standard
+products, 12.3% of value, strength check passed); working estimate (strength check not passed, or a single period);
+undetermined periods carry no pieces. Units remain estimates: they are shown as estimated, never as confirmed, and are
+not procurement quantities.
+
+**Consequence:** unit views may use estimated pieces for 60.4% of value. Peso planning remains primary because unit
+forecasts err by 67–135%. A client box-size confirmation would replace the estimate for that product.
