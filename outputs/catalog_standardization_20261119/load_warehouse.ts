@@ -24,7 +24,7 @@ const s = (v: string) => v === '' ? 'NULL' : `'${v.replace(/\\/g, '\\\\').replac
   for (let i = 0; i < rows.length; i += 400) await ex(`INSERT INTO ${T} VALUES ${rows.slice(i, i + 400).map(r => `(${r.map(s).join(', ')})`).join(', ')}`, {rowLimit: 1})
   await ex(`CREATE OR REPLACE VIEW ${W}.vw_itemized_generic_v2 COMMENT 'Itemized Gold v0 with area classification v2 and catalog v2 (candidates; billed unit estimated from price).' AS
     SELECT v.*, g.generic_inn, g.atc_code, g.atc_level1, g.atc_level3, g.strength_from_label, g.dosage_form_from_label, g.generic_evidence_tier,
-      g.billed_unit_estimate, g.items_per_billed_unit_latest, g.confidence_latest
+      g.billed_unit_estimate, g.items_per_billed_unit_latest, g.confidence_latest, g.standard_product_label
     FROM ${W}.vw_itemized_area_classified_v2 v LEFT JOIN ${T} g ON g.product_label = v.normalized_product`, {rowLimit: 1})
   const c = (await ex(`SELECT (SELECT CAST(COUNT(*) AS STRING) FROM ${T}) n, (SELECT CAST(COUNT(DISTINCT product_label) AS STRING) FROM ${T}) d,
     (SELECT CAST(COUNT(*) AS STRING) FROM ${W}.vw_itemized_generic_v2) vn,

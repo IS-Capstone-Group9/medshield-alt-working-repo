@@ -1,0 +1,10 @@
+{
+ "recorded_labels": 2282,
+ "standard_products": 937,
+ "breakdown_periods": 3145,
+ "standard_products_with_several_labels": 514,
+ "standard_products_billed_more_than_one_way": 177,
+ "value_with_determined_unit_pct": 60.4,
+ "form_not_stated_value_pct": 38.4,
+ "status": "estimated from price, not verified"
+}
