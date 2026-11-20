@@ -29,6 +29,7 @@ import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
 import { readAreaClassification } from './areaClassification'
+import { readDecomposition } from './decompositionInsights'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
@@ -820,6 +821,12 @@ app.get('/api/sales/area-classification', requireAuth, async (req: Request, res:
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_CLASSIFICATION_SCOPE',error:'The area classification has fixed itemized scope (decision 021).'})
   try { return res.json(await readAreaClassification()) }
   catch { return res.status(503).json({code:'AREA_CLASSIFICATION_UNAVAILABLE',error:'Area classification or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DECOMPOSITION_SCOPE',error:'The decomposition has fixed year pairs and rules.'})
+  try { return res.json(await cachedRead('decomposition', () => readDecomposition())) }
+  catch { return res.status(503).json({code:'DECOMPOSITION_UNAVAILABLE',error:'Decomposition evidence or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/active-ingredients', requireAuth, async (req: Request, res: Response) => {
