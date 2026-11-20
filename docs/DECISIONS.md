@@ -307,3 +307,16 @@ mean_6 unchanged) or purchase instructions. The gateway fails closed unless the 
 warehouse total for the same scope. Fixing the catalog v2 loader (apostrophe labels such as `30'S` had been loaded without
 the apostrophe and did not join) raised eligible net with a generic from 74.0% to 74.7% and with an ATC class from 60.4%
 to 61.0%; figures quoted before 20 November 14:26 use the older values.
+
+## 025. Price-based box sizes accepted for the ten largest unconfirmed products
+
+**Decision (21 November 2026, Adrian):** the price-based billing units (`billed_unit_v2.py`; box of N vs single piece per
+label and period) are accepted as the analysis values for the ten largest standard products not approved by the strength
+check: rabies vaccine 2.5IU/0.5ML, cefuroxime 750 mg, ceftriaxone 1 g, omeprazole 40 mg, carboprost 250 mcg/mL,
+bupivacaine 5 mg/mL, cefoxitin 1 g, tetanus antitoxin, human albumin 20% and co-amoxiclav 500/125 mg. Status in
+`reference_generic_v2.unit_status`: "accepted by Adrian (decision 025; not client-verified)". Public prices could check only
+rabies vaccine (direction supported: single vials 2026, multi-vial box 2024–2025; size not fixed); for the others PhilGEPS
+lists lots, not items (`outputs/philgeps_20261120/box_size_findings.md`).
+
+**Consequence:** unit views treat these products like the strength-approved ones. Peso forecasts (mean_6, quarterly range,
+readiness) do not use units and are unchanged. A client confirmation replaces the accepted value for that product.
