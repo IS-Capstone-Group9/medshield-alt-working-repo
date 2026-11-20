@@ -33,6 +33,7 @@ import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
+import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
 import { modelRegister } from './modelRegister'
 import { readSarimaComparison } from './sarimaComparison'
@@ -763,7 +764,7 @@ app.get('/api/sales/territory-signals', requireAuth, async (req: Request, res: R
 
 app.get('/api/sales/sales-streams', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SALES_STREAM_SCOPE',error:'The base and large-order split has fixed itemized scope and threshold.'})
-  try { return res.json(await readSalesStreams()) }
+  try { return res.json(await cachedRead('sales-streams', () => readSalesStreams())) }
   catch { return res.status(503).json({code:'SALES_STREAMS_UNAVAILABLE',error:'Base and large-order split is unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
@@ -775,7 +776,7 @@ app.get('/api/sales/family-abc-xyz', requireAuth, async (req: Request, res: Resp
 
 app.get('/api/sales/diagnostic-breakdowns', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DIAGNOSTIC_BREAKDOWN_SCOPE',error:'Diagnostic breakdowns use the fixed registered rules, itemized scope and family mapping.'})
-  try { return res.json(await readDiagnosticBreakdowns()) }
+  try { return res.json(await cachedRead('diagnostic-breakdowns', () => readDiagnosticBreakdowns())) }
   catch { return res.status(503).json({code:'DIAGNOSTIC_BREAKDOWNS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
@@ -835,7 +836,7 @@ app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Resp
 
 app.get('/api/sales/readiness', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_READINESS_SCOPE',error:'The day-20 estimate and government readiness range have fixed rules.'})
-  try { return res.json(await readReadiness()) }
+  try { return res.json(await cachedRead('readiness', () => readReadiness())) }
   catch { return res.status(503).json({code:'READINESS_UNAVAILABLE',error:'Gold sales unavailable or inconsistent. No substitute estimate or range was used.'}) }
 })
 
@@ -858,7 +859,7 @@ app.get('/api/sales/seasonal-naive-comparison', requireAuth, async (req: Request
 app.get('/api/sales/research-outcomes', requireAuth, async (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store')
   if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_RESEARCH_OUTCOMES_SCOPE', error: 'Research outcomes use the original fixed study windows and metrics.'})
-  try { return res.json(await readFullModelReview()) }
+  try { return res.json(await cachedRead('full-model-review', () => readFullModelReview())) }
   catch { return res.status(503).json({code: 'RESEARCH_OUTCOMES_UNAVAILABLE', error: 'Historical study evidence or Gold controls unavailable or inconsistent. No substitute results were used.'}) }
 })
 
@@ -871,7 +872,7 @@ app.get('/api/sales/historical-model-review', requireAuth, async (req: Request, 
 
 app.get('/api/sales/surge-preparedness', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SURGE_PREPAREDNESS_SCOPE',error:'The surge calendar, alert results and uplift options are fixed.'})
-  try { return res.json(await readSurgePreparedness()) }
+  try { return res.json(await cachedRead('surge-preparedness', () => readSurgePreparedness())) }
   catch { return res.status(503).json({code:'SURGE_PREPAREDNESS_UNAVAILABLE',error:'Surge calendar, mappings or Gold sales unavailable or inconsistent. No substitute calendar or values were used.'}) }
 })
 
@@ -880,7 +881,7 @@ app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res:
   const leadDays = raw === undefined ? POLICY.defaultLeadDays : Number(raw)
   if (keys.some(k => k !== 'lead_days') || typeof (raw ?? '14') !== 'string' || !(POLICY.leadDays as readonly number[]).includes(leadDays))
     return res.status(400).json({code:'INVALID_PRESCRIPTIVE_POLICY_SCOPE',error:'Choose a supplier lead time of 7, 14 or 30 days. Other settings are fixed.'})
-  try { return res.json(await readPrescriptivePolicy(leadDays)) }
+  try { return res.json(await cachedRead(`prescriptive-policy:${leadDays}`, () => readPrescriptivePolicy(leadDays))) }
   catch { return res.status(503).json({code:'PRESCRIPTIVE_POLICY_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute stock levels were used.'}) }
 })
 

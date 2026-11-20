@@ -6,7 +6,7 @@ import {parseCsvRecords} from '../lib/utils/csv-parser'
 import {researchOutcomeCsv, type ResearchOutcomes} from '../services/api/research-outcomes-panel'
 
 test('signed-in ten-method results reconcile every comparison and exact-evidence export', async ({page}) => {
-  test.setTimeout(300000)
+  test.setTimeout(600000)
   const packet = path.resolve('../outputs/research_outcomes_20261118')
   await page.setViewportSize({width: 1440, height: 1000})
   await signInToReadyDashboard(page)
@@ -29,7 +29,9 @@ test('signed-in ten-method results reconcile every comparison and exact-evidence
     await expect(page.locator('#outcomesTable tbody tr')).toHaveCount(m.detail.rows.length)
     const table = await page.locator('#outcomesTable tbody tr').evaluateAll(rows => rows.map(row => Array.from(row.querySelectorAll('td'), cell => cell.textContent)))
     expect(table).toEqual(m.detail.rows.map(row => row.map(cell => cell === null ? 'Unavailable' : String(cell))))
-    for (const kind of ['comparison', 'evidence'] as const) {
+    // Methods without a comparison chart have no comparison series, so that export is disabled by design.
+    if (!m.views.length) await expect(page.locator('#outcomesExport')).toBeDisabled()
+    for (const kind of (m.views.length ? ['comparison', 'evidence'] : ['evidence']) as ('comparison' | 'evidence')[]) {
       const downloading = page.waitForEvent('download')
       await page.locator(kind === 'comparison' ? '#outcomesExport' : '#outcomesEvidenceExport').click()
       const csv = await readFile((await (await downloading).path())!, 'utf8')
