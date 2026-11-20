@@ -2,7 +2,8 @@
 Run from the repo root:  python -I outputs/philgeps_20261120/extract.py data/medshield/raw/philgeps
 
 Source: PhilGEPS Open Data, Bids and Awards quarterly CSV exports (public; one row per line item), downloaded by Adrian on
-20 November 2026: 2024 Q1-Q4 and 2025 Q1-Q4. The raw files stay out of git (data/medshield/raw/philgeps/.gitignore).
+20-21 November 2026: 2023 Q1-Q4, 2024 Q1-Q4, 2025 Q1-Q4 and 2026 Q1-Q3. The 2026 files use the modernized layout, where
+'Business Category' is 'Procurement Category' and 'Funding Source' is 'Source of Funds'; both names are read. The raw files stay out of git (data/medshield/raw/philgeps/.gitignore).
 Read as data only (cp1252; one file is tab-separated).
 
 Keep a line item when Province = Quezon (Lucena City is recorded under Quezon) AND it is a medicine or medical supply:
@@ -25,12 +26,15 @@ from pathlib import Path
 csv.field_size_limit(10 ** 9)
 HERE = Path(__file__).resolve().parent
 MED_CATS = {'Drugs and Medicines', 'Medical Supplies and Laboratory Instrument'}
-ORDER = ['Jan-Mar', 'JAN-MAR', 'Apr-Jun', 'APR-JUN', 'Jul-Sep', 'JUL-SEPT', 'Oct-Dec', 'OCT-DEC']
+QUARTER_TOKENS = [('JAN-MAR',), ('APR-JUN', 'APRIL-JUNE'), ('JUL-SEP',), ('OCT-DEC',)]
+ALIASES = {'Business Category': 'Procurement Category', 'Funding Source': 'Source of Funds'}
 
 
 def file_key(p):
-    name = os.path.basename(p); q = next((i // 2 for i, t in enumerate(ORDER) if t in name), 9)
-    return (name[:4], q)
+    import re
+    name = os.path.basename(p).upper(); year = re.search(r'20\d\d', name).group(0)
+    q = next((i for i, toks in enumerate(QUARTER_TOKENS) if any(t in name.replace('JULY', 'JUL').replace('MARCH', 'MAR') for t in toks)), 9)
+    return (year, q)
 
 
 def iso(d):
@@ -55,6 +59,8 @@ def main(raw_dir):
             first = f.readline(); f.seek(0)
             r = csv.reader(f, delimiter='\t' if '\t' in first else ',')
             h = [c.replace('ï»¿', '').lstrip('﻿').strip() for c in next(r)]; ix = {c: i for i, c in enumerate(h)}
+            for old, new in ALIASES.items():
+                if old not in ix and new in ix: ix[old] = ix[new]
             g = lambda row, c: row[ix[c]] if ix[c] < len(row) else ''
             n = k = 0
             for row in r:
@@ -66,7 +72,7 @@ def main(raw_dir):
                 k += 1; seen[key] += 1
                 kept[key] = {'source_file': os.path.basename(p), 'pe_name': g(row, 'Procuring Entity (PE)'),
                              'pe_type': g(row, 'PE Organization Type'), 'city_municipality': g(row, 'City/Municipality'),
-                             'award_reference': key[0], 'line_item_no': key[1], 'business_category': cat, 'unspsc_code': unspsc,
+                             'award_reference': key[0], 'bid_reference': g(row, 'Bid Reference No.'), 'notice_title': g(row, 'Notice Title'), 'line_item_no': key[1], 'business_category': cat, 'unspsc_code': unspsc,
                              'unspsc_description': g(row, 'UNSPSC Description'), 'item_name': g(row, 'Item Name'),
                              'item_description': g(row, 'Item Description'), 'quantity': num(g(row, 'Quantity')), 'uom': g(row, 'UOM'),
                              'item_budget_php': num(g(row, 'Item Budget')), 'approved_budget_php': num(g(row, 'Approved Budget of the Contract')),

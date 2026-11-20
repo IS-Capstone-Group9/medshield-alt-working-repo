@@ -1,5 +1,21 @@
 {
  "files": {
+  "2023_(JAN-MAR).csv": {
+   "rows": 405796,
+   "quezon_medical_rows": 370
+  },
+  "2023_(APR-JUN).csv": {
+   "rows": 436736,
+   "quezon_medical_rows": 510
+  },
+  "2023_(JUL-SEPT).csv": {
+   "rows": 450701,
+   "quezon_medical_rows": 360
+  },
+  "2023_(OCT-DEC).csv": {
+   "rows": 450311,
+   "quezon_medical_rows": 298
+  },
   "2024_Jan-Mar.csv": {
    "rows": 440342,
    "quezon_medical_rows": 283
@@ -31,85 +47,113 @@
   "2025_Oct-Dec.csv": {
    "rows": 352091,
    "quezon_medical_rows": 193
+  },
+  "DATASETS_PHILGEPS_2026_JAN-MARCH.csv": {
+   "rows": 246698,
+   "quezon_medical_rows": 182
+  },
+  "DATASETS_PHILGEPS_2026_APRIL-JUNE.csv": {
+   "rows": 272856,
+   "quezon_medical_rows": 254
+  },
+  "DATASETS_PHILGEPS_2026_JULY-SEPTEMBER.csv": {
+   "rows": 196202,
+   "quezon_medical_rows": 268
   }
  },
- "line_items": 1513,
- "duplicates_dropped": 1419,
- "awards": 1090,
- "procuring_entities": 72,
+ "line_items": 2512,
+ "duplicates_dropped": 2662,
+ "awards": 1809,
+ "procuring_entities": 78,
  "by_pe_type": [
   [
    "Municipal Government",
-   935
+   1549
   ],
   [
    "City Government",
-   139
-  ],
-  [
-   "Barangay",
-   123
-  ],
-  [
-   "Government Owned and/or Controlled Corp.(GOCC)",
-   101
+   245
   ],
   [
    "Provincial Government",
-   92
+   208
+  ],
+  [
+   "Barangay",
+   177
+  ],
+  [
+   "Government Owned and/or Controlled Corp.(GOCC)",
+   154
   ],
   [
    "Department",
-   62
+   100
   ],
   [
    "State Universities or Colleges (SUC)",
-   42
+   59
   ],
   [
    "Hospital",
    19
+  ],
+  [
+   "State Universities and Colleges (SUC)",
+   1
   ]
  ],
  "by_category": [
   [
    "Medical Supplies and Laboratory Instrument",
-   630
+   1089
   ],
   [
    "Drugs and Medicines",
-   596
+   993
   ],
   [
    "General Merchandise",
-   82
+   117
   ],
   [
    "Medical and Dental Equipment",
-   63
+   93
   ],
   [
    "Veterinary Products and Supplies",
-   38
-  ],
-  [
-   "Hospital / Medical Equipment",
-   21
+   70
   ],
   [
    "Laboratory Supplies and Equipment",
-   18
+   33
+  ],
+  [
+   "Hospital / Medical Equipment",
+   27
   ],
   [
    "Environmental Health/Safety Equipment",
-   13
+   14
   ],
   [
    "Fire Fighting & Rescue and Safety Equipment",
+   8
+  ],
+  [
+   "Chemicals and Chemical Products",
+   6
+  ],
+  [
+   "Diagnostic and Laboratory Services",
    6
   ],
   [
    "Hospital / Medical Equipment Services",
+   6
+  ],
+  [
+   "Grocery Items",
    5
   ],
   [
@@ -117,27 +161,39 @@
    5
   ],
   [
-   "Grocery Items",
+   "Agricultural Products (Seeds, Seedlings, Plants..)",
    4
   ],
   [
-   "Diagnostic and Laboratory Services",
-   4
+   "Personal Care Products",
+   3
   ],
   [
-   "Chemicals and Chemical Products",
-   4
+   "Janitorial Supplies",
+   3
+  ],
+  [
+   "Machine Tools",
+   3
+  ],
+  [
+   "Safety and Occupational Products",
+   3
   ],
   [
    "Construction Projects",
    3
   ],
   [
-   "Janitorial Supplies",
+   "Food Processing Equipment",
    2
   ],
   [
-   "Agricultural Products (Seeds, Seedlings, Plants..)",
+   "Vehicles",
+   2
+  ],
+  [
+   "Office Equipment Supplies and Consumables",
    2
   ],
   [
@@ -149,11 +205,15 @@
    2
   ],
   [
-   "Safety and Occupational Products",
-   2
+   "Security Surveillance and Detection Equipment",
+   1
   ],
   [
-   "Vehicles",
+   "General Contractor",
+   1
+  ],
+  [
+   "Bedclothes, Linens and Towels",
    1
   ],
   [
@@ -187,20 +247,12 @@
   [
    "Services",
    1
-  ],
-  [
-   "Personal Care Products",
-   1
-  ],
-  [
-   "Office Equipment Supplies and Consumables",
-   1
   ]
  ],
  "award_date_range": [
-  "2024-01-24",
-  "2025-09-24"
+  "2022-08-25",
+  "2026-07-23"
  ],
- "item_budget_php": 864321469.55,
+ "item_budget_php": 1995994091.39,
  "name_key": "local only (git-ignored): data\\medshield\\raw\\philgeps\\pe_code_key.local.json"
 }
