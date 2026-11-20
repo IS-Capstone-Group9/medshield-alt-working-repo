@@ -216,7 +216,18 @@ years, consistent with a box of five vials billed as one unit; the estimator the
 brand family and allows packs of five. Checked against the one confirmed case (BUPIRIGHT, one ampoule per box), packs of
 two were rejected because ordinary price changes mimic them. A unit is determined for 60.4% of sales value; 174 brand
 families appear billed both per piece and per pack. One-month-ahead estimates of pieces for the top 20 ingredients in
-2026 erred by 67–135%, far above peso forecasts. These changes regroup sales but leave company totals unchanged, and
+2026 erred by 67–135%, far above peso forecasts.
+
+Each real item was then given one standard label (generic, strength and form), merging 2,282 recorded labels into 937
+standard products, and the billing-unit estimate was checked by a rule fixed before the results were viewed: a correct
+estimate should give one steady price per piece across a product's labels and years. Conversion reduced the median price
+spread within products from 4.85 times (per recorded unit) to 1.16 times (per estimated piece), supporting the method
+overall. A product was approved for analysis only with at least two comparable periods, a price-per-piece spread of 1.5
+or less, at least 80% of its value with a determined unit and no low-confidence pack without a matching pack on the
+label. 143 products (12.3% of value) met all four; 260 (62.2%) remain estimates and 534 (25.5%) had a single period and
+could not be tested. Rabies vaccine, the largest product, has a steady price per piece (spread 1.20) but low-confidence
+box-of-five periods, so it is not approved. Approval is an analytical decision, not client confirmation, and units are
+not procurement quantities. These changes regroup sales but leave company totals unchanged, and
 every earlier forecast result reproduced exactly.
 
 ## 4.6 The largest accuracy gain: day-level data

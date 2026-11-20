@@ -43,16 +43,14 @@ questions = [
      'This tells us how far ahead an order can warn us, and how to spread its value over the delivery months.'),
     ('Sales admin', 'October 2026 cannot be provided. Could you share the November 2026 export once closed, and each later month within the first week of the following month?',
      'New months are the only way to check the forecast on months it has not seen.'),
-    ('Catalog', 'Could you review the attached product list (MedShield Sales Catalog Review 2017–2026 v2) and confirm or correct the generic names marked “inferred from label” (65 names) and supply the 45 marked “unresolved”?',
-     'These names were researched from the label text and public sources, not confirmed. Confirmed names let sales be grouped correctly by medicine.'),
-    ('Finance', 'For your top products, is Quantity billed per piece (vial, ampoule, tablet) or per box, and how many pieces are in a box?',
-     'Billed units were estimated from price only. Confirmed units are needed before quantities can be compared or forecast.'),
+    ('Finance', 'For these ten products, was Quantity billed per piece (vial, ampoule, tablet) or per box, how many pieces were in a box, and did that change by year? Rabies vaccine (SPEEDA), cefuroxime 750 mg, ceftriaxone 1 g, omeprazole 40 mg, carboprost, bupivacaine (BUPIRIGHT), cefoxitin 1 g, tetanus antitoxin, human albumin, co-amoxiclav 500/125 mg.',
+     'Prices suggest some of these were billed per box of 5 in some years and per piece in others (e.g. SPEEDA about ₱7,000 per unit in 2024–2025 and ₱1,600 in 2026). Our price-based check could not confirm them; these ten carry the largest value with unconfirmed units.'),
     ('Sales', 'Where do the Admin, Equipment, Supplies and Pharma accounts deliver: mainly Quezon, or other provinces?',
      'Their meaning is now confirmed, but their delivery place is not, so they stay outside province results.'),
 ]
 
 story = [p('MedShield: follow-up after the forecast tests', 'title'),
-         p('What we found and six questions that can still improve planning | 20 November 2026', 'intro'),
+         p('What we found and five questions that can still improve planning | 20 November 2026', 'intro'),
          p('Thank you for answering our earlier questions. Your confirmation that Government and Hospital sales are in Quezon Province, and the meanings of the business-line labels, are now in the system. Sales data covers 2017 to September 2026.', 'intro'),
          p('What the forecast tests showed', 'section')]
 t = Table([[p('<b>Method or result</b>', 'cell'), p('<b>Outcome, January 2024 – September 2026</b>', 'cell')]] + [[p(escape(a), 'cell'), p(escape(b), 'cell')] for a, b in findings],
