@@ -1,12 +1,12 @@
 {
- "value_with_determined_unit_pct": 50.9,
+ "value_with_determined_unit_pct": 60.4,
  "top20": [
   {
    "generic_inn": "rabies vaccine",
    "net_php_2026_jan_sep": 22045000,
    "pieces_2026_jan_sep": 13750,
    "estimate_pieces_per_month_oct_dec_2026": 2242,
-   "one_month_ahead_wape_2026_pct": 71.4
+   "one_month_ahead_wape_2026_pct": 70.0
   },
   {
    "generic_inn": "tetanus antitoxin",
@@ -23,11 +23,18 @@
    "one_month_ahead_wape_2026_pct": 135.3
   },
   {
+   "generic_inn": "clindamycin",
+   "net_php_2026_jan_sep": 3607296,
+   "pieces_2026_jan_sep": 35763,
+   "estimate_pieces_per_month_oct_dec_2026": 4596,
+   "one_month_ahead_wape_2026_pct": 88.2
+  },
+  {
    "generic_inn": "ipratropium + salbutamol",
    "net_php_2026_jan_sep": 2707000,
    "pieces_2026_jan_sep": 97210,
    "estimate_pieces_per_month_oct_dec_2026": 12418,
-   "one_month_ahead_wape_2026_pct": 77.6
+   "one_month_ahead_wape_2026_pct": 74.6
   },
   {
    "generic_inn": "enoxaparin",
@@ -37,13 +44,6 @@
    "one_month_ahead_wape_2026_pct": 130.3
   },
   {
-   "generic_inn": "ceftriaxone",
-   "net_php_2026_jan_sep": 2215635,
-   "pieces_2026_jan_sep": 43341,
-   "estimate_pieces_per_month_oct_dec_2026": 3537,
-   "one_month_ahead_wape_2026_pct": 104.0
-  },
-  {
    "generic_inn": "tetanus toxoid",
    "net_php_2026_jan_sep": 2199708,
    "pieces_2026_jan_sep": 21260,
@@ -51,11 +51,11 @@
    "one_month_ahead_wape_2026_pct": 79.0
   },
   {
-   "generic_inn": "clindamycin",
-   "net_php_2026_jan_sep": 1871614,
-   "pieces_2026_jan_sep": 21463,
-   "estimate_pieces_per_month_oct_dec_2026": 2797,
-   "one_month_ahead_wape_2026_pct": 99.8
+   "generic_inn": "omeprazole",
+   "net_php_2026_jan_sep": 1669028,
+   "pieces_2026_jan_sep": 29382,
+   "estimate_pieces_per_month_oct_dec_2026": 1604,
+   "one_month_ahead_wape_2026_pct": 126.8
   },
   {
    "generic_inn": "meropenem",
@@ -67,16 +67,9 @@
   {
    "generic_inn": "tranexamic acid",
    "net_php_2026_jan_sep": 1569605,
-   "pieces_2026_jan_sep": 27060,
-   "estimate_pieces_per_month_oct_dec_2026": 2417,
-   "one_month_ahead_wape_2026_pct": 128.7
-  },
-  {
-   "generic_inn": "salbutamol",
-   "net_php_2026_jan_sep": 1342600,
-   "pieces_2026_jan_sep": 47950,
-   "estimate_pieces_per_month_oct_dec_2026": 5732,
-   "one_month_ahead_wape_2026_pct": 111.1
+   "pieces_2026_jan_sep": 26870,
+   "estimate_pieces_per_month_oct_dec_2026": 2385,
+   "one_month_ahead_wape_2026_pct": 130.7
   },
   {
    "generic_inn": "levetiracetam",
@@ -93,11 +86,39 @@
    "one_month_ahead_wape_2026_pct": 83.5
   },
   {
+   "generic_inn": "dried ferrous",
+   "net_php_2026_jan_sep": 1013355,
+   "pieces_2026_jan_sep": 1568,
+   "estimate_pieces_per_month_oct_dec_2026": 9,
+   "one_month_ahead_wape_2026_pct": 191.8
+  },
+  {
    "generic_inn": "hydrocortisone",
-   "net_php_2026_jan_sep": 980871,
-   "pieces_2026_jan_sep": 27830,
-   "estimate_pieces_per_month_oct_dec_2026": 1775,
-   "one_month_ahead_wape_2026_pct": 129.3
+   "net_php_2026_jan_sep": 1012891,
+   "pieces_2026_jan_sep": 13413,
+   "estimate_pieces_per_month_oct_dec_2026": 1785,
+   "one_month_ahead_wape_2026_pct": 103.6
+  },
+  {
+   "generic_inn": "bupivacaine",
+   "net_php_2026_jan_sep": 953587,
+   "pieces_2026_jan_sep": 2630,
+   "estimate_pieces_per_month_oct_dec_2026": 438,
+   "one_month_ahead_wape_2026_pct": 122.8
+  },
+  {
+   "generic_inn": "ceftriaxone",
+   "net_php_2026_jan_sep": 934095,
+   "pieces_2026_jan_sep": 18121,
+   "estimate_pieces_per_month_oct_dec_2026": 1787,
+   "one_month_ahead_wape_2026_pct": 131.4
+  },
+  {
+   "generic_inn": "azithromycin",
+   "net_php_2026_jan_sep": 830700,
+   "pieces_2026_jan_sep": 9120,
+   "estimate_pieces_per_month_oct_dec_2026": 1428,
+   "one_month_ahead_wape_2026_pct": 122.6
   },
   {
    "generic_inn": "eperisone",
@@ -107,11 +128,11 @@
    "one_month_ahead_wape_2026_pct": 66.3
   },
   {
-   "generic_inn": "metronidazole",
-   "net_php_2026_jan_sep": 779584,
-   "pieces_2026_jan_sep": 22420,
-   "estimate_pieces_per_month_oct_dec_2026": 3070,
-   "one_month_ahead_wape_2026_pct": 80.5
+   "generic_inn": "ferrous salt",
+   "net_php_2026_jan_sep": 769947,
+   "pieces_2026_jan_sep": 6660,
+   "estimate_pieces_per_month_oct_dec_2026": 392,
+   "one_month_ahead_wape_2026_pct": 107.2
   },
   {
    "generic_inn": "insulin human",
@@ -119,27 +140,6 @@
    "pieces_2026_jan_sep": 644,
    "estimate_pieces_per_month_oct_dec_2026": 83,
    "one_month_ahead_wape_2026_pct": 113.6
-  },
-  {
-   "generic_inn": "isoxsuprine",
-   "net_php_2026_jan_sep": 627300,
-   "pieces_2026_jan_sep": 1660,
-   "estimate_pieces_per_month_oct_dec_2026": 260,
-   "one_month_ahead_wape_2026_pct": 98.8
-  },
-  {
-   "generic_inn": "furosemide",
-   "net_php_2026_jan_sep": 612005,
-   "pieces_2026_jan_sep": 53320,
-   "estimate_pieces_per_month_oct_dec_2026": 7660,
-   "one_month_ahead_wape_2026_pct": 71.3
-  },
-  {
-   "generic_inn": "cefoxitin",
-   "net_php_2026_jan_sep": 598102,
-   "pieces_2026_jan_sep": 2550,
-   "estimate_pieces_per_month_oct_dec_2026": 185,
-   "one_month_ahead_wape_2026_pct": 248.0
   }
  ],
  "status": "estimated from price, not verified; not purchase quantities"

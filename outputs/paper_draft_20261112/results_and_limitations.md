@@ -210,9 +210,13 @@ was then standardized to international non-proprietary names (INN), strength, do
 unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
 public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
 to 74.0%, and 60.4% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
-generic. The billed unit (piece or pack) is estimated from price, not verified: it is determined for 50.9% of sales
-value, and one-month-ahead estimates of pieces for the top 20 ingredients in 2026 erred by 64–135%, far above peso
-forecasts. These changes regroup sales but leave company totals unchanged, and
+generic. The billed unit (piece or pack) is estimated from price, not verified. Brand labels with and without a written
+strength (for example SPEEDA and SPEEDA 2.5IU/0.5ML, the same rabies vaccine) are priced about five times apart in some
+years, consistent with a box of five vials billed as one unit; the estimator therefore takes a missing strength from its
+brand family and allows packs of five. Checked against the one confirmed case (BUPIRIGHT, one ampoule per box), packs of
+two were rejected because ordinary price changes mimic them. A unit is determined for 60.4% of sales value; 174 brand
+families appear billed both per piece and per pack. One-month-ahead estimates of pieces for the top 20 ingredients in
+2026 erred by 67–135%, far above peso forecasts. These changes regroup sales but leave company totals unchanged, and
 every earlier forecast result reproduced exactly.
 
 ## 4.6 The largest accuracy gain: day-level data
@@ -356,5 +360,23 @@ to a small routine base.
    labels have no identified generic.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
    current batch upload process does not provide.
+
+## Recommended planning decisions
+
+The evidence supports five decisions for an institutional distributor of this kind, none of which authorizes procurement:
+
+1. **Monthly baseline.** Use the six-month mean as the monthly reference and treat it as a floor: it ran 20–25% below
+   actual sales during growth (Section 4.3.1).
+2. **Budgets as ranges.** Present quarterly budgets as the 80% range, the one forecast output that passed, and finance to
+   its upper end.
+3. **Readiness for large orders.** Size working capital, supplier credit and delivery capacity to the large-order range
+   (Sections 4.4.1–4.4.2) rather than forecasting the orders or pre-stocking specific products.
+4. **Pesos before units.** Plan in pesos; unit estimates are price-based and far less accurate. Apply reorder rules only to
+   the small steady base and order the rest on demand (Section 4.9).
+5. **Weather and disease as early warning.** Use rainfall and disease alerts for readiness, not order quantities
+   (decision 017).
+
+The single change that would most improve planning is dated advance information on large orders (order or award date,
+buyer type, value and delivery months, with coded buyers). Every test locates the remaining error there.
 
 None of the results authorizes procurement or replaces business judgment.

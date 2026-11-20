@@ -1,6 +1,6 @@
 """Estimated physical units per active ingredient (20 November 2026). ESTIMATED FROM PRICE, NOT VERIFIED.
 Pieces = recorded quantity x items per billed unit, where the price-based estimate (catalog v2,
-../catalog_standardization_20261119/billed_unit_estimates_by_year.csv) gives 'per piece' (x1) or 'per pack of N' (xN)
+../catalog_standardization_20261119/billed_unit_estimates_by_year_v2.csv) gives 'per piece' (x1) or 'per pack of N' (xN)
 for that label and year; 'undetermined' label-years are left out and their value share is reported.
 Per ingredient (INN) and month. Estimate for October-December 2026: mean_6 of estimated pieces (April-September 2026),
 the project's reference rule. Accuracy check on known months: the same rule one month ahead over January-September 2026
@@ -11,14 +11,14 @@ from collections import defaultdict
 from pathlib import Path
 H = Path(__file__).parent; O = H.parent
 unit = {(r['product_label'], r['year']): (r['billed_unit_estimate'], r['items_per_billed_unit'], r['group_inn'])
-        for r in csv.DictReader(open(O / 'catalog_standardization_20261119' / 'billed_unit_estimates_by_year.csv', encoding='utf-8'))}
+        for r in csv.DictReader(open(O / 'catalog_standardization_20261119' / 'billed_unit_estimates_by_year_v2.csv', encoding='utf-8'))}
 pcs, val, valall = defaultdict(lambda: defaultdict(float)), defaultdict(float), defaultdict(float)
 det_val = und_val = 0.0
 for r in csv.DictReader(open(O / 'forecast_second_chance_20261118' / 'cells.csv', encoding='utf-8')):
     u = unit.get((r['normalized_product'], r['period'][:4]))
     if not u: continue
     net, q = float(r['net_php']), float(r['qty'] or 0)
-    if u[0] == 'undetermined' or not u[1]: und_val += net; continue
+    if not u[1]: und_val += net; continue
     det_val += net; pcs[u[2]][r['period']] += q * float(u[1]); val[u[2]] += net if r['period'] >= '2026' else 0
 M = [f'2026-{m:02d}' for m in range(1, 10)]
 def prev(m, k):

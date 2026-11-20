@@ -73,9 +73,7 @@ aceclofenac,2025-12,5.0
 aceclofenac,2026-01,17.0
 aceclofenac,2026-03,12.0
 aceclofenac,2026-04,5.0
-aceclofenac,2026-05,105.0
-aceclofenac,2026-06,5.0
-aceclofenac,2026-07,9.0
+aceclofenac,2026-05,5.0
 acetylcysteine,2019-03,150.0
 acetylcysteine,2019-04,447.0
 acetylcysteine,2019-06,3.0
@@ -86,12 +84,11 @@ acetylcysteine,2020-04,5.0
 acetylcysteine,2020-05,100.0
 acetylcysteine,2020-06,150.0
 acetylcysteine,2020-10,1.0
+acetylcysteine,2021-11,25.0
 acetylcysteine,2022-03,20.0
 acetylcysteine,2022-04,500.0
-acetylcysteine,2022-06,100.0
-acetylcysteine,2023-03,4.0
-acetylcysteine,2023-05,82.0
-acetylcysteine,2023-06,10.0
+acetylcysteine,2022-06,150.0
+acetylcysteine,2023-05,80.0
 acetylcysteine,2023-07,4.0
 acetylcysteine,2023-09,4.0
 acetylcysteine,2023-10,6.0
@@ -110,12 +107,9 @@ acetylcysteine,2025-08,7.0
 acetylcysteine,2025-09,56.0
 acetylcysteine,2025-11,7.0
 acetylcysteine,2025-12,7.0
-acetylcysteine,2026-01,3000.0
-acetylcysteine,2026-03,1500.0
-acetylcysteine,2026-04,140.0
 acetylcysteine,2026-06,6000.0
 acetylcysteine,2026-07,10400.0
-acetylcysteine,2026-08,2500.0
+acetylcysteine,2026-08,1000.0
 acetylcysteine,2026-09,6000.0
 aciclovir,2019-06,4.0
 aciclovir,2019-09,7.0
@@ -137,6 +131,10 @@ alendronic acid,2020-08,30.0
 allopurinol,2019-02,1.0
 allopurinol,2019-03,1.0
 allopurinol,2019-05,5.0
+allopurinol,2020-05,200.0
+allopurinol,2020-10,-5.0
+allopurinol,2021-07,15.0
+allopurinol,2021-11,5.0
 allopurinol,2022-09,1.0
 allopurinol,2023-05,5.0
 allopurinol,2023-06,21.0
@@ -146,7 +144,8 @@ allopurinol,2026-06,2.0
 aluminum hydroxide + magnesium hydroxide,2019-07,144.0
 aluminum hydroxide + magnesium hydroxide,2020-01,20.0
 aluminum hydroxide + magnesium hydroxide,2021-10,72.0
-aluminum hydroxide + magnesium hydroxide,2022-01,130.0
+aluminum hydroxide + magnesium hydroxide,2022-01,180.0
+aluminum hydroxide + magnesium hydroxide,2022-02,25.0
 aluminum hydroxide + magnesium hydroxide,2023-02,58.0
 aluminum hydroxide + magnesium hydroxide,2023-08,30.0
 aluminum hydroxide + magnesium hydroxide,2025-12,15.0
@@ -243,12 +242,7 @@ ambroxol,2026-06,21.0
 ambroxol,2026-07,12.0
 ambroxol,2026-08,24.0
 ambroxol,2026-09,56.0
-amikacin,2018-11,67.4
-amikacin,2019-01,24.0
-amikacin,2019-04,6.0
-amikacin,2019-05,14.0
-amikacin,2019-06,22.0
-amikacin,2019-08,1.0
+amikacin,2017-03,20.0
 amikacin,2024-03,2.0
 amikacin,2025-06,16.0
 amikacin,2025-09,27.0
@@ -257,10 +251,11 @@ amikacin,2026-02,100.0
 amikacin,2026-03,120.0
 amikacin,2026-04,230.0
 amikacin,2026-05,50.0
-amikacin,2026-08,20.0
+amikacin,2026-08,495.0
 amikacin,2026-09,500.0
 amino acid + sorbitol,2022-10,10.0
 amino acid + sorbitol,2022-11,10.0
+amino acids,2017-04,100.0
 amino acids,2018-04,15.0
 amino acids,2018-05,30.0
 amino acids,2018-09,5.0
@@ -276,50 +271,52 @@ amino acids + multivitamins,2017-01,35.0
 amino acids + multivitamins,2017-02,77.0
 amino acids + multivitamins,2017-03,131.0
 amino acids + multivitamins,2017-04,80.0
-aminophylline,2019-01,10.0
-aminophylline,2019-03,60.0
-aminophylline,2019-04,100.0
-aminophylline,2019-07,20.0
-aminophylline,2019-08,1000.0
+aminophylline,2017-03,50.0
+aminophylline,2018-06,150.0
+aminophylline,2019-08,930.0
 aminophylline,2019-09,20.0
 aminophylline,2020-01,20.0
 aminophylline,2020-02,20.0
 aminophylline,2020-05,50.0
-aminophylline,2021-07,80.0
-aminophylline,2021-08,100.0
-aminophylline,2021-09,120.0
-aminophylline,2021-10,50.0
-aminophylline,2021-11,60.0
-aminophylline,2021-12,50.0
-aminophylline,2023-08,50.0
-aminophylline,2023-09,50.0
-aminophylline,2023-10,50.0
-aminophylline,2023-11,50.0
-aminophylline,2023-12,50.0
-aminophylline,2024-01,80.0
-aminophylline,2024-02,50.0
-aminophylline,2024-03,100.0
-aminophylline,2024-07,30.0
-aminophylline,2024-08,30.0
-aminophylline,2024-09,50.0
-aminophylline,2026-04,80.0
-aminophylline,2026-07,50.0
+aminophylline,2023-02,20.0
+aminophylline,2023-05,250.0
+aminophylline,2023-06,50.0
+aminophylline,2025-02,130.0
+aminophylline,2025-03,50.0
+aminophylline,2025-04,130.0
+aminophylline,2025-06,70.0
+aminophylline,2025-07,130.0
+aminophylline,2025-09,90.0
+aminophylline,2025-10,50.0
+aminophylline,2025-11,10.0
+aminophylline,2025-12,200.0
+amiodarone,2022-10,20.0
 amiodarone,2023-04,1.0
+amiodarone,2024-02,20.0
+amiodarone,2024-03,60.0
+amiodarone,2024-04,100.0
+amiodarone,2024-10,50.0
+amiodarone,2024-12,60.0
+amiodarone,2025-01,40.0
+amiodarone,2025-07,50.0
+amiodarone,2025-09,80.0
 amiodarone,2026-02,50.0
 amiodarone,2026-03,50.0
 amiodarone,2026-04,25.0
 amiodarone,2026-09,10.0
 amiodarone bp,2026-05,5.0
 amiodarone bp,2026-09,100.0
-amlodipine,2018-10,1.0
+amlodipine,2018-08,5.0
+amlodipine,2018-10,6.0
 amlodipine,2018-11,5.0
-amlodipine,2019-01,20.0
+amlodipine,2019-01,25.0
 amlodipine,2019-02,20.0
-amlodipine,2019-03,20.0
-amlodipine,2019-04,100.0
-amlodipine,2019-06,100.0
-amlodipine,2019-07,40.0
-amlodipine,2019-09,40.0
+amlodipine,2019-03,40.0
+amlodipine,2019-04,120.0
+amlodipine,2019-05,15.0
+amlodipine,2019-06,105.0
+amlodipine,2019-07,50.0
+amlodipine,2019-09,45.0
 amlodipine,2020-01,80.0
 amlodipine,2020-02,120.6
 amlodipine,2020-03,120.4
@@ -327,25 +324,31 @@ amlodipine,2020-04,80.0
 amlodipine,2020-06,20.0
 amlodipine,2020-08,10.0
 amlodipine,2020-10,40.0
-amlodipine,2021-04,900.0
-amlodipine,2021-10,600.0
+amlodipine,2021-04,750.0
+amlodipine,2021-10,500.0
 amlodipine,2021-11,240.0
-amlodipine,2022-02,1500.0
+amlodipine,2022-02,1250.0
 amlodipine,2022-04,80.0
 amlodipine,2022-06,200.0
 amlodipine,2022-07,100.0
 amlodipine,2022-09,1000.0
-amlodipine,2022-12,450.0
-amlodipine,2023-02,14000.0
-amlodipine,2023-06,5.0
+amlodipine,2022-12,375.0
+amlodipine,2023-02,14225.0
+amlodipine,2023-05,150.0
+amlodipine,2023-06,105.0
 amlodipine,2023-07,100.0
-amlodipine,2023-08,1015.0
+amlodipine,2023-08,915.0
 amlodipine,2023-09,28400.0
 amlodipine,2024-01,540.0
 amlodipine,2024-03,150.0
 amlodipine,2024-05,900.0
 amlodipine,2024-07,1.0
-amlodipine,2026-03,230.0
+amlodipine,2025-08,5.0
+amlodipine,2025-09,15.0
+amlodipine,2025-10,5.0
+amlodipine,2025-11,50.0
+amlodipine,2025-12,45.0
+amlodipine,2026-03,235.0
 amlodipine,2026-06,200.0
 amlodipine + atorvastatin,2017-01,5.0
 amlodipine + atorvastatin,2017-03,2.0
@@ -393,109 +396,158 @@ amlodipine + telmisartan,2026-03,2.0
 amlodipine losartan,2019-03,9.3
 amoxicillin,2017-02,10.0
 amoxicillin,2017-03,12.0
-amoxicillin,2018-04,12.0
-amoxicillin,2018-05,73.0
+amoxicillin,2018-03,5.0
+amoxicillin,2018-04,27.0
+amoxicillin,2018-05,228.0
 amoxicillin,2018-06,8.0
-amoxicillin,2018-07,24.0
-amoxicillin,2018-08,12.0
-amoxicillin,2018-09,103.0
-amoxicillin,2018-11,68.0
-amoxicillin,2018-12,48.0
-amoxicillin,2019-01,54.0
-amoxicillin,2019-02,55.0
-amoxicillin,2019-04,1013.0
-amoxicillin,2019-05,788.0
-amoxicillin,2019-06,21.0
-amoxicillin,2019-07,822.0
-amoxicillin,2019-08,35.0
-amoxicillin,2019-09,539.0
+amoxicillin,2018-07,99.0
+amoxicillin,2018-08,27.0
+amoxicillin,2018-09,163.0
+amoxicillin,2018-10,420.0
+amoxicillin,2018-11,108.0
+amoxicillin,2018-12,263.0
+amoxicillin,2019-01,574.0
+amoxicillin,2019-02,230.0
+amoxicillin,2019-04,1348.0
+amoxicillin,2019-05,928.0
+amoxicillin,2019-06,36.0
+amoxicillin,2019-07,882.0
+amoxicillin,2019-08,37.0
+amoxicillin,2019-09,869.0
 amoxicillin,2020-01,12.0
 amoxicillin,2020-05,400.0
 amoxicillin,2020-07,12.0
 amoxicillin,2020-08,-1.0
-amoxicillin,2021-02,22.0
+amoxicillin,2021-01,50.0
+amoxicillin,2021-02,77.0
 amoxicillin,2021-03,24.0
-amoxicillin,2021-07,20.0
+amoxicillin,2021-04,530.0
+amoxicillin,2021-07,35.0
 amoxicillin,2021-08,24.0
+amoxicillin,2021-09,25.0
 amoxicillin,2021-10,12.0
-amoxicillin,2021-11,300.0
+amoxicillin,2021-11,800.0
+amoxicillin,2021-12,475.0
 amoxicillin,2022-02,12.0
-amoxicillin,2022-03,6.0
-amoxicillin,2022-04,12.0
-amoxicillin,2022-05,30.0
+amoxicillin,2022-03,31.0
+amoxicillin,2022-04,22.0
+amoxicillin,2022-05,50.0
 amoxicillin,2022-06,20.0
+amoxicillin,2022-07,10.0
 amoxicillin,2022-08,12.0
 amoxicillin,2023-02,20.0
 amoxicillin,2023-05,200.0
 amoxicillin,2023-06,125.0
 amoxicillin,2024-02,3.0
 amoxicillin,2025-02,94.0
-amoxicillin,2026-06,30.0
-ampicillin,2018-03,600.0
-ampicillin,2018-07,40.0
-ampicillin,2018-08,5.0
-ampicillin,2018-09,40.0
-ampicillin,2018-11,110.0
-ampicillin,2018-12,180.0
+amoxicillin,2026-06,40.0
+ampicillin,2017-01,115.0
+ampicillin,2017-02,736.0
+ampicillin,2017-03,220.0
+ampicillin,2017-04,20.0
+ampicillin,2017-11,100.0
+ampicillin,2018-03,970.0
+ampicillin,2018-04,262.0
+ampicillin,2018-05,1200.0
+ampicillin,2018-06,592.0
+ampicillin,2018-07,600.0
+ampicillin,2018-08,615.0
+ampicillin,2018-09,645.0
+ampicillin,2018-10,657.0
+ampicillin,2018-11,658.0
+ampicillin,2018-12,530.0
+ampicillin,2019-01,447.0
 ampicillin,2019-03,2400.0
 ampicillin,2019-04,3455.0
-ampicillin,2019-06,3000.0
-ampicillin,2019-07,200.0
-ampicillin,2019-08,2000.0
-ampicillin,2020-01,50.0
-ampicillin,2020-02,1000.0
+ampicillin,2019-06,6140.0
+ampicillin,2019-07,230.0
+ampicillin,2019-08,2100.0
+ampicillin,2019-09,50.0
+ampicillin,2020-01,489.0
+ampicillin,2020-02,1026.0
+ampicillin,2020-04,100.0
 ampicillin,2020-05,1000.0
-ampicillin,2020-06,500.0
-ampicillin,2021-02,40.0
-ampicillin,2021-03,100.0
-ampicillin,2021-04,80.0
-ampicillin,2021-07,80.0
-ampicillin,2021-08,100.0
-ampicillin,2021-09,82.0
-ampicillin,2021-11,40.0
-ampicillin,2022-02,40.0
-ampicillin,2022-03,300.0
-ampicillin,2022-04,9700.0
-ampicillin,2022-05,40.0
-ampicillin,2022-06,400.0
-ampicillin,2022-07,980.0
-ampicillin,2022-09,80.0
-ampicillin,2022-10,220.0
-ampicillin,2022-12,1300.0
-ampicillin,2023-01,106.0
-ampicillin,2023-05,60.0
-ampicillin,2023-06,1230.0
-ampicillin,2023-07,250.0
-ampicillin,2023-08,750.0
-ampicillin,2023-09,1242.0
-ampicillin,2023-10,500.0
-ampicillin,2023-11,364.0
+ampicillin,2020-06,1000.0
+ampicillin,2020-07,100.0
+ampicillin,2020-08,600.0
+ampicillin,2020-09,230.0
+ampicillin,2020-10,130.0
+ampicillin,2020-11,30.0
+ampicillin,2020-12,60.0
+ampicillin,2021-01,550.0
+ampicillin,2021-02,600.0
+ampicillin,2021-03,180.0
+ampicillin,2021-04,385.0
+ampicillin,2021-06,530.0
+ampicillin,2021-07,1126.0
+ampicillin,2021-08,150.0
+ampicillin,2021-09,55.5
+ampicillin,2021-10,370.0
+ampicillin,2021-11,10.0
+ampicillin,2021-12,370.0
+ampicillin,2022-01,50.0
+ampicillin,2022-02,570.0
+ampicillin,2022-04,350.0
+ampicillin,2022-05,120.0
+ampicillin,2022-06,380.0
+ampicillin,2023-06,50.0
+ampicillin,2023-07,150.0
+ampicillin,2023-09,282.0
+ampicillin,2023-10,150.0
+ampicillin,2023-11,444.0
+ampicillin,2024-01,50.0
+ampicillin,2024-03,50.0
+ampicillin,2024-04,20.0
+ampicillin,2024-05,20.0
+ampicillin,2024-06,30.0
+ampicillin,2024-07,50.0
+ampicillin,2024-08,70.0
+ampicillin,2024-09,30.0
+ampicillin,2024-10,30.0
+ampicillin,2024-11,180.0
+ampicillin,2024-12,30.0
 ampicillin,2025-02,3000.0
-ampicillin,2025-03,3310.0
-ampicillin,2025-06,4790.0
-ampicillin,2025-07,2750.0
-ampicillin,2025-08,500.0
-ampicillin,2025-09,7630.0
+ampicillin,2025-03,2650.0
+ampicillin,2025-04,15.0
+ampicillin,2025-06,4030.0
+ampicillin,2025-07,2010.0
+ampicillin,2025-08,60.0
+ampicillin,2025-09,6290.0
+ampicillin,2025-10,20.0
 ampicillin,2025-11,3070.0
-ampicillin,2025-12,3400.0
-ampicillin,2026-01,30.0
+ampicillin,2025-12,3300.0
+ampicillin,2026-01,20.0
 ampicillin,2026-02,2949.0
 ampicillin,2026-03,4490.0
-ampicillin,2026-04,1200.0
-ampicillin,2026-05,4540.0
+ampicillin,2026-04,500.0
+ampicillin,2026-05,4140.0
 ampicillin,2026-06,1600.0
 ampicillin,2026-07,1060.0
-ampicillin,2026-09,3230.0
-ampicillin + sulbactam,2018-03,900.0
+ampicillin,2026-09,2230.0
+ampicillin + sulbactam,2017-01,1350.0
+ampicillin + sulbactam,2017-02,450.0
+ampicillin + sulbactam,2017-03,700.0
+ampicillin + sulbactam,2017-04,200.0
+ampicillin + sulbactam,2018-03,750.0
+ampicillin + sulbactam,2018-04,250.0
+ampicillin + sulbactam,2018-06,1000.0
+ampicillin + sulbactam,2018-10,100.0
+ampicillin + sulbactam,2019-04,6500.0
+ampicillin + sulbactam,2019-06,80.0
+ampicillin + sulbactam,2019-08,7000.0
+ampicillin + sulbactam,2021-11,1400.0
+ampicillin + sulbactam,2021-12,5000.0
+ampicillin + sulbactam,2022-01,800.0
+ampicillin + sulbactam,2022-03,1200.0
 ampicillin + sulbactam,2023-01,500.0
+ampicillin + sulbactam,2025-12,220.0
 ampicillin + sulbactam,2026-01,50.0
-ampicillin + sulbactam,2026-03,2500.0
+ampicillin + sulbactam,2026-03,2000.0
 ampicillin + sulbactam,2026-04,500.0
-ampicillin + sulbactam,2026-07,400.0
-anti-rabies serum,2019-04,1.0
+ampicillin + sulbactam,2026-07,780.0
+anti-rabies serum,2019-04,10.0
 anti-rabies serum,2024-12,100.0
 anti-rabies serum,2025-12,50.0
-ascorbic acid,2017-04,6.0
 ascorbic acid,2018-05,13.0
 ascorbic acid,2018-06,7.0
 ascorbic acid,2018-07,7.0
@@ -509,16 +561,23 @@ ascorbic acid,2019-09,544.0
 ascorbic acid,2020-01,5.0
 ascorbic acid,2020-02,14.0
 ascorbic acid,2020-03,6.0
+ascorbic acid,2020-04,1015.0
+ascorbic acid,2020-05,525.0
+ascorbic acid,2020-06,2050.0
+ascorbic acid,2020-08,80.0
+ascorbic acid,2020-09,110.0
+ascorbic acid,2020-10,15.0
+ascorbic acid,2020-12,250.0
 ascorbic acid,2022-01,72.0
-ascorbic acid,2022-02,25.0
+ascorbic acid,2022-02,150.0
 ascorbic acid,2022-04,144.0
-ascorbic acid,2022-06,42.0
+ascorbic acid,2022-06,342.0
+ascorbic acid,2022-10,100.0
 ascorbic acid,2023-02,267.0
 ascorbic acid,2023-05,50.0
 ascorbic acid,2023-06,600.0
 ascorbic acid,2025-12,96.0
 ascorbic acid,2026-03,230.0
-ascorbic acid,2026-06,40.0
 ascorbic acid,2026-09,66.0
 ascorbic acid + cholecalciferol + zinc,2025-04,3.0
 ascorbic acid + cholecalciferol + zinc,2025-07,5.0
@@ -557,23 +616,11 @@ ascorbic acid + ferrous sulfate,2022-11,60.0
 ascorbic acid + ferrous sulfate,2023-01,30.0
 ascorbic acid + ferrous sulfate,2023-03,10.0
 ascorbic acid + ferrous sulfate,2023-05,15.0
-ascorbic acid + vitamin d3 + zinc,2022-04,1.0
+ascorbic acid + vitamin d3 + zinc,2022-04,2.0
 ascorbic acid + vitamin d3 + zinc,2022-06,20.0
 ascorbic acid + vitamin d3 + zinc,2022-09,2.0
 ascorbic acid + vitamin d3 + zinc,2022-12,2.0
-ascorbic acid + vitamin d3 + zinc,2023-07,2.0
-ascorbic acid + vitamin d3 + zinc,2023-09,2.0
-ascorbic acid + vitamin d3 + zinc,2023-11,4.0
-ascorbic acid + vitamin d3 + zinc,2023-12,3.0
-ascorbic acid + vitamin d3 + zinc,2024-01,8.0
-ascorbic acid + vitamin d3 + zinc,2024-03,3.0
-ascorbic acid + vitamin d3 + zinc,2024-04,2.0
-ascorbic acid + vitamin d3 + zinc,2024-06,6.0
-ascorbic acid + vitamin d3 + zinc,2024-10,1.0
-ascorbic acid + vitamin d3 + zinc,2024-11,3.0
-ascorbic acid + vitamin d3 + zinc,2025-01,2.0
-ascorbic acid + vitamin d3 + zinc,2025-02,4.0
-ascorbic acid + vitamin d3 + zinc,2025-03,3.0
+ascorbic acid + vitamin d3 + zinc,2025-01,1.0
 ascorbic acid + zinc,2018-10,112.0
 ascorbic acid + zinc,2018-11,60.0
 ascorbic acid + zinc,2019-01,6.0
@@ -581,27 +628,41 @@ ascorbic acid + zinc,2019-02,36.0
 ascorbic acid + zinc,2021-05,30.0
 ascorbic acid + zinc,2021-06,1139.0
 ascorbic acid + zinc,2022-01,49.0
-ascorbic acid + zinc,2022-02,57.0
+ascorbic acid + zinc,2022-02,59.0
 ascorbic acid + zinc,2022-03,51.0
-ascorbic acid + zinc,2022-04,28.0
+ascorbic acid + zinc,2022-04,38.0
 ascorbic acid + zinc,2022-05,56.0
 ascorbic acid + zinc,2022-06,50.0
 ascorbic acid + zinc,2022-07,49.0
 ascorbic acid + zinc,2022-08,72.0
-ascorbic acid + zinc,2022-09,335.0
+ascorbic acid + zinc,2022-09,235.0
 ascorbic acid + zinc,2022-10,63.0
 ascorbic acid + zinc,2022-11,56.0
 ascorbic acid + zinc,2022-12,46.0
+ascorbic acid + zinc,2024-03,70.0
+ascorbic acid + zinc,2024-08,15.0
+ascorbic acid + zinc,2024-10,5.0
+ascorbic acid + zinc,2024-12,15.0
 ascorbic acid + zinc,2025-01,14.0
-ascorbic acid + zinc,2025-02,7.0
-ascorbic acid + zinc,2025-03,27.0
-ascorbic acid + zinc,2025-06,222.0
-ascorbic acid + zinc,2025-09,7.0
-aspirin,2017-03,400.0
+ascorbic acid + zinc,2025-02,82.0
+ascorbic acid + zinc,2025-03,92.0
+ascorbic acid + zinc,2025-04,40.0
+ascorbic acid + zinc,2025-05,35.0
+ascorbic acid + zinc,2025-06,157.0
+ascorbic acid + zinc,2025-07,105.0
+ascorbic acid + zinc,2025-09,112.0
+ascorbic acid + zinc,2025-10,65.0
+ascorbic acid + zinc,2025-11,35.0
+ascorbic acid + zinc,2026-01,45.0
+ascorbic acid + zinc,2026-02,25.0
+ascorbic acid + zinc,2026-04,3.0
+ascorbic acid + zinc,2026-05,5.0
+ascorbic acid + zinc,2026-07,15.0
 aspirin,2023-05,144.0
 aspirin,2023-06,10.0
 aspirin,2023-08,1.0
 aspirin,2025-12,10.0
+aspirin,2026-08,20.0
 atenolol,2017-03,1000.0
 atorvastatin,2017-01,5.0
 atorvastatin,2017-03,15.0
@@ -614,40 +675,43 @@ atorvastatin,2019-07,35.0
 atorvastatin,2019-08,11.0
 atorvastatin,2019-09,2.0
 atorvastatin,2020-02,1.0
-atorvastatin,2020-10,5.0
+atorvastatin,2020-10,10.0
 atorvastatin,2021-02,5.0
 atorvastatin,2021-07,26.0
 atorvastatin,2021-08,3.0
-atorvastatin,2021-11,56.0
+atorvastatin,2021-09,100.0
+atorvastatin,2021-11,61.0
 atorvastatin,2021-12,15.0
 atorvastatin,2022-01,30.0
-atorvastatin,2022-02,6.0
-atorvastatin,2022-04,15.0
-atorvastatin,2022-06,9.0
-atorvastatin,2022-07,20.0
+atorvastatin,2022-02,71.0
+atorvastatin,2022-03,10.0
+atorvastatin,2022-04,25.0
+atorvastatin,2022-05,50.0
+atorvastatin,2022-06,54.0
+atorvastatin,2022-07,30.0
 atorvastatin,2022-08,10.0
 atorvastatin,2022-11,250.0
+atorvastatin,2022-12,5.0
+atorvastatin,2023-01,160.0
 atorvastatin,2023-03,20.0
 atorvastatin,2023-06,31.0
 atorvastatin,2023-07,2.0
+atorvastatin,2023-09,500.0
 atorvastatin,2024-11,15.0
 atorvastatin,2025-01,15.0
 atorvastatin,2025-02,10.0
-atorvastatin,2025-03,5.0
+atorvastatin,2025-03,8.0
 atorvastatin,2025-07,10.0
 atorvastatin,2025-09,150.0
 atorvastatin,2025-11,34.0
 atorvastatin,2025-12,141.0
 atorvastatin,2026-03,4400.0
 atorvastatin,2026-05,2000.0
-atorvastatin,2026-06,20110.0
-atorvastatin,2026-07,19000.0
+atorvastatin,2026-06,14510.0
+atorvastatin,2026-07,12500.0
 atorvastatin,2026-08,25000.0
-atorvastatin,2026-09,25300.0
+atorvastatin,2026-09,20300.0
 atracurium,2017-04,5.0
-atracurium,2018-09,1.0
-atracurium,2018-11,7.0
-atracurium,2019-08,20.0
 atracurium,2023-05,200.0
 atropine,2019-04,10.0
 atropine,2019-07,2.0
@@ -675,60 +739,68 @@ atropine,2026-04,80.0
 atropine,2026-05,130.0
 atropine,2026-06,20.0
 atropine,2026-07,30.0
-azithromycin,2019-04,300.0
-azithromycin,2019-05,430.0
-azithromycin,2019-06,210.3
-azithromycin,2019-07,320.0
-azithromycin,2019-08,999.9
-azithromycin,2019-09,60.0
-azithromycin,2020-02,20.0
-azithromycin,2020-03,220.0
-azithromycin,2020-04,20.0
-azithromycin,2020-05,552.6
+azithromycin,2017-01,15.0
+azithromycin,2018-12,3.0
+azithromycin,2019-01,4.0
 azithromycin,2020-06,250.0
-azithromycin,2020-07,20.0
-azithromycin,2020-08,700.0
-azithromycin,2020-09,30.0
-azithromycin,2020-10,-46.0
-azithromycin,2020-11,560.0
-azithromycin,2020-12,26.6
-azithromycin,2021-03,1140.0
-azithromycin,2021-05,300.0
-azithromycin,2021-06,70.0
-azithromycin,2021-09,5.0
-azithromycin,2022-01,1950.0
-azithromycin,2022-02,6.0
-azithromycin,2022-09,2820.0
-azithromycin,2022-10,150.0
-azithromycin,2025-06,28.0
+azithromycin,2020-09,25.0
+azithromycin,2021-06,10.0
+azithromycin,2021-07,150.0
+azithromycin,2021-09,205.0
+azithromycin,2022-09,250.0
+azithromycin,2023-01,900.0
+azithromycin,2023-03,60.0
+azithromycin,2023-05,999.9
+azithromycin,2023-06,1120.0
+azithromycin,2023-07,50.0
+azithromycin,2023-08,333.2
+azithromycin,2023-11,125.0
+azithromycin,2023-12,50.0
+azithromycin,2025-02,833.2
+azithromycin,2025-03,250.0
+azithromycin,2025-04,50.0
+azithromycin,2025-06,203.0
+azithromycin,2025-08,416.8
+azithromycin,2025-09,2750.0
+azithromycin,2025-11,250.0
+azithromycin,2025-12,1917.5
+azithromycin,2026-02,50.0
+azithromycin,2026-03,500.0
 azithromycin,2026-05,1200.0
-azithromycin,2026-07,3000.0
+azithromycin,2026-06,100.0
+azithromycin,2026-07,4500.0
 azithromycin,2026-08,2770.0
 bacillus clausii,2017-04,10.0
-bacillus clausii,2019-06,21.0
+bacillus clausii,2018-03,100.0
+bacillus clausii,2018-04,50.0
 baclofen,2026-02,200.0
 baclofen,2026-07,100.0
 bcg vaccine,2025-10,6.7
-benzylpenicillin,2018-03,280.0
-benzylpenicillin,2018-06,250.0
-benzylpenicillin,2019-03,200.0
-benzylpenicillin,2020-02,200.0
-benzylpenicillin,2023-05,12.0
-benzylpenicillin,2024-08,10.0
-betahistine,2023-02,2000.0
-betahistine,2023-08,5.0
+benzylpenicillin,2017-03,10.0
+benzylpenicillin,2018-12,20.0
+benzylpenicillin,2019-03,50.0
+benzylpenicillin,2020-02,400.0
+benzylpenicillin,2023-05,318.0
+benzylpenicillin,2023-06,30.0
+betahistine,2023-06,5.0
+betahistine,2023-08,8.0
 betahistine,2025-06,5.0
-betahistine,2025-08,2.0
-betahistine,2025-12,169.0
+betahistine,2025-12,5.0
+betahistine,2026-03,2400.0
+betahistine,2026-06,1305.0
+betahistine,2026-07,1200.0
 betamethasone,2023-06,3.0
 bisacodyl,2019-04,2000.0
 bisacodyl,2019-07,40.0
+bisacodyl,2022-03,30.0
+bisacodyl,2022-10,130.0
+bisacodyl,2022-11,300.0
 bisacodyl,2023-02,5.0
 bisacodyl,2023-05,400.0
 bisacodyl,2023-06,10.0
 bisacodyl,2024-09,10.0
 bisacodyl,2025-06,10.0
-bisacodyl,2026-06,5.0
+bisacodyl,2026-06,205.0
 brompheniramine + phenylephrine,2017-02,12.0
 brompheniramine + phenylpropanolamine,2017-01,81.0
 brompheniramine + phenylpropanolamine,2017-02,79.0
@@ -736,36 +808,33 @@ brompheniramine + phenylpropanolamine,2017-03,30.0
 brompheniramine + phenylpropanolamine,2017-04,85.0
 brompheniramine + phenylpropanolamine,2018-03,2.0
 brompheniramine + phenylpropanolamine,2019-01,1.0
-budesonide,2018-05,2.0
-budesonide,2018-08,1.0
-budesonide,2018-09,1.0
-budesonide,2018-10,3.0
-budesonide,2018-11,98.1
-budesonide,2022-06,450.0
+budesonide,2022-06,15.0
 budesonide,2022-08,3.0
-budesonide,2022-10,450.0
+budesonide,2022-10,15.0
 budesonide,2022-12,20.0
-budesonide,2023-01,500.0
-budesonide,2023-02,100.9
-budesonide,2023-05,104.3
+budesonide,2023-02,0.9
+budesonide,2023-05,4.3
 budesonide,2023-06,26.3
-budesonide,2024-02,0.6
-budesonide,2024-03,3.0
-budesonide,2024-04,1.0
-budesonide,2024-05,12.0
-budesonide,2024-06,2.0
-budesonide,2024-09,51.4
-budesonide,2024-12,21.7
+budesonide,2023-11,1.0
 budesonide,2025-02,6.7
-budesonide,2025-12,33.3
-budesonide,2026-02,3000.0
-budesonide,2026-04,950.0
-budesonide,2026-06,1500.0
-budesonide,2026-09,1620.0
+budesonide,2026-04,290.0
+bupivacaine,2018-03,115.0
+bupivacaine,2018-04,20.0
+bupivacaine,2018-05,77.0
+bupivacaine,2018-06,162.0
+bupivacaine,2018-07,78.0
+bupivacaine,2018-08,89.0
+bupivacaine,2018-09,110.0
+bupivacaine,2018-10,69.0
+bupivacaine,2018-11,190.0
+bupivacaine,2018-12,708.0
+bupivacaine,2019-01,1014.0
+bupivacaine,2019-02,98.0
 bupivacaine,2019-03,55.0
-bupivacaine,2019-04,150.0
-bupivacaine,2019-05,39.0
-bupivacaine,2019-07,147.0
+bupivacaine,2019-04,175.0
+bupivacaine,2019-05,207.0
+bupivacaine,2019-06,44.0
+bupivacaine,2019-07,577.0
 bupivacaine,2019-08,40.0
 bupivacaine,2019-09,87.0
 bupivacaine,2020-01,86.0
@@ -779,36 +848,9 @@ bupivacaine,2020-09,80.0
 bupivacaine,2020-10,420.0
 bupivacaine,2020-11,104.0
 bupivacaine,2020-12,280.0
-bupivacaine,2021-01,630.0
-bupivacaine,2021-02,58.0
-bupivacaine,2021-03,132.0
-bupivacaine,2021-04,126.0
-bupivacaine,2021-05,78.0
-bupivacaine,2021-06,40.0
-bupivacaine,2021-07,543.0
-bupivacaine,2021-08,323.0
-bupivacaine,2021-09,162.0
-bupivacaine,2021-10,90.0
-bupivacaine,2021-11,271.0
-bupivacaine,2021-12,156.0
-bupivacaine,2022-01,828.0
-bupivacaine,2022-02,130.0
-bupivacaine,2022-03,324.0
-bupivacaine,2022-04,436.0
-bupivacaine,2022-05,228.0
-bupivacaine,2022-06,234.5
-bupivacaine,2022-07,334.0
-bupivacaine,2022-08,118.0
-bupivacaine,2022-09,170.0
-bupivacaine,2022-10,187.0
-bupivacaine,2022-11,148.0
-bupivacaine,2022-12,200.0
-bupivacaine,2023-01,465.0
-bupivacaine,2023-02,305.0
-bupivacaine,2023-03,50.0
-bupivacaine,2023-04,90.0
-bupivacaine,2023-05,5070.0
-bupivacaine,2023-06,290.0
+bupivacaine,2022-06,33.5
+bupivacaine,2023-05,5000.0
+bupivacaine,2023-06,10.0
 bupivacaine,2023-07,30.0
 bupivacaine,2023-08,110.0
 bupivacaine,2023-10,90.0
@@ -824,11 +866,25 @@ bupivacaine,2025-09,50.0
 bupivacaine,2025-10,50.0
 bupivacaine,2025-11,80.0
 bupivacaine,2025-12,35.0
+bupivacaine,2026-04,1100.0
+bupivacaine,2026-05,600.0
+bupivacaine,2026-06,20.0
+bupivacaine,2026-07,850.0
+bupivacaine,2026-08,30.0
+bupivacaine,2026-09,30.0
 butamirate,2019-05,50.0
 butamirate,2019-07,105.0
 butamirate,2019-08,17.0
-butamirate,2021-11,10.0
+butamirate,2020-08,25.0
+butamirate,2021-09,5.0
+butamirate,2022-01,25.0
 butamirate,2023-02,100.0
+butamirate,2024-03,25.0
+butamirate,2024-06,25.0
+butamirate,2024-10,5.0
+butamirate,2025-01,66.7
+butamirate,2025-09,16.7
+butamirate,2025-12,26.7
 butamirate,2026-02,4100.0
 butamirate,2026-03,800.0
 butamirate,2026-04,200.0
@@ -906,14 +962,15 @@ candesartan,2022-01,6.7
 candesartan,2022-03,2.0
 candesartan,2022-06,2.0
 captopril,2017-03,100.0
-captopril,2019-07,20.0
 captopril,2020-09,50.0
-captopril,2022-05,1100.0
-captopril,2023-05,150.0
-captopril,2023-06,30.0
-captopril,2025-04,10.0
-captopril,2025-06,3.0
-captopril,2026-06,20.0
+captopril,2022-01,75.0
+captopril,2022-02,5.0
+captopril,2022-04,25.0
+captopril,2022-05,55.0
+captopril,2022-09,260.0
+captopril,2024-03,30.0
+captopril,2024-09,5.0
+captopril,2026-06,1.0
 carbocisteine,2017-01,70.0
 carbocisteine,2017-02,109.0
 carbocisteine,2017-03,83.0
@@ -947,9 +1004,14 @@ carbocisteine,2021-07,44.0
 carbocisteine,2021-08,42.0
 carbocisteine,2021-10,12.0
 carbocisteine,2022-01,24.0
+carbocisteine,2022-02,60.0
 carbocisteine,2022-05,12.0
 carbocisteine,2022-07,32.0
 carbocisteine,2022-09,80.0
+carboprost,2017-01,10.0
+carboprost,2017-02,250.0
+carboprost,2017-03,15.0
+carboprost,2017-04,10.0
 carboprost,2022-01,5.0
 carboprost,2022-02,25.0
 carboprost,2022-03,30.0
@@ -999,24 +1061,58 @@ carboprost,2026-04,40.0
 carboprost,2026-07,30.0
 carboprost,2026-08,70.0
 carboprost,2026-09,150.0
-carvedilol,2021-06,1.0
+carvedilol,2019-03,150.0
+carvedilol,2019-07,300.0
+carvedilol,2019-08,150.0
+carvedilol,2019-09,150.0
+carvedilol,2020-01,120.0
+carvedilol,2020-02,96.5
+carvedilol,2020-03,108.5
+carvedilol,2020-06,120.0
+carvedilol,2020-07,150.0
+carvedilol,2020-08,180.0
+carvedilol,2020-10,325.0
+carvedilol,2020-12,15.0
+carvedilol,2021-01,60.0
+carvedilol,2021-02,310.0
+carvedilol,2021-04,65.0
+carvedilol,2021-05,250.0
+carvedilol,2021-06,131.0
+carvedilol,2021-08,315.0
+carvedilol,2021-09,280.0
+carvedilol,2021-10,481.6
+carvedilol,2021-11,80.0
+carvedilol,2021-12,380.0
 carvedilol,2023-01,60.0
 carvedilol,2023-03,33.3
 carvedilol,2023-06,1.0
 carvedilol,2023-08,3.0
-carvedilol,2024-10,10.0
-carvedilol,2024-12,10.0
-carvedilol,2025-01,10.0
-carvedilol,2025-02,5.0
-carvedilol,2025-03,5.0
-carvedilol,2025-08,40.0
-carvedilol,2025-09,121.1
+carvedilol,2023-09,240.0
+carvedilol,2023-11,200.0
+carvedilol,2023-12,150.0
+carvedilol,2024-01,500.0
+carvedilol,2024-02,250.0
+carvedilol,2024-03,275.0
+carvedilol,2024-05,410.0
+carvedilol,2024-07,5.0
+carvedilol,2024-08,280.0
+carvedilol,2024-09,190.0
+carvedilol,2024-10,35.0
+carvedilol,2024-11,250.0
+carvedilol,2024-12,110.0
+carvedilol,2025-01,260.0
+carvedilol,2025-02,155.0
+carvedilol,2025-03,255.0
+carvedilol,2025-04,150.0
+carvedilol,2025-06,415.0
+carvedilol,2025-07,250.0
+carvedilol,2025-08,265.0
+carvedilol,2025-09,371.1
+carvedilol,2025-10,400.0
+carvedilol,2025-11,80.0
 carvedilol,2025-12,1518.2
-carvedilol,2026-03,1500.0
-carvedilol,2026-06,7900.0
-carvedilol,2026-07,6300.0
-carvedilol,2026-08,15000.0
-carvedilol,2026-09,1700.0
+carvedilol,2026-01,450.0
+carvedilol,2026-06,1.0
 cefaclor,2017-01,269.0
 cefaclor,2017-02,141.0
 cefaclor,2017-03,84.0
@@ -1113,10 +1209,10 @@ cefalexin,2021-08,36.0
 cefalexin,2021-09,724.0
 cefalexin,2021-11,940.0
 cefalexin,2021-12,102.0
-cefalexin,2022-01,1695.0
-cefalexin,2022-02,94.0
+cefalexin,2022-01,1445.0
+cefalexin,2022-02,79.0
 cefalexin,2022-03,31.0
-cefalexin,2022-04,342.0
+cefalexin,2022-04,292.0
 cefalexin,2022-05,27.0
 cefalexin,2022-06,39.0
 cefalexin,2022-07,38.0
@@ -1124,7 +1220,7 @@ cefalexin,2022-08,40.0
 cefalexin,2022-09,14.0
 cefalexin,2022-10,19.0
 cefalexin,2022-11,6.0
-cefalexin,2022-12,940.0
+cefalexin,2022-12,790.0
 cefalexin,2023-01,140.0
 cefalexin,2023-02,44.0
 cefalexin,2023-03,27.0
@@ -1169,6 +1265,13 @@ cefalexin,2026-05,8.0
 cefalexin,2026-06,29.0
 cefalexin,2026-08,4.0
 cefalexin,2026-09,12.0
+cefazolin,2017-03,50.0
+cefazolin,2018-05,25.0
+cefazolin,2018-06,25.0
+cefazolin,2018-10,50.0
+cefazolin,2019-03,30.0
+cefazolin,2019-04,100.0
+cefazolin,2019-06,51.0
 cefazolin,2020-02,100.0
 cefazolin,2022-01,50.0
 cefazolin,2025-03,300.0
@@ -1176,17 +1279,25 @@ cefazolin,2025-06,120.0
 cefazolin,2025-09,48.0
 cefazolin,2025-11,0.0
 cefazolin,2025-12,27.0
-cefazolin,2026-02,1750.0
-cefazolin,2026-05,390.0
-cefazolin,2026-07,1500.0
 cefepime,2026-04,539.0
 cefepime,2026-05,61.0
 cefepime,2026-07,60.0
 cefixime,2018-03,80.0
-cefixime,2019-05,90.0
+cefixime,2019-05,160.0
+cefixime,2019-06,15.0
+cefixime,2019-07,33.4
+cefixime,2020-05,348.3
+cefixime,2020-10,-8.1
+cefixime,2022-01,216.7
+cefixime,2022-02,266.6
+cefixime,2022-03,5.0
+cefixime,2022-05,25.0
+cefixime,2022-06,50.0
 cefixime,2023-01,40.0
 cefixime,2023-06,400.0
 cefixime,2023-08,20.0
+cefixime,2024-03,25.0
+cefixime,2024-10,5.0
 cefixime,2024-12,16.7
 cefixime,2025-02,66.7
 cefixime,2025-06,111.7
@@ -1198,38 +1309,25 @@ cefixime,2026-02,250.0
 cefixime,2026-03,15.0
 cefixime,2026-04,254.0
 cefixime,2026-05,507.0
-cefixime,2026-06,100.0
+cefixime,2026-06,175.0
 cefixime,2026-07,72.0
 cefixime,2026-08,15.0
 cefotaxime,2018-03,800.0
 cefotaxime,2018-10,70.0
-cefoxitin,2018-03,100.0
-cefoxitin,2018-04,100.0
-cefoxitin,2018-06,300.0
-cefoxitin,2018-10,50.0
-cefoxitin,2018-12,50.0
-cefoxitin,2019-01,302.0
-cefoxitin,2019-02,50.0
-cefoxitin,2019-04,53.0
-cefoxitin,2019-07,570.0
-cefoxitin,2020-01,124.0
-cefoxitin,2020-03,300.0
-cefoxitin,2020-06,300.0
-cefoxitin,2022-03,150.0
-cefoxitin,2022-05,300.0
-cefoxitin,2022-07,300.0
-cefoxitin,2022-09,500.0
+cefoxitin,2017-02,100.0
+cefoxitin,2017-04,200.0
+cefoxitin,2018-08,10.0
+cefoxitin,2018-10,10.0
 cefoxitin,2023-04,10.0
 cefoxitin,2023-06,200.0
+cefoxitin,2023-08,5.0
+cefoxitin,2023-11,5.0
 cefoxitin,2024-04,500.0
 cefoxitin,2024-06,900.0
 cefoxitin,2024-08,1200.0
 cefoxitin,2025-05,4000.0
 cefoxitin,2025-10,4500.0
 cefoxitin,2025-12,1500.0
-cefoxitin,2026-02,1440.0
-cefoxitin,2026-04,110.0
-cefoxitin,2026-09,1000.0
 cefpodoxime,2017-02,6.0
 cefpodoxime,2017-03,41.0
 cefpodoxime,2018-05,3.0
@@ -1275,6 +1373,14 @@ cefpodoxime,2023-06,5.0
 cefpodoxime,2023-07,3.0
 cefpodoxime,2023-08,2.0
 cefradine,2017-01,1.0
+ceftazidime,2018-03,150.0
+ceftazidime,2018-04,750.0
+ceftazidime,2018-05,500.0
+ceftazidime,2018-10,450.0
+ceftazidime,2019-02,250.0
+ceftazidime,2019-03,550.0
+ceftazidime,2019-04,1600.0
+ceftazidime,2019-05,1850.0
 ceftazidime,2023-03,40.0
 ceftazidime,2026-03,70.0
 ceftazidime,2026-04,40.0
@@ -1290,89 +1396,137 @@ ceftriaxone,2023-03,80.0
 ceftriaxone,2023-05,1580.0
 ceftriaxone,2023-06,1700.0
 ceftriaxone,2023-07,200.0
+ceftriaxone,2023-08,50.0
+ceftriaxone,2023-10,50.0
 ceftriaxone,2023-11,10.0
-ceftriaxone,2025-01,40.0
-ceftriaxone,2025-02,60.0
-ceftriaxone,2025-06,73.0
-ceftriaxone,2025-07,200.0
-ceftriaxone,2025-08,30.0
-ceftriaxone,2025-09,30.0
-ceftriaxone,2025-10,50.0
-ceftriaxone,2025-11,110.0
-ceftriaxone,2025-12,20.0
-ceftriaxone,2026-01,1600.0
-ceftriaxone,2026-02,16220.0
-ceftriaxone,2026-03,4300.0
+ceftriaxone,2023-12,50.0
+ceftriaxone,2026-01,1500.0
+ceftriaxone,2026-02,5400.0
+ceftriaxone,2026-03,500.0
 ceftriaxone,2026-04,500.0
-ceftriaxone,2026-05,8021.0
-ceftriaxone,2026-07,10500.0
-ceftriaxone,2026-08,576.0
-ceftriaxone,2026-09,1624.0
-cefuroxime,2017-03,50.0
-cefuroxime,2018-03,240.0
-cefuroxime,2018-04,4130.0
-cefuroxime,2018-05,510.0
-cefuroxime,2018-06,400.0
-cefuroxime,2018-07,1223.0
-cefuroxime,2018-08,630.0
-cefuroxime,2018-09,1276.0
-cefuroxime,2018-10,860.0
-cefuroxime,2018-11,453.0
-cefuroxime,2018-12,643.0
-cefuroxime,2019-01,110.0
-cefuroxime,2019-02,80.0
-cefuroxime,2019-04,220.0
-cefuroxime,2019-05,2560.0
-cefuroxime,2019-06,4640.0
-cefuroxime,2019-07,1600.0
-cefuroxime,2019-08,50.0
-cefuroxime,2019-09,2020.0
-cefuroxime,2020-01,355.0
-cefuroxime,2020-03,800.0
+ceftriaxone,2026-05,121.0
+ceftriaxone,2026-06,70.0
+ceftriaxone,2026-07,10030.0
+cefuroxime,2017-01,510.0
+cefuroxime,2017-02,90.0
+cefuroxime,2017-03,2800.0
+cefuroxime,2017-04,6085.0
+cefuroxime,2017-11,50.0
+cefuroxime,2018-03,260.0
+cefuroxime,2018-04,8360.0
+cefuroxime,2018-05,3250.0
+cefuroxime,2018-06,980.0
+cefuroxime,2018-07,7723.0
+cefuroxime,2018-08,5630.0
+cefuroxime,2018-09,3776.0
+cefuroxime,2018-10,8360.0
+cefuroxime,2018-11,5453.0
+cefuroxime,2018-12,8143.0
+cefuroxime,2019-01,5730.0
+cefuroxime,2019-02,18830.0
+cefuroxime,2019-03,16260.0
+cefuroxime,2019-04,12070.0
+cefuroxime,2019-05,14355.0
+cefuroxime,2019-06,6900.0
+cefuroxime,2019-07,19965.0
+cefuroxime,2019-08,2260.0
+cefuroxime,2019-09,13420.0
+cefuroxime,2020-01,7855.0
+cefuroxime,2020-03,10800.0
 cefuroxime,2020-08,50.0
 cefuroxime,2020-11,284.0
-cefuroxime,2020-12,344.0
-cefuroxime,2021-01,129.0
+cefuroxime,2020-12,5344.0
+cefuroxime,2021-01,279.0
 cefuroxime,2021-02,200.0
-cefuroxime,2021-03,400.0
-cefuroxime,2021-04,160.0
-cefuroxime,2021-05,200.0
-cefuroxime,2021-06,300.0
-cefuroxime,2021-07,224.0
-cefuroxime,2021-08,610.0
-cefuroxime,2021-10,400.0
-cefuroxime,2021-11,100.0
-cefuroxime,2021-12,400.0
-cefuroxime,2022-02,331.0
+cefuroxime,2021-03,950.0
+cefuroxime,2021-04,550.0
+cefuroxime,2021-05,270.0
+cefuroxime,2021-06,5550.0
+cefuroxime,2021-07,774.0
+cefuroxime,2021-08,3410.0
+cefuroxime,2021-09,320.0
+cefuroxime,2021-10,850.0
+cefuroxime,2021-11,3000.0
+cefuroxime,2021-12,3170.0
+cefuroxime,2022-02,2831.0
 cefuroxime,2022-03,227.0
-cefuroxime,2022-04,267.0
+cefuroxime,2022-04,3507.0
 cefuroxime,2022-05,221.0
-cefuroxime,2022-06,596.0
-cefuroxime,2022-07,70.0
-cefuroxime,2022-08,614.0
-cefuroxime,2022-09,286.0
-cefuroxime,2022-10,220.0
-cefuroxime,2022-11,514.0
-cefuroxime,2022-12,132.0
-cefuroxime,2023-01,1552.0
-cefuroxime,2023-02,6043.0
-cefuroxime,2023-03,480.0
-cefuroxime,2023-04,540.0
-cefuroxime,2023-05,1815.0
-cefuroxime,2023-06,5321.0
-cefuroxime,2023-07,620.0
+cefuroxime,2022-06,1516.0
+cefuroxime,2022-07,250.0
+cefuroxime,2022-08,674.0
+cefuroxime,2022-09,441.0
+cefuroxime,2022-10,610.0
+cefuroxime,2022-11,1214.0
+cefuroxime,2022-12,122.0
+cefuroxime,2023-01,467.0
+cefuroxime,2023-02,5020.0
+cefuroxime,2023-05,1415.0
+cefuroxime,2023-06,3021.0
+cefuroxime,2023-07,650.0
 cefuroxime,2023-08,2530.0
-cefuroxime,2023-09,100.0
-cefuroxime,2023-10,462.0
-cefuroxime,2023-11,120.0
-cefuroxime,2025-06,174.0
+cefuroxime,2023-09,125.0
+cefuroxime,2023-10,577.0
+cefuroxime,2023-11,135.0
+cefuroxime,2024-01,430.0
+cefuroxime,2024-02,325.0
+cefuroxime,2024-03,325.0
+cefuroxime,2024-04,50.0
+cefuroxime,2024-05,320.0
+cefuroxime,2024-06,105.0
+cefuroxime,2024-07,225.0
+cefuroxime,2024-08,650.0
+cefuroxime,2024-09,100.0
+cefuroxime,2024-10,300.0
+cefuroxime,2024-11,475.0
+cefuroxime,2024-12,75.0
+cefuroxime,2025-01,80.0
+cefuroxime,2025-02,60.0
+cefuroxime,2025-03,60.0
+cefuroxime,2025-05,120.0
+cefuroxime,2025-06,234.0
+cefuroxime,2025-09,1000.0
+cefuroxime,2025-10,100.0
 cefuroxime,2025-11,100.0
-cefuroxime,2025-12,1750.0
+cefuroxime,2025-12,150.0
+cefuroxime,2026-01,250.0
+cefuroxime,2026-02,250.0
+cefuroxime,2026-08,501.0
+cefuroxime,2026-09,9.0
+celecoxib,2017-01,2.0
+celecoxib,2017-02,3.0
+celecoxib,2017-03,90.0
+celecoxib,2017-04,10.0
+celecoxib,2018-05,15.0
 celecoxib,2018-06,2.0
 celecoxib,2018-08,3.0
 celecoxib,2018-10,1.2
 celecoxib,2018-12,2.1
-celecoxib,2019-01,2.0
+celecoxib,2019-01,22.0
+celecoxib,2019-04,15.0
+celecoxib,2019-05,15.0
+celecoxib,2019-07,75.0
+celecoxib,2019-08,5.0
+celecoxib,2019-09,15.0
+celecoxib,2020-01,50.0
+celecoxib,2020-02,70.0
+celecoxib,2020-03,65.0
+celecoxib,2020-04,25.0
+celecoxib,2020-05,250.0
+celecoxib,2020-06,210.0
+celecoxib,2020-07,35.0
+celecoxib,2020-08,25.0
+celecoxib,2020-09,20.0
+celecoxib,2020-10,33.8
+celecoxib,2020-11,10.0
+celecoxib,2020-12,15.0
+celecoxib,2021-01,10.0
+celecoxib,2021-03,35.0
+celecoxib,2021-07,70.0
+celecoxib,2021-09,35.0
+celecoxib,2021-10,70.0
+celecoxib,2022-05,100.0
+celecoxib,2022-07,10.0
 celecoxib,2023-05,15.0
 celecoxib,2023-06,25.0
 celecoxib,2023-08,50.0
@@ -1380,45 +1534,59 @@ celecoxib,2023-09,2.0
 celecoxib,2024-03,2.0
 celecoxib,2024-05,2.0
 celecoxib,2024-06,5.0
-celecoxib,2026-02,11001.0
-celecoxib,2026-04,7000.0
-celecoxib,2026-05,22700.0
-celecoxib,2026-06,20910.0
-celecoxib,2026-07,9100.0
-celecoxib,2026-08,3000.0
-celecoxib,2026-09,17700.0
+celecoxib,2025-06,37.0
+celecoxib,2025-07,30.0
+celecoxib,2025-08,10.0
+celecoxib,2025-09,20.0
+celecoxib,2025-12,85.0
 cetirizine,2017-01,50.0
 cetirizine,2017-02,18.0
 cetirizine,2017-03,34.0
 cetirizine,2017-04,12.0
-cetirizine,2018-11,2.0
-cetirizine,2019-07,30.0
-cetirizine,2019-08,40.0
-cetirizine,2020-06,40.0
-cetirizine,2020-07,120.0
+cetirizine,2018-04,60.0
+cetirizine,2018-06,72.0
+cetirizine,2018-07,54.0
+cetirizine,2018-08,15.0
+cetirizine,2018-10,45.0
+cetirizine,2018-11,26.0
+cetirizine,2018-12,50.0
+cetirizine,2019-01,50.0
+cetirizine,2019-03,74.0
+cetirizine,2019-04,86.0
+cetirizine,2019-05,571.0
+cetirizine,2019-07,80.0
+cetirizine,2019-08,210.0
+cetirizine,2020-01,765.0
+cetirizine,2020-02,35.0
+cetirizine,2020-03,-40.0
+cetirizine,2020-04,60.0
+cetirizine,2020-05,770.0
+cetirizine,2020-06,75.0
+cetirizine,2020-07,145.0
 cetirizine,2020-08,70.0
-cetirizine,2020-10,10.0
+cetirizine,2020-10,9.8
 cetirizine,2020-11,288.0
-cetirizine,2020-12,72.0
 cetirizine,2021-02,6.0
 cetirizine,2021-04,30.0
-cetirizine,2021-08,80.0
+cetirizine,2021-08,100.0
 cetirizine,2021-09,200.0
 cetirizine,2021-11,20.0
 cetirizine,2021-12,80.0
 cetirizine,2022-02,50.0
-cetirizine,2022-06,72.0
+cetirizine,2022-06,360.0
 cetirizine,2022-09,53.0
 cetirizine,2022-10,20.0
 cetirizine,2023-06,32.0
 cetirizine,2023-08,100.0
+cetirizine,2024-03,25.0
+cetirizine,2024-09,150.0
 cetirizine,2025-02,288.0
 cetirizine,2025-03,30.0
 cetirizine,2025-04,2.0
 cetirizine,2025-06,345.0
 cetirizine,2025-09,136.0
 cetirizine,2025-12,342.0
-cetirizine,2026-06,100.0
+cetirizine,2026-06,50.0
 cetirizine hydrochoride,2022-01,11.0
 cetirizine hydrochoride,2022-03,6.0
 cetirizine hydrochoride,2022-04,1.0
@@ -1446,17 +1614,18 @@ chloramphenicol,2020-03,2.0
 chloramphenicol,2023-06,50.0
 chlorhexidine,2018-03,13.0
 chlorhexidine,2018-05,10.0
-chlorhexidine,2018-10,12.0
+chlorhexidine,2018-10,34.0
 chlorhexidine,2018-11,22.0
-chlorhexidine,2019-01,8.0
+chlorhexidine,2019-01,5.0
 chlorhexidine,2019-02,40.0
 chlorhexidine,2019-03,51.0
 chlorhexidine,2019-04,54.0
 chlorhexidine,2019-05,47.0
-chlorhexidine,2019-06,67.0
+chlorhexidine,2019-06,82.0
 chlorhexidine,2019-07,70.0
 chlorhexidine,2019-08,26.0
 chlorhexidine,2019-09,54.0
+chlorhexidine,2020-02,10.0
 chlorhexidine,2020-04,20.0
 chlorhexidine,2020-06,10.0
 chlorhexidine,2020-10,-9.0
@@ -1521,8 +1690,8 @@ chlorhexidine,2025-12,168.0
 chlorhexidine,2026-02,12.0
 chlorhexidine,2026-05,35.0
 chlorhexidine,2026-06,20.0
-chlorhexidine,2026-07,22.0
-chlorhexidine,2026-08,152.0
+chlorhexidine,2026-07,10.0
+chlorhexidine,2026-08,101.0
 chlorhexidine + ethanol,2024-03,6.0
 chlorhexidine + ethanol,2024-05,6.0
 chlorhexidine + ethanol,2024-08,5.0
@@ -1534,7 +1703,6 @@ chlorhexidine + ethyl alcohol,2019-07,28.0
 chlorphenamine,2023-08,30.0
 chlorphenamine + paracetamol + phenylpropanolamine,2023-02,20.0
 chlorpheniramine,2017-03,90.0
-chlorpheniramine,2019-06,2.0
 chlorpheniramine + phenylephrine,2019-01,18.0
 chlorpheniramine + phenylephrine,2019-04,2.0
 cholecalciferol,2022-01,2.0
@@ -1599,11 +1767,16 @@ ciprofloxacin,2019-01,1000.0
 ciprofloxacin,2019-03,1000.0
 ciprofloxacin,2019-04,3000.0
 ciprofloxacin,2019-05,1630.0
+ciprofloxacin,2022-05,20.0
+ciprofloxacin,2022-06,20.0
 ciprofloxacin,2023-02,117.0
 ciprofloxacin,2023-03,1000.0
 ciprofloxacin,2023-05,405.0
 ciprofloxacin,2023-06,672.0
-ciprofloxacin,2023-10,2.0
+ciprofloxacin,2023-07,50.0
+ciprofloxacin,2023-08,80.0
+ciprofloxacin,2023-09,65.0
+ciprofloxacin,2023-10,12.0
 ciprofloxacin,2024-03,5.0
 ciprofloxacin,2024-06,1000.0
 ciprofloxacin,2024-07,17.0
@@ -1618,33 +1791,41 @@ ciprofloxacin,2025-11,1600.0
 ciprofloxacin,2025-12,540.0
 ciprofloxacin,2026-02,700.0
 ciprofloxacin,2026-04,800.0
+ciprofloxacin,2026-09,12.0
 citicoline,2017-01,20.0
 citicoline,2017-02,21.0
 citicoline,2017-03,2.0
 citicoline,2017-04,3.0
 citicoline,2018-08,4.0
 citicoline,2018-09,5.0
-clarithromycin,2017-03,60.0
-clarithromycin,2019-07,50.0
+citicoline,2026-06,40.0
+clarithromycin,2017-01,20.0
+clarithromycin,2019-07,100.0
 clarithromycin,2020-12,72.0
-clarithromycin,2021-06,3.0
+clarithromycin,2021-06,13.0
 clarithromycin,2023-06,403.0
+clarithromycin,2024-03,50.0
 clarithromycin,2025-06,50.0
 clarithromycin,2025-12,80.0
-clarithromycin,2026-06,250.0
+clarithromycin,2026-06,15.0
+clarithromycin,2026-07,100.0
+clarithromycin,2026-09,50.0
 clindamycin,2019-01,1.0
 clindamycin,2019-02,5.0
 clindamycin,2019-03,30.0
-clindamycin,2019-04,70.0
+clindamycin,2019-04,1075.0
+clindamycin,2019-05,390.0
 clindamycin,2019-06,207.0
 clindamycin,2019-07,200.0
 clindamycin,2020-01,1.0
 clindamycin,2020-02,2.0
-clindamycin,2020-03,50.0
+clindamycin,2020-03,75.0
 clindamycin,2020-04,4.0
 clindamycin,2020-05,58.0
 clindamycin,2020-06,19.0
-clindamycin,2020-10,1.1
+clindamycin,2020-08,65.0
+clindamycin,2020-10,-0.9
+clindamycin,2020-12,75.0
 clindamycin,2021-05,10.0
 clindamycin,2022-03,100.0
 clindamycin,2022-09,156.0
@@ -1664,13 +1845,14 @@ clindamycin,2025-03,3.0
 clindamycin,2025-06,166.0
 clindamycin,2025-08,12.0
 clindamycin,2025-09,3030.0
-clindamycin,2026-02,4680.0
-clindamycin,2026-04,400.0
+clindamycin,2026-02,5210.0
+clindamycin,2026-03,2980.0
+clindamycin,2026-04,540.0
 clindamycin,2026-05,4300.0
-clindamycin,2026-06,100.0
-clindamycin,2026-07,683.0
-clindamycin,2026-08,1300.0
-clindamycin,2026-09,10000.0
+clindamycin,2026-06,5.0
+clindamycin,2026-07,9563.0
+clindamycin,2026-08,1165.0
+clindamycin,2026-09,12000.0
 clindamycin + clotrimazole + metronidazole,2024-06,40.0
 clindamycin + clotrimazole + metronidazole,2026-09,12.0
 clindamyn,2019-01,5.0
@@ -1737,8 +1919,7 @@ clindamyn,2025-12,4.0
 clindamyn,2026-01,15.0
 clobetasol,2025-06,150.0
 clobetasol,2025-12,2.0
-clonidine,2018-10,2.0
-clonidine,2018-11,45.0
+clonidine,2018-10,1.0
 clonidine,2019-01,2.0
 clonidine,2019-03,2.0
 clonidine,2019-04,11.0
@@ -1749,17 +1930,18 @@ clonidine,2019-09,1.0
 clonidine,2020-03,1.0
 clonidine,2020-05,3.0
 clonidine,2020-10,-0.8
-clonidine,2023-06,1.0
-clonidine,2023-08,1.0
-clonidine,2024-09,4.5
-clonidine,2025-02,5.0
-clonidine,2025-03,1.0
-clonidine,2025-09,8.0
-clonidine,2025-12,20.0
-clonidine,2026-05,1000.0
+clonidine,2023-06,6.0
+clonidine,2023-08,6.0
+clonidine,2023-09,60.0
+clonidine,2023-12,10.0
+clonidine,2024-07,50.0
+clonidine,2024-08,10.0
+clonidine,2024-09,135.0
+clonidine,2024-10,10.0
+clonidine,2026-01,5.0
+clonidine,2026-02,10.0
 clonidine,2026-06,1002.0
-clonidine,2026-07,1.0
-clonidine,2026-08,1000.0
+clonidine,2026-07,32.0
 clopidogrel,2017-01,8.0
 clopidogrel,2017-02,3.0
 clopidogrel,2017-03,4.0
@@ -1792,14 +1974,14 @@ clopidogrel,2021-08,13.0
 clopidogrel,2021-09,13.0
 clopidogrel,2021-10,41.0
 clopidogrel,2021-12,13.0
-clopidogrel,2023-02,1600.0
-clopidogrel,2023-05,200.0
-clopidogrel,2023-06,440.0
 clopidogrel,2024-01,2.0
 clopidogrel,2024-03,5.0
 clopidogrel,2024-07,1.0
+clopidogrel,2026-06,6300.0
+clopidogrel,2026-07,2000.0
+clopidogrel,2026-08,6000.0
+clopidogrel,2026-09,5000.0
 clotrimazole + lidocaine,2025-06,200.0
-cloxacillin,2017-03,500.0
 cloxacillin,2018-07,4.0
 cloxacillin,2018-11,102.0
 cloxacillin,2019-01,10.0
@@ -1809,30 +1991,27 @@ cloxacillin,2020-06,150.0
 cloxacillin,2021-04,126.0
 cloxacillin,2021-10,144.0
 cloxacillin,2021-11,388.0
-cloxacillin,2023-02,891.0
+cloxacillin,2023-02,90.0
 cloxacillin,2023-05,10.0
 cloxacillin,2023-06,128.0
 cloxacillin,2025-03,7.0
 cloxacillin,2025-06,101.0
 cloxacillin,2025-12,254.0
-cloxacillin,2026-06,6005.0
-cloxacillin,2026-07,11000.0
-cloxacillin,2026-09,5000.0
 co-amoxiclav,2017-01,208.0
 co-amoxiclav,2017-02,234.0
 co-amoxiclav,2017-03,385.0
 co-amoxiclav,2017-04,1200.0
 co-amoxiclav,2017-11,4.0
 co-amoxiclav,2018-03,146.0
-co-amoxiclav,2018-04,164.0
-co-amoxiclav,2018-05,144.0
+co-amoxiclav,2018-04,284.0
+co-amoxiclav,2018-05,174.0
 co-amoxiclav,2018-06,237.0
 co-amoxiclav,2018-07,155.0
 co-amoxiclav,2018-08,272.0
 co-amoxiclav,2018-09,206.0
-co-amoxiclav,2018-10,76.0
-co-amoxiclav,2018-11,123.0
-co-amoxiclav,2018-12,42.0
+co-amoxiclav,2018-10,106.0
+co-amoxiclav,2018-11,153.0
+co-amoxiclav,2018-12,72.0
 co-amoxiclav,2019-01,20.0
 co-amoxiclav,2019-04,12.0
 co-amoxiclav,2019-05,102.0
@@ -1845,23 +2024,25 @@ co-amoxiclav,2020-03,-5.0
 co-amoxiclav,2020-05,12.0
 co-amoxiclav,2020-08,10.0
 co-amoxiclav,2020-12,100.0
+co-amoxiclav,2021-01,95.0
+co-amoxiclav,2021-02,120.0
 co-amoxiclav,2021-04,11.0
-co-amoxiclav,2021-05,5.0
-co-amoxiclav,2021-07,11.0
-co-amoxiclav,2021-08,8.0
+co-amoxiclav,2021-05,-115.0
+co-amoxiclav,2021-07,6.0
+co-amoxiclav,2021-08,28.0
 co-amoxiclav,2022-01,10.0
 co-amoxiclav,2022-02,79.0
 co-amoxiclav,2022-03,6.0
 co-amoxiclav,2022-04,80.0
-co-amoxiclav,2022-05,42.0
-co-amoxiclav,2022-06,28.0
-co-amoxiclav,2022-07,40.0
+co-amoxiclav,2022-05,375.4
+co-amoxiclav,2022-06,78.0
+co-amoxiclav,2022-07,55.0
 co-amoxiclav,2022-08,10.0
 co-amoxiclav,2022-09,10.0
 co-amoxiclav,2022-10,36.0
 co-amoxiclav,2022-12,56.0
 co-amoxiclav,2023-01,190.0
-co-amoxiclav,2023-02,399.1
+co-amoxiclav,2023-02,799.1
 co-amoxiclav,2023-03,107.4
 co-amoxiclav,2023-04,17.0
 co-amoxiclav,2023-05,285.0
@@ -1902,28 +2083,22 @@ co-amoxiclav,2026-05,80.0
 co-amoxiclav,2026-06,20.0
 co-amoxiclav,2026-07,30.0
 co-amoxiclav,2026-08,110.0
-co-amoxiclav,2026-09,174.0
+co-amoxiclav,2026-09,177.0
 colchicine,2024-02,2.0
 colchicine,2025-06,2.0
 colchicine,2025-08,7.0
 colchicine,2025-09,5.0
 colchicine,2025-12,5.0
-colchicine,2026-02,1000.0
-colchicine,2026-04,4000.0
-colchicine,2026-06,5.0
-colchicine,2026-07,1500.0
-colchicine,2026-08,3000.0
-colchicine,2026-09,2000.0
 cotrimazine,2018-04,60.0
-cotrimazine,2018-06,172.0
-cotrimazine,2018-07,114.0
-cotrimazine,2018-08,75.0
-cotrimazine,2018-09,100.0
+cotrimazine,2018-06,82.0
+cotrimazine,2018-07,60.0
+cotrimazine,2018-08,21.0
+cotrimazine,2018-09,10.0
 cotrimazine,2018-10,45.0
-cotrimazine,2018-11,64.0
-cotrimazine,2019-03,60.0
-cotrimazine,2019-04,40.0
-cotrimazine,2019-09,10.0
+cotrimazine,2018-11,28.0
+cotrimazine,2019-03,6.0
+cotrimazine,2019-04,4.0
+cotrimazine,2019-09,1.0
 cotrimazine,2020-01,42.0
 cotrimazine,2020-06,30.0
 cotrimazine,2020-07,74.0
@@ -1938,7 +2113,10 @@ cotrimazine,2022-07,50.0
 cotrimazine,2023-03,50.0
 cotrimazine,2023-04,36.0
 cotrimazine,2024-01,30.0
+cotrimoxazole,2018-09,5.0
+cotrimoxazole,2018-10,10.0
 cotrimoxazole,2018-11,9.0
+cotrimoxazole,2019-01,10.0
 cotrimoxazole,2019-04,300.0
 cotrimoxazole,2019-05,250.0
 cotrimoxazole,2019-06,5.0
@@ -1949,36 +2127,37 @@ cotrimoxazole,2025-06,50.0
 cotrimoxazole,2025-12,20.0
 cotrimoxazole,2026-02,15.0
 cotrimoxazole,2026-06,5.0
-cyanocobalamin + pyridoxine + thiamine,2017-02,50.0
-cyanocobalamin + pyridoxine + thiamine,2017-03,10.0
-cyanocobalamin + pyridoxine + thiamine,2017-04,10.0
-cyanocobalamin + pyridoxine + thiamine,2018-03,47.0
-cyanocobalamin + pyridoxine + thiamine,2018-04,429.0
-cyanocobalamin + pyridoxine + thiamine,2018-05,186.0
-cyanocobalamin + pyridoxine + thiamine,2018-06,291.0
-cyanocobalamin + pyridoxine + thiamine,2018-07,87.0
-cyanocobalamin + pyridoxine + thiamine,2018-08,63.0
-cyanocobalamin + pyridoxine + thiamine,2018-09,191.0
-cyanocobalamin + pyridoxine + thiamine,2018-10,164.0
-cyanocobalamin + pyridoxine + thiamine,2018-11,416.0
-cyanocobalamin + pyridoxine + thiamine,2018-12,53.0
-cyanocobalamin + pyridoxine + thiamine,2019-01,146.0
+cyanocobalamin + pyridoxine + thiamine,2018-03,7.0
+cyanocobalamin + pyridoxine + thiamine,2018-04,9.0
+cyanocobalamin + pyridoxine + thiamine,2018-05,16.0
+cyanocobalamin + pyridoxine + thiamine,2018-06,11.0
+cyanocobalamin + pyridoxine + thiamine,2018-07,17.0
+cyanocobalamin + pyridoxine + thiamine,2018-08,23.0
+cyanocobalamin + pyridoxine + thiamine,2018-09,11.0
+cyanocobalamin + pyridoxine + thiamine,2018-10,11.0
+cyanocobalamin + pyridoxine + thiamine,2018-11,6.0
+cyanocobalamin + pyridoxine + thiamine,2018-12,3.0
+cyanocobalamin + pyridoxine + thiamine,2019-01,30.0
 cyanocobalamin + pyridoxine + thiamine,2019-02,11.0
-cyanocobalamin + pyridoxine + thiamine,2019-03,21.0
-cyanocobalamin + pyridoxine + thiamine,2019-04,25.0
+cyanocobalamin + pyridoxine + thiamine,2019-03,7.0
+cyanocobalamin + pyridoxine + thiamine,2019-04,15.0
 cyanocobalamin + pyridoxine + thiamine,2019-05,1.0
 cyanocobalamin + pyridoxine + thiamine,2019-06,4.0
 cyanocobalamin + pyridoxine + thiamine,2019-07,2.0
 cyanocobalamin + pyridoxine + thiamine,2019-08,1.6
-cyanocobalamin + pyridoxine + thiamine,2020-03,300.0
-cyanocobalamin + pyridoxine + thiamine,2020-05,50.0
-cyanocobalamin + pyridoxine + thiamine,2021-11,10.0
+cyanocobalamin + pyridoxine + thiamine,2021-03,25.0
+cyanocobalamin + pyridoxine + thiamine,2021-04,20.0
+cyanocobalamin + pyridoxine + thiamine,2021-06,50.0
+cyanocobalamin + pyridoxine + thiamine,2021-07,250.0
+cyanocobalamin + pyridoxine + thiamine,2021-11,50.0
+cyanocobalamin + pyridoxine + thiamine,2022-01,661.5
+cyanocobalamin + pyridoxine + thiamine,2022-06,15.0
+cyanocobalamin + pyridoxine + thiamine,2022-09,50.0
 cyanocobalamin + pyridoxine + thiamine,2023-01,4000.0
-cyanocobalamin + pyridoxine + thiamine,2023-02,300.0
-cyanocobalamin + pyridoxine + thiamine,2025-06,150.0
+cyanocobalamin + pyridoxine + thiamine,2023-02,450.0
+cyanocobalamin + pyridoxine + thiamine,2025-06,750.0
 cyanocobalamin + pyridoxine + thiamine,2025-09,200.0
 cyanocobalamin + pyridoxine + thiamine,2026-07,20.0
-cyanocobalamin + pyridoxine + thiamine,2026-08,35.0
 cyanocobalamin. + pyridoxine + thiamine,2026-07,200.0
 dapagliflozin,2026-06,15.0
 dexamethasone,2018-11,8.0
@@ -2000,12 +2179,15 @@ dexamethasone,2020-12,40.0
 dexamethasone,2021-03,5.0
 dexamethasone,2021-07,1.0
 dexamethasone,2021-08,2.0
-dexamethasone,2021-11,20.0
+dexamethasone,2021-10,500.0
+dexamethasone,2021-11,170.0
+dexamethasone,2021-12,15.0
+dexamethasone,2023-05,150.0
 dexamethasone,2025-04,1.0
-dexamethasone,2025-10,20.0
-dexamethasone,2025-12,150.0
+dexamethasone,2025-12,50.0
 dexamethasone,2026-01,110.0
 dexamethasone,2026-02,50.0
+dexamethasone,2026-04,390.0
 dexamethasone,2026-05,500.0
 dexamethasone,2026-06,30.0
 dexamethasone,2026-07,6.0
@@ -2044,10 +2226,10 @@ dibasic heptahydrate + monobasic,2026-08,20.0
 diclofenac,2017-03,20.0
 diclofenac,2018-06,10.0
 diclofenac,2018-07,7.0
-diclofenac,2018-08,15.0
-diclofenac,2018-09,5.0
-diclofenac,2018-10,10.0
-diclofenac,2018-11,11.0
+diclofenac,2018-08,40.0
+diclofenac,2018-09,80.0
+diclofenac,2018-10,15.0
+diclofenac,2018-11,16.0
 diclofenac,2021-10,38.0
 diclofenac,2021-11,40.0
 diclofenac,2021-12,40.0
@@ -2057,19 +2239,47 @@ diclofenac,2022-04,20.0
 diclofenac,2022-05,36.0
 diclofenac,2022-06,40.0
 diclofenac,2022-07,12.0
+diclofenac,2024-01,50.0
+diclofenac,2024-02,100.0
+diclofenac,2024-03,25.0
+diclofenac,2024-05,80.0
+diclofenac,2024-06,50.0
+diclofenac,2024-07,50.0
+diclofenac,2024-08,125.0
+diclofenac,2024-09,25.0
+diclofenac,2024-10,75.0
+diclofenac,2024-11,75.0
+diclofenac,2024-12,75.0
+diclofenac,2025-01,35.0
+diclofenac,2025-02,150.0
+diclofenac,2025-04,65.0
+diclofenac,2025-05,90.0
+diclofenac,2025-06,65.0
+diclofenac,2025-07,55.0
+diclofenac,2025-08,75.0
+diclofenac,2025-09,75.0
+diclofenac,2025-10,100.0
+diclofenac,2025-11,100.0
+diclofenac,2025-12,250.0
+diclofenac,2026-06,25.0
 dicycloverine,2017-03,10.0
 dicycloverine,2019-04,50.0
-dicycloverine,2023-02,10.0
-dicycloverine,2023-05,10.0
+dicycloverine,2020-05,144.0
+dicycloverine,2022-02,10.0
+dicycloverine,2022-04,10.0
+dicycloverine,2022-05,10.0
+dicycloverine,2022-06,144.0
 dicycloverine,2023-08,50.0
 dicycloverine,2024-03,6.0
 dicycloverine,2025-04,4.0
 dicycloverine,2026-06,20.0
 digoxin,2017-03,500.0
+digoxin,2017-04,10.0
 digoxin,2019-07,40.0
 digoxin,2021-10,10.0
 digoxin,2023-02,4.1
 digoxin,2024-03,50.0
+digoxin,2024-09,150.0
 digoxin,2024-11,2.0
 digoxin,2025-01,2.0
 digoxin,2025-06,14.0
@@ -2079,61 +2289,54 @@ digoxin,2026-02,20.0
 digoxin,2026-06,5.0
 digoxin,2026-07,410.0
 digoxin,2026-09,800.0
-diphenhydramine,2017-03,500.0
-diphenhydramine,2018-11,9.0
+diphenhydramine,2017-03,770.0
 diphenhydramine,2019-03,144.0
 diphenhydramine,2019-04,50.0
 diphenhydramine,2019-07,50.0
 diphenhydramine,2019-08,72.0
+diphenhydramine,2020-05,150.0
+diphenhydramine,2020-06,25.0
+diphenhydramine,2020-10,100.0
 diphenhydramine,2020-12,5.0
-diphenhydramine,2022-02,2.0
-diphenhydramine,2022-03,5.0
-diphenhydramine,2022-04,2.0
+diphenhydramine,2021-06,25.0
 diphenhydramine,2022-05,10.0
 diphenhydramine,2022-06,85.0
-diphenhydramine,2022-09,8.0
 diphenhydramine,2023-02,80.0
-diphenhydramine,2023-05,2.0
 diphenhydramine,2023-06,10.0
 diphenhydramine,2023-07,30.0
-diphenhydramine,2023-08,60.0
-diphenhydramine,2024-01,2.0
-diphenhydramine,2024-03,5.0
-diphenhydramine,2024-06,10.0
+diphenhydramine,2023-08,50.0
 diphenhydramine,2025-12,30.0
-diphenhydramine .,2025-02,103.0
-diphenhydramine .,2025-03,5.0
-diphenhydramine .,2025-06,50.0
-diphenhydramine .,2025-08,60.0
-diphenhydramine .,2025-09,50.0
-diphenhydramine .,2025-11,127.0
-diphenhydramine .,2025-12,12.0
-diphenhydramine .,2026-02,940.0
-diphenhydramine .,2026-03,300.0
+diphenhydramine,2026-06,100.0
+diphenhydramine .,2024-08,50.0
+diphenhydramine .,2024-10,500.0
+diphenhydramine .,2026-02,1190.0
+diphenhydramine .,2026-03,550.0
 diphenhydramine .,2026-04,650.0
 diphenhydramine .,2026-05,720.0
 diphenhydramine .,2026-06,1000.0
 diphenhydramine .,2026-07,708.0
 diphenhydramine .,2026-09,1123.0
 dl-camphor + l-menthol + methyl salicylate + tocopherol,2025-10,21.0
+dobutamine,2017-03,20.0
 dobutamine,2018-08,50.0
 dobutamine,2019-04,20.0
 dobutamine,2019-06,20.0
 dobutamine,2019-07,20.0
 dobutamine,2023-04,10.0
 dobutamine,2023-06,10.0
+dobutamine,2023-08,40.0
 dobutamine,2024-01,10.0
 dobutamine,2025-04,10.0
 dobutamine,2025-06,16.0
-dobutamine,2025-12,1.0
+dobutamine,2025-12,5.0
 dobutamine,2026-02,20.0
 dobutamine,2026-05,28.0
 dobutamine,2026-07,400.0
 dobutamine,2026-09,100.0
-domperidone,2018-10,30.0
-domperidone,2018-11,20.0
+domperidone,2018-10,15.0
+domperidone,2018-11,70.0
 domperidone,2019-03,40.0
-domperidone,2019-04,200.0
+domperidone,2019-04,100.0
 domperidone,2019-06,8.0
 domperidone,2019-07,60.0
 domperidone,2019-08,40.0
@@ -2147,6 +2350,8 @@ domperidone,2023-02,23.0
 domperidone,2023-05,32.0
 domperidone,2023-06,12.0
 domperidone,2025-12,75.0
+domperidone,2026-06,10.0
+domperidone,2026-08,3.0
 dopamine,2018-04,10.0
 dopamine,2019-06,5.0
 dopamine,2023-10,40.0
@@ -2155,20 +2360,20 @@ dopamine,2024-09,40.0
 dopamine,2024-10,20.0
 dopamine,2024-11,60.0
 dopamine,2024-12,64.0
-dopamine,2026-02,50.0
-dopamine,2026-04,313.0
-dopamine,2026-05,50.0
-dopamine,2026-09,10.0
+dopamine,2026-04,13.0
 doxofylline,2018-03,7.2
 doxofylline,2018-04,14.0
 doxofylline,2019-01,1.0
 doxofylline,2019-02,1.0
 doxofylline,2019-08,1.0
 doxofylline,2020-06,1.0
-doxycycline,2025-06,140.0
-doxycycline,2025-09,20.0
-doxycycline,2025-12,2.0
-doxycycline,2026-09,1005.0
+doxycycline,2022-05,1.0
+doxycycline,2022-06,1000.0
+doxycycline,2023-02,10.0
+doxycycline,2023-05,500.0
+doxycycline,2023-11,50.0
+doxycycline,2024-06,100.0
+doxycycline,2024-08,300.0
 dried ferrous,2018-03,15.0
 dried ferrous,2018-04,30.0
 dried ferrous,2018-05,11.0
@@ -2259,7 +2464,7 @@ dried ferrous,2025-10,10.0
 dried ferrous,2025-11,19.0
 dried ferrous,2025-12,10.0
 dried ferrous,2026-01,10.0
-dried ferrous,2026-03,5.0
+dried ferrous,2026-03,1505.0
 dried ferrous,2026-04,7.0
 dried ferrous,2026-05,10.0
 dried ferrous,2026-06,17.0
@@ -2267,14 +2472,8 @@ dried ferrous,2026-07,9.0
 dried ferrous,2026-08,5.0
 dried ferrous,2026-09,5.0
 dydrogesterone,2020-12,200.0
-dydrogesterone,2023-01,11.2
-dydrogesterone,2023-02,20.0
-enalapril,2017-03,500.0
 enalapril,2019-04,4.0
-enalapril,2023-05,500.0
-enalapril,2023-06,400.0
-enalapril,2025-06,8.0
-enalapril,2025-09,28.0
+enalapril,2023-05,5.0
 enoxaparin,2021-10,285.0
 enoxaparin,2021-11,950.0
 enoxaparin,2022-02,300.0
@@ -2305,28 +2504,42 @@ eperisone,2026-07,3600.0
 eperisone,2026-08,1000.0
 eperisone,2026-09,4400.0
 epinephrine,2017-03,20.0
-epinephrine,2020-01,275.0
-epinephrine,2020-02,350.0
-epinephrine,2020-03,200.0
-epinephrine,2020-04,350.0
-epinephrine,2020-05,50.0
-epinephrine,2020-06,400.0
-epinephrine,2020-08,50.0
-epinephrine,2020-09,520.0
-epinephrine,2020-10,260.0
-epinephrine,2020-11,230.0
-epinephrine,2020-12,700.0
-epinephrine,2024-11,12.0
-epinephrine,2025-01,12.0
-epinephrine,2025-02,11.0
-epinephrine,2025-03,32.0
-epinephrine,2025-06,10.0
-epinephrine,2025-09,40.0
-epinephrine,2025-12,20.0
+epinephrine,2018-08,33.3
+epinephrine,2021-01,175.0
+epinephrine,2021-02,250.0
+epinephrine,2021-03,105.0
+epinephrine,2021-04,315.0
+epinephrine,2021-05,125.0
+epinephrine,2021-06,160.0
+epinephrine,2021-07,130.0
+epinephrine,2021-08,225.0
+epinephrine,2021-09,40.0
+epinephrine,2021-10,215.0
+epinephrine,2021-11,355.0
+epinephrine,2021-12,220.0
+epinephrine,2023-01,150.0
+epinephrine,2023-02,850.0
+epinephrine,2023-03,90.0
+epinephrine,2023-04,30.0
+epinephrine,2023-05,60.0
+epinephrine,2023-06,240.0
+epinephrine,2024-01,250.0
+epinephrine,2024-03,50.0
+epinephrine,2024-04,30.0
+epinephrine,2024-07,350.0
+epinephrine,2024-08,180.0
+epinephrine,2024-09,200.0
+epinephrine,2024-11,400.0
+epinephrine,2024-12,450.0
+epinephrine,2025-01,390.0
+epinephrine,2025-02,110.0
+epinephrine,2026-01,50.0
+epinephrine,2026-02,1350.0
+epinephrine,2026-03,40.0
 epinephrine,2026-04,200.0
-epinephrine + lidocaine,2025-06,8.0
-epinephrine + lidocaine,2025-10,8.0
-epinephrine + lidocaine,2025-12,4.0
+epinephrine + lidocaine,2025-06,400.0
+epinephrine + lidocaine,2025-10,400.0
+epinephrine + lidocaine,2025-12,200.0
 epinephrine + lidocaine,2026-02,2100.0
 epinephrine + lidocaine,2026-03,200.0
 epinephrine + lidocaine,2026-04,300.0
@@ -2355,13 +2568,11 @@ erythromycin,2023-01,58.0
 erythromycin,2023-02,144.0
 erythromycin,2023-03,36.0
 erythromycin,2023-05,2000.0
-erythromycin,2023-06,58.0
-erythromycin,2023-08,3.0
-erythromycin,2026-02,100.0
+erythromycin,2023-06,22.0
 erythromycin,2026-04,70.0
 erythromycin,2026-05,250.0
 erythromycin,2026-06,24.0
-erythromycin,2026-07,40.0
+erythromycin,2026-07,30.0
 erythromycin,2026-08,15.0
 erythromycin,2026-09,250.0
 escitalopram,2026-08,150.0
@@ -2377,8 +2588,11 @@ essential amino acids + ketoanalogues,2019-09,10.0
 essential amino acids + ketoanalogues,2020-10,9.0
 essential amino acids + ketoanalogues,2026-01,1.0
 essential amino acids + ketoanalogues,2026-02,2.0
+essential amino acids + ketoanalogues,2026-05,1.0
 ethambutol + isoniazid + pyrazinamide + rifampicin,2020-03,8.0
 ethambutol + isoniazid + pyrazinamide + rifampicin,2020-11,14.0
+ethambutol + isoniazid + pyrazinamide + rifampicin,2021-04,25.0
+ethambutol + isoniazid + pyrazinamide + rifampicin,2021-12,25.0
 ethambutol + isoniazid + pyrazinamide + rifampicin,2025-03,60.0
 ethambutol + isoniazid + pyrazinamide + rifampicin,2025-12,58.0
 ethanol,2022-02,10.0
@@ -2399,11 +2613,27 @@ evening primrose oil,2022-10,11.0
 evening primrose oil,2022-11,7.0
 evening primrose oil,2022-12,7.0
 favipiravir philippine product unverified,2021-07,200.0
-favipiravir philippine product unverified,2021-10,25.0
-febuxostat,2025-02,4.0
+febuxostat,2023-03,150.0
+febuxostat,2023-06,50.0
+febuxostat,2023-08,100.0
+febuxostat,2023-11,10.0
+febuxostat,2024-02,70.0
+febuxostat,2024-03,25.0
+febuxostat,2024-04,150.0
+febuxostat,2024-06,50.0
+febuxostat,2024-07,5.0
+febuxostat,2024-08,140.0
+febuxostat,2024-09,50.0
+febuxostat,2024-11,20.0
+febuxostat,2025-01,150.0
+febuxostat,2025-02,54.0
+febuxostat,2025-04,15.0
+febuxostat,2025-05,60.0
+febuxostat,2025-07,100.0
 febuxostat,2025-08,4.0
+febuxostat,2025-09,15.0
 febuxostat,2026-02,1.0
-febuxostat,2026-03,3.0
+febuxostat,2026-03,88.0
 febuxostat,2026-06,10.0
 fenofibrate,2019-05,1.0
 fenofibrate,2019-07,10.0
@@ -2476,7 +2706,7 @@ ferrous salt,2022-06,65.0
 ferrous salt,2023-01,60.0
 ferrous salt,2023-02,30.0
 ferrous salt,2026-02,1280.0
-ferrous salt,2026-03,30.0
+ferrous salt,2026-03,3030.0
 ferrous salt,2026-07,650.0
 ferrous salt,2026-08,505.0
 ferrous salt,2026-09,1195.0
@@ -2486,7 +2716,6 @@ ferrous sulfate,2018-11,2.0
 ferrous sulfate,2018-12,1.0
 ferrous sulfate,2019-02,1.0
 ferrous sulfate,2019-05,4.0
-ferrous sulfate,2021-09,5.0
 ferrous sulfate,2023-05,2.0
 ferrous sulfate + folic acid,2025-04,2.0
 ferrous sulfate + folic acid,2026-06,1.0
@@ -2509,44 +2738,43 @@ folic acid,2023-04,10.0
 folic acid,2024-10,20.0
 folic acid,2025-04,2.0
 folic acid,2025-09,5.0
-folic acid,2026-04,17.0
-folic acid,2026-06,15.0
-folic acid,2026-07,10.0
-folic acid,2026-08,7.0
-folic acid,2026-09,20.0
 folic acid + iron,2019-04,40.0
-folic acid + iron,2020-01,2.0
-folic acid + iron,2020-02,1.0
-folic acid + iron,2020-04,2.0
-folic acid + iron,2020-06,56.0
-folic acid + iron,2020-07,14.0
-folic acid + iron,2020-08,7.0
-folic acid + iron,2020-10,14.0
-folic acid + iron,2020-11,2.0
-folic acid + iron,2022-01,7.0
-folic acid + iron,2022-03,7.0
-folic acid + iron,2022-06,1.0
-folic acid + iron,2022-07,1.0
-folic acid + iron,2022-09,1.0
-folic acid + iron,2024-01,14.0
-folic acid + iron,2024-02,20.2
-folic acid + iron,2024-04,7.0
-folic acid + iron,2024-05,7.0
-folic acid + iron,2024-06,10.0
-folic acid + iron,2025-03,14.0
-folic acid + iron,2025-04,14.0
-folic acid + iron,2025-05,21.0
-folic acid + iron,2025-06,14.0
-folic acid + iron,2025-07,14.0
-folic acid + iron,2025-08,21.0
-folic acid + iron,2025-09,14.0
-folic acid + iron,2025-10,7.0
-folic acid + iron,2025-11,15.0
-folic acid + iron,2025-12,14.0
-folic acid + iron,2026-01,17.0
-folic acid + iron,2026-02,21.0
-folic acid + iron,2026-03,14.0
-folic acid + iron,2026-04,7.0
+folic acid + iron,2020-01,10.0
+folic acid + iron,2020-02,5.0
+folic acid + iron,2020-04,10.0
+folic acid + iron,2020-06,280.0
+folic acid + iron,2020-07,70.0
+folic acid + iron,2020-08,35.0
+folic acid + iron,2020-10,70.0
+folic acid + iron,2020-11,10.0
+folic acid + iron,2022-01,35.0
+folic acid + iron,2022-03,35.0
+folic acid + iron,2022-06,5.0
+folic acid + iron,2022-07,5.0
+folic acid + iron,2022-09,5.0
+folic acid + iron,2023-08,30.0
+folic acid + iron,2024-01,70.0
+folic acid + iron,2024-02,100.8
+folic acid + iron,2024-04,35.0
+folic acid + iron,2024-05,35.0
+folic acid + iron,2024-06,50.0
+folic acid + iron,2025-03,70.0
+folic acid + iron,2025-04,70.0
+folic acid + iron,2025-05,105.0
+folic acid + iron,2025-06,70.0
+folic acid + iron,2025-07,70.0
+folic acid + iron,2025-08,105.0
+folic acid + iron,2025-09,70.0
+folic acid + iron,2025-10,35.0
+folic acid + iron,2025-11,75.0
+folic acid + iron,2025-12,70.0
+folic acid + iron,2026-01,85.0
+folic acid + iron,2026-02,105.0
+folic acid + iron,2026-03,70.0
+folic acid + iron,2026-04,35.0
+folic acid + iron,2026-05,35.0
+folic acid + iron,2026-07,35.0
+folic acid + iron,2026-08,35.0
 folic acid + iron + multivitamins,2018-03,30.0
 folic acid + iron + multivitamins,2018-04,7.0
 folic acid + iron + multivitamins,2018-06,8.0
@@ -2557,26 +2785,33 @@ folic acid + iron + multivitamins,2018-11,1.0
 folic acid + iron + multivitamins,2018-12,7.0
 folic acid + iron + multivitamins,2022-06,9.0
 folic acid + iron zinc,2024-09,3.0
-furosemide,2017-03,600.0
+furosemide,2017-03,1400.0
 furosemide,2018-04,10.0
 furosemide,2018-05,97.0
 furosemide,2018-06,61.0
 furosemide,2018-07,191.0
-furosemide,2018-08,6.0
-furosemide,2018-09,1.0
-furosemide,2018-12,20.0
-furosemide,2019-01,19.0
-furosemide,2019-04,40.0
+furosemide,2018-08,36.0
+furosemide,2018-09,11.0
+furosemide,2018-10,105.0
+furosemide,2018-11,205.0
+furosemide,2018-12,155.0
+furosemide,2019-01,39.0
+furosemide,2019-02,55.0
+furosemide,2019-03,210.0
+furosemide,2019-04,400.0
 furosemide,2019-05,40.0
 furosemide,2019-06,20.0
-furosemide,2019-07,24.0
-furosemide,2020-01,25.0
+furosemide,2019-07,29.0
+furosemide,2019-08,50.0
+furosemide,2020-01,40.0
 furosemide,2020-02,102.0
-furosemide,2020-05,30.0
+furosemide,2020-03,160.0
+furosemide,2020-05,580.0
 furosemide,2020-06,5.0
 furosemide,2020-07,5.0
 furosemide,2020-09,10.0
-furosemide,2020-11,10.0
+furosemide,2020-10,-103.0
+furosemide,2020-11,510.0
 furosemide,2021-04,15.0
 furosemide,2021-07,10.0
 furosemide,2021-11,3.0
@@ -2609,14 +2844,14 @@ furosemide,2025-09,1414.0
 furosemide,2025-11,870.0
 furosemide,2025-12,60.0
 furosemide,2026-01,100.0
-furosemide,2026-02,3330.0
-furosemide,2026-03,3930.0
-furosemide,2026-04,13900.0
-furosemide,2026-05,2560.0
-furosemide,2026-06,11250.0
-furosemide,2026-07,250.0
-furosemide,2026-08,9000.0
-furosemide,2026-09,9000.0
+furosemide,2026-02,1030.0
+furosemide,2026-03,36600.0
+furosemide,2026-04,139200.0
+furosemide,2026-05,25600.0
+furosemide,2026-06,47505.0
+furosemide,2026-07,2500.0
+furosemide,2026-08,90002.0
+furosemide,2026-09,90500.0
 fusidic acid,2025-06,1000.0
 gabapentin,2026-04,200.0
 gentamicin,2017-03,80.0
@@ -2625,17 +2860,12 @@ gentamicin,2021-03,7.0
 gentamicin,2021-04,3.0
 gentamicin,2021-10,400.0
 gentamicin,2021-11,5.0
-gentamicin,2022-01,45.0
-gentamicin,2022-02,5.0
-gentamicin,2022-03,2.0
-gentamicin,2022-04,80.0
-gentamicin,2022-05,9.0
-gentamicin,2022-06,11.0
-gentamicin,2022-07,3.0
-gentamicin,2022-08,3.0
-gentamicin,2022-09,15.0
-gentamicin,2022-11,12.0
-gentamicin,2022-12,15.0
+gentamicin,2023-01,20.0
+gentamicin,2023-02,138.0
+gentamicin,2023-03,7.0
+gentamicin,2023-04,7.0
+gentamicin,2023-05,7.0
+gentamicin,2023-06,113.0
 gentamicin,2025-02,10.0
 gentamicin,2025-06,30.0
 glibenclamide,2019-04,45.0
@@ -2651,16 +2881,18 @@ glibenclamide,2022-04,1.0
 glibenclamide,2022-07,1.0
 glibenclamide,2023-02,10.0
 glibenclamide,2023-09,60.0
-gliclazide,2018-03,5.0
 gliclazide,2021-08,167.0
+gliclazide,2022-01,5.0
+gliclazide,2022-05,10.0
+gliclazide,2023-01,4.0
 gliclazide,2023-02,600.0
 gliclazide,2023-06,55.0
 gliclazide,2023-08,5.0
 gliclazide,2024-07,1.0
-gliclazide,2024-09,1.0
+gliclazide,2024-09,16.0
 gliclazide,2025-03,1.0
-gliclazide,2025-12,27.0
-gliclazide,2026-06,10.0
+gliclazide,2025-12,10.0
+gliclazide,2026-06,30.0
 guaifenesin,2019-05,375.0
 guaifenesin + salbutamol,2017-01,211.0
 guaifenesin + salbutamol,2017-02,147.0
@@ -2804,26 +3036,73 @@ human albumin,2026-04,400.0
 human albumin,2026-07,1096.0
 human normal immunoglobulin,2017-04,1.0
 hydralazine,2017-03,50.0
-hydralazine,2018-10,300.0
+hydralazine,2018-10,120.0
 hydralazine,2019-01,410.0
-hydralazine,2019-03,785.0
-hydralazine,2019-06,30.0
-hydralazine,2019-08,250.0
-hydralazine,2019-09,30.0
-hydralazine,2026-02,60.0
-hydralazine,2026-03,30.0
-hydralazine,2026-04,70.0
+hydralazine,2019-03,815.0
+hydralazine,2019-04,10.0
+hydralazine,2019-05,50.0
+hydralazine,2019-06,60.0
+hydralazine,2019-08,430.0
+hydralazine,2019-09,130.0
+hydralazine,2020-01,110.0
+hydralazine,2020-02,70.0
+hydralazine,2020-06,30.0
+hydralazine,2020-08,70.0
+hydralazine,2021-03,30.0
+hydralazine,2021-08,20.0
+hydralazine,2021-12,10.0
+hydralazine,2022-01,10.0
+hydralazine,2022-03,20.0
+hydralazine,2022-08,100.0
+hydralazine,2022-10,60.0
+hydralazine,2022-11,20.0
+hydralazine,2023-06,100.0
+hydralazine,2023-07,20.0
+hydralazine,2023-12,20.0
+hydralazine,2024-01,10.0
+hydralazine,2024-02,20.0
+hydralazine,2024-03,25.0
+hydralazine,2024-07,10.0
+hydralazine,2024-08,10.0
+hydralazine,2024-09,40.0
+hydralazine,2024-12,20.0
+hydralazine,2025-03,11.0
+hydralazine,2025-04,50.0
+hydralazine,2025-05,2.0
+hydralazine,2025-06,9.0
+hydralazine,2025-08,50.0
+hydralazine,2025-09,30.0
+hydralazine,2025-12,6.0
 hydrochlorothiazide,2017-03,60.0
 hydrochlorothiazide,2017-04,10.0
 hydrochlorothiazide,2024-07,1.0
-hydrochlorothiazide + losartan,2023-06,2.0
-hydrochlorothiazide + losartan,2024-01,20.0
-hydrochlorothiazide + losartan,2024-02,40.0
-hydrochlorothiazide + losartan,2024-03,30.0
-hydrochlorothiazide + losartan,2024-04,20.0
-hydrochlorothiazide + losartan,2024-06,30.0
-hydrochlorothiazide + losartan,2024-07,10.0
-hydrochlorothiazide + losartan,2026-02,5.0
+hydrochlorothiazide + losartan,2018-03,5.0
+hydrochlorothiazide + losartan,2018-04,15.0
+hydrochlorothiazide + losartan,2018-05,10.0
+hydrochlorothiazide + losartan,2018-08,5.0
+hydrochlorothiazide + losartan,2018-11,5.0
+hydrochlorothiazide + losartan,2019-01,15.0
+hydrochlorothiazide + losartan,2019-03,15.0
+hydrochlorothiazide + losartan,2019-06,15.0
+hydrochlorothiazide + losartan,2019-07,20.0
+hydrochlorothiazide + losartan,2019-08,25.0
+hydrochlorothiazide + losartan,2023-06,35.0
+hydrochlorothiazide + losartan,2023-07,20.0
+hydrochlorothiazide + losartan,2023-09,120.0
+hydrochlorothiazide + losartan,2023-10,15.0
+hydrochlorothiazide + losartan,2023-11,20.0
+hydrochlorothiazide + losartan,2024-09,12.0
+hydrochlorothiazide + losartan,2024-10,8.0
+hydrochlorothiazide + losartan,2024-11,20.0
+hydrochlorothiazide + losartan,2024-12,3.0
+hydrochlorothiazide + losartan,2025-01,46.0
+hydrochlorothiazide + losartan,2025-02,15.0
+hydrochlorothiazide + losartan,2025-04,5.0
+hydrochlorothiazide + losartan,2025-05,45.0
+hydrochlorothiazide + losartan,2025-06,1.0
+hydrochlorothiazide + losartan,2025-07,35.0
+hydrochlorothiazide + losartan,2025-08,5.0
+hydrochlorothiazide + losartan,2025-09,59.0
 hydrochlorothiazide + losartan,2026-06,17.0
 hydrocortisone,2018-06,14.0
 hydrocortisone,2019-04,20.0
@@ -2833,10 +3112,12 @@ hydrocortisone,2020-01,5.0
 hydrocortisone,2020-02,117.0
 hydrocortisone,2020-05,125.0
 hydrocortisone,2020-06,60.0
+hydrocortisone,2021-02,5.0
+hydrocortisone,2021-10,15.0
+hydrocortisone,2021-11,15.0
 hydrocortisone,2022-01,5.0
 hydrocortisone,2022-04,10.0
 hydrocortisone,2022-05,5.0
-hydrocortisone,2023-01,4500.0
 hydrocortisone,2023-02,25.0
 hydrocortisone,2024-03,7.0
 hydrocortisone,2024-07,4.0
@@ -2850,14 +3131,14 @@ hydrocortisone,2025-07,300.0
 hydrocortisone,2025-09,400.0
 hydrocortisone,2025-11,370.0
 hydrocortisone,2025-12,170.0
-hydrocortisone,2026-02,12500.0
-hydrocortisone,2026-03,4680.0
-hydrocortisone,2026-04,1400.0
-hydrocortisone,2026-05,8000.0
-hydrocortisone,2026-07,600.0
-hydrocortisone,2026-09,650.0
+hydrocortisone,2026-02,271.0
+hydrocortisone,2026-03,2430.0
+hydrocortisone,2026-04,809.0
+hydrocortisone,2026-05,1700.0
+hydrocortisone,2026-06,4800.0
+hydrocortisone,2026-07,3400.0
+hydrocortisone,2026-09,3.0
 hydrogen peroxide,2024-07,1440.0
-hydrogen peroxide,2026-05,8.0
 hydroxyzine,2023-10,7.0
 hydroxyzine,2023-12,26.0
 hydroxyzine,2024-01,3.0
@@ -2871,25 +3152,35 @@ hydroxyzine,2025-03,1.0
 hydroxyzine,2025-04,10.0
 hydroxyzine,2025-05,2.0
 hydroxyzine,2025-09,3.0
-hyoscine,2018-11,810.0
+hyoscine,2018-11,675.0
+hyoscine,2019-05,250.0
+hyoscine,2019-06,100.0
+hyoscine,2019-08,25.0
+hyoscine,2019-09,75.0
 hyoscine,2022-01,250.0
 hyoscine,2022-05,250.0
 hyoscine,2023-03,60.0
-hyoscine,2023-05,1.0
 hyoscine,2023-06,360.0
 hyoscine,2025-10,1500.0
 hyoscine,2025-11,4600.0
 hyoscine,2025-12,50.0
 hyoscine,2026-02,3600.0
-hyoscine,2026-03,700.0
-hyoscine,2026-07,7000.0
+hyoscine,2026-03,1700.0
+hyoscine,2026-04,1170.0
+hyoscine,2026-05,1000.0
+hyoscine,2026-06,80.0
+hyoscine,2026-07,10600.0
 hyoscine + paracetamol,2023-02,50.0
 hyoscine butylbromide,2019-05,6.0
 hyoscine butylbromide,2019-07,1000.0
-hyoscine butylbromide,2024-09,100.0
-hyoscine butylbromide,2024-12,30.0
-hyoscine butylbromide,2025-01,30.0
-hyoscine butylbromide,2025-02,9.0
+hyoscine butylbromide,2022-10,1250.0
+hyoscine butylbromide,2022-11,1000.0
+hyoscine butylbromide,2022-12,2500.0
+hyoscine butylbromide,2023-01,545.0
+hyoscine butylbromide,2024-09,1000.0
+hyoscine butylbromide,2024-12,300.0
+hyoscine butylbromide,2025-01,300.0
+hyoscine butylbromide,2025-02,90.0
 hyoscine butylbromide,2025-09,5.0
 hyoscine butylbromide,2025-12,43.0
 hyoscine butylbromide,2026-09,100.0
@@ -2903,52 +3194,27 @@ hyoscine n butyl,2019-05,15.0
 hyoscine n butyl,2019-07,7.0
 hyoscine n butyl,2024-03,2.0
 hyoscine n-,2025-06,6.0
-hyoscine-,2018-04,10000.0
-hyoscine-,2018-05,2000.0
-hyoscine-,2018-06,5000.0
-hyoscine-,2018-07,5000.0
-hyoscine-,2018-08,250.0
-hyoscine-,2018-09,100.0
-hyoscine-,2018-10,250.0
-hyoscine-,2018-11,250.0
-hyoscine-,2018-12,550.0
-hyoscine-,2019-03,20250.0
-hyoscine-,2019-05,750.0
-hyoscine-,2019-09,10000.0
-hyoscine-,2020-01,30000.0
-hyoscine-,2020-02,500.0
-hyoscine-,2020-03,10500.0
-hyoscine-,2020-05,2500.0
-hyoscine-,2020-10,4650.0
-hyoscine-,2020-11,5000.0
-hyoscine-,2021-02,5000.0
-hyoscine-,2021-04,500.0
-hyoscine-,2021-06,2750.0
-hyoscine-,2021-07,5050.0
-hyoscine-,2021-08,5050.0
-hyoscine-,2021-09,7500.0
-hyoscine-,2021-10,10000.0
-hyoscine-,2021-12,2500.0
 hyoscine-,2022-03,2.0
 hyoscine-,2022-05,3.0
 hyoscine-,2022-09,10.0
 hyoscine-,2023-01,200.0
-hyoscine-,2023-02,863.0
-hyoscine-,2023-05,3120.0
-hyoscine-,2023-06,2015.0
-hyoscine-,2023-08,280.0
+hyoscine-,2023-02,67.0
+hyoscine-,2023-05,104.0
+hyoscine-,2023-06,167.0
+hyoscine-,2023-08,30.0
 hyoscine-,2023-10,6.0
 hyoscine-,2023-11,50.0
 hyoscine-,2024-02,4.0
 hyoscine-,2024-08,6.0
 hyoscine-,2024-09,13.0
 hyoscine-,2025-02,6.0
-hyoscine-,2025-04,5.0
+hyoscine-,2025-04,500.0
 hyoscine-,2025-06,122.0
 hyoscine-,2025-07,100.0
 hyoscine-,2025-09,40.0
-hyoscine-,2025-12,72.0
-hyoscine-,2026-02,150.0
+hyoscine-,2025-12,1062.0
+hyoscine-,2026-06,705.0
+hyoscine-,2026-09,1500.0
 ibuprofen,2018-03,51.0
 ibuprofen,2018-04,8.0
 ibuprofen,2018-05,30.0
@@ -2964,13 +3230,13 @@ ibuprofen,2020-06,36.0
 ibuprofen,2020-09,48.0
 ibuprofen,2020-12,15.0
 ibuprofen,2021-03,6.0
-ibuprofen,2021-07,72.0
+ibuprofen,2021-07,102.0
 ibuprofen,2021-08,12.0
 ibuprofen,2021-09,12.0
 ibuprofen,2021-10,12.0
-ibuprofen,2021-11,12.0
-ibuprofen,2022-02,48.0
-ibuprofen,2022-03,20.0
+ibuprofen,2021-11,22.0
+ibuprofen,2022-02,78.0
+ibuprofen,2022-03,25.0
 ibuprofen,2022-05,51.0
 ibuprofen,2022-06,24.0
 ibuprofen,2022-07,36.0
@@ -3039,28 +3305,28 @@ insulin human (regular),2022-07,50.0
 insulin human (regular),2023-01,50.0
 insulin human (regular),2023-02,30.0
 insulin human (regular),2023-05,100.0
+ipratropium + salbutamol,2022-03,25.0
+ipratropium + salbutamol,2022-05,75.0
+ipratropium + salbutamol,2022-07,50.0
+ipratropium + salbutamol,2022-08,50.0
+ipratropium + salbutamol,2022-10,2500.0
+ipratropium + salbutamol,2022-11,1250.0
+ipratropium + salbutamol,2022-12,1300.0
 ipratropium + salbutamol,2023-01,9560.1
 ipratropium + salbutamol,2023-02,4910.1
 ipratropium + salbutamol,2023-03,999.9
 ipratropium + salbutamol,2023-04,60.0
 ipratropium + salbutamol,2023-05,2400.0
-ipratropium + salbutamol,2023-06,2068.2
-ipratropium + salbutamol,2023-07,2.0
-ipratropium + salbutamol,2023-10,4.0
-ipratropium + salbutamol,2023-11,8.0
-ipratropium + salbutamol,2024-03,5.0
-ipratropium + salbutamol,2024-04,0.3
-ipratropium + salbutamol,2024-05,30.0
-ipratropium + salbutamol,2024-06,33.3
-ipratropium + salbutamol,2024-07,30.0
-ipratropium + salbutamol,2024-08,10.0
-ipratropium + salbutamol,2024-10,10.0
-ipratropium + salbutamol,2025-02,28.0
-ipratropium + salbutamol,2025-03,10.0
-ipratropium + salbutamol,2025-05,1.0
-ipratropium + salbutamol,2025-09,203.3
-ipratropium + salbutamol,2025-10,4.0
-ipratropium + salbutamol,2025-12,202.0
+ipratropium + salbutamol,2023-06,3508.2
+ipratropium + salbutamol,2023-07,50.0
+ipratropium + salbutamol,2023-10,100.0
+ipratropium + salbutamol,2023-11,200.0
+ipratropium + salbutamol,2025-02,840.0
+ipratropium + salbutamol,2025-03,300.0
+ipratropium + salbutamol,2025-05,30.0
+ipratropium + salbutamol,2025-09,6099.9
+ipratropium + salbutamol,2025-10,120.0
+ipratropium + salbutamol,2025-12,6060.0
 ipratropium + salbutamol,2026-02,16300.0
 ipratropium + salbutamol,2026-03,6400.0
 ipratropium + salbutamol,2026-04,27000.0
@@ -3128,6 +3394,7 @@ iron,2025-04,5.0
 iron,2025-05,16.0
 iron,2025-12,65.0
 iron,2026-04,750.0
+iron,2026-08,70.0
 iron + multivitamins,2017-01,7.0
 iron + multivitamins,2017-03,1000.0
 iron + multivitamins,2017-04,1.0
@@ -3137,18 +3404,61 @@ iron sucrose,2017-02,560.0
 iron sucrose,2017-03,71.0
 iron sucrose,2017-04,10.0
 iron sucrose,2017-11,3.0
-iron sucrose,2023-01,50.0
-iron sucrose,2023-02,40.0
-iron sucrose,2023-03,30.0
-iron sucrose,2023-04,30.0
-iron sucrose,2023-05,1060.0
-iron sucrose,2023-06,50.0
+iron sucrose,2018-03,655.0
+iron sucrose,2018-04,245.0
+iron sucrose,2018-05,645.0
+iron sucrose,2018-06,115.0
+iron sucrose,2018-07,820.0
+iron sucrose,2018-08,280.0
+iron sucrose,2018-09,350.0
+iron sucrose,2018-10,650.0
+iron sucrose,2018-11,620.0
+iron sucrose,2018-12,10.0
+iron sucrose,2019-01,630.0
+iron sucrose,2019-02,1210.0
+iron sucrose,2019-03,20.0
+iron sucrose,2019-04,25.0
+iron sucrose,2019-05,1615.0
+iron sucrose,2019-06,65.0
+iron sucrose,2019-07,25.0
+iron sucrose,2019-08,620.0
+iron sucrose,2019-09,40.0
+iron sucrose,2020-01,865.0
+iron sucrose,2020-02,320.0
+iron sucrose,2020-03,300.0
+iron sucrose,2020-04,30.0
+iron sucrose,2020-05,30.0
+iron sucrose,2020-10,255.0
+iron sucrose,2020-11,300.0
+iron sucrose,2020-12,15.0
+iron sucrose,2021-01,420.0
+iron sucrose,2021-02,540.0
+iron sucrose,2021-03,10.0
+iron sucrose,2021-05,510.0
+iron sucrose,2021-06,20.0
+iron sucrose,2021-07,40.0
+iron sucrose,2021-08,200.0
+iron sucrose,2021-10,550.0
+iron sucrose,2021-11,15.0
+iron sucrose,2021-12,550.0
+iron sucrose,2022-01,15.0
+iron sucrose,2022-02,20.0
+iron sucrose,2022-04,25.0
+iron sucrose,2022-05,45.0
+iron sucrose,2022-06,45.0
+iron sucrose,2022-07,15.0
+iron sucrose,2022-08,10.0
+iron sucrose,2022-09,25.0
+iron sucrose,2023-07,25.0
+iron sucrose,2023-08,25.0
+iron sucrose,2023-09,30.0
+iron sucrose,2023-10,50.0
+iron sucrose,2023-11,50.0
+iron sucrose,2024-01,35.0
 iron sucrose,2025-08,200.0
 iron sucrose,2025-09,60.0
 iron sucrose,2025-11,120.0
 iron sucrose,2026-02,70.0
-iron sucrose,2026-05,40.0
-iron sucrose,2026-07,30.0
 isoflurane,2019-01,10.0
 isoflurane,2019-02,12.0
 isoflurane,2019-04,6.0
@@ -3201,25 +3511,15 @@ isopropyl alcohol,2022-10,4.0
 isopropyl alcohol,2022-11,20.0
 isopropyl alcohol,2023-02,370.0
 isopropyl alcohol,2023-04,200.0
-isosorbide,2018-03,2.0
-isosorbide,2018-05,2.0
-isosorbide,2018-10,5.0
-isosorbide,2023-01,10.0
-isosorbide,2023-02,10.0
-isosorbide,2023-03,5.0
-isosorbide,2023-05,7.0
-isosorbide,2023-06,14.0
-isosorbide,2023-08,3.0
-isosorbide,2024-03,5.0
-isosorbide,2024-06,5.0
-isosorbide,2025-06,3.0
-isosorbide,2025-09,13.7
-isosorbide,2025-10,5.0
+isosorbide,2021-11,12.0
+isosorbide,2024-12,10.0
+isosorbide,2025-01,5.0
+isosorbide,2025-06,36.0
+isosorbide,2025-09,35.7
 isosorbide,2025-12,5.0
-isosorbide,2026-06,500.0
-isosorbide,2026-07,4100.0
-isosorbide,2026-08,500.0
-isosorbide,2026-09,500.0
+isosorbide,2026-06,5.0
+isosorbide dinitrate,2019-04,10.0
+isosorbide dinitrate,2019-06,5.0
 isosorbide dinitrate,2022-10,1.0
 isosorbide dinitrate,2025-06,2.0
 isosorbide dinitrate,2025-12,1.0
@@ -3300,7 +3600,7 @@ isoxsuprine,2024-12,20.0
 isoxsuprine,2025-01,45.0
 isoxsuprine,2025-02,30.0
 isoxsuprine,2025-03,44.0
-isoxsuprine,2025-04,38.0
+isoxsuprine,2025-04,78.0
 isoxsuprine,2025-05,24.0
 isoxsuprine,2025-06,29.0
 isoxsuprine,2025-07,45.0
@@ -3313,9 +3613,15 @@ isoxsuprine,2026-01,2.0
 isoxsuprine,2026-02,100.0
 isoxsuprine,2026-04,144.0
 isoxsuprine,2026-05,814.0
-isoxsuprine,2026-07,350.0
+isoxsuprine,2026-06,19.0
+isoxsuprine,2026-07,357.0
 isoxsuprine,2026-09,250.0
 itraconazole,2025-06,30.0
+ivermectin,2021-05,20.0
+ivermectin,2021-06,31.5
+ivermectin,2021-08,6.0
+ivermectin,2021-09,50.0
+ivermectin,2021-10,25.0
 ivermectin,2022-01,2.2
 ivermectin,2022-02,2.2
 ivermectin,2022-04,-1.0
@@ -3324,8 +3630,8 @@ ivermectin,2022-11,20.2
 ketoconazole,2022-06,20.0
 ketoconazole,2023-06,3.0
 ketoconazole,2025-06,200.0
-ketorolac,2018-04,418.0
-ketorolac,2018-05,924.0
+ketorolac,2018-04,58.0
+ketorolac,2018-05,44.0
 ketorolac,2019-06,40.0
 ketorolac,2019-08,210.0
 ketorolac,2020-02,240.0
@@ -3360,15 +3666,13 @@ lactulose,2021-01,5.0
 lactulose,2021-02,20.0
 lactulose,2021-04,40.0
 lactulose,2021-07,113.0
-lactulose,2022-05,10.0
-lactulose,2022-06,160.0
-lactulose,2023-06,56.0
 lactulose,2025-04,6.0
 lactulose,2025-06,80.0
 lactulose,2025-08,800.0
 lactulose,2025-09,320.0
 lactulose,2025-12,260.0
-lactulose,2026-06,20.0
+lactulose,2026-08,200.0
+lactulose,2026-09,100.0
 lansoprazole,2017-03,5.0
 levetiracetam,2023-11,1.0
 levetiracetam,2024-01,30.0
@@ -3408,15 +3712,16 @@ levocetirizine,2022-08,6.0
 levocetirizine,2022-09,2.0
 levocetirizine,2022-10,3.0
 levocetirizine,2022-11,4.0
-levofloxacin,2024-09,10.0
-levofloxacin,2024-10,20.0
+levofloxacin,2024-03,150.0
+levofloxacin,2024-06,510.0
+levofloxacin,2024-09,100.0
+levofloxacin,2024-10,200.0
 levofloxacin,2025-12,1.0
-levofloxacin,2026-06,30.0
+levofloxacin,2026-06,1.0
 levofloxacin,2026-08,322.0
 levofloxacin as,2024-08,4.0
 levofloxacin as,2025-12,1.0
 levothyroxine,2026-06,1.0
-lidocaine,2024-04,20.0
 lidocaine,2026-06,700.0
 lidocaine,2026-07,400.0
 linagliptin,2026-06,10.0
@@ -3432,28 +3737,33 @@ loratadine,2023-02,10.0
 loratadine,2023-08,10.0
 loratadine,2025-12,1.0
 losartan,2018-11,2.0
+losartan,2019-01,2.0
 losartan,2019-04,1.0
 losartan,2019-05,20.0
 losartan,2019-06,2.0
 losartan,2019-08,5.2
 losartan,2020-04,14.0
 losartan,2020-05,3.0
-losartan,2020-06,5.0
+losartan,2020-06,255.0
 losartan,2020-07,265.0
 losartan,2020-08,5.0
 losartan,2020-09,2.0
 losartan,2020-11,14.0
-losartan,2022-09,3.0
-losartan,2023-06,10.0
+losartan,2022-01,15.0
+losartan,2022-02,15.0
+losartan,2022-09,298.0
+losartan,2022-10,35.0
+losartan,2022-11,60.0
+losartan,2023-02,4400.0
+losartan,2023-05,425.0
+losartan,2023-06,320.0
 losartan,2023-08,30.0
 losartan,2024-02,1.0
 losartan,2024-05,2.0
 losartan,2024-07,1.0
 losartan,2024-10,1.0
 losartan,2025-12,60.0
-losartan,2026-06,17005.0
-losartan,2026-07,10200.0
-losartan,2026-09,14000.0
+losartan,2026-06,20.0
 magnesium sulfate,2024-08,30.0
 magnesium sulfate,2024-10,30.0
 magnesium sulfate,2024-11,30.0
@@ -3469,44 +3779,75 @@ mefenamic acid,2017-01,31.0
 mefenamic acid,2017-02,3.0
 mefenamic acid,2017-03,1024.0
 mefenamic acid,2017-04,25.0
-mefenamic acid,2018-03,18.0
-mefenamic acid,2018-05,54.0
-mefenamic acid,2018-06,52.0
-mefenamic acid,2018-07,88.0
-mefenamic acid,2018-09,150.0
-mefenamic acid,2018-10,102.0
-mefenamic acid,2018-11,38.0
-mefenamic acid,2018-12,43.0
-mefenamic acid,2019-01,90.0
-mefenamic acid,2019-02,18.0
-mefenamic acid,2019-03,44.0
-mefenamic acid,2019-04,36.0
-mefenamic acid,2019-05,7.0
-mefenamic acid,2019-06,27.0
-mefenamic acid,2019-07,28.0
-mefenamic acid,2019-08,56.0
-mefenamic acid,2019-09,15.0
-mefenamic acid,2020-01,550.0
-mefenamic acid,2020-04,30.0
-mefenamic acid,2020-06,650.0
-mefenamic acid,2020-10,-35.6
-mefenamic acid,2020-11,300.0
-mefenamic acid,2020-12,500.0
-mefenamic acid,2021-01,30.0
-mefenamic acid,2021-04,550.0
-mefenamic acid,2021-06,100.0
-mefenamic acid,2021-07,810.0
-mefenamic acid,2021-10,200.0
-mefenamic acid,2021-11,610.0
-mefenamic acid,2021-12,300.0
-mefenamic acid,2022-01,170.0
-mefenamic acid,2022-02,60.0
-mefenamic acid,2022-04,300.0
-mefenamic acid,2023-08,10.0
-mefenamic acid,2023-10,2.0
+mefenamic acid,2018-03,63.0
+mefenamic acid,2018-04,65.0
+mefenamic acid,2018-05,144.0
+mefenamic acid,2018-06,142.0
+mefenamic acid,2018-07,228.0
+mefenamic acid,2018-08,25.0
+mefenamic acid,2018-09,325.0
+mefenamic acid,2018-10,157.0
+mefenamic acid,2018-11,178.0
+mefenamic acid,2018-12,118.0
+mefenamic acid,2019-01,185.0
+mefenamic acid,2019-02,88.0
+mefenamic acid,2019-03,69.0
+mefenamic acid,2019-04,158.8
+mefenamic acid,2019-05,172.0
+mefenamic acid,2019-06,617.0
+mefenamic acid,2019-07,73.0
+mefenamic acid,2019-08,136.0
+mefenamic acid,2019-09,95.0
+mefenamic acid,2020-01,625.0
+mefenamic acid,2020-02,60.0
+mefenamic acid,2020-03,200.0
+mefenamic acid,2020-04,90.0
+mefenamic acid,2020-05,145.0
+mefenamic acid,2020-06,695.0
+mefenamic acid,2020-07,115.0
+mefenamic acid,2020-08,265.0
+mefenamic acid,2020-09,30.0
+mefenamic acid,2020-10,89.4
+mefenamic acid,2020-11,380.0
+mefenamic acid,2020-12,980.0
+mefenamic acid,2021-01,80.0
+mefenamic acid,2021-02,70.0
+mefenamic acid,2021-03,20.0
+mefenamic acid,2021-04,590.0
+mefenamic acid,2021-05,10.0
+mefenamic acid,2021-06,135.0
+mefenamic acid,2021-07,880.0
+mefenamic acid,2021-08,30.0
+mefenamic acid,2021-09,15.0
+mefenamic acid,2021-10,225.0
+mefenamic acid,2021-11,675.0
+mefenamic acid,2021-12,325.0
+mefenamic acid,2022-01,190.0
+mefenamic acid,2022-02,105.0
+mefenamic acid,2022-03,50.0
+mefenamic acid,2022-04,365.0
+mefenamic acid,2022-05,5.0
+mefenamic acid,2022-06,40.0
+mefenamic acid,2022-07,10.0
+mefenamic acid,2022-08,30.0
+mefenamic acid,2022-09,5.0
+mefenamic acid,2022-10,45.0
+mefenamic acid,2022-11,5.0
+mefenamic acid,2023-01,25.0
+mefenamic acid,2023-02,10.0
+mefenamic acid,2023-03,5.0
+mefenamic acid,2023-04,35.0
+mefenamic acid,2023-05,10.0
+mefenamic acid,2023-07,10.0
+mefenamic acid,2023-08,15.0
+mefenamic acid,2023-09,30.0
+mefenamic acid,2023-10,5.0
+mefenamic acid,2023-11,20.0
+mefenamic acid,2024-02,15.0
+mefenamic acid,2025-06,44.0
 mefenamic acid,2025-09,73.0
 mefenamic acid,2025-12,60.0
-mefenamic acid,2026-06,600.0
+mefenamic acid,2026-06,20.0
 meropenem,2024-09,100.0
 meropenem,2025-04,500.0
 meropenem,2025-08,200.0
@@ -3524,36 +3865,10 @@ metamizole,2018-08,1.0
 metamizole,2018-09,3.0
 metamizole,2018-10,3.0
 metamizole,2018-11,1.0
-metformin,2017-01,3.0
-metformin,2017-02,23.0
-metformin,2017-03,510.0
-metformin,2017-04,13.0
-metformin,2019-04,11.0
-metformin,2019-05,74.0
-metformin,2019-06,1.0
-metformin,2019-07,2.4
-metformin,2020-03,101.0
-metformin,2020-04,10.0
-metformin,2020-05,135.0
-metformin,2020-06,305.0
-metformin,2020-09,4.0
-metformin,2020-10,-1.0
-metformin,2020-11,124.0
-metformin,2020-12,50.0
-metformin,2022-02,11.0
-metformin,2022-09,500.0
-metformin,2023-02,1580.0
-metformin,2024-01,3.0
-metformin,2024-02,18.0
-metformin,2024-03,5.0
-metformin,2024-07,21.0
-metformin,2024-09,1.0
-metformin,2024-10,14.0
-metformin,2024-12,10.0
+metformin,2018-04,5.0
+metformin,2018-08,1.0
+metformin,2025-12,60.0
 metformin + sitagliptin,2026-06,15.0
-methyldopa,2018-10,3.0
-methyldopa,2018-11,20.0
-methyldopa,2018-12,50.0
 methyldopa,2020-01,22.0
 methyldopa,2020-02,5.0
 methyldopa,2020-03,7.0
@@ -3597,81 +3912,97 @@ methyldopa,2025-08,24.0
 methyldopa,2025-11,10.0
 methyldopa,2026-04,7.0
 methyldopa,2026-05,7.0
-methylergometrine,2017-03,700.0
-methylergometrine,2020-01,10.0
-methylergometrine,2020-02,2.0
-methylergometrine,2020-03,0.1
-methylergometrine,2020-04,4.0
-methylergometrine,2020-05,5.0
-methylergometrine,2020-06,40.0
-methylergometrine,2020-08,9.0
-methylergometrine,2020-09,11.0
+methylergometrine,2019-01,30.0
+methylergometrine,2019-02,30.0
+methylergometrine,2019-03,90.0
+methylergometrine,2019-04,760.0
+methylergometrine,2019-05,20.0
+methylergometrine,2019-06,30.0
+methylergometrine,2019-07,10.0
+methylergometrine,2019-08,350.0
+methylergometrine,2019-09,15.0
+methylergometrine,2020-01,100.0
+methylergometrine,2020-02,20.0
+methylergometrine,2020-03,0.6
+methylergometrine,2020-04,40.0
+methylergometrine,2020-05,50.0
+methylergometrine,2020-06,400.0
+methylergometrine,2020-08,90.0
+methylergometrine,2020-09,110.0
 methylergometrine,2020-10,4.0
-methylergometrine,2020-11,9.0
-methylergometrine,2020-12,25.0
-methylergometrine,2021-01,10.0
-methylergometrine,2021-08,0.2
-methylergometrine,2021-09,4.4
-methylergometrine,2021-11,1.4
-methylergometrine,2021-12,1.0
-methylergometrine,2022-01,2.0
-methylergometrine,2022-02,1.0
-methylergometrine,2022-03,2.0
-methylergometrine,2022-04,2.0
-methylergometrine,2022-05,1.0
-methylergometrine,2022-06,1.0
-methylergometrine,2022-07,1.0
-methylergometrine,2022-08,2.0
-methylergometrine,2022-09,2.0
-methylergometrine,2023-06,20.0
-methylergometrine,2023-07,20.0
-methylergometrine,2023-08,60.0
-methylergometrine,2023-10,40.0
-methylergometrine,2023-11,16.0
-methylergometrine,2023-12,40.0
-methylergometrine,2024-02,40.0
-methylergometrine,2024-03,120.0
-methylergometrine,2024-04,40.0
-methylergometrine,2024-05,20.0
-methylergometrine,2024-06,220.0
-methylergometrine,2024-07,20.0
-methylergometrine,2024-08,20.0
-methylergometrine,2024-09,40.0
-methylergometrine,2024-10,40.0
-methylergometrine,2024-11,20.0
-methylergometrine,2024-12,2.0
-methylergometrine,2025-01,4.0
-methylergometrine,2025-02,8.0
-methylergometrine,2025-03,3.0
-methylergometrine,2025-04,10.0
-methylergometrine,2025-06,5.0
-methylergometrine,2025-07,8.0
-methylergometrine,2025-08,1.0
-methylergometrine,2025-09,10.0
-methylergometrine,2025-10,2.0
-methylergometrine,2025-11,4.0
-methylergometrine,2025-12,109.0
-methylergometrine,2026-04,1100.0
-methylergometrine,2026-05,10500.0
-methylergometrine,2026-06,500.0
-methylergometrine,2026-07,400.0
-methylergometrine,2026-08,1600.0
-methylergometrine,2026-09,1710.0
+methylergometrine,2020-11,90.0
+methylergometrine,2020-12,160.0
+methylergometrine,2021-01,110.0
+methylergometrine,2021-02,140.0
+methylergometrine,2021-03,20.0
+methylergometrine,2021-05,80.0
+methylergometrine,2021-06,120.0
+methylergometrine,2021-07,91.5
+methylergometrine,2021-08,30.2
+methylergometrine,2021-09,74.4
+methylergometrine,2021-10,210.0
+methylergometrine,2021-11,11.4
+methylergometrine,2021-12,31.0
+methylergometrine,2022-01,22.0
+methylergometrine,2022-02,31.0
+methylergometrine,2022-03,102.0
+methylergometrine,2022-04,22.0
+methylergometrine,2022-05,121.0
+methylergometrine,2022-06,81.0
+methylergometrine,2022-07,81.0
+methylergometrine,2022-08,12.0
+methylergometrine,2022-09,12.0
+methylergometrine,2022-10,70.0
+methylergometrine,2022-11,60.0
+methylergometrine,2022-12,140.0
+methylergometrine,2023-01,60.0
+methylergometrine,2023-03,20.0
+methylergometrine,2023-05,50.0
+methylergometrine,2023-06,50.0
+methylergometrine,2024-07,140.0
+methylergometrine,2024-08,220.0
+methylergometrine,2024-10,180.0
+methylergometrine,2024-11,40.0
+methylergometrine,2024-12,140.0
+methylergometrine,2025-01,40.0
+methylergometrine,2025-02,28.0
+methylergometrine,2025-05,20.0
+methylergometrine,2025-06,140.0
+methylergometrine,2025-07,20.0
+methylergometrine,2025-08,20.0
+methylergometrine,2025-09,20.0
+methylergometrine,2025-10,20.0
+methylergometrine,2025-12,1030.0
+methylergometrine,2026-01,1.0
+methylergometrine,2026-02,1402.0
+methylergometrine,2026-03,93.0
+methylergometrine,2026-04,150.0
+methylergometrine,2026-05,1050.0
+methylergometrine,2026-06,50.0
+methylergometrine,2026-07,247.0
+methylergometrine,2026-08,160.0
+methylergometrine,2026-09,171.0
 methylprednisolone,2023-06,1.0
 methylprednisolone,2023-08,6.7
 methylprednisolone,2023-11,3.3
+metoclopramide,2019-04,280.0
+metoclopramide,2019-08,2000.0
+metoclopramide,2019-09,700.0
 metoclopramide,2020-01,10.0
 metoclopramide,2020-02,1.0
 metoclopramide,2020-03,2.0
 metoclopramide,2020-05,5.0
 metoclopramide,2020-08,5.0
+metoclopramide,2020-10,50.0
+metoclopramide,2020-11,250.0
+metoclopramide,2021-03,25.0
 metoclopramide,2021-05,6.0
-metoclopramide,2021-06,50.0
+metoclopramide,2021-06,52.5
 metoclopramide,2021-09,10.0
 metoclopramide,2021-10,90.0
 metoclopramide,2021-11,21.0
 metoclopramide,2021-12,5.0
-metoclopramide,2022-01,30.0
+metoclopramide,2022-01,180.0
 metoclopramide,2022-03,5.0
 metoclopramide,2022-04,50.0
 metoclopramide,2022-06,15.0
@@ -3684,20 +4015,23 @@ metoclopramide,2023-03,10.0
 metoclopramide,2023-05,30.0
 metoclopramide,2023-06,20.0
 metoclopramide,2023-08,40.0
-metoclopramide,2024-09,200.0
-metoclopramide,2024-10,100.0
-metoclopramide,2025-02,380.0
-metoclopramide,2025-03,35.0
-metoclopramide,2025-06,71.0
-metoclopramide,2025-07,50.0
-metoclopramide,2025-08,200.0
-metoclopramide,2025-09,74.0
-metoclopramide,2025-10,50.0
-metoclopramide,2025-11,200.0
-metoclopramide,2025-12,22.0
-metoclopramide,2026-02,2770.0
-metoclopramide,2026-03,1900.0
-metoprolol,2017-03,1000.0
+metoclopramide,2025-02,3800.0
+metoclopramide,2025-03,350.0
+metoclopramide,2025-06,710.0
+metoclopramide,2025-07,1000.0
+metoclopramide,2025-08,2000.0
+metoclopramide,2025-09,1240.0
+metoclopramide,2025-10,500.0
+metoclopramide,2025-11,2000.0
+metoclopramide,2025-12,330.0
+metoclopramide,2026-02,4190.0
+metoclopramide,2026-03,1500.0
+metoclopramide,2026-04,1940.0
+metoclopramide,2026-06,1000.0
+metoclopramide,2026-09,3050.0
+metoprolol,2017-01,20.0
+metoprolol,2017-02,5.0
+metoprolol,2017-03,3000.0
 metoprolol,2018-08,1.0
 metoprolol,2018-10,50.0
 metoprolol,2018-11,1.0
@@ -3711,37 +4045,62 @@ metronidazole,2017-01,1022.0
 metronidazole,2017-02,68.0
 metronidazole,2017-03,341.0
 metronidazole,2017-04,39.0
-metronidazole,2019-03,72.0
-metronidazole,2019-06,45.0
-metronidazole,2019-07,216.0
-metronidazole,2019-09,72.0
-metronidazole,2020-01,20.0
-metronidazole,2022-01,10.0
-metronidazole,2022-02,5.0
-metronidazole,2022-05,10.0
-metronidazole,2022-07,10.0
-metronidazole,2022-10,37.0
-metronidazole,2023-01,1200.0
+metronidazole,2018-03,10.0
+metronidazole,2018-04,54.6
+metronidazole,2018-05,25.0
+metronidazole,2018-06,95.0
+metronidazole,2018-07,30.0
+metronidazole,2018-08,75.0
+metronidazole,2018-09,10.0
+metronidazole,2018-10,10.0
+metronidazole,2018-11,170.0
+metronidazole,2018-12,35.0
+metronidazole,2019-01,125.0
+metronidazole,2019-02,82.0
+metronidazole,2019-03,152.0
+metronidazole,2019-04,55.6
+metronidazole,2019-05,40.0
+metronidazole,2019-06,115.0
+metronidazole,2019-07,256.0
+metronidazole,2019-08,15.0
+metronidazole,2019-09,87.0
+metronidazole,2020-01,145.0
+metronidazole,2020-02,5.6
+metronidazole,2020-03,-9.7
+metronidazole,2020-06,30.0
+metronidazole,2020-08,35.0
+metronidazole,2020-09,40.0
+metronidazole,2020-10,26.9
+metronidazole,2021-01,10.0
+metronidazole,2021-02,30.0
+metronidazole,2021-03,25.0
+metronidazole,2021-04,10.0
+metronidazole,2022-01,35.0
+metronidazole,2022-02,10.0
+metronidazole,2022-03,10.0
+metronidazole,2022-04,5.0
+metronidazole,2022-05,70.0
+metronidazole,2022-06,50.0
+metronidazole,2022-07,20.0
+metronidazole,2022-10,87.0
 metronidazole,2023-02,66.0
 metronidazole,2023-04,2.0
 metronidazole,2023-05,110.0
-metronidazole,2023-06,1690.0
-metronidazole,2023-07,270.0
-metronidazole,2023-08,200.0
-metronidazole,2023-09,130.0
-metronidazole,2023-10,260.0
-metronidazole,2023-11,180.0
+metronidazole,2023-06,10.0
 metronidazole,2024-08,8.0
-metronidazole,2025-03,6.0
-metronidazole,2025-04,6.0
-metronidazole,2025-06,56.0
-metronidazole,2025-08,20.0
-metronidazole,2025-09,24.0
-metronidazole,2025-10,80.0
-metronidazole,2025-12,10.0
-metronidazole,2026-01,150.0
-metronidazole,2026-02,300.0
-metronidazole,2026-03,3550.0
+metronidazole,2025-01,100.0
+metronidazole,2025-02,230.0
+metronidazole,2025-03,306.0
+metronidazole,2025-04,206.0
+metronidazole,2025-05,230.0
+metronidazole,2025-06,3386.0
+metronidazole,2025-07,1240.0
+metronidazole,2025-08,320.0
+metronidazole,2025-09,2824.0
+metronidazole,2025-10,230.0
+metronidazole,2025-11,8540.0
+metronidazole,2025-12,210.0
+metronidazole,2026-03,1000.0
 metronidazole,2026-04,1200.0
 metronidazole,2026-05,670.0
 metronidazole,2026-06,20.0
@@ -3751,76 +4110,60 @@ metronidazole,2026-09,1900.0
 minerals + multivitamins,2017-01,85.0
 minerals + multivitamins,2017-03,14.0
 minerals + multivitamins,2017-04,12.0
-minerals + multivitamins,2018-03,18.0
-minerals + multivitamins,2018-04,116.0
-minerals + multivitamins,2018-05,30.0
-minerals + multivitamins,2018-06,28.0
-minerals + multivitamins,2018-07,30.0
-minerals + multivitamins,2018-08,66.0
-minerals + multivitamins,2018-09,88.0
-minerals + multivitamins,2018-10,30.0
-minerals + multivitamins,2018-11,62.0
-minerals + multivitamins,2018-12,25.0
-minerals + multivitamins,2019-01,44.0
-minerals + multivitamins,2019-02,35.0
-minerals + multivitamins,2019-03,42.0
-minerals + multivitamins,2019-04,35.3
-minerals + multivitamins,2019-05,3.0
-minerals + multivitamins,2019-06,6.0
-minerals + multivitamins,2019-07,53.0
-minerals + multivitamins,2019-08,36.0
-minerals + multivitamins,2019-09,64.0
-minerals + multivitamins,2020-01,20.0
-minerals + multivitamins,2020-02,27.0
-minerals + multivitamins,2020-03,11.0
-minerals + multivitamins,2020-04,13.0
-minerals + multivitamins,2020-05,4.0
-minerals + multivitamins,2020-06,25.0
-minerals + multivitamins,2020-07,4.0
-minerals + multivitamins,2020-10,9.0
+minerals + multivitamins,2018-04,88.0
+minerals + multivitamins,2018-05,16.0
+minerals + multivitamins,2018-06,12.0
+minerals + multivitamins,2018-08,62.0
+minerals + multivitamins,2018-09,74.0
+minerals + multivitamins,2018-10,20.0
+minerals + multivitamins,2018-11,40.0
+minerals + multivitamins,2018-12,20.0
+minerals + multivitamins,2019-01,33.0
+minerals + multivitamins,2019-02,24.0
+minerals + multivitamins,2019-03,31.0
+minerals + multivitamins,2019-04,18.0
+minerals + multivitamins,2019-06,3.0
+minerals + multivitamins,2019-07,36.0
+minerals + multivitamins,2019-08,26.0
+minerals + multivitamins,2019-09,48.0
+minerals + multivitamins,2020-01,12.0
+minerals + multivitamins,2020-02,17.0
+minerals + multivitamins,2020-03,10.0
+minerals + multivitamins,2020-06,19.0
 minerals + multivitamins,2021-02,94.0
-minerals + multivitamins,2021-04,13.0
+minerals + multivitamins,2021-04,10.0
 minerals + multivitamins,2021-05,42.0
 minerals + multivitamins,2021-06,10.0
 minerals + multivitamins,2021-07,20.0
-minerals + multivitamins,2021-09,-16.0
-minerals + multivitamins,2021-10,16.0
-minerals + multivitamins,2021-11,45.0
-minerals + multivitamins,2022-01,17.0
-minerals + multivitamins,2022-02,12.0
-minerals + multivitamins,2022-03,12.0
-minerals + multivitamins,2022-04,12.0
-minerals + multivitamins,2022-05,5.0
-minerals + multivitamins,2022-06,4.0
-minerals + multivitamins,2022-07,-3.0
-minerals + multivitamins,2022-08,19.0
-minerals + multivitamins,2022-10,11.0
+minerals + multivitamins,2021-09,-18.0
+minerals + multivitamins,2021-11,40.0
+minerals + multivitamins,2022-01,12.0
+minerals + multivitamins,2022-02,1.0
+minerals + multivitamins,2022-03,21.0
+minerals + multivitamins,2022-07,-7.0
+minerals + multivitamins,2022-08,15.0
+minerals + multivitamins,2022-10,10.0
 minerals + multivitamins,2022-11,12.0
-minerals + multivitamins,2022-12,4.0
-minerals + multivitamins,2023-02,14.0
+minerals + multivitamins,2023-02,10.0
 minerals + multivitamins,2023-03,6.0
-minerals + multivitamins,2023-04,5.0
-minerals + multivitamins,2023-05,18.0
-minerals + multivitamins,2023-06,11.0
-minerals + multivitamins,2023-08,9.0
-minerals + multivitamins,2023-10,18.0
-minerals + multivitamins,2024-01,14.0
-minerals + multivitamins,2024-07,6.0
-minerals + multivitamins,2024-08,5.0
-minerals + multivitamins,2024-09,6.0
-minerals + multivitamins,2024-10,2.5
-montelukast,2017-01,240.0
-montelukast,2017-02,60.0
-montelukast,2017-03,2700.0
-montelukast,2019-01,1.0
-montelukast,2023-06,6.0
-montelukast,2025-06,8.0
+minerals + multivitamins,2023-06,7.0
+montelukast,2021-09,60.0
+montelukast,2021-11,90.0
+montelukast,2022-02,30.0
+montelukast,2022-03,60.0
+montelukast,2022-06,60.0
+montelukast,2022-07,300.0
+montelukast,2022-10,30.0
+montelukast,2023-01,200.0
+montelukast,2023-06,66.0
+montelukast,2024-03,125.0
+montelukast,2025-06,40.0
 montelukast,2025-12,9.0
 montelukast,2026-04,500.0
 montelukast,2026-07,300.0
-multivitamins,2017-01,206.0
+multivitamins,2017-01,216.0
 multivitamins,2017-02,82.0
-multivitamins,2017-03,83.0
+multivitamins,2017-03,138.0
 multivitamins,2017-04,66.0
 multivitamins,2018-03,164.0
 multivitamins,2018-04,192.0
@@ -3834,17 +4177,18 @@ multivitamins,2018-11,396.0
 multivitamins,2018-12,209.0
 multivitamins,2019-01,86.0
 multivitamins,2019-02,255.0
-multivitamins,2019-03,153.0
-multivitamins,2019-04,1860.4
-multivitamins,2019-05,452.0
-multivitamins,2019-06,37.0
-multivitamins,2019-07,360.8
+multivitamins,2019-03,253.0
+multivitamins,2019-04,1960.4
+multivitamins,2019-05,1697.0
+multivitamins,2019-06,42.0
+multivitamins,2019-07,368.8
 multivitamins,2019-08,60.0
 multivitamins,2019-09,266.0
 multivitamins,2020-01,224.0
-multivitamins,2020-02,137.0
+multivitamins,2020-02,237.0
 multivitamins,2020-03,134.0
 multivitamins,2020-04,56.0
+multivitamins,2020-05,50.0
 multivitamins,2020-06,69.0
 multivitamins,2020-07,115.0
 multivitamins,2020-08,28.0
@@ -3864,15 +4208,15 @@ multivitamins,2021-09,13.0
 multivitamins,2021-10,10.0
 multivitamins,2021-11,273.0
 multivitamins,2021-12,272.0
-multivitamins,2022-01,120.0
-multivitamins,2022-02,63.0
-multivitamins,2022-03,70.0
+multivitamins,2022-01,205.0
+multivitamins,2022-02,248.0
+multivitamins,2022-03,55.0
 multivitamins,2022-04,41.6
 multivitamins,2022-05,42.0
 multivitamins,2022-06,158.0
 multivitamins,2022-07,48.0
 multivitamins,2022-08,27.0
-multivitamins,2022-09,31.0
+multivitamins,2022-09,1031.0
 multivitamins,2022-10,113.0
 multivitamins,2022-11,42.0
 multivitamins,2022-12,96.0
@@ -4016,10 +4360,10 @@ norepinephrine,2023-07,1.0
 norepinephrine,2023-11,20.0
 norepinephrine,2024-01,2.0
 norepinephrine,2024-08,5.0
-norepinephrine,2026-02,1500.0
+norepinephrine,2026-02,850.0
 norepinephrine,2026-03,10.0
 norepinephrine,2026-04,300.0
-norepinephrine,2026-05,300.0
+norepinephrine,2026-05,100.0
 norepinephrine,2026-06,50.0
 norepinephrine,2026-07,110.0
 nystatin,2018-11,51.0
@@ -4031,56 +4375,94 @@ nystatin,2025-09,40.0
 nystatin,2025-12,4.0
 ofloxacin,2017-03,2.0
 ofloxacin,2017-04,1.0
-ofloxacin,2020-06,20.0
-ofloxacin,2021-08,1.0
 ofloxacin,2025-06,200.0
 ofloxacin,2026-06,3.0
 olanzapine,2026-08,60.0
-omeprazole,2018-03,670.0
-omeprazole,2018-04,315.0
-omeprazole,2018-05,425.0
-omeprazole,2018-06,75.0
-omeprazole,2018-07,22.0
-omeprazole,2018-08,128.0
-omeprazole,2018-09,160.0
-omeprazole,2018-10,270.0
-omeprazole,2018-11,390.0
-omeprazole,2018-12,172.0
-omeprazole,2019-01,101.0
-omeprazole,2019-02,310.0
-omeprazole,2019-03,429.0
-omeprazole,2019-04,150.0
-omeprazole,2019-05,1250.0
-omeprazole,2019-06,1659.0
-omeprazole,2019-07,277.0
-omeprazole,2019-08,430.0
-omeprazole,2019-09,540.0
-omeprazole,2020-01,11.0
-omeprazole,2020-02,10.0
-omeprazole,2020-03,50.0
-omeprazole,2020-04,30.0
-omeprazole,2020-06,200.0
-omeprazole,2020-10,20.0
-omeprazole,2020-12,100.0
-omeprazole,2021-03,50.0
-omeprazole,2021-11,20.0
-omeprazole,2021-12,40.0
-omeprazole,2022-01,10.0
-omeprazole,2022-02,20.0
-omeprazole,2022-05,10.0
-omeprazole,2022-09,40.0
-omeprazole,2022-12,300.0
-omeprazole,2023-01,1200.0
-omeprazole,2023-02,1104.0
-omeprazole,2023-06,800.0
-omeprazole,2023-08,5.0
-omeprazole,2025-12,30.0
-omeprazole,2026-06,300.0
+omeprazole,2017-01,160.0
+omeprazole,2017-02,440.0
+omeprazole,2017-03,320.0
+omeprazole,2018-04,2105.0
+omeprazole,2018-05,4625.0
+omeprazole,2018-06,285.0
+omeprazole,2018-07,3101.0
+omeprazole,2018-08,4120.0
+omeprazole,2018-09,2680.0
+omeprazole,2018-10,3840.0
+omeprazole,2018-11,3300.0
+omeprazole,2018-12,3742.0
+omeprazole,2019-01,1380.0
+omeprazole,2019-02,3000.0
+omeprazole,2019-03,1430.0
+omeprazole,2019-04,5080.0
+omeprazole,2019-05,8180.0
+omeprazole,2019-06,1300.0
+omeprazole,2019-07,8808.4
+omeprazole,2019-08,1700.0
+omeprazole,2019-09,300.0
+omeprazole,2020-01,2705.0
+omeprazole,2020-02,517.0
+omeprazole,2020-03,9833.0
+omeprazole,2020-04,610.0
+omeprazole,2020-05,6150.0
+omeprazole,2020-06,3350.0
+omeprazole,2020-07,700.0
+omeprazole,2020-08,2600.0
+omeprazole,2020-09,400.0
+omeprazole,2020-10,-891.5
+omeprazole,2020-11,6350.0
+omeprazole,2020-12,6750.0
+omeprazole,2021-01,4765.0
+omeprazole,2021-02,1850.0
+omeprazole,2021-03,410.0
+omeprazole,2021-04,2250.0
+omeprazole,2021-05,250.0
+omeprazole,2021-06,250.0
+omeprazole,2021-07,2150.0
+omeprazole,2021-08,250.0
+omeprazole,2021-09,250.0
+omeprazole,2021-10,5250.0
+omeprazole,2021-11,7600.0
+omeprazole,2021-12,5000.0
+omeprazole,2022-01,1625.0
+omeprazole,2022-02,3896.5
+omeprazole,2022-03,5350.0
+omeprazole,2022-04,375.0
+omeprazole,2022-05,3500.0
+omeprazole,2022-06,3750.0
+omeprazole,2022-07,3000.0
+omeprazole,2022-08,250.0
+omeprazole,2022-09,5250.0
+omeprazole,2022-10,2500.0
+omeprazole,2022-11,250.0
+omeprazole,2023-02,1025.0
+omeprazole,2023-05,100.0
+omeprazole,2023-06,330.0
+omeprazole,2023-07,260.0
+omeprazole,2023-08,155.0
+omeprazole,2023-09,120.0
+omeprazole,2023-10,100.0
+omeprazole,2023-11,1000.0
+omeprazole,2023-12,100.0
+omeprazole,2024-01,120.0
+omeprazole,2024-03,440.0
+omeprazole,2024-04,100.0
+omeprazole,2024-06,450.0
+omeprazole,2024-07,80.0
+omeprazole,2024-08,100.0
+omeprazole,2024-10,500.0
+omeprazole,2025-02,2500.0
+omeprazole,2025-06,5590.0
+omeprazole,2025-09,9200.0
+omeprazole,2025-12,4580.0
+omeprazole,2026-02,15800.0
+omeprazole,2026-03,3960.0
+omeprazole,2026-04,600.0
+omeprazole,2026-05,1800.0
+omeprazole,2026-06,10.0
+omeprazole,2026-07,7000.0
+omeprazole,2026-08,212.0
 ondansetron,2019-04,30.0
 ondansetron,2019-07,20.0
-oral rehydration salts,2017-03,125.0
-oral rehydration salts,2018-03,3.0
-oral rehydration salts,2018-11,20.0
 oral rehydration salts,2019-01,1.0
 oral rehydration salts,2019-03,5.0
 oral rehydration salts,2019-04,375.0
@@ -4102,6 +4484,13 @@ orphenadrine + paracetamol,2023-08,1.0
 orphenadrine + paracetamol,2023-09,5.0
 orphenadrine + paracetamol,2023-10,5.0
 orphenadrine + paracetamol,2023-12,8.0
+orphenadrine + paracetamol,2024-01,20.0
+orphenadrine + paracetamol,2024-02,10.0
+orphenadrine + paracetamol,2024-04,5.0
+orphenadrine + paracetamol,2024-08,24.0
+orphenadrine + paracetamol,2025-02,20.0
+orphenadrine + paracetamol,2025-09,16.0
+orphenadrine + paracetamol,2025-10,20.0
 orphenadrine + paracetamol,2026-05,30.0
 oxacillin,2019-01,2.0
 oxacillin,2019-03,10.0
@@ -4110,13 +4499,15 @@ oxacillin,2019-05,50.0
 oxacillin,2024-09,10.0
 oxytocin,2018-11,3400.0
 oxytocin,2018-12,122.0
+oxytocin,2019-08,30.0
 oxytocin,2020-01,125.0
 oxytocin,2020-02,1010.0
 oxytocin,2020-10,-44.0
-oxytocin,2020-12,100.0
-oxytocin,2021-01,43.0
+oxytocin,2020-12,5000.0
+oxytocin,2021-01,2150.0
 oxytocin,2021-11,1000.0
-oxytocin,2022-03,6.0
+oxytocin,2022-03,300.0
+oxytocin,2023-02,875.0
 oxytocin,2025-02,37.0
 oxytocin,2025-05,10.0
 oxytocin,2025-07,5.0
@@ -4127,6 +4518,10 @@ oxytocin,2025-11,20.0
 oxytocin,2025-12,3.0
 oxytocin,2026-01,20.0
 oxytocin,2026-03,10.0
+oxytocin,2026-06,20.0
+oxytocin,2026-07,2105.0
+oxytocin,2026-08,500.0
+oxytocin,2026-09,3000.0
 pantoprazole,2018-03,1.5
 pantoprazole,2018-07,1.0
 pantoprazole,2018-08,1.0
@@ -4136,104 +4531,121 @@ pantoprazole,2024-08,9.0
 pantoprazole,2024-10,6.0
 pantoprazole,2024-11,2.0
 pantoprazole,2025-01,5.0
+paracetamol,2017-03,260.0
 paracetamol,2017-04,4.0
 paracetamol,2018-03,24.0
-paracetamol,2018-05,32.0
-paracetamol,2018-06,7130.0
-paracetamol,2018-07,60.0
-paracetamol,2018-08,1419.0
-paracetamol,2018-09,9758.0
-paracetamol,2018-10,358.0
-paracetamol,2018-11,6008.3
-paracetamol,2018-12,38.0
-paracetamol,2019-01,99.0
-paracetamol,2019-02,28.0
+paracetamol,2018-04,50.0
+paracetamol,2018-05,92.0
+paracetamol,2018-06,6010.0
+paracetamol,2018-07,95.0
+paracetamol,2018-08,1329.0
+paracetamol,2018-09,8248.0
+paracetamol,2018-10,343.0
+paracetamol,2018-11,5361.8
+paracetamol,2018-12,128.0
+paracetamol,2019-01,144.0
+paracetamol,2019-02,113.0
 paracetamol,2019-03,34.0
-paracetamol,2019-04,840.0
-paracetamol,2019-05,1477.0
+paracetamol,2019-04,886.3
+paracetamol,2019-05,2237.0
 paracetamol,2019-06,20.0
-paracetamol,2019-07,41.0
-paracetamol,2019-08,13.0
-paracetamol,2019-09,300.0
-paracetamol,2020-01,7.0
-paracetamol,2020-02,16.0
-paracetamol,2020-03,-5.0
-paracetamol,2020-05,26.0
-paracetamol,2020-10,-13.3
+paracetamol,2019-07,1571.0
+paracetamol,2019-08,62.0
+paracetamol,2019-09,371.0
+paracetamol,2020-01,2772.0
+paracetamol,2020-02,1476.0
+paracetamol,2020-03,1715.0
+paracetamol,2020-04,175.0
+paracetamol,2020-05,1441.0
+paracetamol,2020-10,31.7
+paracetamol,2020-11,200.0
+paracetamol,2020-12,100.0
+paracetamol,2021-01,150.0
+paracetamol,2021-02,50.0
 paracetamol,2021-03,34.0
-paracetamol,2021-04,6.0
-paracetamol,2021-06,15.0
-paracetamol,2021-07,10.0
-paracetamol,2021-09,20.0
-paracetamol,2021-10,300.0
-paracetamol,2022-01,2340.0
-paracetamol,2022-02,840.0
-paracetamol,2022-03,300.0
-paracetamol,2022-04,-90.0
-paracetamol,2022-05,600.0
-paracetamol,2022-06,900.0
+paracetamol,2021-04,431.0
+paracetamol,2021-05,50.0
+paracetamol,2021-06,170.0
+paracetamol,2021-07,25.0
+paracetamol,2021-08,150.0
+paracetamol,2021-09,305.0
+paracetamol,2021-10,375.0
+paracetamol,2021-11,250.0
+paracetamol,2021-12,575.0
+paracetamol,2022-01,2275.0
+paracetamol,2022-02,930.0
+paracetamol,2022-03,400.0
+paracetamol,2022-04,-75.0
+paracetamol,2022-05,705.0
+paracetamol,2022-06,750.0
+paracetamol,2022-08,195.0
+paracetamol,2022-09,1000.0
+paracetamol,2022-10,100.0
+paracetamol,2022-12,25.0
+paracetamol,2023-01,100.0
 paracetamol,2023-02,1371.0
-paracetamol,2023-05,3142.0
-paracetamol,2023-06,618.0
-paracetamol,2023-07,320.0
-paracetamol,2023-08,265.0
+paracetamol,2023-05,122.0
+paracetamol,2023-06,453.0
+paracetamol,2023-07,120.0
+paracetamol,2023-08,310.0
 paracetamol,2023-11,10.0
 paracetamol,2024-01,300.0
-paracetamol,2024-03,485.0
-paracetamol,2024-04,302.0
-paracetamol,2024-05,10.0
-paracetamol,2024-06,610.0
+paracetamol,2024-02,100.0
+paracetamol,2024-03,555.0
+paracetamol,2024-04,400.0
+paracetamol,2024-05,110.0
+paracetamol,2024-06,910.0
 paracetamol,2024-07,12.0
-paracetamol,2024-09,600.0
-paracetamol,2024-10,600.0
-paracetamol,2024-12,600.0
-paracetamol,2025-02,600.0
-paracetamol,2025-04,200.0
-paracetamol,2025-05,200.0
-paracetamol,2025-06,1408.0
-paracetamol,2025-07,600.0
-paracetamol,2025-09,672.0
-paracetamol,2025-11,960.0
-paracetamol,2025-12,573.0
-paracetamol,2026-02,3790.0
+paracetamol,2024-09,1270.0
+paracetamol,2024-10,650.0
+paracetamol,2024-12,6600.0
+paracetamol,2025-01,5530.0
+paracetamol,2025-02,2400.0
+paracetamol,2025-03,4400.0
+paracetamol,2025-04,300.0
+paracetamol,2025-05,300.0
+paracetamol,2025-06,3068.0
+paracetamol,2025-07,900.0
+paracetamol,2025-09,1072.0
+paracetamol,2025-11,1260.0
+paracetamol,2025-12,618.0
+paracetamol,2026-02,4150.0
 paracetamol,2026-03,1400.0
-paracetamol,2026-06,1800.0
+paracetamol,2026-06,1400.0
+paracetamol,2026-08,30900.0
+paracetamol,2026-09,11100.0
 paracetamol + tramadol,2018-08,2.0
 paracetamol + tramadol,2018-12,0.9
 paracetamol + tramadol,2019-01,1.0
-paracetamol + tramadol,2021-06,7.0
-paracetamol + tramadol,2021-08,5.0
-paracetamol + tramadol,2021-10,5.0
-paracetamol + tramadol,2022-05,3.0
-paracetamol + tramadol,2022-06,1.0
-paracetamol + tramadol,2022-07,12.0
-paracetamol + tramadol,2022-11,7.0
-paracetamol + tramadol,2022-12,3.0
-paracetamol + tramadol,2024-01,7.0
 paracetamol + tramadol,2024-03,19.0
 paracetamol + tramadol,2024-04,3.0
 paracetamol + tramadol,2024-05,5.0
 paracetamol + tramadol,2024-06,2.0
 paracetamol + tramadol,2024-07,10.0
-paracetamol + tramadol,2024-08,17.0
+paracetamol + tramadol,2024-08,10.0
 paracetamol + tramadol,2024-09,5.0
-paracetamol + tramadol,2024-10,19.0
+paracetamol + tramadol,2024-10,12.0
 paracetamol + tramadol,2024-11,12.0
-paracetamol + tramadol,2024-12,11.0
-paracetamol + tramadol,2025-01,24.0
-paracetamol + tramadol,2025-02,18.0
+paracetamol + tramadol,2024-12,6.0
+paracetamol + tramadol,2025-01,17.0
+paracetamol + tramadol,2025-02,11.0
 paracetamol + tramadol,2025-03,12.0
 paracetamol + tramadol,2025-04,15.0
-paracetamol + tramadol,2025-05,14.0
+paracetamol + tramadol,2025-05,7.0
 paracetamol + tramadol,2025-06,14.0
-paracetamol + tramadol,2025-07,13.0
+paracetamol + tramadol,2025-07,6.0
 paracetamol + tramadol,2025-08,20.0
-paracetamol + tramadol,2025-09,17.0
+paracetamol + tramadol,2025-09,16.0
 paracetamol + tramadol,2025-10,15.0
 paracetamol + tramadol,2025-11,15.0
 paracetamol + tramadol,2025-12,11.0
+paracetamol + tramadol,2026-01,12.0
+paracetamol + tramadol,2026-02,22.0
+paracetamol + tramadol,2026-03,12.0
+paracetamol + tramadol,2026-04,14.0
 paracetamol + tramadol,2026-05,12.0
-paracetamol + tramadol,2026-06,5.0
+paracetamol + tramadol,2026-06,20.0
+paracetamol + tramadol,2026-07,8.0
 paracetamol + tramadol,2026-08,31.0
 paracetamol + tramadol,2026-09,17.0
 paracetamol + vitamin b-complex,2018-11,1.0
@@ -4255,133 +4667,152 @@ paracetamol + vitamin b1 + vitamin b12 + vitamin b6,2019-06,8.0
 paracetamol + vitamin b1 + vitamin b12 + vitamin b6,2019-07,12.0
 paracetamol + vitamin b1 + vitamin b12 + vitamin b6,2019-08,10.0
 paracetamol + vitamin b1 + vitamin b12 + vitamin b6,2019-09,7.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2017-01,3.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2017-02,23.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2017-03,188.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2017-04,9.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-01,2.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-02,9.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-03,6.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-04,5.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-05,10.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-06,22.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-07,33.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-08,22.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-09,29.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-10,45.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-11,38.0
-paracetamol vitamin b1 vitamin b6 vitamin b12,2025-12,819.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-03,30.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-04,200.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-05,240.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-06,120.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-07,70.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-08,260.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-09,310.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-10,150.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-11,270.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2018-12,360.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-01,250.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-02,161.6
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-03,180.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-04,210.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-05,320.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-06,430.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-07,340.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-08,230.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2019-09,330.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-01,460.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-02,373.3
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-03,326.7
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-04,200.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-05,110.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-06,310.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-07,720.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-08,350.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-09,300.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-10,430.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-11,530.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2020-12,370.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-01,500.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-02,190.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-03,380.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-04,160.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-05,530.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-06,210.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-07,340.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-08,360.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-09,270.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-10,650.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-11,390.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2021-12,280.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-01,300.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-02,510.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-03,860.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-04,340.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-05,420.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-06,550.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-07,550.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-08,400.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-09,540.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-10,560.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-11,400.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2022-12,500.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2023-01,390.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2023-02,290.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2023-03,190.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2023-04,260.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2023-05,230.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2023-06,180.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-01,90.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-02,20.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-03,70.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-05,80.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-06,60.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-07,80.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-08,20.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-09,30.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-10,30.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-11,50.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2024-12,50.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2026-04,3.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2026-05,13.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2026-06,6.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2026-07,510.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2026-08,324.0
+paracetamol vitamin b1 vitamin b6 vitamin b12,2026-09,10.0
 permethrin,2025-06,600.0
-phenytoin,2020-02,1.0
+phenytoin,2017-04,10.0
+phenytoin,2019-01,10.0
+phenytoin,2019-08,10.0
+phenytoin,2019-09,3.0
 phenytoin,2022-05,10.0
 phenytoin,2022-08,20.0
 phenytoin,2023-05,120.0
-phenytoin,2023-06,10.0
-phenytoin,2023-08,6.0
-phenytoin,2023-10,2.0
-phenytoin,2024-01,12.0
-phenytoin,2024-02,2.0
-phenytoin,2024-07,2.0
-phenytoin,2024-09,3.0
+phenytoin,2023-06,4.0
+phenytoin,2023-08,20.0
 phenytoin,2026-02,10.0
-phenytoin,2026-03,500.0
+phenytoin,2026-03,400.0
 phenytoin,2026-04,510.0
 phenytoin,2026-07,70.0
-phytomenadione,2018-03,5.0
-phytomenadione,2018-05,5.0
-phytomenadione,2018-10,15.0
-phytomenadione,2018-11,30.0
-phytomenadione,2018-12,40.0
-phytomenadione,2019-01,28.0
-phytomenadione,2019-02,60.0
-phytomenadione,2019-03,70.0
-phytomenadione,2019-04,50.0
-phytomenadione,2019-05,142.0
-phytomenadione,2019-06,30.0
-phytomenadione,2019-07,139.2
-phytomenadione,2019-08,52.0
-phytomenadione,2019-09,7.0
-phytomenadione,2020-01,83.0
-phytomenadione,2020-02,46.0
-phytomenadione,2020-03,70.0
-phytomenadione,2020-04,18.0
-phytomenadione,2020-05,30.0
-phytomenadione,2020-06,90.0
-phytomenadione,2020-07,2.0
-phytomenadione,2020-08,3.0
-phytomenadione,2020-10,63.1
-phytomenadione,2020-11,20.0
-phytomenadione,2020-12,62.0
-phytomenadione,2021-01,55.0
-phytomenadione,2021-03,32.0
-phytomenadione,2021-04,70.0
-phytomenadione,2021-05,52.0
-phytomenadione,2021-06,45.0
-phytomenadione,2021-07,47.0
-phytomenadione,2021-08,46.0
-phytomenadione,2021-09,33.0
-phytomenadione,2021-10,68.0
-phytomenadione,2021-11,103.0
-phytomenadione,2021-12,38.0
-phytomenadione,2022-01,36.0
-phytomenadione,2022-02,33.0
-phytomenadione,2022-03,49.0
-phytomenadione,2022-04,38.0
-phytomenadione,2022-05,35.0
-phytomenadione,2022-06,60.0
-phytomenadione,2022-07,15.0
-phytomenadione,2022-08,40.0
-phytomenadione,2022-09,27.0
-phytomenadione,2022-10,32.0
-phytomenadione,2022-11,62.0
-phytomenadione,2022-12,32.0
-phytomenadione,2023-01,43.0
-phytomenadione,2023-02,68.6
-phytomenadione,2023-03,55.0
-phytomenadione,2023-04,30.0
-phytomenadione,2023-05,92.0
-phytomenadione,2023-06,105.0
-phytomenadione,2025-01,35.0
-phytomenadione,2025-02,40.0
-phytomenadione,2025-03,40.0
-phytomenadione,2025-04,10.0
-phytomenadione,2025-05,20.0
-phytomenadione,2025-06,20.0
-phytomenadione,2025-07,100.0
-phytomenadione,2025-09,97.0
-phytomenadione,2025-10,55.0
-phytomenadione,2025-11,45.0
-phytomenadione,2025-12,51.5
-phytomenadione,2026-04,2000.0
-phytomenadione,2026-05,200.0
-phytomenadione,2026-06,600.0
-phytomenadione,2026-07,700.0
-phytomenadione,2026-08,700.0
-phytomenadione,2026-09,4300.0
+phytomenadione,2017-03,20.0
+phytomenadione,2023-06,40.0
+phytomenadione,2023-07,40.0
+phytomenadione,2023-08,1000.0
+phytomenadione,2023-09,700.0
+phytomenadione,2023-10,1380.0
+phytomenadione,2023-11,1100.0
+phytomenadione,2023-12,800.0
+phytomenadione,2024-01,1520.0
+phytomenadione,2024-02,900.0
+phytomenadione,2024-03,1800.0
+phytomenadione,2024-04,1000.0
+phytomenadione,2024-05,1260.0
+phytomenadione,2024-06,860.0
+phytomenadione,2024-07,800.0
+phytomenadione,2024-08,1400.0
+phytomenadione,2024-09,1000.0
+phytomenadione,2024-10,1380.0
+phytomenadione,2024-11,600.0
+phytomenadione,2024-12,1440.0
+phytomenadione,2025-04,600.0
+phytomenadione,2025-12,250.0
+phytomenadione,2026-09,3500.0
+piperacillin + tazobactam,2022-02,500.0
 piperacillin + tazobactam,2023-09,24.0
 piperacillin + tazobactam,2023-12,24.0
+piperacillin + tazobactam,2024-03,25.0
+piperacillin + tazobactam,2024-04,230.0
+piperacillin + tazobactam,2024-05,505.0
+piperacillin + tazobactam,2024-06,700.0
+piperacillin + tazobactam,2024-08,400.0
+piperacillin + tazobactam,2024-09,500.0
 piperacillin + tazobactam,2026-05,20.0
 piperacillin + tazobactam,2026-07,10.0
 piperacillin + tazobactam,2026-08,400.0
-potassium chloride,2018-03,6.0
-potassium chloride,2018-04,4.0
-potassium chloride,2018-05,2.0
-potassium chloride,2018-07,2.0
-potassium chloride,2018-09,2.0
-potassium chloride,2018-10,2.0
-potassium chloride,2018-11,10.0
-potassium chloride,2024-03,3.0
-potassium chloride,2024-06,300.0
-potassium chloride,2024-08,200.0
-potassium chloride,2024-09,16.0
-potassium chloride,2025-11,290.0
-potassium chloride,2025-12,2.0
+potassium chloride,2020-05,500.0
+potassium chloride,2020-10,-127.0
+potassium chloride,2022-03,10.0
+potassium chloride,2022-06,75.0
+potassium chloride,2023-01,94.0
+potassium chloride,2023-02,350.0
+potassium chloride,2023-04,3.0
+potassium chloride,2023-05,40.0
+potassium chloride,2023-06,120.0
+potassium chloride,2023-08,50.0
+potassium chloride,2025-07,100.0
+potassium chloride,2025-09,4566.6
+potassium chloride,2025-12,368.7
 potassium chloride,2026-02,2310.0
-potassium chloride,2026-03,2000.0
+potassium chloride,2026-03,500.0
 potassium chloride,2026-04,20.0
-potassium chloride,2026-05,700.0
+potassium chloride,2026-05,200.0
 potassium chloride,2026-07,500.0
-potassium chloride,2026-08,367.0
+potassium chloride,2026-08,200.0
 potassium citrate,2018-04,4.0
 potassium citrate,2018-05,4.0
 potassium citrate,2018-11,11.7
@@ -4406,32 +4837,30 @@ povidone iodine,2021-07,30.0
 povidone iodine,2022-05,1.0
 povidone iodine,2023-02,2.0
 povidone iodine,2023-05,8.3
+povidone iodine,2023-10,5.0
 povidone iodine,2024-07,1450.0
+povidone iodine,2024-12,10.0
 povidone-iodine,2018-07,4.0
 povidone-iodine,2019-07,1.0
-povidone-iodine,2021-09,40.0
-povidone-iodine,2021-10,2.0
-povidone-iodine,2022-06,14.0
+povidone-iodine,2021-09,20.0
 povidone-iodine,2023-02,12.0
-povidone-iodine,2023-05,3.0
-povidone-iodine,2023-06,2.0
-povidone-iodine,2023-07,30.0
 prednisone,2017-01,2.0
-prednisone,2017-02,4.0
-prednisone,2017-03,1100.0
-prednisone,2017-04,11.0
-prednisone,2018-06,40.0
+prednisone,2017-02,2.0
+prednisone,2017-03,800.0
+prednisone,2017-04,6.0
 prednisone,2018-08,2.0
 prednisone,2018-11,1.0
-prednisone,2018-12,60.0
-prednisone,2019-01,60.0
+prednisone,2020-02,0.9
+prednisone,2020-03,-0.9
+prednisone,2020-04,1.0
+prednisone,2020-06,2.0
 prednisone,2022-03,1.0
 prednisone,2022-04,1.0
 prednisone,2022-07,1.0
-prednisone,2023-02,5.0
 prednisone,2025-12,20.0
+prednisone,2026-06,40.0
+prednisone,2026-08,50.0
 promethazine,2022-09,3.0
-propofol,2017-03,10.0
 propofol,2018-06,10.0
 propofol,2018-09,115.0
 propofol,2018-10,10.0
@@ -4451,12 +4880,24 @@ pyrazinamide,2019-05,25.0
 pyrazinamide,2019-09,25.0
 quadrivalent inactivated split-virion influenza vaccine,2021-04,708.0
 quadrivalent inactivated split-virion influenza vaccine,2021-09,700.0
+rabies vaccine,2018-07,200.0
+rabies vaccine,2018-09,235.0
+rabies vaccine,2018-10,437.0
+rabies vaccine,2018-11,555.0
+rabies vaccine,2018-12,630.0
+rabies vaccine,2019-01,200.0
+rabies vaccine,2019-02,230.0
+rabies vaccine,2019-03,230.0
+rabies vaccine,2019-04,553.0
+rabies vaccine,2019-05,854.0
+rabies vaccine,2019-06,749.0
+rabies vaccine,2019-08,250.0
 rabies vaccine,2020-02,100.0
 rabies vaccine,2020-05,30.0
-rabies vaccine,2024-12,110.0
-rabies vaccine,2025-02,136.0
-rabies vaccine,2025-10,20.0
-rabies vaccine,2025-12,140.0
+rabies vaccine,2024-12,550.0
+rabies vaccine,2025-02,680.0
+rabies vaccine,2025-10,100.0
+rabies vaccine,2025-12,700.0
 rabies vaccine,2026-02,300.0
 rabies vaccine,2026-04,5500.0
 rabies vaccine,2026-05,1750.0
@@ -4467,6 +4908,9 @@ rabies vaccine,2026-09,600.0
 ranitidine,2017-01,26.0
 ranitidine,2017-02,17.0
 ranitidine,2017-11,10.0
+ranitidine,2018-05,80.0
+ranitidine,2018-06,20.0
+ranitidine,2018-10,5.0
 ranitidine,2019-02,6.0
 ranitidine,2019-03,10.0
 ranitidine,2019-04,63.0
@@ -4474,33 +4918,10 @@ ranitidine,2019-06,14.0
 ranitidine,2019-07,204.0
 ranitidine,2019-08,113.0
 ranitidine,2019-09,6.0
-ranitidine,2020-01,200.0
-ranitidine,2020-02,23.0
-ranitidine,2020-03,111.0
-ranitidine,2020-04,25.0
-ranitidine,2020-05,20.0
-ranitidine,2020-06,15.0
-ranitidine,2020-07,15.0
-ranitidine,2020-08,61.0
-ranitidine,2020-09,20.0
-ranitidine,2020-10,19.0
-ranitidine,2020-11,10.0
-ranitidine,2020-12,114.0
-ranitidine,2021-01,2.0
-ranitidine,2021-03,8.0
-ranitidine,2021-05,10.0
-ranitidine,2021-06,4.0
-ranitidine,2023-01,210.0
-ranitidine,2023-02,1088.0
-ranitidine,2023-03,170.0
-ranitidine,2023-04,190.0
-ranitidine,2023-05,320.0
-ranitidine,2023-06,515.0
-ranitidine,2023-07,15.0
-ranitidine,2023-08,15.0
-ranitidine,2023-09,30.0
-ranitidine,2023-10,19.0
-ranitidine,2023-11,104.0
+ranitidine,2023-01,60.0
+ranitidine,2023-02,38.0
+ranitidine,2023-06,5.0
+ranitidine,2023-08,5.0
 ranitidine,2024-09,1.0
 ranitidine,2025-01,210.0
 ranitidine,2025-02,20.0
@@ -4514,6 +4935,7 @@ ranitidine,2025-09,22.0
 ranitidine,2025-10,22.0
 ranitidine,2025-11,12.0
 ranitidine,2025-12,1.0
+ranitidine,2026-06,901.0
 remdesivir,2021-10,500.0
 remdesivir,2022-02,50.0
 remdesivir,2022-09,200.0
@@ -4563,27 +4985,18 @@ salbutamol,2018-09,2.0
 salbutamol,2018-10,4.2
 salbutamol,2019-01,12.0
 salbutamol,2019-02,3.0
-salbutamol,2019-03,11.2
+salbutamol,2019-03,10.0
 salbutamol,2019-04,125.0
-salbutamol,2019-05,60.0
-salbutamol,2019-06,9.2
-salbutamol,2019-07,13.0
-salbutamol,2019-08,36.3
-salbutamol,2019-09,10.2
-salbutamol,2020-01,124.0
-salbutamol,2020-02,100.3
-salbutamol,2020-03,139.0
-salbutamol,2020-04,15.7
-salbutamol,2020-05,198.3
-salbutamol,2020-06,12.0
-salbutamol,2020-07,20.0
-salbutamol,2020-10,-6.1
+salbutamol,2019-06,0.2
+salbutamol,2020-02,83.3
+salbutamol,2020-03,126.0
+salbutamol,2020-04,13.7
+salbutamol,2020-05,48.3
+salbutamol,2020-06,4.0
+salbutamol,2020-07,5.0
 salbutamol,2020-11,4.7
 salbutamol,2021-02,44.0
-salbutamol,2021-03,5.0
-salbutamol,2021-07,10.0
 salbutamol,2021-09,-20.0
-salbutamol,2021-11,-1.0
 salbutamol,2022-01,10.0
 salbutamol,2022-02,3.0
 salbutamol,2022-08,1.0
@@ -4597,17 +5010,11 @@ salbutamol,2023-05,35.3
 salbutamol,2023-06,110.5
 salbutamol,2023-08,10.0
 salbutamol,2023-11,50.0
-salbutamol,2024-01,2.0
-salbutamol,2024-04,6.0
-salbutamol,2024-07,1.0
 salbutamol,2025-07,10.0
 salbutamol,2025-12,196.7
-salbutamol,2026-02,12760.0
-salbutamol,2026-03,800.0
-salbutamol,2026-05,4500.0
-salbutamol,2026-06,4200.0
-salbutamol,2026-07,24690.0
-salbutamol,2026-09,1000.0
+salbutamol,2026-06,30.0
+salbutamol,2026-08,36.0
+salbutamol,2026-09,36.0
 salmeterol fluticasone,2021-06,5.0
 saphcodyl-t5,2023-08,2.0
 silver sulfadiazine,2019-03,20.0
@@ -4625,16 +5032,27 @@ silver sulfadiazine,2026-04,20.0
 silver sulfadiazine,2026-06,45.0
 silver sulfadiazine,2026-09,20.0
 silymarin + vitamin b complex,2026-06,9.0
-simvastatin,2019-04,30.0
-simvastatin,2019-07,150.0
+simvastatin,2019-02,5.0
+simvastatin,2019-03,45.0
+simvastatin,2019-04,60.0
+simvastatin,2019-05,100.0
+simvastatin,2019-06,15.0
+simvastatin,2019-07,200.0
+simvastatin,2019-08,50.0
 simvastatin,2020-02,1.0
 simvastatin,2020-08,-0.4
+simvastatin,2022-02,35.0
+simvastatin,2022-03,10.0
+simvastatin,2022-04,50.0
+simvastatin,2022-07,50.0
+simvastatin,2022-10,10.0
+simvastatin,2022-12,5.0
 simvastatin,2023-02,20.0
 simvastatin,2023-06,13.0
 simvastatin,2023-08,20.0
 simvastatin,2024-07,1.0
 simvastatin,2025-12,20.0
-simvastatin,2026-06,10.0
+simvastatin,2026-06,20.0
 sitagliptin,2024-09,13.0
 sitagliptin,2024-11,20.0
 sitagliptin,2025-01,30.0
@@ -4665,13 +5083,15 @@ sodium bicarbonate,2020-10,117.0
 sodium bicarbonate,2020-11,40.0
 sodium bicarbonate,2022-10,50.0
 sodium bicarbonate,2023-03,12.0
+sodium bicarbonate,2023-05,1500.0
 sodium bicarbonate,2023-06,5.0
 sodium bicarbonate,2023-08,20.0
 sodium bicarbonate,2023-11,20.0
 sodium bicarbonate,2024-05,5.0
 sodium bicarbonate,2025-06,1.7
 sodium bicarbonate,2025-07,10.0
-sodium bicarbonate,2026-08,52.0
+sodium bicarbonate,2026-06,10.0
+sodium bicarbonate,2026-08,100.0
 sodium chloride,2023-09,5.0
 sodium chloride,2023-10,10.0
 spironolactone,2022-10,31.0
@@ -4681,11 +5101,8 @@ spironolactone,2023-05,10.0
 spironolactone,2024-03,5.0
 spironolactone,2024-06,10.0
 spironolactone,2025-12,5.0
-spironolactone,2026-06,20.0
 stardine,2018-04,12.0
 streptomycin,2017-01,10.0
-streptomycin,2019-01,1.0
-streptomycin,2019-06,83.0
 sultamicillin,2017-01,3.0
 sultamicillin,2017-02,1.0
 sultamicillin,2018-03,19.0
@@ -4728,6 +5145,7 @@ tamsulosin,2021-11,1.0
 tamsulosin,2024-10,5.0
 tamsulosin,2024-11,5.0
 tamsulosin,2026-06,10.0
+telmisartan,2021-06,5.0
 telmisartan,2021-09,6.0
 telmisartan,2021-11,1.0
 telmisartan,2022-02,5.0
@@ -4735,7 +5153,7 @@ telmisartan,2022-03,6.0
 telmisartan,2022-04,1.0
 telmisartan,2022-05,6.0
 telmisartan,2022-07,5.0
-telmisartan,2023-06,10.0
+telmisartan,2023-06,15.0
 telmisartan,2023-07,17.0
 telmisartan,2023-08,14.0
 telmisartan,2023-09,6.0
@@ -4777,6 +5195,10 @@ telmisartan,2026-08,27.0
 telmisartan,2026-09,7.0
 terbutaline,2023-06,5.0
 terbutaline,2023-08,1.0
+tetanus antitoxin,2020-02,125.0
+tetanus antitoxin,2020-03,1150.0
+tetanus antitoxin,2020-06,185.0
+tetanus antitoxin,2020-11,25.0
 tetanus antitoxin,2021-10,150.0
 tetanus antitoxin,2022-01,22.0
 tetanus antitoxin,2022-02,50.0
@@ -4832,10 +5254,12 @@ tetanus toxoid + vaccine,2024-04,3.0
 tetanus toxoid + vaccine,2024-05,10.0
 tetanus toxoid + vaccine,2024-08,50.0
 tetanus toxoid + vaccine,2024-09,249.0
-tetanus toxoid adsorbed,2020-02,5.0
-tetanus toxoid adsorbed,2020-03,28.0
-tetanus toxoid adsorbed,2020-05,110.0
-tetanus toxoid adsorbed,2020-10,50.0
+tetanus toxoid adsorbed,2019-03,25.0
+tetanus toxoid adsorbed,2019-04,51.0
+tetanus toxoid adsorbed,2019-05,10.0
+tetanus toxoid adsorbed,2019-06,14.5
+tetanus toxoid adsorbed,2019-07,150.0
+tetanus toxoid adsorbed,2019-08,5.0
 tetanus toxoid adsorbed,2022-02,7.6
 tetanus toxoid adsorbed,2022-05,5.0
 tetanus toxoid adsorbed,2022-06,150.0
@@ -4847,51 +5271,97 @@ tetanus toxoid vaccine,2025-02,150.0
 tetanus toxoid vaccine,2025-09,500.0
 tobramycin,2017-03,20.0
 tobramycin,2018-11,20.0
-tramadol,2018-03,20.0
-tramadol,2018-04,40.0
-tramadol,2018-05,60.0
-tramadol,2018-06,20.0
-tramadol,2018-07,40.0
-tramadol,2018-08,20.0
-tramadol,2018-09,60.0
-tramadol,2018-10,60.0
-tramadol,2018-11,20.0
-tramadol,2018-12,60.0
-tramadol,2019-04,40.0
-tramadol,2019-05,25.0
+tramadol,2018-03,120.0
+tramadol,2018-04,220.0
+tramadol,2018-05,380.0
+tramadol,2018-06,320.0
+tramadol,2018-07,260.0
+tramadol,2018-08,200.0
+tramadol,2018-09,360.0
+tramadol,2018-10,320.0
+tramadol,2018-11,100.0
+tramadol,2018-12,340.0
+tramadol,2019-01,180.0
+tramadol,2019-02,240.0
+tramadol,2019-03,140.0
+tramadol,2019-04,540.0
+tramadol,2019-05,1125.0
+tramadol,2019-06,240.0
+tramadol,2019-07,360.0
+tramadol,2019-08,500.0
+tramadol,2019-09,320.0
+tramadol,2020-01,25.0
+tramadol,2020-02,1000.0
+tramadol,2020-03,220.0
+tramadol,2020-05,80.0
+tramadol,2020-06,300.0
+tramadol,2020-09,100.0
+tramadol,2020-10,200.0
+tramadol,2020-12,40.0
+tramadol,2021-02,240.0
+tramadol,2021-03,100.0
+tramadol,2021-06,60.0
+tramadol,2021-07,200.0
+tramadol,2021-09,60.0
+tramadol,2021-10,1360.0
+tramadol,2021-11,80.0
+tramadol,2021-12,300.0
 tramadol,2023-05,5.0
-tramadol,2023-08,3.0
-tramadol,2025-12,5.0
+tramadol,2023-06,100.0
+tramadol,2023-07,180.0
+tramadol,2023-08,303.0
+tramadol,2023-09,200.0
+tramadol,2023-10,300.0
+tramadol,2023-11,260.0
+tramadol,2023-12,180.0
+tramadol,2024-01,200.0
+tramadol,2024-02,220.0
+tramadol,2024-03,340.0
+tramadol,2024-05,460.0
+tramadol,2024-07,480.0
+tramadol,2024-08,700.0
+tramadol,2024-09,200.0
+tramadol,2024-11,200.0
+tramadol,2024-12,300.0
+tramadol,2025-02,50.0
+tramadol,2025-04,70.0
+tramadol,2025-05,100.0
+tramadol,2025-06,100.0
+tramadol,2025-07,130.0
+tramadol,2025-08,50.0
+tramadol,2025-09,100.0
+tramadol,2025-11,100.0
+tramadol,2025-12,1225.0
 tramadol,2026-03,100.0
-tramadol,2026-04,3000.0
-tramadol,2026-05,510.0
-tramadol,2026-06,2000.0
-tramadol,2026-07,2700.0
-tramadol,2026-08,150.0
-tramadol,2026-09,3600.0
+tramadol,2026-05,100.0
+tramadol,2026-08,100.0
 tranexamic acid,2018-05,190.0
-tranexamic acid,2018-06,213.0
+tranexamic acid,2018-06,210.0
 tranexamic acid,2018-07,270.0
 tranexamic acid,2018-08,190.0
 tranexamic acid,2018-09,180.0
 tranexamic acid,2018-10,161.0
 tranexamic acid,2018-11,180.0
-tranexamic acid,2019-01,241.0
-tranexamic acid,2019-02,300.0
-tranexamic acid,2019-03,240.0
-tranexamic acid,2019-06,270.0
-tranexamic acid,2019-07,90.0
-tranexamic acid,2019-08,360.0
-tranexamic acid,2019-09,270.0
-tranexamic acid,2020-02,7.0
+tranexamic acid,2019-01,201.0
+tranexamic acid,2019-02,250.0
+tranexamic acid,2019-03,200.0
+tranexamic acid,2019-06,225.0
+tranexamic acid,2019-07,75.0
+tranexamic acid,2019-08,300.0
+tranexamic acid,2019-09,225.0
+tranexamic acid,2020-01,275.0
+tranexamic acid,2020-02,57.0
+tranexamic acid,2020-03,25.0
 tranexamic acid,2020-05,24.0
 tranexamic acid,2020-06,19.0
-tranexamic acid,2020-07,4.0
-tranexamic acid,2020-08,3.0
+tranexamic acid,2020-07,29.0
+tranexamic acid,2020-08,28.0
+tranexamic acid,2020-09,25.0
 tranexamic acid,2020-10,1.0
 tranexamic acid,2020-11,10.0
 tranexamic acid,2020-12,5.0
 tranexamic acid,2021-04,3.0
+tranexamic acid,2021-05,75.0
 tranexamic acid,2021-06,10.0
 tranexamic acid,2021-07,99.0
 tranexamic acid,2021-12,9.0
@@ -4901,12 +5371,12 @@ tranexamic acid,2023-01,15.0
 tranexamic acid,2023-02,90.8
 tranexamic acid,2023-03,4.0
 tranexamic acid,2023-05,70.0
-tranexamic acid,2023-06,8.0
-tranexamic acid,2023-07,5.0
-tranexamic acid,2023-08,30.0
-tranexamic acid,2023-10,12.0
+tranexamic acid,2023-06,62.0
+tranexamic acid,2023-07,50.0
+tranexamic acid,2023-08,300.0
+tranexamic acid,2023-10,120.0
 tranexamic acid,2025-01,7.0
-tranexamic acid,2025-02,16.0
+tranexamic acid,2025-02,106.0
 tranexamic acid,2025-03,10.0
 tranexamic acid,2025-05,6.0
 tranexamic acid,2025-06,12.0
@@ -4914,11 +5384,11 @@ tranexamic acid,2025-07,3.0
 tranexamic acid,2025-08,7.0
 tranexamic acid,2025-10,1.0
 tranexamic acid,2025-11,6.0
-tranexamic acid,2025-12,66.0
+tranexamic acid,2025-12,444.0
 tranexamic acid,2026-02,12560.0
 tranexamic acid,2026-04,7000.0
 tranexamic acid,2026-05,2000.0
-tranexamic acid,2026-06,200.0
+tranexamic acid,2026-06,10.0
 tranexamic acid,2026-08,200.0
 tranexamic acid,2026-09,5100.0
 trimetazidime,2025-12,17.0
@@ -5007,7 +5477,11 @@ trimetazidine,2026-01,38.0
 trimetazidine,2026-02,71.0
 trimetazidine,2026-03,58.0
 trimetazidine,2026-04,15.0
-trimetazidine,2026-05,30.0
+trimetazidine,2026-05,50.0
+trimetazidine,2026-06,51.0
+trimetazidine,2026-07,40.0
+trimetazidine,2026-08,30.0
+trimetazidine,2026-09,34.0
 ursodeoxycholic acid,2024-03,2.0
 ursodeoxycholic acid,2024-04,1.0
 vancomycin,2026-08,500.0
@@ -5020,7 +5494,14 @@ vitamin b-complex,2018-09,8.0
 vitamin b-complex,2018-10,28.0
 vitamin b-complex,2018-11,28.0
 vitamin b-complex,2018-12,15.0
+vitamin b-complex,2019-01,28.0
+vitamin b-complex,2019-02,15.0
+vitamin b-complex,2019-03,3.0
+vitamin b-complex,2019-04,1.0
+vitamin b-complex,2019-05,12.0
+vitamin b-complex,2019-06,2.0
 vitamin b-complex,2019-07,7.0
+vitamin b-complex,2019-08,2.0
 vitamin b-complex,2019-09,14.0
 vitamin b-complex,2020-01,14.0
 vitamin b-complex,2020-02,14.0
