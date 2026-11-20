@@ -358,7 +358,7 @@ eligible net sales with a known province rose from 18.1% to 93.6%; Quezon holds 
 was then standardized to international non-proprietary names (INN), strength, dosage form and WHO ATC class. The 200
 unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
 public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
-to 74.0%, and 60.4% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
+to 74.7%, and 61.0% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
 generic. The billed unit (piece or pack) is estimated from price, not verified. Brand labels with and without a written
 strength (for example SPEEDA and SPEEDA 2.5IU/0.5ML, the same rabies vaccine) are priced about five times apart in some
 years, consistent with a box of five vials billed as one unit; the estimator therefore takes a missing strength from its
@@ -509,7 +509,7 @@ inspected, so these results are not registered evidence.
 |---|---|---|---|
 | Descriptive | Family ABC–XYZ | Passed (A-X value kept 82% vs 60% for random groupings) | Product classes (candidate) |
 | Descriptive | Pareto concentration | Share steady; family ranking not steady (exploratory) | Context only |
-| Descriptive | Syntetos–Boylan demand classes | Failed stability rule (exploratory) | Context only |
+| Descriptive | Syntetos–Boylan demand classes | Families: failed stability rule (50%). Active ingredients: passed (79.1% of value kept) | Planning reading per ingredient (candidate) |
 | Diagnostic | Routine vs large-order decomposition | Document size explains 77% of variation in log monthly sales | Main error explanation |
 | Diagnostic | Level-shift detection | Shift significant, timing unstable (exploratory) | Context only |
 | Diagnostic | Disease and rainfall signals | No association after trend removal | Negative result |
@@ -534,6 +534,19 @@ stable view of the product range, because its pass rule measures value retained 
 periods were 15 smooth, 10 erratic, 34 intermittent and 53 lumpy. Only 50% kept their class from 2020–2022 (rule: 60%),
 so the classes describe the product range but cannot assign forecasting methods. The dominance of lumpy and
 intermittent demand is consistent with the failure of every challenger in Section 4.2.
+
+Repeated at the active-ingredient level from catalog v2 (Section 4.5), the pattern held. Under rules fixed before the
+run, classes were set on October 2022–September 2024 and checked on October 2024–September 2026 for the 227 medicine
+ingredients with a resolved generic (71.7% of sales value in those months). Ingredients holding 79.1% of routine sales
+value kept their pattern, against 58.6% for product labels on the same rows (rule: at least 60% and better than labels).
+Counted by ingredient rather than by value, the share was 61.7%, no better than labels (63.3%). The claim is therefore
+that high-value ingredients behave consistently, not that every ingredient does. Which ingredients form the A class did
+not hold: only 55.7% of the 2024–2026 A-class value came from ingredients that were A in 2022–2024 (rule: 70%), so the
+value class must be refreshed each period. The pattern also separates forecast trust into two tiers. The six-month mean
+erred by 50.4% (WAPE) on smooth ingredients and by 88.5–119.0% on erratic, intermittent and lumpy ones. The
+pre-registered strict ordering failed only because intermittent scored worse than lumpy. In the later window,
+ingredients led by large orders held 58.7% of medicine sales and smooth ingredients 5.4%. The dashboard shows a planning
+reading for each ingredient on this basis (decision 024); the readings are candidates, not stock rules.
 
 **Seasonality.** Seasonal naive forecasting scored 68.6% WAPE against 49.7% for mean_6, so month-of-year patterns are
 too weak to forecast from.
@@ -723,7 +736,7 @@ hand and verified pack units were unavailable, and they do not authorize procure
    the territory-matched Quezon test (80% of sales, 100 months) found no supported link (largest ρ +0.10 after Holm
    correction, all p ≥ 0.73). Disease and weather therefore inform planning, not forecasts (decision 017).
 6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
-   AI-assisted review, and 74.0% of sales now carries a standardized generic name, verified on 20 November 2026; 933
+   AI-assisted review, and 74.7% of sales now carries a standardized generic name, verified on 20 November 2026; 933
    labels have no identified generic.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
    current batch upload process does not provide.

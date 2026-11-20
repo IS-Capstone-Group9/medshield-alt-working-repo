@@ -229,7 +229,7 @@ eligible net sales with a known province rose from 18.1% to 93.6%; Quezon holds 
 was then standardized to international non-proprietary names (INN), strength, dosage form and WHO ATC class. The 200
 unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
 public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
-to 74.0%, and 60.4% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
+to 74.7%, and 61.0% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
 generic. The billed unit (piece or pack) is estimated from price, not verified. Brand labels with and without a written
 strength (for example SPEEDA and SPEEDA 2.5IU/0.5ML, the same rabies vaccine) are priced about five times apart in some
 years, consistent with a box of five vials billed as one unit; the estimator therefore takes a missing strength from its
@@ -387,7 +387,7 @@ to a small routine base.
    the territory-matched Quezon test (80% of sales, 100 months) found no supported link (largest ρ +0.10 after Holm
    correction, all p ≥ 0.73). Disease and weather therefore inform planning, not forecasts (decision 017).
 6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
-   AI-assisted review, and 74.0% of sales now carries a standardized generic name, verified on 20 November 2026; 933
+   AI-assisted review, and 74.7% of sales now carries a standardized generic name, verified on 20 November 2026; 933
    labels have no identified generic.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
    current batch upload process does not provide.
