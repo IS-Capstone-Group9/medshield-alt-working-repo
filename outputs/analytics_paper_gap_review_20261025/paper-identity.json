@@ -1,0 +1,32 @@
+{
+  "source": "references\\CapstonePaper_1.pdf",
+  "sha256": "4c40147be0de0563e2a58bc0210c0a13cf850bf1382577fff497422b44ebe862",
+  "pages": 149,
+  "page_numbering": "one-based physical PDF page number",
+  "extracted_pages": [
+    11,
+    12,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    116,
+    117,
+    118
+  ]
+}

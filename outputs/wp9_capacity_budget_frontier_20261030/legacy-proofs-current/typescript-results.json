@@ -1,0 +1,97 @@
+{
+  "dataset_id": "synthetic_fixture_only",
+  "policy_version": "weighted_fill_pack_proof_v1",
+  "evidence_label": "Simulated",
+  "rows": [
+    {
+      "id": "exact_fill",
+      "kind": "ordinary",
+      "status": "optimal",
+      "packs": [
+        2,
+        3
+      ],
+      "objective_numerator": "120000",
+      "objective_denominator": "120000",
+      "proof_status": "optimal",
+      "operational_approval": false
+    },
+    {
+      "id": "binding_budget_pack_trap",
+      "kind": "ordinary",
+      "status": "optimal",
+      "packs": [
+        0,
+        1,
+        1
+      ],
+      "objective_numerator": "10000",
+      "objective_denominator": "16000",
+      "proof_status": "optimal",
+      "operational_approval": false
+    },
+    {
+      "id": "binding_supplier_cap",
+      "kind": "ordinary",
+      "status": "optimal",
+      "packs": [
+        1,
+        2
+      ],
+      "objective_numerator": "48000",
+      "objective_denominator": "80000",
+      "proof_status": "optimal",
+      "operational_approval": false
+    },
+    {
+      "id": "infeasible_minimum",
+      "kind": "ordinary",
+      "status": "infeasible",
+      "packs": null,
+      "objective_numerator": null,
+      "objective_denominator": null,
+      "proof_status": "infeasible",
+      "operational_approval": false
+    },
+    {
+      "id": "dated_expiry_oversized_lot",
+      "kind": "dated",
+      "status": "optimal",
+      "packs": [
+        1
+      ],
+      "objective_numerator": "200",
+      "objective_denominator": "400",
+      "proof_status": "optimal",
+      "options": [
+        [
+          {
+            "packs": 0,
+            "feasible": true,
+            "fulfilled": 0,
+            "expired": 0
+          },
+          {
+            "packs": 1,
+            "feasible": true,
+            "fulfilled": 2,
+            "expired": 0
+          },
+          {
+            "packs": 2,
+            "feasible": false,
+            "fulfilled": 2,
+            "expired": 2
+          },
+          {
+            "packs": 3,
+            "feasible": false,
+            "fulfilled": 2,
+            "expired": 4
+          }
+        ]
+      ],
+      "operational_approval": false
+    }
+  ]
+}

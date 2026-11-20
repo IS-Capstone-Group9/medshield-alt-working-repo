@@ -1,0 +1,7 @@
+stateDiagram-v2
+  [*] --> draft: frozen pinned input
+  draft --> validated: registered protocol, leakage and metric checks
+  validated --> review_required: candidate persisted to Databricks
+  review_required --> published: named approval, one pointer update
+  review_required --> rejected
+  published --> superseded: later approved release

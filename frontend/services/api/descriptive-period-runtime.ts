@@ -97,7 +97,21 @@ const DESCRIPTIVE_SELECTED_METRICS = `  const descriptiveRows = getDescriptiveMo
   const hasAnnualValues = descriptiveRows.length > 0;
   const hasProfitValues = incomeRows.length === descriptiveRows.length && descriptiveRows.length > 0;
   const hasMarginBasis = descriptiveRows.length > 0 && descriptiveRows.every(row => row.margin_revenue_basis != null && Number.isFinite(Number(row.margin_revenue_basis)));
-  const selectedMargin = hasProfitValues && hasMarginBasis ? grossMarginPercent(selectedProfit, descriptiveRows.reduce((sum, row) => sum + Number(row.margin_revenue_basis), 0)) : null;`
+  const selectedMarginBasis = hasMarginBasis ? descriptiveRows.reduce((sum, row) => sum + Number(row.margin_revenue_basis), 0) : null;
+  const selectedMargin = hasProfitValues && selectedMarginBasis != null ? grossMarginPercent(selectedProfit, selectedMarginBasis) : null;
+  const profitCard = document.getElementById('salesGrossProfit')?.closest('.kpi-card');
+  if (profitCard) {
+    let basis = profitCard.querySelector('[data-sales-margin-basis]');
+    if (!basis) {
+      basis = document.createElement('p');
+      basis.className = 'kpi-sub';
+      basis.dataset.salesMarginBasis = '';
+      profitCard.append(basis);
+    }
+    basis.textContent = selectedMarginBasis == null ? 'Margin-eligible net sales unavailable'
+      : formatCurrency(selectedMarginBasis) + ' margin-eligible net sales'
+        + (selectedRevenue > 0 ? ' · ' + (100 * selectedMarginBasis / selectedRevenue).toFixed(2) + '% of recorded net sales' : '');
+  }`
 
 const LEGACY_SET_YEAR = `function setYear(year, targetEl) {
   var yearVal = typeof year === 'string' ? year : (targetEl && targetEl.value ? targetEl.value : 'all');

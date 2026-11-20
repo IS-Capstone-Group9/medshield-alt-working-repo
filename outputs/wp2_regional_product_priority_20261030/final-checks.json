@@ -1,0 +1,84 @@
+[
+  {
+    "name": "reviewed-backend-tests",
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "tests/regionalProductPriority.test.ts",
+      "tests/regionalDecisionBoard.test.ts",
+      "tests/regionalSalesReview.test.ts",
+      "tests/regionalStlReview.test.ts",
+      "tests/regionalStrength.test.ts",
+      "tests/sourceMetadataHistory.test.ts"
+    ],
+    "cwd": "backend",
+    "started_at": "2026-10-30T23:24:04.393152+08:00",
+    "finished_at": "2026-10-30T23:24:08.942677+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-backend-tests.txt"
+  },
+  {
+    "name": "reviewed-frontend-types",
+    "command": [
+      "node",
+      "frontend/node_modules/typescript/bin/tsc",
+      "-p",
+      "frontend/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:24:08.944284+08:00",
+    "finished_at": "2026-10-30T23:24:17.424724+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-frontend-types.txt"
+  },
+  {
+    "name": "reviewed-frontend-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app",
+      "components",
+      "hooks",
+      "lib",
+      "services",
+      "proxy.ts",
+      "next.config.mjs"
+    ],
+    "cwd": "frontend",
+    "started_at": "2026-10-30T23:24:17.425852+08:00",
+    "finished_at": "2026-10-30T23:24:41.873396+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-frontend-lint.txt"
+  },
+  {
+    "name": "reviewed-compiled-v2",
+    "command": [
+      "node",
+      "frontend/e2e/regional-decision-board-contracts.cjs",
+      "outputs/wp2_regional_product_priority_20261030/live-verified/board.json",
+      "outputs/wp2_regional_product_priority_20261030/compiled-final"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:24:41.874555+08:00",
+    "finished_at": "2026-10-30T23:24:42.892233+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-compiled-v2.txt"
+  },
+  {
+    "name": "reviewed-independent",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "outputs/wp2_regional_product_priority_20261030/verify.py"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:24:42.893195+08:00",
+    "finished_at": "2026-10-30T23:24:43.376418+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-independent.txt"
+  }
+]

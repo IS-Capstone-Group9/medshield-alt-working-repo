@@ -1,0 +1,94 @@
+{
+  "status": "PASS_SCOPED_INTEGRATION_EVIDENCE",
+  "checked_at": "2026-10-30T22:03:24.804734+08:00",
+  "bound_files": 370,
+  "independent_packets": [
+    {
+      "packet": "wp1_regional_stl_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_OFFLINE_REGIONAL_ARITHMETIC\", \"checks\": 668, \"checked_at\": \"2026-10-30T22:03:12.345302+08:00\", \"dataset_id\": \"e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10\", \"policy_version\": \"original_source_layers_v1_candidate_only\", \"evidence_label\": \"Derived\", \"tolerance_php\": 1e-06, \"limitations\": [\"Retained capture, no fresh Databricks query.\", \"New strength API/UI publication and full WP1 acceptance remain unverified.\"]}"
+    },
+    {
+      "packet": "wp2_product_area_account_priority_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_FINANCIAL_ABC_AND_READINESS_RECONCILIATION\", \"checked_at\": \"2026-10-30T22:03:13.416978+08:00\", \"checks\": 44473, \"source_product_aggregates\": 5874, \"recorded_labels\": 5693, \"signed_net_sales\": \"638015351.530000\", \"class_counts\": {\"A\": 627, \"B\": 1220, \"C\": 3748, \"Unclassified\": 98}, \"xyz_verified\": false, \"accounts_verified\": false, \"warehouse_queries_this_run\": 0, \"publication_approved\": false, \"manifest_sha256\": \"762d94ab8a6bd2691ea106f3c651480b60a71b0cbc0d66d11650395b67c7e0d0\"}"
+    },
+    {
+      "packet": "wp3_diagnostic_drivers_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_RETAINED_RESIDUAL_RECONCILIATION\", \"checked_at\": \"2026-10-30T22:03:14.101547+08:00\", \"checks\": 677, \"residual_points\": 81, \"flagged_points\": 5, \"flagged_periods\": [\"2020-01\", \"2020-10\", \"2021-10\", \"2023-05\", \"2026-06\"], \"maximum_reconstruction_error_php\": \"1.26E-10\", \"new_stl_fits\": 0, \"warehouse_queries_this_run\": 0, \"publication_approved\": false, \"manifest_sha256\": \"234f235cf710760cf1533362186896e83bb77632009144acdee31c70d762f786\"}"
+    },
+    {
+      "packet": "wp4_forecast_tournament_20261030",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"pass\",\n  \"arithmetic_and_parity_checks\": 1554,\n  \"scope\": \"retained aggregates/predictions; no fresh Gold query, fitting, UI, or publication\",\n  \"source_sha256\": \"5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957\",\n  \"evaluation_sha256\": \"2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245\"\n}"
+    },
+    {
+      "packet": "wp6_abc_classifier_evaluation_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_INHERITED_PREDICTION_RECONCILIATION\", \"checked_at\": \"2026-10-30T22:03:19.750474+08:00\", \"checks\": 7375, \"prediction_cases\": 1032, \"score_groups\": 40, \"raw_probability_cases\": 166, \"model_fits_this_run\": 0, \"warehouse_queries_this_run\": 0, \"publication_approved\": false, \"review\": \"Separate Fraction/Counter arithmetic over inherited predictions; no model reload/refit\", \"manifest_sha256\": \"67cd5dafd2fcab773b30daf036341d552b768ff974df27897ad3f68efa612c7a\", \"verifier_sha256\": \"673833e0c6bbf83eb762ddc5409e81163ef4718c10ce1346ffa57ab51dbda918\"}"
+    },
+    {
+      "packet": "wp4_new_tournament_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_NEW_TOURNAMENT_ARITHMETIC\", \"checks\": 6297, \"predictions\": 1980, \"publication_approved\": false, \"source\": \"retained_Gold_capture_no_fresh_query\"}"
+    },
+    {
+      "packet": "wp9_solver_parity_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_FIVE_CASE_ENUMERATION\", \"checks\": 45, \"cases\": 5, \"company_data\": false, \"execution_path\": \"outputs\\\\wp9_dated_capacity_20261030\\\\legacy-proofs-current\"}"
+    },
+    {
+      "packet": "wp5_external_dii_rsi_ablation_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_SYNTHETIC_METHOD_ARITHMETIC\", \"checks\": 54, \"real_company_evaluation\": false}"
+    },
+    {
+      "packet": "wp11_unit_planning_pilot_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_BOUNDED_UNIT_PILOT_ARITHMETIC\", \"checks\": 191608, \"runs_per_policy_cell\": 1000, \"policy_runs\": 27000, \"real_company_inventory_outcome\": false, \"source\": \"retained_Gold_and_scoped_user_unit_confirmation\"}"
+    },
+    {
+      "packet": "wp8_unit_policy_sensitivity_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_UNIT_EOQ_SENSITIVITY\", \"checks\": 15000, \"scenarios\": 2500, \"operational_approval\": false}"
+    },
+    {
+      "packet": "wp4_unit_error_consequences_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_UNIT_ERROR_TRANSLATION\", \"checks\": 160, \"rows\": 8, \"operational_approval\": false}"
+    },
+    {
+      "packet": "wp3_unit_pvm_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_SCOPED_UNIT_PVM_FRACTION_RECONCILIATION\", \"checks\": 39, \"source_records\": 14, \"delta_php\": \"2450\", \"tolerance_php\": \"0.00000001\", \"company_wide\": false}"
+    },
+    {
+      "packet": "wp3_regional_anomaly_ledgers_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_ANOMALY_GOLD_LEDGER_INDEPENDENT_RECONCILIATION\", \"checks\": 1816, \"months\": 5, \"records\": 863, \"warehouse_writes\": 0, \"customer_or_causal_claim\": false}"
+    },
+    {
+      "packet": "wp10_ahp_mcda_sensitivity_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_WP10_SYNTHETIC_METHOD_AND_REAL_UNAVAILABILITY\", \"checks\": 177, \"probes\": 31, \"synthetic_minimum_rho\": 0.9607142857142857, \"company_rankings_verified\": false, \"whole_wp10_complete\": false}"
+    },
+    {
+      "packet": "wp9_capacity_budget_frontier_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_CAPACITY_FRONTIER_AND_SOURCE_BASIS_RECONCILIATION\", \"checks\": 675, \"cases\": 42, \"actual_operating_inputs_verified\": false, \"measured_benefit\": false, \"company_multi_product_study_complete\": false}"
+    },
+    {
+      "packet": "wp9_capacity_ui_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_CAPACITY_UI_API_CSV_INDEPENDENT_RECONCILIATION\", \"checks\": 47, \"compiled_cases\": 33, \"native_browser_verified\": false, \"physical_capacity_verified\": false, \"full_wp9_complete\": false}"
+    },
+    {
+      "packet": "wp9_dated_capacity_20261030",
+      "exit_code": 0,
+      "output": "{\"status\": \"PASS_INDEPENDENT_DATED_CAPACITY_ENUMERATION\", \"cases\": 144, \"checks\": 2264, \"native_ui_verified\": false, \"actual_operating_inputs_verified\": false, \"full_wp9_complete\": false}"
+    }
+  ],
+  "full_project_complete": false,
+  "limitation": "Local checks, retained-source studies and five freshly queried Gold anomaly ledgers; no native-browser review or human approval."
+}

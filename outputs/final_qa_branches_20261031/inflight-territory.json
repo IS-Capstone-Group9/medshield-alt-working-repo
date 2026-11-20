@@ -1,0 +1,67 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "Sales evidence"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Sales evidence"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Matching-month growth and cost support"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Unallocated labels and evidence limits"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Separate geographic priority model — ownership not established"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  }
+]

@@ -1,0 +1,324 @@
+{
+  "scope": "Fresh serial-versus-concurrent repeat equality; source identities compared with prior controls. Numerical hash format differs from the prior harness: no old numeric-hash equality claimed.",
+  "read_only_analytics": true,
+  "unauthenticated_status": 401,
+  "serial": [
+    {
+      "route": "/api/forecasts?schema_version=2&horizon=12",
+      "status": 200,
+      "elapsed_ms": 276,
+      "numeric_fields": 1,
+      "numerical_fingerprint": "5ec85ef845262f80c07320e0fc8489999dfcff9d1357f5a327a33bc9c5889a33",
+      "identities": {},
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 0
+    },
+    {
+      "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 2247,
+      "numeric_fields": 1109,
+      "numerical_fingerprint": "30d2621c2fb4c6c2c33a6eba57217af9fe9d5ccad23981167e4ad4eed53480d2",
+      "identities": {
+        "context.checksum": "73a4bf0514f0e55a1328037cb44c31292f9be9ef3dcfb400338f42f3ae91a019",
+        "sales_source.checksum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "sales_source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "sales_source.release.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": false,
+      "previous_identity_field_count": 9
+    },
+    {
+      "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 257,
+      "numeric_fields": 2400,
+      "numerical_fingerprint": "df383562c551ae4f660ce0672e320ed63a24c88835c55e2b8666685ce7c0162d",
+      "identities": {
+        "source.checksum": "e09da1c07fe0633624b1cffa314b2c388101d444de038cccc9895dc7521c0b68",
+        "source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "source.release.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": false,
+      "previous_identity_field_count": 8
+    },
+    {
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 5737,
+      "numeric_fields": 234,
+      "numerical_fingerprint": "48bfff5147e99bd03273d6468c9a42bf03a343115437a5d4cff9c792c7e5df1b",
+      "identities": {
+        "source.artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    },
+    {
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 6286,
+      "numeric_fields": 3832,
+      "numerical_fingerprint": "f2bf1afd2f40655e08d12e8241392e7eb36b0478859224308632df3652442310",
+      "identities": {
+        "source.artifact_sha256": "ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    },
+    {
+      "route": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 8717,
+      "numeric_fields": 19135,
+      "numerical_fingerprint": "c92af1523fd7546843b8d6d36fce6063ae2ae38469de88c05619f45cf3c08d93",
+      "identities": {
+        "source.artifact_sha256": "dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    },
+    {
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 6081,
+      "numeric_fields": 4832,
+      "numerical_fingerprint": "f59e5e1638b301e309bb1e576f8f2d4e7a77d29dc60d36117537ecfabae38c9d",
+      "identities": {
+        "lead_views.1.source.artifact_sha256": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245",
+        "lead_views.1.source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "lead_views.1.source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "lead_views.1.source.fact_version": 0,
+        "lead_views.1.source.policy_version": "original_source_layers_v1_candidate_only",
+        "lead_views.3.source.artifact_sha256": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245",
+        "lead_views.3.source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "lead_views.3.source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "lead_views.3.source.fact_version": 0,
+        "lead_views.3.source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 10
+    },
+    {
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 5923,
+      "numeric_fields": 13182,
+      "numerical_fingerprint": "0fd3cab783e0f6b5465e2f59bfa1c39f1a3df1bc15ee21145123937ef0e9d1e3",
+      "identities": {
+        "source.artifact_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    }
+  ],
+  "repeated": [
+    {
+      "route": "/api/forecasts?schema_version=2&horizon=12",
+      "status": 200,
+      "elapsed_ms": 422,
+      "numeric_fields": 1,
+      "numerical_fingerprint": "5ec85ef845262f80c07320e0fc8489999dfcff9d1357f5a327a33bc9c5889a33",
+      "identities": {},
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 0
+    },
+    {
+      "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 479,
+      "numeric_fields": 1109,
+      "numerical_fingerprint": "30d2621c2fb4c6c2c33a6eba57217af9fe9d5ccad23981167e4ad4eed53480d2",
+      "identities": {
+        "context.checksum": "73a4bf0514f0e55a1328037cb44c31292f9be9ef3dcfb400338f42f3ae91a019",
+        "sales_source.checksum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "sales_source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "sales_source.release.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": false,
+      "previous_identity_field_count": 9
+    },
+    {
+      "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 2999,
+      "numeric_fields": 2400,
+      "numerical_fingerprint": "df383562c551ae4f660ce0672e320ed63a24c88835c55e2b8666685ce7c0162d",
+      "identities": {
+        "source.checksum": "e09da1c07fe0633624b1cffa314b2c388101d444de038cccc9895dc7521c0b68",
+        "source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "source.release.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": false,
+      "previous_identity_field_count": 8
+    },
+    {
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 6408,
+      "numeric_fields": 234,
+      "numerical_fingerprint": "48bfff5147e99bd03273d6468c9a42bf03a343115437a5d4cff9c792c7e5df1b",
+      "identities": {
+        "source.artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    },
+    {
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 6402,
+      "numeric_fields": 3832,
+      "numerical_fingerprint": "f2bf1afd2f40655e08d12e8241392e7eb36b0478859224308632df3652442310",
+      "identities": {
+        "source.artifact_sha256": "ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    },
+    {
+      "route": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 9140,
+      "numeric_fields": 19135,
+      "numerical_fingerprint": "c92af1523fd7546843b8d6d36fce6063ae2ae38469de88c05619f45cf3c08d93",
+      "identities": {
+        "source.artifact_sha256": "dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    },
+    {
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 6977,
+      "numeric_fields": 4832,
+      "numerical_fingerprint": "f59e5e1638b301e309bb1e576f8f2d4e7a77d29dc60d36117537ecfabae38c9d",
+      "identities": {
+        "lead_views.1.source.artifact_sha256": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245",
+        "lead_views.1.source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "lead_views.1.source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "lead_views.1.source.fact_version": 0,
+        "lead_views.1.source.policy_version": "original_source_layers_v1_candidate_only",
+        "lead_views.3.source.artifact_sha256": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245",
+        "lead_views.3.source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "lead_views.3.source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "lead_views.3.source.fact_version": 0,
+        "lead_views.3.source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 10
+    },
+    {
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 6096,
+      "numeric_fields": 13182,
+      "numerical_fingerprint": "0fd3cab783e0f6b5465e2f59bfa1c39f1a3df1bc15ee21145123937ef0e9d1e3",
+      "identities": {
+        "source.artifact_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+        "source.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.fact_version": 0,
+        "source.policy_version": "original_source_layers_v1_candidate_only"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 5
+    }
+  ],
+  "checks": [
+    {
+      "route": "/api/forecasts?schema_version=2&horizon=12",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    },
+    {
+      "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": false
+    },
+    {
+      "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": false
+    },
+    {
+      "route": "/api/sales/unit-baseline-research",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    },
+    {
+      "route": "/api/sales/current-source-research",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    },
+    {
+      "route": "/api/sales/regional-php-research",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    },
+    {
+      "route": "/api/sales/rolling-source-research",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    },
+    {
+      "route": "/api/sales/tournament-research",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    }
+  ],
+  "pass": false
+}

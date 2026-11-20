@@ -1,0 +1,35 @@
+{
+  "primary_role": "Backend Engineer",
+  "scope": [
+    "backend/src/httpServer.ts",
+    "backend/src/server.ts startup listener",
+    "backend/tests/httpServer.test.ts",
+    "docs/API.md",
+    "docs/SETUP.md",
+    "docs/CURRENT_STATE.md",
+    "docs/TESTING.md",
+    "outputs/connection_recovery_20261105/"
+  ],
+  "acceptance": [
+    "Reproduce ECONNRESET without Databricks using comparable large responses",
+    "Matched baseline/revised synthetic repeats exercise actual compiled HTTP factory",
+    "Idle socket survives advertised timeout boundary; explicit close respected",
+    "Existing auth, role, query, data and model gates regressions pass",
+    "Ten live authenticated catalog reads in five two-client rounds return 200 with bound count and matching row hashes, and anonymous read returns 401",
+    "Snapshot code/config/artifact identity and stop owned verification services"
+  ],
+  "unchanged": [
+    "authentication and analytical contracts",
+    "warehouse query/queue budgets",
+    "source/model contents and publication approval"
+  ],
+  "skills": [
+    ".skills/backend-standards.md",
+    ".skills/testing-standards.md",
+    ".skills/coding-standards.md",
+    ".skills/technology-stack.md",
+    ".skills/security-standards.md"
+  ],
+  "review": "self-review",
+  "primary_reference": "https://nodejs.org/download/release/v22.14.0/docs/api/http.html#serverkeepalivetimeout"
+}

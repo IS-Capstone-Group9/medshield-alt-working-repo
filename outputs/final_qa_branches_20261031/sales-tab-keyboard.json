@@ -1,0 +1,178 @@
+[
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-growth",
+    "selected": [
+      "salesOutputTab-growth"
+    ],
+    "tabStops": [
+      "salesOutputTab-growth"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-growth",
+        "labelledby": "salesOutputTab-growth"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-quantities",
+    "selected": [
+      "salesOutputTab-quantities"
+    ],
+    "tabStops": [
+      "salesOutputTab-quantities"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-quantities",
+        "labelledby": "salesOutputTab-quantities"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-seasonality",
+    "selected": [
+      "salesOutputTab-seasonality"
+    ],
+    "tabStops": [
+      "salesOutputTab-seasonality"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-seasonality",
+        "labelledby": "salesOutputTab-seasonality"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-external",
+    "selected": [
+      "salesOutputTab-external"
+    ],
+    "tabStops": [
+      "salesOutputTab-external"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-external",
+        "labelledby": "salesOutputTab-external"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-diagnostics",
+    "selected": [
+      "salesOutputTab-diagnostics"
+    ],
+    "tabStops": [
+      "salesOutputTab-diagnostics"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-diagnostics",
+        "labelledby": "salesOutputTab-diagnostics"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-so1",
+    "selected": [
+      "salesOutputTab-so1"
+    ],
+    "tabStops": [
+      "salesOutputTab-so1"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-so1",
+        "labelledby": "salesOutputTab-so1"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-trend",
+    "selected": [
+      "salesOutputTab-trend"
+    ],
+    "tabStops": [
+      "salesOutputTab-trend"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-trend",
+        "labelledby": "salesOutputTab-trend"
+      }
+    ]
+  },
+  {
+    "key": "End",
+    "focus": "salesOutputTab-so1",
+    "selected": [
+      "salesOutputTab-so1"
+    ],
+    "tabStops": [
+      "salesOutputTab-so1"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-so1",
+        "labelledby": "salesOutputTab-so1"
+      }
+    ]
+  },
+  {
+    "key": "Right",
+    "focus": "salesOutputTab-trend",
+    "selected": [
+      "salesOutputTab-trend"
+    ],
+    "tabStops": [
+      "salesOutputTab-trend"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-trend",
+        "labelledby": "salesOutputTab-trend"
+      }
+    ]
+  },
+  {
+    "key": "Left",
+    "focus": "salesOutputTab-so1",
+    "selected": [
+      "salesOutputTab-so1"
+    ],
+    "tabStops": [
+      "salesOutputTab-so1"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-so1",
+        "labelledby": "salesOutputTab-so1"
+      }
+    ]
+  },
+  {
+    "key": "Home",
+    "focus": "salesOutputTab-trend",
+    "selected": [
+      "salesOutputTab-trend"
+    ],
+    "tabStops": [
+      "salesOutputTab-trend"
+    ],
+    "visiblePanels": [
+      {
+        "id": "salesOutputPanel-trend",
+        "labelledby": "salesOutputTab-trend"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "status": "PREPARED_EXISTING_READOUT_CONTRACT",
+  "requirements": [
+    "Target and unit",
+    "Source dataset/version and research period",
+    "Expected/scored case count",
+    "Transparent baseline and original selection",
+    "MAE/WAPE/bias or accuracy/macro-F1/A recall as appropriate",
+    "Explicit historical/forecast/scenario evidence kind",
+    "Unavailable versus observed-zero distinction",
+    "Permitted decision and next human owner"
+  ],
+  "evidence_paths": [
+    "frontend/services/api/tournament-research.ts",
+    "frontend/services/api/abc-research-panel.ts",
+    "frontend/services/api/unit-research-panel.ts",
+    "docs/MODEL_EXPLAINER.md"
+  ],
+  "client_understanding_measured": false,
+  "note": "Live explanation/layout/failure checks in the current run are separate from actual comprehension."
+}

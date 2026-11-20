@@ -1,0 +1,1018 @@
+{
+ "scope": "original itemized, contracts excluded, eligible signed net PHP, 2020-01..2026-09 unless stated",
+ "evidence_class": "retrospective profile on inspected outcomes; no model fitted",
+ "control": {
+  "rows": 40171,
+  "eligible_rows": 39286,
+  "eligible_net_php": 638015351.53,
+  "window_net_php": 513642188.42,
+  "window_months": 81
+ },
+ "P2_channel": {
+  "labels_top": [
+   {
+    "label": "GOVERNMENT",
+    "share": 0.4825354086127659,
+    "active_months": 79,
+    "cv": 1.0993232653946603
+   },
+   {
+    "label": "HOSPITAL",
+    "share": 0.33439932204235584,
+    "active_months": 80,
+    "cv": 1.2993539170532755
+   },
+   {
+    "label": "QUEZON",
+    "share": 0.04799026716599083,
+    "active_months": 80,
+    "cv": 0.7032036935338258
+   },
+   {
+    "label": "BATANGAS",
+    "share": 0.03374244577399895,
+    "active_months": 81,
+    "cv": 0.5045445203256069
+   },
+   {
+    "label": "EQUIPMENT",
+    "share": 0.026696132130773542,
+    "active_months": 13,
+    "cv": 4.535159761500223
+   },
+   {
+    "label": "ADMIN",
+    "share": 0.023798970364179727,
+    "active_months": 68,
+    "cv": 0.6077605501743147
+   },
+   {
+    "label": "MARINDUQUE",
+    "share": 0.019358203559146806,
+    "active_months": 56,
+    "cv": 2.7215182662861483
+   },
+   {
+    "label": "CAM NORTE",
+    "share": 0.008570916134326987,
+    "active_months": 35,
+    "cv": 1.6382328565007827
+   },
+   {
+    "label": "SUPPLIES",
+    "share": 0.006145974904652284,
+    "active_months": 38,
+    "cv": 2.4463350566126385
+   }
+  ],
+  "company": {
+   "cv": 0.838895249235832,
+   "lead1": {
+    "cases": 57,
+    "wape": 0.4967293558729571,
+    "bias": -0.10763036170167181
+   },
+   "lead3": {
+    "cases": 55,
+    "wape": 0.5366823287371132,
+    "bias": -0.15489734416497783
+   },
+   "lead6": {
+    "cases": 52,
+    "wape": 0.6320498036840686,
+    "bias": -0.21588914558149683
+   }
+  },
+  "government": {
+   "share": 0.4825354086127659,
+   "cv": 1.0993232653946603,
+   "lead1": {
+    "cases": 57,
+    "wape": 0.7065804829291946,
+    "bias": -0.11007312735140347
+   },
+   "lead3": {
+    "cases": 55,
+    "wape": 0.7722773611012905,
+    "bias": -0.16504038319736927
+   },
+   "lead6": {
+    "cases": 52,
+    "wape": 0.9649059776476315,
+    "bias": -0.24824243282786357
+   }
+  },
+  "ex_government": {
+   "share": 0.5174645913872341,
+   "cv": 0.8751375827528437,
+   "lead1": {
+    "cases": 57,
+    "wape": 0.48214655016709573,
+    "bias": -0.1052808418406231
+   },
+   "lead3": {
+    "cases": 55,
+    "wape": 0.5482224092426574,
+    "bias": -0.14532313023885204
+   },
+   "lead6": {
+    "cases": 52,
+    "wape": 0.5420815943312294,
+    "bias": -0.18571997789448352
+   }
+  },
+  "government_share_of_company_variance": 0.5542204594997792
+ },
+ "P3_documents": {
+  "positive_documents": 8750,
+  "rows_without_document_number": 0,
+  "top_1pct_share_of_positive_net": 0.24781570435160327,
+  "top_5pct_share_of_positive_net": 0.6029021897676975,
+  "median_document_php": 9000.0,
+  "monthly_median_documents": 103,
+  "log_variance_share": {
+   "document_count": 0.10332191769575952,
+   "mean_document_value": 0.7747116396649141,
+   "covariance_term": 0.12196644263932616
+  },
+  "threshold_500000": {
+   "large_documents": 231,
+   "large_share_of_net": 0.4460787215411654,
+   "months_with_large": 54,
+   "base_cv": 0.5975774165186936,
+   "large_cv": 1.2765500292257224,
+   "base_lead1": {
+    "cases": 57,
+    "wape": 0.38412586851022334,
+    "bias": -0.06390754807996583
+   },
+   "base_lead3": {
+    "cases": 55,
+    "wape": 0.40451063339768173,
+    "bias": -0.08057507407595293
+   },
+   "base_lead6": {
+    "cases": 52,
+    "wape": 0.4721259557583199,
+    "bias": -0.10020648981120543
+   },
+   "large_lead1": {
+    "cases": 57,
+    "wape": 0.7188656576232431,
+    "bias": -0.1587356463842809
+   }
+  },
+  "threshold_1000000": {
+   "large_documents": 70,
+   "large_share_of_net": 0.21600493238549542,
+   "months_with_large": 29,
+   "base_cv": 0.67934223664239,
+   "large_cv": 1.911061341608599,
+   "base_lead1": {
+    "cases": 57,
+    "wape": 0.4554025793842988,
+    "bias": -0.061453181185068526
+   },
+   "base_lead3": {
+    "cases": 55,
+    "wape": 0.4883826613749464,
+    "bias": -0.08306263607169295
+   },
+   "base_lead6": {
+    "cases": 52,
+    "wape": 0.5701277946167953,
+    "bias": -0.11071888020256208
+   },
+   "large_lead1": {
+    "cases": 57,
+    "wape": 0.9118753547982993,
+    "bias": -0.24273175293486304
+   }
+  }
+ },
+ "monthly": [
+  {
+   "period": "2020-01",
+   "company": 7514695.050000001,
+   "government": 2387985.6900000004,
+   "base": 5641887.05,
+   "large": 1872808.0,
+   "large_documents": 2,
+   "documents": 213
+  },
+  {
+   "period": "2020-02",
+   "company": 4691903.0,
+   "government": 2501328.46,
+   "base": 2943241.0,
+   "large": 1748662.0,
+   "large_documents": 2,
+   "documents": 161
+  },
+  {
+   "period": "2020-03",
+   "company": 6637589.08,
+   "government": 2479026.25,
+   "base": 3885035.3600000003,
+   "large": 2752553.7199999997,
+   "large_documents": 4,
+   "documents": 154
+  },
+  {
+   "period": "2020-04",
+   "company": 1525751.3199999998,
+   "government": 299582.89999999997,
+   "base": 1525751.3199999998,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 61
+  },
+  {
+   "period": "2020-05",
+   "company": 10486809.299999999,
+   "government": 9400212.07,
+   "base": 2720762.23,
+   "large": 7766047.07,
+   "large_documents": 10,
+   "documents": 80
+  },
+  {
+   "period": "2020-06",
+   "company": 4471548.75,
+   "government": 2090619.5,
+   "base": 2303709.75,
+   "large": 2167839.0,
+   "large_documents": 3,
+   "documents": 124
+  },
+  {
+   "period": "2020-07",
+   "company": 1553987.8100000003,
+   "government": 388270.6,
+   "base": 1553987.8100000003,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 77
+  },
+  {
+   "period": "2020-08",
+   "company": 2983110.79,
+   "government": 499143.0,
+   "base": 2983110.79,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 105
+  },
+  {
+   "period": "2020-09",
+   "company": 2102633.2700000005,
+   "government": 928800.0,
+   "base": 2102633.27,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 83
+  },
+  {
+   "period": "2020-10",
+   "company": 2469548.119999999,
+   "government": 1332546.0,
+   "base": 1780954.1200000003,
+   "large": 688594.0,
+   "large_documents": 1,
+   "documents": 135
+  },
+  {
+   "period": "2020-11",
+   "company": 4870933.12,
+   "government": 3371238.0,
+   "base": 3200201.12,
+   "large": 1670732.0,
+   "large_documents": 2,
+   "documents": 85
+  },
+  {
+   "period": "2020-12",
+   "company": 3771013.02,
+   "government": 2564424.0,
+   "base": 1691365.02,
+   "large": 2079648.0,
+   "large_documents": 3,
+   "documents": 64
+  },
+  {
+   "period": "2021-01",
+   "company": 5364380.25,
+   "government": 2447573.5700000003,
+   "base": 3995259.25,
+   "large": 1369121.0,
+   "large_documents": 2,
+   "documents": 107
+  },
+  {
+   "period": "2021-02",
+   "company": 3682482.1400000006,
+   "government": 1438434.0,
+   "base": 1783119.64,
+   "large": 1899362.5,
+   "large_documents": 3,
+   "documents": 113
+  },
+  {
+   "period": "2021-03",
+   "company": 2318360.7199999997,
+   "government": 611752.5,
+   "base": 2318360.7199999997,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 91
+  },
+  {
+   "period": "2021-04",
+   "company": 4928899.8,
+   "government": 3498020.31,
+   "base": 2667049.49,
+   "large": 2261850.31,
+   "large_documents": 2,
+   "documents": 106
+  },
+  {
+   "period": "2021-05",
+   "company": 2012916.83,
+   "government": 547927.52,
+   "base": 2012916.83,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 79
+  },
+  {
+   "period": "2021-06",
+   "company": 5225498.2,
+   "government": 3507476.07,
+   "base": 3001203.29,
+   "large": 2224294.91,
+   "large_documents": 1,
+   "documents": 86
+  },
+  {
+   "period": "2021-07",
+   "company": 9573660.329999998,
+   "government": 3391542.44,
+   "base": 5171080.82,
+   "large": 4402579.51,
+   "large_documents": 5,
+   "documents": 145
+  },
+  {
+   "period": "2021-08",
+   "company": 10533739.530000001,
+   "government": 1600868.0899999999,
+   "base": 5374804.800000001,
+   "large": 5158934.73,
+   "large_documents": 6,
+   "documents": 127
+  },
+  {
+   "period": "2021-09",
+   "company": 8287059.6,
+   "government": 3427096.94,
+   "base": 4676959.7,
+   "large": 3610099.9,
+   "large_documents": 4,
+   "documents": 112
+  },
+  {
+   "period": "2021-10",
+   "company": 15279603.639999999,
+   "government": 6106264.91,
+   "base": 6761054.72,
+   "large": 8518548.92,
+   "large_documents": 8,
+   "documents": 128
+  },
+  {
+   "period": "2021-11",
+   "company": 6713804.040000001,
+   "government": 4441443.76,
+   "base": 4234956.33,
+   "large": 2478847.71,
+   "large_documents": 3,
+   "documents": 119
+  },
+  {
+   "period": "2021-12",
+   "company": 3939801.18,
+   "government": 960949.22,
+   "base": 3939801.1799999997,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 84
+  },
+  {
+   "period": "2022-01",
+   "company": 5270833.750000001,
+   "government": 4410354.76,
+   "base": 2721855.06,
+   "large": 2548978.6900000004,
+   "large_documents": 3,
+   "documents": 100
+  },
+  {
+   "period": "2022-02",
+   "company": 10568697.09,
+   "government": 5078031.99,
+   "base": 6527598.630000001,
+   "large": 4041098.46,
+   "large_documents": 4,
+   "documents": 158
+  },
+  {
+   "period": "2022-03",
+   "company": 5791537.63,
+   "government": 3179432.9,
+   "base": 4134253.63,
+   "large": 1657284.0,
+   "large_documents": 2,
+   "documents": 120
+  },
+  {
+   "period": "2022-04",
+   "company": 5638889.709999999,
+   "government": 3654568.5499999993,
+   "base": 2606877.78,
+   "large": 3032011.9299999997,
+   "large_documents": 4,
+   "documents": 119
+  },
+  {
+   "period": "2022-05",
+   "company": 3871579.02,
+   "government": 1665770.6099999999,
+   "base": 3871579.02,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 115
+  },
+  {
+   "period": "2022-06",
+   "company": 10350221.030000001,
+   "government": 6732842.300000004,
+   "base": 5693696.83,
+   "large": 4656524.2,
+   "large_documents": 6,
+   "documents": 156
+  },
+  {
+   "period": "2022-07",
+   "company": 3049922.4299999992,
+   "government": 918743.5,
+   "base": 3049922.4299999997,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 142
+  },
+  {
+   "period": "2022-08",
+   "company": 2138525.12,
+   "government": 338696.0,
+   "base": 2138525.12,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 107
+  },
+  {
+   "period": "2022-09",
+   "company": 6498970.54,
+   "government": 1467299.0,
+   "base": 4709920.54,
+   "large": 1789050.0,
+   "large_documents": 2,
+   "documents": 184
+  },
+  {
+   "period": "2022-10",
+   "company": 2788157.4799999995,
+   "government": 192681.0,
+   "base": 2788157.4799999995,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 152
+  },
+  {
+   "period": "2022-11",
+   "company": 3642191.63,
+   "government": 43760.0,
+   "base": 3048239.63,
+   "large": 593952.0,
+   "large_documents": 1,
+   "documents": 122
+  },
+  {
+   "period": "2022-12",
+   "company": 3625464.61,
+   "government": 1334631.0,
+   "base": 3089697.61,
+   "large": 535767.0,
+   "large_documents": 1,
+   "documents": 106
+  },
+  {
+   "period": "2023-01",
+   "company": 7844551.2,
+   "government": 4193989.0,
+   "base": 6498429.2,
+   "large": 1346122.0,
+   "large_documents": 2,
+   "documents": 119
+  },
+  {
+   "period": "2023-02",
+   "company": 13794078.18,
+   "government": 12076052.0,
+   "base": 7904529.18,
+   "large": 5889549.0,
+   "large_documents": 7,
+   "documents": 131
+  },
+  {
+   "period": "2023-03",
+   "company": 2344746.44,
+   "government": 529983.3200000001,
+   "base": 2344746.44,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 117
+  },
+  {
+   "period": "2023-04",
+   "company": 1559602.95,
+   "government": 783264.0,
+   "base": 1559602.95,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 88
+  },
+  {
+   "period": "2023-05",
+   "company": 14537368.3,
+   "government": 12384094.5,
+   "base": 5148225.3,
+   "large": 9389143.0,
+   "large_documents": 6,
+   "documents": 157
+  },
+  {
+   "period": "2023-06",
+   "company": 6910935.23,
+   "government": 4343234.649999999,
+   "base": 4916993.23,
+   "large": 1993942.0,
+   "large_documents": 2,
+   "documents": 130
+  },
+  {
+   "period": "2023-07",
+   "company": 2337078.5,
+   "government": 1461789.0,
+   "base": 2337078.5,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 111
+  },
+  {
+   "period": "2023-08",
+   "company": 2588026.9000000004,
+   "government": 1708158.0,
+   "base": 2588026.9000000004,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 94
+  },
+  {
+   "period": "2023-09",
+   "company": 5029660.6,
+   "government": 3779578.0,
+   "base": 1432982.6,
+   "large": 3596678.0,
+   "large_documents": 1,
+   "documents": 96
+  },
+  {
+   "period": "2023-10",
+   "company": 2411760.4,
+   "government": 891099.0,
+   "base": 1612141.4000000001,
+   "large": 799619.0,
+   "large_documents": 1,
+   "documents": 100
+  },
+  {
+   "period": "2023-11",
+   "company": 1975407.6500000001,
+   "government": 877975.2000000001,
+   "base": 1975407.6500000001,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 89
+  },
+  {
+   "period": "2023-12",
+   "company": 895750.5,
+   "government": 54941.0,
+   "base": 895750.5,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 71
+  },
+  {
+   "period": "2024-01",
+   "company": 2124201.8699999996,
+   "government": 299600.0,
+   "base": 2124201.8699999996,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 107
+  },
+  {
+   "period": "2024-02",
+   "company": 1079764.4100000001,
+   "government": 0.0,
+   "base": 1079764.4100000001,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 67
+  },
+  {
+   "period": "2024-03",
+   "company": 2060009.7900000003,
+   "government": 144560.0,
+   "base": 2060009.79,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 103
+  },
+  {
+   "period": "2024-04",
+   "company": 1929517.02,
+   "government": 499900.0,
+   "base": 1929517.02,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 84
+  },
+  {
+   "period": "2024-05",
+   "company": 1848212.3199999998,
+   "government": 44570.0,
+   "base": 1848212.3199999998,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 81
+  },
+  {
+   "period": "2024-06",
+   "company": 6172208.16,
+   "government": 257457.0,
+   "base": 1919318.1600000001,
+   "large": 4252890.0,
+   "large_documents": 2,
+   "documents": 93
+  },
+  {
+   "period": "2024-07",
+   "company": 2519509.1100000003,
+   "government": 701996.0,
+   "base": 2519509.1100000003,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 109
+  },
+  {
+   "period": "2024-08",
+   "company": 2735618.08,
+   "government": 213787.5,
+   "base": 2021858.08,
+   "large": 713760.0,
+   "large_documents": 1,
+   "documents": 92
+  },
+  {
+   "period": "2024-09",
+   "company": 1935311.57,
+   "government": 668600.0,
+   "base": 1935311.57,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 91
+  },
+  {
+   "period": "2024-10",
+   "company": 1405131.23,
+   "government": 137048.0,
+   "base": 1405131.23,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 97
+  },
+  {
+   "period": "2024-11",
+   "company": 1088480.0,
+   "government": 37647.0,
+   "base": 1088480.0,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 60
+  },
+  {
+   "period": "2024-12",
+   "company": 3570738.1599999997,
+   "government": 2433162.4,
+   "base": 1780098.76,
+   "large": 1790639.4,
+   "large_documents": 2,
+   "documents": 70
+  },
+  {
+   "period": "2025-01",
+   "company": 2737512.18,
+   "government": 1134486.4,
+   "base": 1933622.7800000003,
+   "large": 803889.4,
+   "large_documents": 1,
+   "documents": 98
+  },
+  {
+   "period": "2025-02",
+   "company": 8895702.32,
+   "government": 7344453.22,
+   "base": 4371550.0,
+   "large": 4524152.32,
+   "large_documents": 4,
+   "documents": 110
+  },
+  {
+   "period": "2025-03",
+   "company": 1982968.4999999998,
+   "government": 911097.7,
+   "base": 1982968.4999999998,
+   "large": 0.0,
+   "large_documents": 0,
+   "documents": 89
+  },
+  {
+   "period": "2025-04",
+   "company": 4439483.87,
+   "government": 0.0,
+   "base": 2046629.3699999999,
+   "large": 2392854.5,
+   "large_documents": 2,
+   "documents": 92
+  },
+  {
+   "period": "2025-05",
+   "company": 7999318.65,
+   "government": 79800.0,
+   "base": 2963818.65,
+   "large": 5035500.0,
+   "large_documents": 6,
+   "documents": 77
+  },
+  {
+   "period": "2025-06",
+   "company": 12502958.230000004,
+   "government": 6755209.22,
+   "base": 3708155.51,
+   "large": 8794802.72,
+   "large_documents": 10,
+   "documents": 91
+  },
+  {
+   "period": "2025-07",
+   "company": 3400386.8100000005,
+   "government": 1912945.0,
+   "base": 2328137.81,
+   "large": 1072249.0,
+   "large_documents": 1,
+   "documents": 83
+  },
+  {
+   "period": "2025-08",
+   "company": 6359262.810000002,
+   "government": 1925000.0,
+   "base": 2821956.69,
+   "large": 3537306.12,
+   "large_documents": 4,
+   "documents": 86
+  },
+  {
+   "period": "2025-09",
+   "company": 16182279.77,
+   "government": 6116458.040000001,
+   "base": 8963670.67,
+   "large": 7218609.1,
+   "large_documents": 9,
+   "documents": 136
+  },
+  {
+   "period": "2025-10",
+   "company": 7489003.91,
+   "government": 395091.0,
+   "base": 3466033.909999999,
+   "large": 4022970.0,
+   "large_documents": 5,
+   "documents": 111
+  },
+  {
+   "period": "2025-11",
+   "company": 6207648.45,
+   "government": 3482433.54,
+   "base": 3168364.8100000005,
+   "large": 3039283.64,
+   "large_documents": 3,
+   "documents": 86
+  },
+  {
+   "period": "2025-12",
+   "company": 10373872.75,
+   "government": 5763790.03,
+   "base": 7357947.05,
+   "large": 3015925.7,
+   "large_documents": 4,
+   "documents": 93
+  },
+  {
+   "period": "2026-01",
+   "company": 2580952.71,
+   "government": 279358.4,
+   "base": 1906192.71,
+   "large": 674760.0,
+   "large_documents": 1,
+   "documents": 96
+  },
+  {
+   "period": "2026-02",
+   "company": 17872095.25,
+   "government": 12398243.949999997,
+   "base": 4868271.52,
+   "large": 13003823.729999999,
+   "large_documents": 12,
+   "documents": 96
+  },
+  {
+   "period": "2026-03",
+   "company": 8597855.26,
+   "government": 5110823.97,
+   "base": 4362032.64,
+   "large": 4235822.62,
+   "large_documents": 3,
+   "documents": 114
+  },
+  {
+   "period": "2026-04",
+   "company": 19158821.439999998,
+   "government": 12967648.950000001,
+   "base": 4853985.449999999,
+   "large": 14304835.989999998,
+   "large_documents": 13,
+   "documents": 101
+  },
+  {
+   "period": "2026-05",
+   "company": 9815789.61,
+   "government": 5697485.93,
+   "base": 4300111.69,
+   "large": 5515677.92,
+   "large_documents": 6,
+   "documents": 91
+  },
+  {
+   "period": "2026-06",
+   "company": 15028453.900000004,
+   "government": 8594890.9,
+   "base": 6043736.299999999,
+   "large": 8984717.600000001,
+   "large_documents": 8,
+   "documents": 100
+  },
+  {
+   "period": "2026-07",
+   "company": 24686328.78,
+   "government": 12063194.29,
+   "base": 9515099.620000001,
+   "large": 15171229.16,
+   "large_documents": 12,
+   "documents": 126
+  },
+  {
+   "period": "2026-08",
+   "company": 16404726.91,
+   "government": 8148570.0,
+   "base": 8632743.34,
+   "large": 7771983.57,
+   "large_documents": 8,
+   "documents": 130
+  },
+  {
+   "period": "2026-09",
+   "company": 26054378.80999999,
+   "government": 9007739.75,
+   "base": 11347453.120000001,
+   "large": 14706925.690000001,
+   "large_documents": 11,
+   "documents": 167
+  }
+ ],
+ "P4_pacing": {
+  "day10": {
+   "pace_wape": 0.6771340921291372,
+   "median_share_delivered": 0.17728373834916927,
+   "p10": 0.021892906967049656,
+   "p90": 0.5761999486772506
+  },
+  "day15": {
+   "pace_wape": 0.4374278462428018,
+   "median_share_delivered": 0.4126125617429063,
+   "p10": 0.13297867356803458,
+   "p90": 0.7325180075509237
+  },
+  "day20": {
+   "pace_wape": 0.2884877720447976,
+   "median_share_delivered": 0.6343377410139068,
+   "p10": 0.26809261539066465,
+   "p90": 0.8627310802463122
+  }
+ },
+ "P5_patterns": {
+  "labels": 4775,
+  "counts": {
+   "smooth": 245,
+   "intermittent": 882,
+   "lumpy": 770,
+   "erratic": 122,
+   "single_month": 2756
+  },
+  "php_share": {
+   "smooth": 0.09669419941809554,
+   "intermittent": 0.17616059114139673,
+   "lumpy": 0.4390776740339296,
+   "erratic": 0.0894283936647218,
+   "single_month": 0.19863914174185635
+  },
+  "labels_active_24plus_months": 107,
+  "php_share_active_24plus": 0.19106895013388756
+ },
+ "P6_abc": [
+  {
+   "year": 2022,
+   "labels": 836,
+   "actual_a": 145,
+   "prior_a": 103,
+   "a_recall_count": 0.38620689655172413,
+   "prior_a_precision": 0.5436893203883495,
+   "cold_actual_a": 51,
+   "cold_share_of_a": 0.35172413793103446,
+   "revenue_share_cold_a": 0.22892787381951227,
+   "revenue_captured_by_prior_a_list": 0.463986344438964,
+   "revenue_of_actual_a": 0.8002293058968618
+  },
+  {
+   "year": 2023,
+   "labels": 1727,
+   "actual_a": 303,
+   "prior_a": 145,
+   "a_recall_count": 0.20462046204620463,
+   "prior_a_precision": 0.42758620689655175,
+   "cold_actual_a": 186,
+   "cold_share_of_a": 0.6138613861386139,
+   "revenue_share_cold_a": 0.45535111791950705,
+   "revenue_captured_by_prior_a_list": 0.24883573771089249,
+   "revenue_of_actual_a": 0.8005063601846765
+  },
+  {
+   "year": 2024,
+   "labels": 595,
+   "actual_a": 109,
+   "prior_a": 303,
+   "a_recall_count": 0.3669724770642202,
+   "prior_a_precision": 0.132013201320132,
+   "cold_actual_a": 40,
+   "cold_share_of_a": 0.3669724770642202,
+   "revenue_share_cold_a": 0.34256769325275893,
+   "revenue_captured_by_prior_a_list": 0.36152680629661904,
+   "revenue_of_actual_a": 0.8006211913005417
+  },
+  {
+   "year": 2025,
+   "labels": 909,
+   "actual_a": 134,
+   "prior_a": 109,
+   "a_recall_count": 0.3582089552238806,
+   "prior_a_precision": 0.44036697247706424,
+   "cold_actual_a": 62,
+   "cold_share_of_a": 0.4626865671641791,
+   "revenue_share_cold_a": 0.3741918214757491,
+   "revenue_captured_by_prior_a_list": 0.3234262250819223,
+   "revenue_of_actual_a": 0.8010131625438413
+  }
+ ],
+ "source_hashes_unchanged": true
+}

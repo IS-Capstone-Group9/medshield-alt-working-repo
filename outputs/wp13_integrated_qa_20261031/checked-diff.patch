@@ -1,0 +1,242 @@
+diff --git a/backend/tests/role-matrix.test.ts b/backend/tests/role-matrix.test.ts
+index e78ebe9..9038a17 100644
+--- a/backend/tests/role-matrix.test.ts
++++ b/backend/tests/role-matrix.test.ts
+@@ -53,7 +53,20 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
+     observations.push({ actor, method, route, status: response.status })
+     return { status: response.status, body: await response.json() as Record<string, any> }
+   }
++  // New sales/external consumers share ordinary linked-role read access.
++  const researchRoutes = {
++    '/api/sales/regional-source-review': 'REGIONAL_REVIEW_UNAVAILABLE',
++    '/api/sales/regional-stl-review': 'REGIONAL_STL_UNAVAILABLE',
++    '/api/sales/regional-decision-board': 'REGIONAL_DECISION_BOARD_UNAVAILABLE',
++    '/api/sales/current-source-research': 'CURRENT_RESEARCH_UNAVAILABLE',
++    '/api/sales/rolling-source-research': 'ROLLING_RESEARCH_UNAVAILABLE',
++    '/api/sales/tournament-research': 'TOURNAMENT_RESEARCH_UNAVAILABLE',
++    '/api/sales/abc-research': 'ABC_RESEARCH_UNAVAILABLE',
++    '/api/sales/regional-php-research': 'REGIONAL_PHP_RESEARCH_UNAVAILABLE',
++  }
+   const protectedRoutes: [string, string, unknown?][] = [
++    ...Object.keys(researchRoutes).map(route => ['GET', route] as [string, string]),
++    ['POST', '/api/sales/planning-dated-review', {}], ['POST', '/api/sales/planning-dated-select', {}],
+     ['GET', '/api/summary'], ['GET', '/api/monthly'], ['GET', '/api/sales/sectors'], ['GET', '/api/sales/sector-trend'], ['GET', '/api/sales/predictive-research'],
+     ['GET', '/api/sales/planning-shortlist'], ['POST', '/api/sales/planning-solve', {}], ['GET', '/api/audit'], ['POST', '/api/audit', {}],
+     ['GET', '/api/integrations/databricks/status'], ['GET', '/api/integrations/databricks/external/status'],
+@@ -120,6 +133,24 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
+       if (weather.status === 403) assert.equal(weather.body.code, 'FORBIDDEN_ROLE')
+     })
+   }
++  for (const actor of ['admin', 'manager', 'analyst', 'viewer', 'metadata_admin']) {
++    await t.test(`${actor}: research reads fail closed and dated inputs validate without external writes`, async () => {
++      const before = await counts(child)
++      for (const [route, code] of Object.entries(researchRoutes)) {
++        const result = await request(actor, route)
++        assert.equal(result.status, 503, route); assert.equal(result.body.code, code)
++        assert.deepEqual(Object.keys(result.body).sort(), ['code', 'error'])
++        assert.ok(!JSON.stringify(result.body).includes('synthetic-publishable'))
++        assert.equal((await request(actor, route+'?year=2026')).status, 400)
++      }
++      for (const route of ['/api/sales/planning-dated-review', '/api/sales/planning-dated-select']) {
++        const result=await request(actor, route, 'POST', {})
++        assert.equal(result.status, 400); assert.equal(result.body.code, 'INVALID_DATABRICKS_QUERY')
++      }
++      const after=await counts(child)
++      for(const key of ['auditRead','auditAppend','authWrite','external'] as const) assert.equal(after[key],before[key])
++    })
++  }
+   await t.test('metadata admin claim cannot elevate linked viewer role', async () => {
+     assert.equal((await request('metadata_admin', '/api/auth/me')).body.user.role, 'viewer')
+     assert.equal((await request('metadata_admin', '/api/audit')).status, 403)
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index b9d535d..1b51170 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,41 @@
+ # MedShield Current State
+ 
++## Role/recovery and isolated rollback QA — 31 October 2026
++
++[Scoped QA and Planning repair](../outputs/wp13_integrated_qa_20261031/README.md)
++extends actual middleware coverage to the newer research/Decision Board/dated
++routes: 287 synthetic-identity HTTP observations and a four-phase isolated
++regional-route code rollback/reapply pass (21 combined tests). Compiled checks
++cover four Planning scope cases, eight valid/87 rejected drafts, weighted/legacy
++round-trip, 33 ordinary capacity and 58 dated capacity cases. Types/lint pass.
++Native Admin inspection found a blank territory selector when the requested
++scope vanished from refreshed choices; the renderer now preserves an explicit
++unavailable option instead of silently selecting All. Final compiled regression
++passes; native verification of the repaired state remains open. After an
++interruption, fresh browser access reported disabled in Work settings. Broader
++native/device/all-role/hosted rollback and human/publication gates remain open;
++no original-objective score, real identity, warehouse or approval change.
++
++## Gold-backed regional PHP review completed — 31 October 2026
++
++[Regional PHP integration](../outputs/wp4_regional_php_ui_20261031/README.md)
++completes the previously handed-off research consumer: immutable Gold candidate,
++fresh-source gateway reconciliation, authenticated API, separate Forecast panel
++and attributable review CSV. One candidate insertion, exact readback and a
++zero-insert retry passed. CALABARZON retains 1,980 retrospective cases and 198
++score groups; incomplete MIMAROPA/Bicol remain unavailable. The panel exposes
++842 unreviewed source records in the registered CALABARZON window and preserves
++missing recipes, development-only selection and unpublished status.
++
++Fresh checks: 35 scoped backend/compiled frontend regressions, workspace/script
++types, frontend lint, 198 actual-handler views, eight native Admin states and
++seven actual CSV downloads (including narrow view). The independent receipt
++records numerical/export reconciliation. Earlier 34 Python tests and 29,524
++territorial-study assertions remain dated evidence, not newly executed here.
++This closes the regional PHP review implementation, not territorial medicine-unit
++forecasting, operational activation, broad all-role/rollback QA, publication,
++client/SUS or adviser acceptance. No original-objective score is increased.
++
+ ## Territorial financial research and prospective gate check — 31 October 2026
+ 
+ [Fresh territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/DEPLOYMENT.md b/docs/DEPLOYMENT.md
+index d1c69e1..5655c12 100644
+--- a/docs/DEPLOYMENT.md
++++ b/docs/DEPLOYMENT.md
+@@ -1,5 +1,16 @@
+ # Deployment
+ 
++## Local isolated code rollback rehearsal — 31 October 2026
++
++[QA rehearsal](../outputs/wp13_integrated_qa_20261031/README.md) exercises actual
++Express gateway baseline, regional-route upgrade, rollback and reapply in a
++secret-free temporary copy. Existing protected company research behavior persists;
++regional route absence/presence and exact restored server hashes pass for Admin
++and viewer fixtures, with no real external calls. The running checkout, Gold
++candidate/source/mapping/model pointers and identities are unchanged. This is
++local gateway code evidence only: no frontend native rollback, hosted image
++rollback, data restoration or production release acceptance is claimed.
++
+ ## Current position
+ 
+ MedShield supports local Node.js and Docker demonstrations. No production host is approved or configured. AWS is optional and should not delay data acceptance or analytics completion.
+diff --git a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+index 697e03e..c98e2d0 100644
+--- a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
++++ b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+@@ -1,5 +1,33 @@
+ # Sales and external-data implementation status
+ 
++## Role/recovery QA and Planning scope repair — 31 October 2026
++
++[QA evidence](../outputs/wp13_integrated_qa_20261031/README.md) records 287 actual
++middleware HTTP observations with synthetic identities, four-phase isolated
++gateway code rollback/reapply and 21 passing tests. Actual compiled draft,
++ordinary/dated capacity and Planning source/scope recovery checks pass. A missing
++requested-territory dropdown value is repaired with an explicit unavailable
++option; no automatic scope expansion occurs. Final native repaired-state and
++draft/download/device/all-role checks remain unverified: fresh browser access
++became disabled after interruption. This advances WP13 engineering evidence,
++not full native/hosted rollback/client/adviser acceptance. Engineering retains
++reproducible fixture packaging as independent work; no publication/model change.
++
++## Regional PHP consumer delivered — 31 October 2026
++
++[Gold-backed regional PHP review](../outputs/wp4_regional_php_ui_20261031/README.md)
++is technically delivered through immutable candidate storage, fresh regional
++source reconciliation, authenticated gateway, Forecast chart/table controls and
++CSV export. Actual readback and zero-insert retry pass. Fresh 35 scoped tests,
++types/lint, 198 compiled views, eight native Admin states and seven downloads
++are distinct from earlier study receipts. MIMAROPA/Bicol remain unavailable for
++the registered full-history experiment; missing recipes and all quality/approval
++limits are retained. No territorial-unit or prospective issuance is inferred.
++The prior engineering/model-owner handoff for this consumer is closed. Next
++QA owns broader all-role/responsive/recovery/controlled-rollback acceptance;
++source/model owners retain new qualified history and unit/publication contracts;
++client/researcher/adviser own attributable walkthrough/SUS and academic review.
++
+ 31 October 2026 · Accountable role: Orchestrator · **Partial implementation; project not complete**.
+ 
+ [Territorial financial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 1dde9e1..5bbb929 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,61 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Integrated role, Planning recovery and rollback QA — 31 October 2026
++
++[QA packet](../outputs/wp13_integrated_qa_20261031/README.md) retains 287 synthetic
++identity observations through actual gateway middleware and four-phase actual
++Express code rollback/reapply in a secret-free scratch copy (21 tests, no skips).
++Eight research routes and two dated routes are included in denied-session
++coverage; linked roles reach validation/source failure without real external
++calls. Gateway code rehearsal is not hosted/data/frontend-native rollback.
++
++```powershell
++# backend/
++npx tsx --test --test-concurrency=1 tests/role-matrix.test.ts tests/regionalCodeRollback.test.ts
++# repository root
++node frontend/e2e/planning-scope-recovery.cjs
++```
++
++The new scope regression is portable and compiles the production renderer. It
++checks absent/available/all territory choices, selected scope, unavailable labels,
++calculation/export disabling and acknowledgment clearing. Existing local-packet
++harnesses also pass draft validation (8 valid/87 rejected), weighted/legacy round-
++trip, source/research boundary and ordinary/dated capacity (33/58 cases).
++Frontend types/lint and backend scripts types pass. Initial harness dependency
++failure and correction are retained. Native Admin reproduced the defect before
++the repair; final repaired-state/draft/download/responsive verification remains
++open because a fresh browser check reported automation disabled after interruption.
++Earlier native receipts do not validate this changed renderer. Live all-role/RLS,
++cloud recovery/rollback and human acceptance are not inferred from fixtures.
++
++## Regional PHP integration checks — 31 October 2026
++
++[Regional PHP evidence](../outputs/wp4_regional_php_ui_20261031/README.md) retains
++35 focused regressions, workspace/script types and frontend lint. New tests have
++portable byte-pin/reader/route failure checks; company-packet reconciliation
++checks explicitly skip when the retained local packet is absent. Such a skip is
++not live/company acceptance. Existing unrelated fixture-dependent CI failures
++are not claimed repaired by this task.
++
++```powershell
++# From backend/
++npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts
++# From repository root; use a new compiled-output destination
++node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/new_regional_php_check
++python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py
++```
++
++The compiled harness exercises actual panel handlers over all 198 model/window/
++lead scopes, unavailable regions, source invalidation, malformed responses,
++recovery, races and disposal. Native evidence covers Admin only, eight states
++and seven real downloads. Narrow layouts were measured at 520 and 391 CSS px
++under current browser scaling; the final 391 CSS px check confirms intact number
++cells and no panel overflow. Full-page screenshot capture paints at different
++geometry; DOM measurements, not screenshot pixel dimensions, own these claims. Full all-role/accessibility/rollback QA remains open. No Next build ran
++while Next dev was active. The independent stdlib verifier imports no application
++or model code and checks exact keys/nulls/CSV bytes, with numerical tolerance
++1e-7 absolute or 1e-10 relative.
++
+ ## Territorial research checks — 31 October 2026
+ 
+ [Territorial research evidence](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/frontend/services/api/prescriptive-planning-runtime.ts b/frontend/services/api/prescriptive-planning-runtime.ts
+index 5abb87a..52903c0 100644
+--- a/frontend/services/api/prescriptive-planning-runtime.ts
++++ b/frontend/services/api/prescriptive-planning-runtime.ts
+@@ -295,7 +295,15 @@ function setPlanningData(data, error) {
+   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+   const fmt = v => Number(v).toLocaleString('en-PH', { maximumFractionDigits: 2 });
+ 
+-  el('planTerritory').replaceChildren(new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t)));
++  const territoryOptions = [new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t))];
++  // Preserve the requested scope when refreshed evidence no longer offers it.
++  // An explicit unavailable choice must not silently become the all-territory scope.
++  if (data.scope.territory !== 'all' && !data.territories.includes(data.scope.territory)) {
++    const unavailable = new Option(data.scope.territory + ' — unavailable in current source', data.scope.territory);
++    unavailable.disabled = true;
++    territoryOptions.push(unavailable);
++  }
++  el('planTerritory').replaceChildren(...territoryOptions);
+   el('planTerritory').value = data.scope.territory;
+   el('planSourceStatus').textContent = data.products.length ? 'Source-ranked shortlist · scenario inputs required' : 'No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.';
+   el('planShortlistScope').textContent = data.products.length ? data.period_start + ' to ' + data.period_end + ' · ' + data.products.length + ' of ' + data.eligible_products + ' positive-revenue products · ' + fmt(data.shortlist_share_pct) + '% of positive-product revenue. ' + (data.months_stale ? data.months_stale + ' closed months behind current history.' : '') : '';

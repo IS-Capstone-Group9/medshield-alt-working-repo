@@ -1,0 +1,4 @@
+{
+  "initial_unit_check": "Two tests passed; exact-equality fixture found a 2e-26 Decimal accumulation residual when each prior row was divided before aggregation.",
+  "repair": "Aggregate prior amounts first and divide each group's total by six once. Re-ran the diagnosis, independent reconciliation and tests. Monetary tolerances remain unchanged at 0.00001 PHP."
+}

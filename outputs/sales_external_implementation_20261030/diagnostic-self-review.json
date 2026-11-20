@@ -1,0 +1,26 @@
+{
+  "review_mode": "primary_implementer_self_review",
+  "status": "PASS_SCOPED_DIAGNOSTIC_IMPLEMENTATION",
+  "backend_tests": 153,
+  "python_tests": 140,
+  "live_gold_anomaly_months": 5,
+  "live_gold_records": 863,
+  "source_snapshot": "Delta 0; complete metadata-only later history accepted",
+  "observed_source_failures": [
+    "Latest-version-only source guard rejected stats/property maintenance; replaced with complete bounded metadata-chain validation and pinned-source checks",
+    "Extractor date-literal expression rejected by SQL; corrected to explicit DATE cast before capture"
+  ],
+  "observed_local_failures": [
+    "Recurring-decimal PVM exact equality assertion corrected to the existing declared arithmetic tolerance",
+    "Original source rejection error wording preserved for existing contract test",
+    "Five specifically named migration fixtures restored with exact hashes; both failed extended logs retained",
+    "Follow-up paragraph in a sealed residual README rejected by existing hash verification; exact original bytes restored"
+  ],
+  "reviewed": ["same-population eligible price denominator", "signed adjustments", "unit-confirmation isolation", "exact area/DR grouping", "unavailable values", "complete ledger identity", "data-write and missing-history rejection", "Delta-0 SELECTs", "source/code/SQL provenance", "both generated figure layouts"],
+  "whitespace_check": "git -c core.whitespace=cr-at-eol diff --check on affected tracked runtime/canonical files: pass; ordinary diff check treats repository CRLF as whitespace",
+  "native_signed_in_ui_reviewed": false,
+  "warehouse_writes": 0,
+  "approvals_created": 0,
+  "whole_plan_complete": false,
+  "next_owners": {"analyst_source_owner": "Broader reviewed unit PVM, real clinical/weather cohorts and signed-entry explanations", "engineering_qa": "Accepted-domain integration and signed-in responsive QA", "client_adviser": "Attributable acceptance and academic review"}
+}

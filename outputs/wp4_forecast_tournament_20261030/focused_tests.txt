@@ -1,0 +1,8 @@
+test_duplicate_predictions_and_mismatched_actual_or_identity_fail (services.tests.test_report_forecast_metrics.ForecastReportTests.test_duplicate_predictions_and_mismatched_actual_or_identity_fail) ... ok
+test_hand_scale_and_frozen_selection (services.tests.test_report_forecast_metrics.ForecastReportTests.test_hand_scale_and_frozen_selection) ... ok
+test_mutating_future_unscored_source_cannot_change_past_metrics (services.tests.test_report_forecast_metrics.ForecastReportTests.test_mutating_future_unscored_source_cannot_change_past_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.259s
+
+OK

@@ -1,0 +1,42 @@
+{
+  "verified_at": "2026-11-01T21:32:26.479583+08:00",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "scope": "Existing dirty tree preserved; offline verifier/CLI/tests and affected docs only. No runtime endpoint/UI/notebook/source/pin/environment change.",
+  "status": "PASS_LOCAL_HANDOFF_INTEGRITY_TOOL",
+  "focused_tests": 94,
+  "new_integrity_cases": 24,
+  "source_and_script_types": "PASS",
+  "synthetic_cli_smoke": {
+    "status": "PASS_LOCAL_REVIEW_INTEGRITY",
+    "plan_sha256": "dc9cd092932811b84d138b72200d91bb97ae1ec16d82c758c97f2fd8028af7e6",
+    "source_revalidated": false,
+    "completeness_verified": false,
+    "release_authorized": false,
+    "published": false,
+    "monthly_controls_checked": 1
+  },
+  "local_links_checked": 22,
+  "live_source_verified": false,
+  "completeness_verified": false,
+  "publication_or_business_acceptance": false,
+  "remote_requests": false,
+  "review": "primary self-review; no new delegation",
+  "source_sha256": {
+    "backend/src/correctionReviewIntegrity.ts": "7420a84e35bf0d7a84b973c91f24f939f0a8df61f262f9829a5e2d565386378c",
+    "backend/scripts/verify-intake-correction.ts": "1d986995067315d84f609d6b5b4a4aaae07ac011649c8a4beb0ea7826418a367",
+    "backend/tests/correction-review-integrity.test.ts": "2736b0655e497d728e2e024b26bf0b60d8191051015222204c3029511b0be08c",
+    "backend/tests/intake-correction.test.ts": "c8883f2b3ef95ff62eb0a77b95de468c7d52aeb3fe084272c41ed386a3cd937f",
+    "docs/CONTROLLED_SALES_INTAKE.md": "3fbb7bb166945f7c4a3275eeadfd7ac3d1b8494ea033df105198f2245d0a04bb",
+    "docs/SECURITY.md": "6e024a802db1a61b6e16ea3c148516e3ed54dcce5590390970ed4e97d166d49b",
+    "docs/TESTING.md": "be86d5eee2c0724e8c76587c250a5169345c2f46da511147e051b673878333fc",
+    "docs/CURRENT_STATE.md": "c96207ee6a309ee4100024e519990d87ee61e6605d67d7dcb365aaa49b73adc4"
+  },
+  "evidence_sha256": {
+    "cli-smoke.txt": "69f39f8e7be025998a4e78449f9f73ff8c1c081785588626275cbb190ecb4716",
+    "README.md": "922c17ef0c75fb67134ceb0cfe6469c45c68fbbe918e83f9a4eafd02422e9d8d",
+    "script-types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SYNTHETIC_REVIEW.json": "11b6d66cde63d33137005eb1921c5f0fd4dd159e0b045b7df808ed7b06824d9c",
+    "tests.txt": "e5e6dc36aa3007a787ac51286d72411b73227188adc79e1385da09b58146e067"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "EXACT_BYTE_MIGRATION_FIXTURES_RESTORED",
+  "fixtures": [
+    {
+      "source": "C:\\Users\\Adrian\\projects\\medshield1\\medshield\\outputs\\original_so2_20261027\\source.json",
+      "target": "outputs\\original_so2_20261027\\source.json",
+      "sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+      "bytes": 11586740,
+      "exact_byte_copy": true
+    },
+    {
+      "source": "C:\\Users\\Adrian\\projects\\medshield1\\medshield\\outputs\\original_abc_protocol_20261027\\protocol.json",
+      "target": "outputs\\original_abc_protocol_20261027\\protocol.json",
+      "sha256": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+      "bytes": 6001966,
+      "exact_byte_copy": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS_COMPILED_REGIONAL_CHART_TABLE_CSV",
+  "views": 55,
+  "monthly_slots_compared": 1185,
+  "csv_exports": 165,
+  "findings_rows_compared": 165,
+  "stl_views": 33,
+  "stl_component_rows_compared": 162,
+  "invalid_contract_cases": 6,
+  "checks": [
+    "regional and unallocated conservation",
+    "all chart/table/CSV values",
+    "matched-month views retained for independent verification",
+    "missing versus future outside-source periods",
+    "source outage clears stale data",
+    "invalid scope/approval rejection and recovery",
+    "disposal race"
+  ],
+  "visual_browser_review": "unverified; isolated DOM/Chart models only"
+}

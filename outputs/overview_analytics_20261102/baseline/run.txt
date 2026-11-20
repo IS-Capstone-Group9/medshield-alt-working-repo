@@ -1,0 +1,124 @@
+
+Running 3 tests using 1 worker
+
+(node:25528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\overview-baseline-check.spec.ts:269:1 › HEAD baseline overview-evidence › overview matched growth excludes an open month instead of comparing a partial snapshot to a full month (5.9s)
+(node:28212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › e2e\overview-baseline-check.spec.ts:398:1 › HEAD baseline sector-overview › 2017–2025 study default, sector totals and matching margin denominator remain coherent (30.3s)
+(node:25112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › e2e\overview-baseline-check.spec.ts:435:1 › HEAD baseline sector-overview › missing buyer scope stays unavailable while observed zero and negative sales remain values (6.0s)
+
+
+  1) [chromium] › e2e\overview-baseline-check.spec.ts:269:1 › HEAD baseline overview-evidence › overview matched growth excludes an open month instead of comparing a partial snapshot to a full month 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#kpiOverviewMatchedGrowth')
+    Expected: "+100.0%"
+    Received: "+500.0%"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#kpiOverviewMatchedGrowth')
+        14 × locator resolved to <div class="kpi-value" id="kpiOverviewMatchedGrowth">+500.0%</div>
+           - unexpected value "+500.0%"
+
+
+      278 |     app.setCustomDateRange('2026-09-01','2026-10-31')
+      279 |   })
+    > 280 |   await expect(page.locator('#kpiOverviewMatchedGrowth')).toHaveText('+100.0%')
+          |                                                           ^
+      281 |   await expect(page.locator('#overviewMatchedGrowthNote')).toContainText('1/1 observed month pairs matched')
+      282 |   await expect(page.locator('#overviewMatchedGrowthNote')).toContainText('Open current month')
+      283 | })
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\overview-baseline-check.spec.ts:280:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\overview_analytics_20261102\baseline\artifacts\overview-baseline-check-HE-efc2d-al-snapshot-to-a-full-month-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\overview_analytics_20261102\baseline\artifacts\overview-baseline-check-HE-efc2d-al-snapshot-to-a-full-month-chromium\error-context.md
+
+  2) [chromium] › e2e\overview-baseline-check.spec.ts:398:1 › HEAD baseline sector-overview › 2017–2025 study default, sector totals and matching margin denominator remain coherent 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.selectOption: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#overviewBuyerSector')
+        - locator resolved to <select disabled id="overviewBuyerSector">…</select>
+      - attempting select option action
+        2 × waiting for element to be visible and enabled
+          - element is not enabled
+        - retrying select option action
+        - waiting 20ms
+        2 × waiting for element to be visible and enabled
+          - element is not enabled
+        - retrying select option action
+          - waiting 100ms
+        57 × waiting for element to be visible and enabled
+           - element is not enabled
+         - retrying select option action
+           - waiting 500ms
+
+
+      404 |   await expect(page.locator('#overviewSectorControls')).toContainText('Totals use the client-provided sales records')
+      405 |   await expect(page.locator('#overviewSectorControls')).not.toContainText('Partial')
+    > 406 |   await page.selectOption('#overviewBuyerSector','Government')
+          |              ^
+      407 |   await expect(page.locator('#kpiOverviewTotalRevenue')).toHaveText('₱400')
+      408 |   await expect(page.locator('#kpiOverviewGrossProfit')).toHaveText('₱35')
+      409 |   await expect(page.locator('#kpiOverviewMatchedGrowth')).toHaveText('0.0%')
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\overview-baseline-check.spec.ts:406:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\overview_analytics_20261102\baseline\artifacts\overview-baseline-check-HE-bd33d-denominator-remain-coherent-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\overview_analytics_20261102\baseline\artifacts\overview-baseline-check-HE-bd33d-denominator-remain-coherent-chromium\error-context.md
+
+  3) [chromium] › e2e\overview-baseline-check.spec.ts:435:1 › HEAD baseline sector-overview › missing buyer scope stays unavailable while observed zero and negative sales remain values 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#kpiOverviewTotalRevenue')
+    Expected: "No observations"
+    Received: "₱40"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#kpiOverviewTotalRevenue')
+        14 × locator resolved to <div class="kpi-value" id="kpiOverviewTotalRevenue">₱40</div>
+           - unexpected value "₱40"
+
+
+      435 | test('missing buyer scope stays unavailable while observed zero and negative sales remain values',async({page})=>{
+      436 |   await page.evaluate(()=>{const app=window as any;app.setDescriptivePeriod('custom');app.setCustomDateRange('2018-01-01','2018-12-31');app.setDescriptiveGranularity('yearly')})
+    > 437 |   await expect(page.locator('#kpiOverviewTotalRevenue')).toHaveText('No observations')
+          |                                                          ^
+      438 |   await expect(page.locator('#overviewObservationCoverageNote')).toContainText('12 months without sales records')
+      439 |   expect(await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('overviewBaselineChart')).data.datasets[0].data)).toEqual([null])
+      440 |   await page.evaluate(()=>(window as any).setDescriptivePeriod('all'))
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\overview-baseline-check.spec.ts:437:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\overview_analytics_20261102\baseline\artifacts\overview-baseline-check-HE-6c5da-egative-sales-remain-values-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\overview_analytics_20261102\baseline\artifacts\overview-baseline-check-HE-6c5da-egative-sales-remain-values-chromium\error-context.md
+
+  3 failed
+    [chromium] › e2e\overview-baseline-check.spec.ts:269:1 › HEAD baseline overview-evidence › overview matched growth excludes an open month instead of comparing a partial snapshot to a full month 
+    [chromium] › e2e\overview-baseline-check.spec.ts:398:1 › HEAD baseline sector-overview › 2017–2025 study default, sector totals and matching margin denominator remain coherent 
+    [chromium] › e2e\overview-baseline-check.spec.ts:435:1 › HEAD baseline sector-overview › missing buyer scope stays unavailable while observed zero and negative sales remain values 

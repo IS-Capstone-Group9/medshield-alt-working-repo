@@ -1,0 +1,9 @@
+{
+  "status": "PASS_LOCAL_REVIEW_INTEGRITY",
+  "plan_sha256": "dc9cd092932811b84d138b72200d91bb97ae1ec16d82c758c97f2fd8028af7e6",
+  "source_revalidated": false,
+  "completeness_verified": false,
+  "release_authorized": false,
+  "published": false,
+  "monthly_controls_checked": 1
+}

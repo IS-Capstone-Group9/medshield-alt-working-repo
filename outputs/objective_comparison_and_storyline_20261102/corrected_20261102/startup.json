@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-11-02T22:49:44.779369+08:00",
+  "timezone": "Asia/Manila",
+  "git_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "source_generator_before_sha256": "b733fa61eebdd0064bfbda1b9e922dd49c2aa664d2689578bb6151dd03a41612",
+  "archived_generator": "outputs/objective_comparison_and_storyline_20261102/corrected_20261102/generate_so_comparison_pdf.original.py",
+  "preserved_originals": {
+    "outputs/objective_comparison_and_storyline_20261102/MedShield_Objectives_Comparison_and_System_Storyline.pdf": "72f99df4a78ed251475bf64dd0037561ff807ace3bc6accfb6c302b78ac785f4",
+    "outputs/objective_comparison_and_storyline_20261102/REVIEW_20261102.md": "a54a75c14e8f30a379b588b99c519851376c6f3ddc3eb8fc5192a1bdd0755d80",
+    "outputs/objective_comparison_and_storyline_20261102/review_checks_20261102.json": "8efc4288881047a73fff59c2744d7e6705c1607435252fa05bc1558aefb48970"
+  },
+  "unrelated_tracked_paths_before": [
+    "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md",
+    "docs/CURRENT_STATE.md",
+    "docs/MODEL_EXPLAINER.md",
+    "docs/PREDICTIVE_OPERATIONS.md",
+    "docs/TESTING.md",
+    "frontend/services/api/abc-research-panel.ts",
+    "frontend/services/api/tournament-research.ts",
+    "frontend/services/api/unit-research-panel.ts"
+  ],
+  "unrelated_tracked_sha256_before": {
+    "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md": "7ef83f64d7c5ea40ef5d6efcd1ff6be4e05eafe44b3e3048548f9dfe54301762",
+    "docs/CURRENT_STATE.md": "5e8f3a798938ee62f9e4c57fe3edc55637b44fd1f210fd4bc6116a5f563693e3",
+    "docs/MODEL_EXPLAINER.md": "57dd0283b82e7e6adbd9d750f3fb22ec4177b9be0156d639b6c8662818d20fc8",
+    "docs/PREDICTIVE_OPERATIONS.md": "f57e48dda5336683635a6925778aa811ee13ff3c122d09be70bebd26ca0b1a02",
+    "docs/TESTING.md": "437229b78ba83cea2316a1c1f83a9988676063d5a6e1015b502a12dcad6719f6",
+    "frontend/services/api/abc-research-panel.ts": "caed6c9f345748b7225ba3ca7fa2ae2c58360baca30b4ce06bc7bdf4934ee673",
+    "frontend/services/api/tournament-research.ts": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78",
+    "frontend/services/api/unit-research-panel.ts": "e0ce0bbaadfd0baca7af08abd52b32bfdc132354ff8e65bae32b3c187fa72da7"
+  },
+  "scope": "PDF/document generator, README and correction evidence only; no product/runtime/model/source approval changes"
+}

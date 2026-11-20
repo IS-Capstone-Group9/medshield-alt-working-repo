@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-10-31T16:27:04.190Z",
+  "timezone": "Asia/Manila",
+  "base": "http://localhost:5000",
+  "layer": "Actual local gateway and legitimately provisioned Admin login; no mocked responses",
+  "observations": [
+    {
+      "actor": "existing_admin",
+      "method": "POST",
+      "route": "/api/auth/login",
+      "actual_status": 200,
+      "linked_role": "admin",
+      "refreshable_session_returned": true,
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "GET",
+      "route": "/api/audit",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "GET",
+      "route": "/api/financial/dashboard",
+      "expected_status": 200,
+      "actual_status": 200,
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "expected_status": 409,
+      "actual_status": 409,
+      "code": "DATABRICKS_INGESTION_REQUIRED",
+      "pass": true
+    },
+    {
+      "actor": "existing_admin",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "expected_status": 400,
+      "actual_status": 400,
+      "code": "INVALID_DATABRICKS_QUERY",
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/audit",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/financial/dashboard",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/sales/ingestions/template",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "method": "GET",
+      "route": "/api/sales/ingestions/configuration",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/audit",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/financial/dashboard",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/sales/ingestions/template",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "invalid_token",
+      "method": "GET",
+      "route": "/api/sales/ingestions/configuration",
+      "expected_status": 401,
+      "actual_status": 401,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "layer": "actual frontend HTTP proxy, no browser session",
+      "method": "GET",
+      "route": "/",
+      "actual_status": 307,
+      "redirects_to_login": true,
+      "pass": true
+    },
+    {
+      "actor": "anonymous",
+      "layer": "actual frontend HTTP proxy, no browser session",
+      "method": "GET",
+      "route": "/itemized-preview",
+      "actual_status": 307,
+      "redirects_to_login": true,
+      "pass": true
+    }
+  ],
+  "limits": [
+    "Only Admin exists; no real Manager/Viewer/unlinked identity tested.",
+    "Invalid token is not evidence of an actually expired Supabase session.",
+    "Allowed validation400 is not successful scenario execution; upload409 is the intentional ingestion boundary.",
+    "No direct RLS/role change/provider refresh/source write or hosted recovery tested."
+  ]
+}

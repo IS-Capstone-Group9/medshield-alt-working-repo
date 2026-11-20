@@ -1,0 +1,511 @@
+{
+ "checks": 101,
+ "failed": 0,
+ "results": [
+  {
+   "check": "ledger total equals control",
+   "passed": true,
+   "detail": "638015351.530000"
+  },
+  {
+   "check": "81 window months",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "company mean_6 lead 1 WAPE matches 6 Nov study (49.67%)",
+   "passed": true,
+   "detail": "0.496729355872957"
+  },
+  {
+   "check": "company bias -10.8%",
+   "passed": true,
+   "detail": "-0.10763036170167181"
+  },
+  {
+   "check": "rolling study retained value agrees",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "GOVERNMENT lead 1 WAPE 70.7%",
+   "passed": true,
+   "detail": "0.7065804829291946"
+  },
+  {
+   "check": "ex-GOVERNMENT lead 1 WAPE 48.2%",
+   "passed": true,
+   "detail": "0.4821465501670957"
+  },
+  {
+   "check": "GOVERNMENT share 48.3%",
+   "passed": true,
+   "detail": "0.4825354086127659"
+  },
+  {
+   "check": "year total 2020",
+   "passed": true,
+   "detail": "53079522.63"
+  },
+  {
+   "check": "year total 2021",
+   "passed": true,
+   "detail": "77860206.26"
+  },
+  {
+   "check": "year total 2022",
+   "passed": true,
+   "detail": "63234990.04"
+  },
+  {
+   "check": "year total 2023",
+   "passed": true,
+   "detail": "62228966.85"
+  },
+  {
+   "check": "year total 2024",
+   "passed": true,
+   "detail": "28468701.72"
+  },
+  {
+   "check": "year total 2025",
+   "passed": true,
+   "detail": "88570398.25"
+  },
+  {
+   "check": "year total 2026",
+   "passed": true,
+   "detail": "140199402.67"
+  },
+  {
+   "check": "2026 exceeds every full year",
+   "passed": true,
+   "detail": "{'2017': 10211167.35, '2018': 51619691.269999996, '2019': 62542304.49}"
+  },
+  {
+   "check": "April 2026 company total",
+   "passed": true,
+   "detail": "19158821.439999998"
+  },
+  {
+   "check": "April 2026 mean_6 forecast 8.85M",
+   "passed": true,
+   "detail": "8853571.388333334"
+  },
+  {
+   "check": "April miss 53.8% of actual",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "six buckets hold 3,343 records",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2026 buckets equal the 2026 year total",
+   "passed": true,
+   "detail": "140199402.670000"
+  },
+  {
+   "check": "unreviewed total 140.4M is 22.0% of net",
+   "passed": true,
+   "detail": "140419638.670000"
+  },
+  {
+   "check": "2022 and prior year present in retained aggregates",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2022 A recall from retained aggregates",
+   "passed": true,
+   "detail": "0.3862"
+  },
+  {
+   "check": "2022 cold share from retained aggregates",
+   "passed": true,
+   "detail": "0.3517"
+  },
+  {
+   "check": "2023 and prior year present in retained aggregates",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2023 A recall from retained aggregates",
+   "passed": true,
+   "detail": "0.2046"
+  },
+  {
+   "check": "2023 cold share from retained aggregates",
+   "passed": true,
+   "detail": "0.6139"
+  },
+  {
+   "check": "2024 and prior year present in retained aggregates",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2024 A recall from retained aggregates",
+   "passed": true,
+   "detail": "0.367"
+  },
+  {
+   "check": "2024 cold share from retained aggregates",
+   "passed": true,
+   "detail": "0.367"
+  },
+  {
+   "check": "2025 and prior year present in retained aggregates",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2025 A recall from retained aggregates",
+   "passed": true,
+   "detail": "0.3582"
+  },
+  {
+   "check": "2025 cold share from retained aggregates",
+   "passed": true,
+   "detail": "0.4627"
+  },
+  {
+   "check": "plain read covered seven workbooks",
+   "passed": true,
+   "detail": "7"
+  },
+  {
+   "check": "plain read large-document count within 5% of 231",
+   "passed": true,
+   "detail": "234"
+  },
+  {
+   "check": "plain read large value within 5% of profile",
+   "passed": true,
+   "detail": "238426811"
+  },
+  {
+   "check": "workbook 2018 residual within one peso",
+   "passed": true,
+   "detail": "-0.04"
+  },
+  {
+   "check": "workbook 2019 residual within one peso",
+   "passed": true,
+   "detail": "-0.08"
+  },
+  {
+   "check": "workbook 2020 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "workbook 2021 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "workbook 2022 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "workbook 2023 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "workbook 2024 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "workbook 2025 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "workbook 2026 residual within one peso",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "check": "2024 itemized share",
+   "passed": true,
+   "detail": "0.48472991802548887"
+  },
+  {
+   "check": "2025 itemized share",
+   "passed": true,
+   "detail": "0.47654626306099473"
+  },
+  {
+   "check": "2026 itemized share",
+   "passed": true,
+   "detail": "0.9847278118085806"
+  },
+  {
+   "check": "2025 footer read directly",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2026 header total read directly",
+   "passed": true,
+   "detail": "142,597,413.20"
+  },
+  {
+   "check": "contract total matches retained analysis document",
+   "passed": true,
+   "detail": "118330249.95"
+  },
+  {
+   "check": "contract rows 352 and 42 on December 31",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "2026 bias -27.7 to -0.5",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "no-product rows 651 and 32.3M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 12.5/33 = 37.9%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱638,015,351.53",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 49.7%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 38.4%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 27.5%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 33.4%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 48.2%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 44.6%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱58.7M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱28.5M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱6.8M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱43.5M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱84.4M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 24.8%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 60.3%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 4,775",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 2,756",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 4,821",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 2,219",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 53.8%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱19.16M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱14.30M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱8.85M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱10.31M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 18.7%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 19.9%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 76.8%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 63.6%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 60.7%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 97.61",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱2,175",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 10.4 days",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 55.4%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 59.0%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 48.5%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 47.7%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 98.5%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱32.3M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains −27.7%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains −0.5%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains 53.3%",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱118.3M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱185.40M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF contains ₱142.60M",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF has no replacement glyphs",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "page count is plausible",
+   "passed": true,
+   "detail": "25"
+  }
+ ]
+}

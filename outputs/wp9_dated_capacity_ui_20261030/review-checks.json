@@ -1,0 +1,77 @@
+[
+  {
+    "name": "reviewed-types",
+    "command": [
+      "node",
+      "frontend/node_modules/typescript/bin/tsc",
+      "-p",
+      "frontend/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:40:12.901546+08:00",
+    "finished_at": "2026-10-30T22:40:23.544859+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-types.txt"
+  },
+  {
+    "name": "reviewed-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app",
+      "components",
+      "hooks",
+      "lib",
+      "services",
+      "proxy.ts",
+      "next.config.mjs"
+    ],
+    "cwd": "frontend",
+    "started_at": "2026-10-30T22:40:23.547377+08:00",
+    "finished_at": "2026-10-30T22:40:53.551985+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-lint.txt"
+  },
+  {
+    "name": "reviewed-legacy",
+    "command": [
+      "node",
+      "frontend/e2e/operating-input-contracts.cjs",
+      "outputs/wp9_dated_capacity_ui_20261030/reviewed-legacy"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:40:53.553059+08:00",
+    "finished_at": "2026-10-30T22:40:54.630539+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-legacy.txt"
+  },
+  {
+    "name": "reviewed-independent",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "outputs/wp9_dated_capacity_ui_20261030/verify.py"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:40:54.631955+08:00",
+    "finished_at": "2026-10-30T22:40:54.993343+08:00",
+    "exit_code": 0,
+    "evidence": "reviewed-independent.txt"
+  },
+  {
+    "name": "native-verification",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "outputs/wp9_dated_capacity_ui_20261030/verify_native.py"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:40:54.994874+08:00",
+    "finished_at": "2026-10-30T22:40:55.261051+08:00",
+    "exit_code": 0,
+    "evidence": "native-verification.txt"
+  }
+]

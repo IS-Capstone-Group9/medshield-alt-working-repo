@@ -2,10 +2,12 @@
  * Tested-model register for the "Models tested" page. Evidence metadata mirrored from docs/MODEL_REGISTER.md (update
  * both together). These are recorded test outcomes with evidence paths, not live analytical measures.
  */
+import {MODEL_REVIEW_NAMES} from './fullModelReview'
+
 export type ModelStatus = 'kept' | 'failed' | 'waiting' | 'benchmark'
 export type ModelEntry = {name: string; layer: 'Descriptive' | 'Diagnostic' | 'Predictive' | 'Prescriptive'; status: ModelStatus; result: string; use: string; evidence: string}
 
-export const MODEL_REGISTER_VERSION = '2026-11-17'
+export const MODEL_REGISTER_VERSION = '2026-11-18'
 export const MODELS: ModelEntry[] = [
   {name: '6-month mean (mean_6)', layer: 'Predictive', status: 'kept', result: 'No challenger beat it (15+ tested); lead-1 WAPE 49.7%', use: 'Reference sales forecast', evidence: 'outputs/model_scorecard_20261107'},
   {name: 'Day-20 month-end estimate', layer: 'Predictive', status: 'kept', result: '28.8% vs 41.8% WAPE, bias −2.3%', use: 'Mid-month estimate of the current month', evidence: 'outputs/accuracy_round2_20261111'},
@@ -20,8 +22,8 @@ export const MODELS: ModelEntry[] = [
   {name: 'Unusual-month flag (robust z ≥ 3)', layer: 'Diagnostic', status: 'kept', result: '16 of 101 months; 11 of 15 high months were large orders', use: 'Which months were unusual', evidence: 'outputs/unusual_months_20261115'},
   {name: 'New-product early signal', layer: 'Diagnostic', status: 'kept', result: 'Year-2 survival 52% vs 19%, 5 of 5 cohorts', use: 'Which new products tend to last', evidence: 'outputs/product_survival_20261115'},
   {name: 'Surge risk calendar (DOH, PAGASA)', layer: 'Descriptive', status: 'kept', result: 'Observed peaks; Jul–Nov main window', use: 'When to prepare (decision 017)', evidence: 'outputs/surge_preparedness_20261117'},
-  {name: 'Seasonal naive', layer: 'Predictive', status: 'benchmark', result: '68.6% WAPE vs 49.7%', use: 'Shows seasonality is too weak to forecast from', evidence: 'docs/MODEL_REGISTER.md'},
-  {name: 'SARIMA', layer: 'Predictive', status: 'benchmark', result: '63.3–76.9% WAPE', use: 'Classical seasonal model did not beat mean_6', evidence: 'docs/MODEL_REGISTER.md'},
+  {name: 'Seasonal naive', layer: 'Predictive', status: 'benchmark', result: 'Company total: 68.6% WAPE vs 49.7%', use: 'Repeating last year lost; routine-sales comparison available', evidence: 'docs/MODEL_REGISTER.md'},
+  {name: 'SARIMA', layer: 'Predictive', status: 'benchmark', result: 'Company total: 63.3–76.9% WAPE', use: 'Routine-sales comparison available; mean_6 remains reference', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'Ridge, HistGBDT (machine learning)', layer: 'Predictive', status: 'benchmark', result: '77.3–85.2% WAPE', use: 'ML needs more than 81 months', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'Last value, 12-month mean, 6-month median, combinations', layer: 'Predictive', status: 'benchmark', result: 'None beat mean_6', use: 'Reference was not cherry-picked', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'Split forecast (routine + large) for the total', layer: 'Predictive', status: 'failed', result: 'Not better than mean_6 at leads 1/3/6', use: '—', evidence: 'outputs/large_document_split_20261111'},
@@ -48,6 +50,7 @@ export const MODELS: ModelEntry[] = [
 export function modelRegister() {
   const counts = {kept: 0, failed: 0, waiting: 0, benchmark: 0} as Record<ModelStatus, number>
   for (const m of MODELS) counts[m.status]++
-  return {version: MODEL_REGISTER_VERSION, counts, total: MODELS.length, models: MODELS, source: 'docs/MODEL_REGISTER.md',
+  const ids = new Map(Object.entries(MODEL_REVIEW_NAMES).map(([id, name]) => [name, id]))
+  return {version: MODEL_REGISTER_VERSION, counts, total: MODELS.length, models: MODELS.map(m => ({...m, ...(ids.has(m.name) ? {research_method_id: ids.get(m.name)} : {})})), source: 'docs/MODEL_REGISTER.md',
     note: 'Recorded test outcomes. Passing a test is not business approval; no model authorizes purchases.'}
 }

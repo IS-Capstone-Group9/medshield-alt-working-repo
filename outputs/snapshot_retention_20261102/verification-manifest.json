@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-02T19:56:14.758689+08:00",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "dirty_tree": true,
+  "links_passed": 9,
+  "source_sha256": {
+    "backend/scripts/repair-original-snapshot-retention.ts": "dd68cffaccce50d8b87a9cabee96ff57f85915ffada0a6e78fabf5752c887fcd",
+    "backend/tests/snapshot-retention-plan.test.ts": "7e27d63c08b1789c95cdbc78dbed633e9edff12b202852d71bffbb87c61931a0",
+    "backend/src/itemizedPreview.ts": "e0f5c5504d2f9404cf1699f8b10b9a287902b879eadf6b29516777ddb5ee3e38",
+    "backend/src/originalItemizedSource.ts": "51b878695aa930861e8b91e145917cf0a4ea27a2ec8bb92c264ec0735952c69b",
+    "backend/src/itemizedPreviewBinding.ts": "4906b8a714c7ad482d8d372c54608cb38482a354055c8298fde0d8fe5ac7e6c0",
+    "docs/CURRENT_STATE.md": "ef27d38739cbea2941576329ac1a1e33ec482d24baf579dfe55ab24a6706c1d3",
+    "docs/DATABASE.md": "6df65861a23255f2cf7e4b16a40db1bf86cfc5b132f079b71a315725708d4c30",
+    "docs/TESTING.md": "76883f9e961f47d23a1ba0235b95f43a89c4f1232de6ea873a41b825b8151741",
+    "databricks_updated_2/README.md": "c7e619a64a5d581a0fff1f965e7c023968a4df37e5596a1b3c9743883583864e",
+    "databricks_updated_2/medshield_project/maintenance/original_itemized_snapshot_retention.sql": "da888cc906bf7d4ddf10264826dc721f45ad9dba1e36a5acd76d25b909ce386e"
+  },
+  "evidence_sha256": {
+    "outputs\\snapshot_retention_20261102\\apply.log": "4d73a2b053fdf0333fc87ae65165f2002521f69caf0b2cd424bd3a7da5ebabd5",
+    "outputs\\snapshot_retention_20261102\\idempotent-retry.log": "ebec4939e3b9eaee5a4ef07e7e59049cb0627579dcfc181d4fe48a42d3d3fcaf",
+    "outputs\\snapshot_retention_20261102\\inspect.cjs": "4c343e695693d2f6bd838282fa491efce593e1308a99d2798dee9c5db3a4c114",
+    "outputs\\snapshot_retention_20261102\\inspection.json": "8e256a561b5474ef186fe90c40e5940f1358dae2e8d74ff4fcc51fa06928f878",
+    "outputs\\snapshot_retention_20261102\\live-verification.json": "e05b2506db03a1018660dd7fc83cf62736d0787c825fd59e018b3e0c010ef227",
+    "outputs\\snapshot_retention_20261102\\maintenance-plan.json": "df3b550fa0d7f8e26c6b0ccf08565b4293d081ed9ff55a73ee84b629b4090d7b",
+    "outputs\\snapshot_retention_20261102\\maintenance-plan.json.verified-1793620300769.json": "d749003f884a029b59b87f521e46914d476ee868befff6d015fe2881104da2fe",
+    "outputs\\snapshot_retention_20261102\\maintenance-plan.json.verified-1793620381055.json": "ed1f09ccaf2002f0e0f907a5040b1c40d484fc848004a090334c1bb07c578e69",
+    "outputs\\snapshot_retention_20261102\\plan-tests-final.log": "87f3022712c8efe673283e545f67b1fd8c3c2f4e1bfd777b4930ddf069aae4d8",
+    "outputs\\snapshot_retention_20261102\\plan-tests.log": "ad95549f5334fb3cf4307aeebd8db7d2bfc8ee7c986571c092e3232b0f883799",
+    "outputs\\snapshot_retention_20261102\\PLAN.md": "12098e66bb767e2a70b47aecbb8290858bcda883576c66b78400c56ee7496049",
+    "outputs\\snapshot_retention_20261102\\README.md": "1c61dd3dd4a33a18f48eb145a9b9e3d4f47d4635f81c2a47002cdd707bd7e620",
+    "outputs\\snapshot_retention_20261102\\regressions.log": "51ab38a1531b3846c6cabfab4c7b65239559b0ccee1cbe2a93a7b393c084f6a0",
+    "outputs\\snapshot_retention_20261102\\types-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs\\snapshot_retention_20261102\\types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputs\\snapshot_retention_20261102\\verify-live.cjs": "6e843f578746ccc6ff56cf1b12c473cae4fc8c0a86f8bab234c1933452f02e5a"
+  },
+  "runtime_reader_changes": false,
+  "remote_change": "Single itemized SET TBLPROPERTIES commit, analytical version0 preserved; identical retry no write",
+  "browser_acceptance": "not claimed",
+  "final_plan_tests": 3,
+  "regressions": 28,
+  "live_reader_checks": 9,
+  "final_typecheck_exit": 0
+}

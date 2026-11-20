@@ -1,0 +1,15 @@
+{
+  "status": "PASS_FINAL_SELF_REVIEW",
+  "checked_at": "2026-11-05T14:41:09.659612+08:00",
+  "review_mode": "self-review",
+  "bound_evidence_hashes_matched": 36,
+  "source_files_changed": [
+    "frontend/e2e/model-understanding.spec.ts",
+    "frontend/services/api/tournament-research.ts"
+  ],
+  "application_files": 427,
+  "diff_whitespace": "PASS",
+  "new_regression_whitespace": "PASS",
+  "verification_sha256": "a864c3bc4db07847c9dd8582041a331265f5b36af503006f39913c9165c145f3",
+  "remaining_release_check": "Fresh source-matched production build and affected live flow not run; current scoped replay/type/lint/compiled checks pass."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_READ_ONLY_TERRITORIAL_FORECAST_SOURCE",
+  "started_at": "2026-10-30T16:29:33.686Z",
+  "finished_at": "2026-10-30T16:29:41.880Z",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "unit_artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+  "warehouse_writes": 0,
+  "approvals_created": 0,
+  "code_sha256": {
+    "scripts/capture-territorial-forecast-source.ts": "170fbea1ce20aba7286d05e548c7b9a7156e2627ab97fe6dd4ff522650ac5c70",
+    "src/regionalSalesReview.ts": "2c66cb72b0163f8db14d9f23007718fad4e75d6c21719bd5b7c0de1a35a0c7d8",
+    "src/unitBaselineResearch.ts": "e96f911caf08a1ca038a4bf6f3f1975961070d1159cfa716845da47a73e947da",
+    "src/itemizedPreviewBinding.ts": "4906b8a714c7ad482d8d372c54608cb38482a354055c8298fde0d8fe5ac7e6c0"
+  }
+}

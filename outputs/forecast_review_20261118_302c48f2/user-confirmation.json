@@ -1,0 +1,17 @@
+{
+  "recorded_on": "2026-11-18",
+  "timezone": "Asia/Manila",
+  "attribution": "Adrian, user statement in the current review conversation",
+  "scope": "General answers to the four source-review questions for the five-month review; no separate month-level source attachments supplied",
+  "answers": {
+    "genuine_recorded_sales": "yes",
+    "correct_delivery_month": "yes",
+    "consistent_export_coverage": "yes",
+    "documented_known_before_forecast_issue": "unknown"
+  },
+  "independent_record_inspection_this_turn": false,
+  "issue_time_order_archive_supplied": false,
+  "workbook_changed_this_turn": false,
+  "interpretation": "Treat the observed spikes as genuine and correctly timed in the current analysis. No data correction or exclusion is indicated by these answers. Advance-order availability remains unknown and cannot be reconstructed from delivery dates.",
+  "model_or_source_changed": false
+}

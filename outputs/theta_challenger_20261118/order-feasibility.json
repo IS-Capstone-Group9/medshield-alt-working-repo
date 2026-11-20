@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-11-18T10:35:48.419155+00:00",
+  "status": "BLOCKED_NO_VERIFIED_ISSUE_TIME_ARCHIVE",
+  "regression_fitted": false,
+  "archive_path": "outputs/surge_signal_investigation_20261101/advance_events.csv",
+  "archive_sha256": "8a84b75a7bc0638ab0b4f17441d7f4292c3b996c78b1a263bb4237d98c49f5f0",
+  "archive_data_rows": 0,
+  "warehouse_search": {
+    "scope": "workspace.medshield_warehouse table names and matching table schemas only",
+    "status": "checked",
+    "candidates": [
+      {
+        "table": "workspace.medshield_warehouse.release_5df98130b9ec13ef_gold_contracts_v0",
+        "columns": [
+          "source_record_id",
+          "dataset_id",
+          "policy_version",
+          "source_workbook",
+          "source_file_sha256",
+          "source_row_number",
+          "data_source_year",
+          "date_delivered",
+          "source_data_status",
+          "record_kind",
+          "product_key",
+          "normalized_product",
+          "area",
+          "dr_number",
+          "product_category",
+          "category_status",
+          "category_evidence",
+          "recorded_quantity",
+          "physical_quantity",
+          "quantity_unit",
+          "contract_product_breakdown",
+          "gross_sales",
+          "discount_amount",
+          "net_sales",
+          "acquisition_cost",
+          "gross_margin_amount",
+          "is_net_sales_technically_eligible",
+          "is_gross_sales_technically_eligible",
+          "is_acquisition_cost_technically_eligible",
+          "is_gross_margin_technically_eligible",
+          "quality_rule_codes_json",
+          "forecast_eligible",
+          "source_unit_approved",
+          "financial_release_approved",
+          "publication_status"
+        ]
+      }
+    ],
+    "limitation": "Metadata discovery cannot establish archive contents, source completeness, permitted use or historical issue-time availability."
+  },
+  "observed": "Only matching warehouse table is delivered contract financial history; its schema lacks known_at/available_on, expected delivery month and revision/cancellation snapshot evidence.",
+  "required": [
+    "Verified issue-time snapshots and revisions",
+    "Expected delivery month and permissible aggregate PHP amount",
+    "Cancellations/reschedules and availability timestamps",
+    "Same routine-itemized financial scope and no-double-counting linkage",
+    "Attributable coverage/completeness and permitted-use receipt"
+  ],
+  "limitation": "Scoped repository filename/content and current warehouse name/schema search only; not a claim about every external client archive. No raw contract detail requested or reconstructed from sales."
+}

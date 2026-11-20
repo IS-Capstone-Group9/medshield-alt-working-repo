@@ -1,0 +1,301 @@
+{
+  "checked_at": "2026-11-06T13:41:37.756Z",
+  "read_only": true,
+  "warehouse_http_status": 200,
+  "warehouse": {
+    "state": "RUNNING",
+    "cluster_size": "2X-Small",
+    "min_num_clusters": 1,
+    "max_num_clusters": 1,
+    "num_clusters": 1,
+    "auto_stop_mins": 10,
+    "enable_serverless_compute": true,
+    "warehouse_type": "PRO"
+  },
+  "history_http_status": 200,
+  "history_sample_limit": 20,
+  "has_next_page": true,
+  "queries": [
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 330,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 330,
+        "execution_time_ms": 57,
+        "compilation_time_ms": 244,
+        "result_fetch_time_ms": 41,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972457627
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 366,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 366,
+        "execution_time_ms": 52,
+        "compilation_time_ms": 272,
+        "result_fetch_time_ms": 42,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972456788
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 205,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 205,
+        "execution_time_ms": 78,
+        "compilation_time_ms": 90,
+        "result_fetch_time_ms": 40,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972456590
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 344,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 344,
+        "execution_time_ms": 66,
+        "compilation_time_ms": 245,
+        "result_fetch_time_ms": 38,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972456515
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 339,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 339,
+        "execution_time_ms": 66,
+        "compilation_time_ms": 240,
+        "result_fetch_time_ms": 39,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972456327
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "DESCRIBE",
+      "duration_ms": 1086,
+      "plans_state": "EXISTS",
+      "metrics": {
+        "total_time_ms": 1086,
+        "execution_time_ms": 445,
+        "compilation_time_ms": 611,
+        "result_fetch_time_ms": 44,
+        "result_from_cache": false,
+        "query_compilation_start_timestamp": 1793972456107
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 346,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 346,
+        "execution_time_ms": 63,
+        "compilation_time_ms": 231,
+        "result_fetch_time_ms": 48,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972455645
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 198,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 198,
+        "execution_time_ms": 60,
+        "compilation_time_ms": 87,
+        "result_fetch_time_ms": 35,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972455234
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "DESCRIBE",
+      "duration_ms": 991,
+      "plans_state": "EXISTS",
+      "metrics": {
+        "total_time_ms": 991,
+        "execution_time_ms": 389,
+        "compilation_time_ms": 567,
+        "result_fetch_time_ms": 35,
+        "result_from_cache": false,
+        "query_compilation_start_timestamp": 1793972455058
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 401,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 401,
+        "execution_time_ms": 63,
+        "compilation_time_ms": 308,
+        "result_fetch_time_ms": 63,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972454381
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 264,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 264,
+        "execution_time_ms": 69,
+        "compilation_time_ms": 163,
+        "result_fetch_time_ms": 52,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972454325
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 276,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 276,
+        "execution_time_ms": 67,
+        "compilation_time_ms": 174,
+        "result_fetch_time_ms": 39,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972454324
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 252,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 252,
+        "execution_time_ms": 71,
+        "compilation_time_ms": 150,
+        "result_fetch_time_ms": 38,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972454319
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 278,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 278,
+        "execution_time_ms": 84,
+        "compilation_time_ms": 158,
+        "result_fetch_time_ms": 42,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972454324
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 383,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 383,
+        "execution_time_ms": 74,
+        "compilation_time_ms": 273,
+        "result_fetch_time_ms": 42,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972454325
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 326,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 326,
+        "execution_time_ms": 78,
+        "compilation_time_ms": 222,
+        "result_fetch_time_ms": 35,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972453566
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 333,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 333,
+        "execution_time_ms": 65,
+        "compilation_time_ms": 232,
+        "result_fetch_time_ms": 37,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972453530
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 292,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 292,
+        "execution_time_ms": 61,
+        "compilation_time_ms": 204,
+        "result_fetch_time_ms": 35,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972452762
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "SELECT",
+      "duration_ms": 332,
+      "plans_state": "EMPTY",
+      "metrics": {
+        "total_time_ms": 332,
+        "execution_time_ms": 63,
+        "compilation_time_ms": 239,
+        "result_fetch_time_ms": 32,
+        "result_from_cache": true,
+        "query_compilation_start_timestamp": 1793972452762
+      }
+    },
+    {
+      "status": "FINISHED",
+      "statement_type": "DESCRIBE",
+      "duration_ms": 1393,
+      "plans_state": "EXISTS",
+      "metrics": {
+        "total_time_ms": 1393,
+        "execution_time_ms": 411,
+        "compilation_time_ms": 951,
+        "result_fetch_time_ms": 37,
+        "result_from_cache": false,
+        "query_compilation_start_timestamp": 1793972450894
+      }
+    }
+  ],
+  "limits": "Recent history sample can include other readers; no query text, plan contents or sizing change. Missing metrics remain absent."
+}

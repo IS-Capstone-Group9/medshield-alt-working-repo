@@ -1,0 +1,26 @@
+{
+  "evidence": "captured-response replay",
+  "width": 1440,
+  "observations": [
+    {
+      "stage": "development",
+      "cases": 19,
+      "wape": 71.66092835870262,
+      "csv": "medshield-tournament-development-lead-1-mean_6.csv"
+    },
+    {
+      "stage": "retrospective_audit",
+      "cases": 7,
+      "wape": 58.22912733637609,
+      "csv": "medshield-tournament-retrospective_audit-lead-1-mean_6.csv"
+    },
+    {
+      "stage": "inspected_extension",
+      "cases": 4,
+      "wape": 56.529573678064374,
+      "csv": "medshield-tournament-inspected_extension-lead-1-mean_6.csv"
+    }
+  ],
+  "selection_changed": false,
+  "live_source_read": false
+}

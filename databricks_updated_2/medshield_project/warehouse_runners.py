@@ -333,6 +333,9 @@ def run_seed(spark, dbutils):
 
 # ---- derived analytical marts for the current release
 DERIVED_COLUMNS = {
+    "period_coverage": (("scope", "string"), ("period", "string"), ("status", "string"),
+                        ("record_count", "int"), ("eligible_net", "decimal"), ("source_last_date", "string"),
+                        ("attested_by", "string"), ("attested_at", "string"), ("evidence_ref", "string")),
     "mart_yearly": (("year", "int"), ("product_category", "string"), ("months_with_sales", "int"), *MART_MEASURES),
     "mart_yoy": (("year", "int"), ("compared_months", "int"), ("months_list", "string"), ("net_sales", "decimal"), ("previous_net_sales", "decimal"), ("change_pct", "decimal")),
     "mart_seasonal": (("month_of_year", "int"), ("years_observed", "int"), ("average_net_sales", "decimal"), ("min_net_sales", "decimal"), ("max_net_sales", "decimal")),

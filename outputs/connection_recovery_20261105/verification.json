@@ -1,0 +1,48 @@
+{
+  "status": "PASS_SCOPED_HTTP_CONNECTION_RECOVERY",
+  "checked_at": "2026-11-05T09:24:29.516289+00:00",
+  "runtime": "Node v22.14.0, local compiled gateway",
+  "primary_role": "Backend Engineer",
+  "review": "self-review",
+  "root_cause": "Pooled-read race at default five-second server idle close; independently reproduced without Databricks/authentication using large synthetic responses.",
+  "fix": "Advertise 5 seconds and allow 10 idle seconds before close; explicit close preserved.",
+  "baseline_synthetic_trials_failed": 3,
+  "revised_synthetic_trials_passed": 3,
+  "gateway_tests_passed": 150,
+  "live_requests_passed": 10,
+  "live_rounds": 5,
+  "concurrent_clients": 2,
+  "test_identities": 1,
+  "source_record_count_each": 40171,
+  "prior_source_rows_hash_preserved": true,
+  "anonymous_status": 401,
+  "cold_ms": [
+    80647,
+    81996
+  ],
+  "warm_ms": [
+    2142,
+    3484,
+    3014,
+    1720,
+    2770,
+    1514,
+    1588,
+    2833
+  ],
+  "source_files_checked": 81,
+  "compiled_files_checked": 81,
+  "new_model_fits": 0,
+  "hosted_deployment": false,
+  "limitations": [
+    "Two clients, one identity, local gateway; sustained target load and production proxies not verified",
+    "Full 43-case browser suite was before this HTTP change and was not rerun",
+    "Cold catalog load remains about 81–82 seconds in this run",
+    "No model improvement, actual client acceptance or operational pilot"
+  ],
+  "next_owner": "Backend/QA: agreed-load/latency and deployment-environment verification before release; source/catalog owner retains separate data gates.",
+  "test_sha256": {
+    "backend\\tests\\httpServer.test.ts": "e7085d7f240c2c696f301a0c8b6e103ab6ebe20b2d68048be7c7bb3c746ce7d8"
+  },
+  "final_gateway_log": "final-gateway-tests.log"
+}

@@ -1,0 +1,27 @@
+{
+  "policy_version": "weather_proxy_snapshot_v1_candidate_only",
+  "point_policy": "candidate_representative_point_v1",
+  "evidence_class": "provider_proxy_not_observation",
+  "join_ready": false,
+  "fetched_at": "2026-11-07T19:42:19.337196+08:00",
+  "request_start": "2017-01-01",
+  "request_end": "2026-11-06",
+  "python": "3.13.3",
+  "requests": [
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Quezon",
+      "latitude": 13.9414,
+      "longitude": 121.6234,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.9414&longitude=121.6234&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Quezon.json",
+      "raw_sha256": "e5be6b74cf5a7f78b0cc447f0d4defb3dbb8f9517f2ed75467557a6df38a9cc7",
+      "last_valid_rain_day": "2026-11-06"
+    }
+  ],
+  "errors": [],
+  "monthly_rows": 119,
+  "monthly_csv_sha256": "dda3def82e4763d2223f62f8be8230ca7c25ae9526fa76fd1aeef676aa7829be",
+  "status": "COMPLETE"
+}

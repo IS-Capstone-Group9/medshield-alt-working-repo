@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-10-31T23:18:53.659205+08:00",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "scope": "HEAD plus previous Step2/Step3 local changes and current visual repair patch; not published",
+  "files": {
+    "frontend/app/overrides.css": "f096bf93ba9eea3a3d9d83ed4847892689d84f48bd413ff49f539b83b59fc178",
+    "frontend/services/api/dashboard-filter-panel.ts": "def9c721293376417bb0c7180beccf4686a593a3d7556e48bdfcedb0c0b269ac",
+    "frontend/services/api/dashboard-markup.ts": "f67355fd1512abcd7c32912567489fda2ec64da5d6faa38fad04c08deaaca22d",
+    "frontend/e2e/step3-visual-acceptance.spec.ts": "603d38c93b8bc1b8c911ae297c09eba9be24ac9d1d41407f568ffdf54ed22d61"
+  },
+  "prior_identity": "outputs/step3_ui_accessibility_20261031/identity.json",
+  "review_mode": "implementer visual self-review"
+}

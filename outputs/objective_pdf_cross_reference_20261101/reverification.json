@@ -1,0 +1,58 @@
+{
+  "verified_at": "2026-11-01T17:35:52.285390+08:00",
+  "status": "PASS_DOCUMENTARY_CROSS_REFERENCE",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "pre-existing dirty source/docs and untracked evidence; no runtime edits in this verification",
+  "clause_rows_exactly_matching_assessment": 33,
+  "links_resolved": 288,
+  "points": 12.5,
+  "maximum": 33,
+  "percentage": 37.9,
+  "clause_counts": {
+    "demonstrated": 1,
+    "partial": 23,
+    "not_demonstrated": 9
+  },
+  "pdf_pages_checked": 4,
+  "original_objective_pages": [
+    11,
+    12
+  ],
+  "recovery": {
+    "recovery_and_arithmetic": "PASS",
+    "manifest_files": 69,
+    "restored_files": 62,
+    "clauses": 33,
+    "points": 12.5,
+    "maximum": 33,
+    "percentage": 37.9,
+    "historical_bound_files": 45,
+    "historical_hash_matches": 42,
+    "historical_hash_drift": [
+      "backend/src/weightedPlanning.ts",
+      "databricks_updated_2/README.md",
+      "frontend/services/api/prescriptive-planning-runtime.ts"
+    ],
+    "current_runtime_certified": false,
+    "new_tests_or_acceptance_claimed": false
+  },
+  "inherited_ci_receipts_consistent": true,
+  "ci_network_rechecked": false,
+  "candidate_selected_file_count": 18,
+  "candidate_selected_files_matching_current_tree": 17,
+  "runtime_tests_run": false,
+  "business_or_academic_acceptance_verified": false,
+  "sha256": {
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\objective_pdf_cross_reference_20261101\\README.md": "1b89586437ca99d6f8b462538880c697de02c1474a8014fdcfbc8da510cea288",
+    "C:\\Users\\Adrian\\Downloads\\medshield-objectives-completion.pdf": "59463cfbbdcd58b897140af4e2da8f4493768724cfdee6f448684364c9515316",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\references\\CapstonePaper_1.pdf": "4c40147be0de0563e2a58bc0210c0a13cf850bf1382577fff497422b44ebe862",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\objective_progress_20261030\\assessment.json": "7098fc8f7514595b523bb76145163666fa81d27630d7875b42bc0863415ca882",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\objective_evidence_recovery_20261031\\verify.py": "6a57efa6dfa86d6fc24b473bb933930d7043ae19635c931eba373e7fc8077e98",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\release_candidate_20261101\\github.json": "d071f16b11650bc95c88949317998d3d8e221ce6b0630415ef016aa43473a960"
+  },
+  "verification_attempts": "Initial row parser omitted first column and failed at O1.01; parser corrected, report unchanged.",
+  "candidate_current_tree_difference": {
+    "path": "backend/tests/role-matrix.test.ts",
+    "interpretation": "Expected candidate exclusion of unfinished ingestion-only configuration assertion, documented in candidate README; CI is not certification of all dirty files."
+  }
+}

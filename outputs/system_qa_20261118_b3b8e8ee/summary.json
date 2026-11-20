@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-11-18T20:49:42.087206+08:00",
+  "node": "v22.14.0",
+  "browser": {
+    "pass": 133,
+    "fail": 0
+  },
+  "services": {
+    "pass": 706,
+    "fail": 0
+  },
+  "warehouse": {
+    "pass": 310,
+    "fail": 0
+  },
+  "gateway_first_run": {
+    "pass": 714,
+    "fail": 1,
+    "total": 715
+  },
+  "gateway_rollback_retry": {
+    "pass": 1,
+    "fail": 0
+  },
+  "frontend_types": 0,
+  "frontend_lint": 0,
+  "backend_types": 0,
+  "backend_script_types": 0,
+  "dashboard_bindings": 0,
+  "isolated_build": 0,
+  "standalone_packaging": "not verified: dependency junction tracing omissions",
+  "authenticated_live": "not verified: environment credentials absent; no connected existing browser tabs",
+  "dependency_audit": {
+    "backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 6,
+      "high": 9,
+      "critical": 0,
+      "total": 15
+    }
+  },
+  "new_evidence_links": "pass"
+}

@@ -1,0 +1,364 @@
+{
+  "scope": "Four fixed baseline simplex weights plus/minus20percent outer-origin trailing12 mean-absolute-sales intercept",
+  "diagnostic": "Hindsight optimistic WAPE lower bound;not forecast accuracy or universal limit",
+  "future_actuals_used_for_diagnostic": true,
+  "selection_use": false,
+  "publication_approved": false,
+  "untouched_test": false,
+  "source_hashes": {
+    "outputs\\wp4_forecast_tournament_20261030\\source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "outputs\\wp4_new_tournament_20261030\\results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+  },
+  "groups": [
+    {
+      "stage": "development",
+      "cases": 19,
+      "convex_oracle_wape_lower_bound": 27.33726730589863,
+      "bounded_affine_oracle_wape_lower_bound": 16.954661194285933
+    },
+    {
+      "stage": "retrospective_audit",
+      "cases": 7,
+      "convex_oracle_wape_lower_bound": 32.4897056549303,
+      "bounded_affine_oracle_wape_lower_bound": 27.78196565120917
+    },
+    {
+      "stage": "inspected_extension",
+      "cases": 4,
+      "convex_oracle_wape_lower_bound": 38.598310951924304,
+      "bounded_affine_oracle_wape_lower_bound": 31.621415492440192
+    }
+  ],
+  "cases": [
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "actual": "7844551.200000",
+      "lower": "3351937.906666666666666666667",
+      "upper": "5270833.750000",
+      "intercept_cap": "1053916.500666666666666666667",
+      "convex_oracle_error": "2573717.450000",
+      "affine_oracle_error": "1519800.949333333333333333333"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "actual": "13794078.180000",
+      "lower": "4422976.763333333333333333333",
+      "upper": "10568697.090000",
+      "intercept_cap": "1096811.7915000",
+      "convex_oracle_error": "3225381.090000",
+      "affine_oracle_error": "2128569.2985000"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "actual": "2344746.440000",
+      "lower": "5791537.630000",
+      "upper": "13794078.180000",
+      "intercept_cap": "1150568.1430000",
+      "convex_oracle_error": "3446791.190000",
+      "affine_oracle_error": "2296223.0470000"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "actual": "1559602.950000",
+      "lower": "2344746.440000",
+      "upper": "7994458.606666666666666666667",
+      "intercept_cap": "1093121.623166666666666666667",
+      "convex_oracle_error": "785143.490000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "actual": "14537368.300000",
+      "lower": "1559602.950000",
+      "upper": "5899475.856666666666666666667",
+      "intercept_cap": "1025133.5105000",
+      "convex_oracle_error": "8637892.443333333333333333333",
+      "affine_oracle_error": "7612758.932833333333333333333"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "actual": "6910935.230000",
+      "lower": "6147239.230000",
+      "upper": "14537368.300000",
+      "intercept_cap": "1202896.665166666666666666667",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "actual": "2337078.500000",
+      "lower": "3049922.430000",
+      "upper": "7831880.383333333333333333333",
+      "intercept_cap": "1145575.235166666666666666667",
+      "convex_oracle_error": "712843.930000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "actual": "2588026.900000",
+      "lower": "2138525.120000",
+      "upper": "7928460.676666666666666666667",
+      "intercept_cap": "1133694.5030000",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "actual": "5029660.600000",
+      "lower": "2588026.900000",
+      "upper": "6498970.540000",
+      "intercept_cap": "1141186.199333333333333333333",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "actual": "2411760.400000",
+      "lower": "2788157.480000",
+      "upper": "5493778.746666666666666666667",
+      "intercept_cap": "1116697.700333333333333333333",
+      "convex_oracle_error": "376397.080000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "actual": "1975407.650000",
+      "lower": "2411760.400000",
+      "upper": "5635804.988333333333333333333",
+      "intercept_cap": "1110424.415666666666666666667",
+      "convex_oracle_error": "436352.750000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "actual": "895750.500000",
+      "lower": "1975407.650000",
+      "upper": "3625464.610000",
+      "intercept_cap": "1082644.682666666666666666667",
+      "convex_oracle_error": "1079657.150000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "actual": "2124201.870000",
+      "lower": "895750.500000",
+      "upper": "7844551.200000",
+      "intercept_cap": "1037149.4475000",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "actual": "1079764.410000",
+      "lower": "1665120.006666666666666666667",
+      "upper": "13794078.180000",
+      "intercept_cap": "941810.2920000",
+      "convex_oracle_error": "585355.596666666666666666667",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "actual": "2060009.790000",
+      "lower": "1079764.410000",
+      "upper": "2344746.440000",
+      "intercept_cap": "729905.0625000",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "actual": "1929517.020000",
+      "lower": "1559602.950000",
+      "upper": "2060009.790000",
+      "intercept_cap": "725159.4516666666666666666667",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "actual": "1848212.320000",
+      "lower": "1677441.873333333333333333333",
+      "upper": "14537368.300000",
+      "intercept_cap": "731324.6861666666666666666667",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "actual": "6172208.160000",
+      "lower": "1656242.651666666666666666667",
+      "upper": "6910935.230000",
+      "intercept_cap": "519838.7531666666666666666667",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "actual": "2519509.110000",
+      "lower": "2337078.500000",
+      "upper": "6172208.160000",
+      "intercept_cap": "507526.6353333333333333333333",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "actual": "2580952.710000",
+      "lower": "2737512.180000",
+      "upper": "10373872.750000",
+      "intercept_cap": "1476173.304166666666666666667",
+      "convex_oracle_error": "156559.470000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "actual": "17872095.250000",
+      "lower": "2580952.710000",
+      "upper": "8895702.320000",
+      "intercept_cap": "1473563.979666666666666666667",
+      "convex_oracle_error": "8976392.930000",
+      "affine_oracle_error": "7502828.95033333333333333333"
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "actual": "8597855.260000",
+      "lower": "1982968.500000",
+      "upper": "17872095.250000",
+      "intercept_cap": "1623170.5285000",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "actual": "19158821.440000",
+      "lower": "4439483.870000",
+      "upper": "9683634.406666666666666666667",
+      "intercept_cap": "1733418.641166666666666666667",
+      "convex_oracle_error": "9475187.033333333333333333333",
+      "affine_oracle_error": "7741768.39216666666666666667"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "actual": "2737512.180000",
+      "lower": "2021449.796666666666666666667",
+      "upper": "3570738.160000",
+      "intercept_cap": "474478.3620000",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "actual": "8895702.320000",
+      "lower": "1079764.410000",
+      "upper": "2737512.180000",
+      "intercept_cap": "484700.2005000",
+      "convex_oracle_error": "6158190.140000",
+      "affine_oracle_error": "5673489.9395000"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "actual": "1982968.500000",
+      "lower": "2060009.790000",
+      "upper": "8895702.320000",
+      "intercept_cap": "614965.8323333333333333333333",
+      "convex_oracle_error": "77041.290000",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "actual": "4439483.870000",
+      "lower": "1929517.020000",
+      "upper": "4538727.666666666666666666667",
+      "intercept_cap": "613681.8108333333333333333333",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "actual": "7999318.650000",
+      "lower": "1848212.320000",
+      "upper": "5106051.563333333333333333333",
+      "intercept_cap": "655514.5916666666666666666667",
+      "convex_oracle_error": "2893267.086666666666666666667",
+      "affine_oracle_error": "2237752.495000000000000000000"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "actual": "12502958.230000",
+      "lower": "4807257.006666666666666666667",
+      "upper": "7999318.650000",
+      "intercept_cap": "758033.0305000",
+      "convex_oracle_error": "4503639.580000",
+      "affine_oracle_error": "3745606.5495000"
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "actual": "3400386.810000",
+      "lower": "2519509.110000",
+      "upper": "12502958.230000",
+      "intercept_cap": "863545.5316666666666666666667",
+      "convex_oracle_error": "0",
+      "affine_oracle_error": "0"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-31T11:12:18.723857+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "changed_production_paths": [
+    "frontend/services/api/current-research-panel.ts",
+    "frontend/services/api/unit-research-panel.ts"
+  ],
+  "final_sha256": {
+    "frontend/services/api/current-research-panel.ts": "f96cc6ad6c22ede7da73f4e1fcb2eb71d7d522c3b136ac4c7a28f23c57044c35",
+    "frontend/services/api/unit-research-panel.ts": "1f6b0db6d0faf9d98f7bfcffec444d0c2529f0f2cd89f0de6d23b738382125a0"
+  },
+  "protected_unchanged": 8,
+  "review": "self-review",
+  "native_identity_limit": "Native final checks follow page reload after final production edits; no deployment/model/source-pointer change.",
+  "canonical_document_sha256": {
+    "docs/CURRENT_STATE.md": "02df5229566e73331beac2da07c424b8c88865bfee4d3d501fb7287d58db04e8",
+    "docs/TESTING.md": "76119690af409c17fcec37406916d3cb8f3d3ba54f0cea15dacaea0adf54e473",
+    "docs/DEPLOYMENT.md": "8c61511272c538b2def08da7acd817c176e7a22097eacbe8501f210e660ccba4",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "9cbf28f07c1340f12890080ad96d1f02ccbe6649e3334b630a2b632df09b7344"
+  },
+  "memory_recorded": true
+}

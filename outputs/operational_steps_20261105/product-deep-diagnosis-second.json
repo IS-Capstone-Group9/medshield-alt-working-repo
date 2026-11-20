@@ -1,0 +1,46 @@
+{
+  "directProbe": {
+    "passed": true
+  },
+  "at": "2026-11-05T07:07:37.871Z",
+  "events": [
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/financial/dashboard",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "messages": [],
+  "before": {
+    "handlers": {
+      "setSalesSectorsData": "function",
+      "showPage": "function",
+      "renderProductPrioritizationTimeline": "function"
+    },
+    "enhanced": "true",
+    "active": "page-overview",
+    "abc": 1,
+    "nav": "<div class=\"nav-item\" role=\"button\" tabindex=\"0\" data-dashboard-page=\"products\" aria-label=\"Product Prioritization\" title=\"Product Prioritization\">\n      <svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path></svg>\n      <span class=\"nav-label\">Product Prioritization</span>\n    </div>"
+  },
+  "after": {
+    "handlers": {
+      "setSalesSectorsData": "function",
+      "showPage": "function",
+      "renderProductPrioritizationTimeline": "function"
+    },
+    "enhanced": "true",
+    "active": "page-products",
+    "abc": 1,
+    "nav": "<div class=\"nav-item active\" role=\"button\" tabindex=\"0\" data-dashboard-page=\"products\" aria-label=\"Product Prioritization\" title=\"Product Prioritization\" aria-current=\"page\">\n      <svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path></svg>\n      <span class=\"nav-label\">Product Prioritization</span>\n    </div>",
+    "source": "Product data is loading or unavailable."
+  },
+  "disabled": true
+}

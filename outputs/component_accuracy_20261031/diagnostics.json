@@ -1,0 +1,61 @@
+{
+  "comparisons": [
+    {
+      "stage": "development",
+      "model_id": "component_mean6_mean12",
+      "n": 19,
+      "baseline_wape": 71.66092835870259,
+      "candidate_wape": 71.63179023288667,
+      "candidate_normalized_bias": 2.8315995723846137,
+      "relative_mae_reduction_pct": 0.0406611056865791
+    },
+    {
+      "stage": "development",
+      "model_id": "component_median12_mean12",
+      "n": 19,
+      "baseline_wape": 71.66092835870259,
+      "candidate_wape": 58.8246576044178,
+      "candidate_normalized_bias": -22.304795131185053,
+      "relative_mae_reduction_pct": 17.91250971524141
+    },
+    {
+      "stage": "retrospective_audit",
+      "model_id": "component_mean6_mean12",
+      "n": 7,
+      "baseline_wape": 58.22912733637608,
+      "candidate_wape": 58.24383955184703,
+      "candidate_normalized_bias": -37.67526830155497,
+      "relative_mae_reduction_pct": -0.025266075835150836
+    },
+    {
+      "stage": "retrospective_audit",
+      "model_id": "component_median12_mean12",
+      "n": 7,
+      "baseline_wape": 58.22912733637608,
+      "candidate_wape": 61.84797387547283,
+      "candidate_normalized_bias": -60.39115812873435,
+      "relative_mae_reduction_pct": -6.214839041278286
+    },
+    {
+      "stage": "inspected_extension",
+      "model_id": "component_mean6_mean12",
+      "n": 4,
+      "baseline_wape": 56.52957367806436,
+      "candidate_wape": 56.52957367806436,
+      "candidate_normalized_bias": -26.352080217418937,
+      "relative_mae_reduction_pct": 0.0
+    },
+    {
+      "stage": "inspected_extension",
+      "model_id": "component_median12_mean12",
+      "n": 4,
+      "baseline_wape": 56.52957367806436,
+      "candidate_wape": 58.86680498622868,
+      "candidate_normalized_bias": -40.848943732590065,
+      "relative_mae_reduction_pct": -4.134528453150632
+    }
+  ],
+  "maximum_observed_correction_share_month": "2020-10",
+  "maximum_observed_correction_share": 0.25580048298165037,
+  "interpretation": "Small aggregate correction share does not imply every month is negligible. Retrospective method findings only."
+}

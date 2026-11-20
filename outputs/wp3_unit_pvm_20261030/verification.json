@@ -1,0 +1,8 @@
+{
+  "status": "PASS_SCOPED_UNIT_PVM_FRACTION_RECONCILIATION",
+  "checks": 39,
+  "source_records": 14,
+  "delta_php": "2450",
+  "tolerance_php": "0.00000001",
+  "company_wide": false
+}

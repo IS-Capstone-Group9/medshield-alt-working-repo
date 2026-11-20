@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-10-31T01:55:11.277336+08:00",
+  "base_revision": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "packet_files": {
+    "attempts.json": "a2a804e6ed3e58ea602d4c15b9f437d678ae8d817ba56383d49d6c67d62b4549",
+    "browser-access.json": "4bdb3f230514b81291f4993f9dc53af1e752b2aca99b176b376aca26a0c4385b",
+    "checked-diff.patch": "aeafdb5fae79110bbc0df90b8906a0fb0a5dfac12234a35221fe4832d77f02fa",
+    "checks.json": "ed679f8f4044b076c717719ead4f70aa0356f1323a17fabacb440584aab7ed49",
+    "compiled-validation.json": "a94d9e8a7f83ecf6e2febe1073bd5b69d1dc069b6f495a15569525d8ffd7f2e7",
+    "dated-capacity/captures.json": "03035c20137bbee2a3fdebee8d1c717f5e73dc1e04dc67b15979fdf00a9a901d",
+    "dated-capacity/results.json": "2d386b1cfa362624df9bc7cd35fdfe9b1a279ac1418004b2ac7c14ccffa10608",
+    "draft-roundtrip.json": "39205017ecba2a8c6be2782a831f55d6f94891205ff868d04abb9369a269fc7f",
+    "final-drafts/compiled-validation.json": "a94d9e8a7f83ecf6e2febe1073bd5b69d1dc069b6f495a15569525d8ffd7f2e7",
+    "final-drafts/draft-roundtrip.json": "39205017ecba2a8c6be2782a831f55d6f94891205ff868d04abb9369a269fc7f",
+    "final-role-rollback-tests.txt": "b54317aab82cdb5ad439d9d44523886bac87e4fadee11c6b6b8b321e401d5e72",
+    "ordinary-capacity/capacity-0.csv": "d12f16f59e500bab04d16e9654bf2068958a996cc188df12ee1877c5b3c6e100",
+    "ordinary-capacity/capacity-3.csv": "c1fc08be83aa3dcd33b1b0ef643f6f955c50a7d85856761d3f33209fe4b6ead1",
+    "ordinary-capacity/formula-safe-unit.csv": "be479fb043b2db1b54e48c7dd56b861cd0cea32a708f1cd014db193dd78296a5",
+    "ordinary-capacity/gateway-fixtures.json": "3db9aa1e0556a63b5177c5b11ac98c784cdd3e6be55993a49e97c9c3a5bd2602",
+    "ordinary-capacity/legacy.csv": "dfa50095a24e2a62f639250cc2951c220182c802fa608e92bf04636a4ca0bcdc",
+    "ordinary-capacity/results.json": "727a33b7a41f2f05738dee91554dfa8c15676d5951a7c57864691d135179f734",
+    "ordinary-capacity/uncapped.csv": "4dcaed7d06f836c5e38ea4ca5503cb42e0be7b8bc3753392b20afc784042099c",
+    "README.md": "5c231bd90d5dd2f55e0f0d5d396ccf867fad1c5f2716a77dc2a7d40c4e50a9c3",
+    "role-matrix-final.json": "e3ab24130ecd11c0ee93c58cd449f7b869672aa22b45e8b725f29ccff405fce2",
+    "role-matrix.json": "699f9fcceaaac6644e9665dae9579f1cfef964955487450f4b7ee8e3106d5207",
+    "role-rollback-tests.txt": "1b43e2df73a06fc2f675f629cd25802da04cfa131e7085943957350b505f35b7",
+    "rollback-final.json": "fa38d622139373d9dd147e187d70ce18a8f9711569c4cc97bce977bab61184d6",
+    "rollback.json": "d426d64ab0360858a732ea06a34ea806023265393813755eb3163cb74cc237fb",
+    "verify.py": "86c8dbafab56d9d3b4c01aafe5a770eb8d9f15f6d0e994f8e42618517fe1940e"
+  },
+  "workspace_files": {
+    "backend/tests/role-matrix.test.ts": "a498247c34fc645b4a489a58b59d34a5ba597eb1d34167bdd32d205ae5b60289",
+    "backend/tests/regionalCodeRollback.test.ts": "0340cefc5ff0728451da10f8bfa4acba9ed4d0dafaebe2bf4c538f59ab94711d",
+    "frontend/services/api/prescriptive-planning-runtime.ts": "ad89908a63d55729d507eda49fbfd5a54db18d2c70f5cbc9183285905ed1984a",
+    "frontend/e2e/planning-scope-recovery.cjs": "b12f1ea89c7a1be7259f134828da529c81bb466a3a1e0872e1bc6462bd8e2513",
+    "docs/CURRENT_STATE.md": "43838dc80365e99f06d86fc9f620fa0699ca9badcc33f185550bb1bc03802c06",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "245d23a3db422d2975459e1fdae38c605fd7e6a9c155d84bbf23df589fcf5e0c",
+    "docs/TESTING.md": "c532751625f3d1d3a52a15342ec5ccf89e07c8feb35abc9729e236bc1e8a1fbc",
+    "docs/DEPLOYMENT.md": "eb2c0c5eb5fc845e882fe98c1b0442a21f5cb862a2f28087df9e8fc00f2b097e"
+  }
+}

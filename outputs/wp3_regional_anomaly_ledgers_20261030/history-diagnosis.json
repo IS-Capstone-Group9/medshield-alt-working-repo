@@ -1,0 +1,45 @@
+{
+  "status": "READ_ONLY_ORIGINAL_SOURCE_HISTORY_DIAGNOSIS",
+  "checked_at": "2026-10-30T12:27:56.299Z",
+  "expected_latest_version": 0,
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "policy_version": "original_source_layers_v1_candidate_only",
+  "histories": [
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "rows": [
+        {
+          "version": "2",
+          "timestamp": "2026-10-30T12:11:36.000Z",
+          "operation": "COMPUTE STATS",
+          "operation_metrics": "{}"
+        },
+        {
+          "version": "1",
+          "timestamp": "2026-10-30T12:11:23.000Z",
+          "operation": "SET TBLPROPERTIES",
+          "operation_metrics": "{}"
+        },
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:40:49.000Z",
+          "operation": "CREATE TABLE AS SELECT",
+          "operation_metrics": "{\"numFiles\":\"8\",\"numOutputRows\":\"40171\",\"numOutputBytes\":\"2821909\"}"
+        }
+      ]
+    },
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+      "rows": [
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:41:16.000Z",
+          "operation": "CREATE TABLE AS SELECT",
+          "operation_metrics": "{\"numFiles\":\"1\",\"numOutputRows\":\"1\",\"numOutputBytes\":\"5461\"}"
+        }
+      ]
+    }
+  ],
+  "warehouse_writes": 0,
+  "source_guard_relaxed": false
+}

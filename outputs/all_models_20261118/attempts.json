@@ -1,0 +1,7 @@
+{
+  "compiler": "An initial local source pointer used wape instead of wape_pct; fixed before payload staging, preserving original metric units.",
+  "static_check": "An initial root-directory npx tsc selected the wrong executable. Correct package-local --no-install TypeScript checks passed; repository dependencies were unchanged.",
+  "authoring": "A generated identifier placeholder replacement was corrected before typechecking/staging. No malformed candidate was published.",
+  "visual_review": "Final signed-in screenshots showed a summary card needed its first comparison-group label. Added it without changing payload values, then reran affected browser/build checks.",
+  "scope": "Original historical outputs and frozen queues remain unchanged; fresh reproductions are stored separately."
+}

@@ -54,13 +54,8 @@ function installTableScrollCues(root: HTMLElement) {
 export function installDashboardPageLayout(root: HTMLElement) {
   const wrappers: Element[] = []
   const forecast = root.querySelector('[data-forecast-validation]')
-  const plotNote = forecast?.querySelector('#forecastPlotScope')
-  const estimates = forecast?.querySelector('#forecastEstimatePanel')
-  if (plotNote && estimates) plotNote.after(estimates)
-  const metrics = forecast?.querySelector('#forecastMetrics')
-  if (plotNote && metrics) plotNote.after(metrics)
   const research = forecast?.parentElement?.querySelectorAll(
-    ':scope > :is(.current-research, .tournament-research, .regional-php-research, .unit-research)',
+    ':scope > :is(.current-research, .tournament-research, .regional-php-research, .unit-research, .sarima-research, .seasonal-research, .outcomes-research, .historical-review)',
   )
   if (forecast && research?.length) {
     const group = disclosure('Historical forecast research')
@@ -72,7 +67,6 @@ export function installDashboardPageLayout(root: HTMLElement) {
     forecast.after(group)
     wrappers.push(group)
   }
-
   // Method notes follow the outputs they explain, so the KPIs come first.
   const salesOutputs = root.querySelector('#page-revenue #salesOutputSections')
   if (salesOutputs) {

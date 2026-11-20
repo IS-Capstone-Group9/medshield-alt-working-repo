@@ -1,0 +1,23 @@
+{
+  "status": "PREPARED_INPUTS_AND_ACCEPTANCE_PENDING",
+  "scope": "One confirmed product/channel; human-reviewed planning only",
+  "candidate_scope": "BUPIRIGHT/HOSPITAL ampoules, subject to actual compatible inventory and input evidence",
+  "inventory_snapshot": null,
+  "supplier_evidence": null,
+  "lead_time_evidence": null,
+  "expiry_lot_evidence": null,
+  "cost_pack_evidence": null,
+  "decision_error_limits": null,
+  "approved_by": null,
+  "actual_start": null,
+  "observed_outcomes": null,
+  "stopping_rules": [
+    "Invalid or changed source identity: clear outputs and suspend review",
+    "Missing verified unit/pack/stock/supplier/date input: no operational recommendation",
+    "Infeasible constraints: retain reasons and no executable purchase plan",
+    "Model error outside agreed tolerance: human escalation; no automated order"
+  ],
+  "purchase_execution": false,
+  "owner": "Operations/model owner and accountable business reviewer",
+  "exit": "All compatible inputs source-linked, intended-use/error limits recorded, human-reviewed plan and later outcomes measured"
+}

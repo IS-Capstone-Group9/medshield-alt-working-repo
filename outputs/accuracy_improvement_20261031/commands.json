@@ -1,0 +1,36 @@
+{
+  "time": "2026-10-31T13:04:28.823220+08:00",
+  "commands": [
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_accuracy_improvement -v",
+      "exit": 0,
+      "result": "8 tests pass before study fitting;tests.log"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_accuracy_improvement --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --reference outputs/wp4_new_tournament_20261030/results.json --abc-protocol outputs/original_abc_protocol_20261027/protocol.json --abc-source outputs/original_so2_20261027/source.json --output outputs/accuracy_improvement_20261031/study",
+      "exit": 0,
+      "result": "Source/code/environment/grid registered before fitting"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_accuracy_improvement --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --reference outputs/wp4_new_tournament_20261030/results.json --abc-protocol outputs/original_abc_protocol_20261027/protocol.json --abc-source outputs/original_so2_20261027/source.json --output outputs/accuracy_improvement_20261031/study",
+      "exit": 0,
+      "result": "10 forecast candidates,900 new+360 inherited points;4 XGBoost development fits;no selected challenger refit;choices frozen before later scoring"
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_accuracy_improvement services.tests.test_abc_evaluation services.tests.test_report_forecast_metrics -v",
+      "exit": 0,
+      "result": "19 pass;focused-tests.log"
+    },
+    {
+      "command": "python -X utf8 outputs/accuracy_improvement_20261031/verify.py",
+      "exit": 0,
+      "result": "25121 independent checks pass"
+    },
+    {
+      "command": "python -X utf8 outputs/accuracy_improvement_20261031/plot.py",
+      "exit": 0,
+      "result": "PNG generated and visually inspected;no clipping/overlap"
+    }
+  ],
+  "runtime": "Existing migration Next/gateway inspected with CIM;manage_task unavailable;no service mutation or build."
+}

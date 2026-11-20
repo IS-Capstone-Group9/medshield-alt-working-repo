@@ -1,0 +1,7 @@
+stage,model_id,expected_n,n,failed,coverage,mean_width,interval_score,reason
+development,mean6_symmetric_absolute24,19,19,0,0.8421052631578947,9716110.091403509,14303981.502807017,
+development,mean6_asymmetric_scaled24,19,19,0,0.631578947368421,9784213.480156545,13968453.342031892,
+retrospective_audit,mean6_symmetric_absolute24,7,7,0,0.7142857142857143,8619757.908095239,16728513.462857144,
+retrospective_audit,mean6_asymmetric_scaled24,7,7,0,0.8571428571428571,12460202.721471246,15164057.916603232,
+inspected_extension,mean6_symmetric_absolute24,4,4,0,0.25,10119191.366666667,38241787.82083333,
+inspected_extension,mean6_asymmetric_scaled24,4,4,0,0.75,29510627.702752892,32043663.364264842,

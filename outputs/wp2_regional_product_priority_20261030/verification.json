@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-10-30T23:39:40.014938+08:00",
+  "finished_at": "2026-10-30T23:39:40.427364+08:00",
+  "command": [
+    "C:\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\wp2_regional_product_priority_20261030\\verify.py"
+  ],
+  "exit_code": 0,
+  "result": {
+    "status": "PASS_INDEPENDENT_GOLD_PRODUCT_PRIORITY_AND_BOARD",
+    "checks": 2961,
+    "aggregate_groups": 1329,
+    "source": "fresh_read_only_Gold_capture",
+    "publication_approved": false,
+    "company_unit_or_clinical_priority": false
+  }
+}

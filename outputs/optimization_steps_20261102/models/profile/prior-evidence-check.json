@@ -1,0 +1,18 @@
+{
+  "status": "PASS_FRESH_PRIOR_BINDINGS_AND_METRICS",
+  "checks": 612,
+  "studies": [
+    "company",
+    "abc",
+    "unit"
+  ],
+  "fresh_scope": "All registered input/code/artifact/verifier hashes;company point metrics,ABC75 score rows,unit full exact evaluation and optimized parity",
+  "inherited_independent_checks": {
+    "company": 6671,
+    "abc": 30764,
+    "unit": 400
+  },
+  "inherited_checks_not_rerun": true,
+  "no_accuracy_claim": true,
+  "warehouse_queried": false
+}

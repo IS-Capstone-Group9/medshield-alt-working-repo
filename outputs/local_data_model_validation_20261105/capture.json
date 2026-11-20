@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-11-05T10:09:09.182Z",
+  "reads": [
+    {
+      "label": "catalog",
+      "route": "sectors",
+      "status": 200,
+      "elapsed_ms": 37666
+    },
+    {
+      "label": "area",
+      "route": "delivery-area-review",
+      "status": 200,
+      "elapsed_ms": 8020
+    },
+    {
+      "label": "company",
+      "route": "tournament-research",
+      "status": 200,
+      "elapsed_ms": 6644
+    },
+    {
+      "label": "regional",
+      "route": "regional-forecast-research",
+      "status": 404,
+      "elapsed_ms": 11
+    }
+  ],
+  "status": "FAILED",
+  "failure": "AssertionError: regional-forecast-research source unavailable\n\n404 !== 200\n",
+  "stop_exit": 0,
+  "remove_exit": 0,
+  "finished_at": "2026-11-05T10:10:17.250Z"
+}

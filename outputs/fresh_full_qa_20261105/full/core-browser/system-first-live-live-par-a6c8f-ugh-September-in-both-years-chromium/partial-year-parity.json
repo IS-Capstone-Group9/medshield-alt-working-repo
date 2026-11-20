@@ -1,0 +1,13 @@
+{
+  "scope": "Jan-Sep2026 vs Jan-Sep2025",
+  "months": 9,
+  "current": 140199402.67000002,
+  "previous": 64499873.14,
+  "matched_growth_pct": 117.36384250817152,
+  "annualized": false,
+  "download": {
+    "filename": "medshield-trend-All.csv",
+    "bytes": 8162,
+    "sha256": "b829d166961b494b0bd6fdbfb8d6142f74fb3e1473b5fc45d7e2e9ec786a3be0"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "version": "offline_unit_origin_reuse_profile_v1",
+  "exact_parity": true,
+  "evaluation_result_sha256": "3f8071383c1057a32642635b4fde833e9b083ef9292c9bd557624b06db81835e",
+  "repeats": 21,
+  "batch_size": 50,
+  "samples": {
+    "original": [
+      {
+        "repeat": 0,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.861892,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 1,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.811322,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 2,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 4.694634,
+        "cpu_ms_per_evaluation": 4.6875
+      },
+      {
+        "repeat": 3,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 4.008334,
+        "cpu_ms_per_evaluation": 4.0625
+      },
+      {
+        "repeat": 4,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 4.234504,
+        "cpu_ms_per_evaluation": 4.375
+      },
+      {
+        "repeat": 5,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 4.066058,
+        "cpu_ms_per_evaluation": 4.0625
+      },
+      {
+        "repeat": 6,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.88759,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 7,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.623684,
+        "cpu_ms_per_evaluation": 3.4375
+      },
+      {
+        "repeat": 8,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.581098,
+        "cpu_ms_per_evaluation": 3.4375
+      },
+      {
+        "repeat": 9,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 4.586094,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 10,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.945998,
+        "cpu_ms_per_evaluation": 4.0625
+      },
+      {
+        "repeat": 11,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.739772,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 12,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.83296,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 13,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.631568,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 14,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.605782,
+        "cpu_ms_per_evaluation": 3.4375
+      },
+      {
+        "repeat": 15,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.616648,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 16,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.59439,
+        "cpu_ms_per_evaluation": 3.4375
+      },
+      {
+        "repeat": 17,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.590282,
+        "cpu_ms_per_evaluation": 3.75
+      },
+      {
+        "repeat": 18,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.608918,
+        "cpu_ms_per_evaluation": 3.4375
+      },
+      {
+        "repeat": 19,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.58956,
+        "cpu_ms_per_evaluation": 3.4375
+      },
+      {
+        "repeat": 20,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 3.683752,
+        "cpu_ms_per_evaluation": 3.75
+      }
+    ],
+    "reuse_once_per_origin": [
+      {
+        "repeat": 0,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.818568,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 1,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.698308,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 2,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.88004,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 3,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.87834,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 4,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 3.046806,
+        "cpu_ms_per_evaluation": 3.125
+      },
+      {
+        "repeat": 5,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.921558,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 6,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.742274,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 7,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.667842,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 8,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.631942,
+        "cpu_ms_per_evaluation": 2.5
+      },
+      {
+        "repeat": 9,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.829282,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 10,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.703904,
+        "cpu_ms_per_evaluation": 2.5
+      },
+      {
+        "repeat": 11,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.652126,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 12,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.66994,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 13,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.836282,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 14,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.619854,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 15,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.627458,
+        "cpu_ms_per_evaluation": 2.5
+      },
+      {
+        "repeat": 16,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.681728,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 17,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.598496,
+        "cpu_ms_per_evaluation": 2.5
+      },
+      {
+        "repeat": 18,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.597458,
+        "cpu_ms_per_evaluation": 2.5
+      },
+      {
+        "repeat": 19,
+        "first_in_pair": true,
+        "wall_ms_per_evaluation": 2.599578,
+        "cpu_ms_per_evaluation": 2.8125
+      },
+      {
+        "repeat": 20,
+        "first_in_pair": false,
+        "wall_ms_per_evaluation": 2.843898,
+        "cpu_ms_per_evaluation": 2.8125
+      }
+    ]
+  },
+  "memory_peak_samples_bytes": {
+    "original": [
+      40319,
+      40199,
+      40199,
+      40199,
+      40199
+    ],
+    "reuse_once_per_origin": [
+      41191,
+      41191,
+      41191,
+      41191,
+      41191
+    ]
+  },
+  "summary": {
+    "original": {
+      "wall_p50_ms": 3.739772,
+      "wall_p95_ms": 4.586094,
+      "cpu_p50_ms": 3.75,
+      "cpu_p95_ms": 4.375,
+      "traced_peak_bytes_p50": 40199,
+      "traced_peak_bytes_max": 40319
+    },
+    "reuse_once_per_origin": {
+      "wall_p50_ms": 2.698308,
+      "wall_p95_ms": 2.921558,
+      "cpu_p50_ms": 2.8125,
+      "cpu_p95_ms": 2.8125,
+      "traced_peak_bytes_p50": 41191,
+      "traced_peak_bytes_max": 41191
+    }
+  },
+  "observed_p50_speedup": 1.3859692814904747,
+  "observed_p95_speedup": 1.5697425825535554,
+  "measured_improvement": true,
+  "memory_is_python_traced_allocations_not_process_rss": true,
+  "no_accuracy_gain": true,
+  "no_runtime_integration": true,
+  "timing_scope": "Single-process local warmed unit evaluation only; alternating pair order,GC disabled for both; no gateway/model-fitting or production claim",
+  "protocol_sha256": "e7343bb169fd535156fd45cda01d93a73ee09a1a768245effa17881af5718060",
+  "source_sha256": "0f5c5d18d0c7078ce729a2dba9b1919744d950420949f6586561c3b1205b6936",
+  "executed_at": "2026-11-02T23:01:02.318351+08:00",
+  "prior_evidence_check_sha256": "8038c9cacb6a7d3eb56df1bf023aa4e6c77cdc08463715800ba8282f4c0808b0"
+}

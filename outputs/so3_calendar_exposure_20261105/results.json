@@ -1,0 +1,1665 @@
+{
+  "finished_at": "2026-11-05T09:19:39.339918+08:00",
+  "series": {
+    "batch_id": "original_fd95b9e3abab028c8e41",
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "delta_version": 0,
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "scope": "original_itemized_sales_contracts_excluded",
+    "complete_company_sales": false,
+    "contracts_excluded": true,
+    "financial_release_approved": false,
+    "unit_approval": false,
+    "forecast_approval": false,
+    "live_serving_changed": false,
+    "note": "Original itemized sales \u2014 contract amounts excluded; not complete company sales. Technical candidate; financial publication, units and forecasts retain separate review."
+  },
+  "registration_sha256": "5253b09b55e3e5d4455520f3ae7f4df72f306afe82a5f76573fdef45fbbe331b",
+  "points": [
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "model": "last_value",
+      "actual": 7844551.2,
+      "prediction": 3625464.61
+    },
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "model": "mean_3",
+      "actual": 7844551.2,
+      "prediction": 3351937.9066666663
+    },
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "model": "mean_6",
+      "actual": 7844551.2,
+      "prediction": 3623871.9683333333
+    },
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "model": "seasonal_naive",
+      "actual": 7844551.2,
+      "prediction": 5270833.75
+    },
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "model": "calendar_day_rate6",
+      "actual": 7844551.2,
+      "prediction": 3663261.881032609
+    },
+    {
+      "stage": "development",
+      "origin": "2022-12",
+      "target": "2023-01",
+      "model": "weekday_rate6",
+      "actual": 7844551.2,
+      "prediction": 3651535.113129771
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "model": "last_value",
+      "actual": 13794078.18,
+      "prediction": 7844551.2
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "model": "mean_3",
+      "actual": 13794078.18,
+      "prediction": 5037402.4799999995
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "model": "mean_6",
+      "actual": 13794078.18,
+      "prediction": 4422976.763333333
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "model": "seasonal_naive",
+      "actual": 13794078.18,
+      "prediction": 10568697.09
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "model": "calendar_day_rate6",
+      "actual": 13794078.18,
+      "prediction": 4038370.0882608695
+    },
+    {
+      "stage": "development",
+      "origin": "2023-01",
+      "target": "2023-02",
+      "model": "weekday_rate6",
+      "actual": 13794078.18,
+      "prediction": 4020887.9666666663
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "model": "last_value",
+      "actual": 2344746.44,
+      "prediction": 13794078.18
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "model": "mean_3",
+      "actual": 2344746.44,
+      "prediction": 8421364.663333332
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "model": "mean_6",
+      "actual": 2344746.44,
+      "prediction": 6365568.94
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "model": "seasonal_naive",
+      "actual": 2344746.44,
+      "prediction": 5791537.63
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "model": "calendar_day_rate6",
+      "actual": 2344746.44,
+      "prediction": 6541413.385856353
+    },
+    {
+      "stage": "development",
+      "origin": "2023-02",
+      "target": "2023-03",
+      "model": "weekday_rate6",
+      "actual": 2344746.44,
+      "prediction": 6809678.400930232
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "model": "last_value",
+      "actual": 1559602.95,
+      "prediction": 2344746.44
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "model": "mean_3",
+      "actual": 1559602.95,
+      "prediction": 7994458.606666666
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "model": "mean_6",
+      "actual": 1559602.95,
+      "prediction": 5673198.256666667
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "model": "seasonal_naive",
+      "actual": 1559602.95,
+      "prediction": 5638889.71
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "model": "calendar_day_rate6",
+      "actual": 1559602.95,
+      "prediction": 5610855.418681318
+    },
+    {
+      "stage": "development",
+      "origin": "2023-03",
+      "target": "2023-04",
+      "model": "weekday_rate6",
+      "actual": 1559602.95,
+      "prediction": 5236798.39076923
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "model": "last_value",
+      "actual": 14537368.3,
+      "prediction": 1559602.95
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "model": "mean_3",
+      "actual": 14537368.3,
+      "prediction": 5899475.856666666
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "model": "mean_6",
+      "actual": 14537368.3,
+      "prediction": 5468439.168333333
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "model": "seasonal_naive",
+      "actual": 14537368.3,
+      "prediction": 3871579.02
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "model": "calendar_day_rate6",
+      "actual": 14537368.3,
+      "prediction": 5619501.023812154
+    },
+    {
+      "stage": "development",
+      "origin": "2023-04",
+      "target": "2023-05",
+      "model": "weekday_rate6",
+      "actual": 14537368.3,
+      "prediction": 5849958.180077518
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "model": "last_value",
+      "actual": 6910935.23,
+      "prediction": 14537368.3
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "model": "mean_3",
+      "actual": 6910935.23,
+      "prediction": 6147239.23
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "model": "mean_6",
+      "actual": 6910935.23,
+      "prediction": 7284301.946666666
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "model": "seasonal_naive",
+      "actual": 6910935.23,
+      "prediction": 10350221.03
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "model": "calendar_day_rate6",
+      "actual": 6910935.23,
+      "prediction": 7204254.672527473
+    },
+    {
+      "stage": "development",
+      "origin": "2023-05",
+      "target": "2023-06",
+      "model": "weekday_rate6",
+      "actual": 6910935.23,
+      "prediction": 7396368.130461539
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "model": "last_value",
+      "actual": 2337078.5,
+      "prediction": 6910935.23
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "model": "mean_3",
+      "actual": 2337078.5,
+      "prediction": 7669302.16
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "model": "mean_6",
+      "actual": 2337078.5,
+      "prediction": 7831880.383333334
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "model": "seasonal_naive",
+      "actual": 2337078.5,
+      "prediction": 3049922.43
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "model": "calendar_day_rate6",
+      "actual": 2337078.5,
+      "prediction": 8048230.6701657465
+    },
+    {
+      "stage": "development",
+      "origin": "2023-06",
+      "target": "2023-07",
+      "model": "weekday_rate6",
+      "actual": 2337078.5,
+      "prediction": 7590899.448461539
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "model": "last_value",
+      "actual": 2588026.9,
+      "prediction": 2337078.5
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "model": "mean_3",
+      "actual": 2588026.9,
+      "prediction": 7928460.676666667
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "model": "mean_6",
+      "actual": 2588026.9,
+      "prediction": 6913968.266666667
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "model": "seasonal_naive",
+      "actual": 2588026.9,
+      "prediction": 2138525.12
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "model": "calendar_day_rate6",
+      "actual": 2588026.9,
+      "prediction": 7104961.865193371
+    },
+    {
+      "stage": "development",
+      "origin": "2023-07",
+      "target": "2023-08",
+      "model": "weekday_rate6",
+      "actual": 2588026.9,
+      "prediction": 7396338.1457364345
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "model": "last_value",
+      "actual": 5029660.6,
+      "prediction": 2588026.9
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "model": "mean_3",
+      "actual": 5029660.6,
+      "prediction": 3945346.876666667
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "model": "mean_6",
+      "actual": 5029660.6,
+      "prediction": 5046293.053333334
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "model": "seasonal_naive",
+      "actual": 5029660.6,
+      "prediction": 6498970.54
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "model": "calendar_day_rate6",
+      "actual": 5029660.6,
+      "prediction": 4936591.030434783
+    },
+    {
+      "stage": "development",
+      "origin": "2023-08",
+      "target": "2023-09",
+      "model": "weekday_rate6",
+      "actual": 5029660.6,
+      "prediction": 4816916.096363637
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "model": "last_value",
+      "actual": 2411760.4,
+      "prediction": 5029660.6
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "model": "mean_3",
+      "actual": 2411760.4,
+      "prediction": 3318255.3333333335
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "model": "mean_6",
+      "actual": 2411760.4,
+      "prediction": 5493778.746666667
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "model": "seasonal_naive",
+      "actual": 2411760.4,
+      "prediction": 2788157.48
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "model": "calendar_day_rate6",
+      "actual": 2411760.4,
+      "prediction": 5583840.693333333
+    },
+    {
+      "stage": "development",
+      "origin": "2023-09",
+      "target": "2023-10",
+      "model": "weekday_rate6",
+      "actual": 2411760.4,
+      "prediction": 5578298.419692308
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "model": "last_value",
+      "actual": 1975407.65,
+      "prediction": 2411760.4
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "model": "mean_3",
+      "actual": 1975407.65,
+      "prediction": 3343149.2999999993
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "model": "mean_6",
+      "actual": 1975407.65,
+      "prediction": 5635804.988333333
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "model": "seasonal_naive",
+      "actual": 1975407.65,
+      "prediction": 3642191.63
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "model": "calendar_day_rate6",
+      "actual": 1975407.65,
+      "prediction": 5513287.488586957
+    },
+    {
+      "stage": "development",
+      "origin": "2023-10",
+      "target": "2023-11",
+      "model": "weekday_rate6",
+      "actual": 1975407.65,
+      "prediction": 5635804.988333333
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "model": "last_value",
+      "actual": 895750.5,
+      "prediction": 1975407.65
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "model": "mean_3",
+      "actual": 895750.5,
+      "prediction": 3138942.883333333
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "model": "mean_6",
+      "actual": 895750.5,
+      "prediction": 3542144.8800000004
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "model": "seasonal_naive",
+      "actual": 895750.5,
+      "prediction": 3625464.61
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "model": "calendar_day_rate6",
+      "actual": 895750.5,
+      "prediction": 3600212.8288524593
+    },
+    {
+      "stage": "development",
+      "origin": "2023-11",
+      "target": "2023-12",
+      "model": "weekday_rate6",
+      "actual": 895750.5,
+      "prediction": 3406948.510534351
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "model": "last_value",
+      "actual": 2124201.87,
+      "prediction": 895750.5
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "model": "mean_3",
+      "actual": 2124201.87,
+      "prediction": 1760972.8499999999
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "model": "mean_6",
+      "actual": 2124201.87,
+      "prediction": 2539614.0916666663
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "model": "seasonal_naive",
+      "actual": 2124201.87,
+      "prediction": 7844551.2
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "model": "calendar_day_rate6",
+      "actual": 2124201.87,
+      "prediction": 2567218.592663043
+    },
+    {
+      "stage": "development",
+      "origin": "2023-12",
+      "target": "2024-01",
+      "model": "weekday_rate6",
+      "actual": 2124201.87,
+      "prediction": 2695898.0357692307
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "model": "last_value",
+      "actual": 1079764.41,
+      "prediction": 2124201.87
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "model": "mean_3",
+      "actual": 1079764.41,
+      "prediction": 1665120.0066666666
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "model": "mean_6",
+      "actual": 1079764.41,
+      "prediction": 2504134.6533333333
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "model": "seasonal_naive",
+      "actual": 1079764.41,
+      "prediction": 13794078.18
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "model": "calendar_day_rate6",
+      "actual": 1079764.41,
+      "prediction": 2368040.3786956524
+    },
+    {
+      "stage": "development",
+      "origin": "2024-01",
+      "target": "2024-02",
+      "model": "weekday_rate6",
+      "actual": 1079764.41,
+      "prediction": 2390310.350909091
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "model": "last_value",
+      "actual": 2060009.79,
+      "prediction": 1079764.41
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "model": "mean_3",
+      "actual": 2060009.79,
+      "prediction": 1366572.26
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "model": "mean_6",
+      "actual": 2060009.79,
+      "prediction": 2252757.571666667
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "model": "seasonal_naive",
+      "actual": 2060009.79,
+      "prediction": 2344746.44
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "model": "calendar_day_rate6",
+      "actual": 2060009.79,
+      "prediction": 2302268.727087912
+    },
+    {
+      "stage": "development",
+      "origin": "2024-02",
+      "target": "2024-03",
+      "model": "weekday_rate6",
+      "actual": 2060009.79,
+      "prediction": 2183441.954076923
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "model": "last_value",
+      "actual": 1929517.02,
+      "prediction": 2060009.79
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "model": "mean_3",
+      "actual": 1929517.02,
+      "prediction": 1754658.6900000002
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "model": "mean_6",
+      "actual": 1929517.02,
+      "prediction": 1757815.7699999998
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "model": "seasonal_naive",
+      "actual": 1929517.02,
+      "prediction": 1559602.95
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "model": "calendar_day_rate6",
+      "actual": 1929517.02,
+      "prediction": 1728999.1180327868
+    },
+    {
+      "stage": "development",
+      "origin": "2024-03",
+      "target": "2024-04",
+      "model": "weekday_rate6",
+      "actual": 1929517.02,
+      "prediction": 1784859.0895384615
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "model": "last_value",
+      "actual": 1848212.32,
+      "prediction": 1929517.02
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "model": "mean_3",
+      "actual": 1848212.32,
+      "prediction": 1689763.74
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "model": "mean_6",
+      "actual": 1848212.32,
+      "prediction": 1677441.8733333333
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "model": "seasonal_naive",
+      "actual": 1848212.32,
+      "prediction": 14537368.3
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "model": "calendar_day_rate6",
+      "actual": 1848212.32,
+      "prediction": 1714308.7276923077
+    },
+    {
+      "stage": "development",
+      "origin": "2024-04",
+      "target": "2024-05",
+      "model": "weekday_rate6",
+      "actual": 1848212.32,
+      "prediction": 1780669.0655384616
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "model": "last_value",
+      "actual": 6172208.16,
+      "prediction": 1848212.32
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "model": "mean_3",
+      "actual": 6172208.16,
+      "prediction": 1945913.0433333332
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "model": "mean_6",
+      "actual": 6172208.16,
+      "prediction": 1656242.6516666666
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "model": "seasonal_naive",
+      "actual": 6172208.16,
+      "prediction": 6910935.23
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "model": "calendar_day_rate6",
+      "actual": 6172208.16,
+      "prediction": 1629091.1327868854
+    },
+    {
+      "stage": "development",
+      "origin": "2024-05",
+      "target": "2024-06",
+      "model": "weekday_rate6",
+      "actual": 6172208.16,
+      "prediction": 1517168.841221374
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "model": "last_value",
+      "actual": 2519509.11,
+      "prediction": 6172208.16
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "model": "mean_3",
+      "actual": 2519509.11,
+      "prediction": 3316645.8333333335
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "model": "mean_6",
+      "actual": 2519509.11,
+      "prediction": 2535652.2616666667
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "model": "seasonal_naive",
+      "actual": 2519509.11,
+      "prediction": 2337078.5
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "model": "calendar_day_rate6",
+      "actual": 2519509.11,
+      "prediction": 2591380.8828021977
+    },
+    {
+      "stage": "development",
+      "origin": "2024-06",
+      "target": "2024-07",
+      "model": "weekday_rate6",
+      "actual": 2519509.11,
+      "prediction": 2691692.400846154
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "model": "last_value",
+      "actual": 2737512.18,
+      "prediction": 3570738.16
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "model": "mean_3",
+      "actual": 2737512.18,
+      "prediction": 2021449.7966666669
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "model": "mean_6",
+      "actual": 2737512.18,
+      "prediction": 2209131.3583333334
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "model": "seasonal_naive",
+      "actual": 2737512.18,
+      "prediction": 2124201.87
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "model": "calendar_day_rate6",
+      "actual": 2737512.18,
+      "prediction": 2233143.655706522
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2024-12",
+      "target": "2025-01",
+      "model": "weekday_rate6",
+      "actual": 2737512.18,
+      "prediction": 2309546.4200757574
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "model": "last_value",
+      "actual": 8895702.32,
+      "prediction": 2737512.18
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "model": "mean_3",
+      "actual": 8895702.32,
+      "prediction": 2465576.78
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "model": "mean_6",
+      "actual": 8895702.32,
+      "prediction": 2245465.2033333336
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "model": "seasonal_naive",
+      "actual": 8895702.32,
+      "prediction": 1079764.41
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "model": "calendar_day_rate6",
+      "actual": 8895702.32,
+      "prediction": 2050207.3595652175
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-01",
+      "target": "2025-02",
+      "model": "weekday_rate6",
+      "actual": 8895702.32,
+      "prediction": 2041332.0030303034
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "model": "last_value",
+      "actual": 1982968.5,
+      "prediction": 8895702.32
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "model": "mean_3",
+      "actual": 1982968.5,
+      "prediction": 5067984.22
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "model": "mean_6",
+      "actual": 1982968.5,
+      "prediction": 3272145.91
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "model": "seasonal_naive",
+      "actual": 1982968.5,
+      "prediction": 2060009.79
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "model": "calendar_day_rate6",
+      "actual": 1982968.5,
+      "prediction": 3362536.6809944753
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-02",
+      "target": "2025-03",
+      "model": "weekday_rate6",
+      "actual": 1982968.5,
+      "prediction": 3171464.4973846157
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "model": "last_value",
+      "actual": 4439483.87,
+      "prediction": 1982968.5
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "model": "mean_3",
+      "actual": 4439483.87,
+      "prediction": 4538727.666666667
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "model": "mean_6",
+      "actual": 4439483.87,
+      "prediction": 3280088.731666667
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "model": "seasonal_naive",
+      "actual": 4439483.87,
+      "prediction": 1929517.02
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "model": "calendar_day_rate6",
+      "actual": 4439483.87,
+      "prediction": 3244043.800549451
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-03",
+      "target": "2025-04",
+      "model": "weekday_rate6",
+      "actual": 4439483.87,
+      "prediction": 3330551.6352307694
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "model": "last_value",
+      "actual": 7999318.65,
+      "prediction": 4439483.87
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "model": "mean_3",
+      "actual": 7999318.65,
+      "prediction": 5106051.5633333335
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "model": "mean_6",
+      "actual": 7999318.65,
+      "prediction": 3785814.171666667
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "model": "seasonal_naive",
+      "actual": 7999318.65,
+      "prediction": 1848212.32
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "model": "calendar_day_rate6",
+      "actual": 7999318.65,
+      "prediction": 3890394.673646409
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-04",
+      "target": "2025-05",
+      "model": "weekday_rate6",
+      "actual": 7999318.65,
+      "prediction": 3873856.3617054266
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "model": "last_value",
+      "actual": 12502958.23,
+      "prediction": 7999318.65
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "model": "mean_3",
+      "actual": 12502958.23,
+      "prediction": 4807257.006666667
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "model": "mean_6",
+      "actual": 12502958.23,
+      "prediction": 4937620.613333333
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "model": "seasonal_naive",
+      "actual": 12502958.23,
+      "prediction": 6172208.16
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "model": "calendar_day_rate6",
+      "actual": 12502958.23,
+      "prediction": 4883361.046153846
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-05",
+      "target": "2025-06",
+      "model": "weekday_rate6",
+      "actual": 12502958.23,
+      "prediction": 4785693.825230769
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "model": "last_value",
+      "actual": 3400386.81,
+      "prediction": 12502958.23
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "model": "mean_3",
+      "actual": 3400386.81,
+      "prediction": 8313920.25
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "model": "mean_6",
+      "actual": 3400386.81,
+      "prediction": 6426323.958333333
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "model": "seasonal_naive",
+      "actual": 3400386.81,
+      "prediction": 2519509.11
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "model": "calendar_day_rate6",
+      "actual": 3400386.81,
+      "prediction": 6603846.71961326
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin": "2025-06",
+      "target": "2025-07",
+      "model": "weekday_rate6",
+      "actual": 3400386.81,
+      "prediction": 6874672.141472869
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "model": "last_value",
+      "actual": 2580952.71,
+      "prediction": 10373872.75
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "model": "mean_3",
+      "actual": 2580952.71,
+      "prediction": 8023508.37
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "model": "mean_6",
+      "actual": 2580952.71,
+      "prediction": 8335409.083333333
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "model": "seasonal_naive",
+      "actual": 2580952.71,
+      "prediction": 2737512.18
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "model": "calendar_day_rate6",
+      "actual": 2580952.71,
+      "prediction": 8426011.355978262
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2025-12",
+      "target": "2026-01",
+      "model": "weekday_rate6",
+      "actual": 2580952.71,
+      "prediction": 8335409.083333333
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "model": "last_value",
+      "actual": 17872095.25,
+      "prediction": 2580952.71
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "model": "mean_3",
+      "actual": 17872095.25,
+      "prediction": 6387491.303333334
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "model": "mean_6",
+      "actual": 17872095.25,
+      "prediction": 8198836.733333333
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "model": "seasonal_naive",
+      "actual": 17872095.25,
+      "prediction": 8895702.32
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "model": "calendar_day_rate6",
+      "actual": 17872095.25,
+      "prediction": 7485894.408695652
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-01",
+      "target": "2026-02",
+      "model": "weekday_rate6",
+      "actual": 17872095.25,
+      "prediction": 7510384.79389313
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "model": "last_value",
+      "actual": 8597855.26,
+      "prediction": 17872095.25
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "model": "mean_3",
+      "actual": 8597855.26,
+      "prediction": 10275640.236666666
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "model": "mean_6",
+      "actual": 8597855.26,
+      "prediction": 10117642.14
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "model": "seasonal_naive",
+      "actual": 8597855.26,
+      "prediction": 1982968.5
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "model": "calendar_day_rate6",
+      "actual": 8597855.26,
+      "prediction": 10397135.016795581
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-02",
+      "target": "2026-03",
+      "model": "weekday_rate6",
+      "actual": 8597855.26,
+      "prediction": 10273298.172923077
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "model": "last_value",
+      "actual": 19158821.44,
+      "prediction": 8597855.26
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "model": "mean_3",
+      "actual": 19158821.44,
+      "prediction": 9683634.406666666
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "model": "mean_6",
+      "actual": 19158821.44,
+      "prediction": 8853571.388333334
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "model": "seasonal_naive",
+      "actual": 19158821.44,
+      "prediction": 4439483.87
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "model": "calendar_day_rate6",
+      "actual": 19158821.44,
+      "prediction": 8756279.395054944
+    },
+    {
+      "stage": "inspected_extension",
+      "origin": "2026-03",
+      "target": "2026-04",
+      "model": "weekday_rate6",
+      "actual": 19158821.44,
+      "prediction": 8989780.178923076
+    }
+  ],
+  "scores": [
+    {
+      "stage": "development",
+      "model": "last_value",
+      "n": 19,
+      "mae": 3465750.669473684,
+      "rmse": 5038085.884999069,
+      "bias": 58208.18421052634,
+      "wape": 82.35029381568808,
+      "normalized_bias": 1.383094610479433,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model": "mean_3",
+      "n": 19,
+      "mae": 3075553.281052632,
+      "rmse": 4203714.327916853,
+      "bias": -14074.05964912294,
+      "wape": 73.07874700027114,
+      "normalized_bias": -0.33441613601730974,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model": "mean_6",
+      "n": 19,
+      "mae": 3015883.7197368424,
+      "rmse": 4120579.1223881147,
+      "bias": 119131.40552631569,
+      "wape": 71.66092835870259,
+      "normalized_bias": 2.830701681508389,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model": "seasonal_naive",
+      "n": 19,
+      "mae": 3554443.677368421,
+      "rmse": 5333922.304007285,
+      "bias": 1715840.0689473683,
+      "wape": 84.45774353036646,
+      "normalized_bias": 40.77036904677403,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model": "calendar_day_rate6",
+      "n": 19,
+      "mae": 3055507.6122312327,
+      "rmse": 4179116.776684873,
+      "bias": 126510.47771043215,
+      "wape": 72.60243843840195,
+      "normalized_bias": 3.0060370764638042,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model": "weekday_rate6",
+      "n": 19,
+      "mae": 3049436.0449465513,
+      "rmse": 4145664.965142754,
+      "bias": 130109.57889769766,
+      "wape": 72.45817089076236,
+      "normalized_bias": 3.0915559347170194,
+      "reason": null
+    },
+    {
+      "stage": "retrospective_audit",
+      "model": "last_value",
+      "n": 7,
+      "mae": 4789530.155714286,
+      "rmse": 5454355.1084955335,
+      "bias": 24335.907142857024,
+      "wape": 79.90477848506659,
+      "normalized_bias": 0.40600125821593025,
+      "reason": null
+    },
+    {
+      "stage": "retrospective_audit",
+      "model": "mean_3",
+      "n": 7,
+      "mae": 3690421.312857143,
+      "rmse": 4521757.776737624,
+      "bias": -1376766.1823809526,
+      "wape": 61.56810541606067,
+      "normalized_bias": -22.968891154726315,
+      "reason": null
+    },
+    {
+      "stage": "retrospective_audit",
+      "model": "mean_6",
+      "n": 7,
+      "mae": 3490281.39,
+      "rmse": 4336806.994463485,
+      "bias": -2257391.5161904762,
+      "wape": 58.22912733637608,
+      "normalized_bias": -37.66055608608403,
+      "reason": null
+    },
+    {
+      "stage": "retrospective_audit",
+      "model": "seasonal_naive",
+      "n": 7,
+      "mae": 3482712.922857143,
+      "rmse": 4574172.133557841,
+      "bias": -3460701.125714286,
+      "wape": 58.10286094471343,
+      "normalized_bias": -57.735633321632335,
+      "reason": null
+    },
+    {
+      "stage": "retrospective_audit",
+      "model": "calendar_day_rate6",
+      "n": 7,
+      "mae": 3550978.9721408985,
+      "rmse": 4402128.4960042,
+      "bias": -2241542.3748244033,
+      "wape": 59.2417583665328,
+      "normalized_bias": -37.3961413963626,
+      "reason": null
+    },
+    {
+      "stage": "retrospective_audit",
+      "model": "weekday_rate6",
+      "n": 7,
+      "mae": 3556682.333369208,
+      "rmse": 4447375.921672059,
+      "bias": -2224459.0965527846,
+      "wape": 59.33690878854751,
+      "normalized_bias": -37.111137330887864,
+      "reason": null
+    },
+    {
+      "stage": "inspected_extension",
+      "model": "last_value",
+      "n": 4,
+      "mae": 10729817.1875,
+      "rmse": 11091597.912109533,
+      "bias": -2196237.1725000003,
+      "wape": 89.02616443609449,
+      "normalized_bias": -18.2223581486018,
+      "reason": null
+    },
+    {
+      "stage": "inspected_extension",
+      "model": "mean_3",
+      "n": 4,
+      "mae": 7020032.904166667,
+      "rmse": 7970440.258677154,
+      "bias": -3459862.5858333334,
+      "wape": 58.24578301307947,
+      "normalized_bias": -28.7067608059086,
+      "reason": null
+    },
+    {
+      "stage": "inspected_extension",
+      "model": "mean_6",
+      "n": 4,
+      "mae": 6813187.955416666,
+      "rmse": 7668011.953414927,
+      "bias": -3176066.32875,
+      "wape": 56.52957367806436,
+      "normalized_bias": -26.352080217418937,
+      "reason": null
+    },
+    {
+      "stage": "inspected_extension",
+      "model": "seasonal_naive",
+      "n": 4,
+      "mae": 7616794.1825,
+      "rmse": 9233306.101400482,
+      "bias": -7538514.4475,
+      "wape": 63.1971597947724,
+      "normalized_bias": -62.547666477379956,
+      "reason": null
+    },
+    {
+      "stage": "inspected_extension",
+      "model": "calendar_day_rate6",
+      "n": 4,
+      "mae": 7108270.322255812,
+      "rmse": 7960655.863854756,
+      "bias": -3286101.1208688905,
+      "wape": 58.97789603559882,
+      "normalized_bias": -27.265047822149416,
+      "reason": null
+    },
+    {
+      "stage": "inspected_extension",
+      "model": "weekday_rate6",
+      "n": 4,
+      "mae": 6990162.750860052,
+      "rmse": 7853268.759770358,
+      "bias": -3275213.1077318466,
+      "wape": 57.99794792572086,
+      "normalized_bias": -27.174709093074885,
+      "reason": null
+    }
+  ],
+  "prospective_accuracy_measured": false,
+  "warehouse_writes": 0
+}

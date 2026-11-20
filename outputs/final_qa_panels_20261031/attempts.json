@@ -1,0 +1,46 @@
+[
+  {
+    "attempt": "startup reads",
+    "observed": "A guessed frontend-development skill filename was absent; corrected to frontend-standards. A PowerShell brace-glob caused parsing failure; corrected to explicit paths. No product writes from these attempts."
+  },
+  {
+    "attempt": "panel harness development",
+    "observed": "Corrected installer export name, module lexical isolation, modeled innerHTML getter/click and overview activation. These harness construction failures do not establish application defects."
+  },
+  {
+    "attempt": "baseline-panels",
+    "observed": "Actual startup source fails owned AbortSignal assertion on ABC; baseline-panels.log retains failure. Baseline did not execute the entire expanded final matrix."
+  },
+  {
+    "attempt": "ledger harness",
+    "observed": "Cross-VM Error constructor mismatch initially produced generic unavailable text; injected shared Error to model same browser realm. Final real-HTTP checks pass."
+  },
+  {
+    "attempt": "ABC fixture",
+    "observed": "First VM lacked AbortController; corrected standard global. Old staging/response.json then failed current contract; canonical README identifies stage-final/response.json, which passes. Earlier failed receipts retained."
+  },
+  {
+    "attempt": "historical current/rolling harness fixtures",
+    "observed": "Run script stopped at absent outputs/original_research_connection_20261027/actual-response.json. No old output/fixture overwrite or original-checkout search. Optional historical suites not run; final current/rolling installer race probes and actual native settled research are separate evidence."
+  },
+  {
+    "attempt": "native synthetic scenario",
+    "observed": "Base example leaves demand/stock/reserve blank; Calculate correctly reported demand required. Explicit synthetic inputs then solved and actual CSV reconciled. No product validation defect inferred."
+  },
+  {
+    "attempt": "tablet keyboard batch",
+    "observed": "CDP DOM.describeNode deadline; first collected Overview case still showed weather page. Entire partial batch excluded from acceptance and retained in tablet-attempt.json. Recovered with smaller pointer batches and asserted active page IDs."
+  },
+  {
+    "attempt": "screenshots",
+    "observed": "Saved screenshots retain clipping/paint/scale artifacts. DOM dimensions/focus and screenshots are separate evidence; full pixel/visual signoff remains unverified."
+  },
+  {
+    "attempt": "final focus action",
+    "observed": "Control+Home on nonfocusable main hit locator selector deadline; no screenshot or acceptance inferred from that action. Dashboard already restored to Overview."
+  },
+  {
+    "attempt": "evidence seal",
+    "observed": "First seal script used unsupported Python encoding alias utf8-sig while composing test patch. Corrected to utf-8-sig; final source hashes, expected native page IDs/measurements and packet links pass. First failed seal is not counted as verification."
+  }
+]

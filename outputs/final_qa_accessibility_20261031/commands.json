@@ -1,0 +1,38 @@
+[
+  {
+    "label": "types",
+    "argv": [
+      "cmd",
+      "/c",
+      "npx tsc --noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start_utc": "2026-10-31T03:10:02.192064+00:00",
+    "end_utc": "2026-10-31T03:10:10.560578+00:00",
+    "exit": 0
+  },
+  {
+    "label": "lint",
+    "argv": [
+      "cmd",
+      "/c",
+      "npm run lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start_utc": "2026-10-31T03:10:10.561762+00:00",
+    "end_utc": "2026-10-31T03:10:26.806244+00:00",
+    "exit": 0
+  },
+  {
+    "label": "installer-lifetimes",
+    "argv": [
+      "node",
+      "frontend/e2e/panel-request-lifetimes.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_accessibility_20261031\\installer-lifetimes.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start_utc": "2026-10-31T03:10:26.807126+00:00",
+    "end_utc": "2026-10-31T03:10:28.117130+00:00",
+    "exit": 0
+  }
+]

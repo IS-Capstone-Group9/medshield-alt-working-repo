@@ -1,0 +1,46 @@
+{
+  "status": "PARTIAL_WP2_FINANCIAL_REVIEW_ONLY",
+  "evidence_label": "Derived",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "policy_version": "original_source_layers_v1_candidate_only",
+  "assumption_ids": [],
+  "checked_at": "2026-10-30T19:36:49.166424+08:00",
+  "source_path": "outputs\\original_so2_20261027\\source.json",
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "source_generated_at": "2026-10-26T20:57:10.958Z",
+  "source_records": 40171,
+  "revenue_eligible_records": 39286,
+  "recorded_labels": 5693,
+  "signed_net_sales": "638015351.530000",
+  "positive_product_net_denominator": "638068843.330000",
+  "abc_counts": {
+    "A": 627,
+    "B": 1220,
+    "C": 3748,
+    "Unclassified": 98
+  },
+  "matched_months_2025_2026": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+  ],
+  "xyz_available": false,
+  "account_linkage_available": false,
+  "financial_release_approved": false,
+  "publication_approved": false,
+  "new_mapping_approval": false,
+  "warehouse_queries_this_run": 0,
+  "limitations": [
+    "Inherited 27 October Gold capture; no fresh warehouse read.",
+    "ABC uses positive product net totals, not positive transaction amounts; signed adjustments are retained.",
+    "No full-history aggregate is assigned a synthetic month.",
+    "XYZ, unit demand, account Pareto, inactivity, margin and growth-share-margin bubble are unavailable.",
+    "Capture mapping metadata is historical; current nine-label mapping is not replaced."
+  ]
+}

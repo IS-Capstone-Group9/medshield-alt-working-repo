@@ -1,0 +1,2 @@
+status,derived_account_key,reason,evidence_label,dataset_id,policy_version,assumption_ids
+UNAVAILABLE,,Capture contains no stable account ID or reviewed account linkage; area/DR cannot establish an account,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,[]

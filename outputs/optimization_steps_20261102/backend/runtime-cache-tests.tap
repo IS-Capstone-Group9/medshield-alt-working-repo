@@ -1,0 +1,135 @@
+TAP version 13
+# Subtest: only conservatively recognized reads can receive automatic SQL cancellation
+ok 1 - only conservatively recognized reads can receive automatic SQL cancellation
+  ---
+  duration_ms: 3.7263
+  ...
+# Subtest: one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+ok 2 - one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+  ---
+  duration_ms: 2.4346
+  ...
+# Subtest: caller cancellation stops a poll sleep and clears its timer
+ok 3 - caller cancellation stops a poll sleep and clears its timer
+  ---
+  duration_ms: 0.8737
+  ...
+# Subtest: shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+ok 4 - shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+  ---
+  duration_ms: 2.0599
+  ...
+# Subtest: queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+ok 5 - queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+  ---
+  duration_ms: 2.7624
+  ...
+# Subtest: actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+ok 6 - actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+  ---
+  duration_ms: 32.3308
+  ...
+# Subtest: chunk response/body processing shares the submission deadline and never cancels completed SQL
+ok 7 - chunk response/body processing shares the submission deadline and never cancels completed SQL
+  ---
+  duration_ms: 2.466
+  ...
+# Subtest: unresponsive response body cannot exceed the deadline or retain capacity
+ok 8 - unresponsive response body cannot exceed the deadline or retain capacity
+  ---
+  duration_ms: 1.1391
+  ...
+# Subtest: all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+ok 9 - all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+  ---
+  duration_ms: 1.8383
+  ...
+# Subtest: caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+ok 10 - caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+  ---
+  duration_ms: 4.9129
+  ...
+# Subtest: pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+ok 11 - pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+  ---
+  duration_ms: 1.4067
+  ...
+# Subtest: manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+ok 12 - manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+  ---
+  duration_ms: 1.2785
+  ...
+# Subtest: exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+ok 13 - exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+  ---
+  duration_ms: 3.2882
+  ...
+# Subtest: actual shared pinned and research validation promises survive one HTTP caller leaving
+ok 14 - actual shared pinned and research validation promises survive one HTTP caller leaving
+  ---
+  duration_ms: 298.5788
+  ...
+# Subtest: bounded TTL cache evicts least recently used keys and expired entries; bytes include keys
+ok 15 - bounded TTL cache evicts least recently used keys and expired entries; bytes include keys
+  ---
+  duration_ms: 6.0061
+  ...
+# Subtest: byte cap and oversize keys/values cannot grow retained cache beyond its budget
+ok 16 - byte cap and oversize keys/values cannot grow retained cache beyond its budget
+  ---
+  duration_ms: 3.3047
+  ...
+# Subtest: resolved source/scope/parameter keys isolate values, while identical active reads share one load
+ok 17 - resolved source/scope/parameter keys isolate values, while identical active reads share one load
+  ---
+  duration_ms: 1.9368
+  ...
+# Subtest: one abandoned consumer never aborts a shared read still needed by another consumer
+ok 18 - one abandoned consumer never aborts a shared read still needed by another consumer
+  ---
+  duration_ms: 2.4563
+  ...
+# Subtest: last abandoned consumer aborts owned work, skips late cache writes and allows immediate retry
+ok 19 - last abandoned consumer aborts owned work, skips late cache writes and allows immediate retry
+  ---
+  duration_ms: 1.3862
+  ...
+# Subtest: failures never populate cache; failed loads evict and retries can succeed
+ok 20 - failures never populate cache; failed loads evict and retries can succeed
+  ---
+  duration_ms: 1.1856
+  ...
+# Subtest: distinct pending keys are bounded, duplicate waiters reuse admitted work, pre-abort does no work
+ok 21 - distinct pending keys are bounded, duplicate waiters reuse admitted work, pre-abort does no work
+  ---
+  duration_ms: 2.6982
+  ...
+# Subtest: request counters and signals remain isolated across concurrent async callers
+ok 22 - request counters and signals remain isolated across concurrent async callers
+  ---
+  duration_ms: 4.9551
+  ...
+# Subtest: abandoned response aborts exclusive work but not a shared-source context
+ok 23 - abandoned response aborts exclusive work but not a shared-source context
+  ---
+  duration_ms: 1.1442
+  ...
+# Subtest: normal completion does not abort; invalid metrics cannot enter timing headers
+ok 24 - normal completion does not abort; invalid metrics cannot enter timing headers
+  ---
+  duration_ms: 2.382
+  ...
+# Subtest: request abort propagates and helpers outside HTTP context are harmless
+ok 25 - request abort propagates and helpers outside HTTP context are harmless
+  ---
+  duration_ms: 0.4569
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1217.9116

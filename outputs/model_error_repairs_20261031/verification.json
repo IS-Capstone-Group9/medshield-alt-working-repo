@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-10-31T12:51:38.285472+08:00",
+  "checks": 4597,
+  "failed": 0,
+  "predictions": 720,
+  "fits": 60,
+  "source_unchanged": true,
+  "historical_implementations_preserved": true,
+  "scope": "Independent arithmetic/lineage/CSV and preserved-source checks; no fresh warehouse, publication or FINAL QA."
+}

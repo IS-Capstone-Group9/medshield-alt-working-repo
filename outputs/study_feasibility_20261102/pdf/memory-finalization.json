@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-11-02T02:23:33.414915+08:00",
+  "status": "RECORDED",
+  "turn_note_relative": "turns/2026-11-02-aa5a72b51d7b8af5aadfc7e7c676d871834f323dd725be1b91ede21b3a62386a.md",
+  "updated_overviews": [
+    "PROGRESS.md",
+    "TASKS.md",
+    "workstreams/Documentation.md",
+    "workstreams/Paper.md"
+  ],
+  "pdf_sha256": "cda4ab47c0965e326b3be7b909c42d33972cda968079c43fdbcb46c288048a1d",
+  "workstreams": [
+    "Documentation",
+    "Paper",
+    "Graphs/context",
+    "Pipeline/context"
+  ],
+  "source_application_model_release_unchanged": true
+}

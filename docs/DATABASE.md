@@ -1,5 +1,23 @@
 # Data Stores
 
+## Historical model synthesis candidate — 19 November 2026
+
+`backend/scripts/stage-historical-model-review.ts` prepares/applies/verifies immutable `workspace.medshield_warehouse.reference_historical_closeout_48d1356f35fa214a_candidate` Delta0 (`payload_sha256`, `payload_json`, one row). Dataset/fact identity and107 Gold monthly count/net controls reconcile. Gateway pins version0, rejects later Delta history, checks byte hash and semantic reconciliation. Actual staging/readback and separate verification pass. This retained research candidate does not alter source facts, serving pointers, older candidates or operational model approval. [Evidence](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md).
+
+## Full model-review candidate — 18 November 2026
+
+`workspace.medshield_warehouse.reference_model_review_da1f3ab0ab0190bd_candidate` is an immutable Delta0 envelope containing all 36 register entries. Stored-byte SHA-256 is `da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d`; 34 source-artifact identities and 107 Gold monthly controls bind historical outputs plus fresh-reproduction verification. `backend/scripts/stage-full-model-review.ts` prepare/apply/readback and separate verify pass. The gateway now uses this candidate; the ten-method candidate below remains retained and is not overwritten. No source fact, active forecast/release pointer or Supabase analytical data changed. [Evidence](../outputs/all_models_20261118/README.md).
+
+
+## Ten-method historical research candidate — 18 November 2026
+
+`workspace.medshield_warehouse.reference_research_outcomes_e06c9bb9d7beec7b_candidate` stores one immutable `payload_sha256`/`payload_json` row at Delta0, SHA-256 `e06c9bb9d7beec7b5c74abed0a47bfffade569dfd38d5e4891b9c3ad89fc5c9b`. It compiles ten retained evaluations and improvement reviews with 13 source-artifact identities and 107 Gold monthly controls; it contains no new fitted predictions or approval. `backend/scripts/stage-research-outcomes.ts --prepare/--apply/--verify` verifies the fixed payload/source controls, refuses overwrites and reads back via the runtime validator. All three stages passed. Each dashboard read reconciles the same source controls and fails closed on change. No active forecast/release pointer, fact table or Supabase analytical store changed. [Receipts](../outputs/research_outcomes_20261118/README.md).
+
+
+## SARIMA retrospective comparison candidate — 18 November 2026
+
+`workspace.medshield_warehouse.reference_sarima_comparison_42eccc649caea3cb_candidate` stores one immutable research envelope (`payload_sha256`, `payload_json`) at Delta0. The payload hash binds origin-local routine itemized PHP predictions, diagnostics, errors and experiment provenance. `backend/scripts/stage-sarima-comparison.ts` follows prepare/apply/verify with fresh Gold source/target reconciliation, refuses to overwrite the candidate, and reads back the full hash/version. `backend/src/sarimaComparison.ts` validates that contract and current Gold inputs on dashboard reads. No active forecast/release pointer, source fact, model approval or Supabase analytical table is changed. [Receipt and scope](../outputs/sarima_comparison_20261118/README.md).
+
 ## Staged upload pipeline and warehouse release model — 7 November 2026
 
 Provisioned and run live on 7 November 2026. Current head `5df98130b9ec13ef` holds the itemized 2017–2026 history seeded from pinned Gold (39,286 rows, ₱638,015,351.53 net); three earlier

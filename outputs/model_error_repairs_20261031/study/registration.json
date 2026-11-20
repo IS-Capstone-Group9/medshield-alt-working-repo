@@ -1,0 +1,38 @@
+{
+  "schema_version": "stable_ets_review_v1",
+  "method_version": "scale_conditioned_ets_v1",
+  "source_sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+  "reference_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+  "code_sha256": {
+    "services/analytics_service/jobs/run_stable_ets_review.py": "2cba63a37a7de4aa7805a1221b0c60944715202427f6ebe41484bdd58a6c62c3",
+    "services/analytics_service/predictive/stable_ets.py": "912a90c9c74b54c3446f2c829bb63f41ddd8fdee1ee91ec82b6d50b7d71c7eef",
+    "services/analytics_service/predictive/metrics.py": "179e66580fc5b8bd4b5898e6e013193869f96b5fe8627fb6e6ad90f2adeb6d77",
+    "services/analytics_service/predictive/contracts.py": "a6ece04850ba397a84c72309043c9ab6c83c3ee7a4fc1fe4b63f1b82b8b86d3a",
+    "services/analytics_service/sales_external_tournament.py": "4a3e252613d2c08c7f198ed0831496430fb20e7b70907e4a120d02145505002a"
+  },
+  "environment": {
+    "python": "3.13.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "statsmodels": "0.14.6"
+  },
+  "recipes": [
+    "ets_none_stable_v1",
+    "ets_damped_stable_v1"
+  ],
+  "references": [
+    "last_value",
+    "seasonal_naive",
+    "mean_3",
+    "mean_6",
+    "ets_none",
+    "ets_damped"
+  ],
+  "leads": [
+    1,
+    3,
+    6
+  ],
+  "selection": "Development only: same MASE/MAE/bias rule as retained tournament; no operational promotion.",
+  "limitation": "All historical outcomes already inspected; this is corrective research, not untouched testing."
+}

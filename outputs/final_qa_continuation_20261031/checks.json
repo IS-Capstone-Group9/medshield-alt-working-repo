@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-10-31T10:15:56.390697+08:00",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "frontend/e2e/request-cancellation-contracts.cjs",
+        "outputs/final_qa_continuation_20261031/cancellation.json"
+      ],
+      "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+      "observed_exit": 0,
+      "log": "cancellation-final.txt",
+      "log_finished_at": "2026-10-31T10:10:11.948811+08:00",
+      "time_basis": "Actual retained log mtime; start time not separately captured. Command results observed during execution."
+    },
+    {
+      "command": [
+        "node",
+        "frontend/e2e/regional-forecast-contracts.cjs",
+        "outputs/wp4_regional_php_ui_20261031/response.json"
+      ],
+      "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+      "observed_exit": 0,
+      "log": "regional-contracts.txt",
+      "log_finished_at": "2026-10-31T09:54:30.371185+08:00",
+      "time_basis": "Actual retained log mtime; start time not separately captured. Command results observed during execution."
+    },
+    {
+      "command": [
+        "node",
+        "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+        "outputs/final_qa_continuation_20261031/hook-lifecycle.json"
+      ],
+      "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+      "observed_exit": 0,
+      "log": "hook-contracts-final.txt",
+      "log_finished_at": "2026-10-31T09:59:13.275888+08:00",
+      "time_basis": "Actual retained log mtime; start time not separately captured. Command results observed during execution."
+    },
+    {
+      "command": [
+        "npx",
+        "tsc",
+        "--noEmit"
+      ],
+      "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+      "observed_exit": 0,
+      "log": "types.txt",
+      "log_finished_at": "2026-10-31T09:55:09.907614+08:00",
+      "time_basis": "Actual retained log mtime; start time not separately captured. Command results observed during execution."
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+      "observed_exit": 0,
+      "log": "lint.txt",
+      "log_finished_at": "2026-10-31T09:55:22.771317+08:00",
+      "time_basis": "Actual retained log mtime; start time not separately captured. Command results observed during execution."
+    }
+  ],
+  "baseline": "cancellation-before.txt retains actual pre-fix assertion/deadline; shell printed that log afterward, so outer shell exit is not the test verdict.",
+  "review": "self-review; no independent reviewer"
+}

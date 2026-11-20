@@ -1,0 +1,1 @@
+{"status":"PASS_COMPILED_PLANNING_SCOPE_RECOVERY","cases":4,"unavailable_scope_preserved":true,"no_automatic_all_scope":true,"source":"synthetic contract fixture; actual renderer"}

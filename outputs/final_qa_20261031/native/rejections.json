@@ -1,0 +1,22 @@
+[
+  {
+    "name": "malformed.json",
+    "unchanged": true,
+    "status": "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+  },
+  {
+    "name": "oversized.json",
+    "unchanged": true,
+    "status": "Planning draft is too large."
+  },
+  {
+    "name": "stale-source.json",
+    "unchanged": true,
+    "status": "Draft source or buyer/territory scope differs. Load its original scope or prepare a new draft."
+  },
+  {
+    "name": "incompatible.json",
+    "unchanged": true,
+    "status": "Draft products or entered values do not match this shortlist."
+  }
+]

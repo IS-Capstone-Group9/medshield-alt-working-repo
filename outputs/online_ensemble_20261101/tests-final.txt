@@ -1,0 +1,24 @@
+test_currency_scaling_and_signed_prediction (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_currency_scaling_and_signed_prediction) ... ok
+test_future_mutation_inner_cutoff_and_weight_constraints (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_future_mutation_inner_cutoff_and_weight_constraints) ... ok
+test_hand_constant_and_linear_trend (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_hand_constant_and_linear_trend) ... ok
+test_missing_nonfinite_and_zero_scale_fail_without_fallback (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_missing_nonfinite_and_zero_scale_fail_without_fallback) ... ok
+test_optimizer_failure_is_explicit (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_optimizer_failure_is_explicit) ... ok
+test_registration_is_exclusive_and_execution_refuses_partial_output (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_registration_is_exclusive_and_execution_refuses_partial_output) ... ok
+test_selection_strongest_baseline_bias_and_target_guards (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_selection_strongest_baseline_bias_and_target_guards) ... ok
+test_training_windows_and_cap_hand_calculation (services.tests.test_online_baseline_ensemble.OnlineAffineTests.test_training_windows_and_cap_hand_calculation) ... ok
+test_abc_selection_rejects_test_and_protects_a_recall (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_abc_selection_rejects_test_and_protects_a_recall) ... ok
+test_constant_series_and_convex_weights (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_constant_series_and_convex_weights) ... ok
+test_forecast_selection_gain_bias_and_audit_isolation (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_forecast_selection_gain_bias_and_audit_isolation) ... ok
+test_hand_linear_bias_correction (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_hand_linear_bias_correction) ... ok
+test_inner_cutoff_future_mutation_and_unit_scaling (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_inner_cutoff_future_mutation_and_unit_scaling) ... ok
+test_invalid_history_and_leads_fail (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_invalid_history_and_leads_fail) ... ok
+test_prior_state_features_exclude_current_target_and_identity (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_prior_state_features_exclude_current_target_and_identity) ... ok
+test_training_class_weights_hand_arithmetic (services.tests.test_accuracy_improvement.AccuracyImprovementTests.test_training_class_weights_hand_arithmetic) ... ok
+test_duplicate_predictions_and_mismatched_actual_or_identity_fail (services.tests.test_report_forecast_metrics.ForecastReportTests.test_duplicate_predictions_and_mismatched_actual_or_identity_fail) ... ok
+test_hand_scale_and_frozen_selection (services.tests.test_report_forecast_metrics.ForecastReportTests.test_hand_scale_and_frozen_selection) ... ok
+test_mutating_future_unscored_source_cannot_change_past_metrics (services.tests.test_report_forecast_metrics.ForecastReportTests.test_mutating_future_unscored_source_cannot_change_past_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 7.821s
+
+OK

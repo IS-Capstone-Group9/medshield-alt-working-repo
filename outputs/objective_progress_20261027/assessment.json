@@ -1,0 +1,871 @@
+{
+  "status": "PROVISIONAL_ORIGINAL_REQUIREMENT_COVERAGE_NOT_ENGINEERING_OR_ACCEPTANCE_PERCENT",
+  "assessed_at": "2026-10-27T16:33:47.138462+08:00",
+  "accountable_role": "Business Analyst",
+  "review_mode": "single-agent documentary and arithmetic self-review",
+  "rubric": {
+    "1": "Demonstrated clause-level behavior and relevant evidence; does not itself accept the entire objective.",
+    ".5": "Implemented and checked related output, but narrower target/method/scope or unclosed intended integration.",
+    "0": "Promised output or outcome is not demonstrated; preparation, context and discussion alone do not fulfill it."
+  },
+  "weights": "Existing 33 equally weighted original clauses; unchanged 1/.5/0 convention.",
+  "clauses": [
+    {
+      "id": "O1.01",
+      "requirement": "2021–2025 sales baseline",
+      "previous_score": 0.5,
+      "score": 1,
+      "maximum": 1,
+      "rationale": "Current original Gold annual/monthly source controls, API/export checks and accepted delivered diagnostics now demonstrate the financial baseline including 2021-2025. This restores the clause after the earlier correction-related downgrade; it does not certify complete regional reporting.",
+      "remaining_exit": "Same selected study-period source/API/chart/table/export population and amounts",
+      "owner": "Analyst + QA",
+      "evidence": [
+        "outputs/original_so1_20261027/README.md",
+        "outputs/original_so1_20261027/live-verification.json",
+        "outputs/so1_financial_scope_20261027/README.md",
+        "outputs/so1_financial_scope_20261027/verification.json",
+        "outputs/so1_financial_scope_20261027/user-acceptance_20261027.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O1.02",
+      "requirement": "CALABARZON, MIMAROPA and Bicol territory scope",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Company and exact recorded-area strata are reconciled. Current source does not establish approved CALABARZON/MIMAROPA/Bicol delivery attribution; channels remain separate.",
+      "remaining_exit": "Versioned mappings with supported attribution; channel labels not assigned invented geography",
+      "owner": "Source/account owner + analyst",
+      "evidence": [
+        "outputs/original_so1_20261027/README.md",
+        "outputs/original_so1_20261027/live-verification.json",
+        "outputs/so1_financial_scope_20261027/README.md",
+        "outputs/so1_financial_scope_20261027/verification.json",
+        "outputs/so1_financial_scope_20261027/user-acceptance_20261027.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O1.03",
+      "requirement": "Year-over-year per territory",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Matching observed-month YoY and signed contributions are integrated. Verified delivery territories and complete reporting remain unresolved.",
+      "remaining_exit": "Matched calendar coverage, missing/zero handling and reconciled territory comparison/export",
+      "owner": "Analyst + gateway/UI + QA",
+      "evidence": [
+        "outputs/original_so1_20261027/README.md",
+        "outputs/original_so1_20261027/live-verification.json",
+        "outputs/so1_financial_scope_20261027/README.md",
+        "outputs/so1_financial_scope_20261027/verification.json",
+        "outputs/so1_financial_scope_20261027/user-acceptance_20261027.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O1.04",
+      "requirement": "STL decomposition as analytical baseline",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Current-source monthly STL and explicitly conditional daily/sensitivity diagnostics are reconstructed and connected. Full original territorial granularity and origin-safe forecast linkage remain incomplete.",
+      "remaining_exit": "Required series/decomposition with reconstruction and sufficient history, or actual accepted granularity amendment",
+      "owner": "Analyst + adviser",
+      "evidence": [
+        "outputs/original_so1_20261027/README.md",
+        "outputs/original_so1_20261027/live-verification.json",
+        "outputs/so1_financial_scope_20261027/README.md",
+        "outputs/so1_financial_scope_20261027/verification.json",
+        "outputs/so1_financial_scope_20261027/user-acceptance_20261027.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O1.05",
+      "requirement": "Sales Diagnostic module",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Current-source Sales Diagnostics is delivered and its limited implementation accepted. Full original regional workflow and signed-in visual acceptance remain unverified; acceptance of the subset does not close the entire module clause.",
+      "remaining_exit": "Same-release supported workflow and scoped usefulness decision; technical checks are not approval",
+      "owner": "Engineer/operator + QA + client decision owner",
+      "evidence": [
+        "outputs/original_so1_20261027/README.md",
+        "outputs/original_so1_20261027/live-verification.json",
+        "outputs/so1_financial_scope_20261027/README.md",
+        "outputs/so1_financial_scope_20261027/verification.json",
+        "outputs/so1_financial_scope_20261027/user-acceptance_20261027.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.01",
+      "requirement": "Service territory identification",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Recorded Area priorities exist; stable verified delivery-territory attribution remains incomplete.",
+      "remaining_exit": "Reviewed geographic mappings with traceable raw areas and unknowns",
+      "owner": "Source/account owner + analyst",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.02",
+      "requirement": "Client account identification",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "The reviewed evidence does not demonstrate complete stable client-account identities and transaction joins. Channel labels are not client identifiers.",
+      "remaining_exit": "Verified stable account identifier and noninflating transaction join",
+      "owner": "Source/account owner",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.03",
+      "requirement": "Sales volume, revenue contribution and demand growth",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Revenue contribution and matching-month recorded growth are reconciled. Cross-presentation unit demand and reporting/availability interpretation remain incomplete.",
+      "remaining_exit": "Separate finance and supported unit metrics; missing observations not zero; coherent growth baseline",
+      "owner": "Catalog/source owner + analyst",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.04",
+      "requirement": "Revenue-driving SKUs and slow movers",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Commercial review and source-case investigation deliver financial contributor/decline/margin queues. Verified sellable SKU families, stocked periods and slow-mover interpretation remain incomplete.",
+      "remaining_exit": "Reviewed identity/presentation and history; absence versus no-stock distinction explicit",
+      "owner": "Catalog/source + inventory owner + analyst",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.05",
+      "requirement": "80/20 Analysis",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Observed source-label ABC/Pareto and threshold/filter/export behavior are checked. Original verified SKU/account population is still incomplete; retain the earlier half-point rather than silently relaxing the criterion.",
+      "remaining_exit": "Recompute selected cohort, cutoffs, returns and filter/export behavior without incompatible-unit aggregation",
+      "owner": "Analyst + BI/QA",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.06",
+      "requirement": "XGBoost ABC predictive classifier",
+      "previous_score": 0.0,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Two frozen XGBoost challengers were actually fitted and evaluated against baselines; neither qualified and persistence was retained. This advances research from no evaluation to partial delivery. Exact-label splits are not verified SKU-family disjointness and original classifier integration remains incomplete.",
+      "remaining_exit": "Choose the explicit target/design; source/family-disjoint low-history assessment and admissible as-of features where applicable, suitable baseline and per-class evaluation; no same-row revenue-label shortcut",
+      "owner": "Model owner + analyst + adviser",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O2.07",
+      "requirement": "Product and Area Prioritization modules",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Product and Area financial modules plus commercial inspection/export are implemented. Original identity/account/territory/classifier integration and complete task acceptance remain incomplete.",
+      "remaining_exit": "Supported ranking/filters/exports with exact evidence, target labels and current acceptance",
+      "owner": "Engineer + analyst + QA + client decision owner",
+      "evidence": [
+        "outputs/original_so2_20261027/README.md",
+        "outputs/original_so2_20261027/independent-verification.json",
+        "outputs/original_abc_evaluation_20261027/README.md",
+        "outputs/original_abc_evaluation_20261027/verification.json",
+        "outputs/product_commercial_review_20261027/README.md",
+        "outputs/commercial_case_review_20261027/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.01",
+      "requirement": "Territory-level pharmaceutical demand",
+      "previous_score": 0.0,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "User-confirmed BUPIRIGHT labels and ampoule billing now support a conserving current research series and connected baseline comparison. HOSPITAL is a channel, not a verified territory; the narrower recorded-fulfilled-sales target earns partial credit only.",
+      "remaining_exit": "Supported product/presentation/unit/territory cohort, preserved provenance and signed/missing-observation policy",
+      "owner": "Catalog/source/account owners + analyst",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.02",
+      "requirement": "December 2026 and onwards",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Current recent history and actual lead-one/three retrospective evaluation improve readiness. There is still no accepted original-target December-2026-onward operational release; retained half-credit is supporting temporal research, not a completed future forecast.",
+      "remaining_exit": "Accepted cutoff plus demonstrated required calendar leads; Dec2026 is lead42 from Jun2023, not a validated 1–12 forecast",
+      "owner": "Model owner + analyst",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.03",
+      "requirement": "Weighted scoring for product urgency and procurement visibility",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "No reviewed forward urgency truth, evaluated product-urgency scoring or original procurement visibility result is demonstrated.",
+      "remaining_exit": "Define observed forward target or supported scenario policy; evaluate against independent outcomes/baseline",
+      "owner": "Business/source owner + model owner",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.04",
+      "requirement": "Facebook Prophet",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Frozen Prophet/challenger comparisons exist on company recorded PHP with measured errors. They do not fulfill the original supported medicine-unit/territory and external-regressor target.",
+      "remaining_exit": "Naive/seasonal-naive/ETS/Prophet on common temporal cases; errors/bias by actual lead; champion or honest no-promotion result",
+      "owner": "Model owner + analyst",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.05",
+      "requirement": "DII disease external regressor",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "Historical disease context exists, but current original-target origin-known DII joins and incremental forecast evaluation are not demonstrated.",
+      "remaining_exit": "Training-only feature preparation and valid origin-known inputs; measured incremental value on common cases",
+      "owner": "External-data owner + analyst",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.06",
+      "requirement": "RSI rainfall external regressor",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "Historical rainfall context exists, but the retained RSI definition, origin-known feature availability, target-aligned joins and incremental evaluation are not demonstrated.",
+      "remaining_exit": "Explicit variable definition/provider/as-of policy, leak-free joins and future availability; evaluated increment or explicit proposed revision",
+      "owner": "External-data owner + analyst + adviser",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.07",
+      "requirement": "XGBoost urgency model",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "ABC XGBoost research is a different task. It does not demonstrate a supported urgency target or evaluated XGBoost urgency model.",
+      "remaining_exit": "Target-appropriate regression/classification/ranking metrics and consequences; no invented stockout labels",
+      "owner": "Model owner + business owner",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O3.08",
+      "requirement": "Forecast Modeling integration",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Research candidates are read back through authenticated API/UI/CSV, including the confirmed-unit channel pilot. Original operational target/model/urgency/external output integration is incomplete; provisional research acceptance is not that release.",
+      "remaining_exit": "Version-bound accepted artifact readback through API/UI/export; explicit unavailable states; actual decisions separate",
+      "owner": "Operator + engineer + QA + client decision owner / adviser",
+      "evidence": [
+        "outputs/bupiright_lineage_20261027/README.md",
+        "outputs/bupiright_lineage_20261027/user-confirmation.json",
+        "outputs/bupiright_research_connection_20261027/README.md",
+        "outputs/bupiright_research_connection_20261027/verification.json",
+        "outputs/original_research_connection_20261027/README.md",
+        "outputs/rolling_research_connection_20261027/README.md",
+        "outputs/external_readiness_20261025/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.01",
+      "requirement": "Optimize procurement decisions",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "A checked allocation/scenario workflow supports entered assumptions. It does not demonstrate optimized procurement under verified operating inputs and accepted unit demand.",
+      "remaining_exit": "Reviewed objective, assumptions/constraints, supported method labels and baseline comparison",
+      "owner": "Procurement/finance + analyst + engineer",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.02",
+      "requirement": "Reduce expired-stock losses and improve turnover",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "No reviewed measured reduction in expiry losses or improvement in turnover is supplied. Scenario QA is not an operating outcome.",
+      "remaining_exit": "Defined turnover/wastage populations and measured outcomes; simulated outcomes labeled separately",
+      "owner": "Inventory/source owner + analyst",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.03",
+      "requirement": "Expiry-driven wastage ≤5% of coverage baseline",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "No source-bound coverage denominator and measured expiry-driven wastage result at or below five percent is demonstrated.",
+      "remaining_exit": "Supported outcome protocol and actual evaluated result or accepted scenario-only amendment",
+      "owner": "Inventory/finance + client decision owner + analyst",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.04",
+      "requirement": "EOQ",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "An original-scope EOQ result using reviewed operational inputs and accepted target is not demonstrated; the presence of formulas or offline code alone is insufficient.",
+      "remaining_exit": "Reviewed input evidence, dimensional consistency and comparison with a baseline",
+      "owner": "Procurement/finance + analyst",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.05",
+      "requirement": "ROP",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "An original-scope ROP trigger using verified inventory position, accepted demand and lead times is not demonstrated.",
+      "remaining_exit": "Validated inventory-position/lead-time trigger with missing and sensitivity cases",
+      "owner": "Inventory/supplier owner + analyst",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.06",
+      "requirement": "Linear programming allocation",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Active bounded greedy and offline MILP foundations remain distinct. Reviewed original-scope LP/MILP allocation and operating-input/constraint evidence remain incomplete.",
+      "remaining_exit": "Implement retained LP/MILP objective with hand-solvable optimality/constraint/infeasibility checks, or accepted accurately named scenario scope",
+      "owner": "Operations analyst + backend engineer",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.07",
+      "requirement": "MCDA criteria: revenue rank, demand growth, outbreak risk",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Commercial weighting and scenario sensitivity foundations exist. Supported revenue/growth/outbreak criteria and complete original MCDA linkage remain incomplete.",
+      "remaining_exit": "Reviewed criteria/normalization/sensitivity and weight linkage; no unsupported outbreak multiplier",
+      "owner": "Analyst + business/external-data owner",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O4.08",
+      "requirement": "Prescriptive Planning module",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Planning drafts, constraints, infeasible states and scenario exports are checked. Entered/synthetic assumptions are not verified operational inputs or accepted procurement recommendations.",
+      "remaining_exit": "Clear scenario labels; coherent units, missing/infeasible behavior and applicable acceptance",
+      "owner": "Engineer + analyst + QA + client decision owner",
+      "evidence": [
+        "outputs/planning_release_integrity_20261025/README.md",
+        "outputs/planning_release_integrity_20261025/verification.json"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O5.01",
+      "requirement": "Five named analytical modules",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Five module areas and multiple current-source consumers exist. A complete same-release signed-in task walkthrough of all original behaviors is not demonstrated.",
+      "remaining_exit": "Same-release authenticated task walkthrough across all retained behaviors; module presence alone insufficient",
+      "owner": "Engineer + QA + client decision owner",
+      "evidence": [
+        "outputs/workflow_completion_20261025/README.md",
+        "outputs/t09_modules_20261017/README.md",
+        "databricks_updated_2/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O5.02",
+      "requirement": "Evidence-based procurement/inventory for Dec2026 and future",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Current research/financial diagnostics support review. Accepted future unit/territory forecasts plus inventory/supplier/expiry decision evidence remain incomplete.",
+      "remaining_exit": "Current supported calendar leads and reviewed inventory/supplier/expiry decisions",
+      "owner": "Model/inventory/procurement owners + client decision owner",
+      "evidence": [
+        "outputs/workflow_completion_20261025/README.md",
+        "outputs/t09_modules_20261017/README.md",
+        "databricks_updated_2/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O5.03",
+      "requirement": "Dashboard CSV upload validation",
+      "previous_score": 0.5,
+      "score": 0.5,
+      "maximum": 1,
+      "rationale": "Original-source Databricks Bronze/Silver/Gold candidate processing and validation are evidenced. The retained dashboard-submission and complete correction/retry/recovery workflow is not fully demonstrated; upload remains governed via Databricks.",
+      "remaining_exit": "Controlled ingestion end-to-end with bounded files, candidate isolation, retry, complete-period correction and recovery; do not reactivate disabled route by implication",
+      "owner": "Operator + backend/frontend + QA",
+      "evidence": [
+        "outputs/workflow_completion_20261025/README.md",
+        "outputs/t09_modules_20261017/README.md",
+        "databricks_updated_2/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O5.04",
+      "requirement": "PAGASA Signal-2 typhoon alerts",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "Historical weather context is not a validated official PAGASA Signal-2 bulletin/territory/action chain. No qualifying current alert implementation is evidenced.",
+      "remaining_exit": "Official bulletin identity, timely scope, explicit unavailable behavior and independent event evaluation; no inferred official signal",
+      "owner": "External provider/operator + engineer + analyst",
+      "evidence": [
+        "outputs/workflow_completion_20261025/README.md",
+        "outputs/t09_modules_20261017/README.md",
+        "databricks_updated_2/README.md"
+      ],
+      "whole_objective_accepted": false
+    },
+    {
+      "id": "O5.05",
+      "requirement": "Collaborative filtering recommendations",
+      "previous_score": 0.0,
+      "score": 0.0,
+      "maximum": 1,
+      "rationale": "No qualifying interaction-based collaborative-filtering recommendation evaluation is evidenced. ABC and commercial rankings are not collaborative filtering.",
+      "remaining_exit": "Defensible interaction target, sparse/negative/availability treatment and held-out baseline evaluation",
+      "owner": "Analyst/model owner + source owner",
+      "evidence": [
+        "outputs/workflow_completion_20261025/README.md",
+        "outputs/t09_modules_20261017/README.md",
+        "databricks_updated_2/README.md"
+      ],
+      "whole_objective_accepted": false
+    }
+  ],
+  "objectives": {
+    "O1": {
+      "clauses": [
+        "O1.01",
+        "O1.02",
+        "O1.03",
+        "O1.04",
+        "O1.05"
+      ],
+      "points": 3.0,
+      "maximum": 5,
+      "percentage": 60.0
+    },
+    "O2": {
+      "clauses": [
+        "O2.01",
+        "O2.02",
+        "O2.03",
+        "O2.04",
+        "O2.05",
+        "O2.06",
+        "O2.07"
+      ],
+      "points": 3.0,
+      "maximum": 7,
+      "percentage": 42.9
+    },
+    "O3": {
+      "clauses": [
+        "O3.01",
+        "O3.02",
+        "O3.03",
+        "O3.04",
+        "O3.05",
+        "O3.06",
+        "O3.07",
+        "O3.08"
+      ],
+      "points": 2.0,
+      "maximum": 8,
+      "percentage": 25.0
+    },
+    "O4": {
+      "clauses": [
+        "O4.01",
+        "O4.02",
+        "O4.03",
+        "O4.04",
+        "O4.05",
+        "O4.06",
+        "O4.07",
+        "O4.08"
+      ],
+      "points": 2.0,
+      "maximum": 8,
+      "percentage": 25.0
+    },
+    "O5": {
+      "clauses": [
+        "O5.01",
+        "O5.02",
+        "O5.03",
+        "O5.04",
+        "O5.05"
+      ],
+      "points": 1.5,
+      "maximum": 5,
+      "percentage": 30.0
+    }
+  },
+  "analytics": {
+    "descriptive": {
+      "clauses": [
+        "O1.01",
+        "O1.02",
+        "O1.03",
+        "O1.04",
+        "O1.05",
+        "O2.01",
+        "O2.02",
+        "O2.03",
+        "O2.04",
+        "O2.05",
+        "O2.07"
+      ],
+      "points": 5.5,
+      "maximum": 11,
+      "percentage": 50.0
+    },
+    "diagnostic": {
+      "clauses": [
+        "O1.03",
+        "O1.04",
+        "O1.05",
+        "O2.04"
+      ],
+      "points": 2.0,
+      "maximum": 4,
+      "percentage": 50.0
+    },
+    "predictive": {
+      "clauses": [
+        "O2.06",
+        "O3.01",
+        "O3.02",
+        "O3.03",
+        "O3.04",
+        "O3.05",
+        "O3.06",
+        "O3.07",
+        "O3.08"
+      ],
+      "points": 2.5,
+      "maximum": 9,
+      "percentage": 27.8
+    },
+    "prescriptive": {
+      "clauses": [
+        "O4.01",
+        "O4.02",
+        "O4.03",
+        "O4.04",
+        "O4.05",
+        "O4.06",
+        "O4.07",
+        "O4.08"
+      ],
+      "points": 2.0,
+      "maximum": 8,
+      "percentage": 25.0
+    }
+  },
+  "aggregate": {
+    "clauses": [
+      "O1.01",
+      "O1.02",
+      "O1.03",
+      "O1.04",
+      "O1.05",
+      "O2.01",
+      "O2.02",
+      "O2.03",
+      "O2.04",
+      "O2.05",
+      "O2.06",
+      "O2.07",
+      "O3.01",
+      "O3.02",
+      "O3.03",
+      "O3.04",
+      "O3.05",
+      "O3.06",
+      "O3.07",
+      "O3.08",
+      "O4.01",
+      "O4.02",
+      "O4.03",
+      "O4.04",
+      "O4.05",
+      "O4.06",
+      "O4.07",
+      "O4.08",
+      "O5.01",
+      "O5.02",
+      "O5.03",
+      "O5.04",
+      "O5.05"
+    ],
+    "points": 11.5,
+    "maximum": 33,
+    "percentage": 34.8
+  },
+  "previous_aggregate": {
+    "clauses": [
+      "O1.01",
+      "O1.02",
+      "O1.03",
+      "O1.04",
+      "O1.05",
+      "O2.01",
+      "O2.02",
+      "O2.03",
+      "O2.04",
+      "O2.05",
+      "O2.06",
+      "O2.07",
+      "O3.01",
+      "O3.02",
+      "O3.03",
+      "O3.04",
+      "O3.05",
+      "O3.06",
+      "O3.07",
+      "O3.08",
+      "O4.01",
+      "O4.02",
+      "O4.03",
+      "O4.04",
+      "O4.05",
+      "O4.06",
+      "O4.07",
+      "O4.08",
+      "O5.01",
+      "O5.02",
+      "O5.03",
+      "O5.04",
+      "O5.05"
+    ],
+    "points": 10.0,
+    "maximum": 33,
+    "percentage": 30.3
+  },
+  "changes": [
+    {
+      "id": "O1.01",
+      "previous_score": 0.5,
+      "score": 1,
+      "reason": "Current original Gold annual/monthly source controls, API/export checks and accepted delivered diagnostics now demonstrate the financial baseline including 2021-2025. This restores the clause after the earlier correction-related downgrade; it does not certify complete regional reporting."
+    },
+    {
+      "id": "O2.06",
+      "previous_score": 0.0,
+      "score": 0.5,
+      "reason": "Two frozen XGBoost challengers were actually fitted and evaluated against baselines; neither qualified and persistence was retained. This advances research from no evaluation to partial delivery. Exact-label splits are not verified SKU-family disjointness and original classifier integration remains incomplete."
+    },
+    {
+      "id": "O3.01",
+      "previous_score": 0.0,
+      "score": 0.5,
+      "reason": "User-confirmed BUPIRIGHT labels and ampoule billing now support a conserving current research series and connected baseline comparison. HOSPITAL is a channel, not a verified territory; the narrower recorded-fulfilled-sales target earns partial credit only."
+    }
+  ],
+  "fully_demonstrated_original_objectives": 0,
+  "formal_original_objectives_accepted": 0,
+  "clause_status_counts": {
+    "demonstrated": 1,
+    "partial": 21,
+    "not_demonstrated": 11
+  },
+  "source_sha256": {
+    "databricks_updated_2/README.md": "877e5b5a719cc6657c3c5195c4ee8a573f1a2e0a53bf7f51fdd238d90bfcf77c",
+    "outputs/analytics_paper_gap_review_20261025/objective-scorecard.json": "7e9b4682148b023878c184d56546ed287034f6985a284e98860f4af80177211f",
+    "outputs/bupiright_lineage_20261027/README.md": "8f2542402d73fbcc2c1e64384c3334dfb5dce3ab335c6979c6794addcdab2a42",
+    "outputs/bupiright_lineage_20261027/user-confirmation.json": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+    "outputs/bupiright_research_connection_20261027/README.md": "ea17c66d61b1f899b0e428c24e2e06402263cc00d8c26f57c9565d9f8f0fd8a9",
+    "outputs/bupiright_research_connection_20261027/verification.json": "2be6a5934700d9449839c45a73e897481327713d812ed7259052a8a9d5aad291",
+    "outputs/commercial_case_review_20261027/README.md": "916cb0f383c1a1d84933f638989e2e827745efa956c4fe8117f1b692808c66ec",
+    "outputs/external_readiness_20261025/README.md": "364ad3251b4d62025011d9a935942a92feb366254b8ed82657ceee5906a280d1",
+    "outputs/objective_finish_plan_20261026/assessment.json": "bc1293b54e4bd844c66a41e0a3040680a305ae234a8a69f9958ec1b16747d93a",
+    "outputs/objective_progress_20261027/user-acceptance.json": "e31c53a077a149fb543f06425e8eeef362cf83adc0a7339035bd40a3ef80620c",
+    "outputs/original_abc_evaluation_20261027/README.md": "9fce86e9f18048ee4488cb2aa38376e5cb5be95a3041ceea87620c7c6e7725bd",
+    "outputs/original_abc_evaluation_20261027/verification.json": "63915e743d68b3ba16cce9de39a675c3e0fdee9390789aaf98e11045195ff01a",
+    "outputs/original_research_connection_20261027/README.md": "7d3b75506e04a1e749e5270cb0b0a1e06a693f061a9502cf16d015d56ef0baa5",
+    "outputs/original_so1_20261027/README.md": "237c33a0fe3e22da0ce9114db17f49bf35887bbcb48ebd7275357bd1d190b42a",
+    "outputs/original_so1_20261027/live-verification.json": "d714b4fac47f030bece612d16baccecc2ceed486b2a9c3ea6fc0f63b775e00c6",
+    "outputs/original_so2_20261027/README.md": "bfa8230cdffa0b53b4c8d96f5a5b375cd116e9d60a8fed26e4c34fcfd6a75395",
+    "outputs/original_so2_20261027/independent-verification.json": "b7476d2aea8b3301521b57934851ae17bf4d9d95591893b2fdfe42ff7babb4e1",
+    "outputs/planning_release_integrity_20261025/README.md": "33c806b5bbc841f0aaff15155d429c85abebcd1e6e0474493f779d32786b4f0d",
+    "outputs/planning_release_integrity_20261025/verification.json": "00de10c0c4f4e74741c38950e4e65134fcd9b790d6b8c15ed3e913e149f9f303",
+    "outputs/product_commercial_review_20261027/README.md": "ad633a0cda5b263155b1a40a922844ac4457eae5a55a326c7791ab0f8d16e544",
+    "outputs/rolling_research_connection_20261027/README.md": "0012df56504e728a32931a668e83a28e3ad77ace4a9dc3c3192078760f99c63f",
+    "outputs/so1_financial_scope_20261027/README.md": "040afd6f74527fb2487121669761ebf5d5777fd1ce9ed1429bf0aa212fa592d8",
+    "outputs/so1_financial_scope_20261027/user-acceptance_20261027.json": "eabb0ac2c69f01854231f71562d27bc697824e87b6f38589b245e5872991ed38",
+    "outputs/so1_financial_scope_20261027/verification.json": "3f806c0794a87ed55e98aabb99de84ab682a4ff4e0497dbb3bc016bc7fa3f34b",
+    "outputs/t09_modules_20261017/README.md": "bd756c46fbbef66ca83281e3908d52b176d4a29bc1670054b9fddf4c96525e52",
+    "outputs/workflow_completion_20261025/README.md": "35e5350abef7cbfda0923f935b28fcc775c4db138499702416cdbb35a3030a53"
+  },
+  "limitations": [
+    "Fresh work is evidence assessment, approval recording and arithmetic/link/hash verification, not a new application/warehouse/model execution.",
+    "Prior test/runtime receipts retain their original dates and identities.",
+    "Analytics mappings overlap; do not average or sum their percentages. Diagnostic mapping is the retained selected-clause proxy, not a causal-success metric.",
+    "Approval for now accepts the delivered research scope provisionally; it does not supply operational limits or authorize runtime activation.",
+    "Original O1-O5 and their acceptance criteria remain retained; scores are not an academic grade, engineering-hours estimate, measured benefit or percentage accuracy."
+  ]
+}

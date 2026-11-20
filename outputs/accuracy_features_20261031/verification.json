@@ -1,0 +1,12 @@
+{
+  "time": "2026-10-31T13:18:58.137036+08:00",
+  "checks": 86579,
+  "failed": 0,
+  "forecast_points": 300,
+  "forecast_groups": 30,
+  "abc_cases": 1014,
+  "abc_groups": 50,
+  "feature_receipts": 3175,
+  "historical_files_unchanged": true,
+  "scope": "Independent source/as-of feature/transform/metric/confusion/CSV/selection checks,not operational or prospective acceptance."
+}

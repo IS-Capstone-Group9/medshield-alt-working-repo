@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "scope": "existing selected Vercel scope; read-only project metadata only",
+  "credential_or_environment_values_retained": false,
+  "projects_examined": 1,
+  "pagination": {
+    "count": 1,
+    "next": null,
+    "prev": 1792498859184
+  },
+  "matching_medshield_metadata": []
+}

@@ -4,6 +4,7 @@ import { createServer } from 'node:net'
 import path from 'node:path'
 import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
+import { gzipSync, deflateSync } from 'node:zlib'
 
 const fixtures = path.join(__dirname, 'fixtures')
 
@@ -88,6 +89,30 @@ test('actual protected gateway HTTP boundaries with no configured warehouse', as
     const text = await response.text()
     return { response, text, json: () => JSON.parse(text) as Record<string, unknown> }
   }
+  await t.test('compressed JSON preserves auth denial and malformed bodies cannot terminate the gateway', async () => {
+    for (const [encoding, compress] of [['gzip', gzipSync], ['deflate', deflateSync]] as const) {
+      const payload = compress(Buffer.from('{"fixture":true}'))
+      const valid = await request('/api/sales/planning-solve', undefined, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Encoding': encoding },
+        body: new Uint8Array(payload), signal: AbortSignal.timeout(3000),
+      })
+      assert.equal(valid.response.status, 401, `${encoding}: parsing must not bypass authentication`)
+      // zlib Inflate ignores bytes after a complete deflate stream; Gunzip rejects
+      // a non-gzip trailer. Both must leave this unauthenticated request denied.
+      for (const sample of [
+        { body: Buffer.from('invalid compressed stream'), status: 400, label: 'invalid stream' },
+        { body: Buffer.concat([payload, Buffer.from('invalid compressed trailer')]), status: encoding === 'gzip' ? 400 : 401, label: 'trailing bytes' },
+      ]) {
+        const malformed = await request('/api/sales/planning-solve', undefined, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Encoding': encoding },
+          body: new Uint8Array(sample.body), signal: AbortSignal.timeout(3000),
+        })
+        assert.equal(malformed.response.status, sample.status, `${encoding}: ${sample.label}`)
+        assert.equal(child.exitCode, null, `${encoding}: isolated gateway must survive ${sample.label}`)
+        assert.equal((await request('/api/health', undefined, { signal: AbortSignal.timeout(3000) })).response.status, 200)
+      }
+    }
+  })
   await t.test('authentication precedes repeated and structured scalar validation', async () => {
     for (const query of ['?year=2025&year=2024', '?year[value]=2025']) {
       for (const token of [undefined, 'invalid-synthetic-session']) {
@@ -121,6 +146,56 @@ test('actual protected gateway HTTP boundaries with no configured warehouse', as
     assert.equal((await request('/api/auth/login?year=1&year=2', undefined, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
     })).json().code, 'INVALID_QUERY_PARAMETER')
+  })
+  await t.test('SARIMA research enforces authentication, reset, fixed scope and explicit source failure', async () => {
+    const route = '/api/sales/sarima-comparison'
+    assert.equal((await request(route)).response.status, 401)
+    assert.equal((await request(route + '?stage=development')).response.status, 401)
+    assert.equal((await request(route, tokens.reset)).response.status, 403)
+    const invalid = await request(route + '?stage=development', tokens.viewer)
+    assert.equal(invalid.response.status, 400)
+    assert.equal(invalid.json().code, 'INVALID_SARIMA_SCOPE')
+    const unavailable = await request(route, tokens.viewer)
+    assert.equal(unavailable.response.status, 503)
+    assert.equal(unavailable.json().code, 'SARIMA_COMPARISON_UNAVAILABLE')
+    assert.equal(unavailable.response.headers.get('cache-control'), 'no-store')
+    assert.ok(!('points' in unavailable.json()))
+  })
+  await t.test('seasonal-naive comparison enforces auth, reset, fixed scope and source failure', async () => {
+    const route = '/api/sales/seasonal-naive-comparison'
+    assert.equal((await request(route)).response.status, 401)
+    assert.equal((await request(route + '?stage=development')).response.status, 401)
+    assert.equal((await request(route, tokens.reset)).response.status, 403)
+    const invalid = await request(route + '?stage=development', tokens.viewer)
+    assert.equal(invalid.response.status, 400)
+    assert.equal(invalid.json().code, 'INVALID_SEASONAL_NAIVE_SCOPE')
+    const unavailable = await request(route, tokens.viewer)
+    assert.equal(unavailable.response.status, 503)
+    assert.equal(unavailable.json().code, 'SEASONAL_NAIVE_COMPARISON_UNAVAILABLE')
+    assert.equal(unavailable.response.headers.get('cache-control'), 'no-store')
+    assert.ok(!('points' in unavailable.json()))
+  })
+  await t.test('historical outcomes require auth, reject scope changes and fail without Gold', async () => {
+    const route = '/api/sales/research-outcomes'
+    assert.equal((await request(route)).response.status, 401)
+    assert.equal((await request(route, tokens.reset)).response.status, 403)
+    assert.equal((await request(route + '?method=day15', tokens.viewer)).response.status, 400)
+    const result = await request(route, tokens.viewer)
+    assert.equal(result.response.status, 503)
+    assert.equal(result.json().code, 'RESEARCH_OUTCOMES_UNAVAILABLE')
+    assert.equal(result.response.headers.get('cache-control'), 'no-store')
+    assert.ok(!('methods' in result.json()))
+  })
+  await t.test('historical closeout requires auth, fixes scope and fails without Gold', async () => {
+    const route = '/api/sales/historical-model-review'
+    assert.equal((await request(route)).response.status, 401)
+    assert.equal((await request(route, tokens.reset)).response.status, 403)
+    assert.equal((await request(route + '?end=2026-10', tokens.viewer)).response.status, 400)
+    const result = await request(route, tokens.viewer)
+    assert.equal(result.response.status, 503)
+    assert.equal(result.json().code, 'HISTORICAL_REVIEW_UNAVAILABLE')
+    assert.equal(result.response.headers.get('cache-control'), 'no-store')
+    assert.ok(!('methods' in result.json()))
   })
   await t.test('seven missing-source routes return 503 JSON and no analytical fallback', async () => {
     for (const route of ['/summary', '/monthly?year=2035', '/sales/status', '/sales/heatmap', '/sales/sectors', '/sales/transactions', '/sales/summary']) {

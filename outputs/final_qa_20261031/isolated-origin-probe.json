@@ -1,0 +1,10 @@
+{
+  "http://localhost:3000": {
+    "status": 200,
+    "cors": "http://localhost:3000"
+  },
+  "http://localhost:3101": {
+    "status": 403,
+    "body": "{\"error\":\"Browser origin is not allowed.\",\"code\":\"CORS_ORIGIN_DENIED\"}"
+  }
+}

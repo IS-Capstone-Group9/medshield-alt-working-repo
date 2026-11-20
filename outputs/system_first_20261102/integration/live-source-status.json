@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-02T06:58:05.001Z",
+  "read_only": true,
+  "status": "NOT_VERIFIED",
+  "reason": "configured_gateway_source_read_failed",
+  "error_type": "Error",
+  "diagnostic_category": "source_contract_or_provider_failure",
+  "limitation": "Provider/configuration details omitted. No substitute data used; isolated checks remain separate."
+}

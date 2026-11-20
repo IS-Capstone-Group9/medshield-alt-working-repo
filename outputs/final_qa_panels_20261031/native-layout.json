@@ -1,0 +1,512 @@
+[
+  {
+    "label": "desktop Overview",
+    "at": "2026-10-31T02:52:23.939Z",
+    "charts": 4,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-overview",
+    "statuses": [
+      "No recorded values for this measure in All.",
+      "Exclude Contracts · All · All Time · 2017–2026 YTD · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.",
+      "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending.",
+      "",
+      ""
+    ],
+    "tables": 6,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Sales Diagnostics",
+    "at": "2026-10-31T02:52:24.194Z",
+    "charts": 11,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-revenue",
+    "statuses": [
+      "",
+      "Loading product-level quantities…",
+      "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+      "Open this tab to load the historical sources.",
+      "Select a recorded period to start an investigation.",
+      "Open Territory baseline to load regional review.",
+      "Load decomposition after regional sales are available.",
+      "Open this tab to load validated territorial diagnostics.",
+      "",
+      "Open Territory baseline or load the board to review source-matched domains."
+    ],
+    "tables": 14,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Product Prioritization",
+    "at": "2026-10-31T02:52:24.737Z",
+    "charts": 5,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-products",
+    "statuses": [
+      "Product financial evidence is loading or unavailable.",
+      "No product names in the selected period and category.",
+      "Product data is loading or unavailable.",
+      "Loading source-matched ABC research…"
+    ],
+    "tables": 4,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Area Prioritization",
+    "at": "2026-10-31T02:52:24.941Z",
+    "charts": 3,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-territory",
+    "statuses": [
+      "Loading confirmed area source…",
+      "Loading buyer-sector analysis…",
+      "Sales-to-area coverage is unavailable.",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…",
+      "Live selected-period data"
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Forecast Modeling",
+    "at": "2026-10-31T02:52:25.165Z",
+    "charts": 8,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-forecast",
+    "statuses": [
+      "Loading current-source research…",
+      "Loading current-source research…",
+      "Loading source-matched tournament research…",
+      "Loading source-matched regional PHP research…",
+      "Loading source-matched unit research…",
+      "Forecast evidence unavailable. No example forecasts substituted.",
+      "",
+      "",
+      "Loading stored research evidence from Databricks Gold…",
+      "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+      "Regression evidence unavailable; no sample results substituted.",
+      ""
+    ],
+    "tables": 21,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Prescriptive Planning",
+    "at": "2026-10-31T02:52:25.385Z",
+    "charts": 2,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-inventory",
+    "statuses": [
+      "Loading source-ranked products…",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Data Source",
+    "at": "2026-10-31T02:52:25.560Z",
+    "charts": 0,
+    "documentWidth": 1440,
+    "height": 900,
+    "page": "page-data",
+    "statuses": [
+      "Exclude Contracts · 2017–2026 · Approval pending"
+    ],
+    "tables": 0,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop View Sales Data",
+    "at": "2026-10-31T02:52:25.735Z",
+    "charts": 0,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-sales-data",
+    "statuses": [
+      "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.",
+      "Loading selected transaction evidence…"
+    ],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "desktop Weather API Validation",
+    "at": "2026-10-31T02:52:25.912Z",
+    "charts": 0,
+    "documentWidth": 1417,
+    "height": 900,
+    "page": "page-weather-validation",
+    "statuses": [],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 1440
+  },
+  {
+    "label": "tablet Overview",
+    "at": "2026-10-31T02:52:58.339Z",
+    "charts": 4,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-overview",
+    "statuses": [
+      "No recorded values for this measure in All.",
+      "Exclude Contracts · All · All Time · 2017–2026 YTD · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.",
+      "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending.",
+      "",
+      ""
+    ],
+    "tables": 6,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Sales Diagnostics",
+    "at": "2026-10-31T02:52:59.888Z",
+    "charts": 12,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-revenue",
+    "statuses": [
+      "",
+      "Loading product-level quantities…",
+      "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+      "Open this tab to load the historical sources.",
+      "Select a recorded period to start an investigation.",
+      "Open Territory baseline to load regional review.",
+      "Load decomposition after regional sales are available.",
+      "Open this tab to load validated territorial diagnostics.",
+      "",
+      "Open Territory baseline or load the board to review source-matched domains."
+    ],
+    "tables": 15,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Product Prioritization",
+    "at": "2026-10-31T02:53:02.768Z",
+    "charts": 5,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-products",
+    "statuses": [
+      "Showing 15 of 5604 review rows; export includes all 5604. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales.",
+      "5623 product names · ₱639,638,051 positive amounts · before cohort filtering.",
+      "Showing 1–20 of 5623 selected names. Export includes all 5623 selected names.",
+      "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending."
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Area Prioritization",
+    "at": "2026-10-31T02:53:12.555Z",
+    "charts": 3,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-territory",
+    "statuses": [
+      "2026 · All confirmed regions · Source through 2026-09. Observed financial review; no forecast approval.",
+      "No revenue is available for mapped regional groups in this selection.",
+      "Sales-to-area coverage is unavailable: 885 selected net sales values are missing. Amounts sum known values only.",
+      "No mapped regional sales for this selection.",
+      "",
+      "Live selected-period data"
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Forecast Modeling",
+    "at": "2026-10-31T02:53:14.180Z",
+    "charts": 8,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-forecast",
+    "statuses": [
+      "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+      "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+      "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+      "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+      "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.",
+      "Forecast evidence unavailable. No example forecasts substituted.",
+      "",
+      "",
+      "Stored research evidence unavailable from Databricks Gold; no local model results substituted.",
+      "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+      "Regression evidence unavailable; no sample results substituted.",
+      ""
+    ],
+    "tables": 21,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Prescriptive Planning",
+    "at": "2026-10-31T02:53:16.389Z",
+    "charts": 2,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-inventory",
+    "statuses": [
+      "No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Data Source",
+    "at": "2026-10-31T02:53:22.518Z",
+    "charts": 0,
+    "documentWidth": 769,
+    "height": 1024,
+    "page": "page-data",
+    "statuses": [
+      "Exclude Contracts · 2017–2026 · Approval pending"
+    ],
+    "tables": 0,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet View Sales Data",
+    "at": "2026-10-31T02:53:24.086Z",
+    "charts": 0,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-sales-data",
+    "statuses": [
+      "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.",
+      "Showing 1–25 of 40,171 recorded entries."
+    ],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "tablet Weather API Validation",
+    "at": "2026-10-31T02:53:25.747Z",
+    "charts": 0,
+    "documentWidth": 746,
+    "height": 1024,
+    "page": "page-weather-validation",
+    "statuses": [],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 769
+  },
+  {
+    "label": "phone Overview",
+    "at": "2026-10-31T02:53:46.529Z",
+    "charts": 4,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-overview",
+    "statuses": [
+      "No recorded values for this measure in All.",
+      "Exclude Contracts · All · All Time · 2017–2026 YTD · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.",
+      "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending.",
+      "",
+      ""
+    ],
+    "tables": 6,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Sales Diagnostics",
+    "at": "2026-10-31T02:53:48.017Z",
+    "charts": 12,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-revenue",
+    "statuses": [
+      "",
+      "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+      "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+      "Open this tab to load the historical sources.",
+      "Select a recorded period to start an investigation.",
+      "Open Territory baseline to load regional review.",
+      "Load decomposition after regional sales are available.",
+      "Open this tab to load validated territorial diagnostics.",
+      "",
+      "Open Territory baseline or load the board to review source-matched domains."
+    ],
+    "tables": 15,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Product Prioritization",
+    "at": "2026-10-31T02:53:50.986Z",
+    "charts": 5,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-products",
+    "statuses": [
+      "Showing 15 of 5604 review rows; export includes all 5604. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales.",
+      "5623 product names · ₱639,638,051 positive amounts · before cohort filtering.",
+      "Showing 1–20 of 5623 selected names. Export includes all 5623 selected names.",
+      "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending."
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Area Prioritization",
+    "at": "2026-10-31T02:53:57.118Z",
+    "charts": 3,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-territory",
+    "statuses": [
+      "2026 · All confirmed regions · Source through 2026-09. Observed financial review; no forecast approval.",
+      "No revenue is available for mapped regional groups in this selection.",
+      "Sales-to-area coverage is unavailable: 885 selected net sales values are missing. Amounts sum known values only.",
+      "No mapped regional sales for this selection.",
+      "",
+      "Live selected-period data"
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Forecast Modeling",
+    "at": "2026-10-31T02:53:58.712Z",
+    "charts": 8,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-forecast",
+    "statuses": [
+      "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+      "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+      "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+      "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+      "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.",
+      "Forecast evidence unavailable. No example forecasts substituted.",
+      "",
+      "",
+      "Loading stored research evidence from Databricks Gold…",
+      "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+      "Regression evidence unavailable; no sample results substituted.",
+      ""
+    ],
+    "tables": 21,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Prescriptive Planning",
+    "at": "2026-10-31T02:54:00.859Z",
+    "charts": 2,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-inventory",
+    "statuses": [
+      "No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tables": 5,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Data Source",
+    "at": "2026-10-31T02:54:27.291Z",
+    "charts": 0,
+    "documentWidth": 391,
+    "height": 845,
+    "page": "page-data",
+    "statuses": [
+      "Exclude Contracts · 2017–2026 · Approval pending"
+    ],
+    "tables": 0,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone View Sales Data",
+    "at": "2026-10-31T02:54:28.906Z",
+    "charts": 0,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-sales-data",
+    "statuses": [
+      "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.",
+      "Loading selected transaction evidence…"
+    ],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone Weather API Validation",
+    "at": "2026-10-31T02:54:30.392Z",
+    "charts": 0,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-weather-validation",
+    "statuses": [],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 391
+  },
+  {
+    "label": "phone ledger settled replacement",
+    "at": "2026-10-31T02:54:39.864Z",
+    "charts": 0,
+    "documentWidth": 368,
+    "height": 845,
+    "page": "page-sales-data",
+    "statuses": [
+      "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.",
+      "Showing 1–25 of 40,171 recorded entries."
+    ],
+    "tables": 1,
+    "unnamedVisibleControls": [],
+    "width": 391
+  }
+]

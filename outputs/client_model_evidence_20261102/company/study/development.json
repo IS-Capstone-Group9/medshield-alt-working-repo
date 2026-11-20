@@ -1,0 +1,72 @@
+{
+  "point_reports": [
+    {
+      "stage": "development",
+      "model_id": "last_value",
+      "n": 19,
+      "mae": 3465750.669473684,
+      "rmse": 5038085.884999069,
+      "bias": 58208.18421052634,
+      "wape": 82.35029381568808,
+      "normalized_bias": 1.383094610479433,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model_id": "seasonal_naive",
+      "n": 19,
+      "mae": 3554443.677368421,
+      "rmse": 5333922.304007285,
+      "bias": 1715840.0689473683,
+      "wape": 84.45774353036646,
+      "normalized_bias": 40.77036904677403,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model_id": "mean_3",
+      "n": 19,
+      "mae": 3075553.281052632,
+      "rmse": 4203714.327916853,
+      "bias": -14074.05964912294,
+      "wape": 73.07874700027114,
+      "normalized_bias": -0.33441613601730974,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model_id": "mean_6",
+      "n": 19,
+      "mae": 3015883.7197368424,
+      "rmse": 4120579.1223881147,
+      "bias": 119131.40552631569,
+      "wape": 71.66092835870259,
+      "normalized_bias": 2.830701681508389,
+      "reason": null
+    }
+  ],
+  "interval_reports": [
+    {
+      "stage": "development",
+      "model_id": "mean6_symmetric_absolute24",
+      "expected_n": 19,
+      "n": 19,
+      "failed": 0,
+      "coverage": 0.8421052631578947,
+      "mean_width": 9716110.091403509,
+      "interval_score": 14303981.502807017,
+      "reason": null
+    },
+    {
+      "stage": "development",
+      "model_id": "mean6_asymmetric_scaled24",
+      "expected_n": 19,
+      "n": 19,
+      "failed": 0,
+      "coverage": 0.631578947368421,
+      "mean_width": 9784213.480156545,
+      "interval_score": 13968453.342031892,
+      "reason": null
+    }
+  ]
+}

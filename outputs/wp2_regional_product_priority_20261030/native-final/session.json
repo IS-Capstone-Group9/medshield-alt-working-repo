@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-10-30T15:37:43.343Z",
+  "url": "http://localhost:3000/",
+  "role": "existing signed-in Admin",
+  "rows": 18,
+  "columns": 17,
+  "export_disabled_during_reload": true,
+  "export_recovered": true,
+  "scope": "Native table, download and reload; full responsive/accessibility and other-role QA remain open",
+  "initial_poll_export_recovered": true,
+  "recovered_at": "2026-10-30T15:38:13.327Z"
+}

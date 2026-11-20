@@ -1,0 +1,4173 @@
+[
+  {
+    "page": "overview",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Publication limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Values and coverage"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "solid",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "How to read this graph"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Data coverage and comparison notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Data and buyer mapping notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View sales, margins and source details"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "solid",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "How this comparison works"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Method and observed month counts"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Coverage denominator and values"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "How to read this calendar"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Margin calculation, values and coverage"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:39:42.952Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-overview",
+      "statuses": [
+        "No recorded values for this measure in All.",
+        "Exclude Contracts · All · All Time · 2017–2026 YTD · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.",
+        "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending.",
+        "",
+        ""
+      ],
+      "tables": [
+        {
+          "columns": 5,
+          "id": "overviewSelectedTrendValues",
+          "rows": 10
+        },
+        {
+          "columns": 7,
+          "id": "overviewSectorContributionTable",
+          "rows": 3
+        },
+        {
+          "columns": 3,
+          "id": "overviewMonthAverageTable",
+          "rows": 12
+        },
+        {
+          "columns": 4,
+          "id": "overviewCoverageTable",
+          "rows": 10
+        },
+        {
+          "columns": 13,
+          "id": "",
+          "rows": 10
+        },
+        {
+          "columns": 7,
+          "id": "overviewTrendValues",
+          "rows": 10
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "products",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Evidence, ABC method and display limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Definitions and evidence limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": true,
+          "text": "Chart notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": true,
+          "text": "Exact amounts and negative adjustments"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": true,
+          "text": "View class shares and calculation basis"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Supporting detail: product counts and cumulative sales"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Inspect recurring versus occasional sellers"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Chart notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Evaluated source labels"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "finalGeometry": {
+      "at": "2026-10-31T03:40:49.207Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-products",
+      "statuses": [
+        "Showing 15 of 5604 review rows; export includes all 5604. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales.",
+        "5623 product names · ₱639,638,051 positive amounts · before cohort filtering.",
+        "Showing 1–20 of 5623 selected names. Export includes all 5623 selected names.",
+        "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "productCommercialReviewTable",
+          "rows": 15
+        },
+        {
+          "columns": 6,
+          "id": "productTable",
+          "rows": 20
+        },
+        {
+          "columns": 4,
+          "id": "",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "",
+          "rows": 3
+        },
+        {
+          "columns": 8,
+          "id": "",
+          "rows": 140
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "products",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Evidence, ABC method and display limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Definitions and evidence limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": true,
+          "text": "Chart notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": true,
+          "text": "Exact amounts and negative adjustments"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": true,
+          "text": "View class shares and calculation basis"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Supporting detail: product counts and cumulative sales"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Chart notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Chart notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Inspect recurring versus occasional sellers"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Chart notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Evaluated source labels"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:41:30.558Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-products",
+      "statuses": [
+        "Showing 15 of 5604 review rows; export includes all 5604. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales.",
+        "5623 product names · ₱639,638,051 positive amounts · before cohort filtering.",
+        "Showing 1–20 of 5623 selected names. Export includes all 5623 selected names.",
+        "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "productCommercialReviewTable",
+          "rows": 15
+        },
+        {
+          "columns": 6,
+          "id": "productTable",
+          "rows": 20
+        },
+        {
+          "columns": 4,
+          "id": "",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "",
+          "rows": 3
+        },
+        {
+          "columns": 8,
+          "id": "",
+          "rows": 140
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "territory",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Matching-month growth and cost support"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Unallocated labels and evidence limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Separate geographic priority model — ownership not established"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:41:38.930Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-territory",
+      "statuses": [
+        "Loading confirmed area source…",
+        "Loading buyer-sector analysis…",
+        "Sales-to-area coverage is unavailable.",
+        "Loading buyer-sector analysis…",
+        "Loading buyer-sector analysis…",
+        "Live selected-period data"
+      ],
+      "tables": [
+        {
+          "columns": 0,
+          "id": "areaReviewTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "areaReviewChanges",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "areaReviewUnallocated",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "sectorProfileTable",
+          "rows": 0
+        },
+        {
+          "columns": 7,
+          "id": "clientReferenceTable",
+          "rows": 25
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "forecast",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Exact monthly values"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Compare all frozen models"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source and limitations"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact monthly values"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Compare all frozen models"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source and limitations"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "All models at this window and lead"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "All models at this window and lead"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "How consistent was the comparison?"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Compare recorded ampoules with a historical baseline"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact predictions and errors"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source, unit evidence and limitations"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Compare historical models"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Backtest error and bias by forecast lead"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Monthly actuals, predictions and historical errors"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Validation methods, coverage and source"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Stored predictive research · Unpublished"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 6,
+          "open": true,
+          "outline": "auto",
+          "tables": 2
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Research source and interpretation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Disease and weather analysis · Mapping review required"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 11,
+          "open": true,
+          "outline": "auto",
+          "tables": 4
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Interpretation and source limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Monthly context values and mapping status"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source readiness and coverage"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Holdout observations and residuals"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Model specification and limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:42:15.648Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-forecast",
+      "statuses": [
+        "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+        "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+        "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+        "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+        "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.",
+        "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+        "2026-10 – 2026-12 · Last observed value · Uses recorded sales through 2026-09. Each estimate repeats the latest recorded month’s net sales. Actuals remain unavailable; these baseline scenarios are not an approved model forecast.",
+        "Chart: available actuals and predictions through 2026-12. Forecast line starts at the last adjacent observed actual. Missing months stay blank; full requested months remain in the evidence table and CSV.",
+        "Stored research evidence unavailable. No local results substituted.",
+        "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+        "Not estimable: Databricks has no approved external territory joins. Regression remains unavailable until the mapping review is published.",
+        "Private · Quezon · All products · 0/108 months with net sales · 0 co-observed months · 0 with approved joins. Candidate context; buyer assignments and external mappings require review. No eligible net sales for this buyer/product/territory; unassigned geography stays unallocated."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "currentResearchPoints",
+          "rows": 9
+        },
+        {
+          "columns": 5,
+          "id": "currentResearchComparison",
+          "rows": 21
+        },
+        {
+          "columns": 6,
+          "id": "rollingResearchPoints",
+          "rows": 9
+        },
+        {
+          "columns": 5,
+          "id": "rollingResearchComparison",
+          "rows": 21
+        },
+        {
+          "columns": 7,
+          "id": "",
+          "rows": 4
+        },
+        {
+          "columns": 7,
+          "id": "",
+          "rows": 22
+        },
+        {
+          "columns": 10,
+          "id": "",
+          "rows": 4
+        },
+        {
+          "columns": 7,
+          "id": "",
+          "rows": 22
+        },
+        {
+          "columns": 6,
+          "id": "unitResearchMetrics",
+          "rows": 4
+        },
+        {
+          "columns": 6,
+          "id": "unitResearchRobustness",
+          "rows": 4
+        },
+        {
+          "columns": 7,
+          "id": "unitResearchPoints",
+          "rows": 24
+        },
+        {
+          "columns": 3,
+          "id": "forecastEstimateTable",
+          "rows": 3
+        },
+        {
+          "columns": 7,
+          "id": "forecastBenchmarkTable",
+          "rows": 4
+        },
+        {
+          "columns": 6,
+          "id": "forecastLeadTable",
+          "rows": 3
+        },
+        {
+          "columns": 12,
+          "id": "forecastEvidenceTable",
+          "rows": 27
+        },
+        {
+          "columns": 0,
+          "id": "researchComparison",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "researchPoints",
+          "rows": 0
+        },
+        {
+          "columns": 4,
+          "id": "regContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 0,
+          "id": "regMetrics",
+          "rows": 0
+        },
+        {
+          "columns": 3,
+          "id": "regSources",
+          "rows": 5
+        },
+        {
+          "columns": 0,
+          "id": "regEvidence",
+          "rows": 0
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "inventory",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Optional shared purchase capacity"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 2,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weights for weighted allocation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Dated stock, receipt and demand timeline review"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 6,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Scenario assumptions, allocation method and source"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:42:20.175Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-inventory",
+      "statuses": [
+        "Loading source-ranked products…",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "tables": [
+        {
+          "columns": 0,
+          "id": "planInputs",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planFeasibilityTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planBaselineTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planPolicyTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planResults",
+          "rows": 0
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Trend summary"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Scope and calculation notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Calculation and exact values"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:43:11.720Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Open this tab to load the historical sources.",
+        "Select a recorded period to start an investigation.",
+        "Open Territory baseline to load regional review.",
+        "Load decomposition after regional sales are available.",
+        "Open this tab to load validated territorial diagnostics.",
+        "",
+        "Open Territory baseline or load the board to review source-matched domains."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 0,
+          "id": "historicalContextTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalComparisons",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalTotals",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalMonths",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "so1MonthlyTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "so1YoyTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "so1FinancialYoyTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "so1ContributionTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "so1DailyTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "",
+          "rows": 0
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact matched-period values and coverage"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Comparison notes"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Gross margin (%)2026 YTD · 50.1%"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Margin calculation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:01.530Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Historical sources loaded · No live alerts or model predictions.",
+        "Select a recorded period to start an investigation.",
+        "CALABARZON · 2026 · Source through 2026-09.",
+        "Load decomposition after regional sales are available.",
+        "Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.",
+        "Fixed historical fit: 2020-01-01–2026-09-30. Displayed months: 2020-01–2026-09. Year selection filters this fit; it does not refit.",
+        "18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 6,
+          "id": "historicalContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 6,
+          "id": "regionalComparisons",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "regionalTotals",
+          "rows": 5
+        },
+        {
+          "columns": 7,
+          "id": "regionalMonths",
+          "rows": 12
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 9,
+          "id": "so1MonthlyTable",
+          "rows": 117
+        },
+        {
+          "columns": 6,
+          "id": "so1YoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1FinancialYoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1ContributionTable",
+          "rows": 198
+        },
+        {
+          "columns": 5,
+          "id": "so1DailyTable",
+          "rows": 81
+        },
+        {
+          "columns": 17,
+          "id": "",
+          "rows": 18
+        }
+      ],
+      "width": 1706
+    },
+    "subview": "Growth"
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Product: Unavailable"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 2,
+          "open": false,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "More filters"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 2,
+          "open": true,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source and calculation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:03.742Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Historical sources loaded · No live alerts or model predictions.",
+        "Select a recorded period to start an investigation.",
+        "CALABARZON · 2026 · Source through 2026-09.",
+        "Load decomposition after regional sales are available.",
+        "Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.",
+        "Fixed historical fit: 2020-01-01–2026-09-30. Displayed months: 2020-01–2026-09. Year selection filters this fit; it does not refit.",
+        "18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 6,
+          "id": "historicalContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 6,
+          "id": "regionalComparisons",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "regionalTotals",
+          "rows": 5
+        },
+        {
+          "columns": 7,
+          "id": "regionalMonths",
+          "rows": 12
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 9,
+          "id": "so1MonthlyTable",
+          "rows": 117
+        },
+        {
+          "columns": 6,
+          "id": "so1YoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1FinancialYoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1ContributionTable",
+          "rows": 198
+        },
+        {
+          "columns": 5,
+          "id": "so1DailyTable",
+          "rows": 81
+        },
+        {
+          "columns": 17,
+          "id": "",
+          "rows": 18
+        }
+      ],
+      "width": 1706
+    },
+    "subview": "Quantities"
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Inspect unusual periods — residual detail"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 1,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "STL scope and method"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "View observed, trend, seasonal and residual components"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:06.128Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Historical sources loaded · No live alerts or model predictions.",
+        "Select a recorded period to start an investigation.",
+        "CALABARZON · 2026 · Source through 2026-09.",
+        "Load decomposition after regional sales are available.",
+        "Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.",
+        "Fixed historical fit: 2020-01-01–2026-09-30. Displayed months: 2020-01–2026-09. Year selection filters this fit; it does not refit.",
+        "18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 6,
+          "id": "historicalContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 6,
+          "id": "regionalComparisons",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "regionalTotals",
+          "rows": 5
+        },
+        {
+          "columns": 7,
+          "id": "regionalMonths",
+          "rows": 12
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 9,
+          "id": "so1MonthlyTable",
+          "rows": 117
+        },
+        {
+          "columns": 6,
+          "id": "so1YoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1FinancialYoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1ContributionTable",
+          "rows": 198
+        },
+        {
+          "columns": 5,
+          "id": "so1DailyTable",
+          "rows": 81
+        },
+        {
+          "columns": 17,
+          "id": "",
+          "rows": 18
+        }
+      ],
+      "width": 1706
+    },
+    "subview": "Seasonality"
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact monthly values"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source coverage and interpretation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:37.345Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Historical sources loaded · No live alerts or model predictions.",
+        "Select a recorded period to start an investigation.",
+        "CALABARZON · 2026 · Source through 2026-09.",
+        "Load decomposition after regional sales are available.",
+        "Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.",
+        "Fixed historical fit: 2020-01-01–2026-09-30. Displayed months: 2020-01–2026-09. Year selection filters this fit; it does not refit.",
+        "18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 6,
+          "id": "historicalContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 6,
+          "id": "regionalComparisons",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "regionalTotals",
+          "rows": 5
+        },
+        {
+          "columns": 7,
+          "id": "regionalMonths",
+          "rows": 12
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 9,
+          "id": "so1MonthlyTable",
+          "rows": 117
+        },
+        {
+          "columns": 6,
+          "id": "so1YoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1FinancialYoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1ContributionTable",
+          "rows": 198
+        },
+        {
+          "columns": 5,
+          "id": "so1DailyTable",
+          "rows": 81
+        },
+        {
+          "columns": 17,
+          "id": "",
+          "rows": 18
+        }
+      ],
+      "width": 1706
+    },
+    "subview": "Disease & weather"
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:38.894Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Historical sources loaded · No live alerts or model predictions.",
+        "Select a recorded period to start an investigation.",
+        "CALABARZON · 2026 · Source through 2026-09.",
+        "Load decomposition after regional sales are available.",
+        "Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.",
+        "Fixed historical fit: 2020-01-01–2026-09-30. Displayed months: 2020-01–2026-09. Year selection filters this fit; it does not refit.",
+        "18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 6,
+          "id": "historicalContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 6,
+          "id": "regionalComparisons",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "regionalTotals",
+          "rows": 5
+        },
+        {
+          "columns": 7,
+          "id": "regionalMonths",
+          "rows": 12
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 9,
+          "id": "so1MonthlyTable",
+          "rows": 117
+        },
+        {
+          "columns": 6,
+          "id": "so1YoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1FinancialYoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1ContributionTable",
+          "rows": 198
+        },
+        {
+          "columns": 5,
+          "id": "so1DailyTable",
+          "rows": 81
+        },
+        {
+          "columns": 17,
+          "id": "",
+          "rows": 18
+        }
+      ],
+      "width": 1706
+    },
+    "subview": "Change investigation"
+  },
+  {
+    "page": "revenue",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "How these metrics are calculated"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "About this sales view"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Compare regional totals and export data"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 2
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "What do the June 2026 records show?"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact monthly values and missing periods"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Delivery labels, source and limitations"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Explore historical patterns · research detail"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 2,
+          "open": true,
+          "outline": "auto",
+          "tables": 2
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact fitted components and limitations"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Company and recorded-area detail"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 8,
+          "open": true,
+          "outline": "auto",
+          "tables": 5
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Monthly values and source coverage"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Exact monthly sums of daily components"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Source identity, scope and interpretation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:42.926Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Historical sources loaded · No live alerts or model predictions.",
+        "Select a recorded period to start an investigation.",
+        "CALABARZON · 2026 · Source through 2026-09.",
+        "Load decomposition after regional sales are available.",
+        "Validated Databricks diagnostics loaded · conditional research, not original-objective or model approval.",
+        "Fixed historical fit: 2020-01-01–2026-09-30. Displayed months: 2020-01–2026-09. Year selection filters this fit; it does not refit.",
+        "18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used."
+      ],
+      "tables": [
+        {
+          "columns": 6,
+          "id": "salesMovementTable",
+          "rows": 117
+        },
+        {
+          "columns": 7,
+          "id": "salesGrowthTable",
+          "rows": 10
+        },
+        {
+          "columns": 5,
+          "id": "",
+          "rows": 81
+        },
+        {
+          "columns": 6,
+          "id": "historicalContextTable",
+          "rows": 108
+        },
+        {
+          "columns": 6,
+          "id": "regionalComparisons",
+          "rows": 3
+        },
+        {
+          "columns": 6,
+          "id": "regionalTotals",
+          "rows": 5
+        },
+        {
+          "columns": 7,
+          "id": "regionalMonths",
+          "rows": 12
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlStrength",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "regionalStlPoints",
+          "rows": 0
+        },
+        {
+          "columns": 9,
+          "id": "so1MonthlyTable",
+          "rows": 117
+        },
+        {
+          "columns": 6,
+          "id": "so1YoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1FinancialYoyTable",
+          "rows": 9
+        },
+        {
+          "columns": 7,
+          "id": "so1ContributionTable",
+          "rows": 198
+        },
+        {
+          "columns": 5,
+          "id": "so1DailyTable",
+          "rows": 81
+        },
+        {
+          "columns": 17,
+          "id": "",
+          "rows": 18
+        }
+      ],
+      "width": 1706
+    },
+    "subview": "Territory baseline"
+  },
+  {
+    "page": "data",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Current source evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:57.641Z",
+      "documentWidth": 1706,
+      "height": 960,
+      "page": "page-data",
+      "statuses": [
+        "Exclude Contracts · 2017–2026 · Approval pending"
+      ],
+      "tables": [],
+      "width": 1706
+    }
+  },
+  {
+    "page": "sales-data",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Source and validationChecks pending"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:58.448Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-sales-data",
+      "statuses": [
+        "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.",
+        "Loading selected transaction evidence…"
+      ],
+      "tables": [
+        {
+          "columns": 0,
+          "id": "salesDataTable",
+          "rows": 1
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "weather-validation",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Coverage and interpretation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:44:59.272Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-weather-validation",
+      "statuses": [],
+      "tables": [
+        {
+          "columns": 0,
+          "id": "weatherEffectTable",
+          "rows": 0
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "territory",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Sales evidence"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Matching-month growth and cost support"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Unallocated labels and evidence limits"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 1
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Separate geographic priority model — ownership not established"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:45:01.626Z",
+      "documentWidth": 1686,
+      "height": 960,
+      "page": "page-territory",
+      "statuses": [
+        "2026 · All confirmed regions · Source through 2026-09. Observed financial review; no forecast approval.",
+        "No revenue is available for mapped regional groups in this selection.",
+        "Sales-to-area coverage is unavailable: 885 selected net sales values are missing. Amounts sum known values only.",
+        "No mapped regional sales for this selection.",
+        "",
+        "Live selected-period data"
+      ],
+      "tables": [
+        {
+          "columns": 5,
+          "id": "areaReviewTable",
+          "rows": 9
+        },
+        {
+          "columns": 10,
+          "id": "areaReviewChanges",
+          "rows": 9
+        },
+        {
+          "columns": 3,
+          "id": "areaReviewUnallocated",
+          "rows": 3
+        },
+        {
+          "columns": 5,
+          "id": "sectorProfileTable",
+          "rows": 1
+        },
+        {
+          "columns": 7,
+          "id": "clientReferenceTable",
+          "rows": 25
+        }
+      ],
+      "width": 1706
+    }
+  },
+  {
+    "page": "inventory",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Optional shared purchase capacity"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 2,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weights for weighted allocation"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Optional model inputs"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 8,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weighted priority scores"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Optional model inputs"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 8,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weighted priority scores"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Optional model inputs"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 8,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weighted priority scores"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Optional model inputs"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 8,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weighted priority scores"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Optional model inputs"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 8,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Weighted priority scores"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 3,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Dated stock, receipt and demand timeline review"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 6,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      },
+      {
+        "before": {
+          "open": false,
+          "text": "Scenario assumptions, allocation method and source"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "auto",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:47:16.202Z",
+      "documentWidth": 1079,
+      "height": 1012,
+      "page": "page-inventory",
+      "statuses": [
+        "Source-ranked shortlist · scenario inputs required",
+        "No current dated-input review. Reimport after changing planning inputs or scope.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "tables": [
+        {
+          "columns": 9,
+          "id": "planInputs",
+          "rows": 5
+        },
+        {
+          "columns": 0,
+          "id": "planFeasibilityTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planBaselineTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planPolicyTable",
+          "rows": 0
+        },
+        {
+          "columns": 0,
+          "id": "planResults",
+          "rows": 0
+        }
+      ],
+      "width": 1102
+    },
+    "scope": "All buyer cluster / All territory; source loaded"
+  },
+  {
+    "page": "sales-data",
+    "mode": "nested-details-visible-while-parent-open",
+    "branches": [
+      {
+        "before": {
+          "open": false,
+          "text": "Source and validationNo reconciliation differences"
+        },
+        "after": {
+          "focus": true,
+          "inputs": 0,
+          "open": true,
+          "outline": "solid",
+          "tables": 0
+        },
+        "closed": {
+          "focus": true,
+          "open": false
+        }
+      }
+    ],
+    "expandedGeometry": {
+      "at": "2026-10-31T03:49:12.917Z",
+      "documentWidth": 1079,
+      "height": 1012,
+      "page": "page-sales-data",
+      "statuses": [
+        "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.",
+        "Showing 1–25 of 40,171 recorded entries."
+      ],
+      "tables": [
+        {
+          "columns": 9,
+          "id": "salesDataTable",
+          "rows": 25
+        }
+      ],
+      "width": 1102
+    }
+  }
+]

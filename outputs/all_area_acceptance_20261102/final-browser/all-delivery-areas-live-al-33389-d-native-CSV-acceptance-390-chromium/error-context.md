@@ -1,0 +1,877 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: all-delivery-areas-live.spec.ts >> all nine areas live history and native CSV acceptance 390
+- Location: e2e\all-delivery-areas-live.spec.ts:11:31
+
+# Error details
+
+```
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e15]:
+        - img "MedShield logo" [ref=e17]
+        - generic [ref=e18]:
+          - generic [ref=e19]: MedShield
+          - generic [ref=e20]: Pharma Corp.
+      - navigation [ref=e21]:
+        - generic [ref=e22]: Analytics
+        - button "Overview" [ref=e23] [cursor=pointer]
+        - button "Sales Diagnostics" [ref=e30] [cursor=pointer]
+        - button "Product Prioritization" [ref=e34] [cursor=pointer]
+        - button "Area Prioritization" [ref=e38] [cursor=pointer]
+        - generic [ref=e43]: DSS
+        - button "Forecast Modeling" [ref=e44] [cursor=pointer]
+        - button "Prescriptive Planning" [ref=e47] [cursor=pointer]
+        - button "Data Source" [ref=e51] [cursor=pointer]
+        - button "View Sales Data" [ref=e56] [cursor=pointer]
+        - button "Weather API Validation" [ref=e61] [cursor=pointer]
+        - link "Itemized sales preview" [ref=e65] [cursor=pointer]:
+          - /url: /itemized-preview
+      - generic [ref=e70]:
+        - group "Signed-in MedShield account" [ref=e72]:
+          - generic [ref=e73]: MS
+          - generic [ref=e74]:
+            - generic [ref=e75]: Workspace access
+            - generic [ref=e76]: Admin
+            - generic [ref=e77]: admin@medshield.com
+        - generic [ref=e80]:
+          - button "Open help" [ref=e81] [cursor=pointer]
+          - button "Log Out" [ref=e85] [cursor=pointer]
+        - generic [ref=e89]: v2.5 Enterprise Decision Support
+    - main [ref=e90]:
+      - generic [ref=e92]:
+        - button "Open navigation" [ref=e93] [cursor=pointer]
+        - generic [ref=e95]:
+          - generic [ref=e96]: Sales Diagnostics
+          - generic [ref=e97]: Revenue, growth, and margin trends
+      - generic [ref=e98]:
+        - generic [ref=e99]: Exclude Contracts · 2017–2026 · Approval pending
+        - group [ref=e100]:
+          - generic "Source details" [ref=e101]
+      - generic [ref=e102]:
+        - region [ref=e103]:
+          - heading "Analysis filters" [level=2] [ref=e104]
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - generic [ref=e107]:
+                - text: Financial scope
+                - combobox "Financial scope" [ref=e108]:
+                  - option "Exclude Contracts" [selected]
+                  - option "Contracts Only"
+                  - option "Include Contracts — unreconciled"
+              - button "Refresh scope" [ref=e109] [cursor=pointer]
+              - status [ref=e110]: Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only.
+            - generic [ref=e111]:
+              - generic [ref=e112]: Data range
+              - combobox "Data range" [ref=e113]:
+                - option "All available years" [selected]
+                - option "Study · Jan 2017–Sep 2026"
+            - generic [ref=e114]:
+              - generic [ref=e115]: Date range
+              - combobox "Date range" [ref=e116]:
+                - option "Last 3 Months"
+                - option "Last 6 Months"
+                - option "Last 12 Months"
+                - option "All recorded dates" [selected]
+                - option "Custom Date Range"
+            - generic [ref=e118]:
+              - generic [ref=e119]: Chart comparison
+              - combobox "Chart comparison" [ref=e120]:
+                - option "No prior-year overlay" [selected]
+                - option "Same dates last year"
+            - generic [ref=e121]:
+              - generic [ref=e122]: Chart interval
+              - combobox "Chart interval" [ref=e123]:
+                - option "Automatic · yearly" [selected]
+                - option "Monthly"
+                - option "Yearly"
+          - status [ref=e124]: "1 Jan 2017 – 30 Sep 2026 · Yearly · Latest recorded month: 2026-09"
+        - generic "Selected financial scope" [ref=e125]: "Financial scope: Exclude Contracts"
+        - generic [ref=e127]:
+          - region [ref=e128]:
+            - paragraph [ref=e129]: Observed and derived financial analysis
+            - heading "Where did recorded sales change?" [level=2] [ref=e130]
+            - paragraph [ref=e131]: Use the seven output tabs below. Disease & weather and Territory baseline state their own historical controls.
+            - generic [ref=e132]:
+              - generic [ref=e133]:
+                - term [ref=e134]: Selected output
+                - definition [ref=e135]: "Analysis filters: All Time · 2017–2026 YTD · Yearly · Money in Philippine pesos · Each review states its own filter scope."
+              - generic [ref=e136]:
+                - term [ref=e137]: Current finding
+                - definition [ref=e138]: ₱638,015,351.53 recorded eligible sales · 107/117 recorded months. Missing observations stay unavailable.
+            - group "Sales Diagnostic outputs" [ref=e139]:
+              - button "Download displayed summary" [ref=e140] [cursor=pointer]
+              - button "Territory financial CSV" [ref=e141] [cursor=pointer]
+              - button "Territory comparison CSV" [ref=e142] [cursor=pointer]
+              - button "Contribution CSV" [ref=e143] [cursor=pointer]
+              - button "Daily sensitivity CSV" [ref=e144] [cursor=pointer]
+              - button "Choose an analytical output" [ref=e145] [cursor=pointer]
+            - paragraph [ref=e146]: The summary captures displayed text. Use each source-specific export for full values, identities and method details.
+            - group [ref=e147]:
+              - generic "How to interpret these outputs" [ref=e148] [cursor=pointer]
+          - group [ref=e149]:
+            - generic "How these metrics are calculated" [ref=e150] [cursor=pointer]
+          - group [ref=e151]:
+            - generic "About this sales view" [ref=e152]
+          - generic [ref=e153]:
+            - generic [ref=e154]:
+              - generic [ref=e155]: Net Sales Revenue
+              - generic [ref=e156]: ₱638,015,352
+              - generic [ref=e157]: "Selected period: All Time · 2017–2026 YTD · Yearly"
+            - generic [ref=e158]:
+              - generic [ref=e159]: Gross Profit
+              - generic [ref=e160]: ₱334,666,272
+              - generic [ref=e161]: Before operating expenses
+            - generic [ref=e162]:
+              - generic [ref=e163]: Gross Margin %
+              - generic [ref=e164]: 59.03%
+              - generic [ref=e165]: Gross profit ÷ revenue from the same margin-eligible records
+          - generic [ref=e166]:
+            - tablist "Sales analytical outputs" [ref=e167]:
+              - tab "Sales Trend" [ref=e168] [cursor=pointer]
+              - tab "Growth" [ref=e169] [cursor=pointer]
+              - tab "Quantities" [ref=e170] [cursor=pointer]
+              - tab "Seasonality" [ref=e171] [cursor=pointer]
+              - tab "Disease & weather" [ref=e172] [cursor=pointer]
+              - tab "Change investigation" [ref=e173] [cursor=pointer]
+              - tab "Territory baseline" [selected] [ref=e174] [cursor=pointer]
+            - paragraph [ref=e175]: "Analysis filters: All Time · 2017–2026 YTD · Yearly · Money in Philippine pesos · Each review states its own filter scope."
+            - text: ▸
+            - tabpanel "Territory baseline" [ref=e176]:
+              - region "Delivery area sales comparison" [ref=e177]:
+                - heading "Delivery area sales" [level=2] [ref=e178]
+                - paragraph [ref=e179]: Recorded itemized deliveries · PHP · All buyers · Contracts excluded. These controls are independent of Analysis filters. Financial publication remains unapproved; PHP sales are not medicine-unit demand.
+                - heading "All supported delivery areas" [level=3] [ref=e180]
+                - paragraph [ref=e181]: All nine source labels remain available for historical sales analysis. Only sufficiently continuous histories qualify for STL. Coverage is not a sales ranking or proof of complete deliveries. Cavite and Lower Cavite stay separate below; the optional Cavite province selection replaces both. Scroll the table sideways for coverage columns; keyboard users can focus the table region and use arrow keys.
+                - status [ref=e182]: "9 confirmed delivery labels · 8 provinces. Selected scope: 2026 through month 9. Matched YoY counts below are per area versus 2025; they are not a shared comparison cohort. History eligibility alone is not a completed STL fit."
+                - button "Export all-area coverage CSV" [ref=e183]
+                - region "All nine supported delivery areas and analysis availability" [active] [ref=e184]:
+                  - table "All nine supported delivery areas and analysis availability" [ref=e185]:
+                    - rowgroup [ref=e186]:
+                      - row [ref=e187]:
+                        - columnheader "Delivery area" [ref=e188]
+                        - columnheader "Explore" [ref=e189]
+                        - columnheader "Province" [ref=e190]
+                        - columnheader "First eligible month" [ref=e191]
+                        - columnheader "Latest eligible month" [ref=e192]
+                        - columnheader "Observed history months" [ref=e193]
+                        - columnheader "Longest continuous months" [ref=e194]
+                        - columnheader "Selected observed / calendar" [ref=e195]
+                        - columnheader "Own matched YoY months" [ref=e196]
+                        - columnheader "STL history" [ref=e197]
+                    - rowgroup [ref=e198]:
+                      - row [ref=e199]:
+                        - cell "QUEZON" [ref=e200]
+                        - cell [ref=e201]:
+                          - button "View QUEZON historical sales" [ref=e202]: View history
+                        - cell "Quezon" [ref=e203]
+                        - cell "2017-01" [ref=e204]
+                        - cell "2026-09" [ref=e205]
+                        - cell "103" [ref=e206]
+                        - cell "76" [ref=e207]
+                        - cell "9/9" [ref=e208]
+                        - cell "9" [ref=e209]
+                        - cell "Eligible ≥36 months; load STL results" [ref=e210]
+                      - row [ref=e211]:
+                        - cell "BATANGAS" [ref=e212]
+                        - cell [ref=e213]:
+                          - button "View BATANGAS historical sales" [ref=e214]: View history
+                        - cell "Batangas" [ref=e215]
+                        - cell "2017-01" [ref=e216]
+                        - cell "2026-09" [ref=e217]
+                        - cell "104" [ref=e218]
+                        - cell "81" [ref=e219]
+                        - cell "9/9" [ref=e220]
+                        - cell "9" [ref=e221]
+                        - cell "Eligible ≥36 months; load STL results" [ref=e222]
+                      - row [ref=e223]:
+                        - cell "CAVITE" [ref=e224]
+                        - cell [ref=e225]:
+                          - button "View CAVITE historical sales" [ref=e226]: View history
+                        - cell "Cavite" [ref=e227]
+                        - cell "2017-01" [ref=e228]
+                        - cell "2023-02" [ref=e229]
+                        - cell "60" [ref=e230]
+                        - cell "35" [ref=e231]
+                        - cell "0/9" [ref=e232]
+                        - cell "0" [ref=e233]
+                        - cell "Below 36 continuous months" [ref=e234]
+                      - row [ref=e235]:
+                        - cell "LOWER CAVITE" [ref=e236]
+                        - cell [ref=e237]:
+                          - button "View LOWER CAVITE historical sales" [ref=e238]: View history
+                        - cell "Cavite" [ref=e239]
+                        - cell "2019-02" [ref=e240]
+                        - cell "2023-08" [ref=e241]
+                        - cell "48" [ref=e242]
+                        - cell "26" [ref=e243]
+                        - cell "0/9" [ref=e244]
+                        - cell "0" [ref=e245]
+                        - cell "Below 36 continuous months" [ref=e246]
+                      - row [ref=e247]:
+                        - cell "LAGUNA" [ref=e248]
+                        - cell [ref=e249]:
+                          - button "View LAGUNA historical sales" [ref=e250]: View history
+                        - cell "Laguna" [ref=e251]
+                        - cell "2017-01" [ref=e252]
+                        - cell "2023-10" [ref=e253]
+                        - cell "40" [ref=e254]
+                        - cell "19" [ref=e255]
+                        - cell "0/9" [ref=e256]
+                        - cell "0" [ref=e257]
+                        - cell "Below 36 continuous months" [ref=e258]
+                      - row [ref=e259]:
+                        - cell "MARINDUQUE" [ref=e260]
+                        - cell [ref=e261]:
+                          - button "View MARINDUQUE historical sales" [ref=e262]: View history
+                        - cell "Marinduque" [ref=e263]
+                        - cell "2017-01" [ref=e264]
+                        - cell "2025-10" [ref=e265]
+                        - cell "79" [ref=e266]
+                        - cell "19" [ref=e267]
+                        - cell "0/9" [ref=e268]
+                        - cell "0" [ref=e269]
+                        - cell "Below 36 continuous months" [ref=e270]
+                      - row [ref=e271]:
+                        - cell "ALBAY" [ref=e272]
+                        - cell [ref=e273]:
+                          - button "View ALBAY historical sales" [ref=e274]: View history
+                        - cell "Albay" [ref=e275]
+                        - cell "2018-03" [ref=e276]
+                        - cell "2022-02" [ref=e277]
+                        - cell "25" [ref=e278]
+                        - cell "12" [ref=e279]
+                        - cell "0/9" [ref=e280]
+                        - cell "0" [ref=e281]
+                        - cell "Below 36 continuous months" [ref=e282]
+                      - row [ref=e283]:
+                        - cell "CAM NORTE" [ref=e284]
+                        - cell [ref=e285]:
+                          - button "View CAM NORTE historical sales" [ref=e286]: View history
+                        - cell "Camarines Norte" [ref=e287]
+                        - cell "2017-01" [ref=e288]
+                        - cell "2023-09" [ref=e289]
+                        - cell "58" [ref=e290]
+                        - cell "19" [ref=e291]
+                        - cell "0/9" [ref=e292]
+                        - cell "0" [ref=e293]
+                        - cell "Below 36 continuous months" [ref=e294]
+                      - row [ref=e295]:
+                        - cell "CAM SUR" [ref=e296]
+                        - cell [ref=e297]:
+                          - button "View CAM SUR historical sales" [ref=e298]: View history
+                        - cell "Camarines Sur" [ref=e299]
+                        - cell "2017-01" [ref=e300]
+                        - cell "2023-02" [ref=e301]
+                        - cell "54" [ref=e302]
+                        - cell "19" [ref=e303]
+                        - cell "0/9" [ref=e304]
+                        - cell "0" [ref=e305]
+                        - cell "Below 36 continuous months" [ref=e306]
+                - generic [ref=e307]:
+                  - generic [ref=e308]:
+                    - text: Delivery area
+                    - combobox "Delivery area" [ref=e309]:
+                      - option "QUEZON"
+                      - option "BATANGAS"
+                      - option "CAVITE"
+                      - option "LOWER CAVITE"
+                      - option "LAGUNA"
+                      - option "MARINDUQUE"
+                      - option "ALBAY"
+                      - option "CAM NORTE"
+                      - option "CAM SUR" [selected]
+                      - option "Cavite province (Cavite + Lower Cavite)"
+                  - generic [ref=e310]:
+                    - text: Compare with
+                    - combobox "Compare with" [ref=e311]:
+                      - option "QUEZON"
+                      - option "BATANGAS"
+                      - option "CAVITE"
+                      - option "LOWER CAVITE"
+                      - option "LAGUNA"
+                      - option "MARINDUQUE"
+                      - option "ALBAY"
+                      - option "CAM NORTE"
+                      - option "CAM SUR" [selected]
+                      - option "Cavite province (Cavite + Lower Cavite)"
+                  - generic [ref=e312]:
+                    - text: Year
+                    - combobox "Year" [ref=e313]:
+                      - option "Historical common observed periods"
+                      - option "2017"
+                      - option "2018"
+                      - option "2019"
+                      - option "2020"
+                      - option "2021"
+                      - option "2022"
+                      - option "2023"
+                      - option "2024"
+                      - option "2025"
+                      - option "2026" [selected]
+                  - generic [ref=e314]:
+                    - text: Base year
+                    - combobox "Base year" [ref=e315]:
+                      - option "2017"
+                      - option "2018"
+                      - option "2019"
+                      - option "2020"
+                      - option "2021"
+                      - option "2022"
+                      - option "2023"
+                      - option "2024"
+                      - option "2025" [selected]
+                      - option "2026"
+                  - generic [ref=e316]:
+                    - text: Through month
+                    - combobox "Through month" [ref=e317]:
+                      - option "01"
+                      - option "02"
+                      - option "03"
+                      - option "04"
+                      - option "05"
+                      - option "06"
+                      - option "07"
+                      - option "08"
+                      - option "09" [selected]
+                      - option "10"
+                      - option "11"
+                      - option "12"
+                  - button "Reload areas" [ref=e318]
+                  - button "Export area monthly CSV" [ref=e319]
+                - status [ref=e320]: 0 common observed months; 0 common matched YoY months. Missing observations are unavailable, not zero.
+                - paragraph [ref=e321]: "KPI/table basis: 0 common observed months; 9 excluded months. YoY 2025 → 2026: 0 common matched months; 9 excluded. Chart shows each area's actual observations; KPI totals use only common months. No unequal lifetime ranking."
+                - group [ref=e322]:
+                  - generic "Exact comparison months and exclusions" [ref=e323]
+                - article [ref=e325]:
+                  - heading "CAM SUR" [level=3] [ref=e326]
+                  - generic [ref=e327]:
+                    - term [ref=e328]: Common-period net sales
+                    - definition [ref=e329]: Unavailable
+                    - term [ref=e330]: Supported gross profit
+                    - definition [ref=e331]: Unavailable
+                    - term [ref=e332]: Paired gross margin
+                    - definition [ref=e333]: Unavailable
+                    - term [ref=e334]: Cost-supported records
+                    - definition [ref=e335]: 0/0 (Unavailable)
+                    - term [ref=e336]: Net-eligible records
+                    - definition [ref=e337]: 0/0
+                - img "Delivery area monthly recorded net sales in PHP; gaps are unavailable" [ref=e339]
+                - region "Common-period delivery area comparison" [ref=e340]:
+                  - table "Common-period delivery area comparison" [ref=e341]:
+                    - rowgroup [ref=e342]:
+                      - row [ref=e343]:
+                        - columnheader "Area" [ref=e344]
+                        - columnheader "First / latest eligible" [ref=e345]
+                        - columnheader "Observed history months" [ref=e346]
+                        - columnheader "Selected observed / calendar" [ref=e347]
+                        - columnheader "Common net sales" [ref=e348]
+                        - columnheader "Paired margin" [ref=e349]
+                        - columnheader "Base matched net" [ref=e350]
+                        - columnheader "Target matched net" [ref=e351]
+                        - columnheader "YoY change" [ref=e352]
+                        - columnheader "YoY %" [ref=e353]
+                    - rowgroup [ref=e354]:
+                      - row [ref=e355]:
+                        - cell "CAM SUR" [ref=e356]
+                        - cell "2017-01 / 2023-02" [ref=e357]
+                        - cell "54" [ref=e358]
+                        - cell "0/9" [ref=e359]
+                        - cell "Unavailable" [ref=e360]
+                        - cell "Unavailable" [ref=e361]
+                        - cell "Unavailable" [ref=e362]
+                        - cell "Unavailable" [ref=e363]
+                        - cell "Unavailable" [ref=e364]
+                        - cell "Unavailable" [ref=e365]
+                - group [ref=e366]:
+                  - generic "Monthly observations and coverage" [ref=e367]
+                - group [ref=e368]:
+                  - generic "Historical area STL · retrospective research" [ref=e369]
+                - group [ref=e370]:
+                  - generic "Source and excluded labels" [ref=e371]
+              - group [ref=e372]:
+                - generic "Optional regional summary and historical regional experiments" [ref=e373]
+                - option "CALABARZON" [selected]
+                - option "MIMAROPA"
+                - option "Bicol"
+                - option "Unallocated labels"
+                - option "All recorded itemized sales"
+                - option "Full observed history"
+                - option "2017"
+                - option "2018"
+                - option "2019"
+                - option "2020"
+                - option "2021"
+                - option "2022"
+                - option "2023"
+                - option "2024"
+                - option "2025"
+                - option "2026" [selected]
+              - group [ref=e375]:
+                - generic "Company and recorded-area detail" [ref=e376] [cursor=pointer]
+                - option "Company · all recorded areas" [selected]
+                - option "ADMIN"
+                - option "ALBAY"
+                - option "BATANGAS"
+                - option "BICOL"
+                - option "CAM NORTE"
+                - option "CAM SUR"
+                - option "CAVITE"
+                - option "EAST"
+                - option "EASTERN"
+                - option "EQUIPMENT"
+                - option "GOVERNMENT"
+                - option "HOSPITAL"
+                - option "LAGUNA"
+                - option "LOSSES"
+                - option "LOWER CAVITE"
+                - option "MARINDUQUE"
+                - option "MINDORO"
+                - option "PERSONAL"
+                - option "PHARMA"
+                - option "QUEZON"
+                - option "SUPPLIES"
+                - option "SUPPLIES AND EQUIPMENT"
+                - option "All available history" [selected]
+                - option "2017"
+                - option "2018"
+                - option "2019"
+                - option "2020"
+                - option "2021"
+                - option "2022"
+                - option "2023"
+                - option "2024"
+                - option "2025"
+                - option "2026"
+                - option "2020-01-01–2026-09-30" [selected]
+              - region "Regional decision board" [ref=e377]:
+                - heading "Regional decision board" [level=2] [ref=e378]
+                - paragraph [ref=e379]: Three confirmed delivery regions · Recorded itemized sales · Contracts excluded · All buyers. Analysis filters do not apply here.
+                - paragraph [ref=e380]: Product sales priorities rank positive signed net sales over matched regional months. Names remain separate source labels; this is not clinical urgency or stock need. Missing product periods remain unavailable, not zero demand.
+                - paragraph [ref=e381]:
+                  - strong [ref=e382]: Official live bulletin unavailable.
+                  - text: No verified official alert feed is connected. Historical observations and provider proxies do not supply an official warning.
+                - generic [ref=e383]:
+                  - button "Load regional decision board" [ref=e384] [cursor=pointer]
+                  - button "Export decision board" [ref=e385] [cursor=pointer]
+                - status [ref=e386]: 18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used.
+                - paragraph [ref=e387]: Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · policy original_source_layers_v1_candidate_only · Gold Delta 0.
+                - generic "Regional decision review table; scroll for source columns" [ref=e388]:
+                  - table "Regional domain status, findings and source" [ref=e389]:
+                    - rowgroup [ref=e390]:
+                      - row [ref=e391]:
+                        - columnheader "Region" [ref=e392]
+                        - columnheader "Review domain" [ref=e393]
+                        - columnheader "Status" [ref=e394]
+                        - columnheader "Period" [ref=e395]
+                        - columnheader "Findings" [ref=e396]
+                        - columnheader "Evidence" [ref=e397]
+                        - columnheader "Reason" [ref=e398]
+                        - columnheader "Next check" [ref=e399]
+                        - columnheader "Population" [ref=e400]
+                        - columnheader "Dataset" [ref=e401]
+                        - columnheader "Policy" [ref=e402]
+                        - columnheader "Mapping SHA-256" [ref=e403]
+                        - columnheader "Official bulletin" [ref=e404]
+                        - columnheader "Board contract" [ref=e405]
+                        - columnheader "Product priority policy" [ref=e406]
+                        - columnheader "Product priority query SHA-256" [ref=e407]
+                        - columnheader "Product priority aggregate SHA-256" [ref=e408]
+                    - rowgroup [ref=e409]:
+                      - row [ref=e410]:
+                        - cell "CALABARZON" [ref=e411]
+                        - cell "Matched sales and historical seasonality" [ref=e412]
+                        - cell "available" [ref=e413]
+                        - cell "2025 vs 2026; common months 01, 02, 03, 04, 05, 06, 07, 08, 09" [ref=e414]
+                        - 'cell "2025 matched net PHP 5654431.220000; 2026 matched net PHP 5779139.510000; YoY 2.205497%; paired target margin 63.538999%. STL 2020-01–2026-09 (81 months): trend strength 0.033754, seasonal strength 0.083410." [ref=e415]'
+                        - cell "Derived" [ref=e416]
+                        - cell "Full-segment STL is retrospective, not an origin-safe forecast feature." [ref=e417]
+                        - cell "Review Territory baseline and retained monthly coverage; source completeness remains unknown." [ref=e418]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e419]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e420]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e421]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e422]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e423]
+                        - cell "regional_decision_board_v2" [ref=e424]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e425]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e426]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e427]
+                      - row [ref=e428]:
+                        - cell "CALABARZON" [ref=e429]
+                        - cell "Recorded product sales priorities" [ref=e430]
+                        - cell "available" [ref=e431]
+                        - cell "2025 vs 2026; common months 01, 02, 03, 04, 05, 06, 07, 08, 09" [ref=e432]
+                        - 'cell "1. KZIDINE 35MG: target PHP 220310.000000; prior 350790.000000; change -130480.000000; eligible records 19/22; observed target/prior months 5/9. 2. SPEEDA: target PHP 205000.000000; prior unavailable; change unavailable; eligible records 1/0; observed target/prior months 1/0. 3. KZIDINE: target PHP 186145.000000; prior unavailable; change unavailable; eligible records 15/0; observed target/prior months 5/0. 4. ENHAMOX 500MG/125MG: target PHP 181320.000000; prior 299280.000000; change -117960.000000; eligible records 17/29; observed target/prior months 3/8. 5. RETA: target PHP 180030.000000; prior unavailable; change unavailable; eligible records 8/0; observed target/prior months 1/0." [ref=e433]'
+                        - cell "Derived" [ref=e434]
+                        - 'cell "Signed current product totals reconcile to regional net. Positive product net PHP 5779139.510000; nonpositive product net PHP 0.000000. Unreviewed-export records in matched target/prior windows: 842/0. Source labels are not verified medicine identities, units, clinical urgency or inventory needs. Missing product periods are not zero demand." [ref=e435]'
+                        - 'cell "Sales/source owner: inspect recorded labels, cost support and comparable history; verify unit, stock and supplier facts before considering purchase." [ref=e436]'
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e437]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e438]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e439]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e440]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e441]
+                        - cell "regional_decision_board_v2" [ref=e442]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e443]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e444]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e445]
+                      - row [ref=e446]:
+                        - cell "CALABARZON" [ref=e447]
+                        - cell "Regional unit forecast" [ref=e448]
+                        - cell "unavailable" [ref=e449]
+                        - cell "No accepted input for 2026 review" [ref=e450]
+                        - cell "Unavailable" [ref=e451]
+                        - cell "Derived" [ref=e452]
+                        - cell "No accepted regional presentation-scoped unit forecast is connected; company PHP and channel pilots cannot supply it." [ref=e453]
+                        - cell "Model owner binds reviewed region, presentation, origin and lead-specific release." [ref=e454]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e455]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e456]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e457]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e458]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e459]
+                        - cell "regional_decision_board_v2" [ref=e460]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e461]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e462]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e463]
+                      - row [ref=e464]:
+                        - cell "CALABARZON" [ref=e465]
+                        - cell "Historical external signal" [ref=e466]
+                        - cell "unavailable" [ref=e467]
+                        - cell "No accepted input for 2026 review" [ref=e468]
+                        - cell "Unavailable" [ref=e469]
+                        - cell "Derived" [ref=e470]
+                        - cell "No reviewed regional therapeutic/provider signal contract is connected. Weather proxies are not official alerts." [ref=e471]
+                        - cell "Analyst verifies D3/provider/as-of joins and historical event evidence." [ref=e472]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e473]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e474]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e475]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e476]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e477]
+                        - cell "regional_decision_board_v2" [ref=e478]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e479]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e480]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e481]
+                      - row [ref=e482]:
+                        - cell "CALABARZON" [ref=e483]
+                        - cell "Entered planning scenario" [ref=e484]
+                        - cell "unavailable" [ref=e485]
+                        - cell "No accepted input for 2026 review" [ref=e486]
+                        - cell "Unavailable" [ref=e487]
+                        - cell "Derived" [ref=e488]
+                        - cell "No complete user-entered scenario is supplied to this review. Sales or research outputs never populate blank operating inputs." [ref=e489]
+                        - cell "Open Prescriptive Planning and explicitly enter demand, stock, costs, lead time and expiry assumptions." [ref=e490]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e491]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e492]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e493]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e494]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e495]
+                        - cell "regional_decision_board_v2" [ref=e496]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e497]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e498]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e499]
+                      - row [ref=e500]:
+                        - cell "CALABARZON" [ref=e501]
+                        - cell "Account recommendations" [ref=e502]
+                        - cell "unavailable" [ref=e503]
+                        - cell "No accepted input for 2026 review" [ref=e504]
+                        - cell "Unavailable" [ref=e505]
+                        - cell "Derived" [ref=e506]
+                        - cell "No reviewed D2 account linkage and source-compatible recommendation contract is connected." [ref=e507]
+                        - cell "Source owner verifies account linkage; analyst evaluates recommendations before any integration." [ref=e508]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e509]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e510]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e511]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e512]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e513]
+                        - cell "regional_decision_board_v2" [ref=e514]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e515]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e516]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e517]
+                      - row [ref=e518]:
+                        - cell "MIMAROPA" [ref=e519]
+                        - cell "Matched sales and historical seasonality" [ref=e520]
+                        - cell "unavailable" [ref=e521]
+                        - cell "2025 vs 2026; common months none" [ref=e522]
+                        - 'cell "Matched-year finances unavailable: no common eligible regional months. STL unavailable: no qualifying retained contiguous fitted segment." [ref=e523]'
+                        - cell "Derived" [ref=e524]
+                        - cell "Missing regional observations remain unavailable, never zero. Insufficient qualifying contiguous history for retained STL. Full-segment STL is retrospective, not an origin-safe forecast feature." [ref=e525]
+                        - cell "Review Territory baseline and retained monthly coverage; source completeness remains unknown." [ref=e526]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e527]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e528]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e529]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e530]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e531]
+                        - cell "regional_decision_board_v2" [ref=e532]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e533]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e534]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e535]
+                      - row [ref=e536]:
+                        - cell "MIMAROPA" [ref=e537]
+                        - cell "Recorded product sales priorities" [ref=e538]
+                        - cell "unavailable" [ref=e539]
+                        - cell "2025 vs 2026; common months none" [ref=e540]
+                        - 'cell "Unavailable: no matched regional months with positive product net sales." [ref=e541]'
+                        - cell "Derived" [ref=e542]
+                        - 'cell "Signed current product totals reconcile to regional net. Positive product net PHP unavailable; nonpositive product net PHP unavailable. Unreviewed-export records in matched target/prior windows: unavailable/unavailable. Source labels are not verified medicine identities, units, clinical urgency or inventory needs. Missing product periods are not zero demand." [ref=e543]'
+                        - 'cell "Sales/source owner: inspect recorded labels, cost support and comparable history; verify unit, stock and supplier facts before considering purchase." [ref=e544]'
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e545]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e546]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e547]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e548]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e549]
+                        - cell "regional_decision_board_v2" [ref=e550]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e551]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e552]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e553]
+                      - row [ref=e554]:
+                        - cell "MIMAROPA" [ref=e555]
+                        - cell "Regional unit forecast" [ref=e556]
+                        - cell "unavailable" [ref=e557]
+                        - cell "No accepted input for 2026 review" [ref=e558]
+                        - cell "Unavailable" [ref=e559]
+                        - cell "Derived" [ref=e560]
+                        - cell "No accepted regional presentation-scoped unit forecast is connected; company PHP and channel pilots cannot supply it." [ref=e561]
+                        - cell "Model owner binds reviewed region, presentation, origin and lead-specific release." [ref=e562]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e563]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e564]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e565]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e566]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e567]
+                        - cell "regional_decision_board_v2" [ref=e568]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e569]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e570]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e571]
+                      - row [ref=e572]:
+                        - cell "MIMAROPA" [ref=e573]
+                        - cell "Historical external signal" [ref=e574]
+                        - cell "unavailable" [ref=e575]
+                        - cell "No accepted input for 2026 review" [ref=e576]
+                        - cell "Unavailable" [ref=e577]
+                        - cell "Derived" [ref=e578]
+                        - cell "No reviewed regional therapeutic/provider signal contract is connected. Weather proxies are not official alerts." [ref=e579]
+                        - cell "Analyst verifies D3/provider/as-of joins and historical event evidence." [ref=e580]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e581]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e582]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e583]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e584]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e585]
+                        - cell "regional_decision_board_v2" [ref=e586]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e587]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e588]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e589]
+                      - row [ref=e590]:
+                        - cell "MIMAROPA" [ref=e591]
+                        - cell "Entered planning scenario" [ref=e592]
+                        - cell "unavailable" [ref=e593]
+                        - cell "No accepted input for 2026 review" [ref=e594]
+                        - cell "Unavailable" [ref=e595]
+                        - cell "Derived" [ref=e596]
+                        - cell "No complete user-entered scenario is supplied to this review. Sales or research outputs never populate blank operating inputs." [ref=e597]
+                        - cell "Open Prescriptive Planning and explicitly enter demand, stock, costs, lead time and expiry assumptions." [ref=e598]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e599]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e600]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e601]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e602]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e603]
+                        - cell "regional_decision_board_v2" [ref=e604]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e605]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e606]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e607]
+                      - row [ref=e608]:
+                        - cell "MIMAROPA" [ref=e609]
+                        - cell "Account recommendations" [ref=e610]
+                        - cell "unavailable" [ref=e611]
+                        - cell "No accepted input for 2026 review" [ref=e612]
+                        - cell "Unavailable" [ref=e613]
+                        - cell "Derived" [ref=e614]
+                        - cell "No reviewed D2 account linkage and source-compatible recommendation contract is connected." [ref=e615]
+                        - cell "Source owner verifies account linkage; analyst evaluates recommendations before any integration." [ref=e616]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e617]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e618]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e619]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e620]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e621]
+                        - cell "regional_decision_board_v2" [ref=e622]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e623]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e624]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e625]
+                      - row [ref=e626]:
+                        - cell "BICOL" [ref=e627]
+                        - cell "Matched sales and historical seasonality" [ref=e628]
+                        - cell "unavailable" [ref=e629]
+                        - cell "2025 vs 2026; common months none" [ref=e630]
+                        - 'cell "Matched-year finances unavailable: no common eligible regional months. STL unavailable: no qualifying retained contiguous fitted segment." [ref=e631]'
+                        - cell "Derived" [ref=e632]
+                        - cell "Missing regional observations remain unavailable, never zero. Insufficient qualifying contiguous history for retained STL. Full-segment STL is retrospective, not an origin-safe forecast feature." [ref=e633]
+                        - cell "Review Territory baseline and retained monthly coverage; source completeness remains unknown." [ref=e634]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e635]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e636]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e637]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e638]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e639]
+                        - cell "regional_decision_board_v2" [ref=e640]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e641]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e642]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e643]
+                      - row [ref=e644]:
+                        - cell "BICOL" [ref=e645]
+                        - cell "Recorded product sales priorities" [ref=e646]
+                        - cell "unavailable" [ref=e647]
+                        - cell "2025 vs 2026; common months none" [ref=e648]
+                        - 'cell "Unavailable: no matched regional months with positive product net sales." [ref=e649]'
+                        - cell "Derived" [ref=e650]
+                        - 'cell "Signed current product totals reconcile to regional net. Positive product net PHP unavailable; nonpositive product net PHP unavailable. Unreviewed-export records in matched target/prior windows: unavailable/unavailable. Source labels are not verified medicine identities, units, clinical urgency or inventory needs. Missing product periods are not zero demand." [ref=e651]'
+                        - 'cell "Sales/source owner: inspect recorded labels, cost support and comparable history; verify unit, stock and supplier facts before considering purchase." [ref=e652]'
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e653]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e654]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e655]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e656]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e657]
+                        - cell "regional_decision_board_v2" [ref=e658]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e659]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e660]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e661]
+                      - row [ref=e662]:
+                        - cell "BICOL" [ref=e663]
+                        - cell "Regional unit forecast" [ref=e664]
+                        - cell "unavailable" [ref=e665]
+                        - cell "No accepted input for 2026 review" [ref=e666]
+                        - cell "Unavailable" [ref=e667]
+                        - cell "Derived" [ref=e668]
+                        - cell "No accepted regional presentation-scoped unit forecast is connected; company PHP and channel pilots cannot supply it." [ref=e669]
+                        - cell "Model owner binds reviewed region, presentation, origin and lead-specific release." [ref=e670]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e671]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e672]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e673]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e674]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e675]
+                        - cell "regional_decision_board_v2" [ref=e676]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e677]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e678]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e679]
+                      - row [ref=e680]:
+                        - cell "BICOL" [ref=e681]
+                        - cell "Historical external signal" [ref=e682]
+                        - cell "unavailable" [ref=e683]
+                        - cell "No accepted input for 2026 review" [ref=e684]
+                        - cell "Unavailable" [ref=e685]
+                        - cell "Derived" [ref=e686]
+                        - cell "No reviewed regional therapeutic/provider signal contract is connected. Weather proxies are not official alerts." [ref=e687]
+                        - cell "Analyst verifies D3/provider/as-of joins and historical event evidence." [ref=e688]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e689]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e690]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e691]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e692]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e693]
+                        - cell "regional_decision_board_v2" [ref=e694]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e695]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e696]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e697]
+                      - row [ref=e698]:
+                        - cell "BICOL" [ref=e699]
+                        - cell "Entered planning scenario" [ref=e700]
+                        - cell "unavailable" [ref=e701]
+                        - cell "No accepted input for 2026 review" [ref=e702]
+                        - cell "Unavailable" [ref=e703]
+                        - cell "Derived" [ref=e704]
+                        - cell "No complete user-entered scenario is supplied to this review. Sales or research outputs never populate blank operating inputs." [ref=e705]
+                        - cell "Open Prescriptive Planning and explicitly enter demand, stock, costs, lead time and expiry assumptions." [ref=e706]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e707]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e708]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e709]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e710]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e711]
+                        - cell "regional_decision_board_v2" [ref=e712]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e713]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e714]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e715]
+                      - row [ref=e716]:
+                        - cell "BICOL" [ref=e717]
+                        - cell "Account recommendations" [ref=e718]
+                        - cell "unavailable" [ref=e719]
+                        - cell "No accepted input for 2026 review" [ref=e720]
+                        - cell "Unavailable" [ref=e721]
+                        - cell "Derived" [ref=e722]
+                        - cell "No reviewed D2 account linkage and source-compatible recommendation contract is connected." [ref=e723]
+                        - cell "Source owner verifies account linkage; analyst evaluates recommendations before any integration." [ref=e724]
+                        - cell "Recorded itemized deliveries; contracts excluded; all buyers; confirmed delivery labels only" [ref=e725]
+                        - cell "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10" [ref=e726]
+                        - cell "original_source_layers_v1_candidate_only" [ref=e727]
+                        - cell "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4" [ref=e728]
+                        - cell "OFFICIAL_LIVE_BULLETIN_UNAVAILABLE" [ref=e729]
+                        - cell "regional_decision_board_v2" [ref=e730]
+                        - cell "matched_regional_recorded_product_net_sales_v1" [ref=e731]
+                        - cell "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1" [ref=e732]
+                        - cell "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942" [ref=e733]
+                - paragraph [ref=e734]: Source-validated Gold financial/STL and reconciled recorded-product sales priorities are supported; optional detail failure remains unavailable. Region-specific matched months can differ; do not sum comparisons into a company result. Missing domain inputs remain unavailable; no company PHP, proxy, offline result or planning default is substituted. Research review is not publication, procurement execution or proof of operational benefit.
+```
+
+# Test source
+
+```ts
+  1  | import {test,expect} from '@playwright/test'
+  2  | import {readFile,writeFile} from 'node:fs/promises'
+  3  | import {signInToReadyDashboard} from './helpers/dashboard'
+  4  | const areas=['QUEZON','BATANGAS','CAVITE','LOWER CAVITE','LAGUNA','MARINDUQUE','ALBAY','CAM NORTE','CAM SUR']
+  5  | function csv(text:string){
+  6  |  const rows:string[][]=[];let row:string[]=[],cell='',quoted=false
+  7  |  for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if(c==='\n'&&!quoted){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=c}
+  8  |  if(cell||row.length){row.push(cell.replace(/\r$/,''));rows.push(row)}const header=rows.shift()!;header[0]=header[0].replace(/^\uFEFF/,'');return rows.map(r=>Object.fromEntries(header.map((h,i)=>[h,r[i]??''])))
+  9  | }
+  10 | test.use({trace:'off',video:'off'})
+  11 | for(const width of [1440,390])test(`all nine areas live history and native CSV acceptance ${width}`,async({page},info)=>{
+  12 |  test.setTimeout(240000);await page.setViewportSize({width,height:1000})
+  13 |  let data:any
+  14 |  page.on('response',async r=>{if(new URL(r.url()).pathname==='/api/sales/delivery-area-review'&&r.ok())data=await r.json()})
+  15 |  await signInToReadyDashboard(page);await page.evaluate(()=>(window as any).showPage('revenue'));await page.locator('[data-sales-output-tab="so1"]').click()
+  16 |  await expect(page.locator('#deliveryAreaOverviewStatus')).toContainText('9 confirmed delivery labels',{timeout:90000})
+  17 |  expect(data).toBeTruthy();await writeFile(info.outputPath('validated-api.json'),JSON.stringify(data,null,2))
+  18 |  await expect(page.locator('#deliveryAreaOverview tbody tr')).toHaveCount(9)
+  19 |  const initial=await page.locator('#deliveryAreaOverview tbody tr').evaluateAll(nodes=>nodes.map(n=>Array.from(n.querySelectorAll('td'),c=>c.textContent)))
+  20 |  expect(initial.map(r=>r[0])).toEqual(areas)
+  21 |  for(const row of initial){const own=data.area_months.filter((r:any)=>r.area===row[0]&&r.net_sales_php!==null).sort((a:any,b:any)=>a.period.localeCompare(b.period));expect(Number(row[5])).toBe(own.length);expect(row[3]).toBe(own[0].period);expect(row[4]).toBe(own.at(-1).period)}
+  22 |  const coverageEvent=page.waitForEvent('download');await page.locator('#deliveryAreaCoverageExport').click();const coverageFile=await coverageEvent;const coverageBytes=await readFile((await coverageFile.path())!);const coverage=csv(coverageBytes.toString('utf8'));expect(coverage).toHaveLength(9);expect(coverage.map(r=>r.area)).toEqual(areas);await writeFile(info.outputPath('coverage.csv'),coverageBytes)
+  23 |  await page.locator('.delivery-area-review').screenshot({path:info.outputPath(`all-areas-${width}.png`),style:'.topbar, nextjs-portal { visibility: hidden !important; }'})
+  24 |  for(const area of areas){
+  25 |    const button=page.getByRole('button',{name:'View '+area+' historical sales',exact:true});await button.focus();await page.keyboard.press('Enter')
+  26 |    await expect(page.locator('#deliveryArea')).toHaveValue(area);await expect(page.locator('#deliveryAreaPeer')).toHaveValue(area);await expect(page.locator('#deliveryAreaYear')).toHaveValue('history');await expect(page.locator('#deliveryArea')).toBeFocused()
+  27 |    const source=data.area_months.filter((r:any)=>r.area===area),eligible=source.filter((r:any)=>r.net_sales_php!==null)
+  28 |    await expect(page.locator('#deliveryAreaStatus')).toContainText(eligible.length+' common observed months')
+  29 |    const plotted=await page.locator('#deliveryAreaChart').evaluate(canvas=>{const c=(window as any).Chart.getChart(canvas);return {labels:c.data.labels,values:c.data.datasets[0].data,spanGaps:c.data.datasets[0].spanGaps}})
+  30 |    expect(plotted.spanGaps).toBe(false)
+  31 |    for(let i=0;i<plotted.labels.length;i++){const raw=source.find((r:any)=>r.period===plotted.labels[i]);expect(plotted.values[i]).toBe(raw?.net_sales_php==null?null:Number(raw.net_sales_php))}
+  32 |    const expected=eligible.reduce((s:number,r:any)=>s+Number(r.net_sales_php),0)
+  33 |    const shown=await page.locator('#deliveryAreaKpis dd').first().textContent();expect(Number(shown!.replace(/[^\d.-]/g,''))).toBeCloseTo(expected,2)
+  34 |    const event=page.waitForEvent('download');await page.locator('#deliveryAreaExport').click();const file=await event;const bytes=await readFile((await file.path())!);const exported=csv(bytes.toString('utf8'));expect(exported).toHaveLength(plotted.labels.length)
+  35 |    for(const r of exported){expect(r.area).toBe(area);const raw=source.find((v:any)=>v.period===r.period);expect(r.net_sales_php).toBe(raw?.net_sales_php??'');expect(r.supported_gross_profit_php).toBe(raw?.gross_profit_php??'');expect(r.paired_margin_revenue_php).toBe(raw?.margin_revenue_basis_php??'');expect(r.included_common_period).toBe(String(raw?.net_sales_php!=null));expect(r.included_matched_yoy).toBe('false');expect(r.display_year).toBe('history')}
+  36 |    await writeFile(info.outputPath(area.replaceAll(' ','_')+'.csv'),bytes)
+  37 |    await page.locator('#deliveryAreaYear').selectOption('2026');await page.locator('#deliveryAreaEnd').selectOption('9')
+  38 |    const current=source.filter((r:any)=>r.period>='2026-01'&&r.period<='2026-09'&&r.net_sales_php!==null)
+  39 |    await expect(page.locator('#deliveryAreaStatus')).toContainText(current.length+' common observed months')
+  40 |    if(!current.length)await expect(page.locator('#deliveryAreaKpis dd').first()).toHaveText('Unavailable')
+  41 |  }
+> 42 |  const scroll=page.locator('#deliveryAreaOverview').locator('..');await scroll.focus();await page.keyboard.press('End');expect(await scroll.evaluate(el=>el.scrollWidth>el.clientWidth?el.scrollLeft>0:true)).toBe(true)
+     |                                                                                                                                                                                                               ^ Error: expect(received).toBe(expected) // Object.is equality
+  43 |  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+  44 |  await page.route('**/api/sales/delivery-area-review',route=>route.fulfill({status:503,json:{code:'DELIVERY_AREA_UNAVAILABLE'}}));await page.locator('#deliveryAreaReload').click();await expect(page.locator('#deliveryAreaStatus')).toContainText('source unavailable');await expect(page.locator('#deliveryAreaOverview')).toBeEmpty();await expect(page.locator('#deliveryAreaCoverageExport')).toBeDisabled();await page.unroute('**/api/sales/delivery-area-review');await page.locator('#deliveryAreaReload').click();await expect(page.locator('#deliveryAreaOverview tbody tr')).toHaveCount(9,{timeout:90000})
+  45 | })
+  46 | 
+  47 | 
+```

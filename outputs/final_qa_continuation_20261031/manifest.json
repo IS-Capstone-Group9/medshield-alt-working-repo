@@ -1,0 +1,189 @@
+{
+  "time": "2026-10-31T10:17:30.265242+08:00",
+  "files": {
+    "cancellation-after.txt": {
+      "bytes": 1412,
+      "sha256": "5468fdb9a34f4d6a55b6b39d8c797b33fc6545719948adcc4e5b21e7b10a8962"
+    },
+    "cancellation-before.txt": {
+      "bytes": 715,
+      "sha256": "4615fa66275349b9957a1861fc6adca8ac40c3b06766bb75c7cb811081b5aa05"
+    },
+    "cancellation-final.txt": {
+      "bytes": 1870,
+      "sha256": "0fd84376a2517d3e974ccf03fbf5bff1b1f1eae4b6a8aaf636a73954b1ac8385"
+    },
+    "cancellation.json": {
+      "bytes": 2457,
+      "sha256": "639ea5ace07296b623e6d55d33e1f54bb1ceb84335376a61b1353e9bd27ab02c"
+    },
+    "checks.json": {
+      "bytes": 2726,
+      "sha256": "56fc628a0ea1c4080be4b06789456cdf741412ddec744f3cfe2f8557327506f6"
+    },
+    "diff-check.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final-services.json": {
+      "bytes": 331,
+      "sha256": "81d2bfc59ecaac5a7499f90559d8e992c7718d647b010dd2cf2e15d778505990"
+    },
+    "hook-contracts-final.txt": {
+      "bytes": 5861,
+      "sha256": "df2ebe35afe5f5dff914462b64ba7f59c84066defad247bcb29d7102bdd8b5c7"
+    },
+    "hook-contracts.txt": {
+      "bytes": 5766,
+      "sha256": "83439b2afbae8060b807034fc294b30834f32836c8465de0ee54f79d3e2ebc99"
+    },
+    "hook-lifecycle.json": {
+      "bytes": 7323,
+      "sha256": "b184f99c0ff6feeed8872da9b73c05c0ad3c3b0d82b1e8c43501bde1662fe020"
+    },
+    "identity.json": {
+      "bytes": 2143,
+      "sha256": "293e1e7a9042906978c530844e73e56886ba7e7d0138211a51b8d7e0e62d4f6f"
+    },
+    "incremental-source.patch": {
+      "bytes": 17137,
+      "sha256": "bb46750b7edeb8191ab2175faee7876ecf926b076d8ea15c8ed1da92d9cea06a"
+    },
+    "lint.txt": {
+      "bytes": 106,
+      "sha256": "56118c5a81fe023637d0299b415bb51228b40e5eb737e5cba7a167f108cfd91c"
+    },
+    "native-download-parity.json": {
+      "bytes": 689,
+      "sha256": "c45810a8c58a9948e12f5b6d044da378843ee4ae6181c3121dc8c2a108ffb43e"
+    },
+    "native-verification.json": {
+      "bytes": 477,
+      "sha256": "fd7982d923f623c7378a96654e57057569279776d73ce6f724beef7dc7560574"
+    },
+    "PLAN.md": {
+      "bytes": 2261,
+      "sha256": "64ae8f335b18258b1748c28a01c1d7417fe652e7770eea642fb8709d6431868c"
+    },
+    "README.md": {
+      "bytes": 10186,
+      "sha256": "69bc16440e1c11a6d089c7b22afcdbe5cd48c84f2a6956b6f05e40ecb40e9411"
+    },
+    "regional-contracts.txt": {
+      "bytes": 342,
+      "sha256": "1a98eb153a86d02b9faccc4f07f54052b4853b170f414257e985782589ca17ba"
+    },
+    "startup.json": {
+      "bytes": 7278,
+      "sha256": "cca5b677e1c70f9526a253e15d0f49b6e890696a2a46beaf655553fb5b6ba044"
+    },
+    "types.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "before/frontend/e2e/dashboard-runtime-lifecycle.cjs": {
+      "bytes": 7276,
+      "sha256": "103e258a2d9b1b8b9d48aecff21ca87c5036c36f91c91ee15329044b79a5757d"
+    },
+    "before/frontend/e2e/regional-forecast-contracts.cjs": {
+      "bytes": 7003,
+      "sha256": "3db53abe010a4a243e61528bb43a1ef6183e8f875be005148a341a09279f4ec8"
+    },
+    "before/frontend/hooks/use-dashboard-runtime.ts": {
+      "bytes": 11632,
+      "sha256": "9e3cc7ee722b3a8fb23fb32f80c672abf64fff0a27c69c25377d4ed9e15b1f81"
+    },
+    "before/frontend/services/api/api-client.ts": {
+      "bytes": 2308,
+      "sha256": "46995616fd6ad2df814ac9f1c4d8540d5d97e18d3d5d6d8fdfbafd96948a1a35"
+    },
+    "before/frontend/services/api/dashboard-interactions.ts": {
+      "bytes": 18658,
+      "sha256": "04877a2842b67ef431699f52f51fab5972fe1176822cee82f9d3c2858003198b"
+    },
+    "before/frontend/services/api/dashboard.service.ts": {
+      "bytes": 4097,
+      "sha256": "c8a05233541da62d1c78a99807456e49a344389f813cea55a14ebcd1e859410c"
+    },
+    "before/frontend/services/api/regional-forecast-research.ts": {
+      "bytes": 18968,
+      "sha256": "8a70260a2b73134fe6de780df975e5412cad786a97ecc4aadd06a628f6608617"
+    },
+    "native/desktop-products.jpg": {
+      "bytes": 172772,
+      "sha256": "ff27c89e303f4fac0b95b7067c8f7df43132a0d157f6fd63bc48a70647746e6e"
+    },
+    "native/final-clean-planning.jpg": {
+      "bytes": 88107,
+      "sha256": "e360ebd6bfe05162ac5728a42bda7c8de0f8806aa681a642d1b9c8968b5518de"
+    },
+    "native/final-state.json": {
+      "bytes": 234,
+      "sha256": "90f3526390eb1cd1ac35ee95327a9b9aca5bb73f9ad66f312f2db2815fbd2eaf"
+    },
+    "native/layout-audit.json": {
+      "bytes": 25274,
+      "sha256": "e9d07012a73cce000835377e0ab742c1130e8a0e48d3239ea43776f85293fcf7"
+    },
+    "native/pending-route-away.json": {
+      "bytes": 265,
+      "sha256": "6ba33447b892d5a784912c4f6d2e39a7de65c4eba1474ca9180be724a6970360"
+    },
+    "native/phone-commercial-scroll.json": {
+      "bytes": 142,
+      "sha256": "b67f6c547a84e00dc9267e02ccc98984c89c81c26cfae1962b8eba469922bcdc"
+    },
+    "native/phone-dialog.json": {
+      "bytes": 500,
+      "sha256": "544fe421ff66e2fafa1b985724a722073c1d590b1068828bada1e4259b14a84e"
+    },
+    "native/phone-help.jpg": {
+      "bytes": 34525,
+      "sha256": "f0ace88e59f6f058f56fc447dc8bb953df076367ee435c1f68cf318ba7877ab5"
+    },
+    "native/phone-products.jpg": {
+      "bytes": 4433,
+      "sha256": "8a5654154b9f25e5f63425a2b2542ee2017ed20f1eca61fcc5b798f84ff6e6d1"
+    },
+    "native/planning-pending-invalidation.json": {
+      "bytes": 231,
+      "sha256": "ecff8cd7a7de51f8d810397339a28c6a42c02d7b9ed3481d100b4471c346f974"
+    },
+    "native/planning-recovered-dom.txt": {
+      "bytes": 16231,
+      "sha256": "b3a878e5b83014e5870e3d3d27e4c660c96728603fd3a9f23fb3ef59475e2e71"
+    },
+    "native/planning-recovered.csv": {
+      "bytes": 5951,
+      "sha256": "0f800a661fbeaa3c7f66f43270c04ee5e3ef58cdb04ed6fdbd4929c6b6cabc4e"
+    },
+    "native/regional-recovered.csv": {
+      "bytes": 5835,
+      "sha256": "ca35acdea7010cf049d847635d384751af2b8d537f6f882b593d6001a38ab2cb"
+    },
+    "native/regional-source.txt": {
+      "bytes": 570,
+      "sha256": "2ad2ca335f1dea3cf2279b8aef2928b1f83c7180fea278de340b87a6051817c4"
+    },
+    "native/remount.json": {
+      "bytes": 117,
+      "sha256": "14649f814a8cdaee67f86e65a0b67e1e60b31f901e1303b7d9f6837329676779"
+    },
+    "native/route-away-settled.txt": {
+      "bytes": 2411,
+      "sha256": "058782e2b6c18f1c686b34a36aaf1afead9ab79576ad11633610cc4c319beb50"
+    },
+    "native/selector-keyboard.json": {
+      "bytes": 146,
+      "sha256": "fae1d6cabbb7f3ca02e94293da75026d8a55690fcecbc39792a58b42e1c5943b"
+    },
+    "native/settled-audit.json": {
+      "bytes": 12509,
+      "sha256": "0b2b6a2bebc95d0a91352f658c05779920a70a1ac6d61aa6244dd191276eb603"
+    },
+    "native/tablet-planning.jpg": {
+      "bytes": 91439,
+      "sha256": "99a2c39ad356ebbe1c9dc23ee6a8f624dc2dc9d82b3de770412e90e6f0e9081d"
+    }
+  }
+}

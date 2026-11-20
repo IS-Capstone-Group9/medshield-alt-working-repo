@@ -1,0 +1,34 @@
+{
+ "status": "RETROSPECTIVE_DESCRIPTIVE_NOT_PROSPECTIVE_ACCURACY",
+ "inputs_sha256": {
+  "outputs/model_error_comparison_20261105/cases.json": "1f030f785b21416d48c21c0b74a71e0d80675696ecdc135cad637f9fdfbbea58",
+  "outputs/model_error_comparison_20261105/model-metrics.csv": "cc7922da81000c0216a6b13cb504e4a62c1257b79b2fcf0e1d9e518670de4522",
+  "outputs/local_data_model_validation_20261105/source-area.json": "6ea864f2d24aefb399b75a817011d8ca05ce795d9e65d45756e00013aec249ab",
+  "outputs/model_accuracy_run_20261106/results.json": "3bb16ada4e4397b6d6ef786b309a73496c3afe01b57dac0587065801657ff084"
+ },
+ "unavailable_cases": {
+  "CALABARZON_PHP|prophet_cp0.01_sp0.1": 90,
+  "CALABARZON_PHP|prophet_cp0.01_sp1.0": 90,
+  "CALABARZON_PHP|prophet_cp0.01_sp10.0": 90,
+  "CALABARZON_PHP|prophet_cp0.05_sp0.1": 90,
+  "CALABARZON_PHP|prophet_cp0.05_sp1.0": 90,
+  "CALABARZON_PHP|prophet_cp0.05_sp10.0": 90,
+  "CALABARZON_PHP|prophet_cp0.1_sp0.1": 90,
+  "CALABARZON_PHP|prophet_cp0.1_sp1.0": 90,
+  "CALABARZON_PHP|prophet_cp0.1_sp10.0": 90,
+  "company_PHP|prophet_cp0.01_sp0.1": 90,
+  "company_PHP|prophet_cp0.01_sp1.0": 90,
+  "company_PHP|prophet_cp0.01_sp10.0": 90,
+  "company_PHP|prophet_cp0.05_sp0.1": 90,
+  "company_PHP|prophet_cp0.05_sp1.0": 90,
+  "company_PHP|prophet_cp0.05_sp10.0": 90,
+  "company_PHP|prophet_cp0.1_sp0.1": 90,
+  "company_PHP|prophet_cp0.1_sp1.0": 90,
+  "company_PHP|prophet_cp0.1_sp10.0": 90
+ },
+ "row_counts": {
+  "forecast": 425,
+  "rolling": 120,
+  "abc": 28
+ }
+}

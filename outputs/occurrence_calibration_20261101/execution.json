@@ -1,0 +1,38 @@
+{
+  "recorded_at": "2026-11-01T22:56:27.519674+08:00",
+  "timezone": "Asia/Manila",
+  "working_tree": "Unrelated edits preserved; exact study identified by registration hashes",
+  "commands": [
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_occurrence_calibration -v",
+      "result": "PASS_BEFORE_REGISTRATION",
+      "tests": 7
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_occurrence_calibration --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --panel outputs/product_occurrence_20261101/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/occurrence_calibration_20261101/study",
+      "result": "REGISTERED_BEFORE_BASE_CACHE_AND_CALIBRATION"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_occurrence_calibration --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --panel outputs/product_occurrence_20261101/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/occurrence_calibration_20261101/study",
+      "result": "EXECUTED_NO_NEW_CANDIDATE_QUALIFIES",
+      "base_cache": 69,
+      "points": 240,
+      "groups": 24,
+      "failures": 0
+    },
+    {
+      "command": "python -X utf8 outputs/occurrence_calibration_20261101/verify.py",
+      "result": "PASS",
+      "checks": 17767,
+      "rebuilt_product_states": 161413
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_occurrence_calibration services.tests.test_report_forecast_metrics -v",
+      "result": "PASS",
+      "tests": 10
+    }
+  ],
+  "fresh_provider_source_custody_or_prospective_verification": false,
+  "runtime_source_model_default_publication_paper_or_score_changed": false,
+  "subagents": false
+}

@@ -1,0 +1,408 @@
+{
+  "status": "PASS",
+  "numeric_tolerance": "max(1e-7, 1e-12*abs(original)); exact booleans/case counts",
+  "field_assertions": 84697,
+  "differences": [],
+  "jobs": [
+    {
+      "job": "large_document_split_20261111__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "accuracy_round2_20261111__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "accuracy_round2_20261111__day15_retry",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "category_disease_test_20261115__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "surge_preparedness_20261117__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "weather_prediction_tests_20261117__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "new_prediction_targets_20261117__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "readiness_sizing_20261115__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "large_order_profile_20261115__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "demand_profile_20261115__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "diagnostic_breakdowns_20261115__run",
+      "field_parity": true,
+      "byte_identical": false,
+      "original_preserved": true
+    },
+    {
+      "job": "unusual_months_20261115__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "product_survival_20261115__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "family_rerun_20261111__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "benefit_sensitivity_20261117__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "model_accuracy_run_20261106__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "model_accuracy_run_20261106__run_intervals",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "forecast_second_chance_20261118__run",
+      "field_parity": true,
+      "byte_identical": true,
+      "original_preserved": true
+    },
+    {
+      "job": "sarima_comparison_20261118__run",
+      "field_parity": true,
+      "byte_identical": false,
+      "original_preserved": true
+    }
+  ],
+  "methods": {
+    "split_total": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "large_document_split_20261111__run"
+      ],
+      "result_sha256": "4dc15c7259b4d27c07748938e99ad4e2bdac28a773f69e8afb31914191844aae"
+    },
+    "day15": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "accuracy_round2_20261111__run"
+      ],
+      "result_sha256": "bfcb2971386b8351b2f7a8e728002c592b65576eeb7cf36aa57a4475ce9512f5"
+    },
+    "day20": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "accuracy_round2_20261111__run"
+      ],
+      "result_sha256": "bfcb2971386b8351b2f7a8e728002c592b65576eeb7cf36aa57a4475ce9512f5"
+    },
+    "unit_forecasts": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "accuracy_round2_20261111__run"
+      ],
+      "result_sha256": "bfcb2971386b8351b2f7a8e728002c592b65576eeb7cf36aa57a4475ce9512f5"
+    },
+    "category_link": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "category_disease_test_20261115__run"
+      ],
+      "result_sha256": "01094be72c4992143972788d99afde626640108014d151b0aff9f576813e09ba"
+    },
+    "surge_alerts": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "surge_preparedness_20261117__run"
+      ],
+      "result_sha256": "bc4bdb3660bbdfc14aed5a602e7329a0e74c32390ebd7b3186ab5221fd3a5a60"
+    },
+    "risk_calendar": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "surge_preparedness_20261117__run"
+      ],
+      "result_sha256": "bc4bdb3660bbdfc14aed5a602e7329a0e74c32390ebd7b3186ab5221fd3a5a60"
+    },
+    "weather_ranges": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "weather_prediction_tests_20261117__run"
+      ],
+      "result_sha256": "d595b9f7ec9d23e49f2a2b1b7112eadef8627342717ea237a8bc3c6a54c5da2a"
+    },
+    "typhoon_disruption": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "weather_prediction_tests_20261117__run"
+      ],
+      "result_sha256": "d595b9f7ec9d23e49f2a2b1b7112eadef8627342717ea237a8bc3c6a54c5da2a"
+    },
+    "segment_chance": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "new_prediction_targets_20261117__run"
+      ],
+      "result_sha256": "50c331b8e4b2b353d08c60265dd7c0edccb6e6f7ff924d675d13387b6caadd1f"
+    },
+    "product_survival": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "new_prediction_targets_20261117__run"
+      ],
+      "result_sha256": "50c331b8e4b2b353d08c60265dd7c0edccb6e6f7ff924d675d13387b6caadd1f"
+    },
+    "government_range": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "new_prediction_targets_20261117__run"
+      ],
+      "result_sha256": "50c331b8e4b2b353d08c60265dd7c0edccb6e6f7ff924d675d13387b6caadd1f"
+    },
+    "late_reorder": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "new_prediction_targets_20261117__run"
+      ],
+      "result_sha256": "50c331b8e4b2b353d08c60265dd7c0edccb6e6f7ff924d675d13387b6caadd1f"
+    },
+    "readiness_reserve": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "readiness_sizing_20261115__run"
+      ],
+      "result_sha256": "541f9b46eef858ace2bf14f5641aff2c8e36fc8024a8c1161a258bcd210559a5"
+    },
+    "large_frequency": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "large_order_profile_20261115__run"
+      ],
+      "result_sha256": "40d37d2df457ca9c699b8ad23342c0d54a9f20c971626d085dbf85f541c2de70"
+    },
+    "large_range": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "large_order_profile_20261115__run"
+      ],
+      "result_sha256": "40d37d2df457ca9c699b8ad23342c0d54a9f20c971626d085dbf85f541c2de70"
+    },
+    "calendar_timing": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "large_order_profile_20261115__run"
+      ],
+      "result_sha256": "40d37d2df457ca9c699b8ad23342c0d54a9f20c971626d085dbf85f541c2de70"
+    },
+    "demand_profile": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "demand_profile_20261115__run"
+      ],
+      "result_sha256": "edfb1299ee5e822149e87db1604644b0da455147f76da70688dbdd1c3f922ae6"
+    },
+    "margin_bridge": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "diagnostic_breakdowns_20261115__run"
+      ],
+      "result_sha256": "c908305eaf550c98808c4f782572ab027e610ec5ef635f3de144bd9de8059e62"
+    },
+    "unusual_months": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "unusual_months_20261115__run"
+      ],
+      "result_sha256": "6b6a50df071ebbe1b9b409e0afb0bb96b22698ed7355ae22f436602816c6cd96"
+    },
+    "early_signal": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "product_survival_20261115__run"
+      ],
+      "result_sha256": "27294e30b0ea573dad04f07404c05d7c5c5701b79aa00fc05db3a6b8f18772a9"
+    },
+    "family_classes": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "family_rerun_20261111__run"
+      ],
+      "result_sha256": "23c3a4a03183748a2dc3c0bee070a67d4206cbfb6db8a1de0b16d0ca6c7103a1"
+    },
+    "family_safety": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "family_rerun_20261111__run"
+      ],
+      "result_sha256": "23c3a4a03183748a2dc3c0bee070a67d4206cbfb6db8a1de0b16d0ca6c7103a1"
+    },
+    "tsb": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "family_rerun_20261111__run"
+      ],
+      "result_sha256": "23c3a4a03183748a2dc3c0bee070a67d4206cbfb6db8a1de0b16d0ca6c7103a1"
+    },
+    "order_up_to": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "benefit_sensitivity_20261117__run"
+      ],
+      "result_sha256": "fc9eff6679fb0d9aabfc20c92c440341302fc135568d1afadf32b3062cc52277"
+    },
+    "mean6_reference": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "model_accuracy_run_20261106__run"
+      ],
+      "result_sha256": "3bb16ada4e4397b6d6ef786b309a73496c3afe01b57dac0587065801657ff084"
+    },
+    "simple_benchmarks": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "model_accuracy_run_20261106__run"
+      ],
+      "result_sha256": "3bb16ada4e4397b6d6ef786b309a73496c3afe01b57dac0587065801657ff084"
+    },
+    "hierarchical": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "model_accuracy_run_20261106__run"
+      ],
+      "result_sha256": "3bb16ada4e4397b6d6ef786b309a73496c3afe01b57dac0587065801657ff084"
+    },
+    "company_intervals": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "model_accuracy_run_20261106__run_intervals"
+      ],
+      "result_sha256": "f3327cb3298a083f1306c31195d1432a3bbc4f91d7cdaae99711b0844f7df3f2"
+    },
+    "ml_benchmarks": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "forecast_second_chance_20261118__run"
+      ],
+      "result_sha256": "c576e84d82d77747905cf313d074bd5b1325f85f6583b837d972620ed163ca74"
+    },
+    "seasonal_naive": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "forecast_second_chance_20261118__run"
+      ],
+      "result_sha256": "c576e84d82d77747905cf313d074bd5b1325f85f6583b837d972620ed163ca74"
+    },
+    "sarima": {
+      "status": "fresh_historical_backtest",
+      "detail": "Original fixed historical specification executed again in an isolated output directory; original result retained. No untouched new-month validation.",
+      "jobs": [
+        "sarima_comparison_20261118__run"
+      ],
+      "result_sha256": "ab535fc404a8c5ae63bfdb01bb6b102abd1eb4c132948e339adf8cefb880bda0"
+    },
+    "abc_classifiers": {
+      "status": "fresh_historical_refits",
+      "detail": "Original XGBoost development fits, both frozen XGBoost comparator refits, and logistic/history comparison executed on the original protocol partitions. Predictions reconciled to retained cases.",
+      "jobs": [
+        "abc-refit",
+        "abc-comparator-refit",
+        "same-case-refit"
+      ]
+    },
+    "volatility_ranges": {
+      "status": "fresh_historical_backtest",
+      "detail": "Fixed PD3 functions recalculated all 15 cells; the aggregate guard and failed pre-2026 sensitivity are both retained.",
+      "jobs": [
+        "interval-replay"
+      ]
+    },
+    "signals": {
+      "status": "raw_reconstruction_unavailable",
+      "detail": "Only a retained exploratory Markdown result is available. Transcription/hash checks pass; a fresh raw-data association backtest cannot be claimed.",
+      "jobs": []
+    },
+    "registered_ets_blend_growth": {
+      "status": "pending_new_months",
+      "detail": "Fresh Gold calendar ends September 2026. Frozen R1/R2/R4/R5 pending guards executed: 0/12 unseen months; R3/R6 also cannot score new targets. No synthetic future results.",
+      "jobs": [
+        "queue-status"
+      ]
+    }
+  }
+}

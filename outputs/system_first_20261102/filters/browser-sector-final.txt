@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+(node:25352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent (7.2s)
+
+
+  1) [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#overviewSectorControls')
+    Expected substring: "Totals use recorded delivery dates"
+    Received string:    "Recorded data · 2017–2025Itemized · Government · All Time · 2017–2025 · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.Buyer mapping · Review pendingData and buyer mapping notesTotals use the client-provided sales records. Recorded sales and profit month counts are shown in the values tables. The study includes January–September 2026 only; missing observations remain unavailable, not zero. Recorded coverage does not establish complete company sales.Buyer assignments are proposed and review pending. Geographic labels such as Quezon and Batangas currently map to Private; this does not verify individual buyer ownership. Original and adjusted-source records retain their provenance."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('#overviewSectorControls')
+        13 × locator resolved to <section class="" id="overviewSectorControls" aria-label="Overview buyer sector and study scope">…</section>
+           - unexpected value "Recorded data · 2017–2025Itemized · Government · All Time · 2017–2025 · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.Buyer mapping · Review pendingData and buyer mapping notesTotals use the client-provided sales records. Recorded sales and profit month counts are shown in the values tables. The study includes January–September 2026 only; missing observations remain unavailable, not zero. Recorded coverage does not establish complete company sales.Buyer assignments are proposed and review pending. Geographic labels such as Quezon and Batangas currently map to Private; this does not verify individual buyer ownership. Original and adjusted-source records retain their provenance."
+
+
+      66 |   await expect(page.locator('#overviewTrendValues')).toContainText('2018')
+      67 |   await expect(page.locator('#overviewSectorControls')).toContainText('Quezon and Batangas currently map to Private')
+    > 68 |   await expect(page.locator('#overviewSectorControls')).toContainText('Totals use recorded delivery dates')
+         |                                                         ^
+      69 |   await expect(page.locator('#overviewSectorControls')).not.toContainText('Partial')
+      70 |   await page.selectOption('#overviewBuyerSector','Government')
+      71 |   await expect(page.locator('#kpiOverviewTotalRevenue')).toHaveText('₱400')
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sector-overview.spec.ts:68:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\system_first_20261102\filters\browser-sector-final\sector-overview-recorded-s-e64b5-denominator-remain-coherent-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser-sector-final\sector-overview-recorded-s-e64b5-denominator-remain-coherent-chromium\error-context.md
+
+  1 failed
+    [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent 

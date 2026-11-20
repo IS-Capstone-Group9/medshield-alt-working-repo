@@ -123,6 +123,27 @@ same accessibility and viewport assertions. Raw evidence is in the local
 temporary directory named medshield-ui-qa-20261110-797e5fd3.
 See [Testing](TESTING.md#dashboard-presentation-qa--10-november-2026).
 
+## Residual review — 14 November 2026
+
+The five partial labels above retain their 10 November measurement history.
+A follow-up source review found no additional defect in those implemented
+behaviors: C3's 40px gain was an estimate; C8 retains the signed adjustment
+series needed to explain net sales; T3/T10's inherited 39px header meets the
+40px target while keeping an accurate two-line denominator; T8 removes forced
+uppercase without recasing authored labels or acronyms. These are retained
+presentation choices rather than a reason for further data or text removal.
+The relevant product/typography source matched the subsequently verified
+production snapshot. This review is not a new product-table measurement or
+human acceptance.
+
+The follow-up did reproduce a separate issue: Forecast select labels were
+clipped at several widths, including desktop. Its controls now use a buyer
+scope row followed by four, two or one select columns. The delivered-unit label
+keeps its eligibility condition in shorter wording. A new regression fails on
+the prior layout and passes after the change; live font/width measurements at
+320, 390, 540, 824, 1024 and 1440px find no clipped current options or document
+overflow. See [current checks](TESTING.md#forecast-control-label-fit--14-november-2026).
+
 ## Risks
 
 - **Global control and chart defaults** touch every panel. Existing Playwright pins on sizes or colours may need

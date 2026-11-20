@@ -1,0 +1,16 @@
+
+> medshield-frontend@0.1.0 dev
+> next dev
+
+▲ Next.js 16.4.2 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.20.124:3000
+- Environments: .env.development.local, .env.local
+✓ Ready in 2.9s
+✓ Running next.config.mjs took 93ms
+
+ GET /login 200 in 2.1s (next.js: 1215ms, proxy.ts: 459ms, application-code: 467ms)
+ GET / 200 in 2.2s (next.js: 415ms, proxy.ts: 1301ms, application-code: 520ms)
+ GET / 200 in 371ms (next.js: 59ms, proxy.ts: 245ms, application-code: 68ms)
+ GET / 200 in 197ms (next.js: 12ms, proxy.ts: 117ms, application-code: 68ms)
+ GET / 200 in 491ms (next.js: 13ms, proxy.ts: 421ms, application-code: 56ms)

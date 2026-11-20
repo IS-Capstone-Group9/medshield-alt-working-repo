@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "name": "medshield-backend",
+  "dependencies": {
+    "express": {
+      "version": "4.22.3",
+      "resolved": "https://registry.npmjs.org/express/-/express-4.22.3.tgz",
+      "overridden": false,
+      "dependencies": {
+        "body-parser": {
+          "version": "1.20.9",
+          "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-1.20.9.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}

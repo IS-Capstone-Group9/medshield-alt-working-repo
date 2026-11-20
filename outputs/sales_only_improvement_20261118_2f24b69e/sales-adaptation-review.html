@@ -1,0 +1,110 @@
+<div id="sales-adaptation-review">
+  <style>
+    #sales-adaptation-review { display: grid; gap: calc(var(--font-size-base) * 1); color: var(--foreground); }
+    #sales-adaptation-review .source-line { color: var(--muted-foreground); }
+    #sales-adaptation-review .metric-table { min-width: 530px; }
+    #sales-adaptation-review .monthly-table { min-width: 570px; }
+    #sales-adaptation-review .control-block { display: grid; gap: calc(var(--font-size-base) * .5); }
+    #sales-adaptation-review .difference { font-variant-numeric: tabular-nums; }
+  </style>
+  <h2>Sales-only model comparison</h2>
+  <div class="source-line text-small">Routine net sales (PHP), calendar lead 1. Jan 2024–Sep 2026, 33 previously inspected months. Source: retained Gold capture, fact v0.</div>
+  <div>Full numerical acceptance rule: 0 of 4 model families pass. New accepted months: 0.</div>
+  <div class="table-responsive">
+    <table class="table table-sm metric-table" aria-label="Development-selected settings and same-target historical errors">
+      <thead><tr><th>Method and selected setting</th><th class="text-end">Assessment WAPE (%)</th><th class="text-end">Assessment bias (%)</th><th class="text-end">Development WAPE (%)</th></tr></thead>
+      <tbody id="adaptation-selected"></tbody>
+    </table>
+  </div>
+  <div class="source-line text-small">Settings selected using 2022–2023 WAPE only. Overall development choice: recent-weighted mean. Operational reference: mean_6.</div>
+  <details>
+    <summary>All nine fixed settings and reference</summary>
+    <div class="table-responsive">
+      <table class="table table-sm metric-table" aria-label="All tested settings, including unselected configurations">
+        <thead><tr><th>Configuration</th><th class="text-end">Assessment WAPE (%)</th><th class="text-end">Development WAPE (%)</th><th>Development selection</th></tr></thead>
+        <tbody id="adaptation-all"></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary>Inspect all 33 monthly forecast errors</summary>
+    <div class="control-block">
+      <div class="viz-controls">
+        <label class="form-label" for="adaptation-method">Development-selected family setting
+          <select class="form-select" id="adaptation-method"></select>
+        </label>
+      </div>
+      <div id="adaptation-status" class="difference" aria-live="polite"></div>
+      <div class="table-responsive">
+        <table class="table table-sm monthly-table" aria-label="Actual and one-month forecasts with signed error in Philippine pesos">
+          <thead><tr><th>Target month</th><th class="text-end">Actual PHP</th><th class="text-end">mean_6 PHP</th><th class="text-end">Selected forecast PHP</th><th class="text-end">Forecast − actual PHP</th></tr></thead>
+          <tbody id="adaptation-months"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+  <script type="application/json" id="adaptation-data">{"periods":["2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"actual":[2124201.87,1079764.41,2060009.79,1929517.02,1848212.32,1919318.16,2519509.11,2021858.08,1935311.57,1405131.23,1088480,1780098.76,1933622.78,4371550,1982968.5,2046629.37,2963818.65,3708155.51,2328137.81,2821956.69,8963670.67,3466033.91,3168364.81,7357947.05,1906192.71,4868271.52,4362032.64,4853985.45,4300111.69,6043736.3,9515099.62,8632743.34,11347453.12],"reference":[1806897.925,1771418.4866666666,1520041.405,1624545.9366666665,1677441.8733333333,1656242.6516666666,1826837.2616666667,1892721.8016666668,2049737.4133333333,2028954.3766666667,1941556.745,1814934.6916666667,1791731.4583333333,1694083.7366666666,2085699.0566666666,2093641.8783333332,2200558.235,2513114.6766666668,2834457.4683333333,2900209.973333333,2641944.4216666664,3805394.783333333,4041962.2066666665,4076053.233333333,4684351.823333333,4614027.64,4955080.111666666,4188140.44,4419465.696666666,4608090.176666667,4389055.051666667,5657206.203333333,6284618.173333333],"configurations":[{"id":"mean_6","family":"Reference","selected":true,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":46.83368771499704,"bias_pct":13.61680584145709,"mae_php":1631261.0079166668,"rmse_php":1883452.0963250115},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":32.67322154460353,"bias_pct":-20.026822266680977,"mae_php":1214393.293030303,"rmse_php":2024049.397594401},"predictions":[1806897.925,1771418.4866666666,1520041.405,1624545.9366666665,1677441.8733333333,1656242.6516666666,1826837.2616666667,1892721.8016666668,2049737.4133333333,2028954.3766666667,1941556.745,1814934.6916666667,1791731.4583333333,1694083.7366666666,2085699.0566666666,2093641.8783333332,2200558.235,2513114.6766666668,2834457.4683333333,2900209.973333333,2641944.4216666664,3805394.783333333,4041962.2066666665,4076053.233333333,4684351.823333333,4614027.64,4955080.111666666,4188140.44,4419465.696666666,4608090.176666667,4389055.051666667,5657206.203333333,6284618.173333333],"guard":null},{"id":"recent_weighted_6","family":"Recent-weighted mean","selected":true,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":45.06692954870552,"bias_pct":10.251653670858126,"mae_php":1569723.1737698412,"rmse_php":1855100.7879041024},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":32.544559523929514,"bias_pct":-16.837663721093723,"mae_php":1209611.202756133,"rmse_php":1920378.2435266292},"predictions":[1595818.4261904762,1686476.696190476,1488861.2457142856,1643137.927142857,1730272.5223809523,1779064.0785714285,1854228.5095238094,2052134.751904762,2089030.8314285714,2056337.7333333332,1878102.5485714283,1634366.3357142855,1624413.2123809524,1664953.59,2429943.950952381,2400592.3633333333,2387160.218095238,2605234.6223809524,2946674.8604761907,2802012.100952381,2779654.02,4585861.51952381,4488901.2700000005,4239302.0138095245,5176985.9614285715,4383226.214761905,4455867.323333333,4286425.188571428,4476666.62,4442565.475238095,4852750.0819047615,6317334.244285714,7167487.711904761],"guard":{"passes":false,"paired_difference_90_pct_interval_php":[-136465.67913383822,104939.52546176051],"half_absolute_error_differences_php":[798585.7897619042,-956394.7688095211],"bias_guard":false,"paired_guard":false,"both_halves_guard":false,"monthly_wins":17}},{"id":"ses_0.2","family":"Exponential smoothing","selected":true,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":46.017719719846355,"bias_pct":11.634056079478475,"mae_php":1602840.081888008,"rmse_php":1828448.2010154747},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":32.79706744968176,"bias_pct":-20.078317835365276,"mae_php":1218996.3786578085,"rmse_php":2034762.3180338037},"predictions":[2321596.7080508694,2282117.7404406955,2041647.0743525566,2045319.6174820454,2022159.0979856364,1987369.7423885092,1973759.4259108074,2082909.362728646,2070699.106182917,2043621.5989463336,1915923.525157067,1750434.8201256536,1756367.608100523,1791818.6424804186,2307764.913984335,2242805.6311874683,2203570.3789499747,2355620.0331599796,2626127.128527984,2566529.264822387,2617614.74985791,3886825.9338863282,3802667.529109063,3675806.985287251,4412234.998229802,3911026.5405838415,4102475.5364670735,4154386.957173659,4294306.655738927,4295467.662591143,4645121.390072914,5619117.036058331,6221842.296846665],"guard":{"passes":false,"paired_difference_90_pct_interval_php":[-43479.62840866067,49445.62719753808],"half_absolute_error_differences_php":[-413156.5047687702,565058.330476454],"bias_guard":false,"paired_guard":false,"both_halves_guard":false,"monthly_wins":16}},{"id":"ses_0.5","family":"Exponential smoothing","selected":false,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":46.571583677542364,"bias_pct":7.263004275620998,"mae_php":1622131.6799226974,"rmse_php":1934488.0818079838},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":34.05871689348129,"bias_pct":-13.46360018379565,"mae_php":1265889.1719079008,"rmse_php":1911022.3560494874},"predictions":[1420271.3644155269,1772236.6172077635,1426000.5136038817,1743005.151801941,1836261.0859009705,1842236.7029504853,1880777.4314752426,2200143.270737621,2111000.6753688105,2023156.1226844052,1714143.6763422026,1401311.8381711012,1590705.2990855505,1762164.0395427751,3066857.019771388,2524912.759885694,2285771.064942847,2624794.857471423,3166475.1837357115,2747306.496867856,2784631.5934339277,5874151.131716964,4670092.5208584815,3919228.665429241,5638587.85771462,3772390.28385731,4320330.901928655,4341181.770964327,4597583.610482164,4448847.6502410825,5246291.975120541,7380695.79756027,8006719.568780135],"guard":null},{"id":"ses_0.8","family":"Exponential smoothing","selected":false,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":48.142504623824095,"bias_pct":4.465707198024283,"mae_php":1676848.321110198,"rmse_php":2091678.0887421903},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":36.956013507036644,"bias_pct":-9.897510996743796,"mae_php":1373575.4485922444,"rmse_php":2067524.0238057638},"predictions":[1097645.5929594561,1918890.6145918914,1247589.650918378,1897525.7621836758,1923118.7684367353,1863193.6096873472,1908093.2499374694,2397225.937987494,2096931.651597499,1967635.5863194996,1517632.1012638998,1174310.42025278,1658941.092050556,1878686.4424101114,3872977.288482022,2360970.257696404,2109497.547539281,2792954.4295078563,3525115.293901571,2567533.306780314,2771072.0133560626,7725150.938671213,4317857.315734243,3398263.311146849,6566010.30222937,2838156.2284458736,4462248.461689174,4382075.804337834,4759603.520867567,4392010.056173514,5713391.051234703,8754757.90624694,8657146.253249388],"guard":null},{"id":"bias_mean6_6","family":"Residual-corrected mean","selected":true,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":46.508241403843236,"bias_pct":9.798255434539078,"mae_php":1619925.4094733798,"rmse_php":2068088.3857480483},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":35.855584345754764,"bias_pct":-13.987382333630903,"mae_php":1332674.866104798,"rmse_php":1972155.5884653893},"predictions":[989941.3864583333,1045591.6841666665,936397.201875,1046833.7470833332,1320564.2819444444,1499576.8577777778,1977576.4769444445,2106022.334166667,2399836.3383333334,2269987.5969444443,2027790.9269444444,1730527.6749999998,1657672.535,1468228.058888889,2284565.043055556,2294457.0791666666,2497508.5422222223,3054120.8477083333,3412731.0841666665,3474496.6870833333,2845941.961944444,4542774.366041667,4822277.261875,4899699.222083333,5624202.984791666,5536402.539722222,5904708.178333333,4013469.2469444443,4412328.8175,4726660.529166667,4199917.455277778,6785435.887222222,7689580.458958332],"guard":{"passes":false,"paired_difference_90_pct_interval_php":[-79479.41223348057,258023.05342550506],"half_absolute_error_differences_php":[3090360.995138889,812930.9163194452],"bias_guard":false,"paired_guard":false,"both_halves_guard":false,"monthly_wins":11}},{"id":"bias_mean6_12","family":"Residual-corrected mean","selected":false,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":47.84534536946084,"bias_pct":15.121318965390403,"mae_php":1666497.9872280092,"rmse_php":1987712.0797510229},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":34.624062904944346,"bias_pct":-15.397534056847084,"mae_php":1286901.8658543772,"rmse_php":1900509.5988131063},"predictions":[1350279.02125,1061156.6840277775,936397.201875,1046833.7470833332,1092023.140625,1139574.1893749998,1372620.3633333333,1434704.265625,1717508.141111111,1830200.4191666667,1806235.040277778,1694398.286388889,1800071.6043055556,1687806.1640277777,2360181.512361111,2314566.0888888887,2392150.4795833332,2754081.085277778,3153087.6540277777,3118924.200138889,2843376.1849999996,4542774.366041667,4803445.167083333,4835826.139444444,5624202.984791666,5406857.155555556,5545974.428611111,4738175.014027778,5028905.063888889,5143978.342083333,4944993.657916667,6682508.495138889,7564403.000138888],"guard":null},{"id":"local_ridge_1","family":"Local-scale Ridge","selected":false,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":56.580854932597966,"bias_pct":26.499580769935072,"mae_php":1970763.9297552228,"rmse_php":2253479.047976303},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":33.14676958242661,"bias_pct":-12.261251646553651,"mae_php":1231994.0539554216,"rmse_php":1877894.25291853},"predictions":[1976396.7858662081,2239401.9459003503,1384566.8849173787,1995175.4297542216,1923335.035785855,1925054.9637964077,1908048.3484169797,2166858.4099111636,1964103.0169537512,1933869.7766752709,1613866.6894582983,1415430.2564778533,1630474.823668579,1675298.3498497996,2957940.9536092803,1960760.5321880344,2059793.9601549467,2504780.2797129434,2995451.423979512,2582372.4762141067,2696153.098124647,5923757.441349439,4428903.116135756,4259966.0572228,5530554.760013384,4376324.056924403,5021714.570615381,4121520.3244955083,4929897.889306922,4849261.986980508,5100030.792939575,6895227.524232773,8668699.844329033],"guard":null},{"id":"local_ridge_10","family":"Local-scale Ridge","selected":false,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":55.54427646962762,"bias_pct":27.644486593526064,"mae_php":1934658.935448993,"rmse_php":2169215.035436826},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":32.60014213758699,"bias_pct":-12.905482271248527,"mae_php":1211677.0888256344,"rmse_php":1872106.1497616137},"predictions":[1853016.897000115,2084224.9154919176,1382330.9958517519,1908440.7449568042,1865532.1701719295,1885434.5119098104,1906113.451274048,2127462.8924829434,1982962.3542804148,1946687.6986541103,1657164.5993937757,1465962.6210575232,1632501.4301765428,1660071.08735927,2786880.241003635,2013703.1957623067,2110850.3482483663,2508167.021193115,2973158.7860822794,2669361.517220551,2711272.9881022046,5622605.880913843,4467533.486176407,4338731.599066505,5499104.985730894,4476637.929514445,5064216.526641416,4184952.864589153,4893198.806333812,4853834.495516844,5033683.030518044,6891340.954714459,8367676.82807958],"guard":null},{"id":"local_ridge_100","family":"Local-scale Ridge","selected":true,"dev":{"n":24,"expected":24,"complete":true,"wape_pct":54.162700189969264,"bias_pct":28.8863595835949,"mae_php":1886537.345533118,"rmse_php":2144276.9780183295},"assessment":{"n":33,"expected":33,"complete":true,"wape_pct":31.794224074244706,"bias_pct":-15.15617710892247,"mae_php":1181722.8497090912,"rmse_php":1888177.4577263882},"predictions":[1742918.6343511087,1820503.0246453283,1436946.5007160194,1717202.6002236868,1741491.9763385977,1763691.3069243825,1884732.207024687,1993357.5308295884,2010291.692618871,1965399.9848644729,1767107.8970841838,1606879.3503628138,1652509.8471613594,1622596.5017743243,2308871.862749675,2067421.088959184,2181905.1649127547,2522185.7473359164,2903844.464580506,2855145.5532070417,2717756.2033463186,4707230.192114942,4456563.556206864,4430676.279450031,5335315.587938019,4747317.084704545,5115331.002122487,4313639.5507425815,4781695.715434209,4864863.414760587,4818952.89236856,6597750.503995841,7612158.064802063],"guard":{"passes":false,"paired_difference_90_pct_interval_php":[-202460.95957911972,102325.98170546466],"half_absolute_error_differences_php":[42068.01688181353,-1120192.6464817952],"bias_guard":false,"paired_guard":false,"both_halves_guard":false,"monthly_wins":19}}],"old_ridge_wape":41.97980923071294,"overall_development_choice":"recent_weighted_6"}</script>
+  <script>
+  (() => {
+    const root = document.getElementById("sales-adaptation-review");
+    const data = JSON.parse(root.querySelector("#adaptation-data").textContent);
+    const number = new Intl.NumberFormat("en-PH", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const selected = data.configurations.filter(c => c.selected);
+    const candidates = selected.filter(c => c.id !== "mean_6");
+    const select = root.querySelector("#adaptation-method");
+    const appendRow = (body, items) => {
+      const tr = document.createElement("tr");
+      items.forEach((item, index) => {
+        const td = document.createElement("td");
+        td.textContent = item;
+        if (index > 0) td.className = "text-end";
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    };
+    selected.forEach(c => appendRow(root.querySelector("#adaptation-selected"), [
+      c.id === "mean_6" ? "mean_6 (reference)" : c.family + " (" + c.id + ")",
+      number.format(c.assessment.wape_pct), number.format(c.assessment.bias_pct), number.format(c.dev.wape_pct)
+    ]));
+    data.configurations.forEach(c => appendRow(root.querySelector("#adaptation-all"), [
+      c.id, number.format(c.assessment.wape_pct), number.format(c.dev.wape_pct),
+      c.id === "mean_6" ? "Reference" : c.selected ? "Selected within family" : "Not selected"
+    ]));
+    candidates.forEach(c => {
+      const option = document.createElement("option");
+      option.value = c.id;
+      option.textContent = c.family + " (" + c.id + ")";
+      select.appendChild(option);
+    });
+    const valid = key => candidates.some(c => c.id === key);
+    const initial = window.openai?.widgetState?.modelContent?.configuration;
+    select.value = valid(initial) ? initial : "local_ridge_100";
+    function render() {
+      const c = candidates.find(item => item.id === select.value);
+      const body = root.querySelector("#adaptation-months");
+      body.replaceChildren();
+      data.periods.forEach((period, i) => appendRow(body, [
+        period, number.format(data.actual[i]), number.format(data.reference[i]),
+        number.format(c.predictions[i]), number.format(c.predictions[i] - data.actual[i])
+      ]));
+      const interval = c.guard.paired_difference_90_pct_interval_php;
+      root.querySelector("#adaptation-status").textContent = "Paired error-difference interval: ₱" +
+        number.format(interval[0]) + " to ₱" + number.format(interval[1]) +
+        " per month. Full guard: failed.";
+    }
+    select.addEventListener("change", () => {
+      render();
+      window.openai?.setWidgetState?.({
+        modelContent: {configuration: select.value, target: "routine PHP, lead 1, Jan2024–Sep2026"},
+        privateContent: null
+      })?.catch(() => {});
+    });
+    window.addEventListener("openai:set_globals", event => {
+      const saved = event.detail?.globals?.widgetState?.modelContent?.configuration;
+      if (valid(saved)) { select.value = saved; render(); }
+    });
+    render();
+  })();
+  </script>
+</div>
+

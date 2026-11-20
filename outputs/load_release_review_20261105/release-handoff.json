@@ -1,0 +1,24 @@
+{
+  "status": "PREPARED_NOT_DEPLOYED",
+  "selected_target": null,
+  "approved_frontend_origin": null,
+  "operator": null,
+  "current_local_image_ids": {
+    "medshield-backend:qa-20261105-http": "sha256:bec00feef237638c7c778e85222267711d0b0a7c64a8e7981925b7d2b298fd9e",
+    "medshield-frontend:qa-20261105-profile": "sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787"
+  },
+  "current_container_image_digests": null,
+  "approved_rollback_image_digests": null,
+  "local_gateway_evidence": "outputs/connection_recovery_20261105/identity.json",
+  "local_load_evidence": "outputs/load_release_review_20261105/verification.json",
+  "profile_source_adapter": "original_itemized_v1",
+  "profile_query_concurrency": 6,
+  "required_next": [
+    "Local images built/run; bind the selected images to the approved release environment",
+    "Identify approved target/origin and operator scope",
+    "Bind current and approved rollback image digests; retain source/model/approval parity",
+    "Verify production authentication/roles, browser CORS, source unavailable behavior and proxy timeouts",
+    "Rehearse rollback/reapply in the approved environment"
+  ],
+  "publication_or_model_activation": false
+}

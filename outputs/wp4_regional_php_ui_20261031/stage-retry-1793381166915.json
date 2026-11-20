@@ -1,0 +1,20 @@
+{
+  "status": "PASS_REGIONAL_PHP_RESEARCH_CANDIDATE_READBACK",
+  "mode": "research_candidate_only",
+  "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+  "storage_id": "regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+  "artifact_sha256": "dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+  "run_id": "f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+  "source_version": 0,
+  "input_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+  "protocol_sha256": "61fee8035877872bf1545982e61565456edfbaa91253dd0862a424d46bac6ffb",
+  "model_pointer_modified": false,
+  "publication_approved": false,
+  "new_candidate_row_inserted": false,
+  "models": 22,
+  "score_groups": 198,
+  "original_evaluation_points": 1980,
+  "checked_at": "2026-10-30T17:26:06.913Z"
+}

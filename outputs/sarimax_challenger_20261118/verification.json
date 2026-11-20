@@ -1,0 +1,242 @@
+{
+  "status": "PASS_CURRENT_EXPERIMENT_WITH_PRIOR_CONTROL_NUMERIC_DRIFT",
+  "assertions": 1852,
+  "prior_control_reproduction": {
+    "status": "NOT_IDENTICAL_TO_CENT",
+    "cases_over_cent": 57,
+    "max_difference_php": 1173.7524057661649,
+    "detail": [
+      {
+        "period": "2022-01",
+        "absolute_prediction_difference_php": 569.2293121637776
+      },
+      {
+        "period": "2022-02",
+        "absolute_prediction_difference_php": 626.7302954476327
+      },
+      {
+        "period": "2022-03",
+        "absolute_prediction_difference_php": 463.5335176791996
+      },
+      {
+        "period": "2022-04",
+        "absolute_prediction_difference_php": 36.502476564608514
+      },
+      {
+        "period": "2022-05",
+        "absolute_prediction_difference_php": 610.0490343552083
+      },
+      {
+        "period": "2022-06",
+        "absolute_prediction_difference_php": 940.8473187889904
+      },
+      {
+        "period": "2022-07",
+        "absolute_prediction_difference_php": 120.9558978555724
+      },
+      {
+        "period": "2022-08",
+        "absolute_prediction_difference_php": 136.5669329436496
+      },
+      {
+        "period": "2022-09",
+        "absolute_prediction_difference_php": 93.07777049252763
+      },
+      {
+        "period": "2022-10",
+        "absolute_prediction_difference_php": 8.188632789067924
+      },
+      {
+        "period": "2022-11",
+        "absolute_prediction_difference_php": 290.2272408264689
+      },
+      {
+        "period": "2022-12",
+        "absolute_prediction_difference_php": 7.277212414890528
+      },
+      {
+        "period": "2023-01",
+        "absolute_prediction_difference_php": 69.17519462946802
+      },
+      {
+        "period": "2023-02",
+        "absolute_prediction_difference_php": 20.050032128579915
+      },
+      {
+        "period": "2023-03",
+        "absolute_prediction_difference_php": 27.293338251300156
+      },
+      {
+        "period": "2023-04",
+        "absolute_prediction_difference_php": 51.492142378818244
+      },
+      {
+        "period": "2023-05",
+        "absolute_prediction_difference_php": 37.78479250892997
+      },
+      {
+        "period": "2023-06",
+        "absolute_prediction_difference_php": 18.173484805971384
+      },
+      {
+        "period": "2023-07",
+        "absolute_prediction_difference_php": 18.51452953601256
+      },
+      {
+        "period": "2023-08",
+        "absolute_prediction_difference_php": 13.109360043890774
+      },
+      {
+        "period": "2023-09",
+        "absolute_prediction_difference_php": 1.7957403734326363
+      },
+      {
+        "period": "2023-10",
+        "absolute_prediction_difference_php": 11.468380661215633
+      },
+      {
+        "period": "2023-11",
+        "absolute_prediction_difference_php": 93.57584640313871
+      },
+      {
+        "period": "2023-12",
+        "absolute_prediction_difference_php": 8.747003513621166
+      },
+      {
+        "period": "2024-01",
+        "absolute_prediction_difference_php": 4.351339318789542
+      },
+      {
+        "period": "2024-02",
+        "absolute_prediction_difference_php": 30.227286118082702
+      },
+      {
+        "period": "2024-03",
+        "absolute_prediction_difference_php": 39.205810389248654
+      },
+      {
+        "period": "2024-04",
+        "absolute_prediction_difference_php": 117.13942703674547
+      },
+      {
+        "period": "2024-05",
+        "absolute_prediction_difference_php": 0.8109279950149357
+      },
+      {
+        "period": "2024-06",
+        "absolute_prediction_difference_php": 265.8348919204436
+      },
+      {
+        "period": "2024-07",
+        "absolute_prediction_difference_php": 26.519099425757304
+      },
+      {
+        "period": "2024-08",
+        "absolute_prediction_difference_php": 71.25193562032655
+      },
+      {
+        "period": "2024-09",
+        "absolute_prediction_difference_php": 55.4886696387548
+      },
+      {
+        "period": "2024-10",
+        "absolute_prediction_difference_php": 166.20200915820897
+      },
+      {
+        "period": "2024-11",
+        "absolute_prediction_difference_php": 790.9098928696476
+      },
+      {
+        "period": "2024-12",
+        "absolute_prediction_difference_php": 59.16952524142107
+      },
+      {
+        "period": "2025-01",
+        "absolute_prediction_difference_php": 45.03131966665387
+      },
+      {
+        "period": "2025-02",
+        "absolute_prediction_difference_php": 1173.7524057661649
+      },
+      {
+        "period": "2025-03",
+        "absolute_prediction_difference_php": 75.12690477166325
+      },
+      {
+        "period": "2025-04",
+        "absolute_prediction_difference_php": 201.53205070714466
+      },
+      {
+        "period": "2025-05",
+        "absolute_prediction_difference_php": 29.508624035399407
+      },
+      {
+        "period": "2025-06",
+        "absolute_prediction_difference_php": 10.887603212147951
+      },
+      {
+        "period": "2025-07",
+        "absolute_prediction_difference_php": 1.581221750471741
+      },
+      {
+        "period": "2025-08",
+        "absolute_prediction_difference_php": 40.39603118458763
+      },
+      {
+        "period": "2025-09",
+        "absolute_prediction_difference_php": 23.583197195548564
+      },
+      {
+        "period": "2025-10",
+        "absolute_prediction_difference_php": 58.19140805490315
+      },
+      {
+        "period": "2025-11",
+        "absolute_prediction_difference_php": 0.7508548581972718
+      },
+      {
+        "period": "2025-12",
+        "absolute_prediction_difference_php": 21.92540803179145
+      },
+      {
+        "period": "2026-01",
+        "absolute_prediction_difference_php": 8.071165330708027
+      },
+      {
+        "period": "2026-02",
+        "absolute_prediction_difference_php": 3.975733432918787
+      },
+      {
+        "period": "2026-03",
+        "absolute_prediction_difference_php": 4.660636778920889
+      },
+      {
+        "period": "2026-04",
+        "absolute_prediction_difference_php": 0.1399187813512981
+      },
+      {
+        "period": "2026-05",
+        "absolute_prediction_difference_php": 3.1816237550228834
+      },
+      {
+        "period": "2026-06",
+        "absolute_prediction_difference_php": 20.818049114197493
+      },
+      {
+        "period": "2026-07",
+        "absolute_prediction_difference_php": 3.1987998094409704
+      },
+      {
+        "period": "2026-08",
+        "absolute_prediction_difference_php": 6.512773750349879
+      },
+      {
+        "period": "2026-09",
+        "absolute_prediction_difference_php": 96.65344179794192
+      }
+    ]
+  },
+  "results_sha256": "dd1816eca155de4df25235da3ca2a12a26f71cec1b7b17192b4487636df16af7",
+  "scope": "Independent source/calendar/Decimal metrics/bootstrap/CSV; trusted-engine fixed-parameter filtering without refitting. No independent optimizer/Kalman algorithm or historical entry-vintage validation.",
+  "forecast_approved": false
+}

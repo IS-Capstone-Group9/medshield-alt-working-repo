@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-10-31T00:46:58.841308+08:00",
+  "finished_at": "2026-10-31T00:47:02.594643+08:00",
+  "command": [
+    "C:\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\wp4_territorial_research_20261031\\verify.py"
+  ],
+  "exit_code": 0,
+  "result": {
+    "status": "PASS_INDEPENDENT_TERRITORIAL_RESEARCH",
+    "checks": 29524,
+    "regional_predictions": 1980,
+    "complete_report_groups": 117,
+    "forecast_unit": "PHP",
+    "territorial_unit_forecasts": 0,
+    "prospective_issued": 0,
+    "model_publication_approved": false
+  }
+}

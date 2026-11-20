@@ -1,0 +1,990 @@
+[
+  {
+    "name": "budget_limited",
+    "classification": "synthetic_qa_assumptions_not_operating_inputs",
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "acknowledged": true,
+      "horizon": 3,
+      "budget": 25,
+      "minimum_pct": 0,
+      "items": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 5,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 6,
+          "max_packs": 20
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 7,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 8,
+          "max_packs": 20
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 9,
+          "max_packs": 20
+        }
+      ]
+    },
+    "result": {
+      "status": "scenario_allocation",
+      "rows": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 500,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 0,
+          "fulfilled": 4,
+          "purchase_units": 0,
+          "unmet": 6,
+          "fulfillment_pct": 40,
+          "spend": 0,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 6,
+          "baseline_fulfillment_pct": 40,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 600,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 0,
+          "fulfilled": 4,
+          "purchase_units": 0,
+          "unmet": 11,
+          "fulfillment_pct": 26.666666666666668,
+          "spend": 0,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 11,
+          "baseline_fulfillment_pct": 26.666666666666668,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 700,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 1,
+          "fulfilled": 8,
+          "purchase_units": 4,
+          "unmet": 12,
+          "fulfillment_pct": 40,
+          "spend": 7,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 16,
+          "baseline_fulfillment_pct": 20,
+          "additional_fulfilled": 4,
+          "additional_fulfillment_pct": 20,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 800,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 1,
+          "fulfilled": 8,
+          "purchase_units": 4,
+          "unmet": 17,
+          "fulfillment_pct": 32,
+          "spend": 8,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 21,
+          "baseline_fulfillment_pct": 16,
+          "additional_fulfilled": 4,
+          "additional_fulfillment_pct": 16,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 900,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 1,
+          "fulfilled": 8,
+          "purchase_units": 4,
+          "unmet": 22,
+          "fulfillment_pct": 26.666666666666668,
+          "spend": 9,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 26,
+          "baseline_fulfillment_pct": 13.333333333333334,
+          "additional_fulfilled": 4,
+          "additional_fulfillment_pct": 13.333333333333334,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        }
+      ],
+      "budget": 25,
+      "spent": 24,
+      "remaining": 1,
+      "mean_fulfillment_pct": 33.06666666666667,
+      "baseline_mean_fulfillment_pct": 23.2,
+      "additional_mean_fulfillment_pp": 9.86666666666667,
+      "allocation_stop_reasons": [
+        "Remaining budget cannot afford the next pack"
+      ],
+      "budget_binding": false,
+      "assumptions": {
+        "horizon": 3,
+        "minimum_pct": 0,
+        "scope": {
+          "sector": "All",
+          "territory": "all"
+        },
+        "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+        "objective": "Balance product fulfillment under entered scenario constraints",
+        "method": "bounded_greedy_fulfillment_v1",
+        "comparison_policy": "entered_stock_only_no_new_purchases_v1",
+        "operational_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false,
+        "status": "Scenario only; Databricks supplies historical shortlist evidence"
+      }
+    }
+  },
+  {
+    "name": "fully_funded",
+    "classification": "synthetic_qa_assumptions_not_operating_inputs",
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "acknowledged": true,
+      "horizon": 3,
+      "budget": 1000,
+      "minimum_pct": 0,
+      "items": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 5,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 6,
+          "max_packs": 20
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 7,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 8,
+          "max_packs": 20
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 9,
+          "max_packs": 20
+        }
+      ]
+    },
+    "result": {
+      "status": "scenario_allocation",
+      "rows": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 500,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 2,
+          "fulfilled": 10,
+          "purchase_units": 8,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 10,
+          "ending_stock": 4,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 6,
+          "baseline_fulfillment_pct": 40,
+          "additional_fulfilled": 6,
+          "additional_fulfillment_pct": 60,
+          "purchased_units_not_needed_for_entered_demand": 2,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 600,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 3,
+          "fulfilled": 15,
+          "purchase_units": 12,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 18,
+          "ending_stock": 3,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 11,
+          "baseline_fulfillment_pct": 26.666666666666668,
+          "additional_fulfilled": 11,
+          "additional_fulfillment_pct": 73.33333333333333,
+          "purchased_units_not_needed_for_entered_demand": 1,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 700,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 4,
+          "fulfilled": 20,
+          "purchase_units": 16,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 28,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 16,
+          "baseline_fulfillment_pct": 20,
+          "additional_fulfilled": 16,
+          "additional_fulfillment_pct": 80,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 800,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 6,
+          "fulfilled": 25,
+          "purchase_units": 24,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 48,
+          "ending_stock": 5,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 21,
+          "baseline_fulfillment_pct": 16,
+          "additional_fulfilled": 21,
+          "additional_fulfillment_pct": 84,
+          "purchased_units_not_needed_for_entered_demand": 3,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 900,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 7,
+          "fulfilled": 30,
+          "purchase_units": 28,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 63,
+          "ending_stock": 4,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 26,
+          "baseline_fulfillment_pct": 13.333333333333334,
+          "additional_fulfilled": 26,
+          "additional_fulfillment_pct": 86.66666666666667,
+          "purchased_units_not_needed_for_entered_demand": 2,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        }
+      ],
+      "budget": 1000,
+      "spent": 167,
+      "remaining": 833,
+      "mean_fulfillment_pct": 100,
+      "baseline_mean_fulfillment_pct": 23.2,
+      "additional_mean_fulfillment_pp": 76.8,
+      "allocation_stop_reasons": [
+        "All entered demand covered"
+      ],
+      "budget_binding": false,
+      "assumptions": {
+        "horizon": 3,
+        "minimum_pct": 0,
+        "scope": {
+          "sector": "All",
+          "territory": "all"
+        },
+        "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+        "objective": "Balance product fulfillment under entered scenario constraints",
+        "method": "bounded_greedy_fulfillment_v1",
+        "comparison_policy": "entered_stock_only_no_new_purchases_v1",
+        "operational_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false,
+        "status": "Scenario only; Databricks supplies historical shortlist evidence"
+      }
+    }
+  },
+  {
+    "name": "supplier_and_budget",
+    "classification": "synthetic_qa_assumptions_not_operating_inputs",
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "acknowledged": true,
+      "horizon": 3,
+      "budget": 25,
+      "minimum_pct": 0,
+      "items": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 5,
+          "max_packs": 0
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 6,
+          "max_packs": 20
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 7,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 8,
+          "max_packs": 20
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 9,
+          "max_packs": 20
+        }
+      ]
+    },
+    "result": {
+      "status": "scenario_allocation",
+      "rows": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 500,
+          "max_packs": 0,
+          "available": 4,
+          "purchase_packs": 0,
+          "fulfilled": 4,
+          "purchase_units": 0,
+          "unmet": 6,
+          "fulfillment_pct": 40,
+          "spend": 0,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 6,
+          "baseline_fulfillment_pct": 40,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Supplier cap reached"
+          ],
+          "binding": [
+            "Supplier cap"
+          ]
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 600,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 0,
+          "fulfilled": 4,
+          "purchase_units": 0,
+          "unmet": 11,
+          "fulfillment_pct": 26.666666666666668,
+          "spend": 0,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 11,
+          "baseline_fulfillment_pct": 26.666666666666668,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 700,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 1,
+          "fulfilled": 8,
+          "purchase_units": 4,
+          "unmet": 12,
+          "fulfillment_pct": 40,
+          "spend": 7,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 16,
+          "baseline_fulfillment_pct": 20,
+          "additional_fulfilled": 4,
+          "additional_fulfillment_pct": 20,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 800,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 1,
+          "fulfilled": 8,
+          "purchase_units": 4,
+          "unmet": 17,
+          "fulfillment_pct": 32,
+          "spend": 8,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 21,
+          "baseline_fulfillment_pct": 16,
+          "additional_fulfilled": 4,
+          "additional_fulfillment_pct": 16,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 900,
+          "max_packs": 20,
+          "available": 4,
+          "purchase_packs": 1,
+          "fulfilled": 8,
+          "purchase_units": 4,
+          "unmet": 22,
+          "fulfillment_pct": 26.666666666666668,
+          "spend": 9,
+          "ending_stock": 2,
+          "baseline_fulfilled": 4,
+          "baseline_unmet": 26,
+          "baseline_fulfillment_pct": 13.333333333333334,
+          "additional_fulfilled": 4,
+          "additional_fulfillment_pct": 13.333333333333334,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining budget cannot afford the next pack"
+          ],
+          "binding": []
+        }
+      ],
+      "budget": 25,
+      "spent": 24,
+      "remaining": 1,
+      "mean_fulfillment_pct": 33.06666666666667,
+      "baseline_mean_fulfillment_pct": 23.2,
+      "additional_mean_fulfillment_pp": 9.86666666666667,
+      "allocation_stop_reasons": [
+        "Supplier cap reached",
+        "Remaining budget cannot afford the next pack"
+      ],
+      "budget_binding": false,
+      "assumptions": {
+        "horizon": 3,
+        "minimum_pct": 0,
+        "scope": {
+          "sector": "All",
+          "territory": "all"
+        },
+        "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+        "objective": "Balance product fulfillment under entered scenario constraints",
+        "method": "bounded_greedy_fulfillment_v1",
+        "comparison_policy": "entered_stock_only_no_new_purchases_v1",
+        "operational_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false,
+        "status": "Scenario only; Databricks supplies historical shortlist evidence"
+      }
+    }
+  },
+  {
+    "name": "infeasible_minimum",
+    "classification": "synthetic_qa_assumptions_not_operating_inputs",
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "acknowledged": true,
+      "horizon": 3,
+      "budget": 0,
+      "minimum_pct": 100,
+      "items": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 5,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 6,
+          "max_packs": 20
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 7,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 8,
+          "max_packs": 20
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 6,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 9,
+          "max_packs": 20
+        }
+      ]
+    },
+    "result": {
+      "status": "infeasible",
+      "conflicts": [
+        "SPEEDA: budget cannot meet minimum fulfillment",
+        "SHARJVAX: budget cannot meet minimum fulfillment",
+        "SEROALBUMIN: budget cannot meet minimum fulfillment",
+        "SHARJVAX 1500IU/0.7ML: budget cannot meet minimum fulfillment",
+        "MONOWEL 1G IV: budget cannot meet minimum fulfillment"
+      ],
+      "rows": []
+    }
+  },
+  {
+    "name": "stock_covers",
+    "classification": "synthetic_qa_assumptions_not_operating_inputs",
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "acknowledged": true,
+      "horizon": 3,
+      "budget": 25,
+      "minimum_pct": 0,
+      "items": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 5,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 6,
+          "max_packs": 20
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 7,
+          "max_packs": 20
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 8,
+          "max_packs": 20
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost": 9,
+          "max_packs": 20
+        }
+      ]
+    },
+    "result": {
+      "status": "scenario_allocation",
+      "rows": [
+        {
+          "product": "SPEEDA",
+          "demand": 10,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 500,
+          "max_packs": 20,
+          "available": 98,
+          "purchase_packs": 0,
+          "fulfilled": 10,
+          "purchase_units": 0,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 0,
+          "ending_stock": 90,
+          "baseline_fulfilled": 10,
+          "baseline_unmet": 0,
+          "baseline_fulfillment_pct": 100,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "SHARJVAX",
+          "demand": 15,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 600,
+          "max_packs": 20,
+          "available": 98,
+          "purchase_packs": 0,
+          "fulfilled": 15,
+          "purchase_units": 0,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 0,
+          "ending_stock": 85,
+          "baseline_fulfilled": 15,
+          "baseline_unmet": 0,
+          "baseline_fulfillment_pct": 100,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "SEROALBUMIN",
+          "demand": 20,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 700,
+          "max_packs": 20,
+          "available": 98,
+          "purchase_packs": 0,
+          "fulfilled": 20,
+          "purchase_units": 0,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 0,
+          "ending_stock": 80,
+          "baseline_fulfilled": 20,
+          "baseline_unmet": 0,
+          "baseline_fulfillment_pct": 100,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "demand": 25,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 800,
+          "max_packs": 20,
+          "available": 98,
+          "purchase_packs": 0,
+          "fulfilled": 25,
+          "purchase_units": 0,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 0,
+          "ending_stock": 75,
+          "baseline_fulfilled": 25,
+          "baseline_unmet": 0,
+          "baseline_fulfillment_pct": 100,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "demand": 30,
+          "stock": 100,
+          "reserve": 2,
+          "pack": 4,
+          "pack_cost_cents": 900,
+          "max_packs": 20,
+          "available": 98,
+          "purchase_packs": 0,
+          "fulfilled": 30,
+          "purchase_units": 0,
+          "unmet": 0,
+          "fulfillment_pct": 100,
+          "spend": 0,
+          "ending_stock": 70,
+          "baseline_fulfilled": 30,
+          "baseline_unmet": 0,
+          "baseline_fulfillment_pct": 100,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [],
+          "binding": [
+            "Demand satisfied"
+          ]
+        }
+      ],
+      "budget": 25,
+      "spent": 0,
+      "remaining": 25,
+      "mean_fulfillment_pct": 100,
+      "baseline_mean_fulfillment_pct": 100,
+      "additional_mean_fulfillment_pp": 0,
+      "allocation_stop_reasons": [
+        "All entered demand covered"
+      ],
+      "budget_binding": false,
+      "assumptions": {
+        "horizon": 3,
+        "minimum_pct": 0,
+        "scope": {
+          "sector": "All",
+          "territory": "all"
+        },
+        "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+        "objective": "Balance product fulfillment under entered scenario constraints",
+        "method": "bounded_greedy_fulfillment_v1",
+        "comparison_policy": "entered_stock_only_no_new_purchases_v1",
+        "operational_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false,
+        "status": "Scenario only; Databricks supplies historical shortlist evidence"
+      }
+    }
+  }
+]

@@ -1,0 +1,184 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "Optional shared purchase capacity"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 2,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Weights for weighted allocation"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Optional model inputs"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 8,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Weighted priority scores"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Optional model inputs"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 8,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Weighted priority scores"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Optional model inputs"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 8,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Weighted priority scores"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Optional model inputs"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 8,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Weighted priority scores"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Optional model inputs"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 8,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Weighted priority scores"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Dated stock, receipt and demand timeline review"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 6,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Scenario assumptions, allocation method and source"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  }
+]

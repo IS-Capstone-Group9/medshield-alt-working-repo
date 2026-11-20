@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: production and incomplete Supabase configuration cannot fall back to demo auth
+ok 1 - production and incomplete Supabase configuration cannot fall back to demo auth
+  ---
+  duration_ms: 2.0735
+  ...
+# Subtest: local accounts require an explicit development mode before reading or provisioning accounts
+ok 2 - local accounts require an explicit development mode before reading or provisioning accounts
+  ---
+  duration_ms: 1.0746
+  ...
+# Subtest: Supabase mode never consults or accepts the local token validator
+ok 3 - Supabase mode never consults or accepts the local token validator
+  ---
+  duration_ms: 1.3584
+  ...
+# Subtest: intentional development sessions work, revoke, and cannot be verified in production
+ok 4 - intentional development sessions work, revoke, and cannot be verified in production
+  ---
+  duration_ms: 4.251
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+    # Subtest: identity outages fail closed with a distinct 503 code after bounded retries
+    ok 1 - identity outages fail closed with a distinct 503 code after bounded retries
+      ---
+      duration_ms: 1604.404
+      ...
+    # Subtest: two transient resets recover through actual authentication middleware
+    ok 2 - two transient resets recover through actual authentication middleware
+      ---
+      duration_ms: 764.4832
+      ...
+    # Subtest: absent: all protected routes reject before service side effects
+    ok 3 - absent: all protected routes reject before service side effects
+      ---
+      duration_ms: 102.2002
+      ...
+    # Subtest: invalid: all protected routes reject before service side effects
+    ok 4 - invalid: all protected routes reject before service side effects
+      ---
+      duration_ms: 81.6446
+      ...
+    # Subtest: expired: all protected routes reject before service side effects
+    ok 5 - expired: all protected routes reject before service side effects
+      ---
+      duration_ms: 70.849
+      ...
+    # Subtest: unlinked: all protected routes reject before service side effects
+    ok 6 - unlinked: all protected routes reject before service side effects
+      ---
+      duration_ms: 95.1687
+      ...
+    # Subtest: inactive: all protected routes reject before service side effects
+    ok 7 - inactive: all protected routes reject before service side effects
+      ---
+      duration_ms: 63.412
+      ...
+    # Subtest: reset: all protected routes reject before service side effects
+    ok 8 - reset: all protected routes reject before service side effects
+      ---
+      duration_ms: 57.2846
+      ...
+    # Subtest: admin: source boundaries, privileged operations, audit and disabled upload
+    ok 9 - admin: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 38.6573
+      ...
+    # Subtest: manager: source boundaries, privileged operations, audit and disabled upload
+    ok 10 - manager: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 43.066
+      ...
+    # Subtest: analyst: source boundaries, privileged operations, audit and disabled upload
+    ok 11 - analyst: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 34.3558
+      ...
+    # Subtest: viewer: source boundaries, privileged operations, audit and disabled upload
+    ok 12 - viewer: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 31.9061
+      ...
+    # Subtest: admin: research reads fail closed and dated inputs validate without external writes
+    ok 13 - admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 46.6943
+      ...
+    # Subtest: manager: research reads fail closed and dated inputs validate without external writes
+    ok 14 - manager: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 40.1567
+      ...
+    # Subtest: analyst: research reads fail closed and dated inputs validate without external writes
+    ok 15 - analyst: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 46.1284
+      ...
+    # Subtest: viewer: research reads fail closed and dated inputs validate without external writes
+    ok 16 - viewer: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 40.1344
+      ...
+    # Subtest: metadata_admin: research reads fail closed and dated inputs validate without external writes
+    ok 17 - metadata_admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 44.1951
+      ...
+    # Subtest: metadata admin claim cannot elevate linked viewer role
+    ok 18 - metadata admin claim cannot elevate linked viewer role
+      ---
+      duration_ms: 6.6587
+      ...
+    # Subtest: reset-exception endpoints still reject invalid and unlinked sessions
+    ok 19 - reset-exception endpoints still reject invalid and unlinked sessions
+      ---
+      duration_ms: 30.1486
+      ...
+    # Subtest: reset session can inspect itself and reach reset validation, then logout
+    ok 20 - reset session can inspect itself and reach reset validation, then logout
+      ---
+      duration_ms: 39.458
+      ...
+    1..20
+ok 5 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 4602.9819
+  ...
+# Subtest: development ordinary session denies access at the exact expiry boundary
+ok 6 - development ordinary session denies access at the exact expiry boundary
+  ---
+  duration_ms: 7.1822
+  ...
+# Subtest: development remembered session denies access at the exact expiry boundary
+ok 7 - development remembered session denies access at the exact expiry boundary
+  ---
+  duration_ms: 1.3553
+  ...
+# Subtest: identity dependency recovery never bypasses current token and account checks
+    # Subtest: recovers two connection resets at user without skipping either check
+    ok 1 - recovers two connection resets at user without skipping either check
+      ---
+      duration_ms: 814.2068
+      ...
+    # Subtest: recovers two connection resets at accounts without skipping either check
+    ok 2 - recovers two connection resets at accounts without skipping either check
+      ---
+      duration_ms: 772.7614
+      ...
+    # Subtest: persistent transport failure exhausts three attempts and denies access
+    ok 3 - persistent transport failure exhausts three attempts and denies access
+      ---
+      duration_ms: 768.1674
+      ...
+    # Subtest: attempt timeout and interrupted response body recover within the same bounded policy
+    ok 4 - attempt timeout and interrupted response body recover within the same bounded policy
+      ---
+      duration_ms: 791.8716
+      ...
+    # Subtest: temporary upstream 503 recovers; persistent 503 is unavailable, never an invalid session
+    ok 5 - temporary upstream 503 recovers; persistent 503 is unavailable, never an invalid session
+      ---
+      duration_ms: 1524.787
+      ...
+    # Subtest: invalid session 401 is denied once without retry or account lookup
+    ok 6 - invalid session 401 is denied once without retry or account lookup
+      ---
+      duration_ms: 0.715
+      ...
+    # Subtest: invalid session 403 is denied once without retry or account lookup
+    ok 7 - invalid session 403 is denied once without retry or account lookup
+      ---
+      duration_ms: 0.3336
+      ...
+    # Subtest: later requests revalidate active status and linked role instead of caching authority
+    ok 8 - later requests revalidate active status and linked role instead of caching authority
+      ---
+      duration_ms: 3.1859
+      ...
+    # Subtest: permission and malformed responses fail without automatic retries
+    ok 9 - permission and malformed responses fail without automatic retries
+      ---
+      duration_ms: 2.1206
+      ...
+    # Subtest: password sign-in POST is never replayed on transport failure
+    ok 10 - password sign-in POST is never replayed on transport failure
+      ---
+      duration_ms: 1.1892
+      ...
+    1..10
+ok 8 - identity dependency recovery never bypasses current token and account checks
+  ---
+  duration_ms: 4685.3007
+  ...
+1..8
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11243.8911

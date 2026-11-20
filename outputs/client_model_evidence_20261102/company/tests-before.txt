@@ -1,0 +1,14 @@
+test_baseline_hand_arithmetic (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_baseline_hand_arithmetic) ... ok
+test_completed_residual_hand_arithmetic_and_ranks (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_completed_residual_hand_arithmetic_and_ranks) ... ok
+test_future_value_and_future_invalid_value_invariance (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_future_value_and_future_invalid_value_invariance) ... ok
+test_interval_score_hand_example_and_no_cohort_shrink (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_interval_score_hand_example_and_no_cohort_shrink) ... ok
+test_missing_short_nonfinite_and_boolean_inputs_reject (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_missing_short_nonfinite_and_boolean_inputs_reject) ... ok
+test_registration_partial_execution_and_code_drift_reject (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_registration_partial_execution_and_code_drift_reject) ... ok
+test_selection_rejects_audit_weak_coverage_and_incomplete_cases (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_selection_rejects_audit_weak_coverage_and_incomplete_cases) ... ok
+test_signed_currency_scaling_and_no_clipping (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_signed_currency_scaling_and_no_clipping) ... ok
+test_zero_scale_is_unavailable_not_epsilon_filled (services.tests.test_company_accuracy_evidence.CompanyAccuracyEvidenceTests.test_zero_scale_is_unavailable_not_epsilon_filled) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.289s
+
+OK

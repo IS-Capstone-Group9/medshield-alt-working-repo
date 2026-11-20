@@ -1,0 +1,20 @@
+{
+  "status": "PASS_REVIEWED_CAPTURES",
+  "reviewed_at": "2026-11-05T10:26:18+08:00",
+  "review_mode": "self-review of actual final production-browser screenshots",
+  "captures": [
+    {
+      "path": "outputs/current_integration_20261105/final/core-browser/system-first-live-live-stu-db3c2-gree-through-September-2026-chromium/study-overview.png",
+      "observation": "Settled scrolled desktop overview shows a readable chart legend, CSV action and diagnostic narrative. Screenshot is a scrolled viewport, not a whole-page layout assessment."
+    },
+    {
+      "path": "outputs/current_integration_20261105/final/core-browser/system-first-live-live-Ove-5b96b-rate-source-backed-evidence-chromium/overview-forecast-mobile.png",
+      "observation": "Mobile forecast card wraps its historical-error and unpublished-estimate labels, retains units and shows readable native review and refresh actions."
+    },
+    {
+      "path": "outputs/current_integration_20261105/final/browser/all-delivery-areas-live-al-33389-d-native-CSV-acceptance-390-chromium/all-areas-390.png",
+      "observation": "Mobile area panel shows all nine history actions and wrapped controls, provenance and comparison cards. Wide tables retain horizontal scroll regions with explicit keyboard instructions."
+    }
+  ],
+  "limits": "Three selected captures reviewed. Automated suites supply their separate responsive checks. No human assistive-technology or client-understanding acceptance."
+}

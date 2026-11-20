@@ -1,0 +1,49 @@
+[
+  {
+    "label": "types",
+    "argv": [
+      "cmd",
+      "/c",
+      "npx tsc --noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start_utc": "2026-10-31T03:52:37.608702+00:00",
+    "end_utc": "2026-10-31T03:52:46.407488+00:00",
+    "exit": 0
+  },
+  {
+    "label": "lint",
+    "argv": [
+      "cmd",
+      "/c",
+      "npm run lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start_utc": "2026-10-31T03:52:46.408457+00:00",
+    "end_utc": "2026-10-31T03:53:06.305954+00:00",
+    "exit": 0
+  },
+  {
+    "label": "navigation",
+    "argv": [
+      "node",
+      "frontend/e2e/dashboard-navigation-contracts.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start_utc": "2026-10-31T03:53:06.307340+00:00",
+    "end_utc": "2026-10-31T03:53:07.197552+00:00",
+    "exit": 0
+  },
+  {
+    "label": "hook",
+    "argv": [
+      "node",
+      "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_branches_20261031\\hook.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start_utc": "2026-10-31T03:53:07.198445+00:00",
+    "end_utc": "2026-10-31T03:53:08.549205+00:00",
+    "exit": 0
+  }
+]

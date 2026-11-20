@@ -1,0 +1,22 @@
+{
+  "registered_at": "2026-11-06T14:23:59.537975+00:00",
+  "timezone": "Asia/Manila",
+  "experiment_id": "PD0-PD2-itemized-stable-totals-v1",
+  "python": "3.13.3",
+  "numpy": "2.3.5",
+  "new_candidate_recipes": 1,
+  "candidate_cells": 4,
+  "fits_allowed": 0,
+  "files": {
+    "outputs\\improvement_step4_20261106\\PREREGISTRATION.md": "e9cf4fcb5ba67868e84f60002e4c3d1355deddf67ff9c617d42fb2ce6b832327",
+    "outputs\\improvement_step4_20261106\\inputs.json": "c7d9fbcc91a951b67ea25aa89a2c550c4bb96c1cab4f9168508f4524516a4b29",
+    "outputs\\improvement_step4_20261106\\prepare_inputs.py": "fd7dfefc17e171c793d016c05593fefcb57caa6770c4430560a67b320a752d5c",
+    "outputs\\improvement_step4_20261106\\run.py": "5a3ab001b600c00b2365b1bb776193f92e262c8f45e115b5cbfb93f4f756c6d0",
+    "outputs\\improvement_step4_20261106\\verify.py": "25ba8ed57fada2f894dc77dc0b1fc2613e5cfeac76fd40f8fe2bd16705bf6b51",
+    "services\\analytics_service\\rolling_accuracy.py": "20d86408d8dc2aa3bd5954386a1b671438ac62ef068ac6a08a33d73aea51125d",
+    "outputs\\model_accuracy_run_20261106\\results.json": "3bb16ada4e4397b6d6ef786b309a73496c3afe01b57dac0587065801657ff084",
+    "outputs\\model_accuracy_run_20261106\\horizon_results.json": "50cee6284c7553757c8db0b4c076bb831880997f8d3b4fb522399cdf89d33b78",
+    "outputs\\local_data_model_validation_20261105\\source-area.json": "6ea864f2d24aefb399b75a817011d8ca05ce795d9e65d45756e00013aec249ab",
+    "outputs\\analytical_improvement_plan_20261106\\signal_profile_gaps.json": "85302597821a30ba110558dab399e850c9ec0a60e3b3f145b4160fb819a26359"
+  }
+}

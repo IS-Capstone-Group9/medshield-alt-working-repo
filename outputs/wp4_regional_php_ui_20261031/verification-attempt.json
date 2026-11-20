@@ -1,0 +1,5 @@
+{
+  "status": "FAILED_INITIAL_NATIVE_PARITY",
+  "reason": "Native DOM retained pre-refinement handler closure while compiled handler used the newer missing-model reason. Exact native CSV bytes already matched. Clean page remount and final native snapshots required.",
+  "technical_completion_claimed": false
+}

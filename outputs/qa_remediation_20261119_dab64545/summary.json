@@ -1,0 +1,39 @@
+{
+  "at": "2026-11-19T22:36:22.868719+08:00",
+  "backend_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "frontend_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "gateway_final": {
+    "tests": 716,
+    "pass": 716,
+    "fail": 0
+  },
+  "rollback_repeats": 3,
+  "focused_final": {
+    "tests": 12,
+    "pass": 12
+  },
+  "frontend_lint_exit": 0,
+  "frontend_types_exit": 0,
+  "backend_types_exit": 0,
+  "backend_script_types_exit": 0,
+  "dependency_tree_exit": {
+    "backend": 0,
+    "frontend": 0
+  },
+  "local_gateway_reloaded": true,
+  "scope": "Local dependency and test repair; broader release gates remain open."
+}

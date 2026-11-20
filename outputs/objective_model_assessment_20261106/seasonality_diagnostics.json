@@ -1,0 +1,312 @@
+{
+ "company": {
+  "thin_month_audit": {
+   "status": "ok",
+   "reference_median_records": 289,
+   "floor_records": 28.900000000000002,
+   "missing_months": [
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-10",
+    "2018-01",
+    "2018-02",
+    "2019-10",
+    "2019-11",
+    "2019-12"
+   ],
+   "thin_months": [
+    "2017-09",
+    "2017-11",
+    "2017-12"
+   ],
+   "yoy_pairs_with_flagged_month": [
+    {
+     "target": "2018-01",
+     "base": "2017-01",
+     "reason": [
+      "missing_or_thin_target"
+     ]
+    },
+    {
+     "target": "2018-02",
+     "base": "2017-02",
+     "reason": [
+      "missing_or_thin_target"
+     ]
+    },
+    {
+     "target": "2018-05",
+     "base": "2017-05",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-06",
+     "base": "2017-06",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-07",
+     "base": "2017-07",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-08",
+     "base": "2017-08",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-09",
+     "base": "2017-09",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-10",
+     "base": "2017-10",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-11",
+     "base": "2017-11",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2018-12",
+     "base": "2017-12",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2019-01",
+     "base": "2018-01",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2019-02",
+     "base": "2018-02",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2019-10",
+     "base": "2018-10",
+     "reason": [
+      "missing_or_thin_target"
+     ]
+    },
+    {
+     "target": "2019-11",
+     "base": "2018-11",
+     "reason": [
+      "missing_or_thin_target"
+     ]
+    },
+    {
+     "target": "2019-12",
+     "base": "2018-12",
+     "reason": [
+      "missing_or_thin_target"
+     ]
+    },
+    {
+     "target": "2020-10",
+     "base": "2019-10",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2020-11",
+     "base": "2019-11",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    },
+    {
+     "target": "2020-12",
+     "base": "2019-12",
+     "reason": [
+      "missing_or_thin_base"
+     ]
+    }
+   ]
+  },
+  "seasonality": {
+   "status": "ok",
+   "window": [
+    "2020-01",
+    "2026-09",
+    81
+   ],
+   "variants": {
+    "protocol_raw_robust_w13": {
+     "status": "fitted",
+     "seasonal_strength": 0.189173,
+     "trend_strength": 0.509839
+    },
+    "sensitivity_log_robust_w13": {
+     "status": "fitted",
+     "seasonal_strength": 0.311456,
+     "trend_strength": 0.548986
+    }
+   },
+   "month_pattern": {
+    "full_years": [
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "kruskal_p": 0.307224,
+    "mean_between_year_spearman": -0.00979
+   },
+   "verdict": "no_stable_seasonal_pattern",
+   "limits": [
+    "descriptive only",
+    "few full years",
+    "months treated as independent",
+    "no multiplicity adjustment across areas"
+   ]
+  },
+  "yoy_pairs_flagged_count": 18,
+  "yoy_pairs_flagged_by_target_year": {
+   "2018": 10,
+   "2019": 5,
+   "2020": 3
+  }
+ },
+ "QUEZON": {
+  "status": "ok",
+  "window": [
+   "2020-06",
+   "2026-09",
+   76
+  ],
+  "variants": {
+   "protocol_raw_robust_w13": {
+    "status": "fitted",
+    "seasonal_strength": 0.0,
+    "trend_strength": 0.043121
+   },
+   "sensitivity_log_robust_w13": {
+    "status": "fitted",
+    "seasonal_strength": 0.0,
+    "trend_strength": 0.116394
+   }
+  },
+  "month_pattern": {
+   "full_years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "kruskal_p": 0.539197,
+   "mean_between_year_spearman": -0.018881
+  },
+  "verdict": "no_stable_seasonal_pattern",
+  "limits": [
+   "descriptive only",
+   "few full years",
+   "months treated as independent",
+   "no multiplicity adjustment across areas"
+  ]
+ },
+ "BATANGAS": {
+  "status": "ok",
+  "window": [
+   "2020-01",
+   "2026-09",
+   81
+  ],
+  "variants": {
+   "protocol_raw_robust_w13": {
+    "status": "fitted",
+    "seasonal_strength": 0.073692,
+    "trend_strength": 0.636689
+   },
+   "sensitivity_log_robust_w13": {
+    "status": "fitted",
+    "seasonal_strength": 0.274943,
+    "trend_strength": 0.688524
+   }
+  },
+  "month_pattern": {
+   "full_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "kruskal_p": 0.480485,
+   "mean_between_year_spearman": -0.041492
+  },
+  "verdict": "no_stable_seasonal_pattern",
+  "limits": [
+   "descriptive only",
+   "few full years",
+   "months treated as independent",
+   "no multiplicity adjustment across areas"
+  ]
+ },
+ "CAVITE PROVINCE": {
+  "status": "ok",
+  "window": [
+   "2020-01",
+   "2023-02",
+   38
+  ],
+  "variants": {
+   "protocol_raw_robust_w13": {
+    "status": "fitted",
+    "seasonal_strength": 0.298518,
+    "trend_strength": 0.563106
+   },
+   "sensitivity_log_robust_w13": {
+    "status": "fitted",
+    "seasonal_strength": 0.414967,
+    "trend_strength": 0.395599
+   }
+  },
+  "month_pattern": {
+   "full_years": [
+    2020,
+    2021,
+    2022
+   ],
+   "kruskal_p": 0.297269,
+   "mean_between_year_spearman": 0.034965
+  },
+  "verdict": "no_stable_seasonal_pattern",
+  "limits": [
+   "descriptive only",
+   "few full years",
+   "months treated as independent",
+   "no multiplicity adjustment across areas"
+  ]
+ }
+}

@@ -1,0 +1,608 @@
+TAP version 13
+# Subtest: hand-solvable confusion counts retain absent denominators and empty groups
+ok 1 - hand-solvable confusion counts retain absent denominators and empty groups
+  ---
+  duration_ms: 8.2405
+  ...
+# Subtest: actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+ok 2 - actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+  ---
+  duration_ms: 95.2593
+  ...
+# Subtest: source version mismatch fails closed
+ok 3 - source version mismatch fails closed
+  ---
+  duration_ms: 21.2168
+  ...
+# Subtest: source source mismatch fails closed
+ok 4 - source source mismatch fails closed
+  ---
+  duration_ms: 10.5462
+  ...
+# Subtest: source approval mismatch fails closed
+ok 5 - source approval mismatch fails closed
+  ---
+  duration_ms: 11.8281
+  ...
+# Subtest: source receipt mismatch fails closed
+ok 6 - source receipt mismatch fails closed
+  ---
+  duration_ms: 13.1132
+  ...
+# Subtest: source catalog mismatch fails closed
+ok 7 - source catalog mismatch fails closed
+  ---
+  duration_ms: 10.6353
+  ...
+# Subtest: missing, duplicated or changed aggregate groups and altered payload reject
+ok 8 - missing, duplicated or changed aggregate groups and altered payload reject
+  ---
+  duration_ms: 221.7078
+  ...
+# Subtest: reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+ok 9 - reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+  ---
+  duration_ms: 105.8219
+  ...
+# Subtest: actual route denies unauthenticated access, rejects filters and masks provider failures
+ok 10 - actual route denies unauthenticated access, rejects filters and masks provider failures
+  ---
+  duration_ms: 627.3577
+  ...
+# Subtest: actual Product cleanup preserves marked research tables while removing illustrative tables
+ok 11 - actual Product cleanup preserves marked research tables while removing illustrative tables
+  ---
+  duration_ms: 6.4555
+  ...
+# Subtest: compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+ok 12 - compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+  ---
+  duration_ms: 2047.3734
+  ...
+# Subtest: frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+ok 13 - frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+  ---
+  duration_ms: 1136.1402
+  ...
+# Subtest: only conservatively recognized reads can receive automatic SQL cancellation
+ok 14 - only conservatively recognized reads can receive automatic SQL cancellation
+  ---
+  duration_ms: 3.6681
+  ...
+# Subtest: one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+ok 15 - one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+  ---
+  duration_ms: 2.9122
+  ...
+# Subtest: caller cancellation stops a poll sleep and clears its timer
+ok 16 - caller cancellation stops a poll sleep and clears its timer
+  ---
+  duration_ms: 0.9158
+  ...
+# Subtest: shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+ok 17 - shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+  ---
+  duration_ms: 3.2783
+  ...
+# Subtest: queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+ok 18 - queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+  ---
+  duration_ms: 3.2164
+  ...
+# Subtest: actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+ok 19 - actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+  ---
+  duration_ms: 46.2543
+  ...
+# Subtest: chunk response/body processing shares the submission deadline and never cancels completed SQL
+ok 20 - chunk response/body processing shares the submission deadline and never cancels completed SQL
+  ---
+  duration_ms: 4.7693
+  ...
+# Subtest: unresponsive response body cannot exceed the deadline or retain capacity
+ok 21 - unresponsive response body cannot exceed the deadline or retain capacity
+  ---
+  duration_ms: 2.5957
+  ...
+# Subtest: all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+ok 22 - all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+  ---
+  duration_ms: 3.4934
+  ...
+# Subtest: caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+ok 23 - caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+  ---
+  duration_ms: 8.2818
+  ...
+# Subtest: pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+ok 24 - pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+  ---
+  duration_ms: 2.5717
+  ...
+# Subtest: manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+ok 25 - manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+  ---
+  duration_ms: 2.1916
+  ...
+# Subtest: exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+ok 26 - exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+  ---
+  duration_ms: 7.5
+  ...
+# Subtest: actual shared pinned and research validation promises survive one HTTP caller leaving
+ok 27 - actual shared pinned and research validation promises survive one HTTP caller leaving
+  ---
+  duration_ms: 307.0656
+  ...
+# Subtest: one validated read conserves every area/region/company; Cavite rollup replaces members
+ok 28 - one validated read conserves every area/region/company; Cavite rollup replaces members
+  ---
+  duration_ms: 65.1096
+  ...
+# Subtest: Jan–Sep partial year common months, paired margin and explicit October–December gaps
+ok 29 - Jan–Sep partial year common months, paired margin and explicit October–December gaps
+  ---
+  duration_ms: 17.6433
+  ...
+# Subtest: historical view intersects observations instead of ranking unequal lifetime totals
+ok 30 - historical view intersects observations instead of ranking unequal lifetime totals
+  ---
+  duration_ms: 4.8731
+  ...
+# Subtest: hand-solvable missing/zero and paired populations with absent base-year peer
+ok 31 - hand-solvable missing/zero and paired populations with absent base-year peer
+  ---
+  duration_ms: 16.6978
+  ...
+# Subtest: separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+ok 32 - separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+  ---
+  duration_ms: 38.5538
+  ...
+# Subtest: warehouse failure and wrong candidate version fail closed without local/regional fallback
+ok 33 - warehouse failure and wrong candidate version fail closed without local/regional fallback
+  ---
+  duration_ms: 3.3676
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+ok 34 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+  ---
+  duration_ms: 2461.4579
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+ok 35 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+  ---
+  duration_ms: 264.389
+  ...
+# Subtest: strict scope parsing and contract role authorization precede provider access
+ok 36 - strict scope parsing and contract role authorization precede provider access
+  ---
+  duration_ms: 3.997
+  ...
+# Subtest: concurrent users and nested itemized product readers never share mutable financial selection
+ok 37 - concurrent users and nested itemized product readers never share mutable financial selection
+  ---
+  duration_ms: 1.7118
+  ...
+# Subtest: typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+ok 38 - typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+  ---
+  duration_ms: 0.8863
+  ...
+# Subtest: contract dimension/search filters fail explicitly before SQL reads
+ok 39 - contract dimension/search filters fail explicitly before SQL reads
+  ---
+  duration_ms: 2.9497
+  ...
+# Subtest: combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+ok 40 - combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+  ---
+  duration_ms: 38.9064
+  ...
+# Subtest: snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+not ok 41 - snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+  ---
+  duration_ms: 175.7988
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\financialScope.test.ts:2:7994'
+  failureType: 'testCodeFailure'
+  error: '(0 , requestContext_1.recordRequestMetric) is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    loadSnapshot (evalmachine.<anonymous>:23:50)
+    AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    withFinancialScope (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\src\financialScope.ts:9:97)
+    TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\financialScope.test.ts:88:36)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+ok 42 - actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+  ---
+  duration_ms: 388.1232
+  ...
+# Subtest: actual protected gateway HTTP boundaries with no configured warehouse
+    # Subtest: authentication precedes repeated and structured scalar validation
+    ok 1 - authentication precedes repeated and structured scalar validation
+      ---
+      duration_ms: 59.5043
+      ...
+    # Subtest: password-reset and role restrictions remain forbidden
+    ok 2 - password-reset and role restrictions remain forbidden
+      ---
+      duration_ms: 26.5057
+      ...
+    # Subtest: public login validation and malformed JSON remain 400
+    ok 3 - public login validation and malformed JSON remain 400
+      ---
+      duration_ms: 131.5828
+      ...
+    # Subtest: seven missing-source routes return 503 JSON and no analytical fallback
+    ok 4 - seven missing-source routes return 503 JSON and no analytical fallback
+      ---
+      duration_ms: 44.4773
+      ...
+    # Subtest: CORS rejects actual requests and preflights with generic 403 JSON
+    ok 5 - CORS rejects actual requests and preflights with generic 403 JSON
+      ---
+      duration_ms: 19.002
+      ...
+    1..5
+ok 43 - actual protected gateway HTTP boundaries with no configured warehouse
+  ---
+  duration_ms: 2552.9327
+  ...
+# Subtest: configured actual release query failure retains upstream 502 JSON
+ok 44 - configured actual release query failure retains upstream 502 JSON
+  ---
+  duration_ms: 2343.5489
+  ...
+# Subtest: explicit original adapter binds the source and cannot inherit previous financial approval
+ok 45 - explicit original adapter binds the source and cannot inherit previous financial approval
+  ---
+  duration_ms: 35.0497
+  ...
+# Subtest: original adapter rejects unknown configuration and mismatched original source without fallback
+ok 46 - original adapter rejects unknown configuration and mismatched original source without fallback
+  ---
+  duration_ms: 12.8303
+  ...
+# Subtest: compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+ok 47 - compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+  ---
+  duration_ms: 2.0562
+  ...
+# Subtest: stored models cannot appear current under a different connected original dataset
+ok 48 - stored models cannot appear current under a different connected original dataset
+  ---
+  duration_ms: 1.0247
+  ...
+# Subtest: old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+ok 49 - old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+  ---
+  duration_ms: 118.945
+  ...
+# Subtest: bounded TTL cache evicts least recently used keys and expired entries; bytes include keys
+ok 50 - bounded TTL cache evicts least recently used keys and expired entries; bytes include keys
+  ---
+  duration_ms: 7.046
+  ...
+# Subtest: byte cap and oversize keys/values cannot grow retained cache beyond its budget
+ok 51 - byte cap and oversize keys/values cannot grow retained cache beyond its budget
+  ---
+  duration_ms: 3.3706
+  ...
+# Subtest: resolved source/scope/parameter keys isolate values, while identical active reads share one load
+ok 52 - resolved source/scope/parameter keys isolate values, while identical active reads share one load
+  ---
+  duration_ms: 1.3634
+  ...
+# Subtest: one abandoned consumer never aborts a shared read still needed by another consumer
+ok 53 - one abandoned consumer never aborts a shared read still needed by another consumer
+  ---
+  duration_ms: 2.0022
+  ...
+# Subtest: last abandoned consumer aborts owned work, skips late cache writes and allows immediate retry
+ok 54 - last abandoned consumer aborts owned work, skips late cache writes and allows immediate retry
+  ---
+  duration_ms: 1.6538
+  ...
+# Subtest: failures never populate cache; failed loads evict and retries can succeed
+ok 55 - failures never populate cache; failed loads evict and retries can succeed
+  ---
+  duration_ms: 0.8991
+  ...
+# Subtest: distinct pending keys are bounded, duplicate waiters reuse admitted work, pre-abort does no work
+ok 56 - distinct pending keys are bounded, duplicate waiters reuse admitted work, pre-abort does no work
+  ---
+  duration_ms: 1.2894
+  ...
+# Subtest: nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+ok 57 - nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+  ---
+  duration_ms: 91.4511
+  ...
+# Subtest: changed regional source version rejects
+ok 58 - changed regional source version rejects
+  ---
+  duration_ms: 10.4616
+  ...
+# Subtest: changed regional source table rejects
+ok 59 - changed regional source table rejects
+  ---
+  duration_ms: 1.9033
+  ...
+# Subtest: changed regional source approval rejects
+ok 60 - changed regional source approval rejects
+  ---
+  duration_ms: 0.8562
+  ...
+# Subtest: changed regional source receipt rejects
+ok 61 - changed regional source receipt rejects
+  ---
+  duration_ms: 1.0024
+  ...
+# Subtest: changed regional source master rejects
+ok 62 - changed regional source master rejects
+  ---
+  duration_ms: 1.0414
+  ...
+# Subtest: changed or duplicate mapping, source group or cancelling source amounts fail closed
+ok 63 - changed or duplicate mapping, source group or cancelling source amounts fail closed
+  ---
+  duration_ms: 11.7128
+  ...
+# Subtest: candidate reader validates immutable version, single row and source; unavailable never substitutes
+ok 64 - candidate reader validates immutable version, single row and source; unavailable never substitutes
+  ---
+  duration_ms: 39.6385
+  ...
+# Subtest: actual regional route authenticates, refuses all filters and returns safe 503
+ok 65 - actual regional route authenticates, refuses all filters and returns safe 503
+  ---
+  duration_ms: 442.551
+  ...
+# Subtest: request counters and signals remain isolated across concurrent async callers
+ok 66 - request counters and signals remain isolated across concurrent async callers
+  ---
+  duration_ms: 5.4537
+  ...
+# Subtest: abandoned response aborts exclusive work but not a shared-source context
+ok 67 - abandoned response aborts exclusive work but not a shared-source context
+  ---
+  duration_ms: 1.3159
+  ...
+# Subtest: normal completion does not abort; invalid metrics cannot enter timing headers
+ok 68 - normal completion does not abort; invalid metrics cannot enter timing headers
+  ---
+  duration_ms: 1.9694
+  ...
+# Subtest: request abort propagates and helpers outside HTTP context are harmless
+ok 69 - request abort propagates and helpers outside HTTP context are harmless
+  ---
+  duration_ms: 0.4089
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+    # Subtest: identity outages fail closed with a distinct 503 code after bounded retries
+    ok 1 - identity outages fail closed with a distinct 503 code after bounded retries
+      ---
+      duration_ms: 1638.1782
+      ...
+    # Subtest: two transient resets recover through actual authentication middleware
+    ok 2 - two transient resets recover through actual authentication middleware
+      ---
+      duration_ms: 789.0672
+      ...
+    # Subtest: absent: all protected routes reject before service side effects
+    ok 3 - absent: all protected routes reject before service side effects
+      ---
+      duration_ms: 196.7907
+      ...
+    # Subtest: invalid: all protected routes reject before service side effects
+    ok 4 - invalid: all protected routes reject before service side effects
+      ---
+      duration_ms: 135.1432
+      ...
+    # Subtest: expired: all protected routes reject before service side effects
+    ok 5 - expired: all protected routes reject before service side effects
+      ---
+      duration_ms: 127.1783
+      ...
+    # Subtest: unlinked: all protected routes reject before service side effects
+    ok 6 - unlinked: all protected routes reject before service side effects
+      ---
+      duration_ms: 157.6854
+      ...
+    # Subtest: inactive: all protected routes reject before service side effects
+    ok 7 - inactive: all protected routes reject before service side effects
+      ---
+      duration_ms: 132.0386
+      ...
+    # Subtest: reset: all protected routes reject before service side effects
+    ok 8 - reset: all protected routes reject before service side effects
+      ---
+      duration_ms: 147.4653
+      ...
+    # Subtest: admin: source boundaries, privileged operations, audit and disabled upload
+    ok 9 - admin: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 89.2868
+      ...
+    # Subtest: manager: source boundaries, privileged operations, audit and disabled upload
+    ok 10 - manager: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 85.6498
+      ...
+    # Subtest: analyst: source boundaries, privileged operations, audit and disabled upload
+    ok 11 - analyst: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 78.2656
+      ...
+    # Subtest: viewer: source boundaries, privileged operations, audit and disabled upload
+    ok 12 - viewer: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 79.5064
+      ...
+    # Subtest: admin: research reads fail closed and dated inputs validate without external writes
+    ok 13 - admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 139.3622
+      ...
+    # Subtest: manager: research reads fail closed and dated inputs validate without external writes
+    ok 14 - manager: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 130.6811
+      ...
+    # Subtest: analyst: research reads fail closed and dated inputs validate without external writes
+    ok 15 - analyst: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 112.6868
+      ...
+    # Subtest: viewer: research reads fail closed and dated inputs validate without external writes
+    ok 16 - viewer: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 115.2755
+      ...
+    # Subtest: metadata_admin: research reads fail closed and dated inputs validate without external writes
+    ok 17 - metadata_admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 112.3879
+      ...
+    # Subtest: metadata admin claim cannot elevate linked viewer role
+    ok 18 - metadata admin claim cannot elevate linked viewer role
+      ---
+      duration_ms: 14.2569
+      ...
+    # Subtest: reset-exception endpoints still reject invalid and unlinked sessions
+    ok 19 - reset-exception endpoints still reject invalid and unlinked sessions
+      ---
+      duration_ms: 80.3633
+      ...
+    # Subtest: reset session can inspect itself and reach reset validation, then logout
+    ok 20 - reset session can inspect itself and reach reset validation, then logout
+      ---
+      duration_ms: 48.8699
+      ...
+    1..20
+ok 70 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 6638.6747
+  ...
+# Subtest: actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+ok 71 - actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+  ---
+  duration_ms: 149.7909
+  ...
+# Subtest: rejects changed dataset before returning research
+ok 72 - rejects changed dataset before returning research
+  ---
+  duration_ms: 30.3865
+  ...
+# Subtest: rejects changed version before returning research
+ok 73 - rejects changed version before returning research
+  ---
+  duration_ms: 15.2637
+  ...
+# Subtest: rejects changed receipt before returning research
+ok 74 - rejects changed receipt before returning research
+  ---
+  duration_ms: 16.0843
+  ...
+# Subtest: rejects changed approval before returning research
+ok 75 - rejects changed approval before returning research
+  ---
+  duration_ms: 16.8608
+  ...
+# Subtest: rejects changed product before returning research
+ok 76 - rejects changed product before returning research
+  ---
+  duration_ms: 18.2301
+  ...
+# Subtest: rejects changed policy before returning research
+ok 77 - rejects changed policy before returning research
+  ---
+  duration_ms: 18.3402
+  ...
+# Subtest: changed monthly inputs, incomplete months, duplicate months and altered payload reject
+ok 78 - changed monthly inputs, incomplete months, duplicate months and altered payload reject
+  ---
+  duration_ms: 61.0405
+  ...
+# Subtest: reader accepts only one immutable Gold candidate and propagates unavailable sources
+ok 79 - reader accepts only one immutable Gold candidate and propagates unavailable sources
+  ---
+  duration_ms: 142.1904
+  ...
+# Subtest: actual authenticated route rejects all filters and returns safe source failure
+ok 80 - actual authenticated route rejects all filters and returns safe source failure
+  ---
+  duration_ms: 607.2731
+  ...
+# Subtest: compiled actual frontend validates gateway response and exports every stage/model/lead
+ok 81 - compiled actual frontend validates gateway response and exports every stage/model/lead
+  ---
+  duration_ms: 3464.4324
+  ...
+# Subtest: frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+ok 82 - frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+  ---
+  duration_ms: 1856.991
+  ...
+# Subtest: unit research conserves confirmed channel scope, all cases and false activation
+ok 83 - unit research conserves confirmed channel scope, all cases and false activation
+  ---
+  duration_ms: 15.0151
+  ...
+# Subtest: unit reader rejects changed version
+ok 84 - unit reader rejects changed version
+  ---
+  duration_ms: 13.3634
+  ...
+# Subtest: unit reader rejects changed source
+ok 85 - unit reader rejects changed source
+  ---
+  duration_ms: 4.7077
+  ...
+# Subtest: unit reader rejects changed approval
+ok 86 - unit reader rejects changed approval
+  ---
+  duration_ms: 2.744
+  ...
+# Subtest: unit reader rejects changed receipt
+ok 87 - unit reader rejects changed receipt
+  ---
+  duration_ms: 2.4161
+  ...
+# Subtest: unit reader rejects changed category
+ok 88 - unit reader rejects changed category
+  ---
+  duration_ms: 2.6957
+  ...
+# Subtest: changed row, duplicate/missing source evidence or changed package rejects
+ok 89 - changed row, duplicate/missing source evidence or changed package rejects
+  ---
+  duration_ms: 92.6708
+  ...
+# Subtest: actual candidate reader refuses duplicate/missing rows, wrong hash and unavailable warehouse
+ok 90 - actual candidate reader refuses duplicate/missing rows, wrong hash and unavailable warehouse
+  ---
+  duration_ms: 8.8194
+  ...
+# Subtest: actual HTTP route enforces auth and fixed scope, safe unavailability and no substitute
+ok 91 - actual HTTP route enforces auth and fixed scope, safe unavailability and no substitute
+  ---
+  duration_ms: 522.0299
+  ...
+1..91
+# tests 116
+# suites 0
+# pass 115
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47023.5063

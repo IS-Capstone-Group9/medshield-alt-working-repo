@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-01T22:48:34.493016+08:00",
+  "checks": 49,
+  "scope": "Both studies registered hashes, packet links and new-file whitespace; scientific checks recorded separately"
+}

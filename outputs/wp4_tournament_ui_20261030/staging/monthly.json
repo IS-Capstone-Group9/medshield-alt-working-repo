@@ -1,0 +1,858 @@
+[
+  {
+    "month": "2017-01",
+    "source_records": "515",
+    "net_eligible_records": "512",
+    "net_sales_php": "2288688.880000",
+    "supported_gross_profit_php": "1563511.660000",
+    "matching_margin_revenue_php": "2288688.880000"
+  },
+  {
+    "month": "2017-02",
+    "source_records": "454",
+    "net_eligible_records": "454",
+    "net_sales_php": "2478761.200000",
+    "supported_gross_profit_php": "1718333.260000",
+    "matching_margin_revenue_php": "2471021.200000"
+  },
+  {
+    "month": "2017-03",
+    "source_records": "589",
+    "net_eligible_records": "557",
+    "net_sales_php": "2697198.470000",
+    "supported_gross_profit_php": "1638244.970000",
+    "matching_margin_revenue_php": "2362968.820000"
+  },
+  {
+    "month": "2017-04",
+    "source_records": "401",
+    "net_eligible_records": "352",
+    "net_sales_php": "2655938.800000",
+    "supported_gross_profit_php": "1331733.890000",
+    "matching_margin_revenue_php": "1999347.200000"
+  },
+  {
+    "month": "2017-09",
+    "source_records": "1",
+    "net_eligible_records": "1",
+    "net_sales_php": "480.000000",
+    "supported_gross_profit_php": "325.000000",
+    "matching_margin_revenue_php": "480.000000"
+  },
+  {
+    "month": "2017-11",
+    "source_records": "9",
+    "net_eligible_records": "9",
+    "net_sales_php": "86200.000000",
+    "supported_gross_profit_php": "61288.900000",
+    "matching_margin_revenue_php": "86200.000000"
+  },
+  {
+    "month": "2017-12",
+    "source_records": "9",
+    "net_eligible_records": "1",
+    "net_sales_php": "3900.000000",
+    "supported_gross_profit_php": "2720.000000",
+    "matching_margin_revenue_php": "3900.000000"
+  },
+  {
+    "month": "2018-03",
+    "source_records": "418",
+    "net_eligible_records": "416",
+    "net_sales_php": "3457920.700000",
+    "supported_gross_profit_php": "2090495.000000",
+    "matching_margin_revenue_php": "3052738.600000"
+  },
+  {
+    "month": "2018-04",
+    "source_records": "682",
+    "net_eligible_records": "682",
+    "net_sales_php": "6403396.280000",
+    "supported_gross_profit_php": "2827185.110000",
+    "matching_margin_revenue_php": "5018063.290000"
+  },
+  {
+    "month": "2018-05",
+    "source_records": "634",
+    "net_eligible_records": "634",
+    "net_sales_php": "4591195.170000",
+    "supported_gross_profit_php": "2821895.010000",
+    "matching_margin_revenue_php": "4244749.170000"
+  },
+  {
+    "month": "2018-06",
+    "source_records": "515",
+    "net_eligible_records": "515",
+    "net_sales_php": "4599086.640000",
+    "supported_gross_profit_php": "2661903.010000",
+    "matching_margin_revenue_php": "4017156.640000"
+  },
+  {
+    "month": "2018-07",
+    "source_records": "587",
+    "net_eligible_records": "587",
+    "net_sales_php": "5034975.380000",
+    "supported_gross_profit_php": "2812895.330000",
+    "matching_margin_revenue_php": "4618875.940000"
+  },
+  {
+    "month": "2018-08",
+    "source_records": "585",
+    "net_eligible_records": "585",
+    "net_sales_php": "4085611.820000",
+    "supported_gross_profit_php": "2320349.850000",
+    "matching_margin_revenue_php": "3728264.890000"
+  },
+  {
+    "month": "2018-09",
+    "source_records": "684",
+    "net_eligible_records": "684",
+    "net_sales_php": "4066997.220000",
+    "supported_gross_profit_php": "2520488.660000",
+    "matching_margin_revenue_php": "4029876.510000"
+  },
+  {
+    "month": "2018-10",
+    "source_records": "807",
+    "net_eligible_records": "807",
+    "net_sales_php": "7274326.830000",
+    "supported_gross_profit_php": "3796308.790000",
+    "matching_margin_revenue_php": "6313542.230000"
+  },
+  {
+    "month": "2018-11",
+    "source_records": "845",
+    "net_eligible_records": "845",
+    "net_sales_php": "7571263.890000",
+    "supported_gross_profit_php": "4078448.140000",
+    "matching_margin_revenue_php": "6712233.740000"
+  },
+  {
+    "month": "2018-12",
+    "source_records": "424",
+    "net_eligible_records": "424",
+    "net_sales_php": "4534917.340000",
+    "supported_gross_profit_php": "2398752.860000",
+    "matching_margin_revenue_php": "3146994.380000"
+  },
+  {
+    "month": "2019-01",
+    "source_records": "737",
+    "net_eligible_records": "737",
+    "net_sales_php": "4459965.470000",
+    "supported_gross_profit_php": "1772751.680000",
+    "matching_margin_revenue_php": "2613721.840000"
+  },
+  {
+    "month": "2019-02",
+    "source_records": "484",
+    "net_eligible_records": "482",
+    "net_sales_php": "5473644.670000",
+    "supported_gross_profit_php": "1570400.990000",
+    "matching_margin_revenue_php": "2470989.500000"
+  },
+  {
+    "month": "2019-03",
+    "source_records": "539",
+    "net_eligible_records": "521",
+    "net_sales_php": "6995759.140000",
+    "supported_gross_profit_php": "2779093.550000",
+    "matching_margin_revenue_php": "4214764.930000"
+  },
+  {
+    "month": "2019-04",
+    "source_records": "799",
+    "net_eligible_records": "789",
+    "net_sales_php": "9438917.290000",
+    "supported_gross_profit_php": "4594590.790000",
+    "matching_margin_revenue_php": "6370271.300000"
+  },
+  {
+    "month": "2019-05",
+    "source_records": "646",
+    "net_eligible_records": "643",
+    "net_sales_php": "9568922.120000",
+    "supported_gross_profit_php": "4396497.160000",
+    "matching_margin_revenue_php": "6042074.490000"
+  },
+  {
+    "month": "2019-06",
+    "source_records": "540",
+    "net_eligible_records": "539",
+    "net_sales_php": "6948030.480000",
+    "supported_gross_profit_php": "4022965.260000",
+    "matching_margin_revenue_php": "5408966.070000"
+  },
+  {
+    "month": "2019-07",
+    "source_records": "647",
+    "net_eligible_records": "639",
+    "net_sales_php": "8694463.130000",
+    "supported_gross_profit_php": "4080324.510000",
+    "matching_margin_revenue_php": "5662574.040000"
+  },
+  {
+    "month": "2019-08",
+    "source_records": "513",
+    "net_eligible_records": "510",
+    "net_sales_php": "5568251.580000",
+    "supported_gross_profit_php": "3146257.710000",
+    "matching_margin_revenue_php": "4486498.680000"
+  },
+  {
+    "month": "2019-09",
+    "source_records": "541",
+    "net_eligible_records": "541",
+    "net_sales_php": "5394350.610000",
+    "supported_gross_profit_php": "2762588.300000",
+    "matching_margin_revenue_php": "3941420.570000"
+  },
+  {
+    "month": "2020-01",
+    "source_records": "614",
+    "net_eligible_records": "611",
+    "net_sales_php": "7514695.050000",
+    "supported_gross_profit_php": "2604913.920000",
+    "matching_margin_revenue_php": "3740836.740000"
+  },
+  {
+    "month": "2020-02",
+    "source_records": "459",
+    "net_eligible_records": "458",
+    "net_sales_php": "4691903.000000",
+    "supported_gross_profit_php": "2755650.900000",
+    "matching_margin_revenue_php": "3846729.410000"
+  },
+  {
+    "month": "2020-03",
+    "source_records": "467",
+    "net_eligible_records": "464",
+    "net_sales_php": "6637589.080000",
+    "supported_gross_profit_php": "2918264.610000",
+    "matching_margin_revenue_php": "3955415.150000"
+  },
+  {
+    "month": "2020-04",
+    "source_records": "207",
+    "net_eligible_records": "207",
+    "net_sales_php": "1525751.320000",
+    "supported_gross_profit_php": "897056.610000",
+    "matching_margin_revenue_php": "1321365.320000"
+  },
+  {
+    "month": "2020-05",
+    "source_records": "418",
+    "net_eligible_records": "418",
+    "net_sales_php": "10486809.300000",
+    "supported_gross_profit_php": "5922379.270000",
+    "matching_margin_revenue_php": "8123767.020000"
+  },
+  {
+    "month": "2020-06",
+    "source_records": "330",
+    "net_eligible_records": "330",
+    "net_sales_php": "4471548.750000",
+    "supported_gross_profit_php": "2241388.540000",
+    "matching_margin_revenue_php": "3126938.680000"
+  },
+  {
+    "month": "2020-07",
+    "source_records": "170",
+    "net_eligible_records": "170",
+    "net_sales_php": "1553987.810000",
+    "supported_gross_profit_php": "844152.210000",
+    "matching_margin_revenue_php": "1342995.450000"
+  },
+  {
+    "month": "2020-08",
+    "source_records": "269",
+    "net_eligible_records": "267",
+    "net_sales_php": "2983110.790000",
+    "supported_gross_profit_php": "1534325.490000",
+    "matching_margin_revenue_php": "2263338.750000"
+  },
+  {
+    "month": "2020-09",
+    "source_records": "174",
+    "net_eligible_records": "174",
+    "net_sales_php": "2102633.270000",
+    "supported_gross_profit_php": "1127136.350000",
+    "matching_margin_revenue_php": "1924907.370000"
+  },
+  {
+    "month": "2020-10",
+    "source_records": "421",
+    "net_eligible_records": "421",
+    "net_sales_php": "2469548.120000",
+    "supported_gross_profit_php": "1346486.910000",
+    "matching_margin_revenue_php": "1989440.030000"
+  },
+  {
+    "month": "2020-11",
+    "source_records": "252",
+    "net_eligible_records": "252",
+    "net_sales_php": "4870933.120000",
+    "supported_gross_profit_php": "2471946.590000",
+    "matching_margin_revenue_php": "3853344.440000"
+  },
+  {
+    "month": "2020-12",
+    "source_records": "196",
+    "net_eligible_records": "196",
+    "net_sales_php": "3771013.020000",
+    "supported_gross_profit_php": "2511317.280000",
+    "matching_margin_revenue_php": "3164804.730000"
+  },
+  {
+    "month": "2021-01",
+    "source_records": "258",
+    "net_eligible_records": "258",
+    "net_sales_php": "5364380.250000",
+    "supported_gross_profit_php": "3487149.860000",
+    "matching_margin_revenue_php": "5359900.250000"
+  },
+  {
+    "month": "2021-02",
+    "source_records": "213",
+    "net_eligible_records": "209",
+    "net_sales_php": "3682482.140000",
+    "supported_gross_profit_php": "2046824.440000",
+    "matching_margin_revenue_php": "3682482.140000"
+  },
+  {
+    "month": "2021-03",
+    "source_records": "207",
+    "net_eligible_records": "206",
+    "net_sales_php": "2318360.720000",
+    "supported_gross_profit_php": "1553568.620000",
+    "matching_margin_revenue_php": "2318360.720000"
+  },
+  {
+    "month": "2021-04",
+    "source_records": "258",
+    "net_eligible_records": "258",
+    "net_sales_php": "4928899.800000",
+    "supported_gross_profit_php": "3452714.960000",
+    "matching_margin_revenue_php": "4928899.800000"
+  },
+  {
+    "month": "2021-05",
+    "source_records": "183",
+    "net_eligible_records": "183",
+    "net_sales_php": "2012916.830000",
+    "supported_gross_profit_php": "1119804.340000",
+    "matching_margin_revenue_php": "2002116.830000"
+  },
+  {
+    "month": "2021-06",
+    "source_records": "253",
+    "net_eligible_records": "252",
+    "net_sales_php": "5225498.200000",
+    "supported_gross_profit_php": "3759325.120000",
+    "matching_margin_revenue_php": "5207433.200000"
+  },
+  {
+    "month": "2021-07",
+    "source_records": "345",
+    "net_eligible_records": "345",
+    "net_sales_php": "9573660.330000",
+    "supported_gross_profit_php": "6844972.100000",
+    "matching_margin_revenue_php": "9567160.330000"
+  },
+  {
+    "month": "2021-08",
+    "source_records": "305",
+    "net_eligible_records": "305",
+    "net_sales_php": "10533739.530000",
+    "supported_gross_profit_php": "5977103.000000",
+    "matching_margin_revenue_php": "10531039.530000"
+  },
+  {
+    "month": "2021-09",
+    "source_records": "286",
+    "net_eligible_records": "286",
+    "net_sales_php": "8287059.600000",
+    "supported_gross_profit_php": "5263319.690000",
+    "matching_margin_revenue_php": "8287059.600000"
+  },
+  {
+    "month": "2021-10",
+    "source_records": "381",
+    "net_eligible_records": "381",
+    "net_sales_php": "15279603.640000",
+    "supported_gross_profit_php": "9375684.820000",
+    "matching_margin_revenue_php": "15275859.640000"
+  },
+  {
+    "month": "2021-11",
+    "source_records": "503",
+    "net_eligible_records": "503",
+    "net_sales_php": "6713804.040000",
+    "supported_gross_profit_php": "4791990.560000",
+    "matching_margin_revenue_php": "6704134.040000"
+  },
+  {
+    "month": "2021-12",
+    "source_records": "215",
+    "net_eligible_records": "215",
+    "net_sales_php": "3939801.180000",
+    "supported_gross_profit_php": "2748313.420000",
+    "matching_margin_revenue_php": "3939801.180000"
+  },
+  {
+    "month": "2022-01",
+    "source_records": "371",
+    "net_eligible_records": "371",
+    "net_sales_php": "5270833.750000",
+    "supported_gross_profit_php": "3837517.840000",
+    "matching_margin_revenue_php": "5080144.860000"
+  },
+  {
+    "month": "2022-02",
+    "source_records": "453",
+    "net_eligible_records": "452",
+    "net_sales_php": "10568697.090000",
+    "supported_gross_profit_php": "6985336.620000",
+    "matching_margin_revenue_php": "10325195.750000"
+  },
+  {
+    "month": "2022-03",
+    "source_records": "298",
+    "net_eligible_records": "298",
+    "net_sales_php": "5791537.630000",
+    "supported_gross_profit_php": "3940253.930000",
+    "matching_margin_revenue_php": "5391123.630000"
+  },
+  {
+    "month": "2022-04",
+    "source_records": "314",
+    "net_eligible_records": "313",
+    "net_sales_php": "5638889.710000",
+    "supported_gross_profit_php": "3795460.110000",
+    "matching_margin_revenue_php": "5560660.220000"
+  },
+  {
+    "month": "2022-05",
+    "source_records": "324",
+    "net_eligible_records": "324",
+    "net_sales_php": "3871579.020000",
+    "supported_gross_profit_php": "2316104.020000",
+    "matching_margin_revenue_php": "3520180.560000"
+  },
+  {
+    "month": "2022-06",
+    "source_records": "489",
+    "net_eligible_records": "489",
+    "net_sales_php": "10350221.030000",
+    "supported_gross_profit_php": "7275105.290000",
+    "matching_margin_revenue_php": "10020070.160000"
+  },
+  {
+    "month": "2022-07",
+    "source_records": "295",
+    "net_eligible_records": "295",
+    "net_sales_php": "3049922.430000",
+    "supported_gross_profit_php": "1830375.810000",
+    "matching_margin_revenue_php": "2798686.430000"
+  },
+  {
+    "month": "2022-08",
+    "source_records": "194",
+    "net_eligible_records": "194",
+    "net_sales_php": "2138525.120000",
+    "supported_gross_profit_php": "1351331.160000",
+    "matching_margin_revenue_php": "2108727.120000"
+  },
+  {
+    "month": "2022-09",
+    "source_records": "418",
+    "net_eligible_records": "417",
+    "net_sales_php": "6498970.540000",
+    "supported_gross_profit_php": "3677959.290000",
+    "matching_margin_revenue_php": "5717097.760000"
+  },
+  {
+    "month": "2022-10",
+    "source_records": "296",
+    "net_eligible_records": "295",
+    "net_sales_php": "2788157.480000",
+    "supported_gross_profit_php": "1447522.730000",
+    "matching_margin_revenue_php": "2765788.480000"
+  },
+  {
+    "month": "2022-11",
+    "source_records": "306",
+    "net_eligible_records": "300",
+    "net_sales_php": "3642191.630000",
+    "supported_gross_profit_php": "2076151.390000",
+    "matching_margin_revenue_php": "3582173.630000"
+  },
+  {
+    "month": "2022-12",
+    "source_records": "222",
+    "net_eligible_records": "222",
+    "net_sales_php": "3625464.610000",
+    "supported_gross_profit_php": "2265930.870000",
+    "matching_margin_revenue_php": "3623372.610000"
+  },
+  {
+    "month": "2023-01",
+    "source_records": "435",
+    "net_eligible_records": "423",
+    "net_sales_php": "7844551.200000",
+    "supported_gross_profit_php": "4582496.900000",
+    "matching_margin_revenue_php": "7738631.200000"
+  },
+  {
+    "month": "2023-02",
+    "source_records": "753",
+    "net_eligible_records": "753",
+    "net_sales_php": "13794078.180000",
+    "supported_gross_profit_php": "6780024.200000",
+    "matching_margin_revenue_php": "13332610.180000"
+  },
+  {
+    "month": "2023-03",
+    "source_records": "357",
+    "net_eligible_records": "357",
+    "net_sales_php": "2344746.440000",
+    "supported_gross_profit_php": "1328921.610000",
+    "matching_margin_revenue_php": "2295614.120000"
+  },
+  {
+    "month": "2023-04",
+    "source_records": "215",
+    "net_eligible_records": "213",
+    "net_sales_php": "1559602.950000",
+    "supported_gross_profit_php": "775366.470000",
+    "matching_margin_revenue_php": "1371440.350000"
+  },
+  {
+    "month": "2023-05",
+    "source_records": "625",
+    "net_eligible_records": "624",
+    "net_sales_php": "14537368.300000",
+    "supported_gross_profit_php": "6977451.490000",
+    "matching_margin_revenue_php": "13522718.300000"
+  },
+  {
+    "month": "2023-06",
+    "source_records": "1455",
+    "net_eligible_records": "793",
+    "net_sales_php": "6910935.230000",
+    "supported_gross_profit_php": "3393523.660000",
+    "matching_margin_revenue_php": "6639428.180000"
+  },
+  {
+    "month": "2023-07",
+    "source_records": "295",
+    "net_eligible_records": "278",
+    "net_sales_php": "2337078.500000",
+    "supported_gross_profit_php": "1151981.330000",
+    "matching_margin_revenue_php": "2285182.500000"
+  },
+  {
+    "month": "2023-08",
+    "source_records": "348",
+    "net_eligible_records": "348",
+    "net_sales_php": "2588026.900000",
+    "supported_gross_profit_php": "1448354.770000",
+    "matching_margin_revenue_php": "2553709.660000"
+  },
+  {
+    "month": "2023-09",
+    "source_records": "240",
+    "net_eligible_records": "235",
+    "net_sales_php": "5029660.600000",
+    "supported_gross_profit_php": "4183375.990000",
+    "matching_margin_revenue_php": "5029660.600000"
+  },
+  {
+    "month": "2023-10",
+    "source_records": "243",
+    "net_eligible_records": "243",
+    "net_sales_php": "2411760.400000",
+    "supported_gross_profit_php": "1382968.720000",
+    "matching_margin_revenue_php": "2406560.400000"
+  },
+  {
+    "month": "2023-11",
+    "source_records": "262",
+    "net_eligible_records": "245",
+    "net_sales_php": "1975407.650000",
+    "supported_gross_profit_php": "1046798.300000",
+    "matching_margin_revenue_php": "1843097.650000"
+  },
+  {
+    "month": "2023-12",
+    "source_records": "153",
+    "net_eligible_records": "153",
+    "net_sales_php": "895750.500000",
+    "supported_gross_profit_php": "534319.040000",
+    "matching_margin_revenue_php": "804190.500000"
+  },
+  {
+    "month": "2024-01",
+    "source_records": "271",
+    "net_eligible_records": "271",
+    "net_sales_php": "2124201.870000",
+    "supported_gross_profit_php": "1434941.770000",
+    "matching_margin_revenue_php": "2124201.870000"
+  },
+  {
+    "month": "2024-02",
+    "source_records": "167",
+    "net_eligible_records": "167",
+    "net_sales_php": "1079764.410000",
+    "supported_gross_profit_php": "712331.090000",
+    "matching_margin_revenue_php": "1078594.410000"
+  },
+  {
+    "month": "2024-03",
+    "source_records": "371",
+    "net_eligible_records": "371",
+    "net_sales_php": "2060009.790000",
+    "supported_gross_profit_php": "1420928.010000",
+    "matching_margin_revenue_php": "2058530.470000"
+  },
+  {
+    "month": "2024-04",
+    "source_records": "179",
+    "net_eligible_records": "179",
+    "net_sales_php": "1929517.020000",
+    "supported_gross_profit_php": "949426.810000",
+    "matching_margin_revenue_php": "1902786.020000"
+  },
+  {
+    "month": "2024-05",
+    "source_records": "232",
+    "net_eligible_records": "232",
+    "net_sales_php": "1848212.320000",
+    "supported_gross_profit_php": "1292967.410000",
+    "matching_margin_revenue_php": "1848212.320000"
+  },
+  {
+    "month": "2024-06",
+    "source_records": "234",
+    "net_eligible_records": "234",
+    "net_sales_php": "6172208.160000",
+    "supported_gross_profit_php": "2980377.720000",
+    "matching_margin_revenue_php": "6061897.160000"
+  },
+  {
+    "month": "2024-07",
+    "source_records": "247",
+    "net_eligible_records": "247",
+    "net_sales_php": "2519509.110000",
+    "supported_gross_profit_php": "1365655.840000",
+    "matching_margin_revenue_php": "2486999.110000"
+  },
+  {
+    "month": "2024-08",
+    "source_records": "248",
+    "net_eligible_records": "248",
+    "net_sales_php": "2735618.080000",
+    "supported_gross_profit_php": "1440329.170000",
+    "matching_margin_revenue_php": "2735618.080000"
+  },
+  {
+    "month": "2024-09",
+    "source_records": "196",
+    "net_eligible_records": "196",
+    "net_sales_php": "1935311.570000",
+    "supported_gross_profit_php": "1107266.100000",
+    "matching_margin_revenue_php": "1844411.570000"
+  },
+  {
+    "month": "2024-10",
+    "source_records": "228",
+    "net_eligible_records": "228",
+    "net_sales_php": "1405131.230000",
+    "supported_gross_profit_php": "895730.460000",
+    "matching_margin_revenue_php": "1405131.230000"
+  },
+  {
+    "month": "2024-11",
+    "source_records": "159",
+    "net_eligible_records": "159",
+    "net_sales_php": "1088480.000000",
+    "supported_gross_profit_php": "727280.500000",
+    "matching_margin_revenue_php": "1072280.000000"
+  },
+  {
+    "month": "2024-12",
+    "source_records": "175",
+    "net_eligible_records": "175",
+    "net_sales_php": "3570738.160000",
+    "supported_gross_profit_php": "1610965.220000",
+    "matching_margin_revenue_php": "3549598.160000"
+  },
+  {
+    "month": "2025-01",
+    "source_records": "215",
+    "net_eligible_records": "215",
+    "net_sales_php": "2737512.180000",
+    "supported_gross_profit_php": "1372735.440000",
+    "matching_margin_revenue_php": "2699812.180000"
+  },
+  {
+    "month": "2025-02",
+    "source_records": "329",
+    "net_eligible_records": "329",
+    "net_sales_php": "8895702.320000",
+    "supported_gross_profit_php": "4127111.730000",
+    "matching_margin_revenue_php": "8798583.320000"
+  },
+  {
+    "month": "2025-03",
+    "source_records": "231",
+    "net_eligible_records": "231",
+    "net_sales_php": "1982968.500000",
+    "supported_gross_profit_php": "981794.840000",
+    "matching_margin_revenue_php": "1970008.500000"
+  },
+  {
+    "month": "2025-04",
+    "source_records": "186",
+    "net_eligible_records": "186",
+    "net_sales_php": "4439483.870000",
+    "supported_gross_profit_php": "2374438.000000",
+    "matching_margin_revenue_php": "4437642.870000"
+  },
+  {
+    "month": "2025-05",
+    "source_records": "186",
+    "net_eligible_records": "186",
+    "net_sales_php": "7999318.650000",
+    "supported_gross_profit_php": "2793673.200000",
+    "matching_margin_revenue_php": "5423068.650000"
+  },
+  {
+    "month": "2025-06",
+    "source_records": "473",
+    "net_eligible_records": "473",
+    "net_sales_php": "12502958.230000",
+    "supported_gross_profit_php": "6383331.860000",
+    "matching_margin_revenue_php": "12312808.130000"
+  },
+  {
+    "month": "2025-07",
+    "source_records": "216",
+    "net_eligible_records": "216",
+    "net_sales_php": "3400386.810000",
+    "supported_gross_profit_php": "1860565.730000",
+    "matching_margin_revenue_php": "3379596.810000"
+  },
+  {
+    "month": "2025-08",
+    "source_records": "209",
+    "net_eligible_records": "209",
+    "net_sales_php": "6359262.810000",
+    "supported_gross_profit_php": "3231884.560000",
+    "matching_margin_revenue_php": "6342982.810000"
+  },
+  {
+    "month": "2025-09",
+    "source_records": "477",
+    "net_eligible_records": "477",
+    "net_sales_php": "16182279.770000",
+    "supported_gross_profit_php": "6873357.240000",
+    "matching_margin_revenue_php": "14798834.370000"
+  },
+  {
+    "month": "2025-10",
+    "source_records": "289",
+    "net_eligible_records": "289",
+    "net_sales_php": "7489003.910000",
+    "supported_gross_profit_php": "2223913.810000",
+    "matching_margin_revenue_php": "4571844.910000"
+  },
+  {
+    "month": "2025-11",
+    "source_records": "314",
+    "net_eligible_records": "314",
+    "net_sales_php": "6207648.450000",
+    "supported_gross_profit_php": "3050932.650000",
+    "matching_margin_revenue_php": "6196668.450000"
+  },
+  {
+    "month": "2025-12",
+    "source_records": "662",
+    "net_eligible_records": "662",
+    "net_sales_php": "10373872.750000",
+    "supported_gross_profit_php": "4224684.740000",
+    "matching_margin_revenue_php": "9079498.670000"
+  },
+  {
+    "month": "2026-01",
+    "source_records": "167",
+    "net_eligible_records": "167",
+    "net_sales_php": "2580952.710000",
+    "supported_gross_profit_php": "1428611.210000",
+    "matching_margin_revenue_php": "2480175.710000"
+  },
+  {
+    "month": "2026-02",
+    "source_records": "415",
+    "net_eligible_records": "414",
+    "net_sales_php": "17872095.250000",
+    "supported_gross_profit_php": "9971626.030000",
+    "matching_margin_revenue_php": "17744079.250000"
+  },
+  {
+    "month": "2026-03",
+    "source_records": "295",
+    "net_eligible_records": "293",
+    "net_sales_php": "8597855.260000",
+    "supported_gross_profit_php": "5264827.690000",
+    "matching_margin_revenue_php": "8505284.460000"
+  },
+  {
+    "month": "2026-04",
+    "source_records": "356",
+    "net_eligible_records": "354",
+    "net_sales_php": "19158821.440000",
+    "supported_gross_profit_php": "9613676.430000",
+    "matching_margin_revenue_php": "19154779.090000"
+  },
+  {
+    "month": "2026-05",
+    "source_records": "252",
+    "net_eligible_records": "252",
+    "net_sales_php": "9815789.610000",
+    "supported_gross_profit_php": "4927698.720000",
+    "matching_margin_revenue_php": "9815789.610000"
+  },
+  {
+    "month": "2026-06",
+    "source_records": "443",
+    "net_eligible_records": "443",
+    "net_sales_php": "15028453.900000",
+    "supported_gross_profit_php": "7784215.860000",
+    "matching_margin_revenue_php": "14421457.180000"
+  },
+  {
+    "month": "2026-07",
+    "source_records": "403",
+    "net_eligible_records": "403",
+    "net_sales_php": "24686328.780000",
+    "supported_gross_profit_php": "11703908.380000",
+    "matching_margin_revenue_php": "22603405.180000"
+  },
+  {
+    "month": "2026-08",
+    "source_records": "377",
+    "net_eligible_records": "377",
+    "net_sales_php": "16404726.910000",
+    "supported_gross_profit_php": "2859666.980000",
+    "matching_margin_revenue_php": "10883275.950000"
+  },
+  {
+    "month": "2026-09",
+    "source_records": "619",
+    "net_eligible_records": "619",
+    "net_sales_php": "26054378.810000",
+    "supported_gross_profit_php": "9924645.810000",
+    "matching_margin_revenue_php": "21086487.310000"
+  }
+]

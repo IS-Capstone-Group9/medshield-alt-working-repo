@@ -107,6 +107,7 @@ test('Step 3 blank Planning expanded fields retain names and keyboard access', a
   page.setDefaultTimeout(15000)
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
   await page.selectOption('#planTerritory', 'all')
   await expect.poll(() => page.locator('#planInputs input').count(), { timeout: 90000 }).toBeGreaterThan(0)
   const records: unknown[] = []
@@ -123,7 +124,7 @@ test('Step 3 blank Planning expanded fields retain names and keyboard access', a
       const result = await (window as any).axe.run(element, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
       return result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html })) }))
     })
-    await inputs.first().focus()
+    await inputs.filter({ visible: true }).first().focus()
     for (let step = 0; step < 20; step++) {
       expect(await page.evaluate(() => !!document.activeElement?.closest('#page-inventory') && !document.activeElement?.closest('[inert]'))).toBe(true)
       await page.keyboard.press('Tab')
@@ -147,6 +148,7 @@ test('Step 3 expanded research regions and help keyboard behavior', async ({ pag
     for (const id of ['products', 'forecast']) {
       if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
       await page.locator(`[data-dashboard-page="${id}"]`).click()
+      if (id === 'forecast') await page.getByRole('tab', { name: 'Research', exact: true }).click()
       const active = page.locator(`#page-${id}`)
       const expanded = await expandForAudit(active)
       await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })

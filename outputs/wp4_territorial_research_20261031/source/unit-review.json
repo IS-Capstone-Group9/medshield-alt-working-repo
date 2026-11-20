@@ -1,0 +1,499 @@
+{
+  "status": "unit_baseline_research",
+  "research_display_authorized": true,
+  "operational_forecasting_approved": false,
+  "activation_allowed": false,
+  "selected_method": null,
+  "scope": {
+    "product": "BUPIRIGHT 4 mL",
+    "labels": [
+      "BUPIRIGHT",
+      "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML"
+    ],
+    "recorded_channel": "HOSPITAL",
+    "unit": "ampoules",
+    "contracts_excluded": true,
+    "geography_status": "channel_not_verified_delivery_territory",
+    "filter_policy": "fixed_research_scope_independent_of_analysis_filters"
+  },
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+    "storage_id": "unit_baseline_3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+    "confirmation_sha256": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+    "protocol_sha256": "99ca2475f6beb9ed20a04da490005670f78ef8ed383bbc610bd8ed2af4a5be4f"
+  },
+  "evidence": {
+    "source_records": 50,
+    "observed_months": 35,
+    "recent_contiguous_months": 18,
+    "unreviewed_source_records": 13,
+    "unit_confirmation": "User confirmed same 4 mL product, billed as one ampoule / box of one.",
+    "research_window_start": "2025-04",
+    "research_window_end": "2026-09"
+  },
+  "metrics": [
+    {
+      "method": "last_value",
+      "lead": 1,
+      "n": 6,
+      "mae": 21.666666666666668,
+      "rmse": 24.1522945769824,
+      "wape": 52,
+      "bias": 1.6666666666666667,
+      "normalized_bias": 4,
+      "unavailable_reason": null
+    },
+    {
+      "method": "mean_3",
+      "lead": 1,
+      "n": 6,
+      "mae": 16.666666666666668,
+      "rmse": 22.93307493394477,
+      "wape": 40,
+      "bias": -1.1111111111111096,
+      "normalized_bias": -2.666666666666663,
+      "unavailable_reason": null
+    },
+    {
+      "method": "mean_6",
+      "lead": 1,
+      "n": 6,
+      "mae": 15.555555555555557,
+      "rmse": 17.186342553620022,
+      "wape": 37.333333333333336,
+      "bias": -1.1111111111111107,
+      "normalized_bias": -2.6666666666666656,
+      "unavailable_reason": null
+    },
+    {
+      "method": "seasonal_naive_12",
+      "lead": 1,
+      "n": 6,
+      "mae": 13.166666666666666,
+      "rmse": 15.38939028465174,
+      "wape": 31.6,
+      "bias": -4.833333333333333,
+      "normalized_bias": -11.600000000000001,
+      "unavailable_reason": null
+    },
+    {
+      "method": "last_value",
+      "lead": 3,
+      "n": 4,
+      "mae": 17.5,
+      "rmse": 18.027756377319946,
+      "wape": 53.84615384615385,
+      "bias": 12.5,
+      "normalized_bias": 38.46153846153847,
+      "unavailable_reason": null
+    },
+    {
+      "method": "mean_3",
+      "lead": 3,
+      "n": 4,
+      "mae": 13.333333333333334,
+      "rmse": 15.092308563562362,
+      "wape": 41.02564102564103,
+      "bias": 10,
+      "normalized_bias": 30.76923076923077,
+      "unavailable_reason": null
+    },
+    {
+      "method": "mean_6",
+      "lead": 3,
+      "n": 4,
+      "mae": 10.416666666666666,
+      "rmse": 11.814539065631521,
+      "wape": 32.05128205128205,
+      "bias": 7.083333333333334,
+      "normalized_bias": 21.7948717948718,
+      "unavailable_reason": null
+    },
+    {
+      "method": "seasonal_naive_12",
+      "lead": 3,
+      "n": 4,
+      "mae": 9.75,
+      "rmse": 12.459935794377111,
+      "wape": 30,
+      "bias": 2.75,
+      "normalized_bias": 8.461538461538462,
+      "unavailable_reason": null
+    }
+  ],
+  "points": [
+    {
+      "method": "last_value",
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "actual": 70,
+      "prediction": 40,
+      "error": -30
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "actual": 70,
+      "prediction": 26.666666666666668,
+      "error": -43.33333333333333
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "actual": 70,
+      "prediction": 40,
+      "error": -30
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "actual": 70,
+      "prediction": 50,
+      "error": -20
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "actual": 20,
+      "prediction": 40,
+      "error": 20
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "actual": 20,
+      "prediction": 26.666666666666668,
+      "error": 6.666666666666668
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "actual": 20,
+      "prediction": 40,
+      "error": 20
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "actual": 20,
+      "prediction": 6,
+      "error": -14
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 70,
+      "error": 20
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 43.333333333333336,
+      "error": -6.666666666666664
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 43.333333333333336,
+      "error": -6.666666666666664
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 30,
+      "error": -20
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "actual": 50,
+      "prediction": 70,
+      "error": 20
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "actual": 50,
+      "prediction": 43.333333333333336,
+      "error": -6.666666666666664
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "actual": 50,
+      "prediction": 43.333333333333336,
+      "error": -6.666666666666664
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "actual": 50,
+      "prediction": 55,
+      "error": 5
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "actual": 20,
+      "prediction": 50,
+      "error": 30
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "actual": 20,
+      "prediction": 53.333333333333336,
+      "error": 33.333333333333336
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "actual": 20,
+      "prediction": 38.333333333333336,
+      "error": 18.333333333333336
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "actual": 20,
+      "prediction": 6,
+      "error": -14
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 50,
+      "error": 20
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 53.333333333333336,
+      "error": 23.333333333333336
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 38.333333333333336,
+      "error": 8.333333333333336
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 30,
+      "error": 0
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 20,
+      "error": -30
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 46.666666666666664,
+      "error": -3.3333333333333357
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 36.666666666666664,
+      "error": -13.333333333333336
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "actual": 50,
+      "prediction": 55,
+      "error": 5
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 20,
+      "error": -10
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 46.666666666666664,
+      "error": 16.666666666666664
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 36.666666666666664,
+      "error": 6.666666666666664
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "actual": 30,
+      "prediction": 50,
+      "error": 20
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 50,
+      "error": 20
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 40,
+      "error": 10
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 41.666666666666664,
+      "error": 11.666666666666664
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 30,
+      "error": 0
+    },
+    {
+      "method": "last_value",
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 30,
+      "error": 0
+    },
+    {
+      "method": "mean_3",
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 33.333333333333336,
+      "error": 3.3333333333333357
+    },
+    {
+      "method": "mean_6",
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 43.333333333333336,
+      "error": 13.333333333333336
+    },
+    {
+      "method": "seasonal_naive_12",
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "actual": 30,
+      "prediction": 50,
+      "error": 20
+    }
+  ],
+  "limitations": [
+    "Only six lead-one and four lead-three observed targets; unstable error estimates.",
+    "Historical source-revision availability is not reconstructed; conditional retrospective evidence.",
+    "No untouched holdout, method selection, uncertainty interval or seasonal-effect claim.",
+    "Recorded fulfilled ampoules are not market demand or stockout-adjusted demand.",
+    "HOSPITAL is not a verified delivery territory; original territorial SO3 remains open.",
+    "Global source/master unit flags remain unchanged; the user-confirmed two-label interpretation applies to this research scope."
+  ]
+}

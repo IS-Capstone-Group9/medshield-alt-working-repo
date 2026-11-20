@@ -1,0 +1,42 @@
+{
+  "time": "2026-10-31T13:18:36.637958+08:00",
+  "commands": [
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_asof_features -v",
+      "exit": 0,
+      "result": "7 new tests pass before fitting;tests.log"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_feature_accuracy --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --reference outputs/wp4_new_tournament_20261030/results.json --abc-protocol outputs/original_abc_protocol_20261027/protocol.json --abc-source outputs/original_so2_20261027/source.json --output outputs/accuracy_features_20261031/study",
+      "exit": 0,
+      "result": "Source/code/environment and12 candidates registered before fit"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_feature_accuracy --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --reference outputs/wp4_new_tournament_20261030/results.json --abc-protocol outputs/original_abc_protocol_20261027/protocol.json --abc-source outputs/original_so2_20261027/source.json --output outputs/accuracy_features_20261031/study",
+      "exit": 0,
+      "result": "180 new forecast fits+120 inherited cases;6 ABC development fits;no candidate passes choice guard;no selected refit"
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_asof_features services.tests.test_abc_evaluation services.tests.test_report_forecast_metrics -v",
+      "exit": 0,
+      "result": "18 tests pass;focused-tests.log"
+    },
+    {
+      "command": "python stdlib signed-component readiness join (source.query.company_months against retained forecast source)",
+      "attempt": 1,
+      "result": "Zero exact-string matches dueYYYY-MM-01 vsYYYY-MM representation;not real unavailable months;first receipt retained"
+    },
+    {
+      "command": "python stdlib readiness join after first-of-month ISO validation/uniqueYYYY-MM normalization",
+      "attempt": 2,
+      "exit": 0,
+      "result": "81 months exact net and signed-component conservation;no component model fitted"
+    },
+    {
+      "command": "python -X utf8 outputs/accuracy_features_20261031/verify.py",
+      "exit": 0,
+      "result": "86579 independent checks pass"
+    }
+  ],
+  "runtime": "Existing migration Next/gateway observed via CIM;manage_task unavailable;no build/restart."
+}

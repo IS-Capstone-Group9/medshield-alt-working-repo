@@ -1,0 +1,912 @@
+{
+  "time": "2026-10-31T12:27:19.453211+08:00",
+  "checks": [
+    {
+      "check": "source:backend/src/abcResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/analyticalTruth.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/areaPriorityReview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/auditStore.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/authConfiguration.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/authRecovery.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/catalogContract.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/contractReview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/contractReviewBinding.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/contractReviewRoutes.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/databricks.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/databricksDashboard.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/databricksLiteral.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/databricksYearlySync.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/datedPlanGateway.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/datedPlanReview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/datedPlanSelection.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/descriptiveEvidence.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/descriptiveMetrics.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/descriptiveSource.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/extensionResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/externalContext.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/financialPublication.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/financialScope.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/forecastEvidence.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/historicalComparison.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/inventoryFeasibility.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/inventoryPolicyScenario.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/itemizedPreview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/itemizedPreviewBinding.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/itemizedPreviewRoutes.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/localAuth.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/monthlyQuery.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/nasaPowerWeather.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/openMeteoWeather.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/originalItemizedSource.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/originalResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/originalSo1Binding.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/originalStl.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/planningEvidence.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/planningInputs.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/planningScenario.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/predictiveCoverage.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/predictivePublication.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/predictiveRelease.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/predictiveResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/predictiveResearchBaseline.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/pythonServices.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/regionalDecisionBoard.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/regionalForecastResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/regionalProductPriority.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/regionalSalesReview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/regionalStlReview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/rollingResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/salesDiagnostics.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/sectorTrend.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/server.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/sessionAuth.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/snapshot.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/so1Diagnostics.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/so1Financial.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/so1Publication.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/stlPublication.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/supabaseIdentity.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/supabaseWarehouse.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/tournamentResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/truthStl.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/unitBaselineResearch.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/weatherAreas.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/weatherProviders.ts",
+      "pass": true
+    },
+    {
+      "check": "source:backend/src/weightedPlanning.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/app/contract-review/page.tsx",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/app/itemized-preview/page.tsx",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/app/layout.tsx",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/app/login/page.tsx",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/app/page.tsx",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/hooks/use-audit.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/hooks/use-dashboard-filters.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/hooks/use-dashboard-nav.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/hooks/use-dashboard-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/hooks/use-login-form.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/hooks/use-prescriptive.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/abc-research-model.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/abc-research-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/analytical-scope-csv.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/api-client.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/area-priority-model.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/area-priority-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/audit.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/client-reference-data.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/contract-review.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/csv-view-helpers.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/current-research-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/current-year-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-decision-charts.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-engine.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-enhancement-listeners.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-enhancements.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-filter-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-help.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-interactions.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-markup.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-mcda.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard-navigation-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/dashboard.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/data.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/descriptive-chart-style.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/descriptive-period-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/descriptive-products-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/descriptive-products.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/diagnostic-drilldown-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/diagnostic-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/diagnostics.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/external-regression-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/financial-scope.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/forecast-validation-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/historical-comparison-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/integrations.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/itemized-preview.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/legacy-chart-targets.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/mcda.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/operating-input-review.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/overview-analytics-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/overview-monthly-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/overview-sector-comparison.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/overview-sector-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/overview-trend-comparison-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/planning-drafts.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/predictive-research-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/prescriptive-planning-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/product-chart-view.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/product-commercial-review.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/product-commercial-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/published-forecast-adapter.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/regional-decision-board.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/regional-forecast-research.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/regional-sales-model.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/regional-sales-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-diagnostics-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-heatmap-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-movement-view.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-output-sections.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-page-helpers.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-scope-control.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-sectors-runtime.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales-view-helpers.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/sales.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/so1-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/so1-types.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/source-recheck.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/stl-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/stl-view-model.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/tournament-research.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/unit-research-panel.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/unit-research-robustness.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/upload-pipeline.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/weather-provider-helpers.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/weather-view-helpers.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/api/weather.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/supabase/audit.service.ts",
+      "pass": true
+    },
+    {
+      "check": "source:frontend/services/supabase/auth.service.ts",
+      "pass": true
+    },
+    {
+      "check": "protected:backend/tests/originalItemizedSource.test.ts",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Chapter_4_System_Implementation_Results_and_Discussion.docx",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Chapters_1_3_Alignment_20261029.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Chapters_1_to_5_Complete_Input_Guide_20261030.docx",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Chapters_1_to_5_Complete_Input_Guide_20261030.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Chapters_1_to_5_Complete_Input_Guide_20261030.pdf",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_CP2_PDF_Chapter_4_5_Alignment_20261030.docx",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_CP2_PDF_Chapter_4_5_Alignment_20261030.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_CP2_PDF_Chapter_4_5_Alignment_20261030.pdf",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Figure_Evaluation_Alignment_20261029.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Predictive_Chapter_4_5_Research_Draft_20261010.docx",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Predictive_Chapter_4_5_Research_Draft_20261010.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Predictive_Findings_Update_20261015.md",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Working_Chapters_4_and_5_20261030.docx",
+      "pass": true
+    },
+    {
+      "check": "protected:docs/chapters/MedShield_Working_Chapters_4_and_5_20261030.pdf",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-keyboard-preview-focus:viewport",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-keyboard-preview-focus:focus",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-keyboard-preview-focus:identity",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-keyboard-preview-focus:icon-fits",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-keyboard-preview-focus:no-overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-keyboard-preview-focus:label-fit",
+      "pass": true
+    },
+    {
+      "check": "desktop-collapsed-keyboard-preview-focus:viewport",
+      "pass": true
+    },
+    {
+      "check": "desktop-collapsed-keyboard-preview-focus:focus",
+      "pass": true
+    },
+    {
+      "check": "desktop-collapsed-keyboard-preview-focus:identity",
+      "pass": true
+    },
+    {
+      "check": "desktop-collapsed-keyboard-preview-focus:icon-fits",
+      "pass": true
+    },
+    {
+      "check": "desktop-collapsed-keyboard-preview-focus:no-overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop-collapsed-keyboard-preview-focus:label-hidden",
+      "pass": true
+    },
+    {
+      "check": "tablet-open-keyboard-preview-focus:viewport",
+      "pass": true
+    },
+    {
+      "check": "tablet-open-keyboard-preview-focus:focus",
+      "pass": true
+    },
+    {
+      "check": "tablet-open-keyboard-preview-focus:identity",
+      "pass": true
+    },
+    {
+      "check": "tablet-open-keyboard-preview-focus:icon-fits",
+      "pass": true
+    },
+    {
+      "check": "tablet-open-keyboard-preview-focus:no-overflow",
+      "pass": true
+    },
+    {
+      "check": "tablet-open-keyboard-preview-focus:label-fit",
+      "pass": true
+    },
+    {
+      "check": "phone-open-keyboard-preview-focus:viewport",
+      "pass": true
+    },
+    {
+      "check": "phone-open-keyboard-preview-focus:focus",
+      "pass": true
+    },
+    {
+      "check": "phone-open-keyboard-preview-focus:identity",
+      "pass": true
+    },
+    {
+      "check": "phone-open-keyboard-preview-focus:icon-fits",
+      "pass": true
+    },
+    {
+      "check": "phone-open-keyboard-preview-focus:no-overflow",
+      "pass": true
+    },
+    {
+      "check": "phone-open-keyboard-preview-focus:label-fit",
+      "pass": true
+    },
+    {
+      "check": "desktop-preview-route:route-and-teardown",
+      "pass": true
+    },
+    {
+      "check": "tablet-preview-route:route-and-teardown",
+      "pass": true
+    },
+    {
+      "check": "phone-preview-route:route-and-teardown",
+      "pass": true
+    },
+    {
+      "check": "planning-departure-preview-unmounted:route-and-teardown",
+      "pass": true
+    },
+    {
+      "check": "desktop-expanded-pointer-preview-route:route-and-teardown",
+      "pass": true
+    },
+    {
+      "check": "phone-closed-inert",
+      "pass": true
+    },
+    {
+      "check": "phone-closed-tab-main",
+      "pass": true
+    },
+    {
+      "check": "nine-SPA-routes",
+      "pass": true
+    },
+    {
+      "check": "five-products-90-blank-row-fields",
+      "pass": true
+    },
+    {
+      "check": "no-acknowledgment",
+      "pass": true
+    },
+    {
+      "check": "disabled-export",
+      "pass": true
+    },
+    {
+      "check": "no-solved-result",
+      "pass": true
+    },
+    {
+      "check": "ready-one-owner",
+      "pass": true
+    },
+    {
+      "check": "owned-tab-cleanup",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:PLAN.md",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:startup.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:native-records.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:spa-navigation.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:planning-remount.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:attempts.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:cleanup.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:NATIVE_STEPS.md",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:verification.json",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:../final_qa_focus_paths_20261031/SCREEN_READER_CHECKLIST.md",
+      "pass": true
+    },
+    {
+      "check": "link:README.md:../final_qa_focus_paths_20261031/ROLLBACK_INTAKE.md",
+      "pass": true
+    }
+  ],
+  "passed": 226,
+  "failed": 0,
+  "scope": "Evidence consistency and file preservation; native observations occurred through browser tools. No actual spoken or hosted acceptance."
+}

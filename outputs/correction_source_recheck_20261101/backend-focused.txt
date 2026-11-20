@@ -1,0 +1,520 @@
+TAP version 13
+# Subtest: local review integrity passes exact accounting/digest but explicitly denies source/approval attestation
+ok 1 - local review integrity passes exact accounting/digest but explicitly denies source/approval attestation
+  ---
+  duration_ms: 6.7739
+  ...
+# Subtest: nested property reorder, pretty print and UTF8 roundtrip do not change gateway canonical digest
+ok 2 - nested property reorder, pretty print and UTF8 roundtrip do not change gateway canonical digest
+  ---
+  duration_ms: 4.3631
+  ...
+# Subtest: rejects digest
+ok 3 - rejects digest
+  ---
+  duration_ms: 1.9049
+  ...
+# Subtest: rejects raw
+ok 4 - rejects raw
+  ---
+  duration_ms: 0.5441
+  ...
+# Subtest: rejects approved
+ok 5 - rejects approved
+  ---
+  duration_ms: 0.5095
+  ...
+# Subtest: rejects published
+ok 6 - rejects published
+  ---
+  duration_ms: 0.5008
+  ...
+# Subtest: rejects completeness
+ok 7 - rejects completeness
+  ---
+  duration_ms: 0.6496
+  ...
+# Subtest: rejects identity
+ok 8 - rejects identity
+  ---
+  duration_ms: 0.6358
+  ...
+# Subtest: rejects recordLimit
+ok 9 - rejects recordLimit
+  ---
+  duration_ms: 0.9389
+  ...
+# Subtest: rejects fractionalCount
+ok 10 - rejects fractionalCount
+  ---
+  duration_ms: 0.9885
+  ...
+# Subtest: rejects money
+ok 11 - rejects money
+  ---
+  duration_ms: 0.5989
+  ...
+# Subtest: rejects negativeZero
+ok 12 - rejects negativeZero
+  ---
+  duration_ms: 2.3799
+  ...
+# Subtest: rejects unknownGross
+ok 13 - rejects unknownGross
+  ---
+  duration_ms: 0.5278
+  ...
+# Subtest: rejects monthlyMismatch
+ok 14 - rejects monthlyMismatch
+  ---
+  duration_ms: 0.9025
+  ...
+# Subtest: rejects monthlyOrder
+ok 15 - rejects monthlyOrder
+  ---
+  duration_ms: 0.6002
+  ...
+# Subtest: rejects monthlyDuplicate
+ok 16 - rejects monthlyDuplicate
+  ---
+  duration_ms: 0.6467
+  ...
+# Subtest: rejects monthlyEmpty
+ok 17 - rejects monthlyEmpty
+  ---
+  duration_ms: 0.7416
+  ...
+# Subtest: rejects monthLimit
+ok 18 - rejects monthLimit
+  ---
+  duration_ms: 0.5366
+  ...
+# Subtest: rejects scopeReverse
+ok 19 - rejects scopeReverse
+  ---
+  duration_ms: 0.5168
+  ...
+# Subtest: rejects scopePartial
+ok 20 - rejects scopePartial
+  ---
+  duration_ms: 0.5998
+  ...
+# Subtest: rejects comparison
+ok 21 - rejects comparison
+  ---
+  duration_ms: 0.4921
+  ...
+# Subtest: rejects nestedRaw
+ok 22 - rejects nestedRaw
+  ---
+  duration_ms: 0.4307
+  ...
+# Subtest: read-only file reader accepts valid UTF8/BOM and rejects binary, malformed, empty or oversized inputs
+ok 23 - read-only file reader accepts valid UTF8/BOM and rejects binary, malformed, empty or oversized inputs
+  ---
+  duration_ms: 62.8155
+  ...
+# Subtest: actual CLI exits successfully for valid review and sanitizes invalid content without modifying input
+ok 24 - actual CLI exits successfully for valid review and sanitizes invalid content without modifying input
+  ---
+  duration_ms: 1077.5797
+  ...
+# Subtest: whole-period subtraction/addition retains outside rows and signed/unknown controls
+ok 25 - whole-period subtraction/addition retains outside rows and signed/unknown controls
+  ---
+  duration_ms: 6.5911
+  ...
+# Subtest: 100 independently generated signed-money cases reconcile row-count and monthly controls
+ok 26 - 100 independently generated signed-money cases reconcile row-count and monthly controls
+  ---
+  duration_ms: 10.9645
+  ...
+# Subtest: exact decimal totals above Number precision and repeated source records are preserved
+ok 27 - exact decimal totals above Number precision and repeated source records are preserved
+  ---
+  duration_ms: 0.4317
+  ...
+# Subtest: observed month union preserves gaps, earlier/future years and full declared replacement
+ok 28 - observed month union preserves gaps, earlier/future years and full declared replacement
+  ---
+  duration_ms: 0.3581
+  ...
+# Subtest: request rejects unasserted
+ok 29 - request rejects unasserted
+  ---
+  duration_ms: 0.7126
+  ...
+# Subtest: request rejects id
+ok 30 - request rejects id
+  ---
+  duration_ms: 0.1578
+  ...
+# Subtest: request rejects month
+ok 31 - request rejects month
+  ---
+  duration_ms: 0.2787
+  ...
+# Subtest: request rejects reverse
+ok 32 - request rejects reverse
+  ---
+  duration_ms: 0.1557
+  ...
+# Subtest: request rejects tooWide
+ok 33 - request rejects tooWide
+  ---
+  duration_ms: 0.3857
+  ...
+# Subtest: request rejects old
+ok 34 - request rejects old
+  ---
+  duration_ms: 0.5351
+  ...
+# Subtest: request rejects extra
+ok 35 - request rejects extra
+  ---
+  duration_ms: 1.7557
+  ...
+# Subtest: out-of-scope correction, empty prior period and duplicate references fail closed
+ok 36 - out-of-scope correction, empty prior period and duplicate references fail closed
+  ---
+  duration_ms: 0.5533
+  ...
+# Subtest: observed-month response limit rejects oversized history rather than truncating it
+ok 37 - observed-month response limit rejects oversized history rather than truncating it
+  ---
+  duration_ms: 13.187
+  ...
+# Subtest: row revalidation rejects date
+ok 38 - row revalidation rejects date
+  ---
+  duration_ms: 0.7497
+  ...
+# Subtest: row revalidation rejects money
+ok 39 - row revalidation rejects money
+  ---
+  duration_ms: 0.315
+  ...
+# Subtest: row revalidation rejects quantity
+ok 40 - row revalidation rejects quantity
+  ---
+  duration_ms: 0.2406
+  ...
+# Subtest: row revalidation rejects profit
+ok 41 - row revalidation rejects profit
+  ---
+  duration_ms: 0.2448
+  ...
+# Subtest: row revalidation rejects missing product
+ok 42 - row revalidation rejects missing product
+  ---
+  duration_ms: 0.1967
+  ...
+# Subtest: actual service binds exact source identities and deterministic proposal without any provider writes
+ok 43 - actual service binds exact source identities and deterministic proposal without any provider writes
+  ---
+  duration_ms: 64.5489
+  ...
+# Subtest: source recheck reads both candidates again and returns only scoped point-in-time false-release receipt
+ok 44 - source recheck reads both candidates again and returns only scoped point-in-time false-release receipt
+  ---
+  duration_ms: 9.3864
+  ...
+# Subtest: a self-consistently rehashed invented handoff passes local integrity but fails fresh-source comparison
+ok 45 - a self-consistently rehashed invented handoff passes local integrity but fails fresh-source comparison
+  ---
+  duration_ms: 6.7619
+  ...
+# Subtest: source recheck rejects source-changed without publication
+ok 46 - source recheck rejects source-changed without publication
+  ---
+  duration_ms: 4.554
+  ...
+# Subtest: source recheck rejects category-changed without publication
+ok 47 - source recheck rejects category-changed without publication
+  ---
+  duration_ms: 5.3601
+  ...
+# Subtest: source recheck rejects report-missing without publication
+ok 48 - source recheck rejects report-missing without publication
+  ---
+  duration_ms: 4.772
+  ...
+# Subtest: source recheck rejects wrong-owner without publication
+ok 49 - source recheck rejects wrong-owner without publication
+  ---
+  duration_ms: 3.8908
+  ...
+# Subtest: source recheck rejects bad-digest without publication
+ok 50 - source recheck rejects bad-digest without publication
+  ---
+  duration_ms: 3.3517
+  ...
+# Subtest: source recheck rejects wrong-path without publication
+ok 51 - source recheck rejects wrong-path without publication
+  ---
+  duration_ms: 5.7645
+  ...
+# Subtest: service rejects owner
+ok 52 - service rejects owner
+  ---
+  duration_ms: 1.4139
+  ...
+# Subtest: service rejects same
+ok 53 - service rejects same
+  ---
+  duration_ms: 0.5831
+  ...
+# Subtest: service rejects missing-report
+ok 54 - service rejects missing-report
+  ---
+  duration_ms: 2.8874
+  ...
+# Subtest: service rejects rejected
+ok 55 - service rejects rejected
+  ---
+  duration_ms: 2.0037
+  ...
+# Subtest: service rejects reference
+ok 56 - service rejects reference
+  ---
+  duration_ms: 1.4563
+  ...
+# Subtest: service rejects source-bytes
+ok 57 - service rejects source-bytes
+  ---
+  duration_ms: 1.7282
+  ...
+# Subtest: service rejects report-money
+ok 58 - service rejects report-money
+  ---
+  duration_ms: 6.2324
+  ...
+# Subtest: service rejects cross-owner
+ok 59 - service rejects cross-owner
+  ---
+  duration_ms: 1.3359
+  ...
+# Subtest: actual HTTP correction route enforces auth/role, JSON bounds and zero provider writes
+ok 60 - actual HTTP correction route enforces auth/role, JSON bounds and zero provider writes
+  ---
+  duration_ms: 259.8462
+  ...
+# Subtest: real Python report → gateway status/download: valid signed transactions
+ok 61 - real Python report → gateway status/download: valid signed transactions
+  ---
+  duration_ms: 309.435
+  ...
+# Subtest: real Python report → gateway status/download: invalid date is quarantined and unknown category retained
+ok 62 - real Python report → gateway status/download: invalid date is quarantined and unknown category retained
+  ---
+  duration_ms: 228.0331
+  ...
+# Subtest: CSV preserves UTF8 BOM, quoted commas/quotes and multiline fields
+ok 63 - CSV preserves UTF8 BOM, quoted commas/quotes and multiline fields
+  ---
+  duration_ms: 4.9811
+  ...
+# Subtest: CSV rejects empty
+ok 64 - CSV rejects empty
+  ---
+  duration_ms: 1.3313
+  ...
+# Subtest: CSV rejects size
+ok 65 - CSV rejects size
+  ---
+  duration_ms: 0.3072
+  ...
+# Subtest: CSV rejects utf8
+ok 66 - CSV rejects utf8
+  ---
+  duration_ms: 0.3707
+  ...
+# Subtest: CSV rejects binary
+ok 67 - CSV rejects binary
+  ---
+  duration_ms: 0.3524
+  ...
+# Subtest: CSV rejects header
+ok 68 - CSV rejects header
+  ---
+  duration_ms: 0.3111
+  ...
+# Subtest: CSV rejects headerOnly
+ok 69 - CSV rejects headerOnly
+  ---
+  duration_ms: 0.4904
+  ...
+# Subtest: CSV rejects unclosed
+ok 70 - CSV rejects unclosed
+  ---
+  duration_ms: 0.334
+  ...
+# Subtest: CSV rejects strayQuote
+ok 71 - CSV rejects strayQuote
+  ---
+  duration_ms: 0.6198
+  ...
+# Subtest: CSV rejects afterQuote
+ok 72 - CSV rejects afterQuote
+  ---
+  duration_ms: 0.8004
+  ...
+# Subtest: CSV rejects columns
+ok 73 - CSV rejects columns
+  ---
+  duration_ms: 0.3288
+  ...
+# Subtest: CSV rejects blank
+ok 74 - CSV rejects blank
+  ---
+  duration_ms: 0.3984
+  ...
+# Subtest: CSV rejects field
+ok 75 - CSV rejects field
+  ---
+  duration_ms: 2.5495
+  ...
+# Subtest: renamed retry keeps immutable bytes and idempotency token with no publication
+ok 76 - renamed retry keeps immutable bytes and idempotency token with no publication
+  ---
+  duration_ms: 64.21
+  ...
+# Subtest: interrupted provider submission reports incomplete and identical retry resumes
+ok 77 - interrupted provider submission reports incomplete and identical retry resumes
+  ---
+  duration_ms: 5.0522
+  ...
+# Subtest: existing source conflict blocks job
+ok 78 - existing source conflict blocks job
+  ---
+  duration_ms: 1.9062
+  ...
+# Subtest: ownership denied, Admin read allowed, actor/ID/filename validation
+ok 79 - ownership denied, Admin read allowed, actor/ID/filename validation
+  ---
+  duration_ms: 4.7308
+  ...
+# Subtest: report allowlist removes remote secrets and report downloads require digest
+ok 80 - report allowlist removes remote secrets and report downloads require digest
+  ---
+  duration_ms: 7.134
+  ...
+# Subtest: report rejects source
+ok 81 - report rejects source
+  ---
+  duration_ms: 3.4071
+  ...
+# Subtest: report rejects policy
+ok 82 - report rejects policy
+  ---
+  duration_ms: 4.8494
+  ...
+# Subtest: report rejects publication
+ok 83 - report rejects publication
+  ---
+  duration_ms: 6.8435
+  ...
+# Subtest: report rejects status
+ok 84 - report rejects status
+  ---
+  duration_ms: 2.8457
+  ...
+# Subtest: report rejects counts
+ok 85 - report rejects counts
+  ---
+  duration_ms: 3.7377
+  ...
+# Subtest: report rejects category
+ok 86 - report rejects category
+  ---
+  duration_ms: 3.9579
+  ...
+# Subtest: report rejects hash
+ok 87 - report rejects hash
+  ---
+  duration_ms: 3.7081
+  ...
+# Subtest: report rejects size
+ok 88 - report rejects size
+  ---
+  duration_ms: 5.4374
+  ...
+# Subtest: report rejects null
+ok 89 - report rejects null
+  ---
+  duration_ms: 6.8313
+  ...
+# Subtest: unbound report cannot download before manifest
+ok 90 - unbound report cannot download before manifest
+  ---
+  duration_ms: 2.8671
+  ...
+# Subtest: invalid provider run null
+ok 91 - invalid provider run null
+  ---
+  duration_ms: 1.5293
+  ...
+# Subtest: invalid provider run []
+ok 92 - invalid provider run []
+  ---
+  duration_ms: 1.477
+  ...
+# Subtest: invalid provider run "secret-fixture-only"
+ok 93 - invalid provider run "secret-fixture-only"
+  ---
+  duration_ms: 1.8696
+  ...
+# Subtest: invalid provider run {"run_id":-1}
+ok 94 - invalid provider run {"run_id":-1}
+  ---
+  duration_ms: 1.4906
+  ...
+# Subtest: invalid provider run {"run_id":0}
+ok 95 - invalid provider run {"run_id":0}
+  ---
+  duration_ms: 1.9836
+  ...
+# Subtest: invalid provider run {"run_id":1.5}
+ok 96 - invalid provider run {"run_id":1.5}
+  ---
+  duration_ms: 1.6214
+  ...
+# Subtest: malformed JSON, oversized body, stream interruption and denial are sanitized
+ok 97 - malformed JSON, oversized body, stream interruption and denial are sanitized
+  ---
+  duration_ms: 8.5065
+  ...
+# Subtest: configuration validates job, volume, host and disabled switch
+ok 98 - configuration validates job, volume, host and disabled switch
+  ---
+  duration_ms: 2.542
+  ...
+# Subtest: HTTP auth/role/audit failures and raw body errors fail closed
+ok 99 - HTTP auth/role/audit failures and raw body errors fail closed
+  ---
+  duration_ms: 204.5594
+  ...
+# Subtest: record-count ceiling accepts 100000 and rejects 100001
+ok 100 - record-count ceiling accepts 100000 and rejects 100001
+  ---
+  duration_ms: 201.0056
+  ...
+# Subtest: manifest identity, malformed JSON, missing objects and run identity fail closed
+ok 101 - manifest identity, malformed JSON, missing objects and run identity fail closed
+  ---
+  duration_ms: 5.0425
+  ...
+# Subtest: provider advertised oversize rejected without returning its contents
+ok 102 - provider advertised oversize rejected without returning its contents
+  ---
+  duration_ms: 1.6054
+  ...
+1..102
+# tests 102
+# suites 0
+# pass 102
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1868.5774

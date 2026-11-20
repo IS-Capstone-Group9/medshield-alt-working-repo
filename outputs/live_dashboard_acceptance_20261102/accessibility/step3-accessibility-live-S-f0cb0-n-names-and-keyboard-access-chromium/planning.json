@@ -1,0 +1,59 @@
+[
+  {
+    "width": 1440,
+    "opened": 15,
+    "blank_inputs": 90,
+    "focus_steps": 20,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"inventory\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 824,
+    "opened": 0,
+    "blank_inputs": 90,
+    "focus_steps": 20,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"inventory\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "opened": 0,
+    "blank_inputs": 90,
+    "focus_steps": 20,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"inventory\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">"
+          }
+        ]
+      }
+    ]
+  }
+]

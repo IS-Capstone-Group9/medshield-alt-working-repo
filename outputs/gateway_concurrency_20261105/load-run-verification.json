@@ -1,0 +1,261 @@
+{
+  "checked_at": "2026-11-04T17:03:43.784Z",
+  "input_sha256": "52139ddc43f2201274a9635343b8a81e2f8aafeab2dd480cd4ede0d4cff40d26",
+  "plan_sha256": "9bf7fb0cf0a8065f69f01b1efbbca2988a54409eb64d14fce71a8fb9c924c5f8",
+  "verifier_sha256": "71c3362596f207bdbbc9dd0901ed7379d2bf4204259e777e4376e4972f2f8864",
+  "observed": 42,
+  "expected": 42,
+  "successful": 42,
+  "matched_numeric_pairs": 21,
+  "successes_matching_prior": 42,
+  "failure_stage": null,
+  "failures": [],
+  "workloads": {
+    "first_snapshot": {
+      "baseline": {
+        "bursts": 1,
+        "median_wall_ms": 11351.271,
+        "sql_submissions": [
+          8
+        ],
+        "peak_submission_header_exchanges": 3,
+        "max_cumulative_queue_ms": null
+      },
+      "current": {
+        "bursts": 1,
+        "median_wall_ms": 3400.5013000000017,
+        "sql_submissions": [
+          5
+        ],
+        "peak_submission_header_exchanges": 3,
+        "max_cumulative_queue_ms": 3563.41
+      }
+    },
+    "warm_snapshot": {
+      "baseline": {
+        "bursts": 2,
+        "median_wall_ms": 386.08420000000115,
+        "sql_submissions": [
+          0,
+          0
+        ],
+        "peak_submission_header_exchanges": 0,
+        "max_cumulative_queue_ms": null
+      },
+      "current": {
+        "bursts": 2,
+        "median_wall_ms": 322.2003000000004,
+        "sql_submissions": [
+          0,
+          0
+        ],
+        "peak_submission_header_exchanges": 0,
+        "max_cumulative_queue_ms": 0.0
+      }
+    },
+    "mixed_research": {
+      "baseline": {
+        "bursts": 3,
+        "median_wall_ms": 14118.345499999996,
+        "sql_submissions": [
+          22,
+          22,
+          22
+        ],
+        "peak_submission_header_exchanges": 6,
+        "max_cumulative_queue_ms": null
+      },
+      "current": {
+        "bursts": 3,
+        "median_wall_ms": 13462.428599999996,
+        "sql_submissions": [
+          22,
+          22,
+          22
+        ],
+        "peak_submission_header_exchanges": 3,
+        "max_cumulative_queue_ms": 11512.754
+      }
+    }
+  },
+  "bursts": [
+    {
+      "variant": "baseline",
+      "workload": "first_snapshot",
+      "round": 1,
+      "elapsed_ms": 11351.271,
+      "statuses": {
+        "200": 4
+      },
+      "sql_submissions": 8,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": null,
+      "identity_http_calls": 8,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "first_snapshot",
+      "round": 1,
+      "elapsed_ms": 3400.5013000000017,
+      "statuses": {
+        "200": 4
+      },
+      "sql_submissions": 5,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 3563.41,
+      "identity_http_calls": 10,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "warm_snapshot",
+      "round": 1,
+      "elapsed_ms": 338.57760000000053,
+      "statuses": {
+        "200": 4
+      },
+      "sql_submissions": 0,
+      "peak_submission_header_exchanges": 0,
+      "max_cumulative_queue_ms": 0.0,
+      "identity_http_calls": 5,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "warm_snapshot",
+      "round": 1,
+      "elapsed_ms": 445.911500000002,
+      "statuses": {
+        "200": 4
+      },
+      "sql_submissions": 0,
+      "peak_submission_header_exchanges": 0,
+      "max_cumulative_queue_ms": null,
+      "identity_http_calls": 9,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "warm_snapshot",
+      "round": 2,
+      "elapsed_ms": 326.2569000000003,
+      "statuses": {
+        "200": 4
+      },
+      "sql_submissions": 0,
+      "peak_submission_header_exchanges": 0,
+      "max_cumulative_queue_ms": null,
+      "identity_http_calls": 7,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "warm_snapshot",
+      "round": 2,
+      "elapsed_ms": 305.8230000000003,
+      "statuses": {
+        "200": 4
+      },
+      "sql_submissions": 0,
+      "peak_submission_header_exchanges": 0,
+      "max_cumulative_queue_ms": 0.0,
+      "identity_http_calls": 7,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "mixed_research",
+      "round": 1,
+      "elapsed_ms": 13462.428599999996,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 4680.821,
+      "identity_http_calls": 3,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "mixed_research",
+      "round": 1,
+      "elapsed_ms": 14118.345499999996,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 6,
+      "max_cumulative_queue_ms": null,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "mixed_research",
+      "round": 2,
+      "elapsed_ms": 16854.735099999998,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 6,
+      "max_cumulative_queue_ms": null,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "mixed_research",
+      "round": 2,
+      "elapsed_ms": 25739.7892,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 11512.754,
+      "identity_http_calls": 7,
+      "provider_errors": [
+        {
+          "provider": "supabase",
+          "operation": "validate_token",
+          "phase": "transport_error",
+          "started": 1793811771211,
+          "elapsed_ms": 5012.510200000004,
+          "error": "TimeoutError"
+        }
+      ]
+    },
+    {
+      "variant": "current",
+      "workload": "mixed_research",
+      "round": 3,
+      "elapsed_ms": 12808.6483,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 4235.856,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "mixed_research",
+      "round": 3,
+      "elapsed_ms": 14001.410499999998,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 6,
+      "max_cumulative_queue_ms": null,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    }
+  ],
+  "scope": "Peak overlapping client HTTP submissions to the warehouse, measured to response headers. Serial burst pairs on one machine with live upstream variability."
+}

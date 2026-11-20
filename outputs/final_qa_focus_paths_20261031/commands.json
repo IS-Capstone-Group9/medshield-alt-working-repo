@@ -1,0 +1,52 @@
+{
+  "receipt_recorded_at": "2026-10-31T11:31:39.074175+08:00",
+  "timestamp_limit": "Receipt recording time; exact per-command start times were not retained. This is an actual-command register, not invented timing.",
+  "commands": [
+    {
+      "command": "git status --short; project-filtered Get-CimInstance Win32_Process",
+      "result": "Dirty source preserved; existing gateway/Next dev processes observed. No restart/build."
+    },
+    {
+      "command": "vercel.cmd whoami --no-color",
+      "result": "Existing authenticated Vercel context available; no token output.",
+      "exit_limit": "Individual exit not retained; combined shell command exits1 on the later Docker daemon error."
+    },
+    {
+      "command": "vercel.cmd project ls --help",
+      "exit": 0,
+      "result": "Read installed CLI supported read-only filter/json/non-interactive options."
+    },
+    {
+      "command": "vercel.cmd project list --filter medshield --json --non-interactive --no-color",
+      "exit": 0,
+      "result": "No matching projects in selected scope."
+    },
+    {
+      "command": "vercel.cmd teams ls --json --non-interactive --no-color; vercel.cmd project list --filter medshield --scope <returned-scope> --json --non-interactive --no-color",
+      "exit": 0,
+      "result": "Returned one accessible scope; no MedShield-name match. Actual scope in vercel-team-discovery.json."
+    },
+    {
+      "command": "vercel.cmd project list --json --limit 100 --non-interactive --no-color",
+      "exit": 0,
+      "result": "Selected-scope metadata for1 project examined; no MedShield name/Git-link match; no environment/credential values retained."
+    },
+    {
+      "command": "docker ps --filter name=medshield --format {{.Names}} {{.Image}} {{.Ports}}",
+      "exit": 1,
+      "result": "Docker Desktop daemon named pipe unavailable."
+    },
+    {
+      "command": "Read-only HTTPS GET /repos/IS-Capstone-Group9/{medshield-dss-project,medshield}/{deployments,environments,releases}",
+      "result": "All6 endpoints returned200 with empty records; exact query suffixes in GitHub JSON receipts. Existing Git credential used only in memory, never stored."
+    },
+    {
+      "command": "Read named .vercel/project.json and .openai/hosting.json paths in migration/original checkouts, and git remote get-url origin",
+      "result": "No named linkage files found; two remote repository identities retained without credentials. Original checkout not written."
+    },
+    {
+      "command": "Native Source details \u2192 Tab; repeated Tab + read-only focus descriptor until NEXTJS-PORTAL/BODY boundary",
+      "result": "Nine accepted individual page paths,345 observations; default/current scopes and collapsed details only. Interrupted attempts excluded."
+    }
+  ]
+}

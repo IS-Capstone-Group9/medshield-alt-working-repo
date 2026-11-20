@@ -1,0 +1,26 @@
+[
+  {
+    "ProcessId": 12412,
+    "ParentProcessId": 25612,
+    "Name": "node.exe",
+    "CommandLine": "\"node\"   \"C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\node_modules\\.bin\\\\..\\tsx\\dist\\cli.mjs\" watch src/server.ts"
+  },
+  {
+    "ProcessId": 32300,
+    "ParentProcessId": 26120,
+    "Name": "node.exe",
+    "CommandLine": "\"node\"   \"C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" dev"
+  },
+  {
+    "ProcessId": 31332,
+    "ParentProcessId": 32300,
+    "Name": "node.exe",
+    "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\next\\dist\\server\\lib\\start-server.js"
+  },
+  {
+    "ProcessId": 24516,
+    "ParentProcessId": 12412,
+    "Name": "node.exe",
+    "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" --require C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\node_modules\\tsx\\dist\\preflight.cjs --import file:///C:/Users/Adrian/projects/medshield-dss-migration-20261030/backend/node_modules/tsx/dist/loader.mjs src/server.ts"
+  }
+]

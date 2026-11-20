@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "outputs\\so1_regional_stl_20261028\\source.json": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e",
+    "outputs\\so1_regional_stl_20261028\\analysis.json": "b681c59b6fa1365d82c5a5b04d740ff43b6c3bdba661d6877b158f5b5d0e712f"
+  },
+  "code": {
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\services\\analytics_service\\jobs\\report_residual_anomalies.py": "9e07afa510f9bb7a41f06fff96a9f05cf5fd53edee27a520686d1c2ee46d8b6e",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\services\\analytics_service\\diagnostic_drivers.py": "1fdcd0ad48bf60fb8597609b4c20e586473851d74a9883033aa13cbb50ea7e36"
+  },
+  "files": {
+    "F3.1_regional_stl_residual_exceptions.png": "e13cfce0bc0737528d1737ac684f1ec08e53ccc23d8328f541f8e6b90c25fef9",
+    "PAPER_INSERT.md": "97cf04fe353ce65ee595817edad119ee48c08fa262f64b9634dd8ed1cec27962",
+    "README.md": "eb3c513e348e475ee4acb1141adf6662245eabdcc87da049fd3bcf3e4cc5588e",
+    "results.json": "deccd1c7d95ca57a49d2920f186b4503e68242d486f63307c495a6caae99b35b",
+    "T3.0_regional_residual_readiness.csv": "fc182c900820a3b74a314ac2ae0a470daab1fa9a51f8f54759655f17c585c7af",
+    "T3.1_pvm_readiness.csv": "4607ed0f0c2252c6e0db5da2ab65f127420d053bca6835ce5266e020716303eb",
+    "T3.2_stl_residual_anomaly_dr_log.csv": "183484ec157f61f134f41bf44fcf81c1d254485dcb0fa1e40d6a8001174f778b",
+    "T3.3_ccf_disease_rainfall_readiness.csv": "2ad5539b51d2244e0c29aef425cc52ae6341478420f7f98d79c193dcc90e2d71",
+    "verify.py": "587b792e313700336a4357413d0d468e05bbb8d71b8070e5bfa1d29afc411ca3"
+  }
+}

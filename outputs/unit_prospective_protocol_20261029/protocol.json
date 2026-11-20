@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "status": "REGISTERED_DESIGN_AWAITING_ISSUANCE_IMPLEMENTATION_AND_NEW_INPUTS",
+  "purpose": "prospective_recorded_fulfilment_research_comparison_only",
+  "scope": {
+    "product": "BUPIRIGHT 4 mL",
+    "labels": [
+      "BUPIRIGHT",
+      "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML"
+    ],
+    "recorded_channel": "HOSPITAL",
+    "unit": "ampoules",
+    "contracts_excluded": true,
+    "geography_status": "channel_not_verified_delivery_territory",
+    "filter_policy": "fixed_research_scope_independent_of_analysis_filters"
+  },
+  "target": "signed_recorded_fulfilled_ampoules_per_calendar_month",
+  "timezone": "Asia/Manila",
+  "prior_evidence": {
+    "path": "outputs/forecast_robustness_20261029/actual-response.json",
+    "sha256": "511aa546adb6ee608a772dd77043419bc04125c4e18259bcfab81ef63e47f467",
+    "source": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "fact_version": 0,
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+      "storage_id": "unit_baseline_3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+      "confirmation_sha256": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+      "protocol_sha256": "99ca2475f6beb9ed20a04da490005670f78ef8ed383bbc610bd8ed2af4a5be4f"
+    },
+    "last_observed_month": "2026-09",
+    "interpretation": "historical_reference_not_future_input_acceptance_or_holdout"
+  },
+  "schedule": {
+    "first_issue_month": "2026-11",
+    "last_issue_month": "2027-10",
+    "planned_issues": 12,
+    "calendar_leads_from_issue_month": [
+      1,
+      3
+    ],
+    "history_end_offset_from_issue_month": -1,
+    "source_relative_leads": [
+      2,
+      4
+    ],
+    "issue_deadline": "strictly_before_start_of_next_calendar_month",
+    "minimum_contiguous_observed_history_months": 12,
+    "missed_issue_policy": "retain_unissued_no_backdating_replacement_or_window_extension",
+    "end_of_scoring_calendar": "2028-01"
+  },
+  "methods": {
+    "last_value": "latest_observed_signed_monthly_ampoules",
+    "mean_3": "arithmetic_mean_of_last_3_contiguous_observed_months",
+    "mean_6": "arithmetic_mean_of_last_6_contiguous_observed_months",
+    "seasonal_naive_12": "observed_ampoules_in_target_month_minus_12_calendar_months"
+  },
+  "input_controls": [
+    "Existing confirmed exact labels, channel, ampoule unit and contracts exclusion remain fixed.",
+    "Each issue needs a fresh controlled Gold extraction pinned to table, Delta version, dataset, policy, mapping/confirmation and receipt hashes.",
+    "Freeze training calendar, extracted values hash, code/runtime and actual extraction/issue timestamps before any target actual access.",
+    "Only history through the month before issue month is available; no issue-month or target-month records or full-series STL.",
+    "Retain source quality and unreviewed-export flags. Technical research eligibility is not financial or operating approval.",
+    "Missing or ineligible-only source months remain unavailable. Zero requires explicit recorded zero evidence; do not infer it from absent rows.",
+    "Preserve legitimate repeated transactions and signed quantities; no clipping, deduplication, outlier removal or silent alias/geographic extension.",
+    "All four methods must be issued as one immutable cohort for each issue/lead, or that case is unissued for all methods.",
+    "Observed source timestamps prove machine availability only; do not attest that human reviewers have never seen outcomes without evidence."
+  ],
+  "issue_ledger_required_fields": [
+    "protocol_sha256",
+    "issue_id",
+    "issued_at",
+    "issue_month",
+    "history_end_month",
+    "calendar_lead",
+    "source_relative_lead",
+    "target_month",
+    "method",
+    "prediction_ampoules",
+    "source_table",
+    "source_delta_version",
+    "dataset_id",
+    "policy_version",
+    "source_receipt_sha256",
+    "mapping_confirmation_sha256",
+    "training_values_sha256",
+    "code_sha256",
+    "runtime_versions",
+    "extracted_at",
+    "quality_status",
+    "pre_target_access_attestation_status",
+    "operational_forecasting_approved"
+  ],
+  "actuals_and_revisions": {
+    "source": "controlled_original_sales_Gold_same_scope_and_target_definition",
+    "first_actual": "first_eligible_post_month_close_snapshot_pinned_after_issued_at",
+    "revision_policy": "append_separately_hashed_restatement_never_overwrite_first_issue_or_first_actual",
+    "missing_actual": "unscored_with_reason_not_zero",
+    "first_actual_month": "2026-12",
+    "source_lineage_changes": "versioned_controlled_successor_with_history_reconciliation_required"
+  },
+  "metrics": {
+    "primary": "MAE = sum(abs(prediction-actual))/paired_count, ampoules",
+    "secondary": [
+      "RMSE = sqrt(sum((prediction-actual)^2)/paired_count), ampoules",
+      "WAPE = 100*sum(abs(prediction-actual))/sum(abs(actual)), percent",
+      "bias = sum(prediction-actual)/paired_count, ampoules",
+      "normalized_bias = 100*sum(prediction-actual)/sum(abs(actual)), percent",
+      "absolute_error_wins_ties_losses_against_last_value_and_seasonal_naive_12",
+      "under_over_exact_counts_and_largest_absolute_error_with_target"
+    ],
+    "bias_sign": "positive_is_overprediction",
+    "zero_denominator": "percentage_unavailable_never_zero_or_infinity",
+    "tolerance_ampoules": 1e-09,
+    "rounding": "full_precision_compute_2_decimal_display_no_integer_prediction_rounding",
+    "weighting": "equal_weight_each_paired_target_no_cost_asymmetry_inferred",
+    "cohorts": "common_cases_within_lead_report_missing_and_unissued_counts_do_not_pool_leads",
+    "interim_policy": "descriptive_only_no_tuning_or_early_winner_selection",
+    "final_technical_completeness": "12_preissued_and_observed_paired_targets_per_lead_all_4_methods",
+    "incomplete_final": "report_incomplete_no_success_label_or_posthoc_window_extension",
+    "dependence": "overlapping_origins_and_shared_target_months_no_independence_or_significance_claim"
+  },
+  "decision_policy": {
+    "selected_method": null,
+    "automatic_champion_selection": false,
+    "operational_max_MAE_ampoules": null,
+    "operational_max_WAPE_percent": null,
+    "business_error_limits_status": "UNSET_NOT_A_PASS",
+    "business_limit_owner": "client_CEO_or_attributable_authorized_business_owner",
+    "research_comparison_policy": "report_all_predeclared_methods_against_both_baselines_at_each_lead",
+    "scope_change": "new_version_no_relabelling_consumed_targets_as_untouched",
+    "release_policy": "separate_data_model_intended_use_error_limit_and_operating_input_gates",
+    "operational_forecasting_approved": false,
+    "procurement_approved": false
+  },
+  "execution": {
+    "forecast_issuance_implemented": false,
+    "forecasts_issued": 0,
+    "future_actuals_accessed": false,
+    "prospective_accuracy_measured": false,
+    "warehouse_reads_this_registration": 0,
+    "warehouse_writes": 0,
+    "live_serving_changed": false,
+    "automations_created": 0
+  }
+}

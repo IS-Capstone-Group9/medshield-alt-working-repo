@@ -1,0 +1,28 @@
+{
+  "files": {
+    "F6.1_confusion_matrices.png": "9a05a764c792df56b273e2b59d25ead972d2d2fe119988d2548e09c63df9f58c",
+    "F6.2_validation_uncalibrated_reliability.png": "06edc993cd8a7ad4f64607ed5651fe14e7315f152a272d06aebee7817aebf5b0",
+    "fixtures-restoration.json": "e21461299773796881846a235691ea694e9285ec56b827d7723e7ff6e85e1152",
+    "PAPER_INSERT.md": "244f6b0526a64754ae78cda44feb5f837c3063545994bd87e94a3352f42e42b0",
+    "README.md": "fd54100b645066f7bcee679cc6b2dabb2b5daa391a25670a6f796b963d89d4d7",
+    "results.json": "09ad3d4eeb55e697d809be7252899e201956e7684034e12cab217041d4d38b47",
+    "T6.1_abc_classifier_per_class_metrics.csv": "7b7e55ab23e98e7b792b701187331979e0675c87dbaefb101e14bf8b4426021c",
+    "T6.2_cohort_breakdown_metrics.csv": "c30e2b76fc6e5c88b9e224d32411a4305be4ff965d52c42620de0afb59bab6ca",
+    "T6.3_validation_uncalibrated_reliability.csv": "c70c9c9bf10fbcb3d79d149b28c0eef79475a7ec48e0496e28299a26be7c63d5",
+    "unit-test-verification.json": "c922c49620a31e5efc12e4fd6cc14f03d32b5b9304c12ace62f9fa4fc60cd427",
+    "verify.py": "673833e0c6bbf83eb762ddc5409e81163ef4718c10ce1346ffa57ab51dbda918",
+    "inherited/packet-verification.json": "c0210c96ec699b682bfade80489166af82fbdfdc80454330790b878a7c82636c",
+    "inherited/predictions.json": "492ebc33956d1ed8abaf4db2f3b1e50f1df97b8ca7eaf990caf16cf900d5c222",
+    "inherited/protocol.json": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+    "inherited/registration.json": "ed34ae8a34aec2f17c069727e678d27aa72c4dbf761087d4e669a9149d66977f",
+    "inherited/results.json": "5a15e28827fbabe7c825fe48ff59cb85e88f9d1bee2f6197c562b26f621ae39b",
+    "inherited/selection.json": "a296f8af9fbb00968eefef17f9bd2c3dbb552ea9dc5003da4706c0dc538fba08"
+  },
+  "code": {
+    "services/analytics_service/jobs/report_abc_evaluation.py": "774251652d0efe901194f0fbf2350873b314092c149ca2b5daa644acf423e077",
+    "services/analytics_service/abc_protocol.py": "99cfdcbc331ba0d22febd4de266b8ad4be3dc0e10a1d8958ff1b73a5cc6dc73f",
+    "services/analytics_service/abc_evaluation.py": "08fd0d3539b8da5d1e1b13e5cbb481f68bf32aa2a1d374e6cde66aba019bee20",
+    "services/tests/test_abc_protocol.py": "a04ccab9ee001d344c589fb20666249c35cba8fc2b678e5cca34bc657b73eab3",
+    "services/tests/test_abc_evaluation.py": "2aba0f204d383d4ca8325b73a77beb29b07ff69ac948496219f1d00af61721a0"
+  }
+}

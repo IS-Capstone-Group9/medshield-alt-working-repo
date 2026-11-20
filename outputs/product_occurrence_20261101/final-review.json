@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-01T22:38:42.635554+08:00",
+  "checks": 143,
+  "scope": "Decimal post-selection label-history diagnostic; local packet links; registered input/code drift"
+}

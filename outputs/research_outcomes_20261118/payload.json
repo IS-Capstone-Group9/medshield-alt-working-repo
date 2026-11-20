@@ -1,0 +1,3659 @@
+{
+  "schema_version": "research_outcomes_v1",
+  "status": "historical_research_comparisons",
+  "forecast_approved": false,
+  "activation_allowed": false,
+  "procurement_approved": false,
+  "new_models_fitted": 0,
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "gold_controls": [
+      {
+        "period": "2017-01",
+        "eligible": 512,
+        "net_php": "2288688.880000"
+      },
+      {
+        "period": "2017-02",
+        "eligible": 454,
+        "net_php": "2478761.200000"
+      },
+      {
+        "period": "2017-03",
+        "eligible": 557,
+        "net_php": "2697198.470000"
+      },
+      {
+        "period": "2017-04",
+        "eligible": 352,
+        "net_php": "2655938.800000"
+      },
+      {
+        "period": "2017-09",
+        "eligible": 1,
+        "net_php": "480.000000"
+      },
+      {
+        "period": "2017-11",
+        "eligible": 9,
+        "net_php": "86200.000000"
+      },
+      {
+        "period": "2017-12",
+        "eligible": 1,
+        "net_php": "3900.000000"
+      },
+      {
+        "period": "2018-03",
+        "eligible": 416,
+        "net_php": "3457920.700000"
+      },
+      {
+        "period": "2018-04",
+        "eligible": 682,
+        "net_php": "6403396.280000"
+      },
+      {
+        "period": "2018-05",
+        "eligible": 634,
+        "net_php": "4591195.170000"
+      },
+      {
+        "period": "2018-06",
+        "eligible": 515,
+        "net_php": "4599086.640000"
+      },
+      {
+        "period": "2018-07",
+        "eligible": 587,
+        "net_php": "5034975.380000"
+      },
+      {
+        "period": "2018-08",
+        "eligible": 585,
+        "net_php": "4085611.820000"
+      },
+      {
+        "period": "2018-09",
+        "eligible": 684,
+        "net_php": "4066997.220000"
+      },
+      {
+        "period": "2018-10",
+        "eligible": 807,
+        "net_php": "7274326.830000"
+      },
+      {
+        "period": "2018-11",
+        "eligible": 845,
+        "net_php": "7571263.890000"
+      },
+      {
+        "period": "2018-12",
+        "eligible": 424,
+        "net_php": "4534917.340000"
+      },
+      {
+        "period": "2019-01",
+        "eligible": 737,
+        "net_php": "4459965.470000"
+      },
+      {
+        "period": "2019-02",
+        "eligible": 482,
+        "net_php": "5473644.670000"
+      },
+      {
+        "period": "2019-03",
+        "eligible": 521,
+        "net_php": "6995759.140000"
+      },
+      {
+        "period": "2019-04",
+        "eligible": 789,
+        "net_php": "9438917.290000"
+      },
+      {
+        "period": "2019-05",
+        "eligible": 643,
+        "net_php": "9568922.120000"
+      },
+      {
+        "period": "2019-06",
+        "eligible": 539,
+        "net_php": "6948030.480000"
+      },
+      {
+        "period": "2019-07",
+        "eligible": 639,
+        "net_php": "8694463.130000"
+      },
+      {
+        "period": "2019-08",
+        "eligible": 510,
+        "net_php": "5568251.580000"
+      },
+      {
+        "period": "2019-09",
+        "eligible": 541,
+        "net_php": "5394350.610000"
+      },
+      {
+        "period": "2020-01",
+        "eligible": 611,
+        "net_php": "7514695.050000"
+      },
+      {
+        "period": "2020-02",
+        "eligible": 458,
+        "net_php": "4691903.000000"
+      },
+      {
+        "period": "2020-03",
+        "eligible": 464,
+        "net_php": "6637589.080000"
+      },
+      {
+        "period": "2020-04",
+        "eligible": 207,
+        "net_php": "1525751.320000"
+      },
+      {
+        "period": "2020-05",
+        "eligible": 418,
+        "net_php": "10486809.300000"
+      },
+      {
+        "period": "2020-06",
+        "eligible": 330,
+        "net_php": "4471548.750000"
+      },
+      {
+        "period": "2020-07",
+        "eligible": 170,
+        "net_php": "1553987.810000"
+      },
+      {
+        "period": "2020-08",
+        "eligible": 267,
+        "net_php": "2983110.790000"
+      },
+      {
+        "period": "2020-09",
+        "eligible": 174,
+        "net_php": "2102633.270000"
+      },
+      {
+        "period": "2020-10",
+        "eligible": 421,
+        "net_php": "2469548.120000"
+      },
+      {
+        "period": "2020-11",
+        "eligible": 252,
+        "net_php": "4870933.120000"
+      },
+      {
+        "period": "2020-12",
+        "eligible": 196,
+        "net_php": "3771013.020000"
+      },
+      {
+        "period": "2021-01",
+        "eligible": 258,
+        "net_php": "5364380.250000"
+      },
+      {
+        "period": "2021-02",
+        "eligible": 209,
+        "net_php": "3682482.140000"
+      },
+      {
+        "period": "2021-03",
+        "eligible": 206,
+        "net_php": "2318360.720000"
+      },
+      {
+        "period": "2021-04",
+        "eligible": 258,
+        "net_php": "4928899.800000"
+      },
+      {
+        "period": "2021-05",
+        "eligible": 183,
+        "net_php": "2012916.830000"
+      },
+      {
+        "period": "2021-06",
+        "eligible": 252,
+        "net_php": "5225498.200000"
+      },
+      {
+        "period": "2021-07",
+        "eligible": 345,
+        "net_php": "9573660.330000"
+      },
+      {
+        "period": "2021-08",
+        "eligible": 305,
+        "net_php": "10533739.530000"
+      },
+      {
+        "period": "2021-09",
+        "eligible": 286,
+        "net_php": "8287059.600000"
+      },
+      {
+        "period": "2021-10",
+        "eligible": 381,
+        "net_php": "15279603.640000"
+      },
+      {
+        "period": "2021-11",
+        "eligible": 503,
+        "net_php": "6713804.040000"
+      },
+      {
+        "period": "2021-12",
+        "eligible": 215,
+        "net_php": "3939801.180000"
+      },
+      {
+        "period": "2022-01",
+        "eligible": 371,
+        "net_php": "5270833.750000"
+      },
+      {
+        "period": "2022-02",
+        "eligible": 452,
+        "net_php": "10568697.090000"
+      },
+      {
+        "period": "2022-03",
+        "eligible": 298,
+        "net_php": "5791537.630000"
+      },
+      {
+        "period": "2022-04",
+        "eligible": 313,
+        "net_php": "5638889.710000"
+      },
+      {
+        "period": "2022-05",
+        "eligible": 324,
+        "net_php": "3871579.020000"
+      },
+      {
+        "period": "2022-06",
+        "eligible": 489,
+        "net_php": "10350221.030000"
+      },
+      {
+        "period": "2022-07",
+        "eligible": 295,
+        "net_php": "3049922.430000"
+      },
+      {
+        "period": "2022-08",
+        "eligible": 194,
+        "net_php": "2138525.120000"
+      },
+      {
+        "period": "2022-09",
+        "eligible": 417,
+        "net_php": "6498970.540000"
+      },
+      {
+        "period": "2022-10",
+        "eligible": 295,
+        "net_php": "2788157.480000"
+      },
+      {
+        "period": "2022-11",
+        "eligible": 300,
+        "net_php": "3642191.630000"
+      },
+      {
+        "period": "2022-12",
+        "eligible": 222,
+        "net_php": "3625464.610000"
+      },
+      {
+        "period": "2023-01",
+        "eligible": 423,
+        "net_php": "7844551.200000"
+      },
+      {
+        "period": "2023-02",
+        "eligible": 753,
+        "net_php": "13794078.180000"
+      },
+      {
+        "period": "2023-03",
+        "eligible": 357,
+        "net_php": "2344746.440000"
+      },
+      {
+        "period": "2023-04",
+        "eligible": 213,
+        "net_php": "1559602.950000"
+      },
+      {
+        "period": "2023-05",
+        "eligible": 624,
+        "net_php": "14537368.300000"
+      },
+      {
+        "period": "2023-06",
+        "eligible": 793,
+        "net_php": "6910935.230000"
+      },
+      {
+        "period": "2023-07",
+        "eligible": 278,
+        "net_php": "2337078.500000"
+      },
+      {
+        "period": "2023-08",
+        "eligible": 348,
+        "net_php": "2588026.900000"
+      },
+      {
+        "period": "2023-09",
+        "eligible": 235,
+        "net_php": "5029660.600000"
+      },
+      {
+        "period": "2023-10",
+        "eligible": 243,
+        "net_php": "2411760.400000"
+      },
+      {
+        "period": "2023-11",
+        "eligible": 245,
+        "net_php": "1975407.650000"
+      },
+      {
+        "period": "2023-12",
+        "eligible": 153,
+        "net_php": "895750.500000"
+      },
+      {
+        "period": "2024-01",
+        "eligible": 271,
+        "net_php": "2124201.870000"
+      },
+      {
+        "period": "2024-02",
+        "eligible": 167,
+        "net_php": "1079764.410000"
+      },
+      {
+        "period": "2024-03",
+        "eligible": 371,
+        "net_php": "2060009.790000"
+      },
+      {
+        "period": "2024-04",
+        "eligible": 179,
+        "net_php": "1929517.020000"
+      },
+      {
+        "period": "2024-05",
+        "eligible": 232,
+        "net_php": "1848212.320000"
+      },
+      {
+        "period": "2024-06",
+        "eligible": 234,
+        "net_php": "6172208.160000"
+      },
+      {
+        "period": "2024-07",
+        "eligible": 247,
+        "net_php": "2519509.110000"
+      },
+      {
+        "period": "2024-08",
+        "eligible": 248,
+        "net_php": "2735618.080000"
+      },
+      {
+        "period": "2024-09",
+        "eligible": 196,
+        "net_php": "1935311.570000"
+      },
+      {
+        "period": "2024-10",
+        "eligible": 228,
+        "net_php": "1405131.230000"
+      },
+      {
+        "period": "2024-11",
+        "eligible": 159,
+        "net_php": "1088480.000000"
+      },
+      {
+        "period": "2024-12",
+        "eligible": 175,
+        "net_php": "3570738.160000"
+      },
+      {
+        "period": "2025-01",
+        "eligible": 215,
+        "net_php": "2737512.180000"
+      },
+      {
+        "period": "2025-02",
+        "eligible": 329,
+        "net_php": "8895702.320000"
+      },
+      {
+        "period": "2025-03",
+        "eligible": 231,
+        "net_php": "1982968.500000"
+      },
+      {
+        "period": "2025-04",
+        "eligible": 186,
+        "net_php": "4439483.870000"
+      },
+      {
+        "period": "2025-05",
+        "eligible": 186,
+        "net_php": "7999318.650000"
+      },
+      {
+        "period": "2025-06",
+        "eligible": 473,
+        "net_php": "12502958.230000"
+      },
+      {
+        "period": "2025-07",
+        "eligible": 216,
+        "net_php": "3400386.810000"
+      },
+      {
+        "period": "2025-08",
+        "eligible": 209,
+        "net_php": "6359262.810000"
+      },
+      {
+        "period": "2025-09",
+        "eligible": 477,
+        "net_php": "16182279.770000"
+      },
+      {
+        "period": "2025-10",
+        "eligible": 289,
+        "net_php": "7489003.910000"
+      },
+      {
+        "period": "2025-11",
+        "eligible": 314,
+        "net_php": "6207648.450000"
+      },
+      {
+        "period": "2025-12",
+        "eligible": 662,
+        "net_php": "10373872.750000"
+      },
+      {
+        "period": "2026-01",
+        "eligible": 167,
+        "net_php": "2580952.710000"
+      },
+      {
+        "period": "2026-02",
+        "eligible": 414,
+        "net_php": "17872095.250000"
+      },
+      {
+        "period": "2026-03",
+        "eligible": 293,
+        "net_php": "8597855.260000"
+      },
+      {
+        "period": "2026-04",
+        "eligible": 354,
+        "net_php": "19158821.440000"
+      },
+      {
+        "period": "2026-05",
+        "eligible": 252,
+        "net_php": "9815789.610000"
+      },
+      {
+        "period": "2026-06",
+        "eligible": 443,
+        "net_php": "15028453.900000"
+      },
+      {
+        "period": "2026-07",
+        "eligible": 403,
+        "net_php": "24686328.780000"
+      },
+      {
+        "period": "2026-08",
+        "eligible": 377,
+        "net_php": "16404726.910000"
+      },
+      {
+        "period": "2026-09",
+        "eligible": 619,
+        "net_php": "26054378.810000"
+      }
+    ],
+    "controls_artifact": "outputs/forecast_accuracy_study_20261107/live_monthly.json",
+    "latest_month": "2026-09",
+    "external_scope": "Historical provider/mapping vintages from source studies; not freshly revalidated live external joins."
+  },
+  "sources": [
+    {
+      "path": "outputs/large_document_split_20261111/results.json",
+      "sha256": "4dc15c7259b4d27c07748938e99ad4e2bdac28a773f69e8afb31914191844aae"
+    },
+    {
+      "path": "outputs/accuracy_round2_20261111/results.json",
+      "sha256": "bfcb2971386b8351b2f7a8e728002c592b65576eeb7cf36aa57a4475ce9512f5"
+    },
+    {
+      "path": "outputs/accuracy_round2_20261111/day15_retry.json",
+      "sha256": "dd3cb790c77e9f2e0815d80fbfdaf9fc199f1a89c9b6f99104959eed9a680c80"
+    },
+    {
+      "path": "outputs/signal_analysis_20261110/README.md",
+      "sha256": "7f9ca8be84386502b0304846144e2652a2f58640923cb529e92885661bfc507a"
+    },
+    {
+      "path": "outputs/category_disease_test_20261115/results.json",
+      "sha256": "01094be72c4992143972788d99afde626640108014d151b0aff9f576813e09ba"
+    },
+    {
+      "path": "outputs/category_disease_test_20261115/results_sensitivity_v0_1.json",
+      "sha256": "36cb44e00717a2edeee9c7a16e556b0cee1d7e9af2a6576277d215f5b9d271f9"
+    },
+    {
+      "path": "outputs/surge_preparedness_20261117/results.json",
+      "sha256": "bc4bdb3660bbdfc14aed5a602e7329a0e74c32390ebd7b3186ab5221fd3a5a60"
+    },
+    {
+      "path": "outputs/weather_prediction_tests_20261117/results.json",
+      "sha256": "d595b9f7ec9d23e49f2a2b1b7112eadef8627342717ea237a8bc3c6a54c5da2a"
+    },
+    {
+      "path": "outputs/new_prediction_targets_20261117/results.json",
+      "sha256": "50c331b8e4b2b353d08c60265dd7c0edccb6e6f7ff924d675d13387b6caadd1f"
+    },
+    {
+      "path": "outputs/readiness_sizing_20261115/results.json",
+      "sha256": "541f9b46eef858ace2bf14f5641aff2c8e36fc8024a8c1161a258bcd210559a5"
+    },
+    {
+      "path": "outputs/forecast_accuracy_study_20261107/live_monthly.json",
+      "sha256": "e73dd8a06374ce818d6107750dcaed8cf513afb179ce6b3099fc1ae80936b196"
+    },
+    {
+      "path": "outputs/routine_error_diagnosis_20261118/verification.json",
+      "sha256": "81f396a6c47996ab17268c9722152ae54f6484a7697a4c3fdeb0ca9acc47ea01"
+    },
+    {
+      "path": "outputs/retest_queue_20261112/README.md",
+      "sha256": "93b7e0dd2ee15fa2f5066bad11766f43df1b1da12e470a9a8c5b0435e74360ff"
+    }
+  ],
+  "methods": [
+    {
+      "id": "split_total",
+      "name": "Split forecast (routine + large) for the total",
+      "status": "failed_historical_test",
+      "scope": "Company total itemized PHP · lead 1/3/6 · 2022–September 2026",
+      "finding": "Adding a trailing large-order forecast did not improve the company total.",
+      "metrics": [
+        {
+          "label": "Lead-1 split WAPE",
+          "value": 50.77832477163193,
+          "unit": "%"
+        },
+        {
+          "label": "Lead-1 reference",
+          "value": 49.67293558729571,
+          "unit": "%"
+        },
+        {
+          "label": "Large-order share",
+          "value": 44.60787215411654,
+          "unit": "%"
+        }
+      ],
+      "views": [
+        {
+          "title": "Total-sales WAPE by forecast lead",
+          "unit": "%",
+          "labels": [
+            "Lead 1",
+            "Lead 3",
+            "Lead 6"
+          ],
+          "observed": [
+            50.77832477163193,
+            54.11990900088237,
+            63.60915595450901
+          ],
+          "reference": [
+            49.67293558729571,
+            53.66823287371132,
+            63.20498036840688
+          ],
+          "observed_label": "Split: mean_3 routine + large-order mean",
+          "reference_label": "Total mean_6",
+          "caption": "Original reported recipe; exact table includes all four split recipes. Lower WAPE is better. Leads have their original matched cases."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Lead months",
+          "Routine recipe",
+          "Cases",
+          "Split WAPE (%)",
+          "Total mean_6 WAPE (%)",
+          "Split bias (%)",
+          "Original pass"
+        ],
+        "rows": [
+          [
+            1,
+            "mean_3",
+            57,
+            50.77832477163193,
+            49.67293558729571,
+            -13.970544225530949,
+            false
+          ],
+          [
+            1,
+            "mean_6",
+            57,
+            51.772935115833704,
+            49.67293558729571,
+            -14.47309848287629,
+            false
+          ],
+          [
+            1,
+            "median_6",
+            57,
+            51.6792601112082,
+            49.67293558729571,
+            -19.02543347171574,
+            false
+          ],
+          [
+            1,
+            "seasonal_naive_12",
+            57,
+            57.99745060128993,
+            49.67293558729571,
+            -17.270204356321607,
+            false
+          ],
+          [
+            3,
+            "mean_3",
+            55,
+            54.11990900088237,
+            53.66823287371132,
+            -18.113026055520876,
+            false
+          ],
+          [
+            3,
+            "mean_6",
+            55,
+            56.90296288555569,
+            53.66823287371132,
+            -17.889946258499954,
+            false
+          ],
+          [
+            3,
+            "median_6",
+            55,
+            57.81199680645589,
+            53.66823287371132,
+            -22.194023262968642,
+            false
+          ],
+          [
+            3,
+            "seasonal_naive_12",
+            55,
+            62.05775306042048,
+            53.66823287371132,
+            -19.127778465444997,
+            false
+          ],
+          [
+            6,
+            "mean_3",
+            52,
+            63.60915595450901,
+            63.20498036840688,
+            -23.466454485298957,
+            false
+          ],
+          [
+            6,
+            "mean_6",
+            52,
+            65.55317361524267,
+            63.20498036840688,
+            -22.99203587890796,
+            false
+          ],
+          [
+            6,
+            "median_6",
+            52,
+            66.10992754863236,
+            63.20498036840688,
+            -27.599339516159933,
+            false
+          ],
+          [
+            6,
+            "seasonal_naive_12",
+            52,
+            68.27270324279672,
+            63.20498036840688,
+            -22.45809246281596,
+            false
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/large_document_split_20261111/results.json",
+          "selectors": [
+            "/leads",
+            "/split"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "new_information_required",
+        "assessment": "The later five-miss audit confirms that even below-threshold routine sales include institutional bursts. Another trailing average adds no order timing.",
+        "next_action": "Define a single order-aware challenger only after same-scope issue-time order snapshots exist; retain the total target and reconcile known orders without double counting.",
+        "requires": [
+          "Permitted dated order amounts and expected delivery months",
+          "Itemized/contract overlap checks",
+          "Later untouched accepted months"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Routine means documents below ₱500,000, not certified regular demand.",
+        "All evaluated months were inspected; no procurement authority."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "day15",
+      "name": "Day-15 mid-month estimate",
+      "status": "failed_historical_test",
+      "scope": "Company total itemized PHP · 33 months, 2024-01–2026-09 · in-month estimation",
+      "finding": "Day 15 missed the bias limit; its final retry was worse. Day 20 is an existing, separately tested alternative.",
+      "metrics": [
+        {
+          "label": "Day-15 bias",
+          "value": -5.438032756395228,
+          "unit": "%"
+        },
+        {
+          "label": "Retry bias",
+          "value": -9.604776623028576,
+          "unit": "%"
+        },
+        {
+          "label": "Day-20 WAPE",
+          "value": 28.752646581652996,
+          "unit": "%"
+        }
+      ],
+      "views": [
+        {
+          "title": "Historical in-month WAPE comparisons",
+          "unit": "%",
+          "labels": [
+            "Day 15",
+            "Day-15 final retry",
+            "Day 20"
+          ],
+          "observed": [
+            27.782668223793998,
+            29.541698920587677,
+            28.752646581652996
+          ],
+          "reference": [
+            41.804261830830455,
+            41.804261830830455,
+            41.804261830830455
+          ],
+          "observed_label": "In-month estimate",
+          "reference_label": "Before-month mean_6",
+          "caption": "Different information timing: a nowcast is not an advance forecast. Lower WAPE is better; bias must also meet its rule."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Method",
+          "Cases",
+          "WAPE (%)",
+          "Bias (%)",
+          "Original pass"
+        ],
+        "rows": [
+          [
+            "Day 15",
+            33,
+            27.782668223793998,
+            -5.438032756395228,
+            false
+          ],
+          [
+            "Day-15 final retry",
+            33,
+            29.541698920587677,
+            -9.604776623028576,
+            false
+          ],
+          [
+            "Day 20",
+            33,
+            28.752646581652996,
+            -2.265520517213226,
+            true
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/accuracy_round2_20261111/results.json",
+          "selectors": [
+            "/E1_mid_month/total_day15",
+            "/E1_mid_month/total_day20"
+          ]
+        },
+        {
+          "source_path": "outputs/accuracy_round2_20261111/day15_retry.json",
+          "selectors": [
+            "/corrected",
+            "/reference_mean6",
+            "/passes"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "existing_alternative",
+        "assessment": "The allowed day-15 retry already failed. Day-20 estimation passed its original retrospective rule; it answers a later-in-month decision.",
+        "next_action": "Use the existing day-20 output only when timely entry and an in-month decision are suitable; assess prospective performance separately.",
+        "requires": [
+          "Timely sales entry with actual availability timestamps",
+          "User accepts day-20 decision timing",
+          "Prospective outcomes"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Delivery date is a proxy for availability; actual entry-time vintage was not established.",
+        "The day-15 retry is final, not queued for further retuning."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "signals",
+      "name": "DII and RSI as forecast inputs",
+      "status": "failed_historical_test",
+      "scope": "Confirmed-territory PHP · DII 2018–2025, RSI 2021–2025 · documented exploratory association",
+      "finding": "The stronger all-years associations weaken after controlling for territory and year; none supports forecast inputs.",
+      "metrics": [
+        {
+          "label": "Exploratory tests",
+          "value": 12,
+          "unit": "count"
+        },
+        {
+          "label": "Territory coverage",
+          "value": 18.1,
+          "unit": "%"
+        },
+        {
+          "label": "Bonferroni limit",
+          "value": 0.004166666666666667,
+          "unit": "p-value"
+        }
+      ],
+      "views": [
+        {
+          "title": "Signal associations before and after year control",
+          "unit": "Spearman rho",
+          "labels": [
+            "Dengue DII · lag 0",
+            "Dengue DII · lag 1",
+            "Dengue DII · lag 2",
+            "Typhoid DII · lag 0",
+            "Typhoid DII · lag 1",
+            "Typhoid DII · lag 2",
+            "Leptospirosis DII · lag 0",
+            "Leptospirosis DII · lag 1",
+            "Leptospirosis DII · lag 2",
+            "RSI · lag 0",
+            "RSI · lag 1",
+            "RSI · lag 2"
+          ],
+          "observed": [
+            0.293,
+            0.257,
+            0.266,
+            0.406,
+            0.328,
+            0.372,
+            -0.012,
+            -0.047,
+            0.045,
+            0.034,
+            0.1,
+            0.014
+          ],
+          "reference": [
+            0.109,
+            0.08,
+            0.087,
+            -0.007,
+            -0.029,
+            0.001,
+            0.008,
+            -0.064,
+            -0.016,
+            0.095,
+            0.049,
+            0.034
+          ],
+          "observed_label": "Within territory, all years",
+          "reference_label": "Within territory and year",
+          "caption": "Documented exploratory correlations, not prediction accuracy or causal effects. Raw data/statistical rerun is not available in this evidence packet."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Signal",
+          "Lag months",
+          "All-years rho",
+          "Within-year rho"
+        ],
+        "rows": [
+          [
+            "Dengue DII",
+            0,
+            0.293,
+            0.109
+          ],
+          [
+            "Dengue DII",
+            1,
+            0.257,
+            0.08
+          ],
+          [
+            "Dengue DII",
+            2,
+            0.266,
+            0.087
+          ],
+          [
+            "Typhoid DII",
+            0,
+            0.406,
+            -0.007
+          ],
+          [
+            "Typhoid DII",
+            1,
+            0.328,
+            -0.029
+          ],
+          [
+            "Typhoid DII",
+            2,
+            0.372,
+            0.001
+          ],
+          [
+            "Leptospirosis DII",
+            0,
+            -0.012,
+            0.008
+          ],
+          [
+            "Leptospirosis DII",
+            1,
+            -0.047,
+            -0.064
+          ],
+          [
+            "Leptospirosis DII",
+            2,
+            0.045,
+            -0.016
+          ],
+          [
+            "RSI",
+            0,
+            0.034,
+            0.095
+          ],
+          [
+            "RSI",
+            1,
+            0.1,
+            0.049
+          ],
+          [
+            "RSI",
+            2,
+            0.014,
+            0.034
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/signal_analysis_20261110/README.md",
+          "selectors": [
+            "Markdown tables: Within territory / Within territory and year"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "planning_context_only",
+        "assessment": "Trend adjustment removes the apparent predictive story; data vintage, join readiness and sales-unit coverage remain unresolved. Decision 017 keeps both signals out of forecasts.",
+        "next_action": "Retain disease/rainfall as planning context. Any future distinct challenger needs approved joins, issue-time vintages and a pre-registered held-out win.",
+        "requires": [
+          "Approved territory joins",
+          "Issue-time signal vintages",
+          "Supported target coverage",
+          "New registered hypothesis and untouched outcomes"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Only a retained Markdown statistical record is available; values are source-transcribed, not independently recomputed from raw signals.",
+        "These 12 tests were exploratory, not pre-registered.",
+        "RSI is a proxy; association absence is not proof of no effect."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "category_link",
+      "name": "Disease link by therapeutic category",
+      "status": "failed_historical_test",
+      "scope": "Routine-category PHP changes · 2021–2025 · 64 pre-registered tests",
+      "finding": "No category association survived Holm correction; mapping sensitivity kept the same negative result.",
+      "metrics": [
+        {
+          "label": "Tests",
+          "value": 64,
+          "unit": "count"
+        },
+        {
+          "label": "Supported",
+          "value": 0,
+          "unit": "count"
+        },
+        {
+          "label": "Sensitivity supported",
+          "value": 0,
+          "unit": "count"
+        }
+      ],
+      "views": [
+        {
+          "title": "Lowest retained adjusted p-values",
+          "unit": "p-value",
+          "labels": [
+            "COVID-19 → ANTICOAGULANT (national, lag 1)",
+            "COVID-19 → ANTICOAGULANT (territory, lag 1)",
+            "ILI → RESPIRATORY (territory, lag 0)",
+            "ILI → RESPIRATORY (territory, lag 1)",
+            "ILI → RESPIRATORY (national, lag 0)",
+            "ILI → RESPIRATORY (national, lag 1)",
+            "ILI → ANTIBACTERIAL (territory, lag 0)",
+            "ILI → ANTIBACTERIAL (territory, lag 1)"
+          ],
+          "observed": [
+            0.2971,
+            0.8389,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "reference": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "observed_label": "Holm-adjusted p",
+          "reference_label": "Significance limit",
+          "caption": "Eight lowest adjusted p-values; all 64 tests remain in Details. A supported link also requires positive association."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Disease",
+          "Category",
+          "Geography",
+          "Lag months",
+          "Pairs",
+          "Rho",
+          "Raw p",
+          "Holm p",
+          "Original supported"
+        ],
+        "rows": [
+          [
+            "ILI",
+            "RESPIRATORY",
+            "territory",
+            0,
+            59,
+            0.075,
+            0.2865,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "RESPIRATORY",
+            "territory",
+            1,
+            58,
+            -0.037,
+            0.6083,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "RESPIRATORY",
+            "national",
+            0,
+            59,
+            0.098,
+            0.2309,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "RESPIRATORY",
+            "national",
+            1,
+            58,
+            -0.188,
+            0.9215,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "ANTIBACTERIAL",
+            "territory",
+            0,
+            59,
+            -0.123,
+            0.823,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "ANTIBACTERIAL",
+            "territory",
+            1,
+            58,
+            -0.159,
+            0.884,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "ANTIBACTERIAL",
+            "national",
+            0,
+            59,
+            0.074,
+            0.2892,
+            1.0,
+            false
+          ],
+          [
+            "ILI",
+            "ANTIBACTERIAL",
+            "national",
+            1,
+            58,
+            -0.233,
+            0.9606,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "RESPIRATORY",
+            "territory",
+            0,
+            59,
+            0.195,
+            0.0697,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "RESPIRATORY",
+            "territory",
+            1,
+            58,
+            -0.245,
+            0.9683,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "RESPIRATORY",
+            "national",
+            0,
+            59,
+            0.122,
+            0.1795,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "RESPIRATORY",
+            "national",
+            1,
+            58,
+            -0.163,
+            0.8897,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "ANTIBACTERIAL",
+            "territory",
+            0,
+            59,
+            -0.13,
+            0.8377,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "ANTIBACTERIAL",
+            "territory",
+            1,
+            58,
+            -0.078,
+            0.7193,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "ANTIBACTERIAL",
+            "national",
+            0,
+            59,
+            0.001,
+            0.4984,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "ANTIBACTERIAL",
+            "national",
+            1,
+            58,
+            -0.075,
+            0.7131,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "CRITICAL_CARE",
+            "territory",
+            0,
+            59,
+            -0.142,
+            0.8585,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "CRITICAL_CARE",
+            "territory",
+            1,
+            58,
+            0.245,
+            0.0318,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "CRITICAL_CARE",
+            "national",
+            0,
+            59,
+            -0.079,
+            0.7251,
+            1.0,
+            false
+          ],
+          [
+            "SARI",
+            "CRITICAL_CARE",
+            "national",
+            1,
+            58,
+            0.206,
+            0.0607,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "PPE_INFECTION_CONTROL",
+            "territory",
+            0,
+            59,
+            -0.012,
+            0.5356,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "PPE_INFECTION_CONTROL",
+            "territory",
+            1,
+            58,
+            0.123,
+            0.1785,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "PPE_INFECTION_CONTROL",
+            "national",
+            0,
+            59,
+            -0.013,
+            0.538,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "PPE_INFECTION_CONTROL",
+            "national",
+            1,
+            58,
+            0.151,
+            0.1287,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "CRITICAL_CARE",
+            "territory",
+            0,
+            59,
+            0.014,
+            0.4596,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "CRITICAL_CARE",
+            "territory",
+            1,
+            58,
+            0.162,
+            0.1117,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "CRITICAL_CARE",
+            "national",
+            0,
+            59,
+            0.009,
+            0.4739,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "CRITICAL_CARE",
+            "national",
+            1,
+            58,
+            0.147,
+            0.1357,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "ANTICOAGULANT",
+            "territory",
+            0,
+            59,
+            -0.038,
+            0.6126,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "ANTICOAGULANT",
+            "territory",
+            1,
+            58,
+            0.291,
+            0.0133,
+            0.8389,
+            false
+          ],
+          [
+            "COVID-19",
+            "ANTICOAGULANT",
+            "national",
+            0,
+            59,
+            -0.018,
+            0.5537,
+            1.0,
+            false
+          ],
+          [
+            "COVID-19",
+            "ANTICOAGULANT",
+            "national",
+            1,
+            58,
+            0.339,
+            0.0046,
+            0.2971,
+            false
+          ],
+          [
+            "Dengue",
+            "ANALGESIC_ANTIPYRETIC",
+            "territory",
+            0,
+            59,
+            0.216,
+            0.0503,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "ANALGESIC_ANTIPYRETIC",
+            "territory",
+            1,
+            58,
+            -0.174,
+            0.9048,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "ANALGESIC_ANTIPYRETIC",
+            "national",
+            0,
+            59,
+            0.249,
+            0.0285,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "ANALGESIC_ANTIPYRETIC",
+            "national",
+            1,
+            58,
+            -0.194,
+            0.9283,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "CRITICAL_CARE",
+            "territory",
+            0,
+            59,
+            0.068,
+            0.3057,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "CRITICAL_CARE",
+            "territory",
+            1,
+            58,
+            0.077,
+            0.2841,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "CRITICAL_CARE",
+            "national",
+            0,
+            59,
+            0.076,
+            0.284,
+            1.0,
+            false
+          ],
+          [
+            "Dengue",
+            "CRITICAL_CARE",
+            "national",
+            1,
+            58,
+            0.03,
+            0.411,
+            1.0,
+            false
+          ],
+          [
+            "Typhoid",
+            "ANTIBACTERIAL",
+            "territory",
+            0,
+            59,
+            0.157,
+            0.1173,
+            1.0,
+            false
+          ],
+          [
+            "Typhoid",
+            "ANTIBACTERIAL",
+            "territory",
+            1,
+            58,
+            -0.194,
+            0.9272,
+            1.0,
+            false
+          ],
+          [
+            "Typhoid",
+            "ANTIBACTERIAL",
+            "national",
+            0,
+            59,
+            0.262,
+            0.0226,
+            1.0,
+            false
+          ],
+          [
+            "Typhoid",
+            "ANTIBACTERIAL",
+            "national",
+            1,
+            58,
+            -0.284,
+            0.9846,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIPROTOZOAL",
+            "territory",
+            0,
+            59,
+            0.054,
+            0.3424,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIPROTOZOAL",
+            "territory",
+            1,
+            58,
+            -0.137,
+            0.8476,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIPROTOZOAL",
+            "national",
+            0,
+            59,
+            0.043,
+            0.3733,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIPROTOZOAL",
+            "national",
+            1,
+            58,
+            -0.162,
+            0.8872,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIBACTERIAL",
+            "territory",
+            0,
+            59,
+            0.218,
+            0.0484,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIBACTERIAL",
+            "territory",
+            1,
+            58,
+            -0.192,
+            0.9261,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIBACTERIAL",
+            "national",
+            0,
+            59,
+            0.145,
+            0.1361,
+            1.0,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            "ANTIBACTERIAL",
+            "national",
+            1,
+            58,
+            -0.341,
+            0.9956,
+            1.0,
+            false
+          ],
+          [
+            "Leptospirosis",
+            "ANTIBACTERIAL",
+            "territory",
+            0,
+            59,
+            0.038,
+            0.3868,
+            1.0,
+            false
+          ],
+          [
+            "Leptospirosis",
+            "ANTIBACTERIAL",
+            "territory",
+            1,
+            58,
+            -0.222,
+            0.9533,
+            1.0,
+            false
+          ],
+          [
+            "Leptospirosis",
+            "ANTIBACTERIAL",
+            "national",
+            0,
+            59,
+            -0.074,
+            0.7108,
+            1.0,
+            false
+          ],
+          [
+            "Leptospirosis",
+            "ANTIBACTERIAL",
+            "national",
+            1,
+            58,
+            -0.128,
+            0.83,
+            1.0,
+            false
+          ],
+          [
+            "Rabies",
+            "VACCINE_IMMUNE_SERUM",
+            "territory",
+            0,
+            59,
+            -0.19,
+            0.925,
+            1.0,
+            false
+          ],
+          [
+            "Rabies",
+            "VACCINE_IMMUNE_SERUM",
+            "territory",
+            1,
+            58,
+            -0.134,
+            0.8414,
+            1.0,
+            false
+          ],
+          [
+            "Rabies",
+            "VACCINE_IMMUNE_SERUM",
+            "national",
+            0,
+            59,
+            -0.092,
+            0.756,
+            1.0,
+            false
+          ],
+          [
+            "Rabies",
+            "VACCINE_IMMUNE_SERUM",
+            "national",
+            1,
+            58,
+            -0.054,
+            0.6562,
+            1.0,
+            false
+          ],
+          [
+            "Chikungunya",
+            "ANALGESIC_ANTIPYRETIC",
+            "territory",
+            0,
+            59,
+            0.203,
+            0.0619,
+            1.0,
+            false
+          ],
+          [
+            "Chikungunya",
+            "ANALGESIC_ANTIPYRETIC",
+            "territory",
+            1,
+            58,
+            -0.07,
+            0.6979,
+            1.0,
+            false
+          ],
+          [
+            "Chikungunya",
+            "ANALGESIC_ANTIPYRETIC",
+            "national",
+            0,
+            59,
+            0.134,
+            0.155,
+            1.0,
+            false
+          ],
+          [
+            "Chikungunya",
+            "ANALGESIC_ANTIPYRETIC",
+            "national",
+            1,
+            58,
+            -0.117,
+            0.8088,
+            1.0,
+            false
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/category_disease_test_20261115/results.json",
+          "selectors": [
+            "/T1",
+            "/tests",
+            "/supported"
+          ]
+        },
+        {
+          "source_path": "outputs/category_disease_test_20261115/results_sensitivity_v0_1.json",
+          "selectors": [
+            "/tests",
+            "/supported",
+            "/category_mapping_sha256"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "descriptive_only",
+        "assessment": "The corrected candidate mapping sensitivity still supports zero links. Repeating the same categories/months is not a fresh test.",
+        "next_action": "Keep category/disease displays descriptive. A new test requires verified medicine identity/units, delivery geography and a new pre-registered hypothesis.",
+        "requires": [
+          "Verified identities/units and geography",
+          "Accepted category mapping",
+          "Issue-time vintages and untouched months"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Candidate category mappings are not verified SKU/unit identities.",
+        "Original v0 and v0.1 sensitivity are distinct retained scopes."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "surge_alerts",
+      "name": "Disease and typhoon surge alerts",
+      "status": "failed_historical_test",
+      "scope": "Exposed routine-category PHP · 2023–2025 alert evaluation · eight types",
+      "finding": "None is a usable early warning. The raw diarrhoeal statistical pass is retained but trend-confounded.",
+      "metrics": [
+        {
+          "label": "Alert types",
+          "value": 8,
+          "unit": "count"
+        },
+        {
+          "label": "Raw statistical passes",
+          "value": 1,
+          "unit": "count"
+        },
+        {
+          "label": "Usable warnings",
+          "value": 0,
+          "unit": "count"
+        }
+      ],
+      "views": [
+        {
+          "title": "Recorded sales-rise rates with and without alerts",
+          "unit": "%",
+          "labels": [
+            "ILI",
+            "SARI",
+            "Dengue",
+            "Typhoid",
+            "Diarrhoeal",
+            "Leptospirosis",
+            "Chikungunya",
+            "Typhoon"
+          ],
+          "observed": [
+            47.599999999999994,
+            54.50000000000001,
+            57.699999999999996,
+            50.0,
+            66.10000000000001,
+            56.00000000000001,
+            61.9,
+            45.1
+          ],
+          "reference": [
+            63.3,
+            88.9,
+            65.0,
+            80.0,
+            18.8,
+            63.6,
+            46.7,
+            73.3
+          ],
+          "observed_label": "Alert exposed",
+          "reference_label": "No alert",
+          "caption": "Raw association rates, not calibrated next-month probabilities. Diarrhoeal pass is unusable because of trend/confounding; calendar reminders remain planning context."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Alert",
+          "Alert hit rate (%)",
+          "No-alert hit rate (%)",
+          "Holm p",
+          "Raw statistical useful",
+          "Final usable"
+        ],
+        "rows": [
+          [
+            "ILI",
+            47.599999999999994,
+            63.3,
+            1.0,
+            false,
+            false
+          ],
+          [
+            "SARI",
+            54.50000000000001,
+            88.9,
+            1.0,
+            false,
+            false
+          ],
+          [
+            "Dengue",
+            57.699999999999996,
+            65.0,
+            1.0,
+            false,
+            false
+          ],
+          [
+            "Typhoid",
+            50.0,
+            80.0,
+            1.0,
+            false,
+            false
+          ],
+          [
+            "Diarrhoeal",
+            66.10000000000001,
+            18.8,
+            0.0074,
+            true,
+            false
+          ],
+          [
+            "Leptospirosis",
+            56.00000000000001,
+            63.6,
+            1.0,
+            false,
+            false
+          ],
+          [
+            "Chikungunya",
+            61.9,
+            46.7,
+            1.0,
+            false,
+            false
+          ],
+          [
+            "Typhoon",
+            45.1,
+            73.3,
+            1.0,
+            false,
+            false
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/surge_preparedness_20261117/results.json",
+          "selectors": [
+            "/alerts"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "planning_context_only",
+        "assessment": "The apparent diarrhoeal pass relies on a persistent post-2022 trend and a small comparison group. W2 did not confirm the exploratory disruption story.",
+        "next_action": "Keep the observed calendar/reminders; any distinct predictor must address trend, comparator balance, local exposure and issue-time availability before held-out evaluation.",
+        "requires": [
+          "Trend-safe pre-registered design",
+          "Local exposure/geography",
+          "Issue-time vintages",
+          "New accepted outcomes"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Decision 017: disease and weather inform planning, not forecasts.",
+        "Raw significance is not operational usefulness or causal evidence."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "weather_ranges",
+      "name": "Weather-regime forecast ranges (W1)",
+      "status": "failed_historical_test",
+      "scope": "Company monthly PHP · 62 targets, 2021-08–2026-09 · retrospective ranges",
+      "finding": "Weather-specific ranges miss the required coverage, including the first half; the baseline also undercovers overall.",
+      "metrics": [
+        {
+          "label": "Weather coverage",
+          "value": 66.1,
+          "unit": "%"
+        },
+        {
+          "label": "Baseline coverage",
+          "value": 67.7,
+          "unit": "%"
+        },
+        {
+          "label": "Width ratio",
+          "value": 0.96,
+          "unit": "ratio"
+        }
+      ],
+      "views": [
+        {
+          "title": "Forecast-range coverage by evaluation slice",
+          "unit": "%",
+          "labels": [
+            "Overall",
+            "First half",
+            "Second half",
+            "Wet months",
+            "Dry months"
+          ],
+          "observed": [
+            66.1,
+            55.2,
+            75.8,
+            70.4,
+            62.9
+          ],
+          "reference": [
+            67.7,
+            48.3,
+            84.8,
+            63.0,
+            71.4
+          ],
+          "observed_label": "Weather-specific",
+          "reference_label": "All-month baseline",
+          "caption": "Original rule: coverage 75–85% overall and in each half, plus width cap. Wet/dry cuts are descriptive sensitivities."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Target month",
+          "Actual PHP",
+          "Forecast PHP",
+          "Weather lower PHP",
+          "Weather upper PHP",
+          "Baseline lower PHP",
+          "Baseline upper PHP",
+          "Weather covered",
+          "Baseline covered"
+        ],
+        "rows": [
+          [
+            "2021-08",
+            10533739.53,
+            4623636.34,
+            2179846.87,
+            6967052.45,
+            2528686.62,
+            7147544.16,
+            false,
+            false
+          ],
+          [
+            "2021-09",
+            8287059.6,
+            5765512.57,
+            2806605.39,
+            12256810.36,
+            3225328.31,
+            9577155.66,
+            true,
+            true
+          ],
+          [
+            "2021-10",
+            15279603.64,
+            6760295.71,
+            3394525.32,
+            13856627.74,
+            3866419.88,
+            11058254.87,
+            false,
+            false
+          ],
+          [
+            "2021-11",
+            6713804.04,
+            8485413.02,
+            5803208.94,
+            13164382.9,
+            4959246.39,
+            16144250.18,
+            true,
+            true
+          ],
+          [
+            "2021-12",
+            3939801.18,
+            9268894.22,
+            6408580.37,
+            14354199.27,
+            5533130.03,
+            17220562.69,
+            false,
+            false
+          ],
+          [
+            "2022-01",
+            5270833.75,
+            9054611.39,
+            5021714.15,
+            13997258.88,
+            4385497.88,
+            16417698.07,
+            true,
+            true
+          ],
+          [
+            "2022-02",
+            10568697.09,
+            8337473.62,
+            4527290.0,
+            12865551.01,
+            4119681.98,
+            14906072.73,
+            true,
+            true
+          ],
+          [
+            "2022-03",
+            5791537.63,
+            8343299.88,
+            4612032.26,
+            12851419.78,
+            4204139.4,
+            14705020.56,
+            true,
+            true
+          ],
+          [
+            "2022-04",
+            5638889.71,
+            7927379.55,
+            4459630.49,
+            12188796.9,
+            4072071.42,
+            13771036.55,
+            true,
+            true
+          ],
+          [
+            "2022-05",
+            3871579.02,
+            6320593.9,
+            3617517.46,
+            9700756.36,
+            3308512.01,
+            10819609.79,
+            true,
+            true
+          ],
+          [
+            "2022-06",
+            10350221.03,
+            5846889.73,
+            3025540.33,
+            13278410.7,
+            3117721.12,
+            9860526.93,
+            true,
+            false
+          ],
+          [
+            "2022-07",
+            3049922.43,
+            6915293.04,
+            3684442.21,
+            15692302.45,
+            3755038.81,
+            12360397.44,
+            false,
+            false
+          ],
+          [
+            "2022-08",
+            2138525.12,
+            6545141.15,
+            2945899.9,
+            14840540.28,
+            3114661.03,
+            11670658.98,
+            false,
+            false
+          ],
+          [
+            "2022-09",
+            6498970.54,
+            5140112.49,
+            2090733.5,
+            11645487.06,
+            2329016.04,
+            9143258.07,
+            true,
+            true
+          ],
+          [
+            "2022-10",
+            2788157.48,
+            5258017.98,
+            2198793.41,
+            11903129.62,
+            2390370.01,
+            9330391.73,
+            true,
+            true
+          ],
+          [
+            "2022-11",
+            3642191.63,
+            4782895.94,
+            2784200.03,
+            7327464.9,
+            2181586.45,
+            8466728.88,
+            true,
+            true
+          ],
+          [
+            "2022-12",
+            3625464.61,
+            4744664.71,
+            2776377.39,
+            7250027.38,
+            2177535.92,
+            8299184.68,
+            true,
+            true
+          ],
+          [
+            "2023-01",
+            7844551.2,
+            3623871.97,
+            2131559.95,
+            5523003.64,
+            1673379.85,
+            6262461.05,
+            false,
+            false
+          ],
+          [
+            "2023-02",
+            13794078.18,
+            4422976.76,
+            2615046.91,
+            6861865.12,
+            2054858.97,
+            7962655.8,
+            false,
+            false
+          ],
+          [
+            "2023-03",
+            2344746.44,
+            6365568.94,
+            3782950.65,
+            10896598.19,
+            2975323.85,
+            12884466.57,
+            false,
+            false
+          ],
+          [
+            "2023-04",
+            1559602.95,
+            5673198.26,
+            3025104.08,
+            9567603.76,
+            2544891.01,
+            11283634.25,
+            false,
+            false
+          ],
+          [
+            "2023-05",
+            14537368.3,
+            5468439.17,
+            2518903.37,
+            9083683.8,
+            2376838.64,
+            10684164.94,
+            false,
+            false
+          ],
+          [
+            "2023-06",
+            6910935.23,
+            7284301.95,
+            3129406.65,
+            16477101.75,
+            3177740.51,
+            15976955.72,
+            true,
+            true
+          ],
+          [
+            "2023-07",
+            2337078.5,
+            7831880.38,
+            3454174.32,
+            17701596.65,
+            3429137.36,
+            17103179.65,
+            false,
+            false
+          ],
+          [
+            "2023-08",
+            2588026.9,
+            6913968.27,
+            2338064.2,
+            15288157.95,
+            2899617.56,
+            15032617.47,
+            true,
+            false
+          ],
+          [
+            "2023-09",
+            5029660.6,
+            5046293.05,
+            1696823.74,
+            10911094.66,
+            1888921.33,
+            10923648.68,
+            true,
+            true
+          ],
+          [
+            "2023-10",
+            2411760.4,
+            5493778.75,
+            1873433.0,
+            11609459.75,
+            2084297.68,
+            11699208.4,
+            true,
+            true
+          ],
+          [
+            "2023-11",
+            1975407.65,
+            5635804.99,
+            2629406.76,
+            10813062.78,
+            2166776.09,
+            11803559.32,
+            false,
+            false
+          ],
+          [
+            "2023-12",
+            895750.5,
+            3542144.88,
+            1465437.18,
+            6671582.61,
+            1311087.32,
+            7294116.96,
+            false,
+            false
+          ],
+          [
+            "2024-01",
+            2124201.87,
+            2539614.09,
+            930932.35,
+            4694061.47,
+            908281.53,
+            5140400.36,
+            true,
+            true
+          ],
+          [
+            "2024-02",
+            1079764.41,
+            2504134.65,
+            922393.72,
+            4540462.85,
+            900059.34,
+            4980566.21,
+            true,
+            true
+          ],
+          [
+            "2024-03",
+            2060009.79,
+            2252757.57,
+            842574.32,
+            4027571.15,
+            813725.53,
+            4401408.29,
+            true,
+            true
+          ],
+          [
+            "2024-04",
+            1929517.02,
+            1757815.77,
+            667424.85,
+            3098140.71,
+            638081.66,
+            3372610.0,
+            true,
+            true
+          ],
+          [
+            "2024-05",
+            1848212.32,
+            1677441.87,
+            646420.13,
+            2913965.85,
+            611898.41,
+            3159439.38,
+            true,
+            true
+          ],
+          [
+            "2024-06",
+            6172208.16,
+            1656242.65,
+            572676.2,
+            3418820.06,
+            607119.74,
+            3061293.78,
+            false,
+            false
+          ],
+          [
+            "2024-07",
+            2519509.11,
+            2535652.26,
+            888813.76,
+            5753945.93,
+            934003.18,
+            5488895.35,
+            true,
+            true
+          ],
+          [
+            "2024-08",
+            2735618.08,
+            2601536.8,
+            924287.16,
+            5898759.22,
+            959824.83,
+            5540070.43,
+            true,
+            true
+          ],
+          [
+            "2024-09",
+            1935311.57,
+            2877512.41,
+            1036029.48,
+            6519319.11,
+            1063362.71,
+            6026625.93,
+            true,
+            true
+          ],
+          [
+            "2024-10",
+            1405131.23,
+            2856729.38,
+            1042140.1,
+            6467079.46,
+            1057388.05,
+            5882683.77,
+            true,
+            true
+          ],
+          [
+            "2024-11",
+            1088480.0,
+            2769331.75,
+            1082895.85,
+            4740549.6,
+            1026692.12,
+            5605368.92,
+            true,
+            true
+          ],
+          [
+            "2024-12",
+            3570738.16,
+            2642709.69,
+            1006074.53,
+            4456815.72,
+            981326.49,
+            5256183.24,
+            true,
+            true
+          ],
+          [
+            "2025-01",
+            2737512.18,
+            2209131.36,
+            846468.56,
+            3669612.14,
+            821643.27,
+            4316171.96,
+            true,
+            true
+          ],
+          [
+            "2025-02",
+            8895702.32,
+            2245465.2,
+            865936.73,
+            3673053.31,
+            836497.55,
+            4308232.15,
+            false,
+            false
+          ],
+          [
+            "2025-03",
+            1982968.5,
+            3272145.91,
+            1269945.91,
+            6163043.15,
+            1220917.92,
+            7145678.51,
+            true,
+            true
+          ],
+          [
+            "2025-04",
+            4439483.87,
+            3280088.73,
+            1281130.27,
+            6062707.79,
+            1225839.9,
+            7131695.9,
+            true,
+            true
+          ],
+          [
+            "2025-05",
+            7999318.65,
+            3785814.17,
+            1488006.27,
+            6864386.7,
+            1417100.65,
+            8195105.5,
+            false,
+            true
+          ],
+          [
+            "2025-06",
+            12502958.23,
+            4937620.61,
+            1824748.13,
+            11168905.11,
+            1857491.03,
+            10662871.42,
+            false,
+            false
+          ],
+          [
+            "2025-07",
+            3400386.81,
+            6426323.96,
+            2405492.57,
+            14640689.23,
+            2429564.67,
+            14402006.13,
+            true,
+            true
+          ],
+          [
+            "2025-08",
+            6359262.81,
+            6536803.06,
+            2489126.9,
+            14880594.75,
+            2483575.86,
+            14587167.49,
+            true,
+            true
+          ],
+          [
+            "2025-09",
+            16182279.77,
+            6114063.15,
+            2367698.89,
+            13907226.14,
+            2334412.37,
+            13585409.23,
+            false,
+            false
+          ],
+          [
+            "2025-10",
+            7489003.91,
+            8480615.02,
+            3339009.42,
+            20286839.29,
+            3253869.88,
+            19244358.15,
+            true,
+            true
+          ],
+          [
+            "2025-11",
+            6207648.45,
+            8988868.36,
+            3561827.62,
+            18723752.34,
+            3465713.69,
+            20381479.93,
+            true,
+            true
+          ],
+          [
+            "2025-12",
+            10373872.75,
+            8690256.66,
+            3471319.18,
+            17841224.94,
+            3366858.34,
+            19688726.99,
+            true,
+            true
+          ],
+          [
+            "2026-01",
+            2580952.71,
+            8335409.08,
+            3356255.72,
+            16862834.21,
+            3244991.69,
+            18869744.31,
+            false,
+            false
+          ],
+          [
+            "2026-02",
+            17872095.25,
+            8198836.73,
+            3101030.69,
+            16340754.22,
+            3064082.11,
+            18545780.79,
+            false,
+            true
+          ],
+          [
+            "2026-03",
+            8597855.26,
+            10117642.14,
+            3851767.04,
+            21639914.27,
+            3787221.61,
+            22867869.72,
+            true,
+            true
+          ],
+          [
+            "2026-04",
+            19158821.44,
+            8853571.39,
+            3392405.69,
+            18890495.05,
+            3330638.53,
+            19939668.87,
+            false,
+            true
+          ],
+          [
+            "2026-05",
+            9815789.61,
+            10798540.98,
+            4164327.86,
+            23370008.48,
+            4082544.51,
+            24233271.76,
+            true,
+            true
+          ],
+          [
+            "2026-06",
+            15028453.9,
+            11399897.84,
+            4562131.29,
+            27084678.2,
+            4331247.37,
+            25491176.82,
+            true,
+            true
+          ],
+          [
+            "2026-07",
+            24686328.78,
+            12175661.36,
+            4951336.52,
+            28729666.84,
+            4648793.09,
+            27128003.4,
+            true,
+            true
+          ],
+          [
+            "2026-08",
+            16404726.91,
+            15859890.71,
+            6552141.36,
+            37164891.85,
+            6085174.31,
+            35209199.79,
+            true,
+            true
+          ],
+          [
+            "2026-09",
+            26054378.81,
+            15615329.32,
+            6552106.29,
+            36337709.0,
+            6020586.61,
+            34540777.99,
+            true,
+            true
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/weather_prediction_tests_20261117/results.json",
+          "selectors": [
+            "/W1",
+            "/W1_months"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "registered_alternative_pending",
+        "assessment": "The existing R2 queue tests routine-sales ranges on new months. This changes scope and cannot be called a repair of the old company-total result.",
+        "next_action": "Run the frozen R2 plan once at least 12 eligible unseen months are available; keep both interval coverage and width criteria.",
+        "requires": [
+          "At least 12 eligible unseen months",
+          "Unchanged registered R2 protocol",
+          "Accepted routine source scope"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Intervals are not activated; no future coverage guarantee.",
+        "Weather regimes are broad season proxies, not local forecast vintages."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "typhoon_disruption",
+      "name": "Typhoon delivery-disruption flag (W2)",
+      "status": "failed_historical_test",
+      "scope": "Routine delivery documents per working day · 25 PAR TY/STY events, 2021–2024",
+      "finding": "The retained event test does not support systematic disruption; individual low-activity storms are not a validated flag.",
+      "metrics": [
+        {
+          "label": "Events",
+          "value": 25,
+          "unit": "count"
+        },
+        {
+          "label": "Median ratio",
+          "value": 1.03,
+          "unit": "ratio"
+        },
+        {
+          "label": "One-sided p",
+          "value": 0.4266,
+          "unit": "p-value"
+        }
+      ],
+      "views": [
+        {
+          "title": "Routine delivery activity during each retained storm",
+          "unit": "documents/workday",
+          "labels": [
+            "BISING 2021",
+            "FABIAN 2021",
+            "JOLINA 2021",
+            "KIKO 2021",
+            "ODETTE 2021",
+            "HENRY 2022",
+            "INDAY 2022",
+            "JOSIE 2022",
+            "KARDING 2022",
+            "NENENG 2022",
+            "BETTY 2023",
+            "CHEDENG 2023",
+            "EGAY 2023",
+            "FALCON 2023",
+            "GORING 2023",
+            "HANNA 2023",
+            "JENNY 2023",
+            "AGHON 2024",
+            "CARINA 2024",
+            "JULIAN 2024",
+            "LEON 2024",
+            "MARCE 2024",
+            "NIKA 2024",
+            "OFEL 2024",
+            "PEPITO 2024"
+          ],
+          "observed": [
+            5.5,
+            5.857,
+            4.25,
+            0.4,
+            0.2,
+            10.5,
+            6.5,
+            1.0,
+            9.0,
+            8.0,
+            12.2,
+            4.0,
+            5.0,
+            10.667,
+            5.833,
+            2.4,
+            4.0,
+            2.2,
+            3.0,
+            6.25,
+            2.0,
+            2.2,
+            2.667,
+            2.0,
+            1.5
+          ],
+          "reference": [
+            2.875,
+            2.692,
+            2.778,
+            3.9,
+            3.733,
+            5.125,
+            3.692,
+            4.0,
+            2.182,
+            3.667,
+            6.692,
+            3.267,
+            3.667,
+            10.778,
+            0.556,
+            3.727,
+            5.5,
+            0.75,
+            3.5,
+            6.056,
+            5.444,
+            3.733,
+            6.556,
+            5.333,
+            4.0
+          ],
+          "observed_label": "During PAR event",
+          "reference_label": "Matched calendar baseline",
+          "caption": "PAR entry is not local exposure or landfall. Values are recorded delivery activity, not demand or causal impacts."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Storm",
+          "Type",
+          "Start",
+          "End",
+          "Working days",
+          "Documents/day",
+          "Baseline/day",
+          "Log contrast"
+        ],
+        "rows": [
+          [
+            "BISING",
+            "STY",
+            "2021-04-16",
+            "2021-04-25",
+            8,
+            5.5,
+            2.875,
+            0.5754
+          ],
+          [
+            "FABIAN",
+            "TY",
+            "2021-07-16",
+            "2021-07-23",
+            7,
+            5.857,
+            2.692,
+            0.6888
+          ],
+          [
+            "JOLINA",
+            "TY",
+            "2021-09-06",
+            "2021-09-09",
+            4,
+            4.25,
+            2.778,
+            0.371
+          ],
+          [
+            "KIKO",
+            "STY",
+            "2021-09-07",
+            "2021-09-12",
+            5,
+            0.4,
+            3.9,
+            -1.587
+          ],
+          [
+            "ODETTE",
+            "STY",
+            "2021-12-14",
+            "2021-12-18",
+            5,
+            0.2,
+            3.733,
+            -1.7997
+          ],
+          [
+            "HENRY",
+            "STY",
+            "2022-08-31",
+            "2022-09-04",
+            4,
+            10.5,
+            5.125,
+            0.6707
+          ],
+          [
+            "INDAY",
+            "TY",
+            "2022-09-07",
+            "2022-09-13",
+            6,
+            6.5,
+            3.692,
+            0.5127
+          ],
+          [
+            "JOSIE",
+            "STY",
+            "2022-09-16",
+            "2022-09-16",
+            1,
+            1.0,
+            4.0,
+            -1.0986
+          ],
+          [
+            "KARDING",
+            "STY",
+            "2022-09-22",
+            "2022-09-26",
+            4,
+            9.0,
+            2.182,
+            1.2648
+          ],
+          [
+            "NENENG",
+            "TY",
+            "2022-10-13",
+            "2022-10-16",
+            3,
+            8.0,
+            3.667,
+            0.7129
+          ],
+          [
+            "BETTY",
+            "STY",
+            "2023-05-27",
+            "2023-06-01",
+            5,
+            12.2,
+            6.692,
+            0.5686
+          ],
+          [
+            "CHEDENG",
+            "TY",
+            "2023-06-06",
+            "2023-06-11",
+            5,
+            4.0,
+            3.267,
+            0.1779
+          ],
+          [
+            "EGAY",
+            "STY",
+            "2023-07-21",
+            "2023-07-27",
+            6,
+            5.0,
+            3.667,
+            0.2776
+          ],
+          [
+            "FALCON",
+            "TY",
+            "2023-07-29",
+            "2023-08-01",
+            3,
+            10.667,
+            10.778,
+            -0.0099
+          ],
+          [
+            "GORING",
+            "STY",
+            "2023-08-24",
+            "2023-08-30",
+            6,
+            5.833,
+            0.556,
+            1.7918
+          ],
+          [
+            "HANNA",
+            "TY",
+            "2023-08-30",
+            "2023-09-04",
+            5,
+            2.4,
+            3.727,
+            -0.3768
+          ],
+          [
+            "JENNY",
+            "TY",
+            "2023-09-29",
+            "2023-10-06",
+            7,
+            4.0,
+            5.5,
+            -0.2877
+          ],
+          [
+            "AGHON",
+            "TY",
+            "2024-05-24",
+            "2024-05-29",
+            5,
+            2.2,
+            0.75,
+            0.7701
+          ],
+          [
+            "CARINA",
+            "STY",
+            "2024-07-19",
+            "2024-07-25",
+            6,
+            3.0,
+            3.5,
+            -0.1335
+          ],
+          [
+            "JULIAN",
+            "STY",
+            "2024-09-26",
+            "2024-10-04",
+            8,
+            6.25,
+            6.056,
+            0.0292
+          ],
+          [
+            "LEON",
+            "STY",
+            "2024-10-26",
+            "2024-11-01",
+            6,
+            2.0,
+            5.444,
+            -0.8662
+          ],
+          [
+            "MARCE",
+            "TY",
+            "2024-11-03",
+            "2024-11-08",
+            5,
+            2.2,
+            3.733,
+            -0.4497
+          ],
+          [
+            "NIKA",
+            "TY",
+            "2024-11-09",
+            "2024-11-12",
+            3,
+            2.667,
+            6.556,
+            -0.8011
+          ],
+          [
+            "OFEL",
+            "STY",
+            "2024-11-12",
+            "2024-11-15",
+            4,
+            2.0,
+            5.333,
+            -0.8473
+          ],
+          [
+            "PEPITO",
+            "STY",
+            "2024-11-14",
+            "2024-11-18",
+            4,
+            1.5,
+            4.0,
+            -0.8109
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/weather_prediction_tests_20261117/results.json",
+          "selectors": [
+            "/W2"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "new_information_required",
+        "assessment": "The national PAR indicator is poorly localized. More model tuning cannot establish local disruption without exposure and order/delivery timing.",
+        "next_action": "If local impact dates and order/delivery timestamps become available, register a new local disruption hypothesis with matched controls; retain planning reminders meanwhile.",
+        "requires": [
+          "Verified local exposure/landfall",
+          "Order and delivery timestamps",
+          "Pre-registered controls and untouched events"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "No significant pattern in the original test; failure does not prove zero storm impact.",
+        "Decision 017 remains unchanged."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "segment_chance",
+      "name": "Large-order chance by segment, budget cycle (P1)",
+      "status": "failed_historical_test",
+      "scope": "Large-document occurrence by recorded buyer group · test 2024-01–2026-09",
+      "finding": "Government and Hospital probability scores fail; calendar timing is worse. Other has zero observed test events and is not a useful success claim.",
+      "metrics": [
+        {
+          "label": "Government Brier",
+          "value": 0.2611,
+          "unit": "Brier"
+        },
+        {
+          "label": "Hospital Brier",
+          "value": 0.3291,
+          "unit": "Brier"
+        },
+        {
+          "label": "Rule upper limit",
+          "value": 0.25,
+          "unit": "Brier"
+        }
+      ],
+      "views": [
+        {
+          "title": "Held-out Brier score by buyer group",
+          "unit": "Brier score",
+          "labels": [
+            "GOVERNMENT",
+            "HOSPITAL",
+            "OTHER"
+          ],
+          "observed": [
+            0.2611,
+            0.3291,
+            0.0065
+          ],
+          "reference": [
+            0.3111,
+            0.3654,
+            0.0122
+          ],
+          "observed_label": "Long-run share",
+          "reference_label": "Calendar model",
+          "caption": "Lower is better; original rule <0.25. Other has 0% observed test events. Government amount-range coverage passed a different, narrower task."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Buyer group",
+          "Long-run Brier",
+          "Calendar Brier",
+          "Predicted share (%)",
+          "Observed share (%)",
+          "Raw usable",
+          "Size coverage test (%)",
+          "Size usable"
+        ],
+        "rows": [
+          [
+            "GOVERNMENT",
+            0.2611,
+            0.3111,
+            54.6,
+            51.5,
+            false,
+            78.8,
+            true
+          ],
+          [
+            "HOSPITAL",
+            0.3291,
+            0.3654,
+            24.0,
+            57.599999999999994,
+            false,
+            66.7,
+            false
+          ],
+          [
+            "OTHER",
+            0.0065,
+            0.0122,
+            8.0,
+            0.0,
+            true,
+            100.0,
+            false
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/new_prediction_targets_20261117/results.json",
+          "selectors": [
+            "/P1"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "existing_narrower_alternative",
+        "assessment": "The Government amount range passed its separate coverage rule, while occurrence timing failed. The Hospital occurrence rate changed strongly.",
+        "next_action": "Use the existing Government readiness range for its stated scope. Better timing needs permissible order-calendar snapshots; do not relabel range coverage as occurrence accuracy.",
+        "requires": [
+          "Known-at-issue order information",
+          "Same-group probability calibration",
+          "Later untouched outcomes"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Buyer labels are not confirmed customer identities.",
+        "Low Brier in a zero-event Other group is not evidence of useful alert discrimination."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "product_survival",
+      "name": "New-product survival model (P3)",
+      "status": "failed_historical_test",
+      "scope": "Candidate product families · trained 2020–2022 introductions; tested 2023–2024 introductions",
+      "finding": "The survival model misses the AUC rule and overpredicts survival. Early-activity survival rates remain descriptive.",
+      "metrics": [
+        {
+          "label": "AUC",
+          "value": 0.662,
+          "unit": "AUC"
+        },
+        {
+          "label": "AUC rule",
+          "value": 0.7,
+          "unit": "AUC"
+        },
+        {
+          "label": "Predicted survival",
+          "value": 31.1,
+          "unit": "%"
+        },
+        {
+          "label": "Observed survival",
+          "value": 17.4,
+          "unit": "%"
+        }
+      ],
+      "views": [
+        {
+          "title": "Survival probability calibration by predicted band",
+          "unit": "%",
+          "labels": [
+            "<20%",
+            "20-50%",
+            ">=50%"
+          ],
+          "observed": [
+            18.2,
+            28.1,
+            63.1
+          ],
+          "reference": [
+            12.6,
+            14.299999999999999,
+            41.3
+          ],
+          "observed_label": "Mean predicted probability",
+          "reference_label": "Observed survival",
+          "caption": "Band sizes differ; exact family counts remain in Details. Calibration is separate from AUC/discrimination."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Predicted band",
+          "Families",
+          "Mean predicted (%)",
+          "Observed survival (%)"
+        ],
+        "rows": [
+          [
+            "<20%",
+            95,
+            18.2,
+            12.6
+          ],
+          [
+            "20-50%",
+            566,
+            28.1,
+            14.299999999999999
+          ],
+          [
+            ">=50%",
+            92,
+            63.1,
+            41.3
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/new_prediction_targets_20261117/results.json",
+          "selectors": [
+            "/P3"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "identity_and_cohort_required",
+        "assessment": "Apparent introductions may include relabels; the later cohort differs. Blind probability rescaling would not establish a better AUC.",
+        "next_action": "Verify introduction/alias/discontinuation identities before any new registered survival or recalibration study on untouched cohorts. Keep early-activity rates descriptive.",
+        "requires": [
+          "Verified product alias and introduction history",
+          "Discontinuation definition",
+          "New untouched cohorts and frozen calibration plan"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Candidate families do not establish verified SKUs.",
+        "No reliable product-discontinuation decision or purchase recommendation follows."
+      ],
+      "activation_allowed": false
+    },
+    {
+      "id": "readiness_reserve",
+      "name": "Large-order readiness reserve (P90, 12 months)",
+      "status": "failed_historical_test",
+      "scope": "Large-document monthly PHP · selection 2021–2023; assessment 2024-01–2026-09",
+      "finding": "The selected P90/12-month reserve narrowly failed coverage. Other reserves are trade-offs, not newly selected winners.",
+      "metrics": [
+        {
+          "label": "Selected coverage",
+          "value": 69.69999999999999,
+          "unit": "%"
+        },
+        {
+          "label": "Coverage rule",
+          "value": 70,
+          "unit": "%"
+        },
+        {
+          "label": "Mean selected reserve",
+          "value": 5904686,
+          "unit": "PHP"
+        }
+      ],
+      "views": [
+        {
+          "title": "Reserve coverage across retained trade-off options",
+          "unit": "%",
+          "labels": [
+            "W12_p50",
+            "W12_p75",
+            "W12_p90",
+            "W12_p100",
+            "W24_p50",
+            "W24_p75",
+            "W24_p90",
+            "W24_p100"
+          ],
+          "observed": [
+            39.4,
+            54.50000000000001,
+            69.69999999999999,
+            78.8,
+            33.300000000000004,
+            48.5,
+            72.7,
+            87.9
+          ],
+          "reference": [
+            52.800000000000004,
+            66.7,
+            80.60000000000001,
+            86.1,
+            58.3,
+            63.9,
+            83.3,
+            94.39999999999999
+          ],
+          "observed_label": "Assessment 2024–2026",
+          "reference_label": "Selection 2021–2023",
+          "caption": "Selected rule W12_p90 failed 70% coverage. The periods are different; larger reserves consume more capacity. No hindsight reselection."
+        }
+      ],
+      "detail": {
+        "columns": [
+          "Option",
+          "Assessment months",
+          "Assessment coverage (%)",
+          "Mean reserve PHP",
+          "Mean idle PHP",
+          "Mean shortfall PHP"
+        ],
+        "rows": [
+          [
+            "W12_p50",
+            33,
+            39.4,
+            1682671,
+            141866,
+            2537516
+          ],
+          [
+            "W12_p75",
+            33,
+            54.50000000000001,
+            2855926,
+            614667,
+            1837062
+          ],
+          [
+            "W12_p90",
+            33,
+            69.69999999999999,
+            5904686,
+            2649712,
+            823347
+          ],
+          [
+            "W12_p100",
+            33,
+            78.8,
+            8266561,
+            4538983,
+            350744
+          ],
+          [
+            "W24_p50",
+            33,
+            33.300000000000004,
+            844160,
+            70510,
+            3304672
+          ],
+          [
+            "W24_p75",
+            33,
+            48.5,
+            2482163,
+            616286,
+            2212444
+          ],
+          [
+            "W24_p90",
+            33,
+            72.7,
+            5598272,
+            2472203,
+            952252
+          ],
+          [
+            "W24_p100",
+            33,
+            87.9,
+            10129514,
+            6358336,
+            307143
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "source_path": "outputs/readiness_sizing_20261115/results.json",
+          "selectors": [
+            "/options",
+            "/chosen",
+            "/chosen_holdout_usable"
+          ]
+        }
+      ],
+      "improvement": {
+        "status": "scenario_only",
+        "assessment": "A higher percentile can buy coverage with more idle capacity; that is a planner trade-off, not improved demand prediction. The selected failure remains.",
+        "next_action": "Use the existing user-chosen trade-off table. Any new reserve policy needs explicit service/cost/credit constraints and an unseen evaluation; known orders can inform the scenario.",
+        "requires": [
+          "Reviewed service/risk preferences",
+          "Supplier/credit/capacity constraints",
+          "Known orders or untouched evaluation months"
+        ],
+        "owner": "Analyst/model owner",
+        "new_fit_performed": false
+      },
+      "limitations": [
+        "Reserve is sales-value readiness, not verified units or a credit instruction.",
+        "No default amount or procurement approval."
+      ],
+      "activation_allowed": false
+    }
+  ],
+  "improvement_review": {
+    "new_accepted_months_after_202609": 0,
+    "audit_source": "outputs/routine_error_diagnosis_20261118/verification.json",
+    "registered_queue": "outputs/retest_queue_20261112/README.md",
+    "conclusion": "All ten have inspectable comparison outputs. Improvement paths are existing alternatives, descriptive/scenario use, or new evidence; no new fit or lower-WAPE claim.",
+    "decision_017": "Disease and weather inform planning; they do not drive the reference forecast."
+  }
+}

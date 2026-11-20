@@ -1,0 +1,9 @@
+{
+  "ariaDisabled": "true",
+  "open": false,
+  "text": "Product: Unavailable",
+  "after": {
+    "focused": true,
+    "open": false
+  }
+}

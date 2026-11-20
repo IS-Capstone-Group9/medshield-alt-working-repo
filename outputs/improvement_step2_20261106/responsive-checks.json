@@ -1,0 +1,140 @@
+{
+  "loginFirstAttempt": "provider connect timeout",
+  "loginRetry": 200,
+  "sourceReady": true,
+  "loadingStatus": "Loading (can take up to a minute)",
+  "checks": [
+    {
+      "page": "overview",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "revenue",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "products",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "territory",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "forecast",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "inventory",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "data",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "sales-data",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "weather-validation",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "overview",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "revenue",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "products",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "territory",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "forecast",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "inventory",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "data",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "sales-data",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "weather-validation",
+      "viewport": 390,
+      "width": 390,
+      "menuClosed": true,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "itemized-preview",
+      "viewport": 390,
+      "width": 390,
+      "unnamedButtons": 0
+    },
+    {
+      "page": "itemized-preview",
+      "viewport": 1440,
+      "width": 1440,
+      "unnamedButtons": 0
+    }
+  ],
+  "check_scope": "Visible page shell after navigation; asynchronous subpanels may still be loading. Real mobile menu opened for each navigation.",
+  "forecastLiveFailureObserved": true,
+  "forecastFailureNote": "After genuine loading, concurrent source failure remained explicitly unavailable; no source substitution. Gateway logged DATABRICKS_ABORTED. Cause not diagnosed in UI phase."
+}

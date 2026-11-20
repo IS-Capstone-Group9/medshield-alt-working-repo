@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: current: legacy canvas chart must be destroyed before removing the DOM
+
+false !== true
+
+    at phase (C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\dashboard-runtime-lifecycle.cjs:61:22)
+    at async main (C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\dashboard-runtime-lifecycle.cjs:71:23) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual'
+}

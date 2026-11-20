@@ -1,0 +1,15 @@
+{
+  "typescript_and_lint": {
+    "command": "npx tsc --noEmit; if exit 0 then npm run lint",
+    "exit_code": 0
+  },
+  "playwright": {
+    "command": "npx playwright test e2e/dashboard-filter-placement.spec.ts e2e/overview-analytics-sections.spec.ts e2e/graph-clarity.spec.ts e2e/chart-initialization-contract.spec.ts e2e/forecast-validation.spec.ts --workers=2 --output=../outputs/improvement_phase4_20261106/playwright",
+    "exit_code": 0,
+    "passed": 41,
+    "elapsed_seconds": 55.6,
+    "scope": "isolated Chromium fixtures; no live provider acceptance",
+    "final_output": "  ok 34 [chromium] › e2e\\overview-analytics-sections.spec.ts:33:3 › analytics sections align without overflow at 1440px (2.7s)\n  ok 35 [chromium] › e2e\\overview-analytics-sections.spec.ts:33:3 › analytics sections align without overflow at 824px (2.7s)\n  ok 36 [chromium] › e2e\\overview-analytics-sections.spec.ts:33:3 › analytics sections align without overflow at 390px (2.4s)\n  ok 37 [chromium] › e2e\\overview-analytics-sections.spec.ts:56:1 › summaries preserve observed zero, gaps, selected scope and unavailable forecasts (1.6s)\n  ok 38 [chromium] › e2e\\overview-analytics-sections.spec.ts:83:1 › forecast approval requires identity and failed evidence clears the overview summary (1.7s)\n  ok 39 [chromium] › e2e\\overview-analytics-sections.spec.ts:105:1 › forecast summary loads in place, labels estimates and clears them on source failure (1.9s)\n  ok 40 [chromium] › e2e\\overview-analytics-sections.spec.ts:150:1 › diagnostic change excludes the open Philippine month (1.5s)\n  ok 41 [chromium] › e2e\\overview-analytics-sections.spec.ts:165:1 › actions retain diagnostic scope, navigate by keyboard and do not duplicate sections (3.0s)\n\n  41 passed (55.6s)\n"
+  },
+  "review": "same-agent self-review; screenshots inspected"
+}

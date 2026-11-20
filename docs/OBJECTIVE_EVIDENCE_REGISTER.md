@@ -1,5 +1,37 @@
 # MedShield objective, scope and evidence register
 
+## Calendar-only SARIMAX exploratory evidence — 18 November 2026
+
+[Fixed SARIMAX calendar test](../outputs/sarimax_challenger_20261118/README.md) adds a negative routine-PHP lead1 comparison and working Chapter4§4.0.27:37.6467% WAPE versus mean_6 32.6732%. Bias/paired/half-window guards fail. Current source/forecast/metric checks pass with an explicit prior-control numeric-drift note and retained first verification failure. This is one calendar-input specification; missing order snapshots prevent an order-aware test. No new original-objective credit, lower-WAPE/prospective result, model/business/adviser/procurement acceptance or runtime publication.
+
+
+## Additional Theta experiment — 18 November 2026
+
+[Source-bound Theta test and order-input feasibility](../outputs/theta_challenger_20261118/README.md) adds a fixed sales-only challenger result and working Chapter 4 section 4.0.26. Same routine targets: 33.3752% versus 32.6732% WAPE; paired/bias/half-window guards fail. Source/origin/numeric/CSV and focused tests pass; no lower WAPE, new prospective accuracy or original-objective credit. Order-aware regression has no fitted result because issue-time snapshots were not verified. Existing runtime/model/business/adviser/procurement gates remain unchanged.
+
+
+## Full-register comparison and historical reruns — 18 November 2026
+
+The [36-entry packet](../outputs/all_models_20261118/README.md) extends the ten-method output with scoped evidence/CSV, fresh-test status and next action for every current Models tested row. Nineteen original-specification historical rerun jobs plus ABC/logistic refits and PD3 replay reconcile to original results; no new winner/lower-WAPE claim. DII raw reconstruction and new-month prospective tests remain unavailable/pending. Working Chapter 4 section 4.0.25 records scope and limits. Source/technical checks do not change original-objective credit, policy-v2 acceptance, model/business/adviser approval or operational benefit.
+
+
+## Ten-method research output and improvement investigation — 18 November 2026
+
+The [ten-method packet](../outputs/research_outcomes_20261118/README.md) supplies inspectable historical comparisons, exact evidence/CSV and per-method next actions in Forecast Research. All ten requested methods are covered; source-field verification, live Gold controls and signed-in export parity pass. Working Chapter 4 section 4.0.24 records the bounded findings. Original failed verdicts, confounding and missing-input/new-month gates remain. This adds reviewable analytical evidence without new model fits, lower WAPE, prospective validation, original-objective credit or model/business/adviser acceptance. Disease/weather remain planning context under decision 017.
+
+
+## Seasonal-naive comparative output — 18 November 2026
+
+The [seasonal-naive comparison packet](../outputs/seasonal_naive_comparison_20261118/README.md) adds Gold-derived Research chart/error/coverage/table/CSV output and working Chapter 4 section 4.0.23. The deterministic 12-calendar-month lag is compared with mean_6 on identical routine-PHP targets; 57.4494% versus 32.6732% assessment WAPE reproduces prior study A. This adds inspectable comparative evidence, not a new champion, future forecast, original-objective credit, prospective accuracy or adviser/business approval.
+
+## SARIMA comparative output — 18 November 2026
+
+The [SARIMA reliability and comparison packet](../outputs/sarima_comparison_20261118/README.md) adds a checked predictive evaluation output to Forecast Research and the working Chapter 4 text: same-case actual/SARIMA/mean_6 chart, metrics, fit diagnostics and CSV. The 33 retrospective routine-PHP cases favor mean_6 (32.6732% versus 38.3353% WAPE); SARIMA fails the diagnostic gain/bias/half-window gates. Live Gold source reconciliation and signed-in table/export checks pass. This supplements comparative evidence; original-objective credit, prospective accuracy, model/business/adviser acceptance and procurement authority are unchanged.
+
+## O5.04 historical weather evidence — 17 November 2026
+
+The [Quezon PAGASA comparison](../outputs/wp14_quezon_weather_20261117/README.md) scored 44 eligible retrospective origins. The combined Tayabas extreme-rain and national PAR-presence flag identified 6 of 11 next-month recorded net-sales spikes and gave nine false alarms. Precision was 40% versus a 25% event rate (year-block permutation p = 0.375), so the flag missed the exploratory acceptance rule. This supplies a bounded weather-path result, with one mapped sales area and a peso outcome. The original therapeutic-class unit target, full regional and dual-signal evaluation, and official live-alert acceptance remain open. No original-clause credit or publication decision is recorded.
+
 ## Local improvement integration verification — 6 November 2026
 
 The [Phase 5 verification and gate table](../outputs/improvement_phase5_20261106/README.md) supplies fresh local frontend/backend/offline and authenticated Forecast evidence after the wording and gateway changes. Engineering checks pass; an initial route-metadata projection defect and its scoped recovery are retained. This does not alter original 12.5/33 (37.9%), proposed technical credit, adviser amendment, source/model approval or operational benefit. PD2 remains negative; PD3 remains a narrow retrospective guard pass with failed pre-2026 sensitivity, not future calibration. Independent live interpretation, actual-user acceptance and named data/prospective gates remain unverified.

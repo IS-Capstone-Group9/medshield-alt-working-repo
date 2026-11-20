@@ -1,0 +1,12 @@
+{
+  "time": "2026-10-31T10:15:56.390697+08:00",
+  "existing_services": {
+    "3000": {
+      "status": 200
+    },
+    "5000": {
+      "status": 200
+    }
+  },
+  "ownership": "No original dev process was stopped/restarted. Ephemeral loopback test server closes in finally; no isolated/hosted service started this turn."
+}

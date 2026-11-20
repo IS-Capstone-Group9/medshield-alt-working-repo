@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "quezon-monthly-changes",
+      "title": "Recorded sales, margin and drivers",
+      "queries": [
+        {
+          "id": "paired-month-controls",
+          "source": {
+            "label": "Pinned Gold monthly comparison",
+            "sql": "SELECT CAST(YEAR(date_delivered) AS STRING) AS study_year, DATE_FORMAT(date_delivered, 'yyyy-MM') AS month,\n    COUNT(*) AS records,\n    COUNT_IF(is_net_sales_technically_eligible) AS net_eligible_records,\n    COUNT_IF(is_gross_margin_technically_eligible) AS margin_eligible_records,\n    COUNT_IF(source_data_status = 'UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,\n    COUNT_IF(is_net_sales_technically_eligible AND net_sales < 0) AS negative_net_records,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net_sales_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales >= 0 THEN net_sales ELSE 0 END) AS STRING) AS positive_net_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales < 0 THEN net_sales ELSE 0 END) AS STRING) AS negative_net_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN gross_margin_amount END) AS STRING) AS gross_profit_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN net_sales END) AS STRING) AS margin_revenue_basis_php,\n    COUNT_IF(NOT (dataset_id <=> 'e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10') OR NOT (policy_version <=> 'original_source_layers_v1_candidate_only')\n      OR is_net_sales_technically_eligible IS NULL OR is_gross_margin_technically_eligible IS NULL\n      OR (is_net_sales_technically_eligible AND net_sales IS NULL)\n      OR (is_gross_margin_technically_eligible AND (NOT is_net_sales_technically_eligible OR gross_margin_amount IS NULL))\n    ) AS invalid_records\n  FROM `workspace`.`medshield_original_gold_20261026`.`original_fd95b9e3abab028c8e41_itemized_candidates` VERSION AS OF 0\n  WHERE record_kind = 'itemized_sale' AND area = 'QUEZON'\n    AND ((date_delivered >= DATE '2025-01-01' AND date_delivered < DATE '2025-10-01') OR (date_delivered >= DATE '2026-01-01' AND date_delivered < DATE '2026-10-01'))\n  GROUP BY YEAR(date_delivered), DATE_FORMAT(date_delivered, 'yyyy-MM')\n  ORDER BY study_year, month",
+            "executedAt": "2026-11-10T04:43:50.043Z",
+            "tables": [
+              {
+                "name": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+              }
+            ],
+            "filters": [
+              "Recorded area: QUEZON",
+              "Currency: PHP",
+              "Contract summaries: excluded"
+            ],
+            "metricDefinitions": [
+              {
+                "label": "Recorded net sales",
+                "definition": "Recorded net sales sum eligible itemized lines in PHP."
+              },
+              {
+                "label": "Paired gross margin",
+                "definition": "Paired gross margin divides supported gross profit by net sales on the same eligible lines."
+              }
+            ],
+            "caveats": [
+              "September is the confirmed 2026 collection month. Earlier dated rows are warehouse evidence for source review."
+            ]
+          },
+          "reportingPeriod": "January–September 2025 and 2026",
+          "columns": [
+            "month",
+            "net_sales_php",
+            "gross_profit_php",
+            "margin_revenue_basis_php",
+            "net_eligible_records",
+            "margin_eligible_records"
+          ],
+          "rows": [
+            {
+              "month": "2025-01",
+              "net_sales_php": "607503.100000",
+              "gross_profit_php": "410361.980000",
+              "margin_revenue_basis_php": "607503.100000",
+              "net_eligible_records": "50",
+              "margin_eligible_records": "50"
+            },
+            {
+              "month": "2025-02",
+              "net_sales_php": "218289.000000",
+              "gross_profit_php": "143275.280000",
+              "margin_revenue_basis_php": "218289.000000",
+              "net_eligible_records": "36",
+              "margin_eligible_records": "36"
+            },
+            {
+              "month": "2025-03",
+              "net_sales_php": "202090.110000",
+              "gross_profit_php": "127255.060000",
+              "margin_revenue_basis_php": "202090.110000",
+              "net_eligible_records": "43",
+              "margin_eligible_records": "43"
+            },
+            {
+              "month": "2025-04",
+              "net_sales_php": "261612.500000",
+              "gross_profit_php": "153846.070000",
+              "margin_revenue_basis_php": "261612.500000",
+              "net_eligible_records": "37",
+              "margin_eligible_records": "37"
+            },
+            {
+              "month": "2025-05",
+              "net_sales_php": "314790.400000",
+              "gross_profit_php": "201968.460000",
+              "margin_revenue_basis_php": "314790.400000",
+              "net_eligible_records": "33",
+              "margin_eligible_records": "33"
+            },
+            {
+              "month": "2025-06",
+              "net_sales_php": "195431.000000",
+              "gross_profit_php": "130739.760000",
+              "margin_revenue_basis_php": "195431.000000",
+              "net_eligible_records": "26",
+              "margin_eligible_records": "26"
+            },
+            {
+              "month": "2025-07",
+              "net_sales_php": "473729.100000",
+              "gross_profit_php": "326321.290000",
+              "margin_revenue_basis_php": "473729.100000",
+              "net_eligible_records": "40",
+              "margin_eligible_records": "40"
+            },
+            {
+              "month": "2025-08",
+              "net_sales_php": "286911.000000",
+              "gross_profit_php": "190036.650000",
+              "margin_revenue_basis_php": "286911.000000",
+              "net_eligible_records": "33",
+              "margin_eligible_records": "33"
+            },
+            {
+              "month": "2025-09",
+              "net_sales_php": "309424.000000",
+              "gross_profit_php": "190241.080000",
+              "margin_revenue_basis_php": "300224.000000",
+              "net_eligible_records": "54",
+              "margin_eligible_records": "53"
+            },
+            {
+              "month": "2026-01",
+              "net_sales_php": "442097.750000",
+              "gross_profit_php": "284532.990000",
+              "margin_revenue_basis_php": "442097.750000",
+              "net_eligible_records": "57",
+              "margin_eligible_records": "57"
+            },
+            {
+              "month": "2026-02",
+              "net_sales_php": "288172.400000",
+              "gross_profit_php": "177905.980000",
+              "margin_revenue_basis_php": "288172.400000",
+              "net_eligible_records": "32",
+              "margin_eligible_records": "32"
+            },
+            {
+              "month": "2026-03",
+              "net_sales_php": "291139.300000",
+              "gross_profit_php": "180242.000000",
+              "margin_revenue_basis_php": "291139.300000",
+              "net_eligible_records": "56",
+              "margin_eligible_records": "56"
+            },
+            {
+              "month": "2026-04",
+              "net_sales_php": "180590.700000",
+              "gross_profit_php": "113781.200000",
+              "margin_revenue_basis_php": "180590.700000",
+              "net_eligible_records": "33",
+              "margin_eligible_records": "33"
+            },
+            {
+              "month": "2026-05",
+              "net_sales_php": "248519.750000",
+              "gross_profit_php": "152718.570000",
+              "margin_revenue_basis_php": "248519.750000",
+              "net_eligible_records": "41",
+              "margin_eligible_records": "41"
+            },
+            {
+              "month": "2026-06",
+              "net_sales_php": "1930021.720000",
+              "gross_profit_php": "854356.460000",
+              "margin_revenue_basis_php": "1323025.000000",
+              "net_eligible_records": "224",
+              "margin_eligible_records": "195"
+            },
+            {
+              "month": "2026-07",
+              "net_sales_php": "305399.700000",
+              "gross_profit_php": "163778.380000",
+              "margin_revenue_basis_php": "305399.700000",
+              "net_eligible_records": "42",
+              "margin_eligible_records": "42"
+            },
+            {
+              "month": "2026-08",
+              "net_sales_php": "278629.800000",
+              "gross_profit_php": "124925.920000",
+              "margin_revenue_basis_php": "278629.800000",
+              "net_eligible_records": "50",
+              "margin_eligible_records": "50"
+            },
+            {
+              "month": "2026-09",
+              "net_sales_php": "212303.090000",
+              "gross_profit_php": "126902.470000",
+              "margin_revenue_basis_php": "212303.090000",
+              "net_eligible_records": "48",
+              "margin_eligible_records": "48"
+            }
+          ]
+        },
+        {
+          "id": "date-reference-product-bridge",
+          "source": {
+            "label": "Fresh detail and driver reconciliation",
+            "sql": "SELECT CAST(YEAR(date_delivered) AS STRING) AS study_year, DATE_FORMAT(date_delivered, 'yyyy-MM') AS month, CAST(date_delivered AS STRING) AS delivery_date, normalized_product AS product_label, CASE WHEN NULLIF(TRIM(dr_number),'') IS NOT NULL THEN SHA2(CONCAT_WS('|', dataset_id, CAST(date_delivered AS STRING), TRIM(dr_number)), 256) END AS reference_key,\n    COUNT(*) AS records,\n    COUNT_IF(is_net_sales_technically_eligible) AS net_eligible_records,\n    COUNT_IF(is_gross_margin_technically_eligible) AS margin_eligible_records,\n    COUNT_IF(source_data_status = 'UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,\n    COUNT_IF(is_net_sales_technically_eligible AND net_sales < 0) AS negative_net_records,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net_sales_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales >= 0 THEN net_sales ELSE 0 END) AS STRING) AS positive_net_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales < 0 THEN net_sales ELSE 0 END) AS STRING) AS negative_net_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN gross_margin_amount END) AS STRING) AS gross_profit_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN net_sales END) AS STRING) AS margin_revenue_basis_php,\n    COUNT_IF(NOT (dataset_id <=> 'e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10') OR NOT (policy_version <=> 'original_source_layers_v1_candidate_only')\n      OR is_net_sales_technically_eligible IS NULL OR is_gross_margin_technically_eligible IS NULL\n      OR (is_net_sales_technically_eligible AND net_sales IS NULL)\n      OR (is_gross_margin_technically_eligible AND (NOT is_net_sales_technically_eligible OR gross_margin_amount IS NULL))\n    ) AS invalid_records\n  FROM `workspace`.`medshield_original_gold_20261026`.`original_fd95b9e3abab028c8e41_itemized_candidates` VERSION AS OF 0\n  WHERE record_kind = 'itemized_sale' AND area = 'QUEZON'\n    AND ((date_delivered >= DATE '2025-01-01' AND date_delivered < DATE '2025-10-01') OR (date_delivered >= DATE '2026-01-01' AND date_delivered < DATE '2026-10-01'))\nGROUP BY YEAR(date_delivered), DATE_FORMAT(date_delivered, 'yyyy-MM'), CAST(date_delivered AS STRING), normalized_product, CASE WHEN NULLIF(TRIM(dr_number),'') IS NOT NULL THEN SHA2(CONCAT_WS('|', dataset_id, CAST(date_delivered AS STRING), TRIM(dr_number)), 256) END\nORDER BY study_year, month, delivery_date, product_label, reference_key",
+            "executedAt": "2026-11-10T05:06:34.826Z",
+            "tables": [
+              {
+                "name": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+              }
+            ],
+            "filters": [
+              "Recorded area: QUEZON",
+              "Currency: PHP",
+              "Contract summaries: excluded"
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "Matched month values",
+                "detail": "Every one of the 18 chart amounts matched the pinned controls. Product and delivery contributions each reconcile across all nine month pairs."
+              }
+            ]
+          },
+          "reportingPeriod": "January–September 2025 and 2026",
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "August supported gross profit change = −₱65,110.73\nRevenue basis effect = −₱5,485.09\nPaired rate effect = −₱59,625.64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quezon-source-scope",
+      "title": "Earlier 2026 dates and September share one file",
+      "queries": [
+        {
+          "id": "source-file-lineage",
+          "source": {
+            "label": "Pinned Gold source-file groups",
+            "sql": "SELECT CAST(YEAR(date_delivered) AS STRING) AS study_year, DATE_FORMAT(date_delivered, 'yyyy-MM') AS month, source_file_sha256, source_data_status,\n    COUNT(*) AS records,\n    COUNT_IF(is_net_sales_technically_eligible) AS net_eligible_records,\n    COUNT_IF(is_gross_margin_technically_eligible) AS margin_eligible_records,\n    COUNT_IF(source_data_status = 'UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,\n    COUNT_IF(is_net_sales_technically_eligible AND net_sales < 0) AS negative_net_records,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net_sales_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales >= 0 THEN net_sales ELSE 0 END) AS STRING) AS positive_net_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales < 0 THEN net_sales ELSE 0 END) AS STRING) AS negative_net_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN gross_margin_amount END) AS STRING) AS gross_profit_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN net_sales END) AS STRING) AS margin_revenue_basis_php,\n    COUNT_IF(NOT (dataset_id <=> 'e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10') OR NOT (policy_version <=> 'original_source_layers_v1_candidate_only')\n      OR is_net_sales_technically_eligible IS NULL OR is_gross_margin_technically_eligible IS NULL\n      OR (is_net_sales_technically_eligible AND net_sales IS NULL)\n      OR (is_gross_margin_technically_eligible AND (NOT is_net_sales_technically_eligible OR gross_margin_amount IS NULL))\n    ) AS invalid_records\n  FROM `workspace`.`medshield_original_gold_20261026`.`original_fd95b9e3abab028c8e41_itemized_candidates` VERSION AS OF 0\n  WHERE record_kind = 'itemized_sale' AND area = 'QUEZON'\n    AND ((date_delivered >= DATE '2025-01-01' AND date_delivered < DATE '2025-10-01') OR (date_delivered >= DATE '2026-01-01' AND date_delivered < DATE '2026-10-01'))\nGROUP BY YEAR(date_delivered), DATE_FORMAT(date_delivered, 'yyyy-MM'), source_file_sha256, source_data_status\nORDER BY study_year, month, source_file_sha256, source_data_status",
+            "executedAt": "2026-11-10T05:06:34.826Z",
+            "tables": [
+              {
+                "name": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+              }
+            ],
+            "filters": [
+              "Recorded area: QUEZON",
+              "Currency: PHP",
+              "Contract summaries: excluded"
+            ],
+            "caveats": [
+              "A shared file hash establishes file lineage. The source steward still needs to confirm the collection scope and meaning of the earlier dates."
+            ]
+          },
+          "reportingPeriod": "January–September 2025 and 2026",
+          "columns": [
+            "month",
+            "records",
+            "source_data_status"
+          ],
+          "rows": [
+            {
+              "month": "2026-01",
+              "records": "57",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-02",
+              "records": "32",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-03",
+              "records": "56",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-04",
+              "records": "33",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-05",
+              "records": "41",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-06",
+              "records": "224",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-07",
+              "records": "42",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-08",
+              "records": "50",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            },
+            {
+              "month": "2026-09",
+              "records": "48",
+              "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+            }
+          ],
+          "preview": {
+            "kind": "partial",
+            "note": "2026 groups from the captured two-year query.",
+            "totalRows": 18
+          }
+        }
+      ]
+    }
+  ]
+}

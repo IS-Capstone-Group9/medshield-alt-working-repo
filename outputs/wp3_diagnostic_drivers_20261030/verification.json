@@ -1,0 +1,19 @@
+{
+  "status": "PASS_INDEPENDENT_RETAINED_RESIDUAL_RECONCILIATION",
+  "checked_at": "2026-10-30T22:03:14.101547+08:00",
+  "checks": 677,
+  "residual_points": 81,
+  "flagged_points": 5,
+  "flagged_periods": [
+    "2020-01",
+    "2020-10",
+    "2021-10",
+    "2023-05",
+    "2026-06"
+  ],
+  "maximum_reconstruction_error_php": "1.26E-10",
+  "new_stl_fits": 0,
+  "warehouse_queries_this_run": 0,
+  "publication_approved": false,
+  "manifest_sha256": "234f235cf710760cf1533362186896e83bb77632009144acdee31c70d762f786"
+}

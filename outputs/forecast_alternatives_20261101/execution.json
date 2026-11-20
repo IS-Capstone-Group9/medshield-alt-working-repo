@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-11-01T22:25:51.211559+08:00",
+  "timezone": "Asia/Manila",
+  "checked_head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "Existing unrelated tracked and untracked changes; new study identified by registration input/code hashes, not HEAD alone",
+  "manage_task_available": false,
+  "process_inspection": "Get-CimInstance Win32_Process; existing Next/gateway running, no service mutation or build",
+  "commands": [
+    {
+      "command": "node --import tsx scripts/extract-forecast-categories.ts ../outputs/forecast_alternatives_20261101/source",
+      "cwd": "backend",
+      "result": "FAILED_HTTP400_BAD_REQUEST",
+      "attempts": 3,
+      "note": "First failure generic; second classified HTTP400; third adds BAD_REQUEST detail. Separate sanitized diagnostic confirmed warehouse could not process request. No category capture or warehouse write."
+    },
+    {
+      "command": "python -X utf8 outputs/forecast_alternatives_20261101/prepare_sources.py",
+      "result": "PASS",
+      "months": 81,
+      "category_months": 385,
+      "exact_source_controls": 243
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_category_alternatives -v",
+      "result": "PASS_BEFORE_FIT",
+      "tests": 9
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_category_alternatives --mode register/execute (relative CLI inputs)",
+      "result": "FAILED_BEFORE_FIT",
+      "reason": "relative path could not be made relative to absolute repository root; fixed with resolve() before successful registration"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_category_alternatives --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --categories outputs/forecast_alternatives_20261101/source/categories-offline.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/forecast_alternatives_20261101/study",
+      "result": "REGISTERED_BEFORE_FIT"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_category_alternatives --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --categories outputs/forecast_alternatives_20261101/source/categories-offline.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/forecast_alternatives_20261101/study",
+      "result": "PASS_EXECUTION_TARGET_NOT_MET",
+      "points": 240,
+      "groups": 24,
+      "failures": 0
+    },
+    {
+      "command": "python -X utf8 outputs/forecast_alternatives_20261101/verify.py",
+      "result": "PASS",
+      "checks": 29199
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_category_alternatives services.tests.test_report_forecast_metrics -v",
+      "result": "PASS",
+      "tests": 12
+    },
+    {
+      "command": "npm run typecheck:scripts",
+      "cwd": "backend",
+      "result": "PASS"
+    }
+  ],
+  "warehouse_writes": 0,
+  "runtime_or_model_pointer_changes": false,
+  "business_approval_added": false,
+  "final_review": {
+    "checked_at": "2026-11-01T22:28:55.259841+08:00",
+    "local_links_checked": 15,
+    "registered_input_code_hashes_unchanged": true,
+    "scoped_diff_check": "PASS with cr-at-eol; broad check had unrelated existing CRLF/trailing-space findings, not changed",
+    "new_file_trailing_whitespace": "PASS"
+  }
+}

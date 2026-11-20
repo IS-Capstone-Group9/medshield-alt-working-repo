@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-10-30T23:58:47.962437+08:00",
+  "finished_at": "2026-10-30T23:58:48.641093+08:00",
+  "command": [
+    "C:\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\wp4_tournament_ui_20261030\\verify.py"
+  ],
+  "exit_code": 0,
+  "result": {
+    "status": "PASS_INDEPENDENT_GOLD_TOURNAMENT_AND_EXPORTS",
+    "checks": 52229,
+    "points": 1980,
+    "groups": 198,
+    "compiled_views": 198,
+    "native_views": 4,
+    "model_fits_this_turn": 0,
+    "publication_approved": false,
+    "full_native_release_qa": false
+  }
+}

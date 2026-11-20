@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: persisted Gold records reconstruct exact bytes and reject tampering, missing or duplicate series
+ok 1 - persisted Gold records reconstruct exact bytes and reject tampering, missing or duplicate series
+  ---
+  duration_ms: 80.3722
+  ...
+# Subtest: actual verified package passes source/protocol/component/calendar contracts
+ok 2 - actual verified package passes source/protocol/component/calendar contracts
+  ---
+  duration_ms: 23.0738
+  ...
+# Subtest: source mismatch, changed protocol, duplicate component and filled source gap fail
+ok 3 - source mismatch, changed protocol, duplicate component and filled source gap fail
+  ---
+  duration_ms: 25.6522
+  ...
+# Subtest: whole missing month cannot receive assumed zeros
+ok 4 - whole missing month cannot receive assumed zeros
+  ---
+  duration_ms: 6.3846
+  ...
+# Subtest: 2026 Quezon comparison uses Jan–Sep 2025, with all original flags and fitting context
+ok 5 - 2026 Quezon comparison uses Jan–Sep 2025, with all original flags and fitting context
+  ---
+  duration_ms: 14.6669
+  ...
+# Subtest: no-history territory has recorded output but no company decomposition substitution
+ok 6 - no-history territory has recorded output but no company decomposition substitution
+  ---
+  duration_ms: 20.9695
+  ...
+# Subtest: invalid, repeated, out-of-scope filters and channels as geography fail
+ok 7 - invalid, repeated, out-of-scope filters and channels as geography fail
+  ---
+  duration_ms: 5.047
+  ...
+# Subtest: independent SQL control rows reconcile; changed revenue and duplicate keys fail
+ok 8 - independent SQL control rows reconcile; changed revenue and duplicate keys fail
+  ---
+  duration_ms: 15.0188
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 895.3789

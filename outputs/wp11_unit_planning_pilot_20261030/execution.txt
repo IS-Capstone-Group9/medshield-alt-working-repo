@@ -1,0 +1,10 @@
+{"stage": "simulation", "shelf_days": 180, "lead_days": 7, "runs": 1000}
+{"stage": "simulation", "shelf_days": 180, "lead_days": 14, "runs": 1000}
+{"stage": "simulation", "shelf_days": 180, "lead_days": 30, "runs": 1000}
+{"stage": "simulation", "shelf_days": 365, "lead_days": 7, "runs": 1000}
+{"stage": "simulation", "shelf_days": 365, "lead_days": 14, "runs": 1000}
+{"stage": "simulation", "shelf_days": 365, "lead_days": 30, "runs": 1000}
+{"stage": "simulation", "shelf_days": 730, "lead_days": 7, "runs": 1000}
+{"stage": "simulation", "shelf_days": 730, "lead_days": 14, "runs": 1000}
+{"stage": "simulation", "shelf_days": 730, "lead_days": 30, "runs": 1000}
+{"status": "BOUNDED_ACTUAL_SALES_ASSUMED_INVENTORY_SIMULATION", "runs": 1000}

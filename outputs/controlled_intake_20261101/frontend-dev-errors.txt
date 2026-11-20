@@ -1,0 +1,4 @@
+[browser] Dashboard request unavailable: Live Databricks dashboard data is unavailable. No local or mock fallback was used. (502 DATABRICKS_QUERY_FAILED; /api/financial/dashboard) (hooks/use-dashboard-runtime.ts:194:59)
+[browser] Dashboard request unavailable: Live Databricks dashboard data is unavailable. No local or mock fallback was used. (502 DATABRICKS_QUERY_FAILED; /api/financial/dashboard) (hooks/use-dashboard-runtime.ts:194:59)
+[browser] Dashboard request unavailable: Live Databricks dashboard data is unavailable. No local or mock fallback was used. (502 DATABRICKS_QUERY_FAILED; /api/financial/dashboard) (hooks/use-dashboard-runtime.ts:194:59)
+[browser] Dashboard request unavailable: Live Databricks dashboard data is unavailable. No local or mock fallback was used. (502 DATABRICKS_QUERY_FAILED; /api/financial/dashboard) (hooks/use-dashboard-runtime.ts:194:59)

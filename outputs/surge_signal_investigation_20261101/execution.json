@@ -1,0 +1,29 @@
+{
+  "executed_scope": "1\u20132 November2026 Asia/Manila;offline study plus fresh existing-protocol readiness",
+  "git_head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "dirty;unrelated changes preserved;running Next/gateway left active",
+  "code_sha256": {
+    "services/analytics_service/predictive/surge_investigation.py": "e268dbea6f2d7a877132530964fd6bb2d9581fd65e432ede5a63e969d8627641",
+    "services/analytics_service/jobs/run_surge_investigation.py": "af41ce9df2690f670119816466d57b328e84dae8d0f9af4b275ba0d646f04ef5",
+    "services/tests/test_surge_investigation.py": "43871ab3e9b62d7e5cd4af6aed1c530b42223e91e293d01b7babc01249440c39"
+  },
+  "commands": [
+    "PYTHONPATH=services python -X utf8 -m analytics_service.jobs.run_surge_investigation --out outputs/surge_signal_investigation_20261101/study",
+    "PYTHONPATH=services python -X utf8 -m unittest services.tests.test_surge_investigation services.tests.test_company_php_forward services.tests.test_company_php_snapshot -v",
+    "python -X utf8 outputs/surge_signal_investigation_20261101/verify.py"
+  ],
+  "new_tests": 4,
+  "combined_tests": 23,
+  "source_conservation_checks": 263,
+  "independent_aggregate_checks": 22623,
+  "scoped_local_links": 14,
+  "compile": "PASS",
+  "whitespace": "PASS;repository CRLF honored",
+  "verification_limits": [
+    "no fresh warehouse query or independent custody attestation",
+    "advance source input absent in inspected evidence",
+    "future candidate registration/issue/scoring not performed"
+  ],
+  "cloud_writes": 0,
+  "raw_transactions_exported": false
+}

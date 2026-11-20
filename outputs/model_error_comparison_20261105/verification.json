@@ -1,0 +1,36 @@
+{
+  "status": "PASS_RETAINED_RETROSPECTIVE_COMPARISON",
+  "checks": 17509,
+  "metric_rows": 551,
+  "case_counts": {
+    "PHP": 4320,
+    "ABC": 3031,
+    "ampoules": 70
+  },
+  "base_commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "python": "3.13.3",
+  "test_command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "services.tests.test_compare_model_errors",
+    "services.tests.test_unit_accuracy_evidence",
+    "services.tests.test_abc_accuracy_evidence",
+    "services.tests.test_report_forecast_metrics",
+    "-v"
+  ],
+  "verifier_sha256": "2f1f7d6025c88b5617975b3de959a75a274b68c9331aea0c20bf9826d7ed3c93",
+  "files": {
+    "summary.json": "b8337cb5a34c8160634ffdcaa13361cad522438a585d7a76775c0a151c571a93",
+    "cases.json": "1f030f785b21416d48c21c0b74a71e0d80675696ecdc135cad637f9fdfbbea58",
+    "registration.json": "432476002e3ece0d28bbf3cbdd1572ec713b5b51a0f03f33936f3dcabdb5b9fb",
+    "started.json": "af8c1219121b3727ede78406dfbadeaa59384c98b12280c6729599a0a89b2499",
+    "development-gates.json": "868948d405c4bc31dfc7b55c216fd54612f82d98ba5934101d7796283956e7ec",
+    "model-metrics.csv": "cc7922da81000c0216a6b13cb504e4a62c1257b79b2fcf0e1d9e518670de4522",
+    "tests.log": "fa38216e40f42c7e94f900588d492fe6961da1e4c31e903d063fff792a044ebd"
+  },
+  "prospective_accuracy": "NOT_MEASURED"
+}

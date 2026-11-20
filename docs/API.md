@@ -1,5 +1,50 @@
 # API Gateway
 
+## Historical model synthesis — 19 November 2026
+
+Authenticated `GET /api/sales/historical-model-review` fixes scope to33 original routine-itemized PHP one-month targets, January2024–September2026. Returns nine matched methods, ten adaptation/reference settings, monthly predictions, five largest mean_6 misses with signed buyer/product contributions, source hashes, October-unavailable attribution and false activation/approval flags. Reads immutable hash-bound Delta0 research evidence and reconciles107 current Gold controls. Any query returns400 `INVALID_HISTORICAL_REVIEW_SCOPE`; source/hash/version/control failure returns503 `HISTORICAL_REVIEW_UNAVAILABLE` without analytical values. `Cache-Control: no-store`; auth/reset denial remains401/403. Requests never train or read offline files. [Packet](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md).
+
+## Full model review v2 — 18 November 2026
+
+`GET /api/sales/research-outcomes` now returns `model_review_v2` / `full_model_research_review`, covering all 36 register entries. Authentication, no-query fixed scope, `no-store`, 400 `INVALID_RESEARCH_OUTCOMES_SCOPE`, and safe 503 `RESEARCH_OUTCOMES_UNAVAILABLE` remain. The initial ten-entry schema below is retained historical documentation, not the current response shape.
+
+Each method preserves `register_status`, scoped metrics/views (possibly empty for pending/non-comparative tasks), exact evidence rows, sources, improvement next action and `reproduction.status/detail`. Empty views do not mean zero accuracy. `new_model_specifications: 0` distinguishes fresh executions of fixed old specifications from a new challenger; original `new_models_fitted: 0` is absent because actual fresh refits occurred. All forecast/activation/procurement flags remain false. Historical and fresh results are reconciled separately; DII raw reconstruction is explicitly unavailable and new-month queue results stay pending. Every register row receives `research_method_id`.
+
+`readFullModelReview` verifies its hash-bound immutable candidate and Delta0 history, then reconciles all 107 eligible-row/net Gold monthly controls using the existing source validator. No local runtime fallback or request-time training. [Payload, receipts and checks](../outputs/all_models_20261118/README.md).
+
+
+## Ten-method research outcomes — 18 November 2026
+
+Authenticated `GET /api/sales/research-outcomes` accepts no query parameters and returns `Cache-Control: no-store`. `research_outcomes_v1` contains ten fixed historical method results: scoped metrics, like-unit comparison series, exact retained detail rows, hashed sources and a per-method improvement assessment with dependencies/owner. It is independent of dashboard period filters. `new_models_fitted` is zero; forecast/activation/procurement approval flags remain false. `source.external_scope` explicitly excludes current live external-join certification; DII/RSI remains documented-only exploratory evidence.
+
+The reader loads the immutable candidate at Delta0, checks the exact stored-byte SHA-256 and unchanged table history, validates the original itemized release and reconciles all 107 Gold monthly eligible-row/net controls. Missing/inconsistent source returns 503 `RESEARCH_OUTCOMES_UNAVAILABLE` with no method values or fallback. Unknown scalar query parameters return 400 `INVALID_RESEARCH_OUTCOMES_SCOPE` after authentication; shared malformed-query rules apply. No request starts Python or fits a model. `GET /api/models/register` adds optional `research_method_id` for these ten rows; statuses/counts are unchanged. [Evidence](../outputs/research_outcomes_20261118/README.md).
+
+
+## Sales-led product-reference policy — 18 November 2026
+
+Catalog review, Sales Diagnostics, original-itemized forecast research and stock-policy responses expose `product_evidence_policy` (`sales_led_product_reference_v1`). Eligible Gold sales define the product population, including products absent from the standard 2026 pricelist. The pricelist is dated reference evidence, not an exhaustive product master. Original labels remain until reviewed identity mapping; the policy does not add forecast features, backfill historical prices or change saved forecast scores.
+
+`GET /api/sales/prescriptive-policy` now returns `policy_version: sales_led_family_policy_v2`, pinned `source` identity and `mapping_coverage`. Unmapped labels retain signed sales value and distinct observed-month counts in `unmapped_products`; they remain outside family stock calculations and remain in other sales analytics. Missing/changed mapping-table identity still fails closed. New mapped families require history from January of the classification year and enough lead-time errors after their first recorded month. First sale is not a verified launch date. This changes the eligible policy cohort; previous R6 results do not validate this revision.
+
+Cost shares use signed acquisition-cost and net-sales sums on the same Gold gross-margin-eligible rows. Missing cost evidence returns null family cost estimates; any uncovered prescribed family makes aggregate cost estimates null. No bundled family cost share, company average or historical quantity fills missing Gold measures. Loss-making positive cost shares above 1 remain visible. Family/pack references remain `reference_only`, retain their review date and temporal limitation, and always return null `implied_order_up_to_units`; family identity alone cannot verify a billing unit. Existing scenario presets remain explicit assumptions requiring review. Planning displays gaps and exports unmapped labels and reference limitations. No new model, exact product mapping or procurement approval is published. [Evidence](../outputs/product_evidence_policy_20261118/README.md).
+
+
+## Seasonal-naive comparison — 18 November 2026
+
+Authenticated `GET /api/sales/seasonal-naive-comparison`, no query parameters, returns `Cache-Control: no-store`. `seasonal_naive_comparison_v1` has fixed routine itemized net-sales PHP/all-buyer scope and the same calendar/eligibility as SARIMA: 24 development targets (2022–2023), 33 retrospective targets (2024-01–2026-09), lead 1, minimum 50 eligible lines/month, documents at least ₱500,000 excluded. Dashboard filters do not change this research scope.
+
+Each point retains target, origin, `lag_period` (target minus 12 calendar months), actual, seasonal_naive, mean_6, common-case status and unavailable reason. Missing target rows remain present. Seasonal naive repeats the recorded lag value; mean_6 uses the last six recorded origin-known observations. Neither fills missing seasonal predictions. `summaries` separates matched-case WAPE/MAE/RMSE/signed mean error/normalized bias from reference-only coverage; zero denominators leave percentage errors null. Source dataset/version, selected monthly-history hash, method-policy hash, limitations and false activation/forecast/procurement flags accompany points and CSV.
+
+The reader uses validated current Gold inputs and gateway arithmetic only, sharing the unchanged routine-month SQL with SARIMA. It neither reads local artifacts nor writes a warehouse/model table. Unknown parameters return 400 `INVALID_SEASONAL_NAIVE_SCOPE` after auth; shared malformed-query validation still applies. Missing/inconsistent source returns 503 `SEASONAL_NAIVE_COMPARISON_UNAVAILABLE`, with no points or fallback. No new promotion verdict or future forecast is supplied. [Evidence and tests](../outputs/seasonal_naive_comparison_20261118/README.md).
+
+## SARIMA routine-sales comparison — 18 November 2026
+
+Authenticated `GET /api/sales/sarima-comparison` accepts no query parameters and returns `Cache-Control: no-store`. Scope is fixed all-buyer routine itemized net-sales PHP, one month ahead, with 24 development targets (2022–2023) and 33 retrospective targets (2024-01–2026-09), independent of dashboard filters. Large documents (eligible monthly document net at least ₱500,000) are excluded; source months below 50 eligible lines remain missing.
+
+The `sarima_comparison_v1` envelope contains per-origin `points` (actual, SARIMA, mean_6, fit availability/reason/warnings), `history`, same-case `summaries` (WAPE, MAE, RMSE, signed mean error, normalized bias, paired bootstrap interval and diagnostic checks), source/input/protocol identities, limitations and false forecast/activation/procurement approval flags. Positive error/bias means overprediction. All-reference and common-case reference metrics remain separate; unavailable fits never receive mean_6 substitutions.
+
+The gateway reads the hash-pinned immutable candidate at Delta0, verifies current history is still v0, validates the original itemized release identity, reconciles current Gold routine monthly amounts and missing-month eligibility, and independently recomputes references and summary errors. Unknown scalar parameters return 400 `INVALID_SARIMA_SCOPE` after authentication; structured/repeated parameters follow shared query validation. Missing/inconsistent candidate or Gold evidence returns 503 `SARIMA_COMPARISON_UNAVAILABLE`, without points or local fallback. Requests never fit models or start Python. [Protocol, candidate identity, staging and checks](../outputs/sarima_comparison_20261118/README.md).
+
 ## Forecast read sharing and connection recovery — 6 November 2026
 
 Current-source, rolling and tournament research readers share an overlapping read of their identical, pinned original-itemized monthly Gold input. Each reader still validates its own artifact, source identity and scores. The shared promise releases on success or failure; subsequent requests read again. A disconnected first consumer cannot cancel that shared read, and injected executors remain isolated. This is not a retained analytical snapshot or an outage fallback.
@@ -558,6 +603,19 @@ row (decision 015; must be Delta version 0 with SHA-256 `8b96ff67…edcf`) and c
 sales by family: ABC on 80/95% cumulative positive net, XYZ on the coefficient of variation of 12 monthly values. Any
 unmapped Gold label, malformed row or changed mapping returns a safe 503. Response: families with class, net, share, months
 with sales, CV and a handling suggestion, plus a class grid. `stock_rule_approved: false`, `forecast_approved: false`.
+
+## Data-driven stock levels (O4 candidate) — 13 November 2026
+
+Authenticated `GET /api/sales/prescriptive-policy?lead_days=7|14|30` (default 14; any other parameter or value returns
+400). It reads the same hash-pinned family mapping as family ABC–XYZ and monthly original itemized Gold net sales per
+family from 2020-01. History must start in 2020-01 with no missing month, every label must map, and the mapping must be
+Delta version 0, or the route returns a safe 503. For A-class families of the last complete calendar year it returns:
+expected monthly demand (six-month mean), service target by XYZ class (X/Y 95%, Z 90%), safety stock (target quantile of
+the family's last 24 known lead-time errors, minimum 12), order-up-to level `(1 + lead_days/30) × demand + safety stock`
+and months of cover, all in PHP at sales value. It also returns a retrospective backtest (cycle service, pooled target,
+peso fill rate by class, and the uniform months-of-cover rule needed for the same service). Rules match
+`outputs/o4_prescriptive_policy_20261113/run.py`; queued as re-test R6. `units: php_sales_value_not_purchase_quantities`,
+`procurement_approved: false`. No cost assumption is used or pre-filled.
 
 ## Routine and large-order sales split — 11 November 2026
 
@@ -1274,6 +1332,30 @@ and one item for every current shortlisted product exactly once. Item order may
 vary; duplicate, missing, or additional products fail validation. Each item uses
 its exact returned `product` text. An empty shortlist cannot produce a scenario.
 
+### Planning decision log
+
+On a successful allocation, Supabase-authenticated analysts, managers and
+admins receive a one-hour `decision_receipt` when server signing is configured.
+It binds the reviewer, the exact submitted assumptions and calculated result,
+the shortlist checksum and the source dataset/Delta version. The scenario CSV
+includes the matching decision checksum and omits the signed token.
+
+`POST /api/planning/decisions` accepts `receipt` (the signed token), `decision`
+(`adopted`, `modified`, `rejected`, or `deferred`), and an optional `note` of up to
+1,000 characters. An identical retry returns the same receipt. A different
+decision for the same calculation returns 409. Missing, invalid, expired or
+other-reviewer receipts return 400. Authorization uses the linked app role.
+The decision and its audit event are written in one Supabase transaction.
+
+`GET /api/planning/decisions` returns up to 50 recent entries. Analysts see their
+own records and managers/admins see the organization's records. Both routes
+require Supabase auth and return 503 when durable decision storage is unavailable.
+Apply `supabase/migrations/20261117020000_planning_decisions.sql` after the audit
+migration to enable persistence. The gateway uses a server-only signing key
+(`PLANNING_DECISION_SECRET`, or the configured Supabase service secret).
+Recording a decision documents scenario review. Procurement and outcome
+measurement remain separate workflows.
+
 Required numeric inputs accept finite numbers or nonblank numeric strings within
 the bounds below. Missing, null, blank, Boolean, array, and object values are
 rejected rather than converted to zero. Explicit zero is permitted where shown.
@@ -1357,6 +1439,17 @@ deployment needs appropriate provider entitlement/configuration. No account,
 subscription or commercial credential was created. The offline
 [reliability screening](../outputs/weather_reliability_20261008/REPORT.md) is not
 a dashboard fallback, operational forecast certification or model approval.
+
+### Operational weather and public alerts (Google Weather API)
+
+- `GET /api/weather/google/operational?area=Quezon`
+- `GET /api/weather/google/current?area=Quezon`
+- `GET /api/weather/google/forecast?area=Quezon&days=10`
+- `GET /api/weather/google/alerts?area=Quezon`
+
+These authenticated gateway routes connect to Google Maps Platform Weather API (`weather.googleapis.com`) using `GOOGLE_WEATHER_API_KEY` stored in the server environment. Google Weather API provides real-time current conditions, up to 10-day forward daily forecasts, official public weather alerts (`/v1/publicAlerts:lookup`), and trailing 24-hour history. Because Google Weather API historical access is capped at 24 hours, it serves as an **operational planning and severe weather surge alert provider**, rather than a multi-year historical training source.
+
+Responses are cached in-memory with TTLs (15 min for current/alerts, 1 hr for forecasts, 30 min for 24h history) to respect API quotas. The operational endpoint evaluates official public alerts, wind speed, and precipitation outlook to yield a normalized MedShield alert level (`normal`, `watch`, `warning`, `critical`) for supply chain and disease surge prepositioning.
 
 ## Databricks administration
 

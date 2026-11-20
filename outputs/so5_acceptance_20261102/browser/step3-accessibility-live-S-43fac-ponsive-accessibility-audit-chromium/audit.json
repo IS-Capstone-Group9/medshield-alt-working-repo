@@ -1,0 +1,585 @@
+{
+  "records": [
+    {
+      "id": "overview",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "revenue",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__evidence"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.57 (foreground color: #3f89b3, background color: #f1f7fb, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__scope"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #58778a, background color: #f1f7fb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__readings > .analytics-output-hub__reading:nth-child(1) > dt"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #58778a, background color: #f1f7fb, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__readings > .analytics-output-hub__reading:nth-child(2) > dt"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #58778a, background color: #f1f7fb, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__export-note"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.39 (foreground color: #58778a, background color: #f1f7fb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".kpi-card:nth-child(1) > .kpi-label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "div[data-sales-metric-period=\"\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#page-revenue > .kpi-grid > .kpi-card:nth-child(2) > .kpi-label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".kpi-card:nth-child(2) > .kpi-sub"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#page-revenue > .kpi-grid > .kpi-card:nth-child(3) > .kpi-label"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                ".kpi-card:nth-child(3) > .kpi-sub"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#salesOutputScope"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.12 (foreground color: #728b9b, background color: #e8f1f7, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#salesOutputPanel-trend > .sales-output-description"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.15 (foreground color: #58778a, background color: #e8f1f7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#salesComparisonSubtitle"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#salesTrendReadCue"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#salesMovementCaption"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.46 (foreground color: #728b9b, background color: #fafcfd, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "products",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 27
+    },
+    {
+      "id": "territory",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "forecast",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "inventory",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "data",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "sales-data",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "weather-validation",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "overview",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "revenue",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "products",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "territory",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "forecast",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "inventory",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        },
+        {
+          "id": "th-has-data-cells",
+          "nodes": 1
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "data",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "sales-data",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "weather-validation",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 20
+    },
+    {
+      "id": "overview",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "revenue",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "products",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "territory",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "forecast",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "inventory",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        },
+        {
+          "id": "th-has-data-cells",
+          "nodes": 1
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "data",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "sales-data",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "weather-validation",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 20
+    }
+  ],
+  "errors": []
+}

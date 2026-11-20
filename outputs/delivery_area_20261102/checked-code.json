@@ -1,0 +1,28 @@
+{
+  "base_commit": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "dirty_working_tree": true,
+  "preexisting_changes_preserved": true,
+  "files": {
+    "backend/src/regionalSalesReview.ts": "d2388b4799e15a17430d469af075f4e7a17ab915168364d4f7478dd6dbfebf86",
+    "backend/src/deliveryAreaReview.ts": "4b811d0bacc836496a9c4f4c108704e0a208693a0f6fcecd791fad0b8498b600",
+    "backend/src/deliveryAreaStl.ts": "1db5e9032982b7e1ae650f26072d678175996c1241da43a4f0823250bd41838e",
+    "backend/src/server.ts": "96ae62ceea952d4a383baa842a056ed28b729fdfc4fdff7c46f8cc66d29b56f6",
+    "backend/scripts/stage-delivery-area-stl.ts": "9806b73bc786b5b097dc927b10e088bd80f29802bcba89c6a82558b22911c9f4",
+    "backend/tests/deliveryAreaReview.test.ts": "87ca10ddb3dd36c62043cea6bcd7002156c08c84b73cbf1708e9c135a1db0887",
+    "backend/tests/role-matrix.test.ts": "e405b63004cbaf58142aff5d61b695e02d5e3632aa427fe358bf60b54cc8dc36",
+    "frontend/services/api/delivery-area-model.ts": "5fcc15df723124145560c8e47f8a35e1517685688eb49867ec64ae60c2d86684",
+    "frontend/services/api/delivery-area-panel.ts": "4065150169fac6e4232b64df4f4a014a2efba8ce42aea5a3e9dc4609e8ab584f",
+    "frontend/hooks/use-dashboard-runtime.ts": "870b49161ea35ae512dce4168a2f923a2daf4bf460498f4782d074293010982f",
+    "frontend/e2e/delivery-area-live.spec.ts": "f2f1b0538551711bb086687006ecdd1fe5bd9286452b0336aad179642a16a41f",
+    "services/analytics_service/delivery_area_stl.py": "2ac980a9e07ab17b6ed689e0a88fb7ca1cdd924bd2979db0189146ba1d8f6b48",
+    "services/tests/test_delivery_area_stl.py": "e97aba2c92e07368a811bb8e9e4d8dbe1de1aa8edf94237626152aff4366baaf",
+    "docs/API.md": "66d8b1f7ae0a31f1b9b4734bd82a36fc166e221eefc8ba2ee00550316d47c8d9",
+    "docs/CURRENT_STATE.md": "7915ee8d5136b0b3696bde410bd16b1f64a75a44e4e6626fb894feaf60f649a7",
+    "docs/DATABASE.md": "ca04e623c0c2137981b8d76bd033abad7e6fc98a6d57d6bee1bb94c1173f1616",
+    "docs/DESCRIPTIVE_ANALYTICS_LOGIC.md": "685fab53771f24c4ec9bfa02f24f5c6e814786b8660089025a1d7a28f3f6216d",
+    "docs/TESTING.md": "c8bc8d20929286cf9e0a95ac6d3952b87c93e051bcdfb4e50f7df1f752f125f8",
+    "docs/DEPLOYMENT.md": "1f87941dd1093840dedc7ff603fd45334c8fa4a12f89aae240565d536a223224",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "90a3736f96d318bfaa1f53791148fbc41ef3016048cfa0ec40c65215471f6961",
+    "docs/chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md": "38fc9764f0cdd2220402ef973563bb308dba4cb01a9a8f54fd48a911317d8933"
+  }
+}

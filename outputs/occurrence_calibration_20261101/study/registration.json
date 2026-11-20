@@ -1,0 +1,91 @@
+{
+  "specification": {
+    "version": "occurrence_completed_error_calibration_v1",
+    "inputs": {
+      "outputs/wp4_forecast_tournament_20261030/source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+      "outputs/product_occurrence_20261101/source.json": "5f01c292ce24a44d24659f322aebfb66398b1e75e947da12e74b33b0bab3605b",
+      "outputs/wp4_new_tournament_20261030/results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+      "outputs/occurrence_rates_20261101/study/selection.json": "7d6f18d5784b82cb23652c83772fdd1c88dbd60c1a83204f201c52f6f4a9bd95"
+    },
+    "code": {
+      "services/analytics_service/jobs/run_occurrence_calibration.py": "a0d6c7e70555de0e875a7ad017786cf7c6e438b13f77259694eb8c2ac7796678",
+      "services/analytics_service/predictive/occurrence_calibration.py": "34d298338817c92e8101314e634ae9572e7f139a4013135393f1ea8932de3851",
+      "services/analytics_service/predictive/occurrence_rates.py": "ce8cd06279fe862f8ab007feeb077ac15391d1457fda47fb278d07943d3114e2",
+      "services/analytics_service/predictive/online_baseline_ensemble.py": "50f38f389bbfc70808368e7d2d0e1e743d3bb82aecae373894425848f9502eb5",
+      "services/analytics_service/jobs/run_product_occurrence.py": "783214be9cde2ee1999aec38403b16a8124ac56dca48204c8c32a7ea5d08da76",
+      "services/analytics_service/jobs/run_online_ensemble.py": "563dafcfb6a4666d5c2095737a6ccdb4a488d981b3ecba8a5c7013b82817c99e",
+      "services/analytics_service/jobs/run_stable_ets_review.py": "2cba63a37a7de4aa7805a1221b0c60944715202427f6ebe41484bdd58a6c62c3",
+      "services/analytics_service/predictive/contracts.py": "a6ece04850ba397a84c72309043c9ab6c83c3ee7a4fc1fe4b63f1b82b8b86d3a",
+      "services/analytics_service/predictive/metrics.py": "179e66580fc5b8bd4b5898e6e013193869f96b5fe8627fb6e6ad90f2adeb6d77",
+      "services/tests/test_occurrence_calibration.py": "e48d80ab5257542402248391e71ee27498dcea72e2cb52016574e242c5eb6e32",
+      "outputs/occurrence_calibration_20261101/PLAN.md": "e49ef5637b75d0608954d006be810509beab1d2b333fbcbc41fad4fd174ac931"
+    },
+    "python": "3.13.3",
+    "configs": [
+      {
+        "model_id": "occurrence_residual_mean12",
+        "method": "mean"
+      },
+      {
+        "model_id": "occurrence_residual_median12",
+        "method": "median"
+      },
+      {
+        "model_id": "occurrence_ratio12",
+        "method": "ratio"
+      }
+    ],
+    "base_model": "product_tsb_gap_a30_b10",
+    "control": "occurrence_raw_control",
+    "baselines": [
+      "last_value",
+      "seasonal_naive",
+      "mean_3",
+      "mean_6"
+    ],
+    "origins": {
+      "development": [
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06"
+      ],
+      "retrospective_audit": [
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "inspected_extension": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    "calibration": "12 completed one-step targets<=issue origin,min8 contiguous;additive cap .5*mean(abs(last12));ratio clip .5..2",
+    "selection": "Development new calibrators only:>=5% MAE gain vs strongest complete company baseline AND abs normalized bias<=5%;else mean6",
+    "untouched_test": false,
+    "fresh_warehouse_query": false,
+    "publication_approved": false
+  },
+  "registered_at": "2026-11-01T14:52:34.138448+00:00"
+}

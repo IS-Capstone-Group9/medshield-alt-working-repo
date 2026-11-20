@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-01T13:21:42.067Z",
+  "results": [
+    {
+      "name": "gateway_health",
+      "http_status": 200
+    },
+    {
+      "name": "anonymous_correction",
+      "http_status": 401
+    }
+  ]
+}

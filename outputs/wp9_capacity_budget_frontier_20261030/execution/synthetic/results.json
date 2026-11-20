@@ -1,0 +1,1145 @@
+{
+  "status": "PASS_SCOPED_THREE_SOLVER_CAPACITY_FRONTIER",
+  "evidence_label": "Simulated",
+  "evidence_kind": "synthetic_fixture",
+  "dataset_id": "synthetic_frontier_fixture",
+  "policy_version": "bounded_capacity_frontier_v1",
+  "scope": "synthetic same-unit two-product pack tradeoffs",
+  "assumption_ids": [
+    "A8",
+    "A9",
+    "D1"
+  ],
+  "rows": [
+    {
+      "case_id": "budget_0_cap_0",
+      "budget_cents": 0,
+      "capacity_units": 0,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": null
+    },
+    {
+      "case_id": "budget_0_cap_1",
+      "budget_cents": 0,
+      "capacity_units": 1,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": null
+    },
+    {
+      "case_id": "budget_0_cap_3",
+      "budget_cents": 0,
+      "capacity_units": 3,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": null
+    },
+    {
+      "case_id": "budget_0_cap_7",
+      "budget_cents": 0,
+      "capacity_units": 7,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": null
+    },
+    {
+      "case_id": "budget_100_cap_0",
+      "budget_cents": 100,
+      "capacity_units": 0,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_100_cap_1",
+      "budget_cents": 100,
+      "capacity_units": 1,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 12.5,
+      "balanced_weighted_fulfillment_pct": 12.5,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "spent_cents": 100,
+          "used_units": 1,
+          "proof_status": "optimal",
+          "objective_numerator": "24000",
+          "objective_denominator": "192000",
+          "objective": "1/8"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          1
+        ],
+        "spent_cents": 100,
+        "used_units": 1
+      },
+      "discrete_gain_pp_per_php10000": 125000.0
+    },
+    {
+      "case_id": "budget_100_cap_3",
+      "budget_cents": 100,
+      "capacity_units": 3,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 31.25,
+      "balanced_weighted_fulfillment_pct": 31.25,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            1,
+            0
+          ],
+          "spent_cents": 100,
+          "used_units": 2,
+          "proof_status": "optimal",
+          "objective_numerator": "60000",
+          "objective_denominator": "192000",
+          "objective": "5/16"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            1,
+            0
+          ],
+          "objective": "5/16"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            1,
+            0
+          ],
+          "objective": "5/16"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          0
+        ],
+        "spent_cents": 100,
+        "used_units": 2
+      },
+      "discrete_gain_pp_per_php10000": 312500.0
+    },
+    {
+      "case_id": "budget_100_cap_7",
+      "budget_cents": 100,
+      "capacity_units": 7,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 31.25,
+      "balanced_weighted_fulfillment_pct": 31.25,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            1,
+            0
+          ],
+          "spent_cents": 100,
+          "used_units": 2,
+          "proof_status": "optimal",
+          "objective_numerator": "60000",
+          "objective_denominator": "192000",
+          "objective": "5/16"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            1,
+            0
+          ],
+          "objective": "5/16"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            1,
+            0
+          ],
+          "objective": "5/16"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          0
+        ],
+        "spent_cents": 100,
+        "used_units": 2
+      },
+      "discrete_gain_pp_per_php10000": 312500.0
+    },
+    {
+      "case_id": "budget_200_cap_0",
+      "budget_cents": 200,
+      "capacity_units": 0,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_200_cap_1",
+      "budget_cents": 200,
+      "capacity_units": 1,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 12.5,
+      "balanced_weighted_fulfillment_pct": 12.5,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "spent_cents": 100,
+          "used_units": 1,
+          "proof_status": "optimal",
+          "objective_numerator": "24000",
+          "objective_denominator": "192000",
+          "objective": "1/8"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          1
+        ],
+        "spent_cents": 100,
+        "used_units": 1
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_200_cap_3",
+      "budget_cents": 200,
+      "capacity_units": 3,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 43.75,
+      "balanced_weighted_fulfillment_pct": 43.75,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "spent_cents": 200,
+          "used_units": 3,
+          "proof_status": "optimal",
+          "objective_numerator": "84000",
+          "objective_denominator": "192000",
+          "objective": "7/16"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "objective": "7/16"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "objective": "7/16"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          1
+        ],
+        "spent_cents": 200,
+        "used_units": 3
+      },
+      "discrete_gain_pp_per_php10000": 125000.0
+    },
+    {
+      "case_id": "budget_200_cap_7",
+      "budget_cents": 200,
+      "capacity_units": 7,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 62.5,
+      "balanced_weighted_fulfillment_pct": 43.75,
+      "weighted_advantage_pp": 18.75,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            2,
+            0
+          ],
+          "spent_cents": 200,
+          "used_units": 4,
+          "proof_status": "optimal",
+          "objective_numerator": "120000",
+          "objective_denominator": "192000",
+          "objective": "5/8"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            2,
+            0
+          ],
+          "objective": "5/8"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            2,
+            0
+          ],
+          "objective": "5/8"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          1
+        ],
+        "spent_cents": 200,
+        "used_units": 3
+      },
+      "discrete_gain_pp_per_php10000": 312500.0
+    },
+    {
+      "case_id": "budget_300_cap_0",
+      "budget_cents": 300,
+      "capacity_units": 0,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_300_cap_1",
+      "budget_cents": 300,
+      "capacity_units": 1,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 12.5,
+      "balanced_weighted_fulfillment_pct": 12.5,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "spent_cents": 100,
+          "used_units": 1,
+          "proof_status": "optimal",
+          "objective_numerator": "24000",
+          "objective_denominator": "192000",
+          "objective": "1/8"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          1
+        ],
+        "spent_cents": 100,
+        "used_units": 1
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_300_cap_3",
+      "budget_cents": 300,
+      "capacity_units": 3,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 43.75,
+      "balanced_weighted_fulfillment_pct": 43.75,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "spent_cents": 200,
+          "used_units": 3,
+          "proof_status": "optimal",
+          "objective_numerator": "84000",
+          "objective_denominator": "192000",
+          "objective": "7/16"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "objective": "7/16"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "objective": "7/16"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          1
+        ],
+        "spent_cents": 200,
+        "used_units": 3
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_300_cap_7",
+      "budget_cents": 300,
+      "capacity_units": 7,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 75.0,
+      "balanced_weighted_fulfillment_pct": 56.25,
+      "weighted_advantage_pp": 18.75,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            2,
+            1
+          ],
+          "spent_cents": 300,
+          "used_units": 5,
+          "proof_status": "optimal",
+          "objective_numerator": "144000",
+          "objective_denominator": "192000",
+          "objective": "3/4"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            2,
+            1
+          ],
+          "objective": "3/4"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            2,
+            1
+          ],
+          "objective": "3/4"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          2
+        ],
+        "spent_cents": 300,
+        "used_units": 4
+      },
+      "discrete_gain_pp_per_php10000": 125000.0
+    },
+    {
+      "case_id": "budget_400_cap_0",
+      "budget_cents": 400,
+      "capacity_units": 0,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 0.0,
+      "balanced_weighted_fulfillment_pct": 0.0,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "spent_cents": 0,
+          "used_units": 0,
+          "proof_status": "optimal",
+          "objective_numerator": "0",
+          "objective_denominator": "192000",
+          "objective": "0"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            0
+          ],
+          "objective": "0"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          0
+        ],
+        "spent_cents": 0,
+        "used_units": 0
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_400_cap_1",
+      "budget_cents": 400,
+      "capacity_units": 1,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 12.5,
+      "balanced_weighted_fulfillment_pct": 12.5,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "spent_cents": 100,
+          "used_units": 1,
+          "proof_status": "optimal",
+          "objective_numerator": "24000",
+          "objective_denominator": "192000",
+          "objective": "1/8"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            0,
+            1
+          ],
+          "objective": "1/8"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          0,
+          1
+        ],
+        "spent_cents": 100,
+        "used_units": 1
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_400_cap_3",
+      "budget_cents": 400,
+      "capacity_units": 3,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 43.75,
+      "balanced_weighted_fulfillment_pct": 43.75,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "spent_cents": 200,
+          "used_units": 3,
+          "proof_status": "optimal",
+          "objective_numerator": "84000",
+          "objective_denominator": "192000",
+          "objective": "7/16"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "objective": "7/16"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            1,
+            1
+          ],
+          "objective": "7/16"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          1,
+          1
+        ],
+        "spent_cents": 200,
+        "used_units": 3
+      },
+      "discrete_gain_pp_per_php10000": 0.0
+    },
+    {
+      "case_id": "budget_400_cap_7",
+      "budget_cents": 400,
+      "capacity_units": 7,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "optimal",
+      "weighted_fulfillment_pct": 87.5,
+      "balanced_weighted_fulfillment_pct": 87.5,
+      "weighted_advantage_pp": 0.0,
+      "solvers": {
+        "typescript": {
+          "status": "optimal",
+          "packs": [
+            2,
+            2
+          ],
+          "spent_cents": 400,
+          "used_units": 6,
+          "proof_status": "optimal",
+          "objective_numerator": "168000",
+          "objective_denominator": "192000",
+          "objective": "7/8"
+        },
+        "scipy": {
+          "status": "optimal",
+          "packs": [
+            2,
+            2
+          ],
+          "objective": "7/8"
+        },
+        "pulp": {
+          "status": "optimal",
+          "packs": [
+            2,
+            2
+          ],
+          "objective": "7/8"
+        }
+      },
+      "enumerated_optima": 1,
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          2,
+          2
+        ],
+        "spent_cents": 400,
+        "used_units": 6
+      },
+      "discrete_gain_pp_per_php10000": 125000.0
+    },
+    {
+      "case_id": "minimum_infeasible_zero_capacity",
+      "budget_cents": 1000,
+      "capacity_units": 0,
+      "capacity_ratio": null,
+      "budget_ratio": null,
+      "status": "infeasible",
+      "weighted_fulfillment_pct": null,
+      "balanced_weighted_fulfillment_pct": null,
+      "weighted_advantage_pp": null,
+      "solvers": {
+        "typescript": {
+          "status": "infeasible",
+          "packs": null,
+          "spent_cents": null,
+          "used_units": null,
+          "proof_status": null,
+          "objective_numerator": null,
+          "objective_denominator": null,
+          "objective": null
+        },
+        "scipy": {
+          "status": "infeasible",
+          "packs": null
+        },
+        "pulp": {
+          "status": "infeasible",
+          "packs": null
+        }
+      },
+      "enumerated_optima": 0,
+      "greedy": {
+        "status": "infeasible",
+        "packs": null,
+        "spent_cents": null,
+        "used_units": null,
+        "proof_status": null,
+        "objective_numerator": null,
+        "objective_denominator": null
+      },
+      "discrete_gain_pp_per_php10000": null
+    }
+  ],
+  "input_sha256": "be68c9084dfe9c3e4a27c6c2ed18f1b5042884292b07fd55401896d70c1199cd",
+  "code_hashes": {
+    "services/analytics_service/jobs/run_milp_frontier_and_hand_checks.py": "d1f3cd3c951e010f483227cb15c02455849b7ba515fa3c13223f727091710b3b",
+    "backend/scripts/check-budget-frontier.ts": "e7c2d7ad205614814033d82e4bcb6e945958c70f17cf90547be27e0e3839dd1b",
+    "services/analytics_service/jobs/run_solver_parity.py": "d88726a592c2fb0ea7c69a67199c547f943bb9df23c0005e9a46242e80c98dff",
+    "config/planning_assumptions.json": "59ac070efbda8ef6f9bc5c8a1a67da31c955ee1faf973045c74cdfac00fc602d",
+    "backend/src/weightedPlanning.ts": "59da2f545fb2066390bafdb2f905b7657a8be55dd2dabf15f6a6b58c1ca0b579",
+    "backend/src/planningScenario.ts": "d5a76fb5321aa0015b53ebdbc117e2141e5034c3c1d1bc6c3bb6fcf179de0a9f",
+    "backend/src/planningInputs.ts": "5c10f8b7f05eea016951db52b914b00079c341945b1b0c8a04e88e926f4c0cc8",
+    "backend/src/inventoryPolicyScenario.ts": "f5d3e8ed59d44bec9708b4e559ecb4c3aba5b9ac177545ce93e83d8b138342f3",
+    "backend/src/inventoryFeasibility.ts": "8e43305b3c1e91ea4de016dce109a5a0d967ce8cf0d0bf42cafc794ba746969a",
+    "backend/src/forecastEvidence.ts": "41e86f533f9ec00e12bd8c3a186548aa8587a0059a3b6249410bae0087499fb1",
+    "services/analytics_service/unit_planning_pilot.py": "b079ff3bfd350b3baa2838e9657a07fe2f7fc9f4a482534ecf4e871be9a67698",
+    "services/analytics_service/bupiright_unit_candidate.py": "b208b0bf6f253d4a76dd6e6261b376ca596d31c9ade4a93b582af38223c1f401",
+    "services/analytics_service/bupiright_lineage.py": "af6ce87978f65bc98953d6d697645a0f7b39a068442a28eaadca3baa799307b6",
+    "services/analytics_service/planning_research.py": "731a5b4dfaedf25c776e31ccaceaf6010c61ad609416bc69d7915ab00e51a054",
+    "services/analytics_service/planning_assumptions.py": "9b2ae0faba7984b30731b571fcb51e68ff86a3e769fbf4e732042bdbeb5ca247"
+  },
+  "operational_approval": false,
+  "measured_benefit": false,
+  "environment": {
+    "python": "3.13.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pulp": "3.3.0",
+    "highspy": "1.15.1"
+  },
+  "limitation": "Entered stock/supplier/capacity/priority assumptions; sales acquisition is not procurement spend. Discrete gains are not LP dual prices. Primary-objective ties may select different vectors. SciPy/PuLP use HiGHS-family engines."
+}

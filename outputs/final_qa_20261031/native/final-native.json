@@ -1,0 +1,15 @@
+{
+  "ack": false,
+  "closedDrawerInert": "",
+  "exportDisabled": true,
+  "inputs": [],
+  "scope": "All · Quezon · historical net sales in ₱ · Unavailable to Unavailable. Scenario inputs are separate from the observed source values.",
+  "selected": "Quezon — unavailable in current source",
+  "sourceState": "ready",
+  "styles": 1,
+  "territory": "Quezon",
+  "viewport": {
+    "height": 1011,
+    "width": 824
+  }
+}

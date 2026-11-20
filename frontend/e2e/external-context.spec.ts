@@ -14,7 +14,7 @@ const context={status:'historical_context_candidate',sales_months:2,coobserved_m
 const fixture={status:'blocked',reason:'No approved external joins',scope,products:[scope.product],territories:['Quezon'],coverage:{sales_months:2,matched_months:0,signals:[]},sources:[],evaluation:[],context,sales_source:{checksum:'fixture-source'}}
 const csvRows=(csv:string)=>csv.replace(/^\uFEFF/,'').trimEnd().split('\r\n').map(line=>[...line.matchAll(/"((?:[^"]|"")*)"/g)].map(m=>m[1].replace(/""/g,'"')))
 
-test('context chart, table and export agree; pending mapping, signed/zero/missing and source failure survive',async({page})=>{
+test('context chart, table and export agree; pending mapping, signed/zero/missing and source failure survive',async({page},info)=>{
   await page.route('http://medshield.test/**',r=>r.fulfill({contentType:'text/html',body:'<html><body></body></html>'}))
   await page.goto('http://medshield.test/')
   await page.setContent(`<style>${MEDSHIELD_STYLE}</style><div class="medshield-root">${MEDSHIELD_MARKUP}</div>`)
@@ -43,9 +43,9 @@ test('context chart, table and export agree; pending mapping, signed/zero/missin
     for(let j=0;j<2;j++)expect(records[i][headers.indexOf('signal_'+(j+1)+'_value')]).toBe(context.rows[i].signals[j].value===null?'':String(context.rows[i].signals[j].value))
   }
   await page.setViewportSize({width:390,height:844})
-  await writeFile(path.resolve('../outputs/analytics_external_audit_20261020/mobile-overflow.json'),JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>window.innerWidth+1}).map(e=>({tag:e.tagName,id:e.id,class:e.className,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width})).slice(0,30)),null,2))
+  await writeFile(info.outputPath('mobile-overflow.json'),JSON.stringify(await page.evaluate(()=>Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>window.innerWidth+1}).map(e=>({tag:e.tagName,id:e.id,class:e.className,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width})).slice(0,30)),null,2))
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
-  await page.locator('[data-external-regression]').screenshot({style:'.topbar{visibility:hidden!important}',path:'../outputs/analytics_external_audit_20261020/context-mobile-fixture.png'})
+  await page.locator('[data-external-regression]').screenshot({style:'.topbar{visibility:hidden!important}',path:info.outputPath('context-mobile-fixture.png')})
   await page.evaluate(()=>(window as any).setExternalRegressionData(null,'Source unavailable'))
   await expect(page.locator('#regContext')).toBeHidden()
   await expect(page.locator('#regContextTable')).toBeEmpty()

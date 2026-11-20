@@ -1,0 +1,34 @@
+{
+  "status": "prepared_not_run",
+  "prepared_on": "2026-10-30",
+  "accountable_role": "Orchestrator",
+  "client_representative": null,
+  "reviewed_on": null,
+  "canonical_walkthrough": "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md",
+  "canonical_client_record": "outputs/client_acceptance_20261029/review-record.json",
+  "supplemental_tasks": [
+    {"id":"A5-capacity","status":"not_run","reviewer_explanation":null,"assistance":null,"evidence":null},
+    {"id":"A5-dated-capacity","status":"not_run","reviewer_explanation":null,"assistance":null,"evidence":null},
+    {"id":"A6-capacity-draft","status":"not_run","reviewer_explanation":null,"assistance":null,"evidence":null},
+    {"id":"regional-board-unavailability","status":"not_run","reviewer_explanation":null,"assistance":null,"evidence":null}
+  ],
+  "sus": {
+    "status": "not_run",
+    "instrument_version_and_language": null,
+    "responses_1_to_10": [null,null,null,null,null,null,null,null,null,null],
+    "score": null,
+    "project_target": 68,
+    "target_is_automatic_acceptance": false,
+    "source": "https://www.researchgate.net/publication/285811057_SUS_a_retrospective"
+  },
+  "adviser_review": {
+    "status": "not_run",
+    "reviewer": null,
+    "decision": null,
+    "existing_draft": "docs/ADVISER_AMENDMENT_MEMO_20261030.md",
+    "review_points": ["Researcher assumptions remain distinct from source facts and regulations", "Scenario engineering evidence does not prove actual inventory benefit", "Prospective and original territorial-unit objectives remain open", "No original-clause score changes without attributable acceptance"]
+  },
+  "client_acceptance": false,
+  "publication_approved": false,
+  "procurement_execution_approved": false
+}

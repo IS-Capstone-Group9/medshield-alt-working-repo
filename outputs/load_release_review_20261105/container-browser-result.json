@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "checked_at": "2026-11-05T17:46:22.5448144+08:00",
+  "scope": "Three critical live flows against local production-mode Docker gateway and configured frontend image"
+}

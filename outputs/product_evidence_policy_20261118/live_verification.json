@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-18T08:20:24.189Z",
+  "kind": "read_only_live_gold",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0
+  },
+  "mapping_sha256": "8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf",
+  "policy_version": "sales_led_family_policy_v2",
+  "origin": "2026-09",
+  "families": 45,
+  "reconciled_family_cost_shares": 45,
+  "cost_covered_families": 45,
+  "mapping_status": "all_labels_mapped",
+  "unmapped_labels": 0,
+  "limited_history_families": 1028,
+  "physical_order_quantities": "all_null",
+  "procurement_approved": false,
+  "source_hashes": {
+    "backend/src/prescriptivePolicy.ts": "f83dd8e7bb3e47d7577337e61de940ed50499e4bb35bd028135292175bd6b662",
+    "backend/src/productEvidencePolicy.ts": "c3e17375695ad27a6ce1550046ec72ae46e969158308c04b5456fa25dcc34fd6",
+    "backend/src/originalResearch.ts": "1dff45901feb3981cb1b64e8d3fbe261df7fecc28bf6ed59c5aa73f25599dc82",
+    "backend/src/descriptiveCatalog.ts": "23c837c7b99c8499a932c1bca97795eddd7abbd08f78940b4b99889845551739",
+    "backend/src/salesDiagnostics.ts": "e0f232ce07f9f7a20e8a5433e5bd1cef211556d6b156aa8ba4a92fddc506d95e",
+    "frontend/services/api/prescriptive-policy-panel.ts": "29ec47d9dd165dedbc9320bebe04e2f2a552c3781587a6a98eab86ff19666fce"
+  }
+}

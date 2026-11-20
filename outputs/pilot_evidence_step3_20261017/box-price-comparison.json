@@ -1,0 +1,283 @@
+{
+  "scope": "Exact original TRIVASC 35MG MR label, 2021–2023; source CSV inspection, not fresh Gold certification",
+  "anchor": "Adrian confirms the displayed 20 December 2021 Quezon transaction is ten boxes, CP 1350 per box",
+  "sources": [
+    {
+      "path": "databricks_updated\\medshield_project_csv\\medshield_data_2021.csv",
+      "sha256": "c1cc109b73a0b073a051cd2fbdd7df2e0c2c8ea52a98be8b8c443b0388d12477",
+      "matches_previously_reviewed_copy": true
+    },
+    {
+      "path": "databricks_updated\\medshield_project_csv\\medshield_data_2022.csv",
+      "sha256": "1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74",
+      "matches_previously_reviewed_copy": true
+    },
+    {
+      "path": "databricks_updated\\medshield_project_csv\\medshield_data_2023.csv",
+      "sha256": "83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea",
+      "matches_previously_reviewed_copy": true
+    }
+  ],
+  "summary": [
+    {
+      "scope": "QUEZON",
+      "year": 2021,
+      "records": 62,
+      "positive_qty_positive_cp_records": 62,
+      "cp_frequency": {
+        "1246.15": 4,
+        "1350.00": 58
+      },
+      "tp_frequency": {
+        "437.50": 62
+      },
+      "arithmetic_pass": 59,
+      "arithmetic_fail": 3,
+      "arithmetic_unavailable": 0,
+      "cp_rounding_compatible": 62,
+      "tp_arithmetic_pass": 62,
+      "nonpositive_or_missing_qty_or_cp": 0
+    },
+    {
+      "scope": "QUEZON",
+      "year": 2022,
+      "records": 67,
+      "positive_qty_positive_cp_records": 67,
+      "cp_frequency": {
+        "1246.15": 3,
+        "1350.00": 64
+      },
+      "tp_frequency": {
+        "437.50": 67
+      },
+      "arithmetic_pass": 64,
+      "arithmetic_fail": 3,
+      "arithmetic_unavailable": 0,
+      "cp_rounding_compatible": 67,
+      "tp_arithmetic_pass": 67,
+      "nonpositive_or_missing_qty_or_cp": 0
+    },
+    {
+      "scope": "QUEZON",
+      "year": 2023,
+      "records": 36,
+      "positive_qty_positive_cp_records": 35,
+      "cp_frequency": {
+        "1246.15": 2,
+        "1350.00": 33
+      },
+      "tp_frequency": {
+        "437.50": 35
+      },
+      "arithmetic_pass": 33,
+      "arithmetic_fail": 2,
+      "arithmetic_unavailable": 1,
+      "cp_rounding_compatible": 35,
+      "tp_arithmetic_pass": 36,
+      "nonpositive_or_missing_qty_or_cp": 1
+    },
+    {
+      "scope": "ALL_AREAS",
+      "year": 2021,
+      "records": 76,
+      "positive_qty_positive_cp_records": 75,
+      "cp_frequency": {
+        "1246.15": 4,
+        "1350.00": 58,
+        "1425.00": 2,
+        "1683.00": 1,
+        "1800.00": 1,
+        "1885.00": 8,
+        "588.00": 1
+      },
+      "tp_frequency": {
+        "437.50": 75
+      },
+      "arithmetic_pass": 73,
+      "arithmetic_fail": 3,
+      "arithmetic_unavailable": 0,
+      "cp_rounding_compatible": 76,
+      "tp_arithmetic_pass": 76,
+      "nonpositive_or_missing_qty_or_cp": 1
+    },
+    {
+      "scope": "ALL_AREAS",
+      "year": 2022,
+      "records": 82,
+      "positive_qty_positive_cp_records": 82,
+      "cp_frequency": {
+        "1246.15": 3,
+        "1350.00": 64,
+        "1425.00": 3,
+        "1650.00": 1,
+        "1885.00": 1,
+        "2455.00": 1,
+        "3195.57": 1,
+        "525.00": 3,
+        "624.00": 3,
+        "871.87": 2
+      },
+      "tp_frequency": {
+        "437.50": 82
+      },
+      "arithmetic_pass": 79,
+      "arithmetic_fail": 3,
+      "arithmetic_unavailable": 0,
+      "cp_rounding_compatible": 82,
+      "tp_arithmetic_pass": 82,
+      "nonpositive_or_missing_qty_or_cp": 0
+    },
+    {
+      "scope": "ALL_AREAS",
+      "year": 2023,
+      "records": 45,
+      "positive_qty_positive_cp_records": 40,
+      "cp_frequency": {
+        "1246.15": 2,
+        "1290.00": 1,
+        "1350.00": 33,
+        "1425.00": 1,
+        "2455.00": 1,
+        "610.00": 1,
+        "624.00": 1
+      },
+      "tp_frequency": {
+        "437.50": 40
+      },
+      "arithmetic_pass": 38,
+      "arithmetic_fail": 2,
+      "arithmetic_unavailable": 5,
+      "cp_rounding_compatible": 40,
+      "tp_arithmetic_pass": 45,
+      "nonpositive_or_missing_qty_or_cp": 5
+    }
+  ],
+  "pilot_exception_records": [
+    {
+      "year": 2021,
+      "line_end": 3027,
+      "area": "QUEZON",
+      "date": "27/09/2021",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2021,
+      "line_end": 3082,
+      "area": "QUEZON",
+      "date": "02/08/2021",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2021,
+      "line_end": 3248,
+      "area": "QUEZON",
+      "date": "10/04/2021",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2022,
+      "line_end": 1389,
+      "area": "QUEZON",
+      "date": "09/05/2022",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2022,
+      "line_end": 1446,
+      "area": "QUEZON",
+      "date": "30/06/2022",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2022,
+      "line_end": 1643,
+      "area": "QUEZON",
+      "date": "12/11/2022",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2023,
+      "line_end": 5062,
+      "area": "QUEZON",
+      "date": "06/03/2023",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2023,
+      "line_end": 5227,
+      "area": "QUEZON",
+      "date": "13/05/2023",
+      "qty": "13.00",
+      "cp": "1246.15",
+      "tp": "437.50",
+      "cp_residual": "0.0500",
+      "arithmetic_ok": false,
+      "consistent_with_rounded_cp": true,
+      "tp_arithmetic_ok": true
+    },
+    {
+      "year": 2023,
+      "line_end": 5516,
+      "area": "QUEZON",
+      "date": "22/06/2023",
+      "qty": "-60.00",
+      "cp": null,
+      "tp": "437.50",
+      "cp_residual": null,
+      "arithmetic_ok": null,
+      "consistent_with_rounded_cp": null,
+      "tp_arithmetic_ok": true
+    }
+  ],
+  "checks": {
+    "pilot_rows_165": true,
+    "positive_164_negative_1": true,
+    "source_copy_hashes_match": true,
+    "positive_cp_arithmetic_exact_or_rounding_compatible_164": true,
+    "all_165_tp_arithmetic_exact": true,
+    "hand_case_13_times_1246_15": "16199.95; recorded 16200 differs by 0.05, compatible with rounded unit price"
+  },
+  "limitation": "Price consistency supports inferred box counting; does not independently prove historical pack identity. No aliases merged, unit conversions, master writes, model fitting or dashboard changes."
+}

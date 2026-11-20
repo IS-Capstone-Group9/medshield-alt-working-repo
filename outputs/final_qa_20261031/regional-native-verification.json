@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checks": 64,
+  "rows": 4,
+  "basis": "actual current browser CSV against retained source-bound response; pin/arithmetic equality, not newly executed forecast study",
+  "tolerance": "1e-7 absolute / 1e-10 relative"
+}

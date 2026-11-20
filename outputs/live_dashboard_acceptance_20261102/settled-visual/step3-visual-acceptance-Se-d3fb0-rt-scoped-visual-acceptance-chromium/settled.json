@@ -1,0 +1,203 @@
+[
+  {
+    "id": "overview",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "revenue",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__evidence"
+          ],
+          [
+            ".kpi-card:nth-child(1) > .kpi-label"
+          ],
+          [
+            "div[data-sales-metric-period=\"\"]"
+          ],
+          [
+            "#page-revenue > .kpi-grid > .kpi-card:nth-child(2) > .kpi-label"
+          ],
+          [
+            ".kpi-card:nth-child(2) > .kpi-sub"
+          ],
+          [
+            "#page-revenue > .kpi-grid > .kpi-card:nth-child(3) > .kpi-label"
+          ],
+          [
+            ".kpi-card:nth-child(3) > .kpi-sub"
+          ],
+          [
+            "#salesOutputScope"
+          ],
+          [
+            "#salesComparisonSubtitle"
+          ],
+          [
+            "#salesTrendReadCue"
+          ],
+          [
+            "#salesMovementCaption"
+          ]
+        ]
+      }
+    ],
+    "documentWidth": 1440
+  },
+  {
+    "id": "products",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "territory",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "forecast",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "inventory",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "data",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "sales-data",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "weather-validation",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "overview",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "revenue",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "products",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "territory",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "forecast",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "inventory",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "data",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "sales-data",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "weather-validation",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "overview",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "revenue",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "products",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "territory",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "forecast",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "inventory",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "data",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "sales-data",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "weather-validation",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  }
+]

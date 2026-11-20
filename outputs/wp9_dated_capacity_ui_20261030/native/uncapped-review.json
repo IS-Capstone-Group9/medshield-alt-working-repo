@@ -1,0 +1,1961 @@
+{
+  "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+  "policy": "dated_supply_snapshot_review_v1",
+  "as_of": "2026-10-30",
+  "reviewed_on": "2026-10-30",
+  "snapshot_age_days": 0,
+  "input_reference": "Synthetic native QA only; all units/stock/cost/demand are test assumptions",
+  "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+  "scope": {
+    "sector": "All",
+    "territory": "all"
+  },
+  "products": [
+    {
+      "product": "SPEEDA",
+      "unit_label": "synthetic QA units",
+      "declared_stock_units": 0,
+      "released_unexpired_units": 0,
+      "expired_as_of_units": 0,
+      "held_unexpired_units": 0,
+      "protected_reserve_units": 0,
+      "available_after_reserve_units": 0,
+      "entered_expected_receipt_units": 0,
+      "batches": [],
+      "receipts": [],
+      "mismatches": [],
+      "timeline": {
+        "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+        "policy": "entered_daily_fefo_reserve_v1",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "days": 1,
+        "initial_released_unexpired_units": 0,
+        "entered_arrival_units": 0,
+        "demand_units": 4,
+        "fulfilled_units": 0,
+        "unmet_units": 4,
+        "projected_expired_units": 0,
+        "ending_units": 0,
+        "excluded_later_receipt_units": 0,
+        "first_unmet_date": "2026-10-30",
+        "first_projected_expiry_date": null,
+        "recommended_followups": [
+          "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+        ],
+        "recommendation": "Review demand, dated receipts and reserve before committing supply",
+        "daily": [
+          {
+            "date": "2026-10-30",
+            "opening_units": 0,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 4,
+            "fulfilled_units": 0,
+            "unmet_units": 4,
+            "ending_units": 0,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": []
+          }
+        ],
+        "remaining_lots": [],
+        "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+        "source_inputs_verified": false,
+        "allocation_optimized": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      },
+      "purchase_comparison": {
+        "status": "ENTERED_PROPOSED_LOT_COMPARISON",
+        "policy": "same_timeline_proposed_receipts_v1",
+        "baseline": {
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0
+        },
+        "combined_delta": {
+          "additional_fulfilled_units": 2,
+          "change_unmet_units": -2,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase"
+        },
+        "combined_timeline": {
+          "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+          "policy": "entered_daily_fefo_reserve_v1",
+          "start": "2026-10-30",
+          "end": "2026-10-30",
+          "days": 1,
+          "initial_released_unexpired_units": 0,
+          "entered_arrival_units": 2,
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "first_projected_expiry_date": null,
+          "recommended_followups": [
+            "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+          ],
+          "recommendation": "Review demand, dated receipts and reserve before committing supply",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "opening_units": 0,
+              "projected_expired_units": 0,
+              "projected_expired_lots": [],
+              "entered_arrival_units": 2,
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "ending_units": 0,
+              "reserve_shortfall_units": 0,
+              "consumed_lots": [
+                {
+                  "source_id": "proposed:synthetic_candidate",
+                  "expires_on": "2099-01-01",
+                  "units": 2
+                }
+              ]
+            }
+          ],
+          "remaining_lots": [],
+          "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+          "source_inputs_verified": false,
+          "allocation_optimized": false,
+          "procurement_execution_approved": false,
+          "expiry_outcome_measured": false
+        },
+        "individual_proposals": [
+          {
+            "proposal": {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01",
+              "source_id": "proposed:synthetic_candidate"
+            },
+            "additional_fulfilled_units": 2,
+            "change_unmet_units": -2,
+            "change_projected_expired_units": 0,
+            "change_ending_units": 0,
+            "first_unmet_date": "2026-10-30",
+            "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+            "fulfilled_units": 2,
+            "unmet_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "excluded_later_receipt_units": 0
+          }
+        ],
+        "proposed_lot_results": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01",
+            "source_id": "proposed:synthetic_candidate",
+            "consumed_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "outside_horizon_units": 0
+          }
+        ],
+        "comparison_scope": "Each proposal alone versus unchanged baseline; combined effects are separate and individual effects must not be summed.",
+        "costs_budget_supplier_caps_checked": false,
+        "allocation_optimized": false,
+        "source_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      }
+    },
+    {
+      "product": "SHARJVAX",
+      "unit_label": "synthetic QA units",
+      "declared_stock_units": 0,
+      "released_unexpired_units": 0,
+      "expired_as_of_units": 0,
+      "held_unexpired_units": 0,
+      "protected_reserve_units": 0,
+      "available_after_reserve_units": 0,
+      "entered_expected_receipt_units": 0,
+      "batches": [],
+      "receipts": [],
+      "mismatches": [],
+      "timeline": {
+        "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+        "policy": "entered_daily_fefo_reserve_v1",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "days": 1,
+        "initial_released_unexpired_units": 0,
+        "entered_arrival_units": 0,
+        "demand_units": 4,
+        "fulfilled_units": 0,
+        "unmet_units": 4,
+        "projected_expired_units": 0,
+        "ending_units": 0,
+        "excluded_later_receipt_units": 0,
+        "first_unmet_date": "2026-10-30",
+        "first_projected_expiry_date": null,
+        "recommended_followups": [
+          "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+        ],
+        "recommendation": "Review demand, dated receipts and reserve before committing supply",
+        "daily": [
+          {
+            "date": "2026-10-30",
+            "opening_units": 0,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 4,
+            "fulfilled_units": 0,
+            "unmet_units": 4,
+            "ending_units": 0,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": []
+          }
+        ],
+        "remaining_lots": [],
+        "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+        "source_inputs_verified": false,
+        "allocation_optimized": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      },
+      "purchase_comparison": {
+        "status": "ENTERED_PROPOSED_LOT_COMPARISON",
+        "policy": "same_timeline_proposed_receipts_v1",
+        "baseline": {
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0
+        },
+        "combined_delta": {
+          "additional_fulfilled_units": 2,
+          "change_unmet_units": -2,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase"
+        },
+        "combined_timeline": {
+          "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+          "policy": "entered_daily_fefo_reserve_v1",
+          "start": "2026-10-30",
+          "end": "2026-10-30",
+          "days": 1,
+          "initial_released_unexpired_units": 0,
+          "entered_arrival_units": 2,
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "first_projected_expiry_date": null,
+          "recommended_followups": [
+            "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+          ],
+          "recommendation": "Review demand, dated receipts and reserve before committing supply",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "opening_units": 0,
+              "projected_expired_units": 0,
+              "projected_expired_lots": [],
+              "entered_arrival_units": 2,
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "ending_units": 0,
+              "reserve_shortfall_units": 0,
+              "consumed_lots": [
+                {
+                  "source_id": "proposed:synthetic_candidate",
+                  "expires_on": "2099-01-01",
+                  "units": 2
+                }
+              ]
+            }
+          ],
+          "remaining_lots": [],
+          "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+          "source_inputs_verified": false,
+          "allocation_optimized": false,
+          "procurement_execution_approved": false,
+          "expiry_outcome_measured": false
+        },
+        "individual_proposals": [
+          {
+            "proposal": {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01",
+              "source_id": "proposed:synthetic_candidate"
+            },
+            "additional_fulfilled_units": 2,
+            "change_unmet_units": -2,
+            "change_projected_expired_units": 0,
+            "change_ending_units": 0,
+            "first_unmet_date": "2026-10-30",
+            "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+            "fulfilled_units": 2,
+            "unmet_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "excluded_later_receipt_units": 0
+          }
+        ],
+        "proposed_lot_results": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01",
+            "source_id": "proposed:synthetic_candidate",
+            "consumed_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "outside_horizon_units": 0
+          }
+        ],
+        "comparison_scope": "Each proposal alone versus unchanged baseline; combined effects are separate and individual effects must not be summed.",
+        "costs_budget_supplier_caps_checked": false,
+        "allocation_optimized": false,
+        "source_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      }
+    },
+    {
+      "product": "SEROALBUMIN",
+      "unit_label": "synthetic QA units",
+      "declared_stock_units": 0,
+      "released_unexpired_units": 0,
+      "expired_as_of_units": 0,
+      "held_unexpired_units": 0,
+      "protected_reserve_units": 0,
+      "available_after_reserve_units": 0,
+      "entered_expected_receipt_units": 0,
+      "batches": [],
+      "receipts": [],
+      "mismatches": [],
+      "timeline": {
+        "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+        "policy": "entered_daily_fefo_reserve_v1",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "days": 1,
+        "initial_released_unexpired_units": 0,
+        "entered_arrival_units": 0,
+        "demand_units": 4,
+        "fulfilled_units": 0,
+        "unmet_units": 4,
+        "projected_expired_units": 0,
+        "ending_units": 0,
+        "excluded_later_receipt_units": 0,
+        "first_unmet_date": "2026-10-30",
+        "first_projected_expiry_date": null,
+        "recommended_followups": [
+          "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+        ],
+        "recommendation": "Review demand, dated receipts and reserve before committing supply",
+        "daily": [
+          {
+            "date": "2026-10-30",
+            "opening_units": 0,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 4,
+            "fulfilled_units": 0,
+            "unmet_units": 4,
+            "ending_units": 0,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": []
+          }
+        ],
+        "remaining_lots": [],
+        "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+        "source_inputs_verified": false,
+        "allocation_optimized": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      },
+      "purchase_comparison": {
+        "status": "ENTERED_PROPOSED_LOT_COMPARISON",
+        "policy": "same_timeline_proposed_receipts_v1",
+        "baseline": {
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0
+        },
+        "combined_delta": {
+          "additional_fulfilled_units": 2,
+          "change_unmet_units": -2,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase"
+        },
+        "combined_timeline": {
+          "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+          "policy": "entered_daily_fefo_reserve_v1",
+          "start": "2026-10-30",
+          "end": "2026-10-30",
+          "days": 1,
+          "initial_released_unexpired_units": 0,
+          "entered_arrival_units": 2,
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "first_projected_expiry_date": null,
+          "recommended_followups": [
+            "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+          ],
+          "recommendation": "Review demand, dated receipts and reserve before committing supply",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "opening_units": 0,
+              "projected_expired_units": 0,
+              "projected_expired_lots": [],
+              "entered_arrival_units": 2,
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "ending_units": 0,
+              "reserve_shortfall_units": 0,
+              "consumed_lots": [
+                {
+                  "source_id": "proposed:synthetic_candidate",
+                  "expires_on": "2099-01-01",
+                  "units": 2
+                }
+              ]
+            }
+          ],
+          "remaining_lots": [],
+          "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+          "source_inputs_verified": false,
+          "allocation_optimized": false,
+          "procurement_execution_approved": false,
+          "expiry_outcome_measured": false
+        },
+        "individual_proposals": [
+          {
+            "proposal": {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01",
+              "source_id": "proposed:synthetic_candidate"
+            },
+            "additional_fulfilled_units": 2,
+            "change_unmet_units": -2,
+            "change_projected_expired_units": 0,
+            "change_ending_units": 0,
+            "first_unmet_date": "2026-10-30",
+            "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+            "fulfilled_units": 2,
+            "unmet_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "excluded_later_receipt_units": 0
+          }
+        ],
+        "proposed_lot_results": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01",
+            "source_id": "proposed:synthetic_candidate",
+            "consumed_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "outside_horizon_units": 0
+          }
+        ],
+        "comparison_scope": "Each proposal alone versus unchanged baseline; combined effects are separate and individual effects must not be summed.",
+        "costs_budget_supplier_caps_checked": false,
+        "allocation_optimized": false,
+        "source_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      }
+    },
+    {
+      "product": "SHARJVAX 1500IU/0.7ML",
+      "unit_label": "synthetic QA units",
+      "declared_stock_units": 0,
+      "released_unexpired_units": 0,
+      "expired_as_of_units": 0,
+      "held_unexpired_units": 0,
+      "protected_reserve_units": 0,
+      "available_after_reserve_units": 0,
+      "entered_expected_receipt_units": 0,
+      "batches": [],
+      "receipts": [],
+      "mismatches": [],
+      "timeline": {
+        "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+        "policy": "entered_daily_fefo_reserve_v1",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "days": 1,
+        "initial_released_unexpired_units": 0,
+        "entered_arrival_units": 0,
+        "demand_units": 4,
+        "fulfilled_units": 0,
+        "unmet_units": 4,
+        "projected_expired_units": 0,
+        "ending_units": 0,
+        "excluded_later_receipt_units": 0,
+        "first_unmet_date": "2026-10-30",
+        "first_projected_expiry_date": null,
+        "recommended_followups": [
+          "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+        ],
+        "recommendation": "Review demand, dated receipts and reserve before committing supply",
+        "daily": [
+          {
+            "date": "2026-10-30",
+            "opening_units": 0,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 4,
+            "fulfilled_units": 0,
+            "unmet_units": 4,
+            "ending_units": 0,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": []
+          }
+        ],
+        "remaining_lots": [],
+        "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+        "source_inputs_verified": false,
+        "allocation_optimized": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      },
+      "purchase_comparison": {
+        "status": "ENTERED_PROPOSED_LOT_COMPARISON",
+        "policy": "same_timeline_proposed_receipts_v1",
+        "baseline": {
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0
+        },
+        "combined_delta": {
+          "additional_fulfilled_units": 2,
+          "change_unmet_units": -2,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase"
+        },
+        "combined_timeline": {
+          "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+          "policy": "entered_daily_fefo_reserve_v1",
+          "start": "2026-10-30",
+          "end": "2026-10-30",
+          "days": 1,
+          "initial_released_unexpired_units": 0,
+          "entered_arrival_units": 2,
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "first_projected_expiry_date": null,
+          "recommended_followups": [
+            "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+          ],
+          "recommendation": "Review demand, dated receipts and reserve before committing supply",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "opening_units": 0,
+              "projected_expired_units": 0,
+              "projected_expired_lots": [],
+              "entered_arrival_units": 2,
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "ending_units": 0,
+              "reserve_shortfall_units": 0,
+              "consumed_lots": [
+                {
+                  "source_id": "proposed:synthetic_candidate",
+                  "expires_on": "2099-01-01",
+                  "units": 2
+                }
+              ]
+            }
+          ],
+          "remaining_lots": [],
+          "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+          "source_inputs_verified": false,
+          "allocation_optimized": false,
+          "procurement_execution_approved": false,
+          "expiry_outcome_measured": false
+        },
+        "individual_proposals": [
+          {
+            "proposal": {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01",
+              "source_id": "proposed:synthetic_candidate"
+            },
+            "additional_fulfilled_units": 2,
+            "change_unmet_units": -2,
+            "change_projected_expired_units": 0,
+            "change_ending_units": 0,
+            "first_unmet_date": "2026-10-30",
+            "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+            "fulfilled_units": 2,
+            "unmet_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "excluded_later_receipt_units": 0
+          }
+        ],
+        "proposed_lot_results": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01",
+            "source_id": "proposed:synthetic_candidate",
+            "consumed_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "outside_horizon_units": 0
+          }
+        ],
+        "comparison_scope": "Each proposal alone versus unchanged baseline; combined effects are separate and individual effects must not be summed.",
+        "costs_budget_supplier_caps_checked": false,
+        "allocation_optimized": false,
+        "source_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      }
+    },
+    {
+      "product": "MONOWEL 1G IV",
+      "unit_label": "synthetic QA units",
+      "declared_stock_units": 0,
+      "released_unexpired_units": 0,
+      "expired_as_of_units": 0,
+      "held_unexpired_units": 0,
+      "protected_reserve_units": 0,
+      "available_after_reserve_units": 0,
+      "entered_expected_receipt_units": 0,
+      "batches": [],
+      "receipts": [],
+      "mismatches": [],
+      "timeline": {
+        "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+        "policy": "entered_daily_fefo_reserve_v1",
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "days": 1,
+        "initial_released_unexpired_units": 0,
+        "entered_arrival_units": 0,
+        "demand_units": 4,
+        "fulfilled_units": 0,
+        "unmet_units": 4,
+        "projected_expired_units": 0,
+        "ending_units": 0,
+        "excluded_later_receipt_units": 0,
+        "first_unmet_date": "2026-10-30",
+        "first_projected_expiry_date": null,
+        "recommended_followups": [
+          "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+        ],
+        "recommendation": "Review demand, dated receipts and reserve before committing supply",
+        "daily": [
+          {
+            "date": "2026-10-30",
+            "opening_units": 0,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 4,
+            "fulfilled_units": 0,
+            "unmet_units": 4,
+            "ending_units": 0,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": []
+          }
+        ],
+        "remaining_lots": [],
+        "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+        "source_inputs_verified": false,
+        "allocation_optimized": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      },
+      "purchase_comparison": {
+        "status": "ENTERED_PROPOSED_LOT_COMPARISON",
+        "policy": "same_timeline_proposed_receipts_v1",
+        "baseline": {
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0
+        },
+        "combined_delta": {
+          "additional_fulfilled_units": 2,
+          "change_unmet_units": -2,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase"
+        },
+        "combined_timeline": {
+          "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+          "policy": "entered_daily_fefo_reserve_v1",
+          "start": "2026-10-30",
+          "end": "2026-10-30",
+          "days": 1,
+          "initial_released_unexpired_units": 0,
+          "entered_arrival_units": 2,
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "first_projected_expiry_date": null,
+          "recommended_followups": [
+            "Confirm supplier arrivals or alternative supply before 2026-10-30; review the entered demand and reserve policy before committing supply."
+          ],
+          "recommendation": "Review demand, dated receipts and reserve before committing supply",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "opening_units": 0,
+              "projected_expired_units": 0,
+              "projected_expired_lots": [],
+              "entered_arrival_units": 2,
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "ending_units": 0,
+              "reserve_shortfall_units": 0,
+              "consumed_lots": [
+                {
+                  "source_id": "proposed:synthetic_candidate",
+                  "expires_on": "2099-01-01",
+                  "units": 2
+                }
+              ]
+            }
+          ],
+          "remaining_lots": [],
+          "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+          "source_inputs_verified": false,
+          "allocation_optimized": false,
+          "procurement_execution_approved": false,
+          "expiry_outcome_measured": false
+        },
+        "individual_proposals": [
+          {
+            "proposal": {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01",
+              "source_id": "proposed:synthetic_candidate"
+            },
+            "additional_fulfilled_units": 2,
+            "change_unmet_units": -2,
+            "change_projected_expired_units": 0,
+            "change_ending_units": 0,
+            "first_unmet_date": "2026-10-30",
+            "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+            "fulfilled_units": 2,
+            "unmet_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "excluded_later_receipt_units": 0
+          }
+        ],
+        "proposed_lot_results": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01",
+            "source_id": "proposed:synthetic_candidate",
+            "consumed_units": 2,
+            "projected_expired_units": 0,
+            "ending_units": 0,
+            "outside_horizon_units": 0
+          }
+        ],
+        "comparison_scope": "Each proposal alone versus unchanged baseline; combined effects are separate and individual effects must not be summed.",
+        "costs_budget_supplier_caps_checked": false,
+        "allocation_optimized": false,
+        "source_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      }
+    }
+  ],
+  "purchase_capacity_constraint": null,
+  "source_documents_verified": false,
+  "unit_mapping_approved": false,
+  "procurement_execution_approved": false,
+  "expiry_outcome_measured": false,
+  "planning_values_changed": false,
+  "entered_snapshot": {
+    "schema_version": 1,
+    "classification": "entered_unverified_operating_snapshot",
+    "as_of": "2026-10-30",
+    "input_reference": "Synthetic native QA only; all units/stock/cost/demand are test assumptions",
+    "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+    "scope": {
+      "sector": "All",
+      "territory": "all"
+    },
+    "purchase_budget": 100,
+    "capacity_help": "Optional: add purchase_capacity_units (numeric whole number 0–1000000000) and capacity_unit_label at the snapshot root. Omit both for no cap; null is invalid and zero is a real zero cap. Every product unit_label must match the trimmed capacity_unit_label. Counts all proposed full-pack purchase units, excludes stock/expected receipts; no automatic conversion or verified physical storage. Ordinary planning capacity is separate.",
+    "products": [
+      {
+        "product": "SPEEDA",
+        "unit_label": "synthetic QA units",
+        "stock_total": 0,
+        "protected_reserve": 0,
+        "batches": [],
+        "receipts": [],
+        "horizon_end": "2026-10-30",
+        "demand_calendar": [
+          {
+            "date": "2026-10-30",
+            "units": 4
+          }
+        ],
+        "proposed_receipts": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01"
+          }
+        ],
+        "purchase_constraints": {
+          "units_per_pack": 2,
+          "pack_cost": 1,
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0,
+          "selection_max_packs": 2,
+          "selection_weight": 100
+        }
+      },
+      {
+        "product": "SHARJVAX",
+        "unit_label": "synthetic QA units",
+        "stock_total": 0,
+        "protected_reserve": 0,
+        "batches": [],
+        "receipts": [],
+        "horizon_end": "2026-10-30",
+        "demand_calendar": [
+          {
+            "date": "2026-10-30",
+            "units": 4
+          }
+        ],
+        "proposed_receipts": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01"
+          }
+        ],
+        "purchase_constraints": {
+          "units_per_pack": 2,
+          "pack_cost": 1,
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0,
+          "selection_max_packs": 2,
+          "selection_weight": 100
+        }
+      },
+      {
+        "product": "SEROALBUMIN",
+        "unit_label": "synthetic QA units",
+        "stock_total": 0,
+        "protected_reserve": 0,
+        "batches": [],
+        "receipts": [],
+        "horizon_end": "2026-10-30",
+        "demand_calendar": [
+          {
+            "date": "2026-10-30",
+            "units": 4
+          }
+        ],
+        "proposed_receipts": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01"
+          }
+        ],
+        "purchase_constraints": {
+          "units_per_pack": 2,
+          "pack_cost": 1,
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0,
+          "selection_max_packs": 2,
+          "selection_weight": 100
+        }
+      },
+      {
+        "product": "SHARJVAX 1500IU/0.7ML",
+        "unit_label": "synthetic QA units",
+        "stock_total": 0,
+        "protected_reserve": 0,
+        "batches": [],
+        "receipts": [],
+        "horizon_end": "2026-10-30",
+        "demand_calendar": [
+          {
+            "date": "2026-10-30",
+            "units": 4
+          }
+        ],
+        "proposed_receipts": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01"
+          }
+        ],
+        "purchase_constraints": {
+          "units_per_pack": 2,
+          "pack_cost": 1,
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0,
+          "selection_max_packs": 2,
+          "selection_weight": 100
+        }
+      },
+      {
+        "product": "MONOWEL 1G IV",
+        "unit_label": "synthetic QA units",
+        "stock_total": 0,
+        "protected_reserve": 0,
+        "batches": [],
+        "receipts": [],
+        "horizon_end": "2026-10-30",
+        "demand_calendar": [
+          {
+            "date": "2026-10-30",
+            "units": 4
+          }
+        ],
+        "proposed_receipts": [
+          {
+            "receipt_id": "synthetic_candidate",
+            "units": 2,
+            "expected_on": "2026-10-30",
+            "expires_on": "2099-01-01"
+          }
+        ],
+        "purchase_constraints": {
+          "units_per_pack": 2,
+          "pack_cost": 1,
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0,
+          "selection_max_packs": 2,
+          "selection_weight": 100
+        }
+      }
+    ]
+  },
+  "server_dated_plan_review": {
+    "status": "DATED_FIXED_PLAN_FEASIBLE",
+    "policy": "server_fixed_dated_plan_feasibility_v1",
+    "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+    "scope": {
+      "sector": "All",
+      "territory": "all"
+    },
+    "as_of": "2026-10-30",
+    "reviewed_on": "2026-10-30",
+    "input_reference": "Synthetic native QA only; all units/stock/cost/demand are test assumptions",
+    "budget_php": "100.00",
+    "spend_php": "5.00",
+    "rows": [
+      {
+        "product": "SPEEDA",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 1,
+        "spend_php": "1.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "SHARJVAX",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 1,
+        "spend_php": "1.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "SEROALBUMIN",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 1,
+        "spend_php": "1.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "SHARJVAX 1500IU/0.7ML",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 1,
+        "spend_php": "1.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "MONOWEL 1G IV",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 1,
+        "spend_php": "1.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 2,
+          "unmet_units": 2,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 2,
+              "unmet_units": 2,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      }
+    ],
+    "conflicts": [],
+    "purchase_capacity": null,
+    "constraints_checked": [
+      "shared_budget",
+      "whole_packs",
+      "supplier_caps",
+      "entered_aggregate_fulfillment_minimum",
+      "entered_absolute_projected_expiry_units"
+    ],
+    "objective_optimized": false,
+    "source_inputs_verified": false,
+    "procurement_execution_approved": false,
+    "expiry_outcome_measured": false
+  },
+  "server_dated_purchase_selection": {
+    "policy": "dated_finite_pack_selection_v1",
+    "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+    "scope": {
+      "sector": "All",
+      "territory": "all"
+    },
+    "as_of": "2026-10-30",
+    "reviewed_on": "2026-10-30",
+    "objective": "Maximize entered-weighted fulfillment fractions over positive-demand products; then minimize entered purchase spend",
+    "search_domain": [
+      {
+        "product": "SPEEDA",
+        "maximum_packs": 2,
+        "weight": 100,
+        "arrival": "2026-10-30",
+        "expiry": "2099-01-01"
+      },
+      {
+        "product": "SHARJVAX",
+        "maximum_packs": 2,
+        "weight": 100,
+        "arrival": "2026-10-30",
+        "expiry": "2099-01-01"
+      },
+      {
+        "product": "SEROALBUMIN",
+        "maximum_packs": 2,
+        "weight": 100,
+        "arrival": "2026-10-30",
+        "expiry": "2099-01-01"
+      },
+      {
+        "product": "SHARJVAX 1500IU/0.7ML",
+        "maximum_packs": 2,
+        "weight": 100,
+        "arrival": "2026-10-30",
+        "expiry": "2099-01-01"
+      },
+      {
+        "product": "MONOWEL 1G IV",
+        "maximum_packs": 2,
+        "weight": 100,
+        "arrival": "2026-10-30",
+        "expiry": "2099-01-01"
+      }
+    ],
+    "node_limit": 25000,
+    "prototype_snapshot": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-30",
+      "input_reference": "Synthetic native QA only; all units/stock/cost/demand are test assumptions",
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "purchase_budget": 100,
+      "capacity_help": "Optional: add purchase_capacity_units (numeric whole number 0–1000000000) and capacity_unit_label at the snapshot root. Omit both for no cap; null is invalid and zero is a real zero cap. Every product unit_label must match the trimmed capacity_unit_label. Counts all proposed full-pack purchase units, excludes stock/expected receipts; no automatic conversion or verified physical storage. Ordinary planning capacity is separate.",
+      "products": [
+        {
+          "product": "SPEEDA",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "SHARJVAX",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "SEROALBUMIN",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 2,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        }
+      ]
+    },
+    "source_inputs_verified": false,
+    "procurement_execution_approved": false,
+    "expiry_outcome_measured": false,
+    "purchase_capacity_constraint": null,
+    "scope_limit": "Only entered quantity bounds and one entered dated receipt slot per product; dates, suppliers and demand are not optimized.",
+    "status": "DATED_SELECTION_RESULT",
+    "proof_status": "optimal",
+    "nodes_visited": 16,
+    "rows": [
+      {
+        "product": "SPEEDA",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 2,
+        "spend_php": "2.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 4,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": null,
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 4,
+              "unmet_units": 0,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "SHARJVAX",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 2,
+        "spend_php": "2.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 4,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": null,
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 4,
+              "unmet_units": 0,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "SEROALBUMIN",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 2,
+        "spend_php": "2.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 4,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": null,
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 4,
+              "unmet_units": 0,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "SHARJVAX 1500IU/0.7ML",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 2,
+        "spend_php": "2.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 4,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": null,
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 4,
+              "unmet_units": 0,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      },
+      {
+        "product": "MONOWEL 1G IV",
+        "unit_label": "synthetic QA units",
+        "proposed_packs": 2,
+        "spend_php": "2.00",
+        "constraints": {
+          "units_per_pack": 2,
+          "pack_cost_php": "1.00",
+          "supplier_max_packs": 2,
+          "maximum_projected_expired_units": 0,
+          "minimum_fulfillment_pct": 0
+        },
+        "baseline": {
+          "demand_units": 4,
+          "fulfilled_units": 0,
+          "unmet_units": 4,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": "2026-10-30",
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 0,
+              "unmet_units": 4,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "candidate": {
+          "demand_units": 4,
+          "fulfilled_units": 4,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "first_unmet_date": null,
+          "daily": [
+            {
+              "date": "2026-10-30",
+              "demand_units": 4,
+              "fulfilled_units": 4,
+              "unmet_units": 0,
+              "projected_expired_units": 0,
+              "ending_units": 0
+            }
+          ]
+        },
+        "conflicts": []
+      }
+    ],
+    "conflicts": [],
+    "objective_numerator": "512000",
+    "certified_upper_bound_numerator": "512000",
+    "objective_denominator": "512000",
+    "weighted_fulfillment_pct": 100,
+    "upper_bound_pct": 100,
+    "absolute_gap_pp": 0,
+    "secondary_minimum_spend_proved": true,
+    "spend_php": "10.00",
+    "budget_php": "100.00",
+    "purchase_capacity": null,
+    "selected_snapshot": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-30",
+      "input_reference": "Synthetic native QA only; all units/stock/cost/demand are test assumptions",
+      "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "purchase_budget": 100,
+      "capacity_help": "Optional: add purchase_capacity_units (numeric whole number 0–1000000000) and capacity_unit_label at the snapshot root. Omit both for no cap; null is invalid and zero is a real zero cap. Every product unit_label must match the trimmed capacity_unit_label. Counts all proposed full-pack purchase units, excludes stock/expected receipts; no automatic conversion or verified physical storage. Ordinary planning capacity is separate.",
+      "products": [
+        {
+          "product": "SPEEDA",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 4,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "SHARJVAX",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 4,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "SEROALBUMIN",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 4,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "SHARJVAX 1500IU/0.7ML",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 4,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        },
+        {
+          "product": "MONOWEL 1G IV",
+          "unit_label": "synthetic QA units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [],
+          "receipts": [],
+          "horizon_end": "2026-10-30",
+          "demand_calendar": [
+            {
+              "date": "2026-10-30",
+              "units": 4
+            }
+          ],
+          "proposed_receipts": [
+            {
+              "receipt_id": "synthetic_candidate",
+              "units": 4,
+              "expected_on": "2026-10-30",
+              "expires_on": "2099-01-01"
+            }
+          ],
+          "purchase_constraints": {
+            "units_per_pack": 2,
+            "pack_cost": 1,
+            "supplier_max_packs": 2,
+            "maximum_projected_expired_units": 0,
+            "minimum_fulfillment_pct": 0,
+            "selection_max_packs": 2,
+            "selection_weight": 100
+          }
+        }
+      ]
+    },
+    "full_plan_verification_status": "DATED_FIXED_PLAN_FEASIBLE"
+  }
+}

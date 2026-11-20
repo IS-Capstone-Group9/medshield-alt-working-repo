@@ -73,12 +73,15 @@ export function renderUploadedDataTable(root: HTMLElement, state: CsvTableState)
   next.disabled = state.page >= pageCount || !filteredRows.length
 }
 
-export async function loadUploadedCsvTable(root: HTMLElement, file: File, state: CsvTableState) {
+export async function loadUploadedCsvTable(root: HTMLElement, file: File, state: CsvTableState, signal?: AbortSignal) {
   if (file.size > CSV_TABLE_MAX_BYTES) {
-    throw new Error('CSV is larger than the 10 MB table-view limit.')
+    const size = (file.size / (1024 * 1024)).toLocaleString('en-PH', { maximumFractionDigits: 2 })
+    throw new Error(`File size: ${size} MiB (${file.size.toLocaleString('en-PH')} bytes). Preview accepts up to 10 MiB. Keep the downloaded file or narrow the sales filters and download a smaller CSV.`)
   }
 
-  const records = parseCsvRecords(await file.text())
+  const content = await file.text()
+  signal?.throwIfAborted()
+  const records = parseCsvRecords(content)
   if (records.length < 2) throw new Error('CSV must contain a header and at least one data row.')
 
   const headers = records[0].map(normalizeCsvHeader)
@@ -122,4 +125,80 @@ export async function loadUploadedCsvTable(root: HTMLElement, file: File, state:
   if (fileLabel) fileLabel.textContent = `${file.name} - ${state.rows.length.toLocaleString()} rows`
 
   renderUploadedDataTable(root, state)
+}
+
+/** Inspect a local file separately from the Gold ledger and Databricks intake. */
+export function installLocalCsvPreview(root: HTMLElement) {
+  const ledger = root.querySelector('#salesDataEvidence')
+  if (!ledger) return () => {}
+
+  const panel = document.createElement('details')
+  panel.className = 'sales-evidence-details'
+  panel.innerHTML = `<summary>Preview a downloaded CSV</summary>
+    <div class="sales-evidence-body">
+      <p>Files stay in this browser. The preview is separate from the sales ledger and accepts files up to 10 MiB.</p>
+      <button type="button" id="localCsvLedger" class="sales-secondary-button">Return to sales transactions</button>
+      <div class="uploaded-data-field"><label for="localCsvFile">CSV file</label><input id="localCsvFile" type="file" accept=".csv,text/csv"></div>
+      <p id="uploadedDataStatus" role="status"></p>
+      <div id="localCsvResult" hidden>
+        <p id="uploadedDataFile"></p>
+        <div class="uploaded-data-toolbar">
+          <div class="uploaded-data-field"><label for="uploadedDataYear">Preview year</label><select id="uploadedDataYear"></select></div>
+          <div class="uploaded-data-field"><label for="uploadedDataSearch">Search preview</label><input id="uploadedDataSearch" type="search"></div>
+        </div>
+        <div class="uploaded-data-table-wrap" tabindex="0" role="region" aria-label="Local CSV preview"><table class="uploaded-data-table" id="uploadedDataTable"></table></div>
+        <div class="uploaded-data-pagination">
+          <button type="button" id="uploadedDataPrevious" class="uploaded-data-page-button">Previous preview page</button>
+          <span id="uploadedDataPage"></span>
+          <button type="button" id="uploadedDataNext" class="uploaded-data-page-button">Next preview page</button>
+        </div>
+      </div>
+    </div>`
+  ledger.after(panel)
+
+  const fileInput = panel.querySelector<HTMLInputElement>('#localCsvFile')!
+  const result = panel.querySelector<HTMLElement>('#localCsvResult')!
+  const status = panel.querySelector<HTMLElement>('#uploadedDataStatus')!
+  const year = panel.querySelector<HTMLSelectElement>('#uploadedDataYear')!
+  const search = panel.querySelector<HTMLInputElement>('#uploadedDataSearch')!
+  const state: CsvTableState = { fileName: '', headers: [], rows: [], selectedYear: 'all', search: '', page: 1 }
+  let request: AbortController | undefined
+  fileInput.onchange = async () => {
+    request?.abort()
+    const file = fileInput.files?.[0]
+    result.hidden = true
+    panel.querySelector('#uploadedDataTable')?.replaceChildren()
+    state.rows = []
+    status.textContent = ''
+    if (!file) return
+    const controller = new AbortController()
+    request = controller
+    status.textContent = 'Reading the local CSV…'
+    try {
+      await loadUploadedCsvTable(panel, file, state, controller.signal)
+      if (!controller.signal.aborted) result.hidden = false
+    } catch (error) {
+      if (!controller.signal.aborted) status.textContent = error instanceof Error ? error.message : 'The CSV could not be read.'
+    }
+  }
+  const applyFilters = () => {
+    state.search = search.value
+    state.selectedYear = year.value
+    state.page = 1
+    renderUploadedDataTable(panel, state)
+  }
+  year.onchange = applyFilters
+  search.oninput = applyFilters
+  for (const [id, delta] of [['uploadedDataPrevious', -1], ['uploadedDataNext', 1]] as const) {
+    panel.querySelector<HTMLButtonElement>('#' + id)!.onclick = () => {
+      state.page += delta
+      renderUploadedDataTable(panel, state)
+    }
+  }
+  panel.querySelector<HTMLButtonElement>('#localCsvLedger')!.onclick = () =>
+    root.querySelector<HTMLElement>('#salesDataTableWrap')?.focus()
+  return () => {
+    request?.abort()
+    panel.remove()
+  }
 }

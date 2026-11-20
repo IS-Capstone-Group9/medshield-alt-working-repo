@@ -1,0 +1,14 @@
+{
+  "synthetic_assumptions": true,
+  "products": 5,
+  "spend": 100,
+  "purchased_units": 20,
+  "api_chart_csv": true,
+  "input_change_clears_result": true,
+  "download": {
+    "filename": "medshield-allocation-scenario.csv",
+    "bytes": 5290,
+    "sha256": "82af4c101ea7a37bd5dbb0cf2e298671b160f1ca28a1e81b1c68f04e9f4b8ebb"
+  },
+  "no_procurement_execution": true
+}

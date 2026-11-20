@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: fixed review counts full proposed units and zero capacity without altering expiry semantics
+ok 1 - fixed review counts full proposed units and zero capacity without altering expiry semantics
+  ---
+  duration_ms: 14.1752
+  ...
+# Subtest: selection honors shared capacity, minimum and full dated readback
+ok 2 - selection honors shared capacity, minimum and full dated readback
+  ---
+  duration_ms: 9.184
+  ...
+# Subtest: capacity validation rejects missing/mixed labels and nonnumeric quantities
+ok 3 - capacity validation rejects missing/mixed labels and nonnumeric quantities
+  ---
+  duration_ms: 1.7974
+  ...
+# Subtest: node exhaustion retains a capacity-feasible incumbent and honest bounds
+ok 4 - node exhaustion retains a capacity-feasible incumbent and honest bounds
+  ---
+  duration_ms: 2.0537
+  ...
+# Subtest: all combinations agree with independent one-day-per-unit dated enumeration
+ok 5 - all combinations agree with independent one-day-per-unit dated enumeration
+  ---
+  duration_ms: 154.4448
+  ...
+# Subtest: server recomputes dated supply and exact cost without trusting supplied review flags
+ok 6 - server recomputes dated supply and exact cost without trusting supplied review flags
+  ---
+  duration_ms: 13.3388
+  ...
+# Subtest: shared budget and product supplier cap are hard fixed-plan checks
+ok 7 - shared budget and product supplier cap are hard fixed-plan checks
+  ---
+  duration_ms: 1.7484
+  ...
+# Subtest: short-lived or late stock fails explicit expiry and fulfillment constraints
+ok 8 - short-lived or late stock fails explicit expiry and fulfillment constraints
+  ---
+  duration_ms: 1.0618
+  ...
+# Subtest: whole pack, absent constraints, fractional cents and missing demand are rejected
+ok 9 - whole pack, absent constraints, fractional cents and missing demand are rejected
+  ---
+  duration_ms: 3.1186
+  ...
+# Subtest: source scope, duplicate products, future snapshot and missing acknowledgment fail
+ok 10 - source scope, duplicate products, future snapshot and missing acknowledgment fail
+  ---
+  duration_ms: 0.7324
+  ...
+# Subtest: unmodeled proposed arrivals reject; existing outside-horizon receipts are not consumed
+ok 11 - unmodeled proposed arrivals reject; existing outside-horizon receipts are not consumed
+  ---
+  duration_ms: 1.1444
+  ...
+# Subtest: expired and held batches cannot satisfy reserve or demand; input stays unchanged
+ok 12 - expired and held batches cannot satisfy reserve or demand; input stays unchanged
+  ---
+  duration_ms: 1.3899
+  ...
+# Subtest: null proposals, invalid references and nonnumeric snapshot quantities reject at the server boundary
+ok 13 - null proposals, invalid references and nonnumeric snapshot quantities reject at the server boundary
+  ---
+  duration_ms: 1.3682
+  ...
+# Subtest: dated quantity selection maximizes entered weighted fulfillment and rechecks full feasible plan
+ok 14 - dated quantity selection maximizes entered weighted fulfillment and rechecks full feasible plan
+  ---
+  duration_ms: 21.605
+  ...
+# Subtest: zero-node stop retains a feasible incumbent with honest primary bound and unproved secondary spend
+ok 15 - zero-node stop retains a feasible incumbent with honest primary bound and unproved secondary spend
+  ---
+  duration_ms: 3.3747
+  ...
+# Subtest: entered minimum coverage can prove infeasible under shared budget
+ok 16 - entered minimum coverage can prove infeasible under shared budget
+  ---
+  duration_ms: 5.8679
+  ...
+# Subtest: late arrivals cannot satisfy first-day demand even with a large budget
+ok 17 - late arrivals cannot satisfy first-day demand even with a large budget
+  ---
+  duration_ms: 2.203
+  ...
+# Subtest: scope is explicit: one slot, at most20 packs, supplier/quantity bounds and nonzero objective
+ok 18 - scope is explicit: one slot, at most20 packs, supplier/quantity bounds and nonzero objective
+  ---
+  duration_ms: 2.9178
+  ...
+# Subtest: secondary minimum spend avoids unnecessary packs with identical objective
+ok 19 - secondary minimum spend avoids unnecessary packs with identical objective
+  ---
+  duration_ms: 2.0191
+  ...
+# Subtest: selection leaves original receipt prototypes and their quantities unchanged
+ok 20 - selection leaves original receipt prototypes and their quantities unchanged
+  ---
+  duration_ms: 3.1503
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1398.5996

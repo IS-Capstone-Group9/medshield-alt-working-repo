@@ -1,0 +1,110 @@
+{
+  "status": "TECHNICAL_CLIENT_EXPLANATIONS_AND_MODEL_EVIDENCE_VERIFIED",
+  "checked_at": "2026-11-02T22:52:28.626388+08:00",
+  "git_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "branch": "medshield/update_03",
+  "environment": {
+    "os": "Windows",
+    "python": "3.13.3",
+    "node": "v22.14.0",
+    "target": "Existing localhost3000/5000, same project development processes preserved"
+  },
+  "files": {
+    "frontend/services/api/tournament-research.ts": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78",
+    "frontend/services/api/abc-research-panel.ts": "caed6c9f345748b7225ba3ca7fa2ae2c58360baca30b4ce06bc7bdf4934ee673",
+    "frontend/services/api/unit-research-panel.ts": "e0ce0bbaadfd0baca7af08abd52b32bfdc132354ff8e65bae32b3c187fa72da7",
+    "frontend/e2e/model-understanding.spec.ts": "184ce37fba38f3904061e5ec563e5d6971a18e7722cfef72ca6969c870ad76e0",
+    "docs/MODEL_EXPLAINER.md": "57dd0283b82e7e6adbd9d750f3fb22ec4177b9be0156d639b6c8662818d20fc8",
+    "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md": "7ef83f64d7c5ea40ef5d6efcd1ff6be4e05eafe44b3e3048548f9dfe54301762",
+    "docs/CURRENT_STATE.md": "5e8f3a798938ee62f9e4c57fe3edc55637b44fd1f210fd4bc6116a5f563693e3",
+    "docs/PREDICTIVE_OPERATIONS.md": "f57e48dda5336683635a6925778aa811ee13ff3c122d09be70bebd26ca0b1a02",
+    "docs/TESTING.md": "437229b78ba83cea2316a1c1f83a9988676063d5a6e1015b502a12dcad6719f6",
+    "services/analytics_service/company_accuracy_evidence.py": "bbe975bb09e6becd3b15377dd95487f6d92a09b06f30d718bc83ea6beda69428",
+    "services/analytics_service/jobs/run_company_accuracy_evidence.py": "09da764a9620af187001c867109b9d0f8634ca7a7a6a0eb562ca12d3f5302320",
+    "services/tests/test_company_accuracy_evidence.py": "de759b61877570f1ef7adddc786915de0ec805100633be3a9f625a7b4f186cd7",
+    "services/analytics_service/abc_accuracy_evidence.py": "815ac69a83f00b785db014349d4144570879fc94eb381d57fb526b622430b966",
+    "services/analytics_service/jobs/run_abc_accuracy_evidence.py": "72fddd04994a74e4c10480ba1d0568a36c7accd813a2b818c38c52a51f1bf3aa",
+    "services/tests/test_abc_accuracy_evidence.py": "6616833bc5d1677bd7ac920b668c08757b234f7cb255f5827600323ae20ff258",
+    "services/analytics_service/unit_accuracy_evidence.py": "c879bd1963aad1904803dc31f96c50be001a53ecd29c5c8b27baf5c66ac7da9d",
+    "services/analytics_service/jobs/run_unit_accuracy_evidence.py": "d570608abff65cf2b8987081004fa77380ed2ba13855acd43746fe800379ed4e",
+    "services/tests/test_unit_accuracy_evidence.py": "e9d9eafaace7b578d3040297a7cc6fb4c47e82cab578de99e945e7f854d8f9f7"
+  },
+  "patch_sha256": "def9be6d685e9fbafaf3508ab3a1017b3628a37182e816d59a6d585a533fea5b",
+  "inherited_411_file_checkpoint": {
+    "matching": 408,
+    "changed": [
+      "frontend/services/api/abc-research-panel.ts",
+      "frontend/services/api/tournament-research.ts",
+      "frontend/services/api/unit-research-panel.ts"
+    ],
+    "missing": 0,
+    "inherited_tests_not_rerun": true
+  },
+  "checks": {
+    "company_python_tests": 12,
+    "abc_python_tests": 31,
+    "unit_python_tests": 9,
+    "python_tests_total_final_scopes": 52,
+    "company_independent_checks": 6671,
+    "abc_independent_checks": 30764,
+    "unit_independent_checks": 400,
+    "playwright_tests": 5,
+    "playwright_fixture_tests": 3,
+    "playwright_authenticated_live_flows": 2,
+    "panel_viewport_checks": 15,
+    "frontend_types": "PASS --noEmit --incremental false",
+    "frontend_full_lint": "PASS worker runtime snapshot",
+    "corrected_test_lint": "PASS",
+    "lifecycle_installer_configurations": 13,
+    "tournament_contract_views": 198,
+    "abc_contract_scopes": 60,
+    "whitespace": "PASS git -c core.whitespace=cr-at-eol diff --check",
+    "added_canonical_document_links": {
+      "checked": 14,
+      "missing": 0
+    }
+  },
+  "numerical_checks_scope": "Separate source-bound arithmetic recomputations; no blind future validation or operational acceptance.",
+  "runtime_changes": "Three response-derived explanations and unit source-event clearing; no analytical model or gateway change.",
+  "model_result": {
+    "company_point_accuracy_improved": false,
+    "company_interval_candidate_qualified": false,
+    "abc_improved": false,
+    "unit_mae_gain_vs_mean6_percent_by_lead": {
+      "1": 5.357142857142857,
+      "3": 4.0
+    },
+    "unit_beats_strongest_original_baseline": false,
+    "overall_accuracy_goal_achieved": false,
+    "selected_models_changed": false,
+    "warehouse_writes": 0,
+    "publication_or_activation_approved": false
+  },
+  "review_mode": "Worker company/ABC/frontend self-review plus independent numerical calculations; separate read-only unit review by analytics worker; root integration self-review and actual live browser checks.",
+  "root_test_corrections": [
+    "Open optional unit chart before selecting its method",
+    "Observe rendered navigation geometry and responsive transitions; do not infer visibility from stale state or assumed breakpoints"
+  ],
+  "retained_failed_attempts": [
+    "client_ui/live-initial",
+    "client_ui/verified-browser (interrupted)",
+    "client_ui/root-live-final",
+    "client_ui/root-layout-retry",
+    "client_ui/root-layout-final"
+  ],
+  "evidence": {
+    "final_browser": "client_ui/root-verified",
+    "layout": "client_ui/root-verified/model-understanding-live-e-3f4fa-ccess-and-narrow-screen-fit-chromium/layout-keyboard.json",
+    "failure_clearing": "client_ui/root-verified/model-understanding-live-p-b8276-odel-understanding-readouts-chromium/failure-clearing.json",
+    "company": "company/independent-verification.json",
+    "abc": "abc/independent-verification.json",
+    "unit": "unit/verification.json"
+  },
+  "limitations": [
+    "Actual attributable client understanding/tasks not_run; user delegated decisions rather than supplied comprehension evidence.",
+    "Native200% zoom, human assistive technology and broader hosted/real-role acceptance not verified.",
+    "New experiments use inspected retrospective histories; no new October snapshot or prospective issue.",
+    "Ten pre-existing historical local evidence links in the older walkthrough remain absent; all14 newly added canonical links resolve.",
+    "Point/model accuracy still needs improvement and no new candidate is promoted."
+  ]
+}

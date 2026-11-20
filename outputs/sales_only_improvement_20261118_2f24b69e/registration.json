@@ -1,0 +1,80 @@
+{
+  "frozen_at": "2026-11-18T12:45:19.514085+00:00",
+  "revision": "e2a256c376b38c21e6bea9f90e182debdc4e463b",
+  "identity": {
+    "files": {
+      "PROTOCOL.md": "460285906134987593f5f33817e496b8556fdd508f4dc892ddeb293ad93afa1d",
+      "models.py": "752297ee0f8f59d7a4c28f392c84c7d59150b470d9d019fcb3451d87e1325144",
+      "run.py": "b79e92e7286ba8d2577216466600b2f9fdbe988f66dc61f04940fdbe1a80c53a",
+      "test_models.py": "5fe833221d29221cb7530fd4274b32b0497126454d6293279a5c0a3a700899dd",
+      "verify.py": "f83daa4532722c2dbc78caf6b007bff154747239f4246491e28e48f959984ea5"
+    },
+    "capture_sha256": "5476783d091f75e3d88f23bd7088ade977516a4895d616d642f07ba9dedca905",
+    "protected": {
+      "outputs/retest_queue_20261112/run.py": "951d1dfedc500cc413d376f29551ab89546645eff7bc4950297649e614488f6d",
+      "outputs/retest_queue_20261112/addendum_r4_r5.py": "52b99f9f9a958065272a46180d9f159fba0f3644989a07b8faf70367b225b81c",
+      "outputs/theta_challenger_20261118/results.json": "6b7127365eeec7ded7261193ea46747f5adf2cf20eea76c42103bc692e6b875e",
+      "outputs/forecast_second_chance_20261118/results.json": "c576e84d82d77747905cf313d074bd5b1325f85f6583b837d972620ed163ca74"
+    },
+    "python": "3.13.3",
+    "numpy": "2.3.5",
+    "configs": [
+      {
+        "id": "recent_weighted_6",
+        "family": "Recent-weighted mean",
+        "kind": "weighted"
+      },
+      {
+        "id": "ses_0.2",
+        "family": "Exponential smoothing",
+        "kind": "ses",
+        "alpha": 0.2
+      },
+      {
+        "id": "ses_0.5",
+        "family": "Exponential smoothing",
+        "kind": "ses",
+        "alpha": 0.5
+      },
+      {
+        "id": "ses_0.8",
+        "family": "Exponential smoothing",
+        "kind": "ses",
+        "alpha": 0.8
+      },
+      {
+        "id": "bias_mean6_6",
+        "family": "Residual-corrected mean",
+        "kind": "bias",
+        "residual_window": 6
+      },
+      {
+        "id": "bias_mean6_12",
+        "family": "Residual-corrected mean",
+        "kind": "bias",
+        "residual_window": 12
+      },
+      {
+        "id": "local_ridge_1",
+        "family": "Local-scale Ridge",
+        "kind": "ridge",
+        "alpha": 1
+      },
+      {
+        "id": "local_ridge_10",
+        "family": "Local-scale Ridge",
+        "kind": "ridge",
+        "alpha": 10
+      },
+      {
+        "id": "local_ridge_100",
+        "family": "Local-scale Ridge",
+        "kind": "ridge",
+        "alpha": 100
+      }
+    ]
+  },
+  "historical_outcomes_already_inspected": true,
+  "new_candidate_settings": 9,
+  "future_validation_performed": false
+}

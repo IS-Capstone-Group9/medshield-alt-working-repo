@@ -1,0 +1,11 @@
+- alert:
+  - heading "Databricks data is unavailable" [level=1]
+  - paragraph: Source data could not be loaded. Charts and values are unavailable. Reload this page to retry, or contact the administrator if the problem continues.
+  - button "Retry loading dashboard"
+- button "Open Next.js Dev Tools":
+- button "Open issues overlay":
+  - generic: "0"
+  - generic: "1"
+  - generic: Issue
+- button "Collapse issues badge":
+- alert

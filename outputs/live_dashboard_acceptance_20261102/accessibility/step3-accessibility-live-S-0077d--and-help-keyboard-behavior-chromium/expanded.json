@@ -1,0 +1,122 @@
+[
+  {
+    "width": 1440,
+    "id": "products",
+    "expanded": 11,
+    "regions": 3,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">",
+            "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "id": "forecast",
+    "expanded": 23,
+    "regions": 4,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">",
+            "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 824,
+    "id": "products",
+    "expanded": 25,
+    "regions": 3,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">",
+            "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 824,
+    "id": "forecast",
+    "expanded": 2,
+    "regions": 4,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">",
+            "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "id": "products",
+    "expanded": 25,
+    "regions": 3,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">",
+            "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "id": "forecast",
+    "expanded": 0,
+    "regions": 4,
+    "violations": [
+      {
+        "id": "definition-list",
+        "nodes": [
+          {
+            "target": [
+              "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings"
+            ],
+            "html": "<dl class=\"analytics-output-hub__readings\">",
+            "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -77,7 +77,8 @@ test('all nine pages show truthful companions before source readiness, including
   for (const name of ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'data', 'sales-data', 'weather-validation']) {
     await activate(page, name)
     const hub = page.locator('[data-analytics-tab="' + name + '"]')
-    await expect(hub.locator('dd').first()).toHaveText('Loading (can take up to a minute)')
+    if (['inventory', 'forecast'].includes(name)) await expect(hub.locator('dd')).toHaveCount(0)
+    else await expect(hub.locator('dd').first()).toHaveText('Loading (can take up to a minute)')
     await hub.locator('.analytics-output-hub__menu > summary').click()
     await expect(hub.getByRole('button', { name: 'Download displayed summary' })).toBeDisabled()
     await expect(hub.locator('button:not(:disabled)')).toHaveCount(0)
@@ -133,20 +134,22 @@ test('glossary explains key terms and pending panel exports remain disabled', as
   await activate(page, 'forecast')
   await page.evaluate(() => {
     document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready'
-    document.querySelector('#forecastTakeaway')!.textContent = 'Loading (can take up to a minute)'
+    document.querySelector('#forecastUseSummary')!.textContent = 'Loading (can take up to a minute)'
   })
   const hub = page.locator('[data-analytics-tab="forecast"]')
   await hub.locator('.analytics-output-hub__menu > summary').click()
   await expect(hub.getByRole('button', {name: 'Download displayed summary'})).toBeDisabled()
   await expect(hub.locator('.analytics-output-hub__export-note')).toContainText('Exports disabled while source evidence loads')
-  await hub.getByText('How to interpret these outputs', {exact: true}).click()
-  await hub.getByRole('link', {name: 'Read key terms'}).click()
-  await expect(hub.locator('#analyticsGlossary-forecast')).toHaveAttribute('open', '')
+  await page.keyboard.press('Escape')
+  await hub.getByText('Help', {exact: true}).click()
+  await expect(hub.locator('#analyticsGlossary-forecast')).toBeVisible()
   for (const term of ['Exclude Contracts:', 'WAPE:', 'Bias:', 'Approval pending:', 'Last observed value:']) {
     await expect(hub.getByText(term, {exact: true})).toBeVisible()
   }
   await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'unavailable' })
-  await expect(hub.locator('dd').first()).toHaveText('Source unavailable. Reload to retry.')
+  await expect(hub.locator('dd')).toHaveCount(0)
+  await hub.locator('.analytics-output-hub__menu > summary').click()
+  await expect(hub.getByRole('button', { name: 'Download displayed summary' })).toBeDisabled()
 })
 
 test('a finding inside a closed section is not reported as displayed, but its export still works', async ({ page }) => {
@@ -167,7 +170,7 @@ test('a finding inside a closed section is not reported as displayed, but its ex
   await expect(hub.locator('dd').first()).toContainText('₱0')
 })
 
-test('the Forecast evaluation scope stays in the header while its method note is closed', async ({ page }) => {
+test('Forecast summary leaves collapsed evaluation notes out and keeps findings in the task', async ({ page }) => {
   await setup(page)
   await activate(page, 'forecast')
   await page.evaluate(() => {
@@ -179,15 +182,21 @@ test('the Forecast evaluation scope stays in the header while its method note is
     closed.append(scope)
   })
   const hub = page.locator('[data-analytics-tab="forecast"]')
-  await expect(hub.locator('[data-analytics-readout="Evaluation scope"]')).toHaveText('Protocol: fixed_origin_multi_step')
+  await expect(hub.locator('dd')).toHaveCount(0)
+  await hub.locator('.analytics-output-hub__menu > summary').click()
+  const pending = page.waitForEvent('download')
+  await hub.getByRole('button', { name: 'Download displayed summary' }).click()
+  const summary = JSON.parse(fs.readFileSync((await (await pending).path())!, 'utf8'))
+  expect(summary.displayed_readouts.map((row: { label: string }) => row.label)).toEqual(['Result'])
+  expect(JSON.stringify(summary)).not.toContain('Protocol: fixed_origin_multi_step')
 })
 
-test('header popovers and the export menu close predictably', async ({ page }) => {
+test('header Help and the export menu close predictably', async ({ page }) => {
   await setup(page)
   await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready' })
   const hub = page.locator('[data-analytics-tab="overview"]')
-  const help = hub.locator('.analytics-output-hub__more > details').first()
-  const helpTitle = hub.getByText('How to interpret these outputs', { exact: true })
+  const help = hub.locator('.analytics-output-hub__help')
+  const helpTitle = hub.getByText('Help', { exact: true })
   const menu = hub.locator('.analytics-output-hub__menu')
   await helpTitle.click()
   await page.keyboard.press('Escape')
@@ -269,6 +278,18 @@ test('reinstallation and disposal remove styles, companions and stale callbacks'
   await setup(page)
   await page.evaluate(() => {
     const app = window as any
+    app.disposeOutputHub()
+    const guide = document.createElement('details')
+    guide.dataset.analyticsReading = 'overview'
+    guide.innerHTML = '<summary><span class="analytics-reading-guide__types">Observed</span><span class="analytics-reading-guide__limit">Limit: missing is not zero.</span><span class="analytics-reading-guide__more">About this page</span></summary><p>Original page explanation.</p>'
+    document.querySelector('#page-overview')!.prepend(guide)
+    app.disposeOutputHub = app.outputHubModule.installAnalyticsOutputHub(document.querySelector('.medshield-root'))
+  })
+  const integratedGuide = page.locator('[data-analytics-tab="overview"] > [data-analytics-reading]')
+  await expect(integratedGuide.locator('.analytics-reading-guide__limit')).toBeVisible()
+  await expect(integratedGuide.locator('.analytics-reading-guide__more')).toHaveText('Help')
+  await page.evaluate(() => {
+    const app = window as any
     app.oldDispose = app.disposeOutputHub
     app.disposeOutputHub = app.outputHubModule.installAnalyticsOutputHub(document.querySelector('.medshield-root'))
     app.oldDispose()
@@ -278,6 +299,11 @@ test('reinstallation and disposal remove styles, companions and stale callbacks'
   await page.evaluate(() => { (window as any).disposeOutputHub(); document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready' })
   await expect(page.locator('.analytics-output-hub')).toHaveCount(0)
   await expect(page.locator('[data-analytics-output-style]')).toHaveCount(0)
+  const restoredGuide = page.locator('#page-overview > [data-analytics-reading]')
+  await expect(restoredGuide.locator('.analytics-reading-guide__more')).toHaveText('About this page')
+  await expect(restoredGuide.locator('p')).toHaveText('Original page explanation.')
+  await expect(restoredGuide.locator('summary')).not.toHaveAttribute('aria-label')
+  await expect(restoredGuide).not.toHaveAttribute('open', '')
   expect(await page.evaluate(() => (window as any).blobCreates)).toBe(0)
 })
 
@@ -289,7 +315,8 @@ for (const width of [1440, 824, 390]) {
     for (const name of ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'data', 'sales-data', 'weather-validation']) {
       await activate(page, name)
       const hub = page.locator('[data-analytics-tab="' + name + '"]')
-      await expect(hub.locator('dd').first()).toContainText('Fixture')
+      if (['inventory', 'forecast'].includes(name)) await expect(hub.locator('dd')).toHaveCount(0)
+      else await expect(hub.locator('dd').first()).toContainText('Fixture')
       const boxes = await hub.locator('button').evaluateAll(nodes => nodes.map(node => {
         const box = node.getBoundingClientRect()
         return { left: box.left, right: box.right, height: box.height }

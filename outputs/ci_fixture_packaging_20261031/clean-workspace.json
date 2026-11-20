@@ -1,0 +1,9 @@
+{
+  "workspace": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-fixtures-clean-vg7fx3pc",
+  "source": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+  "tracked_files_copied_without_outputs": 1490,
+  "new_source_and_fixture_files_copied": 11,
+  "outputs_present_before_restore": false,
+  "dependencies": "existing installed node_modules linked; no application output or environment links",
+  "credentials_copied": false
+}

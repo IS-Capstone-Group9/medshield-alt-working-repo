@@ -1,0 +1,8 @@
+{
+  "status": "NATIVE_CONTINUATION_UNAVAILABLE",
+  "fresh_check": "Local browser use is disabled in Work settings",
+  "available_before_interruption": true,
+  "final_repaired_native_scope_verified": false,
+  "fresh_native_draft_or_download_verified": false,
+  "bypass_attempted": false
+}

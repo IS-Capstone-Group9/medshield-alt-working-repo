@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-02T00:34:55.615928+08:00",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "scope": "Dirty working tree; isolated browser fixtures, not live warehouse verification",
+  "sha256": {
+    "frontend/services/api/overview-analytics-runtime.ts": "ecd7e7e509a67b4e52a0b7562e3bd41030ca21ebca69b1ab63be9ca21699902a",
+    "frontend/services/api/dashboard-interactions.ts": "247ad61c9596d6c49e6709912ff36f04b82b1ee639431c0d90abb0b6d0a5db9b",
+    "frontend/e2e/overview-analytics-sections.spec.ts": "6c8167c892e7982bf1fc2e223089ef61c4f56f424fe591e52ecf38ec9319b71f",
+    "frontend/services/api/forecast-validation-runtime.ts": "79ff2a726271e9dde7c0e74535b1d47d72de8de13c6e9ea42e818d8017fc6b4e",
+    "docs/DESCRIPTIVE_ANALYTICS_LOGIC.md": "961b82132de0db943958883dd111f651cc711189d4e4455314977bda75e032e3"
+  }
+}

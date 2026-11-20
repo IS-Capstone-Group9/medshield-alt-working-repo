@@ -1,0 +1,886 @@
+{
+  "prepared_at": "2026-11-02T23:01:55.645500+08:00",
+  "timezone": "Asia/Manila",
+  "output_pdf": "output/pdf/MedShield_Objectives_Comparison_and_System_Storyline_Corrected_2026-11-02.pdf",
+  "pdf_sha256": "4c42be746f0abdb23c3b0f5e3ef8d70ed84a2cd17428f715a3f2b6a18ad499db",
+  "generator_sha256": "84f6b5ed09693098684f98a49f8de8abcf538f8c6b5a7537667203e4e4a19a05",
+  "data": {
+    "objectives": [
+      "To analyze MedShield’s recorded sales performance from 2017 to September 2026 using financial summaries, matched-period year-over-year comparisons, and STL decomposition where sufficient historical data are available, to identify sales trends, seasonal patterns, and differences across supported delivery areas through the Sales Diagnostic module.",
+      "To identify products and delivery areas that warrant commercial review using recorded sales, revenue contribution, matched-period growth, Pareto analysis, and descriptive ABC classification, supported by a comparative evaluation of baseline and XGBoost ABC classifiers through the Product and Area Prioritization modules.",
+      "To evaluate the forecasting performance of baseline and selected statistical and machine-learning models on supported sales series and a documented product-unit pilot using time-ordered historical evaluation, error metrics, and external variables where valid data are available, and to present the results and limitations through the Forecast Modeling module.",
+      "To develop and evaluate procurement planning scenarios using explicitly entered inventory, demand, cost, lead-time, and expiry assumptions through EOQ, ROP, weighted integer-pack allocation, and dated supply-feasibility checks, to compare budget use, demand coverage, and potential expiry exposure through the Prescriptive Planning module.",
+      "To integrate sales diagnostics, product prioritization, area prioritization, forecast evaluation, and prescriptive planning into a decision-support dashboard that provides filters, source provenance, data-availability notices, exportable results, and evidence-based review recommendations to support MedShield’s sales and inventory planning."
+    ],
+    "forecast": [
+      {
+        "stage": "development",
+        "lead_months": "1",
+        "selected_model": "mean_6",
+        "reference": "mean_6",
+        "n": "19",
+        "reference_wape": "71.66092835870259",
+        "selected_wape": "71.66092835870259",
+        "relative_mae_reduction_pct": "0.0",
+        "selected_normalized_bias": "2.830701681508389",
+        "best_reference_by_stage": "mean_6",
+        "best_reference_wape": "71.66092835870259",
+        "mean6_wape": "71.66092835870259"
+      },
+      {
+        "stage": "retrospective_audit",
+        "lead_months": "1",
+        "selected_model": "mean_6",
+        "reference": "mean_6",
+        "n": "7",
+        "reference_wape": "58.22912733637608",
+        "selected_wape": "58.22912733637608",
+        "relative_mae_reduction_pct": "0.0",
+        "selected_normalized_bias": "-37.66055608608403",
+        "best_reference_by_stage": "seasonal_naive",
+        "best_reference_wape": "58.10286094471343",
+        "mean6_wape": "58.22912733637608"
+      },
+      {
+        "stage": "inspected_extension",
+        "lead_months": "1",
+        "selected_model": "mean_6",
+        "reference": "mean_6",
+        "n": "4",
+        "reference_wape": "56.52957367806436",
+        "selected_wape": "56.52957367806436",
+        "relative_mae_reduction_pct": "0.0",
+        "selected_normalized_bias": "-26.352080217418937",
+        "best_reference_by_stage": "mean_6",
+        "best_reference_wape": "56.52957367806436",
+        "mean6_wape": "56.52957367806436"
+      },
+      {
+        "stage": "development",
+        "lead_months": "3",
+        "selected_model": "bias_w24",
+        "reference": "seasonal_naive",
+        "n": "19",
+        "reference_wape": "103.14722041856932",
+        "selected_wape": "65.09679852544228",
+        "relative_mae_reduction_pct": "36.88943021316445",
+        "selected_normalized_bias": "-6.414202687022887",
+        "best_reference_by_stage": "mean_3",
+        "best_reference_wape": "68.41282620301116",
+        "mean6_wape": "80.51780137770703"
+      },
+      {
+        "stage": "retrospective_audit",
+        "lead_months": "3",
+        "selected_model": "bias_w24",
+        "reference": "seasonal_naive",
+        "n": "7",
+        "reference_wape": "63.97293878605527",
+        "selected_wape": "59.72384290132494",
+        "relative_mae_reduction_pct": "6.642020775285296",
+        "selected_normalized_bias": "-59.72384290132494",
+        "best_reference_by_stage": "last_value",
+        "best_reference_wape": "39.844752310603006",
+        "mean6_wape": "52.837175361407205"
+      },
+      {
+        "stage": "inspected_extension",
+        "lead_months": "3",
+        "selected_model": "bias_w24",
+        "reference": "seasonal_naive",
+        "n": "4",
+        "reference_wape": "48.81319729292242",
+        "selected_wape": "32.65013901487156",
+        "relative_mae_reduction_pct": "33.112066355863135",
+        "selected_normalized_bias": "-28.00671679858938",
+        "best_reference_by_stage": "mean_6",
+        "best_reference_wape": "33.648015765388074",
+        "mean6_wape": "33.648015765388074"
+      },
+      {
+        "stage": "development",
+        "lead_months": "6",
+        "selected_model": "bias_w12",
+        "reference": "seasonal_naive",
+        "n": "19",
+        "reference_wape": "101.45528698115723",
+        "selected_wape": "70.08778979115546",
+        "relative_mae_reduction_pct": "30.917557993628776",
+        "selected_normalized_bias": "-6.802717302020812",
+        "best_reference_by_stage": "mean_6",
+        "best_reference_wape": "96.54701448725743",
+        "mean6_wape": "96.54701448725743"
+      },
+      {
+        "stage": "retrospective_audit",
+        "lead_months": "6",
+        "selected_model": "bias_w12",
+        "reference": "seasonal_naive",
+        "n": "7",
+        "reference_wape": "68.92446924424233",
+        "selected_wape": "57.48804050432231",
+        "relative_mae_reduction_pct": "16.59269757942369",
+        "selected_normalized_bias": "-57.48804050432231",
+        "best_reference_by_stage": "mean_3",
+        "best_reference_wape": "48.299201953723816",
+        "mean6_wape": "58.15977403902734"
+      },
+      {
+        "stage": "inspected_extension",
+        "lead_months": "6",
+        "selected_model": "bias_w12",
+        "reference": "seasonal_naive",
+        "n": "4",
+        "reference_wape": "53.21520209332092",
+        "selected_wape": "40.26560799614459",
+        "relative_mae_reduction_pct": "24.33438864794172",
+        "selected_normalized_bias": "-40.26560799614459",
+        "best_reference_by_stage": "seasonal_naive",
+        "best_reference_wape": "53.21520209332092",
+        "mean6_wape": "56.7922851938451"
+      }
+    ],
+    "validation": [
+      {
+        "stage": "development_validation",
+        "model_id": "majority",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 83,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            28
+          ],
+          [
+            0,
+            0,
+            44
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 11,
+            "predicted": 0
+          },
+          "B": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 28,
+            "predicted": 0
+          },
+          "C": {
+            "precision": 0.5301204819277109,
+            "recall": 1.0,
+            "f1": 0.6929133858267716,
+            "support": 44,
+            "predicted": 83
+          }
+        },
+        "macro_f1": 0.23097112860892388,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.3333333333333333,
+        "accuracy": 0.5301204819277109
+      },
+      {
+        "stage": "development_validation",
+        "model_id": "prior_abc",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 83,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            6,
+            1,
+            4
+          ],
+          [
+            2,
+            5,
+            21
+          ],
+          [
+            0,
+            5,
+            39
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.75,
+            "recall": 0.5454545454545454,
+            "f1": 0.631578947368421,
+            "support": 11,
+            "predicted": 8
+          },
+          "B": {
+            "precision": 0.45454545454545453,
+            "recall": 0.17857142857142858,
+            "f1": 0.2564102564102564,
+            "support": 28,
+            "predicted": 11
+          },
+          "C": {
+            "precision": 0.609375,
+            "recall": 0.8863636363636364,
+            "f1": 0.7222222222222222,
+            "support": 44,
+            "predicted": 64
+          }
+        },
+        "macro_f1": 0.5367371420002999,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.5367965367965367,
+        "accuracy": 0.6024096385542169
+      },
+      {
+        "stage": "development_validation",
+        "model_id": "portfolio_xgb_d2_ordinary",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 83,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            1,
+            5
+          ],
+          [
+            1,
+            3,
+            24
+          ],
+          [
+            0,
+            0,
+            44
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.8333333333333334,
+            "recall": 0.45454545454545453,
+            "f1": 0.5882352941176471,
+            "support": 11,
+            "predicted": 6
+          },
+          "B": {
+            "precision": 0.75,
+            "recall": 0.10714285714285714,
+            "f1": 0.1875,
+            "support": 28,
+            "predicted": 4
+          },
+          "C": {
+            "precision": 0.6027397260273972,
+            "recall": 1.0,
+            "f1": 0.7521367521367521,
+            "support": 44,
+            "predicted": 73
+          }
+        },
+        "macro_f1": 0.5092906820847998,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.5205627705627706,
+        "accuracy": 0.6265060240963856
+      }
+    ],
+    "later_scores": [
+      {
+        "stage": "partial_2026_extension",
+        "model_id": "prior_abc",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 210,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            4,
+            1,
+            20
+          ],
+          [
+            2,
+            1,
+            42
+          ],
+          [
+            1,
+            2,
+            137
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.5714285714285714,
+            "recall": 0.16,
+            "f1": 0.25,
+            "support": 25,
+            "predicted": 7
+          },
+          "B": {
+            "precision": 0.25,
+            "recall": 0.022222222222222223,
+            "f1": 0.04081632653061224,
+            "support": 45,
+            "predicted": 4
+          },
+          "C": {
+            "precision": 0.6884422110552764,
+            "recall": 0.9785714285714285,
+            "f1": 0.8082595870206489,
+            "support": 140,
+            "predicted": 199
+          }
+        },
+        "macro_f1": 0.3663586378504204,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.3869312169312169,
+        "accuracy": 0.6761904761904762
+      },
+      {
+        "stage": "partial_2026_extension",
+        "model_id": "xgb_depth_2",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 210,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            4,
+            1,
+            20
+          ],
+          [
+            2,
+            1,
+            42
+          ],
+          [
+            1,
+            2,
+            137
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.5714285714285714,
+            "recall": 0.16,
+            "f1": 0.25,
+            "support": 25,
+            "predicted": 7
+          },
+          "B": {
+            "precision": 0.25,
+            "recall": 0.022222222222222223,
+            "f1": 0.04081632653061224,
+            "support": 45,
+            "predicted": 4
+          },
+          "C": {
+            "precision": 0.6884422110552764,
+            "recall": 0.9785714285714285,
+            "f1": 0.8082595870206489,
+            "support": 140,
+            "predicted": 199
+          }
+        },
+        "macro_f1": 0.3663586378504204,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.3869312169312169,
+        "accuracy": 0.6761904761904762
+      },
+      {
+        "stage": "retrospective_test_2025",
+        "model_id": "prior_abc",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 140,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            3,
+            8
+          ],
+          [
+            5,
+            2,
+            31
+          ],
+          [
+            2,
+            6,
+            75
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.5333333333333333,
+            "recall": 0.42105263157894735,
+            "f1": 0.47058823529411764,
+            "support": 19,
+            "predicted": 15
+          },
+          "B": {
+            "precision": 0.18181818181818182,
+            "recall": 0.05263157894736842,
+            "f1": 0.08163265306122448,
+            "support": 38,
+            "predicted": 11
+          },
+          "C": {
+            "precision": 0.6578947368421053,
+            "recall": 0.9036144578313253,
+            "f1": 0.7614213197969543,
+            "support": 83,
+            "predicted": 114
+          }
+        },
+        "macro_f1": 0.4378807360507655,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.4590995561192137,
+        "accuracy": 0.6071428571428571
+      },
+      {
+        "stage": "retrospective_test_2025",
+        "model_id": "xgb_depth_2",
+        "cohort": "all",
+        "coverage_of_stage": 1.0,
+        "samples": 140,
+        "class_order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "confusion_matrix": [
+          [
+            6,
+            3,
+            10
+          ],
+          [
+            2,
+            3,
+            33
+          ],
+          [
+            0,
+            3,
+            80
+          ]
+        ],
+        "per_class": {
+          "A": {
+            "precision": 0.75,
+            "recall": 0.3157894736842105,
+            "f1": 0.4444444444444444,
+            "support": 19,
+            "predicted": 8
+          },
+          "B": {
+            "precision": 0.3333333333333333,
+            "recall": 0.07894736842105263,
+            "f1": 0.1276595744680851,
+            "support": 38,
+            "predicted": 9
+          },
+          "C": {
+            "precision": 0.6504065040650406,
+            "recall": 0.963855421686747,
+            "f1": 0.7766990291262136,
+            "support": 83,
+            "predicted": 123
+          }
+        },
+        "macro_f1": 0.4496010160129144,
+        "macro_f1_defined_classes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "balanced_accuracy": 0.45286408793067,
+        "accuracy": 0.6357142857142857
+      }
+    ],
+    "stl_fitted_segments": [
+      {
+        "area": "QUEZON",
+        "start": "2020-06",
+        "end": "2026-09",
+        "months": 76,
+        "max_reconstruction_error_php": 4.656612873077393e-10,
+        "trend_strength": 0.043120525477110205,
+        "seasonal_strength": 0.0
+      },
+      {
+        "area": "BATANGAS",
+        "start": "2020-01",
+        "end": "2026-09",
+        "months": 81,
+        "max_reconstruction_error_php": 2.9103830456733704e-11,
+        "trend_strength": 0.6366890722994649,
+        "seasonal_strength": 0.07369249186228954
+      },
+      {
+        "area": "CAVITE PROVINCE",
+        "start": "2020-01",
+        "end": "2023-02",
+        "months": 38,
+        "max_reconstruction_error_php": 1.4551915228366852e-11,
+        "trend_strength": 0.5631060677945985,
+        "seasonal_strength": 0.29851805625682903
+      }
+    ],
+    "concentration_cases": 30,
+    "top5_share": 42.192263789208646,
+    "pareto": {
+      "A": {
+        "groups": 361,
+        "revenue_share": 79.95542049655866
+      },
+      "B": {
+        "groups": 793,
+        "revenue_share": 15.041637731829917
+      },
+      "C": {
+        "groups": 2990,
+        "revenue_share": 5.002941771611426
+      }
+    },
+    "pareto_groups": 4144,
+    "tournament_recipes": 22,
+    "tournament_attempts": 1980,
+    "tournament_supported": 1170,
+    "unavailable_recipes": 9,
+    "checklist_earned": 25,
+    "checklist_possible": 25,
+    "next_dependency": "^16.4.2"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Original proposal objectives",
+      "locator_and_limit": "Viewer pages 11-12, section 1.3.2. Original-column entries are summaries; original commitments are retained.",
+      "files": [
+        {
+          "path": "references/CapstonePaper_1.pdf",
+          "sha256": "4c40147be0de0563e2a58bc0210c0a13cf850bf1382577fff497422b44ebe862"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Proposed objective and chapter alignment",
+      "locator_and_limit": "Section 3 supplies the five proposed objectives. This is a conditional companion, not an approved amendment.",
+      "files": [
+        {
+          "path": "docs/chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md",
+          "sha256": "76afd8c79e3a6aee51c88bc7cc9f527ccd02655e3989a79bb21dd8611d7d01fa"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Objective evidence and decision gates",
+      "locator_and_limit": "Current proposed-checklist closeout and original acceptance gates. Technical credit is separate from original acceptance and impact.",
+      "files": [
+        {
+          "path": "docs/OBJECTIVE_EVIDENCE_REGISTER.md",
+          "sha256": "727722ce89cf84fe001dad2b6e3d841e62ba83909bf3d76e780dd3a82fe9ef95"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Runtime architecture and decisions",
+      "locator_and_limit": "Runtime layers and decisions 001-007. Gold/gateway analytics, Supabase identity/audit and offline Python have distinct responsibilities.",
+      "files": [
+        {
+          "path": "docs/ARCHITECTURE.md",
+          "sha256": "092b21d5a1a13acea13e336c413bcfd771bde7b3750fab7c61cecddb8efdef13"
+        },
+        {
+          "path": "docs/DECISIONS.md",
+          "sha256": "d7b0c5d228cd6d1ed11a1af58b56864f21a4e364e799e9b92e7e3fa4c606d18f"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Supported delivery-area comparisons and STL",
+      "locator_and_limit": "Source identity, supported area/window matrix and series[].fitted_segments. Retrospective recorded-PHP findings; no disease causation or forecast activation.",
+      "files": [
+        {
+          "path": "outputs/delivery_area_20261102/README.md",
+          "sha256": "1ec07e0d952ced05106046745537153214b17ff83f6c1ee27e13813d40dc9d85"
+        },
+        {
+          "path": "outputs/delivery_area_20261102/stl-analysis.json",
+          "sha256": "b048eddb4de40a23596b8b1392f33dc86ca8b89ce9171b5c7b72fdc04f1dba1f"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "One-month forecast-error concentration",
+      "locator_and_limit": "Thirty mean-six cases; rank absolute_error_php and sum the largest five. Buyer/channel contributions do not establish tender causes.",
+      "files": [
+        {
+          "path": "outputs/forecast_error_concentration_20261101/README.md",
+          "sha256": "9b572f5fb958e865434f780d2335fc2e4d5d68555b4fdd8a93c57e153e6f30a0"
+        },
+        {
+          "path": "outputs/forecast_error_concentration_20261101/cases.csv",
+          "sha256": "4ef076d0108b29e9ca4ec7c308cd5a2fe114e437839e610b6faa13c55e18a4fb"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Origin-local forecast adaptation experiment",
+      "locator_and_limit": "Comparison rows by stage/lead and capped residual-correction branch. Inspected retrospective cohorts; selected research recipe is not runtime activation.",
+      "files": [
+        {
+          "path": "outputs/accuracy_improvement_20261031/README.md",
+          "sha256": "5f6c661f9b712992fc87b508e8b35e1698769a9add9e8f07b26186efeabff43a"
+        },
+        {
+          "path": "outputs/accuracy_improvement_20261031/selected-comparison.csv",
+          "sha256": "638c846f774bea08da67ec62d69fa66c71758162a0f8b0837f79133231bb9d3f"
+        },
+        {
+          "path": "outputs/accuracy_improvement_20261031/study/forecast-results.json",
+          "sha256": "09ee53098c45461e1c2094cf76b594a5e613906fdad269a479b117eb042cc9c8"
+        },
+        {
+          "path": "services/analytics_service/predictive/adaptive_ensemble.py",
+          "sha256": "9cbc4a7795ece0416a1966c6cd5af9d39af074498f2732003a7e7d6cb8360211"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Portfolio-feature ABC validation",
+      "locator_and_limit": "reports: development_validation / all, with matching model_id. Precision and recall must come from the same model and cohort.",
+      "files": [
+        {
+          "path": "outputs/accuracy_features_20261031/study/abc-results.json",
+          "sha256": "9140c5518b6266d3a1af50a69c98f55dfa84a38725134d22b2b63d1a793e3af4"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Separate later-window ABC comparator",
+      "locator_and_limit": "scores: cohort all in retrospective_test_2025 and partial_2026_extension. Separate frozen-recipe evaluation, no reselection or runtime replacement.",
+      "files": [
+        {
+          "path": "outputs/so2_closeout_20261102/README.md",
+          "sha256": "f702bea32682ea4b7233296dccb1bc65dbade2b3f9864ca3992137abc05e1398"
+        },
+        {
+          "path": "outputs/so2_closeout_20261102/results.json",
+          "sha256": "778766191a15929d98c3f04adebc0c61c0cfe55ef1b710b14a916d38446b953b"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Legacy draft Pareto population",
+      "locator_and_limit": "Aggregate revenue and abc_class over 4,144 recorded product groups. Window is not established by this CSV; do not relabel as current verified SKUs.",
+      "files": [
+        {
+          "path": "outputs/model_computation_start_20260623/descriptive_product_abc_pareto.csv",
+          "sha256": "ee0416ae01436599208bc63c69165d2781778d07dd86125c813db49cc3cdb0a4"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Registered sales-model tournament",
+      "locator_and_limit": "protocol, predictions and support. Registered recipes, successful predictions and unavailable recipes are different counts.",
+      "files": [
+        {
+          "path": "outputs/wp4_new_tournament_20261030/results.json",
+          "sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "EOQ and reorder-point scenario contract",
+      "locator_and_limit": "Method and decisions; entered reserve, fixed 365-day year and adjacent pack candidates. No estimated service probability or verified operating inputs.",
+      "files": [
+        {
+          "path": "outputs/inventory_policy_scenario_20261029/README.md",
+          "sha256": "e9a6d50c0e4f4bf3d2c81273998c40c55ce947ca277ffd45ff00a0b687af7675"
+        },
+        {
+          "path": "backend/src/inventoryPolicyScenario.ts",
+          "sha256": "f5d3e8ed59d44bec9708b4e559ecb4c3aba5b9ac177545ce93e83d8b138342f3"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Runtime weighted allocation and solver bounds",
+      "locator_and_limit": "Small TypeScript branch-and-bound allocator; separate offline MILP/parity evidence. A feasible result with an open gap is not a proved optimum.",
+      "files": [
+        {
+          "path": "outputs/weighted_allocation_20261029/README.md",
+          "sha256": "b03ebe7b9fa2c79b7d90769d7a3d22cc34c5402f41b97abeab8100f3646bee64"
+        },
+        {
+          "path": "outputs/wp9_solver_parity_20261030/README.md",
+          "sha256": "b10078f89b8f5980cec30a25a6483d10339b95a4808e79a9bacd64934032baaa"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Dated supply-feasibility scenarios",
+      "locator_and_limit": "Entered joint capacity, daily timeline and FEFO feasibility. Synthetic verification does not establish observed warehouse constraints or outcomes.",
+      "files": [
+        {
+          "path": "outputs/wp9_dated_capacity_20261030/README.md",
+          "sha256": "1ecb6a4e416f6daf3389d46712d6c9d6079dc1956023cacdd04de0f522c36ac6"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Short confirmed-label unit planning pilot",
+      "locator_and_limit": "Six-month BUPIRIGHT/HOSPITAL simulation, long assumed shelf lives and unobserved terminal-stock expiry. Actual company wastage target remains unverified.",
+      "files": [
+        {
+          "path": "outputs/wp11_unit_planning_pilot_20261030/README.md",
+          "sha256": "64515139851510f5ecd49673562dc0367ca1cfe9fc772d8ebf63436738ccdf2b"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Durable audit and privilege limits",
+      "locator_and_limit": "Durable audit contract and tamper_evident:false. A privileged operator can rewrite a hash chain; no immutable-sink guarantee is established.",
+      "files": [
+        {
+          "path": "docs/SECURITY.md",
+          "sha256": "fd1ca0bbc47fa2ab31ee17959fc9f3a3d850b4783fe691eee88358c3d46b987e"
+        },
+        {
+          "path": "backend/src/auditStore.ts",
+          "sha256": "ef6fd3668b0903506955a12f834c3024dbacf0d600305fc06da1c8c52cc18664"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "title": "Scoped final local integration evidence",
+      "locator_and_limit": "Dated local acceptance scope, manifests and provisional checklist. Historical checks are inherited here, not newly executed model or browser tests.",
+      "files": [
+        {
+          "path": "outputs/so5_acceptance_20261102/README.md",
+          "sha256": "3c6cbc812d22e02ea93fcc27e012122881237d4ae82b58f183f76704ae11b8ef"
+        },
+        {
+          "path": "outputs/so5_acceptance_20261102/updated-proposed-scorecard.json",
+          "sha256": "02747514b9e90b2dcbe7a1872362454d59a374612f08a22f948a21f944d7ae02"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "title": "Mock examples and package version",
+      "locator_and_limit": "Hardcoded EOQ, mocked cosine matrix and disease/typhoon examples do not establish live features. Package version identifies the frontend dependency.",
+      "files": [
+        {
+          "path": "services/analytics_service/jobs/test_all_models.py",
+          "sha256": "fc56181ce24784dedef5f9d2e7ae677eb1e9b229eb5f10772e6920d7bab85e1f"
+        },
+        {
+          "path": "frontend/package.json",
+          "sha256": "92df79f810008e584da746e525a3495315d8923a4c204dd68c733cef8a4b43d3"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "Correction findings and current model context",
+      "locator_and_limit": "Review R1-R12 and current dated model status. This revised document does not amend source/model/publication decisions.",
+      "files": [
+        {
+          "path": "outputs/objective_comparison_and_storyline_20261102/REVIEW_20261102.md",
+          "sha256": "a54a75c14e8f30a379b588b99c519851376c6f3ddc3eb8fc5192a1bdd0755d80"
+        },
+        {
+          "path": "docs/CURRENT_STATE.md",
+          "sha256": "5e8f3a798938ee62f9e4c57fe3edc55637b44fd1f210fd4bc6116a5f563693e3"
+        }
+      ]
+    }
+  ],
+  "historical_test_results": "inherited; not rerun for this document",
+  "source_model_approval_changed": false
+}

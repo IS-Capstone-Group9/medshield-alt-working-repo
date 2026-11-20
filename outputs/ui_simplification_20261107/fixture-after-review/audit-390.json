@@ -1,0 +1,826 @@
+[
+  {
+    "id": "overview",
+    "height": 3059,
+    "overflowX": 0,
+    "firstKpiTop": 908,
+    "firstChartTop": 1299,
+    "charts": 1,
+    "words": 304,
+    "longestParagraphs": [
+      {
+        "words": 17,
+        "text": "Source unavailable: Forecast evidence unavailable from Databricks Gold for the selected sc"
+      },
+      {
+        "words": 17,
+        "text": "Review the largest recorded changes and validate stock, supplier, lead-time and expiry inp"
+      },
+      {
+        "words": 15,
+        "text": "All · Recorded periods — Sales: 10/10 · Gross profit: 10/10 · Year coverage varies"
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        50
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        14.5,
+        1
+      ],
+      [
+        14.82,
+        4
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19.5,
+        1
+      ],
+      [
+        32,
+        1
+      ]
+    ],
+    "smallText": [
+      "11px summary.#"
+    ],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 0
+      },
+      {
+        "selector": ".kpi-card",
+        "value": 16
+      },
+      {
+        "selector": ".kpi-card",
+        "value": 18
+      },
+      {
+        "selector": ".kpi-card",
+        "value": 0
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 0
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "revenue",
+    "height": 2568,
+    "overflowX": 0,
+    "firstKpiTop": 888,
+    "firstChartTop": 1691,
+    "charts": 2,
+    "words": 212,
+    "longestParagraphs": [
+      {
+        "words": 14,
+        "text": "1 Jan 2017 – 30 Sep 2026 · Yearly · Latest recorded month: 2026-09"
+      },
+      {
+        "words": 11,
+        "text": "116 adjacent observed month pairs. Blue = increase; red = decrease."
+      },
+      {
+        "words": 11,
+        "text": "116 adjacent observed month pairs. Blue = increase; red = decrease."
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        11,
+        3
+      ],
+      [
+        12,
+        29
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        14.5,
+        2
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19.5,
+        2
+      ],
+      [
+        26,
+        3
+      ]
+    ],
+    "smallText": [
+      "11px summary.#"
+    ],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 20
+      },
+      {
+        "selector": ".kpi-card",
+        "value": 20
+      },
+      {
+        "selector": ".kpi-card",
+        "value": 22
+      },
+      {
+        "selector": ".kpi-card",
+        "value": 0
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "products",
+    "height": 2816,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": 1282,
+    "charts": 1,
+    "words": 390,
+    "longestParagraphs": [
+      {
+        "words": 17,
+        "text": "All Time · 2017–2026 YTD · Yearly · All · Recorded net sales: ₱47,040,000 across 32 names."
+      },
+      {
+        "words": 14,
+        "text": "1 Jan 2017 – 30 Sep 2026 · Yearly · Latest recorded month: 2026-09"
+      },
+      {
+        "words": 13,
+        "text": "ABC policy candidate — CEO approval pending. Source labels; product identities require rev"
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        10,
+        50
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        39
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        14.5,
+        2
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19.5,
+        2
+      ]
+    ],
+    "smallText": [
+      "11px summary.#",
+      "10px td.#"
+    ],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 12
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": "#filterBar",
+        "value": 12
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "territory",
+    "height": 1454,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": null,
+    "charts": 0,
+    "words": 175,
+    "longestParagraphs": [
+      {
+        "words": 17,
+        "text": "Original itemized sales · Contracts excluded · All buyers and products. Only confirmed del"
+      },
+      {
+        "words": 15,
+        "text": "Confirmed area review unavailable. Reload to retry; no legacy, local or demonstration valu"
+      },
+      {
+        "words": 14,
+        "text": "Sales follow-ups for up to three areas with positive net sales. Benefits are unmeasured."
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        12,
+        10
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15.21,
+        1
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19.5,
+        1
+      ],
+      [
+        21,
+        3
+      ]
+    ],
+    "smallText": [],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "forecast",
+    "height": 2249,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": 1244,
+    "charts": 1,
+    "words": 218,
+    "longestParagraphs": [
+      {
+        "words": 17,
+        "text": "Source unavailable: Forecast evidence unavailable from Databricks Gold for the selected sc"
+      },
+      {
+        "words": 17,
+        "text": "Source unavailable: Forecast evidence unavailable from Databricks Gold for the selected sc"
+      },
+      {
+        "words": 17,
+        "text": "Source unavailable: Forecast evidence unavailable from Databricks Gold for the selected sc"
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        12,
+        28
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        14.5,
+        1
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        20,
+        4
+      ]
+    ],
+    "smallText": [],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "inventory",
+    "height": 2501,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": null,
+    "charts": 0,
+    "words": 273,
+    "longestParagraphs": [
+      {
+        "words": 20,
+        "text": "Save incomplete inputs for later. Loading needs the same source and shortlist; it clears c"
+      },
+      {
+        "words": 10,
+        "text": "Scenario only · Entered assumptions · No purchase is executed."
+      },
+      {
+        "words": 10,
+        "text": "Shortlist unavailable from Databricks Gold; no demonstration products were substituted."
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        12,
+        37
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        14.5,
+        2
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        19,
+        5
+      ]
+    ],
+    "smallText": [],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 0
+      },
+      {
+        "selector": ".chart-header",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "height": 1554,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": null,
+    "charts": 0,
+    "words": 207,
+    "longestParagraphs": [
+      {
+        "words": 18,
+        "text": "Send a CSV to the controlled Databricks pipeline. This creates a separate candidate; the d"
+      },
+      {
+        "words": 15,
+        "text": "Reloads this dashboard to check its configured data source. Save any entered scenario inpu"
+      },
+      {
+        "words": 13,
+        "text": "Check availability before submitting. No file is sent until you choose Submit candidate."
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        12,
+        8
+      ],
+      [
+        13,
+        24
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        14.5,
+        1
+      ],
+      [
+        15.21,
+        1
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    "smallText": [],
+    "spacingSample": [
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".chart-card",
+        "value": 14
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "sales-data",
+    "height": 1902,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": null,
+    "charts": 0,
+    "words": 140,
+    "longestParagraphs": [
+      {
+        "words": 13,
+        "text": "Read-only records from Databricks Gold. Search and filter to inspect a smaller set."
+      },
+      {
+        "words": 11,
+        "text": "No current readout in this panel yet. Use the controls below."
+      },
+      {
+        "words": 8,
+        "text": "Summary covers all matching rows, across every page."
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        12,
+        25
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        18,
+        2
+      ]
+    ],
+    "smallText": [],
+    "spacingSample": [
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      }
+    ]
+  },
+  {
+    "id": "weather-validation",
+    "height": 1829,
+    "overflowX": 0,
+    "firstKpiTop": null,
+    "firstChartTop": null,
+    "charts": 0,
+    "words": 100,
+    "longestParagraphs": [
+      {
+        "words": 5,
+        "text": "Historical observations and provider proxies"
+      },
+      {
+        "words": 5,
+        "text": "Fixture source unavailable (503; /api/weather/effects)"
+      },
+      {
+        "words": 1,
+        "text": "Unavailable"
+      }
+    ],
+    "visibleHashes": 0,
+    "fontSizes": [
+      [
+        12,
+        15
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    "smallText": [],
+    "spacingSample": [
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 16
+      },
+      {
+        "selector": ".analytics-output-hub",
+        "value": 12
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "width": 1440,
+    "id": "products",
+    "expanded": 10,
+    "regions": 3,
+    "violations": [
+      {
+        "id": "role-img-alt",
+        "nodes": [
+          [
+            "#abcChart"
+          ],
+          [
+            "#paretoCurveChart"
+          ],
+          [
+            "#productBubbleChart"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "id": "forecast",
+    "expanded": 24,
+    "regions": 4,
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "nodes": [
+          [
+            "div[data-forecast-validation=\"\"] > details[open=\"\"]:nth-child(10) > div"
+          ],
+          [
+            "details[open=\"\"]:nth-child(7) > div"
+          ]
+        ]
+      }
+    ]
+  }
+]

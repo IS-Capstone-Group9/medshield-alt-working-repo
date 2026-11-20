@@ -1,0 +1,124 @@
+{
+  "error": "CDP DOM.describeNode deadline during Open navigation press",
+  "partial": [
+    {
+      "label": "tablet Overview",
+      "at": "2026-10-31T02:52:32.914Z",
+      "charts": 0,
+      "documentWidth": 746,
+      "height": 1024,
+      "page": "page-weather-validation",
+      "statuses": [],
+      "tables": 1,
+      "unnamedVisibleControls": [],
+      "width": 769
+    },
+    {
+      "label": "tablet Sales Diagnostics",
+      "at": "2026-10-31T02:52:33.684Z",
+      "charts": 12,
+      "documentWidth": 746,
+      "height": 1024,
+      "page": "page-revenue",
+      "statuses": [
+        "",
+        "Loading product-level quantities…",
+        "81 qualifying months · 2020-01–2026-09 · Candidate decomposition. Missing months remain blank. 10 internal gaps; earlier short observed segments are not fitted.",
+        "Open this tab to load the historical sources.",
+        "Select a recorded period to start an investigation.",
+        "Open Territory baseline to load regional review.",
+        "Load decomposition after regional sales are available.",
+        "Open this tab to load validated territorial diagnostics.",
+        "",
+        "Open Territory baseline or load the board to review source-matched domains."
+      ],
+      "tables": 15,
+      "unnamedVisibleControls": [],
+      "width": 769
+    },
+    {
+      "label": "tablet Product Prioritization",
+      "at": "2026-10-31T02:52:34.397Z",
+      "charts": 5,
+      "documentWidth": 746,
+      "height": 1024,
+      "page": "page-products",
+      "statuses": [
+        "Product financial evidence is loading or unavailable.",
+        "No product names in the selected period and category.",
+        "Product data is loading or unavailable.",
+        "Loading source-matched ABC research…"
+      ],
+      "tables": 4,
+      "unnamedVisibleControls": [],
+      "width": 769
+    },
+    {
+      "label": "tablet Area Prioritization",
+      "at": "2026-10-31T02:52:35.145Z",
+      "charts": 3,
+      "documentWidth": 746,
+      "height": 1024,
+      "page": "page-territory",
+      "statuses": [
+        "Loading confirmed area source…",
+        "Loading buyer-sector analysis…",
+        "Sales-to-area coverage is unavailable.",
+        "Loading buyer-sector analysis…",
+        "Loading buyer-sector analysis…",
+        "Live selected-period data"
+      ],
+      "tables": 5,
+      "unnamedVisibleControls": [],
+      "width": 769
+    },
+    {
+      "label": "tablet Forecast Modeling",
+      "at": "2026-10-31T02:52:36.197Z",
+      "charts": 10,
+      "documentWidth": 746,
+      "height": 1024,
+      "page": "page-forecast",
+      "statuses": [
+        "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+        "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+        "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+        "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+        "Loading source-matched unit research…",
+        "Forecast evidence unavailable. No example forecasts substituted.",
+        "",
+        "",
+        "Stored research evidence unavailable from Databricks Gold; no local model results substituted.",
+        "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+        "Not estimable: Databricks has no approved external territory joins. Regression remains unavailable until the mapping review is published.",
+        "Private · Quezon · All products · 0/108 months with net sales · 0 co-observed months · 0 with approved joins. Candidate context; buyer assignments and external mappings require review. No eligible net sales for this buyer/product/territory; unassigned geography stays unallocated."
+      ],
+      "tables": 21,
+      "unnamedVisibleControls": [],
+      "width": 769
+    },
+    {
+      "label": "tablet Prescriptive Planning",
+      "at": "2026-10-31T02:52:37.314Z",
+      "charts": 2,
+      "documentWidth": 746,
+      "height": 1024,
+      "page": "page-inventory",
+      "statuses": [
+        "No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "tables": 5,
+      "unnamedVisibleControls": [],
+      "width": 769
+    }
+  ],
+  "accepted": false
+}

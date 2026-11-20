@@ -1,0 +1,18 @@
+{
+  "source_path": "outputs\\original_so2_20261027\\source.json",
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "code_path": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\services\\analytics_service\\jobs\\report_priority_readiness.py",
+  "code_sha256": "3ffdafa998d28e76ab810fc7e97ad14b8be2832ad2900c3d2a28478639add099",
+  "files": {
+    "F2.1_product_pareto_curve.png": "fdec2eb7203553bc9be0b468bbcd476647b985ce097d5ae1563567f303550dd7",
+    "PAPER_INSERT.md": "15c1b09345249383ecb777eb3259cf4ccf4068a8805bfdf981f6abe353db89f5",
+    "README.md": "260e75408065bf2a9d1b2ed8ca09388b1c2616dd97066f4ef95f9d684276f814",
+    "results.json": "e9dac25c0c33e05f1073a45fee7e1b02ee3f22a5caacad87d3a015aa8adf6ca2",
+    "T2.0_financial_product_classes.csv": "36a2692a623e9a3f018ee8a06033b206ee36ff1223cd35a05deaab0deb23604b",
+    "T2.1_abc_xyz_matrix_summary.csv": "eac3bf53a5fe2dd754f61885074d289639244e83412be7365463238de8f0039c",
+    "T2.2_top_products_and_matched_declines.csv": "9a94e3270d4241b159b8644f17f8eab2c1a5e794d0474024257adebeddff907c",
+    "T2.3_derived_account_readiness.csv": "77da6cb1b80f488d8f84f70465861b41d4021b180735e18c9cd7aa63ea9851c3",
+    "T2.4_mapping_and_data_quality_audit.csv": "5b3252f109fb93c8710a323bf3000acb64c83ff9132808deaad7c2ca34ffc9cf",
+    "verify.py": "2a9a4cbb2c95ca3cbfa132005be08ee956dd48ae90e72320e33cba3ce492f65e"
+  }
+}

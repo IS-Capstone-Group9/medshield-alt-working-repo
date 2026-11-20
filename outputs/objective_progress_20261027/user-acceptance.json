@@ -1,0 +1,20 @@
+{
+  "status": "USER_PROVISIONALLY_ACCEPTED_CURRENT_RESEARCH_DELIVERY",
+  "accepted_on": "2026-10-27",
+  "timezone": "Asia/Manila",
+  "actor": "Adrian",
+  "authority_basis": "Direct user approval for now in this project conversation",
+  "scope": "Current BUPIRIGHT comparison, HOSPITAL channel, recorded ampoules, retrospective errors and documented limitations; proceed with objective-progress audit.",
+  "artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+  "provisional": true,
+  "operational_runtime_activation": false,
+  "operational_error_limits_supplied": false,
+  "client_CEO_identity_or_signature_inferred": false,
+  "academic_objective_acceptance": false,
+  "retained_open": [
+    "Intended operational decision and acceptable error limits",
+    "Source coverage and stronger origin-safe validation",
+    "Actual operational release decision and publication",
+    "Real signed-in visual/responsive review"
+  ]
+}

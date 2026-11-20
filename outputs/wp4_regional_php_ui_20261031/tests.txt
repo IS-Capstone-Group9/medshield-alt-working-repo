@@ -1,0 +1,185 @@
+TAP version 13
+# Subtest: fixed review counts full proposed units and zero capacity without altering expiry semantics
+ok 1 - fixed review counts full proposed units and zero capacity without altering expiry semantics
+  ---
+  duration_ms: 25.7128
+  ...
+# Subtest: selection honors shared capacity, minimum and full dated readback
+ok 2 - selection honors shared capacity, minimum and full dated readback
+  ---
+  duration_ms: 15.5964
+  ...
+# Subtest: capacity validation rejects missing/mixed labels and nonnumeric quantities
+ok 3 - capacity validation rejects missing/mixed labels and nonnumeric quantities
+  ---
+  duration_ms: 1.6501
+  ...
+# Subtest: node exhaustion retains a capacity-feasible incumbent and honest bounds
+ok 4 - node exhaustion retains a capacity-feasible incumbent and honest bounds
+  ---
+  duration_ms: 6.0533
+  ...
+# Subtest: all combinations agree with independent one-day-per-unit dated enumeration
+ok 5 - all combinations agree with independent one-day-per-unit dated enumeration
+  ---
+  duration_ms: 289.6058
+  ...
+# Subtest: board reconciles retained regional finances and keeps unsupported domains unavailable
+ok 6 - board reconciles retained regional finances and keeps unsupported domains unavailable
+  ---
+  duration_ms: 22.2297
+  ...
+# Subtest: board requires identical source and propagates source failures without fallback
+ok 7 - board requires identical source and propagates source failures without fallback
+  ---
+  duration_ms: 28.7784
+  ...
+# Subtest: actual decision board route authenticates, rejects filters and hides upstream detail
+ok 8 - actual decision board route authenticates, rejects filters and hides upstream detail
+  ---
+  duration_ms: 390.732
+  ...
+# Subtest: immutable byte pin rejects missing, malformed, changed and oversized artifacts without fallback
+ok 9 - immutable byte pin rejects missing, malformed, changed and oversized artifacts without fallback
+  ---
+  duration_ms: 683.9156
+  ...
+# Subtest: reader rejects missing/duplicate/conflicting candidates and source/provider outages
+ok 10 - reader rejects missing/duplicate/conflicting candidates and source/provider outages
+  ---
+  duration_ms: 6.6107
+  ...
+# Subtest: actual route enforces auth/fixed scope and sanitized source failure
+ok 11 - actual route enforces auth/fixed scope and sanitized source failure
+  ---
+  duration_ms: 572.8181
+  ...
+# Subtest: actual retained regional artifact reconciles all cases and eligible/missing histories
+ok 12 - actual retained regional artifact reconciles all cases and eligible/missing histories
+  ---
+  duration_ms: 324.5842
+  ...
+# Subtest: reconciliation rejects altered actuals, calendars, source quality, scores, selection and missing history
+ok 13 - reconciliation rejects altered actuals, calendars, source quality, scores, selection and missing history
+  ---
+  duration_ms: 850.6631
+  ...
+# Subtest: compiled frontend validates all 198 score views and rejects unsafe responses/exports
+ok 14 - compiled frontend validates all 198 score views and rejects unsafe responses/exports
+  ---
+  duration_ms: 8410.9396
+  ...
+# Subtest: nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+ok 15 - nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+  ---
+  duration_ms: 118.3937
+  ...
+# Subtest: changed regional source version rejects
+ok 16 - changed regional source version rejects
+  ---
+  duration_ms: 14.9215
+  ...
+# Subtest: changed regional source table rejects
+ok 17 - changed regional source table rejects
+  ---
+  duration_ms: 1.9924
+  ...
+# Subtest: changed regional source approval rejects
+ok 18 - changed regional source approval rejects
+  ---
+  duration_ms: 1.8997
+  ...
+# Subtest: changed regional source receipt rejects
+ok 19 - changed regional source receipt rejects
+  ---
+  duration_ms: 1.2308
+  ...
+# Subtest: changed regional source master rejects
+ok 20 - changed regional source master rejects
+  ---
+  duration_ms: 4.1771
+  ...
+# Subtest: changed or duplicate mapping, source group or cancelling source amounts fail closed
+ok 21 - changed or duplicate mapping, source group or cancelling source amounts fail closed
+  ---
+  duration_ms: 17.67
+  ...
+# Subtest: candidate reader validates immutable version, single row and source; unavailable never substitutes
+ok 22 - candidate reader validates immutable version, single row and source; unavailable never substitutes
+  ---
+  duration_ms: 67.5983
+  ...
+# Subtest: actual regional route authenticates, refuses all filters and returns safe 503
+ok 23 - actual regional route authenticates, refuses all filters and returns safe 503
+  ---
+  duration_ms: 672.7294
+  ...
+# Subtest: actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+ok 24 - actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+  ---
+  duration_ms: 190.3826
+  ...
+# Subtest: rejects changed dataset before returning research
+ok 25 - rejects changed dataset before returning research
+  ---
+  duration_ms: 37.2977
+  ...
+# Subtest: rejects changed version before returning research
+ok 26 - rejects changed version before returning research
+  ---
+  duration_ms: 19.1241
+  ...
+# Subtest: rejects changed receipt before returning research
+ok 27 - rejects changed receipt before returning research
+  ---
+  duration_ms: 19.8399
+  ...
+# Subtest: rejects changed approval before returning research
+ok 28 - rejects changed approval before returning research
+  ---
+  duration_ms: 20.5934
+  ...
+# Subtest: rejects changed product before returning research
+ok 29 - rejects changed product before returning research
+  ---
+  duration_ms: 19.0112
+  ...
+# Subtest: rejects changed policy before returning research
+ok 30 - rejects changed policy before returning research
+  ---
+  duration_ms: 21.9978
+  ...
+# Subtest: changed monthly inputs, incomplete months, duplicate months and altered payload reject
+ok 31 - changed monthly inputs, incomplete months, duplicate months and altered payload reject
+  ---
+  duration_ms: 77.2741
+  ...
+# Subtest: reader accepts only one immutable Gold candidate and propagates unavailable sources
+ok 32 - reader accepts only one immutable Gold candidate and propagates unavailable sources
+  ---
+  duration_ms: 167.3931
+  ...
+# Subtest: actual authenticated route rejects all filters and returns safe source failure
+ok 33 - actual authenticated route rejects all filters and returns safe source failure
+  ---
+  duration_ms: 906.1784
+  ...
+# Subtest: compiled actual frontend validates gateway response and exports every stage/model/lead
+ok 34 - compiled actual frontend validates gateway response and exports every stage/model/lead
+  ---
+  duration_ms: 4340.0354
+  ...
+# Subtest: frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+ok 35 - frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+  ---
+  duration_ms: 2021.7777
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14053.1134

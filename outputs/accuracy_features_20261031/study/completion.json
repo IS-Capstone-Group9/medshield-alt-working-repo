@@ -1,0 +1,22 @@
+{
+  "time": "2026-10-31T05:11:06.755333+00:00",
+  "forecast_selection": {
+    "selected_model": "mean_6",
+    "best_development_baseline": "mean_6",
+    "stage": "development",
+    "test_used": false,
+    "publication_approved": false
+  },
+  "abc_selection": {
+    "selected_model": "prior_abc",
+    "baseline": "prior_abc",
+    "stage": "development_validation",
+    "test_used": false,
+    "validation_macro_f1": 0.5367371420002999,
+    "baseline_macro_f1": 0.5367371420002999,
+    "publication_approved": false
+  },
+  "runtime_changed": false,
+  "warehouse_writes": 0,
+  "publication_approved": false
+}

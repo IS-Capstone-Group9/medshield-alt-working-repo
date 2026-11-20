@@ -1,0 +1,21 @@
+{
+  "time": "2026-10-31T13:18:36.637958+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "new_source_tests": {
+    "services/analytics_service/predictive/asof_features.py": "54ef195a89c457f7a3722612e90d767b722b6912cd2511e8644638ee5fa476bd",
+    "services/analytics_service/jobs/run_feature_accuracy.py": "7821f6bee36d811b9dad52d606affe9457025d113133443480b1b98f86420e50",
+    "services/tests/test_asof_features.py": "1398cbb9e4b4ae79169e11deea09b97ae5e827eae1f19d992615be90c0d46e1b"
+  },
+  "updated_docs": {
+    "docs/CURRENT_STATE.md": "92fccf5dace9c2a40992ceb063d443b553b4aede848c6bf8f4ea3c1d2a30a8c0",
+    "docs/PREDICTIVE_OPERATIONS.md": "bd2ef9e61396e7fe9c227bcf8e9f7861913081f54a52ef152bf2fd56c26b2698",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "82a1f44a70ca628b7bc5e0475b27f1231e989134dac987019ac2d3d06554a61f",
+    "docs/TESTING.md": "63798ba77618c56d678544080992a0ea49c3cf2154bf7e4a189c0d537460e80e"
+  },
+  "protected_unchanged": 16,
+  "review": "self-review",
+  "runtime_changed": false,
+  "one_month_improvement_gate": "not_met",
+  "abc_improvement_gate": "not_met",
+  "software_evidence_verification": "pass"
+}

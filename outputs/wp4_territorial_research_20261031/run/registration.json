@@ -1,0 +1,252 @@
+{
+  "protocol": {
+    "version": "regional_recorded_php_tournament_v1_candidate_only",
+    "target": "recorded_confirmed_delivery_region_itemized_net_sales",
+    "unit": "PHP",
+    "regions": [
+      "CALABARZON",
+      "MIMAROPA",
+      "BICOL"
+    ],
+    "minimum_first_origin_training_months": 36,
+    "source_end": "2026-09",
+    "engine": {
+      "policy_version": "sales_external_tournament_v1_candidate_only",
+      "training_start": "2020-01",
+      "leads": [
+        1,
+        3,
+        6
+      ],
+      "development_origins": [
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06"
+      ],
+      "retrospective_audit_origins": [
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "inspected_extension_origins": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ],
+      "configs": [
+        {
+          "model_id": "last_value"
+        },
+        {
+          "model_id": "seasonal_naive"
+        },
+        {
+          "model_id": "mean_3",
+          "window": 3
+        },
+        {
+          "model_id": "mean_6",
+          "window": 6
+        },
+        {
+          "model_id": "ets_none",
+          "family": "ets",
+          "damped": false
+        },
+        {
+          "model_id": "ets_damped",
+          "family": "ets",
+          "damped": true
+        },
+        {
+          "model_id": "prophet_cp0.01_sp0.1",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.01,
+          "seasonality_prior_scale": 0.1
+        },
+        {
+          "model_id": "prophet_cp0.01_sp1.0",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.01,
+          "seasonality_prior_scale": 1.0
+        },
+        {
+          "model_id": "prophet_cp0.01_sp10.0",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.01,
+          "seasonality_prior_scale": 10.0
+        },
+        {
+          "model_id": "prophet_cp0.05_sp0.1",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.05,
+          "seasonality_prior_scale": 0.1
+        },
+        {
+          "model_id": "prophet_cp0.05_sp1.0",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.05,
+          "seasonality_prior_scale": 1.0
+        },
+        {
+          "model_id": "prophet_cp0.05_sp10.0",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.05,
+          "seasonality_prior_scale": 10.0
+        },
+        {
+          "model_id": "prophet_cp0.1_sp0.1",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.1,
+          "seasonality_prior_scale": 0.1
+        },
+        {
+          "model_id": "prophet_cp0.1_sp1.0",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.1,
+          "seasonality_prior_scale": 1.0
+        },
+        {
+          "model_id": "prophet_cp0.1_sp10.0",
+          "family": "prophet",
+          "changepoint_prior_scale": 0.1,
+          "seasonality_prior_scale": 10.0
+        },
+        {
+          "model_id": "sarima_ar_seasonal",
+          "family": "sarima",
+          "order": [
+            1,
+            0,
+            0
+          ],
+          "seasonal_order": [
+            1,
+            0,
+            0,
+            12
+          ],
+          "trend": "c",
+          "maxiter": 200
+        },
+        {
+          "model_id": "sarima_airline",
+          "family": "sarima",
+          "order": [
+            0,
+            1,
+            1
+          ],
+          "seasonal_order": [
+            0,
+            1,
+            1,
+            12
+          ],
+          "trend": "n",
+          "maxiter": 200
+        },
+        {
+          "model_id": "ridge_direct_a1",
+          "family": "ridge",
+          "strategy": "direct",
+          "alpha": 1,
+          "minimum_examples": 12
+        },
+        {
+          "model_id": "ridge_direct_a10",
+          "family": "ridge",
+          "strategy": "direct",
+          "alpha": 10,
+          "minimum_examples": 12
+        },
+        {
+          "model_id": "ridge_recursive_a1",
+          "family": "ridge",
+          "strategy": "recursive",
+          "alpha": 1,
+          "minimum_examples": 12
+        },
+        {
+          "model_id": "ridge_recursive_a10",
+          "family": "ridge",
+          "strategy": "recursive",
+          "alpha": 10,
+          "minimum_examples": 12
+        },
+        {
+          "model_id": "hist_gbdt_direct",
+          "family": "hist_gbdt",
+          "max_iter": 60,
+          "max_leaf_nodes": 7,
+          "min_samples_leaf": 3,
+          "l2_regularization": 1.0
+        }
+      ],
+      "seed": 20261030,
+      "selection": "development_only_MASE_lt_1_MAE_strictly_below_last_and_seasonal_abs_bias_le_5",
+      "limitations": [
+        "New registration is not an untouched future holdout.",
+        "Revised retained source has no verified historical availability vintages.",
+        "No operational publication or clinical/unit/geographic approval."
+      ]
+    },
+    "selection_scope": "development_only_per_region_and_lead",
+    "limitations": [
+      "Retrospective revised source; historical issue-time availability is not established.",
+      "This is recorded financial activity, not unit demand, regional market completeness or procurement guidance.",
+      "Registered now before these fits, after historical source inspection; no untouched prospective claim.",
+      "Nominal DM p-values are exploratory, unadjusted across recipes; short cohorts remain explicit.",
+      "No model activation, source mutation, calibrated intervals or future forecast issuance."
+    ]
+  },
+  "source_sha256": {
+    "capture.json": "7a28fd1c922b391c5cef7db1805e178e7c7a847d530c5f80e33d6abce280c9e1",
+    "financial.json": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e",
+    "unit-confirmation.json": "684f1e2b4e2f1b21d0491db7c4f2dc1c507e81bba79ea1a88486446ff4a377a2",
+    "unit-eligibility.json": "c6620cf5698b7a77f8c21aa55cd1bb9acf67359d85935eb1fbb8afec699fbf0e",
+    "unit-review.json": "511aa546adb6ee608a772dd77043419bc04125c4e18259bcfab81ef63e47f467"
+  },
+  "code_sha256": {
+    "services\\analytics_service\\jobs\\run_territorial_forecast.py": "0e8c6f15a618c9533995ac066726a4e847db2431918a7e0db666413830809cd6",
+    "services\\analytics_service\\territorial_forecast.py": "412bfc785bbc6967bd716f3a99169cfa0c3d1cf594eca914ca77b767807e6fbf",
+    "services\\analytics_service\\predictive\\models.py": "2b2b6495e3ff54b7613800fded65832efc46fc1018ad2fe09f678baf857c4ac9",
+    "services\\analytics_service\\predictive\\metrics.py": "179e66580fc5b8bd4b5898e6e013193869f96b5fe8627fb6e6ad90f2adeb6d77",
+    "services\\analytics_service\\sales_external_tournament.py": "4a3e252613d2c08c7f198ed0831496430fb20e7b70907e4a120d02145505002a",
+    "services\\analytics_service\\unit_prospective_issue.py": "40303156cf5e0c59e538ee1080dd78054c3bcc6435a5bfc509ece712aba3cf6a",
+    "services\\analytics_service\\unit_gold_extraction.py": "fb639309a6b20fe429a21e93a0dd11584ab23a54f218299ca62c0e79d18496e1"
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "statsmodels": "0.14.6",
+    "prophet": null,
+    "cmdstanpy": null,
+    "threadpoolctl": "3.6.0"
+  },
+  "python_version": "3.13.3",
+  "unit_prospective_protocol_sha256": "65714d0bbf75afd5ca6abddf0e89a66abba20ff606c1278625cb66059a6fe5c5"
+}

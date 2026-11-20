@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": 1750900,
+  "checked_at": "2026-11-01T14:35:17.823119+00:00",
+  "points": 210,
+  "groups": 21,
+  "product_states": 247686,
+  "result_sha256": "7ea3be30302b24737fb69c48532eb05cf9b107d57734a95249ac99670fe79f8e",
+  "verifier_sha256": "22f8fc7b9b9f1a6be948608e467dc78d32936e8e78aca81e8dd4e39f761cacbd",
+  "limitation": "Separate numerical self-review, not independent source custody, historical availability, prospective performance or business acceptance"
+}

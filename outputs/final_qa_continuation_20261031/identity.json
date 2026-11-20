@@ -1,0 +1,29 @@
+{
+  "time": "2026-10-31T10:15:56.390697+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "hashes": {
+    "frontend/services/api/api-client.ts": "30e8b86d4df287a9323016b6e5710f0d2e1daa0e2716e4e1a467c1e1d79cd6a3",
+    "frontend/services/api/dashboard-interactions.ts": "f59417783cc2e4b8259cf8f24500d952afaf91a9ab8e27a2ddff76f022731467",
+    "frontend/services/api/regional-forecast-research.ts": "84d29db4072d1b922e8cf4febd6c719aa7ff51c731374b1226eece41017a29e7",
+    "frontend/hooks/use-dashboard-runtime.ts": "d444733a8310aea230502e0068a42efe37cd3bcb1edafa24c048539d82d7017a",
+    "frontend/e2e/regional-forecast-contracts.cjs": "7dbf5b8d4478c0d90c8f04df8ff4989bc9bb3c225ed0464b58199c8b619dfb94",
+    "frontend/e2e/dashboard-runtime-lifecycle.cjs": "b7b5b3e6ef45363ffffcb19bb7e587977adc4febd5a2229126b845e798e50efe",
+    "frontend/e2e/request-cancellation-contracts.cjs": "b417c060e623e29530f5636ac4f2ff6845cb04638b0200bda125530701ee144b",
+    "docs/CURRENT_STATE.md": "f060515a8083ec6eb48b3c715b920bcc90872b8e2d5919ca9c2871d869fdb804",
+    "docs/TESTING.md": "12ea56b7d910aec83d52544f01a503fea2098ba20e8bd4f094498adc5049f5bd",
+    "docs/DEPLOYMENT.md": "fc5dc564e303e48dd0c9cfa5e482a5bd2e84adf164f1e422f1074a195d59f89c",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "c36bc280db651cb085568a3106637482b001438b18efcb637e0cf4b9090e4ee2"
+  },
+  "new_test": "frontend/e2e/request-cancellation-contracts.cjs",
+  "incremental_patch": "incremental-source.patch (changes against this turn before snapshots, preserving earlier dirty work)",
+  "protected_paths_unchanged": {
+    "backend/tests/originalItemizedSource.test.ts": true
+  },
+  "data_identity": "Actual native Planning/regional CSV bytes match prior source-bound captures exactly; no dataset/model/publication change. Local HTTP test payloads are synthetic and never enter dashboard runtime.",
+  "not_verified": [
+    "other real roles (only Admin exists)",
+    "complete all-request-family/final-source/native release rollback",
+    "hosted target/releases/operator/recovery/parity",
+    "actual screen-reader announcements/conformance"
+  ]
+}

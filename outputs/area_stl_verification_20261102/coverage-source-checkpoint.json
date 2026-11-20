@@ -1,0 +1,8 @@
+{
+  "captured_at": "2026-11-02T20:55:39.103159+08:00",
+  "source_sha256": {
+    "frontend/services/api/delivery-area-panel.ts": "1eb7300120882074f1eaef346b7f39d99eccba565c3270e37469772430e1347e",
+    "frontend/services/api/delivery-area-model.ts": "5908f4c2c4ad832c1cd4460f3dde3f8f0e464c4c988205c486d7345d4706e4aa"
+  },
+  "purpose": "Preserve exact source bytes for latest concurrent coverage additions; do not overwrite earlier checked-source hashes."
+}

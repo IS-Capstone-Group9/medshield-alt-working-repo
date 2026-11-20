@@ -1,0 +1,5353 @@
+{
+  "checks": 1336,
+  "passed": 1336,
+  "details": [
+    {
+      "check": "manifest sidecar",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\improvement_step4_20261106\\PREREGISTRATION.md",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\improvement_step4_20261106\\inputs.json",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\improvement_step4_20261106\\prepare_inputs.py",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\improvement_step4_20261106\\run.py",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\improvement_step4_20261106\\verify.py",
+      "pass": true
+    },
+    {
+      "check": "frozen hash services\\analytics_service\\rolling_accuracy.py",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\model_accuracy_run_20261106\\results.json",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\model_accuracy_run_20261106\\horizon_results.json",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\local_data_model_validation_20261105\\source-area.json",
+      "pass": true
+    },
+    {
+      "check": "frozen hash outputs\\analytical_improvement_plan_20261106\\signal_profile_gaps.json",
+      "pass": true
+    },
+    {
+      "check": "all four registered cells retained",
+      "pass": true
+    },
+    {
+      "check": "18 reference cells retained",
+      "pass": true
+    },
+    {
+      "check": "candidate and fit counts",
+      "pass": true
+    },
+    {
+      "check": "no publication or activation",
+      "pass": true
+    },
+    {
+      "check": "result registration",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_1 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_1 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_1 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_1 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_1 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_1 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_3 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_3 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_3 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_3 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_3 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_3 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_6 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_6 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_6 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_6 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_6 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_point_6 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_3 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_3 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_3 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_3 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_3 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_3 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_6 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_6 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_6 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_6 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_6 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_6 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_12 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_12 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_12 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_12 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_12 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 company_total_12 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_1 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_1 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_1 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_1 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_1 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_1 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_3 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_3 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_3 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_3 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_3 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_3 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_6 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_6 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_6 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_6 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_6 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_point_6 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_3 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_3 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_3 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_3 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_3 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_3 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_6 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_6 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_6 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_6 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_6 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_6 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_12 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_12 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_12 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_12 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_12 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 BATANGAS_total_12 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_1 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_1 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_1 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_1 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_1 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_1 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_3 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_3 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_3 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_3 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_3 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_3 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_6 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_6 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_6 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_6 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_6 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_point_6 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_3 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_3 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_3 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_3 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_3 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_3 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_6 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_6 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_6 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_6 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_6 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_6 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_12 n",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_12 mae",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_12 rmse",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_12 bias_php",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_12 wape_percent",
+      "pass": true
+    },
+    {
+      "check": "PD0 QUEZON_total_12 normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 complete case count",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 0 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 0 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 0 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 0 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 0 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 0 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 1 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 1 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 1 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 1 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 1 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 1 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 2 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 2 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 2 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 2 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 2 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 2 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 3 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 3 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 3 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 3 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 3 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 3 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 4 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 4 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 4 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 4 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 4 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 4 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 5 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 5 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 5 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 5 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 5 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 5 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 6 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 6 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 6 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 6 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 6 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 6 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 7 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 7 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 7 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 7 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 7 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 7 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 8 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 8 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 8 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 8 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 8 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 8 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 9 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 9 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 9 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 9 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 9 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 9 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 10 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 10 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 10 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 10 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 10 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 10 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 11 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 11 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 11 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 11 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 11 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 11 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 12 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 12 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 12 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 12 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 12 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 12 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 13 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 13 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 13 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 13 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 13 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 13 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 14 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 14 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 14 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 14 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 14 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 14 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 15 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 15 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 15 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 15 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 15 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 15 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 16 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 16 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 16 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 16 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 16 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 16 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 17 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 17 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 17 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 17 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 17 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 17 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 18 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 18 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 18 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 18 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 18 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 18 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 19 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 19 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 19 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 19 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 19 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 19 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 20 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 20 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 20 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 20 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 20 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 20 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 21 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 21 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 21 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 21 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 21 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 21 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 22 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 22 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 22 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 22 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 22 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 22 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 23 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 23 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 23 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 23 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 23 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 23 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 24 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 24 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 24 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 24 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 24 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 24 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 25 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 25 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 25 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 25 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 25 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 25 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 26 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 26 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 26 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 26 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 26 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 26 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 27 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 27 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 27 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 27 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 27 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 27 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 28 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 28 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 28 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 28 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 28 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 28 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 29 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 29 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 29 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 29 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 29 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 29 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 30 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 30 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 30 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 30 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 30 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 30 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 31 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 31 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 31 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 31 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 31 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 31 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 32 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 32 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 32 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 32 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 32 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 32 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 33 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 33 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 33 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 33 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 33 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 33 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 34 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 34 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 34 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 34 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 34 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 34 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 35 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 35 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 35 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 35 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 35 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 35 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 36 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 36 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 36 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 36 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 36 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 36 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 37 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 37 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 37 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 37 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 37 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 37 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 38 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 38 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 38 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 38 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 38 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 38 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 39 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 39 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 39 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 39 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 39 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 39 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 40 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 40 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 40 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 40 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 40 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 40 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 41 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 41 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 41 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 41 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 41 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 41 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 42 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 42 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 42 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 42 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 42 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 42 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 43 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 43 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 43 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 43 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 43 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 43 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 44 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 44 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 44 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 44 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 44 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 44 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 45 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 45 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 45 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 45 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 45 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 45 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 46 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 46 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 46 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 46 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 46 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 46 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 47 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 47 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 47 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 47 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 47 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 47 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 48 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 48 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 48 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 48 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 48 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 48 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 49 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 49 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 49 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 49 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 49 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 49 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 50 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 50 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 50 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 50 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 50 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 50 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 51 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 51 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 51 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 51 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 51 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 case 51 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 candidate_metrics n",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 candidate_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 candidate_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 candidate_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 candidate_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 candidate_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 reference_metrics n",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 reference_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 reference_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 reference_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 reference_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 reference_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 paired difference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 FVA",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 relative FVA",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 half 0 cases",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 half 0 difference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 half 1 cases",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 half 1 difference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 bootstrap bound 0",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 bootstrap bound 1",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 rule verdict",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_6 fallback count",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 complete case count",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 0 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 0 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 0 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 0 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 0 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 0 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 1 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 1 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 1 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 1 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 1 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 1 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 2 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 2 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 2 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 2 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 2 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 2 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 3 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 3 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 3 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 3 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 3 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 3 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 4 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 4 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 4 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 4 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 4 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 4 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 5 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 5 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 5 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 5 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 5 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 5 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 6 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 6 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 6 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 6 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 6 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 6 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 7 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 7 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 7 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 7 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 7 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 7 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 8 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 8 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 8 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 8 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 8 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 8 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 9 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 9 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 9 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 9 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 9 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 9 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 10 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 10 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 10 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 10 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 10 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 10 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 11 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 11 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 11 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 11 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 11 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 11 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 12 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 12 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 12 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 12 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 12 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 12 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 13 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 13 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 13 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 13 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 13 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 13 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 14 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 14 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 14 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 14 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 14 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 14 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 15 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 15 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 15 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 15 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 15 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 15 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 16 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 16 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 16 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 16 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 16 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 16 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 17 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 17 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 17 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 17 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 17 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 17 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 18 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 18 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 18 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 18 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 18 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 18 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 19 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 19 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 19 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 19 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 19 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 19 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 20 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 20 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 20 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 20 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 20 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 20 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 21 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 21 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 21 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 21 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 21 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 21 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 22 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 22 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 22 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 22 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 22 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 22 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 23 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 23 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 23 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 23 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 23 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 23 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 24 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 24 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 24 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 24 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 24 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 24 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 25 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 25 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 25 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 25 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 25 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 25 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 26 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 26 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 26 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 26 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 26 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 26 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 27 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 27 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 27 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 27 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 27 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 27 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 28 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 28 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 28 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 28 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 28 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 28 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 29 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 29 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 29 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 29 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 29 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 29 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 30 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 30 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 30 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 30 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 30 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 30 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 31 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 31 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 31 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 31 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 31 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 31 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 32 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 32 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 32 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 32 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 32 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 32 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 33 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 33 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 33 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 33 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 33 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 33 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 34 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 34 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 34 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 34 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 34 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 34 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 35 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 35 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 35 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 35 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 35 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 35 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 36 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 36 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 36 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 36 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 36 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 36 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 37 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 37 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 37 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 37 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 37 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 37 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 38 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 38 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 38 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 38 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 38 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 38 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 39 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 39 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 39 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 39 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 39 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 39 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 40 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 40 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 40 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 40 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 40 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 40 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 41 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 41 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 41 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 41 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 41 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 41 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 42 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 42 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 42 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 42 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 42 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 42 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 43 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 43 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 43 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 43 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 43 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 43 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 44 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 44 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 44 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 44 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 44 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 44 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 45 origin",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 45 target_start",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 45 target",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 45 actual",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 45 reference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 case 45 candidate",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 candidate_metrics n",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 candidate_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 candidate_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 candidate_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 candidate_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 candidate_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 reference_metrics n",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 reference_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 reference_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 reference_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 reference_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 reference_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 paired difference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 FVA",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 relative FVA",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 half 0 cases",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 half 0 difference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 half 1 cases",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 half 1 difference",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 bootstrap bound 0",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 bootstrap bound 1",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 rule verdict",
+      "pass": true
+    },
+    {
+      "check": "BATANGAS_total_12 fallback count",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 complete case count",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 0 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 0 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 0 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 0 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 0 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 0 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 1 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 1 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 1 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 1 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 1 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 1 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 2 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 2 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 2 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 2 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 2 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 2 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 3 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 3 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 3 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 3 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 3 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 3 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 4 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 4 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 4 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 4 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 4 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 4 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 5 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 5 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 5 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 5 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 5 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 5 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 6 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 6 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 6 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 6 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 6 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 6 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 7 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 7 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 7 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 7 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 7 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 7 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 8 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 8 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 8 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 8 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 8 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 8 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 9 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 9 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 9 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 9 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 9 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 9 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 10 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 10 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 10 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 10 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 10 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 10 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 11 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 11 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 11 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 11 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 11 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 11 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 12 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 12 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 12 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 12 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 12 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 12 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 13 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 13 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 13 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 13 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 13 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 13 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 14 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 14 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 14 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 14 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 14 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 14 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 15 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 15 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 15 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 15 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 15 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 15 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 16 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 16 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 16 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 16 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 16 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 16 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 17 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 17 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 17 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 17 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 17 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 17 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 18 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 18 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 18 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 18 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 18 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 18 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 19 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 19 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 19 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 19 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 19 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 19 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 20 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 20 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 20 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 20 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 20 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 20 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 21 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 21 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 21 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 21 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 21 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 21 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 22 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 22 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 22 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 22 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 22 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 22 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 23 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 23 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 23 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 23 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 23 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 23 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 24 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 24 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 24 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 24 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 24 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 24 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 25 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 25 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 25 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 25 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 25 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 25 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 26 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 26 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 26 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 26 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 26 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 26 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 27 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 27 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 27 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 27 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 27 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 27 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 28 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 28 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 28 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 28 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 28 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 28 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 29 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 29 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 29 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 29 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 29 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 29 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 30 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 30 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 30 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 30 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 30 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 30 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 31 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 31 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 31 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 31 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 31 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 31 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 32 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 32 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 32 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 32 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 32 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 32 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 33 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 33 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 33 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 33 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 33 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 33 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 34 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 34 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 34 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 34 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 34 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 34 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 35 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 35 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 35 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 35 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 35 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 35 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 36 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 36 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 36 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 36 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 36 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 36 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 37 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 37 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 37 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 37 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 37 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 37 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 38 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 38 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 38 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 38 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 38 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 38 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 39 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 39 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 39 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 39 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 39 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 39 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 40 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 40 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 40 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 40 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 40 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 40 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 41 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 41 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 41 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 41 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 41 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 41 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 42 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 42 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 42 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 42 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 42 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 42 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 43 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 43 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 43 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 43 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 43 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 43 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 44 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 44 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 44 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 44 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 44 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 44 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 45 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 45 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 45 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 45 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 45 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 45 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 46 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 46 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 46 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 46 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 46 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 case 46 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 candidate_metrics n",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 candidate_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 candidate_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 candidate_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 candidate_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 candidate_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 reference_metrics n",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 reference_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 reference_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 reference_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 reference_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 reference_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 paired difference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 FVA",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 relative FVA",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 half 0 cases",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 half 0 difference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 half 1 cases",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 half 1 difference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 bootstrap bound 0",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 bootstrap bound 1",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 rule verdict",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_6 fallback count",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 complete case count",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 0 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 0 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 0 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 0 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 0 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 0 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 1 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 1 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 1 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 1 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 1 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 1 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 2 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 2 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 2 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 2 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 2 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 2 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 3 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 3 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 3 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 3 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 3 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 3 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 4 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 4 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 4 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 4 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 4 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 4 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 5 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 5 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 5 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 5 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 5 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 5 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 6 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 6 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 6 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 6 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 6 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 6 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 7 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 7 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 7 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 7 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 7 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 7 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 8 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 8 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 8 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 8 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 8 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 8 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 9 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 9 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 9 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 9 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 9 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 9 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 10 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 10 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 10 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 10 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 10 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 10 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 11 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 11 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 11 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 11 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 11 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 11 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 12 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 12 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 12 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 12 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 12 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 12 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 13 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 13 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 13 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 13 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 13 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 13 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 14 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 14 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 14 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 14 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 14 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 14 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 15 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 15 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 15 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 15 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 15 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 15 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 16 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 16 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 16 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 16 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 16 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 16 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 17 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 17 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 17 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 17 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 17 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 17 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 18 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 18 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 18 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 18 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 18 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 18 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 19 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 19 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 19 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 19 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 19 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 19 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 20 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 20 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 20 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 20 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 20 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 20 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 21 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 21 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 21 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 21 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 21 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 21 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 22 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 22 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 22 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 22 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 22 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 22 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 23 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 23 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 23 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 23 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 23 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 23 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 24 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 24 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 24 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 24 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 24 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 24 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 25 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 25 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 25 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 25 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 25 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 25 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 26 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 26 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 26 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 26 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 26 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 26 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 27 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 27 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 27 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 27 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 27 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 27 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 28 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 28 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 28 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 28 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 28 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 28 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 29 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 29 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 29 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 29 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 29 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 29 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 30 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 30 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 30 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 30 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 30 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 30 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 31 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 31 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 31 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 31 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 31 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 31 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 32 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 32 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 32 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 32 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 32 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 32 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 33 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 33 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 33 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 33 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 33 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 33 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 34 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 34 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 34 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 34 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 34 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 34 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 35 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 35 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 35 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 35 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 35 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 35 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 36 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 36 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 36 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 36 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 36 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 36 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 37 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 37 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 37 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 37 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 37 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 37 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 38 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 38 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 38 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 38 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 38 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 38 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 39 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 39 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 39 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 39 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 39 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 39 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 40 origin",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 40 target_start",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 40 target",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 40 actual",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 40 reference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 case 40 candidate",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 candidate_metrics n",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 candidate_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 candidate_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 candidate_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 candidate_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 candidate_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 reference_metrics n",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 reference_metrics mae",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 reference_metrics rmse",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 reference_metrics bias_php",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 reference_metrics wape_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 reference_metrics normalized_bias_percent",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 paired difference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 FVA",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 relative FVA",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 half 0 cases",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 half 0 difference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 half 1 cases",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 half 1 difference",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 bootstrap bound 0",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 bootstrap bound 1",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 rule verdict",
+      "pass": true
+    },
+    {
+      "check": "QUEZON_total_12 fallback count",
+      "pass": true
+    }
+  ],
+  "method": "Separate Decimal windows, predictions, scores and bootstrap arithmetic; common RNG only",
+  "review_mode": "self-review; no independent person",
+  "publication_approved": false
+}

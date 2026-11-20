@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-31T12:05:53.196033+08:00",
+  "status": "PASS_SCOPED_WITH_NATIVE_SIDEBAR_PENDING",
+  "enabled_branch_cases": 129,
+  "expected_disabled_cases": 1,
+  "analytical_tab_transitions": 11,
+  "filter_cases_grouped": 6,
+  "actual_csv_rows": 10,
+  "final_automated_checks": "types/lint/navigation/current-hook pass; prior-head hook failure retained",
+  "protected_files_unchanged": 16,
+  "memory_records_recorded": 3,
+  "final_source_native_sidebar": "NOT VERIFIED: local browser use disabled",
+  "final_qa_complete": false
+}

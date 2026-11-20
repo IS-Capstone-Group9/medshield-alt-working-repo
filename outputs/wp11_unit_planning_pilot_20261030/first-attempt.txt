@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\analytics_service\jobs\run_unit_planning_pilot.py", line 125, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\analytics_service\jobs\run_unit_planning_pilot.py", line 121, in main
+    result=run(args.source_directory,args.output,args.sensitivity_output,runs=args.runs)
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\analytics_service\jobs\run_unit_planning_pilot.py", line 70, in run
+    observations=[dict(**metadata,period=p,recorded_ampoules=v,split='training' if p<'2026-04' else 'evaluation',
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       evidence_label='Observed') for p,v in {**base['training'],**base['evaluation']}.items()]
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'evidence_label'

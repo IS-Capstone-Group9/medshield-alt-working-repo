@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-11-01T14:05:32.758823+00:00",
+  "scope": "Actual local commands;no remote request/default/source/model change",
+  "commands": [
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_online_baseline_ensemble -v",
+      "exit_code": 0,
+      "passed": 8,
+      "log": "tests-before-fit.txt",
+      "phase": "before fitting"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_online_ensemble --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/online_ensemble_20261101/study",
+      "exit_code": 0,
+      "log": "register.txt"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_online_ensemble --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/online_ensemble_20261101/study",
+      "exit_code": 0,
+      "log": "execute.txt"
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_online_baseline_ensemble services.tests.test_accuracy_improvement services.tests.test_report_forecast_metrics -v",
+      "exit_code": 0,
+      "passed": 19,
+      "log": "tests-final.txt",
+      "phase": "after execution"
+    }
+  ]
+}

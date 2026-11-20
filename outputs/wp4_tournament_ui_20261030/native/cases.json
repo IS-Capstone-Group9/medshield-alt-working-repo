@@ -1,0 +1,190 @@
+[
+  {
+    "name": "extension-lead1-mean6",
+    "stage": "inspected_extension",
+    "lead": 1,
+    "model": "mean_6",
+    "rows": [
+      [
+        "2025-12",
+        "2026-01",
+        "1",
+        "2,580,952.71",
+        "8,335,409.08",
+        "5,754,456.37",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-01",
+        "2026-02",
+        "1",
+        "17,872,095.25",
+        "8,198,836.73",
+        "-9,673,258.52",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-02",
+        "2026-03",
+        "1",
+        "8,597,855.26",
+        "10,117,642.14",
+        "1,519,786.88",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-03",
+        "2026-04",
+        "1",
+        "19,158,821.44",
+        "8,853,571.39",
+        "-10,305,250.05",
+        "Retrospective prediction"
+      ]
+    ],
+    "metrics": "MAE PHP 6,813,187.96 · WAPE 56.53% · Signed bias PHP -3,176,066.33 · MASE 1.68. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.",
+    "selection": "Development-only reference for lead 1: mean_6 · RESEARCH_RULE_CHALLENGER_SELECTED. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged.",
+    "download": "C:\\Users\\Adrian\\Downloads\\medshield-tournament-inspected_extension-lead-1-mean_6.csv"
+  },
+  {
+    "name": "extension-lead3-seasonal",
+    "stage": "inspected_extension",
+    "lead": 3,
+    "model": "seasonal_naive",
+    "rows": [
+      [
+        "2025-12",
+        "2026-03",
+        "3",
+        "8,597,855.26",
+        "1,982,968.5",
+        "-6,614,886.76",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-01",
+        "2026-04",
+        "3",
+        "19,158,821.44",
+        "4,439,483.87",
+        "-14,719,337.57",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-02",
+        "2026-05",
+        "3",
+        "9,815,789.61",
+        "7,999,318.65",
+        "-1,816,470.96",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-03",
+        "2026-06",
+        "3",
+        "15,028,453.9",
+        "12,502,958.23",
+        "-2,525,495.67",
+        "Retrospective prediction"
+      ]
+    ],
+    "metrics": "MAE PHP 6,419,047.74 · WAPE 48.81% · Signed bias PHP -6,419,047.74 · MASE 1.6. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.",
+    "selection": "Development-only reference for lead 3: seasonal_naive · NO_PROMOTION_RETAIN_BASELINE. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged.",
+    "download": "C:\\Users\\Adrian\\Downloads\\medshield-tournament-inspected_extension-lead-3-seasonal_naive.csv"
+  },
+  {
+    "name": "extension-lead6-seasonal",
+    "stage": "inspected_extension",
+    "lead": 6,
+    "model": "seasonal_naive",
+    "rows": [
+      [
+        "2025-12",
+        "2026-06",
+        "6",
+        "15,028,453.9",
+        "12,502,958.23",
+        "-2,525,495.67",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-01",
+        "2026-07",
+        "6",
+        "24,686,328.78",
+        "3,400,386.81",
+        "-21,285,941.97",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-02",
+        "2026-08",
+        "6",
+        "16,404,726.91",
+        "6,359,262.81",
+        "-10,045,464.1",
+        "Retrospective prediction"
+      ],
+      [
+        "2026-03",
+        "2026-09",
+        "6",
+        "26,054,378.81",
+        "16,182,279.77",
+        "-9,872,099.04",
+        "Retrospective prediction"
+      ]
+    ],
+    "metrics": "MAE PHP 10,932,250.2 · WAPE 53.22% · Signed bias PHP -10,932,250.2 · MASE 2.71. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.",
+    "selection": "Development-only reference for lead 6: seasonal_naive · NO_PROMOTION_RETAIN_BASELINE. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged.",
+    "download": "C:\\Users\\Adrian\\Downloads\\medshield-tournament-inspected_extension-lead-6-seasonal_naive.csv"
+  },
+  {
+    "name": "extension-lead6-prophet-unavailable",
+    "stage": "inspected_extension",
+    "lead": 6,
+    "model": "prophet_cp0.01_sp0.1",
+    "rows": [
+      [
+        "2025-12",
+        "2026-06",
+        "6",
+        "15,028,453.9",
+        "Unavailable",
+        "Unavailable",
+        "Unavailable: model dependency missing"
+      ],
+      [
+        "2026-01",
+        "2026-07",
+        "6",
+        "24,686,328.78",
+        "Unavailable",
+        "Unavailable",
+        "Unavailable: model dependency missing"
+      ],
+      [
+        "2026-02",
+        "2026-08",
+        "6",
+        "16,404,726.91",
+        "Unavailable",
+        "Unavailable",
+        "Unavailable: model dependency missing"
+      ],
+      [
+        "2026-03",
+        "2026-09",
+        "6",
+        "26,054,378.81",
+        "Unavailable",
+        "Unavailable",
+        "Unavailable: model dependency missing"
+      ]
+    ],
+    "metrics": "MAE PHP Unavailable · WAPE Unavailable% · Signed bias PHP Unavailable · MASE Unavailable. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.",
+    "selection": "Development-only reference for lead 6: seasonal_naive · NO_PROMOTION_RETAIN_BASELINE. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged.",
+    "download": "C:\\Users\\Adrian\\Downloads\\medshield-tournament-inspected_extension-lead-6-prophet_cp0.01_sp0.1.csv"
+  }
+]

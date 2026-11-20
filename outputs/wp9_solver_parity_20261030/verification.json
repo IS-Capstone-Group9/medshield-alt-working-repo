@@ -1,0 +1,7 @@
+{
+  "status": "PASS_INDEPENDENT_FIVE_CASE_ENUMERATION",
+  "checks": 45,
+  "cases": 5,
+  "company_data": false,
+  "execution_path": "outputs\\wp9_dated_capacity_20261030\\legacy-proofs-current"
+}

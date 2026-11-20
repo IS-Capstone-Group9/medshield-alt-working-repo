@@ -1,0 +1,46 @@
+{
+  "status": "PASS_COMPOSE_PROFILE_FORWARDING",
+  "profiles": [
+    {
+      "profile": "example override contract",
+      "resolved": true,
+      "adapter": "original_itemized_v1",
+      "query_concurrency": 5,
+      "cors_forwarding_verified": true,
+      "supabase_auth_enabled": true,
+      "frontend_public_supabase_url_present": false,
+      "frontend_public_supabase_key_present": false
+    },
+    {
+      "profile": "configured local gateway",
+      "resolved": true,
+      "adapter": "original_itemized_v1",
+      "query_concurrency": 6,
+      "cors_forwarding_verified": true,
+      "supabase_auth_enabled": true,
+      "frontend_public_supabase_url_present": true,
+      "frontend_public_supabase_key_present": true
+    }
+  ],
+  "secret_values_retained": false,
+  "optional_selector_forwarding_checks": 7,
+  "docker_image_build": "PASS_LOCAL_IMAGES",
+  "engine_version": "29.6.2",
+  "image_ids": [
+    {
+      "tag": "medshield-backend:qa-20261105-http",
+      "present": true,
+      "image_id": "sha256:bec00feef237638c7c778e85222267711d0b0a7c64a8e7981925b7d2b298fd9e"
+    },
+    {
+      "tag": "medshield-frontend:qa-20261105-profile",
+      "present": true,
+      "image_id": "sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787"
+    }
+  ],
+  "engine_recovery": "Docker Desktop started through installed CLI; engine now available",
+  "production_auth_readiness": "Local production-mode container reports Supabase JWT and rejects anonymous access; hosted auth not verified",
+  "approved_hosted_target": "NOT_IDENTIFIED_IN_REPOSITORY_CONTRACT",
+  "default_root_profile": "Bare compose failed missing required fact pin; explicit example and gateway env files both validate.",
+  "actual_deployment": false
+}

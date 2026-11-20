@@ -1,0 +1,107 @@
+{
+  "source": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "version": 0,
+  "receipts": [
+    {
+      "name": "product",
+      "filename": "medshield-observed-product-sales.csv",
+      "bytes": 12355787,
+      "sha256": "d6b7d2157886d3fff4cee7e5bd9d54e0805a8668e3d5fefcdb2aa3e3f16b0194",
+      "rows": 5623
+    },
+    {
+      "name": "abc_metrics",
+      "filename": "medshield-abc-metrics-retrospective_test_2025-prior_abc-all.csv",
+      "bytes": 3324,
+      "sha256": "104d5fafa698f4b6243e2615a6250673575e85be6ca11691ff79b1068b92e0cc",
+      "rows": 3
+    },
+    {
+      "name": "area",
+      "filename": "medshield-confirmed-areas-ALL-2026.csv",
+      "bytes": 10661,
+      "sha256": "d3015f4a65f7fdf106f9005ee004af05e244e33f970d75d21385ece8e0757855",
+      "rows": 9
+    },
+    {
+      "name": "company_tournament",
+      "filename": "medshield-tournament-development-lead-1-mean_6.csv",
+      "bytes": 18440,
+      "sha256": "4b723fce6ea1933242d7524c5d1cc2545f90255cd654e83f11b3e610bf24b933",
+      "rows": 19,
+      "api_table_csv": true
+    },
+    {
+      "name": "regional_forecast",
+      "filename": "medshield-regional-php-CALABARZON-inspected_extension-lead-1-mean_6.csv",
+      "bytes": 5835,
+      "sha256": "ca35acdea7010cf049d847635d384751af2b8d537f6f882b593d6001a38ab2cb",
+      "rows": 4,
+      "api_csv_checked": true
+    },
+    {
+      "name": "unit_pilot",
+      "filename": "medshield-bupiright-HOSPITAL-research-lead-1.csv",
+      "bytes": 23883,
+      "sha256": "14a9dc9f9138180acf33af150fa02bdd49e6e0b88745e04658d7f897e206607d",
+      "rows": 24,
+      "api_csv_checked": true
+    }
+  ],
+  "apiStatuses": [
+    {
+      "path": "/api/sales/sectors",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/abc-research",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/sectors",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/confirmed-area-priority",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "status": 503
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/forecast-validation",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/rolling-source-research",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/tournament-research",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/unit-baseline-research",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/regional-php-research",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/current-source-research",
+      "status": 200
+    }
+  ],
+  "abc_source_change_reload": false,
+  "no_raw_downloads_retained": true
+}

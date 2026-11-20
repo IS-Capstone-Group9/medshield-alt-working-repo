@@ -1,0 +1,109 @@
+[
+  {
+    "command": [
+      "node",
+      "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\hook-lifecycle.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:41:34.350992+08:00",
+    "end": "2026-10-31T09:41:35.371260+08:00",
+    "exit": 0,
+    "log": "hook-verified.txt"
+  },
+  {
+    "command": [
+      "node",
+      "frontend/e2e/dashboard-help-contracts.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:41:35.371288+08:00",
+    "end": "2026-10-31T09:41:35.914644+08:00",
+    "exit": 0,
+    "log": "help-verified.txt"
+  },
+  {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\verify_downloads.py"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:41:35.914664+08:00",
+    "end": "2026-10-31T09:41:36.092488+08:00",
+    "exit": 0,
+    "log": "downloads-verified.txt"
+  },
+  {
+    "command": [
+      "npx",
+      "tsc",
+      "--noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "result": "pass; actual execution completed after final hook repair",
+    "log": "frontend-types-final.txt"
+  },
+  {
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "result": "pass; actual execution completed after final hook repair",
+    "log": "frontend-lint-final.txt"
+  },
+  {
+    "command": [
+      "git",
+      "-c",
+      "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+      "diff",
+      "--check",
+      "<scoped changed tracked files>"
+    ],
+    "result": "pass",
+    "log": "diff-check-final.txt",
+    "first_attempt": "Default whitespace check treats repository-retained CRLF as trailing whitespace; failed log retained. No EOL rewrite or whitespace-check weakening of actual trailing spaces."
+  },
+  {
+    "command": [
+      "node",
+      "frontend/e2e/dashboard-navigation-contracts.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:44:53.129199+08:00",
+    "end": "2026-10-31T09:44:53.800864+08:00",
+    "exit": 0,
+    "log": "navigation-final.txt",
+    "reason": "Native pointer recheck exposed script/CSS drawer breakpoint mismatch; verify repair."
+  },
+  {
+    "command": [
+      "npx.cmd",
+      "tsc",
+      "--noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start": "2026-10-31T09:44:53.801794+08:00",
+    "end": "2026-10-31T09:45:01.481531+08:00",
+    "exit": 0,
+    "log": "navigation-types-final.txt",
+    "reason": "Native pointer recheck exposed script/CSS drawer breakpoint mismatch; verify repair."
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start": "2026-10-31T09:45:01.482337+08:00",
+    "end": "2026-10-31T09:45:17.148851+08:00",
+    "exit": 0,
+    "log": "navigation-lint-final.txt",
+    "reason": "Native pointer recheck exposed script/CSS drawer breakpoint mismatch; verify repair."
+  }
+]

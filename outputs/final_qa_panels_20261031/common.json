@@ -1,0 +1,245 @@
+{
+  "status": "PASS_REAL_LOOPBACK_COMMON_CANCELLATION",
+  "checks": [
+    "heatmap: reset closes pending HTTP without applying",
+    "heatmap: replacement closes old HTTP and current request recovers",
+    "sectors: reset closes pending HTTP without applying",
+    "sectors: replacement closes old HTTP and current request recovers",
+    "forecast: reset closes pending HTTP without applying",
+    "forecast: replacement closes old HTTP and current request recovers",
+    "research: reset closes pending HTTP without applying",
+    "research: replacement closes old HTTP and current request recovers",
+    "regression: reset closes pending HTTP without applying",
+    "regression: replacement closes old HTTP and current request recovers",
+    "published forecast reset sends no retrospective follow-up",
+    "genuine publication outage still loads the separate retrospective benchmark",
+    "deferred page deduplicates, resets without caching cancellation, and caches successful recovery",
+    "missing handler sends no HTTP and does not poison deferred cache",
+    "heatmap: unabortable late data and replaced-handler failure remain stale",
+    "sectors: unabortable late data and replaced-handler failure remain stale",
+    "forecast: unabortable late data and replaced-handler failure remain stale",
+    "research: unabortable late data and replaced-handler failure remain stale",
+    "regression: unabortable late data and replaced-handler failure remain stale",
+    "heatmap replacement preserves a sector request",
+    "dashboard-owned reset preserves unrelated client request",
+    "main source reset closes transport and cannot apply",
+    "main source replacement cancels old HTTP and preserves real zero/null contract",
+    "superseded selection suppresses old source failure",
+    "current source failure still rejects for unavailable UI",
+    "non-live source remains fail-closed; no rendered replacement",
+    "cross-release source/sector mismatch cannot apply data"
+  ],
+  "requests": [
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/forecast-validation?sector=Unknown&product=&metric=revenue",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/forecast-validation?sector=Unknown&product=&metric=revenue",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/forecast-validation?sector=Unknown&product=&metric=revenue",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/forecasts?schema_version=2&horizon=12",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/forecasts?schema_version=2&horizon=12",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/forecast-validation?sector=Unknown&product=&metric=revenue",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/forecast-validation?sector=Unknown&product=&metric=revenue",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/sectors",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/heatmap",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/unrelated-panel",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/financial/dashboard?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    }
+  ],
+  "scope": "real Node HTTP/fetch and compiled production client/dashboard reader/common loaders; synthetic loopback source only, renderer spies; not browser network/warehouse job/all-panel/role/hosted acceptance"
+}

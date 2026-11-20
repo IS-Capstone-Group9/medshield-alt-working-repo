@@ -1,0 +1,183 @@
+{
+  "status": "PASS_SCOPED_NATIVE_HUB_OPTIMIZATION",
+  "repeated_trials": 3,
+  "counts_repeat_across_trials": true,
+  "before_sha256": "9fe1f3a895a611a9fb56659be746809473864782a255d1897f780a1cc9d887d0",
+  "after_sha256": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd",
+  "benchmark_sha256": "3f273d44f8e2e3e209c4a3fae4388576631f4109928c80db234b9bd2d3fdd96f",
+  "scope": "instrumented native DOM calls and equivalent visible/readout/export behavior; no latency or server throughput claim",
+  "receipt": "outputs\\optimization_steps_20261102\\frontend\\revised-native\\analytics-output-performan-53c9a-r-and-count-actual-DOM-work-chromium\\work-counts.json",
+  "phases": [
+    {
+      "phase": "single-page-text",
+      "rounds": 30,
+      "before_dom_calls": 5370,
+      "after_dom_calls": 450,
+      "fewer_calls_percent": 91.62,
+      "before": {
+        "selectors": 2130,
+        "closest": 1650,
+        "layoutReads": 1590,
+        "scheduledFrames": 30,
+        "observerCallbacks": 60
+      },
+      "after": {
+        "selectors": 180,
+        "closest": 180,
+        "layoutReads": 90,
+        "scheduledFrames": 30,
+        "observerCallbacks": 60
+      }
+    },
+    {
+      "phase": "batched-page-text",
+      "rounds": 10,
+      "before_dom_calls": 1790,
+      "after_dom_calls": 150,
+      "fewer_calls_percent": 91.62,
+      "before": {
+        "selectors": 710,
+        "closest": 550,
+        "layoutReads": 530,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      },
+      "after": {
+        "selectors": 60,
+        "closest": 60,
+        "layoutReads": 30,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      }
+    },
+    {
+      "phase": "hidden-page-text",
+      "rounds": 20,
+      "before_dom_calls": 3560,
+      "after_dom_calls": 620,
+      "fewer_calls_percent": 82.58,
+      "before": {
+        "selectors": 1420,
+        "closest": 1080,
+        "layoutReads": 1060,
+        "scheduledFrames": 20,
+        "observerCallbacks": 20
+      },
+      "after": {
+        "selectors": 220,
+        "closest": 220,
+        "layoutReads": 180,
+        "scheduledFrames": 20,
+        "observerCallbacks": 20
+      }
+    },
+    {
+      "phase": "navigation",
+      "rounds": 18,
+      "before_dom_calls": 3179,
+      "after_dom_calls": 881,
+      "fewer_calls_percent": 72.29,
+      "before": {
+        "selectors": 1207,
+        "closest": 1085,
+        "layoutReads": 887,
+        "scheduledFrames": 17,
+        "observerCallbacks": 34
+      },
+      "after": {
+        "selectors": 274,
+        "closest": 428,
+        "layoutReads": 179,
+        "scheduledFrames": 17,
+        "observerCallbacks": 34
+      }
+    },
+    {
+      "phase": "global-source-state",
+      "rounds": 10,
+      "before_dom_calls": 1355,
+      "after_dom_calls": 1365,
+      "fewer_calls_percent": -0.74,
+      "before": {
+        "selectors": 455,
+        "closest": 630,
+        "layoutReads": 270,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      },
+      "after": {
+        "selectors": 455,
+        "closest": 640,
+        "layoutReads": 270,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      }
+    },
+    {
+      "phase": "export-availability",
+      "rounds": 10,
+      "before_dom_calls": 1790,
+      "after_dom_calls": 150,
+      "fewer_calls_percent": 91.62,
+      "before": {
+        "selectors": 710,
+        "closest": 550,
+        "layoutReads": 530,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      },
+      "after": {
+        "selectors": 60,
+        "closest": 60,
+        "layoutReads": 30,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      }
+    },
+    {
+      "phase": "panel-visibility",
+      "rounds": 10,
+      "before_dom_calls": 1795,
+      "after_dom_calls": 155,
+      "fewer_calls_percent": 91.36,
+      "before": {
+        "selectors": 710,
+        "closest": 560,
+        "layoutReads": 525,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      },
+      "after": {
+        "selectors": 60,
+        "closest": 70,
+        "layoutReads": 25,
+        "scheduledFrames": 10,
+        "observerCallbacks": 20
+      }
+    },
+    {
+      "phase": "hub-only-mutation",
+      "rounds": 5,
+      "before_dom_calls": 5,
+      "after_dom_calls": 5,
+      "fewer_calls_percent": 0.0,
+      "before": {
+        "selectors": 0,
+        "closest": 5,
+        "layoutReads": 0,
+        "scheduledFrames": 0,
+        "observerCallbacks": 5
+      },
+      "after": {
+        "selectors": 0,
+        "closest": 5,
+        "layoutReads": 0,
+        "scheduledFrames": 0,
+        "observerCallbacks": 5
+      }
+    }
+  ],
+  "native_browser_cases_passed": 10,
+  "responsive_case_scope": "nine synthetic/actual-markup companions at1440/824/390 CSSpx; no hosted or real-client acceptance",
+  "remaining": "root integrated live regression and existing unrelated hook-harness repair owned by root"
+}

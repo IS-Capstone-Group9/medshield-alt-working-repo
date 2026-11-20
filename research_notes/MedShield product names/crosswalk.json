@@ -1,0 +1,926 @@
+{
+  "units": [
+    {
+      "index": 1,
+      "family": "SPEEDA",
+      "generic": "Purified rabies vaccine (Vero cell)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=SPEEDA",
+      "followup": false
+    },
+    {
+      "index": 2,
+      "family": "SHARJVAX",
+      "generic": "Tetanus antitoxin (equine)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/BRP-073_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 3,
+      "family": "BUPIRIGHT",
+      "generic": "Bupivacaine hydrochloride in 8% dextrose",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=BUPIRIGHT",
+      "followup": true
+    },
+    {
+      "index": 4,
+      "family": "LACTAMOX",
+      "generic": "Co-amoxiclav (amoxicillin + clavulanic acid)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=LACTAMOX",
+      "followup": false
+    },
+    {
+      "index": 5,
+      "family": "MAXIFER",
+      "generic": "Iron sucrose",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=MAXIFER",
+      "followup": false
+    },
+    {
+      "index": 6,
+      "family": "JUBI R",
+      "generic": "Remdesivir",
+      "status": "Foreign primary source",
+      "source": "https://www.jubilantpharmova.com/Uploads/files/69phfile_JPLDisclosure-JUBI-RLaunch-August32020.pdf",
+      "followup": true
+    },
+    {
+      "index": 7,
+      "family": "LOMOH",
+      "generic": "Enoxaparin sodium",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/BR-1099_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 8,
+      "family": "DANOXIME",
+      "generic": "Cefuroxime (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-2024-10-09-7161&export=pdf",
+      "followup": false
+    },
+    {
+      "index": 9,
+      "family": "DALAMYCIN",
+      "generic": "Clindamycin (as phosphate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=DALAMYCIN",
+      "followup": true
+    },
+    {
+      "index": 10,
+      "family": "ISOLATION GOWN",
+      "generic": null,
+      "status": "Non-drug supply",
+      "source": null,
+      "followup": false
+    },
+    {
+      "index": 11,
+      "family": "ABHAY TOX",
+      "generic": "Tetanus toxoid (adsorbed)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/lot_release_certificateview.php?export=pdf&lot_release_number=LRV2025-08-12-0287",
+      "followup": false
+    },
+    {
+      "index": 12,
+      "family": "OMCARE",
+      "generic": "Omeprazole sodium",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=OMCARE",
+      "followup": false
+    },
+    {
+      "index": 13,
+      "family": "HYCLENS SKIN CLEANSER",
+      "generic": "Chlorhexidine digluconate",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=HYCLENS%20SKIN%20CLEANSER",
+      "followup": true
+    },
+    {
+      "index": 14,
+      "family": "MORNEM",
+      "generic": "Meropenem (as trihydrate)",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2024/05/PO-2405029.pdf",
+      "followup": false
+    },
+    {
+      "index": 15,
+      "family": "IV CANNULA",
+      "generic": null,
+      "status": "Non-drug supply",
+      "source": null,
+      "followup": false
+    }
+  ],
+  "generic": [
+    {
+      "index": 1,
+      "family": "SPEEDA",
+      "generic": "Purified rabies vaccine (Vero cell)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=SPEEDA",
+      "followup": false
+    },
+    {
+      "index": 2,
+      "family": "SHARJVAX",
+      "generic": "Tetanus antitoxin (equine)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/BRP-073_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 3,
+      "family": "EVAPROST",
+      "generic": "Carboprost (as trometamol)",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2026/02/PO-GS-E2601053.pdf",
+      "followup": true
+    },
+    {
+      "index": 4,
+      "family": "BUPIRIGHT",
+      "generic": "Bupivacaine hydrochloride in 8% dextrose",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=BUPIRIGHT",
+      "followup": true
+    },
+    {
+      "index": 5,
+      "family": "PROFUREX",
+      "generic": "Cefuroxime (as Sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=PROFUREX",
+      "followup": false
+    },
+    {
+      "index": 6,
+      "family": "MONOWEL",
+      "generic": "Cefoxitin (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=MONOWEL",
+      "followup": false
+    },
+    {
+      "index": 7,
+      "family": "ZINACARE",
+      "generic": "Cefuroxime (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=ZINACARE",
+      "followup": true
+    },
+    {
+      "index": 8,
+      "family": "SEROALBUMIN",
+      "generic": "Human Albumin",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=SEROALBUMIN",
+      "followup": false
+    },
+    {
+      "index": 9,
+      "family": "LACTAMOX",
+      "generic": "Co-amoxiclav (amoxicillin + clavulanic acid)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=LACTAMOX",
+      "followup": false
+    },
+    {
+      "index": 10,
+      "family": "EUROXONE",
+      "generic": "Ceftriaxone (as Sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=EUROXONE",
+      "followup": false
+    },
+    {
+      "index": 11,
+      "family": "MAXIFER",
+      "generic": "Iron sucrose",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=MAXIFER",
+      "followup": false
+    },
+    {
+      "index": 12,
+      "family": "ANTIZOAL",
+      "generic": "Metronidazole",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=ANTIZOAL",
+      "followup": false
+    },
+    {
+      "index": 13,
+      "family": "SITIXON",
+      "generic": "Ceftriaxone (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=SITIXON",
+      "followup": false
+    },
+    {
+      "index": 14,
+      "family": "ANTITET",
+      "generic": "Refined tetanus antitoxin",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=ANTITET",
+      "followup": false
+    },
+    {
+      "index": 15,
+      "family": "MERAZOL",
+      "generic": "Omeprazole (as Sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=MERAZOL",
+      "followup": false
+    },
+    {
+      "index": 16,
+      "family": "JUBI R",
+      "generic": "Remdesivir",
+      "status": "Foreign primary source",
+      "source": "https://www.jubilantpharmova.com/Uploads/files/69phfile_JPLDisclosure-JUBI-RLaunch-August32020.pdf",
+      "followup": true
+    },
+    {
+      "index": 17,
+      "family": "LOMOH",
+      "generic": "Enoxaparin sodium",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/BR-1099_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 18,
+      "family": "ZEFXON",
+      "generic": "Omeprazole",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=ZEFXON",
+      "followup": false
+    },
+    {
+      "index": 19,
+      "family": "TRIVASC",
+      "generic": "Trimetazidine dihydrochloride",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=TRIVASC",
+      "followup": true
+    },
+    {
+      "index": 20,
+      "family": "HAIXONE",
+      "generic": "Ceftriaxone (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=HAIXONE",
+      "followup": false
+    },
+    {
+      "index": 21,
+      "family": "DOLO JAGA",
+      "generic": "Paracetamol + thiamine (B1) + pyridoxine (B6) + cyanocobalamin (B12)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=DOLO-JAGA",
+      "followup": false
+    },
+    {
+      "index": 22,
+      "family": "GYNE TOCIN",
+      "generic": "Oxytocin",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=GYNE-TOCIN",
+      "followup": false
+    },
+    {
+      "index": 23,
+      "family": "DANOXIME",
+      "generic": "Cefuroxime (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-2024-10-09-7161&export=pdf",
+      "followup": false
+    },
+    {
+      "index": 24,
+      "family": "DALAMYCIN",
+      "generic": "Clindamycin (as phosphate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=DALAMYCIN",
+      "followup": true
+    },
+    {
+      "index": 25,
+      "family": "CEFOXITIN",
+      "generic": "Cefoxitin",
+      "status": "Generic descriptor",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 26,
+      "family": "TROYNOXA",
+      "generic": "Enoxaparin sodium",
+      "status": "Foreign primary source",
+      "source": "https://www.troikaa.com/wp-content/uploads/2020/10/Common-Product-List.pdf",
+      "followup": true
+    },
+    {
+      "index": 27,
+      "family": "SPASBASCINE",
+      "generic": "Hyoscine N-butylbromide",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2024/06/PO-2405035.pdf",
+      "followup": false
+    },
+    {
+      "index": 28,
+      "family": "ABHAY TOX",
+      "generic": "Tetanus toxoid (adsorbed)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/lot_release_certificateview.php?export=pdf&lot_release_number=LRV2025-08-12-0287",
+      "followup": false
+    },
+    {
+      "index": 29,
+      "family": "OMCARE",
+      "generic": "Omeprazole sodium",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=OMCARE",
+      "followup": false
+    },
+    {
+      "index": 30,
+      "family": "ENOXAGET",
+      "generic": "Enoxaparin sodium",
+      "status": "Philippine primary source",
+      "source": "https://newtc.tariffcommission.gov.ph/classification-rulings-issued-in-august-2023/",
+      "followup": false
+    },
+    {
+      "index": 31,
+      "family": "ALBUMINAR",
+      "generic": "Human albumin",
+      "status": "Foreign primary source",
+      "source": "https://registrasiobat.pom.go.id/daftar-produk/assesment-report/DKI1910200149B1",
+      "followup": true
+    },
+    {
+      "index": 32,
+      "family": "HYCLENS SKIN CLEANSER",
+      "generic": "Chlorhexidine digluconate",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=HYCLENS%20SKIN%20CLEANSER",
+      "followup": true
+    },
+    {
+      "index": 33,
+      "family": "CORBAL",
+      "generic": "Hydrocortisone",
+      "status": "Philippine primary source",
+      "source": "https://negros-occ.gov.ph/ilasmdh/wp-content/uploads/2022/09/ILASMDH-PRICE-LIST-AS-OF-SEPTEMBER-24-2022.pdf",
+      "followup": true
+    },
+    {
+      "index": 34,
+      "family": "MORNEM",
+      "generic": "Meropenem (as trihydrate)",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2024/05/PO-2405029.pdf",
+      "followup": false
+    },
+    {
+      "index": 35,
+      "family": "VAXIGRIP TETRA INFLUENZA VACCINE",
+      "generic": "Quadrivalent inactivated split-virion influenza vaccine",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/BR-1306_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 36,
+      "family": "RABIES VACCINE",
+      "generic": "Rabies vaccine",
+      "status": "Generic descriptor",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 37,
+      "family": "SODAMPEN",
+      "generic": "Ampicillin (as sodium)",
+      "status": "Philippine primary source",
+      "source": "https://www.eurocareproducts.com/product/sodampen/",
+      "followup": true
+    },
+    {
+      "index": 38,
+      "family": "EPIX",
+      "generic": "Epinephrine (as hydrochloride)",
+      "status": "Philippine primary source",
+      "source": "https://eamc.doh.gov.ph/drugs-and-medicines-price-list/",
+      "followup": false
+    },
+    {
+      "index": 39,
+      "family": "CEFZIME",
+      "generic": "Cefuroxime candidate (750 mg injection unverified)",
+      "status": "Source lead",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 40,
+      "family": "RELAXSAPH",
+      "generic": "Ipratropium (as bromide) + salbutamol (as sulfate)",
+      "status": "Philippine primary source",
+      "source": "https://www.bambangpharma.com/products/ipratropium-bromide-salbutamol-sulfate-relaxsaph-200-mcg-1-mg-per-ml-500mcg-2-5mg-per-2-5ml-25-ml-ampoules-30s",
+      "followup": false
+    },
+    {
+      "index": 41,
+      "family": "CEFUSAPH",
+      "generic": "Cefuroxime (oral axetil or injectable sodium by presentation)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?registration_number=DRP-4857&export=pdf",
+      "followup": true
+    },
+    {
+      "index": 42,
+      "family": "CARDOWIN",
+      "generic": "Nicardipine hydrochloride",
+      "status": "Philippine primary source",
+      "source": "https://eamc.doh.gov.ph/drugs-and-medicines-price-list/",
+      "followup": true
+    },
+    {
+      "index": 43,
+      "family": "CIMEX",
+      "generic": "Cefuroxime (as axetil for the matching 500 mg tablet)",
+      "status": "Philippine primary source",
+      "source": "https://www.watsons.com.ph/cimex-cimex-500mg-film-coated-tablet-sold-per-piece-prescription-required/p/BP_50051992",
+      "followup": true
+    },
+    {
+      "index": 44,
+      "family": "ENOX",
+      "generic": "Enoxaparin sodium",
+      "status": "Foreign primary source",
+      "source": "https://www.atabay.com/wp-content/uploads/2022/02/ENOX-4000-K%C3%9CB.pdf",
+      "followup": true
+    },
+    {
+      "index": 45,
+      "family": "ENDOPROST",
+      "generic": "Carboprost (as tromethamine)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/DR-XY44686%20_PI_01%281%29.pdf",
+      "followup": true
+    },
+    {
+      "index": 46,
+      "family": "PHYTOMEN",
+      "generic": "Phytomenadione",
+      "status": "Philippine primary source",
+      "source": "https://djrmh.doh.gov.ph/images/transparency/DJRMH_Citizens_Charter_Handbook_CY_2021.pdf",
+      "followup": false
+    },
+    {
+      "index": 47,
+      "family": "FERGLOBIN",
+      "generic": "Dried ferrous sulfate",
+      "status": "Philippine primary source",
+      "source": "https://southstardrug.com.ph/products/ferglobin-250-mg-capsule-20s-600-in-house-trade-account?variant=40647999062063",
+      "followup": true
+    },
+    {
+      "index": 48,
+      "family": "AMPICARE",
+      "generic": "Ampicillin (as sodium) + sulbactam (as sodium)",
+      "status": "Philippine primary source",
+      "source": "https://customs.gov.ph/wp-content/uploads/2023/04/NoticetoFile_11Nov2019.pdf",
+      "followup": false
+    },
+    {
+      "index": 49,
+      "family": "TRIZEF",
+      "generic": "Cefpodoxime (as proxetil) for the oral products",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/DRP-7109-03_PI_01.pdf",
+      "followup": true
+    },
+    {
+      "index": 50,
+      "family": "JAGA",
+      "generic": "Thiamine mononitrate (B1) + pyridoxine hydrochloride (B6) + cyanocobalamin (B12)",
+      "status": "Philippine primary source",
+      "source": "https://drive.google.com/file/d/1AHkppOlXHnQG7ShJH215iagGm0q0fI-S/view?usp=drivesdk",
+      "followup": true
+    },
+    {
+      "index": 51,
+      "family": "CORSIN",
+      "generic": "Clindamycin (as phosphate)",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 52,
+      "family": "ATOVAS",
+      "generic": "Atorvastatin (as calcium)",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 53,
+      "family": "ENHAMOX",
+      "generic": "Co-amoxiclav (amoxicillin + clavulanic acid)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=2018-11-29-8000&export=pdf",
+      "followup": false
+    },
+    {
+      "index": 54,
+      "family": "OLXARIN",
+      "generic": "Enoxaparin sodium",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2025/01/PO-E2501158.pdf",
+      "followup": false
+    },
+    {
+      "index": 55,
+      "family": "AMBIDOL",
+      "generic": "Tramadol hydrochloride",
+      "status": "Philippine primary source",
+      "source": "https://spmc.doh.gov.ph/wp-content/uploads/AllRatesAndFees.pdf",
+      "followup": false
+    },
+    {
+      "index": 56,
+      "family": "CORPILYN",
+      "generic": "Ampicillin (as sodium)",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2025/02/PO-E2501138.pdf",
+      "followup": false
+    },
+    {
+      "index": 57,
+      "family": "SYVIR",
+      "generic": "Favipiravir — Philippine product unverified",
+      "status": "Source lead",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 58,
+      "family": "ZEFTACARE",
+      "generic": "Ceftazidime (as pentahydrate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-2025-05-16-3032&export=pdf",
+      "followup": false
+    },
+    {
+      "index": 59,
+      "family": "SORBIFER",
+      "generic": "Iron (as ferrous sulfate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/ALL_DrugProductsview.php?export=pdf&registration_number=DRP-10529",
+      "followup": true
+    },
+    {
+      "index": 60,
+      "family": "ZELEX",
+      "generic": "Celecoxib",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 61,
+      "family": "SOLVAPRINE",
+      "generic": "Isoxsuprine hydrochloride",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/DRP-3597-01_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 62,
+      "family": "CLOVAS",
+      "generic": "Clopidogrel (as bisulfate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/DRP-4028_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 63,
+      "family": "OPREX",
+      "generic": "Omeprazole",
+      "status": "MedShield catalog",
+      "source": null,
+      "followup": false
+    },
+    {
+      "index": 64,
+      "family": "AFENAX",
+      "generic": "Aceclofenac",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/DRP-9980_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 65,
+      "family": "HYTRIX",
+      "generic": "Hydrocortisone (as sodium succinate)",
+      "status": "MedShield catalog",
+      "source": null,
+      "followup": false
+    },
+    {
+      "index": 66,
+      "family": "GENVAC B",
+      "generic": "Recombinant hepatitis B vaccine",
+      "status": "MedShield catalog",
+      "source": null,
+      "followup": false
+    },
+    {
+      "index": 67,
+      "family": "PHYTOBAS",
+      "generic": "Phytomenadione",
+      "status": "MedShield catalog",
+      "source": null,
+      "followup": false
+    },
+    {
+      "index": 68,
+      "family": "HEPA B",
+      "generic": "Hepatitis B vaccine",
+      "status": "Generic descriptor",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 69,
+      "family": "TOSYLAM",
+      "generic": "Sultamicillin (as tosylate)",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 70,
+      "family": "CENDALEX",
+      "generic": "Cefalexin (as monohydrate)",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 71,
+      "family": "REGIVASC",
+      "generic": "Amlodipine (as besilate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?registration_number=DRP-5806-11&export=pdf",
+      "followup": true
+    },
+    {
+      "index": 72,
+      "family": "HYPHEN",
+      "generic": "Diphenhydramine hydrochloride",
+      "status": "MedShield catalog",
+      "source": null,
+      "followup": false
+    },
+    {
+      "index": 73,
+      "family": "LEVETROY",
+      "generic": "Levetiracetam",
+      "status": "Foreign primary source",
+      "source": "https://www.ndf.gov.sg/about-drugs/product-information/sin17546p/",
+      "followup": true
+    },
+    {
+      "index": 74,
+      "family": "LUPINSULIN",
+      "generic": "Biphasic human insulin, 30% soluble and 70% isophane",
+      "status": "MedShield catalog",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 75,
+      "family": "RANICLAV",
+      "generic": "Co-amoxiclav (amoxicillin + clavulanic acid)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-2025-11-05-7006&export=pdf",
+      "followup": false
+    },
+    {
+      "index": 76,
+      "family": "TAMPARIN",
+      "generic": "Enoxaparin sodium",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/BRP-040-08_PI_01.pdf",
+      "followup": true
+    },
+    {
+      "index": 77,
+      "family": "CARDIMICA",
+      "generic": "Nicardipine hydrochloride",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 78,
+      "family": "DOCOR",
+      "generic": "Hydrocortisone",
+      "status": "Philippine primary source",
+      "source": "https://quezoncity.gov.ph/wp-content/uploads/2023/07/PO-2305019.pdf",
+      "followup": true
+    },
+    {
+      "index": 79,
+      "family": "EMZART",
+      "generic": "Telmisartan",
+      "status": "Philippine primary source",
+      "source": "https://ncmh.gov.ph/images/pdf/iso/2024-6TH-EDITION-05012024.pdf",
+      "followup": true
+    },
+    {
+      "index": 80,
+      "family": "XED",
+      "generic": "Tranexamic acid",
+      "status": "Philippine primary source",
+      "source": "https://sahar.ph/product/tranexamic-acid-xed/",
+      "followup": false
+    },
+    {
+      "index": 81,
+      "family": "CEPROTRON",
+      "generic": null,
+      "status": "Unresolved",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 82,
+      "family": "SAPHLECOX",
+      "generic": "Celecoxib",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=SAPHLECOX",
+      "followup": false
+    },
+    {
+      "index": 83,
+      "family": "EPOGEN",
+      "generic": "Epoetin alfa",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=EPOGEN",
+      "followup": true
+    },
+    {
+      "index": 84,
+      "family": "EXECORE",
+      "generic": "Cefuroxime (as axetil for the matching 500 mg tablet)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=EXECORE",
+      "followup": true
+    },
+    {
+      "index": 85,
+      "family": "BENERVA PLUS",
+      "generic": "Paracetamol + thiamine (B1) + pyridoxine (B6) + cyanocobalamin (B12)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/ALL_DrugProductsview.php?export=pdf&registration_number=DRP-3264-02",
+      "followup": false
+    },
+    {
+      "index": 86,
+      "family": "CEFZOX",
+      "generic": "Ceftriaxone (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=CEFZOX",
+      "followup": false
+    },
+    {
+      "index": 87,
+      "family": "KZIDINE",
+      "generic": "Trimetazidine Hydrochloride",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=KZIDINE",
+      "followup": true
+    },
+    {
+      "index": 88,
+      "family": "LIFERZIN",
+      "generic": "Ampicillin (as sodium)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=LIFERZIN",
+      "followup": false
+    },
+    {
+      "index": 89,
+      "family": "BENERVA FORTE",
+      "generic": "Thiamine (B1) + pyridoxine (B6) + cyanocobalamin (B12)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/files/DRP-4229-03_PI_01.pdf",
+      "followup": false
+    },
+    {
+      "index": 90,
+      "family": "BERCEF",
+      "generic": "Cefaclor",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=BERCEF",
+      "followup": true
+    },
+    {
+      "index": 91,
+      "family": "EXEL",
+      "generic": "Cefalexin (as monohydrate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=EXEL",
+      "followup": true
+    },
+    {
+      "index": 92,
+      "family": "ISORANE",
+      "generic": "Isoflurane",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=ISORANE",
+      "followup": false
+    },
+    {
+      "index": 93,
+      "family": "AZCORE",
+      "generic": "Azithromycin (as dihydrate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=AZCORE",
+      "followup": false
+    },
+    {
+      "index": 94,
+      "family": "DEXAMAX",
+      "generic": "Dexamethasone (as sodium phosphate)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=DEXAMAX",
+      "followup": true
+    },
+    {
+      "index": 95,
+      "family": "KOVENT SF",
+      "generic": "Salmeterol (as xinafoate) + Fluticasone Propionate",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=KOVENT%20SF",
+      "followup": false
+    },
+    {
+      "index": 96,
+      "family": "GLOVEDOL",
+      "generic": "Carvedilol",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=GLOVEDOL",
+      "followup": false
+    },
+    {
+      "index": 97,
+      "family": "ERGON",
+      "generic": "Methylergometrine Maleate",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/api/search?q=ERGON",
+      "followup": false
+    },
+    {
+      "index": 98,
+      "family": "EROXIME",
+      "generic": "Cefuroxime (oral axetil or injectable sodium by presentation)",
+      "status": "Philippine FDA",
+      "source": "https://verification.fda.gov.ph/drug_productsview.php?registration_number=DRP-12213&export=pdf",
+      "followup": true
+    },
+    {
+      "index": 99,
+      "family": "ANEROCIN",
+      "generic": "Clindamycin (as hydrochloride)",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    },
+    {
+      "index": 100,
+      "family": "DROXISUR",
+      "generic": "Hydrocortisone (as sodium succinate)",
+      "status": "Registry snapshot",
+      "source": null,
+      "followup": true
+    }
+  ]
+}

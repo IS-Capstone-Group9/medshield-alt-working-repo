@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-01T21:47:20.747288+08:00",
+  "status": "PASS_RETAINED_PREDICTION_METRIC_RECOMPUTATION",
+  "checks": 730,
+  "forecast_points": 300,
+  "forecast_groups": 30,
+  "abc_cases": 1014,
+  "abc_groups": 50,
+  "new_fit": false,
+  "new_source_read": false,
+  "untouched_test": false,
+  "model_promotion": false,
+  "source_sha256": {
+    "forecast-results.json": "485cdd7a5a987b01190e645b4ade077d24f9bd17f251b8d4644c6a1b7ba4239d",
+    "abc-results.json": "9140c5518b6266d3a1af50a69c98f55dfa84a38725134d22b2b63d1a793e3af4",
+    "forecast-selection.json": "76d9131322a4720c3168a32dc94eb233bba47422b421c99127c0c5ea78500884",
+    "abc-selection.json": "e4e7233c309831520acef0ab28d5d618b40423500342b564a7d975017d94e343"
+  }
+}

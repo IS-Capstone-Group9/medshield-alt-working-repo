@@ -1,0 +1,411 @@
+ M .gitignore
+ D backend/app.py
+ M backend/src/databricksDashboard.ts
+ M backend/src/descriptiveCatalog.ts
+ M backend/src/modelRegister.ts
+ M backend/src/originalResearch.ts
+ M backend/src/prescriptivePolicy.ts
+ D backend/src/pythonServices.ts
+ M backend/src/salesDiagnostics.ts
+ M backend/src/server.ts
+ M backend/tests/http-boundaries.test.ts
+ M backend/tests/prescriptivePolicy.test.ts
+ M databricks_updated_2/medshield_project/tests/test_warehouse_pipeline.py
+ M databricks_updated_2/medshield_project/warehouse_pipeline.py
+ M databricks_updated_2/medshield_project/warehouse_runners.py
+ M docs/ADVISER_AMENDMENT_MEMO_20261030.md
+ M docs/ANALYTICS_TAB_OUTPUTS.md
+ M docs/API.md
+ M docs/ARCHITECTURE_COMPLETION_IMPLEMENTATION_PLAN_20261110.md
+ M docs/CURRENT_STATE.md
+ M docs/DATABASE.md
+ M docs/DRILLDOWN_DIAGNOSTICS.md
+ M docs/MODEL_REGISTER.md
+ M docs/OBJECTIVE_EVIDENCE_REGISTER.md
+ M docs/PREDICTIVE_OPERATIONS.md
+ M docs/TESTING.md
+ M docs/UI_QA_AUDIT_20261110.md
+ M docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md
+ D dss_explainer_dashboard.html
+ D forecast_2026_macro.png
+ D forecast_2027_rolling.png
+ D forecast_2028_rolling.png
+ D forecast_2029_rolling.png
+ M frontend/app/layout.tsx
+ M frontend/app/overrides.css
+ M frontend/e2e/analytics-output-hub.spec.ts
+ M frontend/e2e/dashboard-filter-placement.spec.ts
+ M frontend/e2e/diagnostic-drilldown.spec.ts
+ M frontend/e2e/external-context.spec.ts
+ M frontend/e2e/forecast-validation.spec.ts
+ M frontend/e2e/model-understanding.spec.ts
+ M frontend/e2e/overview-analytics-sections.spec.ts
+ M frontend/e2e/overview-evidence.spec.ts
+ M frontend/e2e/planning-workspace.spec.ts
+ M frontend/e2e/predictive-research-live.spec.ts
+ M frontend/e2e/product-prioritization.spec.ts
+ M frontend/e2e/sales-data-view.spec.ts
+ M frontend/e2e/step3-accessibility-live.spec.ts
+ M frontend/e2e/surge-preparedness.spec.ts
+ M frontend/e2e/system-first-live.spec.ts
+ M frontend/e2e/t09-sales-products-live.spec.ts
+ M frontend/e2e/ui-simplification-structure.spec.ts
+ M frontend/hooks/use-dashboard-runtime.ts
+ M frontend/services/api/analytics-output-hub.ts
+ M frontend/services/api/analytics-reading-guide.ts
+ M frontend/services/api/area-priority-panel.ts
+ M frontend/services/api/catalog-area-panel.ts
+ M frontend/services/api/csv-view-helpers.ts
+ M frontend/services/api/dashboard-enhancements.ts
+ M frontend/services/api/dashboard-interactions.ts
+ M frontend/services/api/dashboard-markup.ts
+ M frontend/services/api/descriptive-period-runtime.ts
+ M frontend/services/api/descriptive-products-runtime.ts
+ M frontend/services/api/descriptive-profile-panel.ts
+ M frontend/services/api/diagnostic-breakdowns-panel.ts
+ M frontend/services/api/diagnostic-panel.ts
+ M frontend/services/api/forecast-validation-runtime.ts
+ M frontend/services/api/model-register-panel.ts
+ M frontend/services/api/overview-analytics-runtime.ts
+ M frontend/services/api/page-layout.ts
+ M frontend/services/api/prescriptive-planning-runtime.ts
+ M frontend/services/api/prescriptive-policy-panel.ts
+ M frontend/services/api/sales-page-helpers.ts
+ M frontend/services/api/sales-streams-panel.ts
+ M frontend/services/api/surge-preparedness-panel.ts
+ D outputs/2025_databricks_final/medshield_data_2025.xlsx.inspect.ndjson
+ D outputs/full_medshield_2025_allocation/Full_MedShield_2025_with_all_contract_medical_product_allocation.xlsx.inspect.ndjson
+ D outputs/pagbilao_medical_allocation_2025/medshield_2025_with_pagbilao_medical_allocation.xlsx.inspect.ndjson
+ D outputs/pagbilao_medical_allocation_2025/medshield_2025_with_pagbilao_medical_allocation_and_totals.xlsx.inspect.ndjson
+ M outputs/retest_queue_20261112/README.md
+ M outputs/retest_queue_20261112/registration.sha256
+ D run_batch_ingest.py
+ D scripts/build_final_medshield_ts.py
+ D scripts/build_medshield_complete.py
+ D scripts/clean_and_rebuild_everything.py
+ D scripts/clean_css_injection.py
+ D scripts/clean_medshield_markup.py
+ D scripts/clean_rebuild_medshield.py
+ D scripts/enhance_medshield_safely.py
+ D scripts/extract_overview_page.py
+ D scripts/extract_products_page.py
+ D scripts/extract_revenue_page.py
+ D scripts/extract_territory_page.py
+ D scripts/fix_medshield_syntax.py
+ D scripts/fix_ssr_document_guard.py
+ D scripts/fix_window_scope.py
+ D scripts/force_clean_medshield_top.py
+ D scripts/generate_full_medshield_reference.py
+ D scripts/redesign_medshield_ui.py
+ D scripts/refine_overrides.py
+ D scripts/remove_bad_window_if.py
+ D scripts/repair_medshield_file.py
+ D scripts/update_action_card_drilldown.py
+ D scripts/update_card_design.py
+ D scripts/update_medshield_css.py
+ D scripts/update_medshield_ref.py
+ D scripts/update_overrides.py
+ D seasonality_impact.png
+ M services/analytics_service/external_signal_readiness.py
+ M services/tests/test_external_signal_readiness.py
+?? backend/scripts/capture-sarimax-challenger.ts
+?? backend/scripts/capture-theta-challenger.ts
+?? backend/scripts/stage-full-model-review.ts
+?? backend/scripts/stage-research-outcomes.ts
+?? backend/scripts/stage-sarima-comparison.ts
+?? backend/scripts/verify-product-evidence-policy.ts
+?? backend/scripts/verify-seasonal-naive-comparison.ts
+?? backend/src/fullModelReview.ts
+?? backend/src/googleWeather.ts
+?? backend/src/planningDecisions.ts
+?? backend/src/prescriptiveUnitReference.ts
+?? backend/src/productEvidencePolicy.ts
+?? backend/src/researchOutcomes.ts
+?? backend/src/routineSalesHistory.ts
+?? backend/src/sarimaComparison.ts
+?? backend/src/seasonalNaiveComparison.ts
+?? backend/tests/fullModelReview.test.ts
+?? backend/tests/googleWeather.test.ts
+?? backend/tests/planningDecisions.test.ts
+?? backend/tests/researchOutcomes.test.ts
+?? backend/tests/sarimaComparison.test.ts
+?? backend/tests/seasonalNaiveComparison.test.ts
+?? frontend/e2e/forecast-controls-fit.spec.ts
+?? frontend/e2e/full-model-review-live.spec.ts
+?? frontend/e2e/full-model-review.spec.ts
+?? frontend/e2e/newer-analysis-panels.spec.ts
+?? frontend/e2e/product-evidence-policy.spec.ts
+?? frontend/e2e/research-outcomes-live.spec.ts
+?? frontend/e2e/research-outcomes.spec.ts
+?? frontend/e2e/sarima-comparison-live.spec.ts
+?? frontend/e2e/sarima-comparison.spec.ts
+?? frontend/e2e/seasonal-naive-comparison.spec.ts
+?? frontend/e2e/seasonal-naive-live.spec.ts
+?? frontend/services/api/research-outcomes-panel.ts
+?? frontend/services/api/sarima-comparison-panel.ts
+?? frontend/services/api/seasonal-naive-panel.ts
+?? output/
+?? "outputs/MedShield product names.md"
+?? outputs/accuracy_features_20261031/
+?? outputs/accuracy_improvement_20261031/
+?? outputs/all_area_acceptance_20261102/
+?? outputs/all_models_20261118/
+?? outputs/analytical_improvement_plan_20261106/
+?? outputs/analytics_completion_20261024/
+?? outputs/analytics_evidence_matrix_20261105/
+?? outputs/analytics_layer_explanation_20261105/
+?? outputs/analytics_paper_gap_review_20261025/
+?? outputs/architecture_diagrams_20261110/
+?? outputs/area_coverage_20261102/
+?? outputs/area_release_20261102/
+?? outputs/area_release_readiness_20261102/
+?? outputs/area_stl_verification_20261102/
+?? outputs/branch_model_check_20261112/
+?? outputs/browser_flow_closeout_20261105/
+?? outputs/bupiright_lineage_20261027/
+?? outputs/bupiright_research_connection_20261027/
+?? outputs/capacity_fix_20261105/
+?? outputs/catalog_preparation/product_evidence/price_list_tables.json
+?? outputs/chapters_1_3_alignment_20261029/
+?? outputs/ci_fixture_packaging_20261031/
+?? outputs/client_acceptance_20261029/
+?? outputs/client_data_request_20261107/
+?? outputs/client_data_request_20261112/
+?? outputs/client_model_evidence_20261102/
+?? "outputs/client_product_verification_20261117/MedShield Product Verification.xlsx"
+?? outputs/client_product_verification_20261117/build_form.mjs
+?? outputs/client_product_verification_20261117/preview_generic.png
+?? outputs/client_product_verification_20261117/preview_start.png
+?? outputs/client_product_verification_20261117/preview_units.png
+?? outputs/client_product_verification_20261117/unit_labels.json
+?? outputs/client_requests_20261118/
+?? outputs/commercial_case_review_20261027/
+?? outputs/company_php_forward_20261031/
+?? outputs/company_php_snapshot_20261031/
+?? outputs/component_accuracy_20261031/
+?? outputs/compose_recovery_20261105/
+?? outputs/connection_recovery_20261105/
+?? outputs/contract_rows_2017_2026_20261118/
+?? outputs/controlled_intake_20261101/
+?? outputs/correction_handoff_integrity_20261101/
+?? outputs/correction_source_recheck_20261101/
+?? outputs/current_integration_20261105/
+?? outputs/databricks_assessment_20261026/
+?? outputs/databricks_cleanup_review_20261107/
+?? outputs/databricks_staged_pipeline_20261107/
+?? outputs/dated_capacity_initial_tests.txt
+?? outputs/dated_purchase_selection_20261029/
+?? outputs/delivery_area_20261102/
+?? outputs/descriptive_closure_20261017/
+?? outputs/disease_alert_large_order_20261117/
+?? outputs/external_readiness_20261025/
+?? outputs/external_research_policy_20261020/
+?? outputs/final_integrated_pass_20261112/
+?? outputs/final_qa_20261031/
+?? outputs/final_qa_accessibility_20261031/
+?? outputs/final_qa_branches_20261031/
+?? outputs/final_qa_continuation_20261031/
+?? outputs/final_qa_focus_paths_20261031/
+?? outputs/final_qa_panels_20261031/
+?? outputs/final_qa_runtime_20261031/
+?? outputs/final_qa_sidebar_20261031/
+?? outputs/final_revision_checks_20261101/
+?? outputs/forecast_accuracy_study_20261107/
+?? outputs/forecast_alternatives_20261101/
+?? outputs/forecast_error_concentration_20261101/
+?? outputs/forecast_review_20261118_302c48f2/
+?? outputs/forecast_target_feasibility_20261101/
+?? outputs/four_layer_completion_plan_20261105/
+?? outputs/fresh_full_qa_20261105/
+?? outputs/gateway_concurrency_20261105/
+?? outputs/generic_mapping_20261118/
+?? outputs/grouped_sales_forecast_20261101/
+?? outputs/historical_model_benchmark_20261105/
+?? outputs/improvement_baseline_20261106-202841/
+?? outputs/improvement_phase4_20261106/
+?? outputs/improvement_phase5_20261106/
+?? outputs/improvement_step1_20261106/
+?? outputs/improvement_step2_20261106/
+?? outputs/improvement_step3_20261106/
+?? outputs/improvement_step3_closeout_20261106/
+?? outputs/improvement_step4_20261106/PREREGISTRATION.md
+?? outputs/improvement_step4_20261106/README.md
+?? outputs/improvement_step4_20261106/TARGET_DECISION.md
+?? outputs/improvement_step4_20261106/attempt.json
+?? outputs/improvement_step4_20261106/cases.json
+?? outputs/improvement_step4_20261106/document-checks.json
+?? outputs/improvement_step4_20261106/experiment_ledger.json
+?? outputs/improvement_step4_20261106/identity.json
+?? outputs/improvement_step4_20261106/inputs.json
+?? outputs/improvement_step4_20261106/prepare_inputs.py
+?? outputs/improvement_step4_20261106/registration.json
+?? outputs/improvement_step4_20261106/registration.sha256
+?? outputs/improvement_step4_20261106/results.json
+?? outputs/improvement_step4_20261106/verification.json
+?? outputs/improvement_step4_20261106/verify.py
+?? outputs/intake_correction_20261101/
+?? outputs/inventory_policy_scenario_20261029/
+?? outputs/live_dashboard_acceptance_20261102/
+?? outputs/live_perf_followup_20261105/
+?? outputs/load_release_review_20261105/
+?? outputs/local_data_model_validation_20261105/
+?? outputs/model_accuracy_plan_20261106/
+?? outputs/model_accuracy_run_20261106/
+?? outputs/model_accuracy_status_20261101/
+?? outputs/model_accuracy_table_20261106/
+?? outputs/model_error_comparison_20261105/
+?? outputs/model_error_repairs_20261031/
+?? outputs/model_scorecard_20261107/
+?? outputs/objective_comparison_and_storyline_20261102/
+?? outputs/objective_evidence_recovery_20261031/
+?? outputs/objective_finish_plan_20261026/
+?? outputs/objective_model_assessment_20261106/
+?? outputs/objective_pdf_cross_reference_20261101/
+?? outputs/objective_progress_20261027/
+?? outputs/objective_progress_20261030/
+?? outputs/occurrence_calibration_20261101/
+?? outputs/occurrence_initialization_20261101/
+?? outputs/occurrence_rates_20261101/
+?? outputs/online_ensemble_20261101/
+?? outputs/operating_snapshot_review_20261029/
+?? outputs/operational_steps_20261105/
+?? outputs/optimization_steps_20261102/
+?? outputs/original_abc_evaluation_20261027/
+?? outputs/original_abc_protocol_20261027/
+?? outputs/original_forecast_diagnosis_20261027/
+?? outputs/original_forecast_evaluation_20261027/
+?? outputs/original_layers_20261026/
+?? outputs/original_medicine_screen_20261027/
+?? outputs/original_research_connection_20261027/
+?? outputs/original_rolling_evaluation_20261027/
+?? outputs/original_so1_20261027/
+?? outputs/original_so2_20261027/
+?? outputs/outdated_files_fix_20261106/
+?? outputs/overview_analytics_20261102/
+?? outputs/overview_charts_20261102/
+?? outputs/overview_kpi_contents_20261025/
+?? outputs/paper_draft_20261112/MedShield_paper_merged_with_pending.md
+?? outputs/paper_draft_20261112/four_branch_framework.md
+?? outputs/pilot_evidence_step3_20261017/
+?? outputs/planning_browser_review_20261030/
+?? outputs/planning_decision_walkthrough_20261117/
+?? outputs/planning_release_integrity_20261025/
+?? outputs/prescriptive_unit_cost_reference_20261117/
+?? outputs/pricelist_model_readiness_20261101/
+?? outputs/product_action_recommendations_20261029/
+?? outputs/product_commercial_review_20261027/
+?? outputs/product_evidence_policy_20261118/
+?? outputs/product_occurrence_20261101/
+?? outputs/proposed_objective_progress_20261102/
+?? outputs/purchase_lot_comparison_20261029/
+?? outputs/quezon_analytics_20261110/
+?? outputs/quezon_september_20261110/
+?? outputs/quezon_spike_diagnosis_20261110/
+?? outputs/release_candidate_20261101/
+?? outputs/research_outcomes_20261118/
+?? outputs/retest_queue_20261112/addendum_r6.py
+?? outputs/rolling_research_connection_20261027/
+?? outputs/routine_error_diagnosis_20261118/
+?? outputs/sales_catalog_review_20261117/
+?? outputs/sales_close_202609_verified_20261117/
+?? outputs/sales_external_implementation_20261030/
+?? outputs/sarima_comparison_20261118/
+?? outputs/sarima_sales_input_20261118_bfb57b51/
+?? outputs/sarimax_challenger_20261118/
+?? outputs/seasonal_naive_comparison_20261118/
+?? outputs/sector_contribution_visual_20261025/
+?? outputs/signal_analysis_20261110/
+?? outputs/snapshot_retention_20261102/
+?? outputs/so1_dashboard_20261025/
+?? outputs/so1_financial_scope_20261027/
+?? outputs/so1_regional_completion_20261029/
+?? outputs/so1_regional_connection_20261027/
+?? outputs/so1_regional_stl_20261028/
+?? outputs/so1_so2_data_gaps_20261029/
+?? outputs/so2_closeout_20261102/
+?? outputs/so3_calendar_exposure_20261105/
+?? outputs/so3_one_month_preflight_20261105/
+?? outputs/so4_baseline_review_20261029/
+?? outputs/so5_acceptance_20261102/
+?? outputs/so5_workflow_review_20261029/
+?? outputs/source_review_20261106/
+?? outputs/step3_acceptance_review_20261031/
+?? outputs/step3_ui_accessibility_20261031/
+?? outputs/step4_role_permissions_20261101/
+?? outputs/step5_recovery_20261101/
+?? outputs/step6_consolidation_20261101/
+?? outputs/study_feasibility_20261102/
+?? outputs/supply_timeline_20261029/
+?? outputs/surge_signal_investigation_20261101/
+?? outputs/system_assessment_20261106/
+?? outputs/system_first_20261102/
+?? outputs/system_qa_20261118_b3b8e8ee/
+?? outputs/system_recommendations_20261029/
+?? outputs/t09_modules_20261017/
+?? outputs/tab_analytics_and_paper_20261102/
+?? outputs/thesis_storyline_and_system_audit_20261101/
+?? outputs/theta_challenger_20261118/
+?? outputs/trivasc_box_forecast_20261025/
+?? outputs/truth_correction_20261025/
+?? outputs/ui_simplification_20261107/contracts-after-review/
+?? outputs/ui_simplification_20261107/contracts-final/
+?? outputs/ui_simplification_20261107/contracts/
+?? outputs/ui_simplification_20261107/fixture-after-review/
+?? outputs/ui_simplification_20261107/fixture-current/
+?? outputs/ui_simplification_20261107/fixture-density/
+?? outputs/unit_gold_adapter_20261029/
+?? outputs/unit_prospective_protocol_20261029/
+?? outputs/unit_prospective_score_20261105/
+?? outputs/volatility_intervals_20261106/PREREGISTRATION.md
+?? outputs/volatility_intervals_20261106/README.md
+?? outputs/volatility_intervals_20261106/attempt.json
+?? outputs/volatility_intervals_20261106/cases.json
+?? outputs/volatility_intervals_20261106/completion.json
+?? outputs/volatility_intervals_20261106/experiment_ledger.json
+?? outputs/volatility_intervals_20261106/identity.json
+?? outputs/volatility_intervals_20261106/registration.json
+?? outputs/volatility_intervals_20261106/registration.sha256
+?? outputs/volatility_intervals_20261106/results.json
+?? outputs/volatility_intervals_20261106/verification.json
+?? outputs/volatility_intervals_20261106/verify.py
+?? outputs/warehouse_audit_20261107/
+?? outputs/weather_reliability_20261008/weather-controls-1440.png
+?? outputs/weather_reliability_20261008/weather-controls-390.png
+?? outputs/weather_snapshots/
+?? outputs/weighted_allocation_20261029/
+?? outputs/workflow_completion_20261025/
+?? outputs/wp10_ahp_mcda_sensitivity_20261030/
+?? outputs/wp11_unit_planning_pilot_20261030/
+?? outputs/wp12_controlled_ingestion_6scenarios_20261030/
+?? outputs/wp13_integrated_qa_20261031/
+?? outputs/wp14_decision_board_20261030/
+?? outputs/wp14_quezon_weather_20261117/
+?? outputs/wp1_regional_stl_20261030/
+?? outputs/wp2_product_area_account_priority_20261030/
+?? outputs/wp2_regional_product_priority_20261030/
+?? outputs/wp3_diagnostic_drivers_20261030/
+?? outputs/wp3_regional_anomaly_ledgers_20261030/
+?? outputs/wp3_unit_pvm_20261030/
+?? outputs/wp4_forecast_tournament_20261030/
+?? outputs/wp4_new_tournament_20261030/
+?? outputs/wp4_regional_php_ui_20261031/
+?? outputs/wp4_territorial_research_20261031/
+?? outputs/wp4_tournament_ui_20261030/
+?? outputs/wp4_unit_error_consequences_20261030/
+?? outputs/wp5_external_dii_rsi_ablation_20261030/
+?? outputs/wp6_abc_classifier_evaluation_20261030/
+?? outputs/wp6_abc_ui_20261031/
+?? outputs/wp8_unit_policy_sensitivity_20261030/
+?? outputs/wp9_capacity_budget_frontier_20261030/
+?? outputs/wp9_capacity_ui_20261030/
+?? outputs/wp9_dated_capacity_20261030/
+?? outputs/wp9_dated_capacity_ui_20261030/
+?? outputs/wp9_solver_parity_20261030/
+?? reports/
+?? research_notes/
+?? services/analytics_service/predictive/sarimax_challenger.py
+?? services/analytics_service/predictive/theta_challenger.py
+?? services/tests/test_sarima_comparison.py
+?? services/tests/test_sarimax_challenger.py
+?? services/tests/test_theta_challenger.py
+?? supabase/migrations/20261117020000_planning_decisions.sql

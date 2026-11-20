@@ -1,0 +1,59 @@
+{
+  "status": "offline_documentary_and_price_diagnostics",
+  "source_labels": 5717,
+  "itemized_records": 40171,
+  "itemized_labels": 5693,
+  "withheld_only_labels": 24,
+  "by_unit_status": {
+    "recorded price available; historical billing unresolved": 4504,
+    "form or container only; historical billing unresolved": 918,
+    "no eligible price or unit wording": 109,
+    "pack count wording only; outer unit unresolved": 51,
+    "conflicting or ambiguous title wording": 21,
+    "withheld source rows only": 24,
+    "unit word in title; historical billing unresolved": 71,
+    "user confirmed in recorded HOSPITAL scope": 2,
+    "service wording; review service unit": 7,
+    "package stated in title; historical billing unresolved": 9,
+    "prior box example and price evidence in scoped QUEZON series": 1
+  },
+  "price_record_dispositions": {
+    "checked positive recorded CP": 37907,
+    "comparable_contexts_with_full_split_minimum": 420,
+    "missing/ineligible or signed adjustment": 1317,
+    "selling formula or quantity conflict": 891,
+    "missing or nonpositive selling inputs": 56
+  },
+  "labels_positive_formula_checked_cp": 5561,
+  "labels_repeated_cp": 1196,
+  "records_paired_cp_and_tp": 35781,
+  "records_low_trust_or_unreviewed_priced": 6878,
+  "labels_later_documents_reproduce_ratio": 1,
+  "labels_price_ratio_matches_stated_title_pack_count": 0,
+  "labels_acquisition_price_also_aligns": 0,
+  "historical_examples_or_confirmations_scoped": {
+    "BUPIRIGHT": 7,
+    "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML": 43,
+    "TRIVASC 35MG MR": 165
+  },
+  "trivasc_retained_scope_reconciliation": {
+    "records": 165,
+    "matched_source_id_file_hash_and_date": 103,
+    "reminted_source_ids": 62,
+    "dates_quantities_and_financial_values_match": true,
+    "first_date": "2021-01-11",
+    "last_date": "2023-06-26"
+  },
+  "new_verified_billed_units": 0,
+  "method_checks": "Distinct document chronological check, synthetic losing second tier, CP/TP disagreement, single-price box-of-one ambiguity, dimensions, container wording, and title count passed.",
+  "method": "Exact product label, year, recorded area and broad amount-ordered quantity band. Positive source-reported CP (Qty × CP agrees with gross within 0.02 PHP); independent TP only when the same Qty agrees with acquisition total. A band needs three earlier and two later distinct documents. Retain only a unique candidate multiple within 7.5%; held-out CP bands within 6%. TP alignment within 10%. 2017 low trust and the unreviewed 2026 export contribute to descriptive repeated prices only. A price ratio does not prove a pack factor or a historical billed unit.",
+  "hashes": {
+    "outputs\\sales_catalog_review_20261117\\unit_review.py": "00737a183c5a753019efb8adca23b3d3cd78266980a5815170ea34a1d6399570",
+    "databricks_updated_2\\medshield_project\\product_review_rules.py": "0529a7710f76050b6bf8d1b8322129cdd2966f227f4d77d7624137b83c2d49a3",
+    "outputs\\wp4_territorial_research_20261031\\source\\unit-confirmation.json": "684f1e2b4e2f1b21d0491db7c4f2dc1c507e81bba79ea1a88486446ff4a377a2",
+    "outputs\\trivasc_box_forecast_20261025\\results.json": "f43ecbc99adfac980e37a0e82368b00c899fede36811e398debaed21bc581886",
+    "outputs\\original_medicine_screen_20261027\\source.json": "fa4bdc2e68ba3e24b72b155b355a2526336aa891431fd78a6ac72cb1a9cbc92c",
+    "outputs\\sales_catalog_review_20261117\\sales_scope.py": "82c2561945de81584189fe26bb393dee79e5b6129f64f2b5c2d088c0cc44a596",
+    "outputs\\sales_catalog_review_20261117\\unit_evidence_labels.csv": "6ac81f17d61e831fffb1f6fba072fba295df4ed2b78ba26a6350db18a88bbf84"
+  }
+}

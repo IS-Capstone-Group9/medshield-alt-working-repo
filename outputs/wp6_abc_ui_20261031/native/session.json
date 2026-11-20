@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-10-30T16:20:39.438Z",
+  "url": "http://localhost:3000/",
+  "role": "existing signed-in Admin",
+  "exports_disabled_during_reload": true,
+  "exports_recovered": true,
+  "full_responsive_accessibility_all_role": false,
+  "product_panel_survives_renderer_cleanup": true
+}

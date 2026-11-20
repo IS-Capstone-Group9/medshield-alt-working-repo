@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-11-01T22:38:04.224367+08:00",
+  "timezone": "Asia/Manila",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "Existing unrelated edits preserved; exact new code and inputs identified by registration hashes",
+  "commands": [
+    {
+      "command": "python -X utf8 outputs/product_occurrence_20261101/prepare_sources.py",
+      "result": "PASS",
+      "months": 81,
+      "product_keys": 4789,
+      "exact_controls": 405
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_product_occurrence -v",
+      "result": "PASS_BEFORE_REGISTRATION",
+      "tests": 8
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_product_occurrence --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --panel outputs/product_occurrence_20261101/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/product_occurrence_20261101/study",
+      "result": "REGISTERED_BEFORE_EXECUTION"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_product_occurrence --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --panel outputs/product_occurrence_20261101/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/product_occurrence_20261101/study",
+      "result": "PASS_EXECUTION_TARGETS_FAILED",
+      "points": 210,
+      "groups": 21,
+      "failures": 0
+    },
+    {
+      "command": "python -X utf8 outputs/product_occurrence_20261101/verify.py",
+      "result": "PASS",
+      "checks": 1750900
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_product_occurrence services.tests.test_report_forecast_metrics -v",
+      "result": "PASS",
+      "tests": 11
+    }
+  ],
+  "fresh_warehouse_query": false,
+  "runtime_changed": false,
+  "source_model_publication_or_paper_changed": false,
+  "subagents": false,
+  "verification": "Sequential self-review plus separate stdlib/Decimal reconstruction; not human acceptance"
+}

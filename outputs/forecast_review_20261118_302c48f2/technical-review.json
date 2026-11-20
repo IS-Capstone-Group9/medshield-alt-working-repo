@@ -1,0 +1,26 @@
+{
+  "reviewed_on": "2026-11-18",
+  "timezone": "Asia/Manila",
+  "reviewer": "Codex, technical review only",
+  "status": "READY_FOR_ORDER_CAPTURE",
+  "scope": "Existing order-log template structure for prospective manual capture within its 20 reserved rows",
+  "workbook_sha256": "75624719844bef1bbe5d35919e6756fc40c937e4f281c9e798763c0266d388df",
+  "evidence": {
+    "authoring_workflow_assertions_previously_passed": 31,
+    "saved_file_and_cutoff_assertions_freshly_passed": 28,
+    "saved_order_records": 0,
+    "native_excel_interaction_verified": false
+  },
+  "conditions_of_use": [
+    "Capture genuine permitted records with anonymous stable event IDs, net PHP and expected delivery month.",
+    "Record actual known_at and captured_at timestamps; retain append-only cancellations and reschedules.",
+    "Extend and recheck bounded formulas before exceeding the 20 reserved rows.",
+    "Normalize any populated export and verify source completeness, custody, linkage, scope and operator receipt before model use."
+  ],
+  "data_authenticity_attested": false,
+  "source_completeness_attested": false,
+  "business_publication_approved": false,
+  "model_training_inputs_ready": false,
+  "sarimax_activated": false,
+  "workbook_modified": false
+}

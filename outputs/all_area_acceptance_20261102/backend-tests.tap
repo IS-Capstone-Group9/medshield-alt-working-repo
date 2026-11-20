@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: pinned controls produce conserving confirmed and unallocated area-month records
+ok 1 - pinned controls produce conserving confirmed and unallocated area-month records
+  ---
+  duration_ms: 7.3847
+  ...
+# Subtest: changed, missing or duplicated source controls are rejected before delivery
+ok 2 - changed, missing or duplicated source controls are rejected before delivery
+  ---
+  duration_ms: 26.2002
+  ...
+# Subtest: actual confirmed-area route authenticates, rejects query overrides and fails safely
+ok 3 - actual confirmed-area route authenticates, rejects query overrides and fails safely
+  ---
+  duration_ms: 276.8006
+  ...
+# Subtest: all nine source labels retain own coverage and only two individual STL-eligible histories
+ok 4 - all nine source labels retain own coverage and only two individual STL-eligible histories
+  ---
+  duration_ms: 33.655
+  ...
+# Subtest: historical coverage preserves gaps and does not label scattered months as a continuous fit
+ok 5 - historical coverage preserves gaps and does not label scattered months as a continuous fit
+  ---
+  duration_ms: 15.0144
+  ...
+# Subtest: one validated read conserves every area/region/company; Cavite rollup replaces members
+ok 6 - one validated read conserves every area/region/company; Cavite rollup replaces members
+  ---
+  duration_ms: 37.6927
+  ...
+# Subtest: Jan–Sep partial year common months, paired margin and explicit October–December gaps
+ok 7 - Jan–Sep partial year common months, paired margin and explicit October–December gaps
+  ---
+  duration_ms: 7.7728
+  ...
+# Subtest: historical view intersects observations instead of ranking unequal lifetime totals
+ok 8 - historical view intersects observations instead of ranking unequal lifetime totals
+  ---
+  duration_ms: 2.2728
+  ...
+# Subtest: hand-solvable missing/zero and paired populations with absent base-year peer
+ok 9 - hand-solvable missing/zero and paired populations with absent base-year peer
+  ---
+  duration_ms: 8.6119
+  ...
+# Subtest: separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+ok 10 - separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+  ---
+  duration_ms: 21.7582
+  ...
+# Subtest: warehouse failure and wrong candidate version fail closed without local/regional fallback
+ok 11 - warehouse failure and wrong candidate version fail closed without local/regional fallback
+  ---
+  duration_ms: 1.3897
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+ok 12 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+  ---
+  duration_ms: 1574.9765
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+ok 13 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+  ---
+  duration_ms: 74.5105
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2426.3416

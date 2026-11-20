@@ -1,0 +1,976 @@
+{
+  "records": [
+    {
+      "id": "overview",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"overview\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "revenue",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "products",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "territory",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"territory\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "forecast",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "inventory",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"inventory\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "data",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"data\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "sales-data",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"sales-data\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "weather-validation",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"weather-validation\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "overview",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"overview\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "revenue",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "products",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "territory",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"territory\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "forecast",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "inventory",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"inventory\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "data",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"data\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "sales-data",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"sales-data\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 20
+    },
+    {
+      "id": "weather-validation",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"weather-validation\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 19
+    },
+    {
+      "id": "overview",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"overview\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "revenue",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"revenue\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "products",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "territory",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"territory\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "forecast",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "table[data-tournament-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-tournament-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-tournament-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-tournament-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(4)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-tournament-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(5)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-regional-php-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-regional-php-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-regional-php-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-regional-php-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(4)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "table[data-regional-php-points=\"\"] > thead > tr > th[scope=\"col\"]:nth-child(5)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#unitResearchMetrics > thead > tr > th[scope=\"col\"]:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#unitResearchMetrics > thead > tr > th[scope=\"col\"]:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#unitResearchMetrics > thead > tr > th[scope=\"col\"]:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#forecastEstimateTable > thead > tr > th:nth-child(1)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#forecastEstimateTable > thead > tr > th:nth-child(2)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#forecastEstimateTable > thead > tr > th:nth-child(3)"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#forecastEstimateTable > tbody > tr:nth-child(1) > th[scope=\"row\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#forecastEstimateTable > tbody > tr:nth-child(2) > th[scope=\"row\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "#forecastEstimateTable > tbody > tr:nth-child(3) > th[scope=\"row\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.46 (foreground color: #567385, background color: #eaf3f8, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "inventory",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"inventory\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        },
+        {
+          "id": "th-has-data-cells",
+          "nodes": 1
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "data",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"data\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "sales-data",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"sales-data\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 20
+    },
+    {
+      "id": "weather-validation",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [
+        {
+          "id": "definition-list",
+          "impact": "serious",
+          "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+          "nodes": [
+            {
+              "target": [
+                "section[data-analytics-tab=\"weather-validation\"] > .analytics-output-hub__readings"
+              ],
+              "summary": "Fix all of the following:\n  dl element has direct children that are not allowed: div > [role=status]"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 19
+    }
+  ],
+  "errors": []
+}

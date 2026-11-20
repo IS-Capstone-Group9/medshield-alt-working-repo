@@ -1,0 +1,15 @@
+test_conflict_is_detected_before_any_missing_file_is_created (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_conflict_is_detected_before_any_missing_file_is_created) ... ok
+test_corrupt_archive_fails_before_any_write (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_corrupt_archive_fails_before_any_write) ... ok
+test_existing_directory_is_not_overwritten (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_existing_directory_is_not_overwritten) ... ok
+test_linked_output_directory_cannot_escape (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_linked_output_directory_cannot_escape) ... ok
+test_manifest_paths_and_duplicate_entries_reject (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_manifest_paths_and_duplicate_entries_reject) ... ok
+test_manifest_size_controls_and_schema_reject (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_manifest_size_controls_and_schema_reject) ... ok
+test_member_hash_and_incomplete_membership_reject (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_member_hash_and_incomplete_membership_reject) ... ok
+test_missing_check_does_not_hydrate_or_infer_success (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_missing_check_does_not_hydrate_or_infer_success) ... ok
+test_restore_exact_bytes_and_idempotent_check (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_restore_exact_bytes_and_idempotent_check) ... ok
+test_tar_traversal_link_duplicate_and_extra_members_reject (services.tests.test_retained_fixture_restore.RetainedFixtureRestoreTests.test_tar_traversal_link_duplicate_and_extra_members_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.552s
+
+OK

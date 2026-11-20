@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-11-02T11:49:18.134Z",
+  "read_only": true,
+  "tables": [
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+      "history": [
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:41:16.000Z",
+          "operation": "CREATE TABLE AS SELECT"
+        }
+      ],
+      "properties": [],
+      "pin": {
+        "available": true,
+        "records": "1"
+      }
+    },
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "history": [
+        {
+          "version": "2",
+          "timestamp": "2026-10-30T12:11:36.000Z",
+          "operation": "COMPUTE STATS"
+        },
+        {
+          "version": "1",
+          "timestamp": "2026-10-30T12:11:23.000Z",
+          "operation": "SET TBLPROPERTIES"
+        },
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:40:49.000Z",
+          "operation": "CREATE TABLE AS SELECT"
+        }
+      ],
+      "properties": [],
+      "pin": {
+        "available": false,
+        "retention_error": true
+      }
+    },
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_contract_candidates",
+      "history": [
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:40:58.000Z",
+          "operation": "CREATE TABLE AS SELECT"
+        }
+      ],
+      "properties": [],
+      "pin": {
+        "available": true,
+        "records": "352"
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "policy_version": "weather_proxy_snapshot_v1_candidate_only",
+  "point_policy": "candidate_representative_point_v1",
+  "evidence_class": "provider_proxy_not_observation",
+  "join_ready": false,
+  "fetched_at": "2026-11-07T19:40:56.798442+08:00",
+  "request_start": "2017-01-01",
+  "request_end": "2026-11-06",
+  "python": "3.13.3",
+  "requests": [
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Batangas",
+      "latitude": 13.7565,
+      "longitude": 121.0583,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=13.7565&longitude=121.0583&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Batangas.json",
+      "raw_sha256": "e885717334783140f18ecfbac2185ab82023b46552b2c3572090ef2523e2fd6b",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Camarines Norte",
+      "latitude": 14.139,
+      "longitude": 122.7633,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=14.139&longitude=122.7633&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Camarines_Norte.json",
+      "raw_sha256": "9fbf929c489c12179fe5cab8ad4f3928809c4bd8645f70306a3304922328c861",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Camarines Sur",
+      "latitude": 13.6218,
+      "longitude": 123.1948,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=13.6218&longitude=123.1948&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Camarines_Sur.json",
+      "raw_sha256": "5bbe2c455d8c70675965bef21b6ebbc59c15f59ebbffc4773ecd6fabd710ebd6",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Cavite",
+      "latitude": 14.2456,
+      "longitude": 120.8786,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=14.2456&longitude=120.8786&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Cavite.json",
+      "raw_sha256": "f14b35ad8125c7ca4df48a060ff020485264e0f2bb016451c3e34814792381be",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Laguna",
+      "latitude": 14.2691,
+      "longitude": 121.4113,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=14.2691&longitude=121.4113&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Laguna.json",
+      "raw_sha256": "b570e5a5ce206211a03dbb068990c2951d8fecd9fba45cf274a585c888159600",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Marinduque",
+      "latitude": 13.4767,
+      "longitude": 121.9032,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=13.4767&longitude=121.9032&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Marinduque.json",
+      "raw_sha256": "90a81b637775c822df4713c4e0a40588b1d68ff7c35e98e9ff5a1ef539410df3",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "nasa_power",
+      "provider_label": "NASA POWER daily point (MERRA-2/GEOS based), community AG",
+      "area": "Quezon",
+      "latitude": 13.9414,
+      "longitude": 121.6234,
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CT2M%2CRH2M%2CWS2M&community=AG&latitude=13.9414&longitude=121.6234&start=20170101&end=20261106&format=JSON&time-standard=LST",
+      "raw_file": "nasa_power__Quezon.json",
+      "raw_sha256": "a633a428c493af82e1e668aba5914de699910cd1d04d8d460b644858707961b0",
+      "last_valid_rain_day": "2026-11-04"
+    },
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Batangas",
+      "latitude": 13.7565,
+      "longitude": 121.0583,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.7565&longitude=121.0583&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Batangas.json",
+      "raw_sha256": "a7a8e91408612487d8a3950855a89fafd2a9604191c97ccccc4d8372e1d3efc4",
+      "last_valid_rain_day": "2026-11-06"
+    },
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Camarines Norte",
+      "latitude": 14.139,
+      "longitude": 122.7633,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.139&longitude=122.7633&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Camarines_Norte.json",
+      "raw_sha256": "c4c4bdc39b357b04e634500ab424a82efd62d1df584ead01ad3b4434ba3092dd",
+      "last_valid_rain_day": "2026-11-06"
+    },
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Camarines Sur",
+      "latitude": 13.6218,
+      "longitude": 123.1948,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.6218&longitude=123.1948&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Camarines_Sur.json",
+      "raw_sha256": "cf66fff8c1017ec96ce265b0e05c899031f8e305026b452401aacf07d56604d8",
+      "last_valid_rain_day": "2026-11-06"
+    },
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Cavite",
+      "latitude": 14.2456,
+      "longitude": 120.8786,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.2456&longitude=120.8786&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Cavite.json",
+      "raw_sha256": "0b774c787ad231cea271ee4ef18e36fed333f78787d5b14b0291d0ccba60aca9",
+      "last_valid_rain_day": "2026-11-06"
+    },
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Laguna",
+      "latitude": 14.2691,
+      "longitude": 121.4113,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=14.2691&longitude=121.4113&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Laguna.json",
+      "raw_sha256": "fdeab671bdd89a4d0533cc42099c3cc5accd870c0408fade2ffe03e03fe86d64",
+      "last_valid_rain_day": "2026-11-06"
+    },
+    {
+      "provider": "open_meteo_archive",
+      "provider_label": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanalysis)",
+      "area": "Marinduque",
+      "latitude": 13.4767,
+      "longitude": 121.9032,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=13.4767&longitude=121.9032&start_date=2017-01-01&end_date=2026-11-06&daily=precipitation_sum%2Ctemperature_2m_mean%2Crelative_humidity_2m_mean%2Cwind_speed_10m_mean&timezone=Asia%2FManila&wind_speed_unit=ms",
+      "raw_file": "open_meteo_archive__Marinduque.json",
+      "raw_sha256": "dc16072ccb3d70e80c2e95e2013af9420be6ebd0dc890dc8385f3ccf88dbfc3f",
+      "last_valid_rain_day": "2026-11-06"
+    }
+  ],
+  "errors": [
+    {
+      "provider": "open_meteo_archive",
+      "area": "Quezon",
+      "error": "request failed: HTTPError"
+    }
+  ],
+  "monthly_rows": 1547,
+  "monthly_csv_sha256": "582dfb495a30e573f04e7d9ee1458830416cfeb91a1608f3a48a784bd0b93eb1",
+  "status": "PARTIAL"
+}

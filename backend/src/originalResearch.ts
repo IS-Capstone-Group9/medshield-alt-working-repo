@@ -7,6 +7,7 @@ import {ITEMIZED_PREVIEW_BINDING as binding} from './itemizedPreviewBinding'
 import {decimalMicros} from './itemizedPreview'
 import {forecastMetrics,monthIndex} from './forecastEvidence'
 import {currentRequestSignal,recordRequestMetric,withoutRequestCancellation} from './requestContext'
+import {PRODUCT_EVIDENCE_POLICY} from './productEvidencePolicy'
 
 // Validation identities only. Runtime values always come from Databricks.
 export const ORIGINAL_RESEARCH_BINDING={table:EXTENSION_RESEARCH_TABLE,
@@ -130,6 +131,7 @@ export function validateOriginalResearch(raw:string,release:DescriptiveRelease,m
     actual:p.actual,prediction:p.prediction,missing_reason:p.missing_reason,
   }))
   return {status:'evaluated_unpublished' as const,publication_approved:false,activation_allowed:false,
+    product_evidence_policy:PRODUCT_EVIDENCE_POLICY,
     financial_release_approved:false,
     scope:{sector:'All',territory:'company',unit:'PHP',target:'recorded_itemized_net_sales',contracts_excluded:true,
       company_coverage:'unknown',filter_policy:'fixed_itemized_all_buyers_independent_of_dashboard_filters',

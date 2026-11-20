@@ -1,0 +1,21 @@
+{
+  "time": "2026-10-31T09:37:17.992999+08:00",
+  "command": "node node_modules/next/dist/bin/next dev --webpack --hostname localhost -p 3101",
+  "phases": [
+    "current",
+    "prior HEAD 11d05eb7ad001cbc0a4849bc99dae99b30034110",
+    "reapply current with recorded final hook override"
+  ],
+  "result": "Each actual Next dev phase started; Admin session restored; gateway browser origin rejected; explicit unavailable UI retained for all three. Source-backed panel/export/pending-network acceptance NOT VERIFIED. Current hook lifecycle units and original-origin Admin UI are separate evidence.",
+  "initial_recovery": "Turbopack dependency root failed with node_modules junction; owned process stopped; webpack dev succeeded. First native current navigation timed out during compilation; existing tab recovered.",
+  "source_parity": "No analytical/model/source/policy pointers changed; no operational/publication approval. Actual hosted deployment identity unavailable.",
+  "configuration": "Only exact public browser config fields copied. No backend env/server secret copied. No CORS/role/account change.",
+  "service_ownership": "Only owned isolated dev processes were stopped via their PTY Ctrl+C; original dev services untouched.",
+  "identity_record": "isolated-identities.json",
+  "native_states": [
+    "native/isolated-current-state.txt",
+    "native/isolated-prior-state.txt",
+    "native/isolated-reapply-state.txt"
+  ],
+  "final_source_limit": "Actual isolated snapshots predate the final tablet-navigation repair. They do not verify rollback of final code; full final-source native/hosted rollback remains open."
+}

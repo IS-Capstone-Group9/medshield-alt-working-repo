@@ -1,0 +1,21 @@
+{
+  "status": "EXACT_RETAINED_PROTOCOL_FIXTURES_RESTORED",
+  "new_registration": false,
+  "files": [
+    {
+      "source": "C:\\Users\\Adrian\\projects\\medshield1\\medshield\\outputs\\unit_prospective_protocol_20261029\\protocol.json",
+      "target": "outputs\\unit_prospective_protocol_20261029\\protocol.json",
+      "sha256": "65714d0bbf75afd5ca6abddf0e89a66abba20ff606c1278625cb66059a6fe5c5"
+    },
+    {
+      "source": "C:\\Users\\Adrian\\projects\\medshield1\\medshield\\outputs\\unit_prospective_protocol_20261029\\registration.json",
+      "target": "outputs\\unit_prospective_protocol_20261029\\registration.json",
+      "sha256": "9066e9ad1ef7b2ec3943a62f5b922f60733220e2e2293ab00cdaf50d19ff92fd"
+    },
+    {
+      "source": "C:\\Users\\Adrian\\projects\\medshield1\\medshield\\outputs\\unit_prospective_protocol_20261029\\planned-cases.csv",
+      "target": "outputs\\unit_prospective_protocol_20261029\\planned-cases.csv",
+      "sha256": "ca3d18dc6cd667b1147433ce17aa835151d26f99334350b8b325877fe0badc24"
+    }
+  ]
+}

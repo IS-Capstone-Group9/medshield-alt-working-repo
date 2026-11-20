@@ -1,0 +1,156 @@
+{
+  "node": "v22.14.0",
+  "keepAliveTimeout": 5000,
+  "events": [
+    {
+      "at": 1793870321284,
+      "event": "client-start",
+      "round": 0,
+      "client": 0
+    },
+    {
+      "at": 1793870321334,
+      "event": "client-start",
+      "round": 0,
+      "client": 1
+    },
+    {
+      "at": 1793870321340,
+      "event": "connection",
+      "port": 64714
+    },
+    {
+      "at": 1793870321342,
+      "event": "connection",
+      "port": 64715
+    },
+    {
+      "at": 1793870321349,
+      "event": "request",
+      "port": 64714,
+      "url": "/"
+    },
+    {
+      "at": 1793870321740,
+      "event": "finish",
+      "port": 64714
+    },
+    {
+      "at": 1793870321741,
+      "event": "request",
+      "port": 64715,
+      "url": "/"
+    },
+    {
+      "at": 1793870322142,
+      "event": "finish",
+      "port": 64715
+    },
+    {
+      "at": 1793870323668,
+      "event": "client-done",
+      "round": 0,
+      "client": 0,
+      "status": 200
+    },
+    {
+      "at": 1793870324796,
+      "event": "client-done",
+      "round": 0,
+      "client": 1,
+      "status": 200
+    },
+    {
+      "at": 1793870324796,
+      "event": "client-start",
+      "round": 1,
+      "client": 0
+    },
+    {
+      "at": 1793870324804,
+      "event": "client-start",
+      "round": 1,
+      "client": 1
+    },
+    {
+      "at": 1793870324808,
+      "event": "connection",
+      "port": 64716
+    },
+    {
+      "at": 1793870324809,
+      "event": "connection",
+      "port": 64717
+    },
+    {
+      "at": 1793870324809,
+      "event": "request",
+      "port": 64716,
+      "url": "/"
+    },
+    {
+      "at": 1793870325191,
+      "event": "finish",
+      "port": 64716
+    },
+    {
+      "at": 1793870325192,
+      "event": "request",
+      "port": 64717,
+      "url": "/"
+    },
+    {
+      "at": 1793870325598,
+      "event": "finish",
+      "port": 64717
+    },
+    {
+      "at": 1793870326941,
+      "event": "client-done",
+      "round": 1,
+      "client": 0,
+      "status": 200
+    },
+    {
+      "at": 1793870328022,
+      "event": "client-done",
+      "round": 1,
+      "client": 1,
+      "status": 200
+    },
+    {
+      "at": 1793870328022,
+      "event": "client-start",
+      "round": 2,
+      "client": 0
+    },
+    {
+      "at": 1793870328024,
+      "event": "client-start",
+      "round": 2,
+      "client": 1
+    },
+    {
+      "at": 1793870328026,
+      "event": "timeout",
+      "port": 64714
+    },
+    {
+      "at": 1793870328026,
+      "event": "request",
+      "port": 64715,
+      "url": "/"
+    },
+    {
+      "at": 1793870328411,
+      "event": "finish",
+      "port": 64715
+    },
+    {
+      "at": 1793870328413,
+      "event": "FAIL",
+      "code": "ECONNRESET",
+      "message": "read ECONNRESET"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Overview",
+    "expected": "page-overview",
+    "observed": {
+      "active": [
+        "page-overview"
+      ],
+      "current": [
+        "overview"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Sales Diagnostics",
+    "expected": "page-revenue",
+    "observed": {
+      "active": [
+        "page-revenue"
+      ],
+      "current": [
+        "revenue"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Product Prioritization",
+    "expected": "page-products",
+    "observed": {
+      "active": [
+        "page-products"
+      ],
+      "current": [
+        "products"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Area Prioritization",
+    "expected": "page-territory",
+    "observed": {
+      "active": [
+        "page-territory"
+      ],
+      "current": [
+        "territory"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Forecast Modeling",
+    "expected": "page-forecast",
+    "observed": {
+      "active": [
+        "page-forecast"
+      ],
+      "current": [
+        "forecast"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Prescriptive Planning",
+    "expected": "page-inventory",
+    "observed": {
+      "active": [
+        "page-inventory"
+      ],
+      "current": [
+        "inventory"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Data Source",
+    "expected": "page-data",
+    "observed": {
+      "active": [
+        "page-data"
+      ],
+      "current": [
+        "data"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "View Sales Data",
+    "expected": "page-sales-data",
+    "observed": {
+      "active": [
+        "page-sales-data"
+      ],
+      "current": [
+        "sales-data"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "Weather API Validation",
+    "expected": "page-weather-validation",
+    "observed": {
+      "active": [
+        "page-weather-validation"
+      ],
+      "current": [
+        "weather-validation"
+      ],
+      "previewCount": 1,
+      "styleOwners": 1,
+      "url": "http://localhost:3000/",
+      "viewport": {
+        "h": 960,
+        "w": 1706
+      }
+    },
+    "pass": true
+  }
+]

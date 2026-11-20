@@ -1,0 +1,481 @@
+{
+  "records": [
+    {
+      "id": "overview",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "revenue",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "products",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 27
+    },
+    {
+      "id": "territory",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "forecast",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "inventory",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "data",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 25
+    },
+    {
+      "id": "sales-data",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "weather-validation",
+      "width": 1440,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "overview",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "revenue",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "products",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "territory",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "forecast",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "inventory",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        },
+        {
+          "id": "th-has-data-cells",
+          "nodes": 1
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "data",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "sales-data",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "weather-validation",
+      "width": 824,
+      "geometry": {
+        "width": 824,
+        "documentWidth": 824
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 20
+    },
+    {
+      "id": "overview",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "revenue",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "products",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 26
+    },
+    {
+      "id": "territory",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "forecast",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 24
+    },
+    {
+      "id": "inventory",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-prohibited-attr",
+          "nodes": 1
+        },
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        },
+        {
+          "id": "th-has-data-cells",
+          "nodes": 1
+        }
+      ],
+      "passes": 23
+    },
+    {
+      "id": "data",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 22
+    },
+    {
+      "id": "sales-data",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 21
+    },
+    {
+      "id": "weather-validation",
+      "width": 390,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ],
+      "passes": 20
+    }
+  ],
+  "errors": []
+}

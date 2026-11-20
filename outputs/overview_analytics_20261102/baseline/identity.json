@@ -1,0 +1,20 @@
+{
+  "checked_at_manila": "2026-11-02T00:20:50.727194+08:00",
+  "HEAD": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "method": "Only Overview script/style replaced with transpiled HEAD module in current dirty-tree dashboard. No full clean-HEAD baseline claim.",
+  "head_overview_sha256": "257f09e4d22fd50f99c58f6afd1d237aaee02f95f83b8c627c7328229b091baa",
+  "current_files": {
+    "frontend/services/api/overview-analytics-runtime.ts": "380b5bccb2d6b8cd6b5b48a4d969fd6e2a7d362016157104f987d7f42503b991",
+    "frontend/services/api/forecast-validation-runtime.ts": "79ff2a726271e9dde7c0e74535b1d47d72de8de13c6e9ea42e818d8017fc6b4e",
+    "frontend/services/api/dashboard-engine.ts": "0b6d6bdc825797c3cc41d986bd7d46874c40b788d1d6a93f607d6bdcc271b145",
+    "frontend/lib/medshieldReference.ts": "63f0a92d579412e5a21cf5badad2fda667097e71d7843c28a948f1564907fd1e",
+    "frontend/services/api/overview-sector-runtime.ts": "28f78743f6b8a8d28245f5d68893cd4d7d11ca73f6dfbba614fdc808e5bab69d",
+    "frontend/e2e/overview-evidence.spec.ts": "df0f4297ecdf2f478a6324a66462c00ad835f6e1f89e6a9cc85215e489470c8d",
+    "frontend/e2e/sector-overview.spec.ts": "69276bf4059139f66b7d0a5675761137655a0943b4515efe62c7482e95b1163c",
+    "frontend/e2e/overview-baseline-check.spec.ts": "9c8a9f3d761f1f67fc1c7c70d032fb58b7808696b61933029c3bdaa196b5b57b"
+  },
+  "commands": [
+    "npx playwright test e2e/overview-baseline-check.spec.ts --grep \"overview matched growth excludes an open month|missing buyer scope|2017\u20132025 study default\" --workers=1 --output=../outputs/overview_analytics_20261102/baseline/artifacts",
+    "npx playwright test e2e/overview-baseline-check.spec.ts --grep \"exact-date and matched annual overlays|comparison retains sector in inspection|one graph follows all buyer selections|single graph retains date overlays\" --workers=4 --output=../outputs/overview_analytics_20261102/baseline/remaining-artifacts"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "registered_at": "2026-11-18T11:02:58.453163+00:00",
+  "identity": {
+    "files": {
+      "outputs/sarimax_challenger_20261118/PROTOCOL.md": "264b85e8105b4b8b422b3b8fdd7aee3b59d51c6ee7a4b9df24e41acfbf22f4ad",
+      "outputs/sarimax_challenger_20261118/capture.json": "068fb9c48f97c3f87381a76c60ab267310fc112009e4ae7658954a7460297d07",
+      "outputs/sarimax_challenger_20261118/run.py": "1f34cf1d59349b58e9b1960ba9b11e16acdf3e49f26ae654e2909fb8a361ddf1",
+      "outputs/sarimax_challenger_20261118/verify.py": "46cd631aa397f743698ac53dbff7b12b40cc03581b2067180ef5c45318c9cde4",
+      "services/analytics_service/predictive/sarimax_challenger.py": "699da7b957595fd917d1b6f644f788ca323c08304aa049a5a092ba820b4ad01a",
+      "services/analytics_service/predictive/theta_challenger.py": "8e9d617c39dcf282e4c28297dfc93360a559b6b7eead6bb42553fdf4248425ff",
+      "services/tests/test_sarimax_challenger.py": "9cbd1abe790560517f4b7921cd3b0e557f81e72826a95b549345409a8899f5da",
+      "backend/scripts/capture-sarimax-challenger.ts": "122fc2ff9b2194bcc5472a064dd10fba1f6f5b0c05eea64eb20cc60af691ae3b",
+      "outputs/theta_challenger_20261118/order-feasibility.json": "c790f247ed535273bd26d69c9b65e1ca836a6aed628e3146534cd8abd3293e5c",
+      "outputs/sarima_comparison_20261118/payload.json": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f"
+    },
+    "python": "3.13.3",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "statsmodels": "0.14.6"
+    },
+    "sarimax_library_sha256": "83f48f737a5710f5c5b4153c267fb293667551dd585ca40941a92cd9f0be75bb"
+  },
+  "revision": "8e09603973e6331d1332abb89a1482c3f8782338",
+  "new_candidate_specifications": 1,
+  "control_specifications": 1,
+  "rationale": "User requested SARIMAX; add one known calendar regressor to the frozen safer seasonal structure. No order/disease/weather signal or tuning search."
+}

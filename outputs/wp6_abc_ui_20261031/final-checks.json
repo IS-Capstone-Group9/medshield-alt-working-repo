@@ -1,0 +1,146 @@
+{
+  "results": [
+    {
+      "name": "python-abc",
+      "cwd": ".",
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "services.tests.test_abc_protocol",
+        "services.tests.test_abc_evaluation",
+        "services.tests.test_package_abc_research",
+        "-v"
+      ],
+      "started_at": "2026-10-31T00:11:30.241538+08:00",
+      "finished_at": "2026-10-31T00:12:00.485912+08:00",
+      "exit_code": 0,
+      "log": "final-python-abc.txt"
+    },
+    {
+      "name": "backend-tests",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/abcResearch.test.ts",
+        "tests/tournamentResearch.test.ts",
+        "tests/originalResearch.test.ts",
+        "tests/forecastEvidence.test.ts",
+        "tests/regionalDecisionBoard.test.ts",
+        "tests/regionalProductPriority.test.ts"
+      ],
+      "started_at": "2026-10-31T00:11:30.241951+08:00",
+      "finished_at": "2026-10-31T00:11:44.616464+08:00",
+      "exit_code": 1,
+      "log": "final-backend-tests.txt"
+    },
+    {
+      "name": "backend-types",
+      "cwd": ".",
+      "command": [
+        "node",
+        "backend/node_modules/typescript/bin/tsc",
+        "-p",
+        "backend/tsconfig.json",
+        "--noEmit"
+      ],
+      "started_at": "2026-10-31T00:11:30.242068+08:00",
+      "finished_at": "2026-10-31T00:11:48.146299+08:00",
+      "exit_code": 0,
+      "log": "final-backend-types.txt"
+    },
+    {
+      "name": "script-types",
+      "cwd": ".",
+      "command": [
+        "node",
+        "backend/node_modules/typescript/bin/tsc",
+        "-p",
+        "backend/tsconfig.scripts.json"
+      ],
+      "started_at": "2026-10-31T00:11:44.616576+08:00",
+      "finished_at": "2026-10-31T00:12:02.635347+08:00",
+      "exit_code": 0,
+      "log": "final-script-types.txt"
+    },
+    {
+      "name": "frontend-types",
+      "cwd": ".",
+      "command": [
+        "node",
+        "frontend/node_modules/typescript/bin/tsc",
+        "-p",
+        "frontend/tsconfig.json",
+        "--noEmit"
+      ],
+      "started_at": "2026-10-31T00:11:48.146368+08:00",
+      "finished_at": "2026-10-31T00:12:02.711664+08:00",
+      "exit_code": 0,
+      "log": "final-frontend-types.txt"
+    },
+    {
+      "name": "frontend-lint",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "app",
+        "components",
+        "hooks",
+        "lib",
+        "services",
+        "proxy.ts",
+        "next.config.mjs"
+      ],
+      "started_at": "2026-10-31T00:12:00.485992+08:00",
+      "finished_at": "2026-10-31T00:12:29.190458+08:00",
+      "exit_code": 0,
+      "log": "final-frontend-lint.txt"
+    },
+    {
+      "name": "compiled-reviewed",
+      "cwd": ".",
+      "command": [
+        "node",
+        "frontend/e2e/abc-research-contracts.cjs",
+        "outputs/wp6_abc_ui_20261031/staging/response.json",
+        "outputs/wp6_abc_ui_20261031/compiled-reviewed"
+      ],
+      "started_at": "2026-10-31T00:12:02.637239+08:00",
+      "finished_at": "2026-10-31T00:12:11.493782+08:00",
+      "exit_code": 0,
+      "log": "final-compiled-reviewed.txt"
+    },
+    {
+      "name": "board-regression",
+      "cwd": ".",
+      "command": [
+        "node",
+        "frontend/e2e/regional-decision-board-contracts.cjs",
+        "outputs/wp2_regional_product_priority_20261030/live-final/board.json"
+      ],
+      "started_at": "2026-10-31T00:12:02.711740+08:00",
+      "finished_at": "2026-10-31T00:12:05.049196+08:00",
+      "exit_code": 0,
+      "log": "final-board-regression.txt"
+    }
+  ],
+  "code_sha256": {
+    "frontend/services/api/descriptive-products-runtime.ts": "e27564b5242097c6e21e678fc5c599825bc21fe75abc40478d40fbbb3604a8e9",
+    "backend/src/abcResearch.ts": "ff087274f8814fe8a8c1fdae5a91784638cfab9f52fae0545fb7363034de2db0",
+    "backend/src/server.ts": "ccba144a867e61ce1f3635c4ca747c2425f3b48a72df17a8b1e0881cb7d47751",
+    "backend/scripts/stage-abc-research.ts": "49caaebf4593ec0c7d6fd6ddd5b0976132710018775f9bdd7f8edbe938539abf",
+    "backend/tests/abcResearch.test.ts": "5843a67a263587140fc714b19213580298de577088903a44e382b8e04832786e",
+    "frontend/services/api/abc-research-model.ts": "56ded497335355aa9006ece4cf4c7b74b0f98d386bd6d73ecf850141ce09cf55",
+    "frontend/services/api/abc-research-panel.ts": "d997a16dc79baca291e4410617b3f3a0965179234510447c2e97a032d7366d20",
+    "frontend/hooks/use-dashboard-runtime.ts": "5cb50343d54951ebb5e70fd0d824ed3eceb0772ef396f9f49d44ef7b17ecf873",
+    "frontend/e2e/abc-research-contracts.cjs": "11d614a4add39a70c2718ae014a08a1a0b488df9d3aa4d4a7c0bebfd8433da03",
+    "services/analytics_service/jobs/package_abc_research.py": "3869c6301218c8a8446855d28e5d553d939d4af5a96fb6487408adc65bd4030b",
+    "services/tests/test_package_abc_research.py": "09b54a4f6f15237d8a15daf22d2aa07b459bc0216d7f43d70361a927688481c2"
+  }
+}

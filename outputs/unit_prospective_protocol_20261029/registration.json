@@ -1,0 +1,11 @@
+{
+  "status": "LOCAL_DESIGN_REGISTERED_NOT_FORECAST_ISSUED",
+  "registered_at": "2026-10-29T11:07:30.825498+00:00",
+  "protocol_sha256": "65714d0bbf75afd5ca6abddf0e89a66abba20ff606c1278625cb66059a6fe5c5",
+  "schedule_sha256": "ca3d18dc6cd667b1147433ce17aa835151d26f99334350b8b325877fe0badc24",
+  "registration_code_sha256": "5562b91bae53c7ee106e59eebb496ab2cf258bc88d079f5a7565bba41eb937ce",
+  "planned_prediction_records": 96,
+  "forecasts_issued": 0,
+  "approvals_created": 0,
+  "external_registry_or_timestamp_attestation": false
+}

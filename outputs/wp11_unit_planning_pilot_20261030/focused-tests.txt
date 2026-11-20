@@ -1,0 +1,37 @@
+test_later_actual_and_cost_mutation_cannot_change_prior_policy (services.tests.test_unit_planning_pilot.UnitPlanningPilotTests.test_later_actual_and_cost_mutation_cannot_change_prior_policy) ... ok
+test_reject_unknown_grid_and_unit_confirmation (services.tests.test_unit_planning_pilot.UnitPlanningPilotTests.test_reject_unknown_grid_and_unit_confirmation) ... ok
+{"stage": "simulation", "shelf_days": 180, "lead_days": 7, "runs": 1}
+{"stage": "simulation", "shelf_days": 180, "lead_days": 14, "runs": 1}
+{"stage": "simulation", "shelf_days": 180, "lead_days": 30, "runs": 1}
+{"stage": "simulation", "shelf_days": 365, "lead_days": 7, "runs": 1}
+{"stage": "simulation", "shelf_days": 365, "lead_days": 14, "runs": 1}
+{"stage": "simulation", "shelf_days": 365, "lead_days": 30, "runs": 1}
+{"stage": "simulation", "shelf_days": 730, "lead_days": 7, "runs": 1}
+{"stage": "simulation", "shelf_days": 730, "lead_days": 14, "runs": 1}
+{"stage": "simulation", "shelf_days": 730, "lead_days": 30, "runs": 1}
+test_runner_roundtrip_and_overwrite_rejection (services.tests.test_unit_planning_pilot.UnitPlanningPilotTests.test_runner_roundtrip_and_overwrite_rejection) ... ok
+test_training_and_evaluation_are_disjoint_and_units_explicit (services.tests.test_unit_planning_pilot.UnitPlanningPilotTests.test_training_and_evaluation_are_disjoint_and_units_explicit) ... ok
+test_exact_fefo_lot_day_conservation_hand_path (services.tests.test_inventory_simulation.InventorySimulationTests.test_exact_fefo_lot_day_conservation_hand_path) ... ok
+test_future_demand_cannot_change_prior_orders (services.tests.test_inventory_simulation.InventorySimulationTests.test_future_demand_cannot_change_prior_orders) ... ok
+test_invalid_inputs_and_zero_denominators (services.tests.test_inventory_simulation.InventorySimulationTests.test_invalid_inputs_and_zero_denominators) ... ok
+test_observed_zero_separate_from_missing_and_monthly_totals_exact (services.tests.test_inventory_simulation.InventorySimulationTests.test_observed_zero_separate_from_missing_and_monthly_totals_exact) ... ok
+test_p2_requires_issue_time_confirmation_and_shelf_cap (services.tests.test_inventory_simulation.InventorySimulationTests.test_p2_requires_issue_time_confirmation_and_shelf_cap) ... ok
+test_randomized_lot_and_day_conservation_with_expiry_and_incoming_stock (services.tests.test_inventory_simulation.InventorySimulationTests.test_randomized_lot_and_day_conservation_with_expiry_and_incoming_stock) ... ok
+test_receipts_after_positive_lead_and_burn_in_boundary (services.tests.test_inventory_simulation.InventorySimulationTests.test_receipts_after_positive_lead_and_burn_in_boundary) ... ok
+test_simulation_cli_roundtrip_explicit_provenance_and_failure_gates (services.tests.test_inventory_simulation.InventorySimulationTests.test_simulation_cli_roundtrip_explicit_provenance_and_failure_gates) ... ok
+test_simulation_reproducible_and_common_paths_for_identical_policies (services.tests.test_inventory_simulation.InventorySimulationTests.test_simulation_reproducible_and_common_paths_for_identical_policies) ... ok
+test_budget_frontier_hand_case_and_unmodified_inputs (services.tests.test_planning_research.PlanningResearchTests.test_budget_frontier_hand_case_and_unmodified_inputs) ... ok
+test_consistent_ahp_known_ratios_and_inconsistent_rejection (services.tests.test_planning_research.PlanningResearchTests.test_consistent_ahp_known_ratios_and_inconsistent_rejection) ... ok
+test_eoq_rop_hand_calculation_and_pack_optimum (services.tests.test_planning_research.PlanningResearchTests.test_eoq_rop_hand_calculation_and_pack_optimum) ... ok
+test_job_requires_identity_retains_source_policy_and_protects_evidence (services.tests.test_planning_research.PlanningResearchTests.test_job_requires_identity_retains_source_policy_and_protects_evidence) ... ok
+test_missing_boolean_nan_fractional_pack_rejected (services.tests.test_planning_research.PlanningResearchTests.test_missing_boolean_nan_fractional_pack_rejected) ... ok
+test_rank_sensitivity_preserves_ties_and_constant_is_unavailable (services.tests.test_planning_research.PlanningResearchTests.test_rank_sensitivity_preserves_ties_and_constant_is_unavailable) ... ok
+test_register_ranges_explicit_z_conversion_no_silent_override (services.tests.test_planning_research.PlanningResearchTests.test_register_ranges_explicit_z_conversion_no_silent_override) ... ok
+test_sensitivity_preserves_base_and_changes_exact_grid (services.tests.test_planning_research.PlanningResearchTests.test_sensitivity_preserves_base_and_changes_exact_grid) ... ok
+test_exact_plan_values_and_no_runtime_defaults (services.tests.test_planning_assumptions.AssumptionTests.test_exact_plan_values_and_no_runtime_defaults) ... ok
+test_provenance_and_approval_mutations_fail_closed (services.tests.test_planning_assumptions.AssumptionTests.test_provenance_and_approval_mutations_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 5.235s
+
+OK

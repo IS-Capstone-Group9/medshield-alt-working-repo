@@ -1,0 +1,9 @@
+{
+  "captured_at": "2026-11-02T22:58:06.307074+08:00",
+  "head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "source": "frontend\\services\\api\\analytics-output-hub.ts",
+  "before_sha256": "9fe1f3a895a611a9fb56659be746809473864782a255d1897f780a1cc9d887d0",
+  "runtime_changed": false,
+  "profile_status": "prepared; actual benchmark not yet run",
+  "fixture_scope": "synthetic DOM presentation workload; no raw analytical records"
+}

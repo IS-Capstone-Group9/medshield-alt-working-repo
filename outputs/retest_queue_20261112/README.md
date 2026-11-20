@@ -24,4 +24,17 @@ to end; that check is not evidence.
 python -X utf8 outputs/retest_queue_20261112/run.py --streams <streams.json> --families <families.csv>
 ```
 
-4. Record the outcome in `docs/MODEL_REGISTER.md`. A pass makes the model a candidate only; a failure is final.
+4. Run the addenda the same way:
+   `python -X utf8 outputs/retest_queue_20261112/addendum_r4_r5.py --streams <streams.json>` and
+   `python -X utf8 outputs/retest_queue_20261112/addendum_r6.py --families <families.csv>`.
+5. Record the outcome in `docs/MODEL_REGISTER.md`. A pass makes the model a candidate only; a failure is final.
+
+## Addendum R6, registered 13 November 2026
+
+| Test | Model | Why it has a real chance | Pass rule |
+|---|---|---|---|
+| R6 | Data-driven order-up-to policy for A-class families (mean_6 demand, class-based 95/90% targets, error-quantile safety stock, 14-day lead time) | Calibrated on inspected months (94.4% vs 91.1%) and 34–39% less stock than a uniform months-of-cover rule ([O4 study](../o4_prescriptive_policy_20261113/README.md)) | Service within ±5 points of target and at least 10% less stock than the best uniform rule in both halves |
+
+Frozen in `addendum_r6.py`; fingerprints appended to `registration.sha256`. Checked on 13 Nov 2026: `PENDING (0/12
+scored origins)`. A synthetic future (2025 months replayed as 2026-10 onward) confirmed the scoring runs end to end;
+that check is not evidence.

@@ -1,0 +1,127 @@
+{
+  "objective": "Execute one fixed nonseasonal Theta challenger against identical routine-PHP targets/mean_6 timing; fit order-aware regression only if verified issue-time snapshots exist.",
+  "owner": "Data Analyst, same-agent engineering/database/QA/writing support; no delegated agents.",
+  "status": "completed_historical_test_order_branch_input_limited",
+  "review_mode": "implementer self-review",
+  "checked_at": "2026-11-18T18:41:03.559826+08:00",
+  "revision": "781f556f12e8785827ffd0d5c18e306ba0dc23fc",
+  "working_tree": "Pre-existing dirty/untracked changes and running user services preserved; no commit/push/deployment/shared build.",
+  "acceptance": {
+    "A_frozen_candidate": "PASS: protocol/adapter/runner/verifier/tests/input/order-review hashes and package identity frozen before 57 historical fits; theta=2, no seasonal adjustment/search, origin-only latest contiguous run.",
+    "B_same_target": "PASS: original routine Gold v0, 33 assessment and 24 development targets/actuals/mean_6 references reconcile; earlier gaps remain missing. Theta training begins Jan2020 rather than compressing gaps.",
+    "C_result": "COMPLETE NEGATIVE: assessment WAPE33.3752 vs32.6732, bias−16.7174; interval crosses0, bias/half-window guards fail; all fits available with0 warnings. No promotion/lower-WAPE claim.",
+    "D_order_branch": "INPUT UNAVAILABLE: scoped repository/current warehouse metadata search finds no verified issue-time archive; advance-event CSV header only; matching contracts table is delivered financial history. No regression fitted or orders reconstructed. Not a universal external archive search.",
+    "E_verification": "PASS:8 focused unit cases,1016 independent Decimal/source/origin/Theta/metric/bootstrap/CSV assertions; actual run-once rejection preserves sealed result. Script TypeScript passes. No independent alpha reoptimization or entry-vintage validation.",
+    "F_output": "PASS: sealed JSON/57-row CSV, source-bound comparison PNG visually reviewed, five canonical/working-paper files including Chapter4§4.0.26; local links resolve. Existing 36-entry gateway review and runtime unchanged."
+  },
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "history_sha256": "2e600040f63cf6149ed5b4bc52f8594fe85e2a080fbb3e04cfb8efee9f18e3a6",
+    "policy_sha256": "5d4b6e4f08c65651434de05b458456183ec838bb0395023822a76a299a3b7df6",
+    "current_gold_validated": true,
+    "calculation": "gateway_from_gold"
+  },
+  "summary": {
+    "theta": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 33.37517450783713,
+      "bias_pct": -16.717377317417384,
+      "mae_php": 1240483.3732328296,
+      "rmse_php": 1926751.3988375673
+    },
+    "mean_6_common": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680973,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.3975944007
+    },
+    "mean_6_all": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680973,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.3975944007
+    },
+    "expected": 33,
+    "common_cases": 33,
+    "bootstrap_90pct_mean_abs_diff_php": [
+      -155134.2973098596,
+      185914.8034554467
+    ],
+    "checks": {
+      "complete_coverage": true,
+      "bootstrap_below_zero": false,
+      "bias_within_5pct": false,
+      "better_in_both_halves": false
+    },
+    "numeric_guard_met": false,
+    "months_theta_better": 17,
+    "relative_wape_reduction_pct": -2.1484045039003496,
+    "half_abs_error_differences_php": [
+      961142.9557232405,
+      -100170.30903986283
+    ],
+    "unavailable": []
+  },
+  "prospective": {
+    "status": "PENDING",
+    "eligible_unseen_months": 0,
+    "required_months": 12,
+    "after": "2026-09"
+  },
+  "skills_applied": {
+    ".skills/analytics-frameworks.md": "fixed target/timing, missing calendar, held-out labels and independent scores",
+    ".skills/testing-standards.md": "meaningful fit/failure/missing/zero/timestamp checks and sealed-run guard",
+    ".skills/coding-standards.md": "bounded offline adapter and reproducible scripts",
+    ".skills/technology-stack.md": "offline fitting only, no dashboard fallback",
+    ".skills/database-standards.md": "Gold aggregate identity and metadata-only archive feasibility",
+    ".skills/security-standards.md": "no credentials/raw contract details in evidence",
+    ".skills/documentation-standards.md": "source-bound canonical/working-paper updates"
+  },
+  "canvas_scope": "Scientific static comparison generated with matplotlib during targeted model-code development; no standalone canvas application added.",
+  "limitations": [
+    "Already inspected outcomes; no untouched/prospective accuracy or source/model/business/adviser/procurement approval.",
+    "No verified advance-order archive: order-aware regression not tested.",
+    "Historical delivery/entry availability remains assumed; current external joins are not certified.",
+    "Verifier reconstructs forecasts from retained alpha, not independent optimization.",
+    "Existing dashboard/runtime unchanged; formatted manuscript review remains separate."
+  ],
+  "next_action": "Keep mean_6 reference. Source steward provides permissible dated aggregate orders, revisions, expected delivery months and scope/completeness/linkage receipts before a new order-aware challenger. Any future Theta confirmation needs the frozen design and at least12 eligible unseen accepted target months; none exist beyondSep2026.",
+  "file_sha256": {
+    "services/analytics_service/predictive/theta_challenger.py": "8e9d617c39dcf282e4c28297dfc93360a559b6b7eead6bb42553fdf4248425ff",
+    "services/tests/test_theta_challenger.py": "6befddb886b04880182715e19573224cf39c8af9415c1c01035fc80799c16d4d",
+    "backend/scripts/capture-theta-challenger.ts": "bd063bc531544bbadc231b2dca320fd2693eb2fa7a25b4ab92e93cd9f6fabce0",
+    "docs/CURRENT_STATE.md": "e6c074f0f296c4e5c3d53d7280656eddd593fd60facf0e997d33617e47302d65",
+    "docs/MODEL_REGISTER.md": "0dc9530e853f9980c90c1f4045a2c1c21b834d90e1f2d1d48db7aaa6ded0be4a",
+    "docs/TESTING.md": "da26105ad5e44d38ca27f7b398bd1ad4cae28393826eb912bbe705ad254a3999",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "da58ce36af3fda6764d61997288feda3bc0ca43bb48c0006f590a552eb505e5f",
+    "docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md": "67587134bbcc650732a0c9469c31eb1182cf0011308b7c64b7c686b9f9afe42b"
+  },
+  "packet_sha256": {
+    "attempt.json": "313471724b5d065bf4828f0488e6a30ea53dc70dc6a62b2a29d6cf7aafa81ca3",
+    "capture.json": "5476783d091f75e3d88f23bd7088ade977516a4895d616d642f07ba9dedca905",
+    "comparison.png": "24f407bae8add8be7f27ec8e24e396c6b074ca6238403e05e4588a1e9eb3630d",
+    "completion.json": "a661b1ad985081524075c2199350de9147bc75504aa29b12b0eb6aaca721d986",
+    "guard-check.json": "d3fb1cb63184b5fab62ed3adb29c6373e5599960823074852f4a710ba478049e",
+    "order-feasibility.json": "c790f247ed535273bd26d69c9b65e1ca836a6aed628e3146534cd8abd3293e5c",
+    "plot.py": "8de13d74c4fbd0c2f98aeb5cd68c83591a28464e01b04c7ce0213539d1364a9e",
+    "predictions.csv": "e4943f850027673906d8fd631c700d5aa711329804a21646f3c8318ded877409",
+    "PROTOCOL.md": "a9c6863419c16ce35721d55b284a4b92278e4e911a871884dbab4a575ee2b0bf",
+    "README.md": "1b874231578be6bdec90e51e784ec51ecba9bcf13ee9c4c57ca1eb5a140f98c8",
+    "registration.json": "48d107fc9f8317e604da79a90e2c72a0103ed5006439ce2731c3d9362fab0488",
+    "registration.sha256": "b44585b09f3caec90e432a872602d053c4f14efa93d7138bfb6fe75bae68d7eb",
+    "results.json": "6b7127365eeec7ded7261193ea46747f5adf2cf20eea76c42103bc692e6b875e",
+    "run.log": "f2f27aeb213b1e9e0d4fc00ee6d772f041f699fb52b7a74724dd8fd759932f0f",
+    "run.py": "f4a76c4095e9b31fbc3b5a4b98506334c85c48f6ac409626bbefa215af7a4957",
+    "unit-tests.log": "72897765b9e7a4d5beb946dd89bff84a9ac0631695baa3649c9ce9dd04c62d20",
+    "verification.json": "fc1027c034367ff457638414a5278e2fb6ff0b05c5fd82116408ee4872e744ed",
+    "verify.py": "58b1db73ad454fdf247d9cd8d2e6d94103e957ffaef8f9f454a07612c775cb95"
+  },
+  "tracked_diff_sha256": "adc67b51a59d04f31c2365701872ab9a686d18ebf9bb19def29572216bf1a636",
+  "memory_record": "2026-11-18-1600672841ea6bd7c344e1d263dabbefc866d8bef9aec8b141bbf2bfea25f47f.md"
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "regional_recorded_product_priority_v1",
+  "policy": "matched_regional_recorded_product_net_sales_v1",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "query_sha256": "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1",
+  "aggregate_sha256": "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942",
+  "base_year": 2025,
+  "target_year": 2026,
+  "product_identity_approved": false,
+  "units_approved": false,
+  "clinical_priority": false,
+  "financial_publication_approved": false,
+  "procurement_execution_approved": false,
+  "regions": [
+    {
+      "region": "CALABARZON",
+      "status": "available",
+      "matched_months": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "base_net_sales_php": "5654431.220000",
+      "target_net_sales_php": "5779139.510000",
+      "positive_product_net_sales_php": "5779139.510000",
+      "nonpositive_product_net_sales_php": "0.000000",
+      "recorded_products": 454,
+      "positive_products": 369,
+      "top_products": [
+        {
+          "product": "KZIDINE 35MG",
+          "target_net_sales_php": "220310.000000",
+          "base_net_sales_php": "350790.000000",
+          "change_php": "-130480.000000",
+          "target_records": 19,
+          "base_records": 22,
+          "target_observed_months": 5,
+          "base_observed_months": 9
+        },
+        {
+          "product": "SPEEDA",
+          "target_net_sales_php": "205000.000000",
+          "base_net_sales_php": null,
+          "change_php": null,
+          "target_records": 1,
+          "base_records": 0,
+          "target_observed_months": 1,
+          "base_observed_months": 0
+        },
+        {
+          "product": "KZIDINE",
+          "target_net_sales_php": "186145.000000",
+          "base_net_sales_php": null,
+          "change_php": null,
+          "target_records": 15,
+          "base_records": 0,
+          "target_observed_months": 5,
+          "base_observed_months": 0
+        },
+        {
+          "product": "ENHAMOX 500MG/125MG",
+          "target_net_sales_php": "181320.000000",
+          "base_net_sales_php": "299280.000000",
+          "change_php": "-117960.000000",
+          "target_records": 17,
+          "base_records": 29,
+          "target_observed_months": 3,
+          "base_observed_months": 8
+        },
+        {
+          "product": "RETA",
+          "target_net_sales_php": "180030.000000",
+          "base_net_sales_php": null,
+          "change_php": null,
+          "target_records": 8,
+          "base_records": 0,
+          "target_observed_months": 1,
+          "base_observed_months": 0
+        }
+      ]
+    },
+    {
+      "region": "MIMAROPA",
+      "status": "unavailable",
+      "matched_months": [],
+      "base_net_sales_php": null,
+      "target_net_sales_php": null,
+      "positive_product_net_sales_php": null,
+      "nonpositive_product_net_sales_php": null,
+      "recorded_products": 0,
+      "positive_products": 0,
+      "top_products": []
+    },
+    {
+      "region": "BICOL",
+      "status": "unavailable",
+      "matched_months": [],
+      "base_net_sales_php": null,
+      "target_net_sales_php": null,
+      "positive_product_net_sales_php": null,
+      "nonpositive_product_net_sales_php": null,
+      "recorded_products": 0,
+      "positive_products": 0,
+      "top_products": []
+    }
+  ]
+}

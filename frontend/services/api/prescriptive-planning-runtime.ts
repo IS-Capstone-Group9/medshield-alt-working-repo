@@ -60,6 +60,9 @@ export const PLANNING_MARKUP = String.raw`
     <button type="button" class="scenario-chip" id="chipScenarioIsland" onclick="setPrescriptivePreset('island')">
       Higher demand example (1.20&times;)
     </button>
+    <button type="button" class="scenario-chip" id="chipScenarioSource" onclick="setPrescriptivePreset('source')">
+      Recorded Qty &amp; trade price (candidate)
+    </button>
   </div>
 
   <div class="plan-controls">
@@ -149,6 +152,24 @@ export const PLANNING_MARKUP = String.raw`
   </div>
 
   <div id="planCalculatedResults" hidden>
+  <details id="planDecisionPanel" hidden>
+    <summary>Record scenario decision</summary>
+    <form id="planDecisionForm">
+      <p>This records your review of the calculated scenario.</p>
+      <label for="planDecision">Decision</label>
+      <select id="planDecision" name="decision" required>
+        <option value="">Select a decision</option>
+        <option value="adopted">Adopted</option>
+        <option value="modified">Modified</option>
+        <option value="rejected">Rejected</option>
+        <option value="deferred">Deferred</option>
+      </select>
+      <label for="planDecisionNote">Review note (optional)</label>
+      <textarea id="planDecisionNote" name="note" maxlength="1000" rows="2"></textarea>
+      <button class="btn btn-secondary" type="submit">Save decision</button>
+      <p id="planDecisionStatus" role="status"></p>
+    </form>
+  </details>
   <details><summary>Lead-time and expiry checks</summary><p>Constant-rate screens from entered annual demand. Lead-time gaps protect reserve and deduct backorders. Inbound timing is unverified. Shelf capacity is a gross upper ceiling for the new lot after receipt; competing stock and batch expiry dates are not modeled. These screens do not constrain the allocation, prove expiry safety or measure wastage.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Lead-time and expiry table, scroll horizontally"><table id="planFeasibilityTable" class="product-table" aria-label="Entered lead-time and gross expiry capacity screens"></table></div></details>
   <details><summary>What do the scenario purchases add?</summary><p>Compare the same entered demand with usable stock after protecting the reserve, first without new purchases and then with scenario purchases. Units stay product-specific. Demand and stock are entered assumptions; fulfillment is not a service guarantee. Review the selected method's proof status separately.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario baseline table, scroll horizontally"><table id="planBaselineTable" class="product-table" aria-label="Entered-stock baseline and additional scenario coverage"></table></div></details>
   <details><summary>EOQ and reorder-point review</summary><p>Optional entered-input model: constant annual demand, a 365-day year and fixed calendar lead time. The safety reserve is added once to the reorder point; inventory position includes usable stock, inbound due within lead time and backorders. EOQ lot checks compare one lot with the total budget and supplier cap; they do not reserve budget across products. Inbound and backorders affect this review only, not the allocation above. Ordering/cycle-holding cost excludes purchases, reserve holding cost and expiry. No expiry benefit or service level is estimated.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="EOQ and reorder-point table, scroll horizontally"><table id="planPolicyTable" class="product-table" aria-label="Entered-input EOQ and reorder-point review"></table></div></details>
@@ -193,6 +214,13 @@ function clearPlanningResult(message) {
   const el = id => document.getElementById(id);
   if (!el('planResultStatus')) return;
   planningResult = null;
+  if (el('planDecisionPanel')) {
+    el('planDecisionPanel').hidden = true;
+    el('planDecisionPanel').open = false;
+    el('planDecisionForm').reset();
+    el('planDecisionForm').querySelector('button').disabled = false;
+    el('planDecisionStatus').textContent = '';
+  }
   el('planResultStatus').textContent = message || '';
   el('planBudgetSummary').textContent = '';
   if (el('planCapacitySummary')) el('planCapacitySummary').textContent = '';
@@ -228,18 +256,23 @@ function changePlanningScope() {
 
 function setPrescriptivePreset(preset) {
   activePrescriptivePreset = preset;
-  ['chipScenarioNormal', 'chipScenarioSurge', 'chipScenarioIsland'].forEach(id => {
+  ['chipScenarioNormal', 'chipScenarioSurge', 'chipScenarioIsland', 'chipScenarioSource'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove('active');
   });
 
-  const chip = document.getElementById(preset === 'surge' ? 'chipScenarioSurge' : preset === 'island' ? 'chipScenarioIsland' : 'chipScenarioNormal');
+  const chip = document.getElementById(preset === 'surge' ? 'chipScenarioSurge' : preset === 'island' ? 'chipScenarioIsland' : preset === 'source' ? 'chipScenarioSource' : 'chipScenarioNormal');
   if (chip) chip.classList.add('active');
   const note = document.getElementById('planPresetNote');
-  if (note) note.textContent = (preset === 'surge' ? '1.45× demand example' : preset === 'island' ? '1.20× demand example' : 'Base example') + ' fills blank fields only; existing entries stay unchanged. Example values are not audited demand, stock or supplier quotes. Review the assumptions below.';
+  const surgeMult = preset === 'source' && Number(window.__medshieldScenarioSurgeMultiplier) > 1 ? Number(window.__medshieldScenarioSurgeMultiplier) : 1.0;
+  window.__medshieldScenarioSurgeMultiplier = 1.0;
+  const label = preset === 'surge' ? '1.45× demand example' : preset === 'island' ? '1.20× demand example' : preset === 'source' ? ('Recorded Qty & trade-price candidate' + (surgeMult > 1 ? ' (+' + Math.round((surgeMult - 1) * 100) + '% seasonal buffer)' : '')) : 'Base example';
+  if (note) note.textContent = label + ' fills blank fields only; existing entries stay unchanged. Example values are not audited demand, stock or supplier quotes. Review the assumptions below.';
 
   if (planningData && planningData.products) {
     let unknownSourceQuantity = false;
+    const horizon = Math.max(1, Number(document.getElementById('planHorizon')?.value) || 3);
+    const refs = window.__medshieldProductScenarioReference || {};
     planningData.products.forEach((p, i) => {
       const demandInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="demand"]');
       const stockInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="stock"]');
@@ -249,16 +282,35 @@ function setPrescriptivePreset(preset) {
       const maxInput = document.querySelector('[data-plan-index="' + i + '"][data-plan-field="max_packs"]');
 
       const hasSourceQuantity = typeof p.quantity === 'number' && Number.isFinite(p.quantity);
-      const baseDemand = hasSourceQuantity ? Math.max(100, Math.round(p.quantity * 0.3)) : null;
-      if (!hasSourceQuantity) unknownSourceQuantity = true;
-      const mult = preset === 'surge' ? 1.45 : (preset === 'island' ? 1.2 : 1.0);
+      if (preset === 'source') {
+        const ref = refs[p.product];
+        const monthlyQty = ref && typeof ref.monthly_recorded_qty === 'number' && ref.monthly_recorded_qty > 0
+          ? ref.monthly_recorded_qty
+          : (hasSourceQuantity && p.quantity > 0 ? p.quantity / Math.max(1, Number(p.observed_months) || 12) : null);
+        if (monthlyQty === null) unknownSourceQuantity = true;
+        const horizonDemand = monthlyQty !== null ? Math.max(1, Math.round(monthlyQty * horizon * surgeMult)) : null;
+        const assumedPack = ref && Number.isInteger(ref.assumed_units_per_pack) && ref.assumed_units_per_pack > 0 ? ref.assumed_units_per_pack : 1;
+        const assumedCost = ref && typeof ref.assumed_pack_cost_php === 'number' && ref.assumed_pack_cost_php > 0
+          ? ref.assumed_pack_cost_php.toFixed(2)
+          : (hasSourceQuantity && p.quantity > 0 && p.revenue > 0 ? Math.max(0.01, Number(((p.revenue / p.quantity) * 0.4097).toFixed(2))).toFixed(2) : '250');
+        if (horizonDemand !== null && demandInput && !demandInput.value) demandInput.value = String(horizonDemand);
+        if (horizonDemand !== null && stockInput && !stockInput.value) stockInput.value = '0';
+        if (horizonDemand !== null && reserveInput && !reserveInput.value) reserveInput.value = '0';
+        if (packInput && !packInput.value) packInput.value = String(assumedPack);
+        if (costInput && !costInput.value) costInput.value = String(assumedCost);
+        if (maxInput && !maxInput.value) maxInput.value = String(Math.min(100000, Math.max(500, horizonDemand ? Math.ceil((horizonDemand / assumedPack) * 2) : 500)));
+      } else {
+        const baseDemand = hasSourceQuantity ? Math.max(100, Math.round(p.quantity * 0.3)) : null;
+        if (!hasSourceQuantity) unknownSourceQuantity = true;
+        const mult = preset === 'surge' ? 1.45 : (preset === 'island' ? 1.2 : 1.0);
 
-      if (baseDemand !== null && demandInput && !demandInput.value) demandInput.value = String(Math.round(baseDemand * mult));
-      if (baseDemand !== null && stockInput && !stockInput.value) stockInput.value = String(Math.round(baseDemand * 0.4));
-      if (baseDemand !== null && reserveInput && !reserveInput.value) reserveInput.value = String(Math.round(baseDemand * (preset === 'surge' ? 0.35 : 0.15)));
-      if (packInput && !packInput.value) packInput.value = '100';
-      if (costInput && !costInput.value) costInput.value = '250';
-      if (maxInput && !maxInput.value) maxInput.value = '500';
+        if (baseDemand !== null && demandInput && !demandInput.value) demandInput.value = String(Math.round(baseDemand * mult));
+        if (baseDemand !== null && stockInput && !stockInput.value) stockInput.value = String(Math.round(baseDemand * 0.4));
+        if (baseDemand !== null && reserveInput && !reserveInput.value) reserveInput.value = String(Math.round(baseDemand * (preset === 'surge' ? 0.35 : 0.15)));
+        if (packInput && !packInput.value) packInput.value = '100';
+        if (costInput && !costInput.value) costInput.value = '250';
+        if (maxInput && !maxInput.value) maxInput.value = '500';
+      }
     });
     if (unknownSourceQuantity && note) note.textContent += ' Source Qty is unavailable; demand, stock and reserve remain blank unless already entered. Supply reviewed scenario assumptions.';
   }
@@ -372,7 +424,7 @@ function setPlanningData(data, error) {
   el('planSolve').disabled = !data.products.length;
 
   // Keep new source-bound scenarios blank until examples are explicitly requested.
-  ['chipScenarioNormal','chipScenarioSurge','chipScenarioIsland'].forEach(id => el(id).classList.remove('active'));
+  ['chipScenarioNormal','chipScenarioSurge','chipScenarioIsland','chipScenarioSource'].forEach(id => { if (el(id)) el(id).classList.remove('active'); });
   el('planTakeaway').textContent = data.products.length ? 'The historical shortlist captures ' + fmt(data.shortlist_share_pct) + '% of positive-product net sales across ' + data.products.length + ' products. No scenario result has been calculated.' : 'No eligible historical products are available for a scenario in this scope.';
 }
 
@@ -437,6 +489,7 @@ function setPlanningResult(result, error) {
     return;
   }
   planningResult = result;
+  if (el('planDecisionPanel')) el('planDecisionPanel').hidden = !result.decision_receipt?.token;
 
   const fmt = v => Number(v).toLocaleString('en-PH', { maximumFractionDigits: 2 });
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -550,6 +603,8 @@ function exportPlanningCSV() {
   r.rows.forEach((row,index)=>{const p=row.priority,o=r.optimization,w=r.assumptions.weights;rows[index+1].push(w?.revenue??null,w?.growth??null,w?.outbreak??null,p?.revenue??null,p?.growth??null,p?.outbreak??null,p?.composite_score??null,p?.evidence??null,o?.proof_status??null,o?.weighted_fulfillment_pct??null,o?.upper_bound_pct??null,o?.absolute_gap_pp??null,o?.nodes_visited??null,o?.node_limit??null,o?.objective_numerator??null,o?.certified_upper_bound_numerator??null,o?.objective_denominator??null);});
   rows[0].push('feasibility_policy','policy_input_reference','policy_input_status','lead_demand_ceiling_units','available_without_receipts_units','gap_without_receipts_units','gap_even_if_inbound_timely_units','lead_time_review','usable_shelf_life_days_after_receipt','gross_shelf_demand_capacity_units','gross_shelf_demand_capacity_packs','eoq_lot_exceeds_gross_shelf_capacity','purchase_expiry_screen_status','purchase_expiry_review','allocation_constrained_by_expiry');
   r.rows.forEach((row,index)=>{const f=row.inventory_policy?.feasibility,e=row.expiry_screen;rows[index+1].push(f?.policy??null,safe(f?.input_reference??''),f?.input_status??null,f?.lead_demand_ceiling_units??null,f?.available_before_new_receipts_units??null,f?.gap_without_receipts_units??null,f?.gap_even_if_inbound_timely_units??null,f?.lead_review??null,f?.usable_shelf_life_days_after_receipt??null,f?.gross_demand_capacity_before_expiry_units??null,f?.gross_demand_capacity_before_expiry_packs??null,row.inventory_policy?.eoq_lot_exceeds_gross_shelf_capacity??null,e?.status??null,e?.review??null,false);});
+  rows[0].push('decision_scenario_checksum');
+  r.rows.forEach((_,index) => rows[index+1].push(r.decision_receipt?.scenario_checksum ?? ''));
 
   const url = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(row => row.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a');

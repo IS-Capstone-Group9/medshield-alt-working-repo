@@ -1,0 +1,74 @@
+{
+  "recorded_at": "2026-11-02T22:33:39.806688+08:00",
+  "checked_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "working_tree": "three scoped tracked panel edits plus new scoped test; unrelated files and running servers preserved",
+  "files": {
+    "frontend/services/api/tournament-research.ts": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78",
+    "frontend/services/api/abc-research-panel.ts": "caed6c9f345748b7225ba3ca7fa2ae2c58360baca30b4ce06bc7bdf4934ee673",
+    "frontend/services/api/unit-research-panel.ts": "e0ce0bbaadfd0baca7af08abd52b32bfdc132354ff8e65bae32b3c187fa72da7",
+    "frontend/e2e/model-understanding.spec.ts": "c005690c4c4e4c02c92ef3f1be452d35a433ba6c181ca55c4e8b3975ef775c78"
+  },
+  "patch_sha256": "f2545d7610099436a549aec3a561308ccc16695b9a1f353180eb1479c7d88dcb",
+  "checks": [
+    {
+      "status": "pass",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --grep-invert live --workers=1 --trace=off --output=../outputs/client_model_evidence_20261102/client_ui/fixtures-initial",
+      "cwd": "frontend",
+      "scope": "three synthetic explanation fixtures: zero/unavailable monetary error, missing-class/unevaluated ABC, selected unit baseline and non-accuracy WAPE"
+    },
+    {
+      "status": "pass",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "frontend",
+      "scope": "frontend including new tests; initial incomplete test type fixture corrected before pass"
+    },
+    {
+      "status": "pass",
+      "command": "node node_modules/eslint/bin/eslint.js services/api/tournament-research.ts services/api/abc-research-panel.ts services/api/unit-research-panel.ts e2e/model-understanding.spec.ts",
+      "cwd": "frontend"
+    },
+    {
+      "status": "pass",
+      "command": "npm run lint",
+      "cwd": "frontend"
+    },
+    {
+      "status": "pass",
+      "command": "node frontend/e2e/tournament-research-contracts.cjs outputs/wp4_tournament_ui_20261030/staging/response.json",
+      "scope": "198 compiled handler views;1980 exported points; existing retained response, isolated DOM/Chart/HTTP"
+    },
+    {
+      "status": "pass",
+      "command": "node frontend/e2e/abc-research-contracts.cjs outputs/wp6_abc_ui_20261031/stage-final/response.json",
+      "scope": "60 compiled stage/model/cohort scopes;20 unevaluated scopes;4 empty cohorts; retained response and isolated DOM/HTTP"
+    },
+    {
+      "status": "pass",
+      "command": "node frontend/e2e/panel-request-lifetimes.cjs outputs/client_model_evidence_20261102/client_ui/panel-lifetimes.json",
+      "scope": "13 installer configurations; isolated transport/DOM/Chart; not native acceptance"
+    },
+    {
+      "status": "pass",
+      "command": "git -c core.whitespace=cr-at-eol diff --check",
+      "scope": "original committed CRLF/mixed endings preserved; no Git configuration modified"
+    },
+    {
+      "status": "environment_failure",
+      "command": "MEDSHIELD_MODEL_EVIDENCE_LIVE=1 node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --grep live --workers=1 --trace=off --output=../outputs/client_model_evidence_20261102/client_ui/live-initial",
+      "scope": "sandbox looked for absent Chromium in sandbox profile; browser did not launch"
+    },
+    {
+      "status": "interrupted_not_verified",
+      "command": "MEDSHIELD_MODEL_EVIDENCE_LIVE=1 node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --workers=1 --trace=off --output=../outputs/client_model_evidence_20261102/client_ui/verified-browser",
+      "scope": "installed Chromium launched;three fixtures passed;owned browser invocation stopped on primary request while native case pending;separate loopback probes failed WinError10013 in this worker sandbox"
+    }
+  ],
+  "review_mode": "implementer self-review; root integration/browser verification pending",
+  "limitations": [
+    "No fresh native browser/layout success claimed by this worker",
+    "720 CSS-pixel viewport is labeled 200%-equivalent desktop reflow; actual browser zoom remains unverified",
+    "No actual client comprehension measured",
+    "No new model candidate/source approval/warehouse publication or UI analytical fallback"
+  ],
+  "next_owner_action": "Root runs prepared model-understanding.spec.ts in its full-access context with MEDSHIELD_MODEL_EVIDENCE_LIVE=1; source/model owners retain existing acceptance gates"
+}

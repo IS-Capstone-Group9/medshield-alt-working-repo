@@ -1,0 +1,22 @@
+--- before/frontend/services/api/dashboard-enhancement-listeners.ts
++++ final/frontend/services/api/dashboard-enhancement-listeners.ts
+@@ -105,9 +105,17 @@
+     if (nav && !nav.querySelector('[data-itemized-preview-link]')) {
+       const link = document.createElement('a')
+       link.href = '/itemized-preview'
+-      link.textContent = 'Itemized sales preview'
++      link.className = 'nav-item'
++      link.setAttribute('aria-label', 'Itemized sales preview')
++      link.title = 'Itemized sales preview'
++      const icon = root.querySelector('#salesDataNavItem .nav-icon')?.cloneNode(true)
++      if (icon) link.append(icon)
++      const label = document.createElement('span')
++      label.className = 'nav-label'
++      label.textContent = 'Itemized sales preview'
++      link.append(label)
+       link.dataset.itemizedPreviewLink = 'true'
+-      Object.assign(link.style, {display: 'block', padding: '10px 12px', marginTop: '12px', color: '#cbd5e1', fontSize: '12px', borderTop: '1px solid #334155'})
++      Object.assign(link.style, {marginTop: '12px', textDecoration: 'none', borderTop: '1px solid #334155'})
+       nav.append(link)
+     }
+   }

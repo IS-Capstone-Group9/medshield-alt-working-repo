@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "classification": "entered_unverified_operating_snapshot",
+  "as_of": "2026-10-30",
+  "input_reference": "Synthetic native QA only; all units/stock/cost/demand are test assumptions",
+  "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+  "scope": {
+    "sector": "All",
+    "territory": "all"
+  },
+  "purchase_budget": 100,
+  "capacity_help": "Optional: add purchase_capacity_units (numeric whole number 0–1000000000) and capacity_unit_label at the snapshot root. Omit both for no cap; null is invalid and zero is a real zero cap. Every product unit_label must match the trimmed capacity_unit_label. Counts all proposed full-pack purchase units, excludes stock/expected receipts; no automatic conversion or verified physical storage. Ordinary planning capacity is separate.",
+  "products": [
+    {
+      "product": "SPEEDA",
+      "unit_label": "different synthetic QA units",
+      "stock_total": 0,
+      "protected_reserve": 0,
+      "batches": [],
+      "receipts": [],
+      "horizon_end": "2026-10-30",
+      "demand_calendar": [
+        {
+          "date": "2026-10-30",
+          "units": 4
+        }
+      ],
+      "proposed_receipts": [
+        {
+          "receipt_id": "synthetic_candidate",
+          "units": 2,
+          "expected_on": "2026-10-30",
+          "expires_on": "2099-01-01"
+        }
+      ],
+      "purchase_constraints": {
+        "units_per_pack": 2,
+        "pack_cost": 1,
+        "supplier_max_packs": 2,
+        "maximum_projected_expired_units": 0,
+        "minimum_fulfillment_pct": 0,
+        "selection_max_packs": 2,
+        "selection_weight": 100
+      }
+    },
+    {
+      "product": "SHARJVAX",
+      "unit_label": "synthetic QA units",
+      "stock_total": 0,
+      "protected_reserve": 0,
+      "batches": [],
+      "receipts": [],
+      "horizon_end": "2026-10-30",
+      "demand_calendar": [
+        {
+          "date": "2026-10-30",
+          "units": 4
+        }
+      ],
+      "proposed_receipts": [
+        {
+          "receipt_id": "synthetic_candidate",
+          "units": 2,
+          "expected_on": "2026-10-30",
+          "expires_on": "2099-01-01"
+        }
+      ],
+      "purchase_constraints": {
+        "units_per_pack": 2,
+        "pack_cost": 1,
+        "supplier_max_packs": 2,
+        "maximum_projected_expired_units": 0,
+        "minimum_fulfillment_pct": 0,
+        "selection_max_packs": 2,
+        "selection_weight": 100
+      }
+    },
+    {
+      "product": "SEROALBUMIN",
+      "unit_label": "synthetic QA units",
+      "stock_total": 0,
+      "protected_reserve": 0,
+      "batches": [],
+      "receipts": [],
+      "horizon_end": "2026-10-30",
+      "demand_calendar": [
+        {
+          "date": "2026-10-30",
+          "units": 4
+        }
+      ],
+      "proposed_receipts": [
+        {
+          "receipt_id": "synthetic_candidate",
+          "units": 2,
+          "expected_on": "2026-10-30",
+          "expires_on": "2099-01-01"
+        }
+      ],
+      "purchase_constraints": {
+        "units_per_pack": 2,
+        "pack_cost": 1,
+        "supplier_max_packs": 2,
+        "maximum_projected_expired_units": 0,
+        "minimum_fulfillment_pct": 0,
+        "selection_max_packs": 2,
+        "selection_weight": 100
+      }
+    },
+    {
+      "product": "SHARJVAX 1500IU/0.7ML",
+      "unit_label": "synthetic QA units",
+      "stock_total": 0,
+      "protected_reserve": 0,
+      "batches": [],
+      "receipts": [],
+      "horizon_end": "2026-10-30",
+      "demand_calendar": [
+        {
+          "date": "2026-10-30",
+          "units": 4
+        }
+      ],
+      "proposed_receipts": [
+        {
+          "receipt_id": "synthetic_candidate",
+          "units": 2,
+          "expected_on": "2026-10-30",
+          "expires_on": "2099-01-01"
+        }
+      ],
+      "purchase_constraints": {
+        "units_per_pack": 2,
+        "pack_cost": 1,
+        "supplier_max_packs": 2,
+        "maximum_projected_expired_units": 0,
+        "minimum_fulfillment_pct": 0,
+        "selection_max_packs": 2,
+        "selection_weight": 100
+      }
+    },
+    {
+      "product": "MONOWEL 1G IV",
+      "unit_label": "synthetic QA units",
+      "stock_total": 0,
+      "protected_reserve": 0,
+      "batches": [],
+      "receipts": [],
+      "horizon_end": "2026-10-30",
+      "demand_calendar": [
+        {
+          "date": "2026-10-30",
+          "units": 4
+        }
+      ],
+      "proposed_receipts": [
+        {
+          "receipt_id": "synthetic_candidate",
+          "units": 2,
+          "expected_on": "2026-10-30",
+          "expires_on": "2099-01-01"
+        }
+      ],
+      "purchase_constraints": {
+        "units_per_pack": 2,
+        "pack_cost": 1,
+        "supplier_max_packs": 2,
+        "maximum_projected_expired_units": 0,
+        "minimum_fulfillment_pct": 0,
+        "selection_max_packs": 2,
+        "selection_weight": 100
+      }
+    }
+  ],
+  "purchase_capacity_units": 6,
+  "capacity_unit_label": "synthetic QA units"
+}

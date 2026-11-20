@@ -1,0 +1,11 @@
+{
+  "status": "PASS_COMPILED_PLANNING_DRAFT_VALIDATION",
+  "valid_cases": 8,
+  "rejected_cases": 87,
+  "optional_policy_fields": true,
+  "weighted_fields": true,
+  "shelf_and_reference_fields": true,
+  "legacy_drafts_supported": true,
+  "validation_does_not_mutate": true,
+  "scope": "isolated validator; actual browser round-trip/rejections retained separately"
+}

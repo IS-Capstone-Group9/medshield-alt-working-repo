@@ -1,0 +1,102 @@
+{
+  "schema": "read_only_catalog_validation_v1",
+  "source": {
+    "fact_delta_version": 0,
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "area_mapping_sha256": null,
+    "product_master_sha256": "470afb59b6ef3f720c54c3d1bb27345ae1629665917b361c10362f8fb2d9f74c",
+    "publication_status": "CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE",
+    "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "source_audit_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+    "original_itemized": {
+      "batch_id": "original_fd95b9e3abab028c8e41",
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "delta_version": 0,
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+      "scope": "original_itemized_sales_contracts_excluded",
+      "complete_company_sales": false,
+      "contracts_excluded": true,
+      "financial_release_approved": false,
+      "unit_approval": false,
+      "forecast_approval": false,
+      "application_connection": "main_dashboard_candidate",
+      "note": "Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance."
+    },
+    "financial_scope": {
+      "id": "itemized",
+      "label": "Exclude Contracts",
+      "contracts_excluded": true,
+      "unreconciled": false,
+      "additivity": "unverified",
+      "complete_company_sales": false,
+      "financial_release_approved": false,
+      "product_analysis_scope": "itemized",
+      "area_analysis_scope": "itemized",
+      "diagnostic_analysis_scope": "itemized",
+      "model_scope": "itemized",
+      "record_count_semantics": "recorded_entries_not_unique_economic_transactions",
+      "dimension_policy": "contract_details_unavailable",
+      "source_tables": [
+        "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+      ],
+      "delta_version": 0,
+      "note": "Itemized financial candidates. Contracts excluded; not complete company sales."
+    }
+  },
+  "rows": 40171,
+  "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd",
+  "unique_source_record_ids": 40171,
+  "duplicate_source_record_ids": 0,
+  "missing_source_record_ids": 0,
+  "invalid_month_rows": 0,
+  "observed_months": 107,
+  "first_month": "2017-01",
+  "last_month": "2026-09",
+  "calendar_span_months": 117,
+  "absent_calendar_months": [
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-10",
+    "2018-01",
+    "2018-02",
+    "2019-10",
+    "2019-11",
+    "2019-12"
+  ],
+  "negative_net_records": 432,
+  "missing_eligible_net_records": 885,
+  "signed_eligible_net_micros": "638015351530000",
+  "negative_net_micros": "-1622699580000",
+  "product_key_count": 5693,
+  "category_counts": {
+    "Medical": 34220,
+    "Unclassified": 4073,
+    "Non-Medical": 1878
+  },
+  "source_status_counts": {
+    "ORIGINAL_SOURCE_EXPORT": 36828,
+    "UNREVIEWED_SOURCE_EXPORT": 3343
+  },
+  "identity_status_counts": {
+    "needs_review": 40171
+  },
+  "missing_identity_unit_fields": {
+    "canonical_sku": 40171,
+    "unit_of_measure": 40171,
+    "packaging_unit": 40171,
+    "pack_count": 40171,
+    "contained_unit": 40171
+  },
+  "source_records_not_retained": true,
+  "limitations": [
+    "Observed coverage does not prove complete source submissions",
+    "Ingestion keys and normalized labels do not establish approved business SKU/pack identities",
+    "Missing periods are unavailable, not zero; negative adjustments retained"
+  ]
+}

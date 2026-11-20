@@ -1,0 +1,18 @@
+{
+  "changelog_read": true,
+  "review_scope": "No Supabase feature/config/schema implementation; existing synthetic expiry response only",
+  "relevant_index_lines": [
+    "The .NET SDK now emits traces and metrics for Auth, Postgrest, Storage, and Functions. Collect them with OpenTelemetry and export to any observability backend.",
+    "2026-10-12 \u00b7 Breaking Change \u00b7 Auth, Data APIs, Storage, Realtime, Edge Functions \u00b7 [supabase.com/changelog/cbc-tls-ciphers-deprecated](https://supabase.com/changelog/cbc-tls-ciphers-deprecated)",
+    "2026-10-01 \u00b7 Policy \u00b7 Database, Studio, CLI, Auth, Storage, Realtime, Edge Functions \u00b7 [supabase.com/changelog/orioledb-public-beta](https://supabase.com/changelog/orioledb-public-beta)",
+    "2026-09-25 \u00b7 Breaking Change \u00b7 Database \u00b7 [supabase.com/changelog/postgres-15-19-17-11-breaking-changes](https://supabase.com/changelog/postgres-15-19-17-11-breaking-changes)",
+    "2026-09-18 \u00b7 Improvement \u00b7 Auth, Data APIs, Database, Edge Functions, Realtime, Storage \u00b7 [supabase.com/changelog/50577-health-check-advisors](https://supabase.com/changelog/50577-health-check-advisors)",
+    "Supabase Advisors now include service health checks: error rates across Auth, Storage, Edge Functions, and Data APIs, each with a severity level and a direct link to investigate.",
+    "A physical restore could leave a project with stale database credentials, causing authentication failures. Restores now reapply current credentials afterward.",
+    "2026-07-23 \u00b7 Breaking Change \u00b7 Platform \u00b7 [supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint](https://supabase.com/changelog/48235-migration-of-supabase-management-api-logs-all-analytics-endpoint-to-logs-endpoint)",
+    "2026-07-22 \u00b7 Breaking Change \u00b7 Database, Security \u00b7 [supabase.com/changelog/extension-version-pinning-ignored](https://supabase.com/changelog/extension-version-pinning-ignored)",
+    "## Self-hosted Supabase: Envoy becomes the default API gateway (breaking change)",
+    "2026-07-17 \u00b7 Breaking Change \u00b7 Platform \u00b7 [supabase.com/changelog/48048-self-hosted-supabase-envoy-becomes-the-default-api-gateway-b](https://supabase.com/changelog/48048-self-hosted-supabase-envoy-becomes-the-default-api-gateway-b)",
+    "2026-07-14 \u00b7 Breaking Change \u00b7 Realtime \u00b7 [supabase.com/changelog/realtime-schema-locked-down-against-modification](https://supabase.com/changelog/realtime-schema-locked-down-against-modification)"
+  ]
+}

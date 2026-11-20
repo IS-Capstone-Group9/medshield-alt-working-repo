@@ -1,0 +1,584 @@
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index b9d535d..49d17fa 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,83 @@
+ # MedShield Current State
+ 
++## FINAL QA continuation — 31 October 2026
++
++[Scoped final-QA evidence](../outputs/final_qa_20261031/README.md) verifies the
++repaired unavailable Planning scope and explicit All recovery in the existing
++Admin browser. Actual incomplete/complete drafts, four atomic import rejections,
++weighted/zero-capacity/legacy downloads and source/scope clearing pass. Five actual
++CSVs/24 rows pass 460 independent checks. Repairs add owned-chart/global-handler
++teardown, help dialog focus/Escape and named keyboard-scrollable Planning tables;
++focused compiled/lifecycle checks, frontend types and lint pass.
++
++Nine-page keyboard navigation at measured 1440×900, 770×1024 and 391×844 has no
++document overflow; loading panels and screenshot paint/scale artifacts prevent
++full visual/accessibility acceptance. User confirms only one Admin user/session.
++Real other-role/RLS acceptance remains unverified. Actual isolated Next dev
++current/prior/reapply starts but port3101 is rejected by the unchanged gateway
++CORS policy; each fails visibly. Full source-backed frontend rollback/pending-
++network cancellation and hosted rollback remain unverified; no approved target/
++release/operator was supplied. Owned isolated services stopped; automatic review
++blocked scratch cleanup. Original services/source/models/publication/roles/scores
++and paper are unchanged. FINAL QA and WP13 account study are not complete.
++
++Final pointer recheck exposed a761–1024px script/CSS drawer mismatch. The script
++now matches CSS at1024px, hides closed-drawer focus targets and returns toggle
++focus. Native pointer recovery at824px/770px, nine breakpoint regressions and
++all27 expected keyboard routes pass after repair. Earlier isolated rollback
++snapshots predate this final navigation patch; final-source rollback remains open.
++
++## Retained test fixtures packaged — 31 October 2026
++
++[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
++provides a versioned 58-file retained regression package, exact hashes and safe
++create-only restoration before backend/Python CI jobs. Clean-workspace verification
++starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
++pass with zero skips. Backend build/script types also pass.
++Tests for restoration safety cover corruption, traversal, links, conflicts and
++idempotence. The frozen rolling method test separates code-drift rejection from
++mocked scheduling; production guards and retained study bytes are unchanged.
++This closes the missing-fixture engineering task for the checked suites. Hosted
++CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
++and human acceptance gates remain separate. No dashboard analytical fallback,
++warehouse/source/model pointer, approval or original-objective score change.
++
++## Role/recovery and isolated rollback QA — 31 October 2026
++
++[Scoped QA and Planning repair](../outputs/wp13_integrated_qa_20261031/README.md)
++extends actual middleware coverage to the newer research/Decision Board/dated
++routes: 287 synthetic-identity HTTP observations and a four-phase isolated
++regional-route code rollback/reapply pass (21 combined tests). Compiled checks
++cover four Planning scope cases, eight valid/87 rejected drafts, weighted/legacy
++round-trip, 33 ordinary capacity and 58 dated capacity cases. Types/lint pass.
++Native Admin inspection found a blank territory selector when the requested
++scope vanished from refreshed choices; the renderer now preserves an explicit
++unavailable option instead of silently selecting All. Final compiled regression
++passes; native verification of the repaired state remains open. After an
++interruption, fresh browser access reported disabled in Work settings. Broader
++native/device/all-role/hosted rollback and human/publication gates remain open;
++no original-objective score, real identity, warehouse or approval change.
++
++## Gold-backed regional PHP review completed — 31 October 2026
++
++[Regional PHP integration](../outputs/wp4_regional_php_ui_20261031/README.md)
++completes the previously handed-off research consumer: immutable Gold candidate,
++fresh-source gateway reconciliation, authenticated API, separate Forecast panel
++and attributable review CSV. One candidate insertion, exact readback and a
++zero-insert retry passed. CALABARZON retains 1,980 retrospective cases and 198
++score groups; incomplete MIMAROPA/Bicol remain unavailable. The panel exposes
++842 unreviewed source records in the registered CALABARZON window and preserves
++missing recipes, development-only selection and unpublished status.
++
++Fresh checks: 35 scoped backend/compiled frontend regressions, workspace/script
++types, frontend lint, 198 actual-handler views, eight native Admin states and
++seven actual CSV downloads (including narrow view). The independent receipt
++records numerical/export reconciliation. Earlier 34 Python tests and 29,524
++territorial-study assertions remain dated evidence, not newly executed here.
++This closes the regional PHP review implementation, not territorial medicine-unit
++forecasting, operational activation, broad all-role/rollback QA, publication,
++client/SUS or adviser acceptance. No original-objective score is increased.
++
+ ## Territorial financial research and prospective gate check — 31 October 2026
+ 
+ [Fresh territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/DEPLOYMENT.md b/docs/DEPLOYMENT.md
+index d1c69e1..03c915f 100644
+--- a/docs/DEPLOYMENT.md
++++ b/docs/DEPLOYMENT.md
+@@ -1,5 +1,45 @@
+ # Deployment
+ 
++## Frontend rollback continuation and limits — 31 October 2026
++
++[Final-QA packet](../outputs/final_qa_20261031/README.md) identifies current dirty
++frontend snapshots and prior HEAD11d05eb7ad001cbc0a4849bc99dae99b30034110.
++Separate-cache Next dev starts current → prior → reapply on loopback3101; the
++existing Admin session restores, but the gateway rejects the unapproved origin.
++Actual probe returns200 for localhost:3000 and403 CORS_ORIGIN_DENIED for3101.
++All three frontend phases show explicit analytical unavailability. No allowlist,
++account, source/model/policy pointer or approval was changed.
++
++The repaired hook's isolated lifecycle checks cover charts/global exports/styles/
++listeners, disposal and late source responses; the prior hook reproduces a chart
++leak. Original-origin Admin navigation/downloads are separate evidence. Full
++source-backed frontend rollback, pending-network cancellation and deployment/
++source/model/publication parity remain unverified. No approved staging target,
++current/prior hosted release IDs, operator access or recovery procedure was found
++or supplied. Release operator supplies that environment before QA can complete
++hosted rehearsal; no production deployment or source switch was created.
++
++Only owned isolated dev processes were stopped. Automatic approval review
++rejected scratch/cache/dependency-link/public-config cleanup as blocked by policy;
++ignored local scratch remains. No Next production build ran while dev was active.
++
++Final pointer recheck exposed a761–1024px script/CSS drawer mismatch. The script
++now matches CSS at1024px, hides closed-drawer focus targets and returns toggle
++focus. Native pointer recovery at824px/770px, nine breakpoint regressions and
++all27 expected keyboard routes pass after repair. Earlier isolated rollback
++snapshots predate this final navigation patch; final-source rollback remains open.
++
++## Local isolated code rollback rehearsal — 31 October 2026
++
++[QA rehearsal](../outputs/wp13_integrated_qa_20261031/README.md) exercises actual
++Express gateway baseline, regional-route upgrade, rollback and reapply in a
++secret-free temporary copy. Existing protected company research behavior persists;
++regional route absence/presence and exact restored server hashes pass for Admin
++and viewer fixtures, with no real external calls. The running checkout, Gold
++candidate/source/mapping/model pointers and identities are unchanged. This is
++local gateway code evidence only: no frontend native rollback, hosted image
++rollback, data restoration or production release acceptance is claimed.
++
+ ## Current position
+ 
+ MedShield supports local Node.js and Docker demonstrations. No production host is approved or configured. AWS is optional and should not delay data acceptance or analytics completion.
+diff --git a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+index 697e03e..319132a 100644
+--- a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
++++ b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+@@ -1,5 +1,72 @@
+ # Sales and external-data implementation status
+ 
++## FINAL QA continuation, acceptance still open — 31 October 2026
++
++[Current QA packet](../outputs/final_qa_20261031/README.md) closes scoped Admin
++selector/draft/import/download/source-clearing checks and repairs chart/global
++teardown, help keyboard focus and Planning table scrolling. Five actual CSVs/24
++rows pass 460 independent checks; focused compiled/lifecycle tests, types/lint
++pass. Measured three-viewport keyboard navigation is bounded evidence, with
++loading states and screenshot artifacts retained.
++
++User clarifies only Admin exists; real manager/analyst/viewer checks remain open.
++Isolated actual frontend current/prior/reapply is limited to explicit unavailable
++states because localhost:3101 is not an approved gateway origin. No allowlist
++change; source-backed rollback/pending-network and hosted release checks remain
++unverified. Staging target/artifacts/operator/recovery are unsupplied. Final QA,
++model/publication/client/adviser gates and the distinct WP13 account study remain
++open; no original-objective score or paper change. QA/release operator owns the
++remaining walkthrough and approved-environment prerequisites.
++
++Final pointer recheck exposed a761–1024px script/CSS drawer mismatch. The script
++now matches CSS at1024px, hides closed-drawer focus targets and returns toggle
++focus. Native pointer recovery at824px/770px, nine breakpoint regressions and
++all27 expected keyboard routes pass after repair. Earlier isolated rollback
++snapshots predate this final navigation patch; final-source rollback remains open.
++
++## Fixture reproducibility engineering delivered — 31 October 2026
++
++[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
++provides a versioned 58-file retained regression package, exact hashes and safe
++create-only restoration before backend/Python CI jobs. Clean-workspace verification
++starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
++pass with zero skips. Backend build/script types also pass.
++Tests for restoration safety cover corruption, traversal, links, conflicts and
++idempotence. The frozen rolling method test separates code-drift rejection from
++mocked scheduling; production guards and retained study bytes are unchanged.
++This closes the missing-fixture engineering task for the checked suites. Hosted
++CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
++and human acceptance gates remain separate. No dashboard analytical fallback,
++warehouse/source/model pointer, approval or original-objective score change.
++
++## Role/recovery QA and Planning scope repair — 31 October 2026
++
++[QA evidence](../outputs/wp13_integrated_qa_20261031/README.md) records 287 actual
++middleware HTTP observations with synthetic identities, four-phase isolated
++gateway code rollback/reapply and 21 passing tests. Actual compiled draft,
++ordinary/dated capacity and Planning source/scope recovery checks pass. A missing
++requested-territory dropdown value is repaired with an explicit unavailable
++option; no automatic scope expansion occurs. Final native repaired-state and
++draft/download/device/all-role checks remain unverified: fresh browser access
++became disabled after interruption. This advances cross-cutting QA evidence,
++not full native/hosted rollback/client/adviser acceptance. Engineering retains
++reproducible fixture packaging as independent work; no publication/model change.
++
++## Regional PHP consumer delivered — 31 October 2026
++
++[Gold-backed regional PHP review](../outputs/wp4_regional_php_ui_20261031/README.md)
++is technically delivered through immutable candidate storage, fresh regional
++source reconciliation, authenticated gateway, Forecast chart/table controls and
++CSV export. Actual readback and zero-insert retry pass. Fresh 35 scoped tests,
++types/lint, 198 compiled views, eight native Admin states and seven downloads
++are distinct from earlier study receipts. MIMAROPA/Bicol remain unavailable for
++the registered full-history experiment; missing recipes and all quality/approval
++limits are retained. No territorial-unit or prospective issuance is inferred.
++The prior engineering/model-owner handoff for this consumer is closed. Next
++QA owns broader all-role/responsive/recovery/controlled-rollback acceptance;
++source/model owners retain new qualified history and unit/publication contracts;
++client/researcher/adviser own attributable walkthrough/SUS and academic review.
++
+ 31 October 2026 · Accountable role: Orchestrator · **Partial implementation; project not complete**.
+ 
+ [Territorial financial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 1dde9e1..c68e9f9 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,129 @@
+ # Database migration regressions — 16 October 2026
+ 
++## FINAL QA native and lifecycle continuation — 31 October 2026
++
++[Fresh scoped QA](../outputs/final_qa_20261031/README.md) retains actual Admin
++unavailable-territory/All recovery, incomplete/complete JSON round-trips, four
++atomic invalid imports, legacy/weighted/capacity fields, five actual CSVs/24 rows,
++and source/scope clearing. The independent stdlib verifier passes 460 checks.
++
++From repository root:
++
++```powershell
++node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/new_hook_receipt.json
++node frontend/e2e/dashboard-help-contracts.cjs
++node frontend/e2e/planning-scope-recovery.cjs
++python -X utf8 outputs/final_qa_20261031/verify_downloads.py
++```
++
++The actual-hook model checks owned-chart/global-export cleanup, current/reapply,
++early disposal, late source response and unavailable replacement; the prior HEAD
++hook retains its chart-leak finding. Hook dependencies are modeled, so this is
++not native network-abort or hosted rollback proof. Actual native help focus,
++Tab/Shift+Tab, Escape/return and phone ArrowRight table scrolling pass. Four scope,
++eight-valid/87-rejected draft, 33 ordinary/58 dated capacity and 198 regional
++compiled cases also pass; final frontend TypeScript/lint pass. Prior full-suite
++fixture receipts are inherited, not newly rerun; hosted CI was not run.
++
++Measured CSS viewports:1440×900,770×1024,391×844. All nine pages switch by keyboard
++with no document overflow; some analytical panels were loading. Screenshot paint/
++scale artifacts  keep full visual/pointer/
++accessibility acceptance open. Only Admin exists per user; other real-role/RLS
++checks remain unverified. Actual isolated frontend current/prior/reapply mounts
++fail visibly at the unchanged gateway origin boundary; full source-backed/native
++release rollback and transport cancellation are unverified. No approved hosted
++target/releases/operator/recovery were supplied. FINAL QA is not complete.
++
++Final pointer recheck exposed a761–1024px script/CSS drawer mismatch. The script
++now matches CSS at1024px, hides closed-drawer focus targets and returns toggle
++focus. Native pointer recovery at824px/770px, nine breakpoint regressions and
++all27 expected keyboard routes pass after repair. Earlier isolated rollback
++snapshots predate this final navigation patch; final-source rollback remains open.
++
++## Reproducible retained regression fixtures — 31 October 2026
++
++The versioned [fixture package](../tests/fixtures/retained/README.md) contains 58
++exact retained inputs with per-file sizes/hashes and a pinned compressed archive.
++CI restores it before backend/Python tests. It supplies offline regression inputs
++only; runtime analytics still use Gold. Restore preflight rejects changed archives,
++unsafe/duplicate members, links/junctions and any conflicting destination before
++writing missing files. Identical existing evidence is preserved; no raw source,
++protocol, approval or expected numerical value is regenerated to make tests pass.
++
++```powershell
++# From repository root; safe to repeat, or use --check for verification only.
++python scripts/restore_test_fixtures.py
++python scripts/restore_test_fixtures.py --check
++python -m unittest services.tests.test_retained_fixture_restore -v
++# Then use the normal documented backend/Python test commands.
++```
++
++[Clean-workspace evidence](../outputs/ci_fixture_packaging_20261031/README.md)
++starts without any outputs directory, restores all 58 entries and runs the full
++suites. This supersedes the earlier missing-fixture limitation for these commands;
++it does not retrospectively change their failed logs or imply hosted CI ran.
++The rolling-protocol test now separately proves code-drift rejection and exercises
++its mocked-forecast scheduling/cache behavior with a test-only identity handshake.
++Production frozen-source/code checks and historical registrations are unchanged.
++Offline CI numerical libraries use one thread to avoid excess thread-pool creation;
++this is not a runtime/model configuration or performance acceptance claim.
++
++## Integrated role, Planning recovery and rollback QA — 31 October 2026
++
++[QA packet](../outputs/wp13_integrated_qa_20261031/README.md) retains 287 synthetic
++identity observations through actual gateway middleware and four-phase actual
++Express code rollback/reapply in a secret-free scratch copy (21 tests, no skips).
++Eight research routes and two dated routes are included in denied-session
++coverage; linked roles reach validation/source failure without real external
++calls. Gateway code rehearsal is not hosted/data/frontend-native rollback.
++
++```powershell
++# backend/
++npx tsx --test --test-concurrency=1 tests/role-matrix.test.ts tests/regionalCodeRollback.test.ts
++# repository root
++node frontend/e2e/planning-scope-recovery.cjs
++```
++
++The new scope regression is portable and compiles the production renderer. It
++checks absent/available/all territory choices, selected scope, unavailable labels,
++calculation/export disabling and acknowledgment clearing. Existing local-packet
++harnesses also pass draft validation (8 valid/87 rejected), weighted/legacy round-
++trip, source/research boundary and ordinary/dated capacity (33/58 cases).
++Frontend types/lint and backend scripts types pass. Initial harness dependency
++failure and correction are retained. Native Admin reproduced the defect before
++the repair; final repaired-state/draft/download/responsive verification remains
++open because a fresh browser check reported automation disabled after interruption.
++Earlier native receipts do not validate this changed renderer. Live all-role/RLS,
++cloud recovery/rollback and human acceptance are not inferred from fixtures.
++
++## Regional PHP integration checks — 31 October 2026
++
++[Regional PHP evidence](../outputs/wp4_regional_php_ui_20261031/README.md) retains
++35 focused regressions, workspace/script types and frontend lint. New tests have
++portable byte-pin/reader/route failure checks; company-packet reconciliation
++checks explicitly skip when the retained local packet is absent. Such a skip is
++not live/company acceptance. Existing unrelated fixture-dependent CI failures
++are not claimed repaired by this task.
++
++```powershell
++# From backend/
++npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts
++# From repository root; use a new compiled-output destination
++node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/new_regional_php_check
++python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py
++```
++
++The compiled harness exercises actual panel handlers over all 198 model/window/
++lead scopes, unavailable regions, source invalidation, malformed responses,
++recovery, races and disposal. Native evidence covers Admin only, eight states
++and seven real downloads. Narrow layouts were measured at 520 and 391 CSS px
++under current browser scaling; the final 391 CSS px check confirms intact number
++cells and no panel overflow. Full-page screenshot capture paints at different
++geometry; DOM measurements, not screenshot pixel dimensions, own these claims. Full all-role/accessibility/rollback QA remains open. No Next build ran
++while Next dev was active. The independent stdlib verifier imports no application
++or model code and checks exact keys/nulls/CSV bytes, with numerical tolerance
++1e-7 absolute or 1e-10 relative.
++
+ ## Territorial research checks — 31 October 2026
+ 
+ [Territorial research evidence](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/frontend/hooks/use-dashboard-runtime.ts b/frontend/hooks/use-dashboard-runtime.ts
+index 380bce8..f4d9dba 100644
+--- a/frontend/hooks/use-dashboard-runtime.ts
++++ b/frontend/hooks/use-dashboard-runtime.ts
+@@ -1,3 +1,4 @@
++import { installRegionalForecastResearch } from '@/services/api/regional-forecast-research'
+ import { installStlPanel } from '@/services/api/stl-panel'
+ import { installSo1Panel } from '@/services/api/so1-panel'
+ import { installHistoricalComparisonPanel } from '@/services/api/historical-comparison-panel'
+@@ -16,6 +17,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react'
+ import Chart from 'chart.js/auto'
+ import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
+ import {
++  DASHBOARD_GLOBAL_HANDLERS,
+   getExecutableDashboardScript,
+   runDashboardScript,
+   ListenerRecord,
+@@ -56,6 +58,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+     let disposeCurrentResearch = () => {}
+     let disposeRollingResearch = () => {}
+     let disposeTournamentResearch = () => {}
++    let disposeRegionalForecastResearch = () => {}
+     let disposeAbcResearch = () => {}
+     let disposeUnitResearch = () => {}
+     let disposeRegionalSales = () => {}
+@@ -67,6 +70,12 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+     let disposeOverviewComparison = () => {}
+     let disposed = false
+     let activeListeners: ListenerRecord[] = []
++    const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
++    const destroyRootCharts = () => {
++      root.querySelectorAll<HTMLCanvasElement>('canvas').forEach((canvas) => {
++        ChartConstructor.getChart(canvas)?.destroy()
++      })
++    }
+ 
+     root.dataset.sourceState = 'loading'
+     root.setAttribute('aria-busy', 'true')
+@@ -79,6 +88,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+       root.dataset.sourceState = 'unavailable'
+       root.removeAttribute('aria-busy')
+       root.style.visibility = 'visible'
++      destroyRootCharts()
+       root.innerHTML = `
+         <main role="alert" style="max-width:760px;margin:10vh auto;padding:32px;border:1px solid #d9e2e8;border-radius:14px;background:#fff;color:#12384e;font-family:Arial,sans-serif">
+           <h1 style="margin:0 0 12px;font-size:24px">${authenticationUnavailable ? 'Authentication service is unavailable' : 'Databricks data is unavailable'}</h1>
+@@ -103,7 +113,6 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+     }
+ 
+     // Ensure robust Chart constructor resolution
+-    const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
+     ;(window as any).Chart = (window as any).Chart || ChartConstructor
+ 
+     root.innerHTML = MEDSHIELD_MARKUP
+@@ -151,6 +160,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+         disposeCurrentResearch = installCurrentResearchPanel(root)
+         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
+         disposeTournamentResearch = installTournamentResearch(root)
++        disposeRegionalForecastResearch = installRegionalForecastResearch(root)
+         disposeAbcResearch = installAbcResearch(root)
+         disposeUnitResearch = installUnitResearchPanel(root)
+         disposePlanningDrafts = installPlanningDrafts(root)
+@@ -194,6 +204,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+       disposeCurrentResearch()
+       disposeRollingResearch()
+       disposeTournamentResearch()
++      disposeRegionalForecastResearch()
+       disposeAbcResearch()
+       disposeUnitResearch()
+       disposePlanningDrafts()
+@@ -204,18 +215,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+       for (const { target, type, listener, options } of activeListeners) {
+         target.removeEventListener(type, listener, options)
+       }
++      // Legacy charts belong to this mount, too. Removing their canvases alone
++      // leaves Chart.js instances and responsive listeners alive across remounts.
++      destroyRootCharts()
+       root.innerHTML = ''
+       document.getElementById('medshield-dashboard-styles')?.remove()
+       
+-      const handlers = [
+-        'showPage', 'toggleTheme', 'openHelp', 'closeNavigation', 'toggleNavigation', 'setOverviewSectorData', 'getOverviewComparisonScope',
+-        'setComparisonMode', 'setYear', 'setYoYYear', 'setDescriptivePeriod', 'refreshComparison', 'applyDatasetPatch', 'buildCharts',
+-        'setPlanningData', 'setPlanningResult', 'getPlanningRequest', 'invalidatePlan', 'changePlanningScope', 'requestPlanSolve', 'exportPlanningCSV', 'setPrescriptivePreset', 'resetPlanningDefaults', 'setExternalRegressionData', 'renderExternalRegression', 'changeRegressionScope', 'exportExternalRegressionCSV', 'exportExternalContextCSV', 'setForecastValidationData', 'renderForecastValidation', 'changeForecastScope', 'exportForecastValidationCSV', 'setSalesSectorsData', 'renderSalesSectors', 'setSalesHeatmapData', 'changeHeatmapCategory', 'renderSalesHeatmap', 'exportSalesHeatmapCSV',
+-        'renderProductPrioritizationTimeline', 'configureProductYearControls',
+-        'setPredictiveResearchData', 'renderPredictiveResearch', 'changePredictiveResearch', 'exportPredictiveResearchCSV',
+-        'openDiagnosticDrilldown', 'getDiagnosticScope', 'exportAreaRankingCSV'
+-      ]
+-      for (const name of handlers) {
++      for (const name of DASHBOARD_GLOBAL_HANDLERS) {
+         delete (window as any)[name]
+       }
+       delete (window as any).__medshieldAuditInstalled
+diff --git a/frontend/services/api/dashboard-engine.ts b/frontend/services/api/dashboard-engine.ts
+index 4f60348..570e782 100644
+--- a/frontend/services/api/dashboard-engine.ts
++++ b/frontend/services/api/dashboard-engine.ts
+@@ -28,7 +28,7 @@ export type ListenerRecord = {
+   options?: boolean | AddEventListenerOptions
+ }
+ 
+-const DASHBOARD_GLOBAL_HANDLERS = [
++export const DASHBOARD_GLOBAL_HANDLERS = [
+   'openDiagnosticDrilldown',
+   'getDiagnosticScope',
+   'setOverviewSectorData', 'getOverviewComparisonScope',
+diff --git a/frontend/services/api/dashboard-interactions.ts b/frontend/services/api/dashboard-interactions.ts
+index 2bd3855..0bd5946 100644
+--- a/frontend/services/api/dashboard-interactions.ts
++++ b/frontend/services/api/dashboard-interactions.ts
+@@ -15,6 +15,7 @@ import { updateDashboardProvenance } from './dashboard-enhancements'
+ import { setDecisionSupportChartData } from './dashboard-decision-charts'
+ import { getJson, authenticatedJson } from './api-client'
+ import { publishedForecastEvidence } from './published-forecast-adapter'
++import { installDashboardHelp } from './dashboard-help'
+ 
+ let heatmapRequest = 0
+ export async function refreshSalesHeatmap(): Promise<boolean> {
+@@ -174,17 +175,7 @@ export function installCommonInteractions(root: HTMLElement, activeListeners: an
+   const refreshResearch = (event: Event) => { void refreshPredictiveResearch((event as CustomEvent<{run_id?: string}>).detail?.run_id) }
+   window.addEventListener('medshield:predictive-research-change', refreshResearch)
+   activeListeners.push({ target: window, type: 'medshield:predictive-research-change', listener: refreshResearch })
+-  const backdrop = root.querySelector<HTMLElement>('#dashboardHelpBackdrop') || root.querySelector<HTMLElement>('#helpGuidanceModal')
+-  root.querySelector('#closeDashboardHelpButton')?.addEventListener('click', () => {
+-    backdrop?.classList.remove('is-open')
+-    if (backdrop) backdrop.style.display = 'none'
+-  })
+-  backdrop?.addEventListener('click', (e) => {
+-    if (e.target === e.currentTarget) {
+-      backdrop.classList.remove('is-open')
+-      backdrop.style.display = 'none'
+-    }
+-  })
++  installDashboardHelp(root, activeListeners)
+ }
+ 
+ const loadedDeferredPages = new Set<string>()
+diff --git a/frontend/services/api/dashboard-navigation-runtime.ts b/frontend/services/api/dashboard-navigation-runtime.ts
+index fdf1be3..db3f610 100644
+--- a/frontend/services/api/dashboard-navigation-runtime.ts
++++ b/frontend/services/api/dashboard-navigation-runtime.ts
+@@ -1,6 +1,9 @@
+ /** Keep the legacy shell's visual state and accessible toggle state together. */
+ export function patchDashboardNavigation(script: string): string {
+   return script
++    // The legacy CSS uses the drawer through 1024px. A lower script cutoff
++    // leaves tablet navigation offscreen while the toggle changes desktop state.
++    .replace(/const NAV_HIDE_WIDTH = \d+;/, 'const NAV_HIDE_WIDTH = 1024;')
+     .replace(
+       /function updateNavigationToggle\(\) \{[\s\S]*?(?=\nfunction resizeChartsAfterShellChange)/,
+       `function updateNavigationToggle() {
+@@ -12,6 +15,8 @@ export function patchDashboardNavigation(script: string): string {
+   toggle.setAttribute('aria-expanded', String(expanded));
+   toggle.setAttribute('aria-label', expanded ? 'Collapse navigation' : 'Open navigation');
+   toggle.setAttribute('aria-controls', 'dashboardNavigation');
++  const sidebar = document.querySelector('.sidebar');
++  if (sidebar) sidebar.inert = getResponsiveNavState() === 'hidden' && !expanded;
+ }
+ `,
+     )
+@@ -31,10 +36,13 @@ export function patchDashboardNavigation(script: string): string {
+ }
+ 
+ function closeNavigation() {
++  const sidebar = document.querySelector('.sidebar');
++  const returnFocus = sidebar && sidebar.contains(document.activeElement);
+   document.body.classList.remove('nav-open');
+   const backdrop = document.getElementById('sidebarBackdrop');
+   if (backdrop) backdrop.style.display = 'none';
+   updateNavigationToggle();
++  if (returnFocus) document.querySelector('.nav-toggle')?.focus();
+ }
+ `,
+     )
+diff --git a/frontend/services/api/prescriptive-planning-runtime.ts b/frontend/services/api/prescriptive-planning-runtime.ts
+index 5abb87a..b3e6994 100644
+--- a/frontend/services/api/prescriptive-planning-runtime.ts
++++ b/frontend/services/api/prescriptive-planning-runtime.ts
+@@ -11,6 +11,7 @@ export const PLANNING_MARKUP = String.raw`
+ [data-planning] .plan-controls label > input, [data-planning] select { display: block; }
+ [data-planning] canvas { max-width: 100%; }
+ [data-planning] .plan-scroll { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--border); }
++[data-planning] .plan-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+ [data-planning] .plan-hero-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+ [data-planning] .plan-hero-card { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+ [data-planning] .plan-hero-card .hero-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+@@ -109,7 +110,7 @@ export const PLANNING_MARKUP = String.raw`
+     Share of historical positive-product net sales · Commercial ranking only.
+   </p>
+ 
+-  <div class="plan-scroll">
++  <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario input table, scroll horizontally for all fields">
+     <table id="planInputs" class="product-table" aria-label="Product evidence and required scenario inputs"></table>
+   </div>
+ 
+@@ -146,17 +147,17 @@ export const PLANNING_MARKUP = String.raw`
+   </div>
+ 
+   <div id="planCalculatedResults" hidden>
+-  <details><summary>Lead-time and expiry checks</summary><p>Constant-rate screens from entered annual demand. Lead-time gaps protect reserve and deduct backorders. Inbound timing is unverified. Shelf capacity is a gross upper ceiling for the new lot after receipt; competing stock and batch expiry dates are not modeled. These screens do not constrain the allocation, prove expiry safety or measure wastage.</p><div class="plan-scroll"><table id="planFeasibilityTable" class="product-table" aria-label="Entered lead-time and gross expiry capacity screens"></table></div></details>
+-  <details><summary>What do the scenario purchases add?</summary><p>Compare the same entered demand with usable stock after protecting the reserve, first without new purchases and then with scenario purchases. Units stay product-specific. Demand and stock are entered assumptions; fulfillment is not a service guarantee. Review the selected method's proof status separately.</p><div class="plan-scroll"><table id="planBaselineTable" class="product-table" aria-label="Entered-stock baseline and additional scenario coverage"></table></div></details>
+-  <details><summary>EOQ and reorder-point review</summary><p>Optional entered-input model: constant annual demand, a 365-day year and fixed calendar lead time. The safety reserve is added once to the reorder point; inventory position includes usable stock, inbound due within lead time and backorders. EOQ lot checks compare one lot with the total budget and supplier cap; they do not reserve budget across products. Inbound and backorders affect this review only, not the allocation above. Ordering/cycle-holding cost excludes purchases, reserve holding cost and expiry. No expiry benefit or service level is estimated.</p><div class="plan-scroll"><table id="planPolicyTable" class="product-table" aria-label="Entered-input EOQ and reorder-point review"></table></div></details>
++  <details><summary>Lead-time and expiry checks</summary><p>Constant-rate screens from entered annual demand. Lead-time gaps protect reserve and deduct backorders. Inbound timing is unverified. Shelf capacity is a gross upper ceiling for the new lot after receipt; competing stock and batch expiry dates are not modeled. These screens do not constrain the allocation, prove expiry safety or measure wastage.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Lead-time and expiry table, scroll horizontally"><table id="planFeasibilityTable" class="product-table" aria-label="Entered lead-time and gross expiry capacity screens"></table></div></details>
++  <details><summary>What do the scenario purchases add?</summary><p>Compare the same entered demand with usable stock after protecting the reserve, first without new purchases and then with scenario purchases. Units stay product-specific. Demand and stock are entered assumptions; fulfillment is not a service guarantee. Review the selected method's proof status separately.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario baseline table, scroll horizontally"><table id="planBaselineTable" class="product-table" aria-label="Entered-stock baseline and additional scenario coverage"></table></div></details>
++  <details><summary>EOQ and reorder-point review</summary><p>Optional entered-input model: constant annual demand, a 365-day year and fixed calendar lead time. The safety reserve is added once to the reorder point; inventory position includes usable stock, inbound due within lead time and backorders. EOQ lot checks compare one lot with the total budget and supplier cap; they do not reserve budget across products. Inbound and backorders affect this review only, not the allocation above. Ordering/cycle-holding cost excludes purchases, reserve holding cost and expiry. No expiry benefit or service level is estimated.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="EOQ and reorder-point table, scroll horizontally"><table id="planPolicyTable" class="product-table" aria-label="Entered-input EOQ and reorder-point review"></table></div></details>
+   <h3 class="chart-title">Scenario fulfillment by product</h3>
+   <p class="chart-subtitle">Fulfilled and unmet demand add to 100% for each scenario product. Exact assumptions and results are in the tables.</p>
+   <div class="chart-wrap plan-chart-wrap h280" style="position:relative;margin:16px 0;">
+     <canvas id="planFulfillmentChart" role="img" aria-label="Scenario fulfilled and unmet demand percentages per product"></canvas>
+   </div>
+ 
+-  <div class="plan-scroll">
+-    <table id="planResults" class="product-table"></table>
++  <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario allocation table, scroll horizontally">
++    <table id="planResults" class="product-table" aria-label="Calculated scenario allocation"></table>
+   </div>
+   </div>
+ 
+@@ -295,7 +296,15 @@ function setPlanningData(data, error) {
+   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+   const fmt = v => Number(v).toLocaleString('en-PH', { maximumFractionDigits: 2 });
+ 
+-  el('planTerritory').replaceChildren(new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t)));
++  const territoryOptions = [new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t))];
++  // Preserve the requested scope when refreshed evidence no longer offers it.
++  // An explicit unavailable choice must not silently become the all-territory scope.
++  if (data.scope.territory !== 'all' && !data.territories.includes(data.scope.territory)) {
++    const unavailable = new Option(data.scope.territory + ' — unavailable in current source', data.scope.territory);
++    unavailable.disabled = true;
++    territoryOptions.push(unavailable);
++  }
++  el('planTerritory').replaceChildren(...territoryOptions);
+   el('planTerritory').value = data.scope.territory;
+   el('planSourceStatus').textContent = data.products.length ? 'Source-ranked shortlist · scenario inputs required' : 'No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.';
+   el('planShortlistScope').textContent = data.products.length ? data.period_start + ' to ' + data.period_end + ' · ' + data.products.length + ' of ' + data.eligible_products + ' positive-revenue products · ' + fmt(data.shortlist_share_pct) + '% of positive-product revenue. ' + (data.months_stale ? data.months_stale + ' closed months behind current history.' : '') : '';

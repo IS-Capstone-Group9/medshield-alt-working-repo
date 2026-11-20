@@ -133,7 +133,7 @@ test('live product, area and forecast native outputs retain current source and v
   }
   receipts.push({name:'area',...area.receipt,rows:area.rows.length})
   await page.locator('[data-dashboard-page="forecast"]').click()
-  await page.locator('#forecastResearchDetails > summary').click()
+  await page.getByRole('tab', { name: 'Research', exact: true }).click()
   await page.locator('#forecastResearchDetails > details:has([data-tournament-export]) > summary').click()
   const company=await download(page,page.locator('[data-tournament-export]'))
   await expect.poll(()=>!!tournament,{timeout:90000}).toBe(true)
@@ -179,6 +179,8 @@ test('live planning solve and native CSV agree for explicit synthetic assumption
   test.setTimeout(180000)
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
+  const scenarioTab = page.getByRole('tab', { name: 'Build a scenario', exact: true })
+  if (await scenarioTab.count()) await scenarioTab.click()
   await page.selectOption('#planTerritory','all')
   await expect.poll(()=>page.locator('[data-plan-field="demand"]').count(),{timeout:90000}).toBeGreaterThan(0)
   const count=await page.locator('[data-plan-field="demand"]').count()
@@ -194,6 +196,20 @@ test('live planning solve and native CSV agree for explicit synthetic assumption
   await page.locator('#planSolve').click()
   const reply=await response;expect(reply.status()).toBe(200);const result=await reply.json()
   expect(result.status).toBe('scenario_allocation')
+  const decisionUrl = new URL('/api/planning/decisions', reply.url()).href
+  expect((await page.request.post(decisionUrl, { data: { decision: 'deferred' } })).status()).toBe(401)
+  const authorization = (await reply.request().allHeaders()).authorization
+  expect(Boolean(authorization)).toBe(true)
+  const noReceipt = await page.request.post(decisionUrl, { headers: { authorization }, data: { decision: 'deferred' } })
+  if (result.decision_receipt) {
+    expect(result.decision_receipt.scenario_checksum).toMatch(/^[a-f0-9]{64}$/)
+    expect(noReceipt.status()).toBe(400)
+    expect((await noReceipt.json()).code).toBe('INVALID_PLANNING_DECISION')
+    await expect(page.locator('#planDecisionPanel')).toBeVisible()
+  } else {
+    expect([403, 503]).toContain(noReceipt.status())
+    await expect(page.locator('#planDecisionPanel')).toBeHidden()
+  }
   await expect(page.locator('#planExport')).toBeEnabled()
   const output=await download(page,page.locator('#planExport'))
   expect(output.rows).toHaveLength(result.rows.length)
@@ -206,6 +222,7 @@ test('live planning solve and native CSV agree for explicit synthetic assumption
     expect(Number(exported.buy_units)).toBe(row.purchase_units)
     expect(Number(exported.spend_pesos)).toBe(row.spend)
     expect(exported.status).toContain('Scenario')
+    expect(exported.decision_scenario_checksum ?? '').toBe(result.decision_receipt?.scenario_checksum ?? '')
     spend+=row.spend;units+=row.purchase_units
   }
   expect(spend).toBe(Math.min(100,count*50));expect(units).toBe(spend/5)
@@ -214,7 +231,7 @@ test('live planning solve and native CSV agree for explicit synthetic assumption
   await page.locator('#planBudget').fill('90')
   await expect(page.locator('#planExport')).toBeDisabled()
   await expect(page.locator('#planCalculatedResults')).not.toBeVisible()
-  await writeFile(info.outputPath('planning-parity.json'),JSON.stringify({synthetic_assumptions:true,products:count,spend,purchased_units:units,api_chart_csv:true,input_change_clears_result:true,download:output.receipt,no_procurement_execution:true},null,2))
+  await writeFile(info.outputPath('planning-parity.json'),JSON.stringify({synthetic_assumptions:true,products:count,spend,purchased_units:units,api_chart_csv:true,input_change_clears_result:true,decision_receipt_returned:Boolean(result.decision_receipt),anonymous_decision_status:401,missing_receipt_status:noReceipt.status(),download:output.receipt,no_procurement_execution:true},null,2))
 })
 
 test('live partial-year comparison uses January through September in both years',async({page},info)=>{
@@ -257,7 +274,7 @@ test('live Overview forecast refresh loads separate source-backed evidence',asyn
   await expect.poll(()=>page.locator('#overviewForecastChart').evaluate(canvas=>{
     const chart=(window as any).Chart.getChart(canvas);return !!chart&&chart.data.datasets.some((d:any)=>d.data.some((v:any)=>v!==null))
   }),{timeout:90000}).toBe(true)
-  await expect(page.locator('#overview-predictive-limit')).toContainText('Overview filters do not change it')
+  await expect(page.locator('#overview-predictive-limit')).toContainText('Overview filters do not change the Forecast Modeling scope')
   await page.setViewportSize({width:390,height:844})
   const detail=page.getByRole('region',{name:'Forecast evidence chart',exact:true})
   await expect(detail.locator('#overviewForecastChart')).toBeVisible()

@@ -1,0 +1,157 @@
+{
+  "objective": "Test one genuine SARIMAX challenger with issue-time-available inputs against mean_6 on identical routine-PHP targets/timing; order-aware model remains conditional on verified snapshots.",
+  "owner": "Data Analyst with same-agent engineering/database/QA/writing support; no delegation.",
+  "status": "completed_negative_calendar_test_with_explicit_control_numeric_drift",
+  "review_mode": "implementer self-review",
+  "checked_at": "2026-11-18T19:12:25.792806+08:00",
+  "revision": "8589395df3c838076b31fde2d144e352a5d53089",
+  "working_tree": "Unrelated dirty/untracked user work and running dev services preserved. No commit/push/deployment, frontend/shared build, source mutation or runtime publication.",
+  "acceptance": {
+    "A_specification": "PASS: one frozen SARIMAX(0,1,1)(0,1,1,12) plus deterministic calendar-weekday X; one same-settings no-X control. Actual calendar feature available before target; no disease/weather/order/operation-day assumptions.",
+    "B_source": "PASS: fresh Gold capture107 observed months, full117-month calendar with missing values retained; original routine dataset/factv0 and reference targets preserved.",
+    "C_execution": "COMPLETE NEGATIVE:57 candidate and57 control fits available. Candidate/control starting-parameter UserWarnings23/24 retained; no convergence failures. Assessment37.6467 vs32.6732 mean_6 and38.3366 current control; bias−14.0847, primary paired/bias/half-window guards fail.",
+    "D_unit_and_guard": "PASS:13 focused unit cases (8 new+5 SARIMA); backend script TypeScript; actual run-once rejection before fitting and unchanged sealed results.",
+    "E_current_verification": "PASS WITH PRIOR-DRIFT NOTE:1852 current source/calendar/Decimal metrics/bootstrap/guard/CSV and stored-parameter filtering checks. No independent optimizer or Kalman algorithm.",
+    "F_prior_reproduction": "NOT CENT-IDENTICAL:all57 current no-X forecasts differ beyondPHP0.01 from earlier stored forecasts; max1173.7524. Monthly inputs differ at mostPHP4e-9. At the max-difference origin,2 diagnostic control fits with respective old/fresh inputs exactly reproduce their own stored predictions, supporting numeric optimizer sensitivity at that origin. No parameter choices or candidate outputs changed.",
+    "G_recovery": "Retained frozen verify.py failure at exact-float assertion247. Added separate verify_current.py and hashed erratum using already-declared source tolerance, recording prior forecast drift; primary forecast tolerance and all decision guards unchanged. Frozen files remain intact.",
+    "H_delivery": "PASS:57-row CSV, fit traces, source-bound scientific PNG visually reviewed, five canonical/working-paper updates including Chapter4§4.0.27 and scoped links. Existing36-entry runtime review unchanged."
+  },
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "history_sha256": "2e600040f63cf6149ed5b4bc52f8594fe85e2a080fbb3e04cfb8efee9f18e3a6",
+    "policy_sha256": "5d4b6e4f08c65651434de05b458456183ec838bb0395023822a76a299a3b7df6",
+    "current_gold_validated": true,
+    "calculation": "gateway_from_gold"
+  },
+  "assessment": {
+    "sarimax": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 37.64668344735228,
+      "bias_pct": -14.084655519764903,
+      "mae_php": 1399246.1631274472,
+      "rmse_php": 2019186.100365264
+    },
+    "mean_6_common": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680973,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.3975944007
+    },
+    "mean_6_all": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680973,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.3975944007
+    },
+    "sarima_control_all": {
+      "cases": 33,
+      "expected": 33,
+      "wape_pct": 38.33664786759252,
+      "bias_pct": -14.734587440962095,
+      "mae_php": 1424890.6550005688,
+      "rmse_php": 2053562.3413651614
+    },
+    "x_no_x_common": {
+      "cases": 33,
+      "sarimax": {
+        "cases": 33,
+        "expected": 33,
+        "wape_pct": 37.64668344735228,
+        "bias_pct": -14.084655519764903,
+        "mae_php": 1399246.1631274472,
+        "rmse_php": 2019186.100365264
+      },
+      "sarima_control": {
+        "cases": 33,
+        "expected": 33,
+        "wape_pct": 38.33664786759252,
+        "bias_pct": -14.734587440962095,
+        "mae_php": 1424890.6550005688,
+        "rmse_php": 2053562.3413651614
+      }
+    },
+    "expected": 33,
+    "common_cases": 33,
+    "bootstrap_90pct_mean_abs_diff_php": [
+      -182332.81138976454,
+      383075.1884897187
+    ],
+    "checks": {
+      "complete_coverage": true,
+      "bootstrap_below_zero": false,
+      "bias_within_5pct": false,
+      "better_in_both_halves": false
+    },
+    "numeric_guard_met": false,
+    "months_sarimax_better": 16,
+    "half_abs_error_differences_php": [
+      7359527.933360841,
+      -1259383.220155084
+    ],
+    "relative_wape_reduction_pct": -15.221828970734581,
+    "unavailable": []
+  },
+  "fit_counts": {
+    "candidate": 57,
+    "main_control": 57,
+    "additional_control_diagnostics": 2
+  },
+  "skills_applied": {
+    ".skills/analytics-frameworks.md": "same target/timing, known exog, calendar gaps, comparative metrics and exploratory limits",
+    ".skills/testing-standards.md": "fit failures, calendar examples, independent checks and sealed-run guard",
+    ".skills/coding-standards.md": "bounded offline adapter and scripts",
+    ".skills/technology-stack.md": "offline training, Gold-only capture and no runtime fallback",
+    ".skills/database-standards.md": "dataset/version/grain and read-only source controls",
+    ".skills/security-standards.md": "no secrets/raw order details in evidence",
+    ".skills/documentation-standards.md": "transparent failures/control residuals and source-bound canonical/working-paper record"
+  },
+  "limits": [
+    "Only one calendar-only SARIMAX specification tested; no order-aware model without verified snapshots.",
+    "Calendar weekdays are not verified operating days; disease/weather remain planning context.",
+    "Already inspected history and simulated historical availability; zero unseen accepted months beyondSep2026.",
+    "Current experiment verified, but earlier no-X forecasts are not cent-identical; drift and first-check failure retained.",
+    "No forecast/model/business/adviser/procurement approval, original-objective credit or measured benefit.",
+    "No runtime/dashboard publication or formatted manuscript review."
+  ],
+  "next_action": "Keep mean_6 reference. Source steward supplies permissible issue-time aggregate orders, revisions/cancellations, expected delivery month and scope/linkage/completeness before a justified order-aware challenger. New predictive claims require untouched eligible outcomes.",
+  "file_sha256": {
+    "services/analytics_service/predictive/sarimax_challenger.py": "699da7b957595fd917d1b6f644f788ca323c08304aa049a5a092ba820b4ad01a",
+    "services/tests/test_sarimax_challenger.py": "9cbd1abe790560517f4b7921cd3b0e557f81e72826a95b549345409a8899f5da",
+    "backend/scripts/capture-sarimax-challenger.ts": "122fc2ff9b2194bcc5472a064dd10fba1f6f5b0c05eea64eb20cc60af691ae3b",
+    "docs/CURRENT_STATE.md": "d6484efc034859e4b94fb90c090be4945cda8d6c53fd0053c38f619e5c9b94e4",
+    "docs/MODEL_REGISTER.md": "e874754378fa5c4de12707b4f4d8f59fc40fc213f511dd7e06924be2dc3f65a3",
+    "docs/TESTING.md": "fae70c096b8b91cdb0fb54062d62634d14aebd1bb5427ed3759d7302441663f7",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "e3763ee9d000ed979cf296b7584ad36c5801e81e95bc12b1fb4e805b2735e8f5",
+    "docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md": "0759906a025d17907d4498b4b573e5dba2e20627367b4d807094f5b889d8f3be"
+  },
+  "packet_sha256": {
+    "attempt.json": "ab58ae3d3ff9eb0712201ded1874db57b114b0ea02967808c31c5cca0b02e40b",
+    "capture.json": "068fb9c48f97c3f87381a76c60ab267310fc112009e4ae7658954a7460297d07",
+    "comparison.png": "22e73536ed14801fc2bc75e052547a21e775204c5bff4afbf4f038d349597791",
+    "completion.json": "32d94e87bcc821574965b52238739125dc7bd56cb7ff703691ce53229435925f",
+    "control-numeric-diagnostic.json": "f3261e45cd2877052b67885a840cc9bbbb58b26145287b7c138d20138dc0af05",
+    "guard-check.json": "419ed055de91e3d702c71a9e612617e7dad24b24a838a20c6658db4a4f22d8d2",
+    "plot.py": "bce85e11bcd1c96a521897217a790bc22f5c6eacf1069ba8ccb480350171bfb8",
+    "predictions.csv": "d38c6966999716216c920f1c3d76c9ef00c287ec7d9b9679bb784ffe44870b0d",
+    "PROTOCOL.md": "264b85e8105b4b8b422b3b8fdd7aee3b59d51c6ee7a4b9df24e41acfbf22f4ad",
+    "README.md": "b18c32ec7810bdcf548262860b42855164b1a151245b1665d20b6b67bb57c204",
+    "registration.json": "e2b8423339269f34d28f0e35cf41bd67492e4711ab376f14636dd1f4e7e56758",
+    "registration.sha256": "77443ccacfe4dee3a8cf4bac470c25f6304d71b67919b6c3214216626441d58a",
+    "results.json": "dd1816eca155de4df25235da3ca2a12a26f71cec1b7b17192b4487636df16af7",
+    "run.log": "92148ab3179d8f0dc763fdd3221479d5d7195a0c4dca719834567ceb9dcda1cd",
+    "run.py": "1f34cf1d59349b58e9b1960ba9b11e16acdf3e49f26ae654e2909fb8a361ddf1",
+    "unit-test-receipt.json": "e7d44c52f0ffe1dd7b385897da42eb4c36349fc9f20f4dfa47d1931bbe2306e4",
+    "verification-erratum.json": "b92053ec55f942d1b27d18d13c9061a2b958b683e64d4ee1071a64e738d25302",
+    "verification.json": "5f7bb5145c4652e60507fe4474c0c3116b8fa1315a8a8419dcbac0f459817174",
+    "verify.py": "46cd631aa397f743698ac53dbff7b12b40cc03581b2067180ef5c45318c9cde4",
+    "verify_current.py": "e5830afda5510d6d66245c95016f7134e700ce3d07d8c68f62bd2510e7ee096d"
+  },
+  "tracked_diff_sha256": "1f7acb1743c6bb75e5a98dc170187798b40360b68557ae012ac5c0145665e88f",
+  "memory_record": "2026-11-18-27cb1d287e72b792daeeb8b1dc13b8e05417704bcb343b51c816561353a103eb.md"
+}

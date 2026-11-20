@@ -75,6 +75,12 @@ export function renderSalesPage(root: HTMLElement, result: SalesPage) {
         const cell = row.insertCell()
         cell.textContent = formatSalesValue(item[field], type)
         if (type !== 'text') cell.className = 'sales-cell-number'
+        if (field === 'net_cost' && typeof item.net_cost === 'number' && item.net_cost < 0) {
+          const adjustment = document.createElement('span')
+          adjustment.className = 'sales-row-evidence'
+          adjustment.textContent = 'Financial adjustment'
+          cell.appendChild(adjustment)
+        }
         if (field === 'product') {
           cell.className = 'sales-cell-product'
           if (detailLevel === 'compact') {
@@ -98,6 +104,15 @@ export function renderSalesPage(root: HTMLElement, result: SalesPage) {
       quality.textContent = item.quality_status
       quality.title = item.quality_notes || 'No quality issue'
       qualityCell.appendChild(quality)
+      const eligibility = document.createElement('span')
+      eligibility.className = 'sales-row-evidence'
+      const describe = (label: string, value?: boolean) =>
+        label + (value === true ? ' eligible' : value === false ? ' excluded' : ' eligibility unavailable')
+      eligibility.textContent = [
+        describe('Net sales', item.is_net_sales_eligible),
+        describe('Gross margin', item.is_gross_margin_eligible),
+      ].join(' · ')
+      qualityCell.appendChild(eligibility)
     }
   }
 

@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-05T09:49:34.950Z",
+  "ports": [
+    {
+      "port": 3000,
+      "available": true
+    },
+    {
+      "port": 5000,
+      "available": true
+    }
+  ],
+  "docker_engine_left_running": true,
+  "qa_containers_removed": true
+}

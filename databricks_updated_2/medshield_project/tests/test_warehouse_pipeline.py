@@ -16,6 +16,29 @@ sys.path.insert(0, str(PROJECT))
 import controlled_sales_intake as intake  # noqa: E402
 import warehouse_pipeline as wp  # noqa: E402
 
+
+class PeriodCoverageTests(unittest.TestCase):
+    def test_period_register_distinguishes_zero_missing_partial_and_observed(self):
+        facts = [
+            {"delivery_date": "2025-01-20", "net_sales": "125.00"},
+            {"delivery_date": "2025-01-22", "net_sales": "-25.00"},
+            {"delivery_date": "2025-03-05", "net_sales": "40.00"},
+        ]
+        evidence = dict(attested_by="source-owner", attested_at="2025-05-01T00:00:00+08:00", evidence_ref="close-register")
+        rows = wp.period_coverage(facts, "2025-01", "2025-04", {
+            "2025-03": dict(evidence, status="partial"),
+            "2025-04": dict(evidence, status="attested_zero"),
+        })
+        self.assertEqual(["observed", "missing", "partial", "attested_zero"], [row["status"] for row in rows])
+        self.assertEqual([2, 0, 1, 0], [row["record_count"] for row in rows])
+        self.assertEqual([Decimal("100"), None, Decimal("40"), Decimal("0")],
+                         [Decimal(row["eligible_net"]) if row["eligible_net"] is not None else None for row in rows])
+        self.assertIsNone(rows[0]["attested_by"])
+        with self.assertRaisesRegex(ValueError, "requires evidence_ref"):
+            wp.period_coverage(facts, attestations={"2025-02": dict(evidence, status="attested_zero", evidence_ref="")})
+        with self.assertRaisesRegex(ValueError, "conflicts"):
+            wp.period_coverage(facts, attestations={"2025-03": dict(evidence, status="attested_zero")})
+
 AS_OF = date(2026, 11, 30)
 ID, SHA = "a" * 64, "b" * 64
 CATEGORIES = {"PARACETAMOL 500MG": "medicine"}
@@ -313,7 +336,8 @@ class SeedTests(unittest.TestCase):
 
 
 def sale(month, net, area="BATANGAS", category="medicine"):
-    return dict(calendar_month=month, net_sales=net, area=area, product_category=category, is_margin_eligible=False, gross_margin_amount=None)
+    return dict(calendar_month=month, delivery_date=month + "-15", net_sales=net, area=area, product_category=category,
+                is_margin_eligible=False, gross_margin_amount=None)
 
 
 class DerivedMartTests(unittest.TestCase):
@@ -353,6 +377,9 @@ class DerivedMartTests(unittest.TestCase):
     def test_derived_marts_reconcile(self):
         marts = wp.derived_marts(self.FACTS, self.REGIONS, [])
         self.assertEqual(Decimal("340.00"), sum(Decimal(r["net_sales"]) for r in marts["mart_yearly"]))
+        self.assertEqual(Decimal("340.00"), sum(Decimal(r["eligible_net"]) for r in marts["period_coverage"]
+                                                 if r["eligible_net"] is not None))
+        self.assertEqual(11, sum(r["status"] == "missing" for r in marts["period_coverage"]))
 
 
 class SignalIndexTests(unittest.TestCase):

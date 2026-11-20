@@ -1,0 +1,241 @@
+diff --git a/backend/src/server.ts b/backend/src/server.ts
+index 19631dc..2ab7f38 100644
+--- a/backend/src/server.ts
++++ b/backend/src/server.ts
+@@ -1,3 +1,4 @@
++import { readRegionalForecastResearch } from './regionalForecastResearch'
+ import {authorizeFinancialScope, withFinancialScope, FinancialScopeError} from './financialScope'
+ import { catalogProducts, parseCatalogCategory, CatalogInputError } from './catalogContract'
+ import { invalidScalarQueryKey } from './monthlyQuery'
+@@ -738,6 +739,12 @@ app.get('/api/sales/rolling-source-research', requireAuth, async (req: Request,
+   catch { return res.status(503).json({code:'ROLLING_RESEARCH_UNAVAILABLE',error:'Source-matched rolling research is unavailable or inconsistent. No substitute results were used.'}) }
+ })
+ 
++app.get('/api/sales/regional-php-research', requireAuth, async (req: Request, res: Response) => {
++  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Regional PHP research has fixed confirmed-delivery, all-buyers scope. Choose region, window and lead within the panel.'})
++  try { return res.json(await readRegionalForecastResearch()) }
++  catch { return res.status(503).json({code:'REGIONAL_PHP_RESEARCH_UNAVAILABLE',error:'Source-matched regional PHP research is unavailable or inconsistent. No substitute results were used.'}) }
++})
++
+ app.get('/api/sales/tournament-research', requireAuth, async (req: Request, res: Response) => {
+   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RESEARCH_SCOPE',error:'Tournament research has fixed itemized, all-buyers PHP scope. Choose stage and lead within the panel.'})
+   try { return res.json(await readTournamentResearch()) }
+diff --git a/docs/API.md b/docs/API.md
+index 56bed0f..8fb340c 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -1,5 +1,27 @@
+ # API Gateway
+ 
++## Regional PHP forecast research review — 31 October 2026
++
++Authenticated `GET /api/sales/regional-php-research` accepts no query parameters
++(400 `INVALID_RESEARCH_SCOPE`). It reads one immutable Gold `regional_php_<hash>`
++candidate and freshly validates the existing confirmed-delivery regional Gold
++source/mapping. Exact artifact bytes, source identity, 81-month coverage, target
++values/quality counts, origin-local seasonal MASE scales, 198 score groups and
++three development-only references are reconciled. Missing/duplicate/conflicting
++candidate or source returns sanitized 503 `REGIONAL_PHP_RESEARCH_UNAVAILABLE`.
++No fitting, local artifact fallback or model activation occurs on a request.
++
++The `regional_php_research_review_v1` response contains three coverage records;
++only CALABARZON has the complete Jan 2020–Sep 2026 history and 1,980 retained cases.
++MIMAROPA/Bicol expose 56/38 eligible months, missing-month arrays and empty
++points/groups/selections, never zero-filled sales. The separate Forecast panel
++selects region, window, lead and recipe, independently of Analysis filters.
++CSV exports include exact predictions/errors, availability reasons, source and
++training quality, source/mapping/artifact identity, and false publication,
++activation, financial-release, operational and territorial-unit flags. Reload,
++source invalidation and failures clear displayed results and exports.
++[Implementation and actual verification](../outputs/wp4_regional_php_ui_20261031/README.md).
++
+ ## ABC classifier research review — 31 October 2026
+ 
+ Authenticated `GET /api/sales/abc-research` accepts no query parameters (400
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index b9d535d..6fcfa1a 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,25 @@
+ # MedShield Current State
+ 
++## Gold-backed regional PHP review completed — 31 October 2026
++
++[Regional PHP integration](../outputs/wp4_regional_php_ui_20261031/README.md)
++completes the previously handed-off research consumer: immutable Gold candidate,
++fresh-source gateway reconciliation, authenticated API, separate Forecast panel
++and attributable review CSV. One candidate insertion, exact readback and a
++zero-insert retry passed. CALABARZON retains 1,980 retrospective cases and 198
++score groups; incomplete MIMAROPA/Bicol remain unavailable. The panel exposes
++842 unreviewed source records in the registered CALABARZON window and preserves
++missing recipes, development-only selection and unpublished status.
++
++Fresh checks: 35 scoped backend/compiled frontend regressions, workspace/script
++types, frontend lint, 198 actual-handler views, eight native Admin states and
++seven actual CSV downloads (including narrow view). The independent receipt
++records numerical/export reconciliation. Earlier 34 Python tests and 29,524
++territorial-study assertions remain dated evidence, not newly executed here.
++This closes the regional PHP review implementation, not territorial medicine-unit
++forecasting, operational activation, broad all-role/rollback QA, publication,
++client/SUS or adviser acceptance. No original-objective score is increased.
++
+ ## Territorial financial research and prospective gate check — 31 October 2026
+ 
+ [Fresh territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/DATABASE.md b/docs/DATABASE.md
+index f5cb684..28aa6b1 100644
+--- a/docs/DATABASE.md
++++ b/docs/DATABASE.md
+@@ -1,5 +1,18 @@
+ # Data Stores
+ 
++## Regional PHP research candidate — 31 October 2026
++
++The existing Gold `workspace.medshield_gold.fact_forecast_run_candidate` contains
++one immutable `regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1`
++row. `backend/scripts/stage-regional-forecast-research.ts` prepare/apply/verify
++checks the retained artifact/registration/code and fresh regional Gold inputs,
++then uses insert-only MERGE with exact byte readback. One insertion and an
++identical zero-insert retry were verified. The 1.82 MB payload uses the existing
++byte-preserving SQL literal path; metadata uses named parameters. No schema,
++source fact, mapping, model pointer or approval changed. Runtime reads Gold and
++fresh source controls only; local files are packaging/evidence, never fallback.
++[Receipts and rollback boundary](../outputs/wp4_regional_php_ui_20261031/README.md).
++
+ ## ABC research candidate — 31 October 2026
+ 
+ The existing Gold `fact_forecast_run_candidate` now has one immutable
+diff --git a/docs/OBJECTIVE_EVIDENCE_REGISTER.md b/docs/OBJECTIVE_EVIDENCE_REGISTER.md
+index 4d35017..d420362 100644
+--- a/docs/OBJECTIVE_EVIDENCE_REGISTER.md
++++ b/docs/OBJECTIVE_EVIDENCE_REGISTER.md
+@@ -1,5 +1,16 @@
+ # MedShield objective, scope and evidence register
+ 
++## Regional PHP runtime evidence — 31 October 2026
++
++[Regional PHP review integration](../outputs/wp4_regional_php_ui_20261031/README.md)
++connects the retained territorial financial study to immutable Gold storage,
++fresh-source gateway validation and an authenticated Forecast chart/table/CSV.
++This closes its engineering consumer handoff. CALABARZON has 81 eligible months;
++MIMAROPA/Bicol remain incomplete. Source-quality counts, unavailable recipes,
++retrospective/partial evaluation and false approval/unit flags remain visible.
++Technical, native Admin and independent numerical/export evidence are retained;
++original O1–O5 clause scores and publication/human acceptance remain unchanged.
++
+ ## Territorial financial research extension — 31 October 2026
+ 
+ [Source-bound territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+index 697e03e..f790eda 100644
+--- a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
++++ b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+@@ -1,5 +1,20 @@
+ # Sales and external-data implementation status
+ 
++## Regional PHP consumer delivered — 31 October 2026
++
++[Gold-backed regional PHP review](../outputs/wp4_regional_php_ui_20261031/README.md)
++is technically delivered through immutable candidate storage, fresh regional
++source reconciliation, authenticated gateway, Forecast chart/table controls and
++CSV export. Actual readback and zero-insert retry pass. Fresh 35 scoped tests,
++types/lint, 198 compiled views, eight native Admin states and seven downloads
++are distinct from earlier study receipts. MIMAROPA/Bicol remain unavailable for
++the registered full-history experiment; missing recipes and all quality/approval
++limits are retained. No territorial-unit or prospective issuance is inferred.
++The prior engineering/model-owner handoff for this consumer is closed. Next
++QA owns broader all-role/responsive/recovery/controlled-rollback acceptance;
++source/model owners retain new qualified history and unit/publication contracts;
++client/researcher/adviser own attributable walkthrough/SUS and academic review.
++
+ 31 October 2026 · Accountable role: Orchestrator · **Partial implementation; project not complete**.
+ 
+ [Territorial financial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 1dde9e1..62db684 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,33 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Regional PHP integration checks — 31 October 2026
++
++[Regional PHP evidence](../outputs/wp4_regional_php_ui_20261031/README.md) retains
++35 focused regressions, workspace/script types and frontend lint. New tests have
++portable byte-pin/reader/route failure checks; company-packet reconciliation
++checks explicitly skip when the retained local packet is absent. Such a skip is
++not live/company acceptance. Existing unrelated fixture-dependent CI failures
++are not claimed repaired by this task.
++
++```powershell
++# From backend/
++npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts
++# From repository root; use a new compiled-output destination
++node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/new_regional_php_check
++python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py
++```
++
++The compiled harness exercises actual panel handlers over all 198 model/window/
++lead scopes, unavailable regions, source invalidation, malformed responses,
++recovery, races and disposal. Native evidence covers Admin only, eight states
++and seven real downloads. Narrow layouts were measured at 520 and 391 CSS px
++under current browser scaling; the final 391 CSS px check confirms intact number
++cells and no panel overflow. Full-page screenshot capture paints at different
++geometry; DOM measurements, not screenshot pixel dimensions, own these claims. Full all-role/accessibility/rollback QA remains open. No Next build ran
++while Next dev was active. The independent stdlib verifier imports no application
++or model code and checks exact keys/nulls/CSV bytes, with numerical tolerance
++1e-7 absolute or 1e-10 relative.
++
+ ## Territorial research checks — 31 October 2026
+ 
+ [Territorial research evidence](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/frontend/hooks/use-dashboard-runtime.ts b/frontend/hooks/use-dashboard-runtime.ts
+index 380bce8..3543eec 100644
+--- a/frontend/hooks/use-dashboard-runtime.ts
++++ b/frontend/hooks/use-dashboard-runtime.ts
+@@ -1,3 +1,4 @@
++import { installRegionalForecastResearch } from '@/services/api/regional-forecast-research'
+ import { installStlPanel } from '@/services/api/stl-panel'
+ import { installSo1Panel } from '@/services/api/so1-panel'
+ import { installHistoricalComparisonPanel } from '@/services/api/historical-comparison-panel'
+@@ -56,6 +57,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+     let disposeCurrentResearch = () => {}
+     let disposeRollingResearch = () => {}
+     let disposeTournamentResearch = () => {}
++    let disposeRegionalForecastResearch = () => {}
+     let disposeAbcResearch = () => {}
+     let disposeUnitResearch = () => {}
+     let disposeRegionalSales = () => {}
+@@ -151,6 +153,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+         disposeCurrentResearch = installCurrentResearchPanel(root)
+         disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
+         disposeTournamentResearch = installTournamentResearch(root)
++        disposeRegionalForecastResearch = installRegionalForecastResearch(root)
+         disposeAbcResearch = installAbcResearch(root)
+         disposeUnitResearch = installUnitResearchPanel(root)
+         disposePlanningDrafts = installPlanningDrafts(root)
+@@ -194,6 +197,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User |
+       disposeCurrentResearch()
+       disposeRollingResearch()
+       disposeTournamentResearch()
++      disposeRegionalForecastResearch()
+       disposeAbcResearch()
+       disposeUnitResearch()
+       disposePlanningDrafts()
+diff --git a/frontend/services/api/tournament-research.ts b/frontend/services/api/tournament-research.ts
+index 0ee1def..f0137c5 100644
+--- a/frontend/services/api/tournament-research.ts
++++ b/frontend/services/api/tournament-research.ts
+@@ -49,6 +49,12 @@ export function validTournamentResearch(input:unknown):input is TournamentResear
+       ||!['last_value','seasonal_naive','mean_6'].every(m=>d.models.includes(m))
+       ||!Array.isArray(d.points)||d.points.length!==1980||!Array.isArray(d.groups)||d.groups.length!==198
+       ||!Array.isArray(d.limitations)||!d.limitations.every(v=>typeof v==='string')||!Array.isArray(d.selections)||d.selections.length!==3)return false
++    return validTournamentScores(d)
++  }catch{return false}
++}
++/** Shared calendar, score and development-selection validation for PHP research panels. */
++export function validTournamentScores(d:Pick<TournamentResearch,'points'|'models'|'leads'|'stages'|'groups'|'selections'>):boolean{
++ try{
+     const seen=new Set<string>(),actuals=new Map<string,number>()
+     for(const p of d.points){
+       if(!p||!d.models.includes(p.model_id)||!stages.includes(p.stage)||!d.leads.includes(p.lead_months)

@@ -1,0 +1,120 @@
+--- before/docs\CURRENT_STATE.md
++++ current/docs\CURRENT_STATE.md
+@@ -1,4 +1,27 @@
+ # MedShield Current State
++
++## Common runtime cancellation extended — 31 October 2026
++
++[Latest runtime QA](../outputs/final_qa_runtime_20261031/README.md) adds owned
++transport cancellation for the main financial dashboard, heatmap, sector,
++forecast-validation/publication check, stored research and external regression.
++Replacement/reset preserves generation/handler guards, unrelated requests and
++explicit source failures. A cancelled publication check cannot launch a benchmark;
++a genuine publication outage still uses the separately labeled retrospective path.
++Root-scoped completion/error events keep the loading shell attached to the current
++source request when the initial load is replaced. Financial-scope continuation
++stops on a superseded result.
++
++Twenty-seven grouped loopback HTTP checks, eleven client/Planning checks, current
++hook lifecycle cases, frontend types and lint pass. The retained prior hook still
++fails its known chart-cleanup check; this is not a passed rollback. Admin reached
++ready with one style owner before access changed. Browser tools subsequently report
++local browser use disabled, including after the user reported enabling it and a
++fresh tool session. Further native checks/screenshots/downloads were unavailable.
++Other module/ledger/weather/dated-review request families, actual screen-reader
++review, real non-Admin identities and final-source/hosted rollback stay unverified.
++Earlier native downloads/screenshots remain inherited evidence. No production,
++source/model/publication, account/CORS, score, paper or original-workspace change.
+ 
+ ## Request cancellation and settled native QA — 31 October 2026
+ 
+--- before/docs\DEPLOYMENT.md
++++ current/docs\DEPLOYMENT.md
+@@ -1,4 +1,23 @@
+ # Deployment
++
++## Common transport repair and remaining rollback gates — 31 October 2026
++
++[Runtime continuation](../outputs/final_qa_runtime_20261031/README.md) extends
++owned abort/recovery from Planning/regional research to six common runtime request
++families, including initial financial dashboard loading. Loopback HTTP and hook
++models verify that stale/aborted initial loads cannot mark a shell ready and a
++replacement success/failure resolves it. These are source-level local tests;
++independent panel/ledger/weather/dated-review transport, browser networking,
++warehouse job cancellation and deployed parity are not inferred.
++
++Earlier isolated current/prior/reapply snapshots predate these repairs. Full
++final-source frontend/hosted rollback still needs approved origin/target,
++identified current/prior artifacts, operator access and recovery, with source/
++model/publication parity checked before and after. Only Admin exists. Browser
++inventory now refuses local use even after the user reported enabling it; further
++native verification cannot proceed. Existing migration dev services remain up;
++no concurrent Next build, service restart, account/CORS change, deployment or
++publication occurred. Prior scratch-cleanup rejection was not retried.
+ 
+ ## Request-lifetime repair does not close release rollback — 31 October 2026
+ 
+--- before/docs\SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
++++ current/docs\SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+@@ -1,4 +1,22 @@
+ # Sales and external-data implementation status
++
++## Common runtime lifetime repaired; acceptance remains open — 31 October 2026
++
++[Latest runtime evidence](../outputs/final_qa_runtime_20261031/README.md) closes
++scoped common/main-source cancellation with27 grouped real HTTP checks, eleven
++rerun client/Planning checks, seven passing current/reapply hook phases, types and
++lint. The known prior hook failure is retained. Source completion follows the
++current request; cancelled publication checks cannot start benchmark work.
++Unrelated transports and source/zero/null/release guards remain intact.
++
++Further native verification is blocked by the browser tool's disabled-setting
++response after the user reported enabling access. A ready Admin shell was observed
++before the refusal; no new full native/download/accessibility acceptance follows.
++Only Admin exists. Remaining independent panel request families, final-source
++frontend rollback and hosted target/artifact/source/model/publication parity stay
++open for engineering/QA and the release operator. Earlier actual native receipts
++remain distinct. No operating-data, business approval, score, paper, account/CORS,
++source/model pointer, commit/push/deployment or original-workspace change.
+ 
+ ## Scoped cancellation and native walkthrough continued — 31 October 2026
+ 
+--- before/docs\TESTING.md
++++ current/docs\TESTING.md
+@@ -1,4 +1,36 @@
+ # Database migration regressions — 16 October 2026
++
++## Common request ownership and source completion — 31 October 2026
++
++[Runtime QA packet](../outputs/final_qa_runtime_20261031/README.md) retains a
++before-fix heatmap-reset timeout and27 grouped passing real loopback HTTP checks.
++Run from the migration repository root:
++
++```powershell
++node frontend/e2e/common-request-cancellation.cjs outputs/new_common_requests.json
++node frontend/e2e/request-cancellation-contracts.cjs outputs/new_planning_requests.json
++node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/new_runtime_lifecycle.json
++```
++
++The new harness compiles production client, dashboard reader and common refreshes;
++uses ephemeral Node HTTP/fetch with synthetic local source/auth and renderer spies;
++and closes its server in `finally`. It checks reset/replacement stream closure,
++recovery, independent families, cache/deduplication, absent/replaced handlers,
++ignored-abort stale data, publication cancellation without benchmark follow-up,
++genuine publication-outage benchmark recovery, main source zero/null/failure and
++cross-release rejection. It does not observe browser networking or warehouse jobs.
++The hook model adds replaced-initial-load ready/error events and single panel
++installation, retaining listener/style/chart/global teardown assertions. Eight
++reported phases include one known prior-HEAD failure and seven passing current/
++reapply cases; no hosted/artifact rollback claim. Eleven earlier transport checks
++were rerun, with frontend types/lint passing after final production edits.
++
++Native access initially worked but later refused browser inventory after the user
++reported enabling it. Only a bounded ready-state DOM/log observation was captured;
++no new final-source screenshot/download/full accessibility pass is claimed.
++Required real roles, remaining independent request families and final release/
++hosted/assistive-technology checks remain open. Full unrelated suites, hosted CI
++and production build were not rerun.
+ 
+ ## Owned request cancellation and settled native checks — 31 October 2026
+ 

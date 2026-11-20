@@ -1,0 +1,494 @@
+- complementary:
+  - img "MedShield logo"
+  - navigation:
+    - button "Overview":
+    - button "Sales Diagnostics":
+    - button "Product Prioritization":
+    - button "Area Prioritization":
+    - button "Forecast Modeling":
+    - button "Prescriptive Planning":
+    - button "Data Source":
+    - button "View Sales Data":
+    - button "Weather API Validation":
+    - link "Itemized sales preview":
+      - /url: /itemized-preview
+  - group "Signed-in MedShield account":
+    - generic: MS
+    - generic: Workspace access
+    - generic: Admin
+    - generic: admin@medshield.com
+  - button "Open help":
+  - button "Log Out":
+- main:
+  - button "Open navigation":
+  - generic: Forecast Modeling
+  - generic: Actual sales, baseline forecasts and historical validation
+  - generic: Exclude Contracts · 2017–2026 · Approval pending
+  - generic "Source details"
+  - text: ▸
+  - region "Current-source financial research":
+    - heading "Itemized sales forecast research · Unpublished" [level=2]
+    - paragraph: Recorded net sales in pesos · All buyers · Source through September 2026. These controls are independent of the dashboard filters. Itemized-product evidence does not establish complete company sales.
+    - status: Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.
+    - paragraph: Contracts excluded · All buyers · Independent of Analysis filters. Errors are substantial; this reference is not approved for operational forecasting. No future projections were generated.
+    - paragraph: "Development-selected reference: last_value. No challenger qualifies; retain best complete benchmark candidate. The 2026 extension does not change this selection."
+    - text: Evaluation window
+    - combobox "Evaluation window":
+      - option "Jan–Sep 2026 retrospective extension" [selected]
+      - option "2025 retrospective audit"
+    - text: Model
+    - combobox "Model":
+      - option "last_value" [selected]
+      - option "seasonal_naive"
+      - option "mean_3"
+      - option "mean_6"
+      - option "ets_none"
+      - option "ets_damped"
+      - option "prophet_cp0.01_sp0.1"
+      - option "prophet_cp0.01_sp1.0"
+      - option "prophet_cp0.01_sp10.0"
+      - option "prophet_cp0.05_sp0.1"
+      - option "prophet_cp0.05_sp1.0"
+      - option "prophet_cp0.05_sp10.0"
+      - option "prophet_cp0.1_sp0.1"
+      - option "prophet_cp0.1_sp1.0"
+      - option "prophet_cp0.1_sp10.0"
+      - option "sarima_ar_seasonal"
+      - option "sarima_airline"
+      - option "ridge_direct_a1"
+      - option "ridge_direct_a10"
+      - option "ridge_recursive_a1"
+      - option "ridge_recursive_a10"
+    - button "Reload research"
+    - button "Export current research CSV"
+    - paragraph: 9/9 matched months · MAE ₱7,454,287.70 · WAPE 47.85% · Signed bias ₱-5,203,838.66. Positive bias means overprediction.
+    - img "Current-source actual and candidate net sales in pesos"
+    - generic "Exact monthly values"
+    - generic "Compare all frozen models"
+    - generic "Source and limitations"
+  - region "Monthly-refresh itemized financial research":
+    - heading "Monthly-refresh forecast research · Unpublished" [level=2]
+    - paragraph: Recorded net sales in pesos · All buyers · Source through September 2026. These controls are independent of the dashboard filters. Itemized-product evidence does not establish complete company sales.
+    - status: Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.
+    - paragraph: Monthly refits · 1 month(s) ahead · Contracts excluded · All buyers. Independent of Analysis filters. Substantial errors and underprediction remain; no operational activation.
+    - paragraph: "Development-selected reference: mean_6. No challenger qualifies; retain research benchmark. The 2026 extension does not change this selection. Selection used the 1-month lead; the 3-month lead is a separate guardrail."
+    - text: Forecast lead
+    - combobox "Forecast lead":
+      - option "1 month ahead" [selected]
+      - option "3 months ahead"
+    - text: Evaluation window
+    - combobox "Evaluation window":
+      - option "Jan–Sep 2026 retrospective extension" [selected]
+      - option "2025 retrospective audit"
+    - text: Model
+    - combobox "Model":
+      - option "last_value"
+      - option "seasonal_naive"
+      - option "mean_3"
+      - option "mean_6" [selected]
+      - option "ets_none"
+      - option "ets_damped"
+      - option "prophet_cp0.01_sp0.1"
+      - option "prophet_cp0.01_sp1.0"
+      - option "prophet_cp0.01_sp10.0"
+      - option "prophet_cp0.05_sp0.1"
+      - option "prophet_cp0.05_sp1.0"
+      - option "prophet_cp0.05_sp10.0"
+      - option "prophet_cp0.1_sp0.1"
+      - option "prophet_cp0.1_sp1.0"
+      - option "prophet_cp0.1_sp10.0"
+      - option "sarima_ar_seasonal"
+      - option "sarima_airline"
+      - option "ridge_direct_a1"
+      - option "ridge_direct_a10"
+      - option "ridge_recursive_a1"
+      - option "ridge_recursive_a10"
+    - button "Reload research"
+    - button "Export current research CSV"
+    - paragraph: 9/9 matched months · MAE ₱6,150,956.93 · WAPE 39.49% · Signed bias ₱-4,316,069.24. Positive bias means overprediction.
+    - img "Current-source actual and candidate net sales in pesos"
+    - generic "Exact monthly values"
+    - generic "Compare all frozen models"
+    - generic "Source and limitations"
+  - region "Lead 1, 3 and 6 PHP tournament research":
+    - heading "Lead 1, 3 and 6 · PHP forecast research" [level=2]
+    - paragraph: Recorded itemized net sales · All buyers · Contracts excluded · PHP. Independent of Analysis filters. Model execution used retained history; current Gold is checked before display. This is retrospective research, with no operational activation.
+    - text: Research window
+    - combobox "Research window":
+      - 'option "Development origins: Dec 2022–Jun 2024"'
+      - 'option "Retrospective audit origins: Dec 2024–Jun 2025"'
+      - 'option "Inspected extension origins: Dec 2025–Mar 2026" [selected]'
+    - text: Months ahead
+    - combobox "Months ahead":
+      - option "1" [selected]
+      - option "3"
+      - option "6"
+    - text: Model
+    - combobox "Model":
+      - option "last_value"
+      - option "seasonal_naive"
+      - option "mean_3"
+      - option "mean_6" [selected]
+      - option "ets_none"
+      - option "ets_damped"
+      - option "prophet_cp0.01_sp0.1"
+      - option "prophet_cp0.01_sp1.0"
+      - option "prophet_cp0.01_sp10.0"
+      - option "prophet_cp0.05_sp0.1"
+      - option "prophet_cp0.05_sp1.0"
+      - option "prophet_cp0.05_sp10.0"
+      - option "prophet_cp0.1_sp0.1"
+      - option "prophet_cp0.1_sp1.0"
+      - option "prophet_cp0.1_sp10.0"
+      - option "sarima_ar_seasonal"
+      - option "sarima_airline"
+      - option "ridge_direct_a1"
+      - option "ridge_direct_a10"
+      - option "ridge_recursive_a1"
+      - option "ridge_recursive_a10"
+      - option "hist_gbdt_direct"
+    - button "Reload tournament research"
+    - button "Export tournament review"
+    - status: "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+    - paragraph: "Development-only reference for lead 1: mean_6 · RESEARCH_RULE_CHALLENGER_SELECTED. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged."
+    - paragraph: MAE PHP 6,813,187.96 · WAPE 56.53% · Signed bias PHP -3,176,066.33 · MASE 1.68. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.
+    - generic "Recorded PHP sales and retrospective predictions; exact values in table"
+    - generic "Tournament prediction table":
+      - table:
+        - rowgroup:
+          - row "Origin Target Lead Recorded PHP Predicted PHP Prediction − actual PHP Availability":
+            - columnheader "Origin"
+            - columnheader "Target"
+            - columnheader "Lead"
+            - columnheader "Recorded PHP"
+            - columnheader "Predicted PHP"
+            - columnheader "Prediction − actual PHP"
+            - columnheader "Availability"
+        - rowgroup:
+          - row "2025-12 2026-01 1 2,580,952.71 8,335,409.08 5,754,456.37 Retrospective prediction":
+            - cell "2025-12"
+            - cell "2026-01"
+            - cell "1"
+            - cell "2,580,952.71"
+            - cell "8,335,409.08"
+            - cell "5,754,456.37"
+            - cell "Retrospective prediction"
+          - row "2026-01 2026-02 1 17,872,095.25 8,198,836.73 -9,673,258.52 Retrospective prediction":
+            - cell "2026-01"
+            - cell "2026-02"
+            - cell "1"
+            - cell "17,872,095.25"
+            - cell "8,198,836.73"
+            - cell "-9,673,258.52"
+            - cell "Retrospective prediction"
+          - row "2026-02 2026-03 1 8,597,855.26 10,117,642.14 1,519,786.88 Retrospective prediction":
+            - cell "2026-02"
+            - cell "2026-03"
+            - cell "1"
+            - cell "8,597,855.26"
+            - cell "10,117,642.14"
+            - cell "1,519,786.88"
+            - cell "Retrospective prediction"
+          - row "2026-03 2026-04 1 19,158,821.44 8,853,571.39 -10,305,250.05 Retrospective prediction":
+            - cell "2026-03"
+            - cell "2026-04"
+            - cell "1"
+            - cell "19,158,821.44"
+            - cell "8,853,571.39"
+            - cell "-10,305,250.05"
+            - cell "Retrospective prediction"
+    - generic "All models at this window and lead"
+    - paragraph: Gold tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Fact Delta 0 · Artifact SHA-256 6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d · Registration SHA-256 de9493b198e85768cbdbd42ea05ebb52618c51fd93cae020cc086d2eecc03c65 · Execution 2026-10-30T19:52:07.191736+08:00
+    - paragraph: New registration is not an untouched future holdout. Revised retained source has no verified historical availability vintages. No operational publication or clinical/unit/geographic approval. Retrospective target sets differ by lead; compare models within the same stage and lead. Missing Prophet dependencies remain unavailable; incomplete models cannot enter selection. Prediction minus actual is the error sign; positive bias means overprediction. PHP sales forecasts do not establish unit demand, regional coverage, procurement quantities or TP consequences. Existing operational and frozen model selections are unchanged. No future forecast or calibrated interval is supplied.
+  - region "Regional PHP forecast research":
+    - heading "Regional PHP · Lead 1, 3 and 6 research" [level=2]
+    - paragraph: Confirmed delivery regions · Recorded itemized net sales · All buyers · Contracts excluded · PHP. Independent of Analysis filters. Model execution used retained history; current Gold is checked before display. This is retrospective research, with no operational activation.
+    - text: Confirmed delivery region
+    - combobox "Confirmed delivery region":
+      - option "CALABARZON" [selected]
+      - option "MIMAROPA"
+      - option "BICOL"
+    - text: Research window
+    - combobox "Research window":
+      - 'option "Development origins: Dec 2022–Jun 2024"'
+      - 'option "Retrospective audit origins: Dec 2024–Jun 2025"'
+      - 'option "Inspected extension origins: Dec 2025–Mar 2026" [selected]'
+    - text: Months ahead
+    - combobox "Months ahead":
+      - option "1" [selected]
+      - option "3"
+      - option "6"
+    - text: Model
+    - combobox "Model":
+      - option "last_value"
+      - option "seasonal_naive"
+      - option "mean_3"
+      - option "mean_6" [selected]
+      - option "ets_none"
+      - option "ets_damped"
+      - option "prophet_cp0.01_sp0.1"
+      - option "prophet_cp0.01_sp1.0"
+      - option "prophet_cp0.01_sp10.0"
+      - option "prophet_cp0.05_sp0.1"
+      - option "prophet_cp0.05_sp1.0"
+      - option "prophet_cp0.05_sp10.0"
+      - option "prophet_cp0.1_sp0.1"
+      - option "prophet_cp0.1_sp1.0"
+      - option "prophet_cp0.1_sp10.0"
+      - option "sarima_ar_seasonal"
+      - option "sarima_airline"
+      - option "ridge_direct_a1"
+      - option "ridge_direct_a10"
+      - option "ridge_recursive_a1"
+      - option "ridge_recursive_a10"
+      - option "hist_gbdt_direct"
+    - button "Reload regional PHP research"
+    - button "Export regional PHP review" [active]
+    - status: "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+    - paragraph: "Development-only reference for lead 1: mean_6 · RESEARCH_RULE_CHALLENGER_SELECTED. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged."
+    - paragraph: MAE PHP 133,903.79 · WAPE 26.14% · Signed bias PHP 47,220.69 · MASE 0.64. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.
+    - generic "Recorded PHP sales and retrospective predictions; exact values in table"
+    - generic "Regional PHP prediction table":
+      - table:
+        - rowgroup:
+          - row "Origin Target Lead Recorded PHP Predicted PHP Prediction − actual PHP Target source records Target unreviewed records Training unreviewed records Availability":
+            - columnheader "Origin"
+            - columnheader "Target"
+            - columnheader "Lead"
+            - columnheader "Recorded PHP"
+            - columnheader "Predicted PHP"
+            - columnheader "Prediction − actual PHP"
+            - columnheader "Target source records"
+            - columnheader "Target unreviewed records"
+            - columnheader "Training unreviewed records"
+            - columnheader "Availability"
+        - rowgroup:
+          - row "2025-12 2026-01 1 742,391.75 569,025.53 -173,366.22 100 100 0 Retrospective prediction":
+            - cell "2025-12"
+            - cell "2026-01"
+            - cell "1"
+            - cell "742,391.75"
+            - cell "569,025.53"
+            - cell "-173,366.22"
+            - cell "100"
+            - cell "100"
+            - cell "0"
+            - cell "Retrospective prediction"
+          - row "2026-01 2026-02 1 503,901.4 576,733.39 72,831.99 75 75 100 Retrospective prediction":
+            - cell "2026-01"
+            - cell "2026-02"
+            - cell "1"
+            - cell "503,901.4"
+            - cell "576,733.39"
+            - cell "72,831.99"
+            - cell "75"
+            - cell "75"
+            - cell "100"
+            - cell "Retrospective prediction"
+          - row "2026-02 2026-03 1 455,165.3 558,472.46 103,307.16 78 78 175 Retrospective prediction":
+            - cell "2026-02"
+            - cell "2026-03"
+            - cell "1"
+            - cell "455,165.3"
+            - cell "558,472.46"
+            - cell "103,307.16"
+            - cell "78"
+            - cell "78"
+            - cell "175"
+            - cell "Retrospective prediction"
+          - row "2026-03 2026-04 1 347,759.2 533,869.01 186,109.81 58 58 253 Retrospective prediction":
+            - cell "2026-03"
+            - cell "2026-04"
+            - cell "1"
+            - cell "347,759.2"
+            - cell "533,869.01"
+            - cell "186,109.81"
+            - cell "58"
+            - cell "58"
+            - cell "253"
+            - cell "Retrospective prediction"
+    - generic "All models at this window and lead"
+    - paragraph: Gold regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1 · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Fact Delta 0 · Artifact SHA-256 dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1 · Mapping SHA-256 4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4 · Current monthly SHA-256 3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c · Registration SHA-256 f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae · Execution 2026-10-31T00:36:24.031533+08:00
+    - paragraph: Retrospective revised source; historical issue-time availability is not established. This is recorded financial activity, not unit demand, regional market completeness or procurement guidance. Registered now before these fits, after historical source inspection; no untouched prospective claim. Nominal DM p-values are exploratory, unadjusted across recipes; short cohorts remain explicit. No model activation, source mutation, calibrated intervals or future forecast issuance. Retrospective PHP research only. No territorial unit forecast, future issuance or operational activation. 842 source records in the registered CALABARZON window remain unreviewed; targets use net-eligible records only. Current revised Gold is checked; historical publication vintages are unavailable. Compare models within a lead and window. Audit and inspected extension do not select a model. Four extension origins do not establish operational superiority.
+  - region "BUPIRIGHT HOSPITAL channel research review":
+    - heading "BUPIRIGHT unit research · HOSPITAL channel" [level=2]
+    - paragraph: Recorded fulfilled ampoules · Contracts excluded · Independent of Analysis filters. HOSPITAL is a recorded channel, not a verified delivery territory.
+    - paragraph:
+      - strong: Research display authorized. Operational forecasting is not approved.
+      - text: No operational model is selected and no future forecast or reorder instruction is supplied.
+    - status: Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.
+    - text: Forecast lead
+    - combobox "Forecast lead":
+      - option "1 month ahead" [selected]
+      - option "3 months ahead"
+    - button "Reload comparison"
+    - button "Export comparison CSV"
+    - paragraph: 18 contiguous months, 2025-04–2026-09. 50 source records in the full 35-observed-month scope; 13 retain unreviewed-export status. User confirmed the two labels and one-ampoule / box-of-one billing basis.
+    - paragraph: MAE, RMSE and bias are in ampoules. WAPE is aggregate absolute error relative to actual recorded ampoules. Positive bias means overprediction. The comparison CSV includes all four baselines at the selected lead.
+    - paragraph: "At 1 month ahead, Seasonal naive (12 months) had the lowest observed MAE: 13.17 ampoules across 6 scored months. This is a small conditional historical comparison, not a selected or approved forecasting method."
+    - paragraph: "Evaluated origins: 2026-03–2026-08; scored targets: 2026-04–2026-09. Source observations end 2026-09. December 2026 is 3 calendar months after that source endpoint, but this artifact supplies no December prediction. Lead coverage and source availability do not establish operational validity."
+    - table "Baseline errors by method":
+      - rowgroup:
+        - row "Baseline Scored months MAE (ampoules) RMSE (ampoules) WAPE Bias (ampoules)":
+          - columnheader "Baseline"
+          - columnheader "Scored months"
+          - columnheader "MAE (ampoules)"
+          - columnheader "RMSE (ampoules)"
+          - columnheader "WAPE"
+          - columnheader "Bias (ampoules)"
+      - rowgroup:
+        - row "Last value 6 21.67 24.15 52.00% 1.67":
+          - cell "Last value"
+          - cell "6"
+          - cell "21.67"
+          - cell "24.15"
+          - cell "52.00%"
+          - cell "1.67"
+        - row "Three-month mean 6 16.67 22.93 40.00% -1.11":
+          - cell "Three-month mean"
+          - cell "6"
+          - cell "16.67"
+          - cell "22.93"
+          - cell "40.00%"
+          - cell "-1.11"
+        - row "Six-month mean 6 15.56 17.19 37.33% -1.11":
+          - cell "Six-month mean"
+          - cell "6"
+          - cell "15.56"
+          - cell "17.19"
+          - cell "37.33%"
+          - cell "-1.11"
+        - row "Seasonal naive (12 months) 6 13.17 15.39 31.60% -4.83":
+          - cell "Seasonal naive (12 months)"
+          - cell "6"
+          - cell "13.17"
+          - cell "15.39"
+          - cell "31.60%"
+          - cell "-4.83"
+    - generic "How consistent was the comparison?"
+    - generic "Compare recorded ampoules with a historical baseline"
+    - option "Last value" [selected]
+    - option "Three-month mean"
+    - option "Six-month mean"
+    - option "Seasonal naive (12 months)"
+    - generic "Exact predictions and errors"
+    - generic "Source, unit evidence and limitations"
+  - generic: Monthly forecast evidence
+  - generic: Observed sales, historical evaluation and publication status
+  - button "Export displayed evidence CSV"
+  - group "Buyer scope":
+    - generic: Buyer scope
+    - checkbox "All" [checked]
+    - text: All
+    - checkbox "Government"
+    - text: Government
+    - checkbox "Private"
+    - text: Private
+    - checkbox "Internal"
+    - text: Internal
+    - checkbox "Unknown"
+    - text: Unknown
+  - text: Product scope
+  - combobox "Product scope":
+    - option "All products — revenue only" [selected]
+  - text: Target measure
+  - combobox "Target measure":
+    - option "Recorded net sales (₱)" [selected]
+    - option "Delivered source units — eligibility required"
+  - text: Model
+  - combobox "Model":
+    - option "Seasonal naive"
+    - option "Last observed value" [selected]
+    - option "Recent mean (3 months)"
+    - option "Recent mean (6 months)"
+  - text: Display window
+  - combobox "Display window":
+    - option "3 months from current month" [selected]
+    - option "6 months from current month"
+    - option "12 months from current month"
+  - region "Forecast finding and evidence quality":
+    - paragraph: "Last observed value: 32.85% historical WAPE across 3 scored observations. 3/3 displayed future months have prediction values."
+    - status: Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales
+    - paragraph: Exploratory revenue estimates · Sales outlook and revenue-budget discussion only; operational reliability is not established.
+    - paragraph: "Historical error: 2026-07 to 2026-09 · backtest origins: 2026-06 · actual leads: 1–3. Displayed future months have no measured error."
+    - paragraph: "Requested: 2026-10 – 2026-12 · Last actual: 2026-09"
+  - region "Unpublished revenue baseline estimates":
+    - heading "Revenue baseline estimates · Unpublished" [level=3]
+    - status: 2026-10 – 2026-12 · Last observed value · Uses recorded sales through 2026-09. Each estimate repeats the latest recorded month’s net sales. Actuals remain unavailable; these baseline scenarios are not an approved model forecast.
+    - table "Missing-month revenue estimates":
+      - rowgroup:
+        - row "Month Estimate (₱ net sales) Evidence":
+          - columnheader "Month"
+          - columnheader "Estimate (₱ net sales)"
+          - columnheader "Evidence"
+      - rowgroup:
+        - row "2026-10 26,054,378.81 Unpublished":
+          - rowheader "2026-10"
+          - cell "26,054,378.81"
+          - cell "Unpublished"
+        - row "2026-11 26,054,378.81 Unpublished":
+          - rowheader "2026-11"
+          - cell "26,054,378.81"
+          - cell "Unpublished"
+        - row "2026-12 26,054,378.81 Unpublished":
+          - rowheader "2026-12"
+          - cell "26,054,378.81"
+          - cell "Unpublished"
+  - generic: Historical MAE
+  - generic: ₱7,353,357.60
+  - generic: Mean absolute error in target units
+  - generic: Historical WAPE
+  - generic: 32.85%
+  - generic: Absolute error / absolute actuals
+  - generic: Historical RMSE
+  - generic: ₱8,499,797.93
+  - generic: Root mean squared error in target units
+  - generic: Historical signed bias
+  - generic: ₱-7,353,357.60
+  - generic: Mean prediction minus actual in target units
+  - img "Last observed value · monthly ₱ net sales · All · All products · ₱ net sales · observed values, historical backtest and available future evidence"
+  - status: "Chart: available actuals and predictions through 2026-12. Forecast line starts at the last adjacent observed actual. Missing months stay blank; full requested months remain in the evidence table and CSV."
+  - generic "Compare historical models"
+  - generic "Backtest error and bias by forecast lead"
+  - generic "Monthly actuals, predictions and historical errors"
+  - generic "Validation methods, coverage and source"
+  - generic "Stored predictive research · Unpublished"
+  - option "Unavailable" [selected]
+  - option "Development evaluation" [selected]
+  - option "Retrospective audit · Previously inspected"
+  - option "Stored candidate projections"
+  - option "1–3 months"
+  - option "1–6 months"
+  - option "1–12 months" [selected]
+  - option "Unavailable" [selected]
+  - generic "Disease and weather analysis · Mapping review required"
+  - option "Unknown"
+  - option "Government"
+  - option "Private" [selected]
+  - option "Internal"
+  - option "Quezon" [selected]
+  - option "Net sales (₱)" [selected]
+  - option "Delivered quantity"
+  - option "All products — revenue only" [selected]
+  - option "Disease only" [selected]
+  - option "Rainfall only"
+  - option "Disease + rainfall"
+  - option "Dengue" [selected]
+  - option "Leptospirosis"
+  - option "Cholera"
+  - option "Typhoid Fever"
+  - option "1" [selected]
+  - option "2"
+  - option "3"
+  - option "6"
+  - option "8"
+  - option "12"
+  - option "PAGASA via Databricks" [selected]
+  - option "1" [selected]
+  - option "2"
+  - option "3"
+  - option "6"
+  - option "8"
+  - option "12"
+- button "Open Next.js Dev Tools":
+- alert

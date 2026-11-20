@@ -1,0 +1,254 @@
+[
+  {
+    "rank": 76,
+    "family": "TAMPARIN",
+    "generic": "Enoxaparin sodium",
+    "status": "primary",
+    "note": "60 mg/0.6 mL is a documented presentation; this worksheet label omits the strength.",
+    "sources": [
+      "https://verification.fda.gov.ph/files/BRP-040-08_PI_01.pdf"
+    ]
+  },
+  {
+    "rank": 77,
+    "family": "CARDIMICA",
+    "generic": "Nicardipine hydrochloride",
+    "status": "lead",
+    "note": "Trade-data listing pairs exact brand with 1 mg/mL (10 mL). Primary record or pack needed.",
+    "sources": [
+      "https://www.eximpedia.app/product-nicardipine-hydrochloride-injection-import-data/destination-country-philippines"
+    ]
+  },
+  {
+    "rank": 78,
+    "family": "DOCOR",
+    "generic": "Hydrocortisone",
+    "status": "primary",
+    "note": "Exact Docor-250 appears as 250 mg/2 mL vial in city PO. Confirm sodium succinate on the actual pack.",
+    "sources": [
+      "https://quezoncity.gov.ph/wp-content/uploads/2023/07/PO-2305019.pdf"
+    ]
+  },
+  {
+    "rank": 79,
+    "family": "EMZART",
+    "generic": "Telmisartan",
+    "status": "primary",
+    "note": "80 mg appears by exact brand in NCMH list; family also contains 40 mg, so keep presentations separate.",
+    "sources": [
+      "https://ncmh.gov.ph/images/pdf/iso/2024-6TH-EDITION-05012024.pdf"
+    ]
+  },
+  {
+    "rank": 80,
+    "family": "XED",
+    "generic": "Tranexamic acid",
+    "status": "primary",
+    "note": "100 mg/mL in a 5 mL ampoule, matching the specified local line. Unspecified labels still need SKU linkage.",
+    "sources": [
+      "https://sahar.ph/product/tranexamic-acid-xed/",
+      "https://quezoncity.gov.ph/wp-content/uploads/2026/02/PO-GS-E2601210.pdf"
+    ]
+  },
+  {
+    "rank": 81,
+    "family": "CEPROTRON",
+    "generic": null,
+    "status": "unresolved",
+    "note": "No exact product found by quoted and strength-qualified searches. Obtain original packaging or CPR; do not infer from a similar-sounding label.",
+    "sources": []
+  },
+  {
+    "rank": 82,
+    "family": "SAPHLECOX",
+    "generic": "Celecoxib",
+    "status": "primary",
+    "note": "The reference matches 200 mg; live PH FDA also returned 400 mg for the same brand line.",
+    "sources": [
+      "https://eamc.doh.gov.ph/drugs-and-medicines-price-list/"
+    ]
+  },
+  {
+    "rank": 83,
+    "family": "EPOGEN",
+    "generic": "Epoetin alfa",
+    "status": "primary",
+    "note": "PH hospital award supports 4,000 IU/1 mL; 4,000 IU/0.4 mL notation requires its own packaging check.",
+    "sources": [
+      "https://mmwgh.gov.ph/wp-content/uploads/2026/03/2025-29-Procurement-of-Supplemental-General-Medicines-Award-1-1_compressed.pdf"
+    ]
+  },
+  {
+    "rank": 84,
+    "family": "EXECORE",
+    "generic": "Cefuroxime (as axetil)",
+    "status": "primary",
+    "note": "500 mg tablet matches worksheet.",
+    "sources": [
+      "https://eamc.doh.gov.ph/drugs-and-medicines-price-list/"
+    ]
+  },
+  {
+    "rank": 85,
+    "family": "BENERVA PLUS",
+    "generic": "Paracetamol + thiamine (B1) + pyridoxine (B6) + cyanocobalamin (B12)",
+    "status": "primary",
+    "note": "PH FDA DRP-3264-02 500 mg / 50 mg / 100 mg / 100 mcg film-coated tablet. Distinct from Benerva Forte.",
+    "sources": [
+      "https://verification.fda.gov.ph/ALL_DrugProductsview.php?export=pdf&registration_number=DRP-3264-02"
+    ]
+  },
+  {
+    "rank": 86,
+    "family": "CEFZOX",
+    "generic": "Ceftriaxone (as sodium)",
+    "status": "primary",
+    "note": "1 g/vial from PH supplier catalog and MedShield price list p. 2. Diluents are packaging, not the active ingredient.",
+    "sources": [
+      "https://philgenericmed.com/product/ceftriaxone-sodium-1g-vial-cefzox/"
+    ]
+  },
+  {
+    "rank": 87,
+    "family": "KZIDINE",
+    "generic": "Trimetazidine",
+    "status": "lead",
+    "note": "35 mg modified release shown by registry-derived index whose underlying record should be checked; verify salt and form on pack.",
+    "sources": [
+      "https://presyongamot.com/medicine/trimetazidine/"
+    ]
+  },
+  {
+    "rank": 88,
+    "family": "LIFERZIN",
+    "generic": "Ampicillin (as sodium)",
+    "status": "primary",
+    "note": "PH FDA batch notice supports 500 mg powder for injection; local product catalog supports 250 mg and 1 g.",
+    "sources": [
+      "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-2023-11-06-7272&export=pdf"
+    ]
+  },
+  {
+    "rank": 89,
+    "family": "BENERVA FORTE",
+    "generic": "Thiamine + pyridoxine + cyanocobalamin",
+    "status": "primary",
+    "note": "PH label DRP-4229-03 identifies B1/B6/B12 300 mg/100 mg/100 mcg capsule; separate from Plus.",
+    "sources": [
+      "https://verification.fda.gov.ph/files/DRP-4229-03_PI_01.pdf"
+    ]
+  },
+  {
+    "rank": 90,
+    "family": "BERCEF",
+    "generic": "Cefaclor",
+    "status": "primary",
+    "note": "250 mg/5 mL suspension PH FDA batch notice DRP-3573-02; keep 50 mg/mL drops distinct. Overseas same-brand name denotes a different drug.",
+    "sources": [
+      "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-OL-2022-10-19-5466&export=pdf"
+    ]
+  },
+  {
+    "rank": 91,
+    "family": "EXEL",
+    "generic": "Cefalexin (cephalexin; as monohydrate)",
+    "status": "primary",
+    "note": "Philippine family insert, plus PO for 500 mg capsule. Confirm the concentration on the drops record.",
+    "sources": [
+      "https://verification.fda.gov.ph/files/DRP-324_PI_01.pdf",
+      "https://quezoncity.gov.ph/wp-content/uploads/2026/02/PO-GS-E2601210.pdf"
+    ]
+  },
+  {
+    "rank": 92,
+    "family": "ISORANE",
+    "generic": "Isoflurane",
+    "status": "primary",
+    "note": "100% liquid inhalation; local catalog and FDA record support 100 mL presentation.",
+    "sources": [
+      "https://ormindoro.gov.ph/wp-content/uploads/2025/10/PGOM-CC-FINAL-SEPT-03.pdf"
+    ]
+  },
+  {
+    "rank": 93,
+    "family": "AZCORE",
+    "generic": "Azithromycin",
+    "status": "primary",
+    "note": "500 mg tablet; source does not settle hydrate at MedShield SKU level.",
+    "sources": [
+      "https://eamc.doh.gov.ph/drugs-and-medicines-price-list/"
+    ]
+  },
+  {
+    "rank": 94,
+    "family": "DEXAMAX",
+    "generic": "Dexamethasone phosphate",
+    "status": "primary",
+    "note": "4 mg/mL, 2 mL government hospital pharmacy listing; bare 4 mg label needs a pack check.",
+    "sources": [
+      "https://spmc.doh.gov.ph/wp-content/uploads/AllRatesAndFees.pdf"
+    ]
+  },
+  {
+    "rank": 95,
+    "family": "KOVENT SF",
+    "generic": "Salmeterol (as xinafoate) + fluticasone propionate",
+    "status": "primary",
+    "note": "25 mcg/250 mcg metered-dose inhaler. FDA DRP-4720 independently aligns.",
+    "sources": [
+      "https://mmmhmc.doh.gov.ph/images/FromBAC/VArious_Drugs_and_MEdicine/NOA_ROM_PHARMA_DISTRIBUTOR.pdf"
+    ]
+  },
+  {
+    "rank": 96,
+    "family": "GLOVEDOL",
+    "generic": "Carvedilol",
+    "status": "primary",
+    "note": "6.25 mg tablet.",
+    "sources": [
+      "https://nmmc.doh.gov.ph/images/Citizens_Charter/NMMC_Citizens_Charter_Handbook_2024.pdf"
+    ]
+  },
+  {
+    "rank": 97,
+    "family": "ERGON",
+    "generic": "Methylergometrine maleate",
+    "status": "primary",
+    "note": "125 mcg tablet; also FDA DRP-4222.",
+    "sources": [
+      "https://customs.gov.ph/wp-content/uploads/2023/02/POM-JAO20-01-NTFE-ARRIVAL-JUNE-11-14-2021.pdf"
+    ]
+  },
+  {
+    "rank": 98,
+    "family": "EROXIME",
+    "generic": "Cefuroxime",
+    "status": "primary",
+    "note": "500 mg oral film-coated tablets are cefuroxime axetil (FDA DRP-12213). 750 mg injectable is cefuroxime sodium (MedShield price list p. 2; FDA batch). This family contains distinct forms.",
+    "sources": [
+      "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-12213",
+      "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=2020-02-27-1449&export=pdf"
+    ]
+  },
+  {
+    "rank": 99,
+    "family": "ANEROCIN",
+    "generic": "Clindamycin (as hydrochloride)",
+    "status": "lead",
+    "note": "Philippine pharmacy lists 150 mg and 300 mg capsules; confirm with CPR or pack if unavailable from official registry.",
+    "sources": [
+      "https://thogpharmacyco.com/products/anerocin"
+    ]
+  },
+  {
+    "rank": 100,
+    "family": "DROXISUR",
+    "generic": "Hydrocortisone (as sodium succinate)",
+    "status": "lead",
+    "note": "PH listing matches 100 mg; the matching Droxisur-250 is separately named in trade data. Confirm 250 mg with pack or CPR.",
+    "sources": [
+      "https://philgenericmed.com/product-category/corticosteroid/",
+      "https://en.nbd.ltd/trader/info/NBDD3Y524330024"
+    ]
+  }
+]

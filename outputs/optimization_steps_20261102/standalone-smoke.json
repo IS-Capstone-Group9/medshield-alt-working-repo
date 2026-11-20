@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "login_status": 200,
+  "checked_assets": 11,
+  "scope": "isolated production build anonymous login and static assets",
+  "checked_at": "2026-11-04T16:45:10.994Z"
+}

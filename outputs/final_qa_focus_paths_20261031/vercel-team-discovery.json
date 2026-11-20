@@ -1,0 +1,36 @@
+{
+  "team_list_exit": 0,
+  "scope_results": [
+    {
+      "scope": "cottoniscotton78-8251",
+      "exit": 0,
+      "results": {
+        "projects": [],
+        "pagination": {
+          "count": 0,
+          "next": null,
+          "prev": null
+        },
+        "contextName": "cottoniscotton78-8251",
+        "elapsed": "551ms"
+      }
+    }
+  ],
+  "teams_metadata": {
+    "teams": [
+      {
+        "id": "team_bApSeg9u0oV3pbRozAHxvbj0",
+        "slug": "cottoniscotton78-8251",
+        "name": "cottoniscotton78-8251's projects",
+        "plan": "hobby",
+        "current": false
+      }
+    ],
+    "pagination": {
+      "count": 1,
+      "next": null,
+      "prev": 1792497747692
+    }
+  },
+  "limit": "Only accessible returned team scopes queried by MedShield project-name filter; no settings changed."
+}

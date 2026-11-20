@@ -1,0 +1,12 @@
+{
+  "captured_at": "2026-11-19T22:34:53.640346+08:00",
+  "head": "ee19a0e1ab97c72c252576da5fc0979a9ce8adc8",
+  "files": {
+    "backend/package.json": "96238174e9ba5125396ac195f94feaf73493e821ea681b7863527b06ba463c6f",
+    "backend/package-lock.json": "027d40d147808afea8e9a07a8acc2ba2dfdb7f77a041d117cee50be67d94a1d1",
+    "frontend/package.json": "5e8190407676a4728f4350c60c7022a63857aaca59d973c252cba97f7fd3db36",
+    "frontend/package-lock.json": "040f5740888f63457e0a49447c0724918e51cb64024de0a668446ed34bc00bc5",
+    "backend/tests/regionalCodeRollback.test.ts": "93f6175ff69424d536d82d25ff7b2329e25d84edb9b53f72ae5b805e0cabb499",
+    "backend/tests/http-boundaries.test.ts": "44017e0fd05ca346c1eac83da8d5666f77d9c1dbbbdaadda4d1d15873270d6e2"
+  }
+}

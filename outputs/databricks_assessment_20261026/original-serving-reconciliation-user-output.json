@@ -1,0 +1,216 @@
+{
+  "date": "2026-10-26",
+  "timezone": "Asia/Manila",
+  "evidence_type": "user-supplied Databricks reconciliation output, independently checked locally for aggregate arithmetic; not a new warehouse query",
+  "attachment_sha256": "da5832c7b891072737d8d0c3fe19eb0efb91c343a4b80a3c8cedf0018f1cb261",
+  "local_checks": "partition, per-source-year records/finance, source-line dispositions/manifest, technical finance bridge and passing report verified",
+  "report": {
+    "original_physical_lines": 62065,
+    "original_candidates": 40523,
+    "original_itemized_candidates": 40171,
+    "original_contract_candidates": 352,
+    "serving_records": 40160,
+    "exact_original_candidate_matches": 40160,
+    "serving_matches_original_non_candidate": 0,
+    "unmatched_serving_records": 0,
+    "original_itemized_candidates_not_in_serving": 11,
+    "matched_technical_vs_serving_eligibility_differences": 0,
+    "matched_noncandidate_dispositions": {},
+    "original_only_dispositions": {
+      "KEEP_SOURCE_YEAR_ALIGNED": 11
+    },
+    "original_dispositions": {
+      "EXCLUDE_PREAMBLE": 31,
+      "EXCLUDE_BLANK": 13646,
+      "EXCLUDE_HEADER": 12,
+      "REVIEW_INVALID_TRANSACTION_IDENTITY": 4573,
+      "REVIEW_DELIVERY_DATE_BEFORE_SCOPE": 86,
+      "KEEP_SOURCE_YEAR_ALIGNED": 38672,
+      "REVIEW_POSSIBLE_DUPLICATE": 171,
+      "REVIEW_FUTURE_DATED_SOURCE": 8,
+      "KEEP_HISTORICAL_BACKFILL_CANDIDATE": 1851,
+      "REVIEW_HISTORICAL_RESTATEMENT": 2373,
+      "EXCLUDE_HISTORICAL_SNAPSHOT_DUPLICATE": 639,
+      "EXCLUDE_SOURCE_SUMMARY": 2,
+      "EXCLUDE_MULTILINE_CSV_CONTINUATION": 1
+    },
+    "original_itemized_technical_net_php": "638015351.530000",
+    "original_contract_technical_net_php": "118330249.950000",
+    "original_total_technical_net_php": "756345601.480000",
+    "serving_eligible_net_php": "637922399.530000",
+    "itemized_technical_minus_serving_net_php": "92952.000000",
+    "original_itemized_controls": [
+      {
+        "source_year": 2017,
+        "records": 1978,
+        "technically_eligible_net_sales_php": "10211167.350000"
+      },
+      {
+        "source_year": 2018,
+        "records": 4346,
+        "technically_eligible_net_sales_php": "36962473.900000"
+      },
+      {
+        "source_year": 2019,
+        "records": 7281,
+        "technically_eligible_net_sales_php": "77199521.860000"
+      },
+      {
+        "source_year": 2020,
+        "records": 3977,
+        "technically_eligible_net_sales_php": "53079522.630000"
+      },
+      {
+        "source_year": 2021,
+        "records": 3407,
+        "technically_eligible_net_sales_php": "77860206.260000"
+      },
+      {
+        "source_year": 2022,
+        "records": 3980,
+        "technically_eligible_net_sales_php": "63234990.040000"
+      },
+      {
+        "source_year": 2023,
+        "records": 5381,
+        "technically_eligible_net_sales_php": "62228966.850000"
+      },
+      {
+        "source_year": 2024,
+        "records": 2707,
+        "technically_eligible_net_sales_php": "28468701.720000"
+      },
+      {
+        "source_year": 2025,
+        "records": 3771,
+        "technically_eligible_net_sales_php": "88350162.250000"
+      },
+      {
+        "source_year": 2026,
+        "records": 3343,
+        "technically_eligible_net_sales_php": "140419638.670000"
+      }
+    ],
+    "contract_controls": [
+      {
+        "source_year": 2020,
+        "records": 3,
+        "technically_eligible_net_sales_php": "10513752.000000"
+      },
+      {
+        "source_year": 2024,
+        "records": 124,
+        "technically_eligible_net_sales_php": "21790618.160000"
+      },
+      {
+        "source_year": 2025,
+        "records": 223,
+        "technically_eligible_net_sales_php": "85356863.040000"
+      },
+      {
+        "source_year": 2026,
+        "records": 2,
+        "technically_eligible_net_sales_php": "669016.750000"
+      }
+    ],
+    "original_only_controls": [
+      {
+        "source_year": 2025,
+        "records": 11,
+        "technically_eligible_net_sales_php": "92952.000000"
+      }
+    ],
+    "unmatched_serving_controls": [],
+    "checks": {
+      "original_candidates_conserved": true,
+      "serving_records_conserved": true,
+      "contracts_separate": true,
+      "repeated_observations_preserved": true
+    },
+    "matching_policy": "exact_same_workbook_typed_fields_multiset_v1; displayed margin ratio omitted",
+    "financial_scope": "technical parser versus existing serving eligibility; differences are not approved incremental revenue",
+    "contract_quantity": null,
+    "contract_product_breakdown": "unavailable",
+    "warehouse_writes": 0,
+    "source_files_modified": false,
+    "serving_changed": false,
+    "approvals_added": 0,
+    "status": "RECONCILIATION_REPORT_ONLY_NOT_PUBLICATION_APPROVAL",
+    "original_dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "source_manifest": [
+      {
+        "source_workbook": "medshield_data_2017.csv",
+        "source_file_sha256": "15edfe33e5365e047d57556eb8a2dc9581b89b1f59f98449b983f0483f2b9c77",
+        "raw_lines": 15285,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2018.csv",
+        "source_file_sha256": "d7a1b8ad107e176e642aab540e464eab05b19dc116131b712c33e29fb355b200",
+        "raw_lines": 4365,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2019.csv",
+        "source_file_sha256": "3afc789aa0ad798da14cbe87153049eb7f7d7ca15df944a8e27b25f97d419fc8",
+        "raw_lines": 10326,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2020.csv",
+        "source_file_sha256": "98c83e6a440298e145b8bbfc2463791f393f0946f26a11c6b0472752d30ce733",
+        "raw_lines": 4040,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2021.csv",
+        "source_file_sha256": "c1cc109b73a0b073a051cd2fbdd7df2e0c2c8ea52a98be8b8c443b0388d12477",
+        "raw_lines": 4761,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2022.csv",
+        "source_file_sha256": "1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74",
+        "raw_lines": 4039,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2023.csv",
+        "source_file_sha256": "83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea",
+        "raw_lines": 5898,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2024.csv",
+        "source_file_sha256": "c38245983b918c0e44eecfccb3b63be00e8de9c848048dd007d1c086c714831f",
+        "raw_lines": 5774,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2025.csv",
+        "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "raw_lines": 4146,
+        "source_data_status": "ORIGINAL_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      },
+      {
+        "source_workbook": "medshield_data_2026.csv",
+        "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "raw_lines": 3431,
+        "source_data_status": "UNREVIEWED_SOURCE_EXPORT",
+        "source_adjustment_policy": null
+      }
+    ],
+    "compared_fact": "workspace.medshield_gold_source_20261022.truth_48a447f8fe9556d3_fact",
+    "accepted_category_candidate": "workspace.medshield_gold_source_20261022.category_b160d6aad4376d64_candidate",
+    "warehouse_version": 0
+  }
+}

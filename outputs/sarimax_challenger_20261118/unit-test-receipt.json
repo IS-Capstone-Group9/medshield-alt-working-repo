@@ -1,0 +1,9 @@
+{
+  "command": "python -X utf8 -m unittest services.tests.test_sarimax_challenger services.tests.test_sarima_comparison -v",
+  "tests": 13,
+  "pass": 13,
+  "fail": 0,
+  "exit_code": 0,
+  "scope": "Eight new calendar/SARIMAX cases and five existing SARIMA reliability cases; synthetic/mocked tests separate from actual historical fitting.",
+  "evidence": "Actual tool test transcript, 18 November 2026"
+}

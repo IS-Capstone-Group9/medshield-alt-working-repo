@@ -80,6 +80,12 @@ export const DATABRICKS_SOURCE_PAGE = `
   <section class="chart-card" aria-labelledby="sourcePageTitle">
     <h2 class="chart-title" id="sourcePageTitle">Data source and ingestion</h2>
     <p id="sourcePageStatus" role="status">Source verification pending.</p>
+    <dl id="sourcePageReview" class="source-review-status" hidden>
+      <div><dt>Latest recorded sales month</dt><dd id="sourceLatestPeriod"></dd></div>
+      <div><dt>Technical reconciliation</dt><dd id="sourceTechnicalReview"></dd></div>
+      <div><dt>Source-owner completeness</dt><dd id="sourceCompleteness"></dd></div>
+      <div><dt>Financial publication</dt><dd id="sourcePublicationReview"></dd></div>
+    </dl>
     <button id="sourceRecheck" class="sales-primary-button" type="button" aria-describedby="sourceRecheckHelp">Recheck source</button>
     <p id="sourceRecheckHelp">Reloads this dashboard to check its configured data source. Save any entered scenario inputs first.</p>
     <p>Authorized users can submit sales files for review when intake is configured.</p>
@@ -101,7 +107,7 @@ export const WEATHER_VALIDATION_PAGE = `
       <div class="uploaded-data-header">
         <div>
           <h2 class="uploaded-data-title" id="weatherEffectTitle" style="margin:0;">Weather API Validation</h2>
-          <div class="uploaded-data-copy">Compare PAGASA history with labeled NASA POWER / Open-Meteo proxies. Historical agreement does not establish forecast accuracy.</div>
+          <div class="uploaded-data-copy">Compare PAGASA history with labeled NASA POWER / Open-Meteo proxies. Disease and weather inform seasonal preparedness.</div>
         </div>
         <div class="sales-header-actions"><button class="sales-primary-button" id="weatherRefresh" type="button" disabled>Refresh selected API</button></div>
       </div>

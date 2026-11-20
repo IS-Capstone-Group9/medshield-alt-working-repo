@@ -1,0 +1,71 @@
+{
+  "status": "PASS_SO1_SUPPORTED_FINANCIAL_SCOPE_REFERENCE_AUDIT_AND_WORKING_PAPER",
+  "review": "Sequential implementer self-review; separate numerical recomputation, not independent reviewer",
+  "actual_gold_views": "live-verification.json",
+  "independent": {
+    "status": "PASS_INDEPENDENT_SO1_FINANCIAL_AND_REFERENCE_AUDIT",
+    "monetary_checks": 1540,
+    "source_financial_rows": 1032,
+    "margin_eligible_records": 36798,
+    "gross_profit_php": "334666271.550000",
+    "same_population_margin_revenue_php": "566954921.920000",
+    "weighted_margin_pct": "59.02872673133314492771376204",
+    "record_coverage_pct": "91.60339548430459784421597670",
+    "geography_status_counts": {
+      "channel_or_nonterritorial_reference": 12,
+      "proposed_reference_not_owner_approved": 5,
+      "inherited_reference_not_revalidated": 5
+    },
+    "geography_approvals_added": 0,
+    "financial_input_sha256": "7763c54d269700d7b24b5e63d8ff5a9639cd34def384782bef87e0cb83e2c6cb",
+    "reference_sha256": "a40f380b50305ebeb9ab1fe21a3d7483750f56598de36b1dea1e85647a3ac949",
+    "warehouse_writes": 0
+  },
+  "backend_test_cases": 27,
+  "compiled_frontend": {
+    "status": "PASS_SO1_FINANCIAL_COMPILED_UI_CONTRACTS",
+    "scope_selections": 46,
+    "monthly_cases": 2898,
+    "daily_window_selections": 9,
+    "contribution_export_rows": 5060,
+    "checks": [
+      "Exact monthly/chart/export parity with gross profit, matching margin basis, supported counts/rates and nulls",
+      "Conditional daily chart/export assumptions and same-window values",
+      "Recorded labels, missing regional attribution and false approvals retained",
+      "Signed bridge export agrees with API",
+      "Warehouse/scope failure clears stale values and disables exports; reload recovers",
+      "Disposal removes panel"
+    ],
+    "signed_in_visual_review": "unverified; isolated DOM/Chart models only"
+  },
+  "running_services": {
+    "status": "PASS_SO1_FINANCIAL_RUNNING_SERVICES",
+    "checked_at": "2026-10-26T20:48:02.733Z",
+    "source_adapter": "original_itemized_v1",
+    "so1_unauthenticated_status": 401,
+    "frontend_status": 200,
+    "browser_review": "Unverified: supported browser discovery returned Local browser use is disabled in Work settings. No permission change or alternate session-access method used."
+  },
+  "checks": [
+    "Backend source/scripts types",
+    "Frontend types/scoped lint",
+    "Changed-line whitespace and scoped links",
+    "Working manuscript amounts, evidence citations and original/historical scope"
+  ],
+  "paper_path": "docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md",
+  "formatted_docx_pdf_regenerated": false,
+  "warehouse_writes": 0,
+  "new_geographic_approvals": 0,
+  "new_financial_or_model_approval": false,
+  "visual_review": {
+    "status": "unverified",
+    "reason": "Supported browser tool reported Local browser use is disabled in Work settings.",
+    "bypass_attempted": false
+  },
+  "known_initial_check_issue": "A service probe ran during automatic gateway reload and failed; after reload the same health/auth/frontend probe passed.",
+  "limitations": [
+    "Original regional attribution/completeness, origin-safe SO3 linkage and client/academic acceptance remain open.",
+    "Gross profit is before operating expenses, not net profit; eligible-record coverage does not prove source completeness."
+  ],
+  "source_manifest": "source-manifest.json"
+}

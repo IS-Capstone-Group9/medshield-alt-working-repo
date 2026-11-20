@@ -1,0 +1,7 @@
+Observed during the actual territorial model execution:
+statsmodels SARIMAX warned that seasonal ARMA starting parameters had too few
+observations and would start at zero (except variances), and that a non-invertible
+starting seasonal moving average would use zero starting parameters.
+These are optimizer initialization warnings, not observed zero sales or imputation.
+Missing model predictions remain explicit; passing execution does not establish
+forecast quality, stable optimization or operational approval.

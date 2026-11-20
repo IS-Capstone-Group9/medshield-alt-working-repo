@@ -32,7 +32,7 @@ test('observed revenue ranks and full-population ABC replace unsupported clinica
     return [...table.querySelectorAll('tbody tr')].map(row => row.querySelectorAll('td')[column].textContent)
   })
   expect(classes).toEqual(['A · Largest contributors', 'A · Largest contributors', 'B · Next contributors', 'B · Next contributors', 'C · Remaining contributors'])
-  await expect(page.locator('#productFinding')).toHaveText('2 of 5 product names account for 80.0% of positive amounts.')
+  await expect(page.locator('#productFinding')).toHaveText('2 of 5 products make up 80.0% of sales before returns.')
   await expect(page.locator('#productSalesGroupKey')).toContainText('A · Largest contributors: 80.0% of positive amounts · 2 names (40.0% of all names)')
   await expect(page.locator('#productTable thead th')).toHaveText(['Rank','Product name from sales records','Net sales (₱)','Share of positive amounts (%)','Sales group (ABC)','Details'])
   await expect(page.locator('#productAbcShareChart')).not.toBeVisible()

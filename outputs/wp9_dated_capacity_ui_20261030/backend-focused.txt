@@ -1,0 +1,235 @@
+TAP version 13
+# Subtest: fixed review counts full proposed units and zero capacity without altering expiry semantics
+ok 1 - fixed review counts full proposed units and zero capacity without altering expiry semantics
+  ---
+  duration_ms: 13.4179
+  ...
+# Subtest: selection honors shared capacity, minimum and full dated readback
+ok 2 - selection honors shared capacity, minimum and full dated readback
+  ---
+  duration_ms: 14.0645
+  ...
+# Subtest: capacity validation rejects missing/mixed labels and nonnumeric quantities
+ok 3 - capacity validation rejects missing/mixed labels and nonnumeric quantities
+  ---
+  duration_ms: 5.2333
+  ...
+# Subtest: node exhaustion retains a capacity-feasible incumbent and honest bounds
+ok 4 - node exhaustion retains a capacity-feasible incumbent and honest bounds
+  ---
+  duration_ms: 2.3874
+  ...
+# Subtest: all combinations agree with independent one-day-per-unit dated enumeration
+ok 5 - all combinations agree with independent one-day-per-unit dated enumeration
+  ---
+  duration_ms: 219.7256
+  ...
+# Subtest: server recomputes dated supply and exact cost without trusting supplied review flags
+ok 6 - server recomputes dated supply and exact cost without trusting supplied review flags
+  ---
+  duration_ms: 33.4156
+  ...
+# Subtest: shared budget and product supplier cap are hard fixed-plan checks
+ok 7 - shared budget and product supplier cap are hard fixed-plan checks
+  ---
+  duration_ms: 9.0861
+  ...
+# Subtest: short-lived or late stock fails explicit expiry and fulfillment constraints
+ok 8 - short-lived or late stock fails explicit expiry and fulfillment constraints
+  ---
+  duration_ms: 1.5101
+  ...
+# Subtest: whole pack, absent constraints, fractional cents and missing demand are rejected
+ok 9 - whole pack, absent constraints, fractional cents and missing demand are rejected
+  ---
+  duration_ms: 3.1692
+  ...
+# Subtest: source scope, duplicate products, future snapshot and missing acknowledgment fail
+ok 10 - source scope, duplicate products, future snapshot and missing acknowledgment fail
+  ---
+  duration_ms: 0.7129
+  ...
+# Subtest: unmodeled proposed arrivals reject; existing outside-horizon receipts are not consumed
+ok 11 - unmodeled proposed arrivals reject; existing outside-horizon receipts are not consumed
+  ---
+  duration_ms: 1.5811
+  ...
+# Subtest: expired and held batches cannot satisfy reserve or demand; input stays unchanged
+ok 12 - expired and held batches cannot satisfy reserve or demand; input stays unchanged
+  ---
+  duration_ms: 1.423
+  ...
+# Subtest: null proposals, invalid references and nonnumeric snapshot quantities reject at the server boundary
+ok 13 - null proposals, invalid references and nonnumeric snapshot quantities reject at the server boundary
+  ---
+  duration_ms: 2.4531
+  ...
+# Subtest: dated quantity selection maximizes entered weighted fulfillment and rechecks full feasible plan
+ok 14 - dated quantity selection maximizes entered weighted fulfillment and rechecks full feasible plan
+  ---
+  duration_ms: 29.547
+  ...
+# Subtest: zero-node stop retains a feasible incumbent with honest primary bound and unproved secondary spend
+ok 15 - zero-node stop retains a feasible incumbent with honest primary bound and unproved secondary spend
+  ---
+  duration_ms: 3.0238
+  ...
+# Subtest: entered minimum coverage can prove infeasible under shared budget
+ok 16 - entered minimum coverage can prove infeasible under shared budget
+  ---
+  duration_ms: 2.6404
+  ...
+# Subtest: late arrivals cannot satisfy first-day demand even with a large budget
+ok 17 - late arrivals cannot satisfy first-day demand even with a large budget
+  ---
+  duration_ms: 5.6194
+  ...
+# Subtest: scope is explicit: one slot, at most20 packs, supplier/quantity bounds and nonzero objective
+ok 18 - scope is explicit: one slot, at most20 packs, supplier/quantity bounds and nonzero objective
+  ---
+  duration_ms: 4.9214
+  ...
+# Subtest: secondary minimum spend avoids unnecessary packs with identical objective
+ok 19 - secondary minimum spend avoids unnecessary packs with identical objective
+  ---
+  duration_ms: 3.4115
+  ...
+# Subtest: selection leaves original receipt prototypes and their quantities unchanged
+ok 20 - selection leaves original receipt prototypes and their quantities unchanged
+  ---
+  duration_ms: 2.8499
+  ...
+# Subtest: no-purchase baseline respects reserve and separates additional coverage from pack excess
+ok 21 - no-purchase baseline respects reserve and separates additional coverage from pack excess
+  ---
+  duration_ms: 10.5695
+  ...
+# Subtest: baseline means weight products equally rather than pooling incompatible units
+ok 22 - baseline means weight products equally rather than pooling incompatible units
+  ---
+  duration_ms: 10.7702
+  ...
+# Subtest: unused budget explains supplier caps separately from unaffordable next packs
+ok 23 - unused budget explains supplier caps separately from unaffordable next packs
+  ---
+  duration_ms: 4.7604
+  ...
+# Subtest: missing, blank and Boolean scenario values cannot become zero assumptions
+ok 24 - missing, blank and Boolean scenario values cannot become zero assumptions
+  ---
+  duration_ms: 6.4264
+  ...
+# Subtest: each shortlisted product must occur exactly once, independent of order
+ok 25 - each shortlisted product must occur exactly once, independent of order
+  ---
+  duration_ms: 40.1237
+  ...
+# Subtest: currency retains exact cents and rejects fractional cents including exponent strings
+ok 26 - currency retains exact cents and rejects fractional cents including exponent strings
+  ---
+  duration_ms: 1.0735
+  ...
+# Subtest: large infeasible money requests do not multiply beyond safe integer cents
+ok 27 - large infeasible money requests do not multiply beyond safe integer cents
+  ---
+  duration_ms: 0.7455
+  ...
+# Subtest: computation exhaustion returns no fabricated completed allocation
+ok 28 - computation exhaustion returns no fabricated completed allocation
+  ---
+  duration_ms: 324.3846
+  ...
+# Subtest: the exact iteration boundary may complete successfully
+ok 29 - the exact iteration boundary may complete successfully
+  ---
+  duration_ms: 30.1746
+  ...
+# Subtest: minimum service, protected stock and stale input checks retain scenario behavior
+ok 30 - minimum service, protected stock and stale input checks retain scenario behavior
+  ---
+  duration_ms: 1.5888
+  ...
+# Subtest: shortlist evidence excludes the current open and all future Manila months
+ok 31 - shortlist evidence excludes the current open and all future Manila months
+  ---
+  duration_ms: 1.0773
+  ...
+# Subtest: weighted and balanced allocations honor shared compatible-unit purchase capacity
+ok 32 - weighted and balanced allocations honor shared compatible-unit purchase capacity
+  ---
+  duration_ms: 45.4932
+  ...
+# Subtest: zero and infeasible minimum capacity remain explicit and omitted capacity retains prior behavior
+ok 33 - zero and infeasible minimum capacity remain explicit and omitted capacity retains prior behavior
+  ---
+  duration_ms: 2.2033
+  ...
+# Subtest: capacity rejects missing/mixed units and malformed numeric constraints
+ok 34 - capacity rejects missing/mixed units and malformed numeric constraints
+  ---
+  duration_ms: 2.3967
+  ...
+# Subtest: capacity counts full purchased packs including units beyond capped demand
+ok 35 - capacity counts full purchased packs including units beyond capped demand
+  ---
+  duration_ms: 1.5329
+  ...
+# Subtest: weighted objective matches exhaustive capacities including existing stock and minimum fulfillment
+ok 36 - weighted objective matches exhaustive capacities including existing stock and minimum fulfillment
+  ---
+  duration_ms: 7.499
+  ...
+# Subtest: integer allocation beats an equal-density expensive-pack greedy trap
+ok 37 - integer allocation beats an equal-density expensive-pack greedy trap
+  ---
+  duration_ms: 63.5947
+  ...
+# Subtest: node exhaustion returns a feasible incumbent with an honest enclosing bound
+ok 38 - node exhaustion returns a feasible incumbent with an honest enclosing bound
+  ---
+  duration_ms: 1.349
+  ...
+# Subtest: entered weights and active criterion values are explicit; unused criteria remain unknown
+ok 39 - entered weights and active criterion values are explicit; unused criteria remain unknown
+  ---
+  duration_ms: 1.7058
+  ...
+# Subtest: all-zero priorities reject a meaningless weighted objective
+ok 40 - all-zero priorities reject a meaningless weighted objective
+  ---
+  duration_ms: 1.8303
+  ...
+# Subtest: minimum service, reserve, supplier caps and infeasibility remain hard constraints
+ok 41 - minimum service, reserve, supplier caps and infeasibility remain hard constraints
+  ---
+  duration_ms: 3.418
+  ...
+# Subtest: zero gain products retain demand and an explicit weighted-objective review reason
+ok 42 - zero gain products retain demand and an explicit weighted-objective review reason
+  ---
+  duration_ms: 1.1508
+  ...
+# Subtest: balanced default is preserved and no scoring fact or approval is inferred
+ok 43 - balanced default is preserved and no scoring fact or approval is inferred
+  ---
+  duration_ms: 0.941
+  ...
+# Subtest: pack overshoot caps fulfillment, while the fractional bound still encloses integer optimality
+ok 44 - pack overshoot caps fulfillment, while the fractional bound still encloses integer optimality
+  ---
+  duration_ms: 1.6271
+  ...
+# Subtest: decimal minimum fulfillment does not falsely require an extra unit at a binary rounding boundary
+ok 45 - decimal minimum fulfillment does not falsely require an extra unit at a binary rounding boundary
+  ---
+  duration_ms: 1.4201
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1996.1361

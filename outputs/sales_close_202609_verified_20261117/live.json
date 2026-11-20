@@ -1,0 +1,61 @@
+{
+  "checked_at_utc": "2026-11-16T17:02:48.578Z",
+  "source": {
+    "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "delta_version": 0,
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy": "original_source_layers_v1_candidate_only",
+    "release": "5df98130b9ec13ef"
+  },
+  "queries": {
+    "original": "SELECT DATE_FORMAT(date_delivered, 'yyyy-MM') AS month,\n  COUNT(*) AS all_records, COUNT_IF(is_net_sales_technically_eligible) AS net_records,\n  COUNT_IF(is_gross_margin_technically_eligible) AS margin_records,\n  COUNT_IF(source_data_status = 'UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,\n  COUNT_IF(NOT (dataset_id <=> 'e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10') OR NOT (policy_version <=> 'original_source_layers_v1_candidate_only')) AS mismatched_records,\n  CAST(MAX(date_delivered) AS STRING) AS latest_delivery,\n  CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net_php,\n  CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN net_sales END) AS STRING) AS margin_basis_php,\n  CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN gross_margin_amount END) AS STRING) AS gross_profit_php\n  FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0\n  WHERE record_kind='itemized_sale' AND (date_delivered >= DATE '2026-09-01' OR\n  (date_delivered >= DATE '2025-09-01' AND date_delivered < DATE '2025-10-01'))\n  GROUP BY 1 ORDER BY 1",
+    "head": "SELECT release_id FROM workspace.medshield_warehouse.release_pointer p\n  WHERE NOT EXISTS (SELECT 1 FROM workspace.medshield_warehouse.release_pointer q WHERE q.previous_release_id=p.release_id)",
+    "warehouse": "SELECT calendar_month AS month, COUNT(*) AS net_records,\n    COUNT_IF(is_margin_eligible) AS margin_records, CAST(MAX(delivery_date) AS STRING) AS latest_delivery,\n    CAST(SUM(net_sales) AS STRING) AS net_php,\n    CAST(SUM(CASE WHEN is_margin_eligible THEN net_sales END) AS STRING) AS margin_basis_php,\n    CAST(SUM(CASE WHEN is_margin_eligible THEN gross_margin_amount END) AS STRING) AS gross_profit_php\n    FROM workspace.medshield_warehouse.release_5df98130b9ec13ef_fact_sales_line\n    WHERE (delivery_date >= DATE '2026-09-01' OR\n  (delivery_date >= DATE '2025-09-01' AND delivery_date < DATE '2025-10-01')) GROUP BY 1 ORDER BY 1"
+  },
+  "original": [
+    {
+      "month": "2025-09",
+      "all_records": "477",
+      "net_records": "477",
+      "margin_records": "456",
+      "unreviewed_records": "0",
+      "mismatched_records": "0",
+      "latest_delivery": "2025-09-30",
+      "net_php": "16182279.770000",
+      "margin_basis_php": "14798834.370000",
+      "gross_profit_php": "6873357.240000"
+    },
+    {
+      "month": "2026-09",
+      "all_records": "619",
+      "net_records": "619",
+      "margin_records": "485",
+      "unreviewed_records": "619",
+      "mismatched_records": "0",
+      "latest_delivery": "2026-09-30",
+      "net_php": "26054378.810000",
+      "margin_basis_php": "21086487.310000",
+      "gross_profit_php": "9924645.810000"
+    }
+  ],
+  "warehouse": [
+    {
+      "month": "2025-09",
+      "net_records": "477",
+      "margin_records": "456",
+      "latest_delivery": "2025-09-30",
+      "net_php": "16182279.770000",
+      "margin_basis_php": "14798834.370000",
+      "gross_profit_php": "6873357.240000"
+    },
+    {
+      "month": "2026-09",
+      "net_records": "619",
+      "margin_records": "485",
+      "latest_delivery": "2026-09-30",
+      "net_php": "26054378.810000",
+      "margin_basis_php": "21086487.310000",
+      "gross_profit_php": "9924645.810000"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS_SELF_REVIEW",
+  "checked_at": "2026-11-05T10:49:53.795143+08:00",
+  "verification_hashes_unchanged": true,
+  "report_links": 10,
+  "review_mode": "self-review",
+  "report_sha256": "e5baaa6bcdaf534d93757159eee1a33f661a932e30356020e61ebf69084e28fa",
+  "verification_sha256": "4a2c20b659dbb65527f006a3cb8a89a9b404bab81aa3cb30eaa0c21eadb336da",
+  "scoped_git_diff_whitespace_check": "PASS",
+  "limitations": "Documentation and retained-case verification only. Browser/gateway execution inherited; no new accuracy or client-acceptance claim."
+}

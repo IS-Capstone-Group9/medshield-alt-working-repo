@@ -1,0 +1,176 @@
+{
+  "registered_at": "2026-11-07T20:21:34.204156+08:00",
+  "timezone": "Asia/Manila",
+  "base_revision": "d32df954456ecb58a8f9db5a48d9b167ef153d35",
+  "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.3.5",
+  "source_identity": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "hashes": {
+    "outputs/model_scorecard_20261107/build.py": "0ae3cf55e45bef29f363d3c9b4db27b9571d939a22a70daf87f8ab94050d556c",
+    "outputs/model_scorecard_20261107/PLAN.md": "9c837dd432c46780656e4ca37bab0b00d9af1186ddf068c9dbeadd73d4a393d2",
+    "outputs/model_scorecard_20261107/live-gold.json": "98052fbba16a5ad9f83c095cb3452ffc06d8cbb79aa95db932f00e3032dec86a",
+    "outputs/improvement_step4_20261106/inputs.json": "c7d9fbcc91a951b67ea25aa89a2c550c4bb96c1cab4f9168508f4524516a4b29",
+    "outputs/improvement_step4_20261106/results.json": "5fdffd5beda63663bd0863a0d090d44dccee74280aacf1fba001404b18558dcb",
+    "outputs/model_error_comparison_20261105/cases.json": "1f030f785b21416d48c21c0b74a71e0d80675696ecdc135cad637f9fdfbbea58",
+    "outputs/local_data_model_validation_20261105/source-unit.json": "511aa546adb6ee608a772dd77043419bc04125c4e18259bcfab81ef63e47f467",
+    "outputs/volatility_intervals_20261106/cases.json": "dd17685f108348bb33f0a22da3ea47ba74028320c04962ca3bc374560c08212e",
+    "outputs/volatility_intervals_20261106/results.json": "f1190f06bf6ae2f3f8ad2df1322909b65208bb60a4eab680811a274782e5ad89",
+    "outputs/accuracy_improvement_20261031/study/forecast-selection.json": "15cc2507f35728c38b04609f61572a12311df5af818662c1255565dffad2f628",
+    "docs/MODEL_ACCURACY_ASSESSMENT_PLAN_20261107.md": "01287ec8466171c37eced751ba9e6d1ecb812608456de087edeec6f5b5f1c000",
+    "services/analytics_service/verify_model_assessment.py": "947ab81d7cf363a956dae3c92f87dabadf9596d18b1bbe0aa6f5216dd2b9fd3e",
+    "services/analytics_service/model_assessment.py": "d7e7d458b7df532dc37002565fd55cb18dbf8f4ffa7f7953728b0eb63dbda7e5",
+    "services/analytics_service/rolling_accuracy.py": "20d86408d8dc2aa3bd5954386a1b671438ac62ef068ac6a08a33d73aea51125d",
+    "services/analytics_service/abc_rank_policy.py": "3f910c020688a6dcc36090bd48eed6bac29c9a07eccc0a1ad1fa326068695150",
+    "services/analytics_service/predictive/adaptive_ensemble.py": "9cbc4a7795ece0416a1966c6cd5af9d39af074498f2732003a7e7d6cb8360211"
+  },
+  "scope": "original_itemized_sales_contracts_excluded",
+  "evidence_class": "inspected retrospective",
+  "untouched_cases": 0,
+  "folds": {
+    "T1": {
+      "full_history": {
+        "leads": [
+          1,
+          3,
+          6
+        ],
+        "min_history": 24
+      },
+      "forward_lead_analogue": {
+        "leads": [
+          2,
+          4,
+          7
+        ],
+        "min_history": 36
+      },
+      "historical_reference": {
+        "1": "mean_6",
+        "3": "seasonal_naive_12",
+        "6": "seasonal_naive_12"
+      },
+      "fixed_blends": {
+        "1": [
+          "mean_6",
+          "last_value"
+        ],
+        "3": [
+          "mean_6",
+          "seasonal_naive_12"
+        ],
+        "6": [
+          "mean_6",
+          "seasonal_naive_12"
+        ]
+      },
+      "re_frozen_bias": {
+        "3": "bias_w24",
+        "6": "bias_w12"
+      },
+      "simple_comparators": [
+        "mean_6",
+        "mean_3",
+        "seasonal_naive_12",
+        "last_value"
+      ]
+    },
+    "T2": {
+      "series": [
+        "BATANGAS",
+        "QUEZON"
+      ],
+      "horizons": [
+        3,
+        6,
+        12
+      ],
+      "min_history": 24,
+      "reference": "trailing_sum",
+      "inherited_half_growth_horizons": [
+        6,
+        12
+      ],
+      "fixed_annual_blend": "equal parts trailing 12-month total and 12 times mean of last 6 months"
+    },
+    "T3": {
+      "scope": "BUPIRIGHT_HOSPITAL_ampoules",
+      "leads": [
+        1,
+        3
+      ],
+      "methods": [
+        "mean_6",
+        "mean_3",
+        "seasonal_naive_12",
+        "last_value",
+        "median_four_baselines",
+        "recent_level_with_seasonal_effect",
+        "seasonal_drift"
+      ]
+    },
+    "T4": {
+      "series": "company",
+      "leads": [
+        1,
+        3,
+        6
+      ],
+      "nominal": 0.8,
+      "method": "volatility_scaled",
+      "reference": "recent_24_conformal",
+      "levels_without_cases": [
+        0.95
+      ]
+    },
+    "T5": {
+      "target_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "methods": [
+        "prior_abc",
+        "majority",
+        "hierarchical_transition_sqrt_balance_v1",
+        "three_year_class_memory",
+        "three_year_balanced_logistic",
+        "xgb_depth_2",
+        "xgb_depth_3"
+      ],
+      "reference": "prior_abc"
+    }
+  },
+  "tuning_budget": 8,
+  "fixed_candidate_configurations": 5,
+  "fitted_estimators": 0,
+  "thresholds": {
+    "minimum_cases": 12,
+    "minimum_relative_wape_reduction_percent": 15.0,
+    "maximum_absolute_normalized_bias_percent": 5.0,
+    "paired_ci95_upper_bound_pp_strictly_below": 0,
+    "requested_absolute_wape_percent_strictly_below": 15.0,
+    "interval_coverage_tolerance_pp": 5,
+    "interval_width_increase_maximum": 0,
+    "abc_macro_f1_gain_minimum": 0.02,
+    "abc_class_a_recall_change_minimum": 0
+  },
+  "bootstrap": {
+    "draws": 4000,
+    "seed": 20261106,
+    "point_block": 3,
+    "totals_block": "horizon",
+    "abc_cluster": "recorded product key"
+  }
+}

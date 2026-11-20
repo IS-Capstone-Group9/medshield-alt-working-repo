@@ -8,12 +8,12 @@ type TabPresentation = {
 
 export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
   {
-    page: 'overview', name: 'Overview', evidence: 'Recorded sales and review context',
-    question: 'What changed, and what needs a closer look?',
+    page: 'overview', name: 'Overview', evidence: 'Recorded sales',
+    question: 'How are sales doing?',
     scope: 'Sales summaries follow the selected period. Forecast research and planning assumptions keep their own scope.',
     readings: [
-      { label: 'Recorded performance', selectors: ['#overview-descriptive-output', '#overviewTrendReading'] },
-      { label: 'Change to investigate', selectors: ['#overview-diagnostic-output'] },
+      { label: 'Sales so far', selectors: ['#overview-descriptive-output', '#overviewTrendReading'] },
+      { label: 'Biggest change', selectors: ['#overview-diagnostic-output'] },
     ],
     outputs: [{ label: 'Trend CSV', selector: '#overviewTrendExport' }],
     sections: [
@@ -25,12 +25,12 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Observation coverage describes recorded months. Forecast evidence is a separate evaluation; planning readiness does not calculate a purchase order.',
   },
   {
-    page: 'revenue', name: 'Sales Diagnostic', evidence: 'Observed and derived financial analysis',
-    question: 'Where did recorded sales change?',
+    page: 'revenue', name: 'Sales Diagnostic', evidence: 'Sales and profit',
+    question: 'When did sales go up or down?',
     scope: 'Use the seven output tabs below. Disease & weather and Territory baseline state their own historical controls.',
     readings: [
-      { label: 'Selected output', selectors: ['#salesOutputScope'] },
-      { label: 'Current finding', includeCollapsed: true, selectors: [
+      { label: 'Showing', selectors: ['#salesOutputScope'] },
+      { label: 'What we see', includeCollapsed: true, selectors: [
         '#salesTrendReading', '#diagnosticStatus', '#so1Summary', '#so1FinancialSummary', '#so1Status',
         '#salesMovementCaption', '#heatmapInsight', '#heatmapStatus',
         '#descriptiveStlPanel > p[role="status"]', '#regContextSummary', '#regStatus',
@@ -46,12 +46,12 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Compare equal observed periods. Gross profit uses supported transaction costs; missing months are not zero sales. Contributions localize change without proving its business cause.',
   },
   {
-    page: 'products', name: 'Product Prioritization', evidence: 'Recorded-label commercial review',
-    question: 'Which product labels warrant commercial review?',
+    page: 'products', name: 'Product Prioritization', evidence: 'Product sales',
+    question: 'Which products bring in the most sales?',
     scope: 'Recorded-sales ranking and ABC classifier evaluation answer separate questions and keep their stated cohorts.',
     readings: [
-      { label: 'Commercial finding', selectors: ['#productFinding', '#productCommercialStatus'] },
-      { label: 'Suggested next check', selectors: ['#productReviewPrompt'] },
+      { label: 'Top sellers', selectors: ['#productFinding', '#productCommercialStatus'] },
+      { label: 'Check next', selectors: ['#productReviewPrompt'] },
     ],
     outputs: [
       { label: 'Selected product rows CSV', selector: '#productPriorityExport' },
@@ -67,12 +67,12 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Pareto and descriptive ABC use the declared positive-sales population before display filtering. A source label is not automatically a verified SKU; classifier performance does not authorize procurement.',
   },
   {
-    page: 'territory', name: 'Area Prioritization', evidence: 'Confirmed delivery areas and unallocated labels',
-    question: 'Where does delivery evidence support follow-up?',
+    page: 'territory', name: 'Area Prioritization', evidence: 'Sales by delivery area',
+    question: 'Which areas sell the most?',
     scope: 'The area review uses its selected year, region and matched observed months. Unallocated and channel labels stay separate.',
     readings: [
-      { label: 'Area finding', selectors: ['#areaReviewTakeaway', '#areaReviewStatus'] },
-      { label: 'Coverage and allocation', selectors: ['#areaReviewAllocation'] },
+      { label: 'Top areas', selectors: ['#areaReviewTakeaway', '#areaReviewStatus'] },
+      { label: 'Sales without an area', selectors: ['#areaReviewAllocation'] },
     ],
     outputs: [{ label: 'Area review CSV', selector: '#areaReviewExport' }],
     sections: [
@@ -82,12 +82,12 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Mapped-record coverage is different from mapped sales value. Area ABC uses its stated signed-net basis; a hospital or government channel is not a province.',
   },
   {
-    page: 'forecast', name: 'Forecast Modeling', evidence: 'Historical model-performance evaluation',
-    question: 'How well did the supported models predict?',
+    page: 'forecast', name: 'Forecast Modeling', evidence: 'Forecast evidence',
+    question: 'Review the outlook and past accuracy',
     scope: 'Check target, unit, evaluation window and actual lead. Fixed company, regional and unit research use their own controls.',
     readings: [
-      { label: 'Model evaluation', selectors: ['#forecastTakeaway', '#forecastStatus', '[data-tournament-status]'] },
-      { label: 'Evaluation scope', selectors: ['#forecastEvaluationScope', '#unitResearchStatus'], includeCollapsed: true },
+      { label: 'Result', selectors: ['#forecastUseSummary', '#forecastTakeaway', '#forecastStatus', '[data-tournament-status]', '#unitResearchStatus'] },
+      { label: 'How it was tested', selectors: ['#forecastEvaluationScope', '#unitResearchStatus'] },
     ],
     outputs: [
       { label: 'Forecast evaluation CSV', selector: '#forecastExport' },
@@ -98,36 +98,40 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     sections: [
       { label: 'Read forecast errors', selector: '#forecastMetrics' },
       { label: 'Inspect target dates', selector: '#forecastCalendar' },
+      { label: 'Review routine and large-order sales', selector: '#salesStreamsContext' },
+      { label: 'Review large-order readiness', selector: '#dxReadinessContext' },
       { label: 'Open historical forecast research', selector: '#forecastResearchDetails' },
     ],
     interpretation: 'PHP sales and ampoules are different targets. Lower error must be judged on comparable cases; unavailable models are not zero-error models. Historical evaluation is not an approved operating forecast.',
   },
   {
-    page: 'inventory', name: 'Prescriptive Planning', evidence: 'Explicitly entered planning scenarios',
-    question: 'What changes under these planning assumptions?',
+    page: 'inventory', name: 'Prescriptive Planning', evidence: 'Planning',
+    question: 'Review stock estimates or build a scenario',
     scope: 'Enter stock, demand, costs, lead time and expiry explicitly. Compare the no-purchase baseline with the calculated scenario.',
     readings: [
-      { label: 'Scenario result', selectors: ['#planTakeaway', '#planResultStatus'] },
-      { label: 'Scenario scope', selectors: ['#planScope'] },
+      { label: 'Result', selectors: ['#planTakeaway', '#planResultStatus'] },
+      { label: 'Based on', selectors: ['#planScope'] },
     ],
     outputs: [
+      { label: 'Stock estimates CSV', selector: '#stockPolicyExport' },
       { label: 'Calculated scenario CSV', selector: '#planExport' },
       { label: 'Save entered draft', selector: '[data-draft-save]' },
       { label: 'Dated review snapshot', selector: '[data-supply-export]' },
     ],
     sections: [
+      { label: 'Review stock estimates', selector: '#stockPolicy' },
       { label: 'Review entered assumptions', selector: '#planAssumptions' },
       { label: 'Inspect feasibility', selector: '#planFeasibilityTable' },
     ],
     interpretation: 'A saved draft contains inputs, not a solved plan. Whole-pack optima and bounded results retain their proof scope. Modeled coverage and expiry exposure are scenarios, not measured company outcomes.',
   },
   {
-    page: 'data', name: 'Data Source', evidence: 'Source identity and candidate review',
-    question: 'Which source is connected, and what needs review?',
+    page: 'data', name: 'Data Source', evidence: 'Data connection',
+    question: 'Where does the data come from?',
     scope: 'The serving analytical source is separate from an intake candidate or correction preview.',
     readings: [
-      { label: 'Connected source', selectors: ['#sourcePageStatus', '#sourcePageEvidence'] },
-      { label: 'Candidate intake', selectors: ['[data-intake-feedback]'] },
+      { label: 'Connected to', selectors: ['#sourcePageStatus', '#sourcePageEvidence'] },
+      { label: 'New sales file', selectors: ['[data-intake-feedback]'] },
     ],
     outputs: [
       { label: 'Intake CSV template', selector: '[data-intake-template]' },
@@ -138,12 +142,12 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Validation and source rechecking are technical evidence. Candidate reports, a correction preview and a template do not approve publication or replace the serving release.',
   },
   {
-    page: 'sales-data', name: 'View Sales Data', evidence: 'Recorded transaction evidence',
-    question: 'Which records support the analytical finding?',
+    page: 'sales-data', name: 'View Sales Data', evidence: 'Sales records',
+    question: 'Which sales records match my filters?',
     scope: 'Search, year and quality filters define the matching ledger. Financial totals and the ledger export cover all matching pages.',
     readings: [
-      { label: 'Matching records', selectors: ['#salesDataStatus'] },
-      { label: 'Financial reconciliation', selectors: ['#salesFinancialReconciliation'] },
+      { label: 'Records', selectors: ['#salesDataStatus'] },
+      { label: 'Totals check', selectors: ['#salesFinancialReconciliation'] },
     ],
     outputs: [{ label: 'Filtered financial ledger CSV', selector: '#salesFinancialExport' }],
     sections: [
@@ -153,11 +157,11 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Source Qty keeps its recorded presentation. Financial and margin eligibility can differ. A paginated table does not limit the matching-record export to the visible page.',
   },
   {
-    page: 'weather-validation', name: 'Weather API Validation', evidence: 'Historical observations and provider proxies',
-    question: 'What observations and provider agreement are available?',
+    page: 'weather-validation', name: 'Weather API Validation', evidence: 'Weather data',
+    question: 'What weather data do we have?',
     scope: 'Use this page’s provider, location, year and weather-variable controls. These observations are not an official warning feed.',
     readings: [
-      { label: 'Observation status', selectors: ['#weatherEffectStatus'] },
+      { label: 'Status', selectors: ['#weatherEffectStatus'] },
       { label: 'Coverage', selectors: ['#weatherEffectCount'] },
     ],
     outputs: [],
@@ -194,11 +198,12 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
   '.analytics-output-hub__summary { font-weight: 600 !important; }',
   '.analytics-output-hub__export-note { padding: var(--space-1, 4px) var(--space-2, 8px); font-size: 12px; }',
   '.analytics-output-hub__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2, 8px) var(--space-4, 16px); flex: none; max-width: 100%; }',
-  '.analytics-output-hub__more > details:not(.analytics-output-hub__menu) { position: relative; }',
-  '.analytics-output-hub__more > details:not(.analytics-output-hub__menu) > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary); }',
-  '.analytics-output-hub__popover { position: absolute; right: 0; z-index: 20; width: 380px; max-width: calc(100vw - 48px); margin-top: var(--space-1, 4px); padding: var(--space-3, 12px); display: grid; gap: var(--space-2, 8px); border: 1px solid var(--border); border-radius: var(--radius-md, 10px); background: var(--bg-surface); box-shadow: var(--shadow-md, 0 6px 16px rgba(15, 23, 42, .12)); }',
-  '.analytics-output-hub__popover a { font-size: 13px; }',
-  '@media (max-width: 700px) { .analytics-output-hub { padding: var(--space-4, 16px); } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__heading { flex-direction: column; gap: var(--space-2, 8px); } .analytics-output-hub__more { justify-content: flex-start; flex: 1 1 auto; } .analytics-output-hub__menu-panel, .analytics-output-hub__popover { left: 0; right: auto; } .analytics-output-hub__readings { grid-template-columns: 1fr; gap: var(--space-3, 12px); } .analytics-output-hub button { min-height: 44px; } }',
+  '.analytics-output-hub > .analytics-output-hub__help { margin: var(--space-3, 12px) 0 0; padding: var(--space-3, 12px) 0 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; min-width: 0; }',
+  '.analytics-output-hub__help > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary); }',
+  '.analytics-output-hub__help-content { display: grid; gap: var(--space-3, 12px); margin-top: var(--space-3, 12px); overflow-wrap: anywhere; }',
+  '.analytics-output-hub__glossary { display: grid; gap: var(--space-2, 8px); }',
+  '.analytics-output-hub__glossary h3 { margin: 0; }',
+  '@media (max-width: 700px) { .analytics-output-hub { padding: var(--space-4, 16px); } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__heading { flex-direction: column; gap: var(--space-2, 8px); } .analytics-output-hub__more { justify-content: flex-start; flex: 1 1 auto; } .analytics-output-hub__menu-panel { left: 0; right: auto; } .analytics-output-hub__readings { grid-template-columns: 1fr; gap: var(--space-3, 12px); } .analytics-output-hub button { min-height: 44px; } }',
 ].join('\n')
 
 const installations = new WeakMap<HTMLElement, () => void>()
@@ -305,46 +310,54 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       actions.append(button)
       return { section, button }
     })
-    const details = document.createElement('details')
-    details.setAttribute('name', 'analytics-help-' + definition.page)
-    const detailsTitle = document.createElement('summary')
-    detailsTitle.textContent = 'How to interpret these outputs'
+    // Reuse the page guide so its evidence tags and limit remain visible in one header.
+    const readingGuide = page.querySelector<HTMLDetailsElement>(':scope > [data-analytics-reading]')
+    const guidePosition = readingGuide?.nextSibling
+    const guideWasOpen = readingGuide?.open ?? false
+    const details = readingGuide ?? document.createElement('details')
+    details.classList.add('analytics-output-hub__help')
+    const detailsTitle = details.querySelector<HTMLElement>(':scope > summary') ?? document.createElement('summary')
+    const previousHelpLabel = detailsTitle.getAttribute('aria-label')
+    if (!readingGuide) detailsTitle.setAttribute('aria-label', 'Help for ' + definition.name)
+    const guideMore = detailsTitle.querySelector<HTMLElement>('.analytics-reading-guide__more')
+    const previousMoreText = guideMore?.textContent ?? ''
+    if (guideMore) guideMore.textContent = 'Help'
+    else detailsTitle.textContent = 'Help'
+    if (!readingGuide) details.append(detailsTitle)
+    details.open = false
     const interpretation = document.createElement('p')
     interpretation.textContent = definition.interpretation
     const detailsPanel = document.createElement('div')
-    detailsPanel.className = 'analytics-output-hub__popover'
+    detailsPanel.className = 'analytics-output-hub__help-content'
     detailsPanel.append(scope, interpretation)
-    details.append(detailsTitle, detailsPanel)
-    const glossary = document.createElement('details')
+    details.append(detailsPanel)
+    const glossary = document.createElement('section')
     glossary.id = 'analyticsGlossary-' + definition.page
-    glossary.setAttribute('name', 'analytics-help-' + definition.page)
-    const glossaryTitle = document.createElement('summary')
+    glossary.className = 'analytics-output-hub__glossary'
+    const glossaryTitle = document.createElement('h3')
     glossaryTitle.textContent = 'Key terms'
-    const glossaryPanel = document.createElement('div')
-    glossaryPanel.className = 'analytics-output-hub__popover'
-    glossary.append(glossaryTitle, glossaryPanel)
+    glossary.append(glossaryTitle)
     for (const [term, meaning] of ANALYTICS_GLOSSARY) {
       const line = document.createElement('p')
       const label = document.createElement('strong')
       label.textContent = term + ': '
       label.title = meaning
       line.append(label, meaning)
-      glossaryPanel.append(line)
+      glossary.append(line)
     }
-    const glossaryLink = document.createElement('a')
-    glossaryLink.href = '#' + glossary.id
-    glossaryLink.textContent = 'Read key terms'
-    glossaryLink.addEventListener('click', () => { glossary.open = true })
-    detailsPanel.append(glossaryLink)
+    detailsPanel.append(glossary)
     const heading = document.createElement('div')
     heading.className = 'analytics-output-hub__heading'
     const headingText = document.createElement('div')
     headingText.append(evidence, title)
     const more = document.createElement('div')
     more.className = 'analytics-output-hub__more'
-    more.append(details, glossary, menu)
+    more.append(menu)
     heading.append(headingText, more)
-    hub.append(heading, readings)
+    hub.append(heading)
+    // Task workspaces present each result once, inside the selected task.
+    if (!['inventory', 'forecast'].includes(definition.page)) hub.append(readings)
+    hub.append(details)
     page.prepend(hub)
     // The diagnostic shortcut is a page action, so it belongs with the other page actions.
     const shortcut = page.querySelector<HTMLButtonElement>(':scope > [data-diagnostic-shortcut]')
@@ -390,6 +403,8 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       if (section) {
         const target = page.querySelector<HTMLElement>(section)
         if (!target) return
+        const panel = target.closest<HTMLElement>('[role="tabpanel"][hidden]')
+        if (panel) page.querySelector<HTMLButtonElement>(`[role="tab"][aria-controls="${panel.id}"]`)?.click()
         for (let closed = target.closest('details:not([open])'); closed; closed = target.closest('details:not([open])')) (closed as HTMLDetailsElement).open = true
         menu.open = false
         target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -431,7 +446,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     }
     hub.addEventListener('click', click)
     const closeOverlays = (event: Event) => {
-      for (const overlay of [menu, details, glossary]) {
+      for (const overlay of [menu, details]) {
         if (!overlay.open) continue
         if (event instanceof KeyboardEvent) {
           if (event.key !== 'Escape') continue
@@ -439,7 +454,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
           overlay.open = false
           // Focus falls to the body after a click on a disabled item; other controls keep theirs.
           if (overlay.contains(focused) || focused === document.body) overlay.querySelector<HTMLElement>(':scope > summary')?.focus()
-        } else if (!overlay.contains(event.target as Node) && event.target !== glossaryLink) {
+        } else if (!overlay.contains(event.target as Node)) {
           overlay.open = false
         }
       }
@@ -451,6 +466,15 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       document.removeEventListener('click', closeOverlays)
       document.removeEventListener('keydown', closeOverlays)
       if (shortcut?.isConnected) page.prepend(shortcut)
+      if (readingGuide) {
+        detailsPanel.remove()
+        readingGuide.classList.remove('analytics-output-hub__help')
+        readingGuide.open = guideWasOpen
+        if (guideMore) guideMore.textContent = previousMoreText
+        if (previousHelpLabel === null) detailsTitle.removeAttribute('aria-label')
+        else detailsTitle.setAttribute('aria-label', previousHelpLabel)
+        page.insertBefore(readingGuide, guidePosition?.parentNode === page ? guidePosition : null)
+      }
       hub.remove()
     } })
     refreshByPage.set(page, refresh)

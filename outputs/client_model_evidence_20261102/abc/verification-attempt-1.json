@@ -1,0 +1,8 @@
+{
+  "status": "VERIFIER_IMPLEMENTATION_ERROR",
+  "command": "python -X utf8 outputs/client_model_evidence_20261102/abc/verify_independent.py",
+  "exit_code": 1,
+  "observed": "TypeError in independent verifier: testing a missing prior ABC value against a string instead of a tuple",
+  "recovery": "Changed the independent verifier class container to a tuple, preserving missing-history states",
+  "model_or_result_change": false
+}

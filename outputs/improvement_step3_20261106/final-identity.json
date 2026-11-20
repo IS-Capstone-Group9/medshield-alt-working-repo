@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-06T13:46:34.587Z",
+  "timezone": "Asia/Manila",
+  "revision": "a5e1c773f8fef8bce49a607e93fca23ee45c3e66",
+  "changed_file_sha256": {
+    "backend/src/databricks.ts": "221e3f21e97f8cb669747e98607bc55fffa5535973ffdd8905152509d11f3819",
+    "backend/src/requestContext.ts": "6c2692dc89290ca859c9f3b5e0be5a3ef9d4566f865cffb030e45ae9935f89f7",
+    "backend/src/originalResearch.ts": "7ae7f5e79f75fce3e2fdf24cd2bd9bcf203c2d8ff61b3ae8879a0fa6fa462a2d",
+    "backend/src/rollingResearch.ts": "f9ababeb13d9778df9d11cc238c355c72cd255939479aa6006dd1d6df6973c4e",
+    "backend/src/tournamentResearch.ts": "1bcfb7f4fd081a77f96649b48bfe24b0a33c48fea80e3d6f1cdae004ac8f6f15",
+    "backend/tests/databricks-runtime.test.ts": "f732df31807bb86fc73b587a269409d0ffcfc2c1357d103aecbe4ae86bf418b5",
+    "backend/tests/request-context.test.ts": "593cde65eb8b7ba3eacdee04fe7f36817f3b0c3adf17edd6c0e873bdc0790122",
+    "backend/tests/research-monthly-sharing.test.ts": "8c23834cf0a778ae11516d3499c06988a36b1ce17bada7585c161b7f1f967d17",
+    "backend/scripts/inspect-forecast-warehouse.ts": "ccae130ea789140461f35278d894bbdf3ce56c3de070127bf77023a2082009f3",
+    "docs/API.md": "175f8c47c9c997c5e5145ce2d1f7eaa473aba3483c5e9d2e357d57806c93a701"
+  },
+  "tracked_diff_sha256": "3dbc7918d533c7fd7a7039b2601bc155aa97d583bb39bcb3ae3f2f862377ea71",
+  "ui_step2_hashes_preserved": true,
+  "original_three_document_diffs_preserved": true,
+  "untracked_contents_fully_hashed": false
+}

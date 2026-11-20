@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "independent_checks": 8385,
+  "scope": "Rebuild origin-only label universe, past expert losses, expert choice, all90 grouped predictions and retained report metrics from source; no experiment imports",
+  "absolute_tolerance_php": 1e-06,
+  "relative_tolerance": 1e-12
+}

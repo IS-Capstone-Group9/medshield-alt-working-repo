@@ -1,0 +1,22 @@
+{
+  "reference_path": "outputs\\catalog_preparation\\product_evidence\\price_list_tables.json",
+  "reference_sha256": "1ab525be4e1b03e7b20d09ac1884eb0bd650ae2d9b070b7309eec4b810e19553",
+  "catalog_year": 2026,
+  "accepted_reference_rows": 77,
+  "excluded_reference_rows": {
+    "no usable printed price and count": 7,
+    "no explicit catalog dose": 12
+  },
+  "label_results": {
+    "brand only or incompatible presentation": 163,
+    "One container per catalog pack": 32,
+    "Too few comparable 2026 observations": 13,
+    "No qualifying 2026 price": 51,
+    "No consistent match to printed prices": 5,
+    "ambiguous presentation": 3
+  },
+  "strict_label_matches": 101,
+  "compared_lines": 84,
+  "multi_container_compared_lines": 54,
+  "multi_container_compared_labels": 18
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "route": "/api/forecasts?schema_version=2&horizon=12",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/unit-baseline-research",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/tournament-research",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/rolling-source-research",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/current-source-research",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/regional-php-research",
+    "round": 1,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/forecasts?schema_version=2&horizon=12",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/unit-baseline-research",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/rolling-source-research",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/tournament-research",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/current-source-research",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/regional-php-research",
+    "round": 2,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/forecasts?schema_version=2&horizon=12",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/unit-baseline-research",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/tournament-research",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/rolling-source-research",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/regional-php-research",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/current-source-research",
+    "round": 3,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/forecasts?schema_version=2&horizon=12",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/tournament-research",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/unit-baseline-research",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/rolling-source-research",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/current-source-research",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/regional-php-research",
+    "round": 4,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/forecasts?schema_version=2&horizon=12",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/unit-baseline-research",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/tournament-research",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/current-source-research",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/rolling-source-research",
+    "round": 5,
+    "status": 200,
+    "numerics_equal": true,
+    "identities_equal": true
+  },
+  {
+    "route": "/api/sales/regional-php-research",
+    "round": 5,
+    "status": 503,
+    "numerics_equal": false,
+    "identities_equal": false
+  }
+]

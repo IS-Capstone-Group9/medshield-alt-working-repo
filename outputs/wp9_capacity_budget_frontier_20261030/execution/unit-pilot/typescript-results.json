@@ -1,0 +1,468 @@
+{
+  "evidence_kind": "retained_source_scenario",
+  "operational_approval": false,
+  "rows": [
+    {
+      "id": "budget_0.5_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          21
+        ],
+        "spent_cents": 346878,
+        "used_units": 21,
+        "proof_status": "optimal",
+        "objective_numerator": "210000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          21
+        ],
+        "spent_cents": 346878,
+        "used_units": 21
+      }
+    },
+    {
+      "id": "budget_0.5_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          21
+        ],
+        "spent_cents": 346878,
+        "used_units": 21,
+        "proof_status": "optimal",
+        "objective_numerator": "210000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          21
+        ],
+        "spent_cents": 346878,
+        "used_units": 21
+      }
+    },
+    {
+      "id": "budget_0.5_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          21
+        ],
+        "spent_cents": 346878,
+        "used_units": 21,
+        "proof_status": "optimal",
+        "objective_numerator": "210000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          21
+        ],
+        "spent_cents": 346878,
+        "used_units": 21
+      }
+    },
+    {
+      "id": "budget_0.7_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          29
+        ],
+        "spent_cents": 479022,
+        "used_units": 29,
+        "proof_status": "optimal",
+        "objective_numerator": "290000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          29
+        ],
+        "spent_cents": 479022,
+        "used_units": 29
+      }
+    },
+    {
+      "id": "budget_0.7_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          29
+        ],
+        "spent_cents": 479022,
+        "used_units": 29,
+        "proof_status": "optimal",
+        "objective_numerator": "290000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          29
+        ],
+        "spent_cents": 479022,
+        "used_units": 29
+      }
+    },
+    {
+      "id": "budget_0.7_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          29
+        ],
+        "spent_cents": 479022,
+        "used_units": 29,
+        "proof_status": "optimal",
+        "objective_numerator": "290000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          29
+        ],
+        "spent_cents": 479022,
+        "used_units": 29
+      }
+    },
+    {
+      "id": "budget_0.85_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          35
+        ],
+        "spent_cents": 578130,
+        "used_units": 35,
+        "proof_status": "optimal",
+        "objective_numerator": "350000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          35
+        ],
+        "spent_cents": 578130,
+        "used_units": 35
+      }
+    },
+    {
+      "id": "budget_0.85_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          35
+        ],
+        "spent_cents": 578130,
+        "used_units": 35,
+        "proof_status": "optimal",
+        "objective_numerator": "350000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          35
+        ],
+        "spent_cents": 578130,
+        "used_units": 35
+      }
+    },
+    {
+      "id": "budget_0.85_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          35
+        ],
+        "spent_cents": 578130,
+        "used_units": 35,
+        "proof_status": "optimal",
+        "objective_numerator": "350000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          35
+        ],
+        "spent_cents": 578130,
+        "used_units": 35
+      }
+    },
+    {
+      "id": "budget_1_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.15_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.15_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.15_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.3_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.3_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.3_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.5_capacity_0.75",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.5_capacity_1",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    },
+    {
+      "id": "budget_1.5_capacity_1.25",
+      "weighted": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40,
+        "proof_status": "optimal",
+        "objective_numerator": "400000",
+        "objective_denominator": "400000"
+      },
+      "greedy": {
+        "status": "scenario_allocation",
+        "packs": [
+          40
+        ],
+        "spent_cents": 660720,
+        "used_units": 40
+      }
+    }
+  ]
+}

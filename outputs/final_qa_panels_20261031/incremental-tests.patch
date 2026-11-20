@@ -1,0 +1,316 @@
+--- before/frontend/e2e/abc-research-contracts.cjs
++++ final/frontend/e2e/abc-research-contracts.cjs
+@@ -16,7 +16,7 @@
+ const events={},blobs=[],host=new NodeModel('host');host.append=n=>panel=n
+ const rootModel={querySelector:()=>host,addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
+ const api={getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return malformed?{...fixture,activation_allowed:true}:fixture}}
+-const model={},panelModule={};const common={document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
++const model={},panelModule={};const common={AbortController,document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
+  MutationObserver:class{observe(){}disconnect(){}},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}}
+ const compile=(name,exports,require)=>vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/'+name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{...common,exports,require})
+ compile('abc-research-model',model,()=>({}));compile('abc-research-panel',panelModule,n=>n==='./abc-research-model'?model:api)
+--- before/frontend/e2e/dated-capacity-contracts.cjs
++++ final/frontend/e2e/dated-capacity-contracts.cjs
+@@ -13,7 +13,7 @@
+ }
+ const api={},events={},blobs=[],passed=[],captures=[]
+ vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{
+- exports:api,document:{createElement:()=>new Node()},window:{getPlanningRequest:()=>{if(sourceDown)throw Error('Source unavailable');return current},addEventListener:(n,fn)=>events[n]=fn,removeEventListener:n=>delete events[n]},
++ AbortController,exports:api,document:{createElement:()=>new Node()},window:{getPlanningRequest:()=>{if(sourceDown)throw Error('Source unavailable');return current},addEventListener:(n,fn)=>events[n]=fn,removeEventListener:n=>delete events[n]},
+  Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL(){}},setTimeout:fn=>fn(),Intl,Date
+ })
+ const today=api.manilaToday(),next=new Date(Date.parse(today)+86400000).toISOString().slice(0,10)
+@@ -23,10 +23,12 @@
+  purchase_constraints:{units_per_pack:i?2:3,pack_cost:i?2:3,supplier_max_packs:2,maximum_projected_expired_units:0,minimum_fulfillment_pct:0,selection_max_packs:2,selection_weight:100}}))}}
+ const shortlist=()=>({source:{checksum:current.checksum},scope:current.scope,products:current.items})
+ let mutateFixed=r=>r,mutateSelect=r=>r,pending=null
+-const dispose=api.installOperatingInputReview(new Node(),async body=>{
++const reviewSignals=[],selectSignals=[]
++const dispose=api.installOperatingInputReview(new Node(),async (body,options)=>{
++ reviewSignals.push(options.signal)
+  if(pending)return pending(body)
+  return mutateFixed(structuredClone(reviewDatedPlan(body,shortlist(),today)))
+-},async body=>mutateSelect(structuredClone(selectDatedPlan(body,shortlist(),today))))
++},async (body,options)=>{selectSignals.push(options.signal);return mutateSelect(structuredClone(selectDatedPlan(body,shortlist(),today)))})
+ const el=s=>panel.querySelector(s),file=el('[data-supply-file]'),exportButton=el('[data-supply-export]'),fixed=panel.nodes.find(n=>n.textContent==='Check dated plan against budget and limits'),select=panel.nodes.find(n=>n.textContent==='Select dated purchase quantities')
+ const tick=()=>new Promise(resolve=>setImmediate(resolve)),allText=n=>n.textContent+' '+n.nodes.map(allText).join(' ')
+ async function load(data){file.files=[{size:JSON.stringify(data).length,text:async()=>JSON.stringify(data)}];file.listeners.change();await tick()}
+@@ -76,8 +78,9 @@
+  await check('Changed/imported input clears both previous results',async()=>{await load(fixture(5));fixed.click();select.click();await tick();await load(fixture(0));const r=exported();assert.equal(r.server_dated_plan_review,null);assert.equal(r.server_dated_purchase_selection,null);assert.equal(r.purchase_capacity_constraint.units,0)})
+  await check('Planning/source invalidation clears results and prevents exports',async()=>{await load(fixture(5));fixed.click();select.click();await tick();events['medshield:plan-invalidated']();assert.equal(exportButton.disabled,true);assert.equal(fixed.disabled,true);assert.equal(select.disabled,true);assert.equal(el('[data-supply-findings]').nodes.length,0)})
+  await check('Source failure and changed source detected at export',async()=>{for(const failure of [true,false]){await load(fixture(5));if(failure)sourceDown=true;else current={...current,checksum:'changed'};const n=blobs.length;exportButton.click();assert.equal(blobs.length,n);assert.equal(exportButton.disabled,true);sourceDown=false;current={...current,checksum:'synthetic_dated_capacity'}}})
+- await check('In-flight gateway result discarded after invalidation',async()=>{await load(fixture(5));let done;pending=body=>new Promise(resolve=>done=()=>resolve(reviewDatedPlan(body,shortlist(),today)));fixed.click();events['medshield:plan-invalidated']();done();await tick();assert.equal(exportButton.disabled,true);assert.equal(fixed.disabled,true);pending=null})
++ await check('In-flight gateway result discarded after invalidation',async()=>{await load(fixture(5));let done;pending=body=>new Promise(resolve=>done=()=>resolve(reviewDatedPlan(body,shortlist(),today)));fixed.click();const signal=reviewSignals.at(-1);assert.equal(signal.aborted,false);events['medshield:plan-invalidated']();assert.equal(signal.aborted,true);done();await tick();assert.equal(exportButton.disabled,true);assert.equal(fixed.disabled,true);pending=null})
+  await check('Unit text remains literal text and JSON in summaries/export',async()=>{const d=fixture(5);d.capacity_unit_label='<img src=x onerror=alert(1)>';d.products.forEach(p=>p.unit_label=d.capacity_unit_label);await load(d);fixed.click();await tick();assert.equal(exported().purchase_capacity_constraint.unit_label,d.capacity_unit_label);assert.ok(allText(panel).includes(d.capacity_unit_label))})
++ await check('Owned review/select signals survive each other and abort on input invalidation',async()=>{await load(fixture(5));fixed.click();select.click();await tick();const r=reviewSignals.at(-1),s=selectSignals.at(-1);assert.equal(r.aborted,false);assert.equal(s.aborted,false);events['medshield:plan-invalidated']();assert.equal(r.aborted,true);assert.equal(s.aborted,true);assert.equal(exportButton.disabled,true)})
+  dispose()
+  fs.writeFileSync(path.join(out,'captures.json'),JSON.stringify(captures,null,2)+'\n')
+  const files=['frontend/services/api/operating-input-review.ts','frontend/e2e/dated-capacity-contracts.cjs','backend/src/datedPlanReview.ts','backend/src/datedPlanSelection.ts']
+--- before/frontend/e2e/ledger-weather-lifetimes.cjs
++++ final/frontend/e2e/ledger-weather-lifetimes.cjs
+@@ -0,0 +1,49 @@
++// Real loopback HTTP/fetch + compiled production client/events. No external calls.
++const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),http=require('node:http'),assert=require('node:assert/strict')
++const ts=require('../node_modules/typescript'),root=path.resolve(__dirname,'../..'),receipts=[]
++const transpile=name=>ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api',name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
++const timeout=(promise,label)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Deadline: '+label)),2500)})]).finally(()=>clearTimeout(timer))}
++let arrivals=[],waiters=[],responses=[]
++const server=http.createServer((req,res)=>{
++ const record={path:req.url,closed:false,complete:false};arrivals.push(record);responses.push(res)
++ res.on('close',()=>{record.closed=true;record.complete=res.writableEnded})
++ if(req.url.startsWith('/success')){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({observed:0,missing:null}));return}
++ if(req.url==='/failure-html'){res.writeHead(503,{'Content-Type':'text/html'});res.end('<html>Synthetic unavailable</html>');return}
++ if(req.url==='/empty-error'){res.writeHead(502);res.end();return}
++ if(req.url==='/empty-success'){res.writeHead(200);res.end();return}
++ if(req.url.startsWith('/failure')){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Synthetic unavailable',code:'QA_UNAVAILABLE'}));return}
++ if(req.url.includes('body-pending')){res.writeHead(200,{'Content-Type':'application/json'});res.flushHeaders();res.write('{')}
++ for(const waiter of waiters.splice(0))waiter()
++})
++const nextArrival=async count=>{while(arrivals.length<=count)await timeout(new Promise(resolve=>waiters.push(resolve)),'server arrival');return arrivals[count]}
++const closed=async record=>{for(let i=0;i<30&&!record.closed;i++)await new Promise(resolve=>setTimeout(resolve,10));assert.equal(record.closed,true,'owned request connection closes');assert.equal(record.complete,false,'cancelled response did not finish')}
++function client(base,{auth=async()=>null,configured=false}={}){
++ const api={};vm.runInNewContext(transpile('api-client'),{exports:api,Error,require:name=>name.includes('supabase')?{isSupabaseBrowserConfigured:()=>configured,getSupabaseAccessToken:auth}:{getStoredToken:()=>null},process:{env:{NEXT_PUBLIC_API_BASE_URL:base}},fetch,Headers,URL,console});return api
++}
++
++async function main(){
++ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const api=client('http://127.0.0.1:'+server.address().port)
++ const financial={financialScopeSelection:()=>({scope:'exclude_contracts',revision:0}),financialSelectionIsCurrent:()=>true}
++ function compile(name,deps){const out={};vm.runInNewContext(transpile(name),{exports:out,Error,require:deps,AbortController,URLSearchParams,fetch,Headers,console});return out}
++ const sales=compile('sales.service',n=>n==='./api-client'?api:financial),weather=compile('weather.service',n=>n==='./api-client'?api:{})
++ const weatherProvider={value:'PAGASA'},renders=[],status={textContent:''},table={replaceChildren(){}},rootNode={isConnected:true,querySelector:s=>s==='#weatherEffectStatus'?status:s==='#weatherEffectTable'?table:s==='#weatherProvider'?weatherProvider:null}
++ const providerHelpers=compile('weather-provider-helpers',()=>({}))
++ const interactions=compile('dashboard-interactions',n=>n==='./api-client'?api:n==='@/lib/api'?{...sales,...weather}:n==='./sales.service'?sales:n==='./financial-scope'?financial:n==='./weather-provider-helpers'?providerHelpers:new Proxy({},{get:(_,method)=>method==='renderWeatherEffects'?(_r,data)=>renders.push(['weather',data]):method==='renderSalesPage'?(_r,data)=>renders.push(['ledger',data]):()=>{}}))
++ const finish=(i,body,status=200)=>{responses[i].writeHead(status,{'Content-Type':'application/json'});responses[i].end(JSON.stringify(body))}
++ const release={financial_scope:{id:'exclude_contracts'}},state={page:1}
++ const ledger=()=>interactions.loadSalesDataView(rootNode,state)
++ const completeLedger=start=>{for(let i=start;i<start+3;i++)finish(i,{release,pagination:{page:1},synthetic_qa_only:true})}
++ try{
++  let i=arrivals.length,p=ledger();await nextArrival(i+2);interactions.resetDashboardDeferredLoads();await timeout(p,'ledger reset');for(const record of arrivals.slice(i))await closed(record);assert.equal(renders.length,0);receipts.push('ledger reset closes all three real HTTP reads; no stale render')
++  i=arrivals.length;p=ledger();await nextArrival(i+2);let next=arrivals.length,replacement=ledger();await nextArrival(next+2);await timeout(p,'ledger replacement');for(const record of arrivals.slice(i,next))await closed(record);completeLedger(next);await replacement;assert.equal(renders.at(-1)[0],'ledger');receipts.push('ledger replacement aborts old group; current successful ledger recovers')
++  i=arrivals.length;p=interactions.loadWeatherEffectView(rootNode);await nextArrival(i);next=arrivals.length;replacement=ledger();await nextArrival(next+2);completeLedger(next);await replacement;assert.equal(arrivals[i].closed,false);finish(i,{synthetic_qa_only:true});await p;assert.equal(renders.at(-1)[0],'weather');receipts.push('ledger replacement preserves unrelated weather transport')
++  i=arrivals.length;p=interactions.loadWeatherEffectView(rootNode);await nextArrival(i);next=arrivals.length;replacement=interactions.loadWeatherEffectView(rootNode);await nextArrival(next);await p;await closed(arrivals[i]);finish(next,{error:'Synthetic weather unavailable'},503);await replacement;assert.match(status.textContent,/Synthetic weather unavailable/);receipts.push('weather replacement closes old read; genuine current error remains explicit')
++  i=arrivals.length;p=interactions.loadWeatherEffectView(rootNode);await nextArrival(i);interactions.resetDashboardDeferredLoads();await p;await closed(arrivals[i]);receipts.push('weather teardown/reset closes owned HTTP')
++  i=arrivals.length;p=interactions.loadSalesLedgerExport({});await nextArrival(i);interactions.cancelSalesViewRequests();assert.equal(await p,null);await closed(arrivals[i]);receipts.push('ledger input invalidation aborts pending export; returns no downloadable blob')
++  i=arrivals.length;p=ledger();await nextArrival(i+2);finish(i,{error:'Synthetic ledger unavailable'},503);await assert.rejects(p,/Synthetic ledger unavailable/);for(const record of arrivals.slice(i+1))await closed(record);receipts.push('genuine ledger failure rejects and closes sibling HTTP reads')
++  i=arrivals.length;p=ledger();await nextArrival(i+2);rootNode.isConnected=false;completeLedger(i);const before=renders.length;await p;assert.equal(renders.length,before);receipts.push('detached root rejects late successful ledger render')
++  rootNode.isConnected=true;weatherProvider.value='nasa_power';i=arrivals.length;p=interactions.refreshSelectedWeatherData(rootNode);await nextArrival(i);assert.equal(arrivals[i].path,'/api/weather/refresh');const count=arrivals.length;interactions.cancelSelectedWeatherRefresh();await p;await closed(arrivals[i]);assert.equal(arrivals.length,count);receipts.push('weather refresh input invalidation aborts synthetic loopback POST without follow-up read; no live provider called')
++  const report={status:'PASS_REAL_LOOPBACK_LEDGER_WEATHER',checks:receipts,requests:arrivals,scope:'compiled production clients/services/interactions, real ephemeral Node HTTP/fetch, synthetic source only and renderer spies; no live provider refresh, native network or warehouse-job claim'};if(process.argv[2])fs.writeFileSync(path.resolve(process.argv[2]),JSON.stringify(report,null,2));console.log(JSON.stringify(report))
++ }finally{interactions.resetDashboardDeferredLoads();for(const r of responses)r.destroy();server.closeAllConnections();await new Promise(r=>server.close(r))}
++}
++main().catch(e=>{console.error(e);process.exitCode=1})
+--- before/frontend/e2e/operating-input-contracts.cjs
++++ final/frontend/e2e/operating-input-contracts.cjs
+@@ -2,7 +2,7 @@
+ const root=path.resolve(__dirname,'../..'),out=path.resolve(process.argv[2]||path.join(root,'outputs/operating_snapshot_review_20261029'));fs.mkdirSync(out,{recursive:true})
+ class Node{constructor(){this.children={};this.nodes=[];this.listeners={};this.style={};this.disabled=false;this.textContent='';this.value=''}setAttribute(){}querySelector(s){return this.children[s]??=new Node()}closest(){return{after:p=>panel=p}}addEventListener(n,f){this.listeners[n]=f}replaceChildren(){this.nodes=[]}append(...nodes){this.nodes.push(...nodes)}click(){this.listeners.click?.()}remove(){this.removed=true}}
+ const nodes=new Node(),events={},blobs=[],api={};let panel,sourceDown=false,current={checksum:'test-source',scope:{sector:'All',territory:'all'},items:[{product:'Synthetic A',stock:'5',reserve:'1'}]}
+-const scope={exports:api,document:{createElement:()=>new Node()},window:{getPlanningRequest:()=>{if(sourceDown)throw Error('unavailable');return current},addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL(){}},setTimeout:fn=>fn(),Intl,Date}
++const scope={AbortController,exports:api,document:{createElement:()=>new Node()},window:{getPlanningRequest:()=>{if(sourceDown)throw Error('unavailable');return current},addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL(){}},setTimeout:fn=>fn(),Intl,Date}
+ vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,scope)
+ const snapshot={schema_version:1,classification:'entered_unverified_operating_snapshot',as_of:'2026-10-29',input_reference:'Synthetic QA ledger',checksum:'test-source',scope:current.scope,
+  products:[{product:'Synthetic A',unit_label:'entered units',stock_total:12,protected_reserve:1,batches:[
+--- before/frontend/e2e/original-research-contracts.cjs
++++ final/frontend/e2e/original-research-contracts.cjs
+@@ -1,7 +1,7 @@
+ // Isolated compiled UI + DOM/Chart models. No browser, session access or live fallback.
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
+ const root=path.resolve(__dirname,'../..'),ts=require('../node_modules/typescript')
+-const output=path.join(root,'outputs/original_research_connection_20261027')
++const output=path.resolve(root,process.env.QA_EVIDENCE_DIRECTORY||'outputs/original_research_connection_20261027')
+ const original=JSON.parse(fs.readFileSync(path.join(output,'actual-response.json'),'utf8'))
+ const plain=value=>JSON.parse(JSON.stringify(value))
+ const checks=[],charts=[],blobs=[],downloads=[]
+@@ -29,7 +29,7 @@
+ }
+ class ChartModel{constructor(canvas,config){this.config=config;charts.push(this)}destroy(){this.destroyed=true}}
+ const exportsModel={}
+-const context=vm.createContext({exports:exportsModel,require:name=>{
++const context=vm.createContext({AbortController,exports:exportsModel,require:name=>{
+   if(name==='chart.js/auto')return {__esModule:true,default:ChartModel}
+   assert.equal(name,'./api-client')
+   return {getJson:async endpoint=>{
+@@ -50,7 +50,7 @@
+ const settle=()=>new Promise(resolve=>setImmediate(resolve))
+ function install(){
+   const anchor={before:panel=>{mounted=panel},closest:()=>({classList:{contains:()=>true}})}
+-  return exportsModel.installCurrentResearchPanel({querySelector:()=>anchor})
++  return exportsModel.installCurrentResearchPanel({addEventListener(){},removeEventListener(){},querySelector:()=>anchor})
+ }
+ const money=value=>value===null?'Unavailable':'₱'+value.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
+ async function main(){
+--- before/frontend/e2e/original-so1-contracts.cjs
++++ final/frontend/e2e/original-so1-contracts.cjs
+@@ -22,7 +22,7 @@
+ class ChartModel{constructor(canvas,config){this.canvas=canvas;this.config=config;charts.push(this)}destroy(){this.destroyed=true}resize(){}}
+ const host=new NodeModel('host'),rootModel={querySelector:()=>host,addEventListener:(name,fn)=>listeners[name]=fn,removeEventListener:name=>delete listeners[name]}
+ const moduleExports={}
+-const context=vm.createContext({exports:moduleExports,require:name=>{
++const context=vm.createContext({AbortController,exports:moduleExports,require:name=>{
+  if(name==='chart.js/auto')return{__esModule:true,default:ChartModel}
+  assert.equal(name,'./api-client');return{getJson:async endpoint=>{
+   const url=new URL(endpoint,'http://isolated.test'),a=url.searchParams.get('area'),y=url.searchParams.get('year')
+--- before/frontend/e2e/panel-request-lifetimes.cjs
++++ final/frontend/e2e/panel-request-lifetimes.cjs
+@@ -0,0 +1,54 @@
++// Production installer lifetime probes with deliberately unabortable deferred responses.
++// DOM/Chart/auth are isolated models; no live analytics or identity acceptance.
++const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('../node_modules/typescript')
++const repo=path.resolve(__dirname,'../..'),sourceRoot=process.env.QA_SOURCE_ROOT?path.resolve(process.env.QA_SOURCE_ROOT):repo
++const results=[]
++class Node {
++ constructor(tag='div'){this.tag=tag;this.children=[];this.listeners={};this.nodes={};this.style={getPropertyValue:()=>'',getPropertyPriority:()=>'',setProperty(){},removeProperty(){}};this.classList={contains:()=>false,add(){},remove(){}};this.textContent='';this.value='all';this.disabled=false;this.isConnected=true;this.parentElement={hidden:true};this.dataset={}}
++ get innerHTML(){return this.html}
++ set innerHTML(s){this.html=s;for(const m of s.matchAll(/<([a-z]+)[^>]*(?:id="([^"]+)"|\b(data-(?:abc|tournament|decision-board)[\w-]+))[^>]*>/g)){let n=new Node(m[1]);n.disabled=/\bdisabled\b/.test(m[0]);this.nodes[m[2]?'#'+m[2]:'['+m[3]+']']=n}}
++ querySelector(s){return this.nodes[s]??=new Node()}querySelectorAll(){return []}setAttribute(){}removeAttribute(){}
++ append(...n){this.children.push(...n)}prepend(...n){this.children.unshift(...n)}before(n){this.children.push(n)}after(n){this.children.push(n)}
++ replaceChildren(){this.children=[];this.textContent=''}add(n){this.children.push(n)}insertBefore(n){this.children.push(n)}
++ createTHead(){const n=new Node();this.append(n);return n}createTBody(){const n=new Node();this.append(n);return n}insertRow(){return this.createTBody()}insertCell(){return this.createTBody()}
++ click(){this.listeners.click?.();this.onclick?.()}
++ closest(){return this}addEventListener(n,f){this.listeners[n]=f}removeEventListener(n){delete this.listeners[n]}remove(){this.removed=true;this.isConnected=false}scrollIntoView(){}
++}
++const configurations=[['abc-research-panel','installAbcResearch'],['tournament-research','installTournamentResearch'],['unit-research-panel','installUnitResearchPanel'],['area-priority-panel','installAreaPriorityPanel'],['historical-comparison-panel','installHistoricalComparisonPanel'],['regional-decision-board','installRegionalDecisionBoard'],['regional-sales-panel','installRegionalSalesPanel'],['so1-panel','installSo1Panel'],['current-research-panel','installCurrentResearchPanel'],['current-research-panel','installCurrentResearchPanel',{rolling:true}],['stl-panel','installStlPanel'],['diagnostic-panel','installDiagnosticPanel'],['overview-sector-comparison','installOverviewSectorComparison']]
++const tick=()=>new Promise(r=>setImmediate(r))
++async function probe([file,install,options]){
++ const root=new Node(),created=[],calls=[],observers=[],windowEvents={};let exports={}
++ const api={getJson:(url,options={})=>new Promise((resolve,reject)=>calls.push({url,signal:options.signal,resolve,reject})),getSalesDiagnostics:(scope,options)=>api.getJson('/diagnostics',options)}
++ const modules={};const context=vm.createContext({exports,AbortController,URL,URLSearchParams,Intl,Date,console,setTimeout:()=>{},Blob,Option:class{constructor(text,value){this.textContent=text;this.value=value}},
++ document:{createElement:tag=>{const n=new Node(tag);created.push(n);return n}},window:{addEventListener:(n,f)=>windowEvents[n]=f,removeEventListener:n=>delete windowEvents[n],innerWidth:1440},
++ MutationObserver:class{constructor(fn){this.fn=fn;observers.push(this)}observe(){}disconnect(){this.disconnected=true}},require:n=>{if(n==='chart.js/auto')return{__esModule:true,default:class{destroy(){}resize(){}}};if(n==='./api-client'||n==='./diagnostics.service')return api;if(n.startsWith('./'))return load(n.slice(2));return{};}})
++ function load(name){if(modules[name])return modules[name];const previous=context.exports;context.exports={};const src=fs.readFileSync(path.join(sourceRoot,'frontend/services/api',name+'.ts'),'utf8');vm.runInContext('(function(exports,require){'+ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText+'\n})(exports,require)',context);const out=context.exports;modules[name]=out;context.exports=previous;return out}
++ exports=load(file)
++ const dispose=exports[install](root,options)
++ const start=()=>{
++  for(const el of created)for(const [selector,node] of Object.entries(el.nodes))if(/reload|load/i.test(selector)){node.listeners.click?.();node.onclick?.()}
++  root.listeners['medshield:sales-output-change']?.({detail:{name:file==='historical-comparison-panel'?'external':'so1'}})
++  root.listeners.click?.({type:'click',target:{closest:()=>true}})
++  for(const observer of observers){root.classList.contains=()=>true;observer.fn()}
++  windowEvents['medshield:overview-scope']?.({detail:{start_date:'2025-01-01',end_date:calls.length?'2025-11-30':'2025-12-31'}})
++  windowEvents['medshield:diagnostic-open']?.({detail:{start_date:'2025-01-01',end_date:'2025-12-31'}})
++ }
++ start();await tick();assert.ok(calls.length,file+' issued a request')
++ const first=calls.at(-1);assert.ok(first.signal,file+' supplies owned AbortSignal')
++ // Failure remains explicit, then a fresh current request can recover to loading.
++ first.reject(Error('Synthetic current outage'));await tick()
++ assert.ok(created.some(n=>/unavailable|Synthetic current outage/i.test(n.textContent)||Object.values(n.nodes).some(v=>/unavailable|Synthetic current outage/i.test(v.textContent))),file+' explicit failure')
++ if(file==='stl-panel'){dispose();assert.equal(first.signal.aborted,true);const remount=exports[install](root,options),pending=calls.at(-1);assert.notEqual(pending,first);assert.equal(pending.signal.aborted,false);remount();assert.equal(pending.signal.aborted,true);const texts=()=>created.map(n=>[n.textContent,...Object.values(n.nodes).map(v=>v.textContent)]),after=JSON.stringify(texts());pending.resolve({});await tick();assert.equal(JSON.stringify(texts()),after);results.push({file,options,checks:['owned signal','explicit current failure','remount starts fresh request','pending disposal abort','ignored-abort late response rejected']});return}
++ start();await tick();let pending=calls.filter(c=>c!==first).at(-1);assert.ok(pending,file+' current recovery request');assert.equal(pending.signal.aborted,false)
++ if(root.listeners['medshield:source-reloaded']){
++  const old=pending;root.listeners['medshield:source-reloaded']();assert.equal(old.signal.aborted,true,file+' source invalidation aborts');start();await tick();pending=calls.at(-1);assert.notEqual(pending,old);assert.equal(pending.signal.aborted,false);const loadingText=JSON.stringify(created.map(n=>[n.textContent,...Object.values(n.nodes).map(v=>v.textContent)]));old.reject(Error('Synthetic stale outage'));await tick();assert.equal(JSON.stringify(created.map(n=>[n.textContent,...Object.values(n.nodes).map(v=>v.textContent)])),loadingText,file+' old failure does not overwrite new loading state')
++ }
++ const texts=()=>created.map(n=>[n.textContent,...Object.values(n.nodes).map(v=>v.textContent)])
++ dispose();assert.equal(pending.signal.aborted,true,file+' disposal aborts pending work');const after=JSON.stringify(texts())
++ for(const call of calls)call.resolve({}) // Deliberately ignores abort; must not write error/loading to old nodes.
++ await tick();assert.equal(JSON.stringify(texts()),after,file+' late response has no DOM writes after disposal')
++ const count=calls.length;for(const observer of observers)assert.ok(observer.disconnected);assert.ok(count>0)
++ results.push({file,options,checks:['owned signal','explicit current failure','recovery request','pending disposal abort','ignored-abort late response rejected','observer disposal']})
++}
++(async()=>{for(const c of configurations)await probe(c);const report={status:'PASS',scope:'compiled production installers; isolated DOM/Chart and deferred unabortable transport; no live or native acceptance',results};if(process.argv[2])fs.writeFileSync(path.resolve(process.argv[2]),JSON.stringify(report,null,2));console.log(JSON.stringify(report))})().catch(e=>{console.error(e);process.exitCode=1})
++
+--- before/frontend/e2e/purchase-lot-comparison.cjs
++++ final/frontend/e2e/purchase-lot-comparison.cjs
+@@ -1,6 +1,6 @@
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('../node_modules/typescript')
+ const root=path.resolve(__dirname,'../..'),out=path.join(root,'outputs/purchase_lot_comparison_20261029');fs.mkdirSync(out,{recursive:true})
+-const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{exports:api,Intl,Date})
++const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{AbortController,exports:api,Intl,Date})
+ const scope={checksum:'synthetic',scope:{sector:'All',territory:'all'},items:[{product:'Test'}]}
+ const fixture=()=>({schema_version:1,classification:'entered_unverified_operating_snapshot',as_of:'2026-10-29',input_reference:'Synthetic proposal QA',checksum:'synthetic',scope:scope.scope,
+  products:[{product:'Test',unit_label:'entered units',stock_total:0,protected_reserve:0,batches:[],receipts:[],horizon_end:'2026-10-31',
+--- before/frontend/e2e/regional-decision-board-contracts.cjs
++++ final/frontend/e2e/regional-decision-board-contracts.cjs
+@@ -14,7 +14,7 @@
+ }
+ let panel,offline=false,hold,calls=0;const events={},blobs=[]
+ const rootModel={querySelector:()=>({append:n=>{panel=n}}),addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
+-const model={};const context=vm.createContext({exports:model,require:()=>({getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return fixture}}),
++const model={};const context=vm.createContext({AbortController,exports:model,require:()=>({getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return fixture}}),
+  document:{createElement:t=>new NodeModel(t)},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}})
+ vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/regional-decision-board.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,context)
+ const el=n=>panel.querySelector('[data-board-'+n+']'),settle=()=>new Promise(r=>setImmediate(r))
+--- before/frontend/e2e/regional-sales-contracts.cjs
++++ final/frontend/e2e/regional-sales-contracts.cjs
+@@ -25,8 +25,8 @@
+ }
+ class ChartModel{constructor(canvas,config){this.config=config;charts.push(this)}destroy(){this.destroyed=true}resize(){}}
+ const compile=(file,context)=>vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,file),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,context)
+-const model={};compile('frontend/services/api/regional-sales-model.ts',vm.createContext({exports:model}))
+-const api={},context=vm.createContext({exports:api,require:name=>{
++const model={};compile('frontend/services/api/regional-sales-model.ts',vm.createContext({AbortController,exports:model}))
++const api={},context=vm.createContext({AbortController,exports:api,require:name=>{
+   if(name==='chart.js/auto')return {__esModule:true,default:ChartModel}
+   if(name==='./regional-sales-model')return model
+   assert.equal(name,'./api-client');return{getJson:async endpoint=>{if(hold)await hold;if(endpoint==='/api/sales/regional-stl-review'){assert.ok(stlMode);if(stlOffline)throw Error('STL unavailable');return stlResponse}assert.equal(endpoint,'/api/sales/regional-source-review');if(offline)throw Error('warehouse offline');return response}}
+--- before/frontend/e2e/rolling-research-contracts.cjs
++++ final/frontend/e2e/rolling-research-contracts.cjs
+@@ -1,7 +1,7 @@
+ // Isolated compiled UI + DOM/Chart models. No browser, session access or live fallback.
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
+ const root=path.resolve(__dirname,'../..'),ts=require('../node_modules/typescript')
+-const output=path.join(root,'outputs/rolling_research_connection_20261027')
++const output=path.resolve(root,process.env.QA_EVIDENCE_DIRECTORY||'outputs/rolling_research_connection_20261027')
+ const response=JSON.parse(fs.readFileSync(path.join(output,'actual-response.json'),'utf8'))
+ let original=response.lead_views['1']
+ const plain=value=>JSON.parse(JSON.stringify(value))
+@@ -31,7 +31,7 @@
+ }
+ class ChartModel{constructor(canvas,config){this.config=config;charts.push(this)}destroy(){this.destroyed=true}}
+ const exportsModel={}
+-const context=vm.createContext({exports:exportsModel,require:name=>{
++const context=vm.createContext({AbortController,exports:exportsModel,require:name=>{
+   if(name==='chart.js/auto')return {__esModule:true,default:ChartModel}
+   assert.equal(name,'./api-client')
+   return {getJson:async endpoint=>{
+@@ -52,7 +52,7 @@
+ const settle=()=>new Promise(resolve=>setImmediate(resolve))
+ function install(){
+   const anchor={before:panel=>{mounted=panel},closest:()=>({classList:{contains:()=>true}})}
+-  return exportsModel.installCurrentResearchPanel({querySelector:()=>anchor},{rolling:true})
++  return exportsModel.installCurrentResearchPanel({addEventListener(){},removeEventListener(){},querySelector:()=>anchor},{rolling:true})
+ }
+ const money=value=>value===null?'Unavailable':'₱'+value.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
+ async function main(){
+--- before/frontend/e2e/so1-financial-contracts.cjs
++++ final/frontend/e2e/so1-financial-contracts.cjs
+@@ -22,7 +22,7 @@
+ class ChartModel{constructor(canvas,config){this.canvas=canvas;this.config=config;charts.push(this)}destroy(){this.destroyed=true}resize(){}}
+ const host=new NodeModel('host'),rootModel={querySelector:()=>host,addEventListener:(name,fn)=>listeners[name]=fn,removeEventListener:name=>delete listeners[name]}
+ const moduleExports={}
+-const context=vm.createContext({exports:moduleExports,require:name=>{
++const context=vm.createContext({AbortController,exports:moduleExports,require:name=>{
+  if(name==='chart.js/auto')return{__esModule:true,default:ChartModel}
+  assert.equal(name,'./api-client');return{getJson:async endpoint=>{
+   const url=new URL(endpoint,'http://isolated.test'),a=url.searchParams.get('area'),y=url.searchParams.get('year')
+--- before/frontend/e2e/supply-timeline-contracts.cjs
++++ final/frontend/e2e/supply-timeline-contracts.cjs
+@@ -1,6 +1,6 @@
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),ts=require('../node_modules/typescript')
+ const root=path.resolve(__dirname,'../..'),out=path.join(root,'outputs/supply_timeline_20261029');fs.mkdirSync(out,{recursive:true})
+-const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{exports:api,Intl,Date})
++const api={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/operating-input-review.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{AbortController,exports:api,Intl,Date})
+ const current={checksum:'synthetic',scope:{sector:'All',territory:'all'},items:[{product:'Test',stock:'8',reserve:'1'}]}
+ const fixture=()=>({schema_version:1,classification:'entered_unverified_operating_snapshot',as_of:'2026-10-29',input_reference:'Synthetic daily QA',checksum:'synthetic',scope:current.scope,
+  products:[{product:'Test',unit_label:'entered units',stock_total:8,protected_reserve:1,
+--- before/frontend/e2e/tournament-research-contracts.cjs
++++ final/frontend/e2e/tournament-research-contracts.cjs
+@@ -18,7 +18,7 @@
+ const rootModel={querySelector:()=>host,addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
+ class Chart{constructor(canvas,config){lastChart=config}destroy(){}}
+ const api={getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return malformed?{...fixture,publication_approved:true}:fixture}}
+-const exportsModel={};const context=vm.createContext({exports:exportsModel,require:n=>n==='chart.js/auto'?{default:Chart}:api,
++const exportsModel={};const context=vm.createContext({AbortController,exports:exportsModel,require:n=>n==='chart.js/auto'?{default:Chart}:api,
+  document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
+  MutationObserver:class{observe(){}disconnect(){}},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}})
+ vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/tournament-research.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,context)
+--- before/frontend/e2e/unit-research-contracts.cjs
++++ final/frontend/e2e/unit-research-contracts.cjs
+@@ -23,8 +23,8 @@
+ }
+ const exportsModel={}
+ const robustnessModel={}
+-vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/unit-research-robustness.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{exports:robustnessModel})
+-const context=vm.createContext({exports:exportsModel,require:name=>{if(name==='chart.js/auto')return{__esModule:true,default:ChartModel};if(name==='./unit-research-robustness')return robustnessModel;assert.equal(name,'./api-client');return{getJson:async endpoint=>{
++vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/unit-research-robustness.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText,{AbortController,exports:robustnessModel})
++const context=vm.createContext({AbortController,exports:exportsModel,require:name=>{if(name==='chart.js/auto')return{__esModule:true,default:ChartModel};if(name==='./unit-research-robustness')return robustnessModel;assert.equal(name,'./api-client');return{getJson:async endpoint=>{
+   assert.equal(endpoint,'/api/sales/unit-baseline-research');requests++;if(hold)await hold;if(offline)throw Error('source offline');return response
+ }}},document:{createElement:tag=>new NodeModel(tag)},MutationObserver:class{observe(){}disconnect(){}},
+   Blob:class{constructor(parts){this.parts=parts;blobs.push(this)}},URL:{createObjectURL:()=> 'isolated-csv',revokeObjectURL:()=>{}},setTimeout:()=>0})

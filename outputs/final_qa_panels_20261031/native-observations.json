@@ -1,0 +1,134 @@
+[
+  {
+    "step": "settled final-source forecast",
+    "at": "2026-10-31T02:48:26.370Z",
+    "busy": null,
+    "height": 1012,
+    "panels": [
+      "Current-source financial research",
+      "Monthly-refresh itemized financial research",
+      "Lead 1, 3 and 6 PHP tournament research",
+      "Regional PHP forecast research",
+      "BUPIRIGHT HOSPITAL channel research review"
+    ],
+    "scrollWidth": 1079,
+    "state": "ready",
+    "statuses": [
+      "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+      "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+      "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+      "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+      "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.",
+      "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+      "2026-10 – 2026-12 · Last observed value · Uses recorded sales through 2026-09. Each estimate repeats the latest recorded month’s net sales. Actuals remain unavailable; these baseline scenarios are not an approved model forecast.",
+      "Chart: available actuals and predictions through 2026-12. Forecast line starts at the last adjacent observed actual. Missing months stay blank; full requested months remain in the evidence table and CSV.",
+      "Stored research evidence unavailable. No local results substituted.",
+      "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+      "Not estimable: Databricks has no approved external territory joins. Regression remains unavailable until the mapping review is published.",
+      "Private · Quezon · All products · 0/108 months with net sales · 0 co-observed months · 0 with approved joins. Candidate context; buyer assignments and external mappings require review. No eligible net sales for this buyer/product/territory; unassigned geography stays unallocated."
+    ],
+    "styles": 1,
+    "width": 1102
+  },
+  {
+    "step": "desktop overview",
+    "at": "2026-10-31T02:49:38.112Z",
+    "height": 1333,
+    "page": "page-overview",
+    "scrollWidth": 2110,
+    "statuses": [
+      "No recorded values for this measure in All.",
+      "Exclude Contracts · All · All Time · 2017–2026 YTD · Yearly · Financial KPIs, margin and calendar share this scope. Contract buyer allocation is unavailable.",
+      "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending.",
+      "",
+      ""
+    ],
+    "styles": 1,
+    "width": 2133
+  },
+  {
+    "step": "synthetic planning solved and actual export",
+    "assumptions": "Five products; each demand10 stock0 reserve0 unitsPerPack1 packCost0.50 supplierMax20; budget100; 3 months; synthetic QA units. Expected50 units/25 PHP/100% mean fulfillment.",
+    "ack": true,
+    "at": "2026-10-31T02:51:57.285Z",
+    "exportDisabled": false,
+    "height": 900,
+    "scrollWidth": 1417,
+    "statuses": [
+      "Source-ranked shortlist · scenario inputs required",
+      "No current dated-input review. Reimport after changing planning inputs or scope.",
+      "",
+      "",
+      "",
+      "Scenario allocation calculated · 3-month horizon · scenario evidence for review.",
+      "No shared purchase-capacity constraint was applied.",
+      "Balanced greedy allocation; no proof of global optimality.",
+      "Review screens: 0 purchase lots exceed gross entered demand before expiry; 0 products need lead-time stock/inbound review; 5 have no shelf-life screen. Screens do not constrain allocation or verify expiry safety. Expand Lead-time and expiry checks for details."
+    ],
+    "width": 1440
+  },
+  {
+    "step": "departure while tournament pending",
+    "pendingStatus": "Loading source-matched tournament research…",
+    "url": "http://localhost:3000/itemized-preview",
+    "at": "2026-10-31T02:52:06.351Z"
+  },
+  {
+    "step": "return remount",
+    "ack": false,
+    "at": "2026-10-31T02:52:07.458Z",
+    "datedExportDisabled": true,
+    "duplicateIds": [],
+    "exportDisabled": true,
+    "filledInputs": 0,
+    "state": "loading",
+    "styles": 1
+  },
+  {
+    "step": "phone Planning keyboard scroll",
+    "before": {
+      "left": 0,
+      "scroll": 1284,
+      "width": 312
+    },
+    "after": {
+      "focused": true,
+      "left": 37.925926208496094,
+      "outline": "solid",
+      "scroll": 1284,
+      "width": 312
+    }
+  },
+  {
+    "step": "phone help keyboard",
+    "before": {
+      "containsFocus": true,
+      "focus": "Got it",
+      "height": 327.9259338378906,
+      "label": null,
+      "modal": "true",
+      "viewportHeight": 845,
+      "viewportWidth": 391,
+      "width": 331.72222900390625,
+      "x": 18.425926208496097,
+      "y": 258.5555725097656
+    },
+    "focusTab": true,
+    "focusShiftTab": true,
+    "after": {
+      "dialogVisible": false,
+      "focus": "Open navigation"
+    }
+  },
+  {
+    "step": "final restored overview",
+    "ack": false,
+    "at": "2026-10-31T02:54:41.919Z",
+    "exportDisabled": true,
+    "filledInputs": 0,
+    "height": 1012,
+    "state": "ready",
+    "styles": 1,
+    "width": 1102
+  }
+]

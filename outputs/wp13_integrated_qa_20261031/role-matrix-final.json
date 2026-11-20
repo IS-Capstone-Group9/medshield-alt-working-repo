@@ -1,0 +1,1744 @@
+{
+  "checked_at_utc": "2026-10-30T17:51:20.430Z",
+  "status": "PASS",
+  "layer": "Actual Express/Supabase-mode HTTP middleware with mocked synthetic external dependencies",
+  "observations": [
+    {
+      "actor": "auth_outage",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 503
+    },
+    {
+      "actor": "account_outage",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 503
+    },
+    {
+      "actor": "transient",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/predictive-research",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/sales/planning-shortlist",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/procurement_orders",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/predictive-research",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/sales/planning-shortlist",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/procurement_orders",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/predictive-research",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/sales/planning-shortlist",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/procurement_orders",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/predictive-research",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/sales/planning-shortlist",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/procurement_orders",
+      "status": 401
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/predictive-research",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/sales/planning-shortlist",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 403
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/procurement_orders",
+      "status": 403
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 200
+    },
+    {
+      "actor": "admin",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 409
+    },
+    {
+      "actor": "admin",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 200
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 409
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 403
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 403
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 403
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 403
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 403
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 409
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 403
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 403
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 403
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/summary",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/monthly",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/sectors",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/sector-trend",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 403
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/audit",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/sales/upload",
+      "status": 409
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/sales/planning-solve",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 403
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/integrations/databricks/external/status",
+      "status": 403
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/integrations/databricks/sync/yearly",
+      "status": 403
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/weather/refresh",
+      "status": 403
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/current-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/tournament-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/abc-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 503
+    },
+    {
+      "actor": "admin",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 400
+    },
+    {
+      "actor": "admin",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/current-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/tournament-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/abc-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 503
+    },
+    {
+      "actor": "manager",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 400
+    },
+    {
+      "actor": "manager",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/current-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/tournament-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/abc-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 503
+    },
+    {
+      "actor": "analyst",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 400
+    },
+    {
+      "actor": "analyst",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/current-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/tournament-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/abc-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 503
+    },
+    {
+      "actor": "viewer",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 400
+    },
+    {
+      "actor": "viewer",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-source-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-stl-review?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-decision-board?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/current-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/tournament-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/abc-research",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/abc-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 503
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research?year=2026",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-review",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "POST",
+      "route": "/api/sales/planning-dated-select",
+      "status": 400
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/audit",
+      "status": 403
+    },
+    {
+      "actor": "metadata_admin",
+      "method": "GET",
+      "route": "/api/integrations/databricks/status",
+      "status": 403
+    },
+    {
+      "actor": "absent",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/auth/logout",
+      "status": 401
+    },
+    {
+      "actor": "absent",
+      "method": "POST",
+      "route": "/api/auth/complete-password-reset",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/auth/logout",
+      "status": 401
+    },
+    {
+      "actor": "invalid",
+      "method": "POST",
+      "route": "/api/auth/complete-password-reset",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/auth/logout",
+      "status": 401
+    },
+    {
+      "actor": "unlinked",
+      "method": "POST",
+      "route": "/api/auth/complete-password-reset",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/auth/logout",
+      "status": 401
+    },
+    {
+      "actor": "inactive",
+      "method": "POST",
+      "route": "/api/auth/complete-password-reset",
+      "status": 401
+    },
+    {
+      "actor": "reset",
+      "method": "GET",
+      "route": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/auth/complete-password-reset",
+      "status": 400
+    },
+    {
+      "actor": "reset",
+      "method": "POST",
+      "route": "/api/auth/logout",
+      "status": 200
+    }
+  ],
+  "counts": {
+    "auth": 263,
+    "account": 232,
+    "auditRead": 2,
+    "auditAppend": 0,
+    "authWrite": 1,
+    "external": 0
+  },
+  "no_real_account_or_external_writes": true,
+  "limits": [
+    "Allowed source503 proves authorization reached the source boundary, not actual data retrieval.",
+    "Allowed validation400 proves route entry, not successful planning/refresh/reset execution.",
+    "Admin yearly-sync execution intentionally not invoked; no real warehouse, provider or audit mutation.",
+    "No live browser/RLS/all-role identity validation is claimed."
+  ]
+}

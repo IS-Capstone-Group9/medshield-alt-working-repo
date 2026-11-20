@@ -1,0 +1,81 @@
+{
+ "evidence_class": "retrospective profile; no model fitted; DR is not a verified order key",
+ "large_by_channel_share": {
+  "GOVERNMENT": 0.5904640670492814,
+  "HOSPITAL": 0.3561409468089373,
+  "EQUIPMENT": 0.027238030749802383,
+  "MARINDUQUE": 0.01956447973898198,
+  "LAGUNA": 0.003980362658413226,
+  "SUPPLIES": 0.00261211299458368
+ },
+ "large_by_category_share": {
+  "medicine": 0.7266997291749113,
+  "medical_supply": 0.10899598965080814,
+  "non_medical": 0.08407668167718717,
+  "unclassified": 0.06649268383938021,
+  "medical_equipment": 0.013734915657713087
+ },
+ "large_share_of_year_net": {
+  "2020": 0.390864174393951,
+  "2021": 0.4100122645886243,
+  "2022": 0.2981682493833444,
+  "2023": 0.36984469074469284,
+  "2024": 0.23735853733199322,
+  "2025": 0.49065538101495465,
+  "2026": 0.6017841351192399
+ },
+ "year_net_php": {
+  "2020": 53079522.63,
+  "2021": 77860206.26,
+  "2022": 63234990.04,
+  "2023": 62228966.85,
+  "2024": 28468701.72,
+  "2025": 88570398.25,
+  "2026": 140199402.67
+ },
+ "large_by_channel_by_year": {
+  "2020": {
+   "GOVERNMENT": 17744231.79,
+   "HOSPITAL": 3002652.0
+  },
+  "2021": {
+   "GOVERNMENT": 18355992.26,
+   "HOSPITAL": 6414737.5,
+   "EQUIPMENT": 6240909.73
+  },
+  "2022": {
+   "GOVERNMENT": 14394199.78,
+   "MARINDUQUE": 3861966.5,
+   "SUPPLIES": 598500.0
+  },
+  "2023": {
+   "GOVERNMENT": 21105396.0,
+   "HOSPITAL": 1288915.0,
+   "MARINDUQUE": 620742.0
+  },
+  "2024": {
+   "HOSPITAL": 4966650.0,
+   "GOVERNMENT": 1790639.4
+  },
+  "2025": {
+   "HOSPITAL": 24275884.84,
+   "GOVERNMENT": 19181657.66
+  },
+  "2026": {
+   "GOVERNMENT": 42717874.34,
+   "HOSPITAL": 41651901.94
+  }
+ },
+ "gross_margin_paired": {
+  "base": {
+   "margin_rate": 0.5901862166601565,
+   "eligible_net_php": 266563878.11,
+   "share_of_band_net_eligible": 0.9368985394127635
+  },
+  "large_500k_plus": {
+   "margin_rate": 0.5537888350186213,
+   "eligible_net_php": 205084660.9,
+   "share_of_band_net_eligible": 0.8950782083987927
+  }
+ }
+}

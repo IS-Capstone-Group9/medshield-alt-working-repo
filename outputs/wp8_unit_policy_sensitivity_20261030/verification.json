@@ -1,0 +1,6 @@
+{
+  "status": "PASS_INDEPENDENT_UNIT_EOQ_SENSITIVITY",
+  "checks": 15000,
+  "scenarios": 2500,
+  "operational_approval": false
+}

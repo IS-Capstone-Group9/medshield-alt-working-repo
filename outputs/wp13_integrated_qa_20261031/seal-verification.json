@@ -1,0 +1,8 @@
+{
+  "status": "PASS_SCOPED_QA_PACKET_SEAL",
+  "packet_files": 25,
+  "workspace_files": 8,
+  "checked_at": "2026-10-31T01:55:11.287136+08:00",
+  "seal_sha256": "0ddc29eb3c77e8ea12bc59a2ccbab9b3b95a517219efc7cb326aadbc178f8070",
+  "native_acceptance": "open"
+}

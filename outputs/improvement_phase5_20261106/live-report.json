@@ -1,0 +1,283 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/predictive-research-live.spec.ts",
+      "--workers=1",
+      "--repeat-each=5",
+      "--reporter=json",
+      "--output=../outputs/improvement_phase5_20261106/live-results"
+    ],
+    "configFile": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/outputs/improvement_phase5_20261106/live-results",
+        "repeatEach": 5,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "predictive-research-live.spec.ts",
+      "file": "predictive-research-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "current Forecast omits retired research and never requests its unavailable route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 33330,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-06T15:12:40.851Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "current-forecast-requests",
+                      "contentType": "application/json",
+                      "body": "eyJyZXRpcmVkUmVxdWVzdHMiOltdLCJyZXNwb25zZXMiOlt7InBhdGgiOiIvYXBpL2ZpbmFuY2lhbC9kYXNoYm9hcmQiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9mb3JlY2FzdHMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9kaWFnbm9zdGljcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2V4dGVybmFsLXJlZ3Jlc3Npb24iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9jdXJyZW50LXNvdXJjZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL3RvdXJuYW1lbnQtcmVzZWFyY2giLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9mb3JlY2FzdC12YWxpZGF0aW9uIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2Vhc29uYWxpdHkvc3RsIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvdW5pdC1iYXNlbGluZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL3JvbGxpbmctc291cmNlLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvcmVnaW9uYWwtcGhwLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9XSwiZm9yZWNhc3RFbGFwc2VkTXMiOjE1NTEzfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "040ffb24d0c09558d954-abad1a6d3b52949d50d7",
+          "file": "predictive-research-live.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "current Forecast omits retired research and never requests its unavailable route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-06T15:13:17.908Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "current-forecast-requests",
+                      "contentType": "application/json",
+                      "body": "eyJyZXRpcmVkUmVxdWVzdHMiOltdLCJyZXNwb25zZXMiOlt7InBhdGgiOiIvYXBpL2ZpbmFuY2lhbC9kYXNoYm9hcmQiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9kaWFnbm9zdGljcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2V4dGVybmFsLXJlZ3Jlc3Npb24iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9mb3JlY2FzdHMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zZWFzb25hbGl0eS9zdGwiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy90b3VybmFtZW50LXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvZm9yZWNhc3QtdmFsaWRhdGlvbiIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL3JvbGxpbmctc291cmNlLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvY3VycmVudC1zb3VyY2UtcmVzZWFyY2giLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy91bml0LWJhc2VsaW5lLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvcmVnaW9uYWwtcGhwLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9XSwiZm9yZWNhc3RFbGFwc2VkTXMiOjEyNzc4fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "040ffb24d0c09558d954-8cbfdeec33d94bd39868",
+          "file": "predictive-research-live.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "current Forecast omits retired research and never requests its unavailable route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-06T15:13:41.005Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "current-forecast-requests",
+                      "contentType": "application/json",
+                      "body": "eyJyZXRpcmVkUmVxdWVzdHMiOltdLCJyZXNwb25zZXMiOlt7InBhdGgiOiIvYXBpL2ZpbmFuY2lhbC9kYXNoYm9hcmQiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9kaWFnbm9zdGljcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2V4dGVybmFsLXJlZ3Jlc3Npb24iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9mb3JlY2FzdHMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9yb2xsaW5nLXNvdXJjZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2N1cnJlbnQtc291cmNlLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvdW5pdC1iYXNlbGluZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2ZvcmVjYXN0LXZhbGlkYXRpb24iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy90b3VybmFtZW50LXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2Vhc29uYWxpdHkvc3RsIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvcmVnaW9uYWwtcGhwLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9XSwiZm9yZWNhc3RFbGFwc2VkTXMiOjEwNzU1fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "040ffb24d0c09558d954-19e2f1e919c5d05f566c",
+          "file": "predictive-research-live.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "current Forecast omits retired research and never requests its unavailable route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19346,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-06T15:14:01.166Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "current-forecast-requests",
+                      "contentType": "application/json",
+                      "body": "eyJyZXRpcmVkUmVxdWVzdHMiOltdLCJyZXNwb25zZXMiOlt7InBhdGgiOiIvYXBpL2ZpbmFuY2lhbC9kYXNoYm9hcmQiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9mb3JlY2FzdHMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9kaWFnbm9zdGljcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2V4dGVybmFsLXJlZ3Jlc3Npb24iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zZWFzb25hbGl0eS9zdGwiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy90b3VybmFtZW50LXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvcm9sbGluZy1zb3VyY2UtcmVzZWFyY2giLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9jdXJyZW50LXNvdXJjZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL3VuaXQtYmFzZWxpbmUtcmVzZWFyY2giLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9mb3JlY2FzdC12YWxpZGF0aW9uIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvcmVnaW9uYWwtcGhwLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9XSwiZm9yZWNhc3RFbGFwc2VkTXMiOjExMjI5fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "040ffb24d0c09558d954-a9f6e8f4350af457a4ff",
+          "file": "predictive-research-live.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "current Forecast omits retired research and never requests its unavailable route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15969,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-06T15:14:22.283Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "current-forecast-requests",
+                      "contentType": "application/json",
+                      "body": "eyJyZXRpcmVkUmVxdWVzdHMiOltdLCJyZXNwb25zZXMiOlt7InBhdGgiOiIvYXBpL2ZpbmFuY2lhbC9kYXNoYm9hcmQiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9kaWFnbm9zdGljcyIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2V4dGVybmFsLXJlZ3Jlc3Npb24iLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9mb3JlY2FzdHMiLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9yb2xsaW5nLXNvdXJjZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL3RvdXJuYW1lbnQtcmVzZWFyY2giLCJzdGF0dXMiOjIwMH0seyJwYXRoIjoiL2FwaS9zYWxlcy9mb3JlY2FzdC12YWxpZGF0aW9uIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvdW5pdC1iYXNlbGluZS1yZXNlYXJjaCIsInN0YXR1cyI6MjAwfSx7InBhdGgiOiIvYXBpL3NhbGVzL2N1cnJlbnQtc291cmNlLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2Vhc29uYWxpdHkvc3RsIiwic3RhdHVzIjoyMDB9LHsicGF0aCI6Ii9hcGkvc2FsZXMvcmVnaW9uYWwtcGhwLXJlc2VhcmNoIiwic3RhdHVzIjoyMDB9XSwiZm9yZWNhc3RFbGFwc2VkTXMiOjkwMjB9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "040ffb24d0c09558d954-d5bdc7e438b6207f87fd",
+          "file": "predictive-research-live.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-06T15:12:38.665Z",
+    "duration": 120220.743,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

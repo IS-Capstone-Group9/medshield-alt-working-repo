@@ -1,0 +1,2755 @@
+{
+  "schema_version": 1,
+  "source": "offline_original_layer_reconstruction_reconciled_to_retained_gold",
+  "generated_at": "2026-11-01T14:19:42.726215+00:00",
+  "fresh_warehouse_query": false,
+  "live_attempt": {
+    "status": "failed",
+    "http_status": 400,
+    "code": "BAD_REQUEST",
+    "warehouse_writes": 0
+  },
+  "source_identity": {
+    "batch_id": "original_fd95b9e3abab028c8e41",
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "delta_version": 0,
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "scope": "original_itemized_sales_contracts_excluded",
+    "complete_company_sales": false,
+    "contracts_excluded": true,
+    "financial_release_approved": false,
+    "unit_approval": false,
+    "forecast_approval": false,
+    "live_serving_changed": false,
+    "note": "Original itemized sales — contract amounts excluded; not complete company sales. Technical candidate; financial publication, units and forecasts retain separate review."
+  },
+  "input_sha256": {
+    "databricks_updated_2/medshield_project/original_source_20261026/01_original_sales_bronze_20261026.py": "59b967f4f1552ec920493ec44784fbf875d77b25938511f0929087d1186921be",
+    "databricks_updated_2/category_releases/category_b160d6aad4376d64/category_acceptance.json": "82a83074675ce03940491d505e67aa07b00b2bfbcacae2a5250f9b0ad3f0d5cc",
+    "outputs/wp4_forecast_tournament_20261030/source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "outputs/forecast_alternatives_20261101/prepare_sources.py": "14a57f0fd620df8f35467432be2a5d70308670aef5869de67b494b3c7029a072",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2017.csv": "9756376c5559a2b4539c3311a0416ec17eab7d3e36a9043920d0a70e1e16db67",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2018.csv": "d7a1b8ad107e176e642aab540e464eab05b19dc116131b712c33e29fb355b200",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2019.csv": "3afc789aa0ad798da14cbe87153049eb7f7d7ca15df944a8e27b25f97d419fc8",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2020.csv": "98c83e6a440298e145b8bbfc2463791f393f0946f26a11c6b0472752d30ce733",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2021.csv": "d40850359d18a9251425a843f2507ad289da9393e4b6bc1c0ecfee35c30366d3",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2022.csv": "1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2023.csv": "83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2024.csv": "c38245983b918c0e44eecfccb3b63be00e8de9c848048dd007d1c086c714831f",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2025.csv": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2026.csv": "2e5f1b6b10f2e9e439e3ed2599bdad4409cf46dd5a6a9d7ae68d640d70e10693"
+  },
+  "accepted_category_manifest_sha256": "82a83074675ce03940491d505e67aa07b00b2bfbcacae2a5250f9b0ad3f0d5cc",
+  "category_mapping_vintage": "retrospective_current",
+  "historical_vintage_verified": false,
+  "monthly_conservation": {
+    "months": 81,
+    "amount_checks": 81,
+    "record_count_checks": 81,
+    "eligibility_checks": 81,
+    "mismatches": 0
+  },
+  "rows": [
+    {
+      "month": "2020-01",
+      "product_category": "medical_equipment",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "44200.000000"
+    },
+    {
+      "month": "2020-01",
+      "product_category": "medical_supply",
+      "records": 106,
+      "eligible_records": 103,
+      "net_sales_php": "1039494.040000"
+    },
+    {
+      "month": "2020-01",
+      "product_category": "medicine",
+      "records": 432,
+      "eligible_records": 432,
+      "net_sales_php": "6132079.420000"
+    },
+    {
+      "month": "2020-01",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "61562.000000"
+    },
+    {
+      "month": "2020-01",
+      "product_category": "unclassified",
+      "records": 60,
+      "eligible_records": 60,
+      "net_sales_php": "237359.590000"
+    },
+    {
+      "month": "2020-02",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "355600.000000"
+    },
+    {
+      "month": "2020-02",
+      "product_category": "medical_supply",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "59896.640000"
+    },
+    {
+      "month": "2020-02",
+      "product_category": "medicine",
+      "records": 379,
+      "eligible_records": 378,
+      "net_sales_php": "4049277.980000"
+    },
+    {
+      "month": "2020-02",
+      "product_category": "non_medical",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "32000.000000"
+    },
+    {
+      "month": "2020-02",
+      "product_category": "unclassified",
+      "records": 52,
+      "eligible_records": 52,
+      "net_sales_php": "195128.380000"
+    },
+    {
+      "month": "2020-03",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "65.000000"
+    },
+    {
+      "month": "2020-03",
+      "product_category": "medical_supply",
+      "records": 25,
+      "eligible_records": 25,
+      "net_sales_php": "254166.640000"
+    },
+    {
+      "month": "2020-03",
+      "product_category": "medicine",
+      "records": 395,
+      "eligible_records": 393,
+      "net_sales_php": "6113688.920000"
+    },
+    {
+      "month": "2020-03",
+      "product_category": "non_medical",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "124204.000000"
+    },
+    {
+      "month": "2020-03",
+      "product_category": "unclassified",
+      "records": 42,
+      "eligible_records": 41,
+      "net_sales_php": "145464.520000"
+    },
+    {
+      "month": "2020-04",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "116500.000000"
+    },
+    {
+      "month": "2020-04",
+      "product_category": "medical_supply",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "52245.000000"
+    },
+    {
+      "month": "2020-04",
+      "product_category": "medicine",
+      "records": 159,
+      "eligible_records": 159,
+      "net_sales_php": "1136106.320000"
+    },
+    {
+      "month": "2020-04",
+      "product_category": "non_medical",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "34000.000000"
+    },
+    {
+      "month": "2020-04",
+      "product_category": "unclassified",
+      "records": 26,
+      "eligible_records": 26,
+      "net_sales_php": "186900.000000"
+    },
+    {
+      "month": "2020-05",
+      "product_category": "medical_equipment",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "1080125.000000"
+    },
+    {
+      "month": "2020-05",
+      "product_category": "medical_supply",
+      "records": 67,
+      "eligible_records": 67,
+      "net_sales_php": "1802111.400000"
+    },
+    {
+      "month": "2020-05",
+      "product_category": "medicine",
+      "records": 294,
+      "eligible_records": 294,
+      "net_sales_php": "7122527.400000"
+    },
+    {
+      "month": "2020-05",
+      "product_category": "non_medical",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "2340.000000"
+    },
+    {
+      "month": "2020-05",
+      "product_category": "unclassified",
+      "records": 35,
+      "eligible_records": 35,
+      "net_sales_php": "479705.500000"
+    },
+    {
+      "month": "2020-06",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "3600.000000"
+    },
+    {
+      "month": "2020-06",
+      "product_category": "medical_supply",
+      "records": 31,
+      "eligible_records": 31,
+      "net_sales_php": "507752.090000"
+    },
+    {
+      "month": "2020-06",
+      "product_category": "medicine",
+      "records": 239,
+      "eligible_records": 239,
+      "net_sales_php": "3121175.020000"
+    },
+    {
+      "month": "2020-06",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "194669.980000"
+    },
+    {
+      "month": "2020-06",
+      "product_category": "unclassified",
+      "records": 48,
+      "eligible_records": 48,
+      "net_sales_php": "644351.660000"
+    },
+    {
+      "month": "2020-07",
+      "product_category": "medical_equipment",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "74056.600000"
+    },
+    {
+      "month": "2020-07",
+      "product_category": "medical_supply",
+      "records": 32,
+      "eligible_records": 32,
+      "net_sales_php": "270073.200000"
+    },
+    {
+      "month": "2020-07",
+      "product_category": "medicine",
+      "records": 113,
+      "eligible_records": 113,
+      "net_sales_php": "1111995.010000"
+    },
+    {
+      "month": "2020-07",
+      "product_category": "non_medical",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "13050.000000"
+    },
+    {
+      "month": "2020-07",
+      "product_category": "unclassified",
+      "records": 16,
+      "eligible_records": 16,
+      "net_sales_php": "84813.000000"
+    },
+    {
+      "month": "2020-08",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "148100.000000"
+    },
+    {
+      "month": "2020-08",
+      "product_category": "medical_supply",
+      "records": 26,
+      "eligible_records": 26,
+      "net_sales_php": "458969.040000"
+    },
+    {
+      "month": "2020-08",
+      "product_category": "medicine",
+      "records": 209,
+      "eligible_records": 207,
+      "net_sales_php": "2223963.750000"
+    },
+    {
+      "month": "2020-08",
+      "product_category": "non_medical",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "45200.000000"
+    },
+    {
+      "month": "2020-08",
+      "product_category": "unclassified",
+      "records": 24,
+      "eligible_records": 24,
+      "net_sales_php": "106878.000000"
+    },
+    {
+      "month": "2020-09",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "394500.000000"
+    },
+    {
+      "month": "2020-09",
+      "product_category": "medical_supply",
+      "records": 19,
+      "eligible_records": 19,
+      "net_sales_php": "303778.400000"
+    },
+    {
+      "month": "2020-09",
+      "product_category": "medicine",
+      "records": 125,
+      "eligible_records": 125,
+      "net_sales_php": "943510.970000"
+    },
+    {
+      "month": "2020-09",
+      "product_category": "non_medical",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "336050.000000"
+    },
+    {
+      "month": "2020-09",
+      "product_category": "unclassified",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "124793.900000"
+    },
+    {
+      "month": "2020-10",
+      "product_category": "medical_supply",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "41973.500000"
+    },
+    {
+      "month": "2020-10",
+      "product_category": "medicine",
+      "records": 365,
+      "eligible_records": 365,
+      "net_sales_php": "2280487.360000"
+    },
+    {
+      "month": "2020-10",
+      "product_category": "non_medical",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "26980.000000"
+    },
+    {
+      "month": "2020-10",
+      "product_category": "unclassified",
+      "records": 45,
+      "eligible_records": 45,
+      "net_sales_php": "120107.260000"
+    },
+    {
+      "month": "2020-11",
+      "product_category": "medical_supply",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "754455.520000"
+    },
+    {
+      "month": "2020-11",
+      "product_category": "medicine",
+      "records": 199,
+      "eligible_records": 199,
+      "net_sales_php": "3032255.100000"
+    },
+    {
+      "month": "2020-11",
+      "product_category": "non_medical",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "881080.000000"
+    },
+    {
+      "month": "2020-11",
+      "product_category": "unclassified",
+      "records": 25,
+      "eligible_records": 25,
+      "net_sales_php": "203142.500000"
+    },
+    {
+      "month": "2020-12",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "180000.000000"
+    },
+    {
+      "month": "2020-12",
+      "product_category": "medical_supply",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "50758.280000"
+    },
+    {
+      "month": "2020-12",
+      "product_category": "medicine",
+      "records": 166,
+      "eligible_records": 166,
+      "net_sales_php": "2893721.740000"
+    },
+    {
+      "month": "2020-12",
+      "product_category": "non_medical",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "38000.000000"
+    },
+    {
+      "month": "2020-12",
+      "product_category": "unclassified",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "608533.000000"
+    },
+    {
+      "month": "2021-01",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "621892.000000"
+    },
+    {
+      "month": "2021-01",
+      "product_category": "medical_supply",
+      "records": 47,
+      "eligible_records": 47,
+      "net_sales_php": "1146002.830000"
+    },
+    {
+      "month": "2021-01",
+      "product_category": "medicine",
+      "records": 181,
+      "eligible_records": 181,
+      "net_sales_php": "3381601.420000"
+    },
+    {
+      "month": "2021-01",
+      "product_category": "non_medical",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "39140.000000"
+    },
+    {
+      "month": "2021-01",
+      "product_category": "unclassified",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "175744.000000"
+    },
+    {
+      "month": "2021-02",
+      "product_category": "medical_supply",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "959465.940000"
+    },
+    {
+      "month": "2021-02",
+      "product_category": "medicine",
+      "records": 174,
+      "eligible_records": 171,
+      "net_sales_php": "1942548.700000"
+    },
+    {
+      "month": "2021-02",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "710180.000000"
+    },
+    {
+      "month": "2021-02",
+      "product_category": "unclassified",
+      "records": 21,
+      "eligible_records": 20,
+      "net_sales_php": "70287.500000"
+    },
+    {
+      "month": "2021-03",
+      "product_category": "medical_supply",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "56593.040000"
+    },
+    {
+      "month": "2021-03",
+      "product_category": "medicine",
+      "records": 170,
+      "eligible_records": 169,
+      "net_sales_php": "2130204.680000"
+    },
+    {
+      "month": "2021-03",
+      "product_category": "non_medical",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "38000.000000"
+    },
+    {
+      "month": "2021-03",
+      "product_category": "unclassified",
+      "records": 22,
+      "eligible_records": 22,
+      "net_sales_php": "93563.000000"
+    },
+    {
+      "month": "2021-04",
+      "product_category": "medical_supply",
+      "records": 26,
+      "eligible_records": 26,
+      "net_sales_php": "876581.950000"
+    },
+    {
+      "month": "2021-04",
+      "product_category": "medicine",
+      "records": 191,
+      "eligible_records": 191,
+      "net_sales_php": "3762255.850000"
+    },
+    {
+      "month": "2021-04",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "69000.000000"
+    },
+    {
+      "month": "2021-04",
+      "product_category": "unclassified",
+      "records": 33,
+      "eligible_records": 33,
+      "net_sales_php": "221062.000000"
+    },
+    {
+      "month": "2021-05",
+      "product_category": "medical_supply",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "205742.200000"
+    },
+    {
+      "month": "2021-05",
+      "product_category": "medicine",
+      "records": 130,
+      "eligible_records": 130,
+      "net_sales_php": "1324259.110000"
+    },
+    {
+      "month": "2021-05",
+      "product_category": "non_medical",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "408604.500000"
+    },
+    {
+      "month": "2021-05",
+      "product_category": "unclassified",
+      "records": 25,
+      "eligible_records": 25,
+      "net_sales_php": "74311.020000"
+    },
+    {
+      "month": "2021-06",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "744443.940000"
+    },
+    {
+      "month": "2021-06",
+      "product_category": "medical_supply",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "51717.540000"
+    },
+    {
+      "month": "2021-06",
+      "product_category": "medicine",
+      "records": 195,
+      "eligible_records": 194,
+      "net_sales_php": "2474760.600000"
+    },
+    {
+      "month": "2021-06",
+      "product_category": "non_medical",
+      "records": 15,
+      "eligible_records": 15,
+      "net_sales_php": "1661377.880000"
+    },
+    {
+      "month": "2021-06",
+      "product_category": "unclassified",
+      "records": 28,
+      "eligible_records": 28,
+      "net_sales_php": "293198.240000"
+    },
+    {
+      "month": "2021-07",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "65000.000000"
+    },
+    {
+      "month": "2021-07",
+      "product_category": "medical_supply",
+      "records": 41,
+      "eligible_records": 41,
+      "net_sales_php": "2191631.020000"
+    },
+    {
+      "month": "2021-07",
+      "product_category": "medicine",
+      "records": 252,
+      "eligible_records": 252,
+      "net_sales_php": "6517603.730000"
+    },
+    {
+      "month": "2021-07",
+      "product_category": "non_medical",
+      "records": 15,
+      "eligible_records": 15,
+      "net_sales_php": "193246.680000"
+    },
+    {
+      "month": "2021-07",
+      "product_category": "unclassified",
+      "records": 36,
+      "eligible_records": 36,
+      "net_sales_php": "606178.900000"
+    },
+    {
+      "month": "2021-08",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "67000.000000"
+    },
+    {
+      "month": "2021-08",
+      "product_category": "medical_supply",
+      "records": 58,
+      "eligible_records": 58,
+      "net_sales_php": "5223728.410000"
+    },
+    {
+      "month": "2021-08",
+      "product_category": "medicine",
+      "records": 203,
+      "eligible_records": 203,
+      "net_sales_php": "3277460.120000"
+    },
+    {
+      "month": "2021-08",
+      "product_category": "non_medical",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "1336965.000000"
+    },
+    {
+      "month": "2021-08",
+      "product_category": "unclassified",
+      "records": 30,
+      "eligible_records": 30,
+      "net_sales_php": "628586.000000"
+    },
+    {
+      "month": "2021-09",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "61316.110000"
+    },
+    {
+      "month": "2021-09",
+      "product_category": "medical_supply",
+      "records": 42,
+      "eligible_records": 42,
+      "net_sales_php": "2833284.070000"
+    },
+    {
+      "month": "2021-09",
+      "product_category": "medicine",
+      "records": 201,
+      "eligible_records": 201,
+      "net_sales_php": "4333537.700000"
+    },
+    {
+      "month": "2021-09",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "58575.000000"
+    },
+    {
+      "month": "2021-09",
+      "product_category": "unclassified",
+      "records": 32,
+      "eligible_records": 32,
+      "net_sales_php": "1000346.720000"
+    },
+    {
+      "month": "2021-10",
+      "product_category": "medical_equipment",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "55170.000000"
+    },
+    {
+      "month": "2021-10",
+      "product_category": "medical_supply",
+      "records": 53,
+      "eligible_records": 53,
+      "net_sales_php": "2408534.480000"
+    },
+    {
+      "month": "2021-10",
+      "product_category": "medicine",
+      "records": 264,
+      "eligible_records": 264,
+      "net_sales_php": "10991234.160000"
+    },
+    {
+      "month": "2021-10",
+      "product_category": "non_medical",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "1347217.000000"
+    },
+    {
+      "month": "2021-10",
+      "product_category": "unclassified",
+      "records": 39,
+      "eligible_records": 39,
+      "net_sales_php": "477448.000000"
+    },
+    {
+      "month": "2021-11",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "6750.000000"
+    },
+    {
+      "month": "2021-11",
+      "product_category": "medical_supply",
+      "records": 50,
+      "eligible_records": 50,
+      "net_sales_php": "782663.040000"
+    },
+    {
+      "month": "2021-11",
+      "product_category": "medicine",
+      "records": 396,
+      "eligible_records": 396,
+      "net_sales_php": "5566391.100000"
+    },
+    {
+      "month": "2021-11",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "61375.000000"
+    },
+    {
+      "month": "2021-11",
+      "product_category": "unclassified",
+      "records": 47,
+      "eligible_records": 47,
+      "net_sales_php": "296624.900000"
+    },
+    {
+      "month": "2021-12",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "840.000000"
+    },
+    {
+      "month": "2021-12",
+      "product_category": "medical_supply",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "20725.200000"
+    },
+    {
+      "month": "2021-12",
+      "product_category": "medicine",
+      "records": 182,
+      "eligible_records": 182,
+      "net_sales_php": "3734417.400000"
+    },
+    {
+      "month": "2021-12",
+      "product_category": "non_medical",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "13000.000000"
+    },
+    {
+      "month": "2021-12",
+      "product_category": "unclassified",
+      "records": 24,
+      "eligible_records": 24,
+      "net_sales_php": "170818.580000"
+    },
+    {
+      "month": "2022-01",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "34500.000000"
+    },
+    {
+      "month": "2022-01",
+      "product_category": "medical_supply",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "399074.040000"
+    },
+    {
+      "month": "2022-01",
+      "product_category": "medicine",
+      "records": 299,
+      "eligible_records": 299,
+      "net_sales_php": "4543931.190000"
+    },
+    {
+      "month": "2022-01",
+      "product_category": "non_medical",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "138932.500000"
+    },
+    {
+      "month": "2022-01",
+      "product_category": "unclassified",
+      "records": 39,
+      "eligible_records": 39,
+      "net_sales_php": "154396.020000"
+    },
+    {
+      "month": "2022-02",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "67761.500000"
+    },
+    {
+      "month": "2022-02",
+      "product_category": "medical_supply",
+      "records": 67,
+      "eligible_records": 67,
+      "net_sales_php": "3532913.900000"
+    },
+    {
+      "month": "2022-02",
+      "product_category": "medicine",
+      "records": 312,
+      "eligible_records": 311,
+      "net_sales_php": "4340584.070000"
+    },
+    {
+      "month": "2022-02",
+      "product_category": "non_medical",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "2014068.730000"
+    },
+    {
+      "month": "2022-02",
+      "product_category": "unclassified",
+      "records": 49,
+      "eligible_records": 49,
+      "net_sales_php": "613368.890000"
+    },
+    {
+      "month": "2022-03",
+      "product_category": "medical_equipment",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "327156.000000"
+    },
+    {
+      "month": "2022-03",
+      "product_category": "medical_supply",
+      "records": 27,
+      "eligible_records": 27,
+      "net_sales_php": "1659570.620000"
+    },
+    {
+      "month": "2022-03",
+      "product_category": "medicine",
+      "records": 227,
+      "eligible_records": 227,
+      "net_sales_php": "3595382.600000"
+    },
+    {
+      "month": "2022-03",
+      "product_category": "non_medical",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "56043.420000"
+    },
+    {
+      "month": "2022-03",
+      "product_category": "unclassified",
+      "records": 27,
+      "eligible_records": 27,
+      "net_sales_php": "153384.990000"
+    },
+    {
+      "month": "2022-04",
+      "product_category": "medical_supply",
+      "records": 39,
+      "eligible_records": 39,
+      "net_sales_php": "1006479.800000"
+    },
+    {
+      "month": "2022-04",
+      "product_category": "medicine",
+      "records": 239,
+      "eligible_records": 238,
+      "net_sales_php": "4330069.410000"
+    },
+    {
+      "month": "2022-04",
+      "product_category": "non_medical",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "27170.000000"
+    },
+    {
+      "month": "2022-04",
+      "product_category": "unclassified",
+      "records": 32,
+      "eligible_records": 32,
+      "net_sales_php": "275170.500000"
+    },
+    {
+      "month": "2022-05",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "126220.000000"
+    },
+    {
+      "month": "2022-05",
+      "product_category": "medical_supply",
+      "records": 54,
+      "eligible_records": 54,
+      "net_sales_php": "827649.000000"
+    },
+    {
+      "month": "2022-05",
+      "product_category": "medicine",
+      "records": 223,
+      "eligible_records": 223,
+      "net_sales_php": "2633572.320000"
+    },
+    {
+      "month": "2022-05",
+      "product_category": "non_medical",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "127090.000000"
+    },
+    {
+      "month": "2022-05",
+      "product_category": "unclassified",
+      "records": 31,
+      "eligible_records": 31,
+      "net_sales_php": "157047.700000"
+    },
+    {
+      "month": "2022-06",
+      "product_category": "medical_equipment",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "611320.000000"
+    },
+    {
+      "month": "2022-06",
+      "product_category": "medical_supply",
+      "records": 99,
+      "eligible_records": 99,
+      "net_sales_php": "1410925.680000"
+    },
+    {
+      "month": "2022-06",
+      "product_category": "medicine",
+      "records": 292,
+      "eligible_records": 292,
+      "net_sales_php": "6530464.350000"
+    },
+    {
+      "month": "2022-06",
+      "product_category": "non_medical",
+      "records": 44,
+      "eligible_records": 44,
+      "net_sales_php": "1150932.000000"
+    },
+    {
+      "month": "2022-06",
+      "product_category": "unclassified",
+      "records": 49,
+      "eligible_records": 49,
+      "net_sales_php": "646579.000000"
+    },
+    {
+      "month": "2022-07",
+      "product_category": "medical_equipment",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "252425.000000"
+    },
+    {
+      "month": "2022-07",
+      "product_category": "medical_supply",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "93520.160000"
+    },
+    {
+      "month": "2022-07",
+      "product_category": "medicine",
+      "records": 230,
+      "eligible_records": 230,
+      "net_sales_php": "2551289.770000"
+    },
+    {
+      "month": "2022-07",
+      "product_category": "non_medical",
+      "records": 9,
+      "eligible_records": 9,
+      "net_sales_php": "52140.000000"
+    },
+    {
+      "month": "2022-07",
+      "product_category": "unclassified",
+      "records": 28,
+      "eligible_records": 28,
+      "net_sales_php": "100547.500000"
+    },
+    {
+      "month": "2022-08",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "335796.000000"
+    },
+    {
+      "month": "2022-08",
+      "product_category": "medical_supply",
+      "records": 28,
+      "eligible_records": 28,
+      "net_sales_php": "71853.100000"
+    },
+    {
+      "month": "2022-08",
+      "product_category": "medicine",
+      "records": 136,
+      "eligible_records": 136,
+      "net_sales_php": "1593015.020000"
+    },
+    {
+      "month": "2022-08",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "53170.000000"
+    },
+    {
+      "month": "2022-08",
+      "product_category": "unclassified",
+      "records": 19,
+      "eligible_records": 19,
+      "net_sales_php": "84691.000000"
+    },
+    {
+      "month": "2022-09",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "16750.000000"
+    },
+    {
+      "month": "2022-09",
+      "product_category": "medical_supply",
+      "records": 50,
+      "eligible_records": 50,
+      "net_sales_php": "1010495.640000"
+    },
+    {
+      "month": "2022-09",
+      "product_category": "medicine",
+      "records": 292,
+      "eligible_records": 292,
+      "net_sales_php": "4477257.700000"
+    },
+    {
+      "month": "2022-09",
+      "product_category": "non_medical",
+      "records": 37,
+      "eligible_records": 36,
+      "net_sales_php": "365651.200000"
+    },
+    {
+      "month": "2022-09",
+      "product_category": "unclassified",
+      "records": 35,
+      "eligible_records": 35,
+      "net_sales_php": "628816.000000"
+    },
+    {
+      "month": "2022-10",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "480.000000"
+    },
+    {
+      "month": "2022-10",
+      "product_category": "medical_supply",
+      "records": 28,
+      "eligible_records": 28,
+      "net_sales_php": "91313.620000"
+    },
+    {
+      "month": "2022-10",
+      "product_category": "medicine",
+      "records": 218,
+      "eligible_records": 218,
+      "net_sales_php": "2345921.860000"
+    },
+    {
+      "month": "2022-10",
+      "product_category": "non_medical",
+      "records": 12,
+      "eligible_records": 11,
+      "net_sales_php": "212555.000000"
+    },
+    {
+      "month": "2022-10",
+      "product_category": "unclassified",
+      "records": 36,
+      "eligible_records": 36,
+      "net_sales_php": "137887.000000"
+    },
+    {
+      "month": "2022-11",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "3500.000000"
+    },
+    {
+      "month": "2022-11",
+      "product_category": "medical_supply",
+      "records": 48,
+      "eligible_records": 48,
+      "net_sales_php": "739541.480000"
+    },
+    {
+      "month": "2022-11",
+      "product_category": "medicine",
+      "records": 214,
+      "eligible_records": 210,
+      "net_sales_php": "2630485.150000"
+    },
+    {
+      "month": "2022-11",
+      "product_category": "non_medical",
+      "records": 19,
+      "eligible_records": 18,
+      "net_sales_php": "148163.000000"
+    },
+    {
+      "month": "2022-11",
+      "product_category": "unclassified",
+      "records": 22,
+      "eligible_records": 21,
+      "net_sales_php": "120502.000000"
+    },
+    {
+      "month": "2022-12",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "410000.000000"
+    },
+    {
+      "month": "2022-12",
+      "product_category": "medical_supply",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "121031.600000"
+    },
+    {
+      "month": "2022-12",
+      "product_category": "medicine",
+      "records": 172,
+      "eligible_records": 172,
+      "net_sales_php": "2544503.010000"
+    },
+    {
+      "month": "2022-12",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "443034.000000"
+    },
+    {
+      "month": "2022-12",
+      "product_category": "unclassified",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "106896.000000"
+    },
+    {
+      "month": "2023-01",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "155264.000000"
+    },
+    {
+      "month": "2023-01",
+      "product_category": "medical_supply",
+      "records": 85,
+      "eligible_records": 85,
+      "net_sales_php": "1797367.000000"
+    },
+    {
+      "month": "2023-01",
+      "product_category": "medicine",
+      "records": 258,
+      "eligible_records": 246,
+      "net_sales_php": "5437442.000000"
+    },
+    {
+      "month": "2023-01",
+      "product_category": "non_medical",
+      "records": 67,
+      "eligible_records": 67,
+      "net_sales_php": "334711.000000"
+    },
+    {
+      "month": "2023-01",
+      "product_category": "unclassified",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "119767.200000"
+    },
+    {
+      "month": "2023-02",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "56950.000000"
+    },
+    {
+      "month": "2023-02",
+      "product_category": "medical_supply",
+      "records": 204,
+      "eligible_records": 204,
+      "net_sales_php": "3693644.000000"
+    },
+    {
+      "month": "2023-02",
+      "product_category": "medicine",
+      "records": 477,
+      "eligible_records": 477,
+      "net_sales_php": "9095218.180000"
+    },
+    {
+      "month": "2023-02",
+      "product_category": "non_medical",
+      "records": 9,
+      "eligible_records": 9,
+      "net_sales_php": "244420.000000"
+    },
+    {
+      "month": "2023-02",
+      "product_category": "unclassified",
+      "records": 60,
+      "eligible_records": 60,
+      "net_sales_php": "703846.000000"
+    },
+    {
+      "month": "2023-03",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "6580.000000"
+    },
+    {
+      "month": "2023-03",
+      "product_category": "medical_supply",
+      "records": 129,
+      "eligible_records": 129,
+      "net_sales_php": "578314.000000"
+    },
+    {
+      "month": "2023-03",
+      "product_category": "medicine",
+      "records": 173,
+      "eligible_records": 173,
+      "net_sales_php": "1587510.120000"
+    },
+    {
+      "month": "2023-03",
+      "product_category": "non_medical",
+      "records": 28,
+      "eligible_records": 28,
+      "net_sales_php": "74385.000000"
+    },
+    {
+      "month": "2023-03",
+      "product_category": "unclassified",
+      "records": 25,
+      "eligible_records": 25,
+      "net_sales_php": "97957.320000"
+    },
+    {
+      "month": "2023-04",
+      "product_category": "medical_equipment",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "112100.000000"
+    },
+    {
+      "month": "2023-04",
+      "product_category": "medical_supply",
+      "records": 22,
+      "eligible_records": 21,
+      "net_sales_php": "348550.000000"
+    },
+    {
+      "month": "2023-04",
+      "product_category": "medicine",
+      "records": 115,
+      "eligible_records": 114,
+      "net_sales_php": "601182.950000"
+    },
+    {
+      "month": "2023-04",
+      "product_category": "non_medical",
+      "records": 57,
+      "eligible_records": 57,
+      "net_sales_php": "370920.000000"
+    },
+    {
+      "month": "2023-04",
+      "product_category": "unclassified",
+      "records": 16,
+      "eligible_records": 16,
+      "net_sales_php": "126850.000000"
+    },
+    {
+      "month": "2023-05",
+      "product_category": "medical_equipment",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "85151.000000"
+    },
+    {
+      "month": "2023-05",
+      "product_category": "medical_supply",
+      "records": 143,
+      "eligible_records": 143,
+      "net_sales_php": "1498130.000000"
+    },
+    {
+      "month": "2023-05",
+      "product_category": "medicine",
+      "records": 313,
+      "eligible_records": 312,
+      "net_sales_php": "9046787.300000"
+    },
+    {
+      "month": "2023-05",
+      "product_category": "non_medical",
+      "records": 119,
+      "eligible_records": 119,
+      "net_sales_php": "1566780.000000"
+    },
+    {
+      "month": "2023-05",
+      "product_category": "unclassified",
+      "records": 38,
+      "eligible_records": 38,
+      "net_sales_php": "2340520.000000"
+    },
+    {
+      "month": "2023-06",
+      "product_category": "medical_equipment",
+      "records": 32,
+      "eligible_records": 18,
+      "net_sales_php": "219402.000000"
+    },
+    {
+      "month": "2023-06",
+      "product_category": "medical_supply",
+      "records": 247,
+      "eligible_records": 128,
+      "net_sales_php": "610820.300000"
+    },
+    {
+      "month": "2023-06",
+      "product_category": "medicine",
+      "records": 949,
+      "eligible_records": 490,
+      "net_sales_php": "5255284.860000"
+    },
+    {
+      "month": "2023-06",
+      "product_category": "non_medical",
+      "records": 125,
+      "eligible_records": 114,
+      "net_sales_php": "508945.000000"
+    },
+    {
+      "month": "2023-06",
+      "product_category": "unclassified",
+      "records": 102,
+      "eligible_records": 43,
+      "net_sales_php": "316483.070000"
+    },
+    {
+      "month": "2023-07",
+      "product_category": "medical_equipment",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "74976.000000"
+    },
+    {
+      "month": "2023-07",
+      "product_category": "medical_supply",
+      "records": 70,
+      "eligible_records": 70,
+      "net_sales_php": "768479.000000"
+    },
+    {
+      "month": "2023-07",
+      "product_category": "medicine",
+      "records": 181,
+      "eligible_records": 169,
+      "net_sales_php": "907133.500000"
+    },
+    {
+      "month": "2023-07",
+      "product_category": "non_medical",
+      "records": 19,
+      "eligible_records": 18,
+      "net_sales_php": "409319.000000"
+    },
+    {
+      "month": "2023-07",
+      "product_category": "unclassified",
+      "records": 20,
+      "eligible_records": 16,
+      "net_sales_php": "177171.000000"
+    },
+    {
+      "month": "2023-08",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "6800.000000"
+    },
+    {
+      "month": "2023-08",
+      "product_category": "medical_supply",
+      "records": 66,
+      "eligible_records": 66,
+      "net_sales_php": "506368.000000"
+    },
+    {
+      "month": "2023-08",
+      "product_category": "medicine",
+      "records": 252,
+      "eligible_records": 252,
+      "net_sales_php": "1628632.900000"
+    },
+    {
+      "month": "2023-08",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "101282.000000"
+    },
+    {
+      "month": "2023-08",
+      "product_category": "unclassified",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "344944.000000"
+    },
+    {
+      "month": "2023-09",
+      "product_category": "medical_equipment",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "80650.000000"
+    },
+    {
+      "month": "2023-09",
+      "product_category": "medical_supply",
+      "records": 73,
+      "eligible_records": 72,
+      "net_sales_php": "232631.000000"
+    },
+    {
+      "month": "2023-09",
+      "product_category": "medicine",
+      "records": 135,
+      "eligible_records": 131,
+      "net_sales_php": "4086858.600000"
+    },
+    {
+      "month": "2023-09",
+      "product_category": "non_medical",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "409635.000000"
+    },
+    {
+      "month": "2023-09",
+      "product_category": "unclassified",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "219886.000000"
+    },
+    {
+      "month": "2023-10",
+      "product_category": "medical_equipment",
+      "records": 4,
+      "eligible_records": 4,
+      "net_sales_php": "514844.000000"
+    },
+    {
+      "month": "2023-10",
+      "product_category": "medical_supply",
+      "records": 44,
+      "eligible_records": 44,
+      "net_sales_php": "420831.000000"
+    },
+    {
+      "month": "2023-10",
+      "product_category": "medicine",
+      "records": 167,
+      "eligible_records": 167,
+      "net_sales_php": "1277785.400000"
+    },
+    {
+      "month": "2023-10",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "90205.000000"
+    },
+    {
+      "month": "2023-10",
+      "product_category": "unclassified",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "108095.000000"
+    },
+    {
+      "month": "2023-11",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "15960.000000"
+    },
+    {
+      "month": "2023-11",
+      "product_category": "medical_supply",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "230749.500000"
+    },
+    {
+      "month": "2023-11",
+      "product_category": "medicine",
+      "records": 168,
+      "eligible_records": 165,
+      "net_sales_php": "1426968.150000"
+    },
+    {
+      "month": "2023-11",
+      "product_category": "non_medical",
+      "records": 59,
+      "eligible_records": 45,
+      "net_sales_php": "270309.000000"
+    },
+    {
+      "month": "2023-11",
+      "product_category": "unclassified",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "31421.000000"
+    },
+    {
+      "month": "2023-12",
+      "product_category": "medical_supply",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "30418.000000"
+    },
+    {
+      "month": "2023-12",
+      "product_category": "medicine",
+      "records": 105,
+      "eligible_records": 105,
+      "net_sales_php": "803571.500000"
+    },
+    {
+      "month": "2023-12",
+      "product_category": "non_medical",
+      "records": 37,
+      "eligible_records": 37,
+      "net_sales_php": "47441.000000"
+    },
+    {
+      "month": "2023-12",
+      "product_category": "unclassified",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "14320.000000"
+    },
+    {
+      "month": "2024-01",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "24400.000000"
+    },
+    {
+      "month": "2024-01",
+      "product_category": "medical_supply",
+      "records": 22,
+      "eligible_records": 22,
+      "net_sales_php": "86217.120000"
+    },
+    {
+      "month": "2024-01",
+      "product_category": "medicine",
+      "records": 214,
+      "eligible_records": 214,
+      "net_sales_php": "1570275.570000"
+    },
+    {
+      "month": "2024-01",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "342941.940000"
+    },
+    {
+      "month": "2024-01",
+      "product_category": "unclassified",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "100367.240000"
+    },
+    {
+      "month": "2024-02",
+      "product_category": "medical_supply",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "49688.400000"
+    },
+    {
+      "month": "2024-02",
+      "product_category": "medicine",
+      "records": 144,
+      "eligible_records": 144,
+      "net_sales_php": "962726.100000"
+    },
+    {
+      "month": "2024-02",
+      "product_category": "non_medical",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "28009.940000"
+    },
+    {
+      "month": "2024-02",
+      "product_category": "unclassified",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "39339.970000"
+    },
+    {
+      "month": "2024-03",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "3812.500000"
+    },
+    {
+      "month": "2024-03",
+      "product_category": "medical_supply",
+      "records": 33,
+      "eligible_records": 33,
+      "net_sales_php": "91771.400000"
+    },
+    {
+      "month": "2024-03",
+      "product_category": "medicine",
+      "records": 260,
+      "eligible_records": 260,
+      "net_sales_php": "1687220.550000"
+    },
+    {
+      "month": "2024-03",
+      "product_category": "non_medical",
+      "records": 50,
+      "eligible_records": 50,
+      "net_sales_php": "180615.960000"
+    },
+    {
+      "month": "2024-03",
+      "product_category": "unclassified",
+      "records": 26,
+      "eligible_records": 26,
+      "net_sales_php": "96589.380000"
+    },
+    {
+      "month": "2024-04",
+      "product_category": "medical_supply",
+      "records": 18,
+      "eligible_records": 18,
+      "net_sales_php": "54980.900000"
+    },
+    {
+      "month": "2024-04",
+      "product_category": "medicine",
+      "records": 135,
+      "eligible_records": 135,
+      "net_sales_php": "1275708.690000"
+    },
+    {
+      "month": "2024-04",
+      "product_category": "non_medical",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "29209.960000"
+    },
+    {
+      "month": "2024-04",
+      "product_category": "unclassified",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "569617.470000"
+    },
+    {
+      "month": "2024-05",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "13500.000000"
+    },
+    {
+      "month": "2024-05",
+      "product_category": "medical_supply",
+      "records": 19,
+      "eligible_records": 19,
+      "net_sales_php": "97139.700000"
+    },
+    {
+      "month": "2024-05",
+      "product_category": "medicine",
+      "records": 187,
+      "eligible_records": 187,
+      "net_sales_php": "1612754.750000"
+    },
+    {
+      "month": "2024-05",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "41009.920000"
+    },
+    {
+      "month": "2024-05",
+      "product_category": "unclassified",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "83807.950000"
+    },
+    {
+      "month": "2024-06",
+      "product_category": "medical_equipment",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "40926.000000"
+    },
+    {
+      "month": "2024-06",
+      "product_category": "medical_supply",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "181201.100000"
+    },
+    {
+      "month": "2024-06",
+      "product_category": "medicine",
+      "records": 185,
+      "eligible_records": 185,
+      "net_sales_php": "5747704.370000"
+    },
+    {
+      "month": "2024-06",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "142232.940000"
+    },
+    {
+      "month": "2024-06",
+      "product_category": "unclassified",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "60143.750000"
+    },
+    {
+      "month": "2024-07",
+      "product_category": "medical_equipment",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "152661.000000"
+    },
+    {
+      "month": "2024-07",
+      "product_category": "medical_supply",
+      "records": 34,
+      "eligible_records": 34,
+      "net_sales_php": "226749.800000"
+    },
+    {
+      "month": "2024-07",
+      "product_category": "medicine",
+      "records": 173,
+      "eligible_records": 173,
+      "net_sales_php": "1147049.440000"
+    },
+    {
+      "month": "2024-07",
+      "product_category": "non_medical",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "403469.920000"
+    },
+    {
+      "month": "2024-07",
+      "product_category": "unclassified",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "589578.950000"
+    },
+    {
+      "month": "2024-08",
+      "product_category": "medical_supply",
+      "records": 19,
+      "eligible_records": 19,
+      "net_sales_php": "69446.740000"
+    },
+    {
+      "month": "2024-08",
+      "product_category": "medicine",
+      "records": 193,
+      "eligible_records": 193,
+      "net_sales_php": "2214479.960000"
+    },
+    {
+      "month": "2024-08",
+      "product_category": "non_medical",
+      "records": 13,
+      "eligible_records": 13,
+      "net_sales_php": "297184.920000"
+    },
+    {
+      "month": "2024-08",
+      "product_category": "unclassified",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "154506.460000"
+    },
+    {
+      "month": "2024-09",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "10000.000000"
+    },
+    {
+      "month": "2024-09",
+      "product_category": "medical_supply",
+      "records": 18,
+      "eligible_records": 18,
+      "net_sales_php": "145182.000000"
+    },
+    {
+      "month": "2024-09",
+      "product_category": "medicine",
+      "records": 154,
+      "eligible_records": 154,
+      "net_sales_php": "1680479.120000"
+    },
+    {
+      "month": "2024-09",
+      "product_category": "non_medical",
+      "records": 9,
+      "eligible_records": 9,
+      "net_sales_php": "41492.440000"
+    },
+    {
+      "month": "2024-09",
+      "product_category": "unclassified",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "58158.010000"
+    },
+    {
+      "month": "2024-10",
+      "product_category": "medical_supply",
+      "records": 15,
+      "eligible_records": 15,
+      "net_sales_php": "86222.900000"
+    },
+    {
+      "month": "2024-10",
+      "product_category": "medicine",
+      "records": 184,
+      "eligible_records": 184,
+      "net_sales_php": "1167849.450000"
+    },
+    {
+      "month": "2024-10",
+      "product_category": "non_medical",
+      "records": 9,
+      "eligible_records": 9,
+      "net_sales_php": "56654.920000"
+    },
+    {
+      "month": "2024-10",
+      "product_category": "unclassified",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "94403.960000"
+    },
+    {
+      "month": "2024-11",
+      "product_category": "medical_supply",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "18125.000000"
+    },
+    {
+      "month": "2024-11",
+      "product_category": "medicine",
+      "records": 127,
+      "eligible_records": 127,
+      "net_sales_php": "941718.060000"
+    },
+    {
+      "month": "2024-11",
+      "product_category": "non_medical",
+      "records": 9,
+      "eligible_records": 9,
+      "net_sales_php": "34509.960000"
+    },
+    {
+      "month": "2024-11",
+      "product_category": "unclassified",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "94126.980000"
+    },
+    {
+      "month": "2024-12",
+      "product_category": "medical_equipment",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "284551.000000"
+    },
+    {
+      "month": "2024-12",
+      "product_category": "medical_supply",
+      "records": 31,
+      "eligible_records": 31,
+      "net_sales_php": "1095323.900000"
+    },
+    {
+      "month": "2024-12",
+      "product_category": "medicine",
+      "records": 115,
+      "eligible_records": 115,
+      "net_sales_php": "2036174.360000"
+    },
+    {
+      "month": "2024-12",
+      "product_category": "non_medical",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "40758.940000"
+    },
+    {
+      "month": "2024-12",
+      "product_category": "unclassified",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "113929.960000"
+    },
+    {
+      "month": "2025-01",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "13500.000000"
+    },
+    {
+      "month": "2025-01",
+      "product_category": "medical_supply",
+      "records": 26,
+      "eligible_records": 26,
+      "net_sales_php": "975280.400000"
+    },
+    {
+      "month": "2025-01",
+      "product_category": "medicine",
+      "records": 158,
+      "eligible_records": 158,
+      "net_sales_php": "1580630.480000"
+    },
+    {
+      "month": "2025-01",
+      "product_category": "non_medical",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "44724.940000"
+    },
+    {
+      "month": "2025-01",
+      "product_category": "unclassified",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "123376.360000"
+    },
+    {
+      "month": "2025-02",
+      "product_category": "medical_supply",
+      "records": 42,
+      "eligible_records": 42,
+      "net_sales_php": "892280.340000"
+    },
+    {
+      "month": "2025-02",
+      "product_category": "medicine",
+      "records": 259,
+      "eligible_records": 259,
+      "net_sales_php": "7362168.040000"
+    },
+    {
+      "month": "2025-02",
+      "product_category": "non_medical",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "150069.960000"
+    },
+    {
+      "month": "2025-02",
+      "product_category": "unclassified",
+      "records": 22,
+      "eligible_records": 22,
+      "net_sales_php": "491183.980000"
+    },
+    {
+      "month": "2025-03",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "26000.000000"
+    },
+    {
+      "month": "2025-03",
+      "product_category": "medical_supply",
+      "records": 27,
+      "eligible_records": 27,
+      "net_sales_php": "277801.200000"
+    },
+    {
+      "month": "2025-03",
+      "product_category": "medicine",
+      "records": 174,
+      "eligible_records": 174,
+      "net_sales_php": "1561329.960000"
+    },
+    {
+      "month": "2025-03",
+      "product_category": "non_medical",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "48473.980000"
+    },
+    {
+      "month": "2025-03",
+      "product_category": "unclassified",
+      "records": 18,
+      "eligible_records": 18,
+      "net_sales_php": "69363.360000"
+    },
+    {
+      "month": "2025-04",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "64000.000000"
+    },
+    {
+      "month": "2025-04",
+      "product_category": "medical_supply",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "35936.000000"
+    },
+    {
+      "month": "2025-04",
+      "product_category": "medicine",
+      "records": 154,
+      "eligible_records": 154,
+      "net_sales_php": "4212865.710000"
+    },
+    {
+      "month": "2025-04",
+      "product_category": "non_medical",
+      "records": 5,
+      "eligible_records": 5,
+      "net_sales_php": "21344.980000"
+    },
+    {
+      "month": "2025-04",
+      "product_category": "unclassified",
+      "records": 16,
+      "eligible_records": 16,
+      "net_sales_php": "105337.180000"
+    },
+    {
+      "month": "2025-05",
+      "product_category": "medical_equipment",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "659765.000000"
+    },
+    {
+      "month": "2025-05",
+      "product_category": "medical_supply",
+      "records": 19,
+      "eligible_records": 19,
+      "net_sales_php": "93831.700000"
+    },
+    {
+      "month": "2025-05",
+      "product_category": "medicine",
+      "records": 123,
+      "eligible_records": 123,
+      "net_sales_php": "6061812.030000"
+    },
+    {
+      "month": "2025-05",
+      "product_category": "non_medical",
+      "records": 15,
+      "eligible_records": 15,
+      "net_sales_php": "414959.960000"
+    },
+    {
+      "month": "2025-05",
+      "product_category": "unclassified",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "768949.960000"
+    },
+    {
+      "month": "2025-06",
+      "product_category": "medical_supply",
+      "records": 68,
+      "eligible_records": 68,
+      "net_sales_php": "1421560.140000"
+    },
+    {
+      "month": "2025-06",
+      "product_category": "medicine",
+      "records": 359,
+      "eligible_records": 359,
+      "net_sales_php": "9776323.400000"
+    },
+    {
+      "month": "2025-06",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "41554.940000"
+    },
+    {
+      "month": "2025-06",
+      "product_category": "unclassified",
+      "records": 38,
+      "eligible_records": 38,
+      "net_sales_php": "1263519.750000"
+    },
+    {
+      "month": "2025-07",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "5000.000000"
+    },
+    {
+      "month": "2025-07",
+      "product_category": "medical_supply",
+      "records": 13,
+      "eligible_records": 13,
+      "net_sales_php": "82377.700000"
+    },
+    {
+      "month": "2025-07",
+      "product_category": "medicine",
+      "records": 169,
+      "eligible_records": 169,
+      "net_sales_php": "3104503.640000"
+    },
+    {
+      "month": "2025-07",
+      "product_category": "non_medical",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "46781.940000"
+    },
+    {
+      "month": "2025-07",
+      "product_category": "unclassified",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "161723.530000"
+    },
+    {
+      "month": "2025-08",
+      "product_category": "medical_equipment",
+      "records": 3,
+      "eligible_records": 3,
+      "net_sales_php": "218705.000000"
+    },
+    {
+      "month": "2025-08",
+      "product_category": "medical_supply",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "63433.200000"
+    },
+    {
+      "month": "2025-08",
+      "product_category": "medicine",
+      "records": 176,
+      "eligible_records": 176,
+      "net_sales_php": "5907171.710000"
+    },
+    {
+      "month": "2025-08",
+      "product_category": "non_medical",
+      "records": 10,
+      "eligible_records": 10,
+      "net_sales_php": "43126.940000"
+    },
+    {
+      "month": "2025-08",
+      "product_category": "unclassified",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "126825.960000"
+    },
+    {
+      "month": "2025-09",
+      "product_category": "medical_supply",
+      "records": 81,
+      "eligible_records": 81,
+      "net_sales_php": "3383295.560000"
+    },
+    {
+      "month": "2025-09",
+      "product_category": "medicine",
+      "records": 363,
+      "eligible_records": 363,
+      "net_sales_php": "12298665.380000"
+    },
+    {
+      "month": "2025-09",
+      "product_category": "non_medical",
+      "records": 6,
+      "eligible_records": 6,
+      "net_sales_php": "25709.980000"
+    },
+    {
+      "month": "2025-09",
+      "product_category": "unclassified",
+      "records": 27,
+      "eligible_records": 27,
+      "net_sales_php": "474608.850000"
+    },
+    {
+      "month": "2025-10",
+      "product_category": "medical_equipment",
+      "records": 16,
+      "eligible_records": 16,
+      "net_sales_php": "822930.000000"
+    },
+    {
+      "month": "2025-10",
+      "product_category": "medical_supply",
+      "records": 76,
+      "eligible_records": 76,
+      "net_sales_php": "1497198.120000"
+    },
+    {
+      "month": "2025-10",
+      "product_category": "medicine",
+      "records": 162,
+      "eligible_records": 162,
+      "net_sales_php": "4672091.090000"
+    },
+    {
+      "month": "2025-10",
+      "product_category": "non_medical",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "408009.940000"
+    },
+    {
+      "month": "2025-10",
+      "product_category": "unclassified",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "88774.760000"
+    },
+    {
+      "month": "2025-11",
+      "product_category": "medical_equipment",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "46289.000000"
+    },
+    {
+      "month": "2025-11",
+      "product_category": "medical_supply",
+      "records": 68,
+      "eligible_records": 68,
+      "net_sales_php": "909668.480000"
+    },
+    {
+      "month": "2025-11",
+      "product_category": "medicine",
+      "records": 213,
+      "eligible_records": 213,
+      "net_sales_php": "4966571.050000"
+    },
+    {
+      "month": "2025-11",
+      "product_category": "non_medical",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "28973.960000"
+    },
+    {
+      "month": "2025-11",
+      "product_category": "unclassified",
+      "records": 15,
+      "eligible_records": 15,
+      "net_sales_php": "256145.960000"
+    },
+    {
+      "month": "2025-12",
+      "product_category": "medical_equipment",
+      "records": 32,
+      "eligible_records": 32,
+      "net_sales_php": "207916.000000"
+    },
+    {
+      "month": "2025-12",
+      "product_category": "medical_supply",
+      "records": 126,
+      "eligible_records": 126,
+      "net_sales_php": "974657.000000"
+    },
+    {
+      "month": "2025-12",
+      "product_category": "medicine",
+      "records": 448,
+      "eligible_records": 448,
+      "net_sales_php": "8894833.870000"
+    },
+    {
+      "month": "2025-12",
+      "product_category": "non_medical",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "48294.920000"
+    },
+    {
+      "month": "2025-12",
+      "product_category": "unclassified",
+      "records": 42,
+      "eligible_records": 42,
+      "net_sales_php": "248170.960000"
+    },
+    {
+      "month": "2026-01",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "295000.000000"
+    },
+    {
+      "month": "2026-01",
+      "product_category": "medical_supply",
+      "records": 11,
+      "eligible_records": 11,
+      "net_sales_php": "51187.200000"
+    },
+    {
+      "month": "2026-01",
+      "product_category": "medicine",
+      "records": 123,
+      "eligible_records": 123,
+      "net_sales_php": "1497718.030000"
+    },
+    {
+      "month": "2026-01",
+      "product_category": "non_medical",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "180876.980000"
+    },
+    {
+      "month": "2026-01",
+      "product_category": "unclassified",
+      "records": 18,
+      "eligible_records": 18,
+      "net_sales_php": "556170.500000"
+    },
+    {
+      "month": "2026-02",
+      "product_category": "medical_supply",
+      "records": 37,
+      "eligible_records": 37,
+      "net_sales_php": "739425.480000"
+    },
+    {
+      "month": "2026-02",
+      "product_category": "medicine",
+      "records": 335,
+      "eligible_records": 334,
+      "net_sales_php": "15555705.560000"
+    },
+    {
+      "month": "2026-02",
+      "product_category": "non_medical",
+      "records": 8,
+      "eligible_records": 8,
+      "net_sales_php": "36890.940000"
+    },
+    {
+      "month": "2026-02",
+      "product_category": "unclassified",
+      "records": 35,
+      "eligible_records": 35,
+      "net_sales_php": "1540073.270000"
+    },
+    {
+      "month": "2026-03",
+      "product_category": "medical_equipment",
+      "records": 1,
+      "eligible_records": 1,
+      "net_sales_php": "10000.000000"
+    },
+    {
+      "month": "2026-03",
+      "product_category": "medical_supply",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "262737.000000"
+    },
+    {
+      "month": "2026-03",
+      "product_category": "medicine",
+      "records": 216,
+      "eligible_records": 214,
+      "net_sales_php": "6281707.120000"
+    },
+    {
+      "month": "2026-03",
+      "product_category": "non_medical",
+      "records": 26,
+      "eligible_records": 26,
+      "net_sales_php": "437202.690000"
+    },
+    {
+      "month": "2026-03",
+      "product_category": "unclassified",
+      "records": 32,
+      "eligible_records": 32,
+      "net_sales_php": "1606208.450000"
+    },
+    {
+      "month": "2026-04",
+      "product_category": "medical_supply",
+      "records": 33,
+      "eligible_records": 33,
+      "net_sales_php": "772798.000000"
+    },
+    {
+      "month": "2026-04",
+      "product_category": "medicine",
+      "records": 214,
+      "eligible_records": 213,
+      "net_sales_php": "16908057.410000"
+    },
+    {
+      "month": "2026-04",
+      "product_category": "non_medical",
+      "records": 69,
+      "eligible_records": 68,
+      "net_sales_php": "352081.960000"
+    },
+    {
+      "month": "2026-04",
+      "product_category": "unclassified",
+      "records": 40,
+      "eligible_records": 40,
+      "net_sales_php": "1125884.070000"
+    },
+    {
+      "month": "2026-05",
+      "product_category": "medical_supply",
+      "records": 16,
+      "eligible_records": 16,
+      "net_sales_php": "274015.000000"
+    },
+    {
+      "month": "2026-05",
+      "product_category": "medicine",
+      "records": 199,
+      "eligible_records": 199,
+      "net_sales_php": "7990414.250000"
+    },
+    {
+      "month": "2026-05",
+      "product_category": "non_medical",
+      "records": 14,
+      "eligible_records": 14,
+      "net_sales_php": "1279643.960000"
+    },
+    {
+      "month": "2026-05",
+      "product_category": "unclassified",
+      "records": 23,
+      "eligible_records": 23,
+      "net_sales_php": "271716.400000"
+    },
+    {
+      "month": "2026-06",
+      "product_category": "medical_supply",
+      "records": 25,
+      "eligible_records": 25,
+      "net_sales_php": "675752.200000"
+    },
+    {
+      "month": "2026-06",
+      "product_category": "medicine",
+      "records": 307,
+      "eligible_records": 307,
+      "net_sales_php": "11161306.810000"
+    },
+    {
+      "month": "2026-06",
+      "product_category": "non_medical",
+      "records": 33,
+      "eligible_records": 33,
+      "net_sales_php": "1970868.960000"
+    },
+    {
+      "month": "2026-06",
+      "product_category": "unclassified",
+      "records": 78,
+      "eligible_records": 78,
+      "net_sales_php": "1220525.930000"
+    },
+    {
+      "month": "2026-07",
+      "product_category": "medical_equipment",
+      "records": 2,
+      "eligible_records": 2,
+      "net_sales_php": "25485.000000"
+    },
+    {
+      "month": "2026-07",
+      "product_category": "medical_supply",
+      "records": 17,
+      "eligible_records": 17,
+      "net_sales_php": "519078.060000"
+    },
+    {
+      "month": "2026-07",
+      "product_category": "medicine",
+      "records": 292,
+      "eligible_records": 292,
+      "net_sales_php": "20910164.050000"
+    },
+    {
+      "month": "2026-07",
+      "product_category": "non_medical",
+      "records": 21,
+      "eligible_records": 21,
+      "net_sales_php": "1298485.980000"
+    },
+    {
+      "month": "2026-07",
+      "product_category": "unclassified",
+      "records": 71,
+      "eligible_records": 71,
+      "net_sales_php": "1933115.690000"
+    },
+    {
+      "month": "2026-08",
+      "product_category": "medical_equipment",
+      "records": 12,
+      "eligible_records": 12,
+      "net_sales_php": "155375.000000"
+    },
+    {
+      "month": "2026-08",
+      "product_category": "medical_supply",
+      "records": 20,
+      "eligible_records": 20,
+      "net_sales_php": "684685.000000"
+    },
+    {
+      "month": "2026-08",
+      "product_category": "medicine",
+      "records": 182,
+      "eligible_records": 182,
+      "net_sales_php": "8532512.870000"
+    },
+    {
+      "month": "2026-08",
+      "product_category": "non_medical",
+      "records": 93,
+      "eligible_records": 93,
+      "net_sales_php": "3890956.000000"
+    },
+    {
+      "month": "2026-08",
+      "product_category": "unclassified",
+      "records": 70,
+      "eligible_records": 70,
+      "net_sales_php": "3141198.040000"
+    },
+    {
+      "month": "2026-09",
+      "product_category": "medical_equipment",
+      "records": 7,
+      "eligible_records": 7,
+      "net_sales_php": "309060.000000"
+    },
+    {
+      "month": "2026-09",
+      "product_category": "medical_supply",
+      "records": 27,
+      "eligible_records": 27,
+      "net_sales_php": "687969.000000"
+    },
+    {
+      "month": "2026-09",
+      "product_category": "medicine",
+      "records": 240,
+      "eligible_records": 240,
+      "net_sales_php": "14007109.500000"
+    },
+    {
+      "month": "2026-09",
+      "product_category": "non_medical",
+      "records": 245,
+      "eligible_records": 245,
+      "net_sales_php": "8779830.860000"
+    },
+    {
+      "month": "2026-09",
+      "product_category": "unclassified",
+      "records": 100,
+      "eligible_records": 100,
+      "net_sales_php": "2270409.450000"
+    }
+  ],
+  "contracts_excluded": true,
+  "publication_approved": false,
+  "operational_approval": false
+}

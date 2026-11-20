@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-10-31T01:54:12.479099+08:00",
+  "base_revision": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "checked_files_sha256": {
+    "backend/tests/role-matrix.test.ts": "a498247c34fc645b4a489a58b59d34a5ba597eb1d34167bdd32d205ae5b60289",
+    "backend/tests/regionalCodeRollback.test.ts": "0340cefc5ff0728451da10f8bfa4acba9ed4d0dafaebe2bf4c538f59ab94711d",
+    "frontend/services/api/prescriptive-planning-runtime.ts": "ad89908a63d55729d507eda49fbfd5a54db18d2c70f5cbc9183285905ed1984a",
+    "frontend/e2e/planning-scope-recovery.cjs": "b12f1ea89c7a1be7259f134828da529c81bb466a3a1e0872e1bc6462bd8e2513",
+    "docs/CURRENT_STATE.md": "43838dc80365e99f06d86fc9f620fa0699ca9badcc33f185550bb1bc03802c06",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "245d23a3db422d2975459e1fdae38c605fd7e6a9c155d84bbf23df589fcf5e0c",
+    "docs/TESTING.md": "c532751625f3d1d3a52a15342ec5ccf89e07c8feb35abc9729e236bc1e8a1fbc",
+    "docs/DEPLOYMENT.md": "eb2c0c5eb5fc845e882fe98c1b0442a21f5cb862a2f28087df9e8fc00f2b097e"
+  },
+  "checks": [
+    {
+      "command": "backend: npx tsx --test --test-concurrency=1 tests/role-matrix.test.ts tests/regionalCodeRollback.test.ts",
+      "result": "21 passed; 0 failed/skipped; final-role-rollback-tests.txt"
+    },
+    {
+      "command": "backend: npx tsc -p tsconfig.scripts.json",
+      "result": "pass; source+scripts checked"
+    },
+    {
+      "command": "frontend: npx tsc --noEmit; npm run lint",
+      "result": "both pass"
+    },
+    {
+      "command": "node frontend/e2e/planning-scope-recovery.cjs",
+      "result": "4 actual compiled-renderer cases pass"
+    },
+    {
+      "command": "node frontend/e2e/planning-research-boundary.cjs",
+      "result": "5 products / 90 blank inputs; replacement/source failure clear; unrequested forecast fields ignored"
+    },
+    {
+      "command": "node frontend/e2e/planning-draft-contracts.cjs outputs/wp13_integrated_qa_20261031/final-drafts",
+      "result": "8 valid / 87 rejected cases pass"
+    },
+    {
+      "command": "node frontend/e2e/planning-draft-roundtrip.cjs outputs/wp13_integrated_qa_20261031/final-drafts",
+      "result": "weighted/legacy/blank-zero/acknowledgment/source-rejection pass"
+    },
+    {
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs frontend/e2e/planning-capacity-contracts.cjs outputs/wp13_integrated_qa_20261031/ordinary-capacity",
+      "result": "33 compiled UI/draft/API/CSV cases pass before interruption"
+    },
+    {
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs frontend/e2e/dated-capacity-contracts.cjs outputs/wp13_integrated_qa_20261031/dated-capacity",
+      "result": "58 compiled UI/gateway cases pass before interruption"
+    }
+  ],
+  "native_after_repair": "not verified; browser disabled after interruption",
+  "review": "self-review",
+  "no_next_build": true,
+  "no_commit_push_deployment": true
+}

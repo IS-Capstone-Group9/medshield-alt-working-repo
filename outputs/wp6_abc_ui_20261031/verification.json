@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-10-31T00:24:37.040767+08:00",
+  "finished_at": "2026-10-31T00:24:37.854034+08:00",
+  "command": [
+    "C:\\Python313\\python.exe",
+    "-X",
+    "utf8",
+    "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\wp6_abc_ui_20261031\\verify.py"
+  ],
+  "exit_code": 0,
+  "result": {
+    "status": "PASS_INDEPENDENT_ABC_GOLD_AND_CONSUMERS",
+    "checks": 60687,
+    "cases": 1032,
+    "groups": 40,
+    "compiled_views": 60,
+    "native_views": 5,
+    "model_fits_this_turn": 0,
+    "model_publication_approved": false,
+    "full_acceptance": false
+  }
+}

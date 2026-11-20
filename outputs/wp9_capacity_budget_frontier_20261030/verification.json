@@ -1,0 +1,8 @@
+{
+  "status": "PASS_CAPACITY_FRONTIER_AND_SOURCE_BASIS_RECONCILIATION",
+  "checks": 675,
+  "cases": 42,
+  "actual_operating_inputs_verified": false,
+  "measured_benefit": false,
+  "company_multi_product_study_complete": false
+}

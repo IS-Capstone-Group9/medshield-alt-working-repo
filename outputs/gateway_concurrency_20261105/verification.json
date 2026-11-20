@@ -1,0 +1,69 @@
+{
+  "status": "PASS_SCOPED_CONCURRENT_RESEARCH",
+  "live_reads": 60,
+  "matching_pairs": 30,
+  "focused_gateway_tests": 55,
+  "isolated_build": "PASS",
+  "peak_submission_exchanges_under_original_bounded_test": {
+    "unbounded_research_baseline": 6,
+    "current_bounded": 3
+  },
+  "research_request_statements": [
+    {
+      "round": 1,
+      "variant": "baseline",
+      "request_statements": 22,
+      "whole_burst_provider_submissions": 25,
+      "shared_readers": 0
+    },
+    {
+      "round": 1,
+      "variant": "current",
+      "request_statements": 12,
+      "whole_burst_provider_submissions": 12,
+      "shared_readers": 2
+    },
+    {
+      "round": 2,
+      "variant": "baseline",
+      "request_statements": 22,
+      "whole_burst_provider_submissions": 22,
+      "shared_readers": 0
+    },
+    {
+      "round": 2,
+      "variant": "current",
+      "request_statements": 12,
+      "whole_burst_provider_submissions": 12,
+      "shared_readers": 2
+    },
+    {
+      "round": 3,
+      "variant": "baseline",
+      "request_statements": 22,
+      "whole_burst_provider_submissions": 22,
+      "shared_readers": 0
+    },
+    {
+      "round": 3,
+      "variant": "current",
+      "request_statements": 12,
+      "whole_burst_provider_submissions": 12,
+      "shared_readers": 2
+    }
+  ],
+  "code": {
+    "backend/src/originalItemizedSource.ts": "8bbb9f8377302ff7179d0eb6a4502845daab62f305658ff9646edb88513f9a7f",
+    "backend/tests/originalItemizedSource.test.ts": "9a882b76e2ba370e8d612bde349742d468d56e233f353fcbd447da33370ad5cc"
+  },
+  "evidence": {
+    "plan.json": "9bf7fb0cf0a8065f69f01b1efbbca2988a54409eb64d14fce71a8fb9c924c5f8",
+    "load-run.json": "52139ddc43f2201274a9635343b8a81e2f8aafeab2dd480cd4ede0d4cff40d26",
+    "load-run-verification.json": "e317a6b0014299faa0d62ffce148b7faf4c238cf01f8a763dda886ac49dce41a",
+    "coalesced-run-plan.json": "6c2a9ba75722ab83e0f510518ffa2f41ba32c72025764270b0cd3230c4d9a587",
+    "coalesced-run.json": "6dc584b71ca84061a25e706124d37d148769e3f9c57be2baac3db2739a99a4b1",
+    "coalesced-run-verification.json": "61c6196a79ae1fdd6f1ad26ff9bb149265ce8b229001cdbb3202083a23cbf64c",
+    "coalescing-tests-final.tap": "b0e1c11121ac9b991c804ef93d027aaa7ccf4a3abae4ab11829aa11ca37df13c"
+  },
+  "limit": "One small live window. SQL counts use request headers to exclude first-control startup work. Burst wall time varies with upstream conditions."
+}

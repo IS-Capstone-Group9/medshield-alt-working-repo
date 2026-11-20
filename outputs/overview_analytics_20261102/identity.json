@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-02T00:23:45.423698+08:00",
+  "timezone": "Asia/Manila",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "scope": "Current dirty tree; forecast file and overrides contain pre-existing edits. No live dataset/model identity claimed.",
+  "sha256": {
+    "frontend/services/api/overview-analytics-runtime.ts": "380b5bccb2d6b8cd6b5b48a4d969fd6e2a7d362016157104f987d7f42503b991",
+    "frontend/services/api/forecast-validation-runtime.ts": "79ff2a726271e9dde7c0e74535b1d47d72de8de13c6e9ea42e818d8017fc6b4e",
+    "frontend/e2e/overview-analytics-sections.spec.ts": "f0d86be96266988dbd6c6fcf3f56d560d4c67a0fdddc0de96a895d6c0d87b86f",
+    "docs/DESCRIPTIVE_ANALYTICS_LOGIC.md": "b6510f5f96af74114d0e6499ac2c23b6122adbe632f44bc3898a88363d5af0ac",
+    "frontend/services/api/dashboard-engine.ts": "0b6d6bdc825797c3cc41d986bd7d46874c40b788d1d6a93f607d6bdcc271b145",
+    "frontend/lib/medshieldReference.ts": "63f0a92d579412e5a21cf5badad2fda667097e71d7843c28a948f1564907fd1e",
+    "frontend/app/overrides.css": "090add9c4e6fb3dbe83e9fed69f122f044847447e9f66966fb17a1c7bbd382ba",
+    "frontend/services/api/dashboard-interactions.ts": "f75630a64484487d3550a5a85116fb71e88bc832a2aa92fb1d6703e8833143d2",
+    "frontend/services/api/overview-sector-runtime.ts": "28f78743f6b8a8d28245f5d68893cd4d7d11ca73f6dfbba614fdc808e5bab69d"
+  }
+}

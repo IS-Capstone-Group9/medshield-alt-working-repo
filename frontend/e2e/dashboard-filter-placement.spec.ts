@@ -20,16 +20,17 @@ for (const width of [390, 1440]) {
       const guide = page.locator(`#${id} > [data-analytics-reading]`)
       await expect(guide).toBeVisible()
       await expect(guide.locator('h2')).not.toBeEmpty()
-      for (const label of ['Evidence type:', 'Use this page to:', 'Limit:', 'Where to check:']) {
+      for (const label of ['Evidence type:', 'Use this page to:', 'Where to check:']) {
         await expect(guide).toContainText(label)
       }
+      await expect(guide.locator('.analytics-reading-guide__limit strong')).not.toHaveText('Limit:')
       const box = await guide.boundingBox()
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
     }
-    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Past error shows how forecasts did on months already checked')
+    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Past accuracy does not guarantee future accuracy')
     await expect(page.locator('[data-analytics-reading="inventory"]')).toContainText('not an approved purchase')
-    await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('not verified disease risk')
+    await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('do not measure disease risk')
     await expect(page.locator('#externalRegressionDetails > summary')).toBeAttached()
     await expect(page.locator('#externalRegressionDetails > [data-analytics-reading="external"]')).toContainText('reviewed joins and issue-time data vintages')
     await page.evaluate(() => {

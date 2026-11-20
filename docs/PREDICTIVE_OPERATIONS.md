@@ -1,5 +1,9 @@
 # Predictive operation and review
 
+## Five-month source review and order-log template — 18 November 2026
+
+Use the [review workbook and dated aggregate order intake](../outputs/forecast_review_20261118_302c48f2/README.md) to obtain permitted source-steward/Sales replies for the five largest routine-PHP misses and begin prospective capture. The delivered log is empty; source completeness, custody, linkage and issue-time availability remain unverified. Its blank state is unknown order availability, not zero orders. Export normalization and an actual operator receipt are required before the existing preflight. The company itemized scope below does not automatically match the routine-only assessment. The packet changes no registered issue schedule, scope, model or publication gate.
+
 ## SO3 one-month sales forecast preflight — 5 November 2026
 
 The active model accuracy priority is the one-month company itemized PHP

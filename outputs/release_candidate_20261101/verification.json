@@ -1,0 +1,34 @@
+{
+  "commit": "2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6",
+  "commands": [
+    {
+      "cwd": "candidate/backend",
+      "command": "node --import tsx --test tests/*.test.ts",
+      "exit_code": 0,
+      "tests": 456,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "cwd": "candidate/backend",
+      "command": "npx tsc --noEmit -p tsconfig.json",
+      "exit_code": 0
+    },
+    {
+      "cwd": "candidate/frontend",
+      "command": "npx tsc --noEmit",
+      "exit_code": 0
+    },
+    {
+      "cwd": "candidate/frontend",
+      "command": "npm run lint",
+      "exit_code": 0
+    }
+  ],
+  "selection_files": 18,
+  "selected_hashes_match": true,
+  "gateway_implementation_matches_base": true,
+  "hosted_ci": "PASS:push41221043956 and PR41221091850 at 2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6",
+  "review": "self-review",
+  "shared_checkout_head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a"
+}

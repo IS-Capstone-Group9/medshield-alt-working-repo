@@ -1,0 +1,1654 @@
+[
+  {
+    "name": "phone-all-shortlist-before-departure",
+    "time": "2026-10-31T04:23:00.734Z",
+    "export": [
+      {
+        "disabled": true
+      }
+    ],
+    "inputs": [
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planBudget",
+        "type": "number"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planMinimum",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planPurchaseCapacity",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planCapacityUnit",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planRevenueWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planGrowthWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planOutbreakWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planAcknowledged",
+        "type": "checkbox"
+      }
+    ],
+    "preview": 1,
+    "rows": 5,
+    "scope": "all",
+    "source": "ready",
+    "statuses": [
+      "Source-ranked shortlist · scenario inputs required",
+      "No current dated-input review. Reimport after changing planning inputs or scope.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "styles": 1,
+    "summary": "\n    Scenario purchase productsNot solvedProducts with purchase packs > 0\n    Scenario unmet productsNot solvedProducts with unmet demand > 0\n    Scenario spendNot solvedEntered cost per pack\n    Expiry lossUnavailableShelf life and batch data not modeled\n    Scenario mean fulfillmentNot solvedEqual weight per product; not pooled units\n  "
+  },
+  {
+    "name": "phone-remounted-planning-initial",
+    "time": "2026-10-31T04:23:30.230Z",
+    "export": [
+      {
+        "disabled": true
+      }
+    ],
+    "inputs": [
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planBudget",
+        "type": "number"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planMinimum",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planPurchaseCapacity",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planCapacityUnit",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planRevenueWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planGrowthWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planOutbreakWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planAcknowledged",
+        "type": "checkbox"
+      }
+    ],
+    "preview": 1,
+    "rows": 0,
+    "scope": "Quezon",
+    "source": "ready",
+    "statuses": [
+      "Loading source-ranked products…",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "styles": 1,
+    "summary": "\n    Scenario purchase productsNot solvedProducts with purchase packs > 0\n    Scenario unmet productsNot solvedProducts with unmet demand > 0\n    Scenario spendNot solvedEntered cost per pack\n    Expiry lossUnavailableShelf life and batch data not modeled\n    Scenario mean fulfillmentNot solvedEqual weight per product; not pooled units\n  "
+  },
+  {
+    "name": "remounted-planning-settled-unavailable",
+    "time": "2026-10-31T04:23:45.774Z",
+    "export": [
+      {
+        "disabled": true
+      }
+    ],
+    "inputs": [
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planBudget",
+        "type": "number"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planMinimum",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planPurchaseCapacity",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planCapacityUnit",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planRevenueWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planGrowthWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planOutbreakWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planAcknowledged",
+        "type": "checkbox"
+      }
+    ],
+    "preview": 1,
+    "rows": 0,
+    "scope": "Quezon",
+    "source": "ready",
+    "statuses": [
+      "No eligible positive-revenue products in this scope. Private ownership requires approved buyer mappings.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "styles": 1,
+    "summary": "\n    Scenario purchase productsNot solvedProducts with purchase packs > 0\n    Scenario unmet productsNot solvedProducts with unmet demand > 0\n    Scenario spendNot solvedEntered cost per pack\n    Expiry lossUnavailableShelf life and batch data not modeled\n    Scenario mean fulfillmentNot solvedEqual weight per product; not pooled units\n  "
+  },
+  {
+    "name": "final-desktop-planning",
+    "time": "2026-10-31T04:24:00.798Z",
+    "export": [
+      {
+        "disabled": true
+      }
+    ],
+    "inputs": [
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planBudget",
+        "type": "number"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planMinimum",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planPurchaseCapacity",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planCapacityUnit",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planRevenueWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planGrowthWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "planOutbreakWeight",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "text"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "number"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": true,
+        "checked": false,
+        "disabled": false,
+        "id": "",
+        "type": "file"
+      },
+      {
+        "blank": false,
+        "checked": false,
+        "disabled": false,
+        "id": "planAcknowledged",
+        "type": "checkbox"
+      }
+    ],
+    "preview": 1,
+    "rows": 5,
+    "scope": "all",
+    "source": "ready",
+    "statuses": [
+      "Source-ranked shortlist · scenario inputs required",
+      "No current dated-input review. Reimport after changing planning inputs or scope.",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "styles": 1,
+    "summary": "\n    Scenario purchase productsNot solvedProducts with purchase packs > 0\n    Scenario unmet productsNot solvedProducts with unmet demand > 0\n    Scenario spendNot solvedEntered cost per pack\n    Expiry lossUnavailableShelf life and batch data not modeled\n    Scenario mean fulfillmentNot solvedEqual weight per product; not pooled units\n  "
+  }
+]

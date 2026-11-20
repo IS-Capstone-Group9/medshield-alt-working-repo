@@ -1,0 +1,59 @@
+{
+  "initialFocusedPlaywright": {
+    "passed": 48,
+    "failed": 0,
+    "exit": 0,
+    "duration": "1.1m",
+    "specs": [
+      "analytics-output-hub",
+      "overview-analytics-sections",
+      "graph-clarity",
+      "chart-initialization-contract",
+      "dashboard-filter-placement",
+      "forecast-validation"
+    ],
+    "retainedRunnerReceipt": "test-results/.last-run.json"
+  },
+  "finalOverviewRegression": {
+    "passed": 8,
+    "failed": 0,
+    "exit": 0,
+    "duration": "16.3s",
+    "log": "overview-final.log",
+    "reason": "coverage-bar accessibility and removal of dead chart branch"
+  },
+  "typescript": {
+    "command": "npx tsc --noEmit",
+    "exit": 0,
+    "log": "types-final.log"
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exit": 0,
+    "log": "lint-final.log"
+  },
+  "binding": {
+    "command": "node frontend/e2e/dashboard-script-bindings.cjs",
+    "exit": 0,
+    "log": "bindings-final.log"
+  },
+  "whitespace": {
+    "command": "git -c core.whitespace=cr-at-eol diff --check -- frontend",
+    "exit": 0,
+    "note": "Plain git diff --check flags CRLF as trailing whitespace, including untouched user documentation; compatible EOL-aware check used."
+  },
+  "live": {
+    "checks": "responsive-checks.json",
+    "pageWidthStates": 20,
+    "allFit": true,
+    "unnamedVisibleButtons": 0,
+    "scope": "Nine dashboard pages plus separate itemized preview, each at 1440 and 390; page shells measured after navigation, asynchronous subpanels may still load."
+  },
+  "limitations": [
+    "Initial authentication provider connection timeout; second login returned 200.",
+    "Live concurrent Forecast load failed; explicit source-unavailable UI retained. Gateway reliability not repaired.",
+    "Populated Overview forecast visual reviewed with fixtures; no successful fresh live forecast-chart visual acceptance claimed.",
+    "No full settled-content or keyboard audit of every page; focused existing keyboard tests passed.",
+    "No build/backend/Python/CI/warehouse/model study run; outside UI phase."
+  ]
+}

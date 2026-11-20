@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-01T14:23:51.445627+00:00",
+  "checks": 29199,
+  "source_checks": 243,
+  "points": 240,
+  "groups": 24,
+  "result_sha256": "f0fbf1126e7f46ae62d01a3efddb8d5256d926bb4a07ad5ae34484789365920a",
+  "verifier_sha256": "f11ea35c666ddcb09677ae4e7b29867ac8031ad9a120e62e80b4bd15361f41a1",
+  "method": "Separate stdlib/Decimal source,origin,group,forecast,metric,selection,scenario and CSV reconstruction; no project model imports",
+  "limitations": "No fresh warehouse/source-custody validation, historical availability attestation, untouched test or operational acceptance"
+}

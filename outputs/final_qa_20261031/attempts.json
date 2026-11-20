@@ -1,0 +1,45 @@
+{
+  "time": "2026-10-31T09:35:41.124919+08:00",
+  "attempts": [
+    {
+      "check": "pointer navigation",
+      "observed": "Two early pointer clicks did not change the active page; Enter did. Subsequent nine-page keyboard navigation passed. Pointer-specific acceptance is not inferred."
+    },
+    {
+      "check": "initial synthetic complete draft",
+      "observed": "Reference without EOQ fields rejected: Enter all EOQ/ROP inputs before adding shelf-life or input references. Actual save retained as complete-draft.json. Corrected fixture clears optional reference; valid solve/download then passed."
+    },
+    {
+      "check": "disabled CSV download attempt",
+      "observed": "Attempted waiting for download while export disabled after invalid fixture; browser call timed out/reset. Recovered existing tab using documented API. Later helper checks isEnabled before requesting download."
+    },
+    {
+      "check": "phone keyboard probe",
+      "observed": "Pressing ArrowRight on table itself failed because table was not focusable. Original scroll wrappers had no names/tabindex. Corrected wrapper is focused by keyboard and scrollLeft exceeds zero."
+    },
+    {
+      "check": "hook regression first run",
+      "observed": "Actual hook failed expected chart-destroy assertion; repaired canvas Chart.js cleanup."
+    },
+    {
+      "check": "expanded hook registry harness",
+      "observed": "Test AST extraction initially omitted TypeScript as-const wrapper and failed before execution. Corrected harness unwraps the expression; final hook passes with full handler registry."
+    },
+    {
+      "check": "isolated Turbopack startup",
+      "observed": "Linked dependencies outside isolated turbopack.root could not resolve next/package.json. Stopped owned process; local bundled Next guide confirms root boundary. Retried using documented --webpack dev option without editing application config or installed dependencies."
+    },
+    {
+      "check": "isolated current first navigation",
+      "observed": "New tab initial navigation timed out while compiling. Existing tab discovered using browser inventory and selected; page rendered explicit analytical unavailable state."
+    },
+    {
+      "check": "isolated source access",
+      "observed": "Loopback health read returned 200 for Origin localhost:3000 and 403 CORS_ORIGIN_DENIED for localhost:3101. No allowlist/security change. Current/prior/reapply dev UI can verify unavailable state only; full source-backed rollback remains unverified."
+    },
+    {
+      "check": "late pointer diagnosis and final navigation sweep",
+      "observed": "At824px script used desktop state but CSS hid sidebar through1024px; fixed matching drawer cutoff and inert/focus handling. Native824px/770px pointer recovery passed. Two long final sweep batches hit CDP deadlines; partial failed observations retained and not counted. Smaller batches then verified27 expected active pages."
+    }
+  ]
+}

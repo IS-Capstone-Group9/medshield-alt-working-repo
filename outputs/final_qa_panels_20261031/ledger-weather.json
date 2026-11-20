@@ -1,0 +1,131 @@
+{
+  "status": "PASS_REAL_LOOPBACK_LEDGER_WEATHER",
+  "checks": [
+    "ledger reset closes all three real HTTP reads; no stale render",
+    "ledger replacement aborts old group; current successful ledger recovers",
+    "ledger replacement preserves unrelated weather transport",
+    "weather replacement closes old read; genuine current error remains explicit",
+    "weather teardown/reset closes owned HTTP",
+    "ledger input invalidation aborts pending export; returns no downloadable blob",
+    "genuine ledger failure rejects and closes sibling HTTP reads",
+    "detached root rejects late successful ledger render"
+  ],
+  "requests": [
+    {
+      "path": "/api/sales/status?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/transactions?year=all&page=1&page_size=25&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/summary?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/status?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/transactions?year=all&page=1&page_size=25&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/summary?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/status?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/transactions?year=all&page=1&page_size=25&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/summary?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/weather/effects?year=2024&area=all&grain=monthly&provider=PAGASA",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/status?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/transactions?year=all&page=1&page_size=25&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/summary?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/weather/effects?year=2024&area=all&grain=monthly&provider=PAGASA",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/weather/effects?year=2024&area=all&grain=monthly&provider=PAGASA",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/weather/effects?year=2024&area=all&grain=monthly&provider=PAGASA",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/financial-export?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/status?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/transactions?year=all&page=1&page_size=25&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/summary?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": false
+    },
+    {
+      "path": "/api/sales/status?financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/transactions?year=all&page=1&page_size=25&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    },
+    {
+      "path": "/api/sales/summary?year=all&search=&quality_status=all&financial_scope=exclude_contracts",
+      "closed": true,
+      "complete": true
+    }
+  ],
+  "scope": "compiled production clients/services/interactions, real ephemeral Node HTTP/fetch, synthetic source only and renderer spies; no live provider refresh, native network or warehouse-job claim"
+}

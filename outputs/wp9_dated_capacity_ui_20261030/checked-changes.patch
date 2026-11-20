@@ -1,0 +1,540 @@
+diff --git a/docs/API.md b/docs/API.md
+index 1267e57..73fbf78 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -1,7 +1,89 @@
+ # API Gateway
+ 
++## Optional shared purchase capacity — 30 October 2026
++
++`POST /api/sales/planning-solve` retains authentication/current-source shortlist
++validation. Optional `purchase_capacity_units` is a nonnegative integer (zero is
++explicit); `capacity_unit_label` is required and every item must supply the exact
++matching `unit_label`. Missing/mixed declarations reject. Labels remain entered
++assumptions, not verified conversions. Capacity limits newly purchased units,
++excluding existing stock. Weighted and balanced methods both honor it; minimum
++service that cannot fit returns infeasible. Omission preserves prior behavior.
++
++Successful responses include `purchase_capacity` (null if absent), entered
++units/label, used/remaining units, `evidence_label: Assumed` and
++`physical_storage_verified:false`. Unmet reasons identify a next pack that cannot
++fit. Expiry screens remain separate. The weighted solver retains its enclosing
++budget-relaxation bound while restricting each incumbent/branch by capacity;
++exhaustion retains an honest gap. No UI default, verified operating fact or
++procurement approval is added. [Execution and limits](../outputs/wp9_capacity_budget_frontier_20261030/README.md).
++
++The planning UI now exposes these blank optional controls and per-product labels.
++Input drafts preserve incomplete/zero values; legacy drafts clear new fields.
++Results reject a missing/inconsistent requested-capacity response. CSV carries
++`capacity_constraint_status` (`applied`, `not_applied`, `unavailable`), shared cap,
++unit, used/remaining units and evidence/storage flags. Draft fields remain entered
++assumptions, never source conversions. [Compiled parity and native-QA limits](../outputs/wp9_capacity_ui_20261030/README.md).
++
++## Sales/external research additions — 30 October 2026
++
++The original itemized source validator accepts a complete bounded post-Delta-0
++history only for `SET TBLPROPERTIES`/`COMPUTE STATS` (maximum 25 later commits).
++Every analytical query still reads Delta 0 and validates its full receipt,
++dataset/policy, keys, row counts, eligibility and signed net. Missing, noncontiguous,
++data/schema or unknown histories fail closed. This prevents metadata maintenance
++from disabling an unchanged analytical snapshot and does not approve new data.
++[Fresh read and rejection evidence](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md).
++
++`GET /api/sales/regional-stl-review` derives `strength_summary` from its validated
++Gold component artifact, retaining its source and frozen 36-month rule. Each
++summary has full-segment start/end, months, trend/seasonal strengths (0–1 or null),
++`evidence_label: Derived`, dataset/policy, D4 and method version. The selected UI
++year changes visible components; it does not refit or change full-segment strength.
++CSV carries the same full-segment values and source policy.
++
++`GET /api/sales/regional-decision-board` requires authentication and rejects
++query filters. It composes one validated financial source with its matching STL
++artifact into 18 region/domain rows, with exact source/policy/mapping identity.
++Missing optional domain contracts remain unavailable; required source failure
++returns `503 REGIONAL_DECISION_BOARD_UNAVAILABLE`. The installed panel/export
++clears stale results during reload/failure and preserves official unavailability.
++
++Historical external context includes `official_bulletin.status:
++OFFICIAL_LIVE_BULLETIN_UNAVAILABLE`, `available:false`, `official_alert:false`.
++The panel and export retain that state independently of historical/proxy values.
++No official live bulletin connector, new model publication or Python HTTP
++training path is introduced. [Scope, actual checks and open exits](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md).
++
+ ## Dated finite-domain purchase selection — 29 October 2026
+ 
++30 October extension: both dated review and selection accept optional snapshot
++`purchase_capacity_units` (numeric integer0–1e9) and nonblank
++`capacity_unit_label`. The cap requires matching product unit labels and limits
++total newly proposed whole-pack units. Existing stock/receipts are excluded;
++capacity remains Assumed and `physical_storage_verified:false`. Omission keeps
++legacy behavior; null/string/Boolean/fractional caps reject.
++
++Fixed review adds `shared_purchase_capacity` to checked constraints and a shared
++conflict if exceeded. Its `purchase_capacity.remaining_units` can be negative for
++an infeasible fixed candidate. Selection returns the declared
++`purchase_capacity_constraint`, enforces it throughout search and returns checked
++`purchase_capacity` with used/remaining units only for a selected result. Both
++retain budget, service, supplier and expiry rules. No physical-space conversion
++or transfer from the ordinary planning cap occurs. [Gateway evidence and limits](../outputs/wp9_dated_capacity_20261030/README.md).
++
++The dated snapshot template now includes `capacity_help` explaining the optional
++root fields; both remain omitted until explicitly entered. Structural import
++rejects invalid/orphan/mixed-unit capacity. The UI reconciles the requested cap,
++Assumed/storage flags, full-pack row usage and remaining units before retaining
++a gateway result. Selection also checks the declared constraint, selected dated
++snapshot, receipt quantities/dates and full-plan verification. A fixed capacity
++violation appears alongside other conflicts. JSON review exports retain
++`purchase_capacity_constraint`, `entered_snapshot` and only validated current
++server review/selection records. Input/source changes clear them. [Compiled and
++actual signed-in download checks](../outputs/wp9_dated_capacity_ui_20261030/README.md)
++are separate from physical-unit approval, full responsive QA and client acceptance.
++
+ `POST /api/sales/planning-dated-select` accepts the same authenticated
+ `{acknowledged:true,snapshot}` as dated fixed-plan review. Every product requires
+ exactly one proposed arrival/expiry slot and `purchase_constraints.selection_max_packs`
+diff --git a/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md b/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md
+index 0de5bfc..15ab2b3 100644
+--- a/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md
++++ b/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md
+@@ -73,6 +73,51 @@ Use **Save input draft** to retain only assumptions. A draft has no approval or
+ calculated allocation. A different release/checksum is a new evidence context;
+ do not edit old identity fields to bypass rejection.
+ 
++### Optional capacity follow-up for A5–A6 — 30 October 2026
++
++Keep the original A5 example uncapped. For a separate explicitly synthetic
++capacity task, use All/all, horizon 1, budget ₱100, minimum 0, balanced allocation;
++enter demand 4, stock 0, reserve 0, pack 2, cost ₱1/pack and supplier maximum 2 packs
++for each of the same five labels. Declare every unit as `synthetic QA units`;
++this label is a test assumption, not a medicine-unit mapping. Enter shared cap 6
++and the same common label. The displayed/CSV purchased total is 6 units, spend ₱3,
++and mean fulfillment 30%. Cap 0 must preserve zero purchases. A blank cap omits
++the constraint. Save/load the actual draft and verify restored fields, cleared
++results/export and unchecked acknowledgment.
++
++For dated review, download the current source-bound snapshot template. Use its
++same five labels and `synthetic QA units`, stock/reserve 0, no batches/expected
++receipts, today's snapshot/end date, explicit demand 4 today, and one proposed
++receipt of 2 units today expiring 2099-01-01 per product. Enter budget 100, cap 6,
++matching capacity label, pack 2/cost 1/supplier maximum 2, expiry maximum 0, minimum 0,
++selection maximum 2/weight 100. Fixed review reports 10/6 units and remaining −4;
++selection reports 6/6, remaining 0, spend ₱3 and weighted fulfillment 30%. Test cap 0,
++omission, incompatible unit rejection and recovery. Input/source changes must
++clear the dated review/export. These values are QA examples only.
++
++[Dated and ordinary capacity engineering evidence](../outputs/wp9_dated_capacity_ui_20261030/README.md)
++contains actual signed-in downloads and independent checks. It does not supply
++client responses. The facilitator asks the reviewer to explain full packs,
++explicit zero, incompatible units and why a scenario does not approve purchasing.
++
++### SUS administration preparation
++
++After tasks, administer the complete ten-item SUS using a fixed instrument and
++record its version/language; do not omit or paraphrase items during a session.
++Record participant attribution/role, context, task assistance and ten actual
++responses on the 1–5 agreement scale. Leave absent responses and the score null;
++do not score an incomplete form. For item responses x1…x10, calculate
++`2.5 × [Σodd(xi − 1) + Σeven(5 − xi)]`. Report the 0–100 score as a scale value,
++not a percentage. The plan's 68 target is a declared project review target,
++not automatic client acceptance. [Brooke (2013), author-posted full text](https://www.researchgate.net/publication/285811057_SUS_a_retrospective)
++explains scoring and interpretation; the original journal links returned 404
++during the 30 October source check.
++
++[Prepared capacity/SUS supplement](../outputs/wp9_dated_capacity_ui_20261030/review-preparation.json)
++has no participant, responses, score or acceptance. Keep it separate from the
++canonical client review record. Researcher/facilitator conducts the session;
++client/adviser records their own decisions.
++
+ ## Record the review
+ 
+ ### Ask in plain language
+@@ -114,18 +159,18 @@ Do not send review records or business CSVs outside the authorized project.
+ 
+ ## Original requirements still open
+ 
+-| Objective | Retained rubric coverage | What this walkthrough cannot establish |
+-|---|---:|---|
+-| SO1 | 3/5 · 60% | Complete territorial history/completeness, source-supported attribution for unresolved labels, accepted forecasting scope. |
+-| SO2 | 3/7 · 42.9% | Complete stable account/SKU linkage, stocked slow movers and all original predictive/operational criteria. |
+-| SO3 | 2/8 · 25% | Supported territorial future medicine demand, origin-known external regressors/urgency targets and operational model acceptance. |
+-| SO4 | 2/8 · 25% | Verified inventory position/units/suppliers/lead times/expiry, EOQ/ROP/LP and measured expiry/turnover outcomes. |
+-| SO5 | 1.5/5 · 30% | Accepted ingestion retry/correction/publication, official live Signal-2 and evaluated collaborative filtering. |
+-
+-These are the unchanged [original-clause scores](../outputs/objective_progress_20261027/README.md),
+-not software test pass rates. No whole original objective is accepted complete;
+-the aggregate 11.5/33 (34.8%) must not be described as the percentage of screens
+-that work. Historical weather context is not an official current warning, and
++| Objective | What this walkthrough cannot establish |
++|---|---|
++| SO1 | Complete territorial history/completeness, source-supported attribution for unresolved labels, accepted forecasting scope. |
++| SO2 | Complete stable account/SKU linkage, stocked slow movers and all original predictive/operational criteria. |
++| SO3 | Supported territorial future medicine demand, origin-known external regressors/urgency targets and operational model acceptance. |
++| SO4 | Verified inventory position/units/suppliers/lead times/expiry and measured expiry/turnover outcomes. |
++| SO5 | Accepted ingestion retry/correction/publication, official live Signal-2 and evaluated collaborative filtering. |
++
++The [objective/evidence register](OBJECTIVE_EVIDENCE_REGISTER.md) owns current
++dated clause scores; this walkthrough does not duplicate changing totals or
++change them. They are not software test pass rates. No whole original objective
++is accepted complete. Historical weather context is not an official current warning, and
+ commercial ranking is not collaborative filtering.
+ 
+ After the walkthrough, engineering fixes reproducible defects; client reviews
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index 4a2b551..cd52d2c 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,67 @@
+ # MedShield Current State
+ 
++## Sales/external implementation execution — 30 October 2026
++
++[Package status](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md) and
++[integration evidence](../outputs/sales_external_implementation_20261030/README.md)
++record new offline methods, retained-source regional/financial/forecast/ABC
++reports, Gold-derived STL strength API/table/CSV, and explicit official-bulletin
++unavailability. Continuation adds a new 22-recipe lead-1/3/6 PHP tournament,
++fixture-executed external surge/ablation workflow, exact five-case solver parity
++and integrated authenticated 18-row Decision Board with missing-domain states.
++The scoped BUPIRIGHT continuation adds 2,500 scenario sensitivity rows, unit
++forecast error-scale translations and a bounded 27,000-policy-run simulation
++(12 training months/six evaluated months). These use recorded sales with explicit
++operating assumptions; higher simulated fill trades against lower turnover, and
++zero short-window expiry is not measured company benefit or full WP11 acceptance.
++The diagnostic continuation adds an actual matched-month BUPIRIGHT unit bridge
++(₱2,450.00 signed net change) and five freshly read Gold anomaly ledgers, 863 rows,
++exact monthly controls and top-five area/DR groups. October 2020 negative entries
++remain signed; ledger localization is not causal or verified customer evidence.
++Metadata-only stats/property maintenance is now accepted only through a complete
++bounded history review; analytical Delta-0 pins and full source checks remain.
++See [WP3 live receipt and limits](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md).
++WP10 now has a runnable normalization/AHP/sensitivity job, 31 executed synthetic
++probes, independent arithmetic and a source-bound real-data unavailable report.
++The retained company capture does not bind reviewed clinical/availability and
++criterion/judgment contracts; synthetic stability is not company performance.
++See [WP10 evidence](../outputs/wp10_ahp_mcda_sensitivity_20261030/README.md).
++WP9 adds optional common-unit purchase capacity to both gateway allocators and
++a42-case frontier with exact/three-model parity. Its source-bound BUPIRIGHT
++scenario retains assumed operating inputs, nonbinding throughput proxies and no
++weighted-versus-balanced improvement or measured benefit. [Versioned evidence](../outputs/wp9_capacity_budget_frontier_20261030/README.md)
++includes a fresh five-proof rerun; historical captures remain unchanged.
++The planning UI now carries optional capacity through request/draft/result/CSV,
++preserving blanks/zero and rejecting mismatched returned constraints.33 compiled
++cases and47 independent checks pass. [UI parity and limitations](../outputs/wp9_capacity_ui_20261030/README.md)
++retained unverified native signed-in/layout/download review because browser
++discovery was disabled during that earlier ordinary-interface execution.
++Subsequent gateway implementation now enforces joint purchase capacity in dated
++fixed review and quantity selection:144 synthetic cases/2,264 independent checks.
++Existing five solver proofs were freshly rerun in that earlier execution.
++[Versioned evidence](../outputs/wp9_dated_capacity_20261030/README.md).
++The dated UI continuation now adds template/help/import validation, full-pack
++capacity/selected-input readback and provenance-bearing JSON review records.
++[New scoped evidence](../outputs/wp9_dated_capacity_ui_20261030/README.md) records
++58 compiled dated cases,33 ordinary regression cases,45 focused backend tests,
++frontend types/lint and72 independent enumeration checks. Fresh browser access
++is available: signed-in dated zero/capped/uncapped, invalid-unit recovery,
++input invalidation, ordinary capacity/draft/CSV and Decision Board downloads
++were exercised;151 independent download/table checks pass. Earlier182 backend,
++149 Python and17 packet receipts remain inherited, not fresh executions.
++Exact device viewport/full responsive/accessibility, controlled cloud rollback
++and client/SUS/adviser acceptance remain open. The walkthrough now includes
++capacity tasks and blank SUS preparation; a bounded primary-source citation
++check preserves A1–A9 as researcher assumptions without changing policy values.
++Restored required migration fixtures retain exact original bytes.
++Passing local tests and independent arithmetic are scoped evidence, not full
++project completion. D1–D4 reviews, historical vintages, full source-bound
++real-data domain evaluations, prospective outcomes, signed-in visual
++QA and attributable client/adviser acceptance remain open; original scores and
++operational/model/source approvals are unchanged. Next engineering/model owners
++close the explicit implementation/evaluation exits; source/adviser/client owners
++retain their respective factual and acceptance decisions.
++
+ ## Source-page recheck delivered — 30 October 2026
+ 
+ [Implemented and verified source recheck](../outputs/source_recheck_20261030/README.md)
+diff --git a/docs/OBJECTIVE_EVIDENCE_REGISTER.md b/docs/OBJECTIVE_EVIDENCE_REGISTER.md
+index 24e2394..7766305 100644
+--- a/docs/OBJECTIVE_EVIDENCE_REGISTER.md
++++ b/docs/OBJECTIVE_EVIDENCE_REGISTER.md
+@@ -1,5 +1,47 @@
+ # MedShield objective, scope and evidence register
+ 
++## Sales/external implementation evidence — 30 October 2026
++
++[Execution status and owners](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md) links the
++actual source-bound and retained-prediction reports, new offline methods and
++runtime strength/bulletin checks. [Integration evidence](../outputs/sales_external_implementation_20261030/README.md)
++records independent arithmetic, tests and migration-fixture recovery. This is
++partial delivery against the requested WP0–WP14 plan; no clause score is upgraded.
++The [scoped unit PVM](../outputs/wp3_unit_pvm_20261030/README.md) and
++[fresh anomaly ledgers](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md)
++add signed source reconciliation, not company-wide PVM, clinical CCF, causal
++explanations, verified customer identities or client-task acceptance.
++The [WP10 method execution](../outputs/wp10_ahp_mcda_sensitivity_20261030/README.md)
++adds normalized criteria, explicit AHP and 31 synthetic sensitivity probes.
++Company rankings and stability remain unavailable without bound reviewed
++criteria/clinical/availability/judgment evidence; no O4.07 score or acceptance changes.
++The [WP9 capacity/frontier packet](../outputs/wp9_capacity_budget_frontier_20261030/README.md)
++adds checked constraints, source-bound single-product scenarios and a current-code
++rerun of earlier proofs. Nonbinding proxies and assumed operating inputs do not
++prove physical feasibility, measured benefit or full O4.01/O4.06/O4.08 acceptance.
++The [capacity interface packet](../outputs/wp9_capacity_ui_20261030/README.md)
++adds request/draft/UI/CSV parity and legacy/mismatch handling. Compiled functional
++checks do not establish native usability, client acceptance or a score upgrade.
++The [dated-capacity gateway evidence](../outputs/wp9_dated_capacity_20261030/README.md)
++adds144 synthetic joint-constraint cases and independent daily/objective checks.
++It does not establish real operating capacity, measured benefit, dedicated dated
++UI acceptance or an original-objective score change.
++The [dated interface/native evidence](../outputs/wp9_dated_capacity_ui_20261030/README.md)
++now adds actual compiled-handler/gateway parity, request/selection readback and
++signed-in dated/ordinary/draft/Decision Board downloads. Technical scenario
++verification is distinct from exact-device visual QA, operating facts, client
++SUS, adviser acceptance and measured benefit. No objective score changes.
++Reviewed units/accounts/clinical joins, complete new evaluations and applicable
++human acceptance remain separate. The draft amendment is not a recorded decision.
++
++The [bounded unit planning pilot](../outputs/wp11_unit_planning_pilot_20261030/README.md),
++[scenario sensitivity](../outputs/wp8_unit_policy_sensitivity_20261030/README.md)
++and [unit error translations](../outputs/wp4_unit_error_consequences_20261030/README.md)
++add verified scoped research. They retain six evaluated months, assumed operating
++inputs, non-geographic HOSPITAL scope and no accepted unit-model selection.
++Zero simulated expiry within that window does not establish actual wastage
++reduction or amend the original 84-month/territorial/outcome requirements.
++
+ ## Available-data descriptive delivery checked — 30 October 2026
+ 
+ [Descriptive checklist and evidence](../outputs/descriptive_closeout_20261030/README.md)
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 65985eb..0a7360a 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,84 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Sales/external implementation checks — 30 October 2026
++
++[Dated-capacity UI and native receipts](../outputs/wp9_dated_capacity_ui_20261030/README.md)
++retain58 compiled handler/gateway cases,33 ordinary regressions,45 focused
++backend tests, frontend types/lint,72 independent enumeration checks and151
++checks over actual signed-in JSON/CSV/Decision Board downloads. Reproduce into
++new destinations: from `backend/`, run
++`node --import tsx ../frontend/e2e/dated-capacity-contracts.cjs ../outputs/new_dated_ui_capture`.
++The packet's `verify.py` checks its sealed compiled capture/code; `verify_native.py`
++checks retained actual downloads. Native flow evidence does not establish exact
++device viewport, all-role/accessibility acceptance, physical operating facts or
++client acceptance. No Next build ran with the owned Next dev service.
++
++[Integration verification](../outputs/sales_external_implementation_20261030/README.md)
++retains actual command results and checked file hashes. [Package status](SALES_EXTERNAL_IMPLEMENTATION_STATUS.md)
++distinguishes implemented methods from full acceptance. Independent packet
++verifiers are runnable from the repository root; numerical fixtures, retained
++captures and compiled DOM models are not fresh live or native-browser evidence.
++Frontend has no `typecheck` package script: use
++`node frontend/node_modules/typescript/bin/tsc -p frontend/tsconfig.json --noEmit`.
++For compiled regional checks, set `REGIONAL_STL_TEST=1` and
++`REGIONAL_OUTPUT_DIRECTORY=outputs/wp1_regional_stl_20261030/compiled` before
++`node frontend/e2e/regional-sales-contracts.cjs`; keep fresh receipts outside
++historical artifact directories. Missing retained fixtures must be recovered
++byte-for-byte or reported as unavailable; do not weaken their tests.
++
++The unit planning continuation adds `services.tests.test_unit_planning_pilot`
++and `services.tests.test_unit_forecast_consequences`; these test temporal isolation,
++scoped units, complete job roundtrip and overwrite protection. The new WP8/WP11
++and unit-consequence `verify.py` scripts independently recompute source totals,
++EOQ/ROP costs, run/summary metrics and error translations. Monte Carlo generation
++is not repeated by every regression test; its registered completed run and
++retained per-run/ledger evidence are checked separately.
++
++The diagnostic continuation adds `services.tests.test_unit_pvm` (including signed
++adjustments/confirmation isolation) and `services.tests.test_anomaly_ledgers`
++(signed controls, exact area/DR grouping, missing IDs and invalid inputs).
++`backend/tests/sourceMetadataHistory.test.ts` exercises the actual reader with
++complete stats/property history and rejects hidden data writes, bad receipts,
++full-source control mismatches and incomplete/unknown histories. All analytical
++SELECTs must retain `VERSION AS OF 0`. WP3 packet verifiers independently check
++Fraction PVM arithmetic and all 863 freshly captured anomaly rows; native UI and
++human acceptance are separate. The first expanded backend attempt exposed an
++error-message compatibility check plus five missing preserved fixtures; its logs
++and exact fixture restoration hashes are retained before the affected rerun.
++
++WP10 adds `services.tests.test_ahp_mcda_job`: five tests cover normalized bounds,
++CR rejection, constant/tied ranks, explicit signed exclusions, missing disease
++evidence, common closed-month populations, provenance and overwrite protection.
++Its packet verifier independently checks 177 conditions using power iteration,
++percentile interpolation and Pearson correlation of average ranks. Fixture
++stability is separate from actual-source readiness and business acceptance.
++Only Python/affected evidence checks are rerun for this offline-only addition;
++prior unchanged backend/types/lint/compiled UI receipts remain dated evidence.
++
++WP9 adds `backend/tests/purchaseCapacity.test.ts` and
++`services.tests.test_milp_frontier`: mixed packs, zero/minimum service, matching
++unit declarations, exhaustive capacity/stock cells, model APIs, training-only
++source inputs and actual offline gateway/CSV roundtrip. Its independent verifier
++checks675 conditions/42 cases. The earlier five-proof verifier accepts an explicit
++versioned execution and checks its complete code identity; historical results
++are not overwritten when shared code changes.
++
++`frontend/e2e/planning-capacity-contracts.cjs`, launched with `node --import tsx`
++from backend, compiles actual renderer/draft modules and invokes the gateway
++solver in an isolated DOM model.33 cases cover blank/zero, source/input clearing,
++API/CSV reconciliation, malformed/legacy/incomplete drafts and text/formula safety.
++The new packet's independent verifier checks47 arithmetic/provenance/CSV conditions.
++Use explicit new output paths for legacy baseline/draft scripts to preserve
++historical receipts. Native browser discovery is disabled; these are not signed-in
++responsive/click/download or client-usability checks.
++
++`backend/tests/datedCapacity.test.ts` adds five tests including144 exhaustive
++timing/budget/capacity/minimum cells. Optional `DATED_CAPACITY_EVIDENCE_DIRECTORY`
++captures new cases with overwrite rejection. The packet verifier independently
++checks2,264 conditions with Fraction objectives, minimum spend and daily stock/
++expiry reconstruction. The current legacy three-solver proof execution is now
++`outputs/wp9_dated_capacity_20261030/legacy-proofs-current`; old runs stay intact.
++
+ ## Source recheck — 30 October 2026
+ 
+ [Implementation, commands, actual narrow-panel verification and SO5 limits](../outputs/source_recheck_20261030/README.md). Next: consolidated system release-readiness handoff; original gates/scores unchanged.
+diff --git a/frontend/services/api/operating-input-review.ts b/frontend/services/api/operating-input-review.ts
+index 7679b36..d29a68b 100644
+--- a/frontend/services/api/operating-input-review.ts
++++ b/frontend/services/api/operating-input-review.ts
+@@ -2,6 +2,58 @@ export type OperatingScope={checksum:string;scope:{sector:string;territory:strin
+ const object=(v:unknown):Record<string,unknown>=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Expected a structured input record.');return v as Record<string,unknown>}
+ const text=(v:unknown,label:string)=>{if(typeof v!=='string'||!v.trim()||v.length>200||/[\u0000-\u001f]/.test(v))throw Error(label+' must be nonblank text up to 200 characters.');return v.trim()}
+ const count=(v:unknown,label:string,positive=false)=>{if(typeof v!=='number'||!Number.isSafeInteger(v)||v<(positive?1:0)||v>1e9)throw Error(label+' must be an explicit whole-number quantity.');return v}
++const canonical=(v:unknown):unknown=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b)).map(([k,value])=>[k,canonical(value)])):v
++const sameInput=(a:unknown,b:unknown)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b))
++function snapshotCapacity(data:Record<string,unknown>){
++ if(data.purchase_capacity_units===undefined){if(data.capacity_unit_label!==undefined)throw Error('Capacity unit requires an explicit purchase capacity.');return null}
++ const units=count(data.purchase_capacity_units,'Purchase capacity'),unit_label=text(data.capacity_unit_label,'Capacity unit')
++ if(!Array.isArray(data.products)||!data.products.every(p=>text(object(p).unit_label,'Product unit')===unit_label))throw Error('Purchase capacity requires matching declared product units; no automatic conversion is applied.')
++ return {units,unit_label,evidence_label:'Assumed',physical_storage_verified:false}
++}
++/** Reconcile requested capacity against gateway full-pack readback before showing success. */
++function capacityReadback(value:unknown,snapshot:unknown,selection:boolean){
++ const data=object(snapshot),r=object(value),requested=snapshotCapacity(data)
++ const capacity=r.purchase_capacity,constraint=r.purchase_capacity_constraint
++ if(!requested){
++  if(capacity!=null||selection&&constraint!=null)throw Error('Gateway applied an unrequested dated capacity.')
++  return capacity===null||selection&&constraint===null?'Purchase capacity not applied.':'Purchase capacity unavailable in this legacy response.'
++ }
++ const matches=(raw:unknown)=>{const c=object(raw);if(c.units!==requested.units||c.unit_label!==requested.unit_label||c.evidence_label!=='Assumed'||c.physical_storage_verified!==false)throw Error('Dated capacity response differs from the requested constraint.');return c}
++ if(selection)matches(constraint)
++ if(selection&&r.status==='DATED_SELECTION_INFEASIBLE')return 'Entered purchase capacity '+requested.units+' '+requested.unit_label+' (Assumed); no feasible selected plan.'
++ const c=matches(capacity),products=data.products as Array<Record<string,unknown>>
++ if(!Array.isArray(r.rows)||r.rows.length!==products.length)throw Error('Missing dated capacity product readback.')
++ const seen=new Set<string>();let used=0
++ for(const raw of r.rows){
++  const row=object(raw),p=products.find(p=>text(p.product,'Product')===row.product)
++  if(!p||seen.has(String(row.product))||row.unit_label!==requested.unit_label)throw Error('Dated capacity rows do not match the declared products/units.')
++  seen.add(String(row.product))
++  const input=object(p.purchase_constraints),pack=Number(input.units_per_pack),returnedPack=object(row.constraints).units_per_pack,packs=count(row.proposed_packs,'Returned packs')
++  if(!Number.isSafeInteger(pack)||pack<1||returnedPack!==pack)throw Error('Dated capacity pack size differs from the input.')
++  if(selection){
++   if(packs>Number(input.selection_max_packs)||packs>Number(input.supplier_max_packs))throw Error('Selected packs exceed the requested domain.')
++  }else{
++   const receipts=p.proposed_receipts===undefined?[]:p.proposed_receipts
++   if(!Array.isArray(receipts)||receipts.reduce((sum,raw)=>sum+count(object(raw).units,'Proposed receipt units',true),0)!==packs*pack)throw Error('Fixed-plan capacity does not match proposed full-pack units.')
++  }
++  used+=packs*pack
++ }
++ if(!Number.isSafeInteger(used)||c.used_units!==used||c.remaining_units!==requested.units-used)throw Error('Dated capacity used/remaining units do not reconcile to full packs.')
++ if(selection){
++  if(used>requested.units||r.full_plan_verification_status!=='DATED_FIXED_PLAN_FEASIBLE')throw Error('Selected plan violates dated capacity or lacks full-plan verification.')
++  const selected=object(r.selected_snapshot);matches(snapshotCapacity(selected))
++  if(!Array.isArray(selected.products)||selected.products.length!==products.length)throw Error('Missing selected dated inputs.')
++  const restored={...selected,products:products.map(p=>{
++   const chosen=selected.products as Array<Record<string,unknown>>,sp=chosen.find(v=>v.product===p.product),row=(r.rows as Array<Record<string,unknown>>).find(v=>v.product===text(p.product,'Product'))!
++   if(!sp||!Array.isArray(sp.proposed_receipts))throw Error('Missing selected product receipts.')
++   const original=p.proposed_receipts as Array<Record<string,unknown>>,packs=Number(row.proposed_packs),expected=packs?[{...original[0],units:packs*Number(object(p.purchase_constraints).units_per_pack)}]:[]
++   if(!sameInput(sp.proposed_receipts,expected))throw Error('Selected receipt units or dates differ from selected full packs.')
++   return {...sp,proposed_receipts:p.proposed_receipts}
++  })}
++  if(!sameInput(restored,data))throw Error('Selected snapshot changed the requested dated inputs.')
++ }else if(used>requested.units&&(r.status!=='DATED_FIXED_PLAN_INFEASIBLE'||!Array.isArray(r.conflicts)||!r.conflicts.includes('Shared dated purchase capacity exceeded')))throw Error('Fixed-plan capacity violation was not reported.')
++ return 'Purchase capacity: '+used+' / '+requested.units+' '+requested.unit_label+'; remaining '+c.remaining_units+' (Assumed; physical storage unverified).'
++}
+ const date=(v:unknown,label:string)=>{if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v)throw Error(label+' must be a valid YYYY-MM-DD date.');return v}
+ export const manilaToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+ type TimelineBatch={batch_id:string;units:number;expires_on:string;eligible_as_of:boolean}
+@@ -96,6 +148,7 @@ export function reviewOperatingInputs(value:unknown,current:OperatingScope,today
+  if(data.checksum!==current.checksum||object(data.scope).sector!==current.scope.sector||object(data.scope).territory!==current.scope.territory)throw Error('Snapshot source or planning scope differs; reload its original shortlist.')
+  const asOf=date(data.as_of,'Snapshot date');date(today,'Review date');if(asOf>today)throw Error('Snapshot date cannot be in the future.')
+  const reference=text(data.input_reference,'Input reference')
++ const purchase_capacity_constraint=snapshotCapacity(data)
+  if(!current.items.length||!Array.isArray(data.products)||data.products.length!==current.items.length)throw Error('Snapshot must contain each shortlisted product exactly once.')
+  const seen=new Set<string>()
+  const products=data.products.map(raw=>{
+@@ -135,13 +188,14 @@ export function reviewOperatingInputs(value:unknown,current:OperatingScope,today
+   return {product,unit_label:unit,declared_stock_units:total,released_unexpired_units:usable,expired_as_of_units:expired,held_unexpired_units:held,protected_reserve_units:reserve,available_after_reserve_units:usable-reserve,entered_expected_receipt_units:inbound,batches,receipts,mismatches,timeline,purchase_comparison}
+  })
+  return {status:'STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT',policy:'dated_supply_snapshot_review_v1',as_of:asOf,reviewed_on:today,
+-  snapshot_age_days:Math.round((Date.parse(today)-Date.parse(asOf))/86400000),input_reference:reference,checksum:current.checksum,scope:current.scope,products,
++  snapshot_age_days:Math.round((Date.parse(today)-Date.parse(asOf))/86400000),input_reference:reference,checksum:current.checksum,scope:current.scope,products,purchase_capacity_constraint,
+   source_documents_verified:false,unit_mapping_approved:false,procurement_execution_approved:false,expiry_outcome_measured:false,planning_values_changed:false}
+ }
+ 
+ export function operatingTemplate(current:OperatingScope,today=manilaToday()){
+  if(!current.items.length)throw Error('Load a historical shortlist first.')
+  return {schema_version:1,classification:'entered_unverified_operating_snapshot',as_of:today,input_reference:'',checksum:current.checksum,scope:current.scope,purchase_budget:null,
++  capacity_help:'Optional: add purchase_capacity_units (numeric whole number 0–1000000000) and capacity_unit_label at the snapshot root. Omit both for no cap; null is invalid and zero is a real zero cap. Every product unit_label must match the trimmed capacity_unit_label. Counts all proposed full-pack purchase units, excludes stock/expected receipts; no automatic conversion or verified physical storage. Ordinary planning capacity is separate.',
+   products:current.items.map(row=>({product:row.product,unit_label:'',stock_total:null,protected_reserve:null,batches:[],receipts:[],horizon_end:null,demand_calendar:[],proposed_receipts:[],purchase_constraints:null}))}
+ }
+ 
+@@ -157,7 +211,7 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
+  let disposed=false,sequence=0,review:ReturnType<typeof reviewOperatingInputs>|null=null,signature='',snapshot:unknown=null,serverResult:unknown=null,selectionResult:unknown=null
+  const serverButton=document.createElement('button');serverButton.type='button';serverButton.className='btn btn-secondary';serverButton.textContent='Check dated plan against budget and limits';serverButton.disabled=true
+  const serverStatus=document.createElement('p');serverStatus.setAttribute('role','status');panel.append(serverButton,serverStatus)
+- const serverHelp=document.createElement('p');serverHelp.textContent='Optional server review sends the entered snapshot to the authenticated gateway for calculation only. Add purchase_budget and, for every product, purchase_constraints with units_per_pack, pack_cost, supplier_max_packs, maximum_projected_expired_units and minimum_fulfillment_pct. Complete daily timelines are required. Values remain assumptions; no purchases or source records are written.';panel.append(serverHelp)
++ const serverHelp=document.createElement('p');serverHelp.textContent='Optional server review sends the entered snapshot to the authenticated gateway for calculation only. Add purchase_budget and, for every product, purchase_constraints with units_per_pack, pack_cost, supplier_max_packs, maximum_projected_expired_units and minimum_fulfillment_pct. Complete daily timelines are required. Optionally add snapshot purchase_capacity_units (numeric whole number, zero included) and capacity_unit_label matching every product unit_label. Omit both for no cap; null is invalid. Capacity counts all proposed full-pack purchase units, excluding stock and expected receipts. No automatic unit conversion, transfer from ordinary capacity, or verified physical storage. Values remain assumptions; no purchases or source records are written.';panel.append(serverHelp)
+  const selectButton=document.createElement('button');selectButton.type='button';selectButton.className='btn btn-secondary';selectButton.textContent='Select dated purchase quantities';selectButton.disabled=true
+  const selectStatus=document.createElement('p');selectStatus.setAttribute('role','status');panel.append(selectButton,selectStatus)
+  const selectHelp=document.createElement('p');selectHelp.textContent='Selection requires exactly one proposed dated receipt slot per product. Add selection_max_packs (0–20, within supplier cap) and selection_weight (0–100) in each purchase_constraints record. It searches quantities within those bounds to maximize entered-weighted fulfillment, then minimize spend. It does not optimize dates/suppliers or change planning inputs. Unverified assumptions; no procurement approval.';panel.append(selectHelp)
+@@ -188,7 +242,7 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
+      for(const lot of c.proposed_lot_results){const line=document.createElement('p');line.textContent=lot.receipt_id+' in combined scenario: '+lot.consumed_units+' consumed, '+lot.projected_expired_units+' projected expired, '+lot.ending_units+' remaining, '+lot.outside_horizon_units+' outside horizon '+row.unit_label+'.';box.append(line)}
+      li.append(box)
+     }findings.append(li)}
+-   status.textContent='Structural checks passed; source documents and product units remain unverified. Snapshot age: '+result.snapshot_age_days+' days. Planning values unchanged.';exportButton.disabled=false
++   status.textContent='Structural checks passed; source documents and product units remain unverified. Snapshot age: '+result.snapshot_age_days+' days. Planning values unchanged. '+(result.purchase_capacity_constraint?'Entered purchase capacity: '+result.purchase_capacity_constraint.units+' '+result.purchase_capacity_constraint.unit_label+' (Assumed); gateway checks full-pack usage with budget, expiry and service limits.':'Purchase capacity not entered; no shared dated cap.');exportButton.disabled=false
+   }catch(e){if(!disposed&&turn===sequence){review=null;findings.replaceChildren();exportButton.disabled=true;status.textContent=e instanceof Error?e.message:'Snapshot review failed'}}finally{file.value=''}
+  })()})
+  serverButton.addEventListener('click',()=>{void(async()=>{const turn=sequence;serverResult=null;serverStatus.textContent='Checking the fixed plan against current source, budget and entered limits…';serverButton.disabled=true
+@@ -196,10 +250,12 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
+    if(!review||!snapshot||!serverReview||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before server review.')
+    const result=await serverReview({acknowledged:true,snapshot})
+    if(disposed||turn!==sequence)return
+-   if(JSON.stringify(request())!==signature)throw Error('Planning inputs changed; reimport dated snapshot.')
++   if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
+    const r=result as {status?:string;checksum?:string;spend_php?:string;budget_php?:string;conflicts?:string[];objective_optimized?:boolean;procurement_execution_approved?:boolean;source_inputs_verified?:boolean;expiry_outcome_measured?:boolean}
+    if(!['DATED_FIXED_PLAN_FEASIBLE','DATED_FIXED_PLAN_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||!/^\d+\.\d{2}$/.test(r.spend_php??'')||!/^\d+\.\d{2}$/.test(r.budget_php??'')||!Array.isArray(r.conflicts)||!r.conflicts.every(v=>typeof v==='string')||r.objective_optimized!==false||r.procurement_execution_approved!==false||r.source_inputs_verified!==false||r.expiry_outcome_measured!==false)throw Error('Invalid dated-plan response.')
+-   serverResult=result;serverStatus.textContent=r.status+' · entered spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+(r.conflicts?.join('; ')||'Fixed plan satisfies the entered constraints; no optimum or operational approval.')
++   if((r.status==='DATED_FIXED_PLAN_FEASIBLE')!==!r.conflicts.length)throw Error('Inconsistent dated-plan feasibility and conflicts.')
++   const capacitySummary=capacityReadback(result,snapshot,false)
++   serverResult=result;serverStatus.textContent=r.status+' · entered spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+capacitySummary+' '+(r.conflicts?.join('; ')||'Fixed plan satisfies the entered constraints; no optimum or operational approval.')
+   }catch(error){if(!disposed&&turn===sequence){serverResult=null;serverStatus.textContent=(error instanceof Error?error.message:'Server dated review unavailable')+' No prior server result substituted.'}}
+   finally{if(!disposed&&turn===sequence)serverButton.disabled=!review||!serverReview}
+  })()})
+@@ -208,19 +264,20 @@ export function installOperatingInputReview(root:HTMLElement,serverReview?:(body
+    if(!review||!snapshot||!serverSelect||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before selection.')
+    const result=await serverSelect({acknowledged:true,snapshot})
+    if(disposed||turn!==sequence)return
+-   if(JSON.stringify(request())!==signature)throw Error('Planning inputs changed; reimport dated snapshot.')
++   if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
+    const r=result as {status?:string;checksum?:string;proof_status?:string;weighted_fulfillment_pct?:number;absolute_gap_pp?:number;spend_php?:string;budget_php?:string;rows?:Array<{product:string;proposed_packs:number}>;conflicts?:string[];source_inputs_verified?:boolean;procurement_execution_approved?:boolean;expiry_outcome_measured?:boolean}
+    if(!['DATED_SELECTION_RESULT','DATED_SELECTION_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||r.source_inputs_verified!==false||r.procurement_execution_approved!==false||r.expiry_outcome_measured!==false||!Array.isArray(r.rows)||!Array.isArray(r.conflicts)||!['optimal','feasible_bound','infeasible'].includes(r.proof_status??''))throw Error('Invalid dated selection response.')
+-   selectionResult=result
+-   if(r.status==='DATED_SELECTION_INFEASIBLE'){if(r.proof_status!=='infeasible'||r.rows.length)throw Error('Inconsistent dated infeasibility response.');selectStatus.textContent='No feasible purchase quantities in the entered search domain: '+r.conflicts.join('; ')}
++   const capacitySummary=capacityReadback(result,snapshot,true)
++   if(r.status==='DATED_SELECTION_INFEASIBLE'){if(r.proof_status!=='infeasible'||r.rows.length)throw Error('Inconsistent dated infeasibility response.');selectStatus.textContent='No feasible purchase quantities in the entered search domain: '+r.conflicts.join('; ')+'. '+capacitySummary}
+    else{
+     if(!['optimal','feasible_bound'].includes(r.proof_status??'')||!Number.isFinite(r.weighted_fulfillment_pct)||!Number.isFinite(r.absolute_gap_pp)||Number(r.absolute_gap_pp)<0||!/^\d+\.\d{2}$/.test(r.spend_php??'')||!/^\d+\.\d{2}$/.test(r.budget_php??'')||r.rows.length!==request().items.length||!r.rows.every(row=>typeof row.product==='string'&&request().items.some(item=>item.product===row.product)&&Number.isSafeInteger(row.proposed_packs)&&row.proposed_packs>=0&&row.proposed_packs<=20)||new Set(r.rows.map(row=>row.product)).size!==r.rows.length)throw Error('Invalid dated selection metrics or rows.')
+-    selectStatus.textContent=(r.proof_status==='optimal'?'Optimal within the entered quantity domain. ':'Feasible selection; optimality not proved. ')+'Weighted fulfillment '+Number(r.weighted_fulfillment_pct).toFixed(2)+'%; gap '+(Number(r.absolute_gap_pp)>0&&Number(r.absolute_gap_pp)<.01?'<0.01':Number(r.absolute_gap_pp).toFixed(2))+' percentage points; spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+r.rows.map(row=>row.product+': '+row.proposed_packs+' packs').join('; ')+'. Entered assumptions; no order is placed. Export includes selected dated inputs.'
++    selectStatus.textContent=(r.proof_status==='optimal'?'Optimal within the entered quantity domain. ':'Feasible selection; optimality not proved. ')+'Weighted fulfillment '+Number(r.weighted_fulfillment_pct).toFixed(2)+'%; gap '+(Number(r.absolute_gap_pp)>0&&Number(r.absolute_gap_pp)<.01?'<0.01':Number(r.absolute_gap_pp).toFixed(2))+' percentage points; spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+r.rows.map(row=>row.product+': '+row.proposed_packs+' packs').join('; ')+'. '+capacitySummary+' Entered assumptions; no order is placed. Export includes selected dated inputs.'
+    }
++   selectionResult=result
+   }catch(error){if(!disposed&&turn===sequence){selectionResult=null;selectStatus.textContent=(error instanceof Error?error.message:'Dated selection unavailable')+' No previous selection substituted.'}}
+   finally{if(!disposed&&turn===sequence)selectButton.disabled=!review||!serverSelect}
+  })()})
+- exportButton.addEventListener('click',()=>{try{if(!review)return;if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on){clear();return}download({...review,server_dated_plan_review:serverResult,server_dated_purchase_selection:selectionResult},'medshield-operating-snapshot-review.json')}catch{clear();status.textContent='Current planning source is unavailable; restore it and reimport the snapshot.'}})
++ exportButton.addEventListener('click',()=>{try{if(!review)return;if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on){clear();return}download({...review,entered_snapshot:snapshot,server_dated_plan_review:serverResult,server_dated_purchase_selection:selectionResult},'medshield-operating-snapshot-review.json')}catch{clear();status.textContent='Current planning source is unavailable; restore it and reimport the snapshot.'}})
+  window.addEventListener('medshield:plan-invalidated',clear)
+  return()=>{disposed=true;clear();window.removeEventListener('medshield:plan-invalidated',clear);panel.remove()}
+ }

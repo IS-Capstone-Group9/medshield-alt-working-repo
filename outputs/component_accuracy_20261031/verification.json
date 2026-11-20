@@ -1,0 +1,11 @@
+{
+  "time": "2026-10-31T13:27:40.350933+08:00",
+  "checks": 4697,
+  "failed": 0,
+  "forecast_points": 480,
+  "score_groups": 48,
+  "algebraic_control_points": 90,
+  "source_months": 81,
+  "historical_files_unchanged": true,
+  "scope": "Independent source/sign/calendar/component/prediction/score/selection/CSV/preservation arithmetic;no operational or prospective acceptance."
+}

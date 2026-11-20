@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "review_kind": "complete_period_replacement_preview",
+  "candidate_only": true,
+  "published": false,
+  "release_authorized": false,
+  "completeness": "operator_assertion_not_independently_verified",
+  "period": {
+    "start": "2026-10",
+    "end": "2026-10"
+  },
+  "previous": {
+    "ingestion_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "record_count": 1
+  },
+  "corrected": {
+    "ingestion_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "source_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "record_count": 1
+  },
+  "category_reference_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "controls": {
+    "before": {
+      "record_count": 1,
+      "net_sales_php": "10.00",
+      "gross_profit_known_php": "2.00",
+      "gross_profit_known_records": 1,
+      "gross_profit_missing_records": 0
+    },
+    "removed": {
+      "record_count": 1,
+      "net_sales_php": "10.00",
+      "gross_profit_known_php": "2.00",
+      "gross_profit_known_records": 1,
+      "gross_profit_missing_records": 0
+    },
+    "added": {
+      "record_count": 1,
+      "net_sales_php": "12.00",
+      "gross_profit_known_php": "0.00",
+      "gross_profit_known_records": 0,
+      "gross_profit_missing_records": 1
+    },
+    "after": {
+      "record_count": 1,
+      "net_sales_php": "12.00",
+      "gross_profit_known_php": "0.00",
+      "gross_profit_known_records": 0,
+      "gross_profit_missing_records": 1
+    }
+  },
+  "scope_comparison": {
+    "unchanged_records": 0,
+    "removed_records": 1,
+    "added_records": 1
+  },
+  "monthly": [
+    {
+      "month": "2026-10",
+      "before": {
+        "record_count": 1,
+        "net_sales_php": "10.00",
+        "gross_profit_known_php": "2.00",
+        "gross_profit_known_records": 1,
+        "gross_profit_missing_records": 0
+      },
+      "removed": {
+        "record_count": 1,
+        "net_sales_php": "10.00",
+        "gross_profit_known_php": "2.00",
+        "gross_profit_known_records": 1,
+        "gross_profit_missing_records": 0
+      },
+      "added": {
+        "record_count": 1,
+        "net_sales_php": "12.00",
+        "gross_profit_known_php": "0.00",
+        "gross_profit_known_records": 0,
+        "gross_profit_missing_records": 1
+      },
+      "after": {
+        "record_count": 1,
+        "net_sales_php": "12.00",
+        "gross_profit_known_php": "0.00",
+        "gross_profit_known_records": 0,
+        "gross_profit_missing_records": 1
+      }
+    }
+  ],
+  "plan_sha256": "dc9cd092932811b84d138b72200d91bb97ae1ec16d82c758c97f2fd8028af7e6"
+}

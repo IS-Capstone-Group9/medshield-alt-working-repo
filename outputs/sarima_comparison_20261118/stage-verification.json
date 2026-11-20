@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-11-18T06:46:40.438Z",
+  "mode": "--verify",
+  "binding": {
+    "table": "workspace.medshield_warehouse.reference_sarima_comparison_42eccc649caea3cb_candidate",
+    "payloadSha256": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f"
+  },
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "status": "research_candidate_only",
+  "forecast_approved": false,
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "payload_sha256": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f",
+    "table": "workspace.medshield_warehouse.reference_sarima_comparison_42eccc649caea3cb_candidate",
+    "table_version": 0,
+    "current_gold_reconciled": true
+  },
+  "points": 57,
+  "summary": {
+    "sarima": {
+      "n": 33,
+      "expected": 33,
+      "wape_pct": 38.33529218368396,
+      "mae_php": 1424840.267148738,
+      "rmse_php": 2053519.1388395224,
+      "mean_error_php": -547653.9841294765,
+      "bias_pct": -14.734616911953472
+    },
+    "mean_6_common": {
+      "n": 33,
+      "expected": 33,
+      "wape_pct": 32.67322154460353,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.3975944011,
+      "mean_error_php": -744353.862020202,
+      "bias_pct": -20.026822266680977
+    },
+    "mean_6_all": {
+      "n": 33,
+      "expected": 33,
+      "wape_pct": 32.67322154460353,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.3975944011,
+      "mean_error_php": -744353.862020202,
+      "bias_pct": -20.026822266680977
+    },
+    "bootstrap_90pct_mean_abs_diff_php": [
+      32396.678785650765,
+      482632.51049049996
+    ],
+    "checks": {
+      "complete_coverage": true,
+      "bootstrap_below_zero": false,
+      "bias_within_5pct": false,
+      "better_in_both_halves": false
+    },
+    "passed": false,
+    "months_sarima_better": 11,
+    "unavailable_months": []
+  }
+}

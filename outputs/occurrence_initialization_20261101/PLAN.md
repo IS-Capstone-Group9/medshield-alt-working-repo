@@ -1,0 +1,13 @@
+# Elapsed-history initialization follow-up — 1 November 2026
+
+Data Analyst accountable; sequential QA/documentation self-review. Continue requested forecast improvement. The preceding initialization with probability1/interval1 inflated singleton forecasts. This follow-up tests only elapsed-history initialization, explicitly motivated by inspected failures; it is development research, not an independent confirmation. Prior adapters and outputs remain unchanged.
+
+## Fixed scope before execution
+
+- Reuse the exact hash-bound product/source panel from the previous study. All same81 financial months, signed corrections and19/7/4 one-month cohorts remain. No new data, provider request, category/identity approval or future event information.
+- Three exact paired recipes: TSB alpha.1/beta.1; TSB alpha.2/beta.1; SBA alpha.1. At first positive financial observation index i since January2020, initialize size=amount, interval=i+1, probability=1/(i+1). Subsequent recurrences are unchanged. Pre-first empty eligible financial row-set months are exposure for this financial model only, not known product availability, zero physical demand or launch date.
+- Sum known-label positive forecasts plus unchanged trailing6 signed company negative corrections. Exclude future-only vocabulary, retain all actual sales and errors, fail whole group on any failed prediction. First positive in month10 of observed financial history initializes occurrence.1, not1; this is a hand-solvable expected case. A missing whole company month fails, never zero-fills.
+- Compare four identical baselines and three candidates on the same cases. Freeze choice on development before later scoring. Require>=5% MAE gain against strongest complete baseline AND absolute normalized bias<=5%;else retain mean6. Requested WAPE strictly<10%/<5% remains unmet unless actually observed with the guard. Later windows already inspected; no untouched holdout or prospective claim.
+- Register exact inputs/code/environment before execution. Run paired hand cases, future mutation, calendar/sign/scaling/selection and drift/overwrite tests. Separately reconstruct all product states/forecasts/metrics with Decimal; retain all failed results. Do not expand recipes after results.
+
+Allowed changes: isolated new module/runner/tests and this packet plus additive canonical docs and memory. No runtime, API, DB/schema, auth/credentials, source/model/default/publication/paper/objective score change. Preserve unrelated changes and running Next/gateway; CIM inspected because manage_task is unavailable. Applied/reused analytics/database/coding/testing/stack/documentation skills. Business/analytics impact is bounded same-target method evaluation; architecture/security/operations boundaries unchanged.

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_ACTUAL_REGIONAL_EXECUTION",
+  "register_command": "python -X utf8 -m services.analytics_service.jobs.run_territorial_forecast --source outputs/wp4_territorial_research_20261031/source --output outputs/wp4_territorial_research_20261031/run --mode register",
+  "execute_command": "python -X utf8 -m services.analytics_service.jobs.run_territorial_forecast --source outputs/wp4_territorial_research_20261031/source --output outputs/wp4_territorial_research_20261031/run --mode execute",
+  "started_at": "2026-10-31T00:35:29.072038+08:00",
+  "finished_at": "2026-10-31T00:36:24.031533+08:00",
+  "exit_code": 0,
+  "registration_sha256": "f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae",
+  "registration_file_mtime": "2026-10-31T00:35:26.907980+08:00",
+  "new_retrospective_execution": true,
+  "untouched_prospective_holdout": false,
+  "optimizer_warnings": "fit-warning-observation.txt",
+  "warehouse_writes": 0
+}

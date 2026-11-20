@@ -1,0 +1,182 @@
+[
+  {
+    "name": "python-tests",
+    "command": [
+      "C:\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "services.tests.test_account_priority",
+      "services.tests.test_collaborative_recommender",
+      "services.tests.test_diagnostic_drivers",
+      "services.tests.test_planning_assumptions",
+      "services.tests.test_external_indices",
+      "services.tests.test_predictive_sales_external_metrics",
+      "services.tests.test_planning_research",
+      "services.tests.test_inventory_simulation",
+      "services.tests.test_predictive",
+      "services.tests.test_predictive_rolling",
+      "services.tests.test_external_regression",
+      "services.tests.test_prescriptive_planning",
+      "services.tests.test_commercial_mcda",
+      "services.tests.test_regional_stl",
+      "services.tests.test_so1_baseline",
+      "services.tests.test_report_forecast_metrics",
+      "services.tests.test_abc_protocol",
+      "services.tests.test_abc_evaluation",
+      "services.tests.test_surge_evaluation",
+      "services.tests.test_sales_external_tournament",
+      "services.tests.test_unit_planning_pilot",
+      "services.tests.test_unit_forecast_consequences",
+      "services.tests.test_unit_pvm",
+      "services.tests.test_anomaly_ledgers",
+      "services.tests.test_ahp_mcda_job",
+      "services.tests.test_milp_frontier",
+      "-v"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T21:11:36.507064+08:00",
+    "finished_at": "2026-10-30T21:12:00.810832+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "python-tests.txt"
+  },
+  {
+    "name": "frontend-types",
+    "command": [
+      "node",
+      "frontend/node_modules/typescript/bin/tsc",
+      "-p",
+      "frontend/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T21:38:04.349699+08:00",
+    "finished_at": "2026-10-30T21:38:11.657145+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "frontend-types.txt"
+  },
+  {
+    "name": "frontend-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app",
+      "components",
+      "hooks",
+      "lib",
+      "services",
+      "proxy.ts",
+      "next.config.mjs"
+    ],
+    "cwd": "frontend",
+    "started_at": "2026-10-30T21:38:11.658395+08:00",
+    "finished_at": "2026-10-30T21:38:33.784331+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "frontend-lint.txt"
+  },
+  {
+    "name": "compiled-regional",
+    "command": [
+      "node",
+      "frontend/e2e/regional-sales-contracts.cjs"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T21:38:33.785506+08:00",
+    "finished_at": "2026-10-30T21:38:43.434083+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "compiled-regional.txt"
+  },
+  {
+    "name": "compiled-board",
+    "command": [
+      "node",
+      "frontend/e2e/regional-decision-board-contracts.cjs"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T21:38:43.435471+08:00",
+    "finished_at": "2026-10-30T21:38:44.201346+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "compiled-board.txt"
+  },
+  {
+    "name": "backend-tests",
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "--test-concurrency=1",
+      "tests/regionalSalesReview.test.ts",
+      "tests/regionalStlReview.test.ts",
+      "tests/regionalStrength.test.ts",
+      "tests/originalStl.test.ts",
+      "tests/inventoryPolicyScenario.test.ts",
+      "tests/weightedPlanning.test.ts",
+      "tests/datedPlanSelection.test.ts",
+      "tests/http-boundaries.test.ts",
+      "tests/role-matrix.test.ts",
+      "tests/external-context.test.ts",
+      "tests/official-bulletin.test.ts",
+      "tests/predictiveRelease.test.ts",
+      "tests/predictiveCandidate.test.ts",
+      "tests/forecastGateway.test.ts",
+      "tests/forecastEvidence.test.ts",
+      "tests/regionalDecisionBoard.test.ts",
+      "tests/sourceMetadataHistory.test.ts",
+      "tests/itemizedPreview.test.ts",
+      "tests/originalItemizedSource.test.ts",
+      "tests/originalSo1.test.ts",
+      "tests/originalResearch.test.ts",
+      "tests/descriptive-source-2026.test.ts",
+      "tests/stl-source-2026.test.ts",
+      "tests/sales-diagnostics.test.ts",
+      "tests/historical-comparison.test.ts",
+      "tests/purchaseCapacity.test.ts",
+      "tests/planningScenario.test.ts",
+      "tests/datedPlanReview.test.ts",
+      "tests/datedCapacity.test.ts"
+    ],
+    "cwd": "backend",
+    "started_at": "2026-10-30T22:01:09.528940+08:00",
+    "finished_at": "2026-10-30T22:01:51.560021+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "backend-tests.txt"
+  },
+  {
+    "name": "backend-types",
+    "command": [
+      "node",
+      "backend/node_modules/typescript/bin/tsc",
+      "-p",
+      "backend/tsconfig.json"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:01:51.561327+08:00",
+    "finished_at": "2026-10-30T22:01:59.106739+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "backend-types.txt"
+  },
+  {
+    "name": "backend-script-types",
+    "command": [
+      "node",
+      "backend/node_modules/typescript/bin/tsc",
+      "-p",
+      "backend/tsconfig.scripts.json"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:01:59.108619+08:00",
+    "finished_at": "2026-10-30T22:02:05.990487+08:00",
+    "exit_code": 0,
+    "status": "pass",
+    "evidence": "backend-script-types.txt"
+  }
+]

@@ -1,0 +1,65 @@
+
+Running 20 tests using 2 workers
+
+(node:30296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\forecast-validation.spec.ts:40:1 › Q4 baseline estimates use latest actuals with chart, table and CSV parity (2.8s)
+(node:30648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [chromium] › e2e\forecast-validation.spec.ts:74:1 › baseline estimates cannot overwrite recorded months or gain approval (3.4s)
+(node:31656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium] › e2e\forecast-validation.spec.ts:85:1 › TypeScript evidence renders real comparisons, fixed origins, unavailable future leads and matching CSV (2.0s)
+(node:30716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 [chromium] › e2e\forecast-validation.spec.ts:133:1 › scope changes and failures clear old model metrics and charts (2.1s)
+(node:27960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 [chromium] › e2e\forecast-validation.spec.ts:155:1 › future years are supported and open-month actuals are rejected (1.4s)
+  ok  6 [chromium] › e2e\forecast-validation.spec.ts:166:1 › published adapter preserves run, true lead, interval and export evidence (1.4s)
+(node:29536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [chromium] › e2e\forecast-validation.spec.ts:214:1 › buyer evidence explains matching historical errors and clears an empty scope (1.4s)
+(node:23436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  8 [chromium] › e2e\forecast-validation.spec.ts:240:1 › available zero and negative future predictions retain interior gaps and trailing evidence rows (1.4s)
+(node:17700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium] › e2e\forecast-validation.spec.ts:268:1 › monthly evidence and CSV expose only matched historical errors and the historical summary (2.3s)
+  ok 10 [chromium] › e2e\forecast-validation.spec.ts:321:1 › non-PHP targets retain unit labels and unavailable versus zero historical summaries (2.1s)
+(node:30136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 12 [chromium] › e2e\forecast-validation.spec.ts:389:1 › forecast joins the adjacent last actual without inventing evidence or bridging missing months (1.7s)
+  ok 11 [chromium] › e2e\forecast-validation.spec.ts:351:1 › buyer checkboxes combine Private and Internal, clear stale evidence, and keep CSV scope (2.9s)
+  ok 13 [chromium] › e2e\overview-analytics-sections.spec.ts:33:3 › analytics sections align without overflow at 1440px (2.2s)
+  ok 14 [chromium] › e2e\overview-analytics-sections.spec.ts:33:3 › analytics sections align without overflow at 824px (2.3s)
+  ok 16 [chromium] › e2e\overview-analytics-sections.spec.ts:56:1 › summaries preserve observed zero, gaps, selected scope and unavailable forecasts (1.4s)
+  ok 15 [chromium] › e2e\overview-analytics-sections.spec.ts:33:3 › analytics sections align without overflow at 390px (2.3s)
+  ok 17 [chromium] › e2e\overview-analytics-sections.spec.ts:80:1 › forecast approval requires identity and failed evidence clears the overview summary (1.9s)
+  ok 18 [chromium] › e2e\overview-analytics-sections.spec.ts:102:1 › forecast summary loads in place, labels estimates and clears them on source failure (2.1s)
+  ok 19 [chromium] › e2e\overview-analytics-sections.spec.ts:130:1 › diagnostic change excludes the open Philippine month (1.4s)
+  ok 20 [chromium] › e2e\overview-analytics-sections.spec.ts:145:1 › actions retain diagnostic scope, navigate by keyboard and do not duplicate sections (3.2s)
+
+  20 passed (25.2s)

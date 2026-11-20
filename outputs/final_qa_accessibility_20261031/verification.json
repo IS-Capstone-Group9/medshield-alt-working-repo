@@ -1,0 +1,12 @@
+{
+  "status": "PASS_SCOPED_ACCESSIBILITY_EVIDENCE",
+  "at": "2026-10-31T11:14:50.548426+08:00",
+  "named_native_scroll_regions": 7,
+  "final_production_hashes_match": true,
+  "protected_files_unchanged": 8,
+  "packet_links_resolve": true,
+  "memory_recorded": true,
+  "normal_viewport_reset": true,
+  "temporary_tabs_closed": true,
+  "final_qa_complete": false
+}

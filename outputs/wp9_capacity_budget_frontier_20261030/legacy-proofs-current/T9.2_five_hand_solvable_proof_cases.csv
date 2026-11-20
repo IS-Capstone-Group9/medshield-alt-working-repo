@@ -1,0 +1,6 @@
+﻿dataset_id,policy_version,evidence_label,assumption_ids,operational_approval,case_id,kind,status,optimal_packs,objective,unique_optimum,typescript,scipy,pulp_highs
+synthetic_fixture_only,weighted_fill_pack_proof_v1,Simulated,A8;A9;D1,False,exact_fill,ordinary,optimal,"[2, 3]",1,True,optimal,optimal,optimal
+synthetic_fixture_only,weighted_fill_pack_proof_v1,Simulated,A8;A9;D1,False,binding_budget_pack_trap,ordinary,optimal,"[0, 1, 1]",5/8,True,optimal,optimal,optimal
+synthetic_fixture_only,weighted_fill_pack_proof_v1,Simulated,A8;A9;D1,False,binding_supplier_cap,ordinary,optimal,"[1, 2]",3/5,True,optimal,optimal,optimal
+synthetic_fixture_only,weighted_fill_pack_proof_v1,Simulated,A8;A9;D1,False,infeasible_minimum,ordinary,infeasible,null,,True,infeasible,infeasible,infeasible
+synthetic_fixture_only,weighted_fill_pack_proof_v1,Simulated,A8;A9;D1,False,dated_expiry_oversized_lot,dated,optimal,[1],1/2,True,optimal,optimal,optimal

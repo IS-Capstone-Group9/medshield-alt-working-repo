@@ -6,7 +6,7 @@ type AreaProducts = {source: {dataset_id: string; fact_version: number}; years: 
 type Cell = string | number | null | (number | null)[]
 type Catalog = {source: {dataset_id: string; fact_version: number; total_php: number}; years: number[]
   summary: {labels: number; by_activity: Record<string, {labels: number; net_php: number}>; by_mapping: Record<string, {labels: number; net_php: number}>}
-  columns: string[]; rows: Cell[][]; notes: {labels: string; category: string}}
+  columns: string[]; rows: Cell[][]; notes: {labels: string; category: string; pricelist?: string}}
 
 const peso = (v: number | null | undefined) => v === null || v === undefined || !Number.isFinite(v) ? '–' : '₱' + Math.round(v).toLocaleString('en-PH')
 const pct = (v: number | null | undefined, d = 0) => v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d) + '%'
@@ -93,7 +93,7 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     cat = d; const s = d.summary, lapsed = s.by_activity.NOT_SOLD_SINCE_2024_OR_EARLIER, mapped = s.by_mapping.FAMILY_AND_CATEGORY
     q('caLabels').textContent = s.labels.toLocaleString(); q('caNew').textContent = (s.by_activity.NEW_IN_2026?.labels ?? 0).toLocaleString()
     q('caLapsed').textContent = (lapsed?.labels ?? 0).toLocaleString(); q('caMapped').textContent = `${(mapped?.labels ?? 0).toLocaleString()} (${pct(100 * (mapped?.net_php ?? 0) / d.source.total_php)} of sales)`
-    q('caCatalogNote').textContent = `${d.notes.labels} ${d.notes.category}`; q<HTMLButtonElement>('caDownload').disabled = false
+    q('caCatalogNote').textContent = [d.notes.labels, d.notes.category, d.notes.pricelist].filter(Boolean).join(' '); q<HTMLButtonElement>('caDownload').disabled = false
     q('caCatalogStatus').textContent = 'Live data · 2017–2026 (2026: Jan–Sep)'
   }
   const loader = <T,>(statusId: string, url: string, render: (d: T) => void, label: string) => () => {

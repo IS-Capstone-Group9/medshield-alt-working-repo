@@ -1,0 +1,71 @@
+{
+  "status": "ENGINEERING_VERIFIED_LIVE_LATENCY_FOLLOWUP_OPEN",
+  "checked_at": "2026-11-05T00:49:53.081745+08:00",
+  "git_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "scoped_files": {
+    "backend/src/databricks.ts": "bd67ee55411fae01bf5912c0e106f3ffe181479aa43f912567b813f97f672df3",
+    "backend/src/databricksDashboard.ts": "dc4c792a098f5a7f6286c10925811cb5786a6403b42f6a6cdd3a0efc77463c01",
+    "backend/src/databricksRuntime.ts": "262e6087290e246f13b1cebb77b3488ef348571f527fd68bbbc5094f1edcde92",
+    "backend/src/requestContext.ts": "1bfb11b372f2fb965bff32f0422d9e29e0ed70d2ae5af862c76aa6102fe5fc68",
+    "backend/src/descriptiveSource.ts": "916b49a6bcb138f675abc0a3b3dc7532799c11d99987717f93948d32a4c2fc88",
+    "backend/src/originalItemizedSource.ts": "47b30819166924d3717591ba06aa89235c1b6952a75e08a08bb282f158ec0c5e",
+    "backend/src/server.ts": "c35ea1e551677febd0aa34d9beb39b7ae70bf7e9906086e3165df0a6baf1ba62",
+    "backend/src/snapshot.ts": "afbb654871d082070b5010c1b14edc5f4d23c4a446fb72a5e58e685fd33b64fd",
+    "backend/tests/databricks-runtime.test.ts": "377363c08f7ff37100fce214c0d73489d36e78ac4d7b0527f99e281067c8c4e4",
+    "backend/tests/query-cache.test.ts": "3e6bb05d4a2ce2d4a3a7cde838b7385d6aaf945dec209d14023273ef4ed542a8",
+    "backend/tests/request-context.test.ts": "805cdc6641e53c6eb84228d1661009fcbdd42b8815de2fd76a92e35dbb593a74",
+    "backend/tests/financialScope.test.ts": "7924905fe2c4a64c365e1797eb3f7e6cdcbf1961275d0a0de794f55f2142fcb3",
+    "frontend/services/api/analytics-output-hub.ts": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd",
+    "frontend/e2e/analytics-output-performance.spec.ts": "3f273d44f8e2e3e209c4a3fae4388576631f4109928c80db234b9bd2d3fdd96f",
+    "frontend/e2e/dashboard-runtime-lifecycle.cjs": "f46766d9545019c8c7987ff66787a636cf3b3beccfc60ee2653bd04867eae0c3",
+    "services/analytics_service/model_evaluation_profile.py": "c78265945c4b7723fe667ac73171a7d3e82a1ea9116ce1961619aa6e398dceef",
+    "services/analytics_service/jobs/profile_model_evaluation.py": "9520bc1557f3e1d4f85e16657a26650b34085bdef2cd571b4633d5f4f8dd9bb0",
+    "services/tests/test_model_evaluation_profile.py": "c31b74bd57da00d1785555ca4b9fd9cd2e91e0c7000091fae76252de8c86c04d",
+    "docs/API.md": "88bae2f9cb534a105becadab07e6bd5c35d4f1e586c4e281d2138b6c627a22cb",
+    "docs/SETUP.md": "9fa9d17fa8dbfe07cbf9f53d376c32e22d13cb1fcb4c8e89a5af04e993c8101c",
+    "docs/CURRENT_STATE.md": "0588ba9cb359084e9d815b1cd43ea917179bf4942ee2c6013a02808fdc20833d",
+    "docs/TESTING.md": "0b8fed26217ef99adc324d5e9a2a308edec9d488482e467aff8be2438c759490"
+  },
+  "receipts": {
+    "backend/verified.tap": "13edd27fbcf97cfeb0aa2fbc180764a373af7a88bc09931725c3e43a4d6c67de",
+    "live-final.log": "d32a75bc207583074a748ff4a9bc0d915626777669a41dc95c0a342bbfb8b86c",
+    "standalone-smoke.json": "94e5559f9c74e485ce5dfaf113b01c493c02a133541439f759aff55f750b7659",
+    "models/verification.json": "aa7e761484329e396b38f728c0be74f4e07be1c1e2bd9862cb5672268c432deb",
+    "frontend/measured-summary.json": "c40f0ead4148608d793e541331b475ec349141d9dbd6665a263896f1e29c47d8",
+    "frontend/runtime-lifecycle-final.json": "7310fcde7c02b2459e3e7b14ac6fd3860b33e134e19d024d5cefa7c7385fc329",
+    "live-comparison.json": "4d72f3c35ec33ef06d0655e24580f9880d16e5c362a30c98ae2671a177794940",
+    "before/live-profile.json": "3592755aadac76bdbb24adf159678d407d3d6832bb2c1bdf8ab1b74e90d3f298",
+    "after/live-profile.json": "46d0ea84e4f735c6a930d68dabc159f448fdd6dc5b6f88cb42c5b09ffa2a46ed",
+    "frontend-build-final.log": "07374ee6b6d038365e3288b069bce01774b8c67ba524a0d856f19c0333353ecf",
+    "backend-build-final.log": "198f3ed25134536914a85c954f1c50e07b95dfae8ba50276b454c49759ec282b",
+    "isolated-build-source.json": "7a693979877e0ad64f587526092fb9a085debce487008fa74f6bdb8d753e7e30"
+  },
+  "review_mode": "Worker implementation self-reviews and root integration self-review",
+  "verification": {
+    "gateway_tests": 117,
+    "offline_profile_tests": 18,
+    "live_browser_flows": 3,
+    "frontend_types_lint": "pass",
+    "isolated_builds": "pass",
+    "standalone_static_assets": 11,
+    "isolated_hook_phases": 8,
+    "local_links_checked": 26,
+    "whitespace": "pass",
+    "successful_live_numeric_parity_routes": 5
+  },
+  "recorded_live_profile": {
+    "before_success": 49,
+    "after_success": 46,
+    "requests_each": 49,
+    "slower_after": true,
+    "underlying_abc_read_failure_unclassified": true,
+    "different_dates_and_provider_state": true
+  },
+  "deferred_client_inputs": [
+    "attributed comprehension walkthrough",
+    "acceptable error and decision thresholds"
+  ],
+  "accuracy_acceptance": "Prospective evidence remains pending",
+  "owned_local_verification_ports_released": true,
+  "warehouse_writes": 0
+}

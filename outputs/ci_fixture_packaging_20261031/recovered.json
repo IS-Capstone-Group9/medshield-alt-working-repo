@@ -1,0 +1,128 @@
+[
+  {
+    "path": "outputs/analytics_completion_20261024/evaluated/164d72c531ff068749b43ae976f47584013d8aa465359d6f8b28ed9dbad37fbd/extension-run.json",
+    "sha256": "529e2f0e5649c78be09185759ead2f9ce70d5a14f8e6c8664fc8299e2de5fe91",
+    "bytes": 1660443,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/bupiright_lineage_20261027/source.json",
+    "sha256": "17a9a717bcee77359ddcd1a43f223cfc9aeb5ddc76c02f3c62625ea1e4a7b98a",
+    "bytes": 509982,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/bupiright_research_connection_20261027/artifact.json",
+    "sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+    "bytes": 102250,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/commercial_case_review_20261027/source.json",
+    "sha256": "72d6b4f95577435d4c0f8c420b9b34d6360167295c83f0ac7d30ee843c67e4f5",
+    "bytes": 135746,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/external_research_policy_20261020/policy.json",
+    "sha256": "df7f289068432bb59d27ce1548803b5eb3dca40e5000d99588e5823cd6ea588d",
+    "bytes": 4232,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/original_forecast_diagnosis_20261027/analysis/next-experiment-protocol.json",
+    "sha256": "72628dcae4570e17a0903cfc0924adeea272728a0b6a3ed0c0ef69070f50ae2a",
+    "bytes": 17912,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/original_forecast_diagnosis_20261027/input/source.json",
+    "sha256": "a5129b09e756352a4d3780374d619d99e8fb85541e41e12e5587b82d8e684f12",
+    "bytes": 106450,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/original_medicine_screen_20261027/source.json",
+    "sha256": "fa4bdc2e68ba3e24b72b155b355a2526336aa891431fd78a6ac72cb1a9cbc92c",
+    "bytes": 13571067,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/original_rolling_evaluation_20261027/run/evaluation.json",
+    "sha256": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245",
+    "bytes": 1402629,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/so1_dashboard_20261025/payload.json",
+    "sha256": "1d8d4083a6426dab11a9153c6a7478106fe26a4e3bc9efd57dabc6c49b7f6896",
+    "bytes": 581121,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/so1_regional_completion_20261029/actual-response.json",
+    "sha256": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e",
+    "bytes": 129535,
+    "recovery": "exact preserved evidence bytes; original workspace read only"
+  },
+  {
+    "path": "outputs/so1_dashboard_20261025/payload.sha256",
+    "bytes": 66,
+    "sha256": "8945aee700cc173568e62cbbdeebb83c1daf262cbd05380c9326ec760ff0fa69",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/bupiright_lineage_20261027/user-confirmation.json",
+    "bytes": 773,
+    "sha256": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/bupiright_lineage_20261027/baseline-protocol.json",
+    "bytes": 1199,
+    "sha256": "99ca2475f6beb9ed20a04da490005670f78ef8ed383bbc610bd8ed2af4a5be4f",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/descriptive_closure_20261017/unit-review-decisions.json",
+    "bytes": 75209,
+    "sha256": "0b67b15277a1fa9af328bf91d4cfc1bea4237cdd5ecb81156eaa2e60c2fecc80",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/pilot_evidence_step3_20261017/box-price-comparison.json",
+    "bytes": 7768,
+    "sha256": "52e99507edc4b0bd10786ee9a1bc5ac9af04a17a031b2c8ce59b92b37a5451a8",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/trivasc_box_forecast_20261025/results.json",
+    "bytes": 10091,
+    "sha256": "f43ecbc99adfac980e37a0e82368b00c899fede36811e398debaed21bc581886",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/original_rolling_evaluation_20261027/live-source/source.json",
+    "bytes": 31597,
+    "sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "recovery": "exact named preserved test dependency; original read only"
+  },
+  {
+    "path": "outputs/catalog_preparation/product_evidence/price_list_tables.json",
+    "bytes": 18718,
+    "sha256": "1ab525be4e1b03e7b20d09ac1884eb0bd650ae2d9b070b7309eec4b810e19553",
+    "recovery": "exact named test dependency from preserved workspace"
+  },
+  {
+    "path": "outputs/original_forecast_evaluation_20261027/input/source.sha256",
+    "bytes": 65,
+    "sha256": "9a330a3dd5a4a075c65f380ffa62f2bf5a32ddc8d538aefb686575c92002a94e",
+    "recovery": "exact named test dependency from preserved workspace"
+  },
+  {
+    "path": "outputs/original_rolling_evaluation_20261027/live-source/source.sha256",
+    "bytes": 65,
+    "sha256": "1bf331d17dc08ac741007b655c0ef26747f06bcec51cdf963569b9f4f653ac99",
+    "recovery": "exact named test dependency from preserved workspace"
+  }
+]

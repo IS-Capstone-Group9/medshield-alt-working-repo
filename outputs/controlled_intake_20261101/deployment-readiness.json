@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-01T13:04:57.264Z",
+  "read_only": true,
+  "enabled": false,
+  "volume_configured": false,
+  "job_configured": false,
+  "jobs": {
+    "http_status": 403
+  },
+  "candidate_volumes": {
+    "http_status": 403
+  }
+}

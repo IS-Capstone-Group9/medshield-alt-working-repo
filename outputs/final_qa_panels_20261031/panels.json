@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "scope": "compiled production installers; isolated DOM/Chart and deferred unabortable transport; no live or native acceptance",
+  "results": [
+    {
+      "file": "abc-research-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "tournament-research",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "unit-research-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "area-priority-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "historical-comparison-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "regional-decision-board",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "regional-sales-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "so1-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "current-research-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "current-research-panel",
+      "options": {
+        "rolling": true
+      },
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "stl-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "disposal abort"
+      ]
+    },
+    {
+      "file": "diagnostic-panel",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    },
+    {
+      "file": "overview-sector-comparison",
+      "checks": [
+        "owned signal",
+        "explicit current failure",
+        "recovery request",
+        "pending disposal abort",
+        "ignored-abort late response rejected",
+        "observer disposal"
+      ]
+    }
+  ]
+}

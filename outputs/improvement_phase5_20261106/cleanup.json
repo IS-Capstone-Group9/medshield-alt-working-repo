@@ -1,0 +1,17 @@
+{
+  "owned_processes": [
+    {
+      "label": "gateway",
+      "pid": 21948,
+      "tree_stop_exit": 0
+    },
+    {
+      "label": "frontend",
+      "pid": 22576,
+      "tree_stop_exit": 0
+    }
+  ],
+  "environment_credentials": "Only temporary child-process variables; never stored in project artifacts",
+  "ports_3000_5000_free": true,
+  "temporary_login_variables_cleared": true
+}

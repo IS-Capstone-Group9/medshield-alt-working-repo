@@ -1,0 +1,25 @@
+{
+  "primary_role": "Data Analyst",
+  "scope": [
+    "local canonical original CSV reparse",
+    "source manifest and category-package identity",
+    "six source-review buckets",
+    "cross-file fingerprint screening",
+    "source locator handoff",
+    "canonical documentation and memory"
+  ],
+  "acceptance": [
+    "Preserve every physical line/disposition and source bytes",
+    "Match runtime record count, eligible signed amount and reconstructed source keys",
+    "Preserve pending review and unit/publication gates",
+    "No source/runtime/warehouse writes or new model fits"
+  ],
+  "review": "self-review",
+  "skills": [
+    ".skills/analytics-frameworks.md",
+    ".skills/database-standards.md",
+    ".skills/testing-standards.md",
+    ".skills/security-standards.md",
+    ".skills/coding-standards.md"
+  ]
+}

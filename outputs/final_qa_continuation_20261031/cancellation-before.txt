@@ -1,0 +1,15 @@
+AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+Caught error:
+
+Error: Deadline: GET before headers
+    at async main (C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\request-cancellation-contracts.cjs:27:4) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: Error: Deadline: GET before headers
+      at Timeout.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\request-cancellation-contracts.cjs:5:125)
+      at listOnTimeout (node:internal/timers:594:17)
+      at process.processTimers (node:internal/timers:529:7),
+  expected: [Function (anonymous)],
+  operator: 'rejects'
+}

@@ -1,0 +1,628 @@
+{
+  "checked_at": "2026-11-02T01:48:29.106584+08:00",
+  "timezone": "Asia/Manila",
+  "status": "PASS",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "HEAD plus existing dirty files; relevant source hashes retained",
+  "checks": [
+    {
+      "check": "pre-existing changed source/document bytes preserved",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "deliverable exists: IMPLEMENTATION_PLAN_AND_FEASIBILITY.md",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "deliverable exists: audit-data-sales.md",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "deliverable exists: audit-models-priority.md",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "deliverable exists: audit-planning-dashboard.md",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "local assessment links resolve",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "cited source line numbers exist",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "check": "retained monthly aggregate rows",
+      "passed": true,
+      "actual": 1032,
+      "expected": 1032
+    },
+    {
+      "check": "retained source records",
+      "passed": true,
+      "actual": 40171,
+      "expected": 40171
+    },
+    {
+      "check": "retained net-eligible records",
+      "passed": true,
+      "actual": 39286,
+      "expected": 39286
+    },
+    {
+      "check": "retained signed net sales PHP",
+      "passed": true,
+      "actual": "638015351.53",
+      "expected": "638015351.53"
+    },
+    {
+      "check": "study calendar slots",
+      "passed": true,
+      "actual": 117,
+      "expected": 117
+    },
+    {
+      "check": "observed company months",
+      "passed": true,
+      "actual": 107,
+      "expected": 107
+    },
+    {
+      "check": "explicit missing company months",
+      "passed": true,
+      "actual": [
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-10",
+        "2018-01",
+        "2018-02",
+        "2019-10",
+        "2019-11",
+        "2019-12"
+      ],
+      "expected": [
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-10",
+        "2018-01",
+        "2018-02",
+        "2019-10",
+        "2019-11",
+        "2019-12"
+      ]
+    },
+    {
+      "check": "regional and company dataset identity",
+      "passed": true,
+      "actual": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "expected": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10"
+    },
+    {
+      "check": "regional and company fact table identity",
+      "passed": true,
+      "actual": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "expected": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+    },
+    {
+      "check": "regional mapped label count",
+      "passed": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "check": "regional unresolved label count",
+      "passed": true,
+      "actual": 13,
+      "expected": 13
+    },
+    {
+      "check": "regional mapped record count",
+      "passed": true,
+      "actual": 19455,
+      "expected": 19455
+    },
+    {
+      "check": "regional company retained records",
+      "passed": true,
+      "actual": 40171,
+      "expected": 40171
+    },
+    {
+      "check": "paired-margin support",
+      "passed": true,
+      "actual": 36798,
+      "expected": 36798
+    },
+    {
+      "check": "complete-company approval remains false",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "check": "financial publication approval remains false",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "check": "tournament dataset matches retained company",
+      "passed": true,
+      "actual": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "expected": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10"
+    },
+    {
+      "check": "tournament attempted predictions",
+      "passed": true,
+      "actual": 1980,
+      "expected": 1980
+    },
+    {
+      "check": "tournament supported predictions",
+      "passed": true,
+      "actual": 1170,
+      "expected": 1170
+    },
+    {
+      "check": "tournament reported groups",
+      "passed": true,
+      "actual": 117,
+      "expected": 117
+    },
+    {
+      "check": "pilot retained prediction count",
+      "passed": true,
+      "actual": 40,
+      "expected": 40
+    },
+    {
+      "check": "pilot retained metric groups",
+      "passed": true,
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "check": "pilot operational forecast approval remains false",
+      "passed": true,
+      "actual": false,
+      "expected": false
+    }
+  ],
+  "local_link_count": 106,
+  "line_citation_count": 67,
+  "preserved_initial_source_file_count": 76,
+  "source_drift": [],
+  "initial_attempt": "verification-initial.json; pending worker files and a month-start-date/calendar-key mismatch in this verifier, corrected before the final pass",
+  "evidence_sha256": [
+    {
+      "path": ".agents/execution-contract.md",
+      "sha256": "4a87d0c7037a2b00be7fab8f98186360a1bd786e0dae18344a269e28d89a5060"
+    },
+    {
+      "path": ".agents/orchestrator.md",
+      "sha256": "68d9389021b1bf8d1f79d6cee4f4f1c984604fb3371160535b8ce41da2e128f7"
+    },
+    {
+      "path": ".agents/worker-operating-model.md",
+      "sha256": "b4ee4b0ae11ecdd87af662e56dc7990c9a82cde866be7114faec7702058be901"
+    },
+    {
+      "path": ".skills/analytics-frameworks.md",
+      "sha256": "75345b55b9bd8e7f6bfbaa25c07b067a8d35c43a40d2992a6eb351f8739fdbf7"
+    },
+    {
+      "path": ".skills/architecture-patterns.md",
+      "sha256": "280ddff9f0ecee45030732fc13875de67e668e682c42b06c8278fe4c267ecc30"
+    },
+    {
+      "path": ".skills/business-analysis-frameworks.md",
+      "sha256": "dd7bd718979c5ff3ef5753acb5ed53ed66b8eefe0362d73ec236ff54709f1bbd"
+    },
+    {
+      "path": ".skills/database-standards.md",
+      "sha256": "a21ed135246d0f978d9fc99de230b03ba0203adbb6aceaf3ecd25545733c7325"
+    },
+    {
+      "path": ".skills/devops-standards.md",
+      "sha256": "2fdf7d42c780d27a96d7ffbb8b544c8435fe4b30c5397a8dd223abf6da93194b"
+    },
+    {
+      "path": ".skills/documentation-standards.md",
+      "sha256": "e83168580d03e210d15740db688e25488e02e5bcad45f1e73c771283047f9178"
+    },
+    {
+      "path": ".skills/product-management-frameworks.md",
+      "sha256": "cbd8d8d9123bf0bd79e03e4408224f7bd753ce521da29785a46958380aed8481"
+    },
+    {
+      "path": ".skills/security-standards.md",
+      "sha256": "bc5323d9888dd38b3b3e7a1d793b4a0736f5c09ecc581ea04f422e212a2b3a6b"
+    },
+    {
+      "path": ".skills/technology-stack.md",
+      "sha256": "6e4738a6df5378bb0235a5b07f0193b791e1e6baf88be7c39ef36a48c3b1565d"
+    },
+    {
+      "path": ".skills/testing-standards.md",
+      "sha256": "cb3cce2f7730189092a7367c72eafa31e1f8040037c394a0d8be7cd996b64a0e"
+    },
+    {
+      "path": "backend/src/abcResearch.ts",
+      "sha256": "097095f0694feb6306717b9d9d719745b51685a9cd3569c7852e38f28e5d98ba"
+    },
+    {
+      "path": "backend/src/areaPriorityReview.ts",
+      "sha256": "32140f1db736f7e77448db8889081640e00e2c7fc8ff846d7564d08dc525439b"
+    },
+    {
+      "path": "backend/src/databricksDashboard.ts",
+      "sha256": "88d2a20e05c2625c5ffb7ef4d217cd85b906c341906bada857871705d6a2ebda"
+    },
+    {
+      "path": "backend/src/datedPlanGateway.ts",
+      "sha256": "685ea88c18eb7b198e40bfc8c673fda9c5ac3c5c378f341f6bc1970d8e81a35f"
+    },
+    {
+      "path": "backend/src/datedPlanReview.ts",
+      "sha256": "d1e4795f3e4e3f4465afe4224c25f2fd775f40b61c821bf3689a2c8a94738b61"
+    },
+    {
+      "path": "backend/src/datedPlanSelection.ts",
+      "sha256": "1918581df2b0f4c368b923e42f257bbc44e4631253c5e1aacc611289eb723633"
+    },
+    {
+      "path": "backend/src/descriptiveMetrics.ts",
+      "sha256": "d9c73e8d3dc7c416147321f34e35bbd8cd277817f635046667126e98ea070fe3"
+    },
+    {
+      "path": "backend/src/inventoryFeasibility.ts",
+      "sha256": "8e43305b3c1e91ea4de016dce109a5a0d967ce8cf0d0bf42cafc794ba746969a"
+    },
+    {
+      "path": "backend/src/inventoryPolicyScenario.ts",
+      "sha256": "f5d3e8ed59d44bec9708b4e559ecb4c3aba5b9ac177545ce93e83d8b138342f3"
+    },
+    {
+      "path": "backend/src/itemizedPreviewBinding.ts",
+      "sha256": "4906b8a714c7ad482d8d372c54608cb38482a354055c8298fde0d8fe5ac7e6c0"
+    },
+    {
+      "path": "backend/src/originalStl.ts",
+      "sha256": "e6377727675b528953a3224b555de53adc9a25b0248008f059b0aa1ef19aa317"
+    },
+    {
+      "path": "backend/src/planningEvidence.ts",
+      "sha256": "6820484ea7314b3952e316684e585a9c258dc5ceae0a6642108b77479c69e1e6"
+    },
+    {
+      "path": "backend/src/planningScenario.ts",
+      "sha256": "d5a76fb5321aa0015b53ebdbc117e2141e5034c3c1d1bc6c3bb6fcf179de0a9f"
+    },
+    {
+      "path": "backend/src/regionalDecisionBoard.ts",
+      "sha256": "d4b59cce00ad293546f408515334b4339bd9234b0fe90add929d0bf15abc9d22"
+    },
+    {
+      "path": "backend/src/regionalProductPriority.ts",
+      "sha256": "42495758c387f1263934d22bd2cc0dfff4a46e867d2427d7207cfd2ad046de7b"
+    },
+    {
+      "path": "backend/src/regionalSalesReview.ts",
+      "sha256": "2c66cb72b0163f8db14d9f23007718fad4e75d6c21719bd5b7c0de1a35a0c7d8"
+    },
+    {
+      "path": "backend/src/regionalStlReview.ts",
+      "sha256": "97145f1c7496ec4fb552dcaefd9cbf0145a02d179fa51187d6a5588253481747"
+    },
+    {
+      "path": "backend/src/server.ts",
+      "sha256": "35854fddb9fab40a4e82d6c6d653999ffbc4c244ead6f2f1e51743a98b8a5a85"
+    },
+    {
+      "path": "backend/src/so1Diagnostics.ts",
+      "sha256": "9590823def05c291a9a23aa28f451e22e98da84d77efd6cad554786124de1631"
+    },
+    {
+      "path": "backend/src/so1Financial.ts",
+      "sha256": "71600c94e92369e3dd7244b3badf18f348a484e483462556970bea016ba824ce"
+    },
+    {
+      "path": "backend/src/weightedPlanning.ts",
+      "sha256": "59da2f545fb2066390bafdb2f905b7657a8be55dd2dabf15f6a6b58c1ca0b579"
+    },
+    {
+      "path": "backend/tests/datedCapacity.test.ts",
+      "sha256": "4f6470ee5998e8b144129e20c2aaed81cdefbea9d8ec57dccaad7f263be79436"
+    },
+    {
+      "path": "backend/tests/inventoryPolicyScenario.test.ts",
+      "sha256": "a19cdd33b2c862a6077f3406ba8b76dd5bfc799fe754f61cfe0de671b3092d45"
+    },
+    {
+      "path": "backend/tests/originalStl.test.ts",
+      "sha256": "da113d5a3c6de50d1fa94e185f485a2486ffd9d77843693442252411368402fe"
+    },
+    {
+      "path": "databricks_updated_2/medshield_project/maintenance/20261026_assess_original_sales.py",
+      "sha256": "215380214d40e501cfe464cba4e116a20afcd0f062a4fd35ffb37e4e4498d2b1"
+    },
+    {
+      "path": "databricks_updated_2/README.md",
+      "sha256": "917560c429f19fada87abb188a6662a9637764d12fa0ef148b524f5d7786ffbc"
+    },
+    {
+      "path": "docs/API.md",
+      "sha256": "4f71c2ae0b32768904f53ab7d36ededd12c1320cd136432d06662906c2a0ba7b"
+    },
+    {
+      "path": "docs/BUSINESS_DEFINITIONS.md",
+      "sha256": "47a2cf0af16110c3c6389c3b54a803d6e90207634e62d3258e5fc5366b10626b"
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "b87cae2be9949cecec07420a692d17edf71cb7d81ebd1af0ef8fac704d491ba6"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "d7b0c5d228cd6d1ed11a1af58b56864f21a4e364e799e9b92e7e3fa4c606d18f"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_PLAN_SALES_EXTERNAL_DATA.md",
+      "sha256": "6fa1797cf468a1a016a8e1c393c43a0dc496e73861007c64b7a316df0746d641"
+    },
+    {
+      "path": "docs/SYSTEM_COMPLETION_PLAN.md",
+      "sha256": "e54ea036043dbda07740acc641d73a09057f5cb86ccd50875e2c0148ca16e62d"
+    },
+    {
+      "path": "frontend/e2e/descriptive-export-scope.cjs",
+      "sha256": "b6a63eac7c17a37ffd3e7125ffad4aa4541eb6548e22ba088bad1e32b2d4cbc8"
+    },
+    {
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "sha256": "22d527db21509309bf4efdc4bcba12b89278178ddfc5783ddc6f9af209ae3144"
+    },
+    {
+      "path": "frontend/services/api/abc-research-model.ts",
+      "sha256": "2ca7b8e9999fa84d253cd84ca37fd898354b32b15023ea20bfc796613f1c4dc1"
+    },
+    {
+      "path": "frontend/services/api/abc-research-panel.ts",
+      "sha256": "c32e48ddd80ec88389a4bb6c93caa9a46bc6c08884821e3c6f3a1b7fea23db9d"
+    },
+    {
+      "path": "frontend/services/api/area-priority-model.ts",
+      "sha256": "3c08e8ae8673c97768f39c7e9a628c64342a516a87b2f07b07f3ac249564d83c"
+    },
+    {
+      "path": "frontend/services/api/dashboard-engine.ts",
+      "sha256": "0b6d6bdc825797c3cc41d986bd7d46874c40b788d1d6a93f607d6bdcc271b145"
+    },
+    {
+      "path": "frontend/services/api/dashboard-enhancements.ts",
+      "sha256": "26b193cd32a543a9884e1e82ae09ed15e1d93a67704c6fd29812e2a486dd3472"
+    },
+    {
+      "path": "frontend/services/api/dashboard-filter-panel.ts",
+      "sha256": "def9c721293376417bb0c7180beccf4686a593a3d7556e48bdfcedb0c0b269ac"
+    },
+    {
+      "path": "frontend/services/api/dashboard-interactions.ts",
+      "sha256": "247ad61c9596d6c49e6709912ff36f04b82b1ee639431c0d90abb0b6d0a5db9b"
+    },
+    {
+      "path": "frontend/services/api/descriptive-period-runtime.ts",
+      "sha256": "6401c57aeb79d3e155c740ebb1e0bd95b1d798cd0d222c7b31ed8bfdb1a4e3de"
+    },
+    {
+      "path": "frontend/services/api/descriptive-products.ts",
+      "sha256": "e2945a59ed82f4c1538097047683b83fd3a2fe68ca3d5413ead3298b7c90810d"
+    },
+    {
+      "path": "frontend/services/api/operating-input-review.ts",
+      "sha256": "b14ed572ce9c48a73fe2dc91c4ab359521e8ca933ca0c48e122bcd7363044c42"
+    },
+    {
+      "path": "frontend/services/api/prescriptive-planning-runtime.ts",
+      "sha256": "60804a693dde9360db434a39c0040e44976b39f563057ddedf3fa69376181854"
+    },
+    {
+      "path": "frontend/services/api/regional-forecast-research.ts",
+      "sha256": "619ae608d968f11c766e86b12d01444bbad710b42edcedb4cc3901355de39455"
+    },
+    {
+      "path": "frontend/services/api/tournament-research.ts",
+      "sha256": "16ae5a81c1c51dc583c6bdeedb4a6ba1edf00130decdcb302f6a6fa08ce33b19"
+    },
+    {
+      "path": "frontend/services/api/unit-research-panel.ts",
+      "sha256": "1f6b0db6d0faf9d98f7bfcffec444d0c2529f0f2cd89f0de6d23b738382125a0"
+    },
+    {
+      "path": "outputs/bupiright_research_connection_20261027/artifact.json",
+      "sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4"
+    },
+    {
+      "path": "outputs/model_accuracy_status_20261101/README.md",
+      "sha256": "8cf39fb83b6dac8c1da6e47a4108c0ec9689e7f6463463dfb03c27ba9dcc7232"
+    },
+    {
+      "path": "outputs/original_so1_20261027/input/source.json",
+      "sha256": "fc88db16d2bd93ffd0830c773456279c06a2754a32cb0291cd9447f5a28eba83"
+    },
+    {
+      "path": "outputs/pricelist_model_readiness_20261101/README.md",
+      "sha256": "6c5d55a9200bcb2bb9b249d9a67dc25e8d4c98286d24175a92e7b7e8a1c22153"
+    },
+    {
+      "path": "outputs/so1_regional_stl_20261028/source.json",
+      "sha256": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e"
+    },
+    {
+      "path": "outputs/so1_so2_data_gaps_20261029/FINDINGS.md",
+      "sha256": "25aae2614b5b36e0a955c2ad50819155ce207a31a18764bf5179bb309e5c55b6"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/audit-context.json",
+      "sha256": "3a6be3aa5cc7f566d21f58f1d12aa6406f2ebed60c93d7d23739e2c5cdfe2823"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/audit-data-sales.md",
+      "sha256": "b17b1b60acaa0a19a0d75e1433877a0e654b3c482d296ea3485d695a671ddbc7"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/audit-models-priority.md",
+      "sha256": "5be739e952a34a9ec95b5a0b4bd53338f4261e64e1650305d8159de0cb9c7cfb"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/audit-planning-dashboard.md",
+      "sha256": "204609739d7d9c4176fcefd3b908b56478c243e20467c09370b75150aebb61a1"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/finalize_project_memory.py",
+      "sha256": "906805cbaa75c11dbd6bdc283c158dc1f5c62b5f1be422ea0939edb392b44f4c"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/IMPLEMENTATION_PLAN_AND_FEASIBILITY.md",
+      "sha256": "4c2e99c595c498e0fb72361ee66a9821a8497cca6caf75f32647b841296883d1"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/verification-initial.json",
+      "sha256": "f56dba1e2838b32d92f5cc4b407ede372b1c37c2050c45f69e669e09af474833"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/verify_assessment.py",
+      "sha256": "27c3079534c5e0bba56083903ff61af475193976b30e2a3999c4d9f59151223f"
+    },
+    {
+      "path": "outputs/surge_signal_investigation_20261101/README.md",
+      "sha256": "dc47a7bfc50ce40d9fd35a19db1a8bda1704fb4ff1a0c09c6afd8c879562b8d0"
+    },
+    {
+      "path": "outputs/thesis_storyline_and_system_audit_20261101/README.md",
+      "sha256": "024c802212cef8e650a1ad8c2509ee1fa966758f8446dbd825a0708ea68a3e3b"
+    },
+    {
+      "path": "outputs/weighted_allocation_20261029/README.md",
+      "sha256": "b03ebe7b9fa2c79b7d90769d7a3d22cc34c5402f41b97abeab8100f3646bee64"
+    },
+    {
+      "path": "outputs/wp11_unit_planning_pilot_20261030/README.md",
+      "sha256": "64515139851510f5ecd49673562dc0367ca1cfe9fc772d8ebf63436738ccdf2b"
+    },
+    {
+      "path": "outputs/wp1_regional_stl_20261030/T1.2_calendar_coverage_matrix.csv",
+      "sha256": "cf0166a467c358b5d5962056a496ce6296670cb4ac8acea08099d4e57289ae5f"
+    },
+    {
+      "path": "outputs/wp1_regional_stl_20261030/T1.3_stl_strength_and_peaks.csv",
+      "sha256": "bd74c598fd975637852612b6aa93c0fd35870897c1d4fb0c351b7fbea0dbd1ee"
+    },
+    {
+      "path": "outputs/wp4_new_tournament_20261030/results.json",
+      "sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+    },
+    {
+      "path": "outputs/wp5_external_dii_rsi_ablation_20261030/README.md",
+      "sha256": "ea95ef45cb7ce156b711f538497a28973c4212aacae5b184b247bb4779dd1544"
+    },
+    {
+      "path": "outputs/wp6_abc_classifier_evaluation_20261030/inherited/results.json",
+      "sha256": "5a15e28827fbabe7c825fe48ff59cb85e88f9d1bee2f6197c562b26f621ae39b"
+    },
+    {
+      "path": "outputs/wp6_abc_classifier_evaluation_20261030/T6.1_abc_classifier_per_class_metrics.csv",
+      "sha256": "7b7e55ab23e98e7b792b701187331979e0675c87dbaefb101e14bf8b4426021c"
+    },
+    {
+      "path": "outputs/wp8_unit_policy_sensitivity_20261030/README.md",
+      "sha256": "a91b78153e3469b37534d8e699cf96968f78c367f4d14f75d36286182253d593"
+    },
+    {
+      "path": "outputs/wp9_capacity_budget_frontier_20261030/README.md",
+      "sha256": "da2fb3abddb33510ccbb4dbabff55cfd156e72d9831b2297349b8cd04447cd96"
+    },
+    {
+      "path": "services/analytics_service/abc_evaluation.py",
+      "sha256": "08fd0d3539b8da5d1e1b13e5cbb481f68bf32aa2a1d374e6cde66aba019bee20"
+    },
+    {
+      "path": "services/analytics_service/abc_protocol.py",
+      "sha256": "99cfdcbc331ba0d22febd4de266b8ad4be3dc0e10a1d8958ff1b73a5cc6dc73f"
+    },
+    {
+      "path": "services/analytics_service/bupiright_baselines.py",
+      "sha256": "53ad3783a7873c12fa7bfee8f16449b35a3f8810e889260c478d1dfe804b6efc"
+    },
+    {
+      "path": "services/analytics_service/external_regression.py",
+      "sha256": "846420d70999b124ef07471393a7bed46d2d60dc1c8ea31cd63857082d580217"
+    },
+    {
+      "path": "services/analytics_service/predictive/models.py",
+      "sha256": "2b2b6495e3ff54b7613800fded65832efc46fc1018ad2fe09f678baf857c4ac9"
+    },
+    {
+      "path": "services/analytics_service/product_priority.py",
+      "sha256": "ed6bea8ad3eb7c823d37c8f181bf4f627157d9db13007717269f7ffe5100163c"
+    },
+    {
+      "path": "services/analytics_service/regional_stl.py",
+      "sha256": "8a7605fe0732b0a3e07ed90ac2a6bd16de842a2e7bff08521293cb169de25e6d"
+    },
+    {
+      "path": "services/analytics_service/sales_external_tournament.py",
+      "sha256": "4a3e252613d2c08c7f198ed0831496430fb20e7b70907e4a120d02145505002a"
+    },
+    {
+      "path": "services/analytics_service/unit_planning_pilot.py",
+      "sha256": "b079ff3bfd350b3baa2838e9657a07fe2f7fc9f4a482534ecf4e871be9a67698"
+    }
+  ],
+  "fresh_runtime_checks": {
+    "regional_stl_tests": 6,
+    "abc_pilot_tournament_tests": 34,
+    "planning_backend_tests": 60,
+    "isolated_ui_contract_commands": 5,
+    "independent_model_assertions": 3644,
+    "supplemental_backend_http_attempts": [
+      {
+        "passed": 9,
+        "failed": 1,
+        "status": "localhost fetch failure; escalated rerun interrupted"
+      },
+      {
+        "passed": 38,
+        "failed": 4,
+        "status": "localhost fetch failures; escalated rerun interrupted"
+      }
+    ],
+    "evidence": "commands/results in supporting audit handoffs; not rerun by this verifier"
+  },
+  "limits": [
+    "Retained-source/calendar reconciliation; no fresh Databricks extraction.",
+    "No live authenticated browser, production CI, deployment, operational measurement or new model fitting.",
+    "Line/link/hash consistency does not itself prove analytical correctness or business/academic acceptance.",
+    "Project-memory finalization is recorded separately after this receipt and requires its own readback."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "source_sha256": "529e2f0e5649c78be09185759ead2f9ce70d5a14f8e6c8664fc8299e2de5fe91",
+  "scope": "fresh arithmetic on retained evaluated artifact; no new fit or warehouse read",
+  "rows": [
+    {
+      "model_id": "last_value",
+      "cases": 12,
+      "mape_percent": "84.82019543814826357145250117"
+    },
+    {
+      "model_id": "seasonal_naive",
+      "cases": 12,
+      "mape_percent": "68.48064783874223396724122242"
+    },
+    {
+      "model_id": "mean_3",
+      "cases": 12,
+      "mape_percent": "62.91970273874423507676671201"
+    },
+    {
+      "model_id": "mean_6",
+      "cases": 12,
+      "mape_percent": "64.73731738578776430053691578"
+    },
+    {
+      "model_id": "ets_none",
+      "cases": 12,
+      "mape_percent": "64.01397287823623511339995290"
+    },
+    {
+      "model_id": "ets_damped",
+      "cases": 12,
+      "mape_percent": "59.80050302405807835607242028"
+    },
+    {
+      "model_id": "prophet_cp0.01_sp0.1",
+      "cases": 12,
+      "mape_percent": "64.40362782927032790146900520"
+    },
+    {
+      "model_id": "prophet_cp0.01_sp1.0",
+      "cases": 12,
+      "mape_percent": "63.77299571707730983748197358"
+    },
+    {
+      "model_id": "prophet_cp0.01_sp10.0",
+      "cases": 12,
+      "mape_percent": "63.71627742035748817363329575"
+    },
+    {
+      "model_id": "prophet_cp0.05_sp0.1",
+      "cases": 12,
+      "mape_percent": "64.46772128895124548094343079"
+    },
+    {
+      "model_id": "prophet_cp0.05_sp1.0",
+      "cases": 12,
+      "mape_percent": "63.75807946525731219579871910"
+    },
+    {
+      "model_id": "prophet_cp0.05_sp10.0",
+      "cases": 12,
+      "mape_percent": "63.79786122296055403947944212"
+    },
+    {
+      "model_id": "prophet_cp0.1_sp0.1",
+      "cases": 12,
+      "mape_percent": "64.44002059565994294267161132"
+    },
+    {
+      "model_id": "prophet_cp0.1_sp1.0",
+      "cases": 12,
+      "mape_percent": "63.78611233061345462746757100"
+    },
+    {
+      "model_id": "prophet_cp0.1_sp10.0",
+      "cases": 12,
+      "mape_percent": "63.89309804152876463906223312"
+    }
+  ]
+}

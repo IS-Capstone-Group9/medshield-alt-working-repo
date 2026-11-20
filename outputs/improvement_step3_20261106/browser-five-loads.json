@@ -1,0 +1,317 @@
+[
+  {
+    "round": 1,
+    "elapsed_ms": 10816,
+    "network_settle_ms": 10805,
+    "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "pending": [],
+    "events": [
+      {
+        "path": "/api/forecasts",
+        "started": 2899668.6364,
+        "status": 200,
+        "elapsed_ms": 416
+      },
+      {
+        "path": "/api/sales/predictive-research",
+        "started": 2899668.7413,
+        "status": 503,
+        "elapsed_ms": 423
+      },
+      {
+        "path": "/api/sales/external-regression",
+        "started": 2899668.6937,
+        "status": 200,
+        "elapsed_ms": 3724
+      },
+      {
+        "path": "/api/sales/tournament-research",
+        "started": 2899668.9146,
+        "status": 200,
+        "elapsed_ms": 8221
+      },
+      {
+        "path": "/api/sales/unit-baseline-research",
+        "started": 2899669.2011,
+        "status": 200,
+        "elapsed_ms": 8577
+      },
+      {
+        "path": "/api/sales/rolling-source-research",
+        "started": 2899668.8482,
+        "status": 200,
+        "elapsed_ms": 8710
+      },
+      {
+        "path": "/api/sales/current-source-research",
+        "started": 2899668.8039,
+        "status": 200,
+        "elapsed_ms": 9734
+      },
+      {
+        "path": "/api/sales/forecast-validation",
+        "started": 2900085.9809,
+        "status": 200,
+        "elapsed_ms": 10188
+      },
+      {
+        "path": "/api/sales/regional-php-research",
+        "started": 2899669.1504,
+        "status": 200,
+        "elapsed_ms": 10738
+      }
+    ]
+  },
+  {
+    "round": 2,
+    "elapsed_ms": 12894,
+    "network_settle_ms": 12707,
+    "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "pending": [],
+    "events": [
+      {
+        "path": "/api/sales/predictive-research",
+        "started": 2952509.214,
+        "status": 503,
+        "elapsed_ms": 594
+      },
+      {
+        "path": "/api/sales/external-regression",
+        "started": 2952509.1119,
+        "status": 200,
+        "elapsed_ms": 602
+      },
+      {
+        "path": "/api/forecasts",
+        "started": 2952508.99,
+        "status": 200,
+        "elapsed_ms": 636
+      },
+      {
+        "path": "/api/sales/tournament-research",
+        "started": 2952509.4432,
+        "status": 200,
+        "elapsed_ms": 9460
+      },
+      {
+        "path": "/api/sales/current-source-research",
+        "started": 2952509.2983,
+        "status": 200,
+        "elapsed_ms": 9515
+      },
+      {
+        "path": "/api/sales/rolling-source-research",
+        "started": 2952509.3698,
+        "status": 200,
+        "elapsed_ms": 9676
+      },
+      {
+        "path": "/api/sales/forecast-validation",
+        "started": 2953151.8956,
+        "status": 200,
+        "elapsed_ms": 9431
+      },
+      {
+        "path": "/api/sales/unit-baseline-research",
+        "started": 2952509.5923,
+        "status": 200,
+        "elapsed_ms": 10316
+      },
+      {
+        "path": "/api/sales/regional-php-research",
+        "started": 2952509.5144,
+        "status": 200,
+        "elapsed_ms": 12647
+      }
+    ]
+  },
+  {
+    "round": 3,
+    "elapsed_ms": 13652,
+    "network_settle_ms": 13539,
+    "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "pending": [],
+    "events": [
+      {
+        "path": "/api/forecasts",
+        "started": 2968937.2449,
+        "status": 200,
+        "elapsed_ms": 338
+      },
+      {
+        "path": "/api/sales/predictive-research",
+        "started": 2968937.3388,
+        "status": 503,
+        "elapsed_ms": 389
+      },
+      {
+        "path": "/api/sales/external-regression",
+        "started": 2968937.3006,
+        "status": 200,
+        "elapsed_ms": 2438
+      },
+      {
+        "path": "/api/sales/tournament-research",
+        "started": 2968937.4369,
+        "status": 200,
+        "elapsed_ms": 9041
+      },
+      {
+        "path": "/api/sales/rolling-source-research",
+        "started": 2968937.4061,
+        "status": 200,
+        "elapsed_ms": 9194
+      },
+      {
+        "path": "/api/sales/unit-baseline-research",
+        "started": 2968937.5164,
+        "status": 200,
+        "elapsed_ms": 10327
+      },
+      {
+        "path": "/api/sales/current-source-research",
+        "started": 2968937.3734,
+        "status": 200,
+        "elapsed_ms": 11166
+      },
+      {
+        "path": "/api/sales/forecast-validation",
+        "started": 2969275.5187,
+        "status": 200,
+        "elapsed_ms": 11917
+      },
+      {
+        "path": "/api/sales/regional-php-research",
+        "started": 2968937.4679,
+        "status": 200,
+        "elapsed_ms": 13450
+      }
+    ]
+  },
+  {
+    "round": 4,
+    "elapsed_ms": 12336,
+    "network_settle_ms": 12226,
+    "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "pending": [],
+    "events": [
+      {
+        "path": "/api/sales/predictive-research",
+        "started": 3040031.8168,
+        "status": 503,
+        "elapsed_ms": 640
+      },
+      {
+        "path": "/api/forecasts",
+        "started": 3040031.6723,
+        "status": 200,
+        "elapsed_ms": 647
+      },
+      {
+        "path": "/api/sales/external-regression",
+        "started": 3040031.7497,
+        "status": 200,
+        "elapsed_ms": 3708
+      },
+      {
+        "path": "/api/sales/rolling-source-research",
+        "started": 3040032.0144,
+        "status": 200,
+        "elapsed_ms": 8784
+      },
+      {
+        "path": "/api/sales/tournament-research",
+        "started": 3040032.0624,
+        "status": 200,
+        "elapsed_ms": 9287
+      },
+      {
+        "path": "/api/sales/unit-baseline-research",
+        "started": 3040032.1577,
+        "status": 200,
+        "elapsed_ms": 9602
+      },
+      {
+        "path": "/api/sales/forecast-validation",
+        "started": 3040678.5351,
+        "status": 200,
+        "elapsed_ms": 10020
+      },
+      {
+        "path": "/api/sales/current-source-research",
+        "started": 3040031.9618,
+        "status": 200,
+        "elapsed_ms": 10815
+      },
+      {
+        "path": "/api/sales/regional-php-research",
+        "started": 3040032.1092,
+        "status": 200,
+        "elapsed_ms": 12168
+      }
+    ]
+  },
+  {
+    "round": 5,
+    "elapsed_ms": 10880,
+    "network_settle_ms": 10805,
+    "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "pending": [],
+    "events": [
+      {
+        "path": "/api/sales/external-regression",
+        "started": 3053737.0423,
+        "status": 200,
+        "elapsed_ms": 411
+      },
+      {
+        "path": "/api/forecasts",
+        "started": 3053736.9947,
+        "status": 200,
+        "elapsed_ms": 411
+      },
+      {
+        "path": "/api/sales/predictive-research",
+        "started": 3053737.0775,
+        "status": 503,
+        "elapsed_ms": 448
+      },
+      {
+        "path": "/api/sales/forecast-validation",
+        "started": 3054184.3871,
+        "status": 200,
+        "elapsed_ms": 6740
+      },
+      {
+        "path": "/api/sales/tournament-research",
+        "started": 3053737.2221,
+        "status": 200,
+        "elapsed_ms": 8027
+      },
+      {
+        "path": "/api/sales/unit-baseline-research",
+        "started": 3053737.2901,
+        "status": 200,
+        "elapsed_ms": 8526
+      },
+      {
+        "path": "/api/sales/current-source-research",
+        "started": 3053737.1217,
+        "status": 200,
+        "elapsed_ms": 8708
+      },
+      {
+        "path": "/api/sales/rolling-source-research",
+        "started": 3053737.1753,
+        "status": 200,
+        "elapsed_ms": 8761
+      },
+      {
+        "path": "/api/sales/regional-php-research",
+        "started": 3053737.2538,
+        "status": 200,
+        "elapsed_ms": 10706
+      }
+    ]
+  }
+]

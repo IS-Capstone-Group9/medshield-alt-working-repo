@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SCOPED_NATIVE_RECEIPTS",
+  "view_cases": 27,
+  "unnamed_visible_active_page_controls": 0,
+  "document_overflow_cases": 0,
+  "loading_ledger_captures_remaining": 0,
+  "actual_viewports": [
+    "1600x1000",
+    "391x845",
+    "769x1024",
+    "855x1137"
+  ],
+  "downloads": "Two exact actual browser CSV comparisons",
+  "limitations": "DOM/status/keyboard/native render samples, not screen-reader conformance, all identities or hosted rollback"
+}

@@ -1,0 +1,1202 @@
+[
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2022-12",
+    "known_labels": 1479,
+    "positive_forecast_php": 4614528.282449797,
+    "single_positive_month_forecast_php": 377307.54642203776,
+    "no_positive_in_last12_forecast_php": 408626.9751046861,
+    "single_positive_month_share_pct": 8.176513899742096
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2022-12",
+    "known_labels": 1479,
+    "positive_forecast_php": 4345462.816059801,
+    "single_positive_month_forecast_php": 377307.54642203776,
+    "no_positive_in_last12_forecast_php": 394772.5422635818,
+    "single_positive_month_share_pct": 8.682793119931862
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2022-12",
+    "known_labels": 1479,
+    "positive_forecast_php": 3981497.189457775,
+    "single_positive_month_forecast_php": 141162.3309658753,
+    "no_positive_in_last12_forecast_php": 63661.91807031654,
+    "single_positive_month_share_pct": 3.5454585109251244
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2022-12",
+    "known_labels": 1479,
+    "positive_forecast_php": 3764725.837688111,
+    "single_positive_month_forecast_php": 141162.3309658753,
+    "no_positive_in_last12_forecast_php": 60930.46209141495,
+    "single_positive_month_share_pct": 3.7496045409926055
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-01",
+    "known_labels": 1606,
+    "positive_forecast_php": 4899023.566472679,
+    "single_positive_month_forecast_php": 387995.40014636854,
+    "no_positive_in_last12_forecast_php": 388874.12025170494,
+    "single_positive_month_share_pct": 7.9198516782340596
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-01",
+    "known_labels": 1606,
+    "positive_forecast_php": 4823812.669313437,
+    "single_positive_month_forecast_php": 387995.40014636854,
+    "no_positive_in_last12_forecast_php": 379394.6481344322,
+    "single_positive_month_share_pct": 8.043334738402914
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-01",
+    "known_labels": 1606,
+    "positive_forecast_php": 4429635.555631901,
+    "single_positive_month_forecast_php": 167126.03556851385,
+    "no_positive_in_last12_forecast_php": 60077.514524722304,
+    "single_positive_month_share_pct": 3.7729071267731595
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-01",
+    "known_labels": 1606,
+    "positive_forecast_php": 4426270.772980046,
+    "single_positive_month_forecast_php": 167126.03556851385,
+    "no_positive_in_last12_forecast_php": 58812.9070807491,
+    "single_positive_month_share_pct": 3.7757752324762093
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-02",
+    "known_labels": 1758,
+    "positive_forecast_php": 5570961.380139626,
+    "single_positive_month_forecast_php": 422261.015782253,
+    "no_positive_in_last12_forecast_php": 457072.5094129144,
+    "single_positive_month_share_pct": 7.5796794658747
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-02",
+    "known_labels": 1758,
+    "positive_forecast_php": 5728076.887829082,
+    "single_positive_month_forecast_php": 422261.015782253,
+    "no_positive_in_last12_forecast_php": 432029.0750467623,
+    "single_positive_month_share_pct": 7.371776323035499
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-02",
+    "known_labels": 1758,
+    "positive_forecast_php": 5465804.200751295,
+    "single_positive_month_forecast_php": 213326.076709648,
+    "no_positive_in_last12_forecast_php": 84902.96512496436,
+    "single_positive_month_share_pct": 3.902922038084086
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-02",
+    "known_labels": 1758,
+    "positive_forecast_php": 5723007.780548859,
+    "single_positive_month_forecast_php": 213326.076709648,
+    "no_positive_in_last12_forecast_php": 78011.43202928785,
+    "single_positive_month_share_pct": 3.7275168039207034
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-03",
+    "known_labels": 1853,
+    "positive_forecast_php": 5170117.276168083,
+    "single_positive_month_forecast_php": 376069.5096941319,
+    "no_positive_in_last12_forecast_php": 526292.1119553638,
+    "single_positive_month_share_pct": 7.273906753095202
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-03",
+    "known_labels": 1853,
+    "positive_forecast_php": 5112609.8311874885,
+    "single_positive_month_forecast_php": 376069.5096941319,
+    "no_positive_in_last12_forecast_php": 491050.5547576637,
+    "single_positive_month_share_pct": 7.355724808102235
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-03",
+    "known_labels": 1853,
+    "positive_forecast_php": 4835579.8086417345,
+    "single_positive_month_forecast_php": 170270.75104785108,
+    "no_positive_in_last12_forecast_php": 109733.63250705924,
+    "single_positive_month_share_pct": 3.5212065106144617
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-03",
+    "known_labels": 1853,
+    "positive_forecast_php": 4811048.35289176,
+    "single_positive_month_forecast_php": 170270.75104785108,
+    "no_positive_in_last12_forecast_php": 99844.5021108372,
+    "single_positive_month_share_pct": 3.5391610842054213
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-04",
+    "known_labels": 1891,
+    "positive_forecast_php": 4622070.476010067,
+    "single_positive_month_forecast_php": 351836.52276550303,
+    "no_positive_in_last12_forecast_php": 495462.74817601824,
+    "single_positive_month_share_pct": 7.612097751248929
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-04",
+    "known_labels": 1891,
+    "positive_forecast_php": 4397768.144781244,
+    "single_positive_month_forecast_php": 351836.52276550303,
+    "no_positive_in_last12_forecast_php": 463724.311864509,
+    "single_positive_month_share_pct": 8.000342700717894
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-04",
+    "known_labels": 1891,
+    "positive_forecast_php": 4033039.8377934787,
+    "single_positive_month_forecast_php": 150549.81437396133,
+    "no_positive_in_last12_forecast_php": 94878.89957214518,
+    "single_positive_month_share_pct": 3.732911660409703
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-04",
+    "known_labels": 1891,
+    "positive_forecast_php": 3817459.856894511,
+    "single_positive_month_forecast_php": 150549.81437396133,
+    "no_positive_in_last12_forecast_php": 87188.5952783349,
+    "single_positive_month_share_pct": 3.94371702696654
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-05",
+    "known_labels": 2084,
+    "positive_forecast_php": 5018230.115661509,
+    "single_positive_month_forecast_php": 478274.58929930686,
+    "no_positive_in_last12_forecast_php": 454666.61667371815,
+    "single_positive_month_share_pct": 9.530742478441727
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-05",
+    "known_labels": 2084,
+    "positive_forecast_php": 5045036.564688318,
+    "single_positive_month_forecast_php": 478274.58929930686,
+    "no_positive_in_last12_forecast_php": 424858.2493957769,
+    "single_positive_month_share_pct": 9.480101544692264
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-05",
+    "known_labels": 2084,
+    "positive_forecast_php": 4646482.623711395,
+    "single_positive_month_forecast_php": 285735.30706562917,
+    "no_positive_in_last12_forecast_php": 80449.35171500621,
+    "single_positive_month_share_pct": 6.149496946518162
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-05",
+    "known_labels": 2084,
+    "positive_forecast_php": 4761632.063189066,
+    "single_positive_month_forecast_php": 285735.30706562917,
+    "no_positive_in_last12_forecast_php": 73676.42229045865,
+    "single_positive_month_share_pct": 6.000785093719741
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-06",
+    "known_labels": 2315,
+    "positive_forecast_php": 5171457.688085013,
+    "single_positive_month_forecast_php": 409980.28341329785,
+    "no_positive_in_last12_forecast_php": 522727.0223710042,
+    "single_positive_month_share_pct": 7.927750900058379
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-06",
+    "known_labels": 2315,
+    "positive_forecast_php": 4991798.286190353,
+    "single_positive_month_forecast_php": 409980.28341329785,
+    "no_positive_in_last12_forecast_php": 487233.2686452397,
+    "single_positive_month_share_pct": 8.213077931203568
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-06",
+    "known_labels": 2315,
+    "positive_forecast_php": 5189936.890870919,
+    "single_positive_month_forecast_php": 224967.67546903717,
+    "no_positive_in_last12_forecast_php": 103244.48110742323,
+    "single_positive_month_share_pct": 4.33469000104326
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-06",
+    "known_labels": 2315,
+    "positive_forecast_php": 5010378.227033209,
+    "single_positive_month_forecast_php": 224967.67546903717,
+    "no_positive_in_last12_forecast_php": 94614.91529222875,
+    "single_positive_month_share_pct": 4.490033791366028
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-07",
+    "known_labels": 2410,
+    "positive_forecast_php": 4834001.846173364,
+    "single_positive_month_forecast_php": 379295.07342187903,
+    "no_positive_in_last12_forecast_php": 477812.30284705537,
+    "single_positive_month_share_pct": 7.846399018695704
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-07",
+    "known_labels": 2410,
+    "positive_forecast_php": 4573125.81555656,
+    "single_positive_month_forecast_php": 379295.07342187903,
+    "no_positive_in_last12_forecast_php": 444734.40837656317,
+    "single_positive_month_share_pct": 8.29400039971824
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-07",
+    "known_labels": 2410,
+    "positive_forecast_php": 4555269.725037654,
+    "single_positive_month_forecast_php": 192764.83958872763,
+    "no_positive_in_last12_forecast_php": 84993.39524952482,
+    "single_positive_month_share_pct": 4.231688818100321
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-07",
+    "known_labels": 2410,
+    "positive_forecast_php": 4246641.271207666,
+    "single_positive_month_forecast_php": 192764.83958872763,
+    "no_positive_in_last12_forecast_php": 77678.18274292533,
+    "single_positive_month_share_pct": 4.539230589022861
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-08",
+    "known_labels": 2541,
+    "positive_forecast_php": 4530646.314085709,
+    "single_positive_month_forecast_php": 349777.81197056995,
+    "no_positive_in_last12_forecast_php": 458683.2564250477,
+    "single_positive_month_share_pct": 7.720263020380033
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-08",
+    "known_labels": 2541,
+    "positive_forecast_php": 4239706.5841852985,
+    "single_positive_month_forecast_php": 349777.81197056995,
+    "no_positive_in_last12_forecast_php": 433637.93449817953,
+    "single_positive_month_share_pct": 8.250047615919703
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-08",
+    "known_labels": 2541,
+    "positive_forecast_php": 4033334.9939579684,
+    "single_positive_month_forecast_php": 165255.4011929912,
+    "no_positive_in_last12_forecast_php": 75271.39127428642,
+    "single_positive_month_share_pct": 4.097239664955867
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-08",
+    "known_labels": 2541,
+    "positive_forecast_php": 3688973.292830389,
+    "single_positive_month_forecast_php": 165255.4011929912,
+    "no_positive_in_last12_forecast_php": 70593.96820646226,
+    "single_positive_month_share_pct": 4.479712594129352
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-09",
+    "known_labels": 2603,
+    "positive_forecast_php": 4351372.759115133,
+    "single_positive_month_forecast_php": 357488.54242787015,
+    "no_positive_in_last12_forecast_php": 573268.9071100613,
+    "single_positive_month_share_pct": 8.215534779892465
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-09",
+    "known_labels": 2603,
+    "positive_forecast_php": 4178422.351706781,
+    "single_positive_month_forecast_php": 357488.54242787015,
+    "no_positive_in_last12_forecast_php": 523360.3782499046,
+    "single_positive_month_share_pct": 8.555586590758232
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-09",
+    "known_labels": 2603,
+    "positive_forecast_php": 3699219.05751858,
+    "single_positive_month_forecast_php": 175443.47302104838,
+    "no_positive_in_last12_forecast_php": 112819.86393244915,
+    "single_positive_month_share_pct": 4.742716511055582
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-09",
+    "known_labels": 2603,
+    "positive_forecast_php": 3574507.365525037,
+    "single_positive_month_forecast_php": 175443.47302104838,
+    "no_positive_in_last12_forecast_php": 98869.91571221252,
+    "single_positive_month_share_pct": 4.90818608217579
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-10",
+    "known_labels": 2660,
+    "positive_forecast_php": 4062902.707284294,
+    "single_positive_month_forecast_php": 345027.3141278109,
+    "no_positive_in_last12_forecast_php": 555121.5635504266,
+    "single_positive_month_share_pct": 8.492138231841452
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-10",
+    "known_labels": 2660,
+    "positive_forecast_php": 3884501.079095534,
+    "single_positive_month_forecast_php": 345027.3141278109,
+    "no_positive_in_last12_forecast_php": 505282.3622336481,
+    "single_positive_month_share_pct": 8.882152613744335
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-10",
+    "known_labels": 2660,
+    "positive_forecast_php": 3257624.485840695,
+    "single_positive_month_forecast_php": 164217.5897580983,
+    "no_positive_in_last12_forecast_php": 101412.21051419411,
+    "single_positive_month_share_pct": 5.041022698345745
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-10",
+    "known_labels": 2660,
+    "positive_forecast_php": 3107824.957905327,
+    "single_positive_month_forecast_php": 164217.5897580983,
+    "no_positive_in_last12_forecast_php": 88807.6404127007,
+    "single_positive_month_share_pct": 5.284003828477551
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-11",
+    "known_labels": 2712,
+    "positive_forecast_php": 3802248.5394241563,
+    "single_positive_month_forecast_php": 317715.5223739478,
+    "no_positive_in_last12_forecast_php": 527106.3475438696,
+    "single_positive_month_share_pct": 8.35599038515418
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-11",
+    "known_labels": 2712,
+    "positive_forecast_php": 3636757.585887143,
+    "single_positive_month_forecast_php": 317715.5223739478,
+    "no_positive_in_last12_forecast_php": 477668.7785021297,
+    "single_positive_month_share_pct": 8.736230415985919
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-11",
+    "known_labels": 2712,
+    "positive_forecast_php": 2912860.8407455473,
+    "single_positive_month_forecast_php": 139537.1352159007,
+    "no_positive_in_last12_forecast_php": 90999.5833859446,
+    "single_positive_month_share_pct": 4.790381101082266
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-11",
+    "known_labels": 2712,
+    "positive_forecast_php": 2780535.9725261186,
+    "single_positive_month_forecast_php": 139537.1352159007,
+    "no_positive_in_last12_forecast_php": 79259.30943785263,
+    "single_positive_month_share_pct": 5.018353892725623
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2023-12",
+    "known_labels": 2742,
+    "positive_forecast_php": 3503989.363090538,
+    "single_positive_month_forecast_php": 283006.51218554104,
+    "no_positive_in_last12_forecast_php": 552732.9833722791,
+    "single_positive_month_share_pct": 8.076694386307375
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2023-12",
+    "known_labels": 2742,
+    "positive_forecast_php": 3332655.566957431,
+    "single_positive_month_forecast_php": 283006.51218554104,
+    "no_positive_in_last12_forecast_php": 510864.9926134229,
+    "single_positive_month_share_pct": 8.491922027331304
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2023-12",
+    "known_labels": 2742,
+    "positive_forecast_php": 2530141.887568494,
+    "single_positive_month_forecast_php": 109935.89800375726,
+    "no_positive_in_last12_forecast_php": 94593.7640771468,
+    "single_positive_month_share_pct": 4.3450487320063855
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2023-12",
+    "known_labels": 2742,
+    "positive_forecast_php": 2375726.596043226,
+    "single_positive_month_forecast_php": 109935.89800375726,
+    "no_positive_in_last12_forecast_php": 85864.25008121476,
+    "single_positive_month_share_pct": 4.6274642118691425
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-01",
+    "known_labels": 2765,
+    "positive_forecast_php": 3337795.6174029945,
+    "single_positive_month_forecast_php": 258761.39108705736,
+    "no_positive_in_last12_forecast_php": 568668.111904449,
+    "single_positive_month_share_pct": 7.752463624132543
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-01",
+    "known_labels": 2765,
+    "positive_forecast_php": 3200262.74443886,
+    "single_positive_month_forecast_php": 258761.39108705736,
+    "no_positive_in_last12_forecast_php": 532792.590096238,
+    "single_positive_month_share_pct": 8.085629579530947
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-01",
+    "known_labels": 2765,
+    "positive_forecast_php": 2409018.8444989864,
+    "single_positive_month_forecast_php": 93579.85367512147,
+    "no_positive_in_last12_forecast_php": 99918.37022777587,
+    "single_positive_month_share_pct": 3.884562957604579
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-01",
+    "known_labels": 2765,
+    "positive_forecast_php": 2300620.339658878,
+    "single_positive_month_forecast_php": 93579.85367512147,
+    "no_positive_in_last12_forecast_php": 93430.54400990014,
+    "single_positive_month_share_pct": 4.067592208151864
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-02",
+    "known_labels": 2774,
+    "positive_forecast_php": 3094239.48067491,
+    "single_positive_month_forecast_php": 232769.0952086533,
+    "no_positive_in_last12_forecast_php": 759085.8115808369,
+    "single_positive_month_share_pct": 7.522659337210775
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-02",
+    "known_labels": 2774,
+    "positive_forecast_php": 2950202.2471100213,
+    "single_positive_month_forecast_php": 232769.0952086533,
+    "no_positive_in_last12_forecast_php": 751215.2765898592,
+    "single_positive_month_share_pct": 7.8899368826890015
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-02",
+    "known_labels": 2774,
+    "positive_forecast_php": 2155408.9314670847,
+    "single_positive_month_forecast_php": 75025.02026006168,
+    "no_positive_in_last12_forecast_php": 154435.31260678344,
+    "single_positive_month_share_pct": 3.4807789447636606
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-02",
+    "known_labels": 2774,
+    "positive_forecast_php": 2027048.408273878,
+    "single_positive_month_forecast_php": 75025.02026006168,
+    "no_positive_in_last12_forecast_php": 155219.68649660828,
+    "single_positive_month_share_pct": 3.701195292319083
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-03",
+    "known_labels": 2866,
+    "positive_forecast_php": 2977083.1645557573,
+    "single_positive_month_forecast_php": 213873.53987639694,
+    "no_positive_in_last12_forecast_php": 713666.1648615078,
+    "single_positive_month_share_pct": 7.183996148401563
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-03",
+    "known_labels": 2866,
+    "positive_forecast_php": 2832573.969584535,
+    "single_positive_month_forecast_php": 213873.53987639694,
+    "no_positive_in_last12_forecast_php": 702243.8784445709,
+    "single_positive_month_share_pct": 7.550501493444377
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-03",
+    "known_labels": 2866,
+    "positive_forecast_php": 2140227.38147274,
+    "single_positive_month_forecast_php": 65504.56008047745,
+    "no_positive_in_last12_forecast_php": 135342.7548369188,
+    "single_positive_month_share_pct": 3.0606355496396955
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-03",
+    "known_labels": 2866,
+    "positive_forecast_php": 2020864.1845564742,
+    "single_positive_month_forecast_php": 65504.56008047745,
+    "no_positive_in_last12_forecast_php": 134220.35971659856,
+    "single_positive_month_share_pct": 3.2414132815587484
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-04",
+    "known_labels": 2885,
+    "positive_forecast_php": 2775477.7207732876,
+    "single_positive_month_forecast_php": 208373.96313692033,
+    "no_positive_in_last12_forecast_php": 663381.470747818,
+    "single_positive_month_share_pct": 7.507679185364326
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-04",
+    "known_labels": 2885,
+    "positive_forecast_php": 2626362.035568276,
+    "single_positive_month_forecast_php": 208373.96313692033,
+    "no_positive_in_last12_forecast_php": 650369.9057096674,
+    "single_positive_month_share_pct": 7.933939050098768
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-04",
+    "known_labels": 2885,
+    "positive_forecast_php": 1929812.411482949,
+    "single_positive_month_forecast_php": 68457.43416436017,
+    "no_positive_in_last12_forecast_php": 114991.25888789653,
+    "single_positive_month_share_pct": 3.547362104058321
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-04",
+    "known_labels": 2885,
+    "positive_forecast_php": 1800067.0369169628,
+    "single_positive_month_forecast_php": 68457.43416436017,
+    "no_positive_in_last12_forecast_php": 113234.41634917517,
+    "single_positive_month_share_pct": 3.803049150969932
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-05",
+    "known_labels": 2900,
+    "positive_forecast_php": 2676144.8092371915,
+    "single_positive_month_forecast_php": 188999.2202580614,
+    "no_positive_in_last12_forecast_php": 776362.3217741102,
+    "single_positive_month_share_pct": 7.062368957228953
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-05",
+    "known_labels": 2900,
+    "positive_forecast_php": 2585888.3007449484,
+    "single_positive_month_forecast_php": 188999.2202580614,
+    "no_positive_in_last12_forecast_php": 784067.2960113535,
+    "single_positive_month_share_pct": 7.308870232469596
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-05",
+    "known_labels": 2900,
+    "positive_forecast_php": 1890288.0100954878,
+    "single_positive_month_forecast_php": 56407.45945165353,
+    "no_positive_in_last12_forecast_php": 146844.50325671324,
+    "single_positive_month_share_pct": 2.9840669332079246
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-05",
+    "known_labels": 2900,
+    "positive_forecast_php": 1842781.8341368947,
+    "single_positive_month_forecast_php": 56407.45945165353,
+    "no_positive_in_last12_forecast_php": 153487.9331636063,
+    "single_positive_month_share_pct": 3.0609949808883994
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-06",
+    "known_labels": 2924,
+    "positive_forecast_php": 2808970.751938682,
+    "single_positive_month_forecast_php": 219321.6418108374,
+    "no_positive_in_last12_forecast_php": 1178973.1497600721,
+    "single_positive_month_share_pct": 7.8079005151430305
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-06",
+    "known_labels": 2924,
+    "positive_forecast_php": 2801935.8834057017,
+    "single_positive_month_forecast_php": 219321.6418108374,
+    "no_positive_in_last12_forecast_php": 1151566.0488958051,
+    "single_positive_month_share_pct": 7.827503945031603
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-06",
+    "known_labels": 2924,
+    "positive_forecast_php": 2186196.990722897,
+    "single_positive_month_forecast_php": 98240.41918137134,
+    "no_positive_in_last12_forecast_php": 267719.3872338128,
+    "single_positive_month_share_pct": 4.4936672952279
+  },
+  {
+    "stage": "development",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-06",
+    "known_labels": 2924,
+    "positive_forecast_php": 2244925.666246562,
+    "single_positive_month_forecast_php": 98240.41918137134,
+    "no_positive_in_last12_forecast_php": 262212.6096163354,
+    "single_positive_month_share_pct": 4.376110116181526
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2024-12",
+    "known_labels": 3055,
+    "positive_forecast_php": 2186142.776783076,
+    "single_positive_month_forecast_php": 156909.71504832339,
+    "no_positive_in_last12_forecast_php": 743074.0799964131,
+    "single_positive_month_share_pct": 7.177468768952825
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2024-12",
+    "known_labels": 3055,
+    "positive_forecast_php": 2105808.0072072595,
+    "single_positive_month_forecast_php": 156909.71504832339,
+    "no_positive_in_last12_forecast_php": 719680.8592009761,
+    "single_positive_month_share_pct": 7.451283047233654
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2024-12",
+    "known_labels": 3055,
+    "positive_forecast_php": 1715378.3532010613,
+    "single_positive_month_forecast_php": 61213.26016707436,
+    "no_positive_in_last12_forecast_php": 98013.8977864971,
+    "single_positive_month_share_pct": 3.5684990458719805
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2024-12",
+    "known_labels": 3055,
+    "positive_forecast_php": 1669628.328983537,
+    "single_positive_month_forecast_php": 61213.26016707436,
+    "no_positive_in_last12_forecast_php": 94902.44531096726,
+    "single_positive_month_share_pct": 3.666280638897685
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-01",
+    "known_labels": 3067,
+    "positive_forecast_php": 2226792.0058723697,
+    "single_positive_month_forecast_php": 132767.74142846328,
+    "no_positive_in_last12_forecast_php": 664503.7650722116,
+    "single_positive_month_share_pct": 5.96228750050906
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-01",
+    "known_labels": 3067,
+    "positive_forecast_php": 2185645.134868124,
+    "single_positive_month_forecast_php": 132767.74142846328,
+    "no_positive_in_last12_forecast_php": 645740.620851765,
+    "single_positive_month_share_pct": 6.07453329501608
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-01",
+    "known_labels": 3067,
+    "positive_forecast_php": 1880073.4707194322,
+    "single_positive_month_forecast_php": 41899.30736315672,
+    "no_positive_in_last12_forecast_php": 79322.29713770897,
+    "single_positive_month_share_pct": 2.2285994678241727
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-01",
+    "known_labels": 3067,
+    "positive_forecast_php": 1880704.7839370118,
+    "single_positive_month_forecast_php": 41899.30736315672,
+    "no_positive_in_last12_forecast_php": 77143.18921118836,
+    "single_positive_month_share_pct": 2.2278513736454664
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-02",
+    "known_labels": 3110,
+    "positive_forecast_php": 2616590.2982412595,
+    "single_positive_month_forecast_php": 148902.82104477132,
+    "no_positive_in_last12_forecast_php": 595110.5438361596,
+    "single_positive_month_share_pct": 5.690719756350711
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-02",
+    "known_labels": 3110,
+    "positive_forecast_php": 2765341.206014758,
+    "single_positive_month_forecast_php": 148902.82104477132,
+    "no_positive_in_last12_forecast_php": 577857.142556264,
+    "single_positive_month_share_pct": 5.384609346611554
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-02",
+    "known_labels": 3110,
+    "positive_forecast_php": 2567910.5292831045,
+    "single_positive_month_forecast_php": 64247.341257769825,
+    "no_positive_in_last12_forecast_php": 64143.72993479386,
+    "single_positive_month_share_pct": 2.5019306757430546
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-02",
+    "known_labels": 3110,
+    "positive_forecast_php": 2851186.835069152,
+    "single_positive_month_forecast_php": 64247.341257769825,
+    "no_positive_in_last12_forecast_php": 62274.31680593415,
+    "single_positive_month_share_pct": 2.2533543038126287
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-03",
+    "known_labels": 3127,
+    "positive_forecast_php": 2551887.4297611383,
+    "single_positive_month_forecast_php": 130246.20535939734,
+    "no_positive_in_last12_forecast_php": 546530.1903838285,
+    "single_positive_month_share_pct": 5.103916569375815
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-03",
+    "known_labels": 3127,
+    "positive_forecast_php": 2626810.3659020374,
+    "single_positive_month_forecast_php": 130246.20535939734,
+    "no_positive_in_last12_forecast_php": 530693.4390453065,
+    "single_positive_month_share_pct": 4.958340619105607
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-03",
+    "known_labels": 3127,
+    "positive_forecast_php": 2467554.357003139,
+    "single_positive_month_forecast_php": 48975.531354198036,
+    "no_positive_in_last12_forecast_php": 55653.5430937004,
+    "single_positive_month_share_pct": 1.9847802426398882
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-03",
+    "known_labels": 3127,
+    "positive_forecast_php": 2599829.415767788,
+    "single_positive_month_forecast_php": 48975.531354198036,
+    "no_positive_in_last12_forecast_php": 54117.632753027225,
+    "single_positive_month_share_pct": 1.883797877551688
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-04",
+    "known_labels": 3152,
+    "positive_forecast_php": 2561354.5941650374,
+    "single_positive_month_forecast_php": 133375.21299554236,
+    "no_positive_in_last12_forecast_php": 503820.3833924603,
+    "single_positive_month_share_pct": 5.207213921078376
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-04",
+    "known_labels": 3152,
+    "positive_forecast_php": 2612925.186123144,
+    "single_positive_month_forecast_php": 133375.21299554236,
+    "no_positive_in_last12_forecast_php": 487703.6529893095,
+    "single_positive_month_share_pct": 5.104440559717447
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-04",
+    "known_labels": 3152,
+    "positive_forecast_php": 2529253.7604183196,
+    "single_positive_month_forecast_php": 55621.43797610599,
+    "no_positive_in_last12_forecast_php": 49235.15296419452,
+    "single_positive_month_share_pct": 2.19912445506878
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-04",
+    "known_labels": 3152,
+    "positive_forecast_php": 2670421.4599146517,
+    "single_positive_month_forecast_php": 55621.43797610599,
+    "no_positive_in_last12_forecast_php": 47501.52809984068,
+    "single_positive_month_share_pct": 2.082871142665386
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-05",
+    "known_labels": 3180,
+    "positive_forecast_php": 2673963.899092976,
+    "single_positive_month_forecast_php": 159036.13352389552,
+    "no_positive_in_last12_forecast_php": 458739.6383645151,
+    "single_positive_month_share_pct": 5.947579680407857
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-05",
+    "known_labels": 3180,
+    "positive_forecast_php": 2781814.416480538,
+    "single_positive_month_forecast_php": 159036.13352389552,
+    "no_positive_in_last12_forecast_php": 444891.83148602827,
+    "single_positive_month_share_pct": 5.716992930286949
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-05",
+    "known_labels": 3180,
+    "positive_forecast_php": 2703536.020047237,
+    "single_positive_month_forecast_php": 84755.638519415,
+    "no_positive_in_last12_forecast_php": 42261.04297875124,
+    "single_positive_month_share_pct": 3.134992021224637
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-05",
+    "known_labels": 3180,
+    "positive_forecast_php": 2923688.995566879,
+    "single_positive_month_forecast_php": 84755.638519415,
+    "no_positive_in_last12_forecast_php": 40762.68004062252,
+    "single_positive_month_share_pct": 2.898927986113707
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-06",
+    "known_labels": 3282,
+    "positive_forecast_php": 3167484.651434719,
+    "single_positive_month_forecast_php": 198387.12499877892,
+    "no_positive_in_last12_forecast_php": 450055.2104588997,
+    "single_positive_month_share_pct": 6.263238715582064
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-06",
+    "known_labels": 3282,
+    "positive_forecast_php": 3445252.3832462737,
+    "single_positive_month_forecast_php": 198387.12499877892,
+    "no_positive_in_last12_forecast_php": 435123.10682302905,
+    "single_positive_month_share_pct": 5.75827553196116
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-06",
+    "known_labels": 3282,
+    "positive_forecast_php": 3469391.0126064406,
+    "single_positive_month_forecast_php": 127352.71423821352,
+    "no_positive_in_last12_forecast_php": 46069.05921248395,
+    "single_positive_month_share_pct": 3.6707512579430355
+  },
+  {
+    "stage": "retrospective_audit",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-06",
+    "known_labels": 3282,
+    "positive_forecast_php": 3907739.031113089,
+    "single_positive_month_forecast_php": 127352.71423821352,
+    "no_positive_in_last12_forecast_php": 43985.856881456915,
+    "single_positive_month_share_pct": 3.258987184769554
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2025-12",
+    "known_labels": 3630,
+    "positive_forecast_php": 4745325.374085603,
+    "single_positive_month_forecast_php": 202372.64803066573,
+    "no_positive_in_last12_forecast_php": 277383.1661527258,
+    "single_positive_month_share_pct": 4.264673801628656
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2025-12",
+    "known_labels": 3630,
+    "positive_forecast_php": 4927942.784421412,
+    "single_positive_month_forecast_php": 202372.64803066573,
+    "no_positive_in_last12_forecast_php": 270616.2915533828,
+    "single_positive_month_share_pct": 4.106635504584622
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2025-12",
+    "known_labels": 3630,
+    "positive_forecast_php": 5562614.454870611,
+    "single_positive_month_forecast_php": 122209.99947598828,
+    "no_positive_in_last12_forecast_php": 21986.28318003304,
+    "single_positive_month_share_pct": 2.196988492865644
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2025-12",
+    "known_labels": 3630,
+    "positive_forecast_php": 5793791.779413442,
+    "single_positive_month_forecast_php": 122209.99947598828,
+    "no_positive_in_last12_forecast_php": 21949.255733610073,
+    "single_positive_month_share_pct": 2.1093267436746013
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2026-01",
+    "known_labels": 3644,
+    "positive_forecast_php": 4430599.78761969,
+    "single_positive_month_forecast_php": 194493.3459904778,
+    "no_positive_in_last12_forecast_php": 263304.7802196666,
+    "single_positive_month_share_pct": 4.389774642565223
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2026-01",
+    "known_labels": 3644,
+    "positive_forecast_php": 4589578.235084705,
+    "single_positive_month_forecast_php": 194493.3459904778,
+    "no_positive_in_last12_forecast_php": 254823.44144652365,
+    "single_positive_month_share_pct": 4.2377171937867235
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2026-01",
+    "known_labels": 3644,
+    "positive_forecast_php": 4775050.071397687,
+    "single_positive_month_forecast_php": 110361.47290704955,
+    "no_positive_in_last12_forecast_php": 21850.180324273184,
+    "single_positive_month_share_pct": 2.3112107989842725
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2026-01",
+    "known_labels": 3644,
+    "positive_forecast_php": 4952731.64324278,
+    "single_positive_month_forecast_php": 110361.47290704955,
+    "no_positive_in_last12_forecast_php": 21296.158044586224,
+    "single_positive_month_share_pct": 2.2282950270003092
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2026-02",
+    "known_labels": 3738,
+    "positive_forecast_php": 4724292.751606013,
+    "single_positive_month_forecast_php": 291839.57820604485,
+    "no_positive_in_last12_forecast_php": 255734.18299581378,
+    "single_positive_month_share_pct": 6.177423660014181
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2026-02",
+    "known_labels": 3738,
+    "positive_forecast_php": 5150676.642871865,
+    "single_positive_month_forecast_php": 291839.57820604485,
+    "no_positive_in_last12_forecast_php": 248007.47448810318,
+    "single_positive_month_share_pct": 5.666043482071974
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2026-02",
+    "known_labels": 3738,
+    "positive_forecast_php": 4990798.21615787,
+    "single_positive_month_forecast_php": 205468.60909098014,
+    "no_positive_in_last12_forecast_php": 24373.120639558998,
+    "single_positive_month_share_pct": 4.116948836476075
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2026-02",
+    "known_labels": 3738,
+    "positive_forecast_php": 5544076.429275195,
+    "single_positive_month_forecast_php": 205468.60909098014,
+    "no_positive_in_last12_forecast_php": 23979.910156286616,
+    "single_positive_month_share_pct": 3.7060926506354472
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b10",
+    "origin_period": "2026-03",
+    "known_labels": 3809,
+    "positive_forecast_php": 4884232.73428868,
+    "single_positive_month_forecast_php": 259009.57701899853,
+    "no_positive_in_last12_forecast_php": 237273.01460980118,
+    "single_positive_month_share_pct": 5.302973693302509
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b10",
+    "origin_period": "2026-03",
+    "known_labels": 3809,
+    "positive_forecast_php": 5110705.654793661,
+    "single_positive_month_forecast_php": 259009.57701899853,
+    "no_positive_in_last12_forecast_php": 228083.62571531176,
+    "single_positive_month_share_pct": 5.067980715658251
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a30_b20",
+    "origin_period": "2026-03",
+    "known_labels": 3809,
+    "positive_forecast_php": 5271329.1542630475,
+    "single_positive_month_forecast_php": 165553.04531388407,
+    "no_positive_in_last12_forecast_php": 22417.834574201293,
+    "single_positive_month_share_pct": 3.140631906470827
+  },
+  {
+    "stage": "inspected_extension",
+    "model_id": "product_tsb_gap_a50_b20",
+    "origin_period": "2026-03",
+    "known_labels": 3809,
+    "positive_forecast_php": 5526343.839124052,
+    "single_positive_month_forecast_php": 165553.04531388407,
+    "no_positive_in_last12_forecast_php": 21283.289829215533,
+    "single_positive_month_share_pct": 2.995706567185383
+  }
+]

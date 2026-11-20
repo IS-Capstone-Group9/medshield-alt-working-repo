@@ -1,0 +1,595 @@
+diff --git a/backend/tests/fixtures/role-gateway-fixture.cjs b/backend/tests/fixtures/role-gateway-fixture.cjs
+index a587054..b7c70b6 100644
+--- a/backend/tests/fixtures/role-gateway-fixture.cjs
++++ b/backend/tests/fixtures/role-gateway-fixture.cjs
+@@ -11,6 +11,7 @@ globalThis.fetch = async (input, init = {}) => {
+   if (url.pathname === '/auth/v1/user') {
+     counts.auth++
+     const token = new Headers(init.headers).get('Authorization')?.replace(/^Bearer /, '')
++    if (token === 'synthetic-role-expired') return Response.json({ code: 'bad_jwt', message: 'JWT expired' }, { status: 401 })
+     const actor = tokenActor.get(token)
+     if (!actor) return Response.json({ error: 'Synthetic invalid session' }, { status: 401 })
+     if (actor === 'auth_outage') return Response.json({}, { status: 503 })
+diff --git a/backend/tests/role-matrix.test.ts b/backend/tests/role-matrix.test.ts
+index 9038a17..b109514 100644
+--- a/backend/tests/role-matrix.test.ts
++++ b/backend/tests/role-matrix.test.ts
+@@ -94,7 +94,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
+     assert.equal(after.auth - before.auth, 3)
+     assert.equal(after.account - before.account, 1)
+   })
+-  for (const actor of ['absent', 'invalid', 'unlinked', 'inactive', 'reset']) {
++  for (const actor of ['absent', 'invalid', 'expired', 'unlinked', 'inactive', 'reset']) {
+     await t.test(`${actor}: all protected routes reject before service side effects`, async () => {
+       const before = await counts(child)
+       for (const [method, route, body] of protectedRoutes) {
+@@ -157,7 +157,7 @@ test('selected Supabase-mode actual gateway enforces linked-role and restricted-
+     assert.equal((await request('metadata_admin', '/api/integrations/databricks/status')).status, 403)
+   })
+   await t.test('reset-exception endpoints still reject invalid and unlinked sessions', async () => {
+-    for (const actor of ['absent', 'invalid', 'unlinked', 'inactive']) {
++    for (const actor of ['absent', 'invalid', 'expired', 'unlinked', 'inactive']) {
+       assert.equal((await request(actor, '/api/auth/me')).status, 401)
+       assert.equal((await request(actor, '/api/auth/logout', 'POST', {})).status, 401)
+       assert.equal((await request(actor, '/api/auth/complete-password-reset', 'POST', {})).status, 401)
+diff --git a/backend/tests/step4-session-expiry.test.ts b/backend/tests/step4-session-expiry.test.ts
+new file mode 100644
+index 0000000..c50eb37
+--- /dev/null
++++ b/backend/tests/step4-session-expiry.test.ts
+@@ -0,0 +1,30 @@
++import assert from 'node:assert/strict'
++import test from 'node:test'
++import { createSession, verifySessionToken } from '../src/sessionAuth'
++
++// This is isolated development-session evidence, never a real Supabase expiry claim.
++for (const remember of [false, true]) {
++  test(`development ${remember ? 'remembered' : 'ordinary'} session denies access at the exact expiry boundary`, t => {
++    const prior = { NODE_ENV: process.env.NODE_ENV, USE_SUPABASE: process.env.USE_SUPABASE }
++    t.after(() => {
++      for (const [key, value] of Object.entries(prior)) {
++        if (value === undefined) delete process.env[key]
++        else process.env[key] = value
++      }
++    })
++    process.env.NODE_ENV = 'development'
++    process.env.USE_SUPABASE = 'false'
++    let now = Date.UTC(2026, 10, 1)
++    t.mock.method(Date, 'now', () => now)
++    const user = { account_id: 901, username: 'expiry-fixture', email: 'fixture@example.invalid', role: 'viewer' }
++    const session = createSession(user, remember)
++    const expiresAt = Date.parse(session.expires_at)
++    assert.equal(expiresAt - now, (remember ? 30 * 24 : 8) * 60 * 60 * 1000)
++    now = expiresAt - 1
++    assert.deepEqual(verifySessionToken(session.access_token), user)
++    now = expiresAt
++    assert.equal(verifySessionToken(session.access_token), null)
++    now++
++    assert.equal(verifySessionToken(session.access_token), null)
++  })
++}
+diff --git a/frontend/app/overrides.css b/frontend/app/overrides.css
+index 84b6e4b..aa4d208 100644
+--- a/frontend/app/overrides.css
++++ b/frontend/app/overrides.css
+@@ -716,7 +716,7 @@ body .topbar {
+   text-transform: uppercase;
+ }
+ .sales-quality-valid { background: #dcfce7; color: #166534; }
+-.sales-quality-warning { background: var(--amber-light); color: var(--amber); }
++.sales-quality-warning { background: var(--amber-light); color: #854d0e; }
+ .sales-quality-rejected { background: var(--red-light); color: var(--red); }
+ .sales-primary-button {
+   padding: 9px 13px;
+@@ -997,6 +997,11 @@ body .topbar {
+   #page-sales-data #salesDrilldownContext { margin-left: 14px; margin-right: 14px; }
+   #page-sales-data #salesReconciliationStatus { display: block; margin: 6px 0 0 16px; }
+ }
++@media (max-width: 480px) {
++  #page-sales-data #salesComputationGrid { grid-template-columns: minmax(0, 1fr); }
++  #page-sales-data #salesComputationGrid .sales-status-card { border-right: 0; border-bottom: 1px solid var(--border); }
++  #page-sales-data #salesComputationGrid .sales-status-card:last-child { border-bottom: 0; }
++}
+ .dashboard-focus-panel {
+   display: grid;
+   grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.7fr);
+diff --git a/frontend/e2e/dashboard-navigation-contracts.cjs b/frontend/e2e/dashboard-navigation-contracts.cjs
+index 7133460..e8995aa 100644
+--- a/frontend/e2e/dashboard-navigation-contracts.cjs
++++ b/frontend/e2e/dashboard-navigation-contracts.cjs
+@@ -25,7 +25,11 @@ for(const width of [390,760,769,824,1024,1025,1180,1181,1440]){
+   assert.equal(sidebar.inert,true);assert.equal(attrs['aria-expanded'],'false')
+   vm.runInContext('toggleNavigation()',context);assert.equal(classes.has('nav-open'),true);assert.equal(sidebar.inert,false);assert.equal(attrs['aria-expanded'],'true')
+   document.activeElement=navItem;vm.runInContext('closeNavigation()',context);assert.equal(sidebar.inert,true);assert.equal(document.activeElement,button);assert.equal(attrs['aria-expanded'],'false')
+- }else assert.equal(sidebar.inert,false)
++ }else {
++  assert.equal(sidebar.inert,false)
++  document.activeElement=navItem;vm.runInContext('closeNavigation()',context)
++  assert.equal(document.activeElement,navItem,'desktop close must preserve the available help opener')
++ }
+  cases++
+ }
+ console.log(JSON.stringify({status:'PASS_COMPILED_NAVIGATION_BREAKPOINTS',cases,css_drawer_boundary:1024,checks:['script/CSS boundary parity','drawer toggle','closed drawer inert','expanded state','focus return on close']}))
+diff --git a/frontend/e2e/qa-remediation-live.spec.ts b/frontend/e2e/qa-remediation-live.spec.ts
+index 68bc875..101570f 100644
+--- a/frontend/e2e/qa-remediation-live.spec.ts
++++ b/frontend/e2e/qa-remediation-live.spec.ts
+@@ -46,9 +46,10 @@ test('navigation stays named, keyboard usable and synchronized with the drawer',
+   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false')
+   await expect(page.locator('body')).not.toHaveClass(/nav-open/)
+   await page.setViewportSize({ width: 800, height: 900 })
+-  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'collapsed')
++  // Tablet widths use the same off-canvas drawer as phones (CSS boundary 1024px).
++  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'hidden')
+   await page.locator('.nav-toggle').click()
+-  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'expanded')
++  await expect(page.locator('body')).toHaveClass(/nav-open/)
+   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true')
+ })
+ 
+diff --git a/frontend/e2e/step3-accessibility-live.spec.ts b/frontend/e2e/step3-accessibility-live.spec.ts
+new file mode 100644
+index 0000000..f5e2583
+--- /dev/null
++++ b/frontend/e2e/step3-accessibility-live.spec.ts
+@@ -0,0 +1,182 @@
++import { test, expect } from '@playwright/test'
++import { writeFile } from 'node:fs/promises'
++import path from 'node:path'
++import { signInToReadyDashboard, waitForReadyDashboard } from './helpers/dashboard'
++
++// Real local frontend/gateway/Gold. axe checks supplement visual and human AT review.
++test('Step 3 current nine-page responsive accessibility audit', async ({ page }, info) => {
++  test.setTimeout(360000)
++  const errors: string[] = []
++  page.on('pageerror', error => errors.push(error.message))
++  await signInToReadyDashboard(page)
++  await page.emulateMedia({ reducedMotion: 'reduce' })
++  const records: unknown[] = []
++  const ids = ['overview', 'revenue', 'products', 'territory', 'forecast', 'inventory', 'data', 'salesdata', 'weather']
++  const actualIds = await page.locator('[data-dashboard-page]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-dashboard-page')))
++  // Discover appended ledger/weather IDs from actual markup; never silently omit a page.
++  expect(actualIds.length).toBe(9)
++  expect(actualIds.slice(0, 7)).toEqual(ids.slice(0, 7))
++  for (const width of [1440, 824, 390]) {
++    await page.setViewportSize({ width, height: width === 1440 ? 900 : 1024 })
++    for (const id of actualIds) {
++      const nav = page.locator(`[data-dashboard-page="${id}"]`)
++      if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') {
++        await page.locator('.nav-toggle').click()
++      }
++      await nav.focus()
++      await nav.press('Enter')
++      await expect(page.locator('.page.active')).toHaveAttribute('id', `page-${id}`)
++      await expect(nav).toHaveAttribute('aria-current', 'page')
++      if (width <= 1024) await expect(page.locator('.sidebar')).toHaveAttribute('inert', '')
++      await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
++      const audit = await page.evaluate(async () => {
++        const result = await (window as any).axe.run('.medshield-root', {
++          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
++        })
++        return {
++          violations: result.violations.map((v: any) => ({ id: v.id, impact: v.impact,
++            help: v.help, nodes: v.nodes.map((n: any) => ({ target: n.target, summary: n.failureSummary })) })),
++          incomplete: result.incomplete.map((v: any) => ({ id: v.id, nodes: v.nodes.length })),
++          passes: result.passes.length,
++        }
++      })
++      const geometry = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }))
++      records.push({ id, width, geometry, ...audit })
++      await writeFile(info.outputPath('audit.json'), JSON.stringify({ records, errors }, null, 2))
++      await page.screenshot({ path: info.outputPath(`${id}-${width}.png`), fullPage: true, animations: 'disabled' })
++      expect.soft(geometry.documentWidth, `${id} document overflow at ${width}`).toBeLessThanOrEqual(width + 1)
++      expect.soft(audit.violations, `${id} automated WCAG violations at ${width}`).toEqual([])
++    }
++  }
++  expect(errors).toEqual([])
++})
++
++for (const failure of ['503', 'network'] as const) {
++  test(`Step 3 source ${failure} clears stale UI and recovers`, async ({ page }, info) => {
++    test.setTimeout(150000)
++    await signInToReadyDashboard(page)
++    await expect(page.locator('canvas').first()).toBeAttached()
++    let intercepted = 0
++    await page.route('**/api/financial/dashboard*', route => {
++      intercepted++
++      return failure === '503'
++        ? route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"Browser-only QA simulation"}' })
++        : route.abort('failed')
++    })
++    await page.reload()
++    await expect(page.locator('.medshield-root')).toHaveAttribute('data-source-state', 'unavailable', { timeout: 90000 })
++    const alert = page.locator('.medshield-root [role="alert"]')
++    await expect(alert).toContainText('Databricks data is unavailable')
++    await expect(page.locator('canvas, #planExport, #researchExport')).toHaveCount(0)
++    expect(intercepted).toBeGreaterThan(0)
++    await alert.screenshot({ path: info.outputPath('unavailable.png') })
++    await page.unroute('**/api/financial/dashboard*')
++    await page.reload()
++    await waitForReadyDashboard(page)
++    await expect(page.locator('canvas').first()).toBeAttached()
++    // Empty validation live regions remain mounted in the ready dashboard.
++    await expect(page.locator('.medshield-root [role="alert"]').filter({ hasText: 'Databricks data is unavailable' })).toHaveCount(0)
++    await writeFile(info.outputPath('recovery.json'), JSON.stringify({ failure, intercepted,
++      stale_analytics_removed: true, ready_after_override_removed: true,
++      real_warehouse_outage: false, hosted_or_disaster_recovery_verified: false }, null, 2))
++  })
++}
++
++test('Step 3 blank Planning expanded fields retain names and keyboard access', async ({ page }, info) => {
++  test.setTimeout(180000)
++  page.setDefaultTimeout(15000)
++  await signInToReadyDashboard(page)
++  await page.locator('[data-dashboard-page="inventory"]').click()
++  await page.selectOption('#planTerritory', 'all')
++  await expect.poll(() => page.locator('#planInputs input').count(), { timeout: 90000 }).toBeGreaterThan(0)
++  const records: unknown[] = []
++  for (const width of [1440, 824, 390]) {
++    await page.setViewportSize({ width, height: 900 })
++    const active = page.locator('#page-inventory')
++    let opened = 0
++    while (await active.locator('details:not([open]) > summary:visible').count()) {
++      expect(opened).toBeLessThan(100)
++      await active.locator('details:not([open]) > summary:visible').first().press('Enter')
++      opened++
++    }
++    const inputs = page.locator('#planInputs input')
++    expect(await inputs.evaluateAll(nodes => nodes.every(n => (n as HTMLInputElement).value === ''))).toBe(true)
++    await expect(page.locator('#planAcknowledged')).not.toBeChecked()
++    await expect(page.locator('#planExport')).toBeDisabled()
++    await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
++    const violations = await active.evaluate(async element => {
++      const result = await (window as any).axe.run(element, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
++      return result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html })) }))
++    })
++    await inputs.first().focus()
++    for (let step = 0; step < 20; step++) {
++      expect(await page.evaluate(() => !!document.activeElement?.closest('#page-inventory') && !document.activeElement?.closest('[inert]'))).toBe(true)
++      await page.keyboard.press('Tab')
++    }
++    records.push({ width, opened, blank_inputs: await inputs.count(), focus_steps: 20, violations })
++    await writeFile(info.outputPath('planning.json'), JSON.stringify(records, null, 2))
++    await page.screenshot({ path: info.outputPath(`planning-expanded-${width}.png`), animations: 'disabled' })
++    expect.soft(violations, `Planning expanded at ${width}`).toEqual([])
++  }
++})
++
++test('Step 3 expanded research regions and help keyboard behavior', async ({ page }, info) => {
++  test.setTimeout(240000)
++  page.setDefaultTimeout(15000)
++  await signInToReadyDashboard(page)
++  await page.emulateMedia({ reducedMotion: 'reduce' })
++  const records: unknown[] = []
++  for (const width of [1440, 824, 390]) {
++    await page.setViewportSize({ width, height: 900 })
++    await expect(page.locator('body')).toHaveAttribute('data-nav-state', width <= 1024 ? 'hidden' : 'expanded')
++    for (const id of ['products', 'forecast']) {
++      if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
++      await page.locator(`[data-dashboard-page="${id}"]`).click()
++      const active = page.locator(`#page-${id}`)
++      let expanded = 0
++      // Responsive rendering can replace evidence rows; rediscover each summary.
++      while (await active.locator('details:not([open]) > summary:visible').count()) {
++        expect(expanded, 'bounded expansion must finish').toBeLessThan(100)
++        await active.locator('details:not([open]) > summary:visible').first().press('Enter')
++        expanded++
++      }
++      await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
++      const violations = await active.evaluate(async element => {
++        const result = await (window as any).axe.run(element, {
++          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
++        })
++        return result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))
++      })
++      const wrappers = active.locator('.abc-scroll,.tournament-scroll,.regional-php-scroll')
++      for (const wrapper of await wrappers.all()) {
++        await expect(wrapper).toHaveAttribute('role', 'region')
++        await expect(wrapper).toHaveAttribute('aria-label', /.+/)
++        await wrapper.focus()
++        await expect(wrapper).toBeFocused()
++        const before = await wrapper.evaluate(e => e.scrollLeft)
++        await wrapper.press('ArrowRight')
++        const state = await wrapper.evaluate(e => ({ left: e.scrollLeft, width: e.clientWidth, scrollWidth: e.scrollWidth,
++          outline: getComputedStyle(e).outlineStyle }))
++        expect(state.outline).not.toBe('none')
++        if (state.scrollWidth > state.width + 1) await expect.poll(() => wrapper.evaluate(e => e.scrollLeft)).toBeGreaterThan(before)
++      }
++      records.push({ width, id, expanded, regions: await wrappers.count(), violations })
++      await writeFile(info.outputPath('expanded.json'), JSON.stringify(records, null, 2))
++      await page.screenshot({ path: info.outputPath(`${id}-expanded-${width}.png`), fullPage: true, animations: 'disabled' })
++      expect.soft(violations, `${id} expanded at ${width}`).toEqual([])
++    }
++    if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
++    const opener = page.getByRole('button', { name: 'Open help', exact: true })
++    await opener.focus(); await opener.press('Enter')
++    const dialog = page.getByRole('dialog')
++    await expect(dialog).toBeVisible()
++    await expect(dialog).toHaveAccessibleName(/.+/)
++    for (let i = 0; i < 8; i++) {
++      await page.keyboard.press(i % 2 ? 'Shift+Tab' : 'Tab')
++      expect(await dialog.evaluate(d => d.contains(document.activeElement))).toBe(true)
++    }
++    await page.keyboard.press('Escape')
++    await expect(dialog).not.toBeVisible()
++    await expect(width <= 1024 ? page.locator('.nav-toggle') : opener).toBeFocused()
++  }
++})
+diff --git a/frontend/e2e/step3-visual-acceptance.spec.ts b/frontend/e2e/step3-visual-acceptance.spec.ts
+new file mode 100644
+index 0000000..b188d61
+--- /dev/null
++++ b/frontend/e2e/step3-visual-acceptance.spec.ts
+@@ -0,0 +1,81 @@
++import { test, expect } from '@playwright/test'
++import { writeFile } from 'node:fs/promises'
++import path from 'node:path'
++import { signInToReadyDashboard } from './helpers/dashboard'
++
++test('Financial scope selector retains a compact single-row height at every viewport', async ({ page }, info) => {
++  test.setTimeout(150000)
++  await signInToReadyDashboard(page)
++  const records: unknown[] = []
++  for (const width of [1440, 824, 390, 320]) {
++    await page.setViewportSize({ width, height: 900 })
++    const geometry = await page.locator('.sales-scope-control:visible').evaluate(control => {
++      const select = control.querySelector('select')!
++      const label = select.closest('label')!
++      return { width: innerWidth, select: select.getBoundingClientRect().toJSON(), label: label.getBoundingClientRect().toJSON(),
++        direction: getComputedStyle(control).flexDirection, labelFlex: getComputedStyle(label).flex,
++        selectHeight: getComputedStyle(select).height, documentWidth: document.documentElement.scrollWidth }
++    })
++    records.push(geometry)
++    await writeFile(info.outputPath('geometry.json'), JSON.stringify(records, null, 2))
++    await page.screenshot({ path: info.outputPath(`overview-${width}.png`) })
++    expect.soft(geometry.select.height, `single-line selector at ${width}px`).toBeLessThanOrEqual(48)
++    expect.soft(geometry.select.height).toBeGreaterThanOrEqual(36)
++    expect.soft(geometry.documentWidth).toBeLessThanOrEqual(width + 1)
++  }
++})
++
++test('Settled nine-page captures support scoped visual acceptance', async ({ page }, info) => {
++  test.setTimeout(360000)
++  page.setDefaultTimeout(15000)
++  await signInToReadyDashboard(page)
++  const ids = await page.locator('[data-dashboard-page]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-dashboard-page')))
++  expect(ids).toHaveLength(9)
++  const records: unknown[] = []
++  for (const width of [1440, 824, 390]) {
++    await page.setViewportSize({ width, height: 900 })
++    await expect(page.locator('body')).toHaveAttribute('data-nav-state', width <= 1024 ? 'hidden' : 'expanded')
++    for (const id of ids) {
++      if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
++      await page.locator(`[data-dashboard-page="${id}"]`).click()
++      const active = page.locator(`#page-${id}`)
++      await expect(active).toHaveClass(/active/)
++      await expect.poll(() => active.locator('p').evaluateAll(nodes => nodes.filter(n =>
++        n.getClientRects().length > 0 && /^Loading[ .…]/i.test(n.textContent?.trim() || '')
++      ).map(n => n.textContent)), { timeout: 90000, message: `${id} must settle before visual capture` }).toEqual([])
++      await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
++      const audit = await page.evaluate(async () => {
++        const result = await (window as any).axe.run('.medshield-root', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
++        return { violations: result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => n.target) })),
++          documentWidth: document.documentElement.scrollWidth }
++      })
++      records.push({ id, width, ...audit })
++      await writeFile(info.outputPath('settled.json'), JSON.stringify(records, null, 2))
++      await page.screenshot({ path: info.outputPath(`${id}-${width}.png`), fullPage: true, animations: 'disabled' })
++      expect.soft(audit.violations).toEqual([])
++      expect.soft(audit.documentWidth).toBeLessThanOrEqual(width + 1)
++    }
++  }
++})
++
++test('Ledger summary keeps exact amounts on one line on narrow screens', async ({ page }, info) => {
++  test.setTimeout(150000)
++  await signInToReadyDashboard(page)
++  await page.locator('[data-dashboard-page="sales-data"]').click()
++  await expect(page.locator('#salesComputationGrid .sales-status-value')).toHaveCount(4, { timeout: 90000 })
++  const records: unknown[] = []
++  for (const width of [390, 320, 824, 1440]) {
++    await page.setViewportSize({ width, height: 900 })
++    const values = await page.locator('#salesComputationGrid .sales-status-value').evaluateAll(nodes => nodes.map(node => {
++      const range = document.createRange(); range.selectNodeContents(node)
++      return { text: node.textContent, lines: range.getClientRects().length, width: node.clientWidth, contentWidth: node.scrollWidth }
++    }))
++    records.push({ width, values })
++    await writeFile(info.outputPath('ledger-geometry.json'), JSON.stringify(records, null, 2))
++    await page.screenshot({ path: info.outputPath(`ledger-${width}.png`) })
++    for (const value of values) {
++      expect.soft(value.lines, `whole summary value at ${width}: ${value.text}`).toBe(1)
++      expect.soft(value.contentWidth).toBeLessThanOrEqual(value.width + 1)
++    }
++  }
++})
+diff --git a/frontend/services/api/abc-research-panel.ts b/frontend/services/api/abc-research-panel.ts
+index 5e0bdd5..ee33f45 100644
+--- a/frontend/services/api/abc-research-panel.ts
++++ b/frontend/services/api/abc-research-panel.ts
+@@ -9,9 +9,9 @@ export function installAbcResearch(root:HTMLElement):()=>void{
+   <p>Next-year financial ABC for recorded source labels · All buyers · Contracts excluded. Independent of Analysis filters. This experiment differs from the observed ABC concentration chart. Exact label groups are not verified SKU families or clinical priorities.</p>
+   <div class="abc-controls"><label>Research period<select data-abc-stage disabled></select></label><label>Research model<select data-abc-model disabled></select></label><label>Prior-history cohort<select data-abc-cohort disabled></select></label><button type="button" class="btn btn-secondary" data-abc-reload>Reload ABC research</button><button type="button" class="btn btn-secondary" data-abc-metric-export disabled>Export ABC metrics</button><button type="button" class="btn btn-secondary" data-abc-case-export disabled>Export evaluated labels</button></div>
+   <p role="status" data-abc-status>Open Product Prioritization to load ABC research.</p><p data-abc-selection></p><p data-abc-metrics></p>
+-  <h3>Confusion counts · Rows are actual, columns are predicted</h3><div class="abc-scroll" tabindex="0" aria-label="ABC confusion counts"><table class="cluster-table" data-abc-matrix></table></div>
+-  <h3>Class performance and support</h3><div class="abc-scroll" tabindex="0" aria-label="ABC per-class performance"><table class="cluster-table" data-abc-classes></table></div>
+-  <details><summary>Evaluated source labels</summary><div class="abc-scroll" tabindex="0" aria-label="ABC evaluated source labels"><table class="cluster-table" data-abc-cases></table></div></details>
++  <h3>Confusion counts · Rows are actual, columns are predicted</h3><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC confusion counts"><table class="cluster-table" data-abc-matrix></table></div>
++  <h3>Class performance and support</h3><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC per-class performance"><table class="cluster-table" data-abc-classes></table></div>
++  <details><summary>Evaluated source labels</summary><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC evaluated source labels"><table class="cluster-table" data-abc-cases></table></div></details>
+   <p>Selected-baseline held-out probability calibration is unavailable. XGBoost probabilities exist only for development validation and remain raw and uncalibrated. No held-out challenger result is inferred.</p><p data-abc-source></p><p data-abc-limits></p>`
+   host.append(panel)
+   const el=<T extends HTMLElement>(n:string)=>panel.querySelector<T>('[data-abc-'+n+']')!
+diff --git a/frontend/services/api/dashboard-filter-panel.ts b/frontend/services/api/dashboard-filter-panel.ts
+index 462c797..8ccc0d2 100644
+--- a/frontend/services/api/dashboard-filter-panel.ts
++++ b/frontend/services/api/dashboard-filter-panel.ts
+@@ -91,7 +91,7 @@ export const DASHBOARD_FILTER_PANEL_STYLE = `
+ .sales-scope-control { grid-column: 1 / -1; display: flex; align-items: end; flex-wrap: wrap; gap: 10px 14px; min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+ .sales-scope-control label { display: flex; flex: 0 1 310px; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-secondary); min-width: 0; max-width: 100%; }
+ .sales-scope-control p { flex: 1 1 220px; font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+-.sales-scope-control .topbar-select { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; }
++.sales-scope-control .topbar-select { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; flex: none; }
+ .sales-scope-control .btn { min-height: 38px; }
+ .sales-scope-control :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ .sales-scope-ledger { margin-bottom: 14px; }
+diff --git a/frontend/services/api/dashboard-markup.ts b/frontend/services/api/dashboard-markup.ts
+index f05fa69..285692e 100644
+--- a/frontend/services/api/dashboard-markup.ts
++++ b/frontend/services/api/dashboard-markup.ts
+@@ -98,7 +98,7 @@ export const WEATHER_VALIDATION_PAGE = `
+     <section class="uploaded-data-panel" aria-labelledby="weatherEffectTitle">
+       <div class="uploaded-data-header">
+         <div>
+-          <div class="uploaded-data-title" id="weatherEffectTitle">Weather API Validation</div>
++          <h2 class="uploaded-data-title" id="weatherEffectTitle" style="margin:0;">Weather API Validation</h2>
+           <div class="uploaded-data-copy">Compare PAGASA history with labeled NASA POWER / Open-Meteo proxies. Historical agreement does not establish forecast accuracy.</div>
+         </div>
+         <div class="sales-header-actions"><button class="sales-primary-button" id="weatherRefresh" type="button" disabled>Refresh selected API</button></div>
+@@ -111,7 +111,7 @@ export const WEATHER_VALIDATION_PAGE = `
+         <div class="uploaded-data-field"><label for="weatherColumns">Columns</label><select id="weatherColumns"><option value="compact">Compact</option><option value="full">Full evidence</option></select></div>
+       </div>
+       <div class="sales-note" id="weatherEffectStatus" aria-live="polite">Loading PAGASA observations from Databricks Gold.</div>
+-      <div class="uploaded-data-table-wrap"><table class="uploaded-data-table" id="weatherEffectTable"><tbody><tr><td class="uploaded-data-empty">Loading Weather Metrics...</td></tr></tbody></table></div>
++      <div class="uploaded-data-table-wrap" role="region" tabindex="0" aria-label="Weather observations, scroll for all columns"><table class="uploaded-data-table" id="weatherEffectTable"><tbody><tr><td class="uploaded-data-empty">Loading Weather Metrics...</td></tr></tbody></table></div>
+       <div class="uploaded-data-footer"><div class="uploaded-data-status" id="weatherEffectCount">Loading...</div></div>
+       <details><summary>Coverage and interpretation</summary><p id="weatherEffectEvidence"></p><p>Compact shows available weather measurements. Full evidence includes empty measurements, derived indicators and sales matches. Missing values remain unavailable; historical agreement does not establish forecast accuracy.</p></details>
+     </section>
+diff --git a/frontend/services/api/dashboard-navigation-runtime.ts b/frontend/services/api/dashboard-navigation-runtime.ts
+index db3f610..d4ddc35 100644
+--- a/frontend/services/api/dashboard-navigation-runtime.ts
++++ b/frontend/services/api/dashboard-navigation-runtime.ts
+@@ -37,7 +37,7 @@ export function patchDashboardNavigation(script: string): string {
+ 
+ function closeNavigation() {
+   const sidebar = document.querySelector('.sidebar');
+-  const returnFocus = sidebar && sidebar.contains(document.activeElement);
++  const returnFocus = getResponsiveNavState() === 'hidden' && sidebar && sidebar.contains(document.activeElement);
+   document.body.classList.remove('nav-open');
+   const backdrop = document.getElementById('sidebarBackdrop');
+   if (backdrop) backdrop.style.display = 'none';
+diff --git a/frontend/services/api/descriptive-products-runtime.ts b/frontend/services/api/descriptive-products-runtime.ts
+index cc3dd5e..a72d569 100644
+--- a/frontend/services/api/descriptive-products-runtime.ts
++++ b/frontend/services/api/descriptive-products-runtime.ts
+@@ -65,7 +65,9 @@ function renderProductPerformanceTable() {
+     const cell = tr.insertCell(), details = document.createElement('details'), summary = document.createElement('summary');
+     details.className = 'product-catalog-evidence'; summary.textContent = 'View evidence'; summary.setAttribute('aria-label', 'View evidence for ' + row.name); details.append(summary);
+     cell.dataset.label = 'Details';
+-    const evidence = document.createElement('dl');
++    const evidence = document.createElement('dl');
++    evidence.tabIndex = 0;
++    evidence.style.setProperty('outline-offset', '3px');
+     for (const [name, value] of [
+       ['Positive amounts', productTableBasisAvailable ? formatCurrency(row.positiveSales) : 'Unavailable: contribution basis does not reconcile'],
+       ['Negative adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable: contribution basis does not reconcile'],
+@@ -243,7 +245,9 @@ function renderProductPrioritizationTimeline() {
+     const canvas = document.getElementById(id); if (!canvas) return;
+     canvas.style.minHeight = '0';
+     canvas.style.maxWidth = '100%';
+-    canvas.setAttribute('role', 'img');
++    canvas.setAttribute('role', 'img');
++    const chartNames = { abcChart: 'Candidate ABC source-label counts for the selected period and category', paretoCurveChart: 'Cumulative positive-sales share across the selected product cohort', productBubbleChart: 'Net sales and months with source records for top product labels' };
++    if (chartNames[id]) canvas.setAttribute('aria-label', chartNames[id]);
+     const old = Chart.getChart(canvas); if (old) old.destroy();
+     const wrap = canvas.closest('.chart-wrap');
+     if (wrap) wrap.hidden = result.products.length === 0;
+diff --git a/frontend/services/api/external-regression-runtime.ts b/frontend/services/api/external-regression-runtime.ts
+index 355866e..a6dd63f 100644
+--- a/frontend/services/api/external-regression-runtime.ts
++++ b/frontend/services/api/external-regression-runtime.ts
+@@ -35,7 +35,7 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
+  <p>Each external point shows the selected earlier month aligned with the sales month. Separate axes retain pesos, reported cases and millimetres. Co-observation does not establish a cause or an approved model join.</p>
+  <div class="reg-charts" id="regContextCharts"></div>
+  <button id="regContextExport" class="btn btn-secondary" onclick="exportExternalContextCSV()" disabled>Export displayed context CSV</button>
+- <details><summary>Monthly context values and mapping status</summary><div style="overflow-x:auto;max-height:420px"><table class="product-table" id="regContextTable"></table></div></details>
++ <details><summary>Monthly context values and mapping status</summary><div role="region" tabindex="0" aria-label="Monthly external context and mapping status" style="overflow-x:auto;max-height:420px"><table class="product-table" id="regContextTable"></table></div></details>
+  </section>
+  <p>Regression estimates conditional associations, not causality. Revenue is a financial target; use one product's delivered units to investigate fulfilled demand. Different drug families and pack sizes are not interchangeable.</p>
+  <p id="regResult"></p>
+@@ -43,9 +43,9 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
+   <div><h3>Holdout: predicted versus actual</h3><div class="reg-wrap"><canvas id="regPredictionChart"></canvas></div></div>
+   <div><h3>Earlier signal coefficient</h3><div class="reg-wrap"><canvas id="regCoefficientChart"></canvas></div></div>
+  </div>
+- <div style="overflow-x:auto"><table class="product-table" id="regMetrics"></table></div>
+- <details style="margin-top:16px"><summary>Source readiness and coverage</summary><div style="overflow-x:auto"><table class="product-table" id="regSources"></table></div></details>
+- <details style="margin-top:16px"><summary>Holdout observations and residuals</summary><div style="overflow-x:auto"><table class="product-table" id="regEvidence"></table></div></details>
++ <div role="region" tabindex="0" aria-label="External regression model metrics" style="overflow-x:auto"><table class="product-table" id="regMetrics"></table></div>
++ <details style="margin-top:16px"><summary>Source readiness and coverage</summary><div role="region" tabindex="0" aria-label="External source readiness and coverage" style="overflow-x:auto"><table class="product-table" id="regSources"></table></div></details>
++ <details style="margin-top:16px"><summary>Holdout observations and residuals</summary><div role="region" tabindex="0" aria-label="External regression holdout observations and residuals" style="overflow-x:auto"><table class="product-table" id="regEvidence"></table></div></details>
+  <details style="margin-top:16px"><summary>Model specification and limits</summary>
+  <p>Sales-only regression: intercept + time trend + annual sine/cosine seasonality + previous-month sales. The augmented regression adds the selected earlier disease count (per 100 cases), rainfall (per 100 mm), or both. A lag of 8 means March's signal is paired with November's sales.</p>
+  <p>At least 36 matched pre-holdout months and 6 observations in the last 12 calendar months are required. Both models use identical training and evaluation observations. Each held-out month is predicted using an expanding fit ending before that month; this is one-month rolling evaluation, not a fixed 12-month forecast. No missing observations are imputed as zero.</p>
+diff --git a/frontend/services/api/forecast-validation-runtime.ts b/frontend/services/api/forecast-validation-runtime.ts
+index 82fc91b..856b5fa 100644
+--- a/frontend/services/api/forecast-validation-runtime.ts
++++ b/frontend/services/api/forecast-validation-runtime.ts
+@@ -58,7 +58,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
+   <section id="forecastEstimatePanel" hidden aria-label="Unpublished revenue baseline estimates">
+     <h3 class="chart-title">Revenue baseline estimates · Unpublished</h3>
+     <p id="forecastEstimateSummary" role="status"></p>
+-    <div style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
++    <div role="region" tabindex="0" aria-label="Missing-month revenue estimates" style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
+   </section>
+   <div class="forecast-hero-grid" id="forecastMetrics">
+     <div class="forecast-hero-card"><div class="hero-label">Historical MAE</div><div class="hero-val" id="kpiForecastMae">Unavailable</div><div class="hero-sub">Mean absolute error in target units</div></div>
+@@ -70,10 +70,10 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
+   <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
+   <details><summary>Compare historical models</summary>
+   <p class="chart-subtitle">Compare errors on common evaluation keys. A lower historical error does not establish future accuracy or model approval.</p>
+-  <div style="overflow-x:auto"><table id="forecastBenchmarkTable" class="product-table" aria-label="Models compared on common evaluation keys"></table></div>
++  <div role="region" tabindex="0" aria-label="Historical model comparison" style="overflow-x:auto"><table id="forecastBenchmarkTable" class="product-table" aria-label="Models compared on common evaluation keys"></table></div>
+   </details>
+-  <details><summary>Backtest error and bias by forecast lead</summary><div style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
+-  <details><summary>Monthly actuals, predictions and historical errors</summary><div style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
++  <details><summary>Backtest error and bias by forecast lead</summary><div role="region" tabindex="0" aria-label="Backtest errors by forecast lead" style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
++  <details><summary>Monthly actuals, predictions and historical errors</summary><div role="region" tabindex="0" aria-label="Monthly actuals predictions and historical errors" style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
+   <details class="analytical-output-notes"><summary>Validation methods, coverage and source</summary>
+     <p id="forecastWindow"></p>
+     <p id="forecastAssumptions">Historical error is retrospective evidence. Revenue measures commercial sales; source units require product eligibility.</p>
+diff --git a/frontend/services/api/prescriptive-planning-runtime.ts b/frontend/services/api/prescriptive-planning-runtime.ts
+index b3e6994..1cb918c 100644
+--- a/frontend/services/api/prescriptive-planning-runtime.ts
++++ b/frontend/services/api/prescriptive-planning-runtime.ts
+@@ -27,10 +27,10 @@ export const PLANNING_MARKUP = String.raw`
+ <div class="chart-card" data-planning>
+   <div class="chart-header">
+     <div>
+-      <div class="chart-title" style="display:flex;align-items:center;gap:8px;">
++      <h2 class="chart-title" style="display:flex;align-items:center;gap:8px;margin:0;">
+         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+         Purchase allocation scenario
+-      </div>
++      </h2>
+       <div class="chart-subtitle">Enter demand, stock, packaging and supplier costs.</div>
+     </div>
+     <div style="display:flex;gap:8px;align-items:center;">
+diff --git a/frontend/services/api/regional-forecast-research.ts b/frontend/services/api/regional-forecast-research.ts
+index 3c74ff1..7b22110 100644
+--- a/frontend/services/api/regional-forecast-research.ts
++++ b/frontend/services/api/regional-forecast-research.ts
+@@ -60,8 +60,8 @@ export function installRegionalForecastResearch(root:HTMLElement):()=>void{
+   <div class="regional-php-controls"><label>Confirmed delivery region<select data-regional-php-region disabled></select></label><label>Research window<select data-regional-php-stage disabled></select></label><label>Months ahead<select data-regional-php-lead disabled><option>1</option><option>3</option><option>6</option></select></label><label>Model<select data-regional-php-model disabled></select></label><button type="button" class="btn btn-secondary" data-regional-php-reload>Reload regional PHP research</button><button type="button" class="btn btn-secondary" data-regional-php-export disabled>Export regional PHP review</button></div>
+   <p role="status" data-regional-php-status>Open Forecast to load the regional PHP review.</p><p data-regional-php-selection></p><p data-regional-php-metrics></p>
+   <div class="regional-php-chart" hidden><canvas data-regional-php-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
+-  <div class="regional-php-scroll" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
+-  <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
++  <div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
++  <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
+   <p data-regional-php-source></p><p data-regional-php-limits></p>`
+   host.before(panel)
+   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-regional-php-'+name+']')!
+diff --git a/frontend/services/api/tournament-research.ts b/frontend/services/api/tournament-research.ts
+index 042212a..7bfb687 100644
+--- a/frontend/services/api/tournament-research.ts
++++ b/frontend/services/api/tournament-research.ts
+@@ -111,8 +111,8 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
+   <div class="tournament-controls"><label>Research window<select data-tournament-stage disabled></select></label><label>Months ahead<select data-tournament-lead disabled><option>1</option><option>3</option><option>6</option></select></label><label>Model<select data-tournament-model disabled></select></label><button type="button" class="btn btn-secondary" data-tournament-reload>Reload tournament research</button><button type="button" class="btn btn-secondary" data-tournament-export disabled>Export tournament review</button></div>
+   <p role="status" data-tournament-status>Open Forecast to load the tournament review.</p><p data-tournament-selection></p><p data-tournament-metrics></p>
+   <div class="tournament-chart" hidden><canvas data-tournament-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
+-  <div class="tournament-scroll" tabindex="0" aria-label="Tournament prediction table"><table class="cluster-table" data-tournament-points></table></div>
+-  <details><summary>All models at this window and lead</summary><div class="tournament-scroll" tabindex="0" aria-label="Tournament model comparison"><table class="cluster-table" data-tournament-groups></table></div></details>
++  <div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament prediction table"><table class="cluster-table" data-tournament-points></table></div>
++  <details><summary>All models at this window and lead</summary><div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament model comparison"><table class="cluster-table" data-tournament-groups></table></div></details>
+   <p data-tournament-source></p><p data-tournament-limits></p>`
+   host.before(panel)
+   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-tournament-'+name+']')!

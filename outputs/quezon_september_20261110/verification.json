@@ -1,0 +1,81 @@
+{
+  "status": "pass",
+  "checked_at_manila": "2026-11-10T13:02:24.364590+08:00",
+  "revision": "d32df954456ecb58a8f9db5a48d9b167ef153d35",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "source_captured_at_utc": "2026-11-10T04:56:56.521Z",
+  "review_mode": "same-agent self-review with independent retained-control and Decimal checks",
+  "source_query_rows": {
+    "month": 2,
+    "product": 66,
+    "delivery": 70
+  },
+  "commands": [
+    "backend/node_modules/.bin/tsx.cmd ../outputs/quezon_september_20261110/capture.ts (cwd backend)",
+    "python -B -X utf8 -m outputs.quezon_september_20261110.build",
+    "python -B -X utf8 -m outputs.quezon_september_20261110.build --verify",
+    "python -B -X utf8 outputs/quezon_analytics_20261110/build.py --verify"
+  ],
+  "independent": {
+    "status": "pass",
+    "independent_comparisons": 25,
+    "failure_probes": [
+      "missing September",
+      "outside-month reference",
+      "missing product aggregate",
+      "duplicate product aggregate"
+    ],
+    "chart_numeric_values": 26,
+    "archived_artifact_hashes_match": true,
+    "prior_readme_preserved_below_banner": true
+  },
+  "typescript_capture_check": "pass",
+  "chart": {
+    "scope": "September 2025 and September 2026",
+    "chromium_widths_px": [
+      320,
+      390,
+      736
+    ],
+    "four_views": "pass",
+    "sha256": "2e9dbfd5ba30ab3c014d52ddf63005e26df198b141019da7e7ec07e48c0db92a",
+    "historical_sha256": "760817c210b1bd9e709918fc1d1a1d96089f7ee81a0890d6f8f7a6cdd5a8c499"
+  },
+  "inline_sources": {
+    "items": 1,
+    "rows": 2,
+    "sha256": "ece47e13d1a026befb7d85bf5736780f385514384d212ba6a49c01ac49ddef1e"
+  },
+  "limits": [
+    "User-confirmed collection scope is September 2026. All 48 target lines carry the unreviewed source flag.",
+    "January\u2013August 2026 rows remain warehouse evidence pending source reconciliation.",
+    "Exact labels have zero overlap between the months. Product equivalence and business causes remain open."
+  ],
+  "sha256": {
+    "outputs/quezon_september_20261110/PLAN.md": "07eb51c789648a67631068f20ead9bcd27afdeca14c2c2bf6aded4a5e3c5db2c",
+    "outputs/quezon_september_20261110/capture.ts": "fbe2e64e3de407339cda0478c413679da704353390a81b70ef49650b900915fc",
+    "outputs/quezon_september_20261110/capture.json": "2a5af832398f489325b2a90bb62f9d896045d99a3b6ad3129afcec2b8851ee89",
+    "outputs/quezon_september_20261110/build.py": "fbd0879eea68b6e05bdb42a84a7614cb3b60c7dd4974cbde51fa4934e3eca1f6",
+    "outputs/quezon_september_20261110/report.json": "e00e98d13217ac42c930fab5b4d9a8d66d95a1466d5a81a917214930c91c55a8",
+    "outputs/quezon_september_20261110/monthly.csv": "9cc1ea8783b77d6c89e8c4bdfbc513d598a7aa92566702ecc12e8c6c6ac9b2ff",
+    "outputs/quezon_september_20261110/product-drivers.csv": "b000bf21937a559acc3724ac9e79b2a0f925cb964ae308dca96a164660424abf",
+    "outputs/quezon_september_20261110/delivery-drivers.csv": "55e006b4a063c7a3cf0bc5eb0c451272dcea377d307ebba9ca557da8805651f6",
+    "outputs/quezon_september_20261110/README.md": "134b135d04371266a3afbfb9d8e4bc5ec69e603ae62cf5262b5f2545f6cf238c",
+    "outputs/quezon_september_20261110/sources.json": "52a06a20f4e3da788df2c9e62401202f14a3d2b0387b1aba4efda1f1d94d052d",
+    "outputs/quezon_analytics_20261110/capture.json": "1dbbd9bcd301d1546fe02492ea3ff2f15d0d054d6c74884f84fa3d0cae1c141a",
+    "outputs/quezon_analytics_20261110/build.py": "7e8be63bd4f8937fa2ddd52e53cff93ff59366c762dffe9c098f18ab5a3b186a",
+    "outputs/quezon_analytics_20261110/README.md": "2fff964f01e751022a8dc522cd78ac75f1b8cad79341fe8e24dee6aec44e4a8a"
+  }
+}

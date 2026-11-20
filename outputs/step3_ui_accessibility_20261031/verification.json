@@ -1,0 +1,19 @@
+{
+  "status": "SCOPED_ENGINEERING_CHECKS_PASS_HUMAN_AT_OPEN",
+  "default_page_viewports": 27,
+  "expanded_research_viewports": 6,
+  "expanded_planning_viewports": 3,
+  "automated_wcag_rule_violations": 0,
+  "planning_blank_inputs_per_viewport": 90,
+  "planning_tab_samples": 60,
+  "browser_only_failure_recovery_cases": 2,
+  "types_exit": 0,
+  "lint_exit": 0,
+  "compiled_navigation_width_cases": 9,
+  "help_keyboard_contract": "PASS",
+  "panel_installer_configurations": 13,
+  "spoken_screen_reader": "NOT_VERIFIED",
+  "complete_human_visual_acceptance": "NOT_VERIFIED",
+  "hosted_ci_for_dirty_changes": "NOT_RUN",
+  "publication_or_original_objective_acceptance": false
+}

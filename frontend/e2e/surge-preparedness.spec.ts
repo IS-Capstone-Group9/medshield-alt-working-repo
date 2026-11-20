@@ -27,10 +27,13 @@ async function fits(page: Page) {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 }
 
-test('season panel: month strip, indicator, buffer toggle, export and narrow layout', async ({ page }) => {
+test('season panel: Weather Help shortcut, month strip, buffer toggle, export and narrow layout', async ({ page }, info) => {
   await page.clock.setFixedTime(new Date('2026-08-15T08:00:00+08:00'))
   await mountDashboardHarness(page, { '/api/sales/surge-preparedness': surge() })
-  await openPlanning(page)
+  if ((page.viewportSize()?.width ?? 0) <= 1024) await page.locator('.nav-toggle').click()
+  await page.locator('#weatherValidationNavItem').click()
+  await page.locator('[data-analytics-reading="weather-validation"] > summary').click()
+  await page.getByRole('button', { name: 'Open seasonal preparedness in Planning' }).press('Enter')
   const panel = page.locator('#surgePrep')
   await expect(panel.locator('#surgePrepBody')).toBeVisible()
   await expect(panel.locator('#surgePrepNowTitle')).toHaveText('This month (August): High risk')
@@ -38,7 +41,7 @@ test('season panel: month strip, indicator, buffer toggle, export and narrow lay
   await expect(panel.locator('.sp-month')).toHaveCount(12)
   await expect(panel.locator('.sp-month[data-month="8"]')).toHaveAttribute('aria-pressed', 'true')
   await expect(panel.locator('#surgePrepDetail')).toContainText('Dengue')
-  await panel.screenshot({ path: 'test-results-surge/desktop-august.png' })
+  await panel.screenshot({ path: info.outputPath('desktop-august.png') })
 
   // Month click and keyboard navigation update the detail, bars and calendar column.
   await panel.locator('.sp-month[data-month="3"]').click()
@@ -72,7 +75,7 @@ test('season panel: month strip, indicator, buffer toggle, export and narrow lay
   await page.setViewportSize({ width: 390, height: 844 })
   await fits(page)
   await panel.scrollIntoViewIfNeeded()
-  await panel.screenshot({ path: 'test-results-surge/mobile.png' })
+  await panel.screenshot({ path: info.outputPath('mobile.png') })
 })
 
 test('season panel shows an explicit unavailable state without substitute values', async ({ page }) => {

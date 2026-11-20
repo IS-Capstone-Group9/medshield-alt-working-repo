@@ -1,0 +1,13 @@
+test_actual_registered_dependency_hash_drift_rejects (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_actual_registered_dependency_hash_drift_rejects) ... ok
+test_full_exact_parity_including_zero_signed_and_fractional_inputs (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_full_exact_parity_including_zero_signed_and_fractional_inputs) ... ok
+test_future_mutation_cannot_change_past_predictions (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_future_mutation_cannot_change_past_predictions) ... ok
+test_hand_baseline_and_call_count_fifty_to_ten (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_hand_baseline_and_call_count_fifty_to_ten) ... ok
+test_missing_nonfinite_and_zero_denominator_semantics_preserved (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_missing_nonfinite_and_zero_denominator_semantics_preserved) ... ok
+test_partial_profile_and_protocol_drift_refuse_overwrite (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_partial_profile_and_protocol_drift_refuse_overwrite) ... ok
+test_quantiles_and_measurement_boundaries (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_quantiles_and_measurement_boundaries) ... ok
+test_separate_source_calls_have_no_shared_cache_or_input_mutation (services.tests.test_model_evaluation_profile.ModelEvaluationProfileTests.test_separate_source_calls_have_no_shared_cache_or_input_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.526s
+
+OK

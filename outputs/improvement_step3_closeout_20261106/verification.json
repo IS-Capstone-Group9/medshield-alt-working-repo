@@ -1,0 +1,62 @@
+{
+  "fixtures": {
+    "initial": {
+      "passed": 28,
+      "failed": 2,
+      "total": 30,
+      "log": "fixtures.log"
+    },
+    "recoveryRerun": {
+      "passed": 7,
+      "failed": 0,
+      "log": "recovery-final.log"
+    },
+    "currentCoverage": "23 unaffected fixture cases passed in initial run; 7 corrected recovery cases passed in final rerun = 30 current distinct fixture cases"
+  },
+  "live": {
+    "repeatCount": 5,
+    "passed": 5,
+    "failed": 0,
+    "flaky": 0,
+    "retiredRequests": 0,
+    "requiredActiveSourcesPerLoad": 8,
+    "forecastElapsedMs": [
+      13332,
+      14111,
+      12079,
+      11076,
+      10092
+    ],
+    "threshold": "Observed below the plan proposed 20-second local benchmark; no contractual SLA inferred",
+    "report": "live-verification.json"
+  },
+  "types": {
+    "frontend": 0,
+    "backendScripts": 0
+  },
+  "lint": {
+    "frontend": 0
+  },
+  "bindings": {
+    "exit": 0
+  },
+  "loopbackCancellation": {
+    "exit": 0
+  },
+  "plan": {
+    "receipt": "warehouse-plan.json",
+    "kind": "EXPLAIN FORMATTED",
+    "sourceVersion": 0,
+    "rawPlanRetained": false
+  },
+  "cleanup": "cleanup.json",
+  "backendTests": {
+    "inherited": 80,
+    "scope": "unchanged gateway runtime/tests confirmed by hashes; no new backend runtime behavior"
+  },
+  "limitations": [
+    "Five warmed single-identity local visits, not cold multi-user/production evidence.",
+    "EXPLAIN summary for shared monthly query only; broader profiles and capacity not established.",
+    "No model fits, data/pin changes or academic/business approval."
+  ]
+}

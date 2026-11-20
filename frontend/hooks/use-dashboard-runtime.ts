@@ -24,8 +24,13 @@ import { installAreaClassificationPanel } from '@/services/api/area-classificati
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
+import { installLocalCsvPreview } from '@/services/api/csv-view-helpers'
 import { installReadinessPanel } from '@/services/api/readiness-panel'
 import { installModelRegisterPanel } from '@/services/api/model-register-panel'
+import { installSarimaComparisonPanel } from '@/services/api/sarima-comparison-panel'
+import { installSeasonalNaivePanel } from '@/services/api/seasonal-naive-panel'
+import { installResearchOutcomesPanel } from '@/services/api/research-outcomes-panel'
+import { installHistoricalModelPanel } from '@/services/api/historical-model-panel'
 import { installAcceptanceSurveyPanel } from '@/services/api/acceptance-survey-panel'
 import { installManagementSummaryPanel } from '@/services/api/management-summary-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
@@ -97,6 +102,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeCapstonePanels = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
+    let disposeCsvPreview = () => {}
     let disposeOperatingInputs = () => {}
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
@@ -218,7 +224,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
         disposeSurgePrep = installSurgePreparednessPanel(root)
         {
-          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
+          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installSarimaComparisonPanel(root), installSeasonalNaivePanel(root), installResearchOutcomesPanel(root), installHistoricalModelPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
           disposeCapstonePanels = () => disposers.forEach(dispose => dispose())
         }
         disposeHistorical = installHistoricalComparisonPanel(root)
@@ -234,6 +240,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         }
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
+        disposeCsvPreview = installLocalCsvPreview(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
@@ -303,6 +310,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeUnitResearch()
       disposePlanningDrafts()
       disposeSalesIntake()
+      disposeCsvPreview()
       disposeOperatingInputs()
       disposeDiagnostics()
       disposeOverviewComparison()

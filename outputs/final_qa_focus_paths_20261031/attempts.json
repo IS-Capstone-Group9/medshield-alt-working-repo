@@ -1,0 +1,26 @@
+[
+  {
+    "attempt": "Product path seed",
+    "observed": "Source details Tab action hit CDP Input.dispatchKeyEvent deadline; current active page and focus inspected before a fresh recovered traversal. Interrupted attempt not counted."
+  },
+  {
+    "attempt": "panel warm-up",
+    "observed": "Page.getFrameTree deadline after Area and Forecast visits; actual current page was Planning. Loading/partial observations are retained separately; accepted paths were traced individually after inspection."
+  },
+  {
+    "attempt": "staging discovery",
+    "observed": "GitHub CLI absent; read-only API used existing Git credential only in memory without credential output or auth changes. Both configured repositories returned200 with empty deployment/environment/release records. No credentials retained."
+  },
+  {
+    "attempt": "container inspection",
+    "observed": "docker ps --filter name=medshield could not connect to Docker Desktop Linux engine named pipe; daemon not started and no container operation attempted."
+  },
+  {
+    "attempt": "hosting scope",
+    "observed": "Vercel CLI identity available. Filtered MedShield project query and accessible returned team query found none; complete selected-scope project metadata examined1 project with no MedShield name/Git-link match. No inference about unconnected accounts/providers."
+  },
+  {
+    "attempt": "protected-file seal",
+    "observed": "Current turn and preceding accessibility startup enumerate8 Markdown/test files; the earlier panel packet includes all16 chapter artifacts/test files. A first assertion incorrectly expected16 in the Markdown-only accessibility baseline and failed. Corrected to the actual16-file panel baseline; all16 fresh hashes match. Kept8 current-startup and16 inherited-baseline checks distinct."
+  }
+]

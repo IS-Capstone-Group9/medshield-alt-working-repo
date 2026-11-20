@@ -1,0 +1,9 @@
+{
+  "outputs/wp4_forecast_tournament_20261030/source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+  "outputs/wp4_new_tournament_20261030/results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+  "outputs/wp6_abc_classifier_evaluation_20261030/inherited/predictions.json": "492ebc33956d1ed8abaf4db2f3b1e50f1df97b8ca7eaf990caf16cf900d5c222",
+  "outputs/wp6_abc_classifier_evaluation_20261030/results.json": "09ad3d4eeb55e697d809be7252899e201956e7684034e12cab217041d4d38b47",
+  "outputs/wp5_external_dii_rsi_ablation_20261030/final/results.json": "1ffd809273e958ed782020dac2c22ad3ed644d27db85b8257362997444dd5fef",
+  "outputs/wp10_ahp_mcda_sensitivity_20261030/fixture/results.json": "61e2fefaf464cca15a0a9d8c0378601e545ac239dd4cb1757127386687c6ea7c",
+  "outputs/wp11_unit_planning_pilot_20261030/execution/results.json": "091b0e1f811343cc7226e07e7889ae5628e031565c9a1eb4ac6337eb60b2f48e"
+}

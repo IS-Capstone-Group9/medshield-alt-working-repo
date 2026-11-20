@@ -1,0 +1,13 @@
+{
+  "source": "outputs/original_so2_20261027/source.json queries.company_months",
+  "target": "outputs/wp4_forecast_tournament_20261030/source.json monthly",
+  "window": "2020-01 through2026-09",
+  "calendar_normalization": "Source first-of-month ISO dates validated then converted to YYYY-MM;unique keys required",
+  "matched_months": 81,
+  "missing_months": [],
+  "net_mismatches": 0,
+  "component_failures": 0,
+  "fresh_warehouse_query": false,
+  "status": "readiness reconciliation only;no component forecast fitted",
+  "first_attempt": "Exact string join mismatched YYYY-MM-01 vsYYYY-MM;first receipt retained,not actual missing-data evidence"
+}

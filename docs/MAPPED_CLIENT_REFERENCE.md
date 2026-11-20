@@ -795,6 +795,10 @@ By applying the fallback logic, all generic individual accounts and hospitals ar
 
 ---
 
+### Channel geography (decision 021)
+
+`GOVERNMENT` and `HOSPITAL` sales are Quezon Province in every year from 2017 to 2026. This was confirmed in a client interview and is recorded in [DECISIONS.md](DECISIONS.md), decision 021. The classification is applied in `reference_area_classification_v1` and `vw_itemized_area_classified_v1` (`databricks_updated_2/medshield_project/area_classification_20261118.sql`). The older `area_classification_mapping.csv` is unchanged.
+
 ### How to use this mapped reference:
 When importing new sales data, cross-reference the raw string (e.g., `"A/R - D3 - District - Candelaria Municipal Hospital"`) and explicitly extract the trailing town name (`"Candelaria"`) to populate the `lgu_city_muni` column. 
 

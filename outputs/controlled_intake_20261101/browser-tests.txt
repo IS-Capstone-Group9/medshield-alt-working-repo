@@ -1,0 +1,14 @@
+
+Running 5 tests using 1 worker
+
+(node:2664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\sales-intake.spec.ts:34:1 › candidate submission, retry, status, reports and manual resume preserve publication boundary (2.3s)
+  ok 2 [chromium] › e2e\sales-intake.spec.ts:78:1 › unconfigured intake, invalid file, provider outage and malformed report clear results (725ms)
+  ok 3 [chromium] › e2e\sales-intake.spec.ts:114:1 › pending disposal cannot mutate or download and duplicate installation is cleaned up (389ms)
+  ok 4 [chromium] › e2e\sales-intake.spec.ts:131:34 › keyboard and layout at 1280px (470ms)
+  ok 5 [chromium] › e2e\sales-intake.spec.ts:131:34 › keyboard and layout at 390px (440ms)
+
+  5 passed (9.4s)

@@ -1,50 +1,50 @@
 /** Presentation only: no source values, forecast selection or approval changes. */
 export function installAnalyticsReadingGuide(root: HTMLElement) {
   const pages = [
-    { id: 'overview', title: 'Review recorded sales and the limits of the outlook', kind: 'Observed · Derived · Forecast · Scenario',
+    { id: 'overview', title: 'Review recorded sales and the outlook', kind: 'Observed · Derived · Forecast · Scenario',
       meaning: 'Start with sales, gross profit and recorded-month coverage, then open the detailed analysis.',
-      limit: 'Missing months are unknown. PHP sales do not measure medicine-unit demand; forecast and planning panels have separate scopes.',
+      label: 'Coverage', limit: 'Missing months are unknown, not zero. Peso sales do not show how many medicine units are needed.',
       evidence: 'The four analysis cards and their scope notes explain the selected history and the separately evaluated forecasts.' },
     { id: 'revenue', title: 'Compare sales over matching recorded periods', kind: 'Observed · Derived',
       meaning: 'Review sales changes, supported gross profit and seasonal patterns in the available history.',
-      limit: 'Gross profit is before operating expenses. A change or seasonal pattern does not establish its business cause.',
+      label: 'Profit basis', limit: 'Gross profit is before operating costs. A rise or fall does not tell you why it happened.',
       evidence: 'Read the financial tables, comparison dates and coverage notes; absent months are not zero sales.' },
     { id: 'products', title: 'Choose products for commercial review', kind: 'Observed · Derived · Retrospective prediction',
       meaning: 'Compare recorded sales contribution and historical ABC classes, then review the separate classifier evaluation.',
-      limit: 'Financial ABC is not clinical importance. Source labels are not verified physical SKUs; historical classifier results do not prove future performance.',
+      label: 'Product evidence', limit: 'A, B and C rank sales, not medical importance. Recorded names, candidate product families and verified billed units have separate evidence. Past test results do not guarantee future results.',
       evidence: 'Product contribution tables and the classifier comparison show their populations, periods and evaluation counts.' },
     { id: 'territory', title: 'Choose delivery areas for commercial review', kind: 'Observed · Derived · Proxy',
       meaning: 'Compare sales and matched growth across supported delivery labels; review exploratory geographic priorities separately.',
-      limit: 'Delivery labels do not establish complete regional coverage. Derived geographic priorities are not verified disease risk or private-sector demand.',
+      label: 'Area coverage', limit: 'Many sales have no delivery area, so area totals are incomplete. Area rankings do not measure disease risk or private demand.',
       evidence: 'Use the area comparison, mapping notes and separate priority-model scope before interpreting a rank.' },
     { id: 'forecast', title: 'Review the sales outlook and past forecast errors', kind: 'Forecast · Retrospective evaluation',
       meaning: 'Compare sales-only forecasts with their historical errors at the stated leads and number of scored cases.',
-      limit: 'These forecasts estimate pesos of sales, not how many units of each medicine are needed. Past error shows how forecasts did on months already checked, not how they will do in the future, so do not use them alone to decide what to buy.',
+      label: 'Forecast use', limit: 'Check publication status and units. Past accuracy does not guarantee future accuracy or establish stock needs.',
       evidence: 'The selected-scope evidence table, model comparison and downloadable evidence identify the forecast periods and case counts.' },
     { id: 'inventory', title: 'Compare planning choices under entered assumptions', kind: 'Scenario · Derived',
       meaning: 'Explore reorder, allocation and dated supply options using the assumptions you enter.',
-      limit: 'Stock, lead time, costs and expiry inputs require verification. A feasible scenario is not an approved purchase or a measured reduction in stockouts.',
+      label: 'Scenario assumptions', limit: 'Stock estimates are in pesos, not packs. Check scenario stock, lead time, costs and expiry. This is not an approved purchase.',
       evidence: 'Review the scenario inputs, feasibility messages and plan export together.' },
     { id: 'data', title: 'Check the source and its review status', kind: 'Observed · Provenance',
       meaning: 'Check which analytical source is in use and which source-review or publication gates remain open.',
-      limit: 'Technical eligibility and candidate status do not certify completeness, financial correctness or business approval.',
+      label: 'Review status', limit: 'Passing the technical checks does not mean the data is complete, correct or approved.',
       evidence: 'The source identity, coverage and review-status fields describe the analytical data available to this dashboard.' },
     { id: 'sales-data', title: 'Inspect the recorded sales behind the summaries', kind: 'Observed',
       meaning: 'Inspect source-labelled sales records and the filters used for the current reporting scope.',
-      limit: 'Recorded lines can include signed adjustments and unresolved source questions; they do not establish stock balances or complete demand.',
+      label: 'Record evidence', limit: 'The ledger preserves signed financial adjustments and source quantities. Physical returns require separate transaction evidence.',
       evidence: 'Use the filtered record table, source fields and export to trace a summary back to its reporting population.' },
     { id: 'weather-validation', title: 'Check whether external evidence is ready to use', kind: 'Observed · Derived · Proxy',
       meaning: 'Review provider coverage, matching dates and validation status before considering an external-data explanation.',
-      limit: 'A matching pattern is not a causal effect. Unreviewed joins or unavailable providers cannot support an externally informed forecast.',
+      label: 'Planning use', limit: 'Disease and weather inform seasonal preparedness. The forecast uses the sales baseline.',
       evidence: 'Provider validation, date coverage and join-status notes show what is available and what still needs review.' },
     { id: 'external', title: 'Review external-variable research within its limits', kind: 'Retrospective research · Proxy',
       meaning: 'Inspect the available external-variable research and its validation status.',
-      limit: 'Research needs reviewed joins and issue-time data vintages. Missing or unavailable evidence is not replaced with a forecast.',
+      label: 'Research readiness', limit: 'Research needs reviewed joins and issue-time data vintages. Missing or unavailable evidence is not replaced with a forecast.',
       evidence: 'The research panel reports source availability, validation scope and any explicit unavailable reason.' },
   ]
 
   const financialPages = new Set(['overview', 'revenue', 'products', 'sales-data'])
-  pages.forEach(({ id, title, kind, meaning, limit, evidence }) => {
+  pages.forEach(({ id, title, kind, meaning, label, limit, evidence }) => {
     const page = root.querySelector<HTMLElement>(id === 'external' ? '#externalRegressionDetails' : `#page-${id}`)
     if (!page || page.querySelector('[data-analytics-reading]')) return
     // The evidence type and limit stay on screen; the rest is one click away.
@@ -63,7 +63,7 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
     const limitLine = document.createElement('span')
     limitLine.className = 'analytics-reading-guide__limit'
     const limitLabel = document.createElement('strong')
-    limitLabel.textContent = 'Limit: '
+    limitLabel.textContent = label + ': '
     limitLine.append(limitLabel, limit)
     const more = document.createElement('span')
     more.className = 'analytics-reading-guide__more'
@@ -82,6 +82,21 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       name.textContent = label + ': '
       paragraph.append(name, document.createTextNode(value))
       guide.appendChild(paragraph)
+    }
+    if (id === 'weather-validation') {
+      const planning = document.createElement('button')
+      planning.type = 'button'
+      planning.className = 'btn btn-secondary'
+      planning.textContent = 'Open seasonal preparedness in Planning'
+      planning.addEventListener('click', () => {
+        root.querySelector<HTMLElement>('[data-dashboard-page="inventory"], .nav-item[onclick*="\'inventory\'"]')?.click()
+        const heading = root.querySelector<HTMLElement>('#surgePrepTitle')
+        if (heading?.getClientRects().length) {
+          heading.tabIndex = -1
+          heading.focus()
+        }
+      })
+      guide.append(planning)
     }
     if (page.tagName === 'DETAILS') page.querySelector('summary')?.after(guide)
     else page.prepend(guide)

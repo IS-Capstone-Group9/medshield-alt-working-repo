@@ -1,0 +1,404 @@
+{
+  "started_at": "2026-11-05T09:27:22.160Z",
+  "catalog_clients": 4,
+  "catalog_rounds": 8,
+  "rounds": [
+    {
+      "round": 1,
+      "phase": "cold shared catalog load",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 64269,
+          "count": 40171,
+          "timing": "app;dur=62421.391, warehouse;dur=151687.828, queue;dur=6.317, statements;desc=\"24\", cachehit;desc=\"0\", cachemiss;desc=\"24\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 68391,
+          "count": 40171,
+          "timing": "app;dur=63399.213, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 66661,
+          "count": 40171,
+          "timing": "app;dur=62895.116, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 70098,
+          "count": 40171,
+          "timing": "app;dur=63923.419, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 6484,
+          "count": 40171,
+          "timing": "app;dur=1853.892, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 8186,
+          "count": 40171,
+          "timing": "app;dur=2409.897, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 4786,
+          "count": 40171,
+          "timing": "app;dur=1347.611, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 2664,
+          "count": 40171,
+          "timing": "app;dur=812.287, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 2596,
+          "count": 40171,
+          "timing": "app;dur=414.233, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 6461,
+          "count": 40171,
+          "timing": "app;dur=1822.552, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 4724,
+          "count": 40171,
+          "timing": "app;dur=1222.162, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 8173,
+          "count": 40171,
+          "timing": "app;dur=2337.528, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 2108,
+          "count": 40171,
+          "timing": "app;dur=337.890, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 5992,
+          "count": 40171,
+          "timing": "app;dur=1398.421, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 4325,
+          "count": 40171,
+          "timing": "app;dur=857.650, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 7661,
+          "count": 40171,
+          "timing": "app;dur=1904.614, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 7707,
+          "count": 40171,
+          "timing": "app;dur=1914.224, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 4220,
+          "count": 40171,
+          "timing": "app;dur=874.095, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 5945,
+          "count": 40171,
+          "timing": "app;dur=1405.624, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 2124,
+          "count": 40171,
+          "timing": "app;dur=338.525, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 4345,
+          "count": 40171,
+          "timing": "app;dur=878.051, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 2139,
+          "count": 40171,
+          "timing": "app;dur=347.615, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 7797,
+          "count": 40171,
+          "timing": "app;dur=1914.170, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 6080,
+          "count": 40171,
+          "timing": "app;dur=1398.052, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 2099,
+          "count": 40171,
+          "timing": "app;dur=330.705, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 6015,
+          "count": 40171,
+          "timing": "app;dur=1379.740, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 7745,
+          "count": 40171,
+          "timing": "app;dur=2001.378, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 4284,
+          "count": 40171,
+          "timing": "app;dur=856.932, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "route": "sectors",
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 2087,
+          "count": 40171,
+          "timing": "app;dur=329.146, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 7606,
+          "count": 40171,
+          "timing": "app;dur=1920.904, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 2,
+          "status": 200,
+          "elapsed_ms": 5897,
+          "count": 40171,
+          "timing": "app;dur=1400.565, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "route": "sectors",
+          "client": 3,
+          "status": 200,
+          "elapsed_ms": 4166,
+          "count": 40171,
+          "timing": "app;dur=866.606, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "data_hash": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "route": "abc-research",
+      "client": 0,
+      "status": 200,
+      "elapsed_ms": 18952,
+      "count": 40,
+      "timing": "app;dur=18930.693, warehouse;dur=27700.428, queue;dur=1.321, statements;desc=\"8\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+      "data_hash": "315a9d1a51bfd1d08e7b201ca4a39b48646d2eabe7ab31f3a1fe66f402d27cba"
+    },
+    {
+      "route": "abc-research",
+      "client": 1,
+      "status": 200,
+      "elapsed_ms": 22538,
+      "count": 40,
+      "timing": "app;dur=22526.063, warehouse;dur=18526.929, queue;dur=0.891, statements;desc=\"3\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"1\"",
+      "data_hash": "315a9d1a51bfd1d08e7b201ca4a39b48646d2eabe7ab31f3a1fe66f402d27cba"
+    },
+    {
+      "route": "tournament-research",
+      "client": 0,
+      "status": 200,
+      "elapsed_ms": 7765,
+      "count": 198,
+      "timing": "app;dur=7744.753, warehouse;dur=10245.514, queue;dur=1.343, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+      "data_hash": "52f3300710d2f7bfe1a70e5c8b3030a695447fda78298c8175799274aa47762e"
+    },
+    {
+      "route": "tournament-research",
+      "client": 1,
+      "status": 200,
+      "elapsed_ms": 4910,
+      "count": 198,
+      "timing": "app;dur=4893.002, warehouse;dur=5154.414, queue;dur=1.650, statements;desc=\"2\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"1\"",
+      "data_hash": "52f3300710d2f7bfe1a70e5c8b3030a695447fda78298c8175799274aa47762e"
+    },
+    {
+      "route": "delivery-area-stl",
+      "client": 0,
+      "status": 200,
+      "elapsed_ms": 10421,
+      "count": 10,
+      "timing": "app;dur=10415.534, warehouse;dur=16218.465, queue;dur=2.647, statements;desc=\"10\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+      "data_hash": "3080628bc40b418eac7c64034b73f5568f0a1c30540399b313e4395d1be95546"
+    },
+    {
+      "route": "delivery-area-stl",
+      "client": 1,
+      "status": 200,
+      "elapsed_ms": 9697,
+      "count": 10,
+      "timing": "app;dur=9693.412, warehouse;dur=9715.747, queue;dur=4.436, statements;desc=\"5\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"1\"",
+      "data_hash": "3080628bc40b418eac7c64034b73f5568f0a1c30540399b313e4395d1be95546"
+    }
+  ],
+  "anonymous_status": 401,
+  "status": "PASS_LOCAL_FOUR_CLIENT_AND_MIXED_ENVELOPE",
+  "limitations": "Four client workers with one test identity; eight catalog rounds then two sequential three-route analytics journeys. Not an agreed production SLA, distinct-role test or sustained high-user capacity claim.",
+  "owned_gateway_stopped": true,
+  "finished_at": "2026-11-05T09:30:15.520Z"
+}

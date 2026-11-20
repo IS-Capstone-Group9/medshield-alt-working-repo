@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant B as Browser
+  participant G as Gateway
+  participant S as Supabase
+  participant D as Databricks
+  B->>G: GET /api/monthly?year=2026 (Bearer)
+  G->>S: validate token and linked role
+  S-->>G: active account
+  G->>D: bounded SQL on pinned source
+  alt source available
+    D-->>G: rows
+    G-->>B: 200, source identity, candidate_only
+  else source fails
+    D--xG: error or timeout
+    G-->>B: 502/503 with code
+    B->>B: clear values, show unavailable state
+  end

@@ -31,7 +31,7 @@ export function overviewDescriptiveSummary(
     const observed = periods.filter(period => totals.has(period)).length
     return { year, observed, unavailable: periods.length - observed, total: periods.length }
   })
-  return { months: [...totals.entries()].map(([period, revenue]) => ({ period, revenue })), averages, coverage }
+  return { months: [...totals.entries()].sort(([first], [second]) => first.localeCompare(second)).map(([period, revenue]) => ({ period, revenue })), averages, coverage }
 }
 
 /** Compare only observed monthly pairs; a nonpositive prior total has no percentage. */
@@ -48,11 +48,13 @@ export function overviewMatchedGrowth(
   const pairs = current.flatMap(row => {
     const period = String(row.period)
     const previousPeriod = String(Number(period.slice(0, 4)) - 1) + period.slice(4)
-    return prior.has(previousPeriod) ? [{ current: Number(row.revenue), previous: prior.get(previousPeriod)! }] : []
+    return prior.has(previousPeriod) ? [{ period, current: Number(row.revenue), previous: prior.get(previousPeriod)! }] : []
   })
   const currentTotal = pairs.reduce((sum, row) => sum + row.current, 0)
   const previousTotal = pairs.reduce((sum, row) => sum + row.previous, 0)
+  const matchedMonths = pairs.map(row => row.period).sort()
   return { count: pairs.length, available: current.length, current: currentTotal, previous: previousTotal,
+    matchedMonths,
     rate: pairs.length && previousTotal > 0 ? (currentTotal - previousTotal) / previousTotal * 100 : null }
 }
 
@@ -145,7 +147,9 @@ function renderOverviewPredictiveSummary() {
       + '% of the observed total (' + (metrics.n ?? 0) + ' scored observations checked). Historical WAPE; future accuracy is not established.';
   }
   if (empty) empty.textContent = loading ? 'Loading (can take up to a minute)' : loaded ? 'No numerical evidence for this chart.' : output.textContent;
-  limit.textContent = 'Independent Forecast Modeling scope; Overview filters do not change it. Chart shows up to 18 recent calendar months; full history remains in Forecast Modeling and CSV. ' + (loaded
+  const labels = hasPlot ? Chart.getChart(forecastCanvas).data.labels : [];
+  const range = labels?.length ? 'Preview: ' + labels[0] + ' – ' + labels.at(-1) + ' (' + labels.length + ' calendar months). ' : '';
+  limit.textContent = range + 'Overview filters do not change the Forecast Modeling scope. The preview shows up to 18 months. ' + (loaded
     ? document.getElementById('forecastStatus').textContent
     : 'No approved published forecast is established by this overview. Research and baseline estimates require separate model acceptance.');
   if (loaded) {
@@ -189,7 +193,7 @@ function renderOverviewAnalyticsSections(page, summary) {
         + '<div class="overview-inline-chart" hidden><canvas id="' + (key === 'predictive' ? 'overviewForecastChart' : 'overview-' + key + '-chart') + '" role="img" aria-label="' + title + ' analytics chart; scope and interpretation below"></canvas></div>'
         + '<p class="overview-inline-empty" id="overview-' + key + '-empty" role="status">Source evidence unavailable for this chart.</p>'
         + '<div class="overview-analytics-notes"><strong>Scope and interpretation</strong><p class="overview-analytics-limit" id="overview-' + key + '-limit"></p></div>'
-        + '<div class="overview-analytics-actions"><button type="button" class="overview-analytics-action">' + action + '</button></div>';
+        + '<div class="overview-analytics-actions"><button type="button" class="overview-analytics-action">' + (key === 'predictive' ? 'Open full Forecast' : action) + '</button></div>';
 
       if (key === 'prescriptive') {
         const tile = document.createElement('div');
@@ -327,7 +331,7 @@ function installOverviewDecisionLayout(page) {
   }
 }
 
-function renderOverviewDecisionSummary(page, summary, source) {
+function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
   installOverviewDecisionLayout(page);
   const approved = page.closest('.medshield-root')?.dataset.financialPublication === 'approved';
   page.querySelector('[data-financial-status]').textContent = approved ? 'Sales · Financial scope approved' : 'Sales · Candidate';
@@ -368,7 +372,8 @@ function renderOverviewDecisionSummary(page, summary, source) {
   const elapsed = summary.coverage.reduce((sum,row) => sum + row.total,0);
   const count = summary.coverage.reduce((sum,row) => sum + row.observed,0);
   document.getElementById('kpiOverviewObservationCoverage').textContent = elapsed ? count + '/' + elapsed : 'Unavailable';
-  document.getElementById('overviewObservationCoverageNote').textContent = (elapsed ? (count / elapsed * 100).toFixed(1) + '% of selected months · ' + (elapsed-count) + (elapsed-count === 1 ? ' month' : ' months') + ' without sales records. ' : 'No elapsed months in this selection. ') + 'Record presence does not verify complete monthly reporting.';
+  const latestRecorded = summary.months.at(-1)?.period;
+  document.getElementById('overviewObservationCoverageNote').textContent = (elapsed ? (count / elapsed * 100).toFixed(1) + '% of selected months · ' + (elapsed-count) + (elapsed-count === 1 ? ' month' : ' months') + ' without sales records. ' : 'No elapsed months in this selection. ') + (latestRecorded ? 'Latest recorded month: ' + latestRecorded + '. ' : '') + 'Source completeness requires separate confirmation.';
   const priorSource = descriptivePeriod === 'custom'
     ? descriptiveCustomMonthlyRows(shiftIsoYear(customDateStart,-1), shiftIsoYear(customDateEnd,-1)) : dashboardMonthlyRows();
   // A current-month snapshot may be partial; do not compare it to last year's full month.
@@ -385,7 +390,20 @@ function renderOverviewDecisionSummary(page, summary, source) {
   const comparisonScope = descriptivePeriod === 'all' ? (latestYear ? latestYear + ' vs ' + (Number(latestYear)-1) + ' · ' : '') : 'Selected dates vs one year earlier · ';
   growthNote.textContent = comparisonScope + growth.count + '/' + growth.available + ' observed month pairs matched · ' + (growth.count ? formatCurrency(growth.previous) + ' → ' + formatCurrency(growth.current) + ' (' + (growth.current-growth.previous > 0 ? '+' : '') + formatCurrency(growth.current-growth.previous) + ')' : 'No prior-year matches')
       + (growth.count && growth.previous <= 0 ? '. Percentage requires positive prior sales.' : '') + '. Open current month and estimates excluded.' + (descriptivePeriod === 'custom' ? ' Boundary months use selected dates only.' : '');
-
+  let comparisonMonths = document.getElementById('overviewComparisonMonths');
+  if (!comparisonMonths) {
+    comparisonMonths = document.createElement('details');
+    comparisonMonths.id = 'overviewComparisonMonths';
+    const title = document.createElement('summary');
+    title.textContent = 'Months in this comparison';
+    comparisonMonths.append(title, document.createElement('p'), document.createElement('p'));
+    growthNote.after(comparisonMonths);
+  }
+  const matched = new Set(growth.matchedMonths);
+  const excluded = selectedMonths.filter(period => (!latestYear || descriptivePeriod !== 'all' || period.startsWith(latestYear + '-')) && !matched.has(period));
+  const [includedText, excludedText] = comparisonMonths.querySelectorAll('p');
+  includedText.textContent = 'Matched months: ' + (growth.matchedMonths.join(', ') || 'None');
+  excludedText.textContent = 'Excluded months: ' + (excluded.join(', ') || 'None');
 }
 
 function renderOverviewAnalytics() {
@@ -420,7 +438,7 @@ function renderOverviewAnalytics() {
   const selectedMonths = years.flatMap(year => Array.from({length:12}, (_, index) => year + '-' + String(index + 1).padStart(2, '0')))
     .filter(period => descriptivePeriodIncludes(period) && !descriptiveIsFuturePeriod(period));
   const summary = overviewDescriptiveSummary(source, selectedMonths);
-  renderOverviewDecisionSummary(page, summary, source);
+  renderOverviewDecisionSummary(page, summary, source, selectedMonths);
   renderOverviewAnalyticsSections(page, summary);
   const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
   const analyticsSections = document.getElementById('overviewAnalyticsSections');

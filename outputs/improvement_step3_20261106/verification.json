@@ -1,0 +1,100 @@
+{
+  "backendTests": {
+    "passed": 80,
+    "failed": 0,
+    "log": "backend-tests-final.tap"
+  },
+  "types": {
+    "source": 0,
+    "scripts": 0
+  },
+  "finalDirect": {
+    "rounds": [
+      {
+        "round": 1,
+        "elapsed_ms": 14045,
+        "successful": 8,
+        "routes": 8
+      },
+      {
+        "round": 2,
+        "elapsed_ms": 10775,
+        "successful": 8,
+        "routes": 8
+      },
+      {
+        "round": 3,
+        "elapsed_ms": 13190,
+        "successful": 8,
+        "routes": 8
+      },
+      {
+        "round": 4,
+        "elapsed_ms": 10297,
+        "successful": 8,
+        "routes": 8
+      },
+      {
+        "round": 5,
+        "elapsed_ms": 12123,
+        "successful": 8,
+        "routes": 8
+      }
+    ],
+    "successful": 40,
+    "total": 40,
+    "numericalMatches": 40,
+    "identityMatches": 40
+  },
+  "finalBrowser": {
+    "loads": 5,
+    "network_settle_ms": [
+      10805,
+      12707,
+      13539,
+      12226,
+      10805
+    ],
+    "unexpected_failures": 0,
+    "retired_expected_503": 5
+  },
+  "retiredPanelDecision": "User asked relevance; explained obsolete for current decisions; no removal/explanation selection recorded. No frontend change made.",
+  "latencyTarget": "20 seconds remains proposed, not an agreed SLA",
+  "warehouse": {
+    "sample_queries": 20,
+    "finished": 20,
+    "duration_ms": [
+      330,
+      366,
+      205,
+      344,
+      339,
+      1086,
+      346,
+      198,
+      991,
+      401,
+      264,
+      276,
+      252,
+      278,
+      383,
+      326,
+      333,
+      292,
+      332,
+      1393
+    ],
+    "overloading_queue_timestamps": 0,
+    "plans_state_counts": {
+      "EMPTY": 17,
+      "EXISTS": 3
+    }
+  },
+  "limitations": [
+    "Original intermittent failure not reproduced in initial controlled burst; a later Databricks connection timeout was observed in the sharing-only sample.",
+    "Final five bursts and five browser loads had no transport timeout, so retry recovery is established by isolated tests, not a live retry receipt.",
+    "Query plan contents not inspected; recent history states/metrics only.",
+    "Unmodified obsolete panel still issues expected 503."
+  ]
+}

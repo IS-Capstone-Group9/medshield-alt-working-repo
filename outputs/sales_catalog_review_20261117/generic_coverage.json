@@ -1,0 +1,84 @@
+{
+  "exact_labels_screened": 6178,
+  "normalized_labels_screened": 5717,
+  "exact_labels_with_net_eligible_records": 6072,
+  "itemized_records_screened": 40171,
+  "product_name_status_by_exact_label": {
+    "non_drug_category": 2494,
+    "medicine_generic_unresolved": 502,
+    "category_and_generic_unresolved": 612,
+    "secondary_registry_brand_candidate": 534,
+    "ph_fda_brand_candidate": 65,
+    "ph_fda_brand_and_strength": 152,
+    "secondary_registry_brand_and_strength": 1249,
+    "brand_strength_or_form_unresolved": 210,
+    "generic_text_in_sales_label": 93,
+    "local_catalog_brand_candidate": 53,
+    "local_catalog_brand_and_strength": 91,
+    "ingredient_candidates_conflict": 88,
+    "ingredient_formulation_conflict": 22,
+    "prior_curated_family_candidate": 10,
+    "foreign_regulator_brand_and_strength": 1,
+    "prior_curated_source_lead": 2
+  },
+  "product_name_status_by_itemized_record": {
+    "non_drug_category": 6372,
+    "medicine_generic_unresolved": 3239,
+    "category_and_generic_unresolved": 2657,
+    "secondary_registry_brand_candidate": 2810,
+    "ph_fda_brand_candidate": 1294,
+    "ph_fda_brand_and_strength": 6138,
+    "secondary_registry_brand_and_strength": 13135,
+    "brand_strength_or_form_unresolved": 1616,
+    "generic_text_in_sales_label": 232,
+    "local_catalog_brand_candidate": 337,
+    "local_catalog_brand_and_strength": 1362,
+    "ingredient_candidates_conflict": 730,
+    "ingredient_formulation_conflict": 188,
+    "prior_curated_family_candidate": 54,
+    "foreign_regulator_brand_and_strength": 5,
+    "prior_curated_source_lead": 2
+  },
+  "exact_labels_with_a_generic_candidate": 2272,
+  "exact_labels_with_net_eligible_records_and_generic_candidate": 2243,
+  "normalized_labels_with_a_generic_candidate": 1989,
+  "exact_labels_by_category": {
+    "medical_supply": 1406,
+    "medicine": 2688,
+    "non_medical": 888,
+    "unclassified": 996,
+    "medical_equipment": 200
+  },
+  "exact_labels_with_generic_candidate_by_category": {
+    "medicine": 1928,
+    "unclassified": 344
+  },
+  "secondary_index": {
+    "source": "https://www.renalcarematters.com/drugs/search-index.json",
+    "retrieved_at": "2026-11-17T01:33:43+08:00",
+    "sha256": "be9a35107c65ea8b01258ce18aef4be694276deae601f5757a15703ff66c6522",
+    "generic_entries": 2303,
+    "brand_alias_entries": 25896,
+    "presentation_page_states": {
+      "ok": 299
+    }
+  },
+  "input_hashes": {
+    "outputs/product_family_draft_20261111/family_mapping_v1_1_candidate.csv": "11f27900b81b84b56f1d21907b8ebce4744c5cd656cfb32cdcc169370c38510e",
+    "databricks_updated_2/medshield_reference_csv/product_master_review.csv": "2e2e937215da5b7f7726fe1db89025df0f8eb8856815a850e53ede69ad4e5e29",
+    "outputs/catalog_preparation/product_evidence/price_list_tables.json": "1ab525be4e1b03e7b20d09ac1884eb0bd650ae2d9b070b7309eec4b810e19553",
+    "research_notes/MedShield product names/crosswalk.json": "8c4c69152fb32db1825c75a8beb844bcecef9e9a4940420eca9e3e2335e5c301",
+    "research_notes/MedShield product names/fda_exact.json": "f2919a22b76d9953a26aab7b7424e81eec44b2ee569f58cfdc0a282c82fb0ae6",
+    "research_notes/MedShield product names/fda_snapshot_candidates.json": "cf528faeda887b327ac95d9129d607104b923c092243de8b0ea2b50adc2bcfa9",
+    "outputs/sales_catalog_review_20261117/public_generic_index.json": "d973df50be2502943cb2201db8ac7454f523048a19860ac6192ab877ed865037",
+    "outputs/sales_catalog_review_20261117/public_presentation_capture.jsonl": "8a1a46576baf84ae8afe9dde8e4fc5f8f7033498d1689822ac1c87fbd4e88de8",
+    "outputs/sales_catalog_review_20261117/public_primary_spot_checks.json": "4cbd9142b936cbfab04e13a0de6b062c1f396f1f5003a68171a07f873e70768b"
+  },
+  "output_sha256": "dbcc6a31d74fcaf94f6434637e7bc81288591b2661b0bd1764bcba61b92bf054",
+  "limitations": [
+    "Secondary snapshot brands, compositions and registrations are public reference leads. CPR date validity and historical item identity require separate checks.",
+    "A brand with a documented compatible reference strength is still an offline presentation candidate, including an exact Philippine FDA record.",
+    "An unresolved row includes partial registry coverage and input identity gaps rather than evidence that the item lacks registration.",
+    "Medicine ingredient candidates do not establish the sold package or historical sales units."
+  ]
+}

@@ -1,0 +1,2 @@
+status,reason,pearson_r,spearman_rho,q_value,evidence_label,dataset_id,policy_version,mapping_sha256,assumption_ids
+UNAVAILABLE,No reviewed D3 therapeutic class and provider-linked external cohort supplied; existing D4 mapping is retained,,,,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4,"[""D4""]"

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "outputs/original_forecast_evaluation_20261027/input/source.json",
+    "sha256": "9cb44b4b031f172844f616c55b37df9ebb9851df1c6a5060370e8b2842956da0",
+    "status": "RESTORED_EXACT_PRESERVED_TEST_FIXTURE"
+  },
+  {
+    "path": "outputs/original_forecast_evaluation_20261027/run/evaluation.json",
+    "sha256": "ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5",
+    "status": "RESTORED_EXACT_PRESERVED_TEST_FIXTURE"
+  },
+  {
+    "path": "outputs/original_so1_20261027/payload.json",
+    "sha256": "d25cea62e59712b6fdf5e635649c6bdd2430f364ac59a2278bc5e4fa59e1b865",
+    "status": "RESTORED_EXACT_PRESERVED_TEST_FIXTURE"
+  },
+  {
+    "path": "outputs/original_so1_20261027/input/source.json",
+    "sha256": "fc88db16d2bd93ffd0830c773456279c06a2754a32cb0291cd9447f5a28eba83",
+    "status": "RESTORED_EXACT_PRESERVED_TEST_FIXTURE"
+  },
+  {
+    "path": "outputs/so1_financial_scope_20261027/financial-source.json",
+    "sha256": "7763c54d269700d7b24b5e63d8ff5a9639cd34def384782bef87e0cb83e2c6cb",
+    "status": "RESTORED_EXACT_PRESERVED_TEST_FIXTURE"
+  }
+]

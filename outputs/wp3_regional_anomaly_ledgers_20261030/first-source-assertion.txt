@@ -1,0 +1,3 @@
+READ_ONLY_PHASE: validate_current_regional_source
+SOURCE_ASSERTION_LOCATION: itemizedPreview.ts:59:10
+REGIONAL_ANOMALY_SOURCE_UNAVAILABLE_OR_MISMATCHED: source_contract_assertion; no substitute data used

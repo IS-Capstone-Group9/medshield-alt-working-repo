@@ -1,0 +1,7 @@
+{
+  "namedDialog": "dashboardHelpTitle",
+  "modal": "true",
+  "shiftTabContained": true,
+  "escapeClosed": true,
+  "focusReturned": true
+}

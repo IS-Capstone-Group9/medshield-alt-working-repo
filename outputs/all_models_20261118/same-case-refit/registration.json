@@ -1,0 +1,62 @@
+{
+  "registered_at": "2026-11-18T16:46:45.487319+08:00",
+  "specification": {
+    "schema": "medshield_same_case_model_errors_v1",
+    "inspected_retrospective": true,
+    "source_hashes": {
+      "company_source": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+      "company_reference": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+      "regional_source": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e",
+      "regional_registration": "f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae",
+      "regional_reference": "dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+      "unit_source": "0f5c5d18d0c7078ce729a2dba9b1919744d950420949f6586561c3b1205b6936",
+      "unit_reference": "58fb221094c59f54cd1212c7f2af95247b3c1b781c80edc50757b5ad80c39d14",
+      "abc_protocol": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+      "abc_source": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+      "abc_predictions": "c0e01fcd7f62f10c0ed7eb5a0e905669cdbce7db00e16574305493d09d05d3cf",
+      "abc_reference": "3be0093437155cdded49e47d2c3a807229fc402abe6b0fe08e2e2ef737fcf198"
+    },
+    "source_paths": {
+      "company_source": "outputs/wp4_forecast_tournament_20261030/source.json",
+      "company_reference": "outputs/wp4_new_tournament_20261030/results.json",
+      "regional_source": "outputs/wp4_territorial_research_20261031/source/financial.json",
+      "regional_registration": "outputs/wp4_territorial_research_20261031/run/registration.json",
+      "regional_reference": "outputs/wp4_territorial_research_20261031/run/results.json",
+      "unit_source": "outputs/wp11_unit_planning_pilot_20261030/inherited/unit-candidate.json",
+      "unit_reference": "outputs/client_model_evidence_20261102/unit/study/results.json",
+      "abc_protocol": "outputs/original_abc_protocol_20261027/protocol.json",
+      "abc_source": "outputs/original_so2_20261027/source.json",
+      "abc_predictions": "outputs/client_model_evidence_20261102/abc/predictions.json",
+      "abc_reference": "outputs/client_model_evidence_20261102/abc/results.json"
+    },
+    "code_hashes": {
+      "services/analytics_service/jobs/compare_model_errors.py": "52d18ac2c981227b18b29b0ecdbac5641cae185786ac31a80f5286186695cd89",
+      "services/analytics_service/abc_evaluation.py": "08fd0d3539b8da5d1e1b13e5cbb481f68bf32aa2a1d374e6cde66aba019bee20",
+      "services/analytics_service/abc_protocol.py": "99cfdcbc331ba0d22febd4de266b8ad4be3dc0e10a1d8958ff1b73a5cc6dc73f",
+      "services/analytics_service/territorial_forecast.py": "412bfc785bbc6967bd716f3a99169cfa0c3d1cf594eca914ca77b767807e6fbf",
+      "services/analytics_service/unit_accuracy_evidence.py": "c879bd1963aad1904803dc31f96c50be001a53ecd29c5c8b27baf5c66ac7da9d",
+      "services/analytics_service/predictive/contracts.py": "a6ece04850ba397a84c72309043c9ab6c83c3ee7a4fc1fe4b63f1b82b8b86d3a",
+      "services/analytics_service/predictive/metrics.py": "179e66580fc5b8bd4b5898e6e013193869f96b5fe8627fb6e6ad90f2adeb6d77",
+      "services/analytics_service/jobs/run_stable_ets_review.py": "2cba63a37a7de4aa7805a1221b0c60944715202427f6ebe41484bdd58a6c62c3"
+    },
+    "environment": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0"
+    },
+    "python": "3.13.3",
+    "forecast_recipes": {
+      "seasonal_drift": "Seasonal naive plus median of the last up to six observed year-over-year differences times n/(n+3).",
+      "recent_level_with_seasonal_effect": "Trailing mean6 plus median of up to three same-lead seasonal offsets times n/(n+2). An offset is historical same-month actual minus the mean6 at that historical issue origin."
+    },
+    "forecast_gate": "Development only by PHP series and lead: at least 5% lower MAE than strongest transparent baseline or incumbent and absolute normalized bias <=5%. Unit results are descriptive only.",
+    "abc_recipes": {
+      "three_year_class_memory": "Most recent eligible class in the past three years, or the train-only majority if none.",
+      "three_year_balanced_logistic": "Train-only standardized balanced logistic C=1, lbfgs, max_iter=1000. Prior three years of A/B/C/unknown, log positive sales, log relative portfolio share, log record count and observed-month fraction."
+    },
+    "abc_gate": "2024 validation only: macro-F1 improvement >=0.02 with no A-recall loss versus best majority/persistence baseline.",
+    "source_months_after_issue_used": false,
+    "operational_approval": false,
+    "publication_approved": false
+  }
+}

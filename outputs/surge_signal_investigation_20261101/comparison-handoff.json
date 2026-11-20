@@ -1,0 +1,33 @@
+{
+  "status": "INPUT_AND_REGISTRATION_GATES_OPEN",
+  "candidate": "product_tsb_gap_a30_b10",
+  "baseline": "mean_6",
+  "existing_forward_protocol_changed": false,
+  "candidate_registered_for_future_issue": false,
+  "future_forecast_issued": false,
+  "steps": [
+    {
+      "owner": "source/business owner",
+      "action": "Verify permitted anonymous order revisions, historical known/captured times and linkage to original-itemized signed financial population; resolve prioritized product/pack/unit evidence",
+      "exit": "Actual dated evidence and custody reviewed; no backfilled availability assumptions"
+    },
+    {
+      "owner": "controlled data operator",
+      "action": "Use existing company_php_snapshot runbook with actual successor identity, October export and operator receipt",
+      "exit": "Exact retained history/counts reconcile and snapshot passes existing validator; custody independently retained"
+    },
+    {
+      "owner": "model owner",
+      "action": "Create separate reviewed future design before first issue; freeze target/lead, recipes, source/event vintage, cancellation handling, all-baseline comparator and thresholds",
+      "exit": "No reuse of inspected history as untouched; no insertion into existing frozen protocol; origin-time code/data frozen"
+    },
+    {
+      "owner": "model/data operator",
+      "action": "Issue all registered predictions before targets and retain external custody; score only after outcomes close",
+      "exit": "Same complete cohort, no dropped failures, MAE/RMSE/WAPE and signed bias against all registered baselines; improvement/low-error flags reported honestly"
+    }
+  ],
+  "selection_requirement": "At least5% lower MAE than strongest contemporaneous registered baseline and absolute normalized bias<=5%;target<10%/<5% separately reported;approved cohort size fixed before issue",
+  "publication_approved": false,
+  "operational_approval": false
+}

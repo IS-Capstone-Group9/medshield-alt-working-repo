@@ -1,0 +1,7 @@
+recorded_area_label,calendar_year,unreviewed_source_records,first_unreviewed_month,last_unreviewed_month,next_owner,status
+GOVERNMENT,2026,1286,2026-01,2026-09,data steward/source owner,PENDING_SOURCE_REVIEW
+HOSPITAL,2026,996,2026-01,2026-09,data steward/source owner,PENDING_SOURCE_REVIEW
+QUEZON,2026,583,2026-01,2026-09,data steward/source owner,PENDING_SOURCE_REVIEW
+BATANGAS,2026,259,2026-01,2026-09,data steward/source owner,PENDING_SOURCE_REVIEW
+ADMIN,2026,203,2026-01,2026-09,data steward/source owner,PENDING_SOURCE_REVIEW
+HOSPITAL,2025,16,2025-12,2025-12,data steward/source owner,PENDING_SOURCE_REVIEW

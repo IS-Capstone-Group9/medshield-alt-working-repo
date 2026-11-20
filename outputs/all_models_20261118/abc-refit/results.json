@@ -1,0 +1,2428 @@
+{
+  "status": "RETROSPECTIVE_ABC_RESEARCH_EVALUATED_NOT_PUBLISHED",
+  "protocol_sha256": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+  "registration_sha256": "ed34ae8a34aec2f17c069727e678d27aa72c4dbf761087d4e669a9149d66977f",
+  "selection": {
+    "model_id": "prior_abc",
+    "best_baseline": "prior_abc",
+    "eligible_challengers": [],
+    "reason": "Frozen validation macro-F1 gain >=0.02 with A-recall guard; ties prefer baseline/smaller model",
+    "stage": "development_validation",
+    "test_used": false
+  },
+  "scores": [
+    {
+      "stage": "development_validation",
+      "model_id": "majority",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 83,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          0,
+          28
+        ],
+        [
+          0,
+          0,
+          44
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 11,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5301204819277109,
+          "recall": 1.0,
+          "f1": 0.6929133858267716,
+          "support": 44,
+          "predicted": 83
+        }
+      },
+      "macro_f1": 0.23097112860892388,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5301204819277109
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "majority",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.4939759036144578,
+      "samples": 41,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5609756097560976,
+          "recall": 1.0,
+          "f1": 0.71875,
+          "support": 23,
+          "predicted": 41
+        }
+      },
+      "macro_f1": 0.23958333333333334,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5609756097560976
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "majority",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.012048192771084338,
+      "samples": 1,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "predicted": 1
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "C"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "majority",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.46987951807228917,
+      "samples": 39,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          13
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 13,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5128205128205128,
+          "recall": 1.0,
+          "f1": 0.6779661016949152,
+          "support": 20,
+          "predicted": 39
+        }
+      },
+      "macro_f1": 0.22598870056497175,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5128205128205128
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "majority",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.024096385542168676,
+      "samples": 2,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.0,
+          "recall": null,
+          "f1": 0.0,
+          "support": 0,
+          "predicted": 2
+        }
+      },
+      "macro_f1": 0.0,
+      "macro_f1_defined_classes": [
+        "A",
+        "C"
+      ],
+      "balanced_accuracy": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "prior_abc",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 83,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          1,
+          4
+        ],
+        [
+          2,
+          5,
+          21
+        ],
+        [
+          0,
+          5,
+          39
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.75,
+          "recall": 0.5454545454545454,
+          "f1": 0.631578947368421,
+          "support": 11,
+          "predicted": 8
+        },
+        "B": {
+          "precision": 0.45454545454545453,
+          "recall": 0.17857142857142858,
+          "f1": 0.2564102564102564,
+          "support": 28,
+          "predicted": 11
+        },
+        "C": {
+          "precision": 0.609375,
+          "recall": 0.8863636363636364,
+          "f1": 0.7222222222222222,
+          "support": 44,
+          "predicted": 64
+        }
+      },
+      "macro_f1": 0.5367371420002999,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.5367965367965367,
+      "accuracy": 0.6024096385542169
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "prior_abc",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.4939759036144578,
+      "samples": 41,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5609756097560976,
+          "recall": 1.0,
+          "f1": 0.71875,
+          "support": 23,
+          "predicted": 41
+        }
+      },
+      "macro_f1": 0.23958333333333334,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5609756097560976
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "prior_abc",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.012048192771084338,
+      "samples": 1,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "predicted": 1
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "C"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "prior_abc",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.46987951807228917,
+      "samples": 39,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          0,
+          5,
+          15
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "support": 6,
+          "predicted": 6
+        },
+        "B": {
+          "precision": 0.45454545454545453,
+          "recall": 0.38461538461538464,
+          "f1": 0.4166666666666667,
+          "support": 13,
+          "predicted": 11
+        },
+        "C": {
+          "precision": 0.6818181818181818,
+          "recall": 0.75,
+          "f1": 0.7142857142857143,
+          "support": 20,
+          "predicted": 22
+        }
+      },
+      "macro_f1": 0.5992063492063492,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.6004273504273504,
+      "accuracy": 0.6153846153846154
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "prior_abc",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.024096385542168676,
+      "samples": 2,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2,
+          "predicted": 2
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "A"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_2",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 83,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          7
+        ],
+        [
+          1,
+          1,
+          26
+        ],
+        [
+          0,
+          0,
+          44
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.8,
+          "recall": 0.36363636363636365,
+          "f1": 0.5,
+          "support": 11,
+          "predicted": 5
+        },
+        "B": {
+          "precision": 1.0,
+          "recall": 0.03571428571428571,
+          "f1": 0.06896551724137931,
+          "support": 28,
+          "predicted": 1
+        },
+        "C": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 44,
+          "predicted": 77
+        }
+      },
+      "macro_f1": 0.4320794148380355,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.46645021645021645,
+      "accuracy": 0.5903614457831325
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_2",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.4939759036144578,
+      "samples": 41,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5609756097560976,
+          "recall": 1.0,
+          "f1": 0.71875,
+          "support": 23,
+          "predicted": 41
+        }
+      },
+      "macro_f1": 0.23958333333333334,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5609756097560976
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_2",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.012048192771084338,
+      "samples": 1,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "predicted": 1
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "C"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_2",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.46987951807228917,
+      "samples": 39,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444,
+          "support": 6,
+          "predicted": 3
+        },
+        "B": {
+          "precision": 1.0,
+          "recall": 0.07692307692307693,
+          "f1": 0.14285714285714285,
+          "support": 13,
+          "predicted": 1
+        },
+        "C": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 20,
+          "predicted": 35
+        }
+      },
+      "macro_f1": 0.4381914381914382,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.47008547008547,
+      "accuracy": 0.5897435897435898
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_2",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.024096385542168676,
+      "samples": 2,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2,
+          "predicted": 2
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "A"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_3",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 83,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          2,
+          5
+        ],
+        [
+          1,
+          1,
+          26
+        ],
+        [
+          0,
+          0,
+          44
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.8,
+          "recall": 0.36363636363636365,
+          "f1": 0.5,
+          "support": 11,
+          "predicted": 5
+        },
+        "B": {
+          "precision": 0.3333333333333333,
+          "recall": 0.03571428571428571,
+          "f1": 0.06451612903225806,
+          "support": 28,
+          "predicted": 3
+        },
+        "C": {
+          "precision": 0.5866666666666667,
+          "recall": 1.0,
+          "f1": 0.7394957983193278,
+          "support": 44,
+          "predicted": 75
+        }
+      },
+      "macro_f1": 0.4346706424505286,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.46645021645021645,
+      "accuracy": 0.5903614457831325
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_3",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.4939759036144578,
+      "samples": 41,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          23
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5609756097560976,
+          "recall": 1.0,
+          "f1": 0.71875,
+          "support": 23,
+          "predicted": 41
+        }
+      },
+      "macro_f1": 0.23958333333333334,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5609756097560976
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_3",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.012048192771084338,
+      "samples": 1,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "predicted": 1
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "C"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_3",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.46987951807228917,
+      "samples": 39,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          11
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.4444444444444444,
+          "support": 6,
+          "predicted": 3
+        },
+        "B": {
+          "precision": 0.3333333333333333,
+          "recall": 0.07692307692307693,
+          "f1": 0.125,
+          "support": 13,
+          "predicted": 3
+        },
+        "C": {
+          "precision": 0.6060606060606061,
+          "recall": 1.0,
+          "f1": 0.7547169811320755,
+          "support": 20,
+          "predicted": 33
+        }
+      },
+      "macro_f1": 0.44138714185884,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.47008547008547,
+      "accuracy": 0.5897435897435898
+    },
+    {
+      "stage": "development_validation",
+      "model_id": "xgb_depth_3",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.024096385542168676,
+      "samples": 2,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2,
+          "predicted": 2
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": 1.0,
+      "macro_f1_defined_classes": [
+        "A"
+      ],
+      "balanced_accuracy": 1.0,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "majority",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 210,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          25
+        ],
+        [
+          0,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          140
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 25,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 45,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 140,
+          "predicted": 210
+        }
+      },
+      "macro_f1": 0.26666666666666666,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "majority",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.9047619047619048,
+      "samples": 190,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          0,
+          41
+        ],
+        [
+          0,
+          0,
+          129
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 41,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.6789473684210526,
+          "recall": 1.0,
+          "f1": 0.8087774294670846,
+          "support": 129,
+          "predicted": 190
+        }
+      },
+      "macro_f1": 0.26959247648902823,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.6789473684210526
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "majority",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.0,
+      "samples": 0,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": null,
+      "macro_f1_defined_classes": [],
+      "balanced_accuracy": null,
+      "accuracy": null
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "majority",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.05714285714285714,
+      "samples": 12,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          9
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "support": 9,
+          "predicted": 12
+        }
+      },
+      "macro_f1": 0.2857142857142857,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.75
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "majority",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.0380952380952381,
+      "samples": 8,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "support": 2,
+          "predicted": 8
+        }
+      },
+      "macro_f1": 0.13333333333333333,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.25
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "prior_abc",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 210,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          1,
+          20
+        ],
+        [
+          2,
+          1,
+          42
+        ],
+        [
+          1,
+          2,
+          137
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.5714285714285714,
+          "recall": 0.16,
+          "f1": 0.25,
+          "support": 25,
+          "predicted": 7
+        },
+        "B": {
+          "precision": 0.25,
+          "recall": 0.022222222222222223,
+          "f1": 0.04081632653061224,
+          "support": 45,
+          "predicted": 4
+        },
+        "C": {
+          "precision": 0.6884422110552764,
+          "recall": 0.9785714285714285,
+          "f1": 0.8082595870206489,
+          "support": 140,
+          "predicted": 199
+        }
+      },
+      "macro_f1": 0.3663586378504204,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3869312169312169,
+      "accuracy": 0.6761904761904762
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "prior_abc",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.9047619047619048,
+      "samples": 190,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          20
+        ],
+        [
+          0,
+          0,
+          41
+        ],
+        [
+          0,
+          0,
+          129
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 41,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.6789473684210526,
+          "recall": 1.0,
+          "f1": 0.8087774294670846,
+          "support": 129,
+          "predicted": 190
+        }
+      },
+      "macro_f1": 0.26959247648902823,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.6789473684210526
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "prior_abc",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.0,
+      "samples": 0,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": null,
+      "macro_f1_defined_classes": [],
+      "balanced_accuracy": null,
+      "accuracy": null
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "prior_abc",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.05714285714285714,
+      "samples": 12,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          8
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2,
+          "predicted": 3
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8888888888888888,
+          "f1": 0.8888888888888888,
+          "support": 9,
+          "predicted": 9
+        }
+      },
+      "macro_f1": 0.562962962962963,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.6296296296296297,
+      "accuracy": 0.8333333333333334
+    },
+    {
+      "stage": "partial_2026_extension",
+      "model_id": "prior_abc",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.0380952380952381,
+      "samples": 8,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "f1": 0.5714285714285714,
+          "support": 3,
+          "predicted": 4
+        },
+        "B": {
+          "precision": 0.25,
+          "recall": 0.3333333333333333,
+          "f1": 0.2857142857142857,
+          "support": 3,
+          "predicted": 4
+        },
+        "C": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 0
+        }
+      },
+      "macro_f1": 0.2857142857142857,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.375
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "majority",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 140,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          38
+        ],
+        [
+          0,
+          0,
+          83
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 19,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 38,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5928571428571429,
+          "recall": 1.0,
+          "f1": 0.7443946188340808,
+          "support": 83,
+          "predicted": 140
+        }
+      },
+      "macro_f1": 0.24813153961136025,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5928571428571429
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "majority",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.6928571428571428,
+      "samples": 97,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          28
+        ],
+        [
+          0,
+          0,
+          63
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.6494845360824743,
+          "recall": 1.0,
+          "f1": 0.7875,
+          "support": 63,
+          "predicted": 97
+        }
+      },
+      "macro_f1": 0.2625,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.6494845360824743
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "majority",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.0,
+      "samples": 0,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": null,
+      "macro_f1_defined_classes": [],
+      "balanced_accuracy": null,
+      "accuracy": null
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "majority",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.24285714285714285,
+      "samples": 34,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          8
+        ],
+        [
+          0,
+          0,
+          17
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 8,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666,
+          "support": 17,
+          "predicted": 34
+        }
+      },
+      "macro_f1": 0.2222222222222222,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.5
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "majority",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.06428571428571428,
+      "samples": 9,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "support": 3,
+          "predicted": 9
+        }
+      },
+      "macro_f1": 0.16666666666666666,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.3333333333333333
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "prior_abc",
+      "cohort": "all",
+      "coverage_of_stage": 1.0,
+      "samples": 140,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          8,
+          3,
+          8
+        ],
+        [
+          5,
+          2,
+          31
+        ],
+        [
+          2,
+          6,
+          75
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.5333333333333333,
+          "recall": 0.42105263157894735,
+          "f1": 0.47058823529411764,
+          "support": 19,
+          "predicted": 15
+        },
+        "B": {
+          "precision": 0.18181818181818182,
+          "recall": 0.05263157894736842,
+          "f1": 0.08163265306122448,
+          "support": 38,
+          "predicted": 11
+        },
+        "C": {
+          "precision": 0.6578947368421053,
+          "recall": 0.9036144578313253,
+          "f1": 0.7614213197969543,
+          "support": 83,
+          "predicted": 114
+        }
+      },
+      "macro_f1": 0.4378807360507655,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.4590995561192137,
+      "accuracy": 0.6071428571428571
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "prior_abc",
+      "cohort": "no_prior_observation",
+      "coverage_of_stage": 0.6928571428571428,
+      "samples": 97,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          28
+        ],
+        [
+          0,
+          0,
+          63
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 28,
+          "predicted": 0
+        },
+        "C": {
+          "precision": 0.6494845360824743,
+          "recall": 1.0,
+          "f1": 0.7875,
+          "support": 63,
+          "predicted": 97
+        }
+      },
+      "macro_f1": 0.2625,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.6494845360824743
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "prior_abc",
+      "cohort": "prior_ineligible_only",
+      "coverage_of_stage": 0.0,
+      "samples": 0,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "B": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "C": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        }
+      },
+      "macro_f1": null,
+      "macro_f1_defined_classes": [],
+      "balanced_accuracy": null,
+      "accuracy": null
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "prior_abc",
+      "cohort": "low_history_1_to_6_observed_months",
+      "coverage_of_stage": 0.24285714285714285,
+      "samples": 34,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          3,
+          2
+        ],
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          12
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "f1": 0.47058823529411764,
+          "support": 9,
+          "predicted": 8
+        },
+        "B": {
+          "precision": 0.2222222222222222,
+          "recall": 0.25,
+          "f1": 0.23529411764705882,
+          "support": 8,
+          "predicted": 9
+        },
+        "C": {
+          "precision": 0.7058823529411765,
+          "recall": 0.7058823529411765,
+          "f1": 0.7058823529411765,
+          "support": 17,
+          "predicted": 17
+        }
+      },
+      "macro_f1": 0.4705882352941177,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.4667755991285403,
+      "accuracy": 0.5294117647058824
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "model_id": "prior_abc",
+      "cohort": "more_than_6_observed_months",
+      "coverage_of_stage": 0.06428571428571428,
+      "samples": 9,
+      "class_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "per_class": {
+        "A": {
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "f1": 0.7272727272727273,
+          "support": 4,
+          "predicted": 7
+        },
+        "B": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2,
+          "predicted": 2
+        },
+        "C": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3,
+          "predicted": 0
+        }
+      },
+      "macro_f1": 0.24242424242424243,
+      "macro_f1_defined_classes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "balanced_accuracy": 0.3333333333333333,
+      "accuracy": 0.4444444444444444
+    }
+  ],
+  "model_artifacts": {
+    "xgb_depth_2_development.json": "f580c50553613a36305c2c98bcc53aacab5f17103e55810a25535cc942dc3c26",
+    "xgb_depth_3_development.json": "ca9e2c9a5006c05446c37fb09f0ec09e8865d86488b89bf5810fbcb970d264a2"
+  },
+  "predictions_sha256": "492ebc33956d1ed8abaf4db2f3b1e50f1df97b8ca7eaf990caf16cf900d5c222",
+  "preprocessing_sha256": "c284b36aa0a97378848e177d83fcfa8f68536d0e73b4c702c994170902e5f209",
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "exclusions": [
+    {
+      "stage": "development_train",
+      "unclassified": 107
+    },
+    {
+      "stage": "development_validation",
+      "unclassified": 0
+    },
+    {
+      "stage": "frozen_refit_train",
+      "unclassified": 0
+    },
+    {
+      "stage": "retrospective_test_2025",
+      "unclassified": 2
+    },
+    {
+      "stage": "partial_2026_extension",
+      "unclassified": 0
+    }
+  ],
+  "models_trained": 2,
+  "warehouse_writes": 0,
+  "runtime_changed": false,
+  "financial_publication_approved": false,
+  "model_publication_approved": false,
+  "limitations": [
+    "Labels and outcomes were inspected before this design: no untouched/blind final test claim",
+    "Exact label disjointness is not verified SKU-family disjointness; aliases may remain across partitions",
+    "Retrospective target-observed membership cannot certify true catalog cold-start or all-catalog future ABC",
+    "No prior observation means missing features, not zero sales; cold cohort is a prior-only diagnostic",
+    "2026 January-September is a separate partial-year extension; no tuning or annualization",
+    "Current restored Gold is retrospective evidence, not proof of historical publication availability",
+    "Unreviewed source exports retain their provenance; units, geography, inventory and business/model publication unapproved",
+    "This reconciles an engineering experiment, not an accepted academic amendment or full SO2 closure"
+  ]
+}

@@ -1,0 +1,20 @@
+
+Running 17 tests using 1 worker
+
+(node:8832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\dashboard-filter-placement.spec.ts:31:1 › filters belong above dashboard content and retain period and navigation behavior (3.3s)
+  ok  2 [chromium] › e2e\dashboard-filter-placement.spec.ts:65:1 › overview calendar and trend retain observed values, negative sales and missing profit (1.7s)
+  ok  3 [chromium] › e2e\dashboard-filter-placement.spec.ts:95:1 › filter card fits a narrow screen including custom dates (1.5s)
+  x   4 [chromium] › e2e\dashboard-filter-placement.spec.ts:135:1 › 36 filter combinations preserve selected dates, real totals and prior-year overlays (30.2s)
+(node:14116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [chromium] › e2e\dashboard-filter-placement.spec.ts:165:1 › all recorded dates and monthly/yearly grouping remain independent of data range (30.3s)
+(node:23320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

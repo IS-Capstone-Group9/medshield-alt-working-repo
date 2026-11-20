@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "arithmetic_and_parity_checks": 1554,
+  "scope": "retained aggregates/predictions; no fresh Gold query, fitting, UI, or publication",
+  "source_sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+  "evaluation_sha256": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245"
+}

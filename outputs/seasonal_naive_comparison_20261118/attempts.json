@@ -1,0 +1,7 @@
+{
+  "initial_backend_run": "20 pass, 1 fixture assertion failed",
+  "finding": "The expected coverage omitted the second effect of a thin target month: it also makes the same month next year unavailable as a seasonal lag.",
+  "correction": "Updated the fixture expectation from 32 to 31 common cases and asserted the missing 2025-02 lag explicitly; implementation unchanged.",
+  "initial_browser_run": "Collection stopped because the frontend ESM test imported a named export from the backend CommonJS module.",
+  "browser_fixture_correction": "Kept the browser fixture independent of backend module loading and computed synthetic expected values locally. No product changes required."
+}

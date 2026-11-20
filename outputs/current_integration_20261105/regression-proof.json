@@ -1,0 +1,6 @@
+{
+  "before_repair_exit": 1,
+  "before_repair_rejected_expected_binding": true,
+  "after_repair_exit": 0,
+  "production_source_mutated_by_probe": false
+}

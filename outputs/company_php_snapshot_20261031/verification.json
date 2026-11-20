@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "independent_checks": 287,
+  "preserved_files": 18,
+  "synthetic_fixture_only": true,
+  "fixture_months": 82,
+  "fixture_net_php": "7.625000",
+  "fixture_positive_php": "10.125000",
+  "fixture_negative_php": "-2.500000",
+  "available_preserved_history_end": "2026-09",
+  "first_issue_required_history_end": "2026-10",
+  "real_warehouse_extraction_executed": false,
+  "real_issue_created": false,
+  "real_accuracy_measured": false,
+  "code_sha256": {
+    "services/analytics_service/company_php_snapshot.py": "a7ae5311c2a3208909bd6fc752319966960489f6eacb44fe034a6f42f9a22f5a",
+    "services/tests/test_company_php_snapshot.py": "4ec5aa517e58a9dac53a8f69bda64b1e83bfa26277b393bde7eb7bb534ebbc05"
+  }
+}

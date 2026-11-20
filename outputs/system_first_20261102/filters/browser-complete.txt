@@ -1,0 +1,26 @@
+
+Running 17 tests using 1 worker
+
+(node:24640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\dashboard-filter-placement.spec.ts:31:1 › filters belong above dashboard content and retain period and navigation behavior (3.1s)
+  ok  2 [chromium] › e2e\dashboard-filter-placement.spec.ts:65:1 › overview calendar and trend retain observed values, negative sales and missing profit (1.3s)
+  ok  3 [chromium] › e2e\dashboard-filter-placement.spec.ts:95:1 › filter card fits a narrow screen including custom dates (1.3s)
+  ok  4 [chromium] › e2e\dashboard-filter-placement.spec.ts:135:1 › 36 filter combinations preserve selected dates, real totals and prior-year overlays (4.7s)
+  ok  5 [chromium] › e2e\dashboard-filter-placement.spec.ts:165:1 › all recorded dates and monthly/yearly grouping remain independent of data range (1.5s)
+  ok  6 [chromium] › e2e\dashboard-filter-placement.spec.ts:183:1 › custom dates honor permanent study bounds and reject invalid dates visibly (1.5s)
+  ok  7 [chromium] › e2e\dashboard-filter-placement.spec.ts:206:1 › filter export, visible date summary and chart use the same six recorded months (1.6s)
+  ok  8 [chromium] › e2e\dashboard-filter-placement.spec.ts:223:1 › cross-year comparisons keep every selected month and entering Custom cannot escape study bounds (1.3s)
+  ok  9 [chromium] › e2e\dashboard-filter-placement.spec.ts:237:1 › comparison only appears where supported and empty buyers keep the company date anchor (1.6s)
+  ok 10 [chromium] › e2e\dashboard-filter-placement.spec.ts:255:1 › study cutoff stays fixed while all available years accepts future recorded years (1.2s)
+  ok 11 [chromium] › e2e\sector-overview.spec.ts:34:1 › dense monthly comparison hides repetitive markers and retains isolated observations (1.7s)
+  ok 12 [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent (1.5s)
+  ok 13 [chromium] › e2e\sector-overview.spec.ts:99:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values (1.3s)
+  ok 14 [chromium] › e2e\sector-overview.spec.ts:112:1 › exact-date and matched annual overlays keep sector and matching margin basis (1.3s)
+  ok 15 [chromium] › e2e\sector-overview.spec.ts:122:1 › comparison retains sector in inspection and clears stale results on failure before same-scope retry (2.2s)
+  ok 16 [chromium] › e2e\sector-overview.spec.ts:179:1 › one graph follows all buyer selections and preserves the filter on measure changes (2.1s)
+  ok 17 [chromium] › e2e\sector-overview.spec.ts:206:1 › single graph retains date overlays, full history and responsive filter placement (1.8s)
+
+  17 passed (36.9s)

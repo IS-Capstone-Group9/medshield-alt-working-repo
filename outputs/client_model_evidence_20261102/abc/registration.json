@@ -1,0 +1,44 @@
+{
+  "schema": "abc_accuracy_evidence_v1",
+  "status": "REGISTERED_BEFORE_FIT",
+  "method": "hierarchical_transition_sqrt_balance_v1",
+  "pseudocount": 0.5,
+  "shrinkage": 10.0,
+  "decision": "Smoothed transition posterior multiplied by inverse-square-root training class frequency; ABC order breaks ties",
+  "predictors": [
+    "prior_abc_baseline",
+    "origin_available_history_cohort"
+  ],
+  "development": "train-label target2021\u20132023; validation-label target2024",
+  "audit": "train-label target2021\u20132024; test-label2025 and separate January\u2013September2026",
+  "comparison_gate": "2024 macro-F1 gain >=0.02 and no lower A recall than best majority/persistence; no automatic promotion",
+  "uncertainty": {
+    "method": "paired case percentile bootstrap",
+    "replicates": 2000,
+    "seed": 20261102,
+    "limitation": "Conditional case resampling, not temporal/generalization confidence; yearly rank targets are dependent"
+  },
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "protocol_sha256": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "dependencies": {
+    "services/analytics_service/abc_accuracy_evidence.py": "815ac69a83f00b785db014349d4144570879fc94eb381d57fb526b622430b966",
+    "services/analytics_service/abc_evaluation.py": "08fd0d3539b8da5d1e1b13e5cbb481f68bf32aa2a1d374e6cde66aba019bee20",
+    "services/analytics_service/abc_protocol.py": "99cfdcbc331ba0d22febd4de266b8ad4be3dc0e10a1d8958ff1b73a5cc6dc73f",
+    "services/analytics_service/jobs/run_abc_accuracy_evidence.py": "72fddd04994a74e4c10480ba1d0568a36c7accd813a2b818c38c52a51f1bf3aa",
+    "services/tests/test_abc_accuracy_evidence.py": "6616833bc5d1677bd7ac920b668c08757b234f7cb255f5827600323ae20ff258",
+    "outputs/original_abc_protocol_20261027/protocol.json": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+    "outputs/original_so2_20261027/source.json": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+    "outputs/wp6_abc_classifier_evaluation_20261030/inherited/predictions.json": "492ebc33956d1ed8abaf4db2f3b1e50f1df97b8ca7eaf990caf16cf900d5c222",
+    "outputs/wp6_abc_classifier_evaluation_20261030/inherited/selection.json": "a296f8af9fbb00968eefef17f9bd2c3dbb552ea9dc5003da4706c0dc538fba08",
+    "outputs/so2_closeout_20261102/predictions.json": "0068622e7e10471e3a64e6177fecf7fb722d6dc115646de701abf9121145475f",
+    "outputs/so2_closeout_20261102/results.json": "778766191a15929d98c3f04adebc0c61c0cfe55ef1b710b14a916d38446b953b"
+  },
+  "source_labels_not_verified_skus": true,
+  "inspected_retrospective": true,
+  "tuning_on_later_scores": false,
+  "original_selection_changed": false,
+  "runtime_changed": false,
+  "model_publication_approved": false,
+  "warehouse_writes": 0
+}

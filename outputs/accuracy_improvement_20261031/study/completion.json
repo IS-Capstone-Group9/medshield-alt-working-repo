@@ -1,0 +1,60 @@
+{
+  "executed_at": "2026-10-31T04:58:54.993530+00:00",
+  "forecast_selection": [
+    {
+      "lead_months": 1,
+      "reference": "mean_6",
+      "selected_model": "mean_6",
+      "development_relative_mae_reduction": 0.0,
+      "stage": "development",
+      "audit_used": false,
+      "publication_approved": false
+    },
+    {
+      "lead_months": 3,
+      "reference": "seasonal_naive",
+      "selected_model": "bias_w24",
+      "development_relative_mae_reduction": 0.36889430213164454,
+      "stage": "development",
+      "audit_used": false,
+      "publication_approved": false
+    },
+    {
+      "lead_months": 6,
+      "reference": "seasonal_naive",
+      "selected_model": "bias_w12",
+      "development_relative_mae_reduction": 0.30917557993628775,
+      "stage": "development",
+      "audit_used": false,
+      "publication_approved": false
+    }
+  ],
+  "abc_selection": {
+    "selected_model": "prior_abc",
+    "baseline": "prior_abc",
+    "stage": "development_validation",
+    "test_used": false,
+    "validation_macro_f1": 0.5367371420002999,
+    "baseline_macro_f1": 0.5367371420002999,
+    "publication_approved": false
+  },
+  "source_identity": {
+    "batch_id": "original_fd95b9e3abab028c8e41",
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "delta_version": 0,
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "scope": "original_itemized_sales_contracts_excluded",
+    "complete_company_sales": false,
+    "contracts_excluded": true,
+    "financial_release_approved": false,
+    "unit_approval": false,
+    "forecast_approval": false,
+    "live_serving_changed": false,
+    "note": "Original itemized sales \u2014 contract amounts excluded; not complete company sales. Technical candidate; financial publication, units and forecasts retain separate review."
+  },
+  "warehouse_writes": 0,
+  "runtime_changed": false
+}

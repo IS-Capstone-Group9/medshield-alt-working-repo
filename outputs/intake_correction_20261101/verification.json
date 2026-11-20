@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-11-01T21:24:11.029123+08:00",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "tree": "pre-existing dirty/untracked work;13 scoped source/test/doc paths bound; other existing changes preserved",
+  "status": "PASS_LOCAL_CORRECTION_PREVIEW",
+  "backend_full_tests": 525,
+  "backend_final_focused_tests": 70,
+  "frontend_browser_tests": 9,
+  "typechecks_and_focused_lint": "PASS",
+  "local_links_checked": 32,
+  "live_cloud_verified": false,
+  "publication_or_objective_acceptance": false,
+  "cloud_dependency": "prior403 and missing intake volume/job configuration inherited; not rechecked",
+  "backend_full_run_limit": "One new observed-month cap test added after525-case run; it passes in final70-case focused suite.",
+  "review_mode": "supporting frontend worker self-review;primary integration/self-review",
+  "prior_packet_evidence_drift": {
+    "gateway-dev-errors.txt": {
+      "previous_sha256": "eb7954ffa7e33a8e32174caad03bf5776474366afcec50fc77b63dbfb8ea1931",
+      "current_sha256": "fd1ab318546e24856021492dcff64c1357175291a3a3693893108a88a49ba94f"
+    },
+    "gateway-dev.txt": {
+      "previous_sha256": "962da000bfaf4a8c000ad8142720ca72b3490d8af2ec4970c577e44da47a9030",
+      "current_sha256": "216b8c0d16f804643dc5f608c17ffed0c475dedd23689f234a366b4fff9ba122"
+    },
+    "intake-1280.png": {
+      "previous_sha256": "cabe5dfaa6857d7bdb9a979ddd49f66f502833047f37ecd83a9b88744a8c7b89",
+      "current_sha256": "7f27511ca072a29e3ef3cea67d63da493b1a61e0f8de33ec8dfcdeb43b7115b8"
+    },
+    "intake-390.png": {
+      "previous_sha256": "e58241a5764b01a0ede1488b6475875d7c7098e6f9e330989c7070243d0031a6",
+      "current_sha256": "755971b0446d38c90e031aab18417ee0c2f3485d0036d89aa1ff8c5a3277f038"
+    }
+  },
+  "prior_evidence_note": "Two screenshots inadvertently refreshed before output retargeting; prior frozen receipt preserved. Existing gateway logs append during watcher reloads.",
+  "source_sha256": {
+    "backend/src/intakeCorrection.ts": "c526332a83be33de2a7e0db053828d486bfb22a7534451a00210016d5d55d476",
+    "backend/src/salesIngestion.ts": "d4fde569904880ea03225ccf2ed34595c4ef985f7640c0d224f4de9dabcda1f1",
+    "backend/src/salesIngestionRoutes.ts": "ab54ecc132119007a41764d62a7ca1cb5e654b85a0ae05becc5f60756de3cbb4",
+    "backend/tests/intake-correction.test.ts": "fdf5a1cf774afd347e7afe4e6340846aab7a04d81f59583ecd351f53b1153b22",
+    "frontend/services/api/sales-intake-panel.ts": "e10da5f3958ac4fc02ed1390b830ce0a44393e44b71d52557a8b8801df3f9c71",
+    "frontend/e2e/sales-intake.spec.ts": "b88a2df883bd7ed0fcc82205b1c1ebde750e9fa2454c6826ffe03dbef57b423f",
+    "docs/CONTROLLED_SALES_INTAKE.md": "812789381fbfd2a8fbb3e14f5ac99d455d217a8268dd807272cb66337a4aaa48",
+    "docs/API.md": "ff2f02483ddc203e69a51eea7778a85d9efe92a8b6d3c1581569cf19479ff813",
+    "docs/SECURITY.md": "ae059ac8015171cd06f16832e7e788ccfc0db36c425922c7e12818bed6d0adce",
+    "docs/CURRENT_STATE.md": "5d0afa993de62f17d7b86e1944544674eb30abfafa2f5689131b0420af39b597",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "eaf2d969ec8862d8fc3f307e6ef5771484fdfe54e4a7b765f9dd05bb1a61f023",
+    "docs/TESTING.md": "5471ff9088d39eb6c26e4dff17ed13be7b1286da1954648221b81bd5a2587540",
+    "docs/DOCUMENTATION_INDEX.md": "aea0d2e23c52e8cc88eaed486b4d102df91f0e9ef4142196269262a71099dc0b"
+  },
+  "evidence_sha256": {
+    "backend-focused.txt": "9a7cab7042be3ad9e487224b769f5707a2f35cee3d96cdd7fda9933e0fb80d8c",
+    "backend-regression.txt": "498619b6be33d16446c4ddfb729f6755caee5d57c5d5e92976f8b8c9af97aa20",
+    "backend-types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-browser-first-failure.txt": "7753b717979f3cac85152ff2688f5891d18dbd55803a7c05485169c92e929c89",
+    "frontend-browser-focused.txt": "01624673d909f3fcd58507930b55951730fd9f649d7fed393b66c00014ae5791",
+    "frontend-browser.txt": "9a9aa4b987ffeb9c8261bd79ffdfe9d7b0794c28263b9962891c7f9734fb7357",
+    "frontend-lint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "intake-1280.png": "dd52be27a9a995968c80d3ffed01b6214a0f012b2ccf69ec8ec6d1f34fa4d781",
+    "intake-390.png": "8ddf249743e68a9a2c871873fac5b01812f194c99cccddedd6768d7ab343a909",
+    "local-http.json": "5e834d4530fd6e8180c3166fa3772c79bc03a343b0b258a292dba7787268d5d8",
+    "README.md": "6b69de4c0872e4291df75718cc247649e767c463e388f89b7ff247b2b133d105"
+  }
+}

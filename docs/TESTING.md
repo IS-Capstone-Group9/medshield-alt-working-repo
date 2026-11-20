@@ -1,5 +1,277 @@
 # Database migration regressions — 16 October 2026
 
+## Historical model synthesis — 19 November 2026
+
+[Packet and exact commands](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md):867 independent source/Decimal assertions,22 gateway/HTTP tests,15 new/shared browser fixtures and final3-case screenshot/export rerun pass. Nine monthly CSV exports and four other export kinds reconcile. Backend source/script types, frontend types and focused lint pass. Separate warehouse prepare/apply/readback checks107 Gold controls. Initial newline/hash mismatch was fixed by byte-stable writing. No new fits or accepted outcomes. Signed-in live/real-role UI, native manual QA, production build/deployment and formatted manuscript/adviser acceptance were not repeated; active dev cache preserved.
+
+## Dependency and rollback remediation — 19 November 2026
+
+The [remediation packet](../outputs/qa_remediation_20261119_dab64545/README.md) retains fresh clean backend/frontend audits, lock/installed-tree checks, lint/types, full gateway regressions and three consecutive regional rollback rehearsals. Startup remains bounded at 30 seconds, each health request is bounded at one second, and child spawn/exit failures retain phase diagnostics. Existing role, route, no-write and rollback assertions are preserved.
+
+The HTTP boundary suite adds real isolated-gateway gzip/deflate cases: valid compressed JSON remains unauthorized without a session; invalid compressed streams return 400; gzip garbage trailers return 400 while Node Inflate ignores trailing deflate bytes and the request still returns 401. Subsequent health requests must succeed. First authoring failures (a corrected syntax error and a corrected deflate expectation) remain in the packet; they are not product failures or passes. No shared Next cache build, new model tests or hosted/live Gold acceptance is implied.
+
+## Broad local QA — 18 November 2026
+
+The [system QA packet](../outputs/system_qa_20261118_b3b8e8ee/README.md) retains exact commands and first-attempt logs: 133 selected Chromium fixtures, 706 offline service tests and 310 current-folder warehouse tests pass. Types/lint/generated bindings and isolated compilation pass. Gateway broad run records 714 passed/1 scratch-startup failure out of 715; the focused regional rollback retry passes without edits. Do not relabel that original broad run green.
+
+Dependency gates fail (one high production gateway entry; frontend 9 high/6 moderate development entries). Isolated build dependency-junction tracing omits 27 standalone files; packaging and fresh authenticated Gold/real-role/hosted acceptance remain unverified. Active dirty-worktree source identity and the concurrent commit are recorded. No product repair, deployment, cloud mutation or analytical acceptance is implied.
+
+## Calendar-only SARIMAX challenger — 18 November 2026
+
+`python -X utf8 -m unittest services.tests.test_sarimax_challenger services.tests.test_sarima_comparison -v` passes13 cases (8 new,5 existing). `python -X utf8 outputs/sarimax_challenger_20261118/verify_current.py` passes1,852 current-experiment source/datetime/Decimal/metric/bootstrap/guard/CSV and trusted-engine saved-parameter filtering assertions, explicitly reporting prior-control numerical drift. No optimizer or independent Kalman implementation is claimed. The original frozen `verify.py` is retained as a failed binary-float equality check; the erratum/current verifier preserve source tolerance and model guards. Two diagnostic no-X replays isolate the largest old/fresh difference. Actual run-once refusal preserves sealed results; backend script types pass. [Receipts, limits and exact commands](../outputs/sarimax_challenger_20261118/README.md). No candidate retry/retuning, runtime/frontend change, browser test or shared build; passing technical checks do not change the negative model verdict.
+
+
+## Fixed non-seasonal Theta challenger — 18 November 2026
+
+`python -X utf8 -m unittest services.tests.test_theta_challenger services.tests.test_tender_snapshots -v` passes eight cases. `python -X utf8 outputs/theta_challenger_20261118/verify.py` passes 1,016 independent standard-library/Decimal checks: fresh Gold calendar/source, origin-only prefix and contiguous tail, reference, OLS drift/SES/Theta arithmetic from retained parameters, scores, paired bootstrap, decisions and prediction CSV/sealed hashes. Alpha is not independently re-optimized. The actual second-execution guard rejects fitting and leaves result bytes unchanged. From `backend`, `npx --no-install tsc --noEmit -p tsconfig.scripts.json` passes. No runtime/frontend change or shared-cache build. [Results, command scope and receipts](../outputs/theta_challenger_20261118/README.md). Theta fails its retrospective numerical guard; order regression is not fitted without verified dated inputs.
+
+
+## Full-register outputs and fresh backtests — 18 November 2026
+
+[Full packet](../outputs/all_models_20261118/README.md) retains 19 isolated historical rerun receipts, ABC register/execute and comparator refits, logistic comparison and fixed PD3 replay. `python -X utf8 outputs/all_models_20261118/verify_reproductions.py` checks 84,697 historical fields with zero material differences; `python -X utf8 outputs/all_models_20261118/verify.py` checks 14,312 source/lineage fields. Original scores stay unchanged. DII raw reconstruction/new-month prospective tests remain unavailable/pending.
+
+`python -X utf8 -m unittest discover -s services/tests -p test_*.py` passes 692 model/service tests (fixture scope distinct from fresh backtests). From `backend`, `npx tsx --test tests/fullModelReview.test.ts tests/researchOutcomes.test.ts tests/sarimaComparison.test.ts tests/seasonalNaiveComparison.test.ts tests/http-boundaries.test.ts tests/readiness.test.ts` passes 32 cases; `npx tsx scripts/stage-full-model-review.ts --verify` checks fresh warehouse readback and Gold controls. From `frontend`, original comparison specs pass 12 regressions; `full-model-review.spec.ts` covers all 36 exports/selections, contract rejection and pending/outage/recovery. `full-model-review-live.spec.ts` checks all 36 live row links/tables and applicable CSVs at 1440/390px; shared Forecast/structure cases are included in the retained log. Credentials are process-environment only. Lint/types and isolated compilation pass; temporary-junction standalone packaging remains unverified. No shared dev-cache build.
+
+
+## Ten-method comparison and improvement review — 18 November 2026
+
+From root, `python -X utf8 outputs/research_outcomes_20261118/verify.py` passes 522 source-field/conversion/usability assertions, not independent reruns of original statistics. From `backend`, `npx tsx --test tests/researchOutcomes.test.ts tests/http-boundaries.test.ts tests/readiness.test.ts` passes 17 tests covering payload/Gold controls, raw-versus-final verdicts and actual isolated auth/query/source-failure HTTP. `npx tsx scripts/stage-research-outcomes.ts --verify` passes fresh warehouse readback and 107 Gold controls.
+
+From `frontend`, `npx playwright test e2e/research-outcomes.spec.ts e2e/sarima-comparison.spec.ts e2e/seasonal-naive-comparison.spec.ts --workers=1` passes 12 fixture cases. Shared `ui-simplification-structure.spec.ts` and `forecast-workspace.spec.ts` pass 12 more, with eight Research cards. `research-outcomes-live.spec.ts` passes using environment-only E2E credentials: every table/CSV cell for all ten methods, keyboard model links, 1440/390px fit and retained screenshots. Frontend lint and frontend/backend/script types pass; isolated production compilation passes with dependency-junction standalone tracing omissions. [Receipts and limits](../outputs/research_outcomes_20261118/README.md). No new fit or lower-WAPE claim; fixtures are not live evidence.
+
+
+## Sales-led product-reference logic — 18 November 2026
+
+From `backend`, run `node --import tsx --test tests/prescriptivePolicy.test.ts tests/descriptiveCatalog.test.ts tests/sales-diagnostics.test.ts tests/originalResearch.test.ts tests/sales-diagnostics-query.test.ts` (37 cases) and `npx tsc -p tsconfig.json --noEmit`. `node --import tsx scripts/verify-product-evidence-policy.ts` performs read-only Gold queries and saves sanitized source identity, aggregate counts, input cost-share reconciliation and code hashes to `outputs/product_evidence_policy_20261118/live_verification.json`. It does not save raw sales or publish anything.
+
+From `frontend`, run `npx playwright test e2e/product-evidence-policy.spec.ts e2e/planning-workspace.spec.ts --workers=2`, `npx tsc --noEmit`, and `npx eslint services/api/catalog-area-panel.ts services/api/prescriptive-policy-panel.ts`. Fixtures verify mapping-gap messages, null costs, reference-only units, full unmapped CSV rows, mobile drawer navigation and 390/1440px fit. They do not prove signed-in live UI acceptance. Live source/cost checks are separate from model/physical-unit/business approval. [Actual results and initial test-setup failure](../outputs/product_evidence_policy_20261118/README.md).
+
+
+## Seasonal-naive comparison — 18 November 2026
+
+From `backend`: `npx tsx --test tests/seasonalNaiveComparison.test.ts tests/sarimaComparison.test.ts tests/http-boundaries.test.ts` checks exact calendar lag, six-recorded reference, missing/zero/target coverage, future-input isolation, shared SARIMA query and actual authenticated fixed-scope/error HTTP boundaries (21 pass). `npx tsx scripts/verify-seasonal-naive-comparison.ts` captures a fresh read-only Gold response. From root, `python -X utf8 outputs/seasonal_naive_comparison_20261118/verify.py` independently reconciles that response with hash-verified source cells and Decimal calculations.
+
+From `frontend`: `npx playwright test e2e/seasonal-naive-comparison.spec.ts e2e/sarima-comparison.spec.ts --workers=1` (8 cases); shared structure/workspace specs cover the added seventh research card. `e2e/seasonal-naive-live.spec.ts` uses process-environment E2E credentials and the signed-in app to check all 57 rows across both windows against table/CSV, source identity and 1440/390px fit. [Actual final receipts and build limitations](../outputs/seasonal_naive_comparison_20261118/README.md). Source failures remain explicit; browser fixtures never replace live evidence.
+
+## SARIMA comparison — 18 November 2026
+
+Run `python -X utf8 outputs/sarima_comparison_20261118/verify.py` and `python -X utf8 -m unittest services.tests.test_sarima_comparison -v` from the repository root. The verifier independently reconciles input hashes/Decimal totals, missing calendar, per-origin training/reference values, metrics, bootstrap and original scores; five unit tests cover unavailable fits and denominator/coverage boundaries.
+
+From `backend`, run `npx tsx --test tests/sarimaComparison.test.ts tests/http-boundaries.test.ts` (12 cases). From `frontend`, run `npx playwright test e2e/sarima-comparison.spec.ts e2e/capstone-panels.spec.ts --workers=1` (8 cases), then `npx playwright test e2e/sarima-comparison-live.spec.ts --workers=1` with the documented process-environment E2E credentials and running frontend/gateway (one actual Gold-backed browser case). The live check compares all 33 CSV rows with the gateway and verifies model-row navigation, displayed scores/table and desktop/mobile fit. Fixture failure/recovery checks do not supply live analytical evidence.
+
+Actual scoped checks and isolated build receipt: [SARIMA evidence](../outputs/sarima_comparison_20261118/README.md). Never build in the running dev server's cache; the supplied isolated build helper copies app source into a dedicated temporary directory. Its dependency-junction tracing warning leaves standalone packaging unverified.
+
+
+## Dashboard evidence and preview bounds — 17 November 2026
+
+The focused Playwright coverage uses the dashboard filter, Overview evidence,
+Overview analysis, Forecast validation, Planning workspace, area and product
+prioritization, Sales Data, diagnostic drilldown, External Research context
+and surge preparedness specs. It includes matched and excluded months, missing
+versus zero, a selected-scope CSV, blocked joins, scenario failures, keyboard
+focus, and the browser CSV boundary at 10 MiB and one byte over it.
+
+Four distinct authenticated `system-first-live.spec.ts` cases passed across
+the focused runs. The Overview case reconciled all 117 calendar slots to
+the API and native export through September 2026. The other cases checked
+diagnostic margin and the complete filtered ledger, product/area/Forecast
+exports, and the separate Overview forecast preview. These runs used the
+configured pinned Gold source.
+
+The local period coverage reconstruction reapplied the canonical parser to
+the original CSVs and independently matched 107 observed and 10 missing
+months, 39,286 net-eligible itemized records, and ₱638,015,351.53 signed net
+sales. Focused warehouse and external readiness unittest runs passed 98
+cases. The finance and Planning gateway checks passed 10 cases. The actual
+audit and Planning decision migrations passed an isolated PostgreSQL-compatible
+role, audit linkage, idempotency, conflict, and atomic rollback probe.
+Target Databricks registry publication and target Supabase persistence remain
+separate release work.
+
+Frontend and backend TypeScript checks and frontend lint passed. An isolated
+Next.js webpack build with copied dependencies passed on retry. The build
+reported a security advisory for the installed Next.js 16.4.2. The installed
+dependency was retained for this change. The developer server was left running
+and the build used a separate cache.
+
+## Planning decision and live walkthrough — 17 November 2026
+
+[Verification and release handoff](../outputs/planning_decision_walkthrough_20261117/README.md) records the live analytical browser checks, Planning tab recovery, signed receipt and CSV parity, denied decision requests, focused backend/browser checks, and isolated database migration and atomic rollback. Target Supabase migration and live decision-persistence verification remain release steps.
+
+## Forecast workspace and Planning readability ? 14 November 2026
+
+From `frontend/`, run the workspace/consumer group with an external output folder:
+
+```powershell
+node node_modules/@playwright/test/cli.js test e2e/forecast-workspace.spec.ts e2e/forecast-controls-fit.spec.ts e2e/ui-simplification-structure.spec.ts e2e/newer-analysis-panels.spec.ts e2e/analytics-output-hub.spec.ts e2e/planning-workspace.spec.ts --workers=2 --output=<external-folder>
+node node_modules/@playwright/test/cli.js test e2e/forecast-validation.spec.ts --workers=2 --output=<external-folder>
+```
+
+All 51 distinct cases pass across the main runs and focused retries (38 + 13).
+The six new workspace cases cover exclusive tasks at three widths, keyboard
+navigation, nine automated WCAG observations, retained selections/chart/CSV,
+independent research controls, current-only summary export, cross-task shortcuts,
+and hidden values clearing through a source-refresh failure/recovery. The control
+fit check waits for settled breakpoint geometry. Early failures were ambiguous
+page/research limit selectors, open-menu state in the compact-header fixture and
+an in-flight sidebar transition; the original failure receipts remain visible.
+
+Lint, `tsc --noEmit`, and `node frontend/e2e/dashboard-script-bindings.cjs` pass.
+A separate `analytics-output-performance.spec.ts` run with an absent explicit
+`MEDSHIELD_OUTPUT_HUB_BASELINE` exercises its documented current-source parity
+mode: three trials pass; it proves no historical speed improvement. Its default
+2 November frozen-source comparison still fails against evolved presentation
+labels/links/readouts, including differences already in the pre-change snapshot.
+QA owns an aligned historical benchmark; that failing receipt is retained. The
+previous legacy simulated-DOM Planning capacity failure is inherited only.
+
+The isolated production build passes with 173 matching app/config/asset hashes,
+lock-matched copied dependencies, no copied environment files and no shared dev
+cache. Standalone login/11 assets/logo/three anonymous redirects pass. Two distinct
+browser cases pass across the main run and parity retry: current Gold-bound
+117-month API/chart/table/CSV parity and a Forecast/Planning task smoke. The smoke
+compares native Forecast CSV across tasks, opens real company research, checks
+15 task/width layouts and nine Forecast WCAG observations, and records no page
+errors. The first parity login request reset locally; the external routing harness
+adds bounded GET retries with sanitized failures. No app auth or CORS change was
+made. All four owned frontend/gateway cleanup receipts confirm exit.
+
+The source captures, baseline review, commands, failure/retry logs and screenshots
+are outside Git in `ms-forecast-tasks-c89f0615` and
+`ms-forecast-build-c89f0615` under the local temporary directory. Synthetic amounts
+prove presentation only. Production evidence uses frontend-only request routing
+to the isolated artifact with normal gateway auth; hosted/real-role-matrix,
+actual assistive technology and Adrian's readability acceptance remain unverified.
+The updated broader live consumer suites are not claimed as rerun in full.
+[Current result](CURRENT_STATE.md#forecast-task-simplification-and-planning-review--14-november-2026).
+
+## Planning task workspace — 14 November 2026
+
+`planning-workspace.spec.ts` adds seven fixture cases: task exclusivity at
+1440/824/390px, keyboard tabs, retained assumptions and draft identity, full policy
+CSV, conditional weighted/shared-cap controls (including zero), unavailable
+source and cross-task shortcuts, and real-solver results surviving tab changes
+then clearing on edit. It uses the real assembled dashboard with synthetic
+gateway responses; this does not establish a live warehouse or human pass.
+
+The selected hub/panel/workspace and structure/filter/solver/capacity groups pass
+51 distinct browser cases across the recorded runs. Types, lint, generated CSV
+bindings and `planning-draft-contracts.cjs` also pass. The legacy
+`planning-capacity-contracts.cjs`, when launched with the backend tsx loader, fails
+at a missing `classList.toggle` in its simulated DOM. A source-substituted replay
+using the exact pre-change renderer fails identically. Its initial direct Node
+launch lacked that loader. Failed receipts remain in the external evidence;
+QA owns the mock update. Six native-browser capacity regressions and the actual
+solver path pass separately.
+
+The fresh isolated production build (including TypeScript) and standalone
+login/static/public/anonymous-redirect checks pass. The external artifact smoke
+records two distinct passing cases across its full run and focused `ui-retry`:
+the existing source-bound native CSV parity check and an optimized task UI case.
+Both tasks fit at three widths; the scenario task has zero automated WCAG
+violations in all three observations. Full stock-policy CSV matches the earlier
+baseline hash and no page errors are recorded. A first task smoke waited for the
+shared-unit input that is now intentionally hidden without a cap; its corrected
+selector targets the required demand input. The failing receipt and cleanup are
+retained; no product change was needed for that retry. Owned gateway and frontend
+servers exited. This request-routed local artifact scope retains ordinary gateway
+auth/CORS and does not establish hosted, human or actual assistive-technology
+acceptance.
+
+Screenshots and source identities are in the local temporary folders
+`ms-planning-simple-6a84208e` and `ms-planning-build-6a84208e`.
+[Current pilot](CURRENT_STATE.md#planning-task-simplification--14-november-2026).
+
+## Forecast control label fit — 14 November 2026
+
+From `frontend/`, run `node node_modules/@playwright/test/cli.js test
+e2e/forecast-controls-fit.spec.ts e2e/forecast-validation.spec.ts --workers=2`
+with an external output directory. All 14 cases pass. The new test fails on the
+old desktop layout and checks font-measured option width, document overflow,
+accessible control names and period selection at 1440, 1280, 1024, 824, 540, 390
+and 320px. Live before/after measurements at six widths also find every current
+Forecast option fits after the repair. These are viewport checks, not native
+browser zoom or assistive-technology acceptance.
+
+Lint and generated CSV bindings pass. The isolated webpack build passes after
+the dependency copy completes; an initial premature build failed before
+compilation because that copy was still in progress. Both receipts are retained.
+The executable forecast script matches the preceding snapshot exactly. The
+external evidence folders are `ms-ui-fit-3b3ab37d` and
+`ms-ui-fit-build-3b3ab37d`. [Current evidence](CURRENT_STATE.md#forecast-control-labels-fit-narrow-layouts--14-november-2026).
+
+The final artifact passes standalone login, 11 linked assets, a public logo and
+three anonymous protected redirects. Two optimized-browser cases pass in
+1.5 minutes using the source-matched artifact and a temporary loopback gateway.
+The first attempt's login failures were connection refused after the original
+gateway had stopped; that failed receipt remains separate from `gateway-retry`.
+Both owned gateway and standalone server exited after the retry. The same
+frontend-only request routing and per-context local-network permission described
+below were used; no application auth or CORS setting was changed.
+
+## Isolated production artifact check — 14 November 2026
+
+A separate frontend copy passes `node node_modules/next/dist/bin/next build
+--webpack` without using the development cache. Copy `.next/static` and `public`
+into `.next/standalone`, then run its `server.js` from that directory on a free
+loopback port. Login, 11 linked assets, a public logo and three anonymous
+protected-route redirects pass. Original source (169 files), installed lock
+and running dev/gateway processes remain unchanged.
+
+Two source-matched production-browser cases pass in 53.2 seconds: the existing
+`system-first-live.spec.ts` case matching `live study API, chart, table and
+native CSV agree`, plus an isolated header/panel/full-policy-CSV smoke. The test
+browser alone routes `localhost:3000` frontend requests to the artifact; API
+requests retain ordinary gateway authentication and CORS. Grant
+`local-network-access` only for that logical origin in the temporary context:
+the routed document otherwise triggered Chromium's loopback permission denial.
+Changing the artifact hostname and cookie forwarding alone did not fix the
+initial login timeouts. Those failed attempts remain sanitized evidence.
+
+The external runner supplies browser-public settings in memory, copies no env
+files, and stops its owned server in `finally`. Receipts are in the local
+temporary folder `ms-ui-prod-6ff0c4ff`; `retry-3` is the passing two-case run.
+This verifies the local Windows artifact and optimized exports. Natural
+new-origin/hosted behavior, actual assistive technology and human acceptance
+remain separate. [Current build evidence](CURRENT_STATE.md#isolated-frontend-production-build-verified--14-november-2026).
+
+## Shared header and newer-panel checks — 14 November 2026
+
+From `frontend/`, the focused suites are `analytics-output-hub.spec.ts`,
+`ui-simplification-structure.spec.ts`, `dashboard-filter-placement.spec.ts`,
+`overview-analytics-sections.spec.ts`, `forecast-validation.spec.ts`, and
+`newer-analysis-panels.spec.ts` under `e2e/`. Run them with the local Playwright
+CLI and `--workers=2`, using an external `--output` destination. The existing
+54-case group and five new panel fixtures passed in separate runs. The new cases
+check closed supporting details, mobile keyboard/scroll behavior, ten-row family
+paging with complete native CSV, and stale-value clearing/failure/recovery.
+Hub lifecycle coverage verifies the original guide is restored after disposal.
+
+The live probe and value sampler below were run before and after with
+`MEDSHIELD_QA_WIDTHS=1440,1024,824,390`. All 36 after measurements have zero page
+overflow and all 12 standard value groups match. A separate external sampler
+matches nine newer-panel groups, including the full stock-policy CSV. Its first
+console label said ten groups; the JSON and comparison receipt establish nine.
+Frontend types, lint and generated CSV binding checks pass. The first header
+fixture run retained one obsolete section-order failure; the corrected assertion
+checks validation, supporting sales, then historical research.
+
+The live group `step3-accessibility-live.spec.ts`,
+`step3-visual-acceptance.spec.ts`, and `predictive-research-live.spec.ts` has nine
+distinct passing cases across the full run (eight passes) and the focused
+Forecast retry (one pass). The first Forecast assertion selected its nested
+external guide as well; it now targets `data-analytics-reading="forecast"`.
+All 27 default accessibility observations, three expanded Planning observations,
+six expanded research observations and 27 settled visual captures have zero
+automated violations. Browser-only 503/network recovery checks also pass; they
+do not simulate an actual warehouse outage or hosted recovery.
+
+Evidence and initial attempts are outside Git in the local temporary folder
+`medshield-ui-continuation-20261114-7e0ef3dd`. Those presentation checks do not
+establish a hosted release or user acceptance; production artifact verification
+is recorded in the follow-up above. See
+[current presentation evidence](CURRENT_STATE.md#dashboard-header-and-supporting-details--14-november-2026).
+
 ## Dashboard presentation QA — 10 November 2026
 
 Run the live probe and value sample from `frontend/` with the configured
@@ -2859,6 +3131,7 @@ separate from executed passes. Do not build into `.next` while `next dev` is run
 ## Earlier verification records
 
 # Testing
+
 
 ## Delivery-area analytics — 2 November 2026
 

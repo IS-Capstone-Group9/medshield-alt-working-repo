@@ -1,0 +1,7 @@
+{
+  "browser_inventory": [],
+  "exact_error": "Local browser use is disabled in Work settings",
+  "scope": "Fresh cua.getState after continuation; no bypass or OS/browser fallback",
+  "pending_tab": "Agent-created tab6 last observed after source creation; not inspected/closed after refusal; platform cleanup not independently verified",
+  "sidebar_final_native_acceptance": "NOT VERIFIED"
+}

@@ -1,0 +1,175 @@
+
+Running 17 tests using 1 worker
+
+(node:19176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\dashboard-filter-placement.spec.ts:31:1 › filters belong above dashboard content and retain period and navigation behavior (3.2s)
+  ok  2 [chromium] › e2e\dashboard-filter-placement.spec.ts:65:1 › overview calendar and trend retain observed values, negative sales and missing profit (1.4s)
+  ok  3 [chromium] › e2e\dashboard-filter-placement.spec.ts:95:1 › filter card fits a narrow screen including custom dates (1.3s)
+  ok  4 [chromium] › e2e\dashboard-filter-placement.spec.ts:135:1 › 108 filter combinations preserve selected dates, real totals and prior-year overlays (5.8s)
+  ok  5 [chromium] › e2e\dashboard-filter-placement.spec.ts:166:1 › all recorded dates and monthly/yearly grouping remain independent of data range (1.9s)
+  ok  6 [chromium] › e2e\dashboard-filter-placement.spec.ts:184:1 › custom dates honor permanent study bounds and reject invalid dates visibly (1.8s)
+  ok  7 [chromium] › e2e\dashboard-filter-placement.spec.ts:207:1 › filter export, visible date summary and chart use the same six recorded months (2.1s)
+  ok  8 [chromium] › e2e\dashboard-filter-placement.spec.ts:224:1 › cross-year comparisons keep every selected month and entering Custom cannot escape study bounds (1.8s)
+  ok  9 [chromium] › e2e\dashboard-filter-placement.spec.ts:238:1 › comparison only appears where supported and empty buyers keep the company date anchor (2.2s)
+  ok 10 [chromium] › e2e\dashboard-filter-placement.spec.ts:256:1 › study cutoff stays fixed while all available years accepts future recorded years (1.6s)
+  ok 11 [chromium] › e2e\sector-overview.spec.ts:33:1 › dense monthly comparison hides repetitive markers and retains isolated observations (2.0s)
+  x  12 [chromium] › e2e\sector-overview.spec.ts:61:1 › 2017–September 2026 study label, sector totals and matching margin denominator remain coherent (1.2s)
+(node:24728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 [chromium] › e2e\sector-overview.spec.ts:98:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values (6.7s)
+(node:25284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 14 [chromium] › e2e\sector-overview.spec.ts:111:1 › exact-date and matched annual overlays keep sector and matching margin basis (2.0s)
+  ok 15 [chromium] › e2e\sector-overview.spec.ts:121:1 › comparison retains sector in inspection and clears stale results on failure before same-scope retry (2.5s)
+  x  16 [chromium] › e2e\sector-overview.spec.ts:178:1 › one graph follows all buyer selections and preserves the filter on measure changes (5.8s)
+(node:24784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 [chromium] › e2e\sector-overview.spec.ts:205:1 › single graph retains date overlays, full history and responsive filter placement (2.1s)
+
+
+  1) [chromium] › e2e\sector-overview.spec.ts:61:1 › 2017–September 2026 study label, sector totals and matching margin denominator remain coherent 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 9
+    Received: 10
+
+      62 |   await expect(page.locator('#overviewHistoryView')).toHaveCount(0)
+      63 |   await expect(page.locator('#overviewStudyPeriod')).toHaveText('Study · Jan 2017–Sep 2026 (partial 2026)')
+    > 64 |   expect(await page.locator('#overviewTrendValues tbody tr').count()).toBe(9)
+         |                                                                       ^
+      65 |   await expect(page.locator('#overviewTrendValues')).toContainText('2018')
+      66 |   await expect(page.locator('#overviewSectorControls')).toContainText('Quezon and Batangas currently map to Private')
+      67 |   await expect(page.locator('#overviewSectorControls')).toContainText('Totals use the client-provided sales records')
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sector-overview.spec.ts:64:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\system_first_20261102\filters\browser-final\sector-overview-2017–Septe-4760e-denominator-remain-coherent-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser-final\sector-overview-2017–Septe-4760e-denominator-remain-coherent-chromium\error-context.md
+
+  2) [chromium] › e2e\sector-overview.spec.ts:98:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#kpiOverviewTotalRevenue')
+    Expected: "No observations"
+    Received: "₱40"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for locator('#kpiOverviewTotalRevenue')
+        14 × locator resolved to <div class="kpi-value" id="kpiOverviewTotalRevenue">₱40</div>
+           - unexpected value "₱40"
+
+
+       98 | test('missing buyer scope stays unavailable while observed zero and negative sales remain values',async({page})=>{
+       99 |   await page.evaluate(()=>{const app=window as any;app.setDescriptivePeriod('custom');app.setCustomDateRange('2018-01-01','2018-12-31');app.setDescriptiveGranularity('yearly')})
+    > 100 |   await expect(page.locator('#kpiOverviewTotalRevenue')).toHaveText('No observations')
+          |                                                          ^
+      101 |   await expect(page.locator('#overviewObservationCoverageNote')).toContainText('12 months without sales records')
+      102 |   expect(await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('overviewBaselineChart')).data.datasets[0].data)).toEqual([null])
+      103 |   await page.evaluate(()=>(window as any).setDescriptivePeriod('all'))
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sector-overview.spec.ts:100:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\system_first_20261102\filters\browser-final\sector-overview-missing-bu-3860a-egative-sales-remain-values-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser-final\sector-overview-missing-bu-3860a-egative-sales-remain-values-chromium\error-context.md
+
+  3) [chromium] › e2e\sector-overview.spec.ts:178:1 › one graph follows all buyer selections and preserves the filter on measure changes 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('#overviewBuyerSector')
+    Expected: "Government"
+    Received: "All"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" with timeout 5000ms
+      - waiting for locator('#overviewBuyerSector')
+        13 × locator resolved to <select id="overviewBuyerSector">…</select>
+           - unexpected value "All"
+
+
+      177 |
+      178 | test('one graph follows all buyer selections and preserves the filter on measure changes',async({page})=>{
+    > 179 |   await expect(page.locator('#overviewBuyerSector')).toHaveValue('Government')
+          |                                                      ^
+      180 |   await expect(page.locator('#overviewBuyerSector option')).toHaveText(['All sectors','Government','Private','Internal'])
+      181 |   await expect(page.locator('#overviewTrendPanels canvas')).toHaveCount(1)
+      182 |   await expect(page.locator('#page-overview > #overviewSectorControls')).toHaveCount(0)
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sector-overview.spec.ts:179:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\system_first_20261102\filters\browser-final\sector-overview-one-graph--c02cd-e-filter-on-measure-changes-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser-final\sector-overview-one-graph--c02cd-e-filter-on-measure-changes-chromium\error-context.md
+
+  4) [chromium] › e2e\sector-overview.spec.ts:205:1 › single graph retains date overlays, full history and responsive filter placement 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+      Array [
+        Array [
+          200,
+    -     100,
+    +     90,
+        ],
+        Array [
+    -     null,
+    -     100,
+    +     50,
+    +     150,
+        ],
+        Array [
+          20,
+    -     -10,
+    +     -12,
+        ],
+        Array [
+    -     null,
+    -     20,
+    +     10,
+    +     25,
+        ],
+      ]
+
+      209 |   await expect(page.locator('#overviewTrendMeasureSelect')).toBeDisabled()
+      210 |   await page.evaluate(()=>{const app=window as any;app.setCustomDateRange('2025-01-01','2025-12-31');app.setDescriptiveGranularity('monthly');app.setDescriptiveComparisonMode('yoy')})
+    > 211 |   expect((await read()).map((values:unknown[])=>values.slice(0,2))).toEqual([[200,100],[null,100],[20,-10],[null,20]])
+          |                                                                     ^
+      212 |   await page.evaluate(()=>(window as any).setDescriptiveGranularity('yearly'))
+      213 |   expect(await read()).toEqual([[100],[100],[-10],[20]])
+      214 |   await expect(page.locator('#overviewSelectedTrendValues')).toContainText('Prior sales')
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sector-overview.spec.ts:211:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\system_first_20261102\filters\browser-final\sector-overview-single-gra-ef86d-responsive-filter-placement-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser-final\sector-overview-single-gra-ef86d-responsive-filter-placement-chromium\error-context.md
+
+  4 failed
+    [chromium] › e2e\sector-overview.spec.ts:61:1 › 2017–September 2026 study label, sector totals and matching margin denominator remain coherent 
+    [chromium] › e2e\sector-overview.spec.ts:98:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values 
+    [chromium] › e2e\sector-overview.spec.ts:178:1 › one graph follows all buyer selections and preserves the filter on measure changes 
+    [chromium] › e2e\sector-overview.spec.ts:205:1 › single graph retains date overlays, full history and responsive filter placement 
+  13 passed (1.0m)

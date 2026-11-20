@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "classification": "entered_unverified_operating_snapshot",
+  "as_of": "2026-10-29",
+  "input_reference": "Synthetic QA ledger",
+  "checksum": "test-source",
+  "scope": {
+    "sector": "All",
+    "territory": "all"
+  },
+  "products": [
+    {
+      "product": "Synthetic A",
+      "unit_label": "entered units",
+      "stock_total": 12,
+      "protected_reserve": 1,
+      "batches": [
+        {
+          "batch_id": "released",
+          "units": 5,
+          "received_on": "2026-10-01",
+          "expires_on": "2026-11-01",
+          "disposition": "released"
+        },
+        {
+          "batch_id": "expired",
+          "units": 4,
+          "received_on": "2026-10-01",
+          "expires_on": "2026-10-29",
+          "disposition": "released"
+        },
+        {
+          "batch_id": "held",
+          "units": 3,
+          "received_on": "2026-10-01",
+          "expires_on": "2026-12-01",
+          "disposition": "quarantined"
+        }
+      ],
+      "receipts": [
+        {
+          "receipt_id": "R1",
+          "units": 7,
+          "expected_on": "2026-10-30",
+          "expires_on": "2027-01-01"
+        }
+      ]
+    }
+  ]
+}

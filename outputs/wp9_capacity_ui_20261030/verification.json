@@ -1,0 +1,8 @@
+{
+  "status": "PASS_CAPACITY_UI_API_CSV_INDEPENDENT_RECONCILIATION",
+  "checks": 47,
+  "compiled_cases": 33,
+  "native_browser_verified": false,
+  "physical_capacity_verified": false,
+  "full_wp9_complete": false
+}

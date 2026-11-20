@@ -1,0 +1,30 @@
+test_absent_group_is_explicit_additive_subset_only (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_absent_group_is_explicit_additive_subset_only) ... ok
+test_absent_ineligible_subset_zero_is_not_unknown_company_month (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_absent_ineligible_subset_zero_is_not_unknown_company_month) ... ok
+test_inner_cutoff_losses_selection_and_linear_control (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_inner_cutoff_losses_selection_and_linear_control) ... ok
+test_invalid_calendar_or_recipe_fails_without_fallback (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_invalid_calendar_or_recipe_fails_without_fallback) ... ok
+test_no_future_label_or_value_changes_origin_prediction (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_no_future_label_or_value_changes_origin_prediction) ... ok
+test_null_blank_and_literal_labels_do_not_merge (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_null_blank_and_literal_labels_do_not_merge) ... ok
+test_registration_exclusive_and_partial_execution_refused (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_registration_exclusive_and_partial_execution_refused) ... ERROR
+test_signed_duplicate_conservation_and_no_overlap (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_signed_duplicate_conservation_and_no_overlap) ... ok
+test_wrong_source_counts_or_amounts_are_not_model_inputs (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_wrong_source_counts_or_amounts_are_not_model_inputs) ... ok
+
+======================================================================
+ERROR: test_registration_exclusive_and_partial_execution_refused (services.tests.test_grouped_sales_forecast.GroupedForecastTests.test_registration_exclusive_and_partial_execution_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\tests\test_grouped_sales_forecast.py", line 134, in test_registration_exclusive_and_partial_execution_refused
+    runner.register(source,groups,reference,out)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\analytics_service\jobs\run_grouped_sales_forecast.py", line 45, in register
+    load(source_path, group_path, reference_path, spec)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\analytics_service\jobs\run_grouped_sales_forecast.py", line 39, in load
+    panel = grouped.reconcile(capture, source, spec['training_start'])
+  File "C:\Users\Adrian\projects\medshield-dss-migration-20261030\services\analytics_service\predictive\grouped_sales_forecast.py", line 53, in reconcile
+    raise ValueError('Grouped capture source/version/receipt differs from company target')
+ValueError: Grouped capture source/version/receipt differs from company target
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.094s
+
+FAILED (errors=1)

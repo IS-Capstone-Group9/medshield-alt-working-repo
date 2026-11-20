@@ -1,0 +1,7 @@
+{
+  "status": "RETAINED_DOCUMENT_CHECK_FAILURE",
+  "failed_action": "First verify.py execution checked historical links outside the new section",
+  "missing_existing_link": "outputs/process_completion_20261025/README.md",
+  "document_section": "Latest system handoff \u2014 25 October 2026",
+  "recovery": "Narrow verification to newly assigned current plan section and closeout README. Historical text preserved. No current link or acceptance condition omitted."
+}

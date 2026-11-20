@@ -1,0 +1,1 @@
+{"status": "PASS_NATIVE_DOWNLOADED_CAPACITY_AND_BOARD_RECORDS", "checks": 151, "dated_reviews": 3, "ordinary_csvs": 2, "decision_board_rows": 18, "real_operating_inputs": false, "client_acceptance": false}

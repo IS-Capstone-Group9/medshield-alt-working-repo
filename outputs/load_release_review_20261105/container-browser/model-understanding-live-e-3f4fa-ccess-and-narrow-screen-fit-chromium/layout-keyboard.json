@@ -1,0 +1,176 @@
+{
+  "source": "existing authenticated gateway/Gold",
+  "records": [
+    {
+      "tab": "products",
+      "selector": "[data-abc-understandingbox]",
+      "width": 1440,
+      "client": 1090,
+      "content": 1090,
+      "doc": 1440,
+      "viewport": 1440,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "[data-tournament-understandingbox]",
+      "width": 1440,
+      "client": 1090,
+      "content": 1090,
+      "doc": 1440,
+      "viewport": 1440,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "#unitResearchUnderstandingBox",
+      "width": 1440,
+      "client": 1090,
+      "content": 1090,
+      "doc": 1440,
+      "viewport": 1440,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "products",
+      "selector": "[data-abc-understandingbox]",
+      "width": 824,
+      "client": 722,
+      "content": 722,
+      "doc": 824,
+      "viewport": 824,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "[data-tournament-understandingbox]",
+      "width": 824,
+      "client": 722,
+      "content": 722,
+      "doc": 824,
+      "viewport": 824,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "#unitResearchUnderstandingBox",
+      "width": 824,
+      "client": 722,
+      "content": 722,
+      "doc": 824,
+      "viewport": 824,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "products",
+      "selector": "[data-abc-understandingbox]",
+      "width": 390,
+      "client": 336,
+      "content": 336,
+      "doc": 390,
+      "viewport": 390,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "[data-tournament-understandingbox]",
+      "width": 390,
+      "client": 336,
+      "content": 336,
+      "doc": 390,
+      "viewport": 390,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "#unitResearchUnderstandingBox",
+      "width": 390,
+      "client": 336,
+      "content": 336,
+      "doc": 390,
+      "viewport": 390,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "products",
+      "selector": "[data-abc-understandingbox]",
+      "width": 320,
+      "client": 266,
+      "content": 266,
+      "doc": 320,
+      "viewport": 320,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "[data-tournament-understandingbox]",
+      "width": 320,
+      "client": 266,
+      "content": 266,
+      "doc": 320,
+      "viewport": 320,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "forecast",
+      "selector": "#unitResearchUnderstandingBox",
+      "width": 320,
+      "client": 266,
+      "content": 266,
+      "doc": 320,
+      "viewport": 320,
+      "keyboard_open": true,
+      "zoom_scope": "normal CSS viewport"
+    },
+    {
+      "tab": "products",
+      "selector": "[data-abc-understandingbox]",
+      "width": 720,
+      "client": 626,
+      "content": 626,
+      "doc": 720,
+      "viewport": 720,
+      "keyboard_open": true,
+      "zoom_scope": "200% equivalent CSS viewport reflow; native browser zoom not asserted"
+    },
+    {
+      "tab": "forecast",
+      "selector": "[data-tournament-understandingbox]",
+      "width": 720,
+      "client": 626,
+      "content": 626,
+      "doc": 720,
+      "viewport": 720,
+      "keyboard_open": true,
+      "zoom_scope": "200% equivalent CSS viewport reflow; native browser zoom not asserted"
+    },
+    {
+      "tab": "forecast",
+      "selector": "#unitResearchUnderstandingBox",
+      "width": 720,
+      "client": 626,
+      "content": 626,
+      "doc": 720,
+      "viewport": 720,
+      "keyboard_open": true,
+      "zoom_scope": "200% equivalent CSS viewport reflow; native browser zoom not asserted"
+    }
+  ],
+  "metric_assertions": [
+    "current ABC macro-F1 and unevaluated challenger",
+    "current tournament selected group MAE",
+    "selected unit baseline MAE"
+  ],
+  "actual_client_comprehension_measured": false
+}

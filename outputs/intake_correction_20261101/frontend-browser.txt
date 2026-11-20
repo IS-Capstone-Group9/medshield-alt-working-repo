@@ -1,0 +1,18 @@
+
+Running 9 tests using 1 worker
+
+(node:8456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\sales-intake.spec.ts:60:1 › correction preview replaces the scoped row set and exports only validated review controls (2.8s)
+  ok 2 [chromium] › e2e\sales-intake.spec.ts:96:1 › correction review rejects approval, raw fields, changed identity and inconsistent accounting; recovers after outage (1.5s)
+  ok 3 [chromium] › e2e\sales-intake.spec.ts:141:1 › correction inputs reject unasserted or identical candidates and pending source invalidation cannot restore preview (722ms)
+  ok 4 [chromium] › e2e\sales-intake.spec.ts:166:1 › source invalidation clears review state without cancelling an explicit pending submission (488ms)
+  ok 5 [chromium] › e2e\sales-intake.spec.ts:190:1 › candidate submission, retry, status, reports and manual resume preserve publication boundary (780ms)
+  ok 6 [chromium] › e2e\sales-intake.spec.ts:234:1 › unconfigured intake, invalid file, provider outage and malformed report clear results (725ms)
+  ok 7 [chromium] › e2e\sales-intake.spec.ts:270:1 › pending disposal cannot mutate or download and duplicate installation is cleaned up (387ms)
+  ok 8 [chromium] › e2e\sales-intake.spec.ts:287:34 › keyboard and layout at 1280px (541ms)
+  ok 9 [chromium] › e2e\sales-intake.spec.ts:287:34 › keyboard and layout at 390px (503ms)
+
+  9 passed (13.8s)

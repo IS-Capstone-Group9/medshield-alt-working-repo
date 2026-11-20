@@ -1,0 +1,122 @@
+{
+  "started_at": "2026-11-05T09:15:32.607Z",
+  "clients": 2,
+  "rounds": [
+    {
+      "round": 1,
+      "phase": "cold shared catalog load",
+      "records": [
+        {
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 80647,
+          "rows": 40171,
+          "timing": "app;dur=79361.063, warehouse;dur=209772.605, queue;dur=5.578, statements;desc=\"24\", cachehit;desc=\"0\", cachemiss;desc=\"24\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 81996,
+          "rows": 40171,
+          "timing": "app;dur=79854.431, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 2142,
+          "rows": 40171,
+          "timing": "app;dur=852.214, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 3484,
+          "rows": 40171,
+          "timing": "app;dur=1426.609, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 3014,
+          "rows": 40171,
+          "timing": "app;dur=1096.527, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 1720,
+          "rows": 40171,
+          "timing": "app;dur=427.693, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 2770,
+          "rows": 40171,
+          "timing": "app;dur=956.139, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 1514,
+          "rows": 40171,
+          "timing": "app;dur=382.576, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "phase": "warm catalog reads",
+      "records": [
+        {
+          "client": 0,
+          "status": 200,
+          "elapsed_ms": 1588,
+          "rows": 40171,
+          "timing": "app;dur=294.457, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        },
+        {
+          "client": 1,
+          "status": 200,
+          "elapsed_ms": 2833,
+          "rows": 40171,
+          "timing": "app;dur=939.921, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd"
+        }
+      ]
+    }
+  ],
+  "acceptance": "All ten authenticated catalog reads return 200, exact pinned record count and identical ordered-row checksum; anonymous read 401. Latencies measured without inventing a business SLA.",
+  "anonymous_status": 401,
+  "status": "PASS_BOUNDED_TWO_CLIENT_READS",
+  "limitations": "Ten requests using one authenticated test identity, two concurrent clients, one local gateway; no target SLA, sustained capacity or distinct-role concurrency claim.",
+  "owned_gateway_stopped": true,
+  "finished_at": "2026-11-05T09:17:12.526Z"
+}

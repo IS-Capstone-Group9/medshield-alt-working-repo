@@ -1,0 +1,190 @@
+[
+  {
+    "width": 1440,
+    "id": "products",
+    "expanded": 10,
+    "regions": 3,
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "id": "forecast",
+    "expanded": 22,
+    "regions": 4,
+    "violations": []
+  },
+  {
+    "width": 824,
+    "id": "products",
+    "expanded": 25,
+    "regions": 3,
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "nodes": [
+          {
+            "target": [
+              "tr:nth-child(1) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(2) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(3) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(4) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(5) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(6) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(7) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(8) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(9) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(10) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(11) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(12) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(13) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(14) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(15) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(16) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(17) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(18) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(19) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          },
+          {
+            "target": [
+              "tr:nth-child(20) > td[data-label=\"Details\"] > .product-catalog-evidence[open=\"\"] > dl"
+            ],
+            "html": "<dl>",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "width": 824,
+    "id": "forecast",
+    "expanded": 2,
+    "regions": 4,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "id": "products",
+    "expanded": 25,
+    "regions": 3,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "id": "forecast",
+    "expanded": 0,
+    "regions": 4,
+    "violations": []
+  }
+]

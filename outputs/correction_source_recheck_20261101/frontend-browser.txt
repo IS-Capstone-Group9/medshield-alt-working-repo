@@ -1,0 +1,22 @@
+
+Running 13 tests using 1 worker
+
+(node:4272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\sales-intake.spec.ts:65:1 › candidate evidence recheck exports a separate point-in-time receipt without modifying the correction review (2.9s)
+  ok  2 [chromium] › e2e\sales-intake.spec.ts:99:1 › source recheck rejects drift, malformed scope/hash/approval/date and safely recovers (2.1s)
+  ok  3 [chromium] › e2e\sales-intake.spec.ts:139:59 › pending source recheck cannot restore a receipt after source reload (669ms)
+  ok  4 [chromium] › e2e\sales-intake.spec.ts:139:59 › pending source recheck cannot restore a receipt after disposal (659ms)
+  ok  5 [chromium] › e2e\sales-intake.spec.ts:165:1 › correction preview replaces the scoped row set and exports only validated review controls (1.0s)
+  ok  6 [chromium] › e2e\sales-intake.spec.ts:201:1 › correction review rejects approval, raw fields, changed identity and inconsistent accounting; recovers after outage (1.4s)
+  ok  7 [chromium] › e2e\sales-intake.spec.ts:246:1 › correction inputs reject unasserted or identical candidates and pending source invalidation cannot restore preview (701ms)
+  ok  8 [chromium] › e2e\sales-intake.spec.ts:271:1 › source invalidation clears review state without cancelling an explicit pending submission (442ms)
+  ok  9 [chromium] › e2e\sales-intake.spec.ts:295:1 › candidate submission, retry, status, reports and manual resume preserve publication boundary (766ms)
+  ok 10 [chromium] › e2e\sales-intake.spec.ts:339:1 › unconfigured intake, invalid file, provider outage and malformed report clear results (727ms)
+  ok 11 [chromium] › e2e\sales-intake.spec.ts:375:1 › pending disposal cannot mutate or download and duplicate installation is cleaned up (392ms)
+  ok 12 [chromium] › e2e\sales-intake.spec.ts:392:34 › keyboard and layout at 1280px (530ms)
+  ok 13 [chromium] › e2e\sales-intake.spec.ts:392:34 › keyboard and layout at 390px (457ms)
+
+  13 passed (18.7s)

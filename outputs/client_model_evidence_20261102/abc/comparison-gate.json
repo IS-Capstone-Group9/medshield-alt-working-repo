@@ -1,0 +1,10 @@
+{
+  "gate": "new_retrospective_comparison_gate_only",
+  "stage": "development_validation",
+  "best_baseline": "prior_abc",
+  "eligible_research_candidate": false,
+  "rule": "macro-F1 gain >=0.02 and A recall not lower than best validation baseline",
+  "original_selected_model": "prior_abc",
+  "automatic_promotion": false,
+  "activation_allowed": false
+}

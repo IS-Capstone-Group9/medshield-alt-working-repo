@@ -1,0 +1,20 @@
+{
+  "primary_role": "Data Analyst",
+  "steering": "Keep local; continue historical data/model validation",
+  "scope": "Read-only API captures, aggregate source review, independent arithmetic and local evidence/docs",
+  "acceptance": [
+    "Unique source ingestion keys and signed eligible financial conservation",
+    "Explicit absent periods, negative adjustments, source-review and SKU/unit limitations",
+    "551 historical score rows reconciled independently; fresh served groups matched",
+    "Origin/lead checks, origin-only baseline/MASE scale reconstruction",
+    "Frozen model choices and approval boundaries preserved"
+  ],
+  "tolerances": {
+    "forecast": "max(1e-7 absolute, 1e-12 relative)",
+    "classification": "1e-12",
+    "financial": "exact decimal micros"
+  },
+  "new_fits": 0,
+  "future_outcomes": false,
+  "runtime_fallback": false
+}

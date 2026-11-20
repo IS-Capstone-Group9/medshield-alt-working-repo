@@ -1,0 +1,5 @@
+# WP2 partial financial priority and readiness — 30 October 2026
+
+This packet recomputes financial ABC from the source-hashed inherited Gold capture. It does not duplicate the raw source, publish models, infer accounts or convert units. T2.0 supplies every recorded-label classification; T2.1 explicitly leaves XYZ unavailable; T2.2 contains full-history contributors and exact company-calendar matched 2025/2026 declines. Product absence means no recorded rows in this capture, not zero demand or stockout. T2.3/T2.4 retain missing account/unit inputs and historical mapping limitations. F2.1 describes positive product net contribution; signed negative strata remain in totals.
+
+Run `python -X utf8 outputs/wp2_product_area_account_priority_20261030/verify.py`. The separate verifier recomputes source sums, cutoff crossings, signed classes and matched-month changes with Decimal arithmetic and checks input/code/output hashes. No API/UI/export parity or complete WP2 acceptance is claimed. Next source/catalog owners supply reviewed D1/D2 mappings; engineering integrates only source-compatible reviewed candidates.

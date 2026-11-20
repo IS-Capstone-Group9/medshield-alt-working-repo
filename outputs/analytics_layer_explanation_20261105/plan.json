@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-11-05T10:45:37.246727+08:00",
+  "primary_role": "Technical Writer",
+  "review_mode": "self-review",
+  "objective": "Explain the four analytics layers, their proposed-objective alignment, verified findings and remaining acceptance gates",
+  "allowed_documents": [
+    "docs/MODEL_EXPLAINER.md",
+    "docs/ANALYTICS_TAB_OUTPUTS.md",
+    "docs/DOCUMENTATION_INDEX.md"
+  ],
+  "acceptance": [
+    "All four layers map to proposed SO1\u2013SO5 with supported scope",
+    "Numerical examples and model table agree with pinned receipts and actual score rows",
+    "Remaining evidence/approval gates have next actions and owners",
+    "Local links, unchanged runtime source and documentation hash identity checked"
+  ],
+  "application_reference": "outputs/current_integration_20261105/final/source-after.json",
+  "application_files_matched": 426,
+  "new_application_execution": false,
+  "new_model_fits": 0,
+  "commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "dirty_working_tree": true,
+  "documents_before_sha256": {
+    "docs/MODEL_EXPLAINER.md": "448038730d564b3432d8f1f8f40b0bcf33c7cda63e64dcb676d5e23c5a70b3b7",
+    "docs/ANALYTICS_TAB_OUTPUTS.md": "d606e051a80ca3b1f3ebaa3469aa1a18d907359214fc589c8844f5f6504cebb8",
+    "docs/DOCUMENTATION_INDEX.md": "d04525b1ced81f54d9c71fee81d4786867ad0bd12df11ee972a453e767825b52"
+  }
+}

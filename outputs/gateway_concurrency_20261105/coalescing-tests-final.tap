@@ -1,0 +1,285 @@
+TAP version 13
+# Subtest: hand-solvable confusion counts retain absent denominators and empty groups
+ok 1 - hand-solvable confusion counts retain absent denominators and empty groups
+  ---
+  duration_ms: 4.3663
+  ...
+# Subtest: actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+ok 2 - actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+  ---
+  duration_ms: 66.5634
+  ...
+# Subtest: source version mismatch fails closed
+ok 3 - source version mismatch fails closed
+  ---
+  duration_ms: 14.4563
+  ...
+# Subtest: source source mismatch fails closed
+ok 4 - source source mismatch fails closed
+  ---
+  duration_ms: 7.503
+  ...
+# Subtest: source approval mismatch fails closed
+ok 5 - source approval mismatch fails closed
+  ---
+  duration_ms: 7.2076
+  ...
+# Subtest: source receipt mismatch fails closed
+ok 6 - source receipt mismatch fails closed
+  ---
+  duration_ms: 10.4908
+  ...
+# Subtest: source catalog mismatch fails closed
+ok 7 - source catalog mismatch fails closed
+  ---
+  duration_ms: 9.422
+  ...
+# Subtest: missing, duplicated or changed aggregate groups and altered payload reject
+ok 8 - missing, duplicated or changed aggregate groups and altered payload reject
+  ---
+  duration_ms: 144.8064
+  ...
+# Subtest: reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+ok 9 - reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+  ---
+  duration_ms: 66.4037
+  ...
+# Subtest: actual route denies unauthenticated access, rejects filters and masks provider failures
+ok 10 - actual route denies unauthenticated access, rejects filters and masks provider failures
+  ---
+  duration_ms: 359.955
+  ...
+# Subtest: actual Product cleanup preserves marked research tables while removing illustrative tables
+ok 11 - actual Product cleanup preserves marked research tables while removing illustrative tables
+  ---
+  duration_ms: 1.6166
+  ...
+# Subtest: compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+ok 12 - compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+  ---
+  duration_ms: 1091.9514
+  ...
+# Subtest: frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+ok 13 - frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+  ---
+  duration_ms: 643.7213
+  ...
+# Subtest: only conservatively recognized reads can receive automatic SQL cancellation
+ok 14 - only conservatively recognized reads can receive automatic SQL cancellation
+  ---
+  duration_ms: 2.8604
+  ...
+# Subtest: one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+ok 15 - one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+  ---
+  duration_ms: 2.3388
+  ...
+# Subtest: caller cancellation stops a poll sleep and clears its timer
+ok 16 - caller cancellation stops a poll sleep and clears its timer
+  ---
+  duration_ms: 2.6726
+  ...
+# Subtest: shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+ok 17 - shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+  ---
+  duration_ms: 2.7335
+  ...
+# Subtest: queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+ok 18 - queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+  ---
+  duration_ms: 1.7504
+  ...
+# Subtest: actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+ok 19 - actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+  ---
+  duration_ms: 32.6649
+  ...
+# Subtest: chunk response/body processing shares the submission deadline and never cancels completed SQL
+ok 20 - chunk response/body processing shares the submission deadline and never cancels completed SQL
+  ---
+  duration_ms: 2.6033
+  ...
+# Subtest: unresponsive response body cannot exceed the deadline or retain capacity
+ok 21 - unresponsive response body cannot exceed the deadline or retain capacity
+  ---
+  duration_ms: 1.1406
+  ...
+# Subtest: all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+ok 22 - all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+  ---
+  duration_ms: 2.0323
+  ...
+# Subtest: caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+ok 23 - caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+  ---
+  duration_ms: 6.791
+  ...
+# Subtest: pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+ok 24 - pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+  ---
+  duration_ms: 2.2577
+  ...
+# Subtest: manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+ok 25 - manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+  ---
+  duration_ms: 1.945
+  ...
+# Subtest: exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+ok 26 - exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+  ---
+  duration_ms: 4.9109
+  ...
+# Subtest: HTTP disconnect leaves an already submitted mutation under its own deadline
+ok 27 - HTTP disconnect leaves an already submitted mutation under its own deadline
+  ---
+  duration_ms: 2.0071
+  ...
+# Subtest: actual shared pinned and research validation promises survive one HTTP caller leaving
+ok 28 - actual shared pinned and research validation promises survive one HTTP caller leaving
+  ---
+  duration_ms: 138.7076
+  ...
+# Subtest: explicit original adapter binds the source and cannot inherit previous financial approval
+ok 29 - explicit original adapter binds the source and cannot inherit previous financial approval
+  ---
+  duration_ms: 25.9092
+  ...
+# Subtest: original adapter rejects unknown configuration and mismatched original source without fallback
+ok 30 - original adapter rejects unknown configuration and mismatched original source without fallback
+  ---
+  duration_ms: 9.7796
+  ...
+# Subtest: overlapping HTTP readers share fresh original validation across a caller disconnect
+ok 31 - overlapping HTTP readers share fresh original validation across a caller disconnect
+  ---
+  duration_ms: 53.8407
+  ...
+# Subtest: compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+ok 32 - compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+  ---
+  duration_ms: 1.531
+  ...
+# Subtest: stored models cannot appear current under a different connected original dataset
+ok 33 - stored models cannot appear current under a different connected original dataset
+  ---
+  duration_ms: 0.5611
+  ...
+# Subtest: old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+ok 34 - old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+  ---
+  duration_ms: 19.387
+  ...
+# Subtest: actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+ok 35 - actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+  ---
+  duration_ms: 83.3771
+  ...
+# Subtest: rejects changed dataset before returning research
+ok 36 - rejects changed dataset before returning research
+  ---
+  duration_ms: 16.8188
+  ...
+# Subtest: rejects changed version before returning research
+ok 37 - rejects changed version before returning research
+  ---
+  duration_ms: 10.8787
+  ...
+# Subtest: rejects changed receipt before returning research
+ok 38 - rejects changed receipt before returning research
+  ---
+  duration_ms: 10.6654
+  ...
+# Subtest: rejects changed approval before returning research
+ok 39 - rejects changed approval before returning research
+  ---
+  duration_ms: 10.7994
+  ...
+# Subtest: rejects changed product before returning research
+ok 40 - rejects changed product before returning research
+  ---
+  duration_ms: 10.7332
+  ...
+# Subtest: rejects changed policy before returning research
+ok 41 - rejects changed policy before returning research
+  ---
+  duration_ms: 10.5928
+  ...
+# Subtest: changed monthly inputs, incomplete months, duplicate months and altered payload reject
+ok 42 - changed monthly inputs, incomplete months, duplicate months and altered payload reject
+  ---
+  duration_ms: 38.1293
+  ...
+# Subtest: reader accepts only one immutable Gold candidate and propagates unavailable sources
+ok 43 - reader accepts only one immutable Gold candidate and propagates unavailable sources
+  ---
+  duration_ms: 71.8234
+  ...
+# Subtest: actual authenticated route rejects all filters and returns safe source failure
+ok 44 - actual authenticated route rejects all filters and returns safe source failure
+  ---
+  duration_ms: 308.1899
+  ...
+# Subtest: compiled actual frontend validates gateway response and exports every stage/model/lead
+ok 45 - compiled actual frontend validates gateway response and exports every stage/model/lead
+  ---
+  duration_ms: 1858.3416
+  ...
+# Subtest: frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+ok 46 - frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+  ---
+  duration_ms: 930.4746
+  ...
+# Subtest: unit research conserves confirmed channel scope, all cases and false activation
+ok 47 - unit research conserves confirmed channel scope, all cases and false activation
+  ---
+  duration_ms: 8.8364
+  ...
+# Subtest: unit reader rejects changed version
+ok 48 - unit reader rejects changed version
+  ---
+  duration_ms: 7.092
+  ...
+# Subtest: unit reader rejects changed source
+ok 49 - unit reader rejects changed source
+  ---
+  duration_ms: 1.7757
+  ...
+# Subtest: unit reader rejects changed approval
+ok 50 - unit reader rejects changed approval
+  ---
+  duration_ms: 1.4534
+  ...
+# Subtest: unit reader rejects changed receipt
+ok 51 - unit reader rejects changed receipt
+  ---
+  duration_ms: 1.2876
+  ...
+# Subtest: unit reader rejects changed category
+ok 52 - unit reader rejects changed category
+  ---
+  duration_ms: 1.3898
+  ...
+# Subtest: changed row, duplicate/missing source evidence or changed package rejects
+ok 53 - changed row, duplicate/missing source evidence or changed package rejects
+  ---
+  duration_ms: 42.8588
+  ...
+# Subtest: actual candidate reader refuses duplicate/missing rows, wrong hash and unavailable warehouse
+ok 54 - actual candidate reader refuses duplicate/missing rows, wrong hash and unavailable warehouse
+  ---
+  duration_ms: 4.1905
+  ...
+# Subtest: actual HTTP route enforces auth and fixed scope, safe unavailability and no substitute
+ok 55 - actual HTTP route enforces auth and fixed scope, safe unavailability and no substitute
+  ---
+  duration_ms: 236.9661
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11953.366

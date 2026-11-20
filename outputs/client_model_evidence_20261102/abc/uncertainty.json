@@ -1,0 +1,98 @@
+[
+  {
+    "stage": "development_validation",
+    "candidate": "hierarchical_transition_sqrt_balance_v1",
+    "reference": "prior_abc",
+    "samples": 83,
+    "replicates": 2000,
+    "seed": 20261102,
+    "intervals": {
+      "accuracy": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "macro_f1": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "a_recall": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "scope": "Conditional exact-label case resampling only; ABC rank/year dependence and inspected outcomes prevent temporal or future-generalization confidence claims"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "candidate": "hierarchical_transition_sqrt_balance_v1",
+    "reference": "prior_abc",
+    "samples": 140,
+    "replicates": 2000,
+    "seed": 20261103,
+    "intervals": {
+      "accuracy": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "macro_f1": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "a_recall": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "scope": "Conditional exact-label case resampling only; ABC rank/year dependence and inspected outcomes prevent temporal or future-generalization confidence claims"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "candidate": "hierarchical_transition_sqrt_balance_v1",
+    "reference": "prior_abc",
+    "samples": 210,
+    "replicates": 2000,
+    "seed": 20261104,
+    "intervals": {
+      "accuracy": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "macro_f1": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "a_recall": {
+        "defined_replicates": 2000,
+        "percentile_95_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "scope": "Conditional exact-label case resampling only; ABC rank/year dependence and inspected outcomes prevent temporal or future-generalization confidence claims"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "diagnostic_comparisons": 9,
+  "matched_margin_formula": true,
+  "diagnostic_download": {
+    "filename": "medshield-matched-profit-COMPANY-all.csv",
+    "bytes": 7186,
+    "sha256": "156b1db82ea0a47d589ea741df5f7a10218284b07dc0870d07aa07408f19f86b"
+  },
+  "ledger_year": 2026,
+  "ledger_rows": 3327,
+  "net": 140199402.67000002,
+  "gross": 63478877.11000008,
+  "complete_matching_rows": true,
+  "api_ui_csv": true,
+  "ledger_download": {
+    "filename": "medshield-financial-ledger-itemized.csv",
+    "bytes": 2918924,
+    "sha256": "77882a2d957906721d4ecb66be1a83d66ab02c142c547ea330b50d8f89070eb1"
+  },
+  "no_raw_rows_retained": true
+}

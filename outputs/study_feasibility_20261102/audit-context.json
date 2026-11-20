@@ -1,0 +1,398 @@
+{
+  "captured_at": "2026-11-02T00:44:39.600898+08:00",
+  "timezone": "Asia/Manila",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "branch": "medshield/update_02",
+  "working_tree": "dirty; existing changes preserved; hashes capture state after initial read-only inspection",
+  "existing_changed_source_files": [
+    {
+      "status": " M",
+      "path": "backend/src/server.ts",
+      "sha256": "35854fddb9fab40a4e82d6c6d653999ffbc4c244ead6f2f1e51743a98b8a5a85"
+    },
+    {
+      "status": " M",
+      "path": "backend/tests/fixtures/role-gateway-fixture.cjs",
+      "sha256": "2ded95a4ecd33d3178b24b44656a6f3d27658c4d61d07706d6cf9ab71d159723"
+    },
+    {
+      "status": " M",
+      "path": "backend/tests/role-matrix.test.ts",
+      "sha256": "7431569e686c85f25a73b4a76e7886100b633790822d0af72c94fcb55b745a1d"
+    },
+    {
+      "status": " M",
+      "path": "databricks_updated_2/README.md",
+      "sha256": "917560c429f19fada87abb188a6662a9637764d12fa0ef148b524f5d7786ffbc"
+    },
+    {
+      "status": " M",
+      "path": "docs/API.md",
+      "sha256": "4f71c2ae0b32768904f53ab7d36ededd12c1320cd136432d06662906c2a0ba7b"
+    },
+    {
+      "status": " M",
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "b87cae2be9949cecec07420a692d17edf71cb7d81ebd1af0ef8fac704d491ba6"
+    },
+    {
+      "status": " M",
+      "path": "docs/DATABASE.md",
+      "sha256": "2f05e07a91c7d86066787930a05e1c3ffb9e463c0a2b762a9dd62de528a7e4ad"
+    },
+    {
+      "status": " M",
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "75d5fa440e7d1f44a24d4f9f33402d0485effee576c3d97d12f6c7903a8c90cb"
+    },
+    {
+      "status": " M",
+      "path": "docs/DESCRIPTIVE_ANALYTICS_LOGIC.md",
+      "sha256": "961b82132de0db943958883dd111f651cc711189d4e4455314977bda75e032e3"
+    },
+    {
+      "status": " M",
+      "path": "docs/DOCUMENTATION_INDEX.md",
+      "sha256": "06d4ea0e9688d3d08d6165fa60f167dd1787dd10bdd24bc211d1cc8b6920d5a6"
+    },
+    {
+      "status": " M",
+      "path": "docs/OBJECTIVE_EVIDENCE_REGISTER.md",
+      "sha256": "9c621cfdd565e6481bc7a9a99208c66e1abf102ac00b6d2803103bc0279aae43"
+    },
+    {
+      "status": " M",
+      "path": "docs/PREDICTIVE_OPERATIONS.md",
+      "sha256": "f8cae3e17303de37d9f5449e54ded3560c7db2e3f4927da1d3c738cf6db00aa9"
+    },
+    {
+      "status": " M",
+      "path": "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md",
+      "sha256": "3527b6f822518a5ff631a2b1094f459ee82ea19b053dbfa0e603dcbcab6a86d6"
+    },
+    {
+      "status": " M",
+      "path": "docs/SECURITY.md",
+      "sha256": "fd1ca0bbc47fa2ab31ee17959fc9f3a3d850b4783fe691eee88358c3d46b987e"
+    },
+    {
+      "status": " M",
+      "path": "docs/TESTING.md",
+      "sha256": "d7f4348e10a4822abc5c160dc8e3b7623f95f75cce1d11d4a25ac65f9f9ad77f"
+    },
+    {
+      "status": " M",
+      "path": "frontend/app/overrides.css",
+      "sha256": "090add9c4e6fb3dbe83e9fed69f122f044847447e9f66966fb17a1c7bbd382ba"
+    },
+    {
+      "status": " M",
+      "path": "frontend/e2e/dashboard-navigation-contracts.cjs",
+      "sha256": "747fb0a6d66d49295e101684d0c1a08763153e42e8606bc30d08d51e4bd1796c"
+    },
+    {
+      "status": " M",
+      "path": "frontend/e2e/qa-remediation-live.spec.ts",
+      "sha256": "35d0b3f190bfd86a2dc7e23de4554b454f575dc03db8f090f1537408f0f21a7b"
+    },
+    {
+      "status": " M",
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "sha256": "22d527db21509309bf4efdc4bcba12b89278178ddfc5783ddc6f9af209ae3144"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/abc-research-panel.ts",
+      "sha256": "c32e48ddd80ec88389a4bb6c93caa9a46bc6c08884821e3c6f3a1b7fea23db9d"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/dashboard-filter-panel.ts",
+      "sha256": "def9c721293376417bb0c7180beccf4686a593a3d7556e48bdfcedb0c0b269ac"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/dashboard-interactions.ts",
+      "sha256": "247ad61c9596d6c49e6709912ff36f04b82b1ee639431c0d90abb0b6d0a5db9b"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/dashboard-markup.ts",
+      "sha256": "68432c07df00e6e751eb274e945d2f3620986203299f1f142068e84f2a98d261"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/dashboard-navigation-runtime.ts",
+      "sha256": "edf8e3b010ddd859f56c6c5a1733252a0ad9d98f39c005a86331195dad31ce9c"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "26076f453b9d0d8a7eebd1650529a086e0c0dd10c47d6894ea266b57eebf9a81"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/external-regression-runtime.ts",
+      "sha256": "8478c1ed217fa7a964c299ba59b48bc1139ff0cd8da8e97e4301014626bf3c8b"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/forecast-validation-runtime.ts",
+      "sha256": "79ff2a726271e9dde7c0e74535b1d47d72de8de13c6e9ea42e818d8017fc6b4e"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/overview-analytics-runtime.ts",
+      "sha256": "ecd7e7e509a67b4e52a0b7562e3bd41030ca21ebca69b1ab63be9ca21699902a"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/prescriptive-planning-runtime.ts",
+      "sha256": "60804a693dde9360db434a39c0040e44976b39f563057ddedf3fa69376181854"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/regional-forecast-research.ts",
+      "sha256": "619ae608d968f11c766e86b12d01444bbad710b42edcedb4cc3901355de39455"
+    },
+    {
+      "status": " M",
+      "path": "frontend/services/api/tournament-research.ts",
+      "sha256": "16ae5a81c1c51dc583c6bdeedb4a6ba1edf00130decdcb302f6a6fa08ce33b19"
+    },
+    {
+      "status": "??",
+      "path": "backend/scripts/extract-forecast-categories.ts",
+      "sha256": "376df17df7d52b8a1c8a2cf8dc6dca6dcb56c2fc4757eb392923461c0a5fac6f"
+    },
+    {
+      "status": "??",
+      "path": "backend/scripts/verify-intake-correction.ts",
+      "sha256": "1d986995067315d84f609d6b5b4a4aaae07ac011649c8a4beb0ea7826418a367"
+    },
+    {
+      "status": "??",
+      "path": "backend/src/correctionReviewIntegrity.ts",
+      "sha256": "7420a84e35bf0d7a84b973c91f24f939f0a8df61f262f9829a5e2d565386378c"
+    },
+    {
+      "status": "??",
+      "path": "backend/src/intakeCorrection.ts",
+      "sha256": "c526332a83be33de2a7e0db053828d486bfb22a7534451a00210016d5d55d476"
+    },
+    {
+      "status": "??",
+      "path": "backend/src/salesIngestion.ts",
+      "sha256": "f60846bd70ee9ac76b56ceef90d7f92fccb81b809c7fc473a692f4c868e82736"
+    },
+    {
+      "status": "??",
+      "path": "backend/src/salesIngestionRoutes.ts",
+      "sha256": "18ff66d05571b52aaea8af7a948ece3106d2cb6dd2ba58fcc3eb12761f0d2185"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/correction-review-integrity.test.ts",
+      "sha256": "2736b0655e497d728e2e024b26bf0b60d8191051015222204c3029511b0be08c"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/intake-correction.test.ts",
+      "sha256": "303931dd38f50d565037c2094e154238b8cb9b236420145122047cdbbfd5f940"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/sales-ingestion-pipeline.test.ts",
+      "sha256": "bede77040123302924592ab4507c4ef01e585bdb289e71540a1f16d4a07c0263"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/sales-ingestion.test.ts",
+      "sha256": "760c8cb165c077c35d9f2e8371f3e7c5d063f42c96e962636ecdb56471321cb1"
+    },
+    {
+      "status": "??",
+      "path": "backend/tests/step4-session-expiry.test.ts",
+      "sha256": "75b39ba7d7bc91c6e300083493f9501c4bc0f016d2623bd337e9f7c502ff5d78"
+    },
+    {
+      "status": "??",
+      "path": "databricks_updated_2/medshield_project/controlled_sales_intake.py",
+      "sha256": "623054e6b465d2fd2b4ad07d883f970a59e095df78aa55df914284bec6ecb321"
+    },
+    {
+      "status": "??",
+      "path": "databricks_updated_2/medshield_project/tests/test_controlled_sales_intake.py",
+      "sha256": "a655716b99dff7d4f1bd5871ee86fb174a732b96b3c9e16f29a564244f95c924"
+    },
+    {
+      "status": "??",
+      "path": "docs/CONTROLLED_SALES_INTAKE.md",
+      "sha256": "89026958b865661ef79e775a0d685487f618088e95b02e6270b654ea52cd2b09"
+    },
+    {
+      "status": "??",
+      "path": "frontend/e2e/overview-analytics-sections.spec.ts",
+      "sha256": "6c8167c892e7982bf1fc2e223089ef61c4f56f424fe591e52ecf38ec9319b71f"
+    },
+    {
+      "status": "??",
+      "path": "frontend/e2e/sales-intake.spec.ts",
+      "sha256": "ff7562bc3ea7a3736264ebee3356210aaf36b981ee3b7db69c4b54e438036434"
+    },
+    {
+      "status": "??",
+      "path": "frontend/e2e/step3-accessibility-live.spec.ts",
+      "sha256": "485ccb38a14e3701b0673a31aa4bb0bbda29db4a465d84d77013e26f269fabd8"
+    },
+    {
+      "status": "??",
+      "path": "frontend/e2e/step3-visual-acceptance.spec.ts",
+      "sha256": "603d38c93b8bc1b8c911ae297c09eba9be24ac9d1d41407f568ffdf54ed22d61"
+    },
+    {
+      "status": "??",
+      "path": "frontend/services/api/sales-intake-panel.ts",
+      "sha256": "17222ae764bf8263d9cf05ef4d7a719df735bbf4813d040edae2606e77475c38"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/audit_forecast_error_concentration.py",
+      "sha256": "4d6ecb54aef6ad63c9c809797c759456c1d0e2eeb42fa5e748e3c088cca982f9"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_category_alternatives.py",
+      "sha256": "5f70b7653ed06abb8ee083ff593314795ba620a86e28e063c767f5ec7197c924"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_grouped_sales_forecast.py",
+      "sha256": "23613fd44057bae9cf40d7dbea7c0a03b2fb26a21ca46273fba62a2210967f72"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_occurrence_calibration.py",
+      "sha256": "a0d6c7e70555de0e875a7ad017786cf7c6e438b13f77259694eb8c2ac7796678"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_occurrence_initialization.py",
+      "sha256": "9dbd62c9b227abf18ce287d5ff71dec4b9f7a1d98d66dbe7fec5b24f503cf538"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_occurrence_rates.py",
+      "sha256": "f29923a625cb0af0f467d1683e35dc240b963055240b5c7a03d794704d312ef1"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_online_ensemble.py",
+      "sha256": "563dafcfb6a4666d5c2095737a6ccdb4a488d981b3ecba8a5c7013b82817c99e"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_product_occurrence.py",
+      "sha256": "783214be9cde2ee1999aec38403b16a8124ac56dca48204c8c32a7ea5d08da76"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/jobs/run_surge_investigation.py",
+      "sha256": "af41ce9df2690f670119816466d57b328e84dae8d0f9af4b275ba0d646f04ef5"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/category_alternatives.py",
+      "sha256": "ae61cf491c1ce017387b8f08c91516e802f255fb2fbad49b2e9234874fe2ebc8"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/grouped_sales_forecast.py",
+      "sha256": "9e0bfb04944c32608a36e041e470080e90851cfb633289b9bed165c0f5c22762"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/occurrence_calibration.py",
+      "sha256": "34d298338817c92e8101314e634ae9572e7f139a4013135393f1ea8932de3851"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/occurrence_initialization.py",
+      "sha256": "0761651a765449b3a726c5584462a9757fdc16be256e1ffff67f74c9eed94e45"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/occurrence_rates.py",
+      "sha256": "ce8cd06279fe862f8ab007feeb077ac15391d1457fda47fb278d07943d3114e2"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/online_baseline_ensemble.py",
+      "sha256": "50f38f389bbfc70808368e7d2d0e1e743d3bb82aecae373894425848f9502eb5"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/product_occurrence.py",
+      "sha256": "a954fab47e4d0e40e701f5e01e9a5f5c768064329485b6ab86039ca3b60b8793"
+    },
+    {
+      "status": "??",
+      "path": "services/analytics_service/predictive/surge_investigation.py",
+      "sha256": "e268dbea6f2d7a877132530964fd6bb2d9581fd65e432ede5a63e969d8627641"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_category_alternatives.py",
+      "sha256": "514e98edce6c68d57c5396536463a727ebd37ec54b476bf185735d3aad71d3c0"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_forecast_error_concentration.py",
+      "sha256": "806c3151181e825c72617022e43e17b6654eda4fd1f29d06efeaf7fa95f12941"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_grouped_sales_forecast.py",
+      "sha256": "efc5abbeddcdef1523265e020eb473aca642f34fffc0adafb1a8d1cf3245628a"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_occurrence_calibration.py",
+      "sha256": "e48d80ab5257542402248391e71ee27498dcea72e2cb52016574e242c5eb6e32"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_occurrence_initialization.py",
+      "sha256": "da3213dafb055a9a257ceb7710b9babbf1c3331f30fe668a5d4be183a9c6d778"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_occurrence_rates.py",
+      "sha256": "f180204dc9914b3662bc29472eba6d419f0c988399145c36b2ada377f54b66a7"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_online_baseline_ensemble.py",
+      "sha256": "9f2a4d1568dbca9f7869ea0e569b08dd3c3c5d77afdff3c389ef8e816ef10070"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_product_occurrence.py",
+      "sha256": "de6734123f581ba578f4bf3abbb0d86ea0189843d88eb82c810b0ab4ce90dd91"
+    },
+    {
+      "status": "??",
+      "path": "services/tests/test_surge_investigation.py",
+      "sha256": "43871ab3e9b62d7e5cd4af6aed1c530b42223e91e293d01b7babc01249440c39"
+    }
+  ],
+  "status_entry_count": 3571,
+  "running_project_tasks": {
+    "inspection": "Get-CimInstance required escalation after sandbox CIM access denial; read-only inspection succeeded",
+    "frontend": "next dev PID7824; child24100",
+    "backend": "tsx watch PID23032; child23332",
+    "services_changed": false
+  },
+  "scope": "analysis and documentation only; no build, restart, new fit, cloud mutation, secrets inspection or release",
+  "review_mode": "root synthesis with three separate supporting audits; technical/business/academic approval distinct"
+}

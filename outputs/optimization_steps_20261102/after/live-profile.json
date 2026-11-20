@@ -1,0 +1,537 @@
+{
+  "phase": "after",
+  "checked_at": "2026-11-04T16:44:00.843Z",
+  "environment": "Existing local Next development + gateway; same pinned source, no process/cache/warehouse resets",
+  "source_hashes": {
+    "backend/src/databricks.ts": "bd67ee55411fae01bf5912c0e106f3ffe181479aa43f912567b813f97f672df3",
+    "backend/src/databricksDashboard.ts": "dc4c792a098f5a7f6286c10925811cb5786a6403b42f6a6cdd3a0efc77463c01",
+    "backend/src/server.ts": "c35ea1e551677febd0aa34d9beb39b7ae70bf7e9906086e3165df0a6baf1ba62",
+    "frontend/services/api/analytics-output-hub.ts": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd",
+    "frontend/hooks/use-dashboard-runtime.ts": "870b49161ea35ae512dce4168a2f923a2daf4bf460498f4782d074293010982f"
+  },
+  "harness_sha256": "d9f2917aaa5936a86bc660c26c982427b6c418192d3c6c87736b19b18e3ae117",
+  "node": "v22.14.0",
+  "browser": "151.0.7922.34",
+  "sessions": [
+    {
+      "sample": 0,
+      "client_cold_login_to_ready_ms": 24455.0756,
+      "authenticated_reload_to_ready_ms": 3258.7740999999987,
+      "reload_gateway_requests": 4,
+      "long_tasks": 6,
+      "long_task_ms": 912,
+      "scripts": 39,
+      "transferred_bytes": 2393702
+    },
+    {
+      "sample": 1,
+      "client_cold_login_to_ready_ms": 8867.586300000024,
+      "authenticated_reload_to_ready_ms": 1840.3965999999782,
+      "reload_gateway_requests": 4,
+      "long_tasks": 4,
+      "long_task_ms": 640,
+      "scripts": 39,
+      "transferred_bytes": 2393702
+    },
+    {
+      "sample": 2,
+      "client_cold_login_to_ready_ms": 7028.177599999995,
+      "authenticated_reload_to_ready_ms": 1450.6905999999726,
+      "reload_gateway_requests": 4,
+      "long_tasks": 5,
+      "long_task_ms": 800,
+      "scripts": 39,
+      "transferred_bytes": 2393702
+    }
+  ],
+  "page_ready": {
+    "client_cold": {
+      "n": 3,
+      "p50_ms": 8867.586300000024,
+      "p95_ms": 24455.0756,
+      "minimum_ms": 7028.177599999995,
+      "maximum_ms": 24455.0756
+    },
+    "authenticated_reload": {
+      "n": 3,
+      "p50_ms": 1840.3965999999782,
+      "p95_ms": 3258.7740999999987,
+      "minimum_ms": 1450.6905999999726,
+      "maximum_ms": 3258.7740999999987
+    }
+  },
+  "tabs": [
+    {
+      "page": "products",
+      "tab_to_model_readout_ms": 40371.9876,
+      "gateway_requests": 2,
+      "sample_count": 1
+    },
+    {
+      "page": "forecast",
+      "tab_to_model_readout_ms": 28497.91889999999,
+      "gateway_requests": 9,
+      "sample_count": 1
+    }
+  ],
+  "endpoints": [
+    {
+      "route": "/api/summary",
+      "summary": {
+        "n": 20,
+        "p50_ms": 315.7914000000019,
+        "p95_ms": 2682.7065999999904,
+        "minimum_ms": 265.5708000000013,
+        "maximum_ms": 8881.677899999995
+      },
+      "observations": [
+        {
+          "elapsed_ms": 8881.677899999995,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=8788.469, warehouse;dur=9910.161, queue;dur=10150.746, statements;desc=\"5\", cachehit;desc=\"0\", cachemiss;desc=\"6\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 2682.7065999999904,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=2669.451, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 870.780500000008,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=858.306, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 691.1322000000073,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=680.817, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 315.7914000000019,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=305.801, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 354.45990000000165,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=342.980, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 295.367499999993,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=284.419, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 267.8850000000093,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=257.194, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 483.2859999999928,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=464.192, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 298.1642000000138,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=289.278, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 280.80549999998766,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=277.405, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 294.1024999999936,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=286.481, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 324.10179999998945,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=315.191, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 265.5708000000013,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=256.797, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 304.92489999999816,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=295.120, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 350.3551000000007,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=341.568, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 453.02090000000317,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=444.063, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 315.3894999999902,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=305.507, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 435.9499000000069,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=426.044, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 303.00440000000526,
+          "status": 200,
+          "bytes": 152,
+          "numerical_projection_sha256": "37f55996a629309590517a95fdfd0984801f9eacd2a5b8e1c4b8a3d41eb76fd5",
+          "server_timing": "app;dur=293.413, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        }
+      ]
+    },
+    {
+      "route": "/api/dashboard_status",
+      "summary": {
+        "n": 20,
+        "p50_ms": 421.2268999999942,
+        "p95_ms": 552.3136000000086,
+        "minimum_ms": 270.1851000000024,
+        "maximum_ms": 587.4885000000068
+      },
+      "observations": [
+        {
+          "elapsed_ms": 421.2268999999942,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=413.046, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 543.2322999999888,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=538.650, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 421.2277000000031,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=417.604, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 485.9575999999943,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=482.611, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 336.88249999999243,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=333.438, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 319.7868999999919,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=315.884, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 418.5598000000027,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=415.363, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 516.7792000000045,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=513.313, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 313.5430999999953,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=309.278, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 324.732600000003,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=321.269, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 363.957699999999,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=357.805, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 270.1851000000024,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=260.170, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 483.82570000000123,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=476.918, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 587.4885000000068,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=582.477, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 524.2666000000027,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=519.594, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 405.2760999999882,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=398.881, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 313.8758999999991,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=304.864, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 552.3136000000086,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=542.305, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 464.98309999999765,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=456.207, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 430.8771999999881,
+          "status": 200,
+          "bytes": 2477,
+          "numerical_projection_sha256": "cd063578bd31f9d8686a230d12574f935dea2c81f6f869288bd15d9e8c5bb5d1",
+          "server_timing": "app;dur=422.342, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"1\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        }
+      ]
+    },
+    {
+      "route": "/api/sales/tournament-research",
+      "summary": {
+        "n": 3,
+        "p50_ms": 23106.012600000002,
+        "p95_ms": 32038.73979999998,
+        "minimum_ms": 20279.140199999994,
+        "maximum_ms": 32038.73979999998
+      },
+      "observations": [
+        {
+          "elapsed_ms": 23106.012600000002,
+          "status": 200,
+          "bytes": 731338,
+          "numerical_projection_sha256": "826495af6713bbaf1f934d5500c0fdcb5b8fa843a7ce911a1d1785c3ed0275d5",
+          "server_timing": "app;dur=23085.328, warehouse;dur=37077.706, queue;dur=3.256, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 32038.73979999998,
+          "status": 200,
+          "bytes": 731338,
+          "numerical_projection_sha256": "826495af6713bbaf1f934d5500c0fdcb5b8fa843a7ce911a1d1785c3ed0275d5",
+          "server_timing": "app;dur=32021.920, warehouse;dur=38656.003, queue;dur=2.023, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 20279.140199999994,
+          "status": 503,
+          "bytes": 85,
+          "numerical_projection_sha256": null,
+          "server_timing": "app;dur=20274.810, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        }
+      ]
+    },
+    {
+      "route": "/api/sales/abc-research",
+      "summary": {
+        "n": 3,
+        "p50_ms": 28943.1103,
+        "p95_ms": 31943.26980000001,
+        "minimum_ms": 15782.524900000019,
+        "maximum_ms": 31943.26980000001
+      },
+      "observations": [
+        {
+          "elapsed_ms": 28943.1103,
+          "status": 503,
+          "bytes": 138,
+          "numerical_projection_sha256": null,
+          "server_timing": "app;dur=28937.655, warehouse;dur=10374.042, queue;dur=1.365, statements;desc=\"2\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 15782.524900000019,
+          "status": 503,
+          "bytes": 85,
+          "numerical_projection_sha256": null,
+          "server_timing": "app;dur=15778.965, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 31943.26980000001,
+          "status": 200,
+          "bytes": 526595,
+          "numerical_projection_sha256": "6ad4b877447081ce40b8dfbed2bb36b2736cbf3b2164b56b5e4e6d5c9605bddd",
+          "server_timing": "app;dur=31935.378, warehouse;dur=24057.470, queue;dur=3.179, statements;desc=\"8\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        }
+      ]
+    },
+    {
+      "route": "/api/sales/unit-baseline-research",
+      "summary": {
+        "n": 3,
+        "p50_ms": 13259.932900000014,
+        "p95_ms": 16765.292200000025,
+        "minimum_ms": 8875.102300000028,
+        "maximum_ms": 16765.292200000025
+      },
+      "observations": [
+        {
+          "elapsed_ms": 8875.102300000028,
+          "status": 200,
+          "bytes": 8708,
+          "numerical_projection_sha256": "a6991ecf3d2a5d5853c102e20b6bb2ce3befdba8a39a50916cd18cbbdfe23172",
+          "server_timing": "app;dur=8866.435, warehouse;dur=11341.427, queue;dur=3.030, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 13259.932900000014,
+          "status": 200,
+          "bytes": 8708,
+          "numerical_projection_sha256": "a6991ecf3d2a5d5853c102e20b6bb2ce3befdba8a39a50916cd18cbbdfe23172",
+          "server_timing": "app;dur=13253.173, warehouse;dur=13828.361, queue;dur=2.057, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        },
+        {
+          "elapsed_ms": 16765.292200000025,
+          "status": 200,
+          "bytes": 8708,
+          "numerical_projection_sha256": "a6991ecf3d2a5d5853c102e20b6bb2ce3befdba8a39a50916cd18cbbdfe23172",
+          "server_timing": "app;dur=16756.966, warehouse;dur=20246.347, queue;dur=1.804, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+          "request_id_present": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Three browser samples and three research-route samples are descriptive; p95 is not a stable production estimate.",
+    "Client-cold means a new browser context, not a cold Databricks warehouse or cleared gateway cache.",
+    "Before SQL counts unavailable; after Server-Timing and isolated provider counters provide bounded execution evidence.",
+    "No credentials, raw business responses or fallback analytical inputs persisted."
+  ]
+}

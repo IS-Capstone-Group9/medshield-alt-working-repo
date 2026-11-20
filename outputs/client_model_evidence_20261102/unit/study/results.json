@@ -1,0 +1,714 @@
+{
+  "status": "EXPLORATORY_RETROSPECTIVE_UNIT_COMPARISON",
+  "points": [
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 12,
+      "actual_ampoules": "70",
+      "prediction_ampoules": "40",
+      "error_ampoules": "-30"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "70",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 14,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "50",
+      "error_ampoules": "30"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 15,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "20",
+      "error_ampoules": "-30"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 16,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "50",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 17,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "30",
+      "error_ampoules": "0"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 12,
+      "actual_ampoules": "70",
+      "prediction_ampoules": "26.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "-43.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "43.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "-6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 14,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "53.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "33.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 15,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "46.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "-3.3333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 16,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "40",
+      "error_ampoules": "10"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 17,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "33.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "3.3333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 12,
+      "actual_ampoules": "70",
+      "prediction_ampoules": "40",
+      "error_ampoules": "-30"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "43.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "-6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 14,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "38.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "18.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 15,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "36.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "-13.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 16,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "41.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "11.666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 17,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "43.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "13.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 12,
+      "actual_ampoules": "70",
+      "prediction_ampoules": "50",
+      "error_ampoules": "-20"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "30",
+      "error_ampoules": "-20"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 14,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "6",
+      "error_ampoules": "-14"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 15,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "55",
+      "error_ampoules": "5"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 16,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "30",
+      "error_ampoules": "0"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 17,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "50",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "median_four_baselines",
+      "training_months": 12,
+      "actual_ampoules": "70",
+      "prediction_ampoules": "40",
+      "error_ampoules": "-30"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "median_four_baselines",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "43.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "-6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "median_four_baselines",
+      "training_months": 14,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "44.166666666666666666666666666666666666666666666667",
+      "error_ampoules": "24.166666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "median_four_baselines",
+      "training_months": 15,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "41.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "-8.3333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "median_four_baselines",
+      "training_months": 16,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "40.833333333333333333333333333333333333333333333333",
+      "error_ampoules": "10.833333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "median_four_baselines",
+      "training_months": 17,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "38.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "8.3333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 12,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "40",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "70",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 14,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "50",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 15,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "20",
+      "error_ampoules": "-10"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 12,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "26.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "43.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "-6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 14,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "53.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "23.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 15,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "46.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "16.666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 12,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "40",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "43.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "-6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 14,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "38.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "8.3333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 15,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "36.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "6.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 12,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "6",
+      "error_ampoules": "-14"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "55",
+      "error_ampoules": "5"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 14,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "30",
+      "error_ampoules": "0"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 15,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "50",
+      "error_ampoules": "20"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "median_four_baselines",
+      "training_months": 12,
+      "actual_ampoules": "20",
+      "prediction_ampoules": "33.333333333333333333333333333333333333333333333333",
+      "error_ampoules": "13.333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "median_four_baselines",
+      "training_months": 13,
+      "actual_ampoules": "50",
+      "prediction_ampoules": "49.166666666666666666666666666666666666666666666667",
+      "error_ampoules": "-0.83333333333333333333333333333333333333333333333333"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "median_four_baselines",
+      "training_months": 14,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "44.166666666666666666666666666666666666666666666667",
+      "error_ampoules": "14.166666666666666666666666666666666666666666666667"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "median_four_baselines",
+      "training_months": 15,
+      "actual_ampoules": "30",
+      "prediction_ampoules": "41.666666666666666666666666666666666666666666666667",
+      "error_ampoules": "11.666666666666666666666666666666666666666666666667"
+    }
+  ],
+  "metrics": [
+    {
+      "lead": 1,
+      "method": "last_value",
+      "cases": 6,
+      "mae_ampoules": "21.666666666666666666666666666666666666666666666667",
+      "rmse_ampoules": "24.152294576982397622864440261949619538566888124598",
+      "mean_signed_error_ampoules": "1.6666666666666666666666666666666666666666666666667",
+      "wape_percent": "52",
+      "normalized_bias_percent": "4"
+    },
+    {
+      "lead": 1,
+      "method": "mean_3",
+      "cases": 6,
+      "mae_ampoules": "16.666666666666666666666666666666666666666666666667",
+      "rmse_ampoules": "22.933074933944770196814699763863032056445470674084",
+      "mean_signed_error_ampoules": "-1.1111111111111111111111111111111111111111111111111",
+      "wape_percent": "40",
+      "normalized_bias_percent": "-2.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "lead": 1,
+      "method": "mean_6",
+      "cases": 6,
+      "mae_ampoules": "15.555555555555555555555555555555555555555555555556",
+      "rmse_ampoules": "17.186342553620021755509167739124654354103988569295",
+      "mean_signed_error_ampoules": "-1.1111111111111111111111111111111111111111111111111",
+      "wape_percent": "37.333333333333333333333333333333333333333333333333",
+      "normalized_bias_percent": "-2.6666666666666666666666666666666666666666666666667"
+    },
+    {
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "cases": 6,
+      "mae_ampoules": "13.166666666666666666666666666666666666666666666667",
+      "rmse_ampoules": "15.389390284651739032759609021509396356667327118227",
+      "mean_signed_error_ampoules": "-4.8333333333333333333333333333333333333333333333333",
+      "wape_percent": "31.6",
+      "normalized_bias_percent": "-11.6"
+    },
+    {
+      "lead": 1,
+      "method": "median_four_baselines",
+      "cases": 6,
+      "mae_ampoules": "14.722222222222222222222222222222222222222222222222",
+      "rmse_ampoules": "17.246846195861540867876958852785824365995912967410",
+      "mean_signed_error_ampoules": "-0.27777777777777777777777777777777777777777777777778",
+      "wape_percent": "35.333333333333333333333333333333333333333333333333",
+      "normalized_bias_percent": "-0.66666666666666666666666666666666666666666666666667"
+    },
+    {
+      "lead": 3,
+      "method": "last_value",
+      "cases": 4,
+      "mae_ampoules": "17.5",
+      "rmse_ampoules": "18.027756377319946465596106337352479731256482869226",
+      "mean_signed_error_ampoules": "12.5",
+      "wape_percent": "53.846153846153846153846153846153846153846153846154",
+      "normalized_bias_percent": "38.461538461538461538461538461538461538461538461538"
+    },
+    {
+      "lead": 3,
+      "method": "mean_3",
+      "cases": 4,
+      "mae_ampoules": "13.333333333333333333333333333333333333333333333333",
+      "rmse_ampoules": "15.092308563562361044289680278306777355086874106828",
+      "mean_signed_error_ampoules": "10",
+      "wape_percent": "41.025641025641025641025641025641025641025641025641",
+      "normalized_bias_percent": "30.769230769230769230769230769230769230769230769231"
+    },
+    {
+      "lead": 3,
+      "method": "mean_6",
+      "cases": 4,
+      "mae_ampoules": "10.416666666666666666666666666666666666666666666667",
+      "rmse_ampoules": "11.814539065631521002463015452257148271760237103580",
+      "mean_signed_error_ampoules": "7.0833333333333333333333333333333333333333333333333",
+      "wape_percent": "32.051282051282051282051282051282051282051282051282",
+      "normalized_bias_percent": "21.794871794871794871794871794871794871794871794872"
+    },
+    {
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "cases": 4,
+      "mae_ampoules": "9.75",
+      "rmse_ampoules": "12.459935794377112278876394117361238015348321373433",
+      "mean_signed_error_ampoules": "2.75",
+      "wape_percent": "30",
+      "normalized_bias_percent": "8.4615384615384615384615384615384615384615384615385"
+    },
+    {
+      "lead": 3,
+      "method": "median_four_baselines",
+      "cases": 4,
+      "mae_ampoules": "10",
+      "rmse_ampoules": "11.349865393230196562446203364725772111155641851592",
+      "mean_signed_error_ampoules": "9.5833333333333333333333333333333333333333333333333",
+      "wape_percent": "30.769230769230769230769230769230769230769230769231",
+      "normalized_bias_percent": "29.487179487179487179487179487179487179487179487179"
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "lead": 1,
+      "candidate": "median_four_baselines",
+      "baseline": "last_value",
+      "cases": 6,
+      "mae_delta_ampoules": "-6.9444444444444444444444444444444444444444444444444",
+      "relative_mae_gain_percent": "32.051282051282051282051282051282051282051282051282",
+      "candidate_wins": 4,
+      "candidate_losses": 1,
+      "ties": 1
+    },
+    {
+      "lead": 1,
+      "candidate": "median_four_baselines",
+      "baseline": "mean_3",
+      "cases": 6,
+      "mae_delta_ampoules": "-1.9444444444444444444444444444444444444444444444444",
+      "relative_mae_gain_percent": "11.666666666666666666666666666666666666666666666667",
+      "candidate_wins": 2,
+      "candidate_losses": 3,
+      "ties": 1
+    },
+    {
+      "lead": 1,
+      "candidate": "median_four_baselines",
+      "baseline": "mean_6",
+      "cases": 6,
+      "mae_delta_ampoules": "-0.83333333333333333333333333333333333333333333333333",
+      "relative_mae_gain_percent": "5.3571428571428571428571428571428571428571428571429",
+      "candidate_wins": 3,
+      "candidate_losses": 1,
+      "ties": 2
+    },
+    {
+      "lead": 1,
+      "candidate": "median_four_baselines",
+      "baseline": "seasonal_naive_12",
+      "cases": 6,
+      "mae_delta_ampoules": "1.5555555555555555555555555555555555555555555555556",
+      "relative_mae_gain_percent": "-11.814345991561181434599156118143459915611814345992",
+      "candidate_wins": 2,
+      "candidate_losses": 4,
+      "ties": 0
+    },
+    {
+      "lead": 3,
+      "candidate": "median_four_baselines",
+      "baseline": "last_value",
+      "cases": 4,
+      "mae_delta_ampoules": "-7.5",
+      "relative_mae_gain_percent": "42.857142857142857142857142857142857142857142857143",
+      "candidate_wins": 3,
+      "candidate_losses": 1,
+      "ties": 0
+    },
+    {
+      "lead": 3,
+      "candidate": "median_four_baselines",
+      "baseline": "mean_3",
+      "cases": 4,
+      "mae_delta_ampoules": "-3.3333333333333333333333333333333333333333333333333",
+      "relative_mae_gain_percent": "25",
+      "candidate_wins": 3,
+      "candidate_losses": 1,
+      "ties": 0
+    },
+    {
+      "lead": 3,
+      "candidate": "median_four_baselines",
+      "baseline": "mean_6",
+      "cases": 4,
+      "mae_delta_ampoules": "-0.41666666666666666666666666666666666666666666666667",
+      "relative_mae_gain_percent": "4",
+      "candidate_wins": 2,
+      "candidate_losses": 2,
+      "ties": 0
+    },
+    {
+      "lead": 3,
+      "candidate": "median_four_baselines",
+      "baseline": "seasonal_naive_12",
+      "cases": 4,
+      "mae_delta_ampoules": "0.25",
+      "relative_mae_gain_percent": "-2.5641025641025641025641025641025641025641025641026",
+      "candidate_wins": 3,
+      "candidate_losses": 1,
+      "ties": 0
+    }
+  ],
+  "selected_method": null,
+  "operational_forecasting_approved": false,
+  "runtime_changed": false,
+  "warehouse_writes": 0,
+  "point_accuracy_promotion_allowed": false,
+  "limitations": [
+    "Previously inspected 18-month retrospective scope; no untouched outcomes.",
+    "Only six lead-one and four lead-three targets in the registered source.",
+    "Signed recorded ampoules in the confirmed two-label HOSPITAL channel, not unconstrained demand.",
+    "No verified geographic generalization, future issue, procurement approval or automatic method selection."
+  ],
+  "protocol_sha256": "ec8f867a761955bbbee59dceff7f66a37cdd60519fe42efe3c7d52000adb58d7",
+  "source_sha256": "0f5c5d18d0c7078ce729a2dba9b1919744d950420949f6586561c3b1205b6936",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "code_sha256": "c879bd1963aad1904803dc31f96c50be001a53ecd29c5c8b27baf5c66ac7da9d",
+  "executed_at": "2026-11-02T22:27:41.763431+08:00",
+  "python": "3.13.3"
+}

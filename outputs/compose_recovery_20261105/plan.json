@@ -1,0 +1,22 @@
+{
+  "primary_role": "DevOps Engineer",
+  "skills": [
+    ".skills/devops-standards.md",
+    ".skills/service-management-frameworks.md",
+    ".skills/testing-standards.md",
+    ".skills/security-standards.md"
+  ],
+  "scope": "Isolated local Compose project and evidence/docs only",
+  "acceptance": [
+    "Immutable verified images, loopback-only ports, isolated QA audit volume",
+    "Healthy baseline production auth, CORS and complete source-bound catalog hash",
+    "Invalid adapter produces explicit analytical 503 without data fallback",
+    "Restore verified configuration and recover identical source rows",
+    "Native export browser flow through the Compose services",
+    "Remove only owned Compose resources and verify application ports free"
+  ],
+  "hosted_deployment": false,
+  "business_publication": false,
+  "approved_artifact_rollback": false,
+  "review": "self-review"
+}

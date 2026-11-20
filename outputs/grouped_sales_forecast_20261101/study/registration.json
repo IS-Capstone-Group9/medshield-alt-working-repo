@@ -1,0 +1,93 @@
+{
+  "version": "origin_known_raw_label_bottom_up_v1",
+  "input_sha256": {
+    "source": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "group_capture": "fc88db16d2bd93ffd0830c773456279c06a2754a32cb0291cd9447f5a28eba83",
+    "reference": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+  },
+  "code_sha256": {
+    "services/analytics_service/jobs/run_grouped_sales_forecast.py": "23613fd44057bae9cf40d7dbea7c0a03b2fb26a21ca46273fba62a2210967f72",
+    "services/analytics_service/predictive/grouped_sales_forecast.py": "9e0bfb04944c32608a36e041e470080e90851cfb633289b9bed165c0f5c22762",
+    "services/analytics_service/predictive/contracts.py": "a6ece04850ba397a84c72309043c9ab6c83c3ee7a4fc1fe4b63f1b82b8b86d3a",
+    "services/analytics_service/predictive/metrics.py": "179e66580fc5b8bd4b5898e6e013193869f96b5fe8627fb6e6ad90f2adeb6d77",
+    "services/analytics_service/jobs/run_accuracy_improvement.py": "bfeb1bfc6faffae8c20fe6b07dcb590927dc3954af24e257a65e977e7afb547a",
+    "services/analytics_service/jobs/run_online_ensemble.py": "563dafcfb6a4666d5c2095737a6ccdb4a488d981b3ecba8a5c7013b82817c99e",
+    "services/analytics_service/predictive/online_baseline_ensemble.py": "50f38f389bbfc70808368e7d2d0e1e743d3bb82aecae373894425848f9502eb5",
+    "services/analytics_service/jobs/run_stable_ets_review.py": "2cba63a37a7de4aa7805a1221b0c60944715202427f6ebe41484bdd58a6c62c3"
+  },
+  "python": "3.13.3",
+  "configs": [
+    {
+      "model_id": "group_select_w12",
+      "window": 12,
+      "group_weight": 1.0
+    },
+    {
+      "model_id": "group_select_w24",
+      "window": 24,
+      "group_weight": 1.0
+    },
+    {
+      "model_id": "group_select_w12_half_mean6",
+      "window": 12,
+      "group_weight": 0.5
+    }
+  ],
+  "baseline_ids": [
+    "last_value",
+    "seasonal_naive",
+    "mean_3",
+    "mean_6"
+  ],
+  "training_start": "2020-01",
+  "origins": {
+    "development": [
+      "2022-12",
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06"
+    ],
+    "retrospective_audit": [
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06"
+    ],
+    "inspected_extension": [
+      "2025-12",
+      "2026-01",
+      "2026-02",
+      "2026-03"
+    ]
+  },
+  "target": "Unchanged original-itemized company captured eligible net-sales PHP;contracts excluded",
+  "grouping": "Exact raw area/channel/accounting labels;origin-observed universe only,no approved geography/category/unit claim",
+  "group_absence": "Additive zero of a fully reconciled captured eligible financial subset,not observed zero sales/demand",
+  "unseen_target_groups": "Not used as origin vocabulary;all recorded contributions remain in company actual/error",
+  "controls": "Bottom-up same-formula sums equal company baseline;not counted as new model improvements",
+  "selection": "Frozen development only:>=5% lower MAE vs strongest complete baseline AND absolute normalized bias<=5%;else mean6",
+  "user_targets": "WAPE strictly<10%/<5% plus existing guard,not guaranteed",
+  "retrospective": true,
+  "untouched_test": false,
+  "publication_approved": false,
+  "source_defaults_changed": false,
+  "registered_at": "2026-11-01T14:26:33.609420+00:00"
+}

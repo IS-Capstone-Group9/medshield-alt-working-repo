@@ -1,0 +1,3095 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: step3-accessibility-live.spec.ts >> Step 3 expanded research regions and help keyboard behavior
+- Location: e2e\step3-accessibility-live.spec.ts:123:1
+
+# Error details
+
+```
+Error: products expanded at 1440
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 15
+
+- Array []
++ Array [
++   Object {
++     "id": "definition-list",
++     "nodes": Array [
++       Object {
++         "html": "<dl class=\"analytics-output-hub__readings\">",
++         "summary": "Fix all of the following:
++   dl element has direct children that are not allowed: div > [role=status]",
++         "target": Array [
++           "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings",
++         ],
++       },
++     ],
++   },
++ ]
+```
+
+```
+Error: forecast expanded at 1440
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 15
+
+- Array []
++ Array [
++   Object {
++     "id": "definition-list",
++     "nodes": Array [
++       Object {
++         "html": "<dl class=\"analytics-output-hub__readings\">",
++         "summary": "Fix all of the following:
++   dl element has direct children that are not allowed: div > [role=status]",
++         "target": Array [
++           "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings",
++         ],
++       },
++     ],
++   },
++ ]
+```
+
+```
+Error: products expanded at 824
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 15
+
+- Array []
++ Array [
++   Object {
++     "id": "definition-list",
++     "nodes": Array [
++       Object {
++         "html": "<dl class=\"analytics-output-hub__readings\">",
++         "summary": "Fix all of the following:
++   dl element has direct children that are not allowed: div > [role=status]",
++         "target": Array [
++           "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings",
++         ],
++       },
++     ],
++   },
++ ]
+```
+
+```
+Error: forecast expanded at 824
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 15
+
+- Array []
++ Array [
++   Object {
++     "id": "definition-list",
++     "nodes": Array [
++       Object {
++         "html": "<dl class=\"analytics-output-hub__readings\">",
++         "summary": "Fix all of the following:
++   dl element has direct children that are not allowed: div > [role=status]",
++         "target": Array [
++           "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings",
++         ],
++       },
++     ],
++   },
++ ]
+```
+
+```
+Error: products expanded at 390
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 15
+
+- Array []
++ Array [
++   Object {
++     "id": "definition-list",
++     "nodes": Array [
++       Object {
++         "html": "<dl class=\"analytics-output-hub__readings\">",
++         "summary": "Fix all of the following:
++   dl element has direct children that are not allowed: div > [role=status]",
++         "target": Array [
++           "section[data-analytics-tab=\"products\"] > .analytics-output-hub__readings",
++         ],
++       },
++     ],
++   },
++ ]
+```
+
+```
+Error: forecast expanded at 390
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 15
+
+- Array []
++ Array [
++   Object {
++     "id": "definition-list",
++     "nodes": Array [
++       Object {
++         "html": "<dl class=\"analytics-output-hub__readings\">",
++         "summary": "Fix all of the following:
++   dl element has direct children that are not allowed: div > [role=status]",
++         "target": Array [
++           "section[data-analytics-tab=\"forecast\"] > .analytics-output-hub__readings",
++         ],
++       },
++     ],
++   },
++ ]
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]
+  - alert [ref=e11]
+  - generic [ref=e12]:
+    - complementary [ref=e13]:
+      - generic [ref=e15]:
+        - img "MedShield logo" [ref=e17]
+        - generic [ref=e18]:
+          - generic [ref=e19]: MedShield
+          - generic [ref=e20]: Pharma Corp.
+      - navigation [ref=e21]:
+        - generic [ref=e22]: Analytics
+        - button "Overview" [ref=e23] [cursor=pointer]
+        - button "Sales Diagnostics" [ref=e30] [cursor=pointer]
+        - button "Product Prioritization" [ref=e34] [cursor=pointer]
+        - button "Area Prioritization" [ref=e38] [cursor=pointer]
+        - generic [ref=e43]: DSS
+        - button "Forecast Modeling" [ref=e44] [cursor=pointer]
+        - button "Prescriptive Planning" [ref=e47] [cursor=pointer]
+        - button "Data Source" [ref=e51] [cursor=pointer]
+        - button "View Sales Data" [ref=e56] [cursor=pointer]
+        - button "Weather API Validation" [ref=e61] [cursor=pointer]
+        - link "Itemized sales preview" [ref=e65] [cursor=pointer]:
+          - /url: /itemized-preview
+      - generic [ref=e70]:
+        - group "Signed-in MedShield account" [ref=e72]:
+          - generic [ref=e73]: MS
+          - generic [ref=e74]:
+            - generic [ref=e75]: Workspace access
+            - generic [ref=e76]: Admin
+            - generic [ref=e77]: admin@medshield.com
+        - generic [ref=e80]:
+          - button "Open help" [ref=e81] [cursor=pointer]
+          - button "Log Out" [ref=e85] [cursor=pointer]
+        - generic [ref=e89]: v2.5 Enterprise Decision Support
+    - main [ref=e90]:
+      - generic [ref=e92]:
+        - button "Open navigation" [active] [ref=e93] [cursor=pointer]
+        - generic [ref=e95]:
+          - generic [ref=e96]: Forecast Modeling
+          - generic [ref=e97]: Actual sales, baseline forecasts and historical validation
+      - generic [ref=e98]:
+        - generic [ref=e99]: Exclude Contracts · 2017–2026 · Approval pending
+        - group [ref=e100]:
+          - generic "Source details" [ref=e101]
+      - generic [ref=e102]:
+        - text: Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details Rank Product name from sales records Net sales (₱) Share of positive amounts (%) Sales group (ABC) Details
+        - generic [ref=e103]:
+          - region [ref=e104]:
+            - paragraph [ref=e105]: Historical model-performance evaluation
+            - heading "How well did the supported models predict?" [level=2] [ref=e106]
+            - paragraph [ref=e107]: Check target, unit, evaluation window and actual lead. Fixed company, regional and unit research use their own controls.
+            - generic [ref=e108]:
+              - generic [ref=e109]:
+                - term [ref=e110]: Model evaluation
+                - status [ref=e111]: "Last observed value: 32.85% historical WAPE across 3 scored observations. 3/3 displayed future months have prediction values."
+              - generic [ref=e112]:
+                - term [ref=e113]: Evaluation scope
+                - status [ref=e114]: "Protocol: fixed_origin_multi_step · training cutoff 2026-06 · evaluation 2026-07 to 2026-09 · 3 scored observations. Missing actuals stay unavailable."
+            - group "Forecast Modeling outputs" [ref=e115]:
+              - button "Download displayed summary" [ref=e116] [cursor=pointer]
+              - button "Forecast evaluation CSV" [ref=e117] [cursor=pointer]
+              - button "Tournament CSV" [ref=e118] [cursor=pointer]
+              - button "Regional research CSV" [ref=e119] [cursor=pointer]
+              - button "Unit pilot CSV" [ref=e120] [cursor=pointer]
+              - button "Read forecast errors" [ref=e121] [cursor=pointer]
+              - button "Inspect target dates" [ref=e122] [cursor=pointer]
+            - paragraph [ref=e123]: The summary captures displayed text. Use each source-specific export for full values, identities and method details.
+            - group [ref=e124]:
+              - generic "How to interpret these outputs" [ref=e125] [cursor=pointer]
+              - paragraph [ref=e126]: PHP sales and ampoules are different targets. Lower error must be judged on comparable cases; unavailable models are not zero-error models. Historical evaluation is not an approved operating forecast.
+          - region "Current-source financial research" [ref=e127]:
+            - heading "Itemized sales forecast research · Unpublished" [level=2] [ref=e128]
+            - paragraph [ref=e129]: Recorded net sales in pesos · All buyers · Source through September 2026. These controls are independent of the dashboard filters. Itemized-product evidence does not establish complete company sales.
+            - status [ref=e130]: Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.
+            - paragraph [ref=e131]: Contracts excluded · All buyers · Independent of Analysis filters. Errors are substantial; this reference is not approved for operational forecasting. No future projections were generated.
+            - paragraph [ref=e132]: "Development-selected reference: last_value. No challenger qualifies; retain best complete benchmark candidate. The 2026 extension does not change this selection."
+            - generic [ref=e133]:
+              - generic [ref=e134]:
+                - text: Evaluation window
+                - combobox "Evaluation window" [ref=e135]:
+                  - option "Jan–Sep 2026 retrospective extension" [selected]
+                  - option "2025 retrospective audit"
+              - generic [ref=e136]:
+                - text: Model
+                - combobox "Model" [ref=e137]:
+                  - option "last_value" [selected]
+                  - option "seasonal_naive"
+                  - option "mean_3"
+                  - option "mean_6"
+                  - option "ets_none"
+                  - option "ets_damped"
+                  - option "prophet_cp0.01_sp0.1"
+                  - option "prophet_cp0.01_sp1.0"
+                  - option "prophet_cp0.01_sp10.0"
+                  - option "prophet_cp0.05_sp0.1"
+                  - option "prophet_cp0.05_sp1.0"
+                  - option "prophet_cp0.05_sp10.0"
+                  - option "prophet_cp0.1_sp0.1"
+                  - option "prophet_cp0.1_sp1.0"
+                  - option "prophet_cp0.1_sp10.0"
+                  - option "sarima_ar_seasonal"
+                  - option "sarima_airline"
+                  - option "ridge_direct_a1"
+                  - option "ridge_direct_a10"
+                  - option "ridge_recursive_a1"
+                  - option "ridge_recursive_a10"
+              - button "Reload research" [ref=e138] [cursor=pointer]
+              - button "Export current research CSV" [ref=e139] [cursor=pointer]
+            - paragraph [ref=e140]: 9/9 matched months · MAE ₱7,454,287.70 · WAPE 47.85% · Signed bias ₱-5,203,838.66. Positive bias means overprediction.
+            - img "Current-source actual and candidate net sales in pesos" [ref=e142]
+            - group [ref=e143]:
+              - generic "Exact monthly values" [ref=e144]
+              - region "Fixed-origin research monthly values" [ref=e145]:
+                - table [ref=e146]:
+                  - rowgroup [ref=e147]:
+                    - row [ref=e148]:
+                      - columnheader "Target month" [ref=e149]
+                      - columnheader "Origin month" [ref=e150]
+                      - columnheader "Lead" [ref=e151]
+                      - columnheader "Recorded sales" [ref=e152]
+                      - columnheader "Prediction" [ref=e153]
+                      - columnheader "Prediction − actual" [ref=e154]
+                  - rowgroup [ref=e155]:
+                    - row [ref=e156]:
+                      - cell "2026-01" [ref=e157]
+                      - cell "2025-12" [ref=e158]
+                      - cell "1" [ref=e159]
+                      - cell "₱2,580,952.71" [ref=e160]
+                      - cell "₱10,373,872.75" [ref=e161]
+                      - cell "₱7,792,920.04" [ref=e162]
+                    - row [ref=e163]:
+                      - cell "2026-02" [ref=e164]
+                      - cell "2025-12" [ref=e165]
+                      - cell "2" [ref=e166]
+                      - cell "₱17,872,095.25" [ref=e167]
+                      - cell "₱10,373,872.75" [ref=e168]
+                      - cell "₱-7,498,222.50" [ref=e169]
+                    - row [ref=e170]:
+                      - cell "2026-03" [ref=e171]
+                      - cell "2025-12" [ref=e172]
+                      - cell "3" [ref=e173]
+                      - cell "₱8,597,855.26" [ref=e174]
+                      - cell "₱10,373,872.75" [ref=e175]
+                      - cell "₱1,776,017.49" [ref=e176]
+                    - row [ref=e177]:
+                      - cell "2026-04" [ref=e178]
+                      - cell "2025-12" [ref=e179]
+                      - cell "4" [ref=e180]
+                      - cell "₱19,158,821.44" [ref=e181]
+                      - cell "₱10,373,872.75" [ref=e182]
+                      - cell "₱-8,784,948.69" [ref=e183]
+                    - row [ref=e184]:
+                      - cell "2026-05" [ref=e185]
+                      - cell "2025-12" [ref=e186]
+                      - cell "5" [ref=e187]
+                      - cell "₱9,815,789.61" [ref=e188]
+                      - cell "₱10,373,872.75" [ref=e189]
+                      - cell "₱558,083.14" [ref=e190]
+                    - row [ref=e191]:
+                      - cell "2026-06" [ref=e192]
+                      - cell "2025-12" [ref=e193]
+                      - cell "6" [ref=e194]
+                      - cell "₱15,028,453.90" [ref=e195]
+                      - cell "₱10,373,872.75" [ref=e196]
+                      - cell "₱-4,654,581.15" [ref=e197]
+                    - row [ref=e198]:
+                      - cell "2026-07" [ref=e199]
+                      - cell "2025-12" [ref=e200]
+                      - cell "7" [ref=e201]
+                      - cell "₱24,686,328.78" [ref=e202]
+                      - cell "₱10,373,872.75" [ref=e203]
+                      - cell "₱-14,312,456.03" [ref=e204]
+                    - row [ref=e205]:
+                      - cell "2026-08" [ref=e206]
+                      - cell "2025-12" [ref=e207]
+                      - cell "8" [ref=e208]
+                      - cell "₱16,404,726.91" [ref=e209]
+                      - cell "₱10,373,872.75" [ref=e210]
+                      - cell "₱-6,030,854.16" [ref=e211]
+                    - row [ref=e212]:
+                      - cell "2026-09" [ref=e213]
+                      - cell "2025-12" [ref=e214]
+                      - cell "9" [ref=e215]
+                      - cell "₱26,054,378.81" [ref=e216]
+                      - cell "₱10,373,872.75" [ref=e217]
+                      - cell "₱-15,680,506.06" [ref=e218]
+            - group [ref=e219]:
+              - generic "Compare all frozen models" [ref=e220]
+              - paragraph [ref=e221]: Each column uses matching targets within that window. Extension rankings cannot replace the development-selected model. The two windows cover different years.
+              - region "Fixed-origin research model comparison" [ref=e222]:
+                - table [ref=e223]:
+                  - rowgroup [ref=e224]:
+                    - row [ref=e225]:
+                      - columnheader "Model" [ref=e226]
+                      - columnheader "2025 MAE" [ref=e227]
+                      - columnheader "2025 WAPE" [ref=e228]
+                      - columnheader "2026 MAE" [ref=e229]
+                      - columnheader "2026 WAPE" [ref=e230]
+                  - rowgroup [ref=e231]:
+                    - row [ref=e232]:
+                      - cell "last_value (selected)" [ref=e233]
+                      - cell "₱4,242,019.53" [ref=e234]
+                      - cell "57.47%" [ref=e235]
+                      - cell "₱7,454,287.70" [ref=e236]
+                      - cell "47.85%" [ref=e237]
+                    - row [ref=e238]:
+                      - cell "seasonal_naive" [ref=e239]
+                      - cell "₱5,021,314.93" [ref=e240]
+                      - cell "68.03%" [ref=e241]
+                      - cell "₱8,445,849.83" [ref=e242]
+                      - cell "54.22%" [ref=e243]
+                    - row [ref=e244]:
+                      - cell "mean_3" [ref=e245]
+                      - cell "₱5,365,830.27" [ref=e246]
+                      - cell "72.70%" [ref=e247]
+                      - cell "₱8,763,659.85" [ref=e248]
+                      - cell "56.26%" [ref=e249]
+                    - row [ref=e250]:
+                      - cell "mean_6" [ref=e251]
+                      - cell "₱5,209,428.97" [ref=e252]
+                      - cell "70.58%" [ref=e253]
+                      - cell "₱8,521,070.41" [ref=e254]
+                      - cell "54.70%" [ref=e255]
+                    - row [ref=e256]:
+                      - cell "ets_none" [ref=e257]
+                      - cell "₱4,631,643.57" [ref=e258]
+                      - cell "62.75%" [ref=e259]
+                      - cell "₱7,762,407.46" [ref=e260]
+                      - cell "49.83%" [ref=e261]
+                    - row [ref=e262]:
+                      - cell "ets_damped" [ref=e263]
+                      - cell "₱4,630,122.22" [ref=e264]
+                      - cell "62.73%" [ref=e265]
+                      - cell "₱7,491,034.37" [ref=e266]
+                      - cell "48.09%" [ref=e267]
+                    - row [ref=e268]:
+                      - cell "prophet_cp0.01_sp0.1" [ref=e269]
+                      - cell "₱4,608,501.65" [ref=e270]
+                      - cell "62.44%" [ref=e271]
+                      - cell "₱10,887,303.68" [ref=e272]
+                      - cell "69.89%" [ref=e273]
+                    - row [ref=e274]:
+                      - cell "prophet_cp0.01_sp1.0" [ref=e275]
+                      - cell "₱4,595,154.95" [ref=e276]
+                      - cell "62.26%" [ref=e277]
+                      - cell "₱10,802,133.03" [ref=e278]
+                      - cell "69.34%" [ref=e279]
+                    - row [ref=e280]:
+                      - cell "prophet_cp0.01_sp10.0" [ref=e281]
+                      - cell "₱4,595,294.66" [ref=e282]
+                      - cell "62.26%" [ref=e283]
+                      - cell "₱10,790,635.46" [ref=e284]
+                      - cell "69.27%" [ref=e285]
+                    - row [ref=e286]:
+                      - cell "prophet_cp0.05_sp0.1" [ref=e287]
+                      - cell "₱4,608,528.41" [ref=e288]
+                      - cell "62.44%" [ref=e289]
+                      - cell "₱10,788,048.58" [ref=e290]
+                      - cell "69.25%" [ref=e291]
+                    - row [ref=e292]:
+                      - cell "prophet_cp0.05_sp1.0" [ref=e293]
+                      - cell "₱4,605,302.61" [ref=e294]
+                      - cell "62.40%" [ref=e295]
+                      - cell "₱10,802,019.13" [ref=e296]
+                      - cell "69.34%" [ref=e297]
+                    - row [ref=e298]:
+                      - cell "prophet_cp0.05_sp10.0" [ref=e299]
+                      - cell "₱4,595,655.93" [ref=e300]
+                      - cell "62.26%" [ref=e301]
+                      - cell "₱10,794,494.82" [ref=e302]
+                      - cell "69.29%" [ref=e303]
+                    - row [ref=e304]:
+                      - cell "prophet_cp0.1_sp0.1" [ref=e305]
+                      - cell "₱4,608,740.53" [ref=e306]
+                      - cell "62.44%" [ref=e307]
+                      - cell "₱10,807,662.96" [ref=e308]
+                      - cell "69.38%" [ref=e309]
+                    - row [ref=e310]:
+                      - cell "prophet_cp0.1_sp1.0" [ref=e311]
+                      - cell "₱4,603,330.57" [ref=e312]
+                      - cell "62.37%" [ref=e313]
+                      - cell "₱10,795,428.49" [ref=e314]
+                      - cell "69.30%" [ref=e315]
+                    - row [ref=e316]:
+                      - cell "prophet_cp0.1_sp10.0" [ref=e317]
+                      - cell "₱4,601,631.46" [ref=e318]
+                      - cell "62.35%" [ref=e319]
+                      - cell "₱10,774,600.74" [ref=e320]
+                      - cell "69.17%" [ref=e321]
+                    - row [ref=e322]:
+                      - cell "sarima_ar_seasonal" [ref=e323]
+                      - cell "₱3,597,754.32" [ref=e324]
+                      - cell "48.74%" [ref=e325]
+                      - cell "₱11,353,699.41" [ref=e326]
+                      - cell "72.88%" [ref=e327]
+                    - row [ref=e328]:
+                      - cell "sarima_airline" [ref=e329]
+                      - cell "₱5,002,632.55" [ref=e330]
+                      - cell "67.78%" [ref=e331]
+                      - cell "₱7,552,428.53" [ref=e332]
+                      - cell "48.48%" [ref=e333]
+                    - row [ref=e334]:
+                      - cell "ridge_direct_a1" [ref=e335]
+                      - cell "₱4,184,879.24" [ref=e336]
+                      - cell "56.70%" [ref=e337]
+                      - cell "₱10,928,641.64" [ref=e338]
+                      - cell "70.16%" [ref=e339]
+                    - row [ref=e340]:
+                      - cell "ridge_direct_a10" [ref=e341]
+                      - cell "₱4,058,839.98" [ref=e342]
+                      - cell "54.99%" [ref=e343]
+                      - cell "₱10,742,290.34" [ref=e344]
+                      - cell "68.96%" [ref=e345]
+                    - row [ref=e346]:
+                      - cell "ridge_recursive_a1" [ref=e347]
+                      - cell "₱3,528,818.54" [ref=e348]
+                      - cell "47.81%" [ref=e349]
+                      - cell "₱10,836,590.51" [ref=e350]
+                      - cell "69.56%" [ref=e351]
+                    - row [ref=e352]:
+                      - cell "ridge_recursive_a10" [ref=e353]
+                      - cell "₱3,575,108.90" [ref=e354]
+                      - cell "48.44%" [ref=e355]
+                      - cell "₱10,820,632.50" [ref=e356]
+                      - cell "69.46%" [ref=e357]
+            - group [ref=e358]:
+              - generic "Source and limitations" [ref=e359]
+              - paragraph [ref=e360]: Gold candidate original_ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5 · Source workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates @ 0 · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Input SHA-256 9cb44b4b031f172844f616c55b37df9ebb9851df1c6a5060370e8b2842956da0 · Artifact SHA-256 ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5
+              - paragraph [ref=e361]: "Revised snapshot; historical issue-time vintages are unavailable. Previously inspected 2025/2026 dates: retrospective audit, never an untouched holdout. No external regressors or full-history STL features; all learning is origin-local. Signed original net values retained; internal gaps are null and never imputed. Observed monthly record presence does not prove complete company reporting. Itemized monetary sales are not medicine demand or approved SKU quantities. Overlapping development origins are dependent; no independent significance or calibrated interval claim. No forecast or financial approval, warehouse write or operational activation. Errors are substantial; retained benchmark is a research reference, not accepted operational accuracy."
+              - paragraph [ref=e362]: No supported prediction interval is claimed. Recorded sales in pesos do not supply medicine quantities or approved purchase instructions.
+          - region "Monthly-refresh itemized financial research" [ref=e363]:
+            - heading "Monthly-refresh forecast research · Unpublished" [level=2] [ref=e364]
+            - paragraph [ref=e365]: Recorded net sales in pesos · All buyers · Source through September 2026. These controls are independent of the dashboard filters. Itemized-product evidence does not establish complete company sales.
+            - status [ref=e366]: Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.
+            - paragraph [ref=e367]: Monthly refits · 1 month(s) ahead · Contracts excluded · All buyers. Independent of Analysis filters. Substantial errors and underprediction remain; no operational activation.
+            - paragraph [ref=e368]: "Development-selected reference: mean_6. No challenger qualifies; retain research benchmark. The 2026 extension does not change this selection. Selection used the 1-month lead; the 3-month lead is a separate guardrail."
+            - generic [ref=e369]:
+              - generic [ref=e370]:
+                - text: Forecast lead
+                - combobox "Forecast lead" [ref=e371]:
+                  - option "1 month ahead" [selected]
+                  - option "3 months ahead"
+              - generic [ref=e372]:
+                - text: Evaluation window
+                - combobox "Evaluation window" [ref=e373]:
+                  - option "Jan–Sep 2026 retrospective extension" [selected]
+                  - option "2025 retrospective audit"
+              - generic [ref=e374]:
+                - text: Model
+                - combobox "Model" [ref=e375]:
+                  - option "last_value"
+                  - option "seasonal_naive"
+                  - option "mean_3"
+                  - option "mean_6" [selected]
+                  - option "ets_none"
+                  - option "ets_damped"
+                  - option "prophet_cp0.01_sp0.1"
+                  - option "prophet_cp0.01_sp1.0"
+                  - option "prophet_cp0.01_sp10.0"
+                  - option "prophet_cp0.05_sp0.1"
+                  - option "prophet_cp0.05_sp1.0"
+                  - option "prophet_cp0.05_sp10.0"
+                  - option "prophet_cp0.1_sp0.1"
+                  - option "prophet_cp0.1_sp1.0"
+                  - option "prophet_cp0.1_sp10.0"
+                  - option "sarima_ar_seasonal"
+                  - option "sarima_airline"
+                  - option "ridge_direct_a1"
+                  - option "ridge_direct_a10"
+                  - option "ridge_recursive_a1"
+                  - option "ridge_recursive_a10"
+              - button "Reload research" [ref=e376] [cursor=pointer]
+              - button "Export current research CSV" [ref=e377] [cursor=pointer]
+            - paragraph [ref=e378]: 9/9 matched months · MAE ₱6,150,956.93 · WAPE 39.49% · Signed bias ₱-4,316,069.24. Positive bias means overprediction.
+            - img "Current-source actual and candidate net sales in pesos" [ref=e380]
+            - group [ref=e381]:
+              - generic "Exact monthly values" [ref=e382]
+              - region "Monthly-refresh research monthly values" [ref=e383]:
+                - table [ref=e384]:
+                  - rowgroup [ref=e385]:
+                    - row [ref=e386]:
+                      - columnheader "Target month" [ref=e387]
+                      - columnheader "Origin month" [ref=e388]
+                      - columnheader "Lead" [ref=e389]
+                      - columnheader "Recorded sales" [ref=e390]
+                      - columnheader "Prediction" [ref=e391]
+                      - columnheader "Prediction − actual" [ref=e392]
+                  - rowgroup [ref=e393]:
+                    - row [ref=e394]:
+                      - cell "2026-01" [ref=e395]
+                      - cell "2025-12" [ref=e396]
+                      - cell "1" [ref=e397]
+                      - cell "₱2,580,952.71" [ref=e398]
+                      - cell "₱8,335,409.08" [ref=e399]
+                      - cell "₱5,754,456.37" [ref=e400]
+                    - row [ref=e401]:
+                      - cell "2026-02" [ref=e402]
+                      - cell "2026-01" [ref=e403]
+                      - cell "1" [ref=e404]
+                      - cell "₱17,872,095.25" [ref=e405]
+                      - cell "₱8,198,836.73" [ref=e406]
+                      - cell "₱-9,673,258.52" [ref=e407]
+                    - row [ref=e408]:
+                      - cell "2026-03" [ref=e409]
+                      - cell "2026-02" [ref=e410]
+                      - cell "1" [ref=e411]
+                      - cell "₱8,597,855.26" [ref=e412]
+                      - cell "₱10,117,642.14" [ref=e413]
+                      - cell "₱1,519,786.88" [ref=e414]
+                    - row [ref=e415]:
+                      - cell "2026-04" [ref=e416]
+                      - cell "2026-03" [ref=e417]
+                      - cell "1" [ref=e418]
+                      - cell "₱19,158,821.44" [ref=e419]
+                      - cell "₱8,853,571.39" [ref=e420]
+                      - cell "₱-10,305,250.05" [ref=e421]
+                    - row [ref=e422]:
+                      - cell "2026-05" [ref=e423]
+                      - cell "2026-04" [ref=e424]
+                      - cell "1" [ref=e425]
+                      - cell "₱9,815,789.61" [ref=e426]
+                      - cell "₱10,798,540.98" [ref=e427]
+                      - cell "₱982,751.37" [ref=e428]
+                    - row [ref=e429]:
+                      - cell "2026-06" [ref=e430]
+                      - cell "2026-05" [ref=e431]
+                      - cell "1" [ref=e432]
+                      - cell "₱15,028,453.90" [ref=e433]
+                      - cell "₱11,399,897.84" [ref=e434]
+                      - cell "₱-3,628,556.06" [ref=e435]
+                    - row [ref=e436]:
+                      - cell "2026-07" [ref=e437]
+                      - cell "2026-06" [ref=e438]
+                      - cell "1" [ref=e439]
+                      - cell "₱24,686,328.78" [ref=e440]
+                      - cell "₱12,175,661.36" [ref=e441]
+                      - cell "₱-12,510,667.42" [ref=e442]
+                    - row [ref=e443]:
+                      - cell "2026-08" [ref=e444]
+                      - cell "2026-07" [ref=e445]
+                      - cell "1" [ref=e446]
+                      - cell "₱16,404,726.91" [ref=e447]
+                      - cell "₱15,859,890.71" [ref=e448]
+                      - cell "₱-544,836.20" [ref=e449]
+                    - row [ref=e450]:
+                      - cell "2026-09" [ref=e451]
+                      - cell "2026-08" [ref=e452]
+                      - cell "1" [ref=e453]
+                      - cell "₱26,054,378.81" [ref=e454]
+                      - cell "₱15,615,329.32" [ref=e455]
+                      - cell "₱-10,439,049.49" [ref=e456]
+            - group [ref=e457]:
+              - generic "Compare all frozen models" [ref=e458]
+              - paragraph [ref=e459]: Each column uses matching targets within that window. Extension rankings cannot replace the development-selected model. The two windows cover different years.
+              - region "Monthly-refresh research model comparison" [ref=e460]:
+                - table [ref=e461]:
+                  - rowgroup [ref=e462]:
+                    - row [ref=e463]:
+                      - columnheader "Model" [ref=e464]
+                      - columnheader "2025 MAE" [ref=e465]
+                      - columnheader "2025 WAPE" [ref=e466]
+                      - columnheader "2026 MAE" [ref=e467]
+                      - columnheader "2026 WAPE" [ref=e468]
+                  - rowgroup [ref=e469]:
+                    - row [ref=e470]:
+                      - cell "last_value" [ref=e471]
+                      - cell "₱5,037,454.97" [ref=e472]
+                      - cell "68.25%" [ref=e473]
+                      - cell "₱9,451,565.95" [ref=e474]
+                      - cell "60.67%" [ref=e475]
+                    - row [ref=e476]:
+                      - cell "seasonal_naive" [ref=e477]
+                      - cell "₱5,021,314.93" [ref=e478]
+                      - cell "68.03%" [ref=e479]
+                      - cell "₱8,445,849.83" [ref=e480]
+                      - cell "54.22%" [ref=e481]
+                    - row [ref=e482]:
+                      - cell "mean_3" [ref=e483]
+                      - cell "₱3,464,809.98" [ref=e484]
+                      - cell "46.94%" [ref=e485]
+                      - cell "₱5,938,912.34" [ref=e486]
+                      - cell "38.12%" [ref=e487]
+                    - row [ref=e488]:
+                      - cell "mean_6 (selected)" [ref=e489]
+                      - cell "₱3,344,514.48" [ref=e490]
+                      - cell "45.31%" [ref=e491]
+                      - cell "₱6,150,956.93" [ref=e492]
+                      - cell "39.49%" [ref=e493]
+                    - row [ref=e494]:
+                      - cell "ets_none" [ref=e495]
+                      - cell "₱2,992,080.13" [ref=e496]
+                      - cell "40.54%" [ref=e497]
+                      - cell "₱6,164,976.64" [ref=e498]
+                      - cell "39.58%" [ref=e499]
+                    - row [ref=e500]:
+                      - cell "ets_damped" [ref=e501]
+                      - cell "₱2,986,356.56" [ref=e502]
+                      - cell "40.46%" [ref=e503]
+                      - cell "₱5,934,960.91" [ref=e504]
+                      - cell "38.10%" [ref=e505]
+                    - row [ref=e506]:
+                      - cell "prophet_cp0.01_sp0.1" [ref=e507]
+                      - cell "₱4,012,641.26" [ref=e508]
+                      - cell "54.37%" [ref=e509]
+                      - cell "₱9,499,872.63" [ref=e510]
+                      - cell "60.98%" [ref=e511]
+                    - row [ref=e512]:
+                      - cell "prophet_cp0.01_sp1.0" [ref=e513]
+                      - cell "₱3,997,555.18" [ref=e514]
+                      - cell "54.16%" [ref=e515]
+                      - cell "₱9,530,195.87" [ref=e516]
+                      - cell "61.18%" [ref=e517]
+                    - row [ref=e518]:
+                      - cell "prophet_cp0.01_sp10.0" [ref=e519]
+                      - cell "₱4,015,100.05" [ref=e520]
+                      - cell "54.40%" [ref=e521]
+                      - cell "₱9,515,649.62" [ref=e522]
+                      - cell "61.09%" [ref=e523]
+                    - row [ref=e524]:
+                      - cell "prophet_cp0.05_sp0.1" [ref=e525]
+                      - cell "₱4,015,494.23" [ref=e526]
+                      - cell "54.40%" [ref=e527]
+                      - cell "₱9,522,991.34" [ref=e528]
+                      - cell "61.13%" [ref=e529]
+                    - row [ref=e530]:
+                      - cell "prophet_cp0.05_sp1.0" [ref=e531]
+                      - cell "₱4,016,622.76" [ref=e532]
+                      - cell "54.42%" [ref=e533]
+                      - cell "₱9,527,507.94" [ref=e534]
+                      - cell "61.16%" [ref=e535]
+                    - row [ref=e536]:
+                      - cell "prophet_cp0.05_sp10.0" [ref=e537]
+                      - cell "₱4,018,393.57" [ref=e538]
+                      - cell "54.44%" [ref=e539]
+                      - cell "₱9,523,406.96" [ref=e540]
+                      - cell "61.13%" [ref=e541]
+                    - row [ref=e542]:
+                      - cell "prophet_cp0.1_sp0.1" [ref=e543]
+                      - cell "₱4,010,370.32" [ref=e544]
+                      - cell "54.33%" [ref=e545]
+                      - cell "₱8,772,004.22" [ref=e546]
+                      - cell "56.31%" [ref=e547]
+                    - row [ref=e548]:
+                      - cell "prophet_cp0.1_sp1.0" [ref=e549]
+                      - cell "₱4,022,491.78" [ref=e550]
+                      - cell "54.50%" [ref=e551]
+                      - cell "₱8,699,179.04" [ref=e552]
+                      - cell "55.84%" [ref=e553]
+                    - row [ref=e554]:
+                      - cell "prophet_cp0.1_sp10.0" [ref=e555]
+                      - cell "₱4,020,027.18" [ref=e556]
+                      - cell "54.47%" [ref=e557]
+                      - cell "₱8,829,020.18" [ref=e558]
+                      - cell "56.68%" [ref=e559]
+                    - row [ref=e560]:
+                      - cell "sarima_ar_seasonal" [ref=e561]
+                      - cell "₱3,538,797.63" [ref=e562]
+                      - cell "47.95%" [ref=e563]
+                      - cell "₱8,569,973.70" [ref=e564]
+                      - cell "55.01%" [ref=e565]
+                    - row [ref=e566]:
+                      - cell "sarima_airline" [ref=e567]
+                      - cell "₱3,089,188.74" [ref=e568]
+                      - cell "41.85%" [ref=e569]
+                      - cell "₱6,081,222.53" [ref=e570]
+                      - cell "39.04%" [ref=e571]
+                    - row [ref=e572]:
+                      - cell "ridge_direct_a1" [ref=e573]
+                      - cell "₱3,165,630.73" [ref=e574]
+                      - cell "42.89%" [ref=e575]
+                      - cell "₱7,317,833.14" [ref=e576]
+                      - cell "46.98%" [ref=e577]
+                    - row [ref=e578]:
+                      - cell "ridge_direct_a10" [ref=e579]
+                      - cell "₱3,115,299.92" [ref=e580]
+                      - cell "42.21%" [ref=e581]
+                      - cell "₱7,239,920.60" [ref=e582]
+                      - cell "46.48%" [ref=e583]
+                    - row [ref=e584]:
+                      - cell "ridge_recursive_a1" [ref=e585]
+                      - cell "₱3,165,630.73" [ref=e586]
+                      - cell "42.89%" [ref=e587]
+                      - cell "₱7,317,833.14" [ref=e588]
+                      - cell "46.98%" [ref=e589]
+                    - row [ref=e590]:
+                      - cell "ridge_recursive_a10" [ref=e591]
+                      - cell "₱3,115,299.92" [ref=e592]
+                      - cell "42.21%" [ref=e593]
+                      - cell "₱7,239,920.60" [ref=e594]
+                      - cell "46.48%" [ref=e595]
+            - group [ref=e596]:
+              - generic "Source and limitations" [ref=e597]
+              - paragraph [ref=e598]: Gold candidate rolling_2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245 · Source workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates @ 0 · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Input SHA-256 9cb44b4b031f172844f616c55b37df9ebb9851df1c6a5060370e8b2842956da0 · Artifact SHA-256 2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245
+              - paragraph [ref=e599]: "Prepared after prior audit inspection: exploratory retrospective evaluation. Historical issue-time source vintages and full reporting completeness are unavailable. Recorded itemized PHP is not verified SKU demand or complete company sales. Overlapping 3-month leads are dependent; no significance or supported intervals claimed. Substantial errors and underprediction remain. This is a separate monthly-refresh experiment; fixed-year origins/leads differ. No operational activation or calibrated interval."
+              - paragraph [ref=e600]: No supported prediction interval is claimed. Recorded sales in pesos do not supply medicine quantities or approved purchase instructions.
+          - region "Lead 1, 3 and 6 PHP tournament research" [ref=e601]:
+            - heading "Lead 1, 3 and 6 · PHP forecast research" [level=2] [ref=e602]
+            - paragraph [ref=e603]: Recorded itemized net sales · All buyers · Contracts excluded · PHP. Independent of Analysis filters. Model execution used retained history; current Gold is checked before display. This is retrospective research, with no operational activation.
+            - generic [ref=e604]:
+              - generic [ref=e605]:
+                - text: Research window
+                - combobox "Research window" [ref=e606]:
+                  - 'option "Development origins: Dec 2022–Jun 2024"'
+                  - 'option "Retrospective audit origins: Dec 2024–Jun 2025"'
+                  - 'option "Inspected extension origins: Dec 2025–Mar 2026" [selected]'
+              - generic [ref=e607]:
+                - text: Months ahead
+                - combobox "Months ahead" [ref=e608]:
+                  - option "1" [selected]
+                  - option "3"
+                  - option "6"
+              - generic [ref=e609]:
+                - text: Model
+                - combobox "Model" [ref=e610]:
+                  - option "last_value"
+                  - option "seasonal_naive"
+                  - option "mean_3"
+                  - option "mean_6" [selected]
+                  - option "ets_none"
+                  - option "ets_damped"
+                  - option "prophet_cp0.01_sp0.1"
+                  - option "prophet_cp0.01_sp1.0"
+                  - option "prophet_cp0.01_sp10.0"
+                  - option "prophet_cp0.05_sp0.1"
+                  - option "prophet_cp0.05_sp1.0"
+                  - option "prophet_cp0.05_sp10.0"
+                  - option "prophet_cp0.1_sp0.1"
+                  - option "prophet_cp0.1_sp1.0"
+                  - option "prophet_cp0.1_sp10.0"
+                  - option "sarima_ar_seasonal"
+                  - option "sarima_airline"
+                  - option "ridge_direct_a1"
+                  - option "ridge_direct_a10"
+                  - option "ridge_recursive_a1"
+                  - option "ridge_recursive_a10"
+                  - option "hist_gbdt_direct"
+              - button "Reload tournament research" [ref=e611] [cursor=pointer]
+              - button "Export tournament review" [ref=e612] [cursor=pointer]
+            - status [ref=e613]: "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+            - paragraph [ref=e614]: "Development-only reference for lead 1: mean_6 · RESEARCH_RULE_CHALLENGER_SELECTED. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged."
+            - paragraph [ref=e615]: MAE PHP 6,813,187.96 · WAPE 56.53% · Signed bias PHP -3,176,066.33 · MASE 1.68. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.
+            - generic "Recorded PHP sales and retrospective predictions; exact values in table" [ref=e617]
+            - region "Tournament prediction table" [ref=e618]:
+              - table [ref=e619]:
+                - rowgroup [ref=e620]:
+                  - row [ref=e621]:
+                    - columnheader "Origin" [ref=e622]
+                    - columnheader "Target" [ref=e623]
+                    - columnheader "Lead" [ref=e624]
+                    - columnheader "Recorded PHP" [ref=e625]
+                    - columnheader "Predicted PHP" [ref=e626]
+                    - columnheader "Prediction − actual PHP" [ref=e627]
+                    - columnheader "Availability" [ref=e628]
+                - rowgroup [ref=e629]:
+                  - row [ref=e630]:
+                    - cell "2025-12" [ref=e631]
+                    - cell "2026-01" [ref=e632]
+                    - cell "1" [ref=e633]
+                    - cell "2,580,952.71" [ref=e634]
+                    - cell "8,335,409.08" [ref=e635]
+                    - cell "5,754,456.37" [ref=e636]
+                    - cell "Retrospective prediction" [ref=e637]
+                  - row [ref=e638]:
+                    - cell "2026-01" [ref=e639]
+                    - cell "2026-02" [ref=e640]
+                    - cell "1" [ref=e641]
+                    - cell "17,872,095.25" [ref=e642]
+                    - cell "8,198,836.73" [ref=e643]
+                    - cell "-9,673,258.52" [ref=e644]
+                    - cell "Retrospective prediction" [ref=e645]
+                  - row [ref=e646]:
+                    - cell "2026-02" [ref=e647]
+                    - cell "2026-03" [ref=e648]
+                    - cell "1" [ref=e649]
+                    - cell "8,597,855.26" [ref=e650]
+                    - cell "10,117,642.14" [ref=e651]
+                    - cell "1,519,786.88" [ref=e652]
+                    - cell "Retrospective prediction" [ref=e653]
+                  - row [ref=e654]:
+                    - cell "2026-03" [ref=e655]
+                    - cell "2026-04" [ref=e656]
+                    - cell "1" [ref=e657]
+                    - cell "19,158,821.44" [ref=e658]
+                    - cell "8,853,571.39" [ref=e659]
+                    - cell "-10,305,250.05" [ref=e660]
+                    - cell "Retrospective prediction" [ref=e661]
+            - group [ref=e662]:
+              - generic "All models at this window and lead" [ref=e663]
+              - region "Tournament model comparison" [ref=e664]:
+                - table [ref=e665]:
+                  - rowgroup [ref=e666]:
+                    - row [ref=e667]:
+                      - columnheader "Model" [ref=e668]
+                      - columnheader "Scored / expected" [ref=e669]
+                      - columnheader "Complete" [ref=e670]
+                      - columnheader "MAE PHP" [ref=e671]
+                      - columnheader "WAPE %" [ref=e672]
+                      - columnheader "Bias PHP" [ref=e673]
+                      - columnheader "MASE" [ref=e674]
+                  - rowgroup [ref=e675]:
+                    - row [ref=e676]:
+                      - cell "last_value" [ref=e677]
+                      - cell "4/4" [ref=e678]
+                      - cell "true" [ref=e679]
+                      - cell "10,729,817.19" [ref=e680]
+                      - cell "89.03" [ref=e681]
+                      - cell "-2,196,237.17" [ref=e682]
+                      - cell "2.65" [ref=e683]
+                    - row [ref=e684]:
+                      - cell "seasonal_naive" [ref=e685]
+                      - cell "4/4" [ref=e686]
+                      - cell "true" [ref=e687]
+                      - cell "7,616,794.18" [ref=e688]
+                      - cell "63.2" [ref=e689]
+                      - cell "-7,538,514.45" [ref=e690]
+                      - cell "1.88" [ref=e691]
+                    - row [ref=e692]:
+                      - cell "mean_3" [ref=e693]
+                      - cell "4/4" [ref=e694]
+                      - cell "true" [ref=e695]
+                      - cell "7,020,032.9" [ref=e696]
+                      - cell "58.25" [ref=e697]
+                      - cell "-3,459,862.59" [ref=e698]
+                      - cell "1.74" [ref=e699]
+                    - row [ref=e700]:
+                      - cell "mean_6" [ref=e701]
+                      - cell "4/4" [ref=e702]
+                      - cell "true" [ref=e703]
+                      - cell "6,813,187.96" [ref=e704]
+                      - cell "56.53" [ref=e705]
+                      - cell "-3,176,066.33" [ref=e706]
+                      - cell "1.68" [ref=e707]
+                    - row [ref=e708]:
+                      - cell "ets_none" [ref=e709]
+                      - cell "4/4" [ref=e710]
+                      - cell "true" [ref=e711]
+                      - cell "6,742,203.53" [ref=e712]
+                      - cell "55.94" [ref=e713]
+                      - cell "-3,263,423.72" [ref=e714]
+                      - cell "1.66" [ref=e715]
+                    - row [ref=e716]:
+                      - cell "ets_damped" [ref=e717]
+                      - cell "4/4" [ref=e718]
+                      - cell "true" [ref=e719]
+                      - cell "6,759,950.28" [ref=e720]
+                      - cell "56.09" [ref=e721]
+                      - cell "-3,207,775.73" [ref=e722]
+                      - cell "1.67" [ref=e723]
+                    - row [ref=e724]:
+                      - cell "prophet_cp0.01_sp0.1" [ref=e725]
+                      - cell "0/4" [ref=e726]
+                      - cell "false" [ref=e727]
+                      - cell "Unavailable" [ref=e728]
+                      - cell "Unavailable" [ref=e729]
+                      - cell "Unavailable" [ref=e730]
+                      - cell "Unavailable" [ref=e731]
+                    - row [ref=e732]:
+                      - cell "prophet_cp0.01_sp1.0" [ref=e733]
+                      - cell "0/4" [ref=e734]
+                      - cell "false" [ref=e735]
+                      - cell "Unavailable" [ref=e736]
+                      - cell "Unavailable" [ref=e737]
+                      - cell "Unavailable" [ref=e738]
+                      - cell "Unavailable" [ref=e739]
+                    - row [ref=e740]:
+                      - cell "prophet_cp0.01_sp10.0" [ref=e741]
+                      - cell "0/4" [ref=e742]
+                      - cell "false" [ref=e743]
+                      - cell "Unavailable" [ref=e744]
+                      - cell "Unavailable" [ref=e745]
+                      - cell "Unavailable" [ref=e746]
+                      - cell "Unavailable" [ref=e747]
+                    - row [ref=e748]:
+                      - cell "prophet_cp0.05_sp0.1" [ref=e749]
+                      - cell "0/4" [ref=e750]
+                      - cell "false" [ref=e751]
+                      - cell "Unavailable" [ref=e752]
+                      - cell "Unavailable" [ref=e753]
+                      - cell "Unavailable" [ref=e754]
+                      - cell "Unavailable" [ref=e755]
+                    - row [ref=e756]:
+                      - cell "prophet_cp0.05_sp1.0" [ref=e757]
+                      - cell "0/4" [ref=e758]
+                      - cell "false" [ref=e759]
+                      - cell "Unavailable" [ref=e760]
+                      - cell "Unavailable" [ref=e761]
+                      - cell "Unavailable" [ref=e762]
+                      - cell "Unavailable" [ref=e763]
+                    - row [ref=e764]:
+                      - cell "prophet_cp0.05_sp10.0" [ref=e765]
+                      - cell "0/4" [ref=e766]
+                      - cell "false" [ref=e767]
+                      - cell "Unavailable" [ref=e768]
+                      - cell "Unavailable" [ref=e769]
+                      - cell "Unavailable" [ref=e770]
+                      - cell "Unavailable" [ref=e771]
+                    - row [ref=e772]:
+                      - cell "prophet_cp0.1_sp0.1" [ref=e773]
+                      - cell "0/4" [ref=e774]
+                      - cell "false" [ref=e775]
+                      - cell "Unavailable" [ref=e776]
+                      - cell "Unavailable" [ref=e777]
+                      - cell "Unavailable" [ref=e778]
+                      - cell "Unavailable" [ref=e779]
+                    - row [ref=e780]:
+                      - cell "prophet_cp0.1_sp1.0" [ref=e781]
+                      - cell "0/4" [ref=e782]
+                      - cell "false" [ref=e783]
+                      - cell "Unavailable" [ref=e784]
+                      - cell "Unavailable" [ref=e785]
+                      - cell "Unavailable" [ref=e786]
+                      - cell "Unavailable" [ref=e787]
+                    - row [ref=e788]:
+                      - cell "prophet_cp0.1_sp10.0" [ref=e789]
+                      - cell "0/4" [ref=e790]
+                      - cell "false" [ref=e791]
+                      - cell "Unavailable" [ref=e792]
+                      - cell "Unavailable" [ref=e793]
+                      - cell "Unavailable" [ref=e794]
+                      - cell "Unavailable" [ref=e795]
+                    - row [ref=e796]:
+                      - cell "sarima_ar_seasonal" [ref=e797]
+                      - cell "4/4" [ref=e798]
+                      - cell "true" [ref=e799]
+                      - cell "7,948,925.98" [ref=e800]
+                      - cell "65.95" [ref=e801]
+                      - cell "-5,941,404.07" [ref=e802]
+                      - cell "1.96" [ref=e803]
+                    - row [ref=e804]:
+                      - cell "sarima_airline" [ref=e805]
+                      - cell "4/4" [ref=e806]
+                      - cell "true" [ref=e807]
+                      - cell "6,672,474.2" [ref=e808]
+                      - cell "55.36" [ref=e809]
+                      - cell "-3,109,882.46" [ref=e810]
+                      - cell "1.65" [ref=e811]
+                    - row [ref=e812]:
+                      - cell "ridge_direct_a1" [ref=e813]
+                      - cell "4/4" [ref=e814]
+                      - cell "true" [ref=e815]
+                      - cell "8,614,560.47" [ref=e816]
+                      - cell "71.48" [ref=e817]
+                      - cell "-5,712,097" [ref=e818]
+                      - cell "2.13" [ref=e819]
+                    - row [ref=e820]:
+                      - cell "ridge_direct_a10" [ref=e821]
+                      - cell "4/4" [ref=e822]
+                      - cell "true" [ref=e823]
+                      - cell "8,195,280.47" [ref=e824]
+                      - cell "68" [ref=e825]
+                      - cell "-5,550,412.34" [ref=e826]
+                      - cell "2.03" [ref=e827]
+                    - row [ref=e828]:
+                      - cell "ridge_recursive_a1" [ref=e829]
+                      - cell "4/4" [ref=e830]
+                      - cell "true" [ref=e831]
+                      - cell "8,614,560.47" [ref=e832]
+                      - cell "71.48" [ref=e833]
+                      - cell "-5,712,097" [ref=e834]
+                      - cell "2.13" [ref=e835]
+                    - row [ref=e836]:
+                      - cell "ridge_recursive_a10" [ref=e837]
+                      - cell "4/4" [ref=e838]
+                      - cell "true" [ref=e839]
+                      - cell "8,195,280.47" [ref=e840]
+                      - cell "68" [ref=e841]
+                      - cell "-5,550,412.34" [ref=e842]
+                      - cell "2.03" [ref=e843]
+                    - row [ref=e844]:
+                      - cell "hist_gbdt_direct" [ref=e845]
+                      - cell "4/4" [ref=e846]
+                      - cell "true" [ref=e847]
+                      - cell "9,837,642.01" [ref=e848]
+                      - cell "81.62" [ref=e849]
+                      - cell "-7,061,594.33" [ref=e850]
+                      - cell "2.43" [ref=e851]
+            - paragraph [ref=e852]: Gold tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Fact Delta 0 · Artifact SHA-256 6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d · Registration SHA-256 de9493b198e85768cbdbd42ea05ebb52618c51fd93cae020cc086d2eecc03c65 · Execution 2026-10-30T19:52:07.191736+08:00
+            - paragraph [ref=e853]: New registration is not an untouched future holdout. Revised retained source has no verified historical availability vintages. No operational publication or clinical/unit/geographic approval. Retrospective target sets differ by lead; compare models within the same stage and lead. Missing Prophet dependencies remain unavailable; incomplete models cannot enter selection. Prediction minus actual is the error sign; positive bias means overprediction. PHP sales forecasts do not establish unit demand, regional coverage, procurement quantities or TP consequences. Existing operational and frozen model selections are unchanged. No future forecast or calibrated interval is supplied.
+          - region "Regional PHP forecast research" [ref=e854]:
+            - heading "Regional PHP · Lead 1, 3 and 6 research" [level=2] [ref=e855]
+            - paragraph [ref=e856]: Confirmed delivery regions · Recorded itemized net sales · All buyers · Contracts excluded · PHP. Independent of Analysis filters. Model execution used retained history; current Gold is checked before display. This is retrospective research, with no operational activation.
+            - generic [ref=e857]:
+              - generic [ref=e858]:
+                - text: Confirmed delivery region
+                - combobox "Confirmed delivery region" [ref=e859]:
+                  - option "CALABARZON" [selected]
+                  - option "MIMAROPA"
+                  - option "BICOL"
+              - generic [ref=e860]:
+                - text: Research window
+                - combobox "Research window" [ref=e861]:
+                  - 'option "Development origins: Dec 2022–Jun 2024"'
+                  - 'option "Retrospective audit origins: Dec 2024–Jun 2025"'
+                  - 'option "Inspected extension origins: Dec 2025–Mar 2026" [selected]'
+              - generic [ref=e862]:
+                - text: Months ahead
+                - combobox "Months ahead" [ref=e863]:
+                  - option "1" [selected]
+                  - option "3"
+                  - option "6"
+              - generic [ref=e864]:
+                - text: Model
+                - combobox "Model" [ref=e865]:
+                  - option "last_value"
+                  - option "seasonal_naive"
+                  - option "mean_3"
+                  - option "mean_6" [selected]
+                  - option "ets_none"
+                  - option "ets_damped"
+                  - option "prophet_cp0.01_sp0.1"
+                  - option "prophet_cp0.01_sp1.0"
+                  - option "prophet_cp0.01_sp10.0"
+                  - option "prophet_cp0.05_sp0.1"
+                  - option "prophet_cp0.05_sp1.0"
+                  - option "prophet_cp0.05_sp10.0"
+                  - option "prophet_cp0.1_sp0.1"
+                  - option "prophet_cp0.1_sp1.0"
+                  - option "prophet_cp0.1_sp10.0"
+                  - option "sarima_ar_seasonal"
+                  - option "sarima_airline"
+                  - option "ridge_direct_a1"
+                  - option "ridge_direct_a10"
+                  - option "ridge_recursive_a1"
+                  - option "ridge_recursive_a10"
+                  - option "hist_gbdt_direct"
+              - button "Reload regional PHP research" [ref=e866] [cursor=pointer]
+              - button "Export regional PHP review" [ref=e867] [cursor=pointer]
+            - status [ref=e868]: "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+            - paragraph [ref=e869]: "Development-only reference for lead 1: mean_6 · RESEARCH_RULE_CHALLENGER_SELECTED. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged."
+            - paragraph [ref=e870]: MAE PHP 133,903.79 · WAPE 26.14% · Signed bias PHP 47,220.69 · MASE 0.64. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.
+            - generic "Recorded PHP sales and retrospective predictions; exact values in table" [ref=e872]
+            - region "Regional PHP prediction table" [ref=e873]:
+              - table [ref=e874]:
+                - rowgroup [ref=e875]:
+                  - row [ref=e876]:
+                    - columnheader "Origin" [ref=e877]
+                    - columnheader "Target" [ref=e878]
+                    - columnheader "Lead" [ref=e879]
+                    - columnheader "Recorded PHP" [ref=e880]
+                    - columnheader "Predicted PHP" [ref=e881]
+                    - columnheader "Prediction − actual PHP" [ref=e882]
+                    - columnheader "Target source records" [ref=e883]
+                    - columnheader "Target unreviewed records" [ref=e884]
+                    - columnheader "Training unreviewed records" [ref=e885]
+                    - columnheader "Availability" [ref=e886]
+                - rowgroup [ref=e887]:
+                  - row [ref=e888]:
+                    - cell "2025-12" [ref=e889]
+                    - cell "2026-01" [ref=e890]
+                    - cell "1" [ref=e891]
+                    - cell "742,391.75" [ref=e892]
+                    - cell "569,025.53" [ref=e893]
+                    - cell "-173,366.22" [ref=e894]
+                    - cell "100" [ref=e895]
+                    - cell "100" [ref=e896]
+                    - cell "0" [ref=e897]
+                    - cell "Retrospective prediction" [ref=e898]
+                  - row [ref=e899]:
+                    - cell "2026-01" [ref=e900]
+                    - cell "2026-02" [ref=e901]
+                    - cell "1" [ref=e902]
+                    - cell "503,901.4" [ref=e903]
+                    - cell "576,733.39" [ref=e904]
+                    - cell "72,831.99" [ref=e905]
+                    - cell "75" [ref=e906]
+                    - cell "75" [ref=e907]
+                    - cell "100" [ref=e908]
+                    - cell "Retrospective prediction" [ref=e909]
+                  - row [ref=e910]:
+                    - cell "2026-02" [ref=e911]
+                    - cell "2026-03" [ref=e912]
+                    - cell "1" [ref=e913]
+                    - cell "455,165.3" [ref=e914]
+                    - cell "558,472.46" [ref=e915]
+                    - cell "103,307.16" [ref=e916]
+                    - cell "78" [ref=e917]
+                    - cell "78" [ref=e918]
+                    - cell "175" [ref=e919]
+                    - cell "Retrospective prediction" [ref=e920]
+                  - row [ref=e921]:
+                    - cell "2026-03" [ref=e922]
+                    - cell "2026-04" [ref=e923]
+                    - cell "1" [ref=e924]
+                    - cell "347,759.2" [ref=e925]
+                    - cell "533,869.01" [ref=e926]
+                    - cell "186,109.81" [ref=e927]
+                    - cell "58" [ref=e928]
+                    - cell "58" [ref=e929]
+                    - cell "253" [ref=e930]
+                    - cell "Retrospective prediction" [ref=e931]
+            - group [ref=e932]:
+              - generic "All models at this window and lead" [ref=e933]
+              - region "Regional PHP model comparison" [ref=e934]:
+                - table [ref=e935]:
+                  - rowgroup [ref=e936]:
+                    - row [ref=e937]:
+                      - columnheader "Model" [ref=e938]
+                      - columnheader "Scored / expected" [ref=e939]
+                      - columnheader "Complete" [ref=e940]
+                      - columnheader "MAE PHP" [ref=e941]
+                      - columnheader "WAPE %" [ref=e942]
+                      - columnheader "Bias PHP" [ref=e943]
+                      - columnheader "MASE" [ref=e944]
+                  - rowgroup [ref=e945]:
+                    - row [ref=e946]:
+                      - cell "last_value" [ref=e947]
+                      - cell "4/4" [ref=e948]
+                      - cell "true" [ref=e949]
+                      - cell "175,824.05" [ref=e950]
+                      - cell "34.32" [ref=e951]
+                      - cell "21,492.22" [ref=e952]
+                      - cell "0.83" [ref=e953]
+                    - row [ref=e954]:
+                      - cell "seasonal_naive" [ref=e955]
+                      - cell "4/4" [ref=e956]
+                      - cell "true" [ref=e957]
+                      - cell "149,222.22" [ref=e958]
+                      - cell "29.13" [ref=e959]
+                      - cell "149,222.22" [ref=e960]
+                      - cell "0.71" [ref=e961]
+                    - row [ref=e962]:
+                      - cell "mean_3" [ref=e963]
+                      - cell "4/4" [ref=e964]
+                      - cell "true" [ref=e965]
+                      - cell "143,721.42" [ref=e966]
+                      - cell "28.05" [ref=e967]
+                      - cell "22,818.14" [ref=e968]
+                      - cell "0.68" [ref=e969]
+                    - row [ref=e970]:
+                      - cell "mean_6" [ref=e971]
+                      - cell "4/4" [ref=e972]
+                      - cell "true" [ref=e973]
+                      - cell "133,903.79" [ref=e974]
+                      - cell "26.14" [ref=e975]
+                      - cell "47,220.69" [ref=e976]
+                      - cell "0.64" [ref=e977]
+                    - row [ref=e978]:
+                      - cell "ets_none" [ref=e979]
+                      - cell "4/4" [ref=e980]
+                      - cell "true" [ref=e981]
+                      - cell "97,472.34" [ref=e982]
+                      - cell "19.03" [ref=e983]
+                      - cell "66,825.9" [ref=e984]
+                      - cell "0.46" [ref=e985]
+                    - row [ref=e986]:
+                      - cell "ets_damped" [ref=e987]
+                      - cell "4/4" [ref=e988]
+                      - cell "true" [ref=e989]
+                      - cell "133,251.46" [ref=e990]
+                      - cell "26.01" [ref=e991]
+                      - cell "49,522.11" [ref=e992]
+                      - cell "0.63" [ref=e993]
+                    - row [ref=e994]:
+                      - cell "prophet_cp0.01_sp0.1" [ref=e995]
+                      - cell "0/4" [ref=e996]
+                      - cell "false" [ref=e997]
+                      - cell "Unavailable" [ref=e998]
+                      - cell "Unavailable" [ref=e999]
+                      - cell "Unavailable" [ref=e1000]
+                      - cell "Unavailable" [ref=e1001]
+                    - row [ref=e1002]:
+                      - cell "prophet_cp0.01_sp1.0" [ref=e1003]
+                      - cell "0/4" [ref=e1004]
+                      - cell "false" [ref=e1005]
+                      - cell "Unavailable" [ref=e1006]
+                      - cell "Unavailable" [ref=e1007]
+                      - cell "Unavailable" [ref=e1008]
+                      - cell "Unavailable" [ref=e1009]
+                    - row [ref=e1010]:
+                      - cell "prophet_cp0.01_sp10.0" [ref=e1011]
+                      - cell "0/4" [ref=e1012]
+                      - cell "false" [ref=e1013]
+                      - cell "Unavailable" [ref=e1014]
+                      - cell "Unavailable" [ref=e1015]
+                      - cell "Unavailable" [ref=e1016]
+                      - cell "Unavailable" [ref=e1017]
+                    - row [ref=e1018]:
+                      - cell "prophet_cp0.05_sp0.1" [ref=e1019]
+                      - cell "0/4" [ref=e1020]
+                      - cell "false" [ref=e1021]
+                      - cell "Unavailable" [ref=e1022]
+                      - cell "Unavailable" [ref=e1023]
+                      - cell "Unavailable" [ref=e1024]
+                      - cell "Unavailable" [ref=e1025]
+                    - row [ref=e1026]:
+                      - cell "prophet_cp0.05_sp1.0" [ref=e1027]
+                      - cell "0/4" [ref=e1028]
+                      - cell "false" [ref=e1029]
+                      - cell "Unavailable" [ref=e1030]
+                      - cell "Unavailable" [ref=e1031]
+                      - cell "Unavailable" [ref=e1032]
+                      - cell "Unavailable" [ref=e1033]
+                    - row [ref=e1034]:
+                      - cell "prophet_cp0.05_sp10.0" [ref=e1035]
+                      - cell "0/4" [ref=e1036]
+                      - cell "false" [ref=e1037]
+                      - cell "Unavailable" [ref=e1038]
+                      - cell "Unavailable" [ref=e1039]
+                      - cell "Unavailable" [ref=e1040]
+                      - cell "Unavailable" [ref=e1041]
+                    - row [ref=e1042]:
+                      - cell "prophet_cp0.1_sp0.1" [ref=e1043]
+                      - cell "0/4" [ref=e1044]
+                      - cell "false" [ref=e1045]
+                      - cell "Unavailable" [ref=e1046]
+                      - cell "Unavailable" [ref=e1047]
+                      - cell "Unavailable" [ref=e1048]
+                      - cell "Unavailable" [ref=e1049]
+                    - row [ref=e1050]:
+                      - cell "prophet_cp0.1_sp1.0" [ref=e1051]
+                      - cell "0/4" [ref=e1052]
+                      - cell "false" [ref=e1053]
+                      - cell "Unavailable" [ref=e1054]
+                      - cell "Unavailable" [ref=e1055]
+                      - cell "Unavailable" [ref=e1056]
+                      - cell "Unavailable" [ref=e1057]
+                    - row [ref=e1058]:
+                      - cell "prophet_cp0.1_sp10.0" [ref=e1059]
+                      - cell "0/4" [ref=e1060]
+                      - cell "false" [ref=e1061]
+                      - cell "Unavailable" [ref=e1062]
+                      - cell "Unavailable" [ref=e1063]
+                      - cell "Unavailable" [ref=e1064]
+                      - cell "Unavailable" [ref=e1065]
+                    - row [ref=e1066]:
+                      - cell "sarima_ar_seasonal" [ref=e1067]
+                      - cell "4/4" [ref=e1068]
+                      - cell "true" [ref=e1069]
+                      - cell "162,316.86" [ref=e1070]
+                      - cell "31.68" [ref=e1071]
+                      - cell "47,983.88" [ref=e1072]
+                      - cell "0.77" [ref=e1073]
+                    - row [ref=e1074]:
+                      - cell "sarima_airline" [ref=e1075]
+                      - cell "4/4" [ref=e1076]
+                      - cell "true" [ref=e1077]
+                      - cell "99,570.95" [ref=e1078]
+                      - cell "19.44" [ref=e1079]
+                      - cell "69,426.32" [ref=e1080]
+                      - cell "0.47" [ref=e1081]
+                    - row [ref=e1082]:
+                      - cell "ridge_direct_a1" [ref=e1083]
+                      - cell "4/4" [ref=e1084]
+                      - cell "true" [ref=e1085]
+                      - cell "108,650.43" [ref=e1086]
+                      - cell "21.21" [ref=e1087]
+                      - cell "23,462.28" [ref=e1088]
+                      - cell "0.52" [ref=e1089]
+                    - row [ref=e1090]:
+                      - cell "ridge_direct_a10" [ref=e1091]
+                      - cell "4/4" [ref=e1092]
+                      - cell "true" [ref=e1093]
+                      - cell "119,323.44" [ref=e1094]
+                      - cell "23.29" [ref=e1095]
+                      - cell "35,316.28" [ref=e1096]
+                      - cell "0.57" [ref=e1097]
+                    - row [ref=e1098]:
+                      - cell "ridge_recursive_a1" [ref=e1099]
+                      - cell "4/4" [ref=e1100]
+                      - cell "true" [ref=e1101]
+                      - cell "108,650.43" [ref=e1102]
+                      - cell "21.21" [ref=e1103]
+                      - cell "23,462.28" [ref=e1104]
+                      - cell "0.52" [ref=e1105]
+                    - row [ref=e1106]:
+                      - cell "ridge_recursive_a10" [ref=e1107]
+                      - cell "4/4" [ref=e1108]
+                      - cell "true" [ref=e1109]
+                      - cell "119,323.44" [ref=e1110]
+                      - cell "23.29" [ref=e1111]
+                      - cell "35,316.28" [ref=e1112]
+                      - cell "0.57" [ref=e1113]
+                    - row [ref=e1114]:
+                      - cell "hist_gbdt_direct" [ref=e1115]
+                      - cell "4/4" [ref=e1116]
+                      - cell "true" [ref=e1117]
+                      - cell "102,369.93" [ref=e1118]
+                      - cell "19.98" [ref=e1119]
+                      - cell "89,493.58" [ref=e1120]
+                      - cell "0.49" [ref=e1121]
+            - paragraph [ref=e1122]: Gold regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1 · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Fact Delta 0 · Artifact SHA-256 dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1 · Mapping SHA-256 4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4 · Current monthly SHA-256 3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c · Registration SHA-256 f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae · Execution 2026-10-31T00:36:24.031533+08:00
+            - paragraph [ref=e1123]: Retrospective revised source; historical issue-time availability is not established. This is recorded financial activity, not unit demand, regional market completeness or procurement guidance. Registered now before these fits, after historical source inspection; no untouched prospective claim. Nominal DM p-values are exploratory, unadjusted across recipes; short cohorts remain explicit. No model activation, source mutation, calibrated intervals or future forecast issuance. Retrospective PHP research only. No territorial unit forecast, future issuance or operational activation. 842 source records in the registered CALABARZON window remain unreviewed; targets use net-eligible records only. Current revised Gold is checked; historical publication vintages are unavailable. Compare models within a lead and window. Audit and inspected extension do not select a model. Four extension origins do not establish operational superiority.
+          - region "BUPIRIGHT HOSPITAL channel research review" [ref=e1124]:
+            - heading "BUPIRIGHT unit research · HOSPITAL channel" [level=2] [ref=e1125]
+            - paragraph [ref=e1126]: Recorded fulfilled ampoules · Contracts excluded · Independent of Analysis filters. HOSPITAL is a recorded channel, not a verified delivery territory.
+            - paragraph [ref=e1127]:
+              - strong [ref=e1128]: Research display authorized. Operational forecasting is not approved.
+              - text: No operational model is selected and no future forecast or reorder instruction is supplied.
+            - status [ref=e1129]: Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.
+            - generic [ref=e1130]:
+              - generic [ref=e1131]:
+                - text: Forecast lead
+                - combobox "Forecast lead" [ref=e1132]:
+                  - option "1 month ahead" [selected]
+                  - option "3 months ahead"
+              - button "Reload comparison" [ref=e1133] [cursor=pointer]
+              - button "Export comparison CSV" [ref=e1134] [cursor=pointer]
+            - paragraph [ref=e1135]: 18 contiguous months, 2025-04–2026-09. 50 source records in the full 35-observed-month scope; 13 retain unreviewed-export status. User confirmed the two labels and one-ampoule / box-of-one billing basis.
+            - paragraph [ref=e1136]: MAE, RMSE and bias are in ampoules. WAPE is aggregate absolute error relative to actual recorded ampoules. Positive bias means overprediction. The comparison CSV includes all four baselines at the selected lead.
+            - paragraph [ref=e1137]: "At 1 month ahead, Seasonal naive (12 months) had the lowest observed MAE: 13.17 ampoules across 6 scored months. This is a small conditional historical comparison, not a selected or approved forecasting method."
+            - paragraph [ref=e1138]: "Evaluated origins: 2026-03–2026-08; scored targets: 2026-04–2026-09. Source observations end 2026-09. December 2026 is 3 calendar months after that source endpoint, but this artifact supplies no December prediction. Lead coverage and source availability do not establish operational validity."
+            - region "Unit research baseline errors" [ref=e1139]:
+              - table "Baseline errors by method" [ref=e1140]:
+                - rowgroup [ref=e1141]:
+                  - row [ref=e1142]:
+                    - columnheader "Baseline" [ref=e1143]
+                    - columnheader "Scored months" [ref=e1144]
+                    - columnheader "MAE (ampoules)" [ref=e1145]
+                    - columnheader "RMSE (ampoules)" [ref=e1146]
+                    - columnheader "WAPE" [ref=e1147]
+                    - columnheader "Bias (ampoules)" [ref=e1148]
+                - rowgroup [ref=e1149]:
+                  - row [ref=e1150]:
+                    - cell "Last value" [ref=e1151]
+                    - cell "6" [ref=e1152]
+                    - cell "21.67" [ref=e1153]
+                    - cell "24.15" [ref=e1154]
+                    - cell "52.00%" [ref=e1155]
+                    - cell "1.67" [ref=e1156]
+                  - row [ref=e1157]:
+                    - cell "Three-month mean" [ref=e1158]
+                    - cell "6" [ref=e1159]
+                    - cell "16.67" [ref=e1160]
+                    - cell "22.93" [ref=e1161]
+                    - cell "40.00%" [ref=e1162]
+                    - cell "-1.11" [ref=e1163]
+                  - row [ref=e1164]:
+                    - cell "Six-month mean" [ref=e1165]
+                    - cell "6" [ref=e1166]
+                    - cell "15.56" [ref=e1167]
+                    - cell "17.19" [ref=e1168]
+                    - cell "37.33%" [ref=e1169]
+                    - cell "-1.11" [ref=e1170]
+                  - row [ref=e1171]:
+                    - cell "Seasonal naive (12 months)" [ref=e1172]
+                    - cell "6" [ref=e1173]
+                    - cell "13.17" [ref=e1174]
+                    - cell "15.39" [ref=e1175]
+                    - cell "31.60%" [ref=e1176]
+                    - cell "-4.83" [ref=e1177]
+            - group [ref=e1178]:
+              - generic "How consistent was the comparison?" [ref=e1179]
+              - paragraph [ref=e1180]: Only 6 scored months. Seasonal naive (12 months) remains among the lowest-MAE methods in 5/6 checks that omit one scored month (ties included). Small-sample stability does not establish future performance or operational approval.
+              - paragraph [ref=e1181]: Better/tied/worse compares absolute errors with Last value on the same scored months. Underprediction means prediction below recorded ampoules. Each omission removes one scored month while keeping all predictions fixed; this is an influence check, not refitting, cross-validation, a confidence interval or a future forecast. Ties use 0.000000001 ampoule tolerance and are counted for every tied method.
+              - region "Unit research scored-month sensitivity" [ref=e1182]:
+                - table "Paired errors and scored-month sensitivity" [ref=e1183]:
+                  - rowgroup [ref=e1184]:
+                    - row [ref=e1185]:
+                      - columnheader "Baseline" [ref=e1186]
+                      - columnheader "Better / tied / worse than Last value" [ref=e1187]
+                      - columnheader "Under / over / exact" [ref=e1188]
+                      - columnheader "Largest miss (ampoules)" [ref=e1189]
+                      - columnheader "MAE after one scored month omitted" [ref=e1190]
+                      - columnheader "Lowest MAE after omission" [ref=e1191]
+                  - rowgroup [ref=e1192]:
+                    - row [ref=e1193]:
+                      - cell "Last value" [ref=e1194]
+                      - cell "Reference" [ref=e1195]
+                      - cell "2 / 3 / 1" [ref=e1196]
+                      - cell "30.00" [ref=e1197]
+                      - cell "20.00–26.00" [ref=e1198]
+                      - cell "0 / 6 (ties included)" [ref=e1199]
+                    - row [ref=e1200]:
+                      - cell "Three-month mean" [ref=e1201]
+                      - cell "3 / 0 / 3" [ref=e1202]
+                      - cell "3 / 3 / 0" [ref=e1203]
+                      - cell "43.33" [ref=e1204]
+                      - cell "11.33–19.33" [ref=e1205]
+                      - cell "1 / 6 (ties included)" [ref=e1206]
+                    - row [ref=e1207]:
+                      - cell "Six-month mean" [ref=e1208]
+                      - cell "4 / 1 / 1" [ref=e1209]
+                      - cell "3 / 3 / 0" [ref=e1210]
+                      - cell "30.00" [ref=e1211]
+                      - cell "12.67–17.33" [ref=e1212]
+                      - cell "0 / 6 (ties included)" [ref=e1213]
+                    - row [ref=e1214]:
+                      - cell "Seasonal naive (12 months)" [ref=e1215]
+                      - cell "4 / 1 / 1" [ref=e1216]
+                      - cell "3 / 2 / 1" [ref=e1217]
+                      - cell "20.00" [ref=e1218]
+                      - cell "11.80–15.80" [ref=e1219]
+                      - cell "5 / 6 (ties included)" [ref=e1220]
+            - group [ref=e1221]:
+              - generic "Compare recorded ampoules with a historical baseline" [ref=e1222]
+              - generic [ref=e1223]:
+                - text: Chart baseline
+                - combobox "Chart baseline" [ref=e1224]:
+                  - option "Last value" [selected]
+                  - option "Three-month mean"
+                  - option "Six-month mean"
+                  - option "Seasonal naive (12 months)"
+              - paragraph [ref=e1225]: Retrospective scored targets only. Choosing a chart baseline does not select an operational model. The exact values and errors follow below.
+              - img "Recorded ampoules and Last value historical predictions at lead 1; retrospective scored targets only" [ref=e1227]
+            - group [ref=e1228]:
+              - generic "Exact predictions and errors" [ref=e1229]
+              - region "Unit research historical predictions" [ref=e1230]:
+                - table "Historical predictions and errors" [ref=e1231]:
+                  - rowgroup [ref=e1232]:
+                    - row [ref=e1233]:
+                      - columnheader "Baseline" [ref=e1234]
+                      - columnheader "Origin" [ref=e1235]
+                      - columnheader "Target" [ref=e1236]
+                      - columnheader "Actual (ampoules)" [ref=e1237]
+                      - columnheader "Prediction (ampoules)" [ref=e1238]
+                      - columnheader "Absolute error" [ref=e1239]
+                      - columnheader "Signed error" [ref=e1240]
+                  - rowgroup [ref=e1241]:
+                    - row [ref=e1242]:
+                      - cell "Last value" [ref=e1243]
+                      - cell "2026-03" [ref=e1244]
+                      - cell "2026-04" [ref=e1245]
+                      - cell "70.00" [ref=e1246]
+                      - cell "40.00" [ref=e1247]
+                      - cell "30.00" [ref=e1248]
+                      - cell "-30.00" [ref=e1249]
+                    - row [ref=e1250]:
+                      - cell "Three-month mean" [ref=e1251]
+                      - cell "2026-03" [ref=e1252]
+                      - cell "2026-04" [ref=e1253]
+                      - cell "70.00" [ref=e1254]
+                      - cell "26.67" [ref=e1255]
+                      - cell "43.33" [ref=e1256]
+                      - cell "-43.33" [ref=e1257]
+                    - row [ref=e1258]:
+                      - cell "Six-month mean" [ref=e1259]
+                      - cell "2026-03" [ref=e1260]
+                      - cell "2026-04" [ref=e1261]
+                      - cell "70.00" [ref=e1262]
+                      - cell "40.00" [ref=e1263]
+                      - cell "30.00" [ref=e1264]
+                      - cell "-30.00" [ref=e1265]
+                    - row [ref=e1266]:
+                      - cell "Seasonal naive (12 months)" [ref=e1267]
+                      - cell "2026-03" [ref=e1268]
+                      - cell "2026-04" [ref=e1269]
+                      - cell "70.00" [ref=e1270]
+                      - cell "50.00" [ref=e1271]
+                      - cell "20.00" [ref=e1272]
+                      - cell "-20.00" [ref=e1273]
+                    - row [ref=e1274]:
+                      - cell "Last value" [ref=e1275]
+                      - cell "2026-04" [ref=e1276]
+                      - cell "2026-05" [ref=e1277]
+                      - cell "50.00" [ref=e1278]
+                      - cell "70.00" [ref=e1279]
+                      - cell "20.00" [ref=e1280]
+                      - cell "20.00" [ref=e1281]
+                    - row [ref=e1282]:
+                      - cell "Three-month mean" [ref=e1283]
+                      - cell "2026-04" [ref=e1284]
+                      - cell "2026-05" [ref=e1285]
+                      - cell "50.00" [ref=e1286]
+                      - cell "43.33" [ref=e1287]
+                      - cell "6.67" [ref=e1288]
+                      - cell "-6.67" [ref=e1289]
+                    - row [ref=e1290]:
+                      - cell "Six-month mean" [ref=e1291]
+                      - cell "2026-04" [ref=e1292]
+                      - cell "2026-05" [ref=e1293]
+                      - cell "50.00" [ref=e1294]
+                      - cell "43.33" [ref=e1295]
+                      - cell "6.67" [ref=e1296]
+                      - cell "-6.67" [ref=e1297]
+                    - row [ref=e1298]:
+                      - cell "Seasonal naive (12 months)" [ref=e1299]
+                      - cell "2026-04" [ref=e1300]
+                      - cell "2026-05" [ref=e1301]
+                      - cell "50.00" [ref=e1302]
+                      - cell "30.00" [ref=e1303]
+                      - cell "20.00" [ref=e1304]
+                      - cell "-20.00" [ref=e1305]
+                    - row [ref=e1306]:
+                      - cell "Last value" [ref=e1307]
+                      - cell "2026-05" [ref=e1308]
+                      - cell "2026-06" [ref=e1309]
+                      - cell "20.00" [ref=e1310]
+                      - cell "50.00" [ref=e1311]
+                      - cell "30.00" [ref=e1312]
+                      - cell "30.00" [ref=e1313]
+                    - row [ref=e1314]:
+                      - cell "Three-month mean" [ref=e1315]
+                      - cell "2026-05" [ref=e1316]
+                      - cell "2026-06" [ref=e1317]
+                      - cell "20.00" [ref=e1318]
+                      - cell "53.33" [ref=e1319]
+                      - cell "33.33" [ref=e1320]
+                      - cell "33.33" [ref=e1321]
+                    - row [ref=e1322]:
+                      - cell "Six-month mean" [ref=e1323]
+                      - cell "2026-05" [ref=e1324]
+                      - cell "2026-06" [ref=e1325]
+                      - cell "20.00" [ref=e1326]
+                      - cell "38.33" [ref=e1327]
+                      - cell "18.33" [ref=e1328]
+                      - cell "18.33" [ref=e1329]
+                    - row [ref=e1330]:
+                      - cell "Seasonal naive (12 months)" [ref=e1331]
+                      - cell "2026-05" [ref=e1332]
+                      - cell "2026-06" [ref=e1333]
+                      - cell "20.00" [ref=e1334]
+                      - cell "6.00" [ref=e1335]
+                      - cell "14.00" [ref=e1336]
+                      - cell "-14.00" [ref=e1337]
+                    - row [ref=e1338]:
+                      - cell "Last value" [ref=e1339]
+                      - cell "2026-06" [ref=e1340]
+                      - cell "2026-07" [ref=e1341]
+                      - cell "50.00" [ref=e1342]
+                      - cell "20.00" [ref=e1343]
+                      - cell "30.00" [ref=e1344]
+                      - cell "-30.00" [ref=e1345]
+                    - row [ref=e1346]:
+                      - cell "Three-month mean" [ref=e1347]
+                      - cell "2026-06" [ref=e1348]
+                      - cell "2026-07" [ref=e1349]
+                      - cell "50.00" [ref=e1350]
+                      - cell "46.67" [ref=e1351]
+                      - cell "3.33" [ref=e1352]
+                      - cell "-3.33" [ref=e1353]
+                    - row [ref=e1354]:
+                      - cell "Six-month mean" [ref=e1355]
+                      - cell "2026-06" [ref=e1356]
+                      - cell "2026-07" [ref=e1357]
+                      - cell "50.00" [ref=e1358]
+                      - cell "36.67" [ref=e1359]
+                      - cell "13.33" [ref=e1360]
+                      - cell "-13.33" [ref=e1361]
+                    - row [ref=e1362]:
+                      - cell "Seasonal naive (12 months)" [ref=e1363]
+                      - cell "2026-06" [ref=e1364]
+                      - cell "2026-07" [ref=e1365]
+                      - cell "50.00" [ref=e1366]
+                      - cell "55.00" [ref=e1367]
+                      - cell "5.00" [ref=e1368]
+                      - cell "5.00" [ref=e1369]
+                    - row [ref=e1370]:
+                      - cell "Last value" [ref=e1371]
+                      - cell "2026-07" [ref=e1372]
+                      - cell "2026-08" [ref=e1373]
+                      - cell "30.00" [ref=e1374]
+                      - cell "50.00" [ref=e1375]
+                      - cell "20.00" [ref=e1376]
+                      - cell "20.00" [ref=e1377]
+                    - row [ref=e1378]:
+                      - cell "Three-month mean" [ref=e1379]
+                      - cell "2026-07" [ref=e1380]
+                      - cell "2026-08" [ref=e1381]
+                      - cell "30.00" [ref=e1382]
+                      - cell "40.00" [ref=e1383]
+                      - cell "10.00" [ref=e1384]
+                      - cell "10.00" [ref=e1385]
+                    - row [ref=e1386]:
+                      - cell "Six-month mean" [ref=e1387]
+                      - cell "2026-07" [ref=e1388]
+                      - cell "2026-08" [ref=e1389]
+                      - cell "30.00" [ref=e1390]
+                      - cell "41.67" [ref=e1391]
+                      - cell "11.67" [ref=e1392]
+                      - cell "11.67" [ref=e1393]
+                    - row [ref=e1394]:
+                      - cell "Seasonal naive (12 months)" [ref=e1395]
+                      - cell "2026-07" [ref=e1396]
+                      - cell "2026-08" [ref=e1397]
+                      - cell "30.00" [ref=e1398]
+                      - cell "30.00" [ref=e1399]
+                      - cell "0.00" [ref=e1400]
+                      - cell "0.00" [ref=e1401]
+                    - row [ref=e1402]:
+                      - cell "Last value" [ref=e1403]
+                      - cell "2026-08" [ref=e1404]
+                      - cell "2026-09" [ref=e1405]
+                      - cell "30.00" [ref=e1406]
+                      - cell "30.00" [ref=e1407]
+                      - cell "0.00" [ref=e1408]
+                      - cell "0.00" [ref=e1409]
+                    - row [ref=e1410]:
+                      - cell "Three-month mean" [ref=e1411]
+                      - cell "2026-08" [ref=e1412]
+                      - cell "2026-09" [ref=e1413]
+                      - cell "30.00" [ref=e1414]
+                      - cell "33.33" [ref=e1415]
+                      - cell "3.33" [ref=e1416]
+                      - cell "3.33" [ref=e1417]
+                    - row [ref=e1418]:
+                      - cell "Six-month mean" [ref=e1419]
+                      - cell "2026-08" [ref=e1420]
+                      - cell "2026-09" [ref=e1421]
+                      - cell "30.00" [ref=e1422]
+                      - cell "43.33" [ref=e1423]
+                      - cell "13.33" [ref=e1424]
+                      - cell "13.33" [ref=e1425]
+                    - row [ref=e1426]:
+                      - cell "Seasonal naive (12 months)" [ref=e1427]
+                      - cell "2026-08" [ref=e1428]
+                      - cell "2026-09" [ref=e1429]
+                      - cell "30.00" [ref=e1430]
+                      - cell "50.00" [ref=e1431]
+                      - cell "20.00" [ref=e1432]
+                      - cell "20.00" [ref=e1433]
+            - group [ref=e1434]:
+              - generic "Source, unit evidence and limitations" [ref=e1435]
+              - paragraph [ref=e1436]: BUPIRIGHT + BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML · User confirmed same 4 mL product, billed as one ampoule / box of one. Gold workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates @ 0 · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Artifact 3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4 · Confirmation 33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded · Protocol 99ca2475f6beb9ed20a04da490005670f78ef8ed383bbc610bd8ed2af4a5be4f.
+              - paragraph [ref=e1437]: Only six lead-one and four lead-three observed targets; unstable error estimates. Historical source-revision availability is not reconstructed; conditional retrospective evidence. No untouched holdout, method selection, uncertainty interval or seasonal-effect claim. Recorded fulfilled ampoules are not market demand or stockout-adjusted demand. HOSPITAL is not a verified delivery territory; original territorial SO3 remains open. Global source/master unit flags remain unchanged; the user-confirmed two-label interpretation applies to this research scope.
+          - generic [ref=e1438]:
+            - generic [ref=e1439]:
+              - generic [ref=e1440]:
+                - generic [ref=e1441]: Monthly forecast evidence
+                - generic [ref=e1442]: Observed sales, historical evaluation and publication status
+              - button "Export displayed evidence CSV" [ref=e1443] [cursor=pointer]
+            - generic [ref=e1444]:
+              - group "Buyer scope" [ref=e1445]:
+                - generic [ref=e1447]:
+                  - generic [ref=e1448] [cursor=pointer]:
+                    - checkbox "All" [checked] [ref=e1449]
+                    - text: All
+                  - generic [ref=e1450] [cursor=pointer]:
+                    - checkbox "Government" [ref=e1451]
+                    - text: Government
+                  - generic [ref=e1452] [cursor=pointer]:
+                    - checkbox "Private" [ref=e1453]
+                    - text: Private
+                  - generic [ref=e1454] [cursor=pointer]:
+                    - checkbox "Internal" [ref=e1455]
+                    - text: Internal
+                  - generic [ref=e1456] [cursor=pointer]:
+                    - checkbox "Unknown" [ref=e1457]
+                    - text: Unknown
+              - generic [ref=e1458]:
+                - text: Product scope
+                - combobox "Product scope" [ref=e1459]:
+                  - option "All products — revenue only" [selected]
+              - generic [ref=e1460]:
+                - text: Target measure
+                - combobox "Target measure" [ref=e1461]:
+                  - option "Recorded net sales (₱)" [selected]
+                  - option "Delivered source units — eligibility required"
+              - generic [ref=e1462]:
+                - text: Model
+                - combobox "Model" [ref=e1463]:
+                  - option "Seasonal naive"
+                  - option "Last observed value" [selected]
+                  - option "Recent mean (3 months)"
+                  - option "Recent mean (6 months)"
+              - generic [ref=e1464]:
+                - text: Display window
+                - combobox "Display window" [ref=e1465]:
+                  - option "3 months from current month" [selected]
+                  - option "6 months from current month"
+                  - option "12 months from current month"
+            - region "Forecast finding and evidence quality" [ref=e1466]:
+              - paragraph [ref=e1467]: "Last observed value: 32.85% historical WAPE across 3 scored observations. 3/3 displayed future months have prediction values."
+              - status [ref=e1468]: Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales
+              - paragraph [ref=e1469]: Exploratory revenue estimates · Sales outlook and revenue-budget discussion only; operational reliability is not established.
+              - paragraph [ref=e1470]: "Historical error: 2026-07 to 2026-09 · backtest origins: 2026-06 · actual leads: 1–3. Displayed future months have no measured error."
+              - paragraph [ref=e1471]: "Requested: 2026-11 – 2027-01 · Last actual: 2026-09"
+            - region "Unpublished revenue baseline estimates" [ref=e1472]:
+              - heading "Revenue baseline estimates · Unpublished" [level=3] [ref=e1473]
+              - status [ref=e1474]: 2026-11 – 2027-01 · Last observed value · Uses recorded sales through 2026-09. Each estimate repeats the latest recorded month’s net sales. Actuals remain unavailable; these baseline scenarios are not an approved model forecast.
+              - region "Missing-month revenue estimates" [ref=e1475]:
+                - table "Missing-month revenue estimates" [ref=e1476]:
+                  - rowgroup [ref=e1477]:
+                    - row [ref=e1478]:
+                      - columnheader "Month" [ref=e1479]
+                      - columnheader "Estimate (₱ net sales)" [ref=e1480]
+                      - columnheader "Evidence" [ref=e1481]
+                  - rowgroup [ref=e1482]:
+                    - row [ref=e1483]:
+                      - rowheader "2026-11" [ref=e1484]
+                      - cell "26,054,378.81" [ref=e1485]
+                      - cell "Unpublished" [ref=e1486]
+                    - row [ref=e1487]:
+                      - rowheader "2026-12" [ref=e1488]
+                      - cell "26,054,378.81" [ref=e1489]
+                      - cell "Unpublished" [ref=e1490]
+                    - row [ref=e1491]:
+                      - rowheader "2027-01" [ref=e1492]
+                      - cell "26,054,378.81" [ref=e1493]
+                      - cell "Unpublished" [ref=e1494]
+            - generic [ref=e1495]:
+              - generic [ref=e1496]:
+                - generic [ref=e1497]: Historical MAE
+                - generic [ref=e1498]: ₱7,353,357.60
+                - generic [ref=e1499]: Mean absolute error in target units
+              - generic [ref=e1500]:
+                - generic [ref=e1501]: Historical WAPE
+                - generic [ref=e1502]: 32.85%
+                - generic [ref=e1503]: Absolute error / absolute actuals
+              - generic [ref=e1504]:
+                - generic [ref=e1505]: Historical RMSE
+                - generic [ref=e1506]: ₱8,499,797.93
+                - generic [ref=e1507]: Root mean squared error in target units
+              - generic [ref=e1508]:
+                - generic [ref=e1509]: Historical signed bias
+                - generic [ref=e1510]: ₱-7,353,357.60
+                - generic [ref=e1511]: Mean prediction minus actual in target units
+            - img "Last observed value · monthly ₱ net sales · All · All products · ₱ net sales · observed values, historical backtest and available future evidence" [ref=e1513]
+            - status [ref=e1514]: "Chart: available actuals and predictions through 2027-01. Missing months stay blank; full requested months remain in the evidence table and CSV."
+            - group [ref=e1515]:
+              - generic "Compare historical models" [ref=e1516]
+              - paragraph [ref=e1517]: Compare errors on common evaluation keys. A lower historical error does not establish future accuracy or model approval.
+              - region "Historical model comparison" [ref=e1518]:
+                - table "Models compared on common evaluation keys" [ref=e1519]:
+                  - rowgroup [ref=e1520]:
+                    - row [ref=e1521]:
+                      - columnheader "Model" [ref=e1522]
+                      - columnheader "Common observations" [ref=e1523]
+                      - columnheader "MAE (₱)" [ref=e1524]
+                      - columnheader "RMSE (₱)" [ref=e1525]
+                      - columnheader "WAPE (%)" [ref=e1526]
+                      - columnheader "Mean signed bias (₱)" [ref=e1527]
+                      - columnheader "Selection" [ref=e1528]
+                  - rowgroup [ref=e1529]:
+                    - row [ref=e1530]:
+                      - cell "Seasonal naive" [ref=e1531]
+                      - cell "3" [ref=e1532]
+                      - cell "13,734,501.7" [ref=e1533]
+                      - cell "14,736,134.88" [ref=e1534]
+                      - cell "61.36" [ref=e1535]
+                      - cell "-13,734,501.7" [ref=e1536]
+                      - cell "Exploratory benchmark; no champion approval" [ref=e1537]
+                    - row [ref=e1538]:
+                      - cell "Last observed value" [ref=e1539]
+                      - cell "3" [ref=e1540]
+                      - cell "7,353,357.6" [ref=e1541]
+                      - cell "8,499,797.93" [ref=e1542]
+                      - cell "32.85" [ref=e1543]
+                      - cell "-7,353,357.6" [ref=e1544]
+                      - cell "Exploratory benchmark; no champion approval" [ref=e1545]
+                    - row [ref=e1546]:
+                      - cell "Recent mean (3 months)" [ref=e1547]
+                      - cell "3" [ref=e1548]
+                      - cell "7,714,123.18" [ref=e1549]
+                      - cell "8,813,761.59" [ref=e1550]
+                      - cell "34.47" [ref=e1551]
+                      - cell "-7,714,123.18" [ref=e1552]
+                      - cell "Exploratory benchmark; no champion approval" [ref=e1553]
+                    - row [ref=e1554]:
+                      - cell "Recent mean (6 months)" [ref=e1555]
+                      - cell "3" [ref=e1556]
+                      - cell "10,206,150.14" [ref=e1557]
+                      - cell "11,060,750.32" [ref=e1558]
+                      - cell "45.6" [ref=e1559]
+                      - cell "-10,206,150.14" [ref=e1560]
+                      - cell "Exploratory benchmark; no champion approval" [ref=e1561]
+            - group [ref=e1562]:
+              - generic "Backtest error and bias by forecast lead" [ref=e1563]
+              - region "Backtest errors by forecast lead" [ref=e1564]:
+                - table [ref=e1565]:
+                  - rowgroup [ref=e1566]:
+                    - row [ref=e1567]:
+                      - columnheader "Lead" [ref=e1568]
+                      - columnheader "Target month" [ref=e1569]
+                      - columnheader "Absolute error (₱)" [ref=e1570]
+                      - columnheader "Signed error (₱)" [ref=e1571]
+                      - columnheader "Scored observations" [ref=e1572]
+                      - columnheader "Error unavailable reason" [ref=e1573]
+                  - rowgroup [ref=e1574]:
+                    - row [ref=e1575]:
+                      - cell "1" [ref=e1576]
+                      - cell "2026-07" [ref=e1577]
+                      - cell "9,657,874.88" [ref=e1578]
+                      - cell "-9,657,874.88" [ref=e1579]
+                      - cell "1" [ref=e1580]
+                      - cell [ref=e1581]
+                    - row [ref=e1582]:
+                      - cell "2" [ref=e1583]
+                      - cell "2026-08" [ref=e1584]
+                      - cell "1,376,273.01" [ref=e1585]
+                      - cell "-1,376,273.01" [ref=e1586]
+                      - cell "1" [ref=e1587]
+                      - cell [ref=e1588]
+                    - row [ref=e1589]:
+                      - cell "3" [ref=e1590]
+                      - cell "2026-09" [ref=e1591]
+                      - cell "11,025,924.91" [ref=e1592]
+                      - cell "-11,025,924.91" [ref=e1593]
+                      - cell "1" [ref=e1594]
+                      - cell [ref=e1595]
+            - group [ref=e1596]:
+              - generic "Monthly actuals, predictions and historical errors" [ref=e1597]
+              - region "Monthly actuals predictions and historical errors" [ref=e1598]:
+                - table [ref=e1599]:
+                  - rowgroup [ref=e1600]:
+                    - row [ref=e1601]:
+                      - columnheader "Month" [ref=e1602]
+                      - columnheader "Evidence" [ref=e1603]
+                      - columnheader "Actual (₱)" [ref=e1604]
+                      - columnheader "Prediction (₱)" [ref=e1605]
+                      - columnheader "Absolute error (₱)" [ref=e1606]
+                      - columnheader "Signed error (₱)" [ref=e1607]
+                      - columnheader "Lower (₱)" [ref=e1608]
+                      - columnheader "Upper (₱)" [ref=e1609]
+                      - columnheader "Origin" [ref=e1610]
+                      - columnheader "Lead" [ref=e1611]
+                      - columnheader "Unavailable reason" [ref=e1612]
+                      - columnheader "Error unavailable reason" [ref=e1613]
+                  - rowgroup [ref=e1614]:
+                    - row [ref=e1615]:
+                      - cell "2024-10" [ref=e1616]
+                      - cell "Historical actual" [ref=e1617]
+                      - cell "1,405,131.23" [ref=e1618]
+                      - cell "Unavailable" [ref=e1619]
+                      - cell "Unavailable" [ref=e1620]
+                      - cell "Unavailable" [ref=e1621]
+                      - cell "Unavailable" [ref=e1622]
+                      - cell "Unavailable" [ref=e1623]
+                      - cell [ref=e1624]
+                      - cell "Unavailable" [ref=e1625]
+                      - cell [ref=e1626]
+                      - cell "no historical backtest prediction" [ref=e1627]
+                    - row [ref=e1628]:
+                      - cell "2024-11" [ref=e1629]
+                      - cell "Historical actual" [ref=e1630]
+                      - cell "1,088,480" [ref=e1631]
+                      - cell "Unavailable" [ref=e1632]
+                      - cell "Unavailable" [ref=e1633]
+                      - cell "Unavailable" [ref=e1634]
+                      - cell "Unavailable" [ref=e1635]
+                      - cell "Unavailable" [ref=e1636]
+                      - cell [ref=e1637]
+                      - cell "Unavailable" [ref=e1638]
+                      - cell [ref=e1639]
+                      - cell "no historical backtest prediction" [ref=e1640]
+                    - row [ref=e1641]:
+                      - cell "2024-12" [ref=e1642]
+                      - cell "Historical actual" [ref=e1643]
+                      - cell "3,570,738.16" [ref=e1644]
+                      - cell "Unavailable" [ref=e1645]
+                      - cell "Unavailable" [ref=e1646]
+                      - cell "Unavailable" [ref=e1647]
+                      - cell "Unavailable" [ref=e1648]
+                      - cell "Unavailable" [ref=e1649]
+                      - cell [ref=e1650]
+                      - cell "Unavailable" [ref=e1651]
+                      - cell [ref=e1652]
+                      - cell "no historical backtest prediction" [ref=e1653]
+                    - row [ref=e1654]:
+                      - cell "2025-01" [ref=e1655]
+                      - cell "Historical actual" [ref=e1656]
+                      - cell "2,737,512.18" [ref=e1657]
+                      - cell "Unavailable" [ref=e1658]
+                      - cell "Unavailable" [ref=e1659]
+                      - cell "Unavailable" [ref=e1660]
+                      - cell "Unavailable" [ref=e1661]
+                      - cell "Unavailable" [ref=e1662]
+                      - cell [ref=e1663]
+                      - cell "Unavailable" [ref=e1664]
+                      - cell [ref=e1665]
+                      - cell "no historical backtest prediction" [ref=e1666]
+                    - row [ref=e1667]:
+                      - cell "2025-02" [ref=e1668]
+                      - cell "Historical actual" [ref=e1669]
+                      - cell "8,895,702.32" [ref=e1670]
+                      - cell "Unavailable" [ref=e1671]
+                      - cell "Unavailable" [ref=e1672]
+                      - cell "Unavailable" [ref=e1673]
+                      - cell "Unavailable" [ref=e1674]
+                      - cell "Unavailable" [ref=e1675]
+                      - cell [ref=e1676]
+                      - cell "Unavailable" [ref=e1677]
+                      - cell [ref=e1678]
+                      - cell "no historical backtest prediction" [ref=e1679]
+                    - row [ref=e1680]:
+                      - cell "2025-03" [ref=e1681]
+                      - cell "Historical actual" [ref=e1682]
+                      - cell "1,982,968.5" [ref=e1683]
+                      - cell "Unavailable" [ref=e1684]
+                      - cell "Unavailable" [ref=e1685]
+                      - cell "Unavailable" [ref=e1686]
+                      - cell "Unavailable" [ref=e1687]
+                      - cell "Unavailable" [ref=e1688]
+                      - cell [ref=e1689]
+                      - cell "Unavailable" [ref=e1690]
+                      - cell [ref=e1691]
+                      - cell "no historical backtest prediction" [ref=e1692]
+                    - row [ref=e1693]:
+                      - cell "2025-04" [ref=e1694]
+                      - cell "Historical actual" [ref=e1695]
+                      - cell "4,439,483.87" [ref=e1696]
+                      - cell "Unavailable" [ref=e1697]
+                      - cell "Unavailable" [ref=e1698]
+                      - cell "Unavailable" [ref=e1699]
+                      - cell "Unavailable" [ref=e1700]
+                      - cell "Unavailable" [ref=e1701]
+                      - cell [ref=e1702]
+                      - cell "Unavailable" [ref=e1703]
+                      - cell [ref=e1704]
+                      - cell "no historical backtest prediction" [ref=e1705]
+                    - row [ref=e1706]:
+                      - cell "2025-05" [ref=e1707]
+                      - cell "Historical actual" [ref=e1708]
+                      - cell "7,999,318.65" [ref=e1709]
+                      - cell "Unavailable" [ref=e1710]
+                      - cell "Unavailable" [ref=e1711]
+                      - cell "Unavailable" [ref=e1712]
+                      - cell "Unavailable" [ref=e1713]
+                      - cell "Unavailable" [ref=e1714]
+                      - cell [ref=e1715]
+                      - cell "Unavailable" [ref=e1716]
+                      - cell [ref=e1717]
+                      - cell "no historical backtest prediction" [ref=e1718]
+                    - row [ref=e1719]:
+                      - cell "2025-06" [ref=e1720]
+                      - cell "Historical actual" [ref=e1721]
+                      - cell "12,502,958.23" [ref=e1722]
+                      - cell "Unavailable" [ref=e1723]
+                      - cell "Unavailable" [ref=e1724]
+                      - cell "Unavailable" [ref=e1725]
+                      - cell "Unavailable" [ref=e1726]
+                      - cell "Unavailable" [ref=e1727]
+                      - cell [ref=e1728]
+                      - cell "Unavailable" [ref=e1729]
+                      - cell [ref=e1730]
+                      - cell "no historical backtest prediction" [ref=e1731]
+                    - row [ref=e1732]:
+                      - cell "2025-07" [ref=e1733]
+                      - cell "Historical actual" [ref=e1734]
+                      - cell "3,400,386.81" [ref=e1735]
+                      - cell "Unavailable" [ref=e1736]
+                      - cell "Unavailable" [ref=e1737]
+                      - cell "Unavailable" [ref=e1738]
+                      - cell "Unavailable" [ref=e1739]
+                      - cell "Unavailable" [ref=e1740]
+                      - cell [ref=e1741]
+                      - cell "Unavailable" [ref=e1742]
+                      - cell [ref=e1743]
+                      - cell "no historical backtest prediction" [ref=e1744]
+                    - row [ref=e1745]:
+                      - cell "2025-08" [ref=e1746]
+                      - cell "Historical actual" [ref=e1747]
+                      - cell "6,359,262.81" [ref=e1748]
+                      - cell "Unavailable" [ref=e1749]
+                      - cell "Unavailable" [ref=e1750]
+                      - cell "Unavailable" [ref=e1751]
+                      - cell "Unavailable" [ref=e1752]
+                      - cell "Unavailable" [ref=e1753]
+                      - cell [ref=e1754]
+                      - cell "Unavailable" [ref=e1755]
+                      - cell [ref=e1756]
+                      - cell "no historical backtest prediction" [ref=e1757]
+                    - row [ref=e1758]:
+                      - cell "2025-09" [ref=e1759]
+                      - cell "Historical actual" [ref=e1760]
+                      - cell "16,182,279.77" [ref=e1761]
+                      - cell "Unavailable" [ref=e1762]
+                      - cell "Unavailable" [ref=e1763]
+                      - cell "Unavailable" [ref=e1764]
+                      - cell "Unavailable" [ref=e1765]
+                      - cell "Unavailable" [ref=e1766]
+                      - cell [ref=e1767]
+                      - cell "Unavailable" [ref=e1768]
+                      - cell [ref=e1769]
+                      - cell "no historical backtest prediction" [ref=e1770]
+                    - row [ref=e1771]:
+                      - cell "2025-10" [ref=e1772]
+                      - cell "Historical actual" [ref=e1773]
+                      - cell "7,489,003.91" [ref=e1774]
+                      - cell "Unavailable" [ref=e1775]
+                      - cell "Unavailable" [ref=e1776]
+                      - cell "Unavailable" [ref=e1777]
+                      - cell "Unavailable" [ref=e1778]
+                      - cell "Unavailable" [ref=e1779]
+                      - cell [ref=e1780]
+                      - cell "Unavailable" [ref=e1781]
+                      - cell [ref=e1782]
+                      - cell "no historical backtest prediction" [ref=e1783]
+                    - row [ref=e1784]:
+                      - cell "2025-11" [ref=e1785]
+                      - cell "Historical actual" [ref=e1786]
+                      - cell "6,207,648.45" [ref=e1787]
+                      - cell "Unavailable" [ref=e1788]
+                      - cell "Unavailable" [ref=e1789]
+                      - cell "Unavailable" [ref=e1790]
+                      - cell "Unavailable" [ref=e1791]
+                      - cell "Unavailable" [ref=e1792]
+                      - cell [ref=e1793]
+                      - cell "Unavailable" [ref=e1794]
+                      - cell [ref=e1795]
+                      - cell "no historical backtest prediction" [ref=e1796]
+                    - row [ref=e1797]:
+                      - cell "2025-12" [ref=e1798]
+                      - cell "Historical actual" [ref=e1799]
+                      - cell "10,373,872.75" [ref=e1800]
+                      - cell "Unavailable" [ref=e1801]
+                      - cell "Unavailable" [ref=e1802]
+                      - cell "Unavailable" [ref=e1803]
+                      - cell "Unavailable" [ref=e1804]
+                      - cell "Unavailable" [ref=e1805]
+                      - cell [ref=e1806]
+                      - cell "Unavailable" [ref=e1807]
+                      - cell [ref=e1808]
+                      - cell "no historical backtest prediction" [ref=e1809]
+                    - row [ref=e1810]:
+                      - cell "2026-01" [ref=e1811]
+                      - cell "Historical actual" [ref=e1812]
+                      - cell "2,580,952.71" [ref=e1813]
+                      - cell "Unavailable" [ref=e1814]
+                      - cell "Unavailable" [ref=e1815]
+                      - cell "Unavailable" [ref=e1816]
+                      - cell "Unavailable" [ref=e1817]
+                      - cell "Unavailable" [ref=e1818]
+                      - cell [ref=e1819]
+                      - cell "Unavailable" [ref=e1820]
+                      - cell [ref=e1821]
+                      - cell "no historical backtest prediction" [ref=e1822]
+                    - row [ref=e1823]:
+                      - cell "2026-02" [ref=e1824]
+                      - cell "Historical actual" [ref=e1825]
+                      - cell "17,872,095.25" [ref=e1826]
+                      - cell "Unavailable" [ref=e1827]
+                      - cell "Unavailable" [ref=e1828]
+                      - cell "Unavailable" [ref=e1829]
+                      - cell "Unavailable" [ref=e1830]
+                      - cell "Unavailable" [ref=e1831]
+                      - cell [ref=e1832]
+                      - cell "Unavailable" [ref=e1833]
+                      - cell [ref=e1834]
+                      - cell "no historical backtest prediction" [ref=e1835]
+                    - row [ref=e1836]:
+                      - cell "2026-03" [ref=e1837]
+                      - cell "Historical actual" [ref=e1838]
+                      - cell "8,597,855.26" [ref=e1839]
+                      - cell "Unavailable" [ref=e1840]
+                      - cell "Unavailable" [ref=e1841]
+                      - cell "Unavailable" [ref=e1842]
+                      - cell "Unavailable" [ref=e1843]
+                      - cell "Unavailable" [ref=e1844]
+                      - cell [ref=e1845]
+                      - cell "Unavailable" [ref=e1846]
+                      - cell [ref=e1847]
+                      - cell "no historical backtest prediction" [ref=e1848]
+                    - row [ref=e1849]:
+                      - cell "2026-04" [ref=e1850]
+                      - cell "Historical actual" [ref=e1851]
+                      - cell "19,158,821.44" [ref=e1852]
+                      - cell "Unavailable" [ref=e1853]
+                      - cell "Unavailable" [ref=e1854]
+                      - cell "Unavailable" [ref=e1855]
+                      - cell "Unavailable" [ref=e1856]
+                      - cell "Unavailable" [ref=e1857]
+                      - cell [ref=e1858]
+                      - cell "Unavailable" [ref=e1859]
+                      - cell [ref=e1860]
+                      - cell "no historical backtest prediction" [ref=e1861]
+                    - row [ref=e1862]:
+                      - cell "2026-05" [ref=e1863]
+                      - cell "Historical actual" [ref=e1864]
+                      - cell "9,815,789.61" [ref=e1865]
+                      - cell "Unavailable" [ref=e1866]
+                      - cell "Unavailable" [ref=e1867]
+                      - cell "Unavailable" [ref=e1868]
+                      - cell "Unavailable" [ref=e1869]
+                      - cell "Unavailable" [ref=e1870]
+                      - cell [ref=e1871]
+                      - cell "Unavailable" [ref=e1872]
+                      - cell [ref=e1873]
+                      - cell "no historical backtest prediction" [ref=e1874]
+                    - row [ref=e1875]:
+                      - cell "2026-06" [ref=e1876]
+                      - cell "Historical actual" [ref=e1877]
+                      - cell "15,028,453.9" [ref=e1878]
+                      - cell "Unavailable" [ref=e1879]
+                      - cell "Unavailable" [ref=e1880]
+                      - cell "Unavailable" [ref=e1881]
+                      - cell "Unavailable" [ref=e1882]
+                      - cell "Unavailable" [ref=e1883]
+                      - cell [ref=e1884]
+                      - cell "Unavailable" [ref=e1885]
+                      - cell [ref=e1886]
+                      - cell "no historical backtest prediction" [ref=e1887]
+                    - row [ref=e1888]:
+                      - cell "2026-07" [ref=e1889]
+                      - cell "Historical backtest" [ref=e1890]
+                      - cell "24,686,328.78" [ref=e1891]
+                      - cell "15,028,453.9" [ref=e1892]
+                      - cell "9,657,874.88" [ref=e1893]
+                      - cell "-9,657,874.88" [ref=e1894]
+                      - cell "Unavailable" [ref=e1895]
+                      - cell "Unavailable" [ref=e1896]
+                      - cell "2026-06" [ref=e1897]
+                      - cell "1" [ref=e1898]
+                      - cell "insufficient_calibration_support" [ref=e1899]
+                      - cell [ref=e1900]
+                    - row [ref=e1901]:
+                      - cell "2026-08" [ref=e1902]
+                      - cell "Historical backtest" [ref=e1903]
+                      - cell "16,404,726.91" [ref=e1904]
+                      - cell "15,028,453.9" [ref=e1905]
+                      - cell "1,376,273.01" [ref=e1906]
+                      - cell "-1,376,273.01" [ref=e1907]
+                      - cell "Unavailable" [ref=e1908]
+                      - cell "Unavailable" [ref=e1909]
+                      - cell "2026-06" [ref=e1910]
+                      - cell "2" [ref=e1911]
+                      - cell "insufficient_calibration_support" [ref=e1912]
+                      - cell [ref=e1913]
+                    - row [ref=e1914]:
+                      - cell "2026-09" [ref=e1915]
+                      - cell "Historical backtest" [ref=e1916]
+                      - cell "26,054,378.81" [ref=e1917]
+                      - cell "15,028,453.9" [ref=e1918]
+                      - cell "11,025,924.91" [ref=e1919]
+                      - cell "-11,025,924.91" [ref=e1920]
+                      - cell "Unavailable" [ref=e1921]
+                      - cell "Unavailable" [ref=e1922]
+                      - cell "2026-06" [ref=e1923]
+                      - cell "3" [ref=e1924]
+                      - cell "insufficient_calibration_support" [ref=e1925]
+                      - cell [ref=e1926]
+                    - row [ref=e1927]:
+                      - cell "2026-10" [ref=e1928]
+                      - cell "Missing history" [ref=e1929]
+                      - cell "Unavailable" [ref=e1930]
+                      - cell "Unavailable" [ref=e1931]
+                      - cell "Unavailable" [ref=e1932]
+                      - cell "Unavailable" [ref=e1933]
+                      - cell "Unavailable" [ref=e1934]
+                      - cell "Unavailable" [ref=e1935]
+                      - cell [ref=e1936]
+                      - cell "Unavailable" [ref=e1937]
+                      - cell [ref=e1938]
+                      - cell "no historical backtest prediction" [ref=e1939]
+                    - row [ref=e1940]:
+                      - cell "2026-11" [ref=e1941]
+                      - cell "Unpublished baseline estimate" [ref=e1942]
+                      - cell "Unavailable" [ref=e1943]
+                      - cell "26,054,378.81" [ref=e1944]
+                      - cell "Unavailable" [ref=e1945]
+                      - cell "Unavailable" [ref=e1946]
+                      - cell "Unavailable" [ref=e1947]
+                      - cell "Unavailable" [ref=e1948]
+                      - cell "2026-09" [ref=e1949]
+                      - cell "2" [ref=e1950]
+                      - cell "insufficient_calibration_support" [ref=e1951]
+                      - cell "future prediction not scored" [ref=e1952]
+                    - row [ref=e1953]:
+                      - cell "2026-12" [ref=e1954]
+                      - cell "Unpublished baseline estimate" [ref=e1955]
+                      - cell "Unavailable" [ref=e1956]
+                      - cell "26,054,378.81" [ref=e1957]
+                      - cell "Unavailable" [ref=e1958]
+                      - cell "Unavailable" [ref=e1959]
+                      - cell "Unavailable" [ref=e1960]
+                      - cell "Unavailable" [ref=e1961]
+                      - cell "2026-09" [ref=e1962]
+                      - cell "3" [ref=e1963]
+                      - cell "insufficient_calibration_support" [ref=e1964]
+                      - cell "future prediction not scored" [ref=e1965]
+                    - row [ref=e1966]:
+                      - cell "2027-01" [ref=e1967]
+                      - cell "Unpublished baseline estimate" [ref=e1968]
+                      - cell "Unavailable" [ref=e1969]
+                      - cell "26,054,378.81" [ref=e1970]
+                      - cell "Unavailable" [ref=e1971]
+                      - cell "Unavailable" [ref=e1972]
+                      - cell "Unavailable" [ref=e1973]
+                      - cell "Unavailable" [ref=e1974]
+                      - cell "2026-09" [ref=e1975]
+                      - cell "4" [ref=e1976]
+                      - cell "insufficient_calibration_support" [ref=e1977]
+                      - cell "future prediction not scored" [ref=e1978]
+            - group [ref=e1979]:
+              - generic "Validation methods, coverage and source" [ref=e1980] [cursor=pointer]
+              - paragraph [ref=e1981]: 2026-11 to 2027-01 · 3 displayed months · true forecast leads 2–4 · last actual 2026-09 · 1 closed months behind source as-of 2026-11-02.
+              - paragraph [ref=e1982]: Revenue research; medicine demand and stock requirements are unverified. Historical errors do not establish future accuracy.
+              - paragraph [ref=e1983]: "Historical evaluation 2026-07 to 2026-09 · origin 2026-06: ₱67,145,434.50 recorded versus ₱45,085,361.70 predicted over 3 matching months. 3 below actual; 0 above actual. Last observed value holds the backtest-origin value fixed across the evaluated months."
+              - paragraph [ref=e1984]: 0/3 future points have supported published intervals. insufficient calibration support
+              - paragraph [ref=e1985]: Review benchmark errors and reporting coverage. No approved published forecast is established for this scope. Monthly errors use matching historical actuals only; positive signed error means overforecast and negative means underforecast. Future errors are unavailable.
+              - paragraph [ref=e1986]: "Protocol: fixed_origin_multi_step · training cutoff 2026-06 · evaluation 2026-07 to 2026-09 · 3 scored observations. Missing actuals stay unavailable."
+              - paragraph [ref=e1987]: "Measured interval coverage: Unavailable · scored interval observations: 0 · exact common evaluation keys: 3."
+              - paragraph [ref=e1988]: "Source: workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates · checksum e09da1c07fe0633624b1cffa314b2c388101d444de038cccc9895dc7521c0b68 · reporting coverage: unverified · Original Gold itemized product sales only; contracts excluded and not complete company revenue. These benchmarks are recomputed from this source; older stored model/STL results are not reused. Monthly reporting completeness is unverified; benchmarks are exploratory retrospective evidence. No approved predictive release or validated future lead range is available. Separate unpublished baseline estimates use only Gold observations through the displayed origin; they are revenue review scenarios, not an activated model. Revised historical data does not reconstruct information available at historical origins. A trained model contract bound to the original Gold itemized receipt and reporting population has not been activated. Prior-source model outputs are withheld."
+              - paragraph [ref=e1989]: Revenue is a commercial measure. It does not establish medicine demand, stock positions or procurement requirements. Disease/weather effects and model decomposition are unavailable unless separately published.
+          - group [ref=e1990]:
+            - generic "Stored predictive research · Unpublished" [ref=e1991] [cursor=pointer]
+            - region [ref=e1992]:
+              - heading "Stored predictive research" [level=2] [ref=e1993]
+              - paragraph [ref=e1994]: Original-source company-revenue experiments, retained separately from current-source research. Not approved for operational use.
+              - generic [ref=e1995]:
+                - generic [ref=e1996]:
+                  - generic [ref=e1997]: Stored experiment
+                  - combobox "Stored experiment" [disabled] [ref=e1998]:
+                    - option "Unavailable" [selected]
+                - generic [ref=e1999]:
+                  - generic [ref=e2000]: Evidence stage
+                  - combobox "Evidence stage" [ref=e2001]:
+                    - option "Development evaluation" [selected]
+                    - option "Retrospective audit · Previously inspected"
+                    - option "Stored candidate projections"
+                - generic [ref=e2002]:
+                  - generic [ref=e2003]: Forecast lead range
+                  - combobox "Forecast lead range" [ref=e2004]:
+                    - option "1–3 months"
+                    - option "1–6 months"
+                    - option "1–12 months" [selected]
+                - generic [ref=e2005]:
+                  - generic [ref=e2006]: Detail model
+                  - combobox "Detail model" [disabled] [ref=e2007]:
+                    - option "Unavailable" [selected]
+                - button "Refresh research" [ref=e2008]
+                - button "Export research CSV" [disabled] [ref=e2009]
+              - status [ref=e2010]: Stored research evidence unavailable. No local results substituted.
+              - paragraph
+              - paragraph
+              - paragraph [ref=e2011]: Forecast use unavailable.
+              - region "Research model comparison":
+                - table "Research models on common historical cases"
+              - heading "Origin and target month evidence" [level=3] [ref=e2012]
+              - region "Selected research model evidence":
+                - table "Origin keyed research evidence"
+              - paragraph
+              - group [ref=e2013]:
+                - generic "Research source and interpretation" [ref=e2014] [cursor=pointer]
+                - paragraph
+                - paragraph
+                - paragraph [ref=e2015]: "MAE is mean absolute error in pesos. WAPE is total absolute error divided by total absolute actuals on the same scored cases; it is unavailable when that denominator is zero. Signed bias is prediction minus actual: positive means overforecasting. Forecast YoY change is the prediction minus eligible prior-year net sales, divided by those prior-year net sales, expressed as a percentage. It is derived forecast change; actual growth and forecast error require target-month actuals. A zero, negative, missing or ineligible baseline leaves the percentage unavailable. Repeated target months at different origins are separate cases; cumulative lead groups overlap. Revenue is recorded net sales by delivery month, not verified medicine quantities or total demand."
+          - group [ref=e2016]:
+            - generic "Disease and weather analysis · Mapping review required" [ref=e2017] [cursor=pointer]
+            - generic [ref=e2018]:
+              - status [ref=e2019]:
+                - strong [ref=e2020]: Official live bulletin unavailable.
+                - text: No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.
+              - generic [ref=e2021]:
+                - generic [ref=e2022]:
+                  - generic [ref=e2023]: "DOH & weather: context and regression"
+                  - generic [ref=e2024]: Inspect sales beside earlier disease and weather observations; review model readiness before interpreting predictions.
+                - button "Export regression CSV" [disabled] [ref=e2025] [cursor=pointer]
+              - generic [ref=e2026]:
+                - generic [ref=e2027]:
+                  - text: Buyer cluster
+                  - combobox "Buyer cluster" [ref=e2028]:
+                    - option "Unknown"
+                    - option "Government"
+                    - option "Private" [selected]
+                    - option "Internal"
+                - generic [ref=e2029]:
+                  - text: Territory
+                  - combobox "Territory" [ref=e2030]:
+                    - option "Quezon" [selected]
+                - generic [ref=e2031]:
+                  - text: Measure
+                  - combobox "Measure" [ref=e2032]:
+                    - option "Net sales (₱)" [selected]
+                    - option "Delivered quantity"
+                - generic [ref=e2033]:
+                  - text: Product
+                  - combobox "Product" [ref=e2034]:
+                    - option "All products — revenue only" [selected]
+                - generic [ref=e2035]:
+                  - text: External model
+                  - combobox "External model" [ref=e2036]:
+                    - option "Disease only" [selected]
+                    - option "Rainfall only"
+                    - option "Disease + rainfall"
+                - generic [ref=e2037]:
+                  - text: Disease
+                  - combobox "Disease" [ref=e2038]:
+                    - option "Dengue" [selected]
+                    - option "Leptospirosis"
+                    - option "Cholera"
+                    - option "Typhoid Fever"
+                - generic [ref=e2039]:
+                  - text: Disease lag (months)
+                  - combobox "Disease lag (months)" [ref=e2040]:
+                    - option "1" [selected]
+                    - option "2"
+                    - option "3"
+                    - option "6"
+                    - option "8"
+                    - option "12"
+                - generic [ref=e2041]:
+                  - text: Weather source
+                  - combobox "Weather source" [disabled] [ref=e2042]:
+                    - option "PAGASA via Databricks" [selected]
+                - generic [ref=e2043]:
+                  - text: Rainfall lag (months)
+                  - combobox "Rainfall lag (months)" [disabled] [ref=e2044]:
+                    - option "1" [selected]
+                    - option "2"
+                    - option "3"
+                    - option "6"
+                    - option "8"
+                    - option "12"
+              - status [ref=e2045]: "Not estimable: Databricks has no approved external territory joins. Regression remains unavailable until the mapping review is published."
+              - paragraph [ref=e2046]: Private ownership · Quezon · All products · ₱ net sales. Dengue lag 1 months.
+              - paragraph [ref=e2047]: "0 observed sales months · 0 approved model-aligned months · 0 initial training · 0 holdout. DOH Cholera: 0 join-ready signal months · DOH Dengue: 0 join-ready signal months · DOH Leptospirosis: 0 join-ready signal months · DOH Typhoid Fever: 0 join-ready signal months · PAGASA RAINFALL_TOTAL_MM: 0 join-ready signal months"
+              - region "Historical external context" [ref=e2048]:
+                - heading "Sales and earlier external observations · 2017–2025" [level=3] [ref=e2049]
+                - status [ref=e2050]: Private · Quezon · All products · 0/108 months with net sales · 0 co-observed months · 0 with approved joins. Candidate context; buyer assignments and external mappings require review. No eligible net sales for this buyer/product/territory; unassigned geography stays unallocated.
+                - group [ref=e2051]:
+                  - generic "Interpretation and source limits" [ref=e2052]
+                  - paragraph [ref=e2053]: Buyer assignments are proposed and pending review; geography approval is a separate decision. Candidate territory alignment; co-observed months do not establish an approved join or causality. DOH counts are retrospective onset-month records; publication and revision timing are unverified. PAGASA values are station observations, not province-wide averages. Missing values remain unavailable. No eligible net sales for this buyer/product/territory. Unassigned geography is not allocated to fill gaps.
+                - paragraph [ref=e2054]: Each external point shows the selected earlier month aligned with the sales month. Separate axes retain pesos, reported cases and millimetres. Co-observation does not establish a cause or an approved model join.
+                - generic [ref=e2055]:
+                  - generic [ref=e2056]:
+                    - heading "Recorded net sales" [level=3] [ref=e2057]
+                    - img "Recorded net sales; values in monthly context table" [ref=e2059]
+                  - generic [ref=e2060]:
+                    - heading "Reported Dengue cases · 1 month earlier" [level=3] [ref=e2061]
+                    - img "Reported Dengue cases · 1 month earlier; values in monthly context table" [ref=e2063]
+                - button "Export displayed context CSV" [ref=e2064] [cursor=pointer]
+                - group [ref=e2065]:
+                  - generic "Monthly context values and mapping status" [ref=e2066]
+                  - region "Monthly external context and mapping status" [ref=e2067]:
+                    - table [ref=e2068]:
+                      - rowgroup [ref=e2069]:
+                        - row [ref=e2070]:
+                          - columnheader "Sales month" [ref=e2071]
+                          - columnheader "Net sales (₱)" [ref=e2072]
+                          - 'columnheader "Source rows: original / adjusted" [ref=e2073]'
+                          - columnheader "DOH Dengue (reported cases)" [ref=e2074]
+                      - rowgroup [ref=e2075]:
+                        - row [ref=e2076]:
+                          - rowheader "2017-01" [ref=e2077]
+                          - cell "Unavailable" [ref=e2078]
+                          - cell "Unavailable / Unavailable" [ref=e2079]
+                          - cell "Unavailable · 2016-12 · no_observation · no_observation" [ref=e2080]
+                        - row [ref=e2081]:
+                          - rowheader "2017-02" [ref=e2082]
+                          - cell "Unavailable" [ref=e2083]
+                          - cell "Unavailable / Unavailable" [ref=e2084]
+                          - cell "Unavailable · 2017-01 · no_observation · no_observation" [ref=e2085]
+                        - row [ref=e2086]:
+                          - rowheader "2017-03" [ref=e2087]
+                          - cell "Unavailable" [ref=e2088]
+                          - cell "Unavailable / Unavailable" [ref=e2089]
+                          - cell "Unavailable · 2017-02 · no_observation · no_observation" [ref=e2090]
+                        - row [ref=e2091]:
+                          - rowheader "2017-04" [ref=e2092]
+                          - cell "Unavailable" [ref=e2093]
+                          - cell "Unavailable / Unavailable" [ref=e2094]
+                          - cell "Unavailable · 2017-03 · no_observation · no_observation" [ref=e2095]
+                        - row [ref=e2096]:
+                          - rowheader "2017-05" [ref=e2097]
+                          - cell "Unavailable" [ref=e2098]
+                          - cell "Unavailable / Unavailable" [ref=e2099]
+                          - cell "Unavailable · 2017-04 · no_observation · no_observation" [ref=e2100]
+                        - row [ref=e2101]:
+                          - rowheader "2017-06" [ref=e2102]
+                          - cell "Unavailable" [ref=e2103]
+                          - cell "Unavailable / Unavailable" [ref=e2104]
+                          - cell "Unavailable · 2017-05 · no_observation · no_observation" [ref=e2105]
+                        - row [ref=e2106]:
+                          - rowheader "2017-07" [ref=e2107]
+                          - cell "Unavailable" [ref=e2108]
+                          - cell "Unavailable / Unavailable" [ref=e2109]
+                          - cell "Unavailable · 2017-06 · no_observation · no_observation" [ref=e2110]
+                        - row [ref=e2111]:
+                          - rowheader "2017-08" [ref=e2112]
+                          - cell "Unavailable" [ref=e2113]
+                          - cell "Unavailable / Unavailable" [ref=e2114]
+                          - cell "Unavailable · 2017-07 · no_observation · no_observation" [ref=e2115]
+                        - row [ref=e2116]:
+                          - rowheader "2017-09" [ref=e2117]
+                          - cell "Unavailable" [ref=e2118]
+                          - cell "Unavailable / Unavailable" [ref=e2119]
+                          - cell "Unavailable · 2017-08 · no_observation · no_observation" [ref=e2120]
+                        - row [ref=e2121]:
+                          - rowheader "2017-10" [ref=e2122]
+                          - cell "Unavailable" [ref=e2123]
+                          - cell "Unavailable / Unavailable" [ref=e2124]
+                          - cell "Unavailable · 2017-09 · no_observation · no_observation" [ref=e2125]
+                        - row [ref=e2126]:
+                          - rowheader "2017-11" [ref=e2127]
+                          - cell "Unavailable" [ref=e2128]
+                          - cell "Unavailable / Unavailable" [ref=e2129]
+                          - cell "Unavailable · 2017-10 · no_observation · no_observation" [ref=e2130]
+                        - row [ref=e2131]:
+                          - rowheader "2017-12" [ref=e2132]
+                          - cell "Unavailable" [ref=e2133]
+                          - cell "Unavailable / Unavailable" [ref=e2134]
+                          - cell "Unavailable · 2017-11 · no_observation · no_observation" [ref=e2135]
+                        - row [ref=e2136]:
+                          - rowheader "2018-01" [ref=e2137]
+                          - cell "Unavailable" [ref=e2138]
+                          - cell "Unavailable / Unavailable" [ref=e2139]
+                          - cell "Unavailable · 2017-12 · no_observation · no_observation" [ref=e2140]
+                        - row [ref=e2141]:
+                          - rowheader "2018-02" [ref=e2142]
+                          - cell "Unavailable" [ref=e2143]
+                          - cell "Unavailable / Unavailable" [ref=e2144]
+                          - cell "167 · 2018-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2145]
+                        - row [ref=e2146]:
+                          - rowheader "2018-03" [ref=e2147]
+                          - cell "Unavailable" [ref=e2148]
+                          - cell "Unavailable / Unavailable" [ref=e2149]
+                          - cell "118 · 2018-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2150]
+                        - row [ref=e2151]:
+                          - rowheader "2018-04" [ref=e2152]
+                          - cell "Unavailable" [ref=e2153]
+                          - cell "Unavailable / Unavailable" [ref=e2154]
+                          - cell "96 · 2018-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2155]
+                        - row [ref=e2156]:
+                          - rowheader "2018-05" [ref=e2157]
+                          - cell "Unavailable" [ref=e2158]
+                          - cell "Unavailable / Unavailable" [ref=e2159]
+                          - cell "59 · 2018-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2160]
+                        - row [ref=e2161]:
+                          - rowheader "2018-06" [ref=e2162]
+                          - cell "Unavailable" [ref=e2163]
+                          - cell "Unavailable / Unavailable" [ref=e2164]
+                          - cell "77 · 2018-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2165]
+                        - row [ref=e2166]:
+                          - rowheader "2018-07" [ref=e2167]
+                          - cell "Unavailable" [ref=e2168]
+                          - cell "Unavailable / Unavailable" [ref=e2169]
+                          - cell "196 · 2018-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2170]
+                        - row [ref=e2171]:
+                          - rowheader "2018-08" [ref=e2172]
+                          - cell "Unavailable" [ref=e2173]
+                          - cell "Unavailable / Unavailable" [ref=e2174]
+                          - cell "273 · 2018-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2175]
+                        - row [ref=e2176]:
+                          - rowheader "2018-09" [ref=e2177]
+                          - cell "Unavailable" [ref=e2178]
+                          - cell "Unavailable / Unavailable" [ref=e2179]
+                          - cell "499 · 2018-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2180]
+                        - row [ref=e2181]:
+                          - rowheader "2018-10" [ref=e2182]
+                          - cell "Unavailable" [ref=e2183]
+                          - cell "Unavailable / Unavailable" [ref=e2184]
+                          - cell "486 · 2018-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2185]
+                        - row [ref=e2186]:
+                          - rowheader "2018-11" [ref=e2187]
+                          - cell "Unavailable" [ref=e2188]
+                          - cell "Unavailable / Unavailable" [ref=e2189]
+                          - cell "731 · 2018-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2190]
+                        - row [ref=e2191]:
+                          - rowheader "2018-12" [ref=e2192]
+                          - cell "Unavailable" [ref=e2193]
+                          - cell "Unavailable / Unavailable" [ref=e2194]
+                          - cell "627 · 2018-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2195]
+                        - row [ref=e2196]:
+                          - rowheader "2019-01" [ref=e2197]
+                          - cell "Unavailable" [ref=e2198]
+                          - cell "Unavailable / Unavailable" [ref=e2199]
+                          - cell "364 · 2018-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2200]
+                        - row [ref=e2201]:
+                          - rowheader "2019-02" [ref=e2202]
+                          - cell "Unavailable" [ref=e2203]
+                          - cell "Unavailable / Unavailable" [ref=e2204]
+                          - cell "611 · 2019-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2205]
+                        - row [ref=e2206]:
+                          - rowheader "2019-03" [ref=e2207]
+                          - cell "Unavailable" [ref=e2208]
+                          - cell "Unavailable / Unavailable" [ref=e2209]
+                          - cell "315 · 2019-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2210]
+                        - row [ref=e2211]:
+                          - rowheader "2019-04" [ref=e2212]
+                          - cell "Unavailable" [ref=e2213]
+                          - cell "Unavailable / Unavailable" [ref=e2214]
+                          - cell "215 · 2019-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2215]
+                        - row [ref=e2216]:
+                          - rowheader "2019-05" [ref=e2217]
+                          - cell "Unavailable" [ref=e2218]
+                          - cell "Unavailable / Unavailable" [ref=e2219]
+                          - cell "139 · 2019-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2220]
+                        - row [ref=e2221]:
+                          - rowheader "2019-06" [ref=e2222]
+                          - cell "Unavailable" [ref=e2223]
+                          - cell "Unavailable / Unavailable" [ref=e2224]
+                          - cell "276 · 2019-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2225]
+                        - row [ref=e2226]:
+                          - rowheader "2019-07" [ref=e2227]
+                          - cell "Unavailable" [ref=e2228]
+                          - cell "Unavailable / Unavailable" [ref=e2229]
+                          - cell "788 · 2019-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2230]
+                        - row [ref=e2231]:
+                          - rowheader "2019-08" [ref=e2232]
+                          - cell "Unavailable" [ref=e2233]
+                          - cell "Unavailable / Unavailable" [ref=e2234]
+                          - cell "1,737 · 2019-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2235]
+                        - row [ref=e2236]:
+                          - rowheader "2019-09" [ref=e2237]
+                          - cell "Unavailable" [ref=e2238]
+                          - cell "Unavailable / Unavailable" [ref=e2239]
+                          - cell "2,234 · 2019-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2240]
+                        - row [ref=e2241]:
+                          - rowheader "2019-10" [ref=e2242]
+                          - cell "Unavailable" [ref=e2243]
+                          - cell "Unavailable / Unavailable" [ref=e2244]
+                          - cell "1,843 · 2019-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2245]
+                        - row [ref=e2246]:
+                          - rowheader "2019-11" [ref=e2247]
+                          - cell "Unavailable" [ref=e2248]
+                          - cell "Unavailable / Unavailable" [ref=e2249]
+                          - cell "1,037 · 2019-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2250]
+                        - row [ref=e2251]:
+                          - rowheader "2019-12" [ref=e2252]
+                          - cell "Unavailable" [ref=e2253]
+                          - cell "Unavailable / Unavailable" [ref=e2254]
+                          - cell "505 · 2019-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2255]
+                        - row [ref=e2256]:
+                          - rowheader "2020-01" [ref=e2257]
+                          - cell "Unavailable" [ref=e2258]
+                          - cell "Unavailable / Unavailable" [ref=e2259]
+                          - cell "325 · 2019-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2260]
+                        - row [ref=e2261]:
+                          - rowheader "2020-02" [ref=e2262]
+                          - cell "Unavailable" [ref=e2263]
+                          - cell "Unavailable / Unavailable" [ref=e2264]
+                          - cell "336 · 2020-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2265]
+                        - row [ref=e2266]:
+                          - rowheader "2020-03" [ref=e2267]
+                          - cell "Unavailable" [ref=e2268]
+                          - cell "Unavailable / Unavailable" [ref=e2269]
+                          - cell "163 · 2020-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2270]
+                        - row [ref=e2271]:
+                          - rowheader "2020-04" [ref=e2272]
+                          - cell "Unavailable" [ref=e2273]
+                          - cell "Unavailable / Unavailable" [ref=e2274]
+                          - cell "50 · 2020-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2275]
+                        - row [ref=e2276]:
+                          - rowheader "2020-05" [ref=e2277]
+                          - cell "Unavailable" [ref=e2278]
+                          - cell "Unavailable / Unavailable" [ref=e2279]
+                          - cell "7 · 2020-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2280]
+                        - row [ref=e2281]:
+                          - rowheader "2020-06" [ref=e2282]
+                          - cell "Unavailable" [ref=e2283]
+                          - cell "Unavailable / Unavailable" [ref=e2284]
+                          - cell "7 · 2020-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2285]
+                        - row [ref=e2286]:
+                          - rowheader "2020-07" [ref=e2287]
+                          - cell "Unavailable" [ref=e2288]
+                          - cell "Unavailable / Unavailable" [ref=e2289]
+                          - cell "10 · 2020-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2290]
+                        - row [ref=e2291]:
+                          - rowheader "2020-08" [ref=e2292]
+                          - cell "Unavailable" [ref=e2293]
+                          - cell "Unavailable / Unavailable" [ref=e2294]
+                          - cell "53 · 2020-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2295]
+                        - row [ref=e2296]:
+                          - rowheader "2020-09" [ref=e2297]
+                          - cell "Unavailable" [ref=e2298]
+                          - cell "Unavailable / Unavailable" [ref=e2299]
+                          - cell "38 · 2020-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2300]
+                        - row [ref=e2301]:
+                          - rowheader "2020-10" [ref=e2302]
+                          - cell "Unavailable" [ref=e2303]
+                          - cell "Unavailable / Unavailable" [ref=e2304]
+                          - cell "14 · 2020-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2305]
+                        - row [ref=e2306]:
+                          - rowheader "2020-11" [ref=e2307]
+                          - cell "Unavailable" [ref=e2308]
+                          - cell "Unavailable / Unavailable" [ref=e2309]
+                          - cell "16 · 2020-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2310]
+                        - row [ref=e2311]:
+                          - rowheader "2020-12" [ref=e2312]
+                          - cell "Unavailable" [ref=e2313]
+                          - cell "Unavailable / Unavailable" [ref=e2314]
+                          - cell "3 · 2020-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2315]
+                        - row [ref=e2316]:
+                          - rowheader "2021-01" [ref=e2317]
+                          - cell "Unavailable" [ref=e2318]
+                          - cell "Unavailable / Unavailable" [ref=e2319]
+                          - cell "3 · 2020-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2320]
+                        - row [ref=e2321]:
+                          - rowheader "2021-02" [ref=e2322]
+                          - cell "Unavailable" [ref=e2323]
+                          - cell "Unavailable / Unavailable" [ref=e2324]
+                          - cell "17 · 2021-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2325]
+                        - row [ref=e2326]:
+                          - rowheader "2021-03" [ref=e2327]
+                          - cell "Unavailable" [ref=e2328]
+                          - cell "Unavailable / Unavailable" [ref=e2329]
+                          - cell "11 · 2021-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2330]
+                        - row [ref=e2331]:
+                          - rowheader "2021-04" [ref=e2332]
+                          - cell "Unavailable" [ref=e2333]
+                          - cell "Unavailable / Unavailable" [ref=e2334]
+                          - cell "16 · 2021-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2335]
+                        - row [ref=e2336]:
+                          - rowheader "2021-05" [ref=e2337]
+                          - cell "Unavailable" [ref=e2338]
+                          - cell "Unavailable / Unavailable" [ref=e2339]
+                          - cell "12 · 2021-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2340]
+                        - row [ref=e2341]:
+                          - rowheader "2021-06" [ref=e2342]
+                          - cell "Unavailable" [ref=e2343]
+                          - cell "Unavailable / Unavailable" [ref=e2344]
+                          - cell "9 · 2021-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2345]
+                        - row [ref=e2346]:
+                          - rowheader "2021-07" [ref=e2347]
+                          - cell "Unavailable" [ref=e2348]
+                          - cell "Unavailable / Unavailable" [ref=e2349]
+                          - cell "28 · 2021-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2350]
+                        - row [ref=e2351]:
+                          - rowheader "2021-08" [ref=e2352]
+                          - cell "Unavailable" [ref=e2353]
+                          - cell "Unavailable / Unavailable" [ref=e2354]
+                          - cell "32 · 2021-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2355]
+                        - row [ref=e2356]:
+                          - rowheader "2021-09" [ref=e2357]
+                          - cell "Unavailable" [ref=e2358]
+                          - cell "Unavailable / Unavailable" [ref=e2359]
+                          - cell "65 · 2021-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2360]
+                        - row [ref=e2361]:
+                          - rowheader "2021-10" [ref=e2362]
+                          - cell "Unavailable" [ref=e2363]
+                          - cell "Unavailable / Unavailable" [ref=e2364]
+                          - cell "50 · 2021-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2365]
+                        - row [ref=e2366]:
+                          - rowheader "2021-11" [ref=e2367]
+                          - cell "Unavailable" [ref=e2368]
+                          - cell "Unavailable / Unavailable" [ref=e2369]
+                          - cell "75 · 2021-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2370]
+                        - row [ref=e2371]:
+                          - rowheader "2021-12" [ref=e2372]
+                          - cell "Unavailable" [ref=e2373]
+                          - cell "Unavailable / Unavailable" [ref=e2374]
+                          - cell "87 · 2021-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2375]
+                        - row [ref=e2376]:
+                          - rowheader "2022-01" [ref=e2377]
+                          - cell "Unavailable" [ref=e2378]
+                          - cell "Unavailable / Unavailable" [ref=e2379]
+                          - cell "23 · 2021-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2380]
+                        - row [ref=e2381]:
+                          - rowheader "2022-02" [ref=e2382]
+                          - cell "Unavailable" [ref=e2383]
+                          - cell "Unavailable / Unavailable" [ref=e2384]
+                          - cell "56 · 2022-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2385]
+                        - row [ref=e2386]:
+                          - rowheader "2022-03" [ref=e2387]
+                          - cell "Unavailable" [ref=e2388]
+                          - cell "Unavailable / Unavailable" [ref=e2389]
+                          - cell "73 · 2022-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2390]
+                        - row [ref=e2391]:
+                          - rowheader "2022-04" [ref=e2392]
+                          - cell "Unavailable" [ref=e2393]
+                          - cell "Unavailable / Unavailable" [ref=e2394]
+                          - cell "135 · 2022-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2395]
+                        - row [ref=e2396]:
+                          - rowheader "2022-05" [ref=e2397]
+                          - cell "Unavailable" [ref=e2398]
+                          - cell "Unavailable / Unavailable" [ref=e2399]
+                          - cell "150 · 2022-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2400]
+                        - row [ref=e2401]:
+                          - rowheader "2022-06" [ref=e2402]
+                          - cell "Unavailable" [ref=e2403]
+                          - cell "Unavailable / Unavailable" [ref=e2404]
+                          - cell "341 · 2022-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2405]
+                        - row [ref=e2406]:
+                          - rowheader "2022-07" [ref=e2407]
+                          - cell "Unavailable" [ref=e2408]
+                          - cell "Unavailable / Unavailable" [ref=e2409]
+                          - cell "585 · 2022-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2410]
+                        - row [ref=e2411]:
+                          - rowheader "2022-08" [ref=e2412]
+                          - cell "Unavailable" [ref=e2413]
+                          - cell "Unavailable / Unavailable" [ref=e2414]
+                          - cell "838 · 2022-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2415]
+                        - row [ref=e2416]:
+                          - rowheader "2022-09" [ref=e2417]
+                          - cell "Unavailable" [ref=e2418]
+                          - cell "Unavailable / Unavailable" [ref=e2419]
+                          - cell "418 · 2022-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2420]
+                        - row [ref=e2421]:
+                          - rowheader "2022-10" [ref=e2422]
+                          - cell "Unavailable" [ref=e2423]
+                          - cell "Unavailable / Unavailable" [ref=e2424]
+                          - cell "289 · 2022-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2425]
+                        - row [ref=e2426]:
+                          - rowheader "2022-11" [ref=e2427]
+                          - cell "Unavailable" [ref=e2428]
+                          - cell "Unavailable / Unavailable" [ref=e2429]
+                          - cell "220 · 2022-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2430]
+                        - row [ref=e2431]:
+                          - rowheader "2022-12" [ref=e2432]
+                          - cell "Unavailable" [ref=e2433]
+                          - cell "Unavailable / Unavailable" [ref=e2434]
+                          - cell "282 · 2022-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2435]
+                        - row [ref=e2436]:
+                          - rowheader "2023-01" [ref=e2437]
+                          - cell "Unavailable" [ref=e2438]
+                          - cell "Unavailable / Unavailable" [ref=e2439]
+                          - cell "212 · 2022-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2440]
+                        - row [ref=e2441]:
+                          - rowheader "2023-02" [ref=e2442]
+                          - cell "Unavailable" [ref=e2443]
+                          - cell "Unavailable / Unavailable" [ref=e2444]
+                          - cell "208 · 2023-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2445]
+                        - row [ref=e2446]:
+                          - rowheader "2023-03" [ref=e2447]
+                          - cell "Unavailable" [ref=e2448]
+                          - cell "Unavailable / Unavailable" [ref=e2449]
+                          - cell "121 · 2023-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2450]
+                        - row [ref=e2451]:
+                          - rowheader "2023-04" [ref=e2452]
+                          - cell "Unavailable" [ref=e2453]
+                          - cell "Unavailable / Unavailable" [ref=e2454]
+                          - cell "125 · 2023-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2455]
+                        - row [ref=e2456]:
+                          - rowheader "2023-05" [ref=e2457]
+                          - cell "Unavailable" [ref=e2458]
+                          - cell "Unavailable / Unavailable" [ref=e2459]
+                          - cell "130 · 2023-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2460]
+                        - row [ref=e2461]:
+                          - rowheader "2023-06" [ref=e2462]
+                          - cell "Unavailable" [ref=e2463]
+                          - cell "Unavailable / Unavailable" [ref=e2464]
+                          - cell "190 · 2023-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2465]
+                        - row [ref=e2466]:
+                          - rowheader "2023-07" [ref=e2467]
+                          - cell "Unavailable" [ref=e2468]
+                          - cell "Unavailable / Unavailable" [ref=e2469]
+                          - cell "440 · 2023-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2470]
+                        - row [ref=e2471]:
+                          - rowheader "2023-08" [ref=e2472]
+                          - cell "Unavailable" [ref=e2473]
+                          - cell "Unavailable / Unavailable" [ref=e2474]
+                          - cell "506 · 2023-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2475]
+                        - row [ref=e2476]:
+                          - rowheader "2023-09" [ref=e2477]
+                          - cell "Unavailable" [ref=e2478]
+                          - cell "Unavailable / Unavailable" [ref=e2479]
+                          - cell "485 · 2023-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2480]
+                        - row [ref=e2481]:
+                          - rowheader "2023-10" [ref=e2482]
+                          - cell "Unavailable" [ref=e2483]
+                          - cell "Unavailable / Unavailable" [ref=e2484]
+                          - cell "408 · 2023-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2485]
+                        - row [ref=e2486]:
+                          - rowheader "2023-11" [ref=e2487]
+                          - cell "Unavailable" [ref=e2488]
+                          - cell "Unavailable / Unavailable" [ref=e2489]
+                          - cell "508 · 2023-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2490]
+                        - row [ref=e2491]:
+                          - rowheader "2023-12" [ref=e2492]
+                          - cell "Unavailable" [ref=e2493]
+                          - cell "Unavailable / Unavailable" [ref=e2494]
+                          - cell "515 · 2023-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2495]
+                        - row [ref=e2496]:
+                          - rowheader "2024-01" [ref=e2497]
+                          - cell "Unavailable" [ref=e2498]
+                          - cell "Unavailable / Unavailable" [ref=e2499]
+                          - cell "345 · 2023-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2500]
+                        - row [ref=e2501]:
+                          - rowheader "2024-02" [ref=e2502]
+                          - cell "Unavailable" [ref=e2503]
+                          - cell "Unavailable / Unavailable" [ref=e2504]
+                          - cell "290 · 2024-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2505]
+                        - row [ref=e2506]:
+                          - rowheader "2024-03" [ref=e2507]
+                          - cell "Unavailable" [ref=e2508]
+                          - cell "Unavailable / Unavailable" [ref=e2509]
+                          - cell "235 · 2024-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2510]
+                        - row [ref=e2511]:
+                          - rowheader "2024-04" [ref=e2512]
+                          - cell "Unavailable" [ref=e2513]
+                          - cell "Unavailable / Unavailable" [ref=e2514]
+                          - cell "216 · 2024-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2515]
+                        - row [ref=e2516]:
+                          - rowheader "2024-05" [ref=e2517]
+                          - cell "Unavailable" [ref=e2518]
+                          - cell "Unavailable / Unavailable" [ref=e2519]
+                          - cell "220 · 2024-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2520]
+                        - row [ref=e2521]:
+                          - rowheader "2024-06" [ref=e2522]
+                          - cell "Unavailable" [ref=e2523]
+                          - cell "Unavailable / Unavailable" [ref=e2524]
+                          - cell "239 · 2024-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2525]
+                        - row [ref=e2526]:
+                          - rowheader "2024-07" [ref=e2527]
+                          - cell "Unavailable" [ref=e2528]
+                          - cell "Unavailable / Unavailable" [ref=e2529]
+                          - cell "447 · 2024-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2530]
+                        - row [ref=e2531]:
+                          - rowheader "2024-08" [ref=e2532]
+                          - cell "Unavailable" [ref=e2533]
+                          - cell "Unavailable / Unavailable" [ref=e2534]
+                          - cell "871 · 2024-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2535]
+                        - row [ref=e2536]:
+                          - rowheader "2024-09" [ref=e2537]
+                          - cell "Unavailable" [ref=e2538]
+                          - cell "Unavailable / Unavailable" [ref=e2539]
+                          - cell "1,194 · 2024-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2540]
+                        - row [ref=e2541]:
+                          - rowheader "2024-10" [ref=e2542]
+                          - cell "Unavailable" [ref=e2543]
+                          - cell "Unavailable / Unavailable" [ref=e2544]
+                          - cell "691 · 2024-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2545]
+                        - row [ref=e2546]:
+                          - rowheader "2024-11" [ref=e2547]
+                          - cell "Unavailable" [ref=e2548]
+                          - cell "Unavailable / Unavailable" [ref=e2549]
+                          - cell "623 · 2024-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2550]
+                        - row [ref=e2551]:
+                          - rowheader "2024-12" [ref=e2552]
+                          - cell "Unavailable" [ref=e2553]
+                          - cell "Unavailable / Unavailable" [ref=e2554]
+                          - cell "673 · 2024-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2555]
+                        - row [ref=e2556]:
+                          - rowheader "2025-01" [ref=e2557]
+                          - cell "Unavailable" [ref=e2558]
+                          - cell "Unavailable / Unavailable" [ref=e2559]
+                          - cell "472 · 2024-12 · pending · OBSERVED_ALL_MONTHS" [ref=e2560]
+                        - row [ref=e2561]:
+                          - rowheader "2025-02" [ref=e2562]
+                          - cell "Unavailable" [ref=e2563]
+                          - cell "Unavailable / Unavailable" [ref=e2564]
+                          - cell "727 · 2025-01 · pending · OBSERVED_ALL_MONTHS" [ref=e2565]
+                        - row [ref=e2566]:
+                          - rowheader "2025-03" [ref=e2567]
+                          - cell "Unavailable" [ref=e2568]
+                          - cell "Unavailable / Unavailable" [ref=e2569]
+                          - cell "611 · 2025-02 · pending · OBSERVED_ALL_MONTHS" [ref=e2570]
+                        - row [ref=e2571]:
+                          - rowheader "2025-04" [ref=e2572]
+                          - cell "Unavailable" [ref=e2573]
+                          - cell "Unavailable / Unavailable" [ref=e2574]
+                          - cell "475 · 2025-03 · pending · OBSERVED_ALL_MONTHS" [ref=e2575]
+                        - row [ref=e2576]:
+                          - rowheader "2025-05" [ref=e2577]
+                          - cell "Unavailable" [ref=e2578]
+                          - cell "Unavailable / Unavailable" [ref=e2579]
+                          - cell "314 · 2025-04 · pending · OBSERVED_ALL_MONTHS" [ref=e2580]
+                        - row [ref=e2581]:
+                          - rowheader "2025-06" [ref=e2582]
+                          - cell "Unavailable" [ref=e2583]
+                          - cell "Unavailable / Unavailable" [ref=e2584]
+                          - cell "212 · 2025-05 · pending · OBSERVED_ALL_MONTHS" [ref=e2585]
+                        - row [ref=e2586]:
+                          - rowheader "2025-07" [ref=e2587]
+                          - cell "Unavailable" [ref=e2588]
+                          - cell "Unavailable / Unavailable" [ref=e2589]
+                          - cell "290 · 2025-06 · pending · OBSERVED_ALL_MONTHS" [ref=e2590]
+                        - row [ref=e2591]:
+                          - rowheader "2025-08" [ref=e2592]
+                          - cell "Unavailable" [ref=e2593]
+                          - cell "Unavailable / Unavailable" [ref=e2594]
+                          - cell "492 · 2025-07 · pending · OBSERVED_ALL_MONTHS" [ref=e2595]
+                        - row [ref=e2596]:
+                          - rowheader "2025-09" [ref=e2597]
+                          - cell "Unavailable" [ref=e2598]
+                          - cell "Unavailable / Unavailable" [ref=e2599]
+                          - cell "481 · 2025-08 · pending · OBSERVED_ALL_MONTHS" [ref=e2600]
+                        - row [ref=e2601]:
+                          - rowheader "2025-10" [ref=e2602]
+                          - cell "Unavailable" [ref=e2603]
+                          - cell "Unavailable / Unavailable" [ref=e2604]
+                          - cell "514 · 2025-09 · pending · OBSERVED_ALL_MONTHS" [ref=e2605]
+                        - row [ref=e2606]:
+                          - rowheader "2025-11" [ref=e2607]
+                          - cell "Unavailable" [ref=e2608]
+                          - cell "Unavailable / Unavailable" [ref=e2609]
+                          - cell "510 · 2025-10 · pending · OBSERVED_ALL_MONTHS" [ref=e2610]
+                        - row [ref=e2611]:
+                          - rowheader "2025-12" [ref=e2612]
+                          - cell "Unavailable" [ref=e2613]
+                          - cell "Unavailable / Unavailable" [ref=e2614]
+                          - cell "162 · 2025-11 · pending · OBSERVED_ALL_MONTHS" [ref=e2615]
+              - paragraph [ref=e2616]: Regression estimates conditional associations, not causality. Revenue is a financial target; use one product's delivered units to investigate fulfilled demand. Different drug families and pack sizes are not interchangeable.
+              - paragraph
+              - region "External regression model metrics":
+                - table
+              - group [ref=e2617]:
+                - generic "Source readiness and coverage" [ref=e2618]
+                - region "External source readiness and coverage" [ref=e2619]:
+                  - table [ref=e2620]:
+                    - rowgroup [ref=e2621]:
+                      - row [ref=e2622]:
+                        - columnheader "Provider" [ref=e2623]
+                        - columnheader "Readiness" [ref=e2624]
+                        - columnheader "Source" [ref=e2625]
+                    - rowgroup [ref=e2626]:
+                      - row [ref=e2627]:
+                        - cell "DOH" [ref=e2628]
+                        - cell "0/6 Databricks signal months join-ready" [ref=e2629]
+                        - cell "workspace.medshield_gold.vw_dss_external_signals_candidate" [ref=e2630]
+                      - row [ref=e2631]:
+                        - cell "DOH" [ref=e2632]
+                        - cell "0/96 Databricks signal months join-ready" [ref=e2633]
+                        - cell "workspace.medshield_gold.vw_dss_external_signals_candidate" [ref=e2634]
+                      - row [ref=e2635]:
+                        - cell "DOH" [ref=e2636]
+                        - cell "0/67 Databricks signal months join-ready" [ref=e2637]
+                        - cell "workspace.medshield_gold.vw_dss_external_signals_candidate" [ref=e2638]
+                      - row [ref=e2639]:
+                        - cell "DOH" [ref=e2640]
+                        - cell "0/87 Databricks signal months join-ready" [ref=e2641]
+                        - cell "workspace.medshield_gold.vw_dss_external_signals_candidate" [ref=e2642]
+                      - row [ref=e2643]:
+                        - cell "PAGASA" [ref=e2644]
+                        - cell "0/96 Databricks signal months join-ready" [ref=e2645]
+                        - cell "workspace.medshield_gold.vw_dss_external_signals_candidate" [ref=e2646]
+              - group [ref=e2647]:
+                - generic "Holdout observations and residuals" [ref=e2648]
+                - region "External regression holdout observations and residuals":
+                  - table
+              - group [ref=e2649]:
+                - generic "Model specification and limits" [ref=e2650]
+                - paragraph [ref=e2651]: "Sales-only regression: intercept + time trend + annual sine/cosine seasonality + previous-month sales. The augmented regression adds the selected earlier disease count (per 100 cases), rainfall (per 100 mm), or both. A lag of 8 means March's signal is paired with November's sales."
+                - paragraph [ref=e2652]: At least 36 matched pre-holdout months and 6 observations in the last 12 calendar months are required. Both models use identical training and evaluation observations. Each held-out month is predicted using an expanding fit ending before that month; this is one-month rolling evaluation, not a fixed 12-month forecast. No missing observations are imputed as zero.
+                - paragraph [ref=e2653]: The coefficient chart uses the initial training fit before the holdout. It shows the change in the target associated with 100 additional cases or 100 mm rainfall, holding the other model inputs fixed. It has no causal interpretation or significance claim. Raw linear predictions, including negatives, are retained for evaluation.
+                - paragraph [ref=e2654]: DOH onset counts are final retrospective data; reporting/revision timestamps are unavailable. Any improvement is therefore retrospective, not verified real-time forecast skill. Choosing lags after viewing holdout results makes the result exploratory; no lag search or automatic model promotion is performed. PAGASA observations use Databricks-published station metadata and remain unavailable for regression until territory mappings are approved.
+                - paragraph [ref=e2655]: "Sales checksum: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945. DOH checksum: 93253cda2b29447815a75435d86bd1c2a9d5f573adf0cfe47369c6479ae04af7. DOH checksum: d5382345bdf2e1879b40bd2b5ef28d45bfe91d5dc11b7005994dfdd91f86b3a0. DOH checksum: e41c7ae82c1706ffd42cb9e6f564311475b3f6c4e5fbcedeb1af5f994c34e27c. DOH checksum: d2a1f5a051948fc7d5d7431dfd53348f6ec5ee2d56da33ded2e32205cad72457. PAGASA checksum: 00cd4849bdf965257c43e8c28f9668375baf441b0646f695ccba08f62aab6aa0"
+```
+
+# Test source
+
+```ts
+  66  |     await page.reload()
+  67  |     await expect(page.locator('.medshield-root')).toHaveAttribute('data-source-state', 'unavailable', { timeout: 90000 })
+  68  |     const alert = page.locator('.medshield-root [role="alert"]')
+  69  |     await expect(alert).toContainText('Databricks data is unavailable')
+  70  |     await expect(page.locator('canvas, #planExport, #researchExport')).toHaveCount(0)
+  71  |     expect(intercepted).toBeGreaterThan(0)
+  72  |     await alert.screenshot({ path: info.outputPath('unavailable.png') })
+  73  |     await page.unroute('**/api/financial/dashboard*')
+  74  |     await page.reload()
+  75  |     await waitForReadyDashboard(page)
+  76  |     await expect(page.locator('canvas').first()).toBeAttached()
+  77  |     // Empty validation live regions remain mounted in the ready dashboard.
+  78  |     await expect(page.locator('.medshield-root [role="alert"]').filter({ hasText: 'Databricks data is unavailable' })).toHaveCount(0)
+  79  |     await writeFile(info.outputPath('recovery.json'), JSON.stringify({ failure, intercepted,
+  80  |       stale_analytics_removed: true, ready_after_override_removed: true,
+  81  |       real_warehouse_outage: false, hosted_or_disaster_recovery_verified: false }, null, 2))
+  82  |   })
+  83  | }
+  84  | 
+  85  | test('Step 3 blank Planning expanded fields retain names and keyboard access', async ({ page }, info) => {
+  86  |   test.setTimeout(180000)
+  87  |   page.setDefaultTimeout(15000)
+  88  |   await signInToReadyDashboard(page)
+  89  |   await page.locator('[data-dashboard-page="inventory"]').click()
+  90  |   await page.selectOption('#planTerritory', 'all')
+  91  |   await expect.poll(() => page.locator('#planInputs input').count(), { timeout: 90000 }).toBeGreaterThan(0)
+  92  |   const records: unknown[] = []
+  93  |   for (const width of [1440, 824, 390]) {
+  94  |     await page.setViewportSize({ width, height: 900 })
+  95  |     const active = page.locator('#page-inventory')
+  96  |     let opened = 0
+  97  |     while (await active.locator('details:not([open]) > summary:visible').count()) {
+  98  |       expect(opened).toBeLessThan(100)
+  99  |       await active.locator('details:not([open]) > summary:visible').first().press('Enter')
+  100 |       opened++
+  101 |     }
+  102 |     const inputs = page.locator('#planInputs input')
+  103 |     expect(await inputs.evaluateAll(nodes => nodes.every(n => (n as HTMLInputElement).value === ''))).toBe(true)
+  104 |     await expect(page.locator('#planAcknowledged')).not.toBeChecked()
+  105 |     await expect(page.locator('#planExport')).toBeDisabled()
+  106 |     await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
+  107 |     const violations = await active.evaluate(async element => {
+  108 |       const result = await (window as any).axe.run(element, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } })
+  109 |       return result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html })) }))
+  110 |     })
+  111 |     await inputs.first().focus()
+  112 |     for (let step = 0; step < 20; step++) {
+  113 |       expect(await page.evaluate(() => !!document.activeElement?.closest('#page-inventory') && !document.activeElement?.closest('[inert]'))).toBe(true)
+  114 |       await page.keyboard.press('Tab')
+  115 |     }
+  116 |     records.push({ width, opened, blank_inputs: await inputs.count(), focus_steps: 20, violations })
+  117 |     await writeFile(info.outputPath('planning.json'), JSON.stringify(records, null, 2))
+  118 |     await page.screenshot({ path: info.outputPath(`planning-expanded-${width}.png`), animations: 'disabled' })
+  119 |     expect.soft(violations, `Planning expanded at ${width}`).toEqual([])
+  120 |   }
+  121 | })
+  122 | 
+  123 | test('Step 3 expanded research regions and help keyboard behavior', async ({ page }, info) => {
+  124 |   test.setTimeout(240000)
+  125 |   page.setDefaultTimeout(15000)
+  126 |   await signInToReadyDashboard(page)
+  127 |   await page.emulateMedia({ reducedMotion: 'reduce' })
+  128 |   const records: unknown[] = []
+  129 |   for (const width of [1440, 824, 390]) {
+  130 |     await page.setViewportSize({ width, height: 900 })
+  131 |     await expect(page.locator('body')).toHaveAttribute('data-nav-state', width <= 1024 ? 'hidden' : 'expanded')
+  132 |     for (const id of ['products', 'forecast']) {
+  133 |       if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
+  134 |       await page.locator(`[data-dashboard-page="${id}"]`).click()
+  135 |       const active = page.locator(`#page-${id}`)
+  136 |       let expanded = 0
+  137 |       // Responsive rendering can replace evidence rows; rediscover each summary.
+  138 |       while (await active.locator('details:not([open]) > summary:visible').count()) {
+  139 |         expect(expanded, 'bounded expansion must finish').toBeLessThan(100)
+  140 |         await active.locator('details:not([open]) > summary:visible').first().press('Enter')
+  141 |         expanded++
+  142 |       }
+  143 |       await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
+  144 |       const violations = await active.evaluate(async element => {
+  145 |         const result = await (window as any).axe.run(element, {
+  146 |           runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+  147 |         })
+  148 |         return result.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => ({ target: n.target, html: n.html, summary: n.failureSummary })) }))
+  149 |       })
+  150 |       const wrappers = active.locator('.abc-scroll,.tournament-scroll,.regional-php-scroll')
+  151 |       for (const wrapper of await wrappers.all()) {
+  152 |         await expect(wrapper).toHaveAttribute('role', 'region')
+  153 |         await expect(wrapper).toHaveAttribute('aria-label', /.+/)
+  154 |         await wrapper.focus()
+  155 |         await expect(wrapper).toBeFocused()
+  156 |         const before = await wrapper.evaluate(e => e.scrollLeft)
+  157 |         await wrapper.press('ArrowRight')
+  158 |         const state = await wrapper.evaluate(e => ({ left: e.scrollLeft, width: e.clientWidth, scrollWidth: e.scrollWidth,
+  159 |           outline: getComputedStyle(e).outlineStyle }))
+  160 |         expect(state.outline).not.toBe('none')
+  161 |         if (state.scrollWidth > state.width + 1) await expect.poll(() => wrapper.evaluate(e => e.scrollLeft)).toBeGreaterThan(before)
+  162 |       }
+  163 |       records.push({ width, id, expanded, regions: await wrappers.count(), violations })
+  164 |       await writeFile(info.outputPath('expanded.json'), JSON.stringify(records, null, 2))
+  165 |       await page.screenshot({ path: info.outputPath(`${id}-expanded-${width}.png`), fullPage: true, animations: 'disabled' })
+> 166 |       expect.soft(violations, `${id} expanded at ${width}`).toEqual([])
+      |                                                             ^ Error: forecast expanded at 390
+  167 |     }
+  168 |     if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
+  169 |     const opener = page.getByRole('button', { name: 'Open help', exact: true })
+  170 |     await opener.focus(); await opener.press('Enter')
+  171 |     const dialog = page.getByRole('dialog')
+  172 |     await expect(dialog).toBeVisible()
+  173 |     await expect(dialog).toHaveAccessibleName(/.+/)
+  174 |     for (let i = 0; i < 8; i++) {
+  175 |       await page.keyboard.press(i % 2 ? 'Shift+Tab' : 'Tab')
+  176 |       expect(await dialog.evaluate(d => d.contains(document.activeElement))).toBe(true)
+  177 |     }
+  178 |     await page.keyboard.press('Escape')
+  179 |     await expect(dialog).not.toBeVisible()
+  180 |     await expect(width <= 1024 ? page.locator('.nav-toggle') : opener).toBeFocused()
+  181 |   }
+  182 | })
+  183 | 
+```

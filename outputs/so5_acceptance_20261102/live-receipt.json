@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-11-02T13:51:24.543Z",
+  "status": "PASS_CURRENT_GATEWAY_READERS",
+  "area_source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "area_groups": 1032,
+  "stl_artifact": "b048eddb4de40a23596b8b1392f33dc86ca8b89ce9171b5c7b72fdc04f1dba1f",
+  "stl_components": 195,
+  "abc_artifact": "5620b4d9af3b79258d0f687b00d102e7e3ea3625c78d70906c0ec460ba453dac",
+  "abc_source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "artifact_sha256": "5620b4d9af3b79258d0f687b00d102e7e3ea3625c78d70906c0ec460ba453dac",
+    "protocol_sha256": "8a31987c3be5578c4570f65b80697a329332254e4e46ec71d5e3c4c91d1b972a",
+    "predictions_sha256": "492ebc33956d1ed8abaf4db2f3b1e50f1df97b8ca7eaf990caf16cf900d5c222",
+    "source_capture_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+    "storage_id": "abc_5620b4d9af3b79258d0f687b00d102e7e3ea3625c78d70906c0ec460ba453dac",
+    "input_controls": {
+      "product_years": {
+        "rows": 8872,
+        "values_sha256": "4e5e6617592b49f8d4c421d204867fe21294c996431ea647101bbed341d3ffc4",
+        "sql_sha256": "934e9ce1968b9201cc5bd162043a33e1ce7c1e34b580f9e0a9d507941a830ea8"
+      },
+      "comparison_months": {
+        "rows": 4182,
+        "values_sha256": "ce6a6fe652ae3e43d99ae032c4323564a499a5fc0df938e8291d8c6729fd09a7",
+        "sql_sha256": "9442784a355db81667a1330ac383cd4db69df8c84c747aec96c18477e46775d6"
+      }
+    }
+  },
+  "tournament_source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "monthly_sha256": "9d087afd9dce2ee41da1701d34cbb0083d92d5b5b24dc8aac6471d83e5ed8d0e",
+    "artifact_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+    "registration_sha256": "de9493b198e85768cbdbd42ea05ebb52618c51fd93cae020cc086d2eecc03c65",
+    "input_sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "storage_id": "tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+    "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+    "execution_at": "2026-10-30T19:52:07.191736+08:00"
+  },
+  "warehouse_writes": 0,
+  "tournament_artifact": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+}

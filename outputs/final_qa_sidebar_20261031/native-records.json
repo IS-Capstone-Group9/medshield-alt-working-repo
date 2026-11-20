@@ -1,0 +1,1572 @@
+[
+  {
+    "name": "desktop-expanded",
+    "time": "2026-10-31T04:21:12.539Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": 22.000001907348633,
+          "right": 37.00000286102295,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": 22.000001907348633,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": 47.000003814697266,
+          "right": 183.05000686645508,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": 47.000003814697266,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": 10.000000953674316,
+        "right": 236.93335056304932,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": 10.000000953674316,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  },
+  {
+    "name": "desktop-expanded-keyboard-preview-focus",
+    "time": "2026-10-31T04:21:12.843Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": "Itemized sales preview",
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "A"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": 22.000001907348633,
+          "right": 37.00000286102295,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": 22.000001907348633,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": 47.000003814697266,
+          "right": 183.05000686645508,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": 47.000003814697266,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": 10.000000953674316,
+        "right": 236.93335056304932,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": 10.000000953674316,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  },
+  {
+    "name": "desktop-collapsed-keyboard-preview-focus",
+    "time": "2026-10-31T04:21:21.202Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": "Itemized sales preview",
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "A"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 502.13336181640625,
+          "height": 18,
+          "left": 24.46666717529297,
+          "right": 42.46666717529297,
+          "top": 484.13336181640625,
+          "width": 18,
+          "x": 24.46666717529297,
+          "y": 484.13336181640625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 0,
+        "rect": {
+          "bottom": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "scrollWidth": 0,
+        "style": {
+          "display": "none",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 512.1333503723145,
+        "height": 39.06666946411133,
+        "left": 11.466667175292969,
+        "right": 55.466670989990234,
+        "top": 473.0666809082031,
+        "width": 44.000003814697266,
+        "x": 11.466667175292969,
+        "y": 473.0666809082031
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  },
+  {
+    "name": "desktop-preview-route",
+    "time": "2026-10-31T04:21:25.879Z",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "block",
+        "opacity": "1",
+        "outline": "rgb(0, 0, 0) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": null,
+    "roots": 0,
+    "styles": 0,
+    "url": "http://localhost:3000/itemized-preview",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  },
+  {
+    "name": "tablet-remount-closed",
+    "time": "2026-10-31T04:21:33.926Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 502.13336181640625,
+          "height": 18,
+          "left": 24.46666717529297,
+          "right": 42.46666717529297,
+          "top": 484.13336181640625,
+          "width": 18,
+          "x": 24.46666717529297,
+          "y": 484.13336181640625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 0,
+        "rect": {
+          "bottom": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        },
+        "scrollWidth": 0,
+        "style": {
+          "display": "none",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 512.1333503723145,
+        "height": 39.06666946411133,
+        "left": 11.466667175292969,
+        "right": 55.466670989990234,
+        "top": 473.0666809082031,
+        "width": 44.000003814697266,
+        "x": 11.466667175292969,
+        "y": 473.0666809082031
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 1365,
+      "width": 1098
+    }
+  },
+  {
+    "name": "tablet-viewport-calibration",
+    "time": "2026-10-31T04:21:39.738Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 626.2833871841431,
+          "height": 15.000000953674316,
+          "left": -163.03126525878906,
+          "right": -148.03126430511475,
+          "top": 611.2833862304688,
+          "width": 15.000000953674316,
+          "x": -163.03126525878906,
+          "y": 611.2833862304688
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 115,
+        "rect": {
+          "bottom": 637.533390045166,
+          "height": 37.500003814697266,
+          "left": -138.03125,
+          "right": -23.0645751953125,
+          "top": 600.0333862304688,
+          "width": 114.9666748046875,
+          "x": -138.03125,
+          "y": 600.0333862304688
+        },
+        "scrollWidth": 115,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 646.5333442687988,
+        "height": 56.56666946411133,
+        "left": -175.03126525878906,
+        "right": -11.064590454101562,
+        "top": 589.9666748046875,
+        "width": 163.9666748046875,
+        "x": -175.03126525878906,
+        "y": 589.9666748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 1024,
+      "width": 824
+    }
+  },
+  {
+    "name": "tablet-open-keyboard-preview-focus",
+    "time": "2026-10-31T04:21:47.417Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": "Itemized sales preview",
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "A"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": 22.000001907348633,
+          "right": 37.00000286102295,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": 22.000001907348633,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": 47.000003814697266,
+          "right": 183.05000686645508,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": 47.000003814697266,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": 10.000000953674316,
+        "right": 236.93335056304932,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": 10.000000953674316,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 1024,
+      "width": 824
+    }
+  },
+  {
+    "name": "tablet-preview-route",
+    "time": "2026-10-31T04:21:53.788Z",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "block",
+        "opacity": "1",
+        "outline": "rgb(0, 0, 0) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": null,
+    "roots": 0,
+    "styles": 0,
+    "url": "http://localhost:3000/itemized-preview",
+    "viewport": {
+      "height": 1024,
+      "width": 824
+    }
+  },
+  {
+    "name": "phone-closed",
+    "time": "2026-10-31T04:21:54.367Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": -226.00001525878903,
+          "right": -211.00001430511475,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": -226.00001525878903,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": -201.00001525878903,
+          "right": -64.95001220703125,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": -201.00001525878903,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": -238.00001525878903,
+        "right": -11.066665649414062,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": -238.00001525878903,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "loading",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-closed-tab-skips-sidebar",
+    "time": "2026-10-31T04:21:54.639Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "salesScopeSelect",
+      "name": null,
+      "outline": {
+        "display": "block",
+        "opacity": "1",
+        "outline": "rgb(18, 109, 161) solid 1.06667px",
+        "overflow": "clip",
+        "visibility": "visible",
+        "whiteSpace": "pre"
+      },
+      "tag": "SELECT"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": -226.00001525878903,
+          "right": -211.00001430511475,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": -226.00001525878903,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": -201.00001525878903,
+          "right": -64.95001220703125,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": -201.00001525878903,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": -238.00001525878903,
+        "right": -11.066665649414062,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": -238.00001525878903,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "loading",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-ready-before-open",
+    "time": "2026-10-31T04:21:58.307Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": -226.00001525878903,
+          "right": -211.00001430511475,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": -226.00001525878903,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": -201.00001525878903,
+          "right": -64.95001220703125,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": -201.00001525878903,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": -238.00001525878903,
+        "right": -11.066665649414062,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": -238.00001525878903,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-open-keyboard-preview-focus",
+    "time": "2026-10-31T04:22:02.745Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": "Itemized sales preview",
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "A"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": 22.000001907348633,
+          "right": 37.00000286102295,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": 22.000001907348633,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": 47.000003814697266,
+          "right": 183.05000686645508,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": 47.000003814697266,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": 10.000000953674316,
+        "right": 236.93335056304932,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": 10.000000953674316,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-preview-route",
+    "time": "2026-10-31T04:22:21.478Z",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "block",
+        "opacity": "1",
+        "outline": "rgb(0, 0, 0) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": null,
+    "roots": 0,
+    "styles": 0,
+    "url": "http://localhost:3000/itemized-preview",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-return-after-wait-deadline",
+    "time": "2026-10-31T04:22:32.214Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": -226.00001525878903,
+          "right": -211.00001430511475,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": -226.00001525878903,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": -201.00001525878903,
+          "right": -64.95001220703125,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": -201.00001525878903,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": -238.00001525878903,
+        "right": -11.066665649414062,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": -238.00001525878903,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-spa-planning",
+    "time": "2026-10-31T04:22:36.610Z",
+    "activePage": "page-inventory",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": "Open navigation",
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(247, 251, 253) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BUTTON"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": -226.00001525878903,
+          "right": -211.00001430511475,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": -226.00001525878903,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": -201.00001525878903,
+          "right": -64.95001220703125,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": -201.00001525878903,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": -238.00001525878903,
+        "right": -11.066665649414062,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": -238.00001525878903,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "planning-departure-preview-unmounted",
+    "time": "2026-10-31T04:23:17.114Z",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "block",
+        "opacity": "1",
+        "outline": "rgb(0, 0, 0) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": null,
+    "roots": 0,
+    "styles": 0,
+    "url": "http://localhost:3000/itemized-preview",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "phone-remount-after-planning-departure",
+    "time": "2026-10-31T04:23:29.606Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": -226.00001525878903,
+          "right": -211.00001430511475,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": -226.00001525878903,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": true,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": -201.00001525878903,
+          "right": -64.95001220703125,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": -201.00001525878903,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": -238.00001525878903,
+        "right": -11.066665649414062,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": -238.00001525878903,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 844,
+      "width": 392
+    }
+  },
+  {
+    "name": "final-overview-ready",
+    "time": "2026-10-31T04:24:01.403Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": "Overview",
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(244, 190, 71) solid 1.06667px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "DIV"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": 22.000001907348633,
+          "right": 37.00000286102295,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": 22.000001907348633,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": 47.000003814697266,
+          "right": 183.05000686645508,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": 47.000003814697266,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": 10.000000953674316,
+        "right": 236.93335056304932,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": 10.000000953674316,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  },
+  {
+    "name": "desktop-expanded-pointer-preview-route",
+    "time": "2026-10-31T04:24:02.296Z",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "block",
+        "opacity": "1",
+        "outline": "rgb(0, 0, 0) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": null,
+    "roots": 0,
+    "styles": 0,
+    "url": "http://localhost:3000/itemized-preview",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  },
+  {
+    "name": "final-clean-ready-overview",
+    "time": "2026-10-31T04:24:30.637Z",
+    "activePage": "page-overview",
+    "documentOverflow": false,
+    "focus": {
+      "id": "",
+      "name": null,
+      "outline": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(11, 43, 64) none 2.13333px",
+        "overflow": "visible",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tag": "BODY"
+    },
+    "preview": {
+      "count": 1,
+      "href": "/itemized-preview",
+      "icon": {
+        "rect": {
+          "bottom": 560.6500253677368,
+          "height": 15.000000953674316,
+          "left": 22.000001907348633,
+          "right": 37.00000286102295,
+          "top": 545.6500244140625,
+          "width": 15.000000953674316,
+          "x": 22.000001907348633,
+          "y": 545.6500244140625
+        },
+        "style": {
+          "display": "block",
+          "opacity": "0.65",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "hidden",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "inert": false,
+      "label": {
+        "clientWidth": 136,
+        "rect": {
+          "bottom": 562.5333881378174,
+          "height": 18.750001907348633,
+          "left": 47.000003814697266,
+          "right": 183.05000686645508,
+          "top": 543.7833862304688,
+          "width": 136.0500030517578,
+          "x": 47.000003814697266,
+          "y": 543.7833862304688
+        },
+        "scrollWidth": 136,
+        "style": {
+          "display": "block",
+          "opacity": "1",
+          "outline": "rgb(156, 184, 190) none 2.13333px",
+          "overflow": "visible",
+          "visibility": "visible",
+          "whiteSpace": "normal"
+        }
+      },
+      "name": "Itemized sales preview",
+      "rect": {
+        "bottom": 571.5333442687988,
+        "height": 37.81666946411133,
+        "left": 10.000000953674316,
+        "right": 236.93335056304932,
+        "top": 533.7166748046875,
+        "width": 226.933349609375,
+        "x": 10.000000953674316,
+        "y": 533.7166748046875
+      },
+      "style": {
+        "display": "flex",
+        "opacity": "1",
+        "outline": "rgb(156, 184, 190) none 2.13333px",
+        "overflow": "hidden",
+        "visibility": "visible",
+        "whiteSpace": "normal"
+      },
+      "tabindex": null,
+      "title": "Itemized sales preview"
+    },
+    "rootClass": "medshield-root",
+    "roots": 1,
+    "source": "ready",
+    "styles": 1,
+    "url": "http://localhost:3000/",
+    "viewport": {
+      "height": 960,
+      "width": 1706
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "primary_role": "QA Engineer",
+  "review_mode": "self-review",
+  "environment": "local production frontend artifact and local configured gateway",
+  "acceptance": [
+    "Current source matches retained compiled artifacts",
+    "Authenticated source/API/chart/table/native export parity",
+    "Scope, unavailable source recovery and model readout invariants",
+    "Responsive navigation and accessibility checks",
+    "Gateway timing, source validation, request, cache and authorization regressions",
+    "No unexpected runtime or test source drift"
+  ],
+  "build_sources": {
+    "frontend": "outputs\\operational_steps_20261105\\production\\frontend",
+    "backend": "outputs\\gateway_concurrency_20261105\\coalesced-build\\backend"
+  },
+  "checked_frontend_sources": 150,
+  "checked_gateway_sources": 82,
+  "inherited_build_execution": {
+    "frontend": false,
+    "gateway": true
+  },
+  "fresh_runtime_checks": true,
+  "new_model_fits": 0,
+  "gateway_checks_reused_from_same_session": "outputs/current_integration_20261105/verified/gateway-tests.log (unchanged source to be rechecked)"
+}

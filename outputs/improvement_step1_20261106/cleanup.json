@@ -1,0 +1,19 @@
+{
+  "services": [
+    {
+      "name": "frontend",
+      "pid": 27632,
+      "stopped": true
+    },
+    {
+      "name": "gateway",
+      "pid": 21344,
+      "stopped": true
+    }
+  ],
+  "browserClosed": true,
+  "loginVariablesRemovedFromRunner": true,
+  "ports_3000_5000_listener_count": 0,
+  "tracked_diff_unchanged": true,
+  "verified_at": "2026-11-06T12:39:34.975Z"
+}

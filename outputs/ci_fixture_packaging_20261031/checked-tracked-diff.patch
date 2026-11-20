@@ -1,0 +1,294 @@
+diff --git a/.gitattributes b/.gitattributes
+index bce2964..1468c0e 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -27,3 +27,7 @@ outputs/catalog_deployment/** -text
+ databricks/medshield_project/references/catalog_publication.json -text
+ databricks/medshield_project/references/category_acceptance.json -text
+ outputs/predictive_validation/2026-09-27T14-30-12-921Z/** -text
++
++# Exact retained offline test-fixture package.
++tests/fixtures/retained/fixtures.tar.gz binary
++tests/fixtures/retained/manifest.json text eol=lf
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index c416df8..95baa94 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -32,6 +32,8 @@ jobs:
+           cache: npm
+           cache-dependency-path: backend/package-lock.json
+       - run: npm ci
++      - name: Restore and verify retained regression fixtures
++        run: python3 ../scripts/restore_test_fixtures.py
+       - run: npm run build
+       - name: Run gateway regression tests
+         run: node --import tsx --test tests/*.test.ts
+@@ -68,6 +70,9 @@ jobs:
+     timeout-minutes: 20
+     env:
+       USE_SUPABASE: 'false'
++      OMP_NUM_THREADS: '1'
++      OPENBLAS_NUM_THREADS: '1'
++      MKL_NUM_THREADS: '1'
+     steps:
+       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+         with:
+@@ -83,6 +88,8 @@ jobs:
+       - name: Install offline test dependencies
+         run: python -m pip install -r .github/requirements-ci.txt
+       - run: python -m pip check
++      - name: Restore and verify retained regression fixtures
++        run: python scripts/restore_test_fixtures.py
+       - name: Test Python services
+         run: python -m unittest discover -s services/tests -v
+       - name: Test Databricks transformations offline
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index b9d535d..9936913 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,56 @@
+ # MedShield Current State
+ 
++## Retained test fixtures packaged — 31 October 2026
++
++[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
++provides a versioned 58-file retained regression package, exact hashes and safe
++create-only restoration before backend/Python CI jobs. Clean-workspace verification
++starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
++pass with zero skips. Backend build/script types also pass.
++Tests for restoration safety cover corruption, traversal, links, conflicts and
++idempotence. The frozen rolling method test separates code-drift rejection from
++mocked scheduling; production guards and retained study bytes are unchanged.
++This closes the missing-fixture engineering task for the checked suites. Hosted
++CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
++and human acceptance gates remain separate. No dashboard analytical fallback,
++warehouse/source/model pointer, approval or original-objective score change.
++
++## Role/recovery and isolated rollback QA — 31 October 2026
++
++[Scoped QA and Planning repair](../outputs/wp13_integrated_qa_20261031/README.md)
++extends actual middleware coverage to the newer research/Decision Board/dated
++routes: 287 synthetic-identity HTTP observations and a four-phase isolated
++regional-route code rollback/reapply pass (21 combined tests). Compiled checks
++cover four Planning scope cases, eight valid/87 rejected drafts, weighted/legacy
++round-trip, 33 ordinary capacity and 58 dated capacity cases. Types/lint pass.
++Native Admin inspection found a blank territory selector when the requested
++scope vanished from refreshed choices; the renderer now preserves an explicit
++unavailable option instead of silently selecting All. Final compiled regression
++passes; native verification of the repaired state remains open. After an
++interruption, fresh browser access reported disabled in Work settings. Broader
++native/device/all-role/hosted rollback and human/publication gates remain open;
++no original-objective score, real identity, warehouse or approval change.
++
++## Gold-backed regional PHP review completed — 31 October 2026
++
++[Regional PHP integration](../outputs/wp4_regional_php_ui_20261031/README.md)
++completes the previously handed-off research consumer: immutable Gold candidate,
++fresh-source gateway reconciliation, authenticated API, separate Forecast panel
++and attributable review CSV. One candidate insertion, exact readback and a
++zero-insert retry passed. CALABARZON retains 1,980 retrospective cases and 198
++score groups; incomplete MIMAROPA/Bicol remain unavailable. The panel exposes
++842 unreviewed source records in the registered CALABARZON window and preserves
++missing recipes, development-only selection and unpublished status.
++
++Fresh checks: 35 scoped backend/compiled frontend regressions, workspace/script
++types, frontend lint, 198 actual-handler views, eight native Admin states and
++seven actual CSV downloads (including narrow view). The independent receipt
++records numerical/export reconciliation. Earlier 34 Python tests and 29,524
++territorial-study assertions remain dated evidence, not newly executed here.
++This closes the regional PHP review implementation, not territorial medicine-unit
++forecasting, operational activation, broad all-role/rollback QA, publication,
++client/SUS or adviser acceptance. No original-objective score is increased.
++
+ ## Territorial financial research and prospective gate check — 31 October 2026
+ 
+ [Fresh territorial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+index 697e03e..5bb4b22 100644
+--- a/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
++++ b/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md
+@@ -1,5 +1,48 @@
+ # Sales and external-data implementation status
+ 
++## Fixture reproducibility engineering delivered — 31 October 2026
++
++[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
++provides a versioned 58-file retained regression package, exact hashes and safe
++create-only restoration before backend/Python CI jobs. Clean-workspace verification
++starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
++pass with zero skips. Backend build/script types also pass.
++Tests for restoration safety cover corruption, traversal, links, conflicts and
++idempotence. The frozen rolling method test separates code-drift rejection from
++mocked scheduling; production guards and retained study bytes are unchanged.
++This closes the missing-fixture engineering task for the checked suites. Hosted
++CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
++and human acceptance gates remain separate. No dashboard analytical fallback,
++warehouse/source/model pointer, approval or original-objective score change.
++
++## Role/recovery QA and Planning scope repair — 31 October 2026
++
++[QA evidence](../outputs/wp13_integrated_qa_20261031/README.md) records 287 actual
++middleware HTTP observations with synthetic identities, four-phase isolated
++gateway code rollback/reapply and 21 passing tests. Actual compiled draft,
++ordinary/dated capacity and Planning source/scope recovery checks pass. A missing
++requested-territory dropdown value is repaired with an explicit unavailable
++option; no automatic scope expansion occurs. Final native repaired-state and
++draft/download/device/all-role checks remain unverified: fresh browser access
++became disabled after interruption. This advances cross-cutting QA evidence,
++not full native/hosted rollback/client/adviser acceptance. Engineering retains
++reproducible fixture packaging as independent work; no publication/model change.
++
++## Regional PHP consumer delivered — 31 October 2026
++
++[Gold-backed regional PHP review](../outputs/wp4_regional_php_ui_20261031/README.md)
++is technically delivered through immutable candidate storage, fresh regional
++source reconciliation, authenticated gateway, Forecast chart/table controls and
++CSV export. Actual readback and zero-insert retry pass. Fresh 35 scoped tests,
++types/lint, 198 compiled views, eight native Admin states and seven downloads
++are distinct from earlier study receipts. MIMAROPA/Bicol remain unavailable for
++the registered full-history experiment; missing recipes and all quality/approval
++limits are retained. No territorial-unit or prospective issuance is inferred.
++The prior engineering/model-owner handoff for this consumer is closed. Next
++QA owns broader all-role/responsive/recovery/controlled-rollback acceptance;
++source/model owners retain new qualified history and unit/publication contracts;
++client/researcher/adviser own attributable walkthrough/SUS and academic review.
++
+ 31 October 2026 · Accountable role: Orchestrator · **Partial implementation; project not complete**.
+ 
+ [Territorial financial research](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 1dde9e1..ecb03cb 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,89 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Reproducible retained regression fixtures — 31 October 2026
++
++The versioned [fixture package](../tests/fixtures/retained/README.md) contains 58
++exact retained inputs with per-file sizes/hashes and a pinned compressed archive.
++CI restores it before backend/Python tests. It supplies offline regression inputs
++only; runtime analytics still use Gold. Restore preflight rejects changed archives,
++unsafe/duplicate members, links/junctions and any conflicting destination before
++writing missing files. Identical existing evidence is preserved; no raw source,
++protocol, approval or expected numerical value is regenerated to make tests pass.
++
++```powershell
++# From repository root; safe to repeat, or use --check for verification only.
++python scripts/restore_test_fixtures.py
++python scripts/restore_test_fixtures.py --check
++python -m unittest services.tests.test_retained_fixture_restore -v
++# Then use the normal documented backend/Python test commands.
++```
++
++[Clean-workspace evidence](../outputs/ci_fixture_packaging_20261031/README.md)
++starts without any outputs directory, restores all 58 entries and runs the full
++suites. This supersedes the earlier missing-fixture limitation for these commands;
++it does not retrospectively change their failed logs or imply hosted CI ran.
++The rolling-protocol test now separately proves code-drift rejection and exercises
++its mocked-forecast scheduling/cache behavior with a test-only identity handshake.
++Production frozen-source/code checks and historical registrations are unchanged.
++Offline CI numerical libraries use one thread to avoid excess thread-pool creation;
++this is not a runtime/model configuration or performance acceptance claim.
++
++## Integrated role, Planning recovery and rollback QA — 31 October 2026
++
++[QA packet](../outputs/wp13_integrated_qa_20261031/README.md) retains 287 synthetic
++identity observations through actual gateway middleware and four-phase actual
++Express code rollback/reapply in a secret-free scratch copy (21 tests, no skips).
++Eight research routes and two dated routes are included in denied-session
++coverage; linked roles reach validation/source failure without real external
++calls. Gateway code rehearsal is not hosted/data/frontend-native rollback.
++
++```powershell
++# backend/
++npx tsx --test --test-concurrency=1 tests/role-matrix.test.ts tests/regionalCodeRollback.test.ts
++# repository root
++node frontend/e2e/planning-scope-recovery.cjs
++```
++
++The new scope regression is portable and compiles the production renderer. It
++checks absent/available/all territory choices, selected scope, unavailable labels,
++calculation/export disabling and acknowledgment clearing. Existing local-packet
++harnesses also pass draft validation (8 valid/87 rejected), weighted/legacy round-
++trip, source/research boundary and ordinary/dated capacity (33/58 cases).
++Frontend types/lint and backend scripts types pass. Initial harness dependency
++failure and correction are retained. Native Admin reproduced the defect before
++the repair; final repaired-state/draft/download/responsive verification remains
++open because a fresh browser check reported automation disabled after interruption.
++Earlier native receipts do not validate this changed renderer. Live all-role/RLS,
++cloud recovery/rollback and human acceptance are not inferred from fixtures.
++
++## Regional PHP integration checks — 31 October 2026
++
++[Regional PHP evidence](../outputs/wp4_regional_php_ui_20261031/README.md) retains
++35 focused regressions, workspace/script types and frontend lint. New tests have
++portable byte-pin/reader/route failure checks; company-packet reconciliation
++checks explicitly skip when the retained local packet is absent. Such a skip is
++not live/company acceptance. Existing unrelated fixture-dependent CI failures
++are not claimed repaired by this task.
++
++```powershell
++# From backend/
++npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts
++# From repository root; use a new compiled-output destination
++node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/new_regional_php_check
++python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py
++```
++
++The compiled harness exercises actual panel handlers over all 198 model/window/
++lead scopes, unavailable regions, source invalidation, malformed responses,
++recovery, races and disposal. Native evidence covers Admin only, eight states
++and seven real downloads. Narrow layouts were measured at 520 and 391 CSS px
++under current browser scaling; the final 391 CSS px check confirms intact number
++cells and no panel overflow. Full-page screenshot capture paints at different
++geometry; DOM measurements, not screenshot pixel dimensions, own these claims. Full all-role/accessibility/rollback QA remains open. No Next build ran
++while Next dev was active. The independent stdlib verifier imports no application
++or model code and checks exact keys/nulls/CSV bytes, with numerical tolerance
++1e-7 absolute or 1e-10 relative.
++
+ ## Territorial research checks — 31 October 2026
+ 
+ [Territorial research evidence](../outputs/wp4_territorial_research_20261031/README.md)
+diff --git a/services/tests/test_original_rolling.py b/services/tests/test_original_rolling.py
+index 2bbfeee..a6f6eae 100644
+--- a/services/tests/test_original_rolling.py
++++ b/services/tests/test_original_rolling.py
+@@ -47,7 +47,18 @@ class OriginalRollingTests(unittest.TestCase):
+         with self.assertRaisesRegex(ValueError, 'development cases only'):
+             rolling.select_development(contaminated, configs)
+ 
+-    def test_actual_schedule_isolates_origin_inputs_freezes_before_audits_and_reuses_only_identical_fits(self):
++    def test_frozen_registration_rejects_adapter_drift_before_any_fit(self):
++        protocol = json.loads(PROTOCOL.read_bytes())
++        changed = dict(protocol['existing_adapter_code_hashes'], **{'engine.py': '0' * 64})
++        with tempfile.TemporaryDirectory() as directory:
++            output = Path(directory) / 'not-created'
++            with patch.object(rolling, 'code_hashes', return_value=changed), patch.object(rolling, 'forecast') as forecast:
++                with self.assertRaisesRegex(ValueError, 'source/code identity differs'):
++                    rolling.prepare(PROTOCOL, SOURCE, LIVE, output)
++                forecast.assert_not_called()
++            self.assertFalse(output.exists())
++
++    def test_mocked_schedule_isolates_origin_inputs_freezes_before_audits_and_reuses_only_identical_fits(self):
+         with tempfile.TemporaryDirectory() as directory:
+             output = Path(directory)
+             calls = []
+@@ -65,7 +76,16 @@ class OriginalRollingTests(unittest.TestCase):
+                     return {}, 'optimizer_failed_explicit_test'
+                 return {lead: training[origin] for lead in leads}, None
+ 
+-            with patch.object(rolling, 'forecast', fake_forecast), redirect_stdout(io.StringIO()):
++            # This is a scheduling/failure/cache test with fake forecasts, not a new
++            # execution of the historical registered adapters. Exercise the exact
++            # frozen guard separately above; register the ACTUAL current runner
++            # identity so run/readback verification still detects code drift.
++            frozen_adapters = json.loads(PROTOCOL.read_bytes())['existing_adapter_code_hashes']
++            current_runner = rolling.runner_hashes()
++            with patch.object(rolling, 'forecast', fake_forecast), \
++                    patch.object(rolling, 'code_hashes', return_value=frozen_adapters), \
++                    patch.object(rolling, 'runner_hashes', return_value=current_runner), \
++                    redirect_stdout(io.StringIO()):
+                 rolling.prepare(PROTOCOL, SOURCE, LIVE, output)
+                 rolling.run(SOURCE, LIVE, output)
+             report = json.loads((output / 'evaluation.json').read_bytes())

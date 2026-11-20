@@ -1,0 +1,118 @@
+[
+  {
+    "width": 390,
+    "values": [
+      {
+        "text": "638,015,351.53",
+        "lines": 2,
+        "width": 119,
+        "contentWidth": 119
+      },
+      {
+        "text": "334,666,271.55",
+        "lines": 2,
+        "width": 120,
+        "contentWidth": 120
+      },
+      {
+        "text": "59.03%",
+        "lines": 1,
+        "width": 119,
+        "contentWidth": 119
+      },
+      {
+        "text": "GOVERNMENT",
+        "lines": 2,
+        "width": 120,
+        "contentWidth": 120
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "values": [
+      {
+        "text": "638,015,351.53",
+        "lines": 2,
+        "width": 99,
+        "contentWidth": 99
+      },
+      {
+        "text": "334,666,271.55",
+        "lines": 2,
+        "width": 100,
+        "contentWidth": 100
+      },
+      {
+        "text": "59.03%",
+        "lines": 1,
+        "width": 99,
+        "contentWidth": 99
+      },
+      {
+        "text": "GOVERNMENT",
+        "lines": 2,
+        "width": 100,
+        "contentWidth": 100
+      }
+    ]
+  },
+  {
+    "width": 824,
+    "values": [
+      {
+        "text": "638,015,351.53",
+        "lines": 1,
+        "width": 147,
+        "contentWidth": 147
+      },
+      {
+        "text": "334,666,271.55",
+        "lines": 1,
+        "width": 147,
+        "contentWidth": 147
+      },
+      {
+        "text": "59.03%",
+        "lines": 1,
+        "width": 147,
+        "contentWidth": 147
+      },
+      {
+        "text": "GOVERNMENT",
+        "lines": 1,
+        "width": 148,
+        "contentWidth": 148
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "values": [
+      {
+        "text": "638,015,351.53",
+        "lines": 1,
+        "width": 281,
+        "contentWidth": 281
+      },
+      {
+        "text": "334,666,271.55",
+        "lines": 1,
+        "width": 281,
+        "contentWidth": 281
+      },
+      {
+        "text": "59.03%",
+        "lines": 1,
+        "width": 281,
+        "contentWidth": 281
+      },
+      {
+        "text": "GOVERNMENT",
+        "lines": 1,
+        "width": 282,
+        "contentWidth": 282
+      }
+    ]
+  }
+]

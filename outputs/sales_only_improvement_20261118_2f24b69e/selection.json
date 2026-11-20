@@ -1,0 +1,104 @@
+{
+  "selected_by_family": {
+    "Recent-weighted mean": "recent_weighted_6",
+    "Exponential smoothing": "ses_0.2",
+    "Residual-corrected mean": "bias_mean6_6",
+    "Local-scale Ridge": "local_ridge_100"
+  },
+  "overall_development_choice": "recent_weighted_6",
+  "development_metrics": {
+    "mean_6": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 46.83368771499704,
+      "bias_pct": 13.61680584145709,
+      "mae_php": 1631261.0079166668,
+      "rmse_php": 1883452.0963250115
+    },
+    "recent_weighted_6": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 45.06692954870552,
+      "bias_pct": 10.251653670858126,
+      "mae_php": 1569723.1737698412,
+      "rmse_php": 1855100.7879041024
+    },
+    "ses_0.2": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 46.017719719846355,
+      "bias_pct": 11.634056079478475,
+      "mae_php": 1602840.081888008,
+      "rmse_php": 1828448.2010154747
+    },
+    "ses_0.5": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 46.571583677542364,
+      "bias_pct": 7.263004275620998,
+      "mae_php": 1622131.6799226974,
+      "rmse_php": 1934488.0818079838
+    },
+    "ses_0.8": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 48.142504623824095,
+      "bias_pct": 4.465707198024283,
+      "mae_php": 1676848.321110198,
+      "rmse_php": 2091678.0887421903
+    },
+    "bias_mean6_6": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 46.508241403843236,
+      "bias_pct": 9.798255434539078,
+      "mae_php": 1619925.4094733798,
+      "rmse_php": 2068088.3857480483
+    },
+    "bias_mean6_12": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 47.84534536946084,
+      "bias_pct": 15.121318965390403,
+      "mae_php": 1666497.9872280092,
+      "rmse_php": 1987712.0797510229
+    },
+    "local_ridge_1": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 56.580854932597966,
+      "bias_pct": 26.499580769935072,
+      "mae_php": 1970763.9297552228,
+      "rmse_php": 2253479.047976303
+    },
+    "local_ridge_10": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 55.54427646962762,
+      "bias_pct": 27.644486593526064,
+      "mae_php": 1934658.935448993,
+      "rmse_php": 2169215.035436826
+    },
+    "local_ridge_100": {
+      "n": 24,
+      "expected": 24,
+      "complete": true,
+      "wape_pct": 54.162700189969264,
+      "bias_pct": 28.8863595835949,
+      "mae_php": 1886537.345533118,
+      "rmse_php": 2144276.9780183295
+    }
+  },
+  "selection_basis": "2022-01\u20132023-12 development WAPE only; listed order breaks ties",
+  "selected_at": "2026-11-18T12:45:33.650140+00:00",
+  "assessment_not_generated_yet": true
+}

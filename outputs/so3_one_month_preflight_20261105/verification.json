@@ -1,0 +1,67 @@
+{
+  "status": "PASS_SCOPED_FORWARD_PREFLIGHT",
+  "checked_at": "2026-11-05T09:16:36.908178+08:00",
+  "python": "3.13.3",
+  "base_commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "readiness_command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "services.analytics_service.company_php_preflight",
+    "--design",
+    "outputs/company_php_forward_20261031/protocol.json"
+  ],
+  "tests_command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "services.tests.test_company_php_preflight",
+    "services.tests.test_company_php_forward",
+    "services.tests.test_company_php_snapshot",
+    "services.tests.test_surge_investigation",
+    "-v"
+  ],
+  "tests_environment": {
+    "PYTHONPATH": "services"
+  },
+  "tests_passed": 28,
+  "checks": {
+    "real_clock_calendar": "PASS",
+    "missing_receipt_cli": "REJECTED_AS_EXPECTED",
+    "november_issue_file_search": "NO_MATCH_IN_CHECKOUT",
+    "approved_sales_snapshot": "NOT_VERIFIED",
+    "real_order_archive": "NOT_VERIFIED",
+    "real_forecast_and_accuracy": "NOT_MEASURED"
+  },
+  "issue_file_search_command": [
+    "rg",
+    "--files",
+    "--hidden",
+    "-g",
+    "company_php_202611.json",
+    "-g",
+    "!.git/**",
+    "-g",
+    "!**/node_modules/**",
+    "-g",
+    "!**/.next/**"
+  ],
+  "sha256": {
+    "outputs/company_php_forward_20261031/protocol.json": "83af282e6b4d95ad9a767efd2d36a272dbe01882868c1a646285fc86349376a6",
+    "outputs/surge_signal_investigation_20261101/advance_events.csv": "8a84b75a7bc0638ab0b4f17441d7f4292c3b996c78b1a263bb4237d98c49f5f0",
+    "services/analytics_service/company_php_preflight.py": "25dd7f91662d84df84abca2181743c868e897147e57327ad4d3e0eb47ffba66c",
+    "services/tests/test_company_php_preflight.py": "99a58ce4dc02eaff07ec78e45bb1802d49afc527863ce240b6f11ab0d4c142e8",
+    "services/analytics_service/company_php_forward.py": "df0471347f3024df9e542f818764deb501c009a0aa8cf39856c02a68467ae4ab",
+    "services/analytics_service/company_php_snapshot.py": "a7ae5311c2a3208909bd6fc752319966960489f6eacb44fe034a6f42f9a22f5a",
+    "services/analytics_service/predictive/surge_investigation.py": "e268dbea6f2d7a877132530964fd6bb2d9581fd65e432ede5a63e969d8627641",
+    "docs/PREDICTIVE_OPERATIONS.md": "e2339cdf7c523a6e5a96ae040e412a0f089137e83b42c35f57b6155f489361a1",
+    "docs/CURRENT_STATE.md": "5dab0349b31ca89c08f60546b615ac255a4007871afa65cb5891b7c4efda32cc",
+    "outputs/so3_one_month_preflight_20261105/readiness.json": "1c46dd45aa9a8a400753e7b6c83afa01ff391c5e3d40bd6bd844fdddcdab23d4",
+    "outputs/so3_one_month_preflight_20261105/tests.log": "aad4e40970047d303b414486a1243e0aa1fe74460d07ba3a3fe9d3a72c432122"
+  }
+}

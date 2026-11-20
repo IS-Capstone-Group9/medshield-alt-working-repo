@@ -100,7 +100,8 @@ function renderProductPerformanceTable() {
       ['Cumulative positive share', productTableBasisAvailable && row.cumulativeShare != null ? row.cumulativeShare.toFixed(2) + '%' : 'Unavailable'],
       ['Months with source records', row.observedMonths], ['Category', row.metadata.category || 'Unclassified'],
       ['Product provenance', row.productEvidence], ['Reporting ID', row.id], ['Identity status', row.metadata.identity_status || 'needs_review'],
-      ['Item kind', row.metadata.item_kind || 'unknown'], ['Packaging', [row.metadata.packaging_unit,row.metadata.pack_count,row.metadata.contained_unit].filter(Boolean).join(' / ') || 'Unknown'],
+      ['Item kind', row.metadata.item_kind || 'unknown'], ['Catalog packaging', [row.metadata.packaging_unit,row.metadata.pack_count,row.metadata.contained_unit].filter(Boolean).join(' / ') || 'Unknown'],
+      ['Quantity basis', row.quantity == null ? 'Unavailable' : 'Recorded quantity. Use scoped delivered-unit evidence for verified conversions.'],
       ['Dataset ID', release.dataset_id || 'Unavailable'], ['Fact version', release.fact_delta_version ?? 'Unavailable'], ['Transformation policy', release.policy_version || 'Unavailable'],
     ]) { const term = document.createElement('dt'); term.textContent = name; const description = document.createElement('dd'); description.textContent = String(value); evidence.append(term, description); }
     details.append(evidence);
@@ -187,12 +188,12 @@ function renderProductPrioritizationTimeline() {
   finding.textContent = !hasSource ? 'Product data is loading or unavailable.'
     : !result.products.length ? 'No observed product sales in the selected period and category.'
       : !result.abcAvailable ? 'Positive-sales concentration is unavailable until the contribution basis is reconciled.'
-        : thresholdLabel ? thresholdLabel.rank + ' of ' + result.products.length + ' product names account for ' + thresholdLabel.cumulativeShare.toFixed(1) + '% of positive amounts.'
+        : thresholdLabel ? thresholdLabel.rank + ' of ' + result.products.length + ' products make up ' + thresholdLabel.cumulativeShare.toFixed(1) + '% of sales before returns.'
           : 'No positive-sales concentration can be reported for this selection.';
   const reviewPrompt = document.createElement('p'); reviewPrompt.id = 'productReviewPrompt'; reviewPrompt.className = 'analytical-review-prompt dashboard-visually-hidden';
   reviewPrompt.textContent = !hasSource || !result.products.length ? 'Select a period with observed source records to review the portfolio.'
-    : 'Review ' + (result.unresolvedCount ? result.unresolvedCount + ' unresolved source-label groups' : 'catalog identities')
-      + (returnLabels ? ' and ' + returnLabels + ' names with negative adjustments' : '') + ' before using the ranking for inventory decisions.';
+    : 'Before using this ranking for stock, check ' + (result.unresolvedCount ? result.unresolvedCount + ' product names not yet matched to a verified item' : 'that product names match real items')
+      + (returnLabels ? ' and ' + returnLabels + ' products with returns or adjustments' : '') + '.';
   const note = document.createElement('p');
   const summaryNote = document.createElement('p');
   summaryNote.hidden = !hasSource;

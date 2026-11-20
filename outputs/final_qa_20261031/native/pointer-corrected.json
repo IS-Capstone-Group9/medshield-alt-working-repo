@@ -1,0 +1,17 @@
+{
+  "planning": {
+    "active": "page-inventory",
+    "body": "nav-hidden",
+    "focus": "Open navigation",
+    "heading": "Prescriptive Planning",
+    "viewport": {
+      "height": 1011,
+      "width": 824
+    }
+  },
+  "overview": {
+    "active": "page-overview",
+    "body": "nav-hidden",
+    "focus": "Open navigation"
+  }
+}

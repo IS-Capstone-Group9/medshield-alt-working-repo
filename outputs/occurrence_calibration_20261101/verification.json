@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-01T14:54:30.427683+00:00",
+  "checks": 17767,
+  "reconstructed_base_product_states": 161413,
+  "base_cache": 69,
+  "points": 240,
+  "groups": 24,
+  "result_sha256": "9cedc56c8c8de357656843e8bcb59481ac3cef81e597d5be4808c21eb03eeb08",
+  "verifier_sha256": "71d614a654d363637cf7bec5798c315db307697b972d134af8983ced05644f80",
+  "limitations": "Numerical self-review; no new source custody, historical availability, prospective issue or business acceptance"
+}

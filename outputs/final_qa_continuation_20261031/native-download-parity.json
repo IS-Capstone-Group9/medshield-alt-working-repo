@@ -1,0 +1,16 @@
+{
+  "status": "PASS_EXACT_ACTUAL_DOWNLOADS",
+  "files": {
+    "planning-recovered.csv": {
+      "byte_equal": true,
+      "sha256": "0f800a661fbeaa3c7f66f43270c04ee5e3ef58cdb04ed6fdbd4929c6b6cabc4e",
+      "prior_actual_download": "outputs\\final_qa_20261031\\native\\weighted-cap6.csv"
+    },
+    "regional-recovered.csv": {
+      "byte_equal": true,
+      "sha256": "ca35acdea7010cf049d847635d384751af2b8d537f6f882b593d6001a38ab2cb",
+      "prior_actual_download": "outputs\\final_qa_20261031\\native\\regional-php-post-repair.csv"
+    }
+  },
+  "meaning": "No numerical method/source/assumption change; prior independent arithmetic receipts retain their original scope."
+}

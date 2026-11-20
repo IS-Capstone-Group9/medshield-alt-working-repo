@@ -1,6 +1,7 @@
 import {executeDatabricksStatement} from './databricks'
 import {readOriginalItemizedRelease, originalItemizedFactSql} from './originalItemizedSource'
 import type {DescriptiveRelease} from './descriptiveSource'
+import {PRODUCT_EVIDENCE_POLICY} from './productEvidencePolicy'
 
 /**
  * Catalog review 2017–2026 and products by area, read from the candidate views in
@@ -39,11 +40,13 @@ export function buildCatalogReview(release: DescriptiveRelease, fact: Row[], row
     const k = p[key].startsWith('NOT_SOLD_SINCE_') && key === 'activity' ? 'NOT_SOLD_SINCE_2024_OR_EARLIER' : p[key]
     m[k] = {labels: (m[k]?.labels ?? 0) + 1, net_php: (m[k]?.net_php ?? 0) + p.net_php}; return m }, {})
   return {status: 'catalog_review_candidate', source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version, view: `${DESCRIPTIVE_SCHEMA}.vw_product_catalog_review_candidate`, total_php: total},
+    product_evidence_policy: PRODUCT_EVIDENCE_POLICY,
     years: [...YEARS], summary: {labels: products.length, by_activity: count('activity'), by_mapping: count('mapping')},
     // Compact table: 5,600+ labels would otherwise repeat every key per row.
     columns: CATALOG_COLUMNS, rows: products.map(p => CATALOG_COLUMNS.map(c => p[c])),
     notes: {labels: 'Product names are source labels; one product can appear under several labels until the product master is approved.',
-      category: 'Therapeutic category is a candidate mapping covering the top 200 product families only.'},
+      category: 'Therapeutic category is a candidate mapping covering the top 200 product families only.',
+      pricelist: 'Sales-only products remain included. The standard pricelist is a dated reference, not an exhaustive product master; first recorded sale does not establish a product launch date.'},
     interpretation: 'recorded_counts_and_ratios_only', forecast_approved: false, procurement_approved: false}
 }
 

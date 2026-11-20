@@ -1,5 +1,28 @@
 # Analytics presentation and tab outputs
 
+## Evidence beside dashboard results — 17 November 2026
+
+The dashboard guides label the evidence users need for each result. Overview
+shows the latest recorded month in the selection and lists matched and excluded
+months in the growth card. Sales Diagnostics shows the paired net-sales basis
+beside supported gross profit. Area Prioritization shows record coverage and
+confirmed signed sales coverage beside the unallocated total. Products keeps
+recorded quantity and catalog packaging separate from verified billed units.
+
+Forecast shows the selected origin, window, and retrospective error. Its
+Overview preview reports the dates displayed and opens the full Forecast
+workspace. Planning labels sales-backed stock estimates in pesos and keeps
+entered quantities in the scenario task. Weather Validation links to the
+seasonal preparedness panel under decision 017. External Research retains
+its reviewed-join and issue-time evidence gates.
+
+Data Source distinguishes date coverage, technical reconciliation, completeness,
+and financial publication. The Sales Data ledger labels financial adjustments
+and preserves eligibility. Its downloaded CSV preview reads local files in
+the browser and has a 10 MiB cap. The paginated ledger and native export remain
+available through their existing gateway contracts. Sales intake still runs
+through the controlled Databricks pipeline.
+
 ## Current explanation and production QA — 5 November 2026
 
 The [model and four-layer guide](MODEL_EXPLAINER.md) connects the descriptive,
@@ -37,11 +60,45 @@ filters and approval contracts retain their existing implementation.
 
 ## Presentation and downloads
 
+Each page uses one analysis header. Its Help disclosure combines the page guide,
+interpretation and key terms; evidence tags and the Limit line stay visible while
+Help is closed. The separate Exports and links menu retains native outputs.
+
+Planning uses two task tabs: **Stock estimates** opens first; **Build a scenario**
+contains entered assumptions and allocation results. Its header keeps the limit
+visible and leaves the finding in the selected task, so the same result is not
+repeated above it. Switching tasks retains inputs and calculated results; editing
+inputs still invalidates the result and acknowledgement. Arrow keys and Home/End
+operate the task tabs. Page shortcuts select the appropriate task before focusing
+their target. Stock and scenario exports retain their separate meanings.
+
+Scenario examples open from one disclosure. Weighted scores/weights appear only
+in weighted mode; per-product unit labels appear when a shared cap is entered
+(including zero). Values are retained when those controls are hidden. Empty
+result tiles stay hidden until a scenario is calculated. Required scenario inputs,
+candidate labels and the reviewed-assumptions acknowledgement remain intact.
+
 Overview opens with the recorded sales trend. The four analytics cards link to
 their next actions and keep their chart previews closed. Buyer sector change
 and additional sales patterns are available on demand.
 
-Forecast opens with monthly validation and places estimates after the chart.
+Forecast uses three task tabs: **Outlook** (default), **Past accuracy**, and
+**Research**. Outlook shows the chart, dates and estimates; routine/large-order
+context and readiness open on demand. Past accuracy contains the historical
+finding, error cards, evaluation tables and method/source notes. Both tasks share
+buyer/product/target/model/window controls. Research shows fixed-scope studies
+and disease/weather research with their own controls; the main scope controls
+are hidden there. Switching retains loaded results and selections. Arrow keys
+and Home/End operate the tabs; page shortcuts reveal their task before focusing
+the target. Native evaluation CSV covers the same full evidence from either
+Outlook or Past accuracy, independent of which task is visible.
+Area rainfall evidence is also closed initially
+and retains its proxy label. Planning keeps stock-policy totals, candidate status
+and the lead-time assumption visible in its Stock estimates task; family rows
+open on demand in pages of ten.
+Its CSV covers every returned family, independently of the visible page. Changing
+lead time clears old policy values and disables export until the new result is
+ready; reloading Area clears old rainfall rows while that source refreshes.
 Historical forecast research opens one study at a time. Products leads with
 the ranking and searchable table, followed by disclosures for commercial
 review, concentration and retrospective ABC research. The export menu keeps links and native
@@ -50,17 +107,18 @@ for selected dates" on Overview, Products and Area.
 
 A finding inside a closed section is not treated as displayed, so it is left out
 of the header readout and the displayed-summary download. Its export stays
-available. The one exception is Forecast's "Evaluation scope", which the panel
-keeps in a closed method note, so the header is where it shows. The Products table shows ten rows per page; its export still covers
+available. Forecast findings appear once in their selected task; collapsed method
+notes are also excluded from its displayed summary. The Products table shows ten
+rows per page; its export still covers
 the full selected cohort.
 
 | Page | Readout and output meaning |
 |---|---|
-| Overview | Recorded performance/change and trend output; forecast and planning retain their separate scopes. |
+| Overview | "Sales so far" and "Biggest change" readouts and trend output; forecast and planning retain their separate scopes. |
 | Sales Diagnostic | Selected one of seven analytical outputs; current visible contribution/territory/movement/quantity/STL/external readout where available. Hidden panels do not supply its current finding. |
-| Product | Commercial finding and suggested next check; source-row export and separate ABC model-evaluation outputs. |
-| Area | Confirmed-area finding, coverage and unallocated evidence; source-bound area-review export. |
-| Forecast | Historical model/target/window context and current performance message; separate native company, regional and unit-research downloads. |
+| Product | "Top sellers" and "Check next" readouts; source-row export and separate ABC model-evaluation outputs. |
+| Area | "Top areas" and "Sales without an area" readouts; source-bound area-review export. |
+| Forecast | Outlook, retrospective accuracy or independently scoped research; current displayed finding only, with complete native evaluation and separate company/regional/unit-research downloads. |
 | Planning | Entered scenario result and scope; solved-plan, draft-input and dated-review outputs retain different meanings. |
 | Data Source | Serving source versus intake/review candidate; templates and review reports do not approve publication. |
 | View Sales Data | Matching-record status and financial reconciliation; native financial export covers all matching ledger pages. |

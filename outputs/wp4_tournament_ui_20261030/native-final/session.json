@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-10-30T15:57:06.612Z",
+  "url": "http://localhost:3000/",
+  "role": "existing signed-in Admin",
+  "export_disabled_during_reload": true,
+  "export_recovered": true,
+  "native_scopes": [
+    "extension-lead1-mean6",
+    "extension-lead3-seasonal",
+    "extension-lead6-seasonal",
+    "extension-lead6-prophet-unavailable"
+  ],
+  "full_responsive_accessibility_all_role": false,
+  "capture_recovery": "Independent verifier detected initial empty observation array; all four views/downloads recaptured. Empty file retained."
+}

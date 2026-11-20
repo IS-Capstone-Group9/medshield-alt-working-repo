@@ -1,0 +1,8 @@
+{
+  "failure": "network",
+  "intercepted": 1,
+  "stale_analytics_removed": true,
+  "ready_after_override_removed": true,
+  "real_warehouse_outage": false,
+  "hosted_or_disaster_recovery_verified": false
+}

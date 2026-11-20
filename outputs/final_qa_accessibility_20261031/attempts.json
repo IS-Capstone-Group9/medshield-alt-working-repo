@@ -1,0 +1,34 @@
+[
+  {
+    "attempt": "long Planning focus batch",
+    "observed": "65-step loop using an AX snapshot per step exceeded the30-second CUA execution deadline and reset its kernel before writing. No discarded observations counted. Rebound existing tab2 and completed smaller saved batches."
+  },
+  {
+    "attempt": "early shortlist wait",
+    "observed": "Expected SPEEDA input wait expired while source-ranked shortlist was pending; subsequent inspected source was ready with90 input nodes. This is a timed-out wait, not a missing-product defect."
+  },
+  {
+    "attempt": "early focus geometry",
+    "observed": "Immediate post-Tab geometry sometimes put focus outside viewport during smooth scrolling; later settled geometry put calendar focus in view. Initial seed samples remain explicitly transient. Saved AX-separated Planning walk has one un-settled seed and60 app controls; no inactive/inert focus observed."
+  },
+  {
+    "attempt": "screenshot capture",
+    "observed": "Fresh unscrolled Overview capture shows content with external scaling/padding. Scrolled phone capture remains blank/clipped; explicit document-coordinate clip remains unsuitable for visual signoff. No image was edited to manufacture a pass. Full visual/pixel acceptance stays open."
+  },
+  {
+    "attempt": "native OS capture/assistive technology",
+    "observed": "Bundled computer-use guidance excludes ChatGPT/Codex desktop UI automation; no app-wide fallback was used. Browser DOM/AX/focus APIs do not establish actual spoken announcements. No OS screen-reader preference changed."
+  },
+  {
+    "attempt": "repair working directory",
+    "observed": "First Python edit was launched from frontend and failed before any source write; following tsc exit0 therefore predates the repair. Removed only the specifically created empty directories with bounded non-recursive rmdir, then edited from explicit migration root. Final recorded types/lint run after repairs."
+  },
+  {
+    "attempt": "focus artifact summary",
+    "observed": "Initial summary assumed every focus observation had a page key; BODY/development portal omit it. Corrected to optional-key handling; no product change."
+  },
+  {
+    "attempt": "final navigation",
+    "observed": "After resetting viewport, Overview click returned without a page switch; final actual snapshot remains page-forecast. No restored-Overview or successful-navigation claim. Snapshot confirms ready source, one style owner, no duplicate IDs/entered Planning inputs/acknowledgment, export disabled; temporary tab then closed."
+  }
+]

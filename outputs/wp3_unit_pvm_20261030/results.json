@@ -1,0 +1,488 @@
+{
+  "status": "MATCHED_UNIT_PVM_ACCOUNTING_REVIEW",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "policy_version": "original_source_layers_v1_candidate_only",
+  "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+  "evidence_label": "Derived",
+  "assumption_ids": [
+    "D1"
+  ],
+  "base_year": 2025,
+  "target_year": 2026,
+  "matched_months": [
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+  ],
+  "summary": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+    "evidence_label": "Derived",
+    "assumption_ids": [
+      "D1"
+    ],
+    "base_year": 2025,
+    "target_year": 2026,
+    "matched_months": [
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09"
+    ],
+    "base_records": 7,
+    "target_records": 7,
+    "base_comparable_qty": "221.000000",
+    "target_comparable_qty": "250.000000",
+    "base_comparable_net": "150600.000000",
+    "target_comparable_net": "153050.000000",
+    "base_eligible_net": "150600.000000",
+    "target_eligible_net": "153050.000000",
+    "delta_eligible_net": "2450.000000",
+    "volume_effect": "19761.99095022624434389140272",
+    "price_effect": "-15303.80000000000000000000001",
+    "interaction_effect": "-2008.190950226244343891402716",
+    "adjustment_change": "0",
+    "company_revenue_reconciled": false,
+    "causal_attribution": false,
+    "publication_approved": false
+  },
+  "ledger": [
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "3cf5e8892d8d4d3333ed7714d0206e9512d4e2a16733ff2ecbed7a0aeef283ca",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "855",
+      "period": "2025-04",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "50.000000",
+      "eligible_net_sales": "31000.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "7346519ed7c4bc841a837a4d6081516f20d6731379052f3b794c6782cb4033a3",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "1148",
+      "period": "2025-05",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "30.000000",
+      "eligible_net_sales": "18600.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "a11f45a2da2457995b57af98827a3f92989c4042b763265dfb2b3f6b411ab925",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "1460",
+      "period": "2025-06",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "6.000000",
+      "eligible_net_sales": "18600.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "d668b11efc6b730a859f276b4396b0e2811299326445bcdc6d2f1178df341105",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "1677",
+      "period": "2025-07",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "20.000000",
+      "eligible_net_sales": "11100.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "71179b8299042039f54f8836dd920099385e1cdff6ddeeac5db35476439b9453",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "1962",
+      "period": "2025-07",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "35.000000",
+      "eligible_net_sales": "21700.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "d51023994692523c9f974df60c772460eeeb313bcbd741c8d742351bd6597bef",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "2043",
+      "period": "2025-08",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "30.000000",
+      "eligible_net_sales": "18600.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2025,
+      "source_record_id": "b5585ee0c3f845c7cd5f743a97a58578e8eaf0b11975111dac990ddfcbb3b983",
+      "source_workbook": "medshield_data_2025.csv",
+      "source_file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "source_row_number": "2414",
+      "period": "2025-09",
+      "recorded_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "recorded_quantity": "50.000000",
+      "eligible_net_sales": "31000.000000",
+      "bucket": "Comparable",
+      "source_data_status": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "1536c8e6e4548db17b4737c464ad5528de936336398201996a5d3ee246162b5e",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "1017",
+      "period": "2026-04",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "30.000000",
+      "eligible_net_sales": "16650.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "b02e15798627f0bb62f0e1fe5a1520ecda37f628ce9dfbe3f288c1b194c260cd",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "1009",
+      "period": "2026-04",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "40.000000",
+      "eligible_net_sales": "24800.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "8a3f3e0e68417af3fcc82c37e04fae361296bc61893f575dce751fd3af1b2778",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "1496",
+      "period": "2026-05",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "50.000000",
+      "eligible_net_sales": "31000.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "60cec77813f83539d118decebd888796090f76c3f4752bc60a7ada682460cfb0",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "1793",
+      "period": "2026-06",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "20.000000",
+      "eligible_net_sales": "12400.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "51e7c266beec6a9785ffab9f73372e1fdca6183f839485e6f9fc8b51fd5cd8d6",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "1982",
+      "period": "2026-07",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "50.000000",
+      "eligible_net_sales": "31000.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "dc6d7b0a0f0a2d68e80fa84e3cf09d30cd904bc50443763f2375faff638c9089",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "2663",
+      "period": "2026-08",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "30.000000",
+      "eligible_net_sales": "18600.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "base_year": 2025,
+      "target_year": 2026,
+      "matched_months": [
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09"
+      ],
+      "comparison_year": 2026,
+      "source_record_id": "0e1fadb56d7158f2d58b75d28cb2967498eb825dbd764d61056962e0de2545dc",
+      "source_workbook": "medshield_data_2026.csv",
+      "source_file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+      "source_row_number": "3046",
+      "period": "2026-09",
+      "recorded_label": "BUPIRIGHT",
+      "recorded_quantity": "30.000000",
+      "eligible_net_sales": "18600.000000",
+      "bucket": "Comparable",
+      "source_data_status": "UNREVIEWED_SOURCE_EXPORT"
+    }
+  ],
+  "unavailable_scope": "No company-wide or territorial physical-volume decomposition; unsupported labels are outside this scoped report.",
+  "interpretation": "price_effect_is_effective_net_realization_not_source_recorded_price_change_or_cause",
+  "limitations": [
+    "Two exact confirmed labels/HOSPITAL only; not global SKU or regional unit approval.",
+    "Interaction is the arithmetic price-times-quantity cross-term, not an independently identified product-mix effect.",
+    "Net/quantity eligibility uses the same rows; adjustments remain a signed separate bridge.",
+    "Recorded fulfilled sales are not unconstrained demand; no causal or business-impact claim."
+  ],
+  "source_sha256": "17a9a717bcee77359ddcd1a43f223cfc9aeb5ddc76c02f3c62625ea1e4a7b98a",
+  "confirmation_sha256": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+  "code_sha256": "929c8631f4e2dbb8eb537c869124ccae5cfb918abe8e91d7be59446f080d6b6a"
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "lead_months": 1,
+    "reference": "mean_6",
+    "selected_model": "mean_6",
+    "development_relative_mae_reduction": 0.0,
+    "stage": "development",
+    "audit_used": false,
+    "publication_approved": false
+  },
+  {
+    "lead_months": 3,
+    "reference": "seasonal_naive",
+    "selected_model": "bias_w24",
+    "development_relative_mae_reduction": 0.36889430213164454,
+    "stage": "development",
+    "audit_used": false,
+    "publication_approved": false
+  },
+  {
+    "lead_months": 6,
+    "reference": "seasonal_naive",
+    "selected_model": "bias_w12",
+    "development_relative_mae_reduction": 0.30917557993628775,
+    "stage": "development",
+    "audit_used": false,
+    "publication_approved": false
+  }
+]

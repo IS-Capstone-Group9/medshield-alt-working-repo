@@ -614,6 +614,44 @@ def signal_snapshot(rows):
     return out
 
 
+def period_coverage(facts, first=None, last=None, attestations=None):
+    """Build company itemized coverage. Period closure requires source evidence."""
+    grouped = {}
+    for row in facts:
+        month = date.fromisoformat(row["delivery_date"]).isoformat()[:7]
+        grouped.setdefault(month, []).append(row)
+    reviewed = attestations or {}
+    known = set(grouped) | set(reviewed)
+    if not known and first is None and last is None:
+        return []
+    first = first or min(known)
+    last = last or max(known)
+    months = month_window(first, last)
+    require(known.issubset(months), "Coverage interval excludes facts or attestations")
+
+    coverage = []
+    for month in months:
+        rows = grouped.get(month, [])
+        review = reviewed.get(month)
+        kind = "observed" if rows else "missing"
+        if review is not None:
+            kind = review.get("status")
+            require(kind in ("observed", "partial", "attested_zero"), "Invalid period attestation status")
+            for field in ("attested_by", "attested_at", "evidence_ref"):
+                require(isinstance(review.get(field), str) and bool(review[field].strip()), "Period attestation requires " + field)
+            require(bool(rows) == (kind != "attested_zero"), "Period attestation conflicts with retained itemized facts")
+        coverage.append(dict(
+            scope="company_itemized", period=month, status=kind, record_count=len(rows),
+            eligible_net=_controls(rows)["net_sales"] if rows or kind == "attested_zero" else None,
+            source_last_date=max((row["delivery_date"] for row in rows), default=None),
+            **{field: review[field] if review else None for field in ("attested_by", "attested_at", "evidence_ref")},
+        ))
+    require(sum(row["record_count"] for row in coverage) == len(facts), "Coverage counts do not reconcile")
+    require(sum((Decimal(row["eligible_net"]) for row in coverage if row["eligible_net"] is not None), Decimal(0))
+            == sum((Decimal(row["net_sales"]) for row in facts), Decimal(0)), "Coverage net sales do not reconcile")
+    return coverage
+
+
 def derived_marts(facts, regions, signals):
     """All derived marts for one release, with reconciliation checks before anything is written."""
     total = sum((Decimal(f["net_sales"]) for f in facts), Decimal(0))
@@ -622,7 +660,7 @@ def derived_marts(facts, regions, signals):
     located = sum((Decimal(f["net_sales"]) for f in facts if (regions or {}).get(f["area"])), Decimal(0))
     require(sum((Decimal(r["net_sales"]) for r in territory), Decimal(0)) == located, "Territory mart does not reconcile to located facts")
     return dict(mart_yearly=yearly, mart_yoy=mart_yoy(facts), mart_seasonal=mart_seasonal(facts), mart_territory_monthly=territory,
-                territory_signal_monthly=signal_snapshot(signals))
+                territory_signal_monthly=signal_snapshot(signals), period_coverage=period_coverage(facts))
 
 
 # ---------------------------------------------------------------- Signal indices (decision 012)

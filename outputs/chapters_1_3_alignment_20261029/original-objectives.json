@@ -1,0 +1,31 @@
+{
+  "source_sha256": "4c40147be0de0563e2a58bc0210c0a13cf850bf1382577fff497422b44ebe862",
+  "normalization": "whitespace only; page footer 11 removed between SO2 and SO3",
+  "objectives": [
+    {
+      "id": "SO1",
+      "pdf_page": 11,
+      "text": "To analyze MedShield's 2021–2025 sales performance across CALABARZON, MIMAROPA, and Bicol in order to establish a baseline for all subsequent analyses year-over-year per territory using STL decomposition in the Sales Diagnostic module."
+    },
+    {
+      "id": "SO2",
+      "pdf_page": 11,
+      "text": "To identify MedShield's service territories and client accounts based on sales volume, revenue contribution, and demand growth in order to concentrate capital on revenue-driving SKUs and flag slow movers using 80/20 Analysis in the descriptive layer and ABC classification through the XGBoost classifier in the predictive layer in the Product and Area Prioritization modules."
+    },
+    {
+      "id": "SO3",
+      "pdf_page": 12,
+      "text": "To forecast territory-level pharmaceutical demand for December 2026 and onwards and to provide weighted scoring for product urgency in order to allow procurement teams with quantified demand visibility using Facebook Prophet with DII (Disease Intensity Indicator) and RSI (Rainfall Severity Index) external regressors and XGBoost in the Forecast Modeling module."
+    },
+    {
+      "id": "SO4",
+      "pdf_page": 12,
+      "text": "To optimize procurement decisions in order to reduce losses from expired stock and improve inventory turnover, targeting expiry-driven wastage ≤ 5% of the overall coverage baseline, using EOQ, ROP, and linear programming allocation under MCDA-weighted criteria (revenue rank, demand growth, outbreak risk) in the Prescriptive Planning module."
+    },
+    {
+      "id": "SO5",
+      "pdf_page": 12,
+      "text": "To present five modules, i.e. Sales Diagnostic, Product Prioritization, Area Prioritization, Forecast Modeling, and Prescriptive Planning, in order to enable evidence-based procurement and inventory decisions for MedShield's December 2026 and future planning cycles, using a dashboard with CSV upload validation, PAGASA Signal-2 typhoon alerts, and collaborative filtering recommendations."
+    }
+  ]
+}

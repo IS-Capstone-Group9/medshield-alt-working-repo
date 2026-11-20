@@ -1,0 +1,317 @@
+{
+  "dataset_id": "synthetic_fixture_only",
+  "policy_version": "weighted_fill_pack_proof_v1",
+  "evidence_label": "Simulated",
+  "assumption_ids": [
+    "A8",
+    "A9",
+    "D1"
+  ],
+  "operational_approval": false,
+  "status": "synthetic_three_model_parity_pass",
+  "rows": [
+    {
+      "case_id": "exact_fill",
+      "kind": "ordinary",
+      "dataset_id": "synthetic_fixture_only",
+      "policy_version": "weighted_fill_pack_proof_v1",
+      "evidence_label": "Simulated",
+      "assumption_ids": [
+        "A8",
+        "A9",
+        "D1"
+      ],
+      "oracle": {
+        "status": "optimal",
+        "packs": [
+          2,
+          3
+        ],
+        "objective": "1",
+        "unique_optimum": true
+      },
+      "typescript": {
+        "id": "exact_fill",
+        "kind": "ordinary",
+        "status": "optimal",
+        "packs": [
+          2,
+          3
+        ],
+        "objective_numerator": "120000",
+        "objective_denominator": "120000",
+        "proof_status": "optimal",
+        "operational_approval": false,
+        "objective": "1"
+      },
+      "scipy": {
+        "status": "optimal",
+        "packs": [
+          2,
+          3
+        ],
+        "objective": "1"
+      },
+      "pulp": {
+        "status": "optimal",
+        "packs": [
+          2,
+          3
+        ],
+        "objective": "1"
+      },
+      "operational_approval": false
+    },
+    {
+      "case_id": "binding_budget_pack_trap",
+      "kind": "ordinary",
+      "dataset_id": "synthetic_fixture_only",
+      "policy_version": "weighted_fill_pack_proof_v1",
+      "evidence_label": "Simulated",
+      "assumption_ids": [
+        "A8",
+        "A9",
+        "D1"
+      ],
+      "oracle": {
+        "status": "optimal",
+        "packs": [
+          0,
+          1,
+          1
+        ],
+        "objective": "5/8",
+        "unique_optimum": true
+      },
+      "typescript": {
+        "id": "binding_budget_pack_trap",
+        "kind": "ordinary",
+        "status": "optimal",
+        "packs": [
+          0,
+          1,
+          1
+        ],
+        "objective_numerator": "10000",
+        "objective_denominator": "16000",
+        "proof_status": "optimal",
+        "operational_approval": false,
+        "objective": "5/8"
+      },
+      "scipy": {
+        "status": "optimal",
+        "packs": [
+          0,
+          1,
+          1
+        ],
+        "objective": "5/8"
+      },
+      "pulp": {
+        "status": "optimal",
+        "packs": [
+          0,
+          1,
+          1
+        ],
+        "objective": "5/8"
+      },
+      "operational_approval": false
+    },
+    {
+      "case_id": "binding_supplier_cap",
+      "kind": "ordinary",
+      "dataset_id": "synthetic_fixture_only",
+      "policy_version": "weighted_fill_pack_proof_v1",
+      "evidence_label": "Simulated",
+      "assumption_ids": [
+        "A8",
+        "A9",
+        "D1"
+      ],
+      "oracle": {
+        "status": "optimal",
+        "packs": [
+          1,
+          2
+        ],
+        "objective": "3/5",
+        "unique_optimum": true
+      },
+      "typescript": {
+        "id": "binding_supplier_cap",
+        "kind": "ordinary",
+        "status": "optimal",
+        "packs": [
+          1,
+          2
+        ],
+        "objective_numerator": "48000",
+        "objective_denominator": "80000",
+        "proof_status": "optimal",
+        "operational_approval": false,
+        "objective": "3/5"
+      },
+      "scipy": {
+        "status": "optimal",
+        "packs": [
+          1,
+          2
+        ],
+        "objective": "3/5"
+      },
+      "pulp": {
+        "status": "optimal",
+        "packs": [
+          1,
+          2
+        ],
+        "objective": "3/5"
+      },
+      "operational_approval": false
+    },
+    {
+      "case_id": "infeasible_minimum",
+      "kind": "ordinary",
+      "dataset_id": "synthetic_fixture_only",
+      "policy_version": "weighted_fill_pack_proof_v1",
+      "evidence_label": "Simulated",
+      "assumption_ids": [
+        "A8",
+        "A9",
+        "D1"
+      ],
+      "oracle": {
+        "status": "infeasible",
+        "packs": null,
+        "objective": null,
+        "unique_optimum": true
+      },
+      "typescript": {
+        "id": "infeasible_minimum",
+        "kind": "ordinary",
+        "status": "infeasible",
+        "packs": null,
+        "objective_numerator": null,
+        "objective_denominator": null,
+        "proof_status": "infeasible",
+        "operational_approval": false,
+        "objective": null
+      },
+      "scipy": {
+        "status": "infeasible",
+        "packs": null,
+        "objective": null
+      },
+      "pulp": {
+        "status": "infeasible",
+        "packs": null,
+        "objective": null
+      },
+      "operational_approval": false
+    },
+    {
+      "case_id": "dated_expiry_oversized_lot",
+      "kind": "dated",
+      "dataset_id": "synthetic_fixture_only",
+      "policy_version": "weighted_fill_pack_proof_v1",
+      "evidence_label": "Simulated",
+      "assumption_ids": [
+        "A8",
+        "A9",
+        "D1"
+      ],
+      "oracle": {
+        "status": "optimal",
+        "packs": [
+          1
+        ],
+        "objective": "1/2",
+        "unique_optimum": true
+      },
+      "typescript": {
+        "id": "dated_expiry_oversized_lot",
+        "kind": "dated",
+        "status": "optimal",
+        "packs": [
+          1
+        ],
+        "objective_numerator": "200",
+        "objective_denominator": "400",
+        "proof_status": "optimal",
+        "options": [
+          [
+            {
+              "packs": 0,
+              "feasible": true,
+              "fulfilled": 0,
+              "expired": 0
+            },
+            {
+              "packs": 1,
+              "feasible": true,
+              "fulfilled": 2,
+              "expired": 0
+            },
+            {
+              "packs": 2,
+              "feasible": false,
+              "fulfilled": 2,
+              "expired": 2
+            },
+            {
+              "packs": 3,
+              "feasible": false,
+              "fulfilled": 2,
+              "expired": 4
+            }
+          ]
+        ],
+        "operational_approval": false,
+        "objective": "1/2"
+      },
+      "scipy": {
+        "status": "optimal",
+        "packs": [
+          1
+        ],
+        "objective": "1/2"
+      },
+      "pulp": {
+        "status": "optimal",
+        "packs": [
+          1
+        ],
+        "objective": "1/2"
+      },
+      "operational_approval": false
+    }
+  ],
+  "source_sha256": "6a7fba08bf403d511b190a6188e9242ca9ee689e33f6d44913e620548fd48252",
+  "code_sha256": {
+    "config\\solver_proof_cases.json": "6a7fba08bf403d511b190a6188e9242ca9ee689e33f6d44913e620548fd48252",
+    "services\\analytics_service\\jobs\\run_solver_parity.py": "d88726a592c2fb0ea7c69a67199c547f943bb9df23c0005e9a46242e80c98dff",
+    "backend\\scripts\\check-solver-proof-cases.ts": "ac44b083910160775f50c5222108a29a64349c9a24c221187f8ccb62e5365c31",
+    "backend\\src\\planningScenario.ts": "d5a76fb5321aa0015b53ebdbc117e2141e5034c3c1d1bc6c3bb6fcf179de0a9f",
+    "backend\\src\\weightedPlanning.ts": "59da2f545fb2066390bafdb2f905b7657a8be55dd2dabf15f6a6b58c1ca0b579",
+    "backend\\src\\planningInputs.ts": "5c10f8b7f05eea016951db52b914b00079c341945b1b0c8a04e88e926f4c0cc8",
+    "backend\\src\\inventoryPolicyScenario.ts": "f5d3e8ed59d44bec9708b4e559ecb4c3aba5b9ac177545ce93e83d8b138342f3",
+    "backend\\src\\inventoryFeasibility.ts": "8e43305b3c1e91ea4de016dce109a5a0d967ce8cf0d0bf42cafc794ba746969a",
+    "backend\\src\\forecastEvidence.ts": "41e86f533f9ec00e12bd8c3a186548aa8587a0059a3b6249410bae0087499fb1",
+    "backend\\src\\datedPlanSelection.ts": "1918581df2b0f4c368b923e42f257bbc44e4631253c5e1aacc611289eb723633",
+    "backend\\src\\datedPlanReview.ts": "d1e4795f3e4e3f4465afe4224c25f2fd775f40b61c821bf3689a2c8a94738b61"
+  },
+  "environment": {
+    "python": "3.13.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.1",
+    "pulp": "3.3.0",
+    "highspy": "1.15.1"
+  },
+  "limitations": [
+    "Synthetic fixtures only; no company allocation, operational inputs or procurement approval",
+    "SciPy and PuLP use separate model APIs but both run HiGHS-family engines; not three unrelated algorithms",
+    "Dated proof uses explicit feasible pack-option domains and compares actual gateway FEFO option reviews",
+    "Unique primary optima chosen; ordinary gateway solver does not promise secondary minimum spend"
+  ]
+}

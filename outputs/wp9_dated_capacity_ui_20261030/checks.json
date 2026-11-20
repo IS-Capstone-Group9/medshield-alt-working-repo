@@ -1,0 +1,113 @@
+[
+  {
+    "name": "compiled-dated",
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "../frontend/e2e/dated-capacity-contracts.cjs",
+      "../outputs/wp9_dated_capacity_ui_20261030/verified"
+    ],
+    "cwd": "backend",
+    "started_at": "2026-10-30T22:20:47.826167+08:00",
+    "finished_at": "2026-10-30T22:20:50.475595+08:00",
+    "exit_code": 0,
+    "evidence": "compiled-dated.txt"
+  },
+  {
+    "name": "compiled-legacy",
+    "command": [
+      "node",
+      "frontend/e2e/operating-input-contracts.cjs",
+      "outputs/wp9_dated_capacity_ui_20261030/verified-legacy"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:20:50.480118+08:00",
+    "finished_at": "2026-10-30T22:20:52.166496+08:00",
+    "exit_code": 0,
+    "evidence": "compiled-legacy.txt"
+  },
+  {
+    "name": "compiled-ordinary",
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "../frontend/e2e/planning-capacity-contracts.cjs",
+      "../outputs/wp9_dated_capacity_ui_20261030/ordinary-regression"
+    ],
+    "cwd": "backend",
+    "started_at": "2026-10-30T22:20:52.169915+08:00",
+    "finished_at": "2026-10-30T22:20:55.355583+08:00",
+    "exit_code": 0,
+    "evidence": "compiled-ordinary.txt"
+  },
+  {
+    "name": "backend-focused",
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "tests/datedCapacity.test.ts",
+      "tests/datedPlanReview.test.ts",
+      "tests/datedPlanSelection.test.ts",
+      "tests/purchaseCapacity.test.ts",
+      "tests/planningScenario.test.ts",
+      "tests/weightedPlanning.test.ts"
+    ],
+    "cwd": "backend",
+    "started_at": "2026-10-30T22:20:55.358367+08:00",
+    "finished_at": "2026-10-30T22:20:57.681130+08:00",
+    "exit_code": 0,
+    "evidence": "backend-focused.txt"
+  },
+  {
+    "name": "frontend-types",
+    "command": [
+      "node",
+      "frontend/node_modules/typescript/bin/tsc",
+      "-p",
+      "frontend/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:20:57.682358+08:00",
+    "finished_at": "2026-10-30T22:21:16.693617+08:00",
+    "exit_code": 0,
+    "evidence": "frontend-types.txt"
+  },
+  {
+    "name": "frontend-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app",
+      "components",
+      "hooks",
+      "lib",
+      "services",
+      "proxy.ts",
+      "next.config.mjs"
+    ],
+    "cwd": "frontend",
+    "started_at": "2026-10-30T22:21:16.695214+08:00",
+    "finished_at": "2026-10-30T22:21:43.659623+08:00",
+    "exit_code": 0,
+    "evidence": "frontend-lint.txt"
+  },
+  {
+    "name": "independent",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "outputs/wp9_dated_capacity_ui_20261030/verify.py"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T22:21:43.661206+08:00",
+    "finished_at": "2026-10-30T22:21:44.076588+08:00",
+    "exit_code": 0,
+    "evidence": "independent.txt"
+  }
+]

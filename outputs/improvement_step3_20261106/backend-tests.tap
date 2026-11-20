@@ -1,0 +1,395 @@
+TAP version 13
+# Subtest: only conservatively recognized reads can receive automatic SQL cancellation
+ok 1 - only conservatively recognized reads can receive automatic SQL cancellation
+  ---
+  duration_ms: 5.2043
+  ...
+# Subtest: one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+ok 2 - one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+  ---
+  duration_ms: 5.7336
+  ...
+# Subtest: caller cancellation stops a poll sleep and clears its timer
+ok 3 - caller cancellation stops a poll sleep and clears its timer
+  ---
+  duration_ms: 1.2019
+  ...
+# Subtest: shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+ok 4 - shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+  ---
+  duration_ms: 3.6501
+  ...
+# Subtest: queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+ok 5 - queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+  ---
+  duration_ms: 3.5668
+  ...
+# Subtest: actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+ok 6 - actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+  ---
+  duration_ms: 53.4685
+  ...
+# Subtest: chunk response/body processing shares the submission deadline and never cancels completed SQL
+ok 7 - chunk response/body processing shares the submission deadline and never cancels completed SQL
+  ---
+  duration_ms: 4.5308
+  ...
+# Subtest: unresponsive response body cannot exceed the deadline or retain capacity
+ok 8 - unresponsive response body cannot exceed the deadline or retain capacity
+  ---
+  duration_ms: 2.3687
+  ...
+# Subtest: all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+ok 9 - all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+  ---
+  duration_ms: 4.2456
+  ...
+# Subtest: caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+ok 10 - caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+  ---
+  duration_ms: 9.8827
+  ...
+# Subtest: pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+ok 11 - pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+  ---
+  duration_ms: 2.7249
+  ...
+# Subtest: manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+ok 12 - manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+  ---
+  duration_ms: 5.3131
+  ...
+# Subtest: exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+ok 13 - exclusive executor inherits actual HTTP context cancellation and records safe timing counters
+  ---
+  duration_ms: 5.8353
+  ...
+# Subtest: HTTP disconnect leaves an already submitted mutation under its own deadline
+ok 14 - HTTP disconnect leaves an already submitted mutation under its own deadline
+  ---
+  duration_ms: 1.9948
+  ...
+# Subtest: actual shared pinned and research validation promises survive one HTTP caller leaving
+ok 15 - actual shared pinned and research validation promises survive one HTTP caller leaving
+  ---
+  duration_ms: 356.4073
+  ...
+# Subtest: explicit original adapter binds the source and cannot inherit previous financial approval
+ok 16 - explicit original adapter binds the source and cannot inherit previous financial approval
+  ---
+  duration_ms: 43.936
+  ...
+# Subtest: original adapter rejects unknown configuration and mismatched original source without fallback
+ok 17 - original adapter rejects unknown configuration and mismatched original source without fallback
+  ---
+  duration_ms: 17.2166
+  ...
+# Subtest: overlapping HTTP readers share fresh original validation across a caller disconnect
+ok 18 - overlapping HTTP readers share fresh original validation across a caller disconnect
+  ---
+  duration_ms: 91.7165
+  ...
+# Subtest: compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+ok 19 - compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+  ---
+  duration_ms: 3.5431
+  ...
+# Subtest: stored models cannot appear current under a different connected original dataset
+ok 20 - stored models cannot appear current under a different connected original dataset
+  ---
+  duration_ms: 1.592
+  ...
+# Subtest: old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+ok 21 - old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+  ---
+  duration_ms: 35.4675
+  ...
+# Subtest: original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+ok 22 - original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+  ---
+  duration_ms: 112.8699
+  ...
+# Subtest: mismatched version fails closed
+ok 23 - mismatched version fails closed
+  ---
+  duration_ms: 35.8885
+  ...
+# Subtest: mismatched source fails closed
+ok 24 - mismatched source fails closed
+  ---
+  duration_ms: 18.9096
+  ...
+# Subtest: mismatched approval fails closed
+ok 25 - mismatched approval fails closed
+  ---
+  duration_ms: 19.262
+  ...
+# Subtest: mismatched receipt fails closed
+ok 26 - mismatched receipt fails closed
+  ---
+  duration_ms: 17.3503
+  ...
+# Subtest: mismatched category fails closed
+ok 27 - mismatched category fails closed
+  ---
+  duration_ms: 20.3277
+  ...
+# Subtest: changed Gold target history, missing month and saved payload reject without substitution
+ok 28 - changed Gold target history, missing month and saved payload reject without substitution
+  ---
+  duration_ms: 168.2716
+  ...
+# Subtest: reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+ok 29 - reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+  ---
+  duration_ms: 83.7796
+  ...
+# Subtest: combined Financial scope never brings contracts into the research population
+ok 30 - combined Financial scope never brings contracts into the research population
+  ---
+  duration_ms: 69.1175
+  ...
+# Subtest: current-source selector chooses original reader only for the active original adapter
+ok 31 - current-source selector chooses original reader only for the active original adapter
+  ---
+  duration_ms: 143.5303
+  ...
+# Subtest: actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+ok 32 - actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+  ---
+  duration_ms: 703.1035
+  ...
+# Subtest: planning scopes distinguish Unknown from All and use exclusive buyer classification
+ok 33 - planning scopes distinguish Unknown from All and use exclusive buyer classification
+  ---
+  duration_ms: 98.346
+  ...
+# Subtest: no-purchase baseline respects reserve and separates additional coverage from pack excess
+ok 34 - no-purchase baseline respects reserve and separates additional coverage from pack excess
+  ---
+  duration_ms: 29.4466
+  ...
+# Subtest: baseline means weight products equally rather than pooling incompatible units
+ok 35 - baseline means weight products equally rather than pooling incompatible units
+  ---
+  duration_ms: 1.7025
+  ...
+# Subtest: unused budget explains supplier caps separately from unaffordable next packs
+ok 36 - unused budget explains supplier caps separately from unaffordable next packs
+  ---
+  duration_ms: 1.5537
+  ...
+# Subtest: missing, blank and Boolean scenario values cannot become zero assumptions
+ok 37 - missing, blank and Boolean scenario values cannot become zero assumptions
+  ---
+  duration_ms: 11.1495
+  ...
+# Subtest: each shortlisted product must occur exactly once, independent of order
+ok 38 - each shortlisted product must occur exactly once, independent of order
+  ---
+  duration_ms: 49.2657
+  ...
+# Subtest: currency retains exact cents and rejects fractional cents including exponent strings
+ok 39 - currency retains exact cents and rejects fractional cents including exponent strings
+  ---
+  duration_ms: 1.1342
+  ...
+# Subtest: large infeasible money requests do not multiply beyond safe integer cents
+ok 40 - large infeasible money requests do not multiply beyond safe integer cents
+  ---
+  duration_ms: 0.6906
+  ...
+# Subtest: computation exhaustion returns no fabricated completed allocation
+ok 41 - computation exhaustion returns no fabricated completed allocation
+  ---
+  duration_ms: 322.9519
+  ...
+# Subtest: the exact iteration boundary may complete successfully
+ok 42 - the exact iteration boundary may complete successfully
+  ---
+  duration_ms: 22.4349
+  ...
+# Subtest: minimum service, protected stock and stale input checks retain scenario behavior
+ok 43 - minimum service, protected stock and stale input checks retain scenario behavior
+  ---
+  duration_ms: 1.8411
+  ...
+# Subtest: shortlist evidence excludes the current open and all future Manila months
+ok 44 - shortlist evidence excludes the current open and all future Manila months
+  ---
+  duration_ms: 0.687
+  ...
+# Subtest: weighted and balanced allocations honor shared compatible-unit purchase capacity
+ok 45 - weighted and balanced allocations honor shared compatible-unit purchase capacity
+  ---
+  duration_ms: 58.4373
+  ...
+# Subtest: zero and infeasible minimum capacity remain explicit and omitted capacity retains prior behavior
+ok 46 - zero and infeasible minimum capacity remain explicit and omitted capacity retains prior behavior
+  ---
+  duration_ms: 32.7283
+  ...
+# Subtest: capacity rejects missing/mixed units and malformed numeric constraints
+ok 47 - capacity rejects missing/mixed units and malformed numeric constraints
+  ---
+  duration_ms: 6.1372
+  ...
+# Subtest: capacity counts full purchased packs including units beyond capped demand
+ok 48 - capacity counts full purchased packs including units beyond capped demand
+  ---
+  duration_ms: 2.0128
+  ...
+# Subtest: weighted objective matches exhaustive capacities including existing stock and minimum fulfillment
+ok 49 - weighted objective matches exhaustive capacities including existing stock and minimum fulfillment
+  ---
+  duration_ms: 11.0791
+  ...
+# Subtest: request counters and signals remain isolated across concurrent async callers
+ok 50 - request counters and signals remain isolated across concurrent async callers
+  ---
+  duration_ms: 6.207
+  ...
+# Subtest: abandoned response aborts exclusive work but not a shared-source context
+ok 51 - abandoned response aborts exclusive work but not a shared-source context
+  ---
+  duration_ms: 1.4656
+  ...
+# Subtest: normal completion does not abort; invalid metrics cannot enter timing headers
+ok 52 - normal completion does not abort; invalid metrics cannot enter timing headers
+  ---
+  duration_ms: 2.6878
+  ...
+# Subtest: request abort propagates and helpers outside HTTP context are harmless
+ok 53 - request abort propagates and helpers outside HTTP context are harmless
+  ---
+  duration_ms: 0.671
+  ...
+# Subtest: disconnect metrics are emitted once and contain no request queries or bodies
+ok 54 - disconnect metrics are emitted once and contain no request queries or bodies
+  ---
+  duration_ms: 1.1127
+  ...
+# Subtest: overlapping monthly readers survive a disconnect; success/failure are evicted before a fresh read
+ok 55 - overlapping monthly readers survive a disconnect; success/failure are evicted before a fresh read
+  ---
+  duration_ms: 64.3398
+  ...
+# Subtest: injected monthly executors stay isolated
+ok 56 - injected monthly executors stay isolated
+  ---
+  duration_ms: 0.8665
+  ...
+# Subtest: rolling Gold-bound research exposes both lead views without unsupported future projections
+ok 57 - rolling Gold-bound research exposes both lead views without unsupported future projections
+  ---
+  duration_ms: 144.3247
+  ...
+# Subtest: mismatched version fails closed
+ok 58 - mismatched version fails closed
+  ---
+  duration_ms: 36.6701
+  ...
+# Subtest: mismatched source fails closed
+ok 59 - mismatched source fails closed
+  ---
+  duration_ms: 20.0636
+  ...
+# Subtest: mismatched approval fails closed
+ok 60 - mismatched approval fails closed
+  ---
+  duration_ms: 19.5297
+  ...
+# Subtest: mismatched receipt fails closed
+ok 61 - mismatched receipt fails closed
+  ---
+  duration_ms: 20.6677
+  ...
+# Subtest: mismatched category fails closed
+ok 62 - mismatched category fails closed
+  ---
+  duration_ms: 21.5972
+  ...
+# Subtest: changed Gold target history, missing month and saved payload reject without substitution
+ok 63 - changed Gold target history, missing month and saved payload reject without substitution
+  ---
+  duration_ms: 105.1929
+  ...
+# Subtest: reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+ok 64 - reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+  ---
+  duration_ms: 72.0861
+  ...
+# Subtest: actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+ok 65 - actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+  ---
+  duration_ms: 720.8319
+  ...
+# Subtest: actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+ok 66 - actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+  ---
+  duration_ms: 208.8501
+  ...
+# Subtest: rejects changed dataset before returning research
+ok 67 - rejects changed dataset before returning research
+  ---
+  duration_ms: 26.8674
+  ...
+# Subtest: rejects changed version before returning research
+ok 68 - rejects changed version before returning research
+  ---
+  duration_ms: 20.0927
+  ...
+# Subtest: rejects changed receipt before returning research
+ok 69 - rejects changed receipt before returning research
+  ---
+  duration_ms: 19.6422
+  ...
+# Subtest: rejects changed approval before returning research
+ok 70 - rejects changed approval before returning research
+  ---
+  duration_ms: 20.6089
+  ...
+# Subtest: rejects changed product before returning research
+ok 71 - rejects changed product before returning research
+  ---
+  duration_ms: 19.7281
+  ...
+# Subtest: rejects changed policy before returning research
+ok 72 - rejects changed policy before returning research
+  ---
+  duration_ms: 20.6575
+  ...
+# Subtest: changed monthly inputs, incomplete months, duplicate months and altered payload reject
+ok 73 - changed monthly inputs, incomplete months, duplicate months and altered payload reject
+  ---
+  duration_ms: 77.1438
+  ...
+# Subtest: reader accepts only one immutable Gold candidate and propagates unavailable sources
+ok 74 - reader accepts only one immutable Gold candidate and propagates unavailable sources
+  ---
+  duration_ms: 169.4041
+  ...
+# Subtest: actual authenticated route rejects all filters and returns safe source failure
+ok 75 - actual authenticated route rejects all filters and returns safe source failure
+  ---
+  duration_ms: 810.3255
+  ...
+# Subtest: compiled actual frontend validates gateway response and exports every stage/model/lead
+ok 76 - compiled actual frontend validates gateway response and exports every stage/model/lead
+  ---
+  duration_ms: 2743.4476
+  ...
+# Subtest: frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+ok 77 - frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+  ---
+  duration_ms: 1041.5576
+  ...
+1..77
+# tests 77
+# suites 0
+# pass 77
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12243.6602

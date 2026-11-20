@@ -1,0 +1,18 @@
+{
+  "evaluation.json": "2ac1325764efdac012f83a8c84fe622ffa190aefdc17acfdc9e000e1ea7d5245",
+  "F4.1_mase_by_lead_chart.png": "046bdb6ff018ed63966afe67b63d735ee196ace3e8be7032ca069faee7134da9",
+  "F4.2_actual_vs_retained_forecast_no_supported_intervals.png": "dadfb1fc3323541041652161fbd9ab96825320621e9c8523caa1c104a1c98453",
+  "PAPER_INSERT.md": "5b9eaff1385a8e2f7dd1958d94e0632682c8cfb9eb8a001300b096ff209aabc3",
+  "plot.py": "74aeb53a89f1a0652bb52b5f50d9b66d62116b89ee46ae545acdf1584e826ad6",
+  "README.md": "399134f46350ccc607fb92da349aa5670dd15b49dc571b4b8b3654637e74c8d5",
+  "registration.json": "353d0287c012078f09e4895cc5c1d546d4ac8ff09e8a0ca795a01708b1b94c35",
+  "results.json": "5628bb9c9c213249605275f371253f0477c6faa04431c41a1605fde70bf9150d",
+  "source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+  "T4.1_rolling_tournament_leaderboard.csv": "25747f49c50a91581ad7b9e8de8437c6d4d61f5d5dd0cf8f88dd0b5ab3cec645",
+  "T4.2_diebold_mariano_vs_seasonal_naive.csv": "d1edcef63cc40ffb0fc8c13dc27790dd6ab365fe4ce755f68598672e5e8f1d5a",
+  "T4.3_error_consequence_translation.csv": "4fa2dfc484d576bb4e4e2f1a88e43f856f2e034f5010ffd8fef5f73b1691a5cd",
+  "verification.json": "8198877bc37f46006054950f6701af84e2208c72cf12e7af41ddb53817c658e3",
+  "verify.py": "7eb1565f3f59fab2b781e51063e6854332a1ad5d98176b0500c9f8a09ef27b3b",
+  "focused_tests.txt": "0a88802b0bfb872fc0c6964c011d755f4d886c1cdf5df69d90652bd5c6359a72",
+  "independent_arithmetic.txt": "69dd75f52924f7d10cefa38c24dc2008fc133c523177248103dc38d3f68af17a"
+}

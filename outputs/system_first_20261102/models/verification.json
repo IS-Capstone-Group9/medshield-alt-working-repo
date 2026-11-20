@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-02T14:56:01.356494+08:00",
+  "status": "PASS_RETAINED_ARITHMETIC",
+  "checks": 10681,
+  "forecast_rows": 410,
+  "abc_rows": 44,
+  "inputs_sha256": {
+    "outputs/wp4_new_tournament_20261030/results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+    "outputs/wp4_territorial_research_20261031/run/results.json": "dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+    "outputs/wp4_territorial_research_20261031/run/eligibility.json": "9d14dcfbf5217c214629c59c94160ad57121c7764e13a9832ea1ff0ea7801d62",
+    "outputs/bupiright_research_connection_20261027/artifact.json": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+    "outputs/wp6_abc_ui_20261031/artifact.json": "5620b4d9af3b79258d0f687b00d102e7e3ea3625c78d70906c0ec460ba453dac"
+  },
+  "verification": "Independent stdlib Decimal/confusion/calendar recomputation; no application scoring imports.",
+  "model_fits": 0,
+  "warehouse_queries": 0,
+  "publication_changes": 0,
+  "limitations": [
+    "Saved predictions are inherited, arithmetic checks are fresh.",
+    "Does not establish live Databricks parity, historical issue-time inputs, prospective validity, or operational approval.",
+    "ABC comparison finalized as validation-only for XGBoost; later baseline windows are not challenger tests.",
+    "Financial PHP and scoped HOSPITAL ampoules are separate targets; external real-data benefits remain unsupported."
+  ]
+}

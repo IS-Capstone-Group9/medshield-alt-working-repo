@@ -1,0 +1,8 @@
+test_components_reconstruct_source (services.analytics_service.jobs.test_descriptive_stl.DescriptiveSTLTest.test_components_reconstruct_source) ... ok
+test_insufficient_history_and_duplicates (services.analytics_service.jobs.test_descriptive_stl.DescriptiveSTLTest.test_insufficient_history_and_duplicates) ... ok
+test_missing_month_splits_series_and_is_never_zero_filled (services.analytics_service.jobs.test_descriptive_stl.DescriptiveSTLTest.test_missing_month_splits_series_and_is_never_zero_filled) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK

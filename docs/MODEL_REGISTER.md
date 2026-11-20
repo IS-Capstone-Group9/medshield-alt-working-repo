@@ -1,6 +1,42 @@
 # Model register
 
-Status of every model assessed for MedShield, as of 12 November 2026. **Every model marked In use passed its
+## Historical synthesis and October constraint — 19 November 2026
+
+[Final historical comparison](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md) combines four family-selected adaptations, mean_6 and earlier SARIMA/Theta/calendar-SARIMAX/seasonal-naive comparisons in a separate Gold-backed Research panel. Same33 routine-PHP targets; existing36-entry register and original predictions remain intact. Ridge31.7942% versus mean_632.6732% fails full guards; overall development choice remains weighted averaging. No promotion or prospective confirmation. October2026 sales are unavailable per Adrian; later-month acceptance remains unmet with current inputs. Five diagnosed misses and signed contributions remain descriptive, without outcome-based exclusion or causal claims.
+
+## Additional offline adaptation comparison — 18 November 2026
+
+Nine fixed settings across recent-weighted mean, fixed-alpha exponential smoothing, capped residual-corrected mean and local-scale Ridge were tested on the same routine-PHP lead1 target. Development-selected family assessment WAPE is32.5446%,32.7971%,35.8556% and31.7942%, respectively; reference mean_6 is32.6732%. Local Ridge improves the prior reported41.9798% same-target Ridge, with a revised36-row, three-ratio-feature specification. Settings were chosen using2022–2023 development WAPE only; the overall choice is recent-weighted mean. All2024–2026 assessment outcomes were already inspected in earlier studies.
+
+**All four family choices fail the full numerical guard.** Lower historical WAPE for Ridge/weighted mean does not establish a reliable replacement or prospective gain. All570 candidate/reference cases are retained; ten focused tests and33,556 independent numerical assertions pass, actual second execution is refused, and comparison controls reconcile. [Frozen protocol, all settings, traces, predictions and limits](../outputs/sales_only_improvement_20261118_2f24b69e/README.md). No source/runtime/model activation, altered R1/R4 queue, accepted new month, business/adviser approval or original-objective credit. This offline comparison is additional to the unchanged36-entry gateway review, not a new published register candidate.
+
+## Additional offline challenger: calendar-only SARIMAX — 18 November 2026
+
+One fixed SARIMAX with target calendar weekday-count X was tested on the same routine-PHP lead1 targets: assessment WAPE **37.6467%** versus mean_6 **32.6732%** and fresh no-X SARIMA **38.3366%**. Bias−14.0847%; paired/bias/both-halves guards fail. All57 candidate/control forecasts available, with23/24 starting-parameter warnings retained. Earlier SARIMA already used the SARIMAX library without X; this is a genuine calendar-input test, not a renamed fit. It is not order-aware, disease/weather-driven or a test of verified company operation days.
+
+[Protocol, source, controls, fit warnings, exact predictions and verification](../outputs/sarimax_challenger_20261118/README.md). Negative result retained without activation; future/order-aware performance remains unmeasured. Prior control forecasts have explicitly recorded numerical drift, not an exact-cent reproduction claim. This additional offline result and Theta remain separate from the unchanged36-entry gateway review.
+
+
+## Additional offline challenger: non-seasonal Theta — 18 November 2026
+
+One fixed additional Theta candidate was evaluated after the 36-entry review. Routine itemized PHP, lead 1, 33 assessment targets in 2024-01–2026-09: WAPE **33.3752%** versus mean_6 **32.6732%**, bias **−16.7174%**, wins 17/33. Paired 90% difference interval crosses zero; bias and both-halves guards fail. All 57 development/assessment fits available with zero warnings. Retain as a negative exploratory result; no activation or altered acceptance rule. Earlier missing months remain gaps; the fixed adapter uses the latest contiguous calendar run beginning January 2020.
+
+[Protocol, source/fit traces, chart, CSV and checks](../outputs/theta_challenger_20261118/README.md). This new offline result is additional to the unchanged immutable 36-entry gateway response described below. No new retrospective score is treated as prospective evidence. Order-aware regression remains untested because no verified issue-time order archive was identified in the scoped source check; delivered contract records do not supply advance knowledge.
+
+
+## Full register review and fresh historical tests — 18 November 2026
+
+All **36** gateway-register entries now open **Research → Model results and test review** with source-bound outputs, original status, CSV/evidence, next action and fresh-test status. Grouped entries retain individual recipes. There are 13 historically retained, 14 failed, five waiting and four benchmark groups; these counts are not a count of newly fitted estimators or operational approvals. The UI uses “Retained method” instead of “In use”. Dedicated SARIMA/seasonal comparisons remain available.
+
+19 historical rerun jobs, original/both-comparator ABC refits, logistic comparison and PD3 replay preserve original results (84,697 field assertions; zero material differences). DII/RSI cannot receive a fresh raw reconstruction from the retained Markdown alone. New-month tests remain pending at 0/12. O4 original T2 failed where its half-window comparator was infeasible; later supplementary simulation does not overturn that rule or validate the revised policy-v2 cohort. [Scope, exact coverage and live checks](../outputs/all_models_20261118/README.md). No model activation or business/adviser approval.
+
+
+## Comparison outputs and improvement review — 18 November 2026
+
+All ten failed screenshot methods now have **View results and next step** in Forecast → Past accuracy → Models tested. They open the corresponding selection in Research → Tested methods and next steps: split total, day-15, DII/RSI, category links, surge alerts, W1/W2, P1/P3 and P90 reserve. Original statuses and acceptance rules remain unchanged. The explorer preserves historical scope/units, raw-versus-usable verdicts, full retained rows and source-bearing comparison/evidence CSVs. It does not activate these methods. Existing day-20 and Government amount-range alternatives have different timing/tasks; registered R2 and new source/identity/vintage requirements remain pending. [Full investigation and checks](../outputs/research_outcomes_20261118/README.md).
+
+
+Status of every model assessed for MedShield, as of 18 November 2026. **Every model marked In use passed its
 pre-registered rule; failed models are retired, not retuned.** All results are retrospective (months already inspected),
 so none is future accuracy, business approval or a procurement basis. Prospective accuracy is unmeasured: the
 forward-test windows for November and December 2026 lack new sales data
@@ -9,7 +45,13 @@ forward-test windows for November and December 2026 lack new sales data
 Standard win rule for forecasts: 90% block-bootstrap interval of the paired error difference below zero, absolute
 normalized bias of 5% or less, and the gain present in both halves of the cases.
 
+**SARIMA comparison update, 18 November:** the Forecast Research view now retains one numerically safer diagnostic specification, with matched assessment WAPE **38.3353%** versus **32.6732%** for mean_6 and bias **−14.7346%** over 33 routine-PHP cases. All 57 fits converged; 24 starting-parameter warnings remain visible (23 development, one assessment). The earlier extreme development error was reproduced even with reported convergence. This scoped diagnostic check preserves earlier results and does not revive SARIMA as the reference. [Evidence, CSV, method and verification](../outputs/sarima_comparison_20261118/README.md). Open **View comparison** on the SARIMA model-list row.
+
+Seasonal-naive **comparison output** added 18 November (not a new in-use forecasting model): **Forecast → Research**, linked from its model-list row, repeats exactly last year's month and compares it to mean_6. Same 33 retrospective routine-PHP targets as SARIMA: **57.4494% versus 32.6732% WAPE**, bias **−24.9548%**, seasonal wins **7/33**. No training, future forecasts or activation. [Source/metrics/export verification](../outputs/seasonal_naive_comparison_20261118/README.md). Earlier company-total results keep their own scope.
+
 ## In use
+
+
 
 | Model | Purpose | Result against its rule | Where | Evidence |
 |---|---|---|---|---|
@@ -30,7 +72,7 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 
 | Benchmark | Result | Claim it supports |
 |---|---|---|
-| Seasonal naive | 68.6% WAPE vs 49.7% for mean_6 | Seasonality is too weak to forecast from |
+| Seasonal naive | Company total: 68.6% WAPE vs 49.7% for mean_6 | Repeating last year's values did not outperform mean_6 on this target; this alone does not prove all seasonality absent |
 | Last value, 12-month mean, 6-month median, simple combinations, routine-sales alternatives | None beat mean_6 under the win rule | The reference was not cherry-picked |
 | SARIMA | 63.3–76.9% WAPE | Classical seasonal models do not beat a simple average here |
 | Ridge, HistGBDT | 77.3–85.2% WAPE, the highest | Machine learning needs more history than 81 months |
@@ -96,6 +138,7 @@ least 12 months after September 2026 are loaded ([queue](../outputs/retest_queue
 | TSB | Approved families, discontinued families dropped | Standard win rule vs mean_6 |
 | 4-method blend, routine sales (addendum R4) | New candidate from the exploratory search: 37.3% vs 37.8% | Standard win rule vs mean_6 |
 | Growth-adjusted 6-month mean for budgeting (addendum R5) | New candidate: bias +0.4% vs −11.9% at 51.2% vs 49.4% error | Bias within ±5% and error at most 3 points above mean_6 |
+| Data-driven order-up-to policy, A-class families, 14-day lead time (addendum R6, registered 13 Nov) | New O4 candidate: 94.4% service vs 91.1% target; 34–39% less stock than a uniform months-of-cover rule ([O4 study](../outputs/o4_prescriptive_policy_20261113/README.md)) | Service within ±5 points of target AND at least 10% less stock than the best uniform rule in both halves |
 
 R4 and R5 come from an [exploratory search](../outputs/exploration_20261112/report.html) on inspected months, where each
 method choice used only errors known at the forecast date. Exploratory figures are not evidence; only the queued test on

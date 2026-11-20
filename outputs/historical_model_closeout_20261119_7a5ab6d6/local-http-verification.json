@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "local health and anonymous denial only; no signed-in UI",
+  "results": [
+    {
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/historical-model-review",
+      "status": 401
+    }
+  ]
+}

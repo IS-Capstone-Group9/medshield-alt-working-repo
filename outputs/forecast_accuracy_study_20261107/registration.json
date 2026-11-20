@@ -1,0 +1,42 @@
+{
+  "experiment_id": "FAS-20261107-company-php-lead1-v1",
+  "registered_at": "2026-11-07T11:30:24.606696+00:00",
+  "target": "original_itemized_sales_contracts_excluded company monthly net PHP, source-relative lead 1, 57 cases (targets 2022-01..2026-09)",
+  "source_identity": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "reference_rule": "lowest development WAPE among last_value, mean_3, mean_6, seasonal_naive_12 on identical 57 cases -> mean_6 (49.67%)",
+  "challengers": {
+    "C1_seasonal_index_mean6": "mean_6 x (1 + w(SI_moy - 1)); SI from history-only trailing-12 ratios (>=2 obs else 1)",
+    "C2_damped_level_mean6": "mean_6 x (1 + w(mean_3/mean_12 - 1))"
+  },
+  "tuning": "w in {0,.25,.5,.75,1}; per-origin inner rolling MAE over prior origins with target<=origin; <12 inner cases -> w=.5",
+  "folds": "expanding rolling origin, min history 24, lead 1",
+  "external_features": "none: PAGASA/DOH/NASA POWER failed readiness (live check 2026-11-07); orders/tenders absent",
+  "thresholds": {
+    "min_relative_wape_reduction_pct": 15,
+    "max_abs_norm_bias": 0.05,
+    "paired_ci95_upper_lt": 0,
+    "min_final_cases": 12,
+    "bootstrap": "ra.block_bootstrap_diff draws=4000 block=3 seed=20261106"
+  },
+  "case_status": "all 57 retrospective cases previously inspected (PD0-PD3) -> development only; untouched retrospective cases = 0",
+  "python": "3.13.3",
+  "numpy": "2.3.5",
+  "files": {
+    "outputs/forecast_accuracy_study_20261107/challengers.py": "7ac3b7869464d8fb8dbb4dccb486ae340b00e40051235e1945eb06be8152bc75",
+    "outputs/improvement_step4_20261106/inputs.json": "c7d9fbcc91a951b67ea25aa89a2c550c4bb96c1cab4f9168508f4524516a4b29",
+    "services/analytics_service/rolling_accuracy.py": "20d86408d8dc2aa3bd5954386a1b671438ac62ef068ac6a08a33d73aea51125d",
+    "outputs/forecast_accuracy_study_20261107/baseline_and_diagnosis.json": "d42fd773b3dc9b97550182208ce6ccf6f14856dfbccf39411ce13b3042633beb"
+  }
+}

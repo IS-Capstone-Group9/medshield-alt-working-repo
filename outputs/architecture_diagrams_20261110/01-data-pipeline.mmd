@@ -1,0 +1,13 @@
+flowchart LR
+  F[Client CSV] --> GW1[Gateway /api/sales/ingestions]
+  GW1 --> V[(Private volume: source.csv, manifest, run)]
+  V --> B[Bronze wh_bronze_lines]
+  B --> S[Silver wh_silver_rows]
+  S --> G[Gold candidate fact, dims, monthly mart]
+  G --> P{Promote: plan then apply}
+  P --> R[(medshield_warehouse release tables + pointer)]
+  R -. PROPOSED reviewed cutover .-> SV
+  PIN[(Pinned original itemized Gold, Delta 0)] --> SV[SQL projection / bridge views]
+  SV --> GW2[Express gateway]
+  GW2 --> UI[Next.js dashboard and CSV exports]
+  EXT[DOH / PAGASA files, NASA POWER] --> XG[External Silver/Gold candidates] --> GW2

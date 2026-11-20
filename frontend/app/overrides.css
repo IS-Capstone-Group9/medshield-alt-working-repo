@@ -2812,6 +2812,49 @@ body.nav-collapsed .nav-evidence-label {
 }
 
 /* Dashboard padding and Product Performance controls */
+:is(.planning-task-tabs, .dashboard-task-tabs) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+:is(.planning-task-tabs, .dashboard-task-tabs) button {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+:is(.planning-task-tabs, .dashboard-task-tabs) button:is([aria-selected="true"], :hover) {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+:is(.planning-task-tabs, .dashboard-task-tabs) button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#page-inventory :is([role="tabpanel"], .plan-hero-grid, #planWeights, [data-plan-weighted], [data-plan-shared-unit], #planResetInputs)[hidden] {
+  display: none !important;
+}
+
+#planningExampleInputs {
+  margin-block: var(--space-3);
+}
+
+#page-forecast :is([role="tabpanel"], [data-forecast-validation])[hidden] {
+  display: none !important;
+}
+
+.dashboard-task-tabs {
+  margin-bottom: var(--space-3);
+}
+
+#forecastOutlook > .dashboard-supporting-evidence {
+  margin-top: var(--space-3);
+}
+
 .medshield-root .content :is(.chart-card, .analytics-output-hub):not(:where(.analytical-section > .chart-card)),
 .medshield-root .content #confirmedAreaReview {
   padding: var(--space-4);

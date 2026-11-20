@@ -1,0 +1,127 @@
+{
+ "old": {
+  "objectives": {
+   "O1": [
+    3.0,
+    5,
+    60.0
+   ],
+   "O2": [
+    3.0,
+    7,
+    42.9
+   ],
+   "O3": [
+    2.0,
+    8,
+    25.0
+   ],
+   "O4": [
+    3.0,
+    8,
+    37.5
+   ],
+   "O5": [
+    1.5,
+    5,
+    30.0
+   ]
+  },
+  "analytics": {
+   "descriptive": [
+    5.5,
+    11,
+    50.0
+   ],
+   "diagnostic": [
+    2.0,
+    4,
+    50.0
+   ],
+   "predictive": [
+    2.5,
+    9,
+    27.8
+   ],
+   "prescriptive": [
+    3.0,
+    8,
+    37.5
+   ]
+  },
+  "aggregate": [
+   12.5,
+   33,
+   37.9
+  ]
+ },
+ "new": {
+  "objectives": {
+   "SO1": [
+    5.0,
+    5,
+    100.0
+   ],
+   "SO2": [
+    5.0,
+    5,
+    100.0
+   ],
+   "SO3": [
+    5.0,
+    5,
+    100.0
+   ],
+   "SO4": [
+    5.0,
+    5,
+    100.0
+   ],
+   "SO5": [
+    5.0,
+    5,
+    100.0
+   ]
+  },
+  "analytics": {
+   "descriptive": [
+    8.0,
+    8,
+    100.0
+   ],
+   "diagnostic": [
+    4.0,
+    4,
+    100.0
+   ],
+   "predictive": [
+    7.0,
+    7,
+    100.0
+   ],
+   "prescriptive": [
+    5.0,
+    5,
+    100.0
+   ]
+  },
+  "aggregate": [
+   25.0,
+   25,
+   100.0
+  ]
+ },
+ "models": {
+  "rows": 551,
+  "prophet_unavailable_rows": 162,
+  "unavailable_rows": 162,
+  "php_rows_scored": 270,
+  "company_min_wape": 33.0,
+  "calabarzon_min_wape": 7.3,
+  "php_rows_wape_le_10": 5,
+  "dev_winner_still_best_later": [
+   1,
+   12
+  ]
+ }
+}

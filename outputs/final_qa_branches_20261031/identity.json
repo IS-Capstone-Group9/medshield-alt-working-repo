@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-31T12:05:16.761818+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "changed_production_paths": [
+    "frontend/services/api/dashboard-enhancement-listeners.ts"
+  ],
+  "final_sha256": {
+    "frontend/services/api/dashboard-enhancement-listeners.ts": "4fb5760e8cd4c35a882a6d00bdcae5362b8ff42783608e36506e0f72ad4b5adc"
+  },
+  "protected_unchanged": 16,
+  "review": "self-review",
+  "native_phase_limit": "All completed branch/filter native checks predate final sidebar repair; final-source native sidebar acceptance blocked by fresh disabled-setting refusal.",
+  "canonical_doc_sha256": {
+    "docs/CURRENT_STATE.md": "d29aa06be3b57091df20f28f1f6a559b02de3ea4975edbb9a3a287f0afba8a8b",
+    "docs/TESTING.md": "c3281d37b2d4b50c347de27704ab8ed22eaba7828c6c02f0ab37c3697feb2d7d",
+    "docs/DEPLOYMENT.md": "30fbf0cf349d543389906906e31fa0747ef2d984802adf56e3b6467fa981392e",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "ad5562f57874b2b1590a99b83716cd99d40e8b71a64b194f269bd15d76a6e012"
+  },
+  "memory_records_recorded": [
+    "2026-10-31-2b0499b86021a57cb6caa3d4e50830feb9e150350b351a31a7b57e1ebe89130e.md",
+    "2026-10-31-10dc9ddd7a47578cf0fa0ff00b51e751529220ccbe13587450c91e5b824b61e8.md",
+    "2026-10-31-dc11ed062856523c35f188347a524d3bda2264ac6537cad0f8fb68a9629b1499.md"
+  ]
+}

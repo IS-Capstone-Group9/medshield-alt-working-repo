@@ -1,0 +1,245 @@
+[
+  {
+    "stage": "development_validation",
+    "cohort": "all",
+    "model_id": "prior_abc",
+    "n": 83,
+    "correct": 50,
+    "accuracy": 0.6024096385542169,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "all",
+    "model_id": "xgb_depth_2",
+    "n": 83,
+    "correct": 49,
+    "accuracy": 0.5903614457831325,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "all",
+    "model_id": "xgb_depth_3",
+    "n": 83,
+    "correct": 49,
+    "accuracy": 0.5903614457831325,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "no_prior_observation",
+    "model_id": "prior_abc",
+    "n": 41,
+    "correct": 23,
+    "accuracy": 0.5609756097560976,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "no_prior_observation",
+    "model_id": "xgb_depth_2",
+    "n": 41,
+    "correct": 23,
+    "accuracy": 0.5609756097560976,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "no_prior_observation",
+    "model_id": "xgb_depth_3",
+    "n": 41,
+    "correct": 23,
+    "accuracy": 0.5609756097560976,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "prior_abc",
+    "n": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "xgb_depth_2",
+    "n": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "status": "evaluated"
+  },
+  {
+    "stage": "development_validation",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "xgb_depth_3",
+    "n": 2,
+    "correct": 2,
+    "accuracy": 1.0,
+    "status": "evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "all",
+    "model_id": "prior_abc",
+    "n": 140,
+    "correct": 85,
+    "accuracy": 0.6071428571428571,
+    "status": "evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "all",
+    "model_id": "xgb_depth_2",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "all",
+    "model_id": "xgb_depth_3",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "no_prior_observation",
+    "model_id": "prior_abc",
+    "n": 97,
+    "correct": 63,
+    "accuracy": 0.6494845360824743,
+    "status": "evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "no_prior_observation",
+    "model_id": "xgb_depth_2",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "no_prior_observation",
+    "model_id": "xgb_depth_3",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "prior_abc",
+    "n": 9,
+    "correct": 4,
+    "accuracy": 0.4444444444444444,
+    "status": "evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "xgb_depth_2",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "retrospective_test_2025",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "xgb_depth_3",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "all",
+    "model_id": "prior_abc",
+    "n": 210,
+    "correct": 142,
+    "accuracy": 0.6761904761904762,
+    "status": "evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "all",
+    "model_id": "xgb_depth_2",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "all",
+    "model_id": "xgb_depth_3",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "no_prior_observation",
+    "model_id": "prior_abc",
+    "n": 190,
+    "correct": 129,
+    "accuracy": 0.6789473684210526,
+    "status": "evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "no_prior_observation",
+    "model_id": "xgb_depth_2",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "no_prior_observation",
+    "model_id": "xgb_depth_3",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "prior_abc",
+    "n": 8,
+    "correct": 3,
+    "accuracy": 0.375,
+    "status": "evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "xgb_depth_2",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  },
+  {
+    "stage": "partial_2026_extension",
+    "cohort": "more_than_6_observed_months",
+    "model_id": "xgb_depth_3",
+    "n": 0,
+    "correct": 0,
+    "accuracy": null,
+    "status": "not_evaluated"
+  }
+]

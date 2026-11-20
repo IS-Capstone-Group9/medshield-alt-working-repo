@@ -1,0 +1,262 @@
+{
+  "stats": {
+    "startTime": "2026-11-06T15:12:38.665Z",
+    "duration": 120220.743,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "loads": [
+    {
+      "retiredRequests": [],
+      "responses": [
+        {
+          "path": "/api/financial/dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/forecasts",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/diagnostics",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/external-regression",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/current-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/tournament-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/forecast-validation",
+          "status": 200
+        },
+        {
+          "path": "/api/seasonality/stl",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/unit-baseline-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/rolling-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/regional-php-research",
+          "status": 200
+        }
+      ],
+      "forecastElapsedMs": 15513
+    },
+    {
+      "retiredRequests": [],
+      "responses": [
+        {
+          "path": "/api/financial/dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/diagnostics",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/external-regression",
+          "status": 200
+        },
+        {
+          "path": "/api/forecasts",
+          "status": 200
+        },
+        {
+          "path": "/api/seasonality/stl",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/tournament-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/forecast-validation",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/rolling-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/current-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/unit-baseline-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/regional-php-research",
+          "status": 200
+        }
+      ],
+      "forecastElapsedMs": 12778
+    },
+    {
+      "retiredRequests": [],
+      "responses": [
+        {
+          "path": "/api/financial/dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/diagnostics",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/external-regression",
+          "status": 200
+        },
+        {
+          "path": "/api/forecasts",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/rolling-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/current-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/unit-baseline-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/forecast-validation",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/tournament-research",
+          "status": 200
+        },
+        {
+          "path": "/api/seasonality/stl",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/regional-php-research",
+          "status": 200
+        }
+      ],
+      "forecastElapsedMs": 10755
+    },
+    {
+      "retiredRequests": [],
+      "responses": [
+        {
+          "path": "/api/financial/dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/forecasts",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/diagnostics",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/external-regression",
+          "status": 200
+        },
+        {
+          "path": "/api/seasonality/stl",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/tournament-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/rolling-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/current-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/unit-baseline-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/forecast-validation",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/regional-php-research",
+          "status": 200
+        }
+      ],
+      "forecastElapsedMs": 11229
+    },
+    {
+      "retiredRequests": [],
+      "responses": [
+        {
+          "path": "/api/financial/dashboard",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/diagnostics",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/external-regression",
+          "status": 200
+        },
+        {
+          "path": "/api/forecasts",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/rolling-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/tournament-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/forecast-validation",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/unit-baseline-research",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/current-source-research",
+          "status": 200
+        },
+        {
+          "path": "/api/seasonality/stl",
+          "status": 200
+        },
+        {
+          "path": "/api/sales/regional-php-research",
+          "status": 200
+        }
+      ],
+      "forecastElapsedMs": 9020
+    }
+  ]
+}

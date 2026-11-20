@@ -1,0 +1,16 @@
+{
+  "status": "PASS_SO1_FINANCIAL_COMPILED_UI_CONTRACTS",
+  "scope_selections": 46,
+  "monthly_cases": 2898,
+  "daily_window_selections": 9,
+  "contribution_export_rows": 5060,
+  "checks": [
+    "Exact monthly/chart/export parity with gross profit, matching margin basis, supported counts/rates and nulls",
+    "Conditional daily chart/export assumptions and same-window values",
+    "Recorded labels, missing regional attribution and false approvals retained",
+    "Signed bridge export agrees with API",
+    "Warehouse/scope failure clears stale values and disables exports; reload recovers",
+    "Disposal removes panel"
+  ],
+  "signed_in_visual_review": "unverified; isolated DOM/Chart models only"
+}

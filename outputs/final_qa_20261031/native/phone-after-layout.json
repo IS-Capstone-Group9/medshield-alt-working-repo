@@ -1,0 +1,51 @@
+{
+  "focus": {
+    "id": "",
+    "outline": "rgb(18, 109, 161) solid 1.18519px",
+    "tag": "DIV"
+  },
+  "panel": [
+    {
+      "scrollWidth": 342,
+      "width": 342
+    }
+  ],
+  "scrollers": [
+    {
+      "label": "Scenario input table, scroll horizontally for all fields",
+      "scrollWidth": 1284,
+      "tabindex": "0",
+      "width": 312
+    },
+    {
+      "label": "Lead-time and expiry table, scroll horizontally",
+      "scrollWidth": 0,
+      "tabindex": "0",
+      "width": 0
+    },
+    {
+      "label": "Scenario baseline table, scroll horizontally",
+      "scrollWidth": 0,
+      "tabindex": "0",
+      "width": 0
+    },
+    {
+      "label": "EOQ and reorder-point table, scroll horizontally",
+      "scrollWidth": 0,
+      "tabindex": "0",
+      "width": 0
+    },
+    {
+      "label": "Scenario allocation table, scroll horizontally",
+      "scrollWidth": 0,
+      "tabindex": "0",
+      "width": 0
+    }
+  ],
+  "viewport": {
+    "clientWidth": 368,
+    "height": 845,
+    "scrollWidth": 368,
+    "width": 391
+  }
+}

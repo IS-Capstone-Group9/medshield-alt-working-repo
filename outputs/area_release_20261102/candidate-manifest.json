@@ -1,0 +1,32 @@
+{
+  "base_commit": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "candidate": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\area_release_20261102\\candidate",
+  "feature_files": {
+    "backend/src/deliveryAreaReview.ts": "4b811d0bacc836496a9c4f4c108704e0a208693a0f6fcecd791fad0b8498b600",
+    "backend/src/deliveryAreaStl.ts": "1db5e9032982b7e1ae650f26072d678175996c1241da43a4f0823250bd41838e",
+    "backend/scripts/stage-delivery-area-stl.ts": "9806b73bc786b5b097dc927b10e088bd80f29802bcba89c6a82558b22911c9f4",
+    "backend/tests/deliveryAreaReview.test.ts": "87ca10ddb3dd36c62043cea6bcd7002156c08c84b73cbf1708e9c135a1db0887",
+    "backend/tests/deliveryAreaOverview.test.ts": "cdd00bf1c1b607ce982c5ea38a13284e39721ac37f65158b12b5c31bc1d3ce2c",
+    "frontend/services/api/delivery-area-model.ts": "5908f4c2c4ad832c1cd4460f3dde3f8f0e464c4c988205c486d7345d4706e4aa",
+    "frontend/services/api/delivery-area-panel.ts": "1e7a6ffaf00500cd7b606c814516e2140abcee9e275b7ed3b7923882529bbe66",
+    "frontend/e2e/delivery-area-live.spec.ts": "f2f1b0538551711bb086687006ecdd1fe5bd9286452b0336aad179642a16a41f",
+    "frontend/e2e/delivery-area-integration.spec.ts": "3481257105579c0991d5cd46a3272a5b8fcc91d70a0a040a2f58126a7052f06f",
+    "frontend/e2e/all-delivery-areas-live.spec.ts": "2792b9c1091aed92d8ce02a50558252aa9912ea8f14353d4f343c841892006b0",
+    "backend/src/regionalSalesReview.ts": "56257e1d49c11d8b096751c8a9f9cffdee3d8895a7a28b6205fd63031e952666",
+    "backend/src/server.ts": "fab863bc85bd7b2682407c0eeefeb64ba61de36c68453fa27e5c9489d67e5e7e",
+    "frontend/hooks/use-dashboard-runtime.ts": "c2b830d58e32abd52bff56de368856ceb2a37797341396334664701b3bbd510c",
+    "services/analytics_service/delivery_area_stl.py": "2ac980a9e07ab17b6ed689e0a88fb7ca1cdd924bd2979db0189146ba1d8f6b48",
+    "services/tests/test_delivery_area_stl.py": "e97aba2c92e07368a811bb8e9e4d8dbe1de1aa8edf94237626152aff4366baaf",
+    "backend/tests/role-matrix.test.ts": "8ad0d4ed2d86b7d10f4fa6a0ffd5902e8e3c1ae62ad8d495d0694dd2fe859692"
+  },
+  "fixture_files": [
+    "outputs/delivery_area_20261102/live-source.json",
+    "outputs/delivery_area_20261102/stl-analysis.json",
+    "outputs/so1_regional_connection_20261027/source.json",
+    "outputs/so1_regional_connection_20261027/mapping.json"
+  ],
+  "credentials_copied": false,
+  "unrelated_ingestion_and_overview_changes_excluded": true,
+  "source_tables_changed": false,
+  "production_deployed": false
+}

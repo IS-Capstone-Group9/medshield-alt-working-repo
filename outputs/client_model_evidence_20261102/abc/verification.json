@@ -1,0 +1,49 @@
+{
+  "status": "OFFLINE_ABC_EVIDENCE_CHECKED",
+  "checked_at": "2026-11-02T22:29:18.145673+08:00",
+  "git_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "checked_scope": "Three new offline source files and new immutable ABC evidence only; unrelated concurrent work excluded",
+  "files": {
+    "services/analytics_service/abc_accuracy_evidence.py": "815ac69a83f00b785db014349d4144570879fc94eb381d57fb526b622430b966",
+    "services/analytics_service/jobs/run_abc_accuracy_evidence.py": "72fddd04994a74e4c10480ba1d0568a36c7accd813a2b818c38c52a51f1bf3aa",
+    "services/tests/test_abc_accuracy_evidence.py": "6616833bc5d1677bd7ac920b668c08757b234f7cb255f5827600323ae20ff258",
+    "outputs/client_model_evidence_20261102/abc/comparison-gate.json": "81e9d053f1892b1ed363c431e06fd2bfd773e9b924693e4f102d456a702c1911",
+    "outputs/client_model_evidence_20261102/abc/execution.log": "bdcd86dbca8b744b478ed138ace736b970fc7c2c4c37094924992ce0441d1cc2",
+    "outputs/client_model_evidence_20261102/abc/independent-verification.json": "fed419cb3ba9e3e925f84db87c1a37e7be34395dec8903eaff3dc169fba91ae1",
+    "outputs/client_model_evidence_20261102/abc/model-comparison.csv": "f2f7f296bf5cffa02f45d0626937ba580e556d7bf21383e9c7574c2c6e629034",
+    "outputs/client_model_evidence_20261102/abc/models.json": "558820abddd16354e56fc95c84ca5b7105c0dc5b379d468337a6ccfa147825e0",
+    "outputs/client_model_evidence_20261102/abc/predictions.json": "c0e01fcd7f62f10c0ed7eb5a0e905669cdbce7db00e16574305493d09d05d3cf",
+    "outputs/client_model_evidence_20261102/abc/README.md": "a8566db511955f1dc5ce90deb64b40f5986ca1fa6e21e716904df14179c6b0ea",
+    "outputs/client_model_evidence_20261102/abc/registration.json": "e2bd8108a978121a960060a69f7c6b5d497e70b541d130545707a8879a25906e",
+    "outputs/client_model_evidence_20261102/abc/registration.sha256": "7fd5ea7b1883dcfda3790e53954de5474e4fdc1a2da1c84c03cce166cb730aa1",
+    "outputs/client_model_evidence_20261102/abc/results.json": "3be0093437155cdded49e47d2c3a807229fc402abe6b0fe08e2e2ef737fcf198",
+    "outputs/client_model_evidence_20261102/abc/started.json": "e8610718d0653a8231b5aef1bab8933e0dec42c1fcf417a4d1ecbb5101ddb913",
+    "outputs/client_model_evidence_20261102/abc/tests.log": "711138ab67e441e6ef364da7a0abb216657f2966b8c6883d0391c6136651a005",
+    "outputs/client_model_evidence_20261102/abc/uncertainty.json": "48a5af4f9924d61d3e7cf835759e15c493ceadedbc15937b772772ec3bd5b9ec",
+    "outputs/client_model_evidence_20261102/abc/verification-attempt-1.json": "1183ef0251fce5c5e9b3c91e09368137bd91b5adeede91c9e28627908bdb19a9",
+    "outputs/client_model_evidence_20261102/abc/verify_independent.py": "f9717aad9484265d8f5af278353bda3d2cf7bf1df2370842fca9dcead33c41ec"
+  },
+  "verification": {
+    "focused_tests": {
+      "command": "python -X utf8 -m unittest services.tests.test_abc_accuracy_evidence services.tests.test_abc_protocol services.tests.test_abc_evaluation services.tests.test_abc_comparator_extension -v",
+      "result": "PASS",
+      "tests": 31,
+      "seconds": 17.307,
+      "evidence": "tests.log"
+    },
+    "independent_reconstruction": {
+      "result": "PASS",
+      "checks": 30764,
+      "evidence": "independent-verification.json"
+    },
+    "accuracy_improvement_gate": {
+      "result": "FAIL",
+      "reason": "All new class predictions equal persistence; no macro-F1 gain"
+    },
+    "live_warehouse_or_runtime_or_future_accuracy": "NOT VERIFIED / NOT CHANGED"
+  },
+  "review_mode": "Implementer self-review; root integration review pending",
+  "warehouse_writes": 0,
+  "runtime_changed": false,
+  "activation_allowed": false
+}

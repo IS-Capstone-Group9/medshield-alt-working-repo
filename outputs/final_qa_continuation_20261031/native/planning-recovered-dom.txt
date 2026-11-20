@@ -1,0 +1,336 @@
+- complementary:
+  - img "MedShield logo"
+  - generic: MedShield
+  - generic: Pharma Corp.
+  - navigation:
+    - generic: Analytics
+    - button "Overview":
+      - generic: Overview
+    - button "Sales Diagnostics":
+      - generic: Sales Diagnostics
+    - button "Product Prioritization":
+      - generic: Product Prioritization
+    - button "Area Prioritization":
+      - generic: Area Prioritization
+    - generic: DSS
+    - button "Forecast Modeling":
+      - generic: Forecast Modeling
+    - button "Prescriptive Planning":
+      - generic: Prescriptive Planning
+    - button "Data Source":
+      - generic: Data Source
+    - button "View Sales Data":
+      - generic: View Sales Data
+    - button "Weather API Validation":
+      - generic: Weather API Validation
+    - link "Itemized sales preview":
+      - /url: /itemized-preview
+  - group "Signed-in MedShield account":
+    - generic: MS
+    - generic: Workspace access
+    - generic: Admin
+    - generic: admin@medshield.com
+  - button "Open help":
+  - button "Log Out":
+  - generic: v2.5 Enterprise Decision Support
+- main:
+  - button "Collapse navigation" [expanded]:
+  - generic: Prescriptive Planning
+  - generic: Priority products, constrained allocation and scenario review
+  - generic: Exclude Contracts · 2017–2026 · Approval pending
+  - generic "Source details"
+  - text: ▸
+  - text: Purchase allocation scenario
+  - generic: Enter demand, stock, packaging and supplier costs.
+  - button "Export scenario CSV" [active]:
+    - text: Export scenario CSV
+  - region "Planning finding and evidence quality":
+    - paragraph: Scenario spend ₱3 produces 30% mean product fulfillment; 4/5 products retain unmet scenario demand.
+    - paragraph: All · all · historical net sales in ₱ · 2025-10 to 2026-09. Scenario inputs are separate from the observed source values.
+  - paragraph: Scenario only · Entered assumptions · No purchase is executed.
+  - generic: "Fill blank inputs with examples:"
+  - button "Base example"
+  - button "Higher demand example (1.45×)"
+  - button "Higher demand example (1.20×)"
+  - paragraph: Examples fill blank fields only.
+  - text: Buyer Cluster
+  - combobox "Buyer Cluster":
+    - option "All" [selected]
+    - option "Unknown"
+    - option "Government"
+    - option "Private"
+    - option "Internal"
+  - text: Territory Scope
+  - combobox "Territory Scope":
+    - option "All within selected cluster" [selected]
+  - text: Planning Horizon
+  - combobox "Planning Horizon":
+    - option "1 month" [selected]
+    - option "3 months"
+    - option "6 months"
+    - option "12 months"
+  - text: Purchase Budget Cap (₱)
+  - spinbutton "Purchase Budget Cap (₱)": "100"
+  - text: Minimum Fulfillment Target (%)
+  - spinbutton "Minimum Fulfillment Target (%)": "0"
+  - text: Allocation method
+  - combobox "Allocation method":
+    - option "Balance fulfillment (greedy)"
+    - option "Weighted priority (integer packs)" [selected]
+  - generic "Optional shared purchase capacity"
+  - generic "Weights for weighted allocation"
+  - status: Source-ranked shortlist · scenario inputs required
+  - paragraph: 2025-10 to 2026-09 · 5 of 1783 positive-revenue products · 28.33% of positive-product revenue.
+  - heading "Historical sales contribution" [level=3]
+  - img "Historical shortlisted product shares of positive-product net sales"
+  - paragraph: Share of historical positive-product net sales · Commercial ranking only.
+  - region "Scenario input table, scroll horizontally for all fields":
+    - table "Product evidence and required scenario inputs":
+      - rowgroup:
+        - row "Product / Historical Reference Product unit for shared cap Horizon Demand (Units) Usable Stock (Units) Safety Reserve (Units) Units Per Pack Cost Per Pack (₱) Supplier Max Limit (Packs) EOQ / reorder-point inputs":
+          - columnheader "Product / Historical Reference"
+          - columnheader "Product unit for shared cap"
+          - columnheader "Horizon Demand (Units)"
+          - columnheader "Usable Stock (Units)"
+          - columnheader "Safety Reserve (Units)"
+          - columnheader "Units Per Pack"
+          - columnheader "Cost Per Pack (₱)"
+          - columnheader "Supplier Max Limit (Packs)"
+          - columnheader "EOQ / reorder-point inputs"
+      - rowgroup:
+        - row "SPEEDA ₱19,645,000 · Source Qty unavailable · 7/12 observed months synthetic QA units":
+          - cell "SPEEDA ₱19,645,000 · Source Qty unavailable · 7/12 observed months":
+            - strong: SPEEDA
+            - text: ₱19,645,000 · Source Qty unavailable · 7/12 observed months
+          - cell "synthetic QA units":
+            - textbox "SPEEDA scenario unit label":
+              - /placeholder: Same unit as shared cap
+              - text: synthetic QA units
+          - cell:
+            - spinbutton "SPEEDA Horizon Demand (Units)": "4"
+          - cell:
+            - spinbutton "SPEEDA Usable Stock (Units)": "0"
+          - cell:
+            - spinbutton "SPEEDA Safety Reserve (Units)": "0"
+          - cell:
+            - spinbutton "SPEEDA Units Per Pack": "2"
+          - cell:
+            - spinbutton "SPEEDA Cost Per Pack (₱)": "1"
+          - cell:
+            - spinbutton "SPEEDA Supplier Max Limit (Packs)": "2"
+          - cell:
+            - generic "Optional model inputs"
+            - generic "Weighted priority scores"
+        - row "SHARJVAX ₱9,879,025 · Source Qty unavailable · 7/12 observed months synthetic QA units":
+          - cell "SHARJVAX ₱9,879,025 · Source Qty unavailable · 7/12 observed months":
+            - strong: SHARJVAX
+            - text: ₱9,879,025 · Source Qty unavailable · 7/12 observed months
+          - cell "synthetic QA units":
+            - textbox "SHARJVAX scenario unit label":
+              - /placeholder: Same unit as shared cap
+              - text: synthetic QA units
+          - cell:
+            - spinbutton "SHARJVAX Horizon Demand (Units)": "4"
+          - cell:
+            - spinbutton "SHARJVAX Usable Stock (Units)": "0"
+          - cell:
+            - spinbutton "SHARJVAX Safety Reserve (Units)": "0"
+          - cell:
+            - spinbutton "SHARJVAX Units Per Pack": "2"
+          - cell:
+            - spinbutton "SHARJVAX Cost Per Pack (₱)": "1"
+          - cell:
+            - spinbutton "SHARJVAX Supplier Max Limit (Packs)": "2"
+          - cell:
+            - generic "Optional model inputs"
+            - generic "Weighted priority scores"
+        - row "SEROALBUMIN ₱8,634,183.36 · Source Qty unavailable · 4/12 observed months synthetic QA units":
+          - cell "SEROALBUMIN ₱8,634,183.36 · Source Qty unavailable · 4/12 observed months":
+            - strong: SEROALBUMIN
+            - text: ₱8,634,183.36 · Source Qty unavailable · 4/12 observed months
+          - cell "synthetic QA units":
+            - textbox "SEROALBUMIN scenario unit label":
+              - /placeholder: Same unit as shared cap
+              - text: synthetic QA units
+          - cell:
+            - spinbutton "SEROALBUMIN Horizon Demand (Units)": "4"
+          - cell:
+            - spinbutton "SEROALBUMIN Usable Stock (Units)": "0"
+          - cell:
+            - spinbutton "SEROALBUMIN Safety Reserve (Units)": "0"
+          - cell:
+            - spinbutton "SEROALBUMIN Units Per Pack": "2"
+          - cell:
+            - spinbutton "SEROALBUMIN Cost Per Pack (₱)": "1"
+          - cell:
+            - spinbutton "SEROALBUMIN Supplier Max Limit (Packs)": "2"
+          - cell:
+            - generic "Optional model inputs"
+            - generic "Weighted priority scores"
+        - row "SHARJVAX 1500IU/0.7ML ₱4,507,250 · Source Qty unavailable · 2/12 observed months synthetic QA units":
+          - cell "SHARJVAX 1500IU/0.7ML ₱4,507,250 · Source Qty unavailable · 2/12 observed months":
+            - strong: SHARJVAX 1500IU/0.7ML
+            - text: ₱4,507,250 · Source Qty unavailable · 2/12 observed months
+          - cell "synthetic QA units":
+            - textbox "SHARJVAX 1500IU/0.7ML scenario unit label":
+              - /placeholder: Same unit as shared cap
+              - text: synthetic QA units
+          - cell:
+            - spinbutton "SHARJVAX 1500IU/0.7ML Horizon Demand (Units)": "4"
+          - cell:
+            - spinbutton "SHARJVAX 1500IU/0.7ML Usable Stock (Units)": "0"
+          - cell:
+            - spinbutton "SHARJVAX 1500IU/0.7ML Safety Reserve (Units)": "0"
+          - cell:
+            - spinbutton "SHARJVAX 1500IU/0.7ML Units Per Pack": "2"
+          - cell:
+            - spinbutton "SHARJVAX 1500IU/0.7ML Cost Per Pack (₱)": "1"
+          - cell:
+            - spinbutton "SHARJVAX 1500IU/0.7ML Supplier Max Limit (Packs)": "2"
+          - cell:
+            - generic "Optional model inputs"
+            - generic "Weighted priority scores"
+        - row "MONOWEL 1G IV ₱3,864,000 · Source Qty unavailable · 2/12 observed months synthetic QA units":
+          - cell "MONOWEL 1G IV ₱3,864,000 · Source Qty unavailable · 2/12 observed months":
+            - strong: MONOWEL 1G IV
+            - text: ₱3,864,000 · Source Qty unavailable · 2/12 observed months
+          - cell "synthetic QA units":
+            - textbox "MONOWEL 1G IV scenario unit label":
+              - /placeholder: Same unit as shared cap
+              - text: synthetic QA units
+          - cell:
+            - spinbutton "MONOWEL 1G IV Horizon Demand (Units)": "4"
+          - cell:
+            - spinbutton "MONOWEL 1G IV Usable Stock (Units)": "0"
+          - cell:
+            - spinbutton "MONOWEL 1G IV Safety Reserve (Units)": "0"
+          - cell:
+            - spinbutton "MONOWEL 1G IV Units Per Pack": "2"
+          - cell:
+            - spinbutton "MONOWEL 1G IV Cost Per Pack (₱)": "1"
+          - cell:
+            - spinbutton "MONOWEL 1G IV Supplier Max Limit (Packs)": "2"
+          - cell:
+            - generic "Optional model inputs"
+            - generic "Weighted priority scores"
+  - generic "Dated stock, receipt and demand timeline review"
+  - region "Planning draft files":
+    - button "Save input draft"
+    - button "Load input draft"
+    - paragraph: Save incomplete inputs for later review. Drafts contain entered assumptions and product labels. Loading requires the same source and shortlist; it clears calculated results and your review acknowledgment.
+    - status: Draft loaded. Review every assumption and acknowledge it before recalculating.
+  - checkbox "I reviewed these inputs as scenario assumptions. MedShield has not verified the demand, inventory or supplier values." [checked]
+  - text: I reviewed these inputs as scenario assumptions. MedShield has not verified the demand, inventory or supplier values.
+  - button "Calculate scenario":
+    - text: Calculate scenario
+  - button "Fill blank inputs with base example"
+  - status: Scenario allocation calculated · 1-month horizon · scenario evidence for review.
+  - paragraph: "Entered scenario budget: ₱100 · scenario spend: ₱3 · scenario remaining budget: ₱97. Budget not fully used."
+  - status: "Assumed purchase cap: 6 synthetic QA units · purchased: 6 · remaining: 0. Existing stock is excluded; physical storage is not verified."
+  - paragraph: "Compared with no new purchases: mean product fulfillment rises from 0% to 30% (+30 percentage points). Each product has equal weight; incompatible units are not pooled. Remaining purchase capacity cannot fit the next pack. Scenario assumptions only; no purchase is executed."
+  - status: Optimal for the entered weighted fulfillment objective. Weighted fulfillment 30%; certified upper bound 30%; absolute gap 0 percentage points. 86 / 25000 search nodes. Scores are entered assumptions; no secondary cost optimum or procurement approval.
+  - status: "Review screens: 0 purchase lots exceed gross entered demand before expiry; 0 products need lead-time stock/inbound review; 5 have no shelf-life screen. Screens do not constrain allocation or verify expiry safety. Expand Lead-time and expiry checks for details."
+  - generic "Calculated scenario summary":
+    - generic: Scenario purchase products
+    - generic: "2"
+    - generic: Products with purchase packs > 0
+    - generic: Scenario unmet products
+    - generic: "4"
+    - generic: Products with unmet demand > 0
+    - generic: Scenario spend
+    - generic: ₱3
+    - generic: Entered cost per pack
+    - generic: Expiry loss
+    - generic: Unavailable
+    - generic: Shelf life and batch data not modeled
+    - generic: Scenario mean fulfillment
+    - generic: 30%
+    - generic: Equal weight per product; not pooled units
+  - generic "Lead-time and expiry checks"
+  - generic "What do the scenario purchases add?"
+  - generic "EOQ and reorder-point review"
+  - heading "Scenario fulfillment by product" [level=3]
+  - paragraph: Fulfilled and unmet demand add to 100% for each scenario product. Exact assumptions and results are in the tables.
+  - img "Scenario fulfilled and unmet demand percentages per product"
+  - region "Scenario allocation table, scroll horizontally":
+    - table "Calculated scenario allocation":
+      - rowgroup:
+        - row "Product Scenario buy (packs) Scenario buy (units) Scenario fulfilled Scenario unmet Scenario ending stock Scenario spend (₱) Review cue Constraints reported":
+          - columnheader "Product"
+          - columnheader "Scenario buy (packs)"
+          - columnheader "Scenario buy (units)"
+          - columnheader "Scenario fulfilled"
+          - columnheader "Scenario unmet"
+          - columnheader "Scenario ending stock"
+          - columnheader "Scenario spend (₱)"
+          - columnheader "Review cue"
+          - columnheader "Constraints reported"
+      - rowgroup:
+        - row "SPEEDA Entered priority 100 / 100 0 0 0 4 0 0 Review unmet demand None":
+          - cell "SPEEDA Entered priority 100 / 100":
+            - strong: SPEEDA
+            - text: Entered priority 100 / 100
+          - cell "0"
+          - cell "0"
+          - cell "0"
+          - cell "4"
+          - cell "0"
+          - cell "0"
+          - cell "Review unmet demand":
+            - generic: Review unmet demand
+          - cell "None"
+        - row "SHARJVAX Entered priority 100 / 100 0 0 0 4 0 0 Review unmet demand None":
+          - cell "SHARJVAX Entered priority 100 / 100":
+            - strong: SHARJVAX
+            - text: Entered priority 100 / 100
+          - cell "0"
+          - cell "0"
+          - cell "0"
+          - cell "4"
+          - cell "0"
+          - cell "0"
+          - cell "Review unmet demand":
+            - generic: Review unmet demand
+          - cell "None"
+        - row "SEROALBUMIN Entered priority 100 / 100 1 2 2 2 0 1 Review unmet demand None":
+          - cell "SEROALBUMIN Entered priority 100 / 100":
+            - strong: SEROALBUMIN
+            - text: Entered priority 100 / 100
+          - cell "1"
+          - cell "2"
+          - cell "2"
+          - cell "2"
+          - cell "0"
+          - cell "1"
+          - cell "Review unmet demand":
+            - generic: Review unmet demand
+          - cell "None"
+        - row "SHARJVAX 1500IU/0.7ML Entered priority 100 / 100 0 0 0 4 0 0 Review unmet demand None":
+          - cell "SHARJVAX 1500IU/0.7ML Entered priority 100 / 100":
+            - strong: SHARJVAX 1500IU/0.7ML
+            - text: Entered priority 100 / 100
+          - cell "0"
+          - cell "0"
+          - cell "0"
+          - cell "4"
+          - cell "0"
+          - cell "0"
+          - cell "Review unmet demand":
+            - generic: Review unmet demand
+          - cell "None"
+        - row "MONOWEL 1G IV Entered priority 100 / 100 2 4 4 0 0 2 Scenario demand met Demand satisfied; Supplier cap":
+          - cell "MONOWEL 1G IV Entered priority 100 / 100":
+            - strong: MONOWEL 1G IV
+            - text: Entered priority 100 / 100
+          - cell "2"
+          - cell "4"
+          - cell "4"
+          - cell "0"
+          - cell "0"
+          - cell "2"
+          - cell "Scenario demand met":
+            - generic: Scenario demand met
+          - cell "Demand satisfied; Supplier cap"
+  - generic "Scenario assumptions, allocation method and source"
+- button "Open Next.js Dev Tools":
+- alert

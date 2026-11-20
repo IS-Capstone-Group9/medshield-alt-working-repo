@@ -1,0 +1,43 @@
+{
+  "status": "PASS_OFFLINE_FIXTURES",
+  "checked_at": "2026-11-05T01:19:06.779135+08:00",
+  "python": "3.13.3",
+  "platform": "Windows",
+  "base_commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "test_command": [
+    "python",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "services.tests.test_unit_prospective_score",
+    "services.tests.test_unit_prospective_issue",
+    "services.tests.test_unit_gold_extraction",
+    "services.tests.test_unit_accuracy_evidence",
+    "-v"
+  ],
+  "tests_passed": 36,
+  "new_scorer_tests_passed": 7,
+  "acceptance": {
+    "signed_metrics_and_common_lead_cases": "PASS_SYNTHETIC_HAND_CALCULATION",
+    "scheduled_case_method_keys": "PASS_96_SEALED_CSV_KEYS",
+    "full_calendar": "PASS_12_CASES_PER_LEAD_14_FIRST_ACTUAL_PINS",
+    "missing_zero_timing_source_and_tamper_failures": "PASS_SYNTHETIC",
+    "first_pin_concurrency_and_revision_isolation": "PASS_SYNTHETIC",
+    "real_clock_cli_incomplete_report_create_only": "PASS_EMPTY_LOCAL_LEDGERS",
+    "live_source_actuals_and_prospective_accuracy": "NOT_VERIFIED",
+    "business_error_limits_and_client_walkthrough": "PENDING"
+  },
+  "sha256": {
+    "services/analytics_service/unit_prospective_score.py": "89d3f14bcb07e2b3b2cc35522507730f5aa0ad12790038a74523d852d6ee5256",
+    "services/tests/test_unit_prospective_score.py": "56bb5b4411375c80638154ff075d5b12a03dff1ab01b459cb903532d9d08e2c1",
+    "services/analytics_service/unit_prospective_issue.py": "40303156cf5e0c59e538ee1080dd78054c3bcc6435a5bfc509ece712aba3cf6a",
+    "services/analytics_service/unit_gold_extraction.py": "fb639309a6b20fe429a21e93a0dd11584ab23a54f218299ca62c0e79d18496e1",
+    "outputs/unit_prospective_protocol_20261029/protocol.json": "65714d0bbf75afd5ca6abddf0e89a66abba20ff606c1278625cb66059a6fe5c5",
+    "outputs/unit_prospective_protocol_20261029/planned-cases.csv": "ca3d18dc6cd667b1147433ce17aa835151d26f99334350b8b325877fe0badc24",
+    "outputs/unit_prospective_protocol_20261029/registration.json": "9066e9ad1ef7b2ec3943a62f5b922f60733220e2e2293ab00cdaf50d19ff92fd",
+    "docs/PREDICTIVE_OPERATIONS.md": "1a95eb57158b976b302fad7cddebff7b9b0a6e99aee80925c18a53ab4b9856e7",
+    "docs/CURRENT_STATE.md": "3c95cad22c62564b331d883350593667cdcd16ee8496f3d1901effe4e03dbedb",
+    "outputs/unit_prospective_score_20261105/unit-tests.log": "3b75b984483120f4c23c0a723874e95acd596e4b63a2f02abe070a6294039b47"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-01T13:06:28.479Z",
+  "checks": [
+    {
+      "name": "gateway_health",
+      "http_status": 200
+    },
+    {
+      "name": "frontend_login",
+      "http_status": 200
+    },
+    {
+      "name": "anonymous_intake",
+      "http_status": 401
+    }
+  ]
+}

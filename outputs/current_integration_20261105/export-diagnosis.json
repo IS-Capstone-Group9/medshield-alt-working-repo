@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-05T02:12:20.904Z",
+  "state": {
+    "disabled": false,
+    "tag": "<button type=\"button\" class=\"btn btn-secondary\" id=\"overviewTrendExport\">Export CSV</button>",
+    "duplicates": 1
+  },
+  "downloaded": false,
+  "page_errors": [
+    "analyticalScopeCsv is not defined"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SELF_REVIEW",
+  "checked_at": "2026-11-05T11:55:48.124279+08:00",
+  "review_mode": "self-review",
+  "bound_hashes_match": 33,
+  "unavailable_php_rows": 162,
+  "empty_abc_rows": 14,
+  "complete_score_rows": 375,
+  "all_score_rows": 551,
+  "source_and_runtime_changed": false,
+  "scoped_diff_whitespace": "PASS",
+  "verification_sha256": "935aa716172c2e7de8a22a7890f2331ac3e06b0e41a4787def9484051681a583",
+  "observation": "Lower descriptive error rankings are separate from fixed selection, gain and bias rules. Current original research selections are unchanged."
+}

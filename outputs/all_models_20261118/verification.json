@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "source_and_lineage_assertions": 14312,
+  "fresh_reproduction_field_assertions": 84697,
+  "methods": 36,
+  "sources": 34,
+  "exact_evidence_rows": 14322,
+  "comparison_views": 27,
+  "payload_sha256": "da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d",
+  "scope": "Historical field lineage and fresh-result reproduction; no new-month or operational acceptance."
+}
