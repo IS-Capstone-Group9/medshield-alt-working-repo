@@ -63,16 +63,22 @@ export function parseFullModelReview(raw: string): OutcomesPayload {
   }
   return p
 }
+/** The stored payload is immutable (VERSION AS OF 0, SHA-256 bound), so it is fetched once per process; history and Gold controls are still checked on every request. */
+let storedPayload: Promise<ReturnType<typeof parseFullModelReview>> | null = null
+function readStoredModelReview(execute: typeof executeDatabricksStatement) {
+  storedPayload ??= execute(`SELECT payload_sha256,payload_json FROM ${MODEL_REVIEW_BINDING.table} VERSION AS OF 0`, {rowLimit: 2, timeoutMs: 120_000}).then(stored => {
+    requireValue(stored.rows.length === 1 && stored.rows[0].payload_sha256 === MODEL_REVIEW_BINDING.sha256)
+    return parseFullModelReview(String(stored.rows[0].payload_json))
+  })
+  storedPayload.catch(() => { storedPayload = null })
+  return storedPayload
+}
+export function resetFullModelReviewCache() { storedPayload = null }
 export async function readFullModelReview(execute = executeDatabricksStatement) {
-  const release = await readOriginalItemizedRelease(execute)
-  const [stored, history, controls] = await Promise.all([
-    execute(`SELECT payload_sha256,payload_json FROM ${MODEL_REVIEW_BINDING.table} VERSION AS OF 0`, {rowLimit: 2}),
-    execute(`DESCRIBE HISTORY ${MODEL_REVIEW_BINDING.table} LIMIT 1`, {rowLimit: 1}),
-    execute(researchOutcomeControlsSql(release), {rowLimit: 2000}),
-  ])
-  requireValue(stored.rows.length === 1 && stored.rows[0].payload_sha256 === MODEL_REVIEW_BINDING.sha256
-    && history.rows.length === 1 && history.rows[0].version === '0')
-  const p = parseFullModelReview(String(stored.rows[0].payload_json))
+  const [release, p, history] = await Promise.all([readOriginalItemizedRelease(execute), readStoredModelReview(execute),
+    execute(`DESCRIBE HISTORY ${MODEL_REVIEW_BINDING.table} LIMIT 1`, {rowLimit: 1})])
+  requireValue(history.rows.length === 1 && history.rows[0].version === '0')
+  const controls = await execute(researchOutcomeControlsSql(release), {rowLimit: 2000})
   validateResearchGold(p, release, controls.rows)
   return {...p, binding: {table: MODEL_REVIEW_BINDING.table, version: 0, payload_sha256: MODEL_REVIEW_BINDING.sha256, current_gold_reconciled: true}}
 }
