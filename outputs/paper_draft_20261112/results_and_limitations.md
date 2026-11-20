@@ -155,6 +155,14 @@ total and routine sales, inside the pre-registered 70–90% band, with quarterly
 (mean width 91% of the routine forecast), which states the uncertainty honestly. Quarterly ranges are therefore used for
 budgeting, and mean_6 stays the monthly reference.
 
+A further pre-registered test asked how much history the forecast should use (`outputs/forecast_history_window_20261120/`).
+Averages from a fixed start year (2017 to 2023) recorded 49–54% routine WAPE on the holdout against 32.7% for mean_6;
+rolling windows of 3, 6 and 9 months scored 32.5–33.0% and longer ones 35.8–55.5%; Holt-Winters trained from 2020 to 2023
+scored 40.6–47.1%. Selected on 2022–2023, the average from 2020 looked best (43.8%) but failed on 2024–2026 (51.3%):
+long history helped before growth began and hurt after. Short windows are therefore the right design, and mean_6 stays.
+For the quarterly range, calibrating on all quarters since 2017 gave the same 8-of-11 coverage as later start years with
+the narrowest range, so the registered setting is kept.
+
 A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
 would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
 total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;

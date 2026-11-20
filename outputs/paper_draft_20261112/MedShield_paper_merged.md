@@ -284,6 +284,14 @@ total and routine sales, inside the pre-registered 70–90% band, with quarterly
 (mean width 91% of the routine forecast), which states the uncertainty honestly. Quarterly ranges are therefore used for
 budgeting, and mean_6 stays the monthly reference.
 
+A further pre-registered test asked how much history the forecast should use (`outputs/forecast_history_window_20261120/`).
+Averages from a fixed start year (2017 to 2023) recorded 49–54% routine WAPE on the holdout against 32.7% for mean_6;
+rolling windows of 3, 6 and 9 months scored 32.5–33.0% and longer ones 35.8–55.5%; Holt-Winters trained from 2020 to 2023
+scored 40.6–47.1%. Selected on 2022–2023, the average from 2020 looked best (43.8%) but failed on 2024–2026 (51.3%):
+long history helped before growth began and hurt after. Short windows are therefore the right design, and mean_6 stays.
+For the quarterly range, calibrating on all quarters since 2017 gave the same 8-of-11 coverage as later start years with
+the narrowest range, so the registered setting is kept.
+
 A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
 would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
 total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
@@ -509,7 +517,7 @@ inspected, so these results are not registered evidence.
 |---|---|---|---|
 | Descriptive | Family ABC–XYZ | Passed (A-X value kept 82% vs 60% for random groupings) | Product classes (candidate) |
 | Descriptive | Pareto concentration | Share steady; family ranking not steady (exploratory) | Context only |
-| Descriptive | Syntetos–Boylan demand classes | Families: failed stability rule (50%). Active ingredients: passed (79.1% of value kept) | Planning reading per ingredient (candidate) |
+| Descriptive | Syntetos–Boylan demand classes | Failed stability rule (exploratory) | Context only |
 | Diagnostic | Routine vs large-order decomposition | Document size explains 77% of variation in log monthly sales | Main error explanation |
 | Diagnostic | Level-shift detection | Shift significant, timing unstable (exploratory) | Context only |
 | Diagnostic | Disease and rainfall signals | No association after trend removal | Negative result |
@@ -534,19 +542,6 @@ stable view of the product range, because its pass rule measures value retained 
 periods were 15 smooth, 10 erratic, 34 intermittent and 53 lumpy. Only 50% kept their class from 2020–2022 (rule: 60%),
 so the classes describe the product range but cannot assign forecasting methods. The dominance of lumpy and
 intermittent demand is consistent with the failure of every challenger in Section 4.2.
-
-Repeated at the active-ingredient level from catalog v2 (Section 4.5), the pattern held. Under rules fixed before the
-run, classes were set on October 2022–September 2024 and checked on October 2024–September 2026 for the 227 medicine
-ingredients with a resolved generic (71.7% of sales value in those months). Ingredients holding 79.1% of routine sales
-value kept their pattern, against 58.6% for product labels on the same rows (rule: at least 60% and better than labels).
-Counted by ingredient rather than by value, the share was 61.7%, no better than labels (63.3%). The claim is therefore
-that high-value ingredients behave consistently, not that every ingredient does. Which ingredients form the A class did
-not hold: only 55.7% of the 2024–2026 A-class value came from ingredients that were A in 2022–2024 (rule: 70%), so the
-value class must be refreshed each period. The pattern also separates forecast trust into two tiers. The six-month mean
-erred by 50.4% (WAPE) on smooth ingredients and by 88.5–119.0% on erratic, intermittent and lumpy ones. The
-pre-registered strict ordering failed only because intermittent scored worse than lumpy. In the later window,
-ingredients led by large orders held 58.7% of medicine sales and smooth ingredients 5.4%. The dashboard shows a planning
-reading for each ingredient on this basis (decision 024); the readings are candidates, not stock rules.
 
 **Seasonality.** Seasonal naive forecasting scored 68.6% WAPE against 49.7% for mean_6, so month-of-year patterns are
 too weak to forecast from.
