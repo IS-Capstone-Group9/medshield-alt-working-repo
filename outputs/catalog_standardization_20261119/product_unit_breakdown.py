@@ -60,6 +60,32 @@ for p in periods:
                  'price_per_recorded_unit_php': f'{min(p["_prices"]):,.0f}' if len(ys) == 1 else f'{min(p["_prices"]):,.0f}–{max(p["_prices"]):,.0f}',
                  'estimate': p['estimate'], 'pieces_per_recorded_unit': p['pieces_per_unit'], 'confidence': conf,
                  'recorded_quantity': round(q), 'estimated_pieces': round(q * float(p['pieces_per_unit'])) if p['pieces_per_unit'] else '', 'net_php': round(n)})
+# Merge (20 Nov 2026, rule fixed before viewing): a standard product with 'strength not stated' joins the single product
+# with the same generic and a stated strength (same form, or either form not stated); with several candidates it joins
+# only if exactly one has a median price per piece within 1.5x of its own. Then the same for 'form not stated' (same
+# generic and strength, one product with a stated form). Merges are listed in standard_label_merges.csv.
+def _ppp(lab):
+    v = sorted(float(r['net_php']) / float(r['estimated_pieces']) for r in rows if r['standard_product_label'] == lab and r['estimated_pieces'] not in ('', 0, '0') and float(r['net_php']) > 0)
+    return v[len(v) // 2] if v else None
+def _parts(l): g, s, f = l.split(' | '); return g, s, f
+merges = {}
+for field in ('strength', 'form'):
+    labels = sorted({r['standard_product_label'] for r in rows})
+    for lab in labels:
+        g, s, f = _parts(lab)
+        if field == 'strength' and s != 'strength not stated': continue
+        if field == 'form' and (f != 'form not stated' or s == 'strength not stated'): continue
+        if field == 'strength': cands = [l for l in labels if l != lab and _parts(l)[0] == g and _parts(l)[1] != 'strength not stated' and (f == 'form not stated' or _parts(l)[2] in (f, 'form not stated'))]
+        else: cands = [l for l in labels if l != lab and _parts(l)[0] == g and _parts(l)[1] == s and _parts(l)[2] != 'form not stated']
+        if len(cands) > 1:
+            me = _ppp(lab); close = [l for l in cands if me and _ppp(l) and max(me, _ppp(l)) / min(me, _ppp(l)) <= 1.5]
+            cands = close
+        if len(cands) == 1:
+            merges[lab] = cands[0]
+            for r in rows:
+                if r['standard_product_label'] == lab: r['standard_product_label'] = cands[0]
+with open(H / 'standard_label_merges.csv', 'w', newline='', encoding='utf-8') as f:
+    w = csv.writer(f); w.writerow(['merged_label', 'into_label']); w.writerows(sorted(merges.items()))
 rows.sort(key=lambda r: (r['standard_product_label'], r['recorded_label'], r['years']))
 with open(H / 'product_unit_breakdown.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
@@ -74,7 +100,7 @@ std = sorted(({'standard_product_label': k, 'recorded_labels': len(v['labels']),
 with open(H / 'standard_products.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(std[0])); w.writeheader(); w.writerows(std)
 tot = sum(r['net_php'] for r in std)
-summary = {'recorded_labels': len(by_label), 'standard_products': len(std), 'breakdown_periods': len(rows),
+summary = {'recorded_labels': len(by_label), 'standard_products': len(std), 'labels_merged': len(merges), 'breakdown_periods': len(rows),
            'standard_products_with_several_labels': sum(r['recorded_labels'] > 1 for r in std),
            'standard_products_billed_more_than_one_way': sum(len([u for u in r['billing_units_seen'].split('; ') if u != 'undetermined']) > 1 for r in std),
            'value_with_determined_unit_pct': round(100 * sum(r['net_php'] * r['value_with_determined_unit_pct'] / 100 for r in std) / tot, 1),
