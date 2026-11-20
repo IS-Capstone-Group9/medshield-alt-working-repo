@@ -135,6 +135,14 @@ total and routine sales, inside the pre-registered 70–90% band, with quarterly
 (mean width 91% of the routine forecast), which states the uncertainty honestly. Quarterly ranges are therefore used for
 budgeting, and mean_6 stays the monthly reference.
 
+A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
+would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
+total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
+the growth-adjusted mean 36.3% (−19.4%), the 12-month mean 46.0% and seasonal naive 44.4%. On total sales mean_6
+recorded 54.7% with −46.5% bias, because large orders grew faster still. No candidate met the rule. The quarterly 80%
+range held two of the three 2026 quarters. A plan made from 2025 history alone would have under-budgeted 2026 by about a
+quarter for routine sales and by nearly half including large orders.
+
 ## 4.4 The source of error: large institutional orders
 
 A decomposition of monthly variance showed that document size, not document count, explains 77% of the variation in
@@ -201,8 +209,10 @@ eligible net sales with a known province rose from 18.1% to 93.6%; Quezon holds 
 was then standardized to international non-proprietary names (INN), strength, dosage form and WHO ATC class. The 200
 unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
 public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
-to 74.0%, and 60.4% has an ATC class. The researched names are candidates for client review, and the billed unit (piece
-or pack) is estimated from price, not verified. These changes regroup sales but leave company totals unchanged, and
+to 74.0%, and 60.4% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
+generic. The billed unit (piece or pack) is estimated from price, not verified: it is determined for 50.9% of sales
+value, and one-month-ahead estimates of pieces for the top 20 ingredients in 2026 erred by 64–135%, far above peso
+forecasts. These changes regroup sales but leave company totals unchanged, and
 every earlier forecast result reproduced exactly.
 
 ## 4.6 The largest accuracy gain: day-level data
@@ -334,14 +344,16 @@ to a small routine base.
    were 18% less accurate than peso forecasts. Billed units in the standardized catalog are estimated from price and
    await client confirmation. Results are not purchase quantities.
 4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded. A province is known for
-   93.6% of eligible itemized sales after decisions 021–022; the office, PPE, supplies and pharmacy lines keep no stated
-   place.
+   93.6% of eligible itemized sales after decisions 021–022. The office, PPE, supplies and pharmacy lines keep no stated
+   place; a product-mix estimate (office accounts closest to Batangas, the others to Quezon) rests on weak evidence and
+   is not used in province results. The sales records carry no award or tender date, so large orders can be listed by
+   delivery month, buyer type and value only.
 5. **External signals.** Rainfall and temperature precede disease (Section 4.11.5), but disease does not move sales:
    the territory-matched Quezon test (80% of sales, 100 months) found no supported link (largest ρ +0.10 after Holm
    correction, all p ≥ 0.73). Disease and weather therefore inform planning, not forecasts (decision 017).
 6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
-   AI-assisted review, and 74.0% of sales now carries a standardized generic, but 65 generic names are inferred from
-   label text, 45 are unresolved, and confirmation by the client's catalog owner remains outstanding.
+   AI-assisted review, and 74.0% of sales now carries a standardized generic name, verified on 20 November 2026; 933
+   labels have no identified generic.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
    current batch upload process does not provide.
 
