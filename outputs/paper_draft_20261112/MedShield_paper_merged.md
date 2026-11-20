@@ -292,6 +292,17 @@ long history helped before growth began and hurt after. Short windows are theref
 For the quarterly range, calibrating on all quarters since 2017 gave the same 8-of-11 coverage as later start years with
 the narrowest range, so the registered setting is kept.
 
+The remaining model families were then tested in one pre-registered study (`outputs/forecast_untested_models_20261120/`):
+pooled LightGBM across 299 ingredient series, an N-BEATS-style network and a DeepAR-style LSTM trained on all recorded
+months since 2017 (windows spanning unrecorded months skipped), the pre-trained Chronos-Bolt and TimesFM 2.5 models,
+hierarchical WLS reconciliation and an ensemble. None beat mean_6 on routine sales (32.7%): TimesFM 36.5%, Chronos 38.1%,
+ensemble 38.1%, DeepAR-style LSTM 39.1%, hierarchical 53.5%, pooled LightGBM 56.5% and N-BEATS-style 63.3%. The candidate
+selected on 2022–2023 (hierarchical, 43.4%) failed on 2024–2026. The pooled and bottom-up models under-forecast by about
+half (bias −50% to −56%) because they forecast each existing ingredient and cannot anticipate products that did not yet
+exist, which supplied much of the 2025–2026 growth. Monthly 80% ranges passed: conformal around mean_6 covered 81.8%
+(routine) and 84.8% (total) of test months, Chronos and the LSTM 75.8% (routine), all wide. Every sales-history model
+family has now been tested; none replaces mean_6.
+
 A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
 would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
 total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
