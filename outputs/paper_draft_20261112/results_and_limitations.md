@@ -192,6 +192,17 @@ notices published in a month moved with MedShield's large government deliveries 
 p = 0.026 across four lags; about 0.10 allowing for all sixteen reported tests), with an opposite-signed neighbouring lag
 that can arise from differencing. This is recorded as a candidate signal to confirm on future months, not a finding.
 
+Three further pre-registered tests asked whether the public data improves forecasting, analytics or prescriptive
+outputs (retrospective, on months already examined). Adding last month's bid-notice value to mean_6 did not improve the
+one-month total-sales forecast (45.9% against 45.4% WAPE, January 2025 to July 2026) or large government deliveries (62.5%
+against 63.0%; bias worse), so the candidate bid signal does not translate into a better forecast. The public procurement
+calendar did not match MedShield's government sales calendar month by month (ρ +0.01, p = 0.48): both put about 15% of
+the year in November–December, but public awards nearly stop in January (0.7%) while MedShield's government sales do not
+(6.7%), consistent with deliveries against earlier contracts. As an opportunity list, ingredients bought by Quezon
+agencies in 2023–2024 but not sold by MedShield then were not more likely to be sold by MedShield in 2025–2026 (9 of 18,
+50%, against 38 of 83, 46%; Fisher p = 0.47). PhilGEPS therefore informs market context (size, buyers, a roughly 5% share)
+but improves none of the tested outputs.
+
 A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
 would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
 total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;

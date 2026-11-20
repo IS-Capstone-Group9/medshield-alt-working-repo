@@ -1,0 +1,132 @@
+{
+  "rules_sha256": "03284fbc7b650f0b21f0a180bec89bbb4bb1451f78b731cfe6833562d541997b",
+  "T1_forecasting": {
+    "total": {
+      "test_months": 19,
+      "REF": {
+        "development": {
+          "wape_pct": 62.536140323293566,
+          "bias_pct": 39.33444532712631
+        },
+        "test": {
+          "wape_pct": 45.35912460685545,
+          "bias_pct": -27.62264368116641
+        }
+      },
+      "BID": {
+        "development": {
+          "wape_pct": 66.5052418209816,
+          "bias_pct": 55.74059279038581
+        },
+        "test": {
+          "wape_pct": 45.94373459582857,
+          "bias_pct": -28.94693488250416
+        }
+      },
+      "beta_last": 0.006854915028620893,
+      "bootstrap_90pct_php": [
+        -10407.327772390881,
+        131845.44852857268
+      ],
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "PASS": false
+    },
+    "large_government": {
+      "test_months": 19,
+      "REF": {
+        "development": {
+          "wape_pct": 100.0,
+          "bias_pct": -100.0
+        },
+        "test": {
+          "wape_pct": 63.01085479723021,
+          "bias_pct": -34.86565332442309
+        }
+      },
+      "BID": {
+        "development": {
+          "wape_pct": 129.29245426047865,
+          "bias_pct": -67.04751999155874
+        },
+        "test": {
+          "wape_pct": 62.51343156840715,
+          "bias_pct": -38.50180195634503
+        }
+      },
+      "beta_last": 0.015472027613473978,
+      "bootstrap_90pct_php": [
+        -102283.72209001983,
+        37470.92670857894
+      ],
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": true
+      },
+      "PASS": false
+    }
+  },
+  "T2_calendar": {
+    "rho": 0.013986013986013986,
+    "p_one_sided": 0.48435156484351566,
+    "PASS": false,
+    "public_awards_nov_dec_share_pct": 15.16122568801386,
+    "medshield_government_nov_dec_share_pct": 14.998176157540634,
+    "public_awards_january_share_pct": 0.7308947488170268,
+    "medshield_government_january_share_pct": 6.6728225657464035,
+    "monthly_profiles_php": {
+      "public_awards": [
+        2484889.6666666665,
+        17057108.11,
+        25301358.37,
+        34529350.21,
+        100518917.96333335,
+        23508565.716666665,
+        26285668.146666665,
+        18928536.276666667,
+        29775699.12666667,
+        10044040.003333334,
+        26299297.956666663,
+        25245706.44666667
+      ],
+      "medshield_government": [
+        1876025.1333333335,
+        6473501.739999999,
+        528547.0066666667,
+        427721.3333333333,
+        4169488.1666666665,
+        3785300.2900000005,
+        1358910.0,
+        1282315.1666666667,
+        3521545.346666666,
+        474412.6666666667,
+        1466018.58,
+        2750631.143333333
+      ]
+    }
+  },
+  "T3_opportunity_list": {
+    "universe_ingredients": 101,
+    "publicly_bought": {
+      "sold_later": 9,
+      "not_sold": 9,
+      "net_2025_2026_php": 865790.5
+    },
+    "not_publicly_bought": {
+      "sold_later": 38,
+      "not_sold": 45,
+      "net_2025_2026_php": 5381337.83
+    },
+    "share_sold_later_pct": {
+      "publicly_bought": 50.0,
+      "not_publicly_bought": 45.78313253012048
+    },
+    "fisher_p_one_sided": 0.47279173885712916,
+    "PASS": false
+  },
+  "forecast_approved": false
+}
