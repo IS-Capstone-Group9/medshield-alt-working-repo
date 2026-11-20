@@ -108,6 +108,33 @@ boosting), no method met the pre-registered rule against the six-month mean (mea
 WAPE with −10.8% bias. Accuracy is much higher in the CALABARZON regional series (24.9–31.7% WAPE), where sales are less
 dominated by single large orders.
 
+### 4.3.1 Later confirmatory tests on the 2024–2026 holdout
+
+Six further methods were pre-registered against mean_6 on the same 33 one-month-ahead targets (January 2024 to
+September 2026), where mean_6 scores 41.8% WAPE on total sales and 32.7% on routine sales (large documents removed),
+with biases of −24.2% and −20.0%. Each followed the standard rule in Section 4.1.
+
+| Method | Target | WAPE | Bias | Result |
+|---|---|---|---|---|
+| Prophet | Total / routine | 65.6% / 52.6% | −31.8% / −22.0% | Failed |
+| Prophet with Quezon rainfall, dengue, leptospirosis and ENSO (lag 1) | Total / routine | 63.6% / 53.7% | −39.5% / −29.9% | Failed |
+| Bottom-up: sum of family expected sales from the top-family model | Routine | 34.6% | −28.6% | Failed |
+| Growth-adjusted mean_6 (year-on-year ratio, clipped 0.80–1.25, power 3.5/12) | Routine | 32.7% | −17.9% | Failed |
+| Same, full yearly ratio (reported only) | Routine | 35.1% | −11.4% | Not eligible |
+| Units per generic, renamed labels merged (seven generics) | Units | mean_6 82.8%; no model passed | — | Failed |
+
+Adding external signals made Prophet worse, and the growth correction reduced the under-forecast without reducing error:
+months with large institutional orders, not a steady lag behind growth, explain the bias (single months were missed by
+−71% in September 2025 and +146% in January 2026). Missing months are not a factor: months with fewer than 50 eligible
+lines occur only in 2017 (eight), 2018 (two) and 2019 (three), so every holdout target and every mean_6 window is fully
+observed.
+
+One forecast output passed. A quarterly forecast (three times the six-month mean) with an 80% range taken from the 10th
+and 90th percentiles of earlier quarterly errors contained the actual value in 8 of 11 test quarters (72.7%) for both
+total and routine sales, inside the pre-registered 70–90% band, with quarterly routine WAPE of 32.0%. The range is wide
+(mean width 91% of the routine forecast), which states the uncertainty honestly. Quarterly ranges are therefore used for
+budgeting, and mean_6 stays the monthly reference.
+
 ## 4.4 The source of error: large institutional orders
 
 A decomposition of monthly variance showed that document size, not document count, explains 77% of the variation in
@@ -167,6 +194,16 @@ although TSB still did not beat mean_6.
 
 The 2025 family ABC–XYZ classification shows why total sales resist forecasting: 91 high-value families with erratic
 monthly sales carry 72.8% of net sales, while only 8 steady high-value families (3.4%) suit automatic reorder rules.
+
+Two client confirmations later improved coverage. Government and Hospital sales were confirmed as Quezon Province for
+every year (decision 021), and the business-line and route labels were given their meanings (decision 022). The share of
+eligible net sales with a known province rose from 18.1% to 93.6%; Quezon holds 98.1% of 2026 sales. The product catalog
+was then standardized to international non-proprietary names (INN), strength, dosage form and WHO ATC class. The 200
+unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
+public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
+to 74.0%, and 60.4% has an ATC class. The researched names are candidates for client review, and the billed unit (piece
+or pack) is estimated from price, not verified. These changes regroup sales but leave company totals unchanged, and
+every earlier forecast result reproduced exactly.
 
 ## 4.6 The largest accuracy gain: day-level data
 
@@ -231,7 +268,8 @@ Gains over mean_6 were modest:
 | Budgeting (bias focus) | Growth-adjusted 6-month mean | 51.2% | +0.4% | 49.4% (−11.9% bias) |
 
 ETS, Theta, trend extrapolation and automatic method selection added little or increased bias. These figures are
-exploratory; the blend and the growth-adjusted mean are queued for confirmation on new months.
+exploratory. The growth-adjusted mean was later tested confirmatorily on routine sales and failed (Section 4.3.1); the
+blend remains queued for confirmation on new months.
 
 ## 4.8 Model selection
 
@@ -290,15 +328,20 @@ to a small routine base.
    sales after September 2026 were available, so prospective accuracy is unmeasured.
 2. **Accuracy target not reached.** No forecast reached the 10–15% error target. The ceiling is structural: erratic
    institutional orders dominate revenue, and the client could not share its order and tender pipeline because it is
-   commercially sensitive.
+   commercially sensitive. Six later methods, including Prophet with external signals and a growth correction, also
+   failed (Section 4.3.1). Quarterly ranges are the one passed forecast output.
 3. **Pesos, not medicine units.** Recorded quantities exist but their pack and unit meaning is unverified; unit forecasts
-   were 18% less accurate than peso forecasts. Results are not purchase quantities.
-4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded, and only 18.1% of net sales
-   carries a confirmed delivery territory, which limits regional and disease-signal analysis.
-5. **External signals.** Disease incidence (DII) and rainfall severity (RSI) showed no significant association with
-   detrended monthly sales; DOH territory mappings remain pending approval.
-6. **Family mapping not expert-validated.** The mapping passed a statistical null test and an AI-assisted review, but
-   confirmation by the client's catalog owner and generic-name linkage remain outstanding.
+   were 18% less accurate than peso forecasts. Billed units in the standardized catalog are estimated from price and
+   await client confirmation. Results are not purchase quantities.
+4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded. A province is known for
+   93.6% of eligible itemized sales after decisions 021–022; the office, PPE, supplies and pharmacy lines keep no stated
+   place.
+5. **External signals.** Rainfall and temperature precede disease (Section 4.11.5), but disease does not move sales:
+   the territory-matched Quezon test (80% of sales, 100 months) found no supported link (largest ρ +0.10 after Holm
+   correction, all p ≥ 0.73). Disease and weather therefore inform planning, not forecasts (decision 017).
+6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
+   AI-assisted review, and 74.0% of sales now carries a standardized generic, but 65 generic names are inferred from
+   label text, 45 are unresolved, and confirmation by the client's catalog owner remains outstanding.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
    current batch upload process does not provide.
 
