@@ -303,6 +303,17 @@ exist, which supplied much of the 2025–2026 growth. Monthly 80% ranges passed:
 (routine) and 84.8% (total) of test months, Chronos and the LSTM 75.8% (routine), all wide. Every sales-history model
 family has now been tested; none replaces mean_6.
 
+Public procurement records were then tested as an advance signal for large orders. PhilGEPS open-data exports for
+2024–2025 (eight quarterly files, about 3.4 million line items nationally) yielded 1,513 Quezon medicine and
+medical-supply line items in 1,090 awards (`outputs/philgeps_20261120/`; buyers coded, supplier names dropped). A
+pre-registered test compared the monthly value of Quezon medicine awards with MedShield's large government deliveries,
+February 2024 to August 2025, at leads of zero to three months, on month-to-month changes. No lead was supported (largest
+ρ +0.31 at the same month, Holm-adjusted p = 0.41; one- to three-month leads ρ −0.26 to +0.22). MedShield's government
+sales in the window equalled about 4.8% of the value awarded (₱25.2M against ₱521.6M), and large government deliveries
+occurred in only 7 of the 19 months, so the province's total awards mostly reflect other suppliers' contracts. Aggregate
+public awards therefore do not time MedShield's large orders; the supplier's own dated order log remains the input that
+could. The test had low power (18 paired months).
+
 A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
 would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
 total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
