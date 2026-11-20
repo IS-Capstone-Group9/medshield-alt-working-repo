@@ -1,0 +1,30 @@
+{
+  "itemized_documents": 260,
+  "itemized_php": 250351439.17999998,
+  "contract_summaries": 352,
+  "contract_php": 118330249.95,
+  "by_buyer_type": {
+    "hospital": {
+      "n": 88,
+      "php": 93948728.71999998
+    },
+    "private_accounts": {
+      "n": 8,
+      "php": 6570408.5
+    },
+    "government": {
+      "n": 154,
+      "php": 142992892.23000002
+    },
+    "business_line_ppe": {
+      "n": 9,
+      "php": 6240909.73
+    },
+    "business_line_supplies": {
+      "n": 1,
+      "php": 598500
+    }
+  },
+  "documents_spanning_several_months": 0,
+  "award_date_available": false
+}

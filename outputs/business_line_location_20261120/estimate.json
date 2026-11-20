@@ -1,0 +1,552 @@
+{
+ "ADMIN": {
+  "estimated_province": "Batangas",
+  "share_of_value_pct": 70.0,
+  "mean_cosine_top": 0.155,
+  "mean_cosine_runner_up": 0.073,
+  "strength": "weak",
+  "by_year": [
+   {
+    "year": "2017",
+    "value_php": 953302,
+    "top": [
+     [
+      "Marinduque",
+      0.291
+     ],
+     [
+      "Camarines Norte",
+      0.247
+     ],
+     [
+      "Cavite",
+      0.171
+     ]
+    ]
+   },
+   {
+    "year": "2018",
+    "value_php": 1837234,
+    "top": [
+     [
+      "Quezon",
+      0.083
+     ],
+     [
+      "Batangas",
+      0.036
+     ],
+     [
+      "Albay",
+      0.031
+     ]
+    ]
+   },
+   {
+    "year": "2019",
+    "value_php": 2461630,
+    "top": [
+     [
+      "Marinduque",
+      0.11
+     ],
+     [
+      "Quezon",
+      0.085
+     ],
+     [
+      "Cavite",
+      0.062
+     ]
+    ]
+   },
+   {
+    "year": "2020",
+    "value_php": 2530970,
+    "top": [
+     [
+      "Batangas",
+      0.18
+     ],
+     [
+      "Quezon",
+      0.13
+     ],
+     [
+      "Camarines Sur",
+      0.071
+     ]
+    ]
+   },
+   {
+    "year": "2021",
+    "value_php": 1948437,
+    "top": [
+     [
+      "Batangas",
+      0.104
+     ],
+     [
+      "Camarines Sur",
+      0.06
+     ],
+     [
+      "Quezon",
+      0.057
+     ]
+    ]
+   },
+   {
+    "year": "2022",
+    "value_php": 2362291,
+    "top": [
+     [
+      "Batangas",
+      0.083
+     ],
+     [
+      "Cavite",
+      0.062
+     ],
+     [
+      "Quezon",
+      0.053
+     ]
+    ]
+   },
+   {
+    "year": "2024",
+    "value_php": 2293642,
+    "top": [
+     [
+      "Batangas",
+      0.108
+     ],
+     [
+      "Marinduque",
+      0.103
+     ],
+     [
+      "Quezon",
+      0.059
+     ]
+    ]
+   },
+   {
+    "year": "2025",
+    "value_php": 2011642,
+    "top": [
+     [
+      "Batangas",
+      0.254
+     ],
+     [
+      "Marinduque",
+      0.078
+     ],
+     [
+      "Quezon",
+      0.02
+     ]
+    ]
+   },
+   {
+    "year": "2026",
+    "value_php": 1101852,
+    "top": [
+     [
+      "Batangas",
+      0.203
+     ],
+     [
+      "Quezon",
+      0.003
+     ]
+    ]
+   }
+  ],
+  "status": "estimated from product mix; not a confirmed delivery place"
+ },
+ "EQUIPMENT": {
+  "estimated_province": "Quezon",
+  "share_of_value_pct": 100.0,
+  "mean_cosine_top": 0.015,
+  "mean_cosine_runner_up": 0.002,
+  "strength": "weak",
+  "by_year": [
+   {
+    "year": "2019",
+    "value_php": 763000,
+    "top": [
+     [
+      "Quezon",
+      0.0
+     ],
+     [
+      "Marinduque",
+      0.0
+     ],
+     [
+      "Laguna",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2020",
+    "value_php": 736600,
+    "top": [
+     [
+      "Quezon",
+      0.013
+     ],
+     [
+      "Marinduque",
+      0.0
+     ],
+     [
+      "Laguna",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2021",
+    "value_php": 12778110,
+    "top": [
+     [
+      "Quezon",
+      0.049
+     ],
+     [
+      "Laguna",
+      0.008
+     ],
+     [
+      "Marinduque",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2022",
+    "value_php": 31200,
+    "top": [
+     [
+      "Quezon",
+      0.011
+     ],
+     [
+      "Marinduque",
+      0.0
+     ],
+     [
+      "Laguna",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2023",
+    "value_php": 166350,
+    "top": [
+     [
+      "Quezon",
+      0.0
+     ],
+     [
+      "Marinduque",
+      0.0
+     ],
+     [
+      "Laguna",
+      0.0
+     ]
+    ]
+   }
+  ],
+  "status": "estimated from product mix; not a confirmed delivery place"
+ },
+ "SUPPLIES": {
+  "estimated_province": "Quezon",
+  "share_of_value_pct": 88.3,
+  "mean_cosine_top": 0.022,
+  "mean_cosine_runner_up": 0.003,
+  "strength": "weak",
+  "by_year": [
+   {
+    "year": "2017",
+    "value_php": 10690,
+    "top": [
+     [
+      "Camarines Sur",
+      0.45
+     ],
+     [
+      "Marinduque",
+      0.082
+     ],
+     [
+      "Camarines Norte",
+      0.078
+     ]
+    ]
+   },
+   {
+    "year": "2019",
+    "value_php": 1763936,
+    "top": [
+     [
+      "Quezon",
+      0.005
+     ],
+     [
+      "Camarines Sur",
+      0.004
+     ],
+     [
+      "Laguna",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2020",
+    "value_php": 754310,
+    "top": [
+     [
+      "Quezon",
+      0.016
+     ],
+     [
+      "Marinduque",
+      0.0
+     ],
+     [
+      "Laguna",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2021",
+    "value_php": 564650,
+    "top": [
+     [
+      "Marinduque",
+      0.052
+     ],
+     [
+      "Quezon",
+      0.015
+     ],
+     [
+      "Batangas",
+      0.002
+     ]
+    ]
+   },
+   {
+    "year": "2022",
+    "value_php": 1574330,
+    "top": [
+     [
+      "Quezon",
+      0.013
+     ],
+     [
+      "Cavite",
+      0.002
+     ],
+     [
+      "Marinduque",
+      0.001
+     ]
+    ]
+   },
+   {
+    "year": "2023",
+    "value_php": 263542,
+    "top": [
+     [
+      "Quezon",
+      0.054
+     ],
+     [
+      "Batangas",
+      0.007
+     ],
+     [
+      "Marinduque",
+      0.003
+     ]
+    ]
+   }
+  ],
+  "status": "estimated from product mix; not a confirmed delivery place"
+ },
+ "SUPPLIES AND EQUIPMENT": {
+  "estimated_province": "Quezon",
+  "share_of_value_pct": 100.0,
+  "mean_cosine_top": 0.0,
+  "mean_cosine_runner_up": 0.0,
+  "strength": "weak",
+  "by_year": [
+   {
+    "year": "2018",
+    "value_php": 1429604,
+    "top": [
+     [
+      "Quezon",
+      0.0
+     ],
+     [
+      "Laguna",
+      0.0
+     ],
+     [
+      "Cavite",
+      0.0
+     ]
+    ]
+   }
+  ],
+  "status": "estimated from product mix; not a confirmed delivery place"
+ },
+ "PHARMA": {
+  "estimated_province": "Camarines Norte",
+  "share_of_value_pct": 42.6,
+  "mean_cosine_top": 0.053,
+  "mean_cosine_runner_up": 0.011,
+  "strength": "weak",
+  "by_year": [
+   {
+    "year": "2017",
+    "value_php": 62100,
+    "top": [
+     [
+      "Camarines Sur",
+      0.406
+     ],
+     [
+      "Cavite",
+      0.136
+     ],
+     [
+      "Camarines Norte",
+      0.112
+     ]
+    ]
+   },
+   {
+    "year": "2019",
+    "value_php": 211025,
+    "top": [
+     [
+      "Camarines Norte",
+      0.012
+     ],
+     [
+      "Laguna",
+      0.005
+     ],
+     [
+      "Quezon",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2020",
+    "value_php": 271400,
+    "top": [
+     [
+      "Camarines Norte",
+      0.094
+     ],
+     [
+      "Quezon",
+      0.017
+     ],
+     [
+      "Marinduque",
+      0.0
+     ]
+    ]
+   },
+   {
+    "year": "2021",
+    "value_php": 42925,
+    "top": [
+     [
+      "Cavite",
+      0.01
+     ],
+     [
+      "Quezon",
+      0.007
+     ],
+     [
+      "Camarines Norte",
+      0.001
+     ]
+    ]
+   },
+   {
+    "year": "2022",
+    "value_php": 200775,
+    "top": [
+     [
+      "Quezon",
+      0.023
+     ],
+     [
+      "Cavite",
+      0.019
+     ],
+     [
+      "Camarines Sur",
+      0.004
+     ]
+    ]
+   },
+   {
+    "year": "2023",
+    "value_php": 327655,
+    "top": [
+     [
+      "Laguna",
+      0.164
+     ],
+     [
+      "Quezon",
+      0.038
+     ],
+     [
+      "Batangas",
+      0.007
+     ]
+    ]
+   },
+   {
+    "year": "2024",
+    "value_php": 16800,
+    "top": [
+     [
+      "Quezon",
+      0.009
+     ],
+     [
+      "Batangas",
+      0.005
+     ],
+     [
+      "Marinduque",
+      0.0
+     ]
+    ]
+   }
+  ],
+  "status": "estimated from product mix; not a confirmed delivery place"
+ }
+}
