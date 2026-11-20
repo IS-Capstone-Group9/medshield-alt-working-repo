@@ -922,6 +922,14 @@ The completed source-bound diagnosis found that September 2025, July 2026, Septe
 
 Adrian reported on 19 November 2026 that October 2026 sales can no longer be obtained, replacing the earlier availability expectation. Retained history ends September 2026; missing October observations are not actual zeros. No later accepted month or prospective accuracy confirmation is available. Historical source-entry vintages remain unverified, and general user confirmation of sales/month/coverage does not constitute an independent source audit. The dashboard research summary preserves nine matched method comparisons, all adaptation settings, monthly errors and reconciled buyer/product contributions with provenance-bearing CSV exports. No new fitting, model activation, business/adviser acceptance, original-objective credit or procurement authority follows from this synthesis. [E64]
 
+### 4.0.29 Growth adjustment, quarterly ranges, missing months and data scope — 20 November 2026
+
+Mean_6 under-forecast routine sales in 19 of the 33 assessment months (normalized bias −20.0%) while sales grew. A growth-adjusted mean_6 was therefore fixed before its first run (rules SHA-256 `580245a6…`, committed before execution): the six-month mean multiplied by the year-on-year level ratio, clipped to 0.80–1.25 and raised to the power 3.5/12. On the same 33 routine targets it recorded WAPE 32.7% (equal to mean_6) and bias −17.9%. Applying the full yearly ratio, reported only, reduced bias to −11.4% but raised WAPE to 35.1%. No win-rule check passed. The under-forecast is therefore not a steady lag behind growth but the effect of large months the history cannot anticipate: single months were missed by −71% (September 2025), −61% (February 2025) and +146% (January 2026).
+
+Missing source months are not a material cause of the assessed error. Months with fewer than 50 eligible lines occur only in 2017 (eight), 2018 (two) and 2019 (three); January 2020 to September 2026 is complete, so every assessment target and every mean_6 window is fully observed. The gaps limit only methods that need long seasonal history.
+
+Two results remain supported. Quarterly planning with an 80% empirical range, fixed before its run, recorded routine quarterly WAPE 32.0% with 8 of 11 test quarters inside the range (72.7%, within the pre-set 70–90% band). Area classification (decisions 021–022) and catalog standardization (74.0% of eligible net with a standardized generic; billed units estimated from price and unverified) change grouping, not company totals, and every earlier result reproduced exactly. [Pre-registration and results](../../outputs/growth_adjusted_mean6_20261120/PREREGISTRATION.md)
+
 ### 4.1 Historical source correction and analytical scope — 25 October population
 
 The historical assessment in Sections 4.1–4.4 is retained for traceability. Its
@@ -1089,6 +1097,8 @@ queue do not themselves complete original SO2 or demonstrate a business benefit.
 
 The available-data work supports a transparent historical forecast comparison and a localized explanation of the largest sales-value misses. Revised Ridge attained lower historical WAPE than mean_6, but failed the complete replacement rule and was not the overall development choice. Mean_6 remains the reference. Forecast error is concentrated in a few sizable institutional-label sales increases; the diagnosis does not establish their cause or make them predictable. With October 2026 sales unavailable and no later accepted outcomes, future superiority remains unverified. These findings can be reported without treating missing months as zeros or removing genuine peaks. [E64]
 
+**Update — 20 November 2026.** A pre-registered growth-adjusted mean_6 also failed (WAPE 32.7%, bias −17.9%). Every sales-history method tested has now failed to replace mean_6; quarterly ranges are the one passed forecast output. Missing months (2017–2019 only) do not explain the assessed error; large institutional orders do.
+
 ### 5.1 Conclusions**Delivery-area update — 2 November 2026.** Recorded-sales analysis is supported
 for all nine confirmed labels on their actual observations. The number of STL
 fits does not define descriptive geographic coverage. Current matched comparisons
@@ -1173,6 +1183,8 @@ and testing explicit planning assumptions. No measured procurement benefit,
 operational forecasting approval or overall capstone completion follows.
 
 ### 5.2 Recommendations
+
+**Forecast improvement — 20 November 2026.** Plan monthly with mean_6 and present budgets as quarterly ranges. Further accuracy depends on dated advance information about large hospital and government orders (award or order date, buyer type, value, planned delivery months) and on monthly exports from November 2026 onward; both are requested in the client follow-up of 20 November 2026. Confirm inferred generic names and billed units before any unit-level forecast.
 
 **Forecast evidence follow-up — 19 November 2026.** Retain the reference forecast, publish the historical comparisons with candidate labels and uncertainty, and preserve the fixed model choices. Further analysis of the same inspected months must remain exploratory. If permissible real issue-time order records become available, register a separate order-aware comparison with dated amounts, planned delivery months, revisions and matching scope. Confidential contract-product details are not required. October acquisition is no longer an assumed ready step; prospective confirmation remains unavailable with current inputs and existing unseen-month acceptance requirements remain unchanged. [E64]
 
