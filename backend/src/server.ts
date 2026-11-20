@@ -31,6 +31,7 @@ import { readEarlyWarning } from './earlyWarning'
 import { readAreaClassification } from './areaClassification'
 import { readDecomposition } from './decompositionInsights'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
+import { readIngredientSegments } from './ingredientSegments'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
@@ -833,6 +834,12 @@ app.get('/api/sales/active-ingredients', requireAuth, async (req: Request, res: 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_ACTIVE_INGREDIENT_SCOPE',error:'Demand by active ingredient has a fixed itemized scope (decision 022).'})
   try { return res.json(await readActiveIngredientDemand()) }
   catch { return res.status(503).json({code:'ACTIVE_INGREDIENT_UNAVAILABLE',error:'Catalog v2 or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/ingredient-segments', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_INGREDIENT_SEGMENT_SCOPE',error:'Ingredient segments have fixed pre-registered windows and rules.'})
+  try { return res.json(await cachedRead('ingredient-segments', () => readIngredientSegments())) }
+  catch { return res.status(503).json({code:'INGREDIENT_SEGMENTS_UNAVAILABLE',error:'Ingredient segments, catalog v2 or warehouse sales unavailable or did not reconcile. No substitute classes were used.'}) }
 })
 
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {

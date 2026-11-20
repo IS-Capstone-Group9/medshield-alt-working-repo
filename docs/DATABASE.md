@@ -1,5 +1,9 @@
 # Data Stores
 
+## Ingredient demand segments v1 — 20 November 2026
+
+`workspace.medshield_warehouse.reference_ingredient_segment_v1` (227 rows: ingredient, ATC group, ABC and demand pattern for W1 Oct 2022–Sep 2024 and W2 Oct 2024–Sep 2026, large-order lead, W2 net, rules SHA, catalog version) and `reference_ingredient_segment_checks_v1` (C1–C3 outcomes and mean_6 error per pattern) are loaded by `outputs/ingredient_segments_20261120/load_warehouse.ts`. The receipt requires one row per ingredient and the table's W2 net to equal the live `vw_itemized_generic_v2` W2 net for medicines with a generic (₱172,922,410.10, passed). Candidate planning attributes (decision 024). The catalog v2 loader now backslash-escapes quotes: Spark reads `'a''b'` as `ab`, so 200 apostrophe labels had been stored without the apostrophe; its receipt now checks the apostrophe count (200, passed).
+
 ## Historical model synthesis candidate — 19 November 2026
 
 `backend/scripts/stage-historical-model-review.ts` prepares/applies/verifies immutable `workspace.medshield_warehouse.reference_historical_closeout_48d1356f35fa214a_candidate` Delta0 (`payload_sha256`, `payload_json`, one row). Dataset/fact identity and107 Gold monthly count/net controls reconcile. Gateway pins version0, rejects later Delta history, checks byte hash and semantic reconciliation. Actual staging/readback and separate verification pass. This retained research candidate does not alter source facts, serving pointers, older candidates or operational model approval. [Evidence](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md).
