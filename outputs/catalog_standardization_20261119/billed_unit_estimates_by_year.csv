@@ -2536,11 +2536,11 @@ LOCETIN 5MG,2019,2722.46,levocetirizine,5MG,2800.0,0.972,per piece,1,high
 LOCETIN 5MG,2020,2823.53,levocetirizine,5MG,2800.0,1.008,per piece,1,high
 LOCETIN 5MG,2021,2818.18,levocetirizine,5MG,2800.0,1.006,per piece,1,high
 LOCETIN 5MG,2022,2726.92,levocetirizine,5MG,2800.0,0.974,per piece,1,high
-SPEEDA,2018,8655.57,purified rabies vaccine,,1471.07,5.884,undetermined,,low
-SPEEDA,2019,6157.0,purified rabies vaccine,,1471.07,4.185,undetermined,,low
-SPEEDA,2020,1338.46,purified rabies vaccine,,1471.07,0.91,per piece,1,medium
-SPEEDA,2021,4418.09,purified rabies vaccine,,1471.07,3.003,undetermined,,low
-SPEEDA,2026,1603.67,purified rabies vaccine,,1471.07,1.09,per piece,1,medium
+SPEEDA,2018,8655.57,rabies vaccine,,1471.07,5.884,undetermined,,low
+SPEEDA,2019,6157.0,rabies vaccine,,1471.07,4.185,undetermined,,low
+SPEEDA,2020,1338.46,rabies vaccine,,1471.07,0.91,per piece,1,medium
+SPEEDA,2021,4418.09,rabies vaccine,,1471.07,3.003,undetermined,,low
+SPEEDA,2026,1603.67,rabies vaccine,,1471.07,1.09,per piece,1,medium
 POVIDONE (GALLON),2018,780.0,povidone-iodine,,780.0,1.0,per piece,1,medium
 HYCLENS 0.12% GARGLE,2018,130.05,chlorhexidine,0.12%,169.5,0.767,undetermined,,low
 HYCLENS 0.12% GARGLE 120ML,2018,130.02,chlorhexidine,0.12%,169.5,0.767,undetermined,,low
@@ -3997,9 +3997,9 @@ OFPLEMED 300MG/5ML,2024,111.0,vitex negundo l.,300MG/5ML,68.0,1.632,undetermined
 OFPLEMED 300MG/5ML SYR,2025,140.0,vitex negundo l.,300MG/5ML,68.0,2.059,undetermined,,low
 OFPLEMED 300MG/5ML 120ML,2025,120.0,vitex negundo l.,300MG/5ML,68.0,1.765,undetermined,,low
 OFPLEMED 300MG/5ML,2025,68.0,vitex negundo l.,300MG/5ML,68.0,1.0,per piece,1,medium
-SPEEDA 2.5IU/0.5ML,2023,5000.0,purified rabies vaccine,2.5IU/0.5ML,6975.0,0.717,undetermined,,low
-SPEEDA 2.5IU/0.5ML,2024,6975.0,purified rabies vaccine,2.5IU/0.5ML,6975.0,1.0,per piece,1,high
-SPEEDA 2.5IU/0.5ML,2025,7138.72,purified rabies vaccine,2.5IU/0.5ML,6975.0,1.023,per piece,1,high
+SPEEDA 2.5IU/0.5ML,2023,5000.0,rabies vaccine,2.5IU/0.5ML,6975.0,0.717,undetermined,,low
+SPEEDA 2.5IU/0.5ML,2024,6975.0,rabies vaccine,2.5IU/0.5ML,6975.0,1.0,per piece,1,high
+SPEEDA 2.5IU/0.5ML,2025,7138.72,rabies vaccine,2.5IU/0.5ML,6975.0,1.023,per piece,1,high
 TAZACIN 4G/500MG IV,2023,210.0,piperacillin + tazobactam,4G/500MG,210.0,1.0,per piece,1,medium
 TAZACIN 4G/500MG IV,2024,879.89,piperacillin + tazobactam,4G/500MG,210.0,4.19,undetermined,,low
 TAZACIN 4G/500MG IV,2025,478.28,piperacillin + tazobactam,4G/500MG,210.0,2.278,undetermined,,low
@@ -4183,7 +4183,7 @@ THIAXTAN,2026,420.0,hydrochlorothiazide + losartan,,510.0,0.824,per piece,1,medi
 GOPERISONE,2026,44.0,eperisone,,44.0,1.0,per piece,1,medium
 SCILIN R,2026,1113.24,insulin human,,1070.25,1.04,per piece,1,medium
 SCILIN M30,2026,1027.27,insulin human,,1070.25,0.96,per piece,1,medium
-CARDIMICA,2026,154.93,nicardipine hydochloride,,154.93,1.0,per piece,1,medium
+CARDIMICA,2026,154.93,nicardipine,,154.93,1.0,per piece,1,medium
 CUREL,2026,2.7,colchicine,,2.7,1.0,per piece,1,medium
 TACHYBAN,2026,464.36,adenosine,,464.36,1.0,per piece,1,medium
 AMIODEX,2026,532.75,amiodarone,,532.75,1.0,per piece,1,high

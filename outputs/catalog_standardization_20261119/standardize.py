@@ -216,3 +216,8 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# 20 November 2026 follow-up (applied to catalog_standardized_v2.csv and billed_unit_estimates_by_year.csv after this run):
+# duplicate INN spellings merged ('purified rabies vaccine' -> 'rabies vaccine', 'nicardipine hydochloride' ->
+# 'nicardipine'); status set to 'generic name verified by Adrian (client side) 2026-11-20' for rows with a generic,
+# 'unresolved: no generic identified' for unresolved rows, and 'non-drug item (no generic)' for supplies and equipment.
