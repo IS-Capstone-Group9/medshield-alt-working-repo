@@ -30,6 +30,7 @@ import { readDiseaseSales } from './diseaseSales'
 import { readEarlyWarning } from './earlyWarning'
 import { readAreaClassification } from './areaClassification'
 import { readDecomposition } from './decompositionInsights'
+import { readQuarterlyRange } from './quarterlyRange'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readIngredientSegments } from './ingredientSegments'
 import { readDemandProfile } from './demandProfile'
@@ -822,6 +823,12 @@ app.get('/api/sales/area-classification', requireAuth, async (req: Request, res:
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_CLASSIFICATION_SCOPE',error:'The area classification has fixed itemized scope (decision 021).'})
   try { return res.json(await readAreaClassification()) }
   catch { return res.status(503).json({code:'AREA_CLASSIFICATION_UNAVAILABLE',error:'Area classification or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/quarterly-range', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_QUARTERLY_RANGE_SCOPE',error:'The quarterly range uses the registered method and windows.'})
+  try { return res.json(await cachedRead('quarterly-range', () => readQuarterlyRange())) }
+  catch { return res.status(503).json({code:'QUARTERLY_RANGE_UNAVAILABLE',error:'Gold sales unavailable or the quarterly range did not reproduce the registered test. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Response) => {

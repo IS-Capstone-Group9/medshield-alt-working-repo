@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Quarterly range as the Forecast headline — 20 November 2026
+
+The Forecast page now opens with "Next quarter's sales: a planning range" (`GET /api/sales/quarterly-range`, [backend/src/quarterlyRange.ts](../backend/src/quarterlyRange.ts)). The gateway recomputes the pre-registered quarterly method (forecast_alternatives part B, rules SHA `a0464609…`) live from pinned itemized Gold and fails closed unless the backtest reproduces the registered result: 8 of 11 quarters inside the 80% range (72.7%), quarterly WAPE 32.0% routine / 35.8% total. Oct–Dec 2026: all sales ₱31.7–113.2M (forecast ₱55.6M), routine ₱15.6–36.8M (₱22.3M); monthly reference (mean_6, routine) ₱7.4M. Candidate planning range, not a procurement quantity; mean_6 stays the monthly reference. Trust tiers and the segment-to-policy reading were already delivered by the ingredient segments card (decision 024). Tests: `quarterlyRange.test.ts` (2) and live `e2e/quarterly-range-live.spec.ts` (values match the gateway, 390 px fits; screenshots in `outputs/quarterly_range_20261120/`).
+
 ## Ingredient demand segments and analytics improvement plan — 20 November 2026
 
 Pre-registered [ingredient segment study](../outputs/ingredient_segments_20261120/README.md) (rules SHA `769d5506aff8…`, one execution) on catalog v2 generics (71.7% of Oct 2022–Sep 2026 value, 227 ingredients; W1 Oct 2022–Sep 2024 → W2 Oct 2024–Sep 2026). C2 **passes**: Syntetos–Boylan demand pattern kept for 79.1% of value (labels 58.6%). C1 **fails**: 55.7% of W2 A-class value was A in W1 (rule 70%; labels 13.0%). C3 **fails** strict order: mean_6 WAPE smooth 50.4%, erratic 88.5%, intermittent 119.0%, lumpy 114.2%. A-class large-order-led ingredients hold ~54% of W2 medicine value. Independent pandas recomputation reproduces C1–C3. Candidate evidence; mean_6, stock rules and approvals unchanged.
