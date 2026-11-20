@@ -182,8 +182,10 @@ At category level the fall looks like a rate drop. At family level, the finest g
 families shrank or stopped (SPEEDA 9.2% → 2.6% of eligible sales, EVAPROST 6.4% → 1.0%, EUROXONE 2.9% → 0.0%, LACTAMOX
 3.2% → 0.1%), and newer families carry lower margins. A few same-family margins also fell sharply (SPEEDA 86% → 33%,
 ZINACARE 92% → 48%), which points to price or cost changes the records cannot separate. Cost coverage limits this result:
-65.9% of 2019 sales had usable cost data against 90.3% in 2025, so if the 2019 rows without cost had lower margins, the
-true decline is smaller.
+65.9% of 2019 sales had usable cost data against 90.3% in 2025. Imputing the missing costs from the same standard
+product's cost ratio in the nearest year with recorded cost (else the same generic, else the category; rules fixed
+before the results were viewed) raises 2019 margin from 70.7% to 71.8% and leaves 2025 at 48.8%, so the decline is about
+23 points rather than smaller; imputed costs are labelled and kept separate from recorded costs.
 
 **Sales change.** Each year's change was split into large orders (documents of ₱500,000 or more) and routine sales from
 continuing, new and lost families, comparing only months recorded in both years:
@@ -193,6 +195,12 @@ continuing, new and lost families, comparing only months recorded in both years:
 | 2023→2024 (12) | −₱33.8M | −₱16.3M | −₱5.2M | +₱5.5M | −₱17.9M |
 | 2024→2025 (12) | +₱60.1M | +₱36.7M | +₱7.3M | +₱21.1M | −₱5.1M |
 | 2025→2026 (Jan–Sep) | +₱75.7M | +₱51.0M | +₱0.7M | +₱36.2M | −₱12.2M |
+
+Converting sales to pieces (estimated units under decision 023, with undetermined periods imputed from the same
+product's price per piece in the nearest year) splits continuing products' change into volume and price. The price
+effect was small in every year (−₱2.0M to +₱2.1M; at most ₱3.5M without imputation), so changes came from volume and from
+new and lost products, not from price increases: 2024→2025 volume +₱39.9M, 2025→2026 (January–September) new products
++₱57.6M. Pieces cover 73.2% of value (45.1% estimated, 28.1% imputed).
 
 Recent growth came from large orders and new families. Continuing routine families grew by only ₱0.7M in
 January–September 2026. Across 2019–2026, new families add ₱5–36M a year and lost families remove ₱5–18M.

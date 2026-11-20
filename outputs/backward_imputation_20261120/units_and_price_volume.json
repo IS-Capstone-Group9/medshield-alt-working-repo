@@ -1,0 +1,82 @@
+{
+ "value_share_pct": {
+  "imputed": 28.1,
+  "estimated": 45.1,
+  "no unit": 26.8
+ },
+ "price_volume": [
+  {
+   "years": "2018->2019",
+   "volume_effect_php": 9918017,
+   "price_effect_php": -1938826,
+   "new_products_php": 6600571,
+   "lost_products_php": -849289,
+   "no_unit_change_php": -2790761,
+   "total_change_php": 10939712
+  },
+  {
+   "years": "2019->2020",
+   "volume_effect_php": -11969781,
+   "price_effect_php": 528473,
+   "new_products_php": 3355025,
+   "lost_products_php": -3495717,
+   "no_unit_change_php": 2880033,
+   "total_change_php": -8701967
+  },
+  {
+   "years": "2020->2021",
+   "volume_effect_php": -2226387,
+   "price_effect_php": 135198,
+   "new_products_php": 15581276,
+   "lost_products_php": -3149036,
+   "no_unit_change_php": 13758301,
+   "total_change_php": 24099353
+  },
+  {
+   "years": "2021->2022",
+   "volume_effect_php": -5506198,
+   "price_effect_php": -2046911,
+   "new_products_php": 4382554,
+   "lost_products_php": -6806728,
+   "no_unit_change_php": -4700499,
+   "total_change_php": -14677783
+  },
+  {
+   "years": "2022->2023",
+   "volume_effect_php": -2926030,
+   "price_effect_php": -392385,
+   "new_products_php": 10471743,
+   "lost_products_php": -6072794,
+   "no_unit_change_php": -2084379,
+   "total_change_php": -1003845
+  },
+  {
+   "years": "2023->2024",
+   "volume_effect_php": -10702379,
+   "price_effect_php": -305409,
+   "new_products_php": 4872025,
+   "lost_products_php": -12931388,
+   "no_unit_change_php": -14671301,
+   "total_change_php": -33738452
+  },
+  {
+   "years": "2024->2025",
+   "volume_effect_php": 39942097,
+   "price_effect_php": -1332098,
+   "new_products_php": 14036823,
+   "lost_products_php": -4012075,
+   "no_unit_change_php": 11396592,
+   "total_change_php": 60031339
+  },
+  {
+   "years": "2025->2026 (Jan-Sep)",
+   "volume_effect_php": 12506547,
+   "price_effect_php": 2090741,
+   "new_products_php": 57579742,
+   "lost_products_php": -18258557,
+   "no_unit_change_php": 21781056,
+   "total_change_php": 75699530
+  }
+ ],
+ "status": "pieces estimated (decision 023) or imputed from the same product's price per piece; description only"
+}

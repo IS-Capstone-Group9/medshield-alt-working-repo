@@ -1,0 +1,81 @@
+{
+ "value_share_pct": {
+  "no unit": 54.9,
+  "estimated": 45.1
+ },
+ "price_volume": [
+  {
+   "years": "2018->2019",
+   "volume_effect_php": 7831540,
+   "price_effect_php": -1777324,
+   "new_products_php": 4565894,
+   "lost_products_php": -3127834,
+   "no_unit_change_php": 3447435,
+   "total_change_php": 10939712
+  },
+  {
+   "years": "2019->2020",
+   "volume_effect_php": -7537407,
+   "price_effect_php": 575635,
+   "new_products_php": 4057166,
+   "lost_products_php": -7790803,
+   "no_unit_change_php": 1993443,
+   "total_change_php": -8701967
+  },
+  {
+   "years": "2020->2021",
+   "volume_effect_php": -1214248,
+   "price_effect_php": 91380,
+   "new_products_php": 13326191,
+   "lost_products_php": -5753706,
+   "no_unit_change_php": 17649736,
+   "total_change_php": 24099353
+  },
+  {
+   "years": "2021->2022",
+   "volume_effect_php": -3979796,
+   "price_effect_php": -706694,
+   "new_products_php": 7559726,
+   "lost_products_php": -8210734,
+   "no_unit_change_php": -9340284,
+   "total_change_php": -14677783
+  },
+  {
+   "years": "2022->2023",
+   "volume_effect_php": -817425,
+   "price_effect_php": -339152,
+   "new_products_php": 12827236,
+   "lost_products_php": -6731043,
+   "no_unit_change_php": -5943462,
+   "total_change_php": -1003845
+  },
+  {
+   "years": "2023->2024",
+   "volume_effect_php": 502720,
+   "price_effect_php": -209806,
+   "new_products_php": 6368851,
+   "lost_products_php": -17372630,
+   "no_unit_change_php": -23027587,
+   "total_change_php": -33738452
+  },
+  {
+   "years": "2024->2025",
+   "volume_effect_php": 12517529,
+   "price_effect_php": -738539,
+   "new_products_php": 20460024,
+   "lost_products_php": -4828489,
+   "no_unit_change_php": 32620814,
+   "total_change_php": 60031339
+  },
+  {
+   "years": "2025->2026 (Jan-Sep)",
+   "volume_effect_php": 19231401,
+   "price_effect_php": 3485144,
+   "new_products_php": 50611663,
+   "lost_products_php": -16959844,
+   "no_unit_change_php": 19331166,
+   "total_change_php": 75699530
+  }
+ ],
+ "status": "pieces estimated (decision 023) or imputed from the same product's price per piece; description only"
+}
