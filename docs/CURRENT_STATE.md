@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Final verification — 22 November 2026
+
+After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (typecheck clean); Databricks current suite 310 run, 0 failed, 9 retired-scope tests skipped; historical Databricks suite 171/171; services 650 tests with the same 19 environment errors as earlier (missing `flask` and `pulp`, frozen-environment and existing-output guards); frontend lint clean; production build passed. Playwright, full run without `tournament-opening` (its capture file is absent): 329 passed, 119 failed, 11 skipped. The failures are 56 live specs without login credentials, 23 harness errors (`Unknown isolated module: ./dashboard-navigation`), 11 missing fixture files, 3 Python imports and 26 assertions or timeouts in specs that reference no removed contract or scope element. These were not compared with a pre-session baseline. The two Overview tests noted earlier now pass (`0588672`).
+
 ## SO4 third test: occurrence × size stock target — 22 November 2026
 
 Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
