@@ -385,3 +385,19 @@ pieces without the "working estimate" restriction. Units stay labelled as estima
 procurement quantities. Peso planning remains primary, and unit forecasts still err by 67–135%. A client box-size
 confirmation replaces the estimate for that product. The warehouse `reference_generic_v2` table changes only after
 `load_warehouse.ts` is run.
+
+## 029. No-product lines excluded permanently; units stay a limitation; SO4 stays in pesos
+
+**Decision (22 November 2026, Adrian):**
+- The 651 sales lines with no product name (₱32.3M, mostly Government, 2023–2025 files) are excluded permanently from
+  itemized analysis, like contracts but for a different reason: no product, so no product-level use. They stay counted in
+  the reconciliation to stated totals. Client request 1c is withdrawn, which closes the client request list.
+- Billing units remain a stated limitation. They are approved price-based estimates (decision 028) covering 60.5% of
+  drug value ([coverage](../outputs/unit_coverage_20261122/README.md)); non-drug items (25.3% of itemized value) are
+  separate. The improved unit rule and per-piece safety stock are not pursued.
+- SO4 stays in pesos as written (decision 019). The warehouse catalog reload for decision 028 waits for the next catalog
+  refresh; the gateway does not read `unit_status`.
+
+**Consequence:** no figure changes, because these lines were already withheld. Government sales in 2023–2025 itemized views
+are slightly understated and add to the 2024–2025 coverage gap; this is a paper limitation. A unit-of-measure master
+remains a Chapter 5 recommendation.

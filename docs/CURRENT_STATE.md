@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## No-product lines excluded; client requests closed — 22 November 2026
+
+[Decision 029](DECISIONS.md#029-no-product-lines-excluded-permanently-units-stay-a-limitation-so4-stays-in-pesos): the 651 no-product lines (₱32.3M) are excluded permanently and request 1c is withdrawn, so no client request remains open. Units stay a limitation (approved estimates, 60.5% of drug value; non-drug separate) and SO4 stays in pesos. Noted, not fixed: two Overview Playwright tests fail (`overview-hero-layout.spec.ts` evidence toggle at line 104 and period ranking at line 128), most likely since the flat Overview redesign (`eee4281`).
+
 ## Billing-unit estimates approved — 22 November 2026
 
 [Decision 028](DECISIONS.md#028-all-price-based-billing-unit-estimates-approved-for-analysis) approves every remaining price-based billing-unit estimate for analysis (1,813 catalog labels, previously working estimates). Every label with a determined unit is now approved (about 60.4% of value). Undetermined labels carry no pieces. Units remain estimates, not client-confirmed and not procurement quantities. Only `unit_status` changed in `catalog_standardized_v2.csv`. The warehouse reference table is unchanged until `load_warehouse.ts` runs.

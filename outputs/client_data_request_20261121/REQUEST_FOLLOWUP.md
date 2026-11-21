@@ -1,6 +1,9 @@
 > **Status, 21 November 2026 (internal note, not for sending):** Adrian confirmed the contract lines are additional sales
 > under a non-disclosure agreement, so they cannot be used (requests 1a–1b answered). September 2026 is the last month
 > available (requests 2 and 3 withdrawn). Only **1c** (where the 651 no-product lines' products are recorded) remains open.
+>
+> **Update, 22 November 2026:** request 1c is withdrawn (decision 029): the 651 no-product lines stay excluded. No request
+> remains open; this follow-up is not to be sent.
 
 # Follow-up: three requests that would improve the sales estimates
 
