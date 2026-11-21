@@ -146,7 +146,13 @@ Section 4.7 selected methods at each forecast date using only errors known at th
 The work followed the CRISP-DM lifecycle declared in Chapter 3, with SEMMA's five steps inside the Modeling phase (Table
 4.1). SEMMA's Sample step here is the fixed split into development months (2022–2023), on which every setting was chosen,
 and test months (2024-01 to 2026-09), on which each method was scored once; all rows were used rather than a random
-sample. The lifecycle was iterative. Evaluation sent the work back to data preparation when large orders were found to
+sample. Checking that split showed the two periods are not alike: routine sales had similar average levels (₱3.5M and
+₱3.7M a month) but fell about 37% a year in development and rose about 86% a year in test, with higher volatility (CV 0.52
+against 0.71) and a larger large-order share (33% against 52%). Settings chosen on the falling period were scored on the
+rising one, which explains why development choices repeatedly failed to carry over. The Explore step also found weak and
+unstable seasonality (STL seasonal strength 0.39 for 2020–2023 and 0.11 for 2020–2026; the month-of-year pattern
+correlated negatively between most consecutive years). The full phase-by-phase analysis is in
+`outputs/crisp_semma_analysis_20261121/report.md`. The lifecycle was iterative. Evaluation sent the work back to data preparation when large orders were found to
 cause most of the monthly swings (Section 4.4), and back to data understanding when the test years turned out to span a
 change in what was recorded (Section 4.3.1).
 

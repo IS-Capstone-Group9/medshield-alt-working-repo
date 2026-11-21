@@ -1,0 +1,10 @@
+transformation,study,development_wape_pct,test_wape_pct,outcome
+Large-order split (routine vs ≥₱500k documents),Data preparation,—,—,Kept: total 41.8% vs routine 32.7% for mean_6 (multi-scale benchmark)
+Log transform,Preprocessing round,49.846377402916254,30.655409239659267,Not selected on development
+Price-index adjustment,Preprocessing round,47.09490079734727,32.67430667043511,Not selected on development
+Outlier capping,Preprocessing round,46.83368771499701,34.65888952193324,Not selected on development
+Working-day adjustment,Preprocessing round,47.43141960944181,32.39464669471026,Not selected on development
+Box-Cox (BOXCOX/MEAN6/l0.25),Transformation round 2,44.24922113563823,33.373302929860145,Failed win rule
+Seasonal adjustment (STL) (STL/MEAN6),Transformation round 2,49.695214505525655,48.971096529845994,Failed win rule
+Quantity × price (QTYPRICE/q6/p6),Transformation round 2,46.83368771499705,32.67322154460353,Failed win rule
+Drug-group reconciliation (HIER/SES/bottomup),Transformation round 2,45.27539893163422,33.842729905183056,Failed win rule

@@ -1,0 +1,7 @@
+study,question,passed,evidence
+Accuracy round 2 (E1),Day-20 month-end estimate vs mean_6,"Yes: 28.8% vs 41.8%, bias −2.3% (retrospective)",outputs/accuracy_round2_20261111/README.md
+Forecast alternatives (B),Quarterly 80% range coverage 70–90%,Yes: 72.7% of 11 quarters inside the range (narrow pass),outputs/forecast_alternatives_20261119/README.md
+Accuracy round 3,"Ensemble, pattern method, global XGBoost",No,outputs/accuracy_round3_20261121/README.md
+Preprocessing round,"Log, price index, capping, working days",No,outputs/preprocessing_round_20261121/README.md
+Multi-scale benchmark,23 families at five scales,No (0 passes),outputs/multiscale_benchmark_20261121/README.md
+Transformation round 2,"Box-Cox, STL, quantity × price, hierarchy",No,outputs/transformation_round2_20261121/README.md
