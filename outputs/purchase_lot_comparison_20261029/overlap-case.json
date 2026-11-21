@@ -1,0 +1,314 @@
+{
+  "input": {
+    "schema_version": 1,
+    "classification": "entered_unverified_operating_snapshot",
+    "as_of": "2026-10-29",
+    "input_reference": "Synthetic proposal QA",
+    "checksum": "synthetic",
+    "scope": {
+      "sector": "All",
+      "territory": "all"
+    },
+    "products": [
+      {
+        "product": "Test",
+        "unit_label": "entered units",
+        "stock_total": 0,
+        "protected_reserve": 0,
+        "batches": [],
+        "receipts": [],
+        "horizon_end": "2026-10-31",
+        "demand_calendar": [
+          {
+            "date": "2026-10-29",
+            "units": 2
+          },
+          {
+            "date": "2026-10-30",
+            "units": 2
+          },
+          {
+            "date": "2026-10-31",
+            "units": 2
+          }
+        ],
+        "proposed_receipts": [
+          {
+            "receipt_id": "candidate",
+            "units": 6,
+            "expected_on": "2026-10-29",
+            "expires_on": "2026-11-01"
+          },
+          {
+            "receipt_id": "second",
+            "units": 6,
+            "expected_on": "2026-10-29",
+            "expires_on": "2026-11-01"
+          }
+        ]
+      }
+    ]
+  },
+  "result": {
+    "product": "Test",
+    "unit_label": "entered units",
+    "declared_stock_units": 0,
+    "released_unexpired_units": 0,
+    "expired_as_of_units": 0,
+    "held_unexpired_units": 0,
+    "protected_reserve_units": 0,
+    "available_after_reserve_units": 0,
+    "entered_expected_receipt_units": 0,
+    "batches": [],
+    "receipts": [],
+    "mismatches": [],
+    "timeline": {
+      "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+      "policy": "entered_daily_fefo_reserve_v1",
+      "start": "2026-10-29",
+      "end": "2026-10-31",
+      "days": 3,
+      "initial_released_unexpired_units": 0,
+      "entered_arrival_units": 0,
+      "demand_units": 6,
+      "fulfilled_units": 0,
+      "unmet_units": 6,
+      "projected_expired_units": 0,
+      "ending_units": 0,
+      "excluded_later_receipt_units": 0,
+      "first_unmet_date": "2026-10-29",
+      "first_projected_expiry_date": null,
+      "recommended_followups": [
+        "Confirm supplier arrivals or alternative supply before 2026-10-29; review the entered demand and reserve policy before committing supply."
+      ],
+      "recommendation": "Review demand, dated receipts and reserve before committing supply",
+      "daily": [
+        {
+          "date": "2026-10-29",
+          "opening_units": 0,
+          "projected_expired_units": 0,
+          "projected_expired_lots": [],
+          "entered_arrival_units": 0,
+          "demand_units": 2,
+          "fulfilled_units": 0,
+          "unmet_units": 2,
+          "ending_units": 0,
+          "reserve_shortfall_units": 0,
+          "consumed_lots": []
+        },
+        {
+          "date": "2026-10-30",
+          "opening_units": 0,
+          "projected_expired_units": 0,
+          "projected_expired_lots": [],
+          "entered_arrival_units": 0,
+          "demand_units": 2,
+          "fulfilled_units": 0,
+          "unmet_units": 2,
+          "ending_units": 0,
+          "reserve_shortfall_units": 0,
+          "consumed_lots": []
+        },
+        {
+          "date": "2026-10-31",
+          "opening_units": 0,
+          "projected_expired_units": 0,
+          "projected_expired_lots": [],
+          "entered_arrival_units": 0,
+          "demand_units": 2,
+          "fulfilled_units": 0,
+          "unmet_units": 2,
+          "ending_units": 0,
+          "reserve_shortfall_units": 0,
+          "consumed_lots": []
+        }
+      ],
+      "remaining_lots": [],
+      "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+      "source_inputs_verified": false,
+      "allocation_optimized": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false
+    },
+    "purchase_comparison": {
+      "status": "ENTERED_PROPOSED_LOT_COMPARISON",
+      "policy": "same_timeline_proposed_receipts_v1",
+      "baseline": {
+        "fulfilled_units": 0,
+        "unmet_units": 6,
+        "projected_expired_units": 0,
+        "ending_units": 0
+      },
+      "combined_delta": {
+        "additional_fulfilled_units": 6,
+        "change_unmet_units": -6,
+        "change_projected_expired_units": 0,
+        "change_ending_units": 6,
+        "first_unmet_date": null,
+        "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase"
+      },
+      "combined_timeline": {
+        "status": "ENTERED_FEFO_TIMELINE_SCENARIO",
+        "policy": "entered_daily_fefo_reserve_v1",
+        "start": "2026-10-29",
+        "end": "2026-10-31",
+        "days": 3,
+        "initial_released_unexpired_units": 0,
+        "entered_arrival_units": 12,
+        "demand_units": 6,
+        "fulfilled_units": 6,
+        "unmet_units": 0,
+        "projected_expired_units": 0,
+        "ending_units": 6,
+        "excluded_later_receipt_units": 0,
+        "first_unmet_date": null,
+        "first_projected_expiry_date": null,
+        "recommended_followups": [],
+        "recommendation": "No shortage or expiry projected within this entered horizon; verify inputs and later exposure",
+        "daily": [
+          {
+            "date": "2026-10-29",
+            "opening_units": 0,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 12,
+            "demand_units": 2,
+            "fulfilled_units": 2,
+            "unmet_units": 0,
+            "ending_units": 10,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": [
+              {
+                "source_id": "proposed:candidate",
+                "expires_on": "2026-11-01",
+                "units": 2
+              }
+            ]
+          },
+          {
+            "date": "2026-10-30",
+            "opening_units": 10,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 2,
+            "fulfilled_units": 2,
+            "unmet_units": 0,
+            "ending_units": 8,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": [
+              {
+                "source_id": "proposed:candidate",
+                "expires_on": "2026-11-01",
+                "units": 2
+              }
+            ]
+          },
+          {
+            "date": "2026-10-31",
+            "opening_units": 8,
+            "projected_expired_units": 0,
+            "projected_expired_lots": [],
+            "entered_arrival_units": 0,
+            "demand_units": 2,
+            "fulfilled_units": 2,
+            "unmet_units": 0,
+            "ending_units": 6,
+            "reserve_shortfall_units": 0,
+            "consumed_lots": [
+              {
+                "source_id": "proposed:candidate",
+                "expires_on": "2026-11-01",
+                "units": 2
+              }
+            ]
+          }
+        ],
+        "remaining_lots": [
+          {
+            "source_id": "proposed:second",
+            "remaining": 6,
+            "expires_on": "2026-11-01"
+          }
+        ],
+        "assumptions": "Expiry removes stock at start of date, then expected receipts are assumed released at start of date, then daily demand consumes FEFO while protecting reserve. Unmet demand is recorded for that day and not carried forward.",
+        "source_inputs_verified": false,
+        "allocation_optimized": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false
+      },
+      "individual_proposals": [
+        {
+          "proposal": {
+            "receipt_id": "candidate",
+            "units": 6,
+            "expected_on": "2026-10-29",
+            "expires_on": "2026-11-01",
+            "source_id": "proposed:candidate"
+          },
+          "additional_fulfilled_units": 6,
+          "change_unmet_units": -6,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": null,
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+          "fulfilled_units": 6,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0
+        },
+        {
+          "proposal": {
+            "receipt_id": "second",
+            "units": 6,
+            "expected_on": "2026-10-29",
+            "expires_on": "2026-11-01",
+            "source_id": "proposed:second"
+          },
+          "additional_fulfilled_units": 6,
+          "change_unmet_units": -6,
+          "change_projected_expired_units": 0,
+          "change_ending_units": 0,
+          "first_unmet_date": null,
+          "recommendation": "Review the proposed arrival dates and confirm supplier/unit evidence before considering purchase",
+          "fulfilled_units": 6,
+          "unmet_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "excluded_later_receipt_units": 0
+        }
+      ],
+      "proposed_lot_results": [
+        {
+          "receipt_id": "candidate",
+          "units": 6,
+          "expected_on": "2026-10-29",
+          "expires_on": "2026-11-01",
+          "source_id": "proposed:candidate",
+          "consumed_units": 6,
+          "projected_expired_units": 0,
+          "ending_units": 0,
+          "outside_horizon_units": 0
+        },
+        {
+          "receipt_id": "second",
+          "units": 6,
+          "expected_on": "2026-10-29",
+          "expires_on": "2026-11-01",
+          "source_id": "proposed:second",
+          "consumed_units": 0,
+          "projected_expired_units": 0,
+          "ending_units": 6,
+          "outside_horizon_units": 0
+        }
+      ],
+      "comparison_scope": "Each proposal alone versus unchanged baseline; combined effects are separate and individual effects must not be summed.",
+      "costs_budget_supplier_caps_checked": false,
+      "allocation_optimized": false,
+      "source_inputs_verified": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false
+    }
+  }
+}

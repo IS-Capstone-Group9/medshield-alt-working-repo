@@ -1,0 +1,28 @@
+test_backfilled_capture_is_not_historical_availability (services.tests.test_surge_investigation.SurgeTests.test_backfilled_capture_is_not_historical_availability) ... ok
+test_future_revision_cannot_change_prior_issue (services.tests.test_surge_investigation.SurgeTests.test_future_revision_cannot_change_prior_issue) ... ok
+test_signed_contributions_conserve_and_keep_negative_records (services.tests.test_surge_investigation.SurgeTests.test_signed_contributions_conserve_and_keep_negative_records) ... ok
+test_unverified_incompatible_duplicate_and_invalid_events_fail (services.tests.test_surge_investigation.SurgeTests.test_unverified_incompatible_duplicate_and_invalid_events_fail) ... ok
+test_bad_snapshots (services.tests.test_company_php_forward.ForwardTests.test_bad_snapshots) ... ok
+test_controlled_history_binding (services.tests.test_company_php_forward.ForwardTests.test_controlled_history_binding) ... ok
+test_exclusive_concurrent_write (services.tests.test_company_php_forward.ForwardTests.test_exclusive_concurrent_write) ... ok
+test_hand_predictions_and_roundtrip (services.tests.test_company_php_forward.ForwardTests.test_hand_predictions_and_roundtrip) ... ok
+test_mature_scoring_and_no_promotion (services.tests.test_company_php_forward.ForwardTests.test_mature_scoring_and_no_promotion) ... ok
+test_pending_and_missing_closed_outcome (services.tests.test_company_php_forward.ForwardTests.test_pending_and_missing_closed_outcome) ... ok
+test_revised_history_duplicate_and_mixed_evidence (services.tests.test_company_php_forward.ForwardTests.test_revised_history_duplicate_and_mixed_evidence) ... ok
+test_signed_and_zero_denominators (services.tests.test_company_php_forward.ForwardTests.test_signed_and_zero_denominators) ... ok
+test_tampering_and_code_binding (services.tests.test_company_php_forward.ForwardTests.test_tampering_and_code_binding) ... ok
+test_twelve_issue_gate_and_zero_baseline (services.tests.test_company_php_forward.ForwardTests.test_twelve_issue_gate_and_zero_baseline) ... ok
+test_windows_and_staleness (services.tests.test_company_php_forward.ForwardTests.test_windows_and_staleness) ... ok
+test_boundaries_gaps_and_duplicates (services.tests.test_company_php_snapshot.SnapshotTests.test_boundaries_gaps_and_duplicates) ... ok
+test_controls_mixed_identity_and_missingness (services.tests.test_company_php_snapshot.SnapshotTests.test_controls_mixed_identity_and_missingness) ... ok
+test_exact_signed_controls_and_labels (services.tests.test_company_php_snapshot.SnapshotTests.test_exact_signed_controls_and_labels) ... ok
+test_fixture_cannot_be_controlled_snapshot (services.tests.test_company_php_snapshot.SnapshotTests.test_fixture_cannot_be_controlled_snapshot) ... ok
+test_forward_issue_roundtrip (services.tests.test_company_php_snapshot.SnapshotTests.test_forward_issue_roundtrip) ... ok
+test_invalid_query_identifiers_and_versions (services.tests.test_company_php_snapshot.SnapshotTests.test_invalid_query_identifiers_and_versions) ... ok
+test_read_only_versioned_query (services.tests.test_company_php_snapshot.SnapshotTests.test_read_only_versioned_query) ... ok
+test_receipt_binding_and_pending_denial (services.tests.test_company_php_snapshot.SnapshotTests.test_receipt_binding_and_pending_denial) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.610s
+
+OK

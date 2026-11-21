@@ -1,0 +1,116 @@
+{
+  "status": "pass",
+  "checked_at_manila": "2026-11-10T12:51:19.037687+08:00",
+  "review_mode": "same-agent self-review with independent Decimal reconciliation",
+  "revision": "d32df954456ecb58a8f9db5a48d9b167ef153d35",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "live_capture": {
+    "captured_at_utc": "2026-11-10T04:43:50.043Z",
+    "command": "backend/node_modules/.bin/tsx.cmd ../outputs/quezon_analytics_20261110/capture.ts (cwd backend)",
+    "rows": {
+      "month": 18,
+      "product": 389,
+      "delivery": 525
+    },
+    "result": "pass"
+  },
+  "export_check": {
+    "command": "python -B -X utf8 outputs/quezon_analytics_20261110/build.py --verify",
+    "matched_months": 9,
+    "product_rows": 351,
+    "reference_day_rows": 525,
+    "result": "pass"
+  },
+  "independent": {
+    "status": "pass",
+    "prior_reader_and_export_checks": 168,
+    "failure_probes": [
+      "missing matched month",
+      "duplicate delivery group",
+      "altered area control",
+      "net and signs fail reconciliation"
+    ],
+    "june9": {
+      "groups": 9,
+      "net_php": "1569460.320000",
+      "share_of_june_pct": "81.32",
+      "lines": 167,
+      "margin_eligible_lines": 138
+    }
+  },
+  "scoped_type_check": "pass (tsc --noEmit on capture.ts)",
+  "chart": {
+    "exact_months": 9,
+    "monthly_fields": 90,
+    "product_and_delivery_marks": 16,
+    "chromium_widths_px": [
+      320,
+      390,
+      736
+    ],
+    "view_count": 4,
+    "result": "pass",
+    "sha256": "760817c210b1bd9e709918fc1d1a1d96089f7ee81a0890d6f8f7a6cdd5a8c499"
+  },
+  "forecast": {
+    "preflight": {
+      "checked_at": "2026-11-10T12:45:29.431373+08:00",
+      "forecast_scope": "original_itemized_sales_contracts_excluded",
+      "schedule": {
+        "issue_window_open_now": false,
+        "next_eligible_issue_month": "2026-12",
+        "required_history_end": "2026-11",
+        "one_month_target": "2027-01",
+        "one_month_source_relative_lead": 2,
+        "eligible_days": [
+          1,
+          2,
+          3
+        ]
+      },
+      "sales_snapshot": {
+        "status": "NOT_SUPPLIED"
+      },
+      "order_archive": {
+        "status": "NOT_SUPPLIED",
+        "confirmed_target_orders": null
+      },
+      "forecast_issued": false,
+      "independently_attested": false,
+      "accuracy_measured": false
+    },
+    "draft_hash_and_parent_hashes": "pass"
+  },
+  "limitations": [
+    "All target-period rows carry the unreviewed source flag. Completeness and business cause are unverified.",
+    "Product labels and reference-day groups are source-recorded labels and references.",
+    "Forecast issuance and planning acceptance require controlled inputs and named owners."
+  ],
+  "sha256": {
+    "outputs/quezon_analytics_20261110/PLAN.md": "896665ef5a3081629e3f9d6ca4673dc4f6de5610bb7874a1cc8c3ac941e5ef68",
+    "outputs/quezon_analytics_20261110/capture.ts": "5c8459a446065f34df169b3942131d38dfc1e33286bd7a54fecf66c616011996",
+    "outputs/quezon_analytics_20261110/capture.json": "1dbbd9bcd301d1546fe02492ea3ff2f15d0d054d6c74884f84fa3d0cae1c141a",
+    "outputs/quezon_analytics_20261110/build.py": "7e8be63bd4f8937fa2ddd52e53cff93ff59366c762dffe9c098f18ab5a3b186a",
+    "outputs/quezon_analytics_20261110/report.json": "f99da7481f5a0bde84b5268e7d9119afcd1c51e9c96f6f0881464f94f506e742",
+    "outputs/quezon_analytics_20261110/monthly.csv": "3adb81e3692ed2c6947069fc5bc3d84576f3b77b07206174377706d43e62f58c",
+    "outputs/quezon_analytics_20261110/product-drivers.csv": "78c787b0ca3e64b981e7374fa0ceaa15dfd74e1ce5855057e0b0101f8ddde3d8",
+    "outputs/quezon_analytics_20261110/delivery-drivers.csv": "9c6e34902edaa99d0af220b3cc28c7f8faee84002cbf5f09299c9b25f2aa7f24",
+    "outputs/quezon_analytics_20261110/README.md": "282b4618cb78163222af8717541517ff182fb45f86eb03d901d822e23747d244",
+    "backend/src/deliveryAreaReview.ts": "4b811d0bacc836496a9c4f4c108704e0a208693a0f6fcecd791fad0b8498b600",
+    "backend/src/regionalSalesReview.ts": "d2388b4799e15a17430d469af075f4e7a17ab915168364d4f7478dd6dbfebf86",
+    "backend/src/itemizedPreviewBinding.ts": "4906b8a714c7ad482d8d372c54608cb38482a354055c8298fde0d8fe5ac7e6c0",
+    "backend/src/databricks.ts": "221e3f21e97f8cb669747e98607bc55fffa5535973ffdd8905152509d11f3819"
+  }
+}

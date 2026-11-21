@@ -1,0 +1,222 @@
+{
+  "status": "COMPLETE",
+  "failure_stage": null,
+  "checked_at": "2026-11-04T16:57:21.330Z",
+  "input_sha256": "01a8642403afd2ce3b9ac4e404f847893885825d02bbe6da5b692d4442a3c112",
+  "verifier_sha256": "2e22f44d148a258e3e2efac66e957b3f5f9e2c8c79484980aad5ed32063a3d0f",
+  "routes": [
+    {
+      "route": "/api/summary",
+      "planned_pairs": 6,
+      "variants": {
+        "baseline": {
+          "samples": 6,
+          "statuses": {
+            "200": 6
+          },
+          "successful_p50_ms": 331.6180999999997,
+          "successful_min_ms": 243.63230000000112,
+          "successful_max_ms": 447.74029999999766,
+          "sql_submissions_per_success": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matches_prior_numeric_fingerprint": true
+        },
+        "current": {
+          "samples": 6,
+          "statuses": {
+            "200": 6
+          },
+          "successful_p50_ms": 428.6438500000004,
+          "successful_min_ms": 310.1807000000026,
+          "successful_max_ms": 618.1175000000003,
+          "sql_submissions_per_success": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matches_prior_numeric_fingerprint": true
+        }
+      },
+      "successful_pairs": 6,
+      "parity_pairs": 6,
+      "median_paired_current_over_baseline": 1.4035749885850342
+    },
+    {
+      "route": "/api/dashboard_status",
+      "planned_pairs": 6,
+      "variants": {
+        "baseline": {
+          "samples": 6,
+          "statuses": {
+            "200": 6
+          },
+          "successful_p50_ms": 258.8355499999998,
+          "successful_min_ms": 242.62420000000202,
+          "successful_max_ms": 273.2332000000024,
+          "sql_submissions_per_success": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matches_prior_numeric_fingerprint": true
+        },
+        "current": {
+          "samples": 6,
+          "statuses": {
+            "200": 6
+          },
+          "successful_p50_ms": 292.4246000000003,
+          "successful_min_ms": 230.26610000000073,
+          "successful_max_ms": 424.9163000000008,
+          "sql_submissions_per_success": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "matches_prior_numeric_fingerprint": true
+        }
+      },
+      "successful_pairs": 6,
+      "parity_pairs": 6,
+      "median_paired_current_over_baseline": 1.0970411888613898
+    },
+    {
+      "route": "/api/sales/abc-research",
+      "planned_pairs": 3,
+      "variants": {
+        "baseline": {
+          "samples": 3,
+          "statuses": {
+            "200": 3
+          },
+          "successful_p50_ms": 11604.937999999998,
+          "successful_min_ms": 11069.902700000006,
+          "successful_max_ms": 11655.670299999998,
+          "sql_submissions_per_success": [
+            8,
+            8,
+            8
+          ],
+          "matches_prior_numeric_fingerprint": true
+        },
+        "current": {
+          "samples": 3,
+          "statuses": {
+            "200": 3
+          },
+          "successful_p50_ms": 11969.626299999996,
+          "successful_min_ms": 10434.236499999999,
+          "successful_max_ms": 13330.05260000001,
+          "sql_submissions_per_success": [
+            8,
+            8,
+            8
+          ],
+          "matches_prior_numeric_fingerprint": true
+        }
+      },
+      "successful_pairs": 3,
+      "parity_pairs": 3,
+      "median_paired_current_over_baseline": 1.03142526913974
+    },
+    {
+      "route": "/api/sales/tournament-research",
+      "planned_pairs": 3,
+      "variants": {
+        "baseline": {
+          "samples": 3,
+          "statuses": {
+            "200": 3
+          },
+          "successful_p50_ms": 8906.189199999993,
+          "successful_min_ms": 7999.508900000001,
+          "successful_max_ms": 9833.012099999993,
+          "sql_submissions_per_success": [
+            7,
+            7,
+            7
+          ],
+          "matches_prior_numeric_fingerprint": true
+        },
+        "current": {
+          "samples": 3,
+          "statuses": {
+            "200": 3
+          },
+          "successful_p50_ms": 9301.956199999986,
+          "successful_min_ms": 8055.491899999994,
+          "successful_max_ms": 11983.992599999983,
+          "sql_submissions_per_success": [
+            7,
+            7,
+            7
+          ],
+          "matches_prior_numeric_fingerprint": true
+        }
+      },
+      "successful_pairs": 3,
+      "parity_pairs": 3,
+      "median_paired_current_over_baseline": 1.044437299849861
+    },
+    {
+      "route": "/api/sales/unit-baseline-research",
+      "planned_pairs": 3,
+      "variants": {
+        "baseline": {
+          "samples": 3,
+          "statuses": {
+            "200": 3
+          },
+          "successful_p50_ms": 7252.691499999986,
+          "successful_min_ms": 7056.232799999998,
+          "successful_max_ms": 10019.859400000016,
+          "sql_submissions_per_success": [
+            7,
+            7,
+            7
+          ],
+          "matches_prior_numeric_fingerprint": true
+        },
+        "current": {
+          "samples": 3,
+          "statuses": {
+            "200": 3
+          },
+          "successful_p50_ms": 8935.213300000003,
+          "successful_min_ms": 8028.134499999986,
+          "successful_max_ms": 9283.679000000004,
+          "sql_submissions_per_success": [
+            7,
+            7,
+            7
+          ],
+          "matches_prior_numeric_fingerprint": true
+        }
+      },
+      "successful_pairs": 3,
+      "parity_pairs": 3,
+      "median_paired_current_over_baseline": 1.231985849666985
+    }
+  ],
+  "failures": [],
+  "paired_read_count": 42,
+  "baseline_revision": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "successful_numeric_pairs": 21,
+  "known_earlier_abc_failure_stage": "Initial parallel Gold table-history checks, based on two SQL submissions. Exact cause unavailable in earlier capture.",
+  "scope": "Small same-window authenticated gateway sample. Numeric projection includes numbers, booleans and nulls. Per-route timings describe observed service state."
+}

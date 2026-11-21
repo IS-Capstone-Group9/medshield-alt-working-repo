@@ -1,0 +1,211 @@
+--- before/frontend/services/api/api-client.ts
++++ frontend/services/api/api-client.ts
+@@ -28,12 +28,16 @@
+   return headers
+ }
+ 
+-export async function getJson<T>(path: string): Promise<T> {
++export async function getJson<T>(path: string, options: Pick<RequestInit, 'signal'> = {}): Promise<T> {
+   const response = await fetch(`${API_BASE_URL}${path}`, {
+     cache: 'no-store',
+     headers: await authHeaders(),
++    signal: options.signal,
+   })
+-  if (!response.ok) throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(() => null))
++  if (!response.ok) throw new ApiRequestError(path, response.status, response.statusText, await response.json().catch(error => {
++    if (options.signal?.aborted) throw error
++    return null
++  }))
+   return (await response.json()) as T
+ }
+ 
+@@ -43,7 +47,10 @@
+     cache: 'no-store',
+     headers: await authHeaders(init.headers),
+   })
+-  const body = await response.json().catch(() => ({}))
++  const body = await response.json().catch(error => {
++    if (init.signal?.aborted) throw error
++    return {}
++  })
+   if (!response.ok) {
+     throw new Error(String(body?.error ?? `Request failed: ${response.status}`))
+   }
+--- before/frontend/services/api/dashboard-interactions.ts
++++ frontend/services/api/dashboard-interactions.ts
+@@ -131,38 +131,56 @@
+ }
+ 
+ let planningRequest = 0, planningSolve = 0
++let planningLoadController: AbortController | null = null
++let planningSolveController: AbortController | null = null
++
++function cancelPlanningSolve() {
++  ++planningSolve
++  planningSolveController?.abort()
++  planningSolveController = null
++}
++
+ export async function refreshPlanning(): Promise<boolean> {
+   const request = ++planningRequest
+-  ++planningSolve
++  planningLoadController?.abort()
++  cancelPlanningSolve()
+   const apply = (window as any).setPlanningData
+   if (typeof apply !== 'function') return false
++  const controller = new AbortController()
++  planningLoadController = controller
+   const value = (id: string) => (document.getElementById(id) as HTMLSelectElement)?.value
+   const params = new URLSearchParams({ sector: value('planSector') || 'All', territory: value('planTerritory') || 'all' })
+   apply(null, 'Loading source-ranked products…')
+   try {
+-    const data = await getJson(`/api/sales/planning-shortlist?${params}`)
++    const data = await getJson(`/api/sales/planning-shortlist?${params}`, { signal: controller.signal })
+     if (request !== planningRequest || (window as any).setPlanningData !== apply) return false
+     apply(data)
+     return true
+   } catch {
+     if (request === planningRequest && (window as any).setPlanningData === apply) apply(null, 'Shortlist unavailable from Databricks Gold; no demonstration products were substituted.')
+     return false
++  } finally {
++    if (planningLoadController === controller) planningLoadController = null
+   }
+ }
+ 
+ async function solvePlanning() {
+-  const request = ++planningSolve
++  cancelPlanningSolve()
++  const request = planningSolve
+   const apply = (window as any).setPlanningResult
+   if (typeof apply !== 'function') return
++  const controller = new AbortController()
++  planningSolveController = controller
+   try {
+     const body = (window as any).getPlanningRequest()
+-    const result = await authenticatedJson('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
++    const result = await authenticatedJson('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal })
+     if (request === planningSolve && (window as any).setPlanningResult === apply) apply(result)
+   } catch (error) { if (request === planningSolve && (window as any).setPlanningResult === apply) apply(null, error instanceof Error ? error.message : 'Planning failed') }
++  finally { if (planningSolveController === controller) planningSolveController = null }
+ }
+ 
+ export function installCommonInteractions(root: HTMLElement, activeListeners: any[] = []) {
+-  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': () => { ++planningSolve } })) {
++  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': cancelPlanningSolve })) {
+     window.addEventListener(type, listener)
+     activeListeners.push({ target: window, type, listener })
+   }
+@@ -193,7 +211,10 @@
+   ++predictiveResearchRequest
+   ++regressionRequest
+   ++planningRequest
+-  ++planningSolve
++  planningLoadController?.abort()
++  planningLoadController = null
++  cancelPlanningSolve()
++  ++dashboardRequestRevision
+ }
+ 
+ export function refreshDashboardModulesForPage(pageName: string): Promise<boolean> {
+--- before/frontend/services/api/regional-forecast-research.ts
++++ frontend/services/api/regional-forecast-research.ts
+@@ -67,6 +67,7 @@
+   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-regional-php-'+name+']')!
+   const region=el<HTMLSelectElement>('region'),stage=el<HTMLSelectElement>('stage'),lead=el<HTMLSelectElement>('lead'),model=el<HTMLSelectElement>('model'),reload=el<HTMLButtonElement>('reload'),download=el<HTMLButtonElement>('export')
+   let envelope:RegionalResearch|null=null;let data:RegionalView|null=null,chart:Chart|null=null,loading=false,loaded=false,disposed=false,sequence=0
++  let requestController:AbortController|null=null
+   const clear=()=>{envelope=null;data=null;region.disabled=true;region.replaceChildren();chart?.destroy();chart=null;el('chart').parentElement!.hidden=true;download.disabled=true;stage.disabled=true;lead.disabled=true;model.disabled=true;stage.replaceChildren();model.replaceChildren();for(const n of ['selection','metrics','points','groups','source','limits'])el(n).replaceChildren()}
+   const table=(target:HTMLTableElement,headers:string[],rows:string[][])=>{target.replaceChildren();const head=target.createTHead().insertRow();for(const text of headers){const th=document.createElement('th');th.scope='col';th.textContent=text;head.append(th)}const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}}
+   const amount=(v:number|null)=>v===null?'Unavailable':v.toLocaleString('en-PH',{maximumFractionDigits:2})
+@@ -98,15 +99,16 @@
+   }
+   const load=async()=>{
+     if(disposed||loading)return;loading=true;loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched regional PHP research…'
+-    try{const value=await getJson<unknown>('/api/sales/regional-php-research');if(disposed||request!==sequence)return;if(!validRegionalResearch(value))throw Error('Invalid regional PHP review');envelope=value;data={...value,...value.regions[0]};for(const r of value.regions)region.add(new Option(r.region,r.region));region.value='CALABARZON';region.disabled=false;
++    const controller=new AbortController();requestController=controller
++    try{const value=await getJson<unknown>('/api/sales/regional-php-research',{signal:controller.signal});if(disposed||request!==sequence)return;if(!validRegionalResearch(value))throw Error('Invalid regional PHP review');envelope=value;data={...value,...value.regions[0]};for(const r of value.regions)region.add(new Option(r.region,r.region));region.value='CALABARZON';region.disabled=false;
+       for(const s of stages)stage.add(new Option(stageLabels[s],s));stage.value='inspected_extension';lead.value='1';for(const m of data.models)model.add(new Option(m,m));model.value=data.selections[0].model_id;stage.disabled=false;lead.disabled=false;model.disabled=false;render()
+     }catch{if(!disposed&&request===sequence){clear();el('status').textContent='Regional PHP research unavailable. Reload to retry; no substitute or previous results are shown.'}}
+-    finally{if(!disposed&&request===sequence){loading=false;reload.disabled=false}}
++    finally{if(requestController===controller)requestController=null;if(!disposed&&request===sequence){loading=false;reload.disabled=false}}
+   }
+   const exportCsv=()=>{if(!data||download.disabled||loading)return;const records=regionalCsvRecords(envelope!,region.value,stage.value as Stage,Number(lead.value),model.value);const quote=(v:unknown)=>'"'+String(typeof v==='string'&&/^[=+@\t\r-]/.test(v)?"'"+v:v??'').replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`medshield-regional-php-${region.value}-${stage.value}-lead-${lead.value}-${model.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+-  const invalidate=()=>{sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload regional PHP research before review or export.'}
++  const invalidate=()=>{sequence++;requestController?.abort();requestController=null;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload regional PHP research before review or export.'}
+   const maybeLoad=()=>{if(!loaded&&host.closest('.page')?.classList.contains('active'))void load()}
+   const observer=new MutationObserver(maybeLoad);observer.observe(host.closest('.page')??host,{attributes:true,attributeFilter:['class']})
+   region.addEventListener('change',render);stage.addEventListener('change',render);lead.addEventListener('change',()=>{if(data)model.value=data.selections.find(s=>s.lead_months===Number(lead.value))!.model_id;render()});model.addEventListener('change',render);reload.addEventListener('click',()=>void load());download.addEventListener('click',exportCsv);root.addEventListener('medshield:source-reloaded',invalidate);maybeLoad()
+-  return()=>{disposed=true;sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
++  return()=>{disposed=true;sequence++;requestController?.abort();requestController=null;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
+ }
+--- before/frontend/hooks/use-dashboard-runtime.ts
++++ frontend/hooks/use-dashboard-runtime.ts
+@@ -195,6 +195,7 @@
+ 
+     return () => {
+       disposed = true
++      resetDashboardDeferredLoads()
+       disposeStl()
+       disposeSo1()
+       disposeRegionalSales()
+--- before/frontend/e2e/regional-forecast-contracts.cjs
++++ frontend/e2e/regional-forecast-contracts.cjs
+@@ -13,14 +13,15 @@
+  click(){return this.listeners.click?.()}change(value){this.value=value;return this.listeners.change?.()}remove(){this.removed=true}
+ }
+ let panel,calls=0,hold,offline=false,malformed=false,lastChart
++const signals=[]
+ const events={},blobs=[]
+ const host={before:n=>panel=n,closest:()=>({classList:{contains:()=>false}})}
+ const rootModel={querySelector:()=>host,addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
+ class Chart{constructor(canvas,config){lastChart=config}destroy(){}}
+-const api={getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return malformed?{...fixture,publication_approved:true}:fixture}}
++const api={getJson:async(_path,options)=>{calls++;signals.push(options.signal);if(hold)await hold;if(offline)throw Error('outage');return malformed?{...fixture,publication_approved:true}:fixture}}
+ const shared={};new Function('exports','require',ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/tournament-research.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText)(shared,()=>({}));
+ const exportsModel={};const context=vm.createContext({exports:exportsModel,require:n=>n==='chart.js/auto'?{default:Chart}:n==='./tournament-research'?shared:api,
+- document:{createElement:t=>new NodeModel(t)},Option:class{constructor(text,value){this.text=text;this.value=value}},
++ document:{createElement:t=>new NodeModel(t)},AbortController,Option:class{constructor(text,value){this.text=text;this.value=value}},
+  MutationObserver:class{observe(){}disconnect(){}},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}})
+ vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/regional-forecast-research.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,context)
+ const el=n=>panel.querySelector('[data-regional-php-'+n+']'),settle=()=>new Promise(r=>setImmediate(r))
+@@ -54,9 +55,9 @@
+  offline=false;el('reload').click();await settle();assert.equal(el('export').disabled,false)
+  let release;hold=new Promise(r=>release=r);el('reload').click();assert.equal(el('reload').disabled,true);assert.equal(el('export').disabled,true)
+  const count=calls;el('reload').click();assert.equal(calls,count)
+- events['medshield:source-reloaded']();hold=null;el('reload').click();await settle();assert.equal(el('export').disabled,false)
++ const heldSignal=signals.at(-1);events['medshield:source-reloaded']();assert.equal(heldSignal.aborted,true);hold=null;el('reload').click();await settle();assert.equal(el('export').disabled,false)
+  release();await settle();assert.equal(el('export').disabled,false)
+- let finish;hold=new Promise(r=>finish=r);el('reload').click();dispose();finish();await settle()
++ let finish;hold=new Promise(r=>finish=r);el('reload').click();const closingSignal=signals.at(-1);dispose();assert.equal(closingSignal.aborted,true);finish();await settle()
+  assert.equal(panel.removed,true);assert.equal(table('points').length,0);assert.equal(el('export').disabled,true)
+  console.log(JSON.stringify({status:'PASS_COMPILED_REGIONAL_PHP_HANDLERS',views:captures.length,exported_points:captures.reduce((s,c)=>s+c.rows.length,0),checks:['actual gateway/chart/table/export parity','stage/lead/model changes','missing models remain null','source invalidation','malformed/source failure clearing and recovery','concurrency','invalidation race','disposal'],native_browser:'not claimed'}))
+ }main().catch(e=>{console.error(e);process.exitCode=1})
+--- before/frontend/e2e/dashboard-runtime-lifecycle.cjs
++++ frontend/e2e/dashboard-runtime-lifecycle.cjs
+@@ -14,6 +14,7 @@
+ 
+ async function phase(source, name, early = false, pending = false, unavailable = false) {
+   const effects = [], styles = new Set(), liveListeners = new Set(), installed = [], disposed = []
++  let requestResets = 0
+   let resolveLoad, load = pending ? new Promise(resolve => { resolveLoad = resolve }) : unavailable ? Promise.reject(new Error('isolated source unavailable')) : Promise.resolve()
+   const canvas = {}, chart = {destroyed: false, destroy() {this.destroyed = true}}
+   const root = {dataset: {}, style: {}, setAttribute() {}, removeAttribute() {}, appendChild() {},
+@@ -37,7 +38,7 @@
+       const listener = () => {}; button.addEventListener('click', listener)
+       return [{target: button, type: 'click', listener}]
+     }}
+-    if (name.endsWith('dashboard-interactions')) return {resetDashboardDeferredLoads() {}, refreshDashboardFromGateway: () => load}
++    if (name.endsWith('dashboard-interactions')) return {resetDashboardDeferredLoads() {requestResets++}, refreshDashboardFromGateway: () => load}
+     if (name.endsWith('api-client')) return {ApiRequestError: class extends Error {}, authenticatedJson() {throw Error('No network permitted')}}
+     return new Proxy({}, {get(_, key) {
+       if (key === '__esModule') return false
+@@ -68,7 +69,8 @@
+   assert.ok(installed.filter(n => !['installDashboardEnhancements','installSalesOutputSections'].includes(n)).every(n => disposed.includes(n)), name + ': installed panels disposed')
+   if (!early) assert.equal(chart.destroyed, true, name + ': legacy canvas chart must be destroyed before removing the DOM')
+   assert.deepEqual(registry.filter(handler => window[handler] !== undefined), [], name + ': no stale global handlers, including exports')
+-  return {name, sha256: hash(source), early, pending, installed, disposed, styles_remaining: styles.size, listeners_remaining: liveListeners.size, chart_destroyed: chart.destroyed, cleared_global_handlers: registry.length}
++  assert.equal(requestResets, 2, name + ': request scope resets at mount and teardown')
++  return {name, sha256: hash(source), early, pending, installed, disposed, styles_remaining: styles.size, listeners_remaining: liveListeners.size, chart_destroyed: chart.destroyed, cleared_global_handlers: registry.length, request_resets: requestResets}
+ }
+ 
+ async function main() {

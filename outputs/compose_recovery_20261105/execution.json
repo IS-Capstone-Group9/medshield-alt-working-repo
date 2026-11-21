@@ -1,0 +1,78 @@
+{
+  "started_at": "2026-11-05T09:57:57.336Z",
+  "project": "medshield-qa-compose-20261105",
+  "runs": [
+    {
+      "name": "healthy-up",
+      "code": 0
+    },
+    {
+      "name": "invalid-source-up",
+      "code": 0
+    },
+    {
+      "name": "restored-up",
+      "code": 0
+    },
+    {
+      "name": "owned-project-down",
+      "code": 0
+    }
+  ],
+  "checks": [
+    {
+      "check": "immutable images, loopback bindings, isolated audit volume and source profile",
+      "pass": true
+    },
+    {
+      "check": "production auth and Databricks gateway",
+      "pass": true,
+      "auth_mode": "supabase-auth-jwt"
+    },
+    {
+      "check": "anonymous denial and allowed/denied CORS",
+      "pass": true,
+      "anonymous": 401,
+      "allowed": 204,
+      "denied": 403
+    },
+    {
+      "check": "complete source parity",
+      "phase": "baseline",
+      "pass": true,
+      "status": 200,
+      "rows": 40171,
+      "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd",
+      "elapsed_ms": 48506
+    },
+    {
+      "check": "invalid source fails closed without analytical fallback",
+      "pass": true,
+      "status": 503,
+      "response_keys": [
+        "code",
+        "error"
+      ]
+    },
+    {
+      "check": "complete source parity",
+      "phase": "restored",
+      "pass": true,
+      "status": 200,
+      "rows": 40171,
+      "rows_sha256": "638129eebbef262acdd0b090a69dd4089569f22e1b003453b7da4dd6002289fd",
+      "elapsed_ms": 42704
+    },
+    {
+      "check": "frontend login and emitted static asset",
+      "pass": true
+    },
+    {
+      "check": "native exports after configuration recovery",
+      "pass": true
+    }
+  ],
+  "status": "PASS_LOCAL_COMPOSE_CONFIGURATION_RECOVERY",
+  "cleanup_exit": 0,
+  "finished_at": "2026-11-05T10:01:53.457Z"
+}

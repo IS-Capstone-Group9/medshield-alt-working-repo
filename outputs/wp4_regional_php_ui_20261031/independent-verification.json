@@ -1,0 +1,16 @@
+{
+  "status": "PASS_INDEPENDENT_REGIONAL_PHP_REVIEW",
+  "assertions": 75311,
+  "views": 198,
+  "points": 1980,
+  "native_states": 8,
+  "native_csv_downloads": 7,
+  "checked_at": "2026-10-31T01:38:37.206238+08:00",
+  "numerical_tolerance": "absolute 1e-7 / relative 1e-10",
+  "imports_application_or_model_code": false,
+  "native_role": "Admin only",
+  "narrow_css_viewports": [
+    520,
+    391
+  ]
+}

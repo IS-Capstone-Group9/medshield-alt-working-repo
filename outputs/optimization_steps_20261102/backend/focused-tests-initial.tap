@@ -1,0 +1,499 @@
+TAP version 13
+# Subtest: hand-solvable confusion counts retain absent denominators and empty groups
+ok 1 - hand-solvable confusion counts retain absent denominators and empty groups
+  ---
+  duration_ms: 4.51
+  ...
+# Subtest: actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+ok 2 - actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+  ---
+  duration_ms: 62.4517
+  ...
+# Subtest: source version mismatch fails closed
+ok 3 - source version mismatch fails closed
+  ---
+  duration_ms: 14.3966
+  ...
+# Subtest: source source mismatch fails closed
+ok 4 - source source mismatch fails closed
+  ---
+  duration_ms: 6.9378
+  ...
+# Subtest: source approval mismatch fails closed
+ok 5 - source approval mismatch fails closed
+  ---
+  duration_ms: 6.8823
+  ...
+# Subtest: source receipt mismatch fails closed
+ok 6 - source receipt mismatch fails closed
+  ---
+  duration_ms: 6.8675
+  ...
+# Subtest: source catalog mismatch fails closed
+ok 7 - source catalog mismatch fails closed
+  ---
+  duration_ms: 6.7512
+  ...
+# Subtest: missing, duplicated or changed aggregate groups and altered payload reject
+ok 8 - missing, duplicated or changed aggregate groups and altered payload reject
+  ---
+  duration_ms: 127.0294
+  ...
+# Subtest: reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+ok 9 - reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+  ---
+  duration_ms: 51.2239
+  ...
+# Subtest: actual route denies unauthenticated access, rejects filters and masks provider failures
+not ok 10 - actual route denies unauthenticated access, rejects filters and masks provider failures
+  ---
+  duration_ms: 208.4789
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\abcResearch.test.ts:2:5265'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13502:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\abcResearch.test.ts:53:21)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: actual Product cleanup preserves marked research tables while removing illustrative tables
+ok 11 - actual Product cleanup preserves marked research tables while removing illustrative tables
+  ---
+  duration_ms: 5.363
+  ...
+# Subtest: compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+ok 12 - compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+  ---
+  duration_ms: 1150.4811
+  ...
+# Subtest: frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+ok 13 - frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+  ---
+  duration_ms: 614.853
+  ...
+# Subtest: only conservatively recognized reads can receive automatic SQL cancellation
+ok 14 - only conservatively recognized reads can receive automatic SQL cancellation
+  ---
+  duration_ms: 2.6596
+  ...
+# Subtest: one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+ok 15 - one deadline includes all awaited stages and rejects an abort-ignoring dependency on time
+  ---
+  duration_ms: 3.0912
+  ...
+# Subtest: caller cancellation stops a poll sleep and clears its timer
+ok 16 - caller cancellation stops a poll sleep and clears its timer
+  ---
+  duration_ms: 0.7604
+  ...
+# Subtest: shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+ok 17 - shared FIFO admission bounds active/queued work and rejects overload without occupying a slot
+  ---
+  duration_ms: 1.9968
+  ...
+# Subtest: queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+ok 18 - queue timeout, queued abort and operation deadline remove waiters and preserve subsequent capacity
+  ---
+  duration_ms: 1.7529
+  ...
+# Subtest: actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+ok 19 - actual executor shares one deadline across initial submission and poll sleeps with best-effort owned read cancel
+  ---
+  duration_ms: 27.0696
+  ...
+# Subtest: chunk response/body processing shares the submission deadline and never cancels completed SQL
+ok 20 - chunk response/body processing shares the submission deadline and never cancels completed SQL
+  ---
+  duration_ms: 2.4034
+  ...
+# Subtest: unresponsive response body cannot exceed the deadline or retain capacity
+ok 21 - unresponsive response body cannot exceed the deadline or retain capacity
+  ---
+  duration_ms: 1.0324
+  ...
+# Subtest: all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+ok 22 - all direct executor readers share configured admission, overload fails, and queue time counts toward deadline
+  ---
+  duration_ms: 1.6013
+  ...
+# Subtest: caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+ok 23 - caller abort cancels known running SELECT only; mutation, generic WITH and explicit never policy retain operator semantics
+  ---
+  duration_ms: 3.9301
+  ...
+# Subtest: pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+ok 24 - pre-aborted callers submit nothing and failed cancellation is bounded without masking original abort
+  ---
+  duration_ms: 1.4469
+  ...
+# Subtest: manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+ok 25 - manifest bounds and same-origin chunk validation prevent excess/truncated reads and credential forwarding
+  ---
+  duration_ms: 1.4062
+  ...
+# Subtest: one validated read conserves every area/region/company; Cavite rollup replaces members
+ok 26 - one validated read conserves every area/region/company; Cavite rollup replaces members
+  ---
+  duration_ms: 36.4026
+  ...
+# Subtest: Jan–Sep partial year common months, paired margin and explicit October–December gaps
+ok 27 - Jan–Sep partial year common months, paired margin and explicit October–December gaps
+  ---
+  duration_ms: 7.7397
+  ...
+# Subtest: historical view intersects observations instead of ranking unequal lifetime totals
+ok 28 - historical view intersects observations instead of ranking unequal lifetime totals
+  ---
+  duration_ms: 2.2246
+  ...
+# Subtest: hand-solvable missing/zero and paired populations with absent base-year peer
+ok 29 - hand-solvable missing/zero and paired populations with absent base-year peer
+  ---
+  duration_ms: 8.3276
+  ...
+# Subtest: separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+ok 30 - separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+  ---
+  duration_ms: 20.9394
+  ...
+# Subtest: warehouse failure and wrong candidate version fail closed without local/regional fallback
+ok 31 - warehouse failure and wrong candidate version fail closed without local/regional fallback
+  ---
+  duration_ms: 1.2159
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+not ok 32 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+  ---
+  duration_ms: 1641.3341
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\deliveryAreaReview.test.ts:2:7428'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13502:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\deliveryAreaReview.test.ts:71:20)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+not ok 33 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+  ---
+  duration_ms: 65.6679
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\deliveryAreaReview.test.ts:2:7428'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13502:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\deliveryAreaReview.test.ts:71:20)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: gateway preserves missing measurements, observed zeros and partial totals
+ok 34 - gateway preserves missing measurements, observed zeros and partial totals
+  ---
+  duration_ms: 280.6725
+  ...
+# Subtest: concurrent requests pin one fact version and all detail reads use it
+ok 35 - concurrent requests pin one fact version and all detail reads use it
+  ---
+  duration_ms: 39.7293
+  ...
+# Subtest: strict scope parsing and contract role authorization precede provider access
+ok 36 - strict scope parsing and contract role authorization precede provider access
+  ---
+  duration_ms: 2.6419
+  ...
+# Subtest: concurrent users and nested itemized product readers never share mutable financial selection
+ok 37 - concurrent users and nested itemized product readers never share mutable financial selection
+  ---
+  duration_ms: 1.1772
+  ...
+# Subtest: typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+ok 38 - typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+  ---
+  duration_ms: 0.6768
+  ...
+# Subtest: contract dimension/search filters fail explicitly before SQL reads
+ok 39 - contract dimension/search filters fail explicitly before SQL reads
+  ---
+  duration_ms: 1.4224
+  ...
+# Subtest: combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+ok 40 - combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+  ---
+  duration_ms: 27.3567
+  ...
+# Subtest: snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+ok 41 - snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+  ---
+  duration_ms: 107.5866
+  ...
+# Subtest: actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+not ok 42 - actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+  ---
+  duration_ms: 130.6029
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\financialScope.test.ts:2:9729'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13502:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\financialScope.test.ts:116:21)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: actual protected gateway HTTP boundaries with no configured warehouse
+not ok 43 - actual protected gateway HTTP boundaries with no configured warehouse
+  ---
+  duration_ms: 15579.7284
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\http-boundaries.test.ts:2:4090'
+  failureType: 'testCodeFailure'
+  error: |-
+    Fixture failed to start within 15s: MedShield TypeScript API listening on port 51047
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    gateway (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\http-boundaries.test.ts:51:53)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\http-boundaries.test.ts:82:37)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: configured actual release query failure retains upstream 502 JSON
+not ok 44 - configured actual release query failure retains upstream 502 JSON
+  ---
+  duration_ms: 15475.6402
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\http-boundaries.test.ts:2:8539'
+  failureType: 'testCodeFailure'
+  error: |-
+    Fixture failed to start within 15s: MedShield TypeScript API listening on port 51252
+    
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    gateway (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\http-boundaries.test.ts:51:53)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\http-boundaries.test.ts:161:37)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+ok 45 - original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+  ---
+  duration_ms: 43.4348
+  ...
+# Subtest: mismatched version fails closed
+ok 46 - mismatched version fails closed
+  ---
+  duration_ms: 17.5834
+  ...
+# Subtest: mismatched source fails closed
+ok 47 - mismatched source fails closed
+  ---
+  duration_ms: 10.902
+  ...
+# Subtest: mismatched approval fails closed
+ok 48 - mismatched approval fails closed
+  ---
+  duration_ms: 10.6155
+  ...
+# Subtest: mismatched receipt fails closed
+ok 49 - mismatched receipt fails closed
+  ---
+  duration_ms: 10.4686
+  ...
+# Subtest: mismatched category fails closed
+ok 50 - mismatched category fails closed
+  ---
+  duration_ms: 10.5415
+  ...
+# Subtest: changed Gold target history, missing month and saved payload reject without substitution
+ok 51 - changed Gold target history, missing month and saved payload reject without substitution
+  ---
+  duration_ms: 79.9646
+  ...
+# Subtest: reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+ok 52 - reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+  ---
+  duration_ms: 36.0103
+  ...
+# Subtest: combined Financial scope never brings contracts into the research population
+ok 53 - combined Financial scope never brings contracts into the research population
+  ---
+  duration_ms: 33.467
+  ...
+# Subtest: current-source selector chooses original reader only for the active original adapter
+ok 54 - current-source selector chooses original reader only for the active original adapter
+  ---
+  duration_ms: 69.1662
+  ...
+# Subtest: actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+not ok 55 - actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+  ---
+  duration_ms: 160.3722
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\originalResearch.test.ts:2:7271'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13502:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\originalResearch.test.ts:94:19)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: bounded TTL cache evicts least recently used keys and expired entries; bytes include keys
+ok 56 - bounded TTL cache evicts least recently used keys and expired entries; bytes include keys
+  ---
+  duration_ms: 3.9157
+  ...
+# Subtest: byte cap and oversize keys/values cannot grow retained cache beyond its budget
+ok 57 - byte cap and oversize keys/values cannot grow retained cache beyond its budget
+  ---
+  duration_ms: 2.243
+  ...
+# Subtest: resolved source/scope/parameter keys isolate values, while identical active reads share one load
+ok 58 - resolved source/scope/parameter keys isolate values, while identical active reads share one load
+  ---
+  duration_ms: 1.0022
+  ...
+# Subtest: one abandoned consumer never aborts a shared read still needed by another consumer
+ok 59 - one abandoned consumer never aborts a shared read still needed by another consumer
+  ---
+  duration_ms: 1.3516
+  ...
+# Subtest: last abandoned consumer aborts owned work, skips late cache writes and allows immediate retry
+ok 60 - last abandoned consumer aborts owned work, skips late cache writes and allows immediate retry
+  ---
+  duration_ms: 0.7791
+  ...
+# Subtest: failures never populate cache; failed loads evict and retries can succeed
+ok 61 - failures never populate cache; failed loads evict and retries can succeed
+  ---
+  duration_ms: 0.7457
+  ...
+# Subtest: distinct pending keys are bounded, duplicate waiters reuse admitted work, pre-abort does no work
+ok 62 - distinct pending keys are bounded, duplicate waiters reuse admitted work, pre-abort does no work
+  ---
+  duration_ms: 0.6804
+  ...
+# Subtest: nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+ok 63 - nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+  ---
+  duration_ms: 56.195
+  ...
+# Subtest: changed regional source version rejects
+ok 64 - changed regional source version rejects
+  ---
+  duration_ms: 5.9498
+  ...
+# Subtest: changed regional source table rejects
+ok 65 - changed regional source table rejects
+  ---
+  duration_ms: 0.9688
+  ...
+# Subtest: changed regional source approval rejects
+ok 66 - changed regional source approval rejects
+  ---
+  duration_ms: 0.6713
+  ...
+# Subtest: changed regional source receipt rejects
+ok 67 - changed regional source receipt rejects
+  ---
+  duration_ms: 0.5624
+  ...
+# Subtest: changed regional source master rejects
+ok 68 - changed regional source master rejects
+  ---
+  duration_ms: 0.6131
+  ...
+# Subtest: changed or duplicate mapping, source group or cancelling source amounts fail closed
+ok 69 - changed or duplicate mapping, source group or cancelling source amounts fail closed
+  ---
+  duration_ms: 7.0403
+  ...
+# Subtest: candidate reader validates immutable version, single row and source; unavailable never substitutes
+ok 70 - candidate reader validates immutable version, single row and source; unavailable never substitutes
+  ---
+  duration_ms: 25.2994
+  ...
+# Subtest: actual regional route authenticates, refuses all filters and returns safe 503
+not ok 71 - actual regional route authenticates, refuses all filters and returns safe 503
+  ---
+  duration_ms: 182.0295
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalSalesReview.test.ts:2:5034'
+  failureType: 'testCodeFailure'
+  error: 'fetch failed'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    node:internal/deps/undici/undici:13502:13
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\regionalSalesReview.test.ts:51:19)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: request counters and signals remain isolated across concurrent async callers
+ok 72 - request counters and signals remain isolated across concurrent async callers
+  ---
+  duration_ms: 3.4824
+  ...
+# Subtest: abandoned response aborts exclusive work but not a shared-source context
+ok 73 - abandoned response aborts exclusive work but not a shared-source context
+  ---
+  duration_ms: 0.7648
+  ...
+# Subtest: normal completion does not abort; invalid metrics cannot enter timing headers
+ok 74 - normal completion does not abort; invalid metrics cannot enter timing headers
+  ---
+  duration_ms: 1.5718
+  ...
+# Subtest: request abort propagates and helpers outside HTTP context are harmless
+ok 75 - request abort propagates and helpers outside HTTP context are harmless
+  ---
+  duration_ms: 0.4012
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+not ok 76 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 5051.3949
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\role-matrix.test.ts:2:1649'
+  failureType: 'testCodeFailure'
+  error: 'Isolated fixture did not become ready'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\role-matrix.test.ts:48:26)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:980:9)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: development ordinary session denies access at the exact expiry boundary
+ok 77 - development ordinary session denies access at the exact expiry boundary
+  ---
+  duration_ms: 6.8195
+  ...
+# Subtest: development remembered session denies access at the exact expiry boundary
+ok 78 - development remembered session denies access at the exact expiry boundary
+  ---
+  duration_ms: 1.2152
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 69
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53851.0104

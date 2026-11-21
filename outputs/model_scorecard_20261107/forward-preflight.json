@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-07T20:22:11.101239+08:00",
+  "forecast_scope": "original_itemized_sales_contracts_excluded",
+  "schedule": {
+    "issue_window_open_now": false,
+    "next_eligible_issue_month": "2026-12",
+    "required_history_end": "2026-11",
+    "one_month_target": "2027-01",
+    "one_month_source_relative_lead": 2,
+    "eligible_days": [
+      1,
+      2,
+      3
+    ]
+  },
+  "sales_snapshot": {
+    "status": "NOT_SUPPLIED"
+  },
+  "order_archive": {
+    "status": "NOT_SUPPLIED",
+    "confirmed_target_orders": null
+  },
+  "forecast_issued": false,
+  "independently_attested": false,
+  "accuracy_measured": false
+}

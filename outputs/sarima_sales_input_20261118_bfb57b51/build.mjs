@@ -1,0 +1,78 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { Workbook, SpreadsheetFile } from '@oai/artifact-tool';
+
+const out = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(?:([A-Za-z]:))/, '$1'));
+const root = path.resolve(out, '../..');
+const bytes = await fs.readFile(path.join(root, 'outputs/sarima_comparison_20261118/payload.json'));
+const payload = JSON.parse(bytes);
+const history = payload.history;
+assert.equal(history.length, 117);
+assert.equal(history[0].period, '2017-01');
+assert.equal(history.at(-1).period, '2026-09');
+assert.equal(new Set(history.map(h => h.period)).size, history.length);
+const recorded = history.filter(h => h.recorded).length;
+assert.equal(recorded, 104);
+const wb = Workbook.create();
+const sheet = wb.worksheets.add('SARIMA sales input');
+sheet.showGridLines = false;
+sheet.tabColor = '#19344C';
+const all = sheet.getRange('A1:D130');
+all.format.font = { name: 'Arial', size: 10, color: '#19344C' };
+all.format.rowHeight = 23;
+all.format.verticalAlignment = 'center';
+[145, 230, 185, 270].forEach((w, i) => sheet.getRangeByIndexes(0, i, 130, 1).format.columnWidthPx = w);
+function v(cell, value) { sheet.getRange(cell).values = [[value]]; }
+v('A2', 'Historical sales for SARIMA');
+sheet.getRange('A2').format.font = { name: 'Arial', size: 15, color: '#19344C', bold: true };
+v('A3', 'Monthly routine itemized net sales (PHP). All buyer labels. January 2017–September 2026.');
+v('A4', 'SARIMA uses sales history and does not require an advance-order log.');
+v('A5', 'Existing comparison input. No new model fit or demonstrated accuracy improvement.');
+v('A7', 'Recorded months'); sheet.getRange('B7').formulas = [['=COUNT(B14:B130)']];
+v('C7', 'Missing months'); sheet.getRange('D7').formulas = [['=COUNTBLANK(B14:B130)']];
+sheet.getRange('A7:D7').format.font.bold = true;
+v('A9', 'Source'); v('B9', 'SARIMA comparison source capture, 18 November 2026.');
+v('A10', 'Dataset ID'); v('B10', payload.identity.input_manifest.dataset_id);
+v('A11', 'Eligibility'); v('B11', 'Routine excludes documents ≥₱500,000. Monthly coverage gate: ≥50 eligible source lines.');
+sheet.getRange('A13:D13').values = [['Month', 'Routine net sales PHP', 'Data availability', 'Role in previous comparison']];
+sheet.getRange('A13:D13').format = { fill: '#19344C', font: { name: 'Arial', size: 10, bold: true, color: '#FFFFFF' }, horizontalAlignment: 'center', verticalAlignment: 'center', wrapText: true, rowHeight: 34 };
+const rows = history.map((h, i) => {
+  const monthIndex = Number(h.period.slice(0, 4)) * 12 + Number(h.period.slice(5, 7)) - 1;
+  assert.equal(monthIndex, 2017 * 12 + i, 'calendar continuity');
+  assert.equal(h.actual === null, !h.recorded, 'source missingness');
+  if (h.recorded) assert.ok(Number.isFinite(h.actual), 'finite recorded value');
+  return [new Date(`${h.period}-01T00:00:00Z`), h.actual, h.recorded ? 'Recorded' : 'Missing (<50 lines)', h.period < '2022-01' ? 'History before evaluation' : h.period < '2024-01' ? 'Development target' : 'Assessment target'];
+});
+sheet.getRange('A14:D130').values = rows;
+sheet.getRange('A14:A130').setNumberFormat('mmm-yyyy');
+sheet.getRange('B14:B130').setNumberFormat('#,##0.00;(#,##0.00);0.00');
+sheet.getRange('C14:C130').conditionalFormats.add('containsText', { text: 'Missing', format: { fill: '#FFF2CC', font: { color: '#8A5200' } } });
+sheet.tables.add('A13:D130', true, 'SarimaHistoricalSales');
+sheet.freezePanes.freezeRows(13);
+wb.recalculate();
+assert.equal(sheet.getRange('B7').values[0][0], 104);
+assert.equal(sheet.getRange('D7').values[0][0], 13);
+for (let i = 0; i < history.length; i++) assert.equal(sheet.getRange(`B${i + 14}`).values[0][0], history[i].actual);
+// Distinguish a genuine zero from an absent month, then restore the source.
+const missingIndex = history.findIndex(h => !h.recorded);
+const missingCell = `B${missingIndex + 14}`;
+v(missingCell, 0);
+assert.equal(sheet.getRange('B7').values[0][0], 105);
+assert.equal(sheet.getRange('D7').values[0][0], 12);
+v(missingCell, null);
+wb.recalculate();
+assert.equal(sheet.getRange('B7').values[0][0], 104);
+assert.equal(sheet.getRange('D7').values[0][0], 13);
+const scan = await wb.inspect({ kind: 'match', searchTerm: '#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!', options: { useRegex: true, maxResults: 20 }, maxChars: 1500 });
+await fs.writeFile(path.join(out, 'formula-scan.ndjson'), scan.ndjson);
+console.log(scan.ndjson);
+await fs.writeFile(path.join(out, 'inspection.ndjson'), (await wb.inspect({ kind: 'table', range: "'SARIMA sales input'!A7:D20", include: 'values,formulas', tableMaxRows: 14, tableMaxCols: 4, maxChars: 3500 })).ndjson);
+for (const [range, name] of [['A1:D25', 'history_start'], ['A92:D103', 'assessment_start'], ['A120:D130', 'history_end']]) {
+  const preview = await wb.render({ sheetName: sheet.name, range, scale: 1, format: 'png' });
+  await fs.writeFile(path.join(out, `${name}.png`), new Uint8Array(await preview.arrayBuffer()));
+}
+await (await SpreadsheetFile.exportXlsx(wb)).save(path.join(out, 'SARIMA historical sales input.xlsx'));
+await fs.writeFile(path.join(out, 'build-verification.json'), JSON.stringify({ status: 'passed', calendar_months: history.length, recorded_months: recorded, missing_months_preserved: history.length - recorded, all_source_values_equal: true, zero_vs_blank_recalculation_passed: true, source_payload_sha256: createHash('sha256').update(bytes).digest('hex'), retained_capture: payload.identity.input_manifest, source_scope: payload.scope, no_order_records_created: true, new_model_fitted: false, native_excel_verified: false }, null, 2) + '\n');
+console.log(JSON.stringify({ status: 'passed', calendar_months: history.length, recorded_months: recorded, missing_months: history.length - recorded }));

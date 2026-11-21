@@ -1,0 +1,20 @@
+{
+  "experiment_id": "PD3-recent-six-error-RMS-v1",
+  "registered_at": "2026-11-06T14:43:36.309773+00:00",
+  "timezone": "Asia/Manila",
+  "python": "3.13.3",
+  "recipes": 1,
+  "cells": 15,
+  "point_estimator_fits": 0,
+  "files": {
+    "outputs\\volatility_intervals_20261106\\PREREGISTRATION.md": "e12eb0746bfe34c9be450666d1923d5198e431c3e0c86584c33b993eb7f5f645",
+    "outputs\\volatility_intervals_20261106\\run.py": "afbee1a8e775bc3f5b260f253d16a7a9eeb7fcfb516fd1fc5431c3507fc6b9eb",
+    "outputs\\volatility_intervals_20261106\\verify.py": "d4b5a663372c6518f9946cb9b369b0361c3e11b46222d8b60b67664a96f9bd5b",
+    "services\\analytics_service\\volatility_intervals.py": "5a6dcaa44b85e4d9752b08508fe5cff62e748d4c1eacb8f001602139009c07c1",
+    "services\\analytics_service\\rolling_accuracy.py": "20d86408d8dc2aa3bd5954386a1b671438ac62ef068ac6a08a33d73aea51125d",
+    "services\\tests\\test_volatility_intervals.py": "1b40f4006239ca3e4338839f8a0405111f8bcdcd1a3bd277a196a8eec1d063b9",
+    "outputs\\local_data_model_validation_20261105\\source-area.json": "6ea864f2d24aefb399b75a817011d8ca05ce795d9e65d45756e00013aec249ab",
+    "outputs\\model_accuracy_run_20261106\\results.json": "3bb16ada4e4397b6d6ef786b309a73496c3afe01b57dac0587065801657ff084",
+    "outputs\\model_accuracy_run_20261106\\intervals.json": "f3327cb3298a083f1306c31195d1432a3bbc4f91d7cdaae99711b0844f7df3f2"
+  }
+}

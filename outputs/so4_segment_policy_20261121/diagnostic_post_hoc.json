@@ -1,0 +1,36 @@
+{
+ "SINGLE": {
+  "rare/none": {
+   "routine_demand_php": 8940259.17,
+   "shortage_php": 5457795.147377777,
+   "fill_pct": 38.95260703747835
+  },
+  "intermittent/lumpy": {
+   "routine_demand_php": 56026691.00000007,
+   "shortage_php": 8534102.530644445,
+   "fill_pct": 84.7677912467748
+  },
+  "smooth/erratic": {
+   "routine_demand_php": 59793065.4700001,
+   "shortage_php": 2183807.2260666676,
+   "fill_pct": 96.34772492612484
+  }
+ },
+ "SEGMENT": {
+  "rare/none": {
+   "routine_demand_php": 8940259.17,
+   "shortage_php": 8894145.416,
+   "fill_pct": 0.5157988501579447
+  },
+  "intermittent/lumpy": {
+   "routine_demand_php": 56026691.00000007,
+   "shortage_php": 26879811.530655578,
+   "fill_pct": 52.02320349303594
+  },
+  "smooth/erratic": {
+   "routine_demand_php": 59793065.4700001,
+   "shortage_php": 3569664.4875333346,
+   "fill_pct": 94.02996909512134
+  }
+ }
+}

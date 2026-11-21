@@ -1,0 +1,829 @@
+{
+  "generated_at": "2026-11-01T16:00:00.328163+00:00",
+  "source_identity": {
+    "batch_id": "original_fd95b9e3abab028c8e41",
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "delta_version": 0,
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "scope": "original_itemized_sales_contracts_excluded",
+    "complete_company_sales": false,
+    "contracts_excluded": true,
+    "financial_release_approved": false,
+    "unit_approval": false,
+    "forecast_approval": false,
+    "live_serving_changed": false,
+    "note": "Original itemized sales — contract amounts excluded; not complete company sales. Technical candidate; financial publication, units and forecasts retain separate review."
+  },
+  "evidence_kind": "explicit_offline_reconstruction_reconciled_to_retained_gold",
+  "fresh_warehouse_read": false,
+  "controls": {
+    "months": 81,
+    "exact_amount_count_checks": 263
+  },
+  "summaries": [
+    {
+      "target": "2023-02",
+      "history": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12",
+        "2023-01"
+      ],
+      "actual_php": "13794078.180000",
+      "mean6_php": "4422976.763333333333333333333",
+      "underforecast_php": "9371101.416666666666666666667",
+      "top_contributions": {
+        "product": [
+          {
+            "label": "SAPHLOR-50",
+            "actual_php": "584220.000000",
+            "mean6_php": "2520.000000",
+            "surge_contribution_php": "581700.000000",
+            "eligible_records_in_seven_months": 9
+          },
+          {
+            "label": "LUPINSULIN 30:70",
+            "actual_php": "542011.500000",
+            "mean6_php": "6161.505000",
+            "surge_contribution_php": "535849.995000",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "SHARJVAX 1500 I.U. / 0.7ML",
+            "actual_php": "564760.000000",
+            "mean6_php": "39583.33333333333333333333333",
+            "surge_contribution_php": "525176.6666666666666666666667",
+            "eligible_records_in_seven_months": 6
+          },
+          {
+            "label": "ZINACARE 750MG WITH DILUENT",
+            "actual_php": "397160.000000",
+            "mean6_php": "8416.666666666666666666666667",
+            "surge_contribution_php": "388743.3333333333333333333333",
+            "eligible_records_in_seven_months": 8
+          },
+          {
+            "label": "PROFUREX 750MG",
+            "actual_php": "366871.680000",
+            "mean6_php": "0",
+            "surge_contribution_php": "366871.680000",
+            "eligible_records_in_seven_months": 1
+          }
+        ],
+        "buyer_channel": [
+          {
+            "label": "GOVERNMENT",
+            "actual_php": "12076052.000000",
+            "mean6_php": "1261842.666666666666666666667",
+            "surge_contribution_php": "10814209.33333333333333333333",
+            "eligible_records_in_seven_months": 879
+          },
+          {
+            "label": "CAVITE",
+            "actual_php": "59950.000000",
+            "mean6_php": "38577.25166666666666666666667",
+            "surge_contribution_php": "21372.74833333333333333333333",
+            "eligible_records_in_seven_months": 50
+          },
+          {
+            "label": "PERSONAL",
+            "actual_php": "0",
+            "mean6_php": "83.33333333333333333333333333",
+            "surge_contribution_php": "-83.33333333333333333333333333",
+            "eligible_records_in_seven_months": 2
+          },
+          {
+            "label": "EQUIPMENT",
+            "actual_php": "0",
+            "mean6_php": "1116.666666666666666666666667",
+            "surge_contribution_php": "-1116.666666666666666666666667",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "PHARMA",
+            "actual_php": "21180.000000",
+            "mean6_php": "26850.000000",
+            "surge_contribution_php": "-5670.000000",
+            "eligible_records_in_seven_months": 15
+          }
+        ],
+        "product_buyer_channel": [
+          {
+            "label": "[\"SAPHLOR-50\", \"GOVERNMENT\"]",
+            "actual_php": "581700.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "581700.000000",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "[\"SHARJVAX 1500 I.U. / 0.7ML\", \"GOVERNMENT\"]",
+            "actual_php": "564760.000000",
+            "mean6_php": "2000.000000",
+            "surge_contribution_php": "562760.000000",
+            "eligible_records_in_seven_months": 4
+          },
+          {
+            "label": "[\"ZINACARE 750MG WITH DILUENT\", \"GOVERNMENT\"]",
+            "actual_php": "393000.000000",
+            "mean6_php": "8000.000000",
+            "surge_contribution_php": "385000.000000",
+            "eligible_records_in_seven_months": 6
+          },
+          {
+            "label": "[\"PROFUREX 750MG\", \"HOSPITAL\"]",
+            "actual_php": "366871.680000",
+            "mean6_php": "0",
+            "surge_contribution_php": "366871.680000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "[\"NORVATROL 5MG\", \"GOVERNMENT\"]",
+            "actual_php": "355260.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "355260.000000",
+            "eligible_records_in_seven_months": 1
+          }
+        ]
+      },
+      "top_delivery_days": [
+        {
+          "target": "2023-02",
+          "delivery_day": "2023-02-11",
+          "net": "12254327.680000",
+          "records": 546,
+          "eligible_records": 546,
+          "positive": "12254327.680000",
+          "negative": "0"
+        },
+        {
+          "target": "2023-02",
+          "delivery_day": "2023-02-04",
+          "net": "548193.000000",
+          "records": 67,
+          "eligible_records": 67,
+          "positive": "548193.000000",
+          "negative": "0"
+        },
+        {
+          "target": "2023-02",
+          "delivery_day": "2023-02-27",
+          "net": "299000.000000",
+          "records": 8,
+          "eligible_records": 8,
+          "positive": "299000.000000",
+          "negative": "0"
+        }
+      ]
+    },
+    {
+      "target": "2023-05",
+      "history": [
+        "2022-11",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04"
+      ],
+      "actual_php": "14537368.300000",
+      "mean6_php": "5468439.168333333333333333333",
+      "underforecast_php": "9068929.131666666666666666667",
+      "top_contributions": {
+        "product": [
+          {
+            "label": "PROHAB 10MG/ML 20ML",
+            "actual_php": "2110000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "2110000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+            "actual_php": "1865000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "1865000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "DOCOR 250MG VIAL",
+            "actual_php": "875000.000000",
+            "mean6_php": "20515.000000",
+            "surge_contribution_php": "854485.000000",
+            "eligible_records_in_seven_months": 4
+          },
+          {
+            "label": "DOPABAS 40MG/ML",
+            "actual_php": "630000.000000",
+            "mean6_php": "147.000000",
+            "surge_contribution_php": "629853.000000",
+            "eligible_records_in_seven_months": 2
+          },
+          {
+            "label": "AIRCONDITION SPLIT TYPE INVERTER 2HP (CARRIER)",
+            "actual_php": "598500.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "598500.000000",
+            "eligible_records_in_seven_months": 1
+          }
+        ],
+        "buyer_channel": [
+          {
+            "label": "GOVERNMENT",
+            "actual_php": "12384094.500000",
+            "mean6_php": "3160279.886666666666666666667",
+            "surge_contribution_php": "9223814.613333333333333333333",
+            "eligible_records_in_seven_months": 1428
+          },
+          {
+            "label": "QUEZON",
+            "actual_php": "605001.300000",
+            "mean6_php": "309493.6666666666666666666667",
+            "surge_contribution_php": "295507.6333333333333333333333",
+            "eligible_records_in_seven_months": 336
+          },
+          {
+            "label": "BATANGAS",
+            "actual_php": "356122.000000",
+            "mean6_php": "249102.6283333333333333333333",
+            "surge_contribution_php": "107019.3716666666666666666667",
+            "eligible_records_in_seven_months": 369
+          },
+          {
+            "label": "EQUIPMENT",
+            "actual_php": "48000.000000",
+            "mean6_php": "19725.000000",
+            "surge_contribution_php": "28275.000000",
+            "eligible_records_in_seven_months": 6
+          },
+          {
+            "label": "PHARMA",
+            "actual_php": "19500.000000",
+            "mean6_php": "18334.16666666666666666666667",
+            "surge_contribution_php": "1165.83333333333333333333333",
+            "eligible_records_in_seven_months": 11
+          }
+        ],
+        "product_buyer_channel": [
+          {
+            "label": "[\"PROHAB 10MG/ML 20ML\", \"GOVERNMENT\"]",
+            "actual_php": "2110000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "2110000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "[\"BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML\", \"GOVERNMENT\"]",
+            "actual_php": "1865000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "1865000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "[\"DOCOR 250MG VIAL\", \"GOVERNMENT\"]",
+            "actual_php": "875000.000000",
+            "mean6_php": "13600.000000",
+            "surge_contribution_php": "861400.000000",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "[\"DOPABAS 40MG/ML\", \"GOVERNMENT\"]",
+            "actual_php": "630000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "630000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "[\"AIRCONDITION SPLIT TYPE INVERTER 2HP (CARRIER)\", \"GOVERNMENT\"]",
+            "actual_php": "598500.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "598500.000000",
+            "eligible_records_in_seven_months": 1
+          }
+        ]
+      },
+      "top_delivery_days": [
+        {
+          "target": "2023-05",
+          "delivery_day": "2023-05-17",
+          "net": "4888500.000000",
+          "records": 5,
+          "eligible_records": 5,
+          "positive": "4888500.000000",
+          "negative": "0"
+        },
+        {
+          "target": "2023-05",
+          "delivery_day": "2023-05-31",
+          "net": "3104769.000000",
+          "records": 150,
+          "eligible_records": 150,
+          "positive": "3104769.000000",
+          "negative": "0"
+        },
+        {
+          "target": "2023-05",
+          "delivery_day": "2023-05-30",
+          "net": "2384000.000000",
+          "records": 9,
+          "eligible_records": 8,
+          "positive": "2384000.000000",
+          "negative": "0"
+        }
+      ]
+    },
+    {
+      "target": "2025-06",
+      "history": [
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05"
+      ],
+      "actual_php": "12502958.230000",
+      "mean6_php": "4937620.613333333333333333333",
+      "underforecast_php": "7565337.616666666666666666667",
+      "top_contributions": {
+        "product": [
+          {
+            "label": "LOMOH-60 60MG/0.6ML",
+            "actual_php": "708730.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "708730.000000",
+            "eligible_records_in_seven_months": 2
+          },
+          {
+            "label": "ENDOPROST 250MCG/ML",
+            "actual_php": "811800.000000",
+            "mean6_php": "123750.000000",
+            "surge_contribution_php": "688050.000000",
+            "eligible_records_in_seven_months": 5
+          },
+          {
+            "label": "HAIXONE WITH DILUENT 1G",
+            "actual_php": "585364.000000",
+            "mean6_php": "59150.000000",
+            "surge_contribution_php": "526214.000000",
+            "eligible_records_in_seven_months": 8
+          },
+          {
+            "label": "ENOXAGET-40 40MG/0.4ML",
+            "actual_php": "743664.000000",
+            "mean6_php": "267512.4666666666666666666667",
+            "surge_contribution_php": "476151.5333333333333333333333",
+            "eligible_records_in_seven_months": 8
+          },
+          {
+            "label": "ZINACARE 750MG W/ DILUENT",
+            "actual_php": "443700.000000",
+            "mean6_php": "30401.66666666666666666666667",
+            "surge_contribution_php": "413298.3333333333333333333333",
+            "eligible_records_in_seven_months": 6
+          }
+        ],
+        "buyer_channel": [
+          {
+            "label": "GOVERNMENT",
+            "actual_php": "6755209.220000",
+            "mean6_php": "1983833.286666666666666666667",
+            "surge_contribution_php": "4771375.933333333333333333333",
+            "eligible_records_in_seven_months": 476
+          },
+          {
+            "label": "HOSPITAL",
+            "actual_php": "4894000.920000",
+            "mean6_php": "2149932.658333333333333333333",
+            "surge_contribution_php": "2744068.261666666666666666667",
+            "eligible_records_in_seven_months": 432
+          },
+          {
+            "label": "BATANGAS",
+            "actual_php": "418341.710000",
+            "mean6_php": "285398.7166666666666666666667",
+            "surge_contribution_php": "132942.9933333333333333333333",
+            "eligible_records_in_seven_months": 384
+          },
+          {
+            "label": "MARINDUQUE",
+            "actual_php": "49650.000000",
+            "mean6_php": "30541.500000",
+            "surge_contribution_php": "19108.500000",
+            "eligible_records_in_seven_months": 29
+          },
+          {
+            "label": "ADMIN",
+            "actual_php": "190325.380000",
+            "mean6_php": "178839.2666666666666666666667",
+            "surge_contribution_php": "11486.1133333333333333333333",
+            "eligible_records_in_seven_months": 224
+          }
+        ],
+        "product_buyer_channel": [
+          {
+            "label": "[\"LOMOH-60 60MG/0.6ML\", \"HOSPITAL\"]",
+            "actual_php": "687885.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "687885.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "[\"ENDOPROST 250MCG/ML\", \"HOSPITAL\"]",
+            "actual_php": "792000.000000",
+            "mean6_php": "123750.000000",
+            "surge_contribution_php": "668250.000000",
+            "eligible_records_in_seven_months": 4
+          },
+          {
+            "label": "[\"ENOXAGET-40 40MG/0.4ML\", \"HOSPITAL\"]",
+            "actual_php": "557748.000000",
+            "mean6_php": "103286.6666666666666666666667",
+            "surge_contribution_php": "454461.3333333333333333333333",
+            "eligible_records_in_seven_months": 2
+          },
+          {
+            "label": "[\"HAIXONE WITH DILUENT 1G\", \"GOVERNMENT\"]",
+            "actual_php": "433264.000000",
+            "mean6_php": "8450.000000",
+            "surge_contribution_php": "424814.000000",
+            "eligible_records_in_seven_months": 6
+          },
+          {
+            "label": "[\"ZINACARE 750MG W/ DILUENT\", \"GOVERNMENT\"]",
+            "actual_php": "345100.000000",
+            "mean6_php": "30401.66666666666666666666667",
+            "surge_contribution_php": "314698.3333333333333333333333",
+            "eligible_records_in_seven_months": 5
+          }
+        ]
+      },
+      "top_delivery_days": [
+        {
+          "target": "2025-06",
+          "delivery_day": "2025-06-07",
+          "net": "10098189.740000",
+          "records": 296,
+          "eligible_records": 296,
+          "positive": "10098189.740000",
+          "negative": "0"
+        },
+        {
+          "target": "2025-06",
+          "delivery_day": "2025-06-30",
+          "net": "1755630.190000",
+          "records": 58,
+          "eligible_records": 58,
+          "positive": "1755630.190000",
+          "negative": "0"
+        },
+        {
+          "target": "2025-06",
+          "delivery_day": "2025-06-28",
+          "net": "363018.910000",
+          "records": 63,
+          "eligible_records": 63,
+          "positive": "363018.910000",
+          "negative": "0"
+        }
+      ]
+    },
+    {
+      "target": "2026-02",
+      "history": [
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01"
+      ],
+      "actual_php": "17872095.250000",
+      "mean6_php": "8198836.733333333333333333333",
+      "underforecast_php": "9673258.516666666666666666667",
+      "top_contributions": {
+        "product": [
+          {
+            "label": "SHARJVAX 1500IU/0.7ML",
+            "actual_php": "3819750.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "3819750.000000",
+            "eligible_records_in_seven_months": 10
+          },
+          {
+            "label": "ZINACARE 750MG W/ DILUENT",
+            "actual_php": "1237430.000000",
+            "mean6_php": "163268.3333333333333333333333",
+            "surge_contribution_php": "1074161.666666666666666666667",
+            "eligible_records_in_seven_months": 20
+          },
+          {
+            "label": "OMCARE 40MG WITH DILUENT",
+            "actual_php": "945578.000000",
+            "mean6_php": "3535.416666666666666666666667",
+            "surge_contribution_php": "942042.5833333333333333333333",
+            "eligible_records_in_seven_months": 13
+          },
+          {
+            "label": "XED",
+            "actual_php": "728480.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "728480.000000",
+            "eligible_records_in_seven_months": 4
+          },
+          {
+            "label": "ABHAY-TOX 40IU/0.5ML VIAL",
+            "actual_php": "801604.800000",
+            "mean6_php": "89945.000000",
+            "surge_contribution_php": "711659.800000",
+            "eligible_records_in_seven_months": 24
+          }
+        ],
+        "buyer_channel": [
+          {
+            "label": "GOVERNMENT",
+            "actual_php": "12398243.950000",
+            "mean6_php": "2993688.501666666666666666667",
+            "surge_contribution_php": "9404555.448333333333333333333",
+            "eligible_records_in_seven_months": 942
+          },
+          {
+            "label": "HOSPITAL",
+            "actual_php": "4827546.660000",
+            "mean6_php": "4457112.863333333333333333333",
+            "surge_contribution_php": "370433.796666666666666666667",
+            "eligible_records_in_seven_months": 749
+          },
+          {
+            "label": "ADMIN",
+            "actual_php": "142403.240000",
+            "mean6_php": "155559.9766666666666666666667",
+            "surge_contribution_php": "-13156.7366666666666666666667",
+            "eligible_records_in_seven_months": 207
+          },
+          {
+            "label": "MARINDUQUE",
+            "actual_php": "0",
+            "mean6_php": "15742.000000",
+            "surge_contribution_php": "-15742.000000",
+            "eligible_records_in_seven_months": 10
+          },
+          {
+            "label": "QUEZON",
+            "actual_php": "288172.400000",
+            "mean6_php": "304956.2416666666666666666667",
+            "surge_contribution_php": "-16783.8416666666666666666667",
+            "eligible_records_in_seven_months": 303
+          }
+        ],
+        "product_buyer_channel": [
+          {
+            "label": "[\"SHARJVAX 1500IU/0.7ML\", \"GOVERNMENT\"]",
+            "actual_php": "3327500.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "3327500.000000",
+            "eligible_records_in_seven_months": 9
+          },
+          {
+            "label": "[\"OMCARE 40MG WITH DILUENT\", \"GOVERNMENT\"]",
+            "actual_php": "945578.000000",
+            "mean6_php": "3535.416666666666666666666667",
+            "surge_contribution_php": "942042.5833333333333333333333",
+            "eligible_records_in_seven_months": 13
+          },
+          {
+            "label": "[\"ZINACARE 750MG W/ DILUENT\", \"GOVERNMENT\"]",
+            "actual_php": "1050090.000000",
+            "mean6_php": "115611.6666666666666666666667",
+            "surge_contribution_php": "934478.3333333333333333333333",
+            "eligible_records_in_seven_months": 15
+          },
+          {
+            "label": "[\"ABHAY-TOX 40IU/0.5ML VIAL\", \"GOVERNMENT\"]",
+            "actual_php": "777767.600000",
+            "mean6_php": "60391.66666666666666666666667",
+            "surge_contribution_php": "717375.9333333333333333333333",
+            "eligible_records_in_seven_months": 20
+          },
+          {
+            "label": "[\"TAMPARIN\", \"HOSPITAL\"]",
+            "actual_php": "618480.560000",
+            "mean6_php": "0",
+            "surge_contribution_php": "618480.560000",
+            "eligible_records_in_seven_months": 1
+          }
+        ]
+      },
+      "top_delivery_days": [
+        {
+          "target": "2026-02",
+          "delivery_day": "2026-02-25",
+          "net": "5526472.330000",
+          "records": 96,
+          "eligible_records": 96,
+          "positive": "5526472.330000",
+          "negative": "0"
+        },
+        {
+          "target": "2026-02",
+          "delivery_day": "2026-02-13",
+          "net": "3802122.600000",
+          "records": 56,
+          "eligible_records": 56,
+          "positive": "3802122.600000",
+          "negative": "0"
+        },
+        {
+          "target": "2026-02",
+          "delivery_day": "2026-02-12",
+          "net": "3239826.580000",
+          "records": 64,
+          "eligible_records": 64,
+          "positive": "3239826.580000",
+          "negative": "0"
+        }
+      ]
+    },
+    {
+      "target": "2026-04",
+      "history": [
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ],
+      "actual_php": "19158821.440000",
+      "mean6_php": "8853571.388333333333333333333",
+      "underforecast_php": "10305250.05166666666666666667",
+      "top_contributions": {
+        "product": [
+          {
+            "label": "SPEEDA",
+            "actual_php": "8000000.000000",
+            "mean6_php": "80000.000000",
+            "surge_contribution_php": "7920000.000000",
+            "eligible_records_in_seven_months": 13
+          },
+          {
+            "label": "SEROALBUMIN",
+            "actual_php": "2036364.000000",
+            "mean6_php": "169697.000000",
+            "surge_contribution_php": "1866667.000000",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "SHARJVAX",
+            "actual_php": "1397275.000000",
+            "mean6_php": "8708.333333333333333333333333",
+            "surge_contribution_php": "1388566.666666666666666666667",
+            "eligible_records_in_seven_months": 5
+          },
+          {
+            "label": "RABIES VACCINE",
+            "actual_php": "800000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "800000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "RELAXSAPH",
+            "actual_php": "728000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "728000.000000",
+            "eligible_records_in_seven_months": 4
+          }
+        ],
+        "buyer_channel": [
+          {
+            "label": "GOVERNMENT",
+            "actual_php": "12967648.950000",
+            "mean6_php": "4571623.481666666666666666667",
+            "surge_contribution_php": "8396025.468333333333333333333",
+            "eligible_records_in_seven_months": 1126
+          },
+          {
+            "label": "HOSPITAL",
+            "actual_php": "5703806.100000",
+            "mean6_php": "3593185.418333333333333333333",
+            "surge_contribution_php": "2110620.681666666666666666667",
+            "eligible_records_in_seven_months": 601
+          },
+          {
+            "label": "MARINDUQUE",
+            "actual_php": "0",
+            "mean6_php": "7549.666666666666666666666667",
+            "surge_contribution_php": "-7549.666666666666666666666667",
+            "eligible_records_in_seven_months": 4
+          },
+          {
+            "label": "ADMIN",
+            "actual_php": "139607.190000",
+            "mean6_php": "147343.8133333333333333333333",
+            "surge_contribution_php": "-7736.6233333333333333333333",
+            "eligible_records_in_seven_months": 196
+          },
+          {
+            "label": "BATANGAS",
+            "actual_php": "167168.500000",
+            "mean6_php": "231749.9833333333333333333333",
+            "surge_contribution_php": "-64581.4833333333333333333333",
+            "eligible_records_in_seven_months": 261
+          }
+        ],
+        "product_buyer_channel": [
+          {
+            "label": "[\"SPEEDA\", \"GOVERNMENT\"]",
+            "actual_php": "7200000.000000",
+            "mean6_php": "80000.000000",
+            "surge_contribution_php": "7120000.000000",
+            "eligible_records_in_seven_months": 12
+          },
+          {
+            "label": "[\"SEROALBUMIN\", \"HOSPITAL\"]",
+            "actual_php": "2036364.000000",
+            "mean6_php": "169697.000000",
+            "surge_contribution_php": "1866667.000000",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "[\"SHARJVAX\", \"GOVERNMENT\"]",
+            "actual_php": "1254275.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "1254275.000000",
+            "eligible_records_in_seven_months": 3
+          },
+          {
+            "label": "[\"RABIES VACCINE\", \"GOVERNMENT\"]",
+            "actual_php": "800000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "800000.000000",
+            "eligible_records_in_seven_months": 1
+          },
+          {
+            "label": "[\"SPEEDA\", \"HOSPITAL\"]",
+            "actual_php": "800000.000000",
+            "mean6_php": "0",
+            "surge_contribution_php": "800000.000000",
+            "eligible_records_in_seven_months": 1
+          }
+        ]
+      },
+      "top_delivery_days": [
+        {
+          "target": "2026-04",
+          "delivery_day": "2026-04-23",
+          "net": "4166542.640000",
+          "records": 59,
+          "eligible_records": 59,
+          "positive": "4166542.640000",
+          "negative": "0"
+        },
+        {
+          "target": "2026-04",
+          "delivery_day": "2026-04-17",
+          "net": "3008726.400000",
+          "records": 16,
+          "eligible_records": 16,
+          "positive": "3008726.400000",
+          "negative": "0"
+        },
+        {
+          "target": "2026-04",
+          "delivery_day": "2026-04-29",
+          "net": "2700806.750000",
+          "records": 19,
+          "eligible_records": 18,
+          "positive": "2700806.750000",
+          "negative": "0"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "databricks_updated_2/medshield_project/original_source_20261026/01_original_sales_bronze_20261026.py": "59b967f4f1552ec920493ec44784fbf875d77b25938511f0929087d1186921be",
+    "databricks_updated_2/category_releases/category_b160d6aad4376d64/category_acceptance.json": "82a83074675ce03940491d505e67aa07b00b2bfbcacae2a5250f9b0ad3f0d5cc",
+    "outputs/wp4_forecast_tournament_20261030/source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "outputs/catalog_preparation/product_evidence/review_candidates.json": "332ae959fa79948df7880aa48f945536d2eed3676e0fdd52fb2e1da5e39f0957",
+    "services/analytics_service/jobs/run_surge_investigation.py": "af41ce9df2690f670119816466d57b328e84dae8d0f9af4b275ba0d646f04ef5",
+    "services/analytics_service/predictive/surge_investigation.py": "e268dbea6f2d7a877132530964fd6bb2d9581fd65e432ede5a63e969d8627641",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2017.csv": "9756376c5559a2b4539c3311a0416ec17eab7d3e36a9043920d0a70e1e16db67",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2018.csv": "d7a1b8ad107e176e642aab540e464eab05b19dc116131b712c33e29fb355b200",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2019.csv": "3afc789aa0ad798da14cbe87153049eb7f7d7ca15df944a8e27b25f97d419fc8",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2020.csv": "98c83e6a440298e145b8bbfc2463791f393f0946f26a11c6b0472752d30ce733",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2021.csv": "d40850359d18a9251425a843f2507ad289da9393e4b6bc1c0ecfee35c30366d3",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2022.csv": "1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2023.csv": "83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2024.csv": "c38245983b918c0e44eecfccb3b63be00e8de9c848048dd007d1c086c714831f",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2025.csv": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+    "databricks_updated_2/medshield_project_csv/medshield_data_2026.csv": "2e5f1b6b10f2e9e439e3ed2599bdad4409cf46dd5a6a9d7ae68d640d70e10693"
+  },
+  "raw_records_exported": false,
+  "publication_approved": false,
+  "model_changed": false
+}

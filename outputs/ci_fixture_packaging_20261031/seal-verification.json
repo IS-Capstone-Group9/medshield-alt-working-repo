@@ -1,0 +1,7 @@
+{
+  "status": "PASS_FIXTURE_PACKAGING_SEAL",
+  "packet_files": 28,
+  "workspace_files": 11,
+  "seal_sha256": "efe49da93740c55358b77d32ed1402971e523754ec3be9943367700ba300e093",
+  "checked_at": "2026-10-31T02:19:11.193975+08:00"
+}

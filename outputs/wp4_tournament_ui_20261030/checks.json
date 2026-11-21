@@ -1,0 +1,122 @@
+{
+  "results": [
+    {
+      "name": "backend-tests",
+      "cwd": "backend",
+      "command": [
+        "node",
+        "--import",
+        "tsx",
+        "--test",
+        "tests/tournamentResearch.test.ts",
+        "tests/originalResearch.test.ts",
+        "tests/forecastEvidence.test.ts",
+        "tests/regionalDecisionBoard.test.ts",
+        "tests/regionalProductPriority.test.ts"
+      ],
+      "started_at": "2026-10-30T23:52:54.298671+08:00",
+      "finished_at": "2026-10-30T23:53:07.904346+08:00",
+      "exit_code": 0,
+      "log": "backend-tests.txt"
+    },
+    {
+      "name": "backend-types",
+      "cwd": ".",
+      "command": [
+        "node",
+        "backend/node_modules/typescript/bin/tsc",
+        "-p",
+        "backend/tsconfig.json",
+        "--noEmit"
+      ],
+      "started_at": "2026-10-30T23:52:54.299242+08:00",
+      "finished_at": "2026-10-30T23:53:12.900333+08:00",
+      "exit_code": 0,
+      "log": "backend-types.txt"
+    },
+    {
+      "name": "script-types",
+      "cwd": ".",
+      "command": [
+        "node",
+        "backend/node_modules/typescript/bin/tsc",
+        "-p",
+        "backend/tsconfig.scripts.json"
+      ],
+      "started_at": "2026-10-30T23:52:54.298955+08:00",
+      "finished_at": "2026-10-30T23:53:16.524386+08:00",
+      "exit_code": 0,
+      "log": "script-types.txt"
+    },
+    {
+      "name": "frontend-types",
+      "cwd": ".",
+      "command": [
+        "node",
+        "frontend/node_modules/typescript/bin/tsc",
+        "-p",
+        "frontend/tsconfig.json",
+        "--noEmit"
+      ],
+      "started_at": "2026-10-30T23:53:07.904570+08:00",
+      "finished_at": "2026-10-30T23:53:27.342340+08:00",
+      "exit_code": 0,
+      "log": "frontend-types.txt"
+    },
+    {
+      "name": "frontend-lint",
+      "cwd": "frontend",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "app",
+        "components",
+        "hooks",
+        "lib",
+        "services",
+        "proxy.ts",
+        "next.config.mjs"
+      ],
+      "started_at": "2026-10-30T23:53:12.900427+08:00",
+      "finished_at": "2026-10-30T23:53:54.147880+08:00",
+      "exit_code": 0,
+      "log": "frontend-lint.txt"
+    },
+    {
+      "name": "compiled-final",
+      "cwd": ".",
+      "command": [
+        "node",
+        "frontend/e2e/tournament-research-contracts.cjs",
+        "outputs/wp4_tournament_ui_20261030/staging/response.json",
+        "outputs/wp4_tournament_ui_20261030/compiled-final"
+      ],
+      "started_at": "2026-10-30T23:53:16.524483+08:00",
+      "finished_at": "2026-10-30T23:53:56.261126+08:00",
+      "exit_code": 0,
+      "log": "compiled-final.txt"
+    },
+    {
+      "name": "board-regression",
+      "cwd": ".",
+      "command": [
+        "node",
+        "frontend/e2e/regional-decision-board-contracts.cjs",
+        "outputs/wp2_regional_product_priority_20261030/live-final/board.json"
+      ],
+      "started_at": "2026-10-30T23:53:27.342423+08:00",
+      "finished_at": "2026-10-30T23:53:28.867784+08:00",
+      "exit_code": 0,
+      "log": "board-regression.txt"
+    }
+  ],
+  "code_sha256": {
+    "backend/src/tournamentResearch.ts": "234339258c10119ba2619f035a1909442ce9552ffde332d20ced4b1b65ac9e22",
+    "backend/src/server.ts": "f06c816223d6239659b689b2d80a732e6797ad0abcefb3dc6a5b2b29826956ef",
+    "backend/scripts/stage-tournament-research.ts": "c230f3dad00554035cc8560136b881daa2fc8f0a574f6fc4f6e18bef9ea6408e",
+    "backend/tests/tournamentResearch.test.ts": "e74322a7a03130a1bc2f6989ff6913f39b299b7824807d392759e0b32a8c0534",
+    "frontend/services/api/tournament-research.ts": "486de8bf4b8fb208d46faf8c93c5bc50c488600312ad89e8bbe5dbd4f5b684b7",
+    "frontend/hooks/use-dashboard-runtime.ts": "dac74aed61bbb420e8ccc5f1a6c9fdd4f0de5bb77220e8adf04b15a1d8dbefeb",
+    "frontend/e2e/tournament-research-contracts.cjs": "2d93b761eb14cce1d55e7b7dd24941a28775a35ed7cb95eaaa916652299d05c0"
+  }
+}

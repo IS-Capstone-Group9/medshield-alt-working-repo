@@ -1,0 +1,619 @@
+{
+ "rules_sha256": "4063b9481cb5acdbd68871ef0f64ec28cc2ee674bfb44fb2df1ef7095ef65440",
+ "category_mapping_sha256": "801ac9c16c46d8fb94b67d1ce9b3be7427ed88be4bdc4cc09c4afdf34e10af5e",
+ "primary": {
+  "geography": "territory",
+  "window": "m+1..m+3",
+  "episode_starts": 65,
+  "hits": 28,
+  "hit_rate": 0.431,
+  "base_rate": 0.456,
+  "lift": 0.94,
+  "p": 0.7708,
+  "supported": false,
+  "recall": 0.39,
+  "large_order_months": 59,
+  "median_warning_months": 1,
+  "pairs": [
+   {
+    "disease": "ILI",
+    "category": "RESPIRATORY",
+    "episode_starts": 7,
+    "hits": 1,
+    "hit_rate": 0.143,
+    "base_rate": 0.208,
+    "lift": 0.69,
+    "shift_p": 0.938
+   },
+   {
+    "disease": "ILI",
+    "category": "ANTIBACTERIAL",
+    "episode_starts": 7,
+    "hits": 5,
+    "hit_rate": 0.714,
+    "base_rate": 0.75,
+    "lift": 0.95,
+    "shift_p": 0.833
+   },
+   {
+    "disease": "SARI",
+    "category": "RESPIRATORY",
+    "episode_starts": 3,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "base_rate": 0.208,
+    "lift": 0.0,
+    "shift_p": 1.0
+   },
+   {
+    "disease": "SARI",
+    "category": "ANTIBACTERIAL",
+    "episode_starts": 3,
+    "hits": 2,
+    "hit_rate": 0.667,
+    "base_rate": 0.75,
+    "lift": 0.89,
+    "shift_p": 0.812
+   },
+   {
+    "disease": "SARI",
+    "category": "CRITICAL_CARE",
+    "episode_starts": 3,
+    "hits": 1,
+    "hit_rate": 0.333,
+    "base_rate": 0.354,
+    "lift": 0.94,
+    "shift_p": 0.792
+   },
+   {
+    "disease": "COVID-19",
+    "category": "PPE_INFECTION_CONTROL",
+    "episode_starts": 1,
+    "hits": 1,
+    "hit_rate": 1.0,
+    "base_rate": 0.167,
+    "lift": 6.0,
+    "shift_p": 0.167
+   },
+   {
+    "disease": "COVID-19",
+    "category": "CRITICAL_CARE",
+    "episode_starts": 1,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "base_rate": 0.354,
+    "lift": 0.0,
+    "shift_p": 1.0
+   },
+   {
+    "disease": "COVID-19",
+    "category": "ANTICOAGULANT",
+    "episode_starts": 1,
+    "hits": 1,
+    "hit_rate": 1.0,
+    "base_rate": 0.333,
+    "lift": 3.0,
+    "shift_p": 0.333
+   },
+   {
+    "disease": "Dengue",
+    "category": "ANALGESIC_ANTIPYRETIC",
+    "episode_starts": 2,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "base_rate": 0.042,
+    "lift": 0.0,
+    "shift_p": 1.0
+   },
+   {
+    "disease": "Dengue",
+    "category": "CRITICAL_CARE",
+    "episode_starts": 2,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "base_rate": 0.354,
+    "lift": 0.0,
+    "shift_p": 1.0
+   },
+   {
+    "disease": "Typhoid",
+    "category": "ANTIBACTERIAL",
+    "episode_starts": 5,
+    "hits": 4,
+    "hit_rate": 0.8,
+    "base_rate": 0.75,
+    "lift": 1.07,
+    "shift_p": 0.667
+   },
+   {
+    "disease": "Diarrhoeal",
+    "category": "ANTIPROTOZOAL",
+    "episode_starts": 9,
+    "hits": 1,
+    "hit_rate": 0.111,
+    "base_rate": 0.125,
+    "lift": 0.89,
+    "shift_p": 0.833
+   },
+   {
+    "disease": "Diarrhoeal",
+    "category": "ANTIBACTERIAL",
+    "episode_starts": 9,
+    "hits": 8,
+    "hit_rate": 0.889,
+    "base_rate": 0.75,
+    "lift": 1.19,
+    "shift_p": 0.375
+   },
+   {
+    "disease": "Leptospirosis",
+    "category": "ANTIBACTERIAL",
+    "episode_starts": 4,
+    "hits": 3,
+    "hit_rate": 0.75,
+    "base_rate": 0.75,
+    "lift": 1.0,
+    "shift_p": 0.75
+   },
+   {
+    "disease": "Rabies",
+    "category": "VACCINE_IMMUNE_SERUM",
+    "episode_starts": 5,
+    "hits": 1,
+    "hit_rate": 0.2,
+    "base_rate": 0.521,
+    "lift": 0.38,
+    "shift_p": 0.938
+   },
+   {
+    "disease": "Chikungunya",
+    "category": "ANALGESIC_ANTIPYRETIC",
+    "episode_starts": 3,
+    "hits": 0,
+    "hit_rate": 0.0,
+    "base_rate": 0.042,
+    "lift": 0.0,
+    "shift_p": 1.0
+   }
+  ],
+  "starts": {
+   "ILI": [
+    "2022-01",
+    "2022-07",
+    "2023-04",
+    "2023-10",
+    "2024-07",
+    "2024-10",
+    "2025-08"
+   ],
+   "SARI": [
+    "2023-04",
+    "2024-02",
+    "2024-07"
+   ],
+   "COVID-19": [
+    "2022-01"
+   ],
+   "Dengue": [
+    "2022-05",
+    "2024-07"
+   ],
+   "Typhoid": [
+    "2022-01",
+    "2022-03",
+    "2023-01",
+    "2023-04",
+    "2024-08"
+   ],
+   "Diarrhoeal": [
+    "2022-03",
+    "2022-06",
+    "2022-09",
+    "2022-11",
+    "2023-02",
+    "2023-04",
+    "2024-02",
+    "2024-04",
+    "2025-01"
+   ],
+   "Leptospirosis": [
+    "2022-07",
+    "2023-08",
+    "2024-07",
+    "2025-07"
+   ],
+   "Rabies": [
+    "2022-10",
+    "2023-01",
+    "2023-05",
+    "2023-08",
+    "2024-01"
+   ],
+   "Chikungunya": [
+    "2023-11",
+    "2024-01",
+    "2024-05"
+   ]
+  }
+ },
+ "sensitivities": [
+  {
+   "geography": "national",
+   "window": "m+1..m+3",
+   "episode_starts": 52,
+   "hits": 27,
+   "hit_rate": 0.519,
+   "base_rate": 0.474,
+   "lift": 1.09,
+   "p": 0.375,
+   "supported": false,
+   "recall": 0.424,
+   "large_order_months": 59,
+   "median_warning_months": 1,
+   "pairs": [
+    {
+     "disease": "ILI",
+     "category": "RESPIRATORY",
+     "episode_starts": 6,
+     "hits": 2,
+     "hit_rate": 0.333,
+     "base_rate": 0.208,
+     "lift": 1.6,
+     "shift_p": 0.333
+    },
+    {
+     "disease": "ILI",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 6,
+     "hits": 4,
+     "hit_rate": 0.667,
+     "base_rate": 0.75,
+     "lift": 0.89,
+     "shift_p": 0.896
+    },
+    {
+     "disease": "SARI",
+     "category": "RESPIRATORY",
+     "episode_starts": 3,
+     "hits": 2,
+     "hit_rate": 0.667,
+     "base_rate": 0.208,
+     "lift": 3.2,
+     "shift_p": 0.167
+    },
+    {
+     "disease": "SARI",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 3,
+     "hits": 3,
+     "hit_rate": 1.0,
+     "base_rate": 0.75,
+     "lift": 1.33,
+     "shift_p": 0.333
+    },
+    {
+     "disease": "SARI",
+     "category": "CRITICAL_CARE",
+     "episode_starts": 3,
+     "hits": 1,
+     "hit_rate": 0.333,
+     "base_rate": 0.354,
+     "lift": 0.94,
+     "shift_p": 0.708
+    },
+    {
+     "disease": "COVID-19",
+     "category": "PPE_INFECTION_CONTROL",
+     "episode_starts": 1,
+     "hits": 1,
+     "hit_rate": 1.0,
+     "base_rate": 0.167,
+     "lift": 6.0,
+     "shift_p": 0.167
+    },
+    {
+     "disease": "COVID-19",
+     "category": "ANTICOAGULANT",
+     "episode_starts": 1,
+     "hits": 1,
+     "hit_rate": 1.0,
+     "base_rate": 0.333,
+     "lift": 3.0,
+     "shift_p": 0.333
+    },
+    {
+     "disease": "Typhoid",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 5,
+     "hits": 4,
+     "hit_rate": 0.8,
+     "base_rate": 0.75,
+     "lift": 1.07,
+     "shift_p": 0.688
+    },
+    {
+     "disease": "Diarrhoeal",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 3,
+     "hits": 3,
+     "hit_rate": 1.0,
+     "base_rate": 0.75,
+     "lift": 1.33,
+     "shift_p": 0.375
+    },
+    {
+     "disease": "Leptospirosis",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 5,
+     "hits": 4,
+     "hit_rate": 0.8,
+     "base_rate": 0.75,
+     "lift": 1.07,
+     "shift_p": 0.667
+    },
+    {
+     "disease": "Rabies",
+     "category": "VACCINE_IMMUNE_SERUM",
+     "episode_starts": 6,
+     "hits": 2,
+     "hit_rate": 0.333,
+     "base_rate": 0.521,
+     "lift": 0.64,
+     "shift_p": 0.938
+    }
+   ]
+  },
+  {
+   "geography": "territory",
+   "window": "m+0..m+2",
+   "episode_starts": 65,
+   "hits": 29,
+   "hit_rate": 0.446,
+   "base_rate": 0.453,
+   "lift": 0.99,
+   "p": 0.6875,
+   "supported": false,
+   "recall": 0.373,
+   "large_order_months": 59,
+   "median_warning_months": 1.0,
+   "pairs": [
+    {
+     "disease": "ILI",
+     "category": "RESPIRATORY",
+     "episode_starts": 7,
+     "hits": 1,
+     "hit_rate": 0.143,
+     "base_rate": 0.208,
+     "lift": 0.69,
+     "shift_p": 0.938
+    },
+    {
+     "disease": "ILI",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 7,
+     "hits": 5,
+     "hit_rate": 0.714,
+     "base_rate": 0.75,
+     "lift": 0.95,
+     "shift_p": 0.833
+    },
+    {
+     "disease": "SARI",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 3,
+     "hits": 2,
+     "hit_rate": 0.667,
+     "base_rate": 0.75,
+     "lift": 0.89,
+     "shift_p": 0.812
+    },
+    {
+     "disease": "SARI",
+     "category": "CRITICAL_CARE",
+     "episode_starts": 3,
+     "hits": 1,
+     "hit_rate": 0.333,
+     "base_rate": 0.333,
+     "lift": 1.0,
+     "shift_p": 0.771
+    },
+    {
+     "disease": "COVID-19",
+     "category": "PPE_INFECTION_CONTROL",
+     "episode_starts": 1,
+     "hits": 1,
+     "hit_rate": 1.0,
+     "base_rate": 0.188,
+     "lift": 5.33,
+     "shift_p": 0.188
+    },
+    {
+     "disease": "COVID-19",
+     "category": "ANTICOAGULANT",
+     "episode_starts": 1,
+     "hits": 1,
+     "hit_rate": 1.0,
+     "base_rate": 0.333,
+     "lift": 3.0,
+     "shift_p": 0.333
+    },
+    {
+     "disease": "Typhoid",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 5,
+     "hits": 5,
+     "hit_rate": 1.0,
+     "base_rate": 0.75,
+     "lift": 1.33,
+     "shift_p": 0.188
+    },
+    {
+     "disease": "Diarrhoeal",
+     "category": "ANTIPROTOZOAL",
+     "episode_starts": 9,
+     "hits": 1,
+     "hit_rate": 0.111,
+     "base_rate": 0.125,
+     "lift": 0.89,
+     "shift_p": 0.833
+    },
+    {
+     "disease": "Diarrhoeal",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 9,
+     "hits": 8,
+     "hit_rate": 0.889,
+     "base_rate": 0.75,
+     "lift": 1.19,
+     "shift_p": 0.375
+    },
+    {
+     "disease": "Leptospirosis",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 4,
+     "hits": 3,
+     "hit_rate": 0.75,
+     "base_rate": 0.75,
+     "lift": 1.0,
+     "shift_p": 0.75
+    },
+    {
+     "disease": "Rabies",
+     "category": "VACCINE_IMMUNE_SERUM",
+     "episode_starts": 5,
+     "hits": 1,
+     "hit_rate": 0.2,
+     "base_rate": 0.5,
+     "lift": 0.4,
+     "shift_p": 0.938
+    }
+   ]
+  },
+  {
+   "geography": "territory",
+   "window": "m+1..m+6",
+   "episode_starts": 65,
+   "hits": 36,
+   "hit_rate": 0.554,
+   "base_rate": 0.606,
+   "lift": 0.91,
+   "p": 0.875,
+   "supported": false,
+   "recall": 0.525,
+   "large_order_months": 59,
+   "median_warning_months": 2,
+   "pairs": [
+    {
+     "disease": "ILI",
+     "category": "RESPIRATORY",
+     "episode_starts": 7,
+     "hits": 1,
+     "hit_rate": 0.143,
+     "base_rate": 0.375,
+     "lift": 0.38,
+     "shift_p": 1.0
+    },
+    {
+     "disease": "ILI",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 7,
+     "hits": 6,
+     "hit_rate": 0.857,
+     "base_rate": 0.875,
+     "lift": 0.98,
+     "shift_p": 0.917
+    },
+    {
+     "disease": "SARI",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 3,
+     "hits": 3,
+     "hit_rate": 1.0,
+     "base_rate": 0.875,
+     "lift": 1.14,
+     "shift_p": 0.646
+    },
+    {
+     "disease": "SARI",
+     "category": "CRITICAL_CARE",
+     "episode_starts": 3,
+     "hits": 2,
+     "hit_rate": 0.667,
+     "base_rate": 0.667,
+     "lift": 1.0,
+     "shift_p": 0.771
+    },
+    {
+     "disease": "COVID-19",
+     "category": "PPE_INFECTION_CONTROL",
+     "episode_starts": 1,
+     "hits": 1,
+     "hit_rate": 1.0,
+     "base_rate": 0.229,
+     "lift": 4.36,
+     "shift_p": 0.229
+    },
+    {
+     "disease": "COVID-19",
+     "category": "ANTICOAGULANT",
+     "episode_starts": 1,
+     "hits": 1,
+     "hit_rate": 1.0,
+     "base_rate": 0.396,
+     "lift": 2.53,
+     "shift_p": 0.396
+    },
+    {
+     "disease": "Typhoid",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 5,
+     "hits": 5,
+     "hit_rate": 1.0,
+     "base_rate": 0.875,
+     "lift": 1.14,
+     "shift_p": 0.521
+    },
+    {
+     "disease": "Diarrhoeal",
+     "category": "ANTIPROTOZOAL",
+     "episode_starts": 9,
+     "hits": 2,
+     "hit_rate": 0.222,
+     "base_rate": 0.25,
+     "lift": 0.89,
+     "shift_p": 0.75
+    },
+    {
+     "disease": "Diarrhoeal",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 9,
+     "hits": 9,
+     "hit_rate": 1.0,
+     "base_rate": 0.875,
+     "lift": 1.14,
+     "shift_p": 0.312
+    },
+    {
+     "disease": "Leptospirosis",
+     "category": "ANTIBACTERIAL",
+     "episode_starts": 4,
+     "hits": 3,
+     "hit_rate": 0.75,
+     "base_rate": 0.875,
+     "lift": 0.86,
+     "shift_p": 1.0
+    },
+    {
+     "disease": "Rabies",
+     "category": "VACCINE_IMMUNE_SERUM",
+     "episode_starts": 5,
+     "hits": 3,
+     "hit_rate": 0.6,
+     "base_rate": 0.75,
+     "lift": 0.8,
+     "shift_p": 0.792
+    }
+   ]
+  }
+ ]
+}

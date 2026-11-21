@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "verified_at": "2026-10-24T20:43:57.617222+00:00",
+  "timezone": "Asia/Manila",
+  "mode": "self-review of provisional requirement-scoring rubric and arithmetic",
+  "objective_counts": {
+    "O1": {
+      "demonstrated": 1,
+      "partial": 4,
+      "not_fulfilled": 0,
+      "points": "3",
+      "maximum": 5,
+      "percentage": "60.0"
+    },
+    "O2": {
+      "demonstrated": 0,
+      "partial": 5,
+      "not_fulfilled": 2,
+      "points": "2.5",
+      "maximum": 7,
+      "percentage": "35.7"
+    },
+    "O3": {
+      "demonstrated": 0,
+      "partial": 3,
+      "not_fulfilled": 5,
+      "points": "1.5",
+      "maximum": 8,
+      "percentage": "18.8"
+    },
+    "O4": {
+      "demonstrated": 0,
+      "partial": 4,
+      "not_fulfilled": 4,
+      "points": "2",
+      "maximum": 8,
+      "percentage": "25.0"
+    },
+    "O5": {
+      "demonstrated": 0,
+      "partial": 3,
+      "not_fulfilled": 2,
+      "points": "1.5",
+      "maximum": 5,
+      "percentage": "30.0"
+    }
+  },
+  "total_counts": {
+    "demonstrated": 1,
+    "partial": 19,
+    "not_fulfilled": 13,
+    "clauses": 33,
+    "points": "10.5",
+    "percentage": "31.8"
+  },
+  "original_clause_identity_preserved": true,
+  "weights_adviser_approved": false,
+  "formal_objective_acceptance_created": false,
+  "runtime_or_model_tests_rerun": false,
+  "warehouse_operations": false,
+  "local_links_checked": 8,
+  "source_sha256": {
+    "outputs/scope_reconciliation_20261016/scope_packet.json": "56a4a273ea25d792b99daa55e02f7337895491e8b1629ce39b5152a469051ba0",
+    "outputs/analytics_paper_gap_review_20261025/README.md": "a2f8b6a643ac6811125971ff076e7303fc9e448ac8de5e101dfe9ab74161e897",
+    "outputs/analytics_paper_gap_review_20261025/verification.json": "3c758f3de8b9bd7b8217c19395e3cd6e0d9964b12ce206c2696e91d3b97f343c",
+    "docs/CURRENT_STATE.md": "223007a015ef95811937f6709e4019296500d75f51c922129c3261cb463a2463",
+    "docs/REQUIREMENTS.md": "d15243bc24582f1321001f21c3d99c4b1c1db80bf222d02a52a5068886cd861a",
+    "docs/DESCRIPTIVE_PUBLICATION_ACCEPTANCE.md": "0e335271ebfa6450728b99d6e84ffff7fed0bacdf571e49e106fb1ab73c9c03f",
+    "outputs/analytics_paper_gap_review_20261025/objective-scorecard.json": "7e9b4682148b023878c184d56546ed287034f6985a284e98860f4af80177211f",
+    "outputs/analytics_paper_gap_review_20261025/OBJECTIVE_SCORECARD.md": "7a8dbbee36852daee43786ddb233c0f014333f923dd84cce730deabcd753eef4",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "eeaebaca03246fe2a7180f241d5b8de658d78af296cd742109a9ab44146a4320"
+  }
+}

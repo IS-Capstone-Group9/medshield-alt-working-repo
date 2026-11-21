@@ -1,0 +1,8 @@
+{
+  "status": "PASS_WP10_SYNTHETIC_METHOD_AND_REAL_UNAVAILABILITY",
+  "checks": 177,
+  "probes": 31,
+  "synthetic_minimum_rho": 0.9607142857142857,
+  "company_rankings_verified": false,
+  "whole_wp10_complete": false
+}

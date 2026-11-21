@@ -1,0 +1,606 @@
+- main:
+  - link "← Dashboard":
+    - /url: /
+  - heading "Original itemized sales" [level=1]
+  - paragraph: Contract amounts excluded · Not complete company sales
+  - generic: Release preview
+  - region "Reporting scope": This preview reads the newly reconciled itemized records. Contract amounts remain separate while their financial scope is reviewed. Product category acceptance does not approve physical units or forecasts. Financial publication remains pending.
+  - text: Sales scope
+  - combobox "Sales scope":
+    - option "Itemized sales — contracts excluded" [selected]
+    - option "Contract summaries — separate review"
+  - paragraph: Switching scope opens a separate view and resets filters. Contract amounts are not added to itemized totals while overlap is unresolved.
+  - text: Delivery year
+  - combobox "Delivery year":
+    - option "All observed years" [selected]
+    - option "2017"
+    - option "2018"
+    - option "2019"
+    - option "2020"
+    - option "2021"
+    - option "2022"
+    - option "2023"
+    - option "2024"
+    - option "2025"
+    - option "2026"
+  - text: Recorded area label
+  - combobox "Recorded area label":
+    - option "All recorded areas" [selected]
+    - option "ADMIN"
+    - option "ALBAY"
+    - option "BATANGAS"
+    - option "BICOL"
+    - option "CAM NORTE"
+    - option "CAM SUR"
+    - option "CAVITE"
+    - option "EAST"
+    - option "EASTERN"
+    - option "EQUIPMENT"
+    - option "GOVERNMENT"
+    - option "HOSPITAL"
+    - option "LAGUNA"
+    - option "LOSSES"
+    - option "LOWER CAVITE"
+    - option "MARINDUQUE"
+    - option "MINDORO"
+    - option "PERSONAL"
+    - option "PHARMA"
+    - option "QUEZON"
+    - option "SUPPLIES"
+    - option "SUPPLIES AND EQUIPMENT"
+  - text: Product category
+  - combobox "Product category":
+    - option "All categories" [selected]
+    - option "Medicine"
+    - option "Medical supply"
+    - option "Medical equipment"
+    - option "Non-medical"
+    - option "Unclassified"
+  - button "Refresh"
+  - heading "Eligible signed net sales" [level=2]
+  - strong: ₱638,015,351.53
+  - paragraph: Includes eligible signed returns
+  - heading "Recorded itemized rows" [level=2]
+  - strong: 40,171
+  - paragraph: 39,286 rows eligible for net totals
+  - heading "Signed returns / adjustments" [level=2]
+  - strong: "-₱1,622,699.58"
+  - paragraph: Eligible negative net values retained
+  - heading "Cost-supported gross margin" [level=2]
+  - strong: ₱334,666,271.55
+  - paragraph: 59.03% · paired sales basis ₱566,954,921.92
+  - paragraph: "Observed dates: 2017-01-02 to 2026-09-30. Area labels are source labels, not verified geographic or customer identities. Missing months and amounts remain unknown."
+  - generic "Itemized exports":
+    - button "Export monthly CSV"
+    - button "Export product CSV"
+    - button "Export itemized records"
+    - generic: Exports use these same filters, eligibility flags and source identity.
+  - heading "Observed months" [level=2]
+  - paragraph: Only months with matching records are shown; absent months are unknown.
+  - table:
+    - rowgroup:
+      - row "Month Rows Eligible signed net":
+        - columnheader "Month"
+        - columnheader "Rows"
+        - columnheader "Eligible signed net"
+    - rowgroup:
+      - row "2017-01 515 ₱2,288,688.88":
+        - cell "2017-01"
+        - cell "515"
+        - cell "₱2,288,688.88"
+      - row "2017-02 454 ₱2,478,761.20":
+        - cell "2017-02"
+        - cell "454"
+        - cell "₱2,478,761.20"
+      - row "2017-03 589 ₱2,697,198.47":
+        - cell "2017-03"
+        - cell "589"
+        - cell "₱2,697,198.47"
+      - row "2017-04 401 ₱2,655,938.80":
+        - cell "2017-04"
+        - cell "401"
+        - cell "₱2,655,938.80"
+      - row "2017-09 1 ₱480.00":
+        - cell "2017-09"
+        - cell "1"
+        - cell "₱480.00"
+      - row "2017-11 9 ₱86,200.00":
+        - cell "2017-11"
+        - cell "9"
+        - cell "₱86,200.00"
+      - row "2017-12 9 ₱3,900.00":
+        - cell "2017-12"
+        - cell "9"
+        - cell "₱3,900.00"
+      - row "2018-03 418 ₱3,457,920.70":
+        - cell "2018-03"
+        - cell "418"
+        - cell "₱3,457,920.70"
+      - row "2018-04 682 ₱6,403,396.28":
+        - cell "2018-04"
+        - cell "682"
+        - cell "₱6,403,396.28"
+      - row "2018-05 634 ₱4,591,195.17":
+        - cell "2018-05"
+        - cell "634"
+        - cell "₱4,591,195.17"
+      - row "2018-06 515 ₱4,599,086.64":
+        - cell "2018-06"
+        - cell "515"
+        - cell "₱4,599,086.64"
+      - row "2018-07 587 ₱5,034,975.38":
+        - cell "2018-07"
+        - cell "587"
+        - cell "₱5,034,975.38"
+      - row "2018-08 585 ₱4,085,611.82":
+        - cell "2018-08"
+        - cell "585"
+        - cell "₱4,085,611.82"
+      - row "2018-09 684 ₱4,066,997.22":
+        - cell "2018-09"
+        - cell "684"
+        - cell "₱4,066,997.22"
+      - row "2018-10 807 ₱7,274,326.83":
+        - cell "2018-10"
+        - cell "807"
+        - cell "₱7,274,326.83"
+      - row "2018-11 845 ₱7,571,263.89":
+        - cell "2018-11"
+        - cell "845"
+        - cell "₱7,571,263.89"
+      - row "2018-12 424 ₱4,534,917.34":
+        - cell "2018-12"
+        - cell "424"
+        - cell "₱4,534,917.34"
+      - row "2019-01 737 ₱4,459,965.47":
+        - cell "2019-01"
+        - cell "737"
+        - cell "₱4,459,965.47"
+      - row "2019-02 484 ₱5,473,644.67":
+        - cell "2019-02"
+        - cell "484"
+        - cell "₱5,473,644.67"
+      - row "2019-03 539 ₱6,995,759.14":
+        - cell "2019-03"
+        - cell "539"
+        - cell "₱6,995,759.14"
+      - row "2019-04 799 ₱9,438,917.29":
+        - cell "2019-04"
+        - cell "799"
+        - cell "₱9,438,917.29"
+      - row "2019-05 646 ₱9,568,922.12":
+        - cell "2019-05"
+        - cell "646"
+        - cell "₱9,568,922.12"
+      - row "2019-06 540 ₱6,948,030.48":
+        - cell "2019-06"
+        - cell "540"
+        - cell "₱6,948,030.48"
+      - row "2019-07 647 ₱8,694,463.13":
+        - cell "2019-07"
+        - cell "647"
+        - cell "₱8,694,463.13"
+      - row "2019-08 513 ₱5,568,251.58":
+        - cell "2019-08"
+        - cell "513"
+        - cell "₱5,568,251.58"
+      - row "2019-09 541 ₱5,394,350.61":
+        - cell "2019-09"
+        - cell "541"
+        - cell "₱5,394,350.61"
+      - row "2020-01 614 ₱7,514,695.05":
+        - cell "2020-01"
+        - cell "614"
+        - cell "₱7,514,695.05"
+      - row "2020-02 459 ₱4,691,903.00":
+        - cell "2020-02"
+        - cell "459"
+        - cell "₱4,691,903.00"
+      - row "2020-03 467 ₱6,637,589.08":
+        - cell "2020-03"
+        - cell "467"
+        - cell "₱6,637,589.08"
+      - row "2020-04 207 ₱1,525,751.32":
+        - cell "2020-04"
+        - cell "207"
+        - cell "₱1,525,751.32"
+      - row "2020-05 418 ₱10,486,809.30":
+        - cell "2020-05"
+        - cell "418"
+        - cell "₱10,486,809.30"
+      - row "2020-06 330 ₱4,471,548.75":
+        - cell "2020-06"
+        - cell "330"
+        - cell "₱4,471,548.75"
+      - row "2020-07 170 ₱1,553,987.81":
+        - cell "2020-07"
+        - cell "170"
+        - cell "₱1,553,987.81"
+      - row "2020-08 269 ₱2,983,110.79":
+        - cell "2020-08"
+        - cell "269"
+        - cell "₱2,983,110.79"
+      - row "2020-09 174 ₱2,102,633.27":
+        - cell "2020-09"
+        - cell "174"
+        - cell "₱2,102,633.27"
+      - row "2020-10 421 ₱2,469,548.12":
+        - cell "2020-10"
+        - cell "421"
+        - cell "₱2,469,548.12"
+      - row "2020-11 252 ₱4,870,933.12":
+        - cell "2020-11"
+        - cell "252"
+        - cell "₱4,870,933.12"
+      - row "2020-12 196 ₱3,771,013.02":
+        - cell "2020-12"
+        - cell "196"
+        - cell "₱3,771,013.02"
+      - row "2021-01 258 ₱5,364,380.25":
+        - cell "2021-01"
+        - cell "258"
+        - cell "₱5,364,380.25"
+      - row "2021-02 213 ₱3,682,482.14":
+        - cell "2021-02"
+        - cell "213"
+        - cell "₱3,682,482.14"
+      - row "2021-03 207 ₱2,318,360.72":
+        - cell "2021-03"
+        - cell "207"
+        - cell "₱2,318,360.72"
+      - row "2021-04 258 ₱4,928,899.80":
+        - cell "2021-04"
+        - cell "258"
+        - cell "₱4,928,899.80"
+      - row "2021-05 183 ₱2,012,916.83":
+        - cell "2021-05"
+        - cell "183"
+        - cell "₱2,012,916.83"
+      - row "2021-06 253 ₱5,225,498.20":
+        - cell "2021-06"
+        - cell "253"
+        - cell "₱5,225,498.20"
+      - row "2021-07 345 ₱9,573,660.33":
+        - cell "2021-07"
+        - cell "345"
+        - cell "₱9,573,660.33"
+      - row "2021-08 305 ₱10,533,739.53":
+        - cell "2021-08"
+        - cell "305"
+        - cell "₱10,533,739.53"
+      - row "2021-09 286 ₱8,287,059.60":
+        - cell "2021-09"
+        - cell "286"
+        - cell "₱8,287,059.60"
+      - row "2021-10 381 ₱15,279,603.64":
+        - cell "2021-10"
+        - cell "381"
+        - cell "₱15,279,603.64"
+      - row "2021-11 503 ₱6,713,804.04":
+        - cell "2021-11"
+        - cell "503"
+        - cell "₱6,713,804.04"
+      - row "2021-12 215 ₱3,939,801.18":
+        - cell "2021-12"
+        - cell "215"
+        - cell "₱3,939,801.18"
+      - row "2022-01 371 ₱5,270,833.75":
+        - cell "2022-01"
+        - cell "371"
+        - cell "₱5,270,833.75"
+      - row "2022-02 453 ₱10,568,697.09":
+        - cell "2022-02"
+        - cell "453"
+        - cell "₱10,568,697.09"
+      - row "2022-03 298 ₱5,791,537.63":
+        - cell "2022-03"
+        - cell "298"
+        - cell "₱5,791,537.63"
+      - row "2022-04 314 ₱5,638,889.71":
+        - cell "2022-04"
+        - cell "314"
+        - cell "₱5,638,889.71"
+      - row "2022-05 324 ₱3,871,579.02":
+        - cell "2022-05"
+        - cell "324"
+        - cell "₱3,871,579.02"
+      - row "2022-06 489 ₱10,350,221.03":
+        - cell "2022-06"
+        - cell "489"
+        - cell "₱10,350,221.03"
+      - row "2022-07 295 ₱3,049,922.43":
+        - cell "2022-07"
+        - cell "295"
+        - cell "₱3,049,922.43"
+      - row "2022-08 194 ₱2,138,525.12":
+        - cell "2022-08"
+        - cell "194"
+        - cell "₱2,138,525.12"
+      - row "2022-09 418 ₱6,498,970.54":
+        - cell "2022-09"
+        - cell "418"
+        - cell "₱6,498,970.54"
+      - row "2022-10 296 ₱2,788,157.48":
+        - cell "2022-10"
+        - cell "296"
+        - cell "₱2,788,157.48"
+      - row "2022-11 306 ₱3,642,191.63":
+        - cell "2022-11"
+        - cell "306"
+        - cell "₱3,642,191.63"
+      - row "2022-12 222 ₱3,625,464.61":
+        - cell "2022-12"
+        - cell "222"
+        - cell "₱3,625,464.61"
+      - row "2023-01 435 ₱7,844,551.20":
+        - cell "2023-01"
+        - cell "435"
+        - cell "₱7,844,551.20"
+      - row "2023-02 753 ₱13,794,078.18":
+        - cell "2023-02"
+        - cell "753"
+        - cell "₱13,794,078.18"
+      - row "2023-03 357 ₱2,344,746.44":
+        - cell "2023-03"
+        - cell "357"
+        - cell "₱2,344,746.44"
+      - row "2023-04 215 ₱1,559,602.95":
+        - cell "2023-04"
+        - cell "215"
+        - cell "₱1,559,602.95"
+      - row "2023-05 625 ₱14,537,368.30":
+        - cell "2023-05"
+        - cell "625"
+        - cell "₱14,537,368.30"
+      - row "2023-06 1,455 ₱6,910,935.23":
+        - cell "2023-06"
+        - cell "1,455"
+        - cell "₱6,910,935.23"
+      - row "2023-07 295 ₱2,337,078.50":
+        - cell "2023-07"
+        - cell "295"
+        - cell "₱2,337,078.50"
+      - row "2023-08 348 ₱2,588,026.90":
+        - cell "2023-08"
+        - cell "348"
+        - cell "₱2,588,026.90"
+      - row "2023-09 240 ₱5,029,660.60":
+        - cell "2023-09"
+        - cell "240"
+        - cell "₱5,029,660.60"
+      - row "2023-10 243 ₱2,411,760.40":
+        - cell "2023-10"
+        - cell "243"
+        - cell "₱2,411,760.40"
+      - row "2023-11 262 ₱1,975,407.65":
+        - cell "2023-11"
+        - cell "262"
+        - cell "₱1,975,407.65"
+      - row "2023-12 153 ₱895,750.50":
+        - cell "2023-12"
+        - cell "153"
+        - cell "₱895,750.50"
+      - row "2024-01 271 ₱2,124,201.87":
+        - cell "2024-01"
+        - cell "271"
+        - cell "₱2,124,201.87"
+      - row "2024-02 167 ₱1,079,764.41":
+        - cell "2024-02"
+        - cell "167"
+        - cell "₱1,079,764.41"
+      - row "2024-03 371 ₱2,060,009.79":
+        - cell "2024-03"
+        - cell "371"
+        - cell "₱2,060,009.79"
+      - row "2024-04 179 ₱1,929,517.02":
+        - cell "2024-04"
+        - cell "179"
+        - cell "₱1,929,517.02"
+      - row "2024-05 232 ₱1,848,212.32":
+        - cell "2024-05"
+        - cell "232"
+        - cell "₱1,848,212.32"
+      - row "2024-06 234 ₱6,172,208.16":
+        - cell "2024-06"
+        - cell "234"
+        - cell "₱6,172,208.16"
+      - row "2024-07 247 ₱2,519,509.11":
+        - cell "2024-07"
+        - cell "247"
+        - cell "₱2,519,509.11"
+      - row "2024-08 248 ₱2,735,618.08":
+        - cell "2024-08"
+        - cell "248"
+        - cell "₱2,735,618.08"
+      - row "2024-09 196 ₱1,935,311.57":
+        - cell "2024-09"
+        - cell "196"
+        - cell "₱1,935,311.57"
+      - row "2024-10 228 ₱1,405,131.23":
+        - cell "2024-10"
+        - cell "228"
+        - cell "₱1,405,131.23"
+      - row "2024-11 159 ₱1,088,480.00":
+        - cell "2024-11"
+        - cell "159"
+        - cell "₱1,088,480.00"
+      - row "2024-12 175 ₱3,570,738.16":
+        - cell "2024-12"
+        - cell "175"
+        - cell "₱3,570,738.16"
+      - row "2025-01 215 ₱2,737,512.18":
+        - cell "2025-01"
+        - cell "215"
+        - cell "₱2,737,512.18"
+      - row "2025-02 329 ₱8,895,702.32":
+        - cell "2025-02"
+        - cell "329"
+        - cell "₱8,895,702.32"
+      - row "2025-03 231 ₱1,982,968.50":
+        - cell "2025-03"
+        - cell "231"
+        - cell "₱1,982,968.50"
+      - row "2025-04 186 ₱4,439,483.87":
+        - cell "2025-04"
+        - cell "186"
+        - cell "₱4,439,483.87"
+      - row "2025-05 186 ₱7,999,318.65":
+        - cell "2025-05"
+        - cell "186"
+        - cell "₱7,999,318.65"
+      - row "2025-06 473 ₱12,502,958.23":
+        - cell "2025-06"
+        - cell "473"
+        - cell "₱12,502,958.23"
+      - row "2025-07 216 ₱3,400,386.81":
+        - cell "2025-07"
+        - cell "216"
+        - cell "₱3,400,386.81"
+      - row "2025-08 209 ₱6,359,262.81":
+        - cell "2025-08"
+        - cell "209"
+        - cell "₱6,359,262.81"
+      - row "2025-09 477 ₱16,182,279.77":
+        - cell "2025-09"
+        - cell "477"
+        - cell "₱16,182,279.77"
+      - row "2025-10 289 ₱7,489,003.91":
+        - cell "2025-10"
+        - cell "289"
+        - cell "₱7,489,003.91"
+      - row "2025-11 314 ₱6,207,648.45":
+        - cell "2025-11"
+        - cell "314"
+        - cell "₱6,207,648.45"
+      - row "2025-12 662 ₱10,373,872.75":
+        - cell "2025-12"
+        - cell "662"
+        - cell "₱10,373,872.75"
+      - row "2026-01 167 ₱2,580,952.71":
+        - cell "2026-01"
+        - cell "167"
+        - cell "₱2,580,952.71"
+      - row "2026-02 415 ₱17,872,095.25":
+        - cell "2026-02"
+        - cell "415"
+        - cell "₱17,872,095.25"
+      - row "2026-03 295 ₱8,597,855.26":
+        - cell "2026-03"
+        - cell "295"
+        - cell "₱8,597,855.26"
+      - row "2026-04 356 ₱19,158,821.44":
+        - cell "2026-04"
+        - cell "356"
+        - cell "₱19,158,821.44"
+      - row "2026-05 252 ₱9,815,789.61":
+        - cell "2026-05"
+        - cell "252"
+        - cell "₱9,815,789.61"
+      - row "2026-06 443 ₱15,028,453.90":
+        - cell "2026-06"
+        - cell "443"
+        - cell "₱15,028,453.90"
+      - row "2026-07 403 ₱24,686,328.78":
+        - cell "2026-07"
+        - cell "403"
+        - cell "₱24,686,328.78"
+      - row "2026-08 377 ₱16,404,726.91":
+        - cell "2026-08"
+        - cell "377"
+        - cell "₱16,404,726.91"
+      - row "2026-09 619 ₱26,054,378.81":
+        - cell "2026-09"
+        - cell "619"
+        - cell "₱26,054,378.81"
+  - heading "Source product labels" [level=2]
+  - paragraph: Top 20 of 5693 labels by eligible positive contribution. Returns remain in signed net.
+  - table:
+    - rowgroup:
+      - row "Product label Category Eligible signed net":
+        - columnheader "Product label"
+        - columnheader "Category"
+        - columnheader "Eligible signed net"
+    - rowgroup:
+      - row "SPEEDA medicine ₱27,203,970.97":
+        - cell "SPEEDA"
+        - cell "medicine"
+        - cell "₱27,203,970.97"
+      - row "PROFUREX 750MG medicine ₱11,987,494.40":
+        - cell "PROFUREX 750MG"
+        - cell "medicine"
+        - cell "₱11,987,494.40"
+      - row "SHARJVAX medicine ₱10,908,515.00":
+        - cell "SHARJVAX"
+        - cell "medicine"
+        - cell "₱10,908,515.00"
+      - row "EVAPROST 250MCG/ML medicine ₱9,401,497.00":
+        - cell "EVAPROST 250MCG/ML"
+        - cell "medicine"
+        - cell "₱9,401,497.00"
+      - row "SEROALBUMIN medicine ₱8,634,183.36":
+        - cell "SEROALBUMIN"
+        - cell "medicine"
+        - cell "₱8,634,183.36"
+      - row "MONOWEL 1G IV medicine ₱8,111,735.00":
+        - cell "MONOWEL 1G IV"
+        - cell "medicine"
+        - cell "₱8,111,735.00"
+      - row "MAXIFER 20MG/ML medicine ₱7,290,626.40":
+        - cell "MAXIFER 20MG/ML"
+        - cell "medicine"
+        - cell "₱7,290,626.40"
+      - row "EUROXONE 1G medicine ₱6,986,714.95":
+        - cell "EUROXONE 1G"
+        - cell "medicine"
+        - cell "₱6,986,714.95"
+      - row "SITIXON 1G medicine ₱5,006,278.78":
+        - cell "SITIXON 1G"
+        - cell "medicine"
+        - cell "₱5,006,278.78"
+      - row "BUPIRIGHT AMPULE medicine ₱4,711,236.74":
+        - cell "BUPIRIGHT AMPULE"
+        - cell "medicine"
+        - cell "₱4,711,236.74"
+      - row "JUBI -R 100MG medicine ₱4,592,500.00":
+        - cell "JUBI -R 100MG"
+        - cell "medicine"
+        - cell "₱4,592,500.00"
+      - row "SHARJVAX 1500IU/0.7ML medicine ₱4,532,450.00":
+        - cell "SHARJVAX 1500IU/0.7ML"
+        - cell "medicine"
+        - cell "₱4,532,450.00"
+      - row "ZEFXON 40MG medicine ₱4,458,800.00":
+        - cell "ZEFXON 40MG"
+        - cell "medicine"
+        - cell "₱4,458,800.00"
+      - row "HYCLENS 0.2% WOUND SPRAY 60ML medical supply ₱4,247,254.96":
+        - cell "HYCLENS 0.2% WOUND SPRAY 60ML"
+        - cell "medical supply"
+        - cell "₱4,247,254.96"
+      - row "LACTAMOX 500MG/125MG TAB medicine ₱4,085,209.74":
+        - cell "LACTAMOX 500MG/125MG TAB"
+        - cell "medicine"
+        - cell "₱4,085,209.74"
+      - row "MERAZOL 40MG medicine ₱4,101,684.25":
+        - cell "MERAZOL 40MG"
+        - cell "medicine"
+        - cell "₱4,101,684.25"
+      - row "ANTITET 1500IU/0.7ML medicine ₱3,834,892.50":
+        - cell "ANTITET 1500IU/0.7ML"
+        - cell "medicine"
+        - cell "₱3,834,892.50"
+      - row "GYNE-TOCIN 10IU/ML medicine ₱3,665,975.50":
+        - cell "GYNE-TOCIN 10IU/ML"
+        - cell "medicine"
+        - cell "₱3,665,975.50"
+      - row "EVAPROST 125MCG/ML medicine ₱3,605,568.00":
+        - cell "EVAPROST 125MCG/ML"
+        - cell "medicine"
+        - cell "₱3,605,568.00"
+      - row "ZINACARE 750MG W/ DILUENT medicine ₱3,553,070.00":
+        - cell "ZINACARE 750MG W/ DILUENT"
+        - cell "medicine"
+        - cell "₱3,553,070.00"
+  - generic "Source and limitations"
+- button "Open Next.js Dev Tools":
+- alert

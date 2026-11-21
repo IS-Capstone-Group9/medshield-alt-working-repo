@@ -15,7 +15,7 @@ test('live descriptive views use Databricks candidate sales and no demonstration
     const app = window as any
     app.setDescriptivePeriod('all')
   })
-  await page.locator('.nav-item', { hasText: 'Sales Diagnostics' }).click()
+  await page.locator('.nav-item', { hasText: 'Sales Analysis' }).click()
   await expect(page.locator('#salesGrossMargin')).toHaveText('60.26%', { timeout: 15000 })
   await expect(page.locator('[data-metric-definitions]')).toContainText('same margin-eligible transactions')
   await page.getByRole('tab', { name: 'Seasonality', exact: true }).click()
@@ -39,8 +39,7 @@ test('live descriptive views use Databricks candidate sales and no demonstration
   }
 
   await page.getByRole('tab', { name: 'Growth', exact: true }).click()
-  await expect(page.locator('#salesMarginDetails')).not.toHaveAttribute('open', '')
-  await page.locator('#salesMarginDetails > summary').click()
+  await expect(page.locator('#marginChart')).toBeVisible()
   await expect(page.locator('#marginChart').locator('xpath=ancestor::div[contains(@class,"chart-card")]')).toContainText('Yearly Gross Margin')
   const margin = await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('marginChart')).data)
   expect(margin.labels).toHaveLength(9)
@@ -50,7 +49,7 @@ test('live descriptive views use Databricks candidate sales and no demonstration
   const yearlyQuantities = await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('quantityTrendChart')).data.datasets[0].data)
   expect(yearlyQuantities.some((value:number|null)=>value !== null && value > 0)).toBeTruthy()
   await page.screenshot({ path: testInfo.outputPath('sales.png'), fullPage: true })
-  await page.locator('.nav-item', { hasText: 'Product Prioritization' }).click()
+  await page.locator('.nav-item', { hasText: 'Product Sales' }).click()
   await expect(page.locator('#productPriorityScope')).toContainText('Recorded net sales: ₱626,946,742', { timeout: 60000 })
   await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
   await expect(page.locator('#productTableStatus')).toContainText('Showing 1–10')

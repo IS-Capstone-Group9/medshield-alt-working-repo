@@ -53,8 +53,10 @@ At category level the fall looks like a rate drop. At family level, the finest g
 families shrank or stopped (SPEEDA 9.2% → 2.6% of eligible sales, EVAPROST 6.4% → 1.0%, EUROXONE 2.9% → 0.0%, LACTAMOX
 3.2% → 0.1%), and newer families carry lower margins. A few same-family margins also fell sharply (SPEEDA 86% → 33%,
 ZINACARE 92% → 48%), which points to price or cost changes the records cannot separate. Cost coverage limits this result:
-65.9% of 2019 sales had usable cost data against 90.3% in 2025, so if the 2019 rows without cost had lower margins, the
-true decline is smaller.
+65.9% of 2019 sales had usable cost data against 90.3% in 2025. Imputing the missing costs from the same standard
+product's cost ratio in the nearest year with recorded cost (else the same generic, else the category; rules fixed
+before the results were viewed) raises 2019 margin from 70.7% to 71.8% and leaves 2025 at 48.8%, so the decline is about
+23 points rather than smaller; imputed costs are labelled and kept separate from recorded costs.
 
 **Sales change.** Each year's change was split into large orders (documents of ₱500,000 or more) and routine sales from
 continuing, new and lost families, comparing only months recorded in both years:
@@ -64,6 +66,24 @@ continuing, new and lost families, comparing only months recorded in both years:
 | 2023→2024 (12) | −₱33.8M | −₱16.3M | −₱5.2M | +₱5.5M | −₱17.9M |
 | 2024→2025 (12) | +₱60.1M | +₱36.7M | +₱7.3M | +₱21.1M | −₱5.1M |
 | 2025→2026 (Jan–Sep) | +₱75.7M | +₱51.0M | +₱0.7M | +₱36.2M | −₱12.2M |
+
+Converting sales to pieces (estimated units under decision 023, with undetermined periods imputed from the same
+product's price per piece in the nearest year) splits continuing products' change into volume and price. The price
+effect was small in every year (−₱2.0M to +₱4.1M; −₱1.8M to +₱4.2M without imputation), so changes came from volume and
+from new and lost products, not from price increases: 2024→2025 volume +₱40.0M, 2025→2026 (January–September) new
+products +₱37.6M and volume +₱21.4M. Pieces cover 74.1% of value (45.1% estimated, 29.0% imputed). Products whose price
+per piece jumps more than 1.5 times between two years are reported separately as unit-inconsistent (at most ₱4.5M a year;
+rule added after a billing-unit error was found and disclosed).
+
+Applied by product and buyer (`outputs/decomposition_20261120/`; rules fixed before viewing): at standard-product level
+the 2019→2025 margin fall splits about evenly into mix (−12.3 points) and rate (−11.7 points). The largest rate drags are
+tender antibiotics and vaccines whose own margins fell (cefoxitin 1 g −3.7 points, cefuroxime 750 mg −1.5, rabies vaccine
+−1.3, ceftriaxone 1 g −1.2); the largest mix drag is the growth of low-margin cefuroxime and enoxaparin. The mix/rate
+split depends on the grouping (family level gave mostly mix), so only the total is robust. By buyer, 2024→2025 growth came
+from Hospital volume (+₱17.6M) and new Government products (+₱18.2M); 2025→2026 (January–September) from Government
+volume (+₱18.2M) and new products in both channels (+₱24.9M Government, +₱21.9M Hospital), while Hospital volume of
+continuing products was flat (+₱0.9M). Rabies vaccine alone added ₱15.3M of volume in 2026. Labels without a stated
+strength or form were first merged into their product where exactly one match existed (156 merges).
 
 Recent growth came from large orders and new families. Continuing routine families grew by only ₱0.7M in
 January–September 2026. Across 2019–2026, new families add ₱5–36M a year and lost families remove ₱5–18M.
@@ -107,6 +127,89 @@ boosting), no method met the pre-registered rule against the six-month mean (mea
 (77–85%), consistent with the short series. On the wider rolling study (57 months, one month ahead), mean_6 scored 49.7%
 WAPE with −10.8% bias. Accuracy is much higher in the CALABARZON regional series (24.9–31.7% WAPE), where sales are less
 dominated by single large orders.
+
+### 4.3.1 Later confirmatory tests on the 2024–2026 holdout
+
+Six further methods were pre-registered against mean_6 on the same 33 one-month-ahead targets (January 2024 to
+September 2026), where mean_6 scores 41.8% WAPE on total sales and 32.7% on routine sales (large documents removed),
+with biases of −24.2% and −20.0%. Each followed the standard rule in Section 4.1.
+
+| Method | Target | WAPE | Bias | Result |
+|---|---|---|---|---|
+| Prophet | Total / routine | 65.6% / 52.6% | −31.8% / −22.0% | Failed |
+| Prophet with Quezon rainfall, dengue, leptospirosis and ENSO (lag 1) | Total / routine | 63.6% / 53.7% | −39.5% / −29.9% | Failed |
+| Bottom-up: sum of family expected sales from the top-family model | Routine | 34.6% | −28.6% | Failed |
+| Growth-adjusted mean_6 (year-on-year ratio, clipped 0.80–1.25, power 3.5/12) | Routine | 32.7% | −17.9% | Failed |
+| Same, full yearly ratio (reported only) | Routine | 35.1% | −11.4% | Not eligible |
+| Units per generic, renamed labels merged (seven generics) | Units | mean_6 82.8%; no model passed | — | Failed |
+
+Adding external signals made Prophet worse, and the growth correction reduced the under-forecast without reducing error:
+months with large institutional orders, not a steady lag behind growth, explain the bias (single months were missed by
+−71% in September 2025 and +146% in January 2026). Missing months are not a factor: months with fewer than 50 eligible
+lines occur only in 2017 (eight), 2018 (two) and 2019 (three), so every holdout target and every mean_6 window is fully
+observed.
+
+One forecast output passed. A quarterly forecast (three times the six-month mean) with an 80% range taken from the 10th
+and 90th percentiles of earlier quarterly errors contained the actual value in 8 of 11 test quarters (72.7%) for both
+total and routine sales, inside the pre-registered 70–90% band, with quarterly routine WAPE of 32.0%. The range is wide
+(mean width 91% of the routine forecast), which states the uncertainty honestly. Quarterly ranges are therefore used for
+budgeting, and mean_6 stays the monthly reference.
+
+A further pre-registered test asked how much history the forecast should use (`outputs/forecast_history_window_20261120/`).
+Averages from a fixed start year (2017 to 2023) recorded 49–54% routine WAPE on the holdout against 32.7% for mean_6;
+rolling windows of 3, 6 and 9 months scored 32.5–33.0% and longer ones 35.8–55.5%; Holt-Winters trained from 2020 to 2023
+scored 40.6–47.1%. Selected on 2022–2023, the average from 2020 looked best (43.8%) but failed on 2024–2026 (51.3%):
+long history helped before growth began and hurt after. Short windows are therefore the right design, and mean_6 stays.
+For the quarterly range, calibrating on all quarters since 2017 gave the same 8-of-11 coverage as later start years with
+the narrowest range, so the registered setting is kept.
+
+The remaining model families were then tested in one pre-registered study (`outputs/forecast_untested_models_20261120/`):
+pooled LightGBM across 299 ingredient series, an N-BEATS-style network and a DeepAR-style LSTM trained on all recorded
+months since 2017 (windows spanning unrecorded months skipped), the pre-trained Chronos-Bolt and TimesFM 2.5 models,
+hierarchical WLS reconciliation and an ensemble. None beat mean_6 on routine sales (32.7%): TimesFM 36.5%, Chronos 38.1%,
+ensemble 38.1%, DeepAR-style LSTM 39.1%, hierarchical 53.5%, pooled LightGBM 56.5% and N-BEATS-style 63.3%. The candidate
+selected on 2022–2023 (hierarchical, 43.4%) failed on 2024–2026. The pooled and bottom-up models under-forecast by about
+half (bias −50% to −56%) because they forecast each existing ingredient and cannot anticipate products that did not yet
+exist, which supplied much of the 2025–2026 growth. Monthly 80% ranges passed: conformal around mean_6 covered 81.8%
+(routine) and 84.8% (total) of test months, Chronos and the LSTM 75.8% (routine), all wide. Every sales-history model
+family has now been tested; none replaces mean_6.
+
+Public procurement records were then tested as an advance signal for large orders. PhilGEPS open-data exports for
+2024–2025 (eight quarterly files, about 3.4 million line items nationally) yielded 1,513 Quezon medicine and
+medical-supply line items in 1,090 awards (`outputs/philgeps_20261120/`; buyers coded, supplier names dropped). A
+pre-registered test compared the monthly value of Quezon medicine awards with MedShield's large government deliveries,
+February 2024 to August 2025, at leads of zero to three months, on month-to-month changes. No lead was supported (largest
+ρ +0.31 at the same month, Holm-adjusted p = 0.41; one- to three-month leads ρ −0.26 to +0.22). MedShield's government
+sales in the window equalled about 4.8% of the value awarded (₱25.2M against ₱521.6M), and large government deliveries
+occurred in only 7 of the 19 months, so the province's total awards mostly reflect other suppliers' contracts. Aggregate
+public awards therefore do not time MedShield's large orders; the supplier's own dated order log remains the input that
+could. The test had low power (18 paired months).
+
+An extension with the same rules added 2023 (2026 exports leave award fields empty), giving 30 paired months
+(February 2023 to August 2025; 2,512 line items from 15 quarterly files). It also failed: the only notable link was within
+the same month (ρ +0.36, Holm-adjusted p = 0.09), which gives no advance warning. Among the reported-only analyses, bid
+notices published in a month moved with MedShield's large government deliveries one month later (ρ +0.40, Holm-adjusted
+p = 0.026 across four lags; about 0.10 allowing for all sixteen reported tests), with an opposite-signed neighbouring lag
+that can arise from differencing. This is recorded as a candidate signal to confirm on future months, not a finding.
+
+Three further pre-registered tests asked whether the public data improves forecasting, analytics or prescriptive
+outputs (retrospective, on months already examined). Adding last month's bid-notice value to mean_6 did not improve the
+one-month total-sales forecast (45.9% against 45.4% WAPE, January 2025 to July 2026) or large government deliveries (62.5%
+against 63.0%; bias worse), so the candidate bid signal does not translate into a better forecast. The public procurement
+calendar did not match MedShield's government sales calendar month by month (ρ +0.01, p = 0.48): both put about 15% of
+the year in November–December, but public awards nearly stop in January (0.7%) while MedShield's government sales do not
+(6.7%), consistent with deliveries against earlier contracts. As an opportunity list, ingredients bought by Quezon
+agencies in 2023–2024 but not sold by MedShield then were not more likely to be sold by MedShield in 2025–2026 (9 of 18,
+50%, against 38 of 83, 46%; Fisher p = 0.47). PhilGEPS therefore informs market context (size, buyers, a roughly 5% share)
+but improves none of the tested outputs.
+
+A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
+would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
+total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
+the growth-adjusted mean 36.3% (−19.4%), the 12-month mean 46.0% and seasonal naive 44.4%. On total sales mean_6
+recorded 54.7% with −46.5% bias, because large orders grew faster still. No candidate met the rule. The quarterly 80%
+range held two of the three 2026 quarters. A plan made from 2025 history alone would have under-budgeted 2026 by about a
+quarter for routine sales and by nearly half including large orders.
 
 ## 4.4 The source of error: large institutional orders
 
@@ -167,6 +270,33 @@ although TSB still did not beat mean_6.
 
 The 2025 family ABC–XYZ classification shows why total sales resist forecasting: 91 high-value families with erratic
 monthly sales carry 72.8% of net sales, while only 8 steady high-value families (3.4%) suit automatic reorder rules.
+
+Two client confirmations later improved coverage. Government and Hospital sales were confirmed as Quezon Province for
+every year (decision 021), and the business-line and route labels were given their meanings (decision 022). The share of
+eligible net sales with a known province rose from 18.1% to 93.6%; Quezon holds 98.1% of 2026 sales. The product catalog
+was then standardized to international non-proprietary names (INN), strength, dosage form and WHO ATC class. The 200
+unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
+public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
+to 74.7%, and 61.0% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
+generic. The billed unit (piece or pack) is estimated from price, not verified. Brand labels with and without a written
+strength (for example SPEEDA and SPEEDA 2.5IU/0.5ML, the same rabies vaccine) are priced about five times apart in some
+years, consistent with a box of five vials billed as one unit; the estimator therefore takes a missing strength from its
+brand family and allows packs of five. Checked against the one confirmed case (BUPIRIGHT, one ampoule per box), packs of
+two were rejected because ordinary price changes mimic them. A unit is determined for 60.4% of sales value; 174 brand
+families appear billed both per piece and per pack. One-month-ahead estimates of pieces for the top 20 ingredients in
+2026 erred by 67–135%, far above peso forecasts.
+
+Each real item was then given one standard label (generic, strength and form), merging 2,282 recorded labels into 781
+standard products (after 156 merges of labels without a stated strength or form), and the billing-unit estimate was checked by a rule fixed before the results were viewed: a correct
+estimate should give one steady price per piece across a product's labels and years. Conversion reduced the median price
+spread within products from 5.35 times (per recorded unit) to 1.20 times (per estimated piece), supporting the method
+overall. A product was approved for analysis only with at least two comparable periods, a price-per-piece spread of 1.5
+or less, at least 80% of its value with a determined unit and no low-confidence pack without a matching pack on the
+label. 132 products (12.3% of value) met all four; 253 (72.3%) remain estimates and 396 (15.4%) had a single period and
+could not be tested. Rabies vaccine, the largest product, has a steady price per piece (spread 1.20) but low-confidence
+box-of-five periods, so it is not approved. Approval is an analytical decision, not client confirmation, and units are
+not procurement quantities. These changes regroup sales but leave company totals unchanged, and
+every earlier forecast result reproduced exactly.
 
 ## 4.6 The largest accuracy gain: day-level data
 
@@ -231,7 +361,8 @@ Gains over mean_6 were modest:
 | Budgeting (bias focus) | Growth-adjusted 6-month mean | 51.2% | +0.4% | 49.4% (−11.9% bias) |
 
 ETS, Theta, trend extrapolation and automatic method selection added little or increased bias. These figures are
-exploratory; the blend and the growth-adjusted mean are queued for confirmation on new months.
+exploratory. The growth-adjusted mean was later tested confirmatorily on routine sales and failed (Section 4.3.1); the
+blend remains queued for confirmation on new months.
 
 ## 4.8 Model selection
 
@@ -290,16 +421,41 @@ to a small routine base.
    sales after September 2026 were available, so prospective accuracy is unmeasured.
 2. **Accuracy target not reached.** No forecast reached the 10–15% error target. The ceiling is structural: erratic
    institutional orders dominate revenue, and the client could not share its order and tender pipeline because it is
-   commercially sensitive.
+   commercially sensitive. Six later methods, including Prophet with external signals and a growth correction, also
+   failed (Section 4.3.1). Quarterly ranges are the one passed forecast output.
 3. **Pesos, not medicine units.** Recorded quantities exist but their pack and unit meaning is unverified; unit forecasts
-   were 18% less accurate than peso forecasts. Results are not purchase quantities.
-4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded, and only 18.1% of net sales
-   carries a confirmed delivery territory, which limits regional and disease-signal analysis.
-5. **External signals.** Disease incidence (DII) and rainfall severity (RSI) showed no significant association with
-   detrended monthly sales; DOH territory mappings remain pending approval.
-6. **Family mapping not expert-validated.** The mapping passed a statistical null test and an AI-assisted review, but
-   confirmation by the client's catalog owner and generic-name linkage remain outstanding.
+   were 18% less accurate than peso forecasts. Billed units in the standardized catalog are estimated from price and
+   await client confirmation. Results are not purchase quantities.
+4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded. A province is known for
+   93.6% of eligible itemized sales after decisions 021–022. The office, PPE, supplies and pharmacy lines keep no stated
+   place; a product-mix estimate (office accounts closest to Batangas, the others to Quezon) rests on weak evidence and
+   is not used in province results. The sales records carry no award or tender date, so large orders can be listed by
+   delivery month, buyer type and value only.
+5. **External signals.** Rainfall and temperature precede disease (Section 4.11.5), but disease does not move sales:
+   the territory-matched Quezon test (80% of sales, 100 months) found no supported link (largest ρ +0.10 after Holm
+   correction, all p ≥ 0.73). Disease and weather therefore inform planning, not forecasts (decision 017).
+6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
+   AI-assisted review, and 74.7% of sales now carries a standardized generic name, verified on 20 November 2026; 933
+   labels have no identified generic.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
    current batch upload process does not provide.
+
+## Recommended planning decisions
+
+The evidence supports five decisions for an institutional distributor of this kind, none of which authorizes procurement:
+
+1. **Monthly baseline.** Use the six-month mean as the monthly reference and treat it as a floor: it ran 20–25% below
+   actual sales during growth (Section 4.3.1).
+2. **Budgets as ranges.** Present quarterly budgets as the 80% range, the one forecast output that passed, and finance to
+   its upper end.
+3. **Readiness for large orders.** Size working capital, supplier credit and delivery capacity to the large-order range
+   (Sections 4.4.1–4.4.2) rather than forecasting the orders or pre-stocking specific products.
+4. **Pesos before units.** Plan in pesos; unit estimates are price-based and far less accurate. Apply reorder rules only to
+   the small steady base and order the rest on demand (Section 4.9).
+5. **Weather and disease as early warning.** Use rainfall and disease alerts for readiness, not order quantities
+   (decision 017).
+
+The single change that would most improve planning is dated advance information on large orders (order or award date,
+buyer type, value and delivery months, with coded buyers). Every test locates the remaining error there.
 
 None of the results authorizes procurement or replaces business judgment.

@@ -1,0 +1,73 @@
+{
+  "elapsed_ms": 20462,
+  "events": [
+    {
+      "path": "/api/financial/dashboard",
+      "status": 200,
+      "elapsed_ms": 5067
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 0,
+      "error": "net::ERR_ABORTED",
+      "elapsed_ms": 5182
+    },
+    {
+      "path": "/api/forecasts",
+      "status": 200,
+      "elapsed_ms": 561
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "status": 503,
+      "elapsed_ms": 570
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200,
+      "elapsed_ms": 7877
+    },
+    {
+      "path": "/api/seasonality/stl",
+      "status": 200,
+      "elapsed_ms": 9477
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "status": 200,
+      "elapsed_ms": 3564
+    },
+    {
+      "path": "/api/sales/forecast-validation",
+      "status": 200,
+      "elapsed_ms": 5443
+    },
+    {
+      "path": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 10426
+    },
+    {
+      "path": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 11844
+    },
+    {
+      "path": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 12199
+    },
+    {
+      "path": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 19331
+    },
+    {
+      "path": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 20013
+    }
+  ],
+  "pending": [],
+  "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales"
+}

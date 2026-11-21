@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-10-30T15:11:26.430Z",
+  "role": "Admin",
+  "rows": 18,
+  "columns": 17,
+  "export_during_reload": false,
+  "export_after_reload": true,
+  "initial_post_reload_locator_wait": "transient detachment; recovered with fresh UI observation and navigation",
+  "native_signed_in_download": true,
+  "client_acceptance": false,
+  "full_responsive_accessibility_review": false
+}

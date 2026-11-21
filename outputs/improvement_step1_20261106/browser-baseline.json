@@ -1,0 +1,201 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "overview": {
+    "width": 1440,
+    "documentWidth": 1440,
+    "unnamedButtons": 0,
+    "sourceState": "ready"
+  },
+  "forecastInitial": {
+    "elapsed_ms": 656,
+    "status": "Forecast evidence unavailable. No example forecasts substituted."
+  },
+  "forecast": {
+    "elapsed_ms": 21261,
+    "pending": [],
+    "status": "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "pageErrors": [],
+    "requestResults": [
+      {
+        "path": "/api/financial/dashboard",
+        "started": 132014.5015,
+        "status": 200,
+        "elapsed_ms": 3820
+      },
+      {
+        "path": "/api/sales/diagnostics",
+        "started": 132223.935,
+        "status": null,
+        "failure": "net::ERR_ABORTED",
+        "elapsed_ms": 3910
+      },
+      {
+        "path": "/api/sales/diagnostics",
+        "started": 136098.3439,
+        "status": 200,
+        "elapsed_ms": 7420
+      },
+      {
+        "path": "/api/seasonality/stl",
+        "started": 136098.7381,
+        "status": 200,
+        "elapsed_ms": 7464
+      },
+      {
+        "path": "/api/forecasts",
+        "started": 151443.1562,
+        "status": 200,
+        "elapsed_ms": 752
+      },
+      {
+        "path": "/api/sales/predictive-research",
+        "started": 151443.3039,
+        "status": 503,
+        "elapsed_ms": 757
+      },
+      {
+        "path": "/api/sales/external-regression",
+        "started": 151443.2355,
+        "status": 200,
+        "elapsed_ms": 2929
+      },
+      {
+        "path": "/api/sales/forecast-validation",
+        "started": 152195.2671,
+        "status": 200,
+        "elapsed_ms": 4672
+      },
+      {
+        "path": "/api/sales/tournament-research",
+        "started": 151444.0219,
+        "status": 200,
+        "elapsed_ms": 15648
+      },
+      {
+        "path": "/api/sales/rolling-source-research",
+        "started": 151443.9742,
+        "status": 200,
+        "elapsed_ms": 16521
+      },
+      {
+        "path": "/api/sales/unit-baseline-research",
+        "started": 151444.1198,
+        "status": 200,
+        "elapsed_ms": 18664
+      },
+      {
+        "path": "/api/sales/current-source-research",
+        "started": 151443.9192,
+        "status": 200,
+        "elapsed_ms": 19185
+      },
+      {
+        "path": "/api/sales/regional-php-research",
+        "started": 151444.0751,
+        "status": 200,
+        "elapsed_ms": 20452
+      }
+    ],
+    "dom": {
+      "width": 1440,
+      "documentWidth": 1440,
+      "unnamedButtons": 0
+    },
+    "network_settle_ms": 20530,
+    "network_settle_definition": "Last completed Forecast request relative to navigation start; single warmed visit after serial reads"
+  },
+  "requests": [
+    {
+      "path": "/api/financial/dashboard",
+      "started": 132014.5015,
+      "status": 200,
+      "elapsed_ms": 3820
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "started": 132223.935,
+      "status": null,
+      "failure": "net::ERR_ABORTED",
+      "elapsed_ms": 3910
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "started": 136098.3439,
+      "status": 200,
+      "elapsed_ms": 7420
+    },
+    {
+      "path": "/api/seasonality/stl",
+      "started": 136098.7381,
+      "status": 200,
+      "elapsed_ms": 7464
+    },
+    {
+      "path": "/api/forecasts",
+      "started": 151443.1562,
+      "status": 200,
+      "elapsed_ms": 752
+    },
+    {
+      "path": "/api/sales/predictive-research",
+      "started": 151443.3039,
+      "status": 503,
+      "elapsed_ms": 757
+    },
+    {
+      "path": "/api/sales/external-regression",
+      "started": 151443.2355,
+      "status": 200,
+      "elapsed_ms": 2929
+    },
+    {
+      "path": "/api/sales/forecast-validation",
+      "started": 152195.2671,
+      "status": 200,
+      "elapsed_ms": 4672
+    },
+    {
+      "path": "/api/sales/tournament-research",
+      "started": 151444.0219,
+      "status": 200,
+      "elapsed_ms": 15648
+    },
+    {
+      "path": "/api/sales/rolling-source-research",
+      "started": 151443.9742,
+      "status": 200,
+      "elapsed_ms": 16521
+    },
+    {
+      "path": "/api/sales/unit-baseline-research",
+      "started": 151444.1198,
+      "status": 200,
+      "elapsed_ms": 18664
+    },
+    {
+      "path": "/api/sales/current-source-research",
+      "started": 151443.9192,
+      "status": 200,
+      "elapsed_ms": 19185
+    },
+    {
+      "path": "/api/sales/regional-php-research",
+      "started": 151444.0751,
+      "status": 200,
+      "elapsed_ms": 20452
+    },
+    {
+      "path": "/api/forecasts",
+      "started": 240760.8568,
+      "status": null,
+      "failure": "net::ERR_ABORTED",
+      "elapsed_ms": 384
+    }
+  ],
+  "pageErrors": [],
+  "auth_status": 200,
+  "test_exit_code": 0
+}

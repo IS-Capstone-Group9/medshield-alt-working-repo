@@ -111,7 +111,8 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
       <h3>Extra stock if you add a buffer <span class="tag tag-scn">Scenario</span></h3>
       <div class="sp-controls"><span id="surgePrepUpliftLabel" style="font-size:12px;font-weight:600;color:var(--text-secondary)">Buffer size</span>
         <div class="seg" role="radiogroup" aria-labelledby="surgePrepUpliftLabel" id="surgePrepUplift"></div>
-        <button type="button" class="btn btn-secondary" id="surgePrepExport" disabled>Export CSV</button></div>
+        <button type="button" class="btn btn-secondary" id="surgePrepExport" disabled>Export CSV</button>
+        <button type="button" class="btn btn-secondary" id="surgePrepApplyScenario" disabled>Use buffer in Scenario Builder</button></div>
       <div class="sp-bars" id="surgePrepBars" role="list" aria-label="Extra stock by product category"></div>
       <p class="sp-total" id="surgePrepTotal"></p>
       <p class="sp-lead">Extra stock = buffer × one month of usual routine sales in that category's outbreak months (large institutional orders left out). Shown at sales value in pesos, not packs or purchase cost. Highlighted rows matter in the selected month. Company-wide sales; not split by region.</p>
@@ -124,7 +125,7 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     </div>`
   ;(host.querySelector<HTMLElement>('#stockPolicy') ?? host).append(panel)
   const el = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#surgePrep' + id)!
-  const geo = el<HTMLSelectElement>('Geo'), exportButton = el<HTMLButtonElement>('Export')
+  const geo = el<HTMLSelectElement>('Geo'), exportButton = el<HTMLButtonElement>('Export'), applyScenarioButton = el<HTMLButtonElement>('ApplyScenario')
   const current = now().getMonth() + 1
   let data: SurgeData | null = null, loaded = false, disposed = false, controller: AbortController | null = null, month = current, uplift = ''
 
@@ -203,7 +204,7 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     el('Alerts').innerHTML = `<thead><tr><th scope="col">Alert</th><th scope="col">Alert months</th><th scope="col">Sales rose after alert</th><th scope="col">Sales rose otherwise</th><th scope="col">Reliable signal?</th></tr></thead><tbody>`
       + v.alerts.map(a => `<tr><th scope="row">${esc(a.alert)}</th><td>${a.alert_months}</td><td>${pct(a.hit_rate_alert)}</td><td>${pct(a.hit_rate_no_alert)}</td><td>${a.useful ? 'No: rule passed but trend-driven' : 'No'}</td></tr>`).join('') + '</tbody>'
     el('AlertNote').textContent = v.alert_note
-    renderAll(); el('Body').hidden = false; exportButton.disabled = false
+    renderAll(); el('Body').hidden = false; exportButton.disabled = false; applyScenarioButton.disabled = false
     el('Status').textContent = ''; el('Status').hidden = true
     el('Source').textContent = `Source: candidate calendar ${v.source.payload_sha256.slice(0, 12)}… · sales dataset ${v.source.dataset_id}. Planning aid, not a purchase order.`
   }
@@ -214,7 +215,7 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     try { const v = await getJson<SurgeData>('/api/sales/surge-preparedness', {signal}); if (!disposed && !signal.aborted) render(v) }
     catch {
       if (disposed || signal.aborted) return
-      loaded = false; data = null; el('Body').hidden = true; exportButton.disabled = true
+      loaded = false; data = null; el('Body').hidden = true; exportButton.disabled = true; applyScenarioButton.disabled = true
       el('Status').textContent = 'Season calendar unavailable (the saved calendar, mappings or Gold sales could not be verified). No substitute values were used.'
     }
   }
@@ -243,7 +244,17 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     e.preventDefault(); const bs = [...el('Uplift').querySelectorAll<HTMLButtonElement>('button')], i = bs.findIndex(b => b.dataset.uplift === uplift)
     pickUplift(bs[(i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length], true)
   })
-  geo.addEventListener('change', renderAll); exportButton.addEventListener('click', exportCsv)
+  const applyToScenario = () => {
+    if (!data) return
+    const pctNum = Number(uplift) || 0
+    const win = window as unknown as {__medshieldScenarioSurgeMultiplier?: number; setPrescriptivePreset?: (preset: string) => void}
+    win.__medshieldScenarioSurgeMultiplier = 1 + pctNum / 100
+    host.querySelector<HTMLButtonElement>('#planningTask-1')?.click()
+    const details = host.querySelector<HTMLDetailsElement>('#planningExampleInputs')
+    if (details) details.open = true
+    win.setPrescriptivePreset?.('source')
+  }
+  geo.addEventListener('change', renderAll); exportButton.addEventListener('click', exportCsv); applyScenarioButton.addEventListener('click', applyToScenario)
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
     if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page="inventory"]')) void load()

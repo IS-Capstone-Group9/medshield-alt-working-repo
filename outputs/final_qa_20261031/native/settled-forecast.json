@@ -1,0 +1,20 @@
+{
+  "active": "page-forecast",
+  "regionalSource": "Gold regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1 · Dataset e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10 · Fact Delta 0 · Artifact SHA-256 dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1 · Mapping SHA-256 4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4 · Current monthly SHA-256 3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c · Registration SHA-256 f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae · Execution 2026-10-31T00:36:24.031533+08:00",
+  "regionalStatus": "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+  "statuses": [
+    "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+    "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved.",
+    "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+    "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending.",
+    "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval.",
+    "Retrospective benchmark evidence · unpublished · All · All products · ₱ net sales",
+    "2026-10 – 2026-12 · Last observed value · Uses recorded sales through 2026-09. Each estimate repeats the latest recorded month’s net sales. Actuals remain unavailable; these baseline scenarios are not an approved model forecast.",
+    "Chart: available actuals and predictions through 2026-12. Forecast line starts at the last adjacent observed actual. Missing months stay blank; full requested months remain in the evidence table and CSV.",
+    "Stored research evidence unavailable. No local results substituted.",
+    "Official live bulletin unavailable. No verified official bulletin feed is connected. Historical DOH/PAGASA observations and weather proxies do not establish a current official warning.",
+    "Not estimable: Databricks has no approved external territory joins. Regression remains unavailable until the mapping review is published.",
+    "Private · Quezon · All products · 0/108 months with net sales · 0 co-observed months · 0 with approved joins. Candidate context; buyer assignments and external mappings require review. No eligible net sales for this buyer/product/territory; unassigned geography stays unallocated."
+  ],
+  "styles": 1
+}

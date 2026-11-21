@@ -1,0 +1,52 @@
+{
+  "status": "PARTIAL_WP3_RETAINED_RESIDUAL_REVIEW_ONLY",
+  "evidence_label": "Derived",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "policy_version": "original_source_layers_v1_candidate_only",
+  "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+  "assumption_ids": [
+    "D4"
+  ],
+  "checked_at": "2026-10-30T19:40:37.002982+08:00",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "source_path": "outputs\\so1_regional_stl_20261028\\source.json",
+  "analysis_path": "outputs\\so1_regional_stl_20261028\\analysis.json",
+  "source_sha256": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e",
+  "analysis_sha256": "b681c59b6fa1365d82c5a5b04d740ff43b6c3bdba661d6877b158f5b5d0e712f",
+  "residual_points": 81,
+  "flagged_points": 5,
+  "flagged_periods": [
+    "2020-01",
+    "2020-10",
+    "2021-10",
+    "2023-05",
+    "2026-06"
+  ],
+  "median_residual_php": 9277.23260420526,
+  "mad_php": 68361.60653275147,
+  "robust_scale_php": 101352.91784545731,
+  "dr_linkage_available": false,
+  "pvm_available": false,
+  "ccf_available": false,
+  "new_stl_fits": 0,
+  "warehouse_queries_this_run": 0,
+  "publication_approved": false,
+  "limitations": [
+    "Retained fitted residuals are retrospective, not origin-safe forecasting features.",
+    "A residual exception does not identify a cause, a stockout or a disease/weather effect.",
+    "DR-level evidence was not extracted; no transaction drilldown is claimed.",
+    "MIMAROPA and BICOL lack qualifying retained fitted segments; unavailable does not mean zero anomalies."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "selected_model": "product_tsb_gap_a30_b10",
+  "best_development_baseline": "mean_6",
+  "candidate_passes_guard": true,
+  "below10_with_guard": false,
+  "below5_with_guard": false,
+  "stage": "development",
+  "audit_used": false,
+  "publication_approved": false
+}

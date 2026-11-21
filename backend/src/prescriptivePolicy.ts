@@ -1,15 +1,24 @@
 import {executeDatabricksStatement} from './databricks'
 import {readOriginalItemizedRelease, originalItemizedFactSql} from './originalItemizedSource'
 import {FAMILY_BINDING, parseFamilyMapping} from './familyAbcXyz'
+import {
+  FAMILY_UNIT_COST_REFERENCE,
+  PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256,
+  PRODUCT_SCENARIO_REFERENCE,
+  type UnitReferenceTier,
+} from './prescriptiveUnitReference'
 import type {DescriptiveRelease} from './descriptiveSource'
+import {PRODUCT_EVIDENCE_POLICY, FAMILY_REFERENCE_LIMITATION} from './productEvidencePolicy'
 
 /**
- * Data-driven order-up-to policy for A-class product families (O4 candidate, queued re-test R6).
- * Same rules as outputs/o4_prescriptive_policy_20261113/run.py: demand = six-month mean; target from prior-year XYZ class;
+ * Data-driven order-up-to policy for A-class product families (O4 candidate; revised history rules need separate acceptance).
+ * Extends outputs/o4_prescriptive_policy_20261113/run.py: demand = six-month mean; target from prior-year XYZ class;
  * safety stock = target quantile of the family's last 24 known lead-time errors. Pesos at sales value, not purchase
- * quantities. Lead time is a researcher assumption (A3); no cost assumption is used here.
+ * quantities. First-observation history gates are applied before classes/errors; cost estimates use paired Gold inputs.
+ * Lead time is a researcher assumption (A3).
  */
 export const POLICY = {
+  version: 'sales_led_family_policy_v2',
   start: '2020-01',
   targets: {X: 0.95, Y: 0.95, Z: 0.9} as Record<string, number>,
   leadDays: [7, 14, 30] as const,
@@ -22,7 +31,9 @@ type Mapping = ReturnType<typeof parseFamilyMapping>
 type Case = {o: number; xyz: string; q: number; d: number; s: number; a: number}
 
 export function policySalesSql(release: DescriptiveRelease) {
-  return `SELECT normalized_product, DATE_FORMAT(date_delivered, 'yyyy-MM') AS period, CAST(SUM(net_sales) AS STRING) AS net_php
+  return `SELECT normalized_product, DATE_FORMAT(date_delivered, 'yyyy-MM') AS period, CAST(SUM(net_sales) AS STRING) AS net_php,
+    CAST(SUM(CASE WHEN is_gross_margin_eligible THEN acquisition_cost END) AS STRING) AS cost_php,
+    CAST(SUM(CASE WHEN is_gross_margin_eligible THEN net_sales END) AS STRING) AS margin_basis_php
     FROM ${originalItemizedFactSql(release, 'itemized')} WHERE is_net_sales_eligible AND date_delivered >= DATE'${POLICY.start}-01'
     GROUP BY normalized_product, DATE_FORMAT(date_delivered, 'yyyy-MM')`
 }
@@ -38,17 +49,41 @@ const monthIndex = (p: string) => Number(p.slice(0, 4)) * 12 + Number(p.slice(5,
 export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<string, string | null>>, leadDays: number = POLICY.defaultLeadDays) {
   if (!(POLICY.leadDays as readonly number[]).includes(leadDays)) throw new Error('Unsupported lead time')
   const periods = [...new Set(rows.map(r => String(r.period)))].sort()
-  if (!periods.length || periods[0] !== POLICY.start || periods.some(p => !/^\d{4}-\d{2}$/.test(p))) throw new Error('Family history must start in ' + POLICY.start)
+  if (!periods.length || periods[0] !== POLICY.start || periods.some(p => !/^\d{4}-(0[1-9]|1[0-2])$/.test(p))) throw new Error('Family history must start in ' + POLICY.start)
   if (periods.some((p, i) => i && monthIndex(p) - monthIndex(periods[i - 1]) !== 1)) throw new Error('Family history has a missing month')
   const N = periods.length, ix = new Map(periods.map((p, i) => [p, i]))
   if (N < 36) throw new Error('Not enough history for the policy')
   const fam = new Map<string, number[]>()
+  const firstObserved = new Map<string, number>()
+  const famCost = new Map<string, number>()
+  const famMarginBasis = new Map<string, number>()
+  const famQty = new Map<string, number[]>()
+  const unmapped = new Map<string, {product: string; net_php: number; observed_months: Set<string>}>()
   for (const r of rows) {
     const label = r.normalized_product, net = Number(r.net_php)
-    if (!label || !Number.isFinite(net)) throw new Error('Invalid family sales row')
+    if (!label || r.net_php === null || r.net_php === '' || !Number.isFinite(net)) throw new Error('Invalid family sales row')
     const family = mapping.families[label]
-    if (!family) throw new Error('Gold label missing from family mapping')
-    const y = fam.get(family) ?? Array(N).fill(0); y[ix.get(String(r.period))!] += net; fam.set(family, y)
+    if (!Object.hasOwn(mapping.families, label) || !family) {
+      const item = unmapped.get(label) ?? {product: label, net_php: 0, observed_months: new Set<string>()}
+      item.net_php += net; item.observed_months.add(String(r.period)); unmapped.set(label, item)
+      continue
+    }
+    const idx = ix.get(String(r.period))!
+    firstObserved.set(family, Math.min(firstObserved.get(family) ?? idx, idx))
+    const y = fam.get(family) ?? Array(N).fill(0); y[idx] += net; fam.set(family, y)
+    const hasCost = r.cost_php !== undefined && r.cost_php !== null
+    const hasBasis = r.margin_basis_php !== undefined && r.margin_basis_php !== null
+    const c = hasCost && r.cost_php!.trim() ? Number(r.cost_php) : NaN
+    const mb = hasBasis && r.margin_basis_php!.trim() ? Number(r.margin_basis_php) : NaN
+    if ((hasCost || hasBasis) && (!Number.isFinite(c) || !Number.isFinite(mb))) throw new Error('Invalid paired Gold cost evidence')
+    if (Number.isFinite(c) && Number.isFinite(mb)) {
+      famCost.set(family, (famCost.get(family) ?? 0) + c)
+      famMarginBasis.set(family, (famMarginBasis.get(family) ?? 0) + mb)
+    }
+    const qVal = r.recorded_qty !== undefined && r.recorded_qty !== null ? Number(r.recorded_qty) : NaN
+    if (Number.isFinite(qVal) && qVal > 0) {
+      const qArr = famQty.get(family) ?? Array(N).fill(0); qArr[idx] += qVal; famQty.set(family, qArr)
+    }
   }
   const P = 1 + leadDays / 30
   const mean6 = (y: number[], o: number) => (y[o - 5] + y[o - 4] + y[o - 3] + y[o - 2] + y[o - 1] + y[o]) / 6
@@ -58,7 +93,8 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
     if (classCache.has(year)) return classCache.get(year)!
     const cols = periods.map((p, i) => p.startsWith(String(year)) ? i : -1).filter(i => i >= 0)
     if (cols.length !== 12) throw new Error(`Calendar year ${year} is incomplete`)
-    const val = [...fam].map(([k, y]) => ({k, y, v: cols.reduce((n, i) => n + y[i], 0)})).filter(f => f.v > 0)
+    const val = [...fam].filter(([k]) => firstObserved.get(k)! <= cols[0])
+      .map(([k, y]) => ({k, y, v: cols.reduce((n, i) => n + y[i], 0)})).filter(f => f.v > 0)
       .sort((a, b) => b.v - a.v || (a.k < b.k ? 1 : -1))
     const tot = val.reduce((n, f) => n + f.v, 0), out = new Map<string, string>()
     let run = 0
@@ -71,9 +107,9 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
     }
     classCache.set(year, out); return out
   }
-  const errorsAt = (y: number[], o: number) => {
+  const errorsAt = (y: number[], o: number, family: string) => {
     const e: number[] = []
-    for (let s = 5; s <= o - 2; s++) e.push(ltd(y, s) - P * mean6(y, s))
+    for (let s = firstObserved.get(family)! + 5; s <= o - 2; s++) e.push(ltd(y, s) - P * mean6(y, s))
     return e.slice(-POLICY.errorWindow)
   }
 
@@ -81,7 +117,7 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
   const cases: Case[] = []
   for (let o = 23; o <= N - 3; o++) {
     for (const [k, xyz] of classes(Number(periods[o].slice(0, 4)) - 1)) {
-      const y = fam.get(k)!, e = errorsAt(y, o)
+      const y = fam.get(k)!, e = errorsAt(y, o, k)
       if (e.length < POLICY.minErrors) continue
       const q = POLICY.targets[xyz], d = mean6(y, o)
       cases.push({o, xyz, q, d, s: P * d + quantile(e, q), a: ltd(y, o)})
@@ -104,29 +140,89 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
   // Current prescription at the latest month, using the last complete calendar year for classes.
   const o = N - 1, year = Number(periods[o].slice(0, 4)) - 1
   const families = [...classes(year)].flatMap(([family, xyz]) => {
-    const y = fam.get(family)!, e = errorsAt(y, o), d = mean6(y, o)
+    const y = fam.get(family)!, e = errorsAt(y, o, family), d = mean6(y, o)
     if (e.length < POLICY.minErrors || d <= 0) return []
-    const q = POLICY.targets[xyz], safety = Math.max(quantile(e, q), 0)
-    return [{family, xyz_class: xyz, service_target: q, monthly_demand_php: d, safety_stock_php: safety,
-      order_up_to_php: P * d + safety, months_of_cover: (P * d + safety) / d, errors_used: e.length}]
+    const q = POLICY.targets[xyz], safety = Math.max(quantile(e, q), 0), orderUpTo = P * d + safety
+    const ref = FAMILY_UNIT_COST_REFERENCE[family]
+    const mb = famMarginBasis.get(family) ?? 0
+    const costShare = mb > 0 && (famCost.get(family) ?? -1) >= 0 ? Number((famCost.get(family)! / mb).toFixed(4)) : null
+    const costBasis = costShare === null ? 'unavailable' : 'recorded_family_tp'
+    const qArr = famQty.get(family)
+    const dQty = qArr ? mean6(qArr, o) : 0
+    const monthlyDemandQty = dQty > 0 ? Number(dQty.toFixed(2)) : null
+    const tier: UnitReferenceTier = ref?.tier ?? 'unresolved'
+    const refPrice = ref?.reference_price_php ?? null
+    // A family can mix SKUs and presentations. A printed or modal price cannot
+    // convert its sales-value policy into a verified physical order quantity.
+    return [{
+      family, xyz_class: xyz, service_target: q, monthly_demand_php: d, safety_stock_php: safety,
+      order_up_to_php: orderUpTo, months_of_cover: orderUpTo / d, errors_used: e.length,
+      cost_share: costShare, cost_basis: costBasis,
+      safety_stock_cost_php: costShare === null ? null : safety * costShare,
+      order_up_to_cost_php: costShare === null ? null : orderUpTo * costShare,
+      monthly_demand_recorded_qty: monthlyDemandQty,
+      unit_reference: {
+        tier,
+        badge: ref?.badge ?? 'Peso value only',
+        presentation: ref?.presentation ?? 'No repeated unit price or catalog pack match',
+        reference_price_php: refPrice,
+        units_per_pack: ref?.units_per_pack ?? null,
+        implied_order_up_to_units: null,
+        reference_only: true,
+        reference_reviewed_at: '2026-11-17',
+        temporal_scope: 'reference_not_verified_as_of_forecast_origin',
+        limitation: FAMILY_REFERENCE_LIMITATION,
+      },
+    }]
   }).sort((a, b) => b.monthly_demand_php - a.monthly_demand_php || a.family.localeCompare(b.family))
-  const sum = (key: 'monthly_demand_php' | 'safety_stock_php' | 'order_up_to_php') => families.reduce((n, f) => n + f[key], 0)
+  const sum = (key: 'monthly_demand_php' | 'safety_stock_php' | 'order_up_to_php' | 'safety_stock_cost_php' | 'order_up_to_cost_php') =>
+    families.reduce((n, f) => n + (f[key] ?? 0), 0)
+  const tierCounts: Record<UnitReferenceTier, number> = {
+    confirmed_scope: 0, catalog_single_container: 0, catalog_multi_container: 0, historical_modal_cp: 0, unresolved: 0,
+  }
+  for (const f of families) tierCounts[f.unit_reference.tier]++
 
   return {
-    status: 'prescriptive_policy_candidate', origin_period: periods[o], class_year: year, lead_days: leadDays, protection_months: P,
+    product_evidence_policy: PRODUCT_EVIDENCE_POLICY,
+    mapping_coverage: {
+      status: unmapped.size ? 'partial_unmapped_products' : 'all_labels_mapped',
+      unmapped_products: [...unmapped.values()].sort((a, b) => a.product.localeCompare(b.product))
+        .map(p => ({product: p.product, net_php: p.net_php, observed_months: p.observed_months.size})),
+      unmapped_net_php: [...unmapped.values()].reduce((n, p) => n + p.net_php, 0),
+      limited_history_families: [...firstObserved].filter(([family, i]) => i > periods.findIndex(p => p === `${year}-01`) || errorsAt(fam.get(family)!, o, family).length < POLICY.minErrors)
+        .map(([family, i]) => ({family, first_recorded_month: periods[i], reason: 'insufficient_prior_year_or_error_history'})),
+      interpretation: 'Unmapped products remain in sales analytics; family stock estimates cover mapped products only. Mapping requires review.',
+    },
+    status: 'prescriptive_policy_candidate', policy_version: POLICY.version, origin_period: periods[o], class_year: year, lead_days: leadDays, protection_months: P,
     service_targets: POLICY.targets,
     mapping: {table: FAMILY_BINDING.table, sha256: FAMILY_BINDING.mappingSha256, review_status: mapping.status},
     families,
-    totals: {families: families.length, monthly_demand_php: sum('monthly_demand_php'), safety_stock_php: sum('safety_stock_php'), order_up_to_php: sum('order_up_to_php')},
+    totals: {
+      families: families.length,
+      monthly_demand_php: sum('monthly_demand_php'),
+      safety_stock_php: sum('safety_stock_php'),
+      order_up_to_php: sum('order_up_to_php'),
+      cost_covered_families: families.filter(f => f.cost_share !== null).length,
+      safety_stock_cost_php: families.every(f => f.cost_share !== null) ? sum('safety_stock_cost_php') : null,
+      order_up_to_cost_php: families.every(f => f.cost_share !== null) ? sum('order_up_to_cost_php') : null,
+      unit_tier_counts: tierCounts,
+    },
     backtest: {
       first_origin: periods[23], last_origin: periods[N - 3], ...summarize(cases),
       pooled_target: cases.reduce((n, c) => n + c.q, 0) / cases.length,
       by_class: Object.fromEntries(['X', 'Y', 'Z'].map(x => [x, summarize(cases.filter(c => c.xyz === x))]).filter(([, v]) => (v as {family_months: number}).family_months > 0)),
       uniform_rule: uniform,
-      evidence: 'retrospective_exploratory_queued_as_R6',
+      evidence: 'retrospective_exploratory_gateway_v2_not_R6_revalidation',
     },
     assumptions: {lead_days: 'researcher_assumption_A3', service_targets: 'stated_policy_choice'},
+    history_rules: 'Prior-year classification requires history from January; error windows start after six recorded-history calendar months. Later family absence within observed company months is an accounting zero, not proof of zero demand.',
     units: 'php_sales_value_not_purchase_quantities',
+    unit_cost_reference: {
+      reference_only: true,
+      limitation: 'Scenario presets are entered assumptions from a dated reference, not Gold measures, forecast inputs or procurement approval.',
+      sha256: PRESCRIPTIVE_UNIT_COST_REFERENCE_SHA256,
+      product_references: PRODUCT_SCENARIO_REFERENCE,
+    },
     procurement_approved: false,
   }
 }
@@ -139,5 +235,6 @@ export async function readPrescriptivePolicy(leadDays: number = POLICY.defaultLe
     execute(policySalesSql(release), {rowLimit: 50000}),
   ])
   if (history.rows[0]?.version !== '0' || saved.rows.length !== 1 || saved.rows[0].mapping_sha256 !== FAMILY_BINDING.mappingSha256) throw new Error('Family mapping table changed or missing')
-  return buildPrescriptivePolicy(parseFamilyMapping(String(saved.rows[0].payload_json)), sales.rows, leadDays)
+  return {...buildPrescriptivePolicy(parseFamilyMapping(String(saved.rows[0].payload_json)), sales.rows, leadDays),
+    source: {dataset_id: release.dataset_id, fact_table: release.source_table, fact_version: release.fact_delta_version}}
 }

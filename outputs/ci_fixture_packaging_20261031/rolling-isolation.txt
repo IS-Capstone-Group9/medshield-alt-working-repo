@@ -1,0 +1,9 @@
+test_frozen_registration_rejects_adapter_drift_before_any_fit (services.tests.test_original_rolling.OriginalRollingTests.test_frozen_registration_rejects_adapter_drift_before_any_fit) ... ok
+test_mocked_schedule_isolates_origin_inputs_freezes_before_audits_and_reuses_only_identical_fits (services.tests.test_original_rolling.OriginalRollingTests.test_mocked_schedule_isolates_origin_inputs_freezes_before_audits_and_reuses_only_identical_fits) ... ok
+test_primary_gain_cannot_override_secondary_guard_or_missing_cases (services.tests.test_original_rolling.OriginalRollingTests.test_primary_gain_cannot_override_secondary_guard_or_missing_cases) ... ok
+test_registered_case_dates_and_audit_origin_guard_reject_mutation (services.tests.test_original_rolling.OriginalRollingTests.test_registered_case_dates_and_audit_origin_guard_reject_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.117s
+
+OK

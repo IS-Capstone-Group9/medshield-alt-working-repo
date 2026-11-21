@@ -1,0 +1,706 @@
+--- before/frontend\services\api\abc-research-panel.ts
++++ final/frontend\services\api\abc-research-panel.ts
+@@ -32,19 +32,20 @@
+     el('source').textContent=`Gold ${d.source.storage_id} · Dataset ${d.source.dataset_id} · Fact Delta ${d.source.fact_version} · Protocol SHA-256 ${d.source.protocol_sha256} · Artifact SHA-256 ${d.source.artifact_sha256}`
+     el('limits').textContent=d.limitations.join(' ');metricsExport.disabled=false;caseExport.disabled=!v.cases.length
+   }
++  let loadController: AbortController | null = null
+   const load=async()=>{
+-    if(disposed||loading)return;loading=true;loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched ABC research…'
+-    try{const value=await getJson<unknown>('/api/sales/abc-research');if(disposed||request!==sequence)return;if(!validAbcResearch(value))throw Error('Invalid ABC research');data=value
++    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched ABC research…'
++    try{const value=await getJson<unknown>('/api/sales/abc-research',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validAbcResearch(value))throw Error('Invalid ABC research');data=value
+       for(const v of ABC_STAGES)stage.add(new Option(v.replaceAll('_',' '),v));for(const v of ABC_MODELS)model.add(new Option(v,v));for(const v of ABC_COHORTS)cohort.add(new Option(v.replaceAll('_',' '),v))
+       stage.value='retrospective_test_2025';model.value=value.selection.model_id;cohort.value='all';for(const s of [stage,model,cohort])s.disabled=false;render()
+     }catch{if(!disposed&&request===sequence){clear();el('status').textContent='ABC research unavailable. Reload to retry; no substitute or previous values are shown.'}}
+     finally{if(!disposed&&request===sequence){loading=false;reload.disabled=false}}
+   }
+   const download=(kind:'metrics'|'cases')=>{if(!data||loading||(kind==='metrics'?metricsExport:caseExport).disabled)return;const records=(kind==='metrics'?abcMetricCsvRecords:abcCaseCsvRecords)(data,stage.value,model.value,cohort.value);const url=URL.createObjectURL(new Blob([abcCsv(records)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`medshield-abc-${kind}-${stage.value}-${model.value}-${cohort.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+-  const invalidate=()=>{sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload ABC research before review or export.'}
++  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload ABC research before review or export.'}
+   const maybeLoad=()=>{if(!loaded&&host.classList.contains('active'))void load()}
+   const observer=new MutationObserver(maybeLoad);observer.observe(host,{attributes:true,attributeFilter:['class']})
+   for(const s of [stage,model,cohort])s.addEventListener('change',render)
+   reload.addEventListener('click',()=>void load());metricsExport.addEventListener('click',()=>download('metrics'));caseExport.addEventListener('click',()=>download('cases'));root.addEventListener('medshield:source-reloaded',invalidate);maybeLoad()
+-  return()=>{disposed=true;sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
++  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
+ }
+--- before/frontend\services\api\area-priority-panel.ts
++++ final/frontend\services\api\area-priority-panel.ts
+@@ -66,11 +66,12 @@
+     el('Source').textContent=`Gold ${source.fact_table} @ ${source.fact_version}; dataset ${source.dataset_id}; mapping ${source.mapping_sha256}; monthly controls ${source.current_monthly_sha256}. Nine delivery-label confirmations are retained; channel labels are not promoted to geography. Financial publication and forecasting remain unapproved.`
+     year.disabled=false;region.disabled=false;download.disabled=false
+   }
++  let loadController: AbortController | null = null
+   const load=async()=>{
+     if(disposed||loading)return
+-    loading=true;const request=++sequence,previousYear=year.value;clear();el('Status').textContent='Loading confirmed area source…'
++    loading=true;loadController?.abort();loadController=new AbortController();const request=++sequence,previousYear=year.value;clear();el('Status').textContent='Loading confirmed area source…'
+     try{
+-      const value=await getJson<AreaPriorityData>('/api/sales/confirmed-area-priority')
++      const value=await getJson<AreaPriorityData>('/api/sales/confirmed-area-priority',{signal:loadController.signal})
+       if(disposed||request!==sequence)return
+       if(!validAreaPriority(value))throw Error('Invalid area source')
+       data=value;year.replaceChildren();year.add(new Option('Full recorded history','all'))
+@@ -78,7 +79,7 @@
+       year.value=previousYear==='all'||years.includes(previousYear)?previousYear:years.at(-1)!
+       render()
+     }catch{if(!disposed&&request===sequence){clear();el('Status').textContent='Confirmed area review unavailable. Reload to retry; no legacy, local or demonstration values were substituted.'}}
+-    finally{loading=false}
++    finally{if(!disposed&&request===sequence)loading=false}
+   }
+   year.addEventListener('change',render);region.addEventListener('change',render);el('Reload').addEventListener('click',()=>void load())
+   download.addEventListener('click',()=>{if(!data||download.disabled)return;const url=URL.createObjectURL(new Blob([areaPriorityCsv(data,year.value,region.value)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-confirmed-areas-${region.value}-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
+@@ -86,5 +87,5 @@
+   root.addEventListener('click',activate)
+   root.addEventListener('keydown',activate)
+   if(host.classList.contains('active'))void load()
+-  return()=>{disposed=true;sequence++;root.removeEventListener('click',activate);root.removeEventListener('keydown',activate);panel.remove();if(legacy){legacy.hidden=wasHidden??false;if(previousDisplay)legacy.style.setProperty('display',previousDisplay,previousPriority);else legacy.style.removeProperty('display')}}
++  return()=>{disposed=true;loadController?.abort();sequence++;root.removeEventListener('click',activate);root.removeEventListener('keydown',activate);panel.remove();if(legacy){legacy.hidden=wasHidden??false;if(previousDisplay)legacy.style.setProperty('display',previousDisplay,previousPriority);else legacy.style.removeProperty('display')}}
+ }
+--- before/frontend\services\api\current-research-panel.ts
++++ final/frontend\services\api\current-research-panel.ts
+@@ -86,10 +86,13 @@
+     el('currentResearchSource').textContent=`Gold candidate ${data.source.storage_id} · Source ${data.source.fact_table} @ ${data.source.fact_version} · Dataset ${data.source.dataset_id} · Input SHA-256 ${data.source.input_sha256} · Artifact SHA-256 ${data.source.artifact_sha256}`
+     el('currentResearchLimits').textContent=data.limitations.join(' ');download.disabled=!rows.length
+   }
+-  const load=async()=>{if(disposed||loading)return;loading=true;loaded=true;const request=++sequence;data=null;views=null;clear();el('currentResearchStatus').textContent='Loading current-source research…';try{const payload=await getJson<Evidence|{status:string;publication_approved:boolean;activation_allowed:boolean;lead_views:Record<string,Evidence>}>(rolling?'/api/sales/rolling-source-research':'/api/sales/current-source-research');if(disposed||request!==sequence)return;let value:Evidence;if(rolling){if(!('lead_views' in payload)||payload.lead_views['1']?.source.artifact_sha256!==payload.lead_views['3']?.source.artifact_sha256||payload.lead_views['1']?.selection.model_id!==payload.lead_views['3']?.selection.model_id||payload.status!=='rolling_research_unpublished'||payload.publication_approved!==false||payload.activation_allowed!==false||![1,3].every(n=>validCurrentResearch(payload.lead_views[String(n)])&&payload.lead_views[String(n)].scope.forecast_lead_months===n&&payload.lead_views[String(n)].points.every(p=>p.lead_months===n)))throw Error('Invalid rolling evidence');views=payload.lead_views;value=views[lead.value]??views['1'];lead.disabled=false}else{value=payload as Evidence;views=null}if(!validCurrentResearch(value))throw Error('Invalid evidence');data=value;stage.replaceChildren();for(const name of stagesFor(value))stage.add(new Option(labels[name],name));stage.value=stagesFor(value)[0];stage.disabled=false;for(const c of value.comparisons)model.add(new Option(c.model_id,c.model_id));model.value=value.selection.model_id;render()}catch{if(!disposed){data=null;views=null;clear();el('currentResearchStatus').textContent='Current-source research unavailable. Reload to retry; no substitute results were used.'}}finally{loading=false}}
++  let loadController: AbortController | null = null
++  const load=async()=>{if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;const request=++sequence;data=null;views=null;clear();el('currentResearchStatus').textContent='Loading current-source research…';try{const payload=await getJson<Evidence|{status:string;publication_approved:boolean;activation_allowed:boolean;lead_views:Record<string,Evidence>}>(rolling?'/api/sales/rolling-source-research':'/api/sales/current-source-research',{signal:loadController.signal});if(disposed||request!==sequence)return;let value:Evidence;if(rolling){if(!('lead_views' in payload)||payload.lead_views['1']?.source.artifact_sha256!==payload.lead_views['3']?.source.artifact_sha256||payload.lead_views['1']?.selection.model_id!==payload.lead_views['3']?.selection.model_id||payload.status!=='rolling_research_unpublished'||payload.publication_approved!==false||payload.activation_allowed!==false||![1,3].every(n=>validCurrentResearch(payload.lead_views[String(n)])&&payload.lead_views[String(n)].scope.forecast_lead_months===n&&payload.lead_views[String(n)].points.every(p=>p.lead_months===n)))throw Error('Invalid rolling evidence');views=payload.lead_views;value=views[lead.value]??views['1'];lead.disabled=false}else{value=payload as Evidence;views=null}if(!validCurrentResearch(value))throw Error('Invalid evidence');data=value;stage.replaceChildren();for(const name of stagesFor(value))stage.add(new Option(labels[name],name));stage.value=stagesFor(value)[0];stage.disabled=false;for(const c of value.comparisons)model.add(new Option(c.model_id,c.model_id));model.value=value.selection.model_id;render()}catch{if(!disposed&&request===sequence){data=null;views=null;clear();el('currentResearchStatus').textContent='Current-source research unavailable. Reload to retry; no substitute results were used.'}}finally{if(!disposed&&request===sequence)loading=false}}
+   const exportCsv=()=>{if(!data||download.disabled)return;const quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';const records=currentResearchCsvRecords(data,stage.value as Stage,model.value);const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=(rolling?'medshield-rolling-research-lead-'+lead.value+'-':'medshield-current-research-')+stage.value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
++  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;data=null;views=null;clear();el('currentResearchStatus').textContent='Source changed. Reload current-source research before review or export.'}
++  root.addEventListener('medshield:source-reloaded',invalidate)
+   const maybeLoad=()=>{if(!loaded&&existing.closest('.page')?.classList.contains('active'))void load()}
+   const observer=new MutationObserver(maybeLoad);observer.observe(existing.closest('.page')??existing,{attributes:true,attributeFilter:['class']})
+   lead.addEventListener('change',()=>{if(!views||!views[lead.value])return;data=views[lead.value];render()});model.addEventListener('change',render);stage.addEventListener('change',render);download.addEventListener('click',exportCsv);el('currentResearchReload').addEventListener('click',()=>void load());maybeLoad()
+-  return()=>{disposed=true;sequence++;observer.disconnect();chart?.destroy();panel.remove()}
++  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);data=null;views=null;clear();panel.remove()}
+ }
+--- before/frontend\services\api\dashboard-enhancement-listeners.ts
++++ final/frontend\services\api\dashboard-enhancement-listeners.ts
+@@ -1,9 +1,11 @@
+ import {financialScopeSelection, financialSelectionIsCurrent} from './financial-scope'
+-import {getSalesLedgerExport} from './sales.service'
+ import {
+   loadSalesDataView,
++  cancelSalesViewRequests,
++  loadSalesLedgerExport,
+   loadWeatherEffectView,
+   refreshSelectedWeatherData,
++  cancelSelectedWeatherRefresh,
+   refreshDashboardFromGateway,
+   refreshDashboardModulesForPage,
+   installCommonInteractions,
+@@ -210,6 +212,7 @@
+     const selection=financialScopeSelection()
+     const pages=[...root.querySelectorAll<HTMLElement>('#page-overview,#page-revenue')]
+     pages.forEach(page=>{page.style.visibility='hidden';page.setAttribute('aria-busy','true')})
++    cancelSalesViewRequests()
+     salesState.requestRevision=(salesState.requestRevision||0)+1
+     setSalesViewError(root,'Loading selected financial scope…')
+     try {
+@@ -241,13 +244,13 @@
+       const fingerprint=JSON.stringify(salesState)
+       button.disabled=true
+       try {
+-        const blob=await getSalesLedgerExport(filters)
+-        if(!financialSelectionIsCurrent(selection)||JSON.stringify(salesState)!==fingerprint) return
++        const blob=await loadSalesLedgerExport(filters)
++        if(!blob||!root.isConnected||!financialSelectionIsCurrent(selection)||JSON.stringify(salesState)!==fingerprint) return
+         const url=URL.createObjectURL(blob),link=document.createElement('a')
+         link.href=url;link.download='medshield-financial-ledger-'+selection.scope+'.csv';link.click()
+         window.setTimeout(()=>URL.revokeObjectURL(url),1000)
+       } catch(error) {
+-        if(financialSelectionIsCurrent(selection)) {
++        if(root.isConnected&&financialSelectionIsCurrent(selection)&&JSON.stringify(salesState)===fingerprint) {
+           const status=root.querySelector('#salesDataStatus')
+           if(status) status.textContent=error instanceof Error?error.message:'Financial export unavailable.'
+         }
+@@ -417,6 +420,8 @@
+ 
+   // Weather page controls and refresh triggers
+   const refreshWeatherView = () => {
++    cancelSelectedWeatherRefresh()
++    syncProviderControls()
+     loadWeatherEffectView(root).catch((error: unknown) => {
+       const status = root.querySelector<HTMLElement>('#weatherEffectStatus')
+       if (status) status.textContent = error instanceof Error ? error.message : 'Weather data could not be loaded.'
+--- before/frontend\services\api\dashboard-interactions.ts
++++ final/frontend\services\api\dashboard-interactions.ts
+@@ -15,11 +15,12 @@
+ import { setDecisionSupportChartData } from './dashboard-decision-charts'
+ import { getJson, authenticatedJson } from './api-client'
+ import { publishedForecastEvidence } from './published-forecast-adapter'
++import {getSalesLedgerExport} from './sales.service'
+ import { installDashboardHelp } from './dashboard-help'
+ 
+ // These controllers belong to this dashboard runtime, never to the shared API
+ // client. Replacing one family must not cancel a different panel's transport.
+-type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source'
++type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source' | 'ledger' | 'weather' | 'weather-refresh' | 'ledger-export'
+ const dashboardRequestControllers = new Map<DashboardRequestFamily, AbortController>()
+ function beginDashboardRequest(family: DashboardRequestFamily) {
+   dashboardRequestControllers.get(family)?.abort()
+@@ -341,12 +342,15 @@
+ }
+ 
+ export async function loadSalesDataView(root: HTMLElement, state: any) {
++  cancelSalesViewRequests()
++  const controller=beginDashboardRequest('ledger')
+   const selection=financialScopeSelection()
+   const requestRevision = state.requestRevision = (state.requestRevision || 0) + 1
+   const evidence = { financialScope:selection.scope, startDate: state.startDate, endDate: state.endDate, productId: state.productId,
+     area: state.area, sector: state.sector, region: state.region, territory: state.territory, category: state.category }
++  try {
+   const [datasetStatus, page, summary] = await Promise.all([
+-    getSalesDatasetStatus(selection.scope),
++    getSalesDatasetStatus(selection.scope,{signal:controller.signal}),
+     getSalesTransactions({
+       ...evidence,
+       year: state.year,
+@@ -354,15 +358,15 @@
+       pageSize: state.pageSize,
+       search: state.search,
+       qualityStatus: state.qualityStatus,
+-    }),
++    },{signal:controller.signal}),
+     getSalesSummary({
+       ...evidence,
+       year: state.year,
+       search: state.search,
+       qualityStatus: state.qualityStatus,
+-    }),
++    },{signal:controller.signal}),
+   ])
+-  if (requestRevision !== state.requestRevision || !financialSelectionIsCurrent(selection) || !root.isConnected) return
++  if (controller.signal.aborted || requestRevision !== state.requestRevision || !financialSelectionIsCurrent(selection) || !root.isConnected) return
+   if(page.release?.financial_scope?.id!==selection.scope || summary.release?.financial_scope?.id!==selection.scope) throw new Error("Ledger and summary financial scopes differ")
+   if (state.release) {
+     const sameRelease = (actual: Record<string, unknown> | undefined) => actual &&
+@@ -375,10 +379,27 @@
+   renderSalesDatasetStatus(root, datasetStatus)
+   renderSalesComputation(root, summary, state.computation)
+   renderSalesPage(root, page)
++  } catch(error) {
++    if(controller.signal.aborted || requestRevision!==state.requestRevision || !root.isConnected)return
++    controller.abort() // Stop sibling reads after a genuine failure.
++    throw error
++  } finally {finishDashboardRequest('ledger',controller)}
++}
++
++export function cancelSalesViewRequests(){
++  for(const family of ['ledger','ledger-export'] as const){dashboardRequestControllers.get(family)?.abort();dashboardRequestControllers.delete(family)}
++}
++
++export async function loadSalesLedgerExport(params:Parameters<typeof getSalesLedgerExport>[0]) {
++  const controller=beginDashboardRequest('ledger-export')
++  try {const blob=await getSalesLedgerExport(params,{signal:controller.signal});return controller.signal.aborted?null:blob}
++  catch(error){if(controller.signal.aborted)return null;throw error}
++  finally{finishDashboardRequest('ledger-export',controller)}
+ }
+ 
+ const weatherRequests = new WeakMap<HTMLElement, number>()
+ export async function loadWeatherEffectView(root: HTMLElement) {
++  const controller=beginDashboardRequest('weather')
+   const request = (weatherRequests.get(root) ?? 0) + 1
+   weatherRequests.set(root, request)
+   const year = root.querySelector<HTMLSelectElement>('#weatherYear')?.value ?? '2024'
+@@ -394,16 +415,21 @@
+   if (loadingCount) loadingCount.textContent = 'Loading…'
+   if (status) status.textContent = `Loading ${weatherProviderLabel(provider)} records from Databricks Gold…`
+   try {
+-    const result = await getWeatherEffects({ year, area, grain, provider })
+-    if (weatherRequests.get(root) === request) renderWeatherEffects(root, result)
++    const result = await getWeatherEffects({ year, area, grain, provider },{signal:controller.signal})
++    if (!controller.signal.aborted && root.isConnected && weatherRequests.get(root) === request) renderWeatherEffects(root, result)
+   } catch (error) {
+-    if (weatherRequests.get(root) === request) {
++    if (!controller.signal.aborted && root.isConnected && weatherRequests.get(root) === request) {
+       table?.replaceChildren()
+       if (status) status.textContent = error instanceof Error ? error.message : 'Weather observations unavailable.'
+       const count = root.querySelector<HTMLElement>('#weatherEffectCount')
+       if (count) count.textContent = 'Unavailable'
+     }
+-  }
++  } finally {finishDashboardRequest('weather',controller)}
++}
++
++export function cancelSelectedWeatherRefresh(){
++  dashboardRequestControllers.get('weather-refresh')?.abort()
++  dashboardRequestControllers.delete('weather-refresh')
+ }
+ 
+ export async function refreshSelectedWeatherData(root: HTMLElement) {
+@@ -413,6 +439,9 @@
+   }
+   const year = root.querySelector<HTMLSelectElement>('#weatherYear')?.value ?? '2024'
+   const area = root.querySelector<HTMLSelectElement>('#weatherArea')?.value ?? 'all'
++  const controller=beginDashboardRequest('weather-refresh')
++  const scope=()=>['weatherProvider','weatherYear','weatherArea'].map(id=>root.querySelector<HTMLSelectElement>('#'+id)?.value).join('|')
++  const selectedScope=scope()
+   const status = root.querySelector<HTMLElement>('#weatherEffectStatus')
+   const button = root.querySelector<HTMLButtonElement>('#weatherRefresh')
+   const originallyDisabled = button?.disabled ?? true
+@@ -426,10 +455,12 @@
+       ...weatherRefreshPeriod(year),
+       areas: area === 'all' ? [] : [area],
+       provider,
+-    })
+-    await loadWeatherEffectView(root)
+-  } finally {
+-    if (button) {
++    },{signal:controller.signal})
++    if(!controller.signal.aborted&&root.isConnected&&scope()===selectedScope)await loadWeatherEffectView(root)
++  } catch(error){if(!controller.signal.aborted&&root.isConnected&&scope()===selectedScope)throw error
++  } finally {
++    finishDashboardRequest('weather-refresh',controller)
++    if (!controller.signal.aborted&&root.isConnected&&button) {
+       button.disabled = originallyDisabled || !isWeatherApiProvider(root.querySelector<HTMLSelectElement>('#weatherProvider')?.value ?? 'PAGASA')
+       button.textContent = 'Refresh selected API'
+     }
+--- before/frontend\services\api\diagnostic-panel.ts
++++ final/frontend\services\api\diagnostic-panel.ts
+@@ -52,10 +52,13 @@
+     root.querySelector<HTMLButtonElement>('[data-sales-output-tab="diagnostics"]')?.click()
+     section.scrollIntoView({ block: 'start', behavior: 'smooth' })
+   }
++  let controller:AbortController|null=null
+   const request = async (next: DiagnosticScope, remember = true) => {
+     if (!/^\d{4}-\d{2}-\d{2}$/.test(next.start_date) || !/^\d{4}-\d{2}-\d{2}$/.test(next.end_date) || next.start_date > next.end_date) {
+       status.textContent = 'Choose valid dates with From on or before Through.'; return
+     }
++    if(disposed)return
++    controller?.abort();controller=new AbortController()
+     if (remember && scope) history.push(scope)
+     investigationNotes = ''
+     scope = { ...next }; result = null; page = 1
+@@ -67,7 +70,7 @@
+     find('diagnosticBreadcrumb').textContent = [scope.start_date + ' – ' + scope.end_date, scope.product_id && 'Product ID: ' + scope.product_id, scope.label, scope.area && 'Raw area: ' + scope.area, scope.sector && 'Buyer sector: ' + scope.sector, scope.region, scope.territory, scope.category].filter(Boolean).join(' › ')
+     status.textContent = 'Loading version-bound contribution evidence…'; section.setAttribute('aria-busy', 'true')
+     try {
+-      const data = await getSalesDiagnostics(scope)
++      const data = await getSalesDiagnostics(scope,{signal:controller.signal})
+       if (disposed || revision !== requestRevision) return
+       if (scope.expected_release && !Object.keys(scope.expected_release).every(key => JSON.stringify(data.release[key]) === JSON.stringify(scope!.expected_release![key]))) {
+         throw new Error('The source release changed since these charts loaded. Refresh the dashboard before investigating this selection.')
+@@ -154,5 +157,5 @@
+     const target = root.querySelector('#page-' + pageId); if (!target) continue
+     const shortcut = button('Investigate recorded sales for selected dates', useDashboardScope); target.prepend(shortcut); shortcuts.push(shortcut)
+   }
+-  return () => { disposed = true; revision++; destroyChart(); window.removeEventListener('medshield:diagnostic-open', open); section.remove(); shortcuts.forEach(node => node.remove()) }
++  return () => { disposed = true; controller?.abort(); revision++; destroyChart(); window.removeEventListener('medshield:diagnostic-open', open); section.remove(); shortcuts.forEach(node => node.remove()) }
+ }
+--- before/frontend\services\api\diagnostics.service.ts
++++ final/frontend\services\api\diagnostics.service.ts
+@@ -1,7 +1,7 @@
+ import { getJson } from './api-client'
+ import type { DiagnosticScope, SalesDiagnostics } from '@/types/diagnostics.types'
+ 
+-export function diagnosticQuery(scope: DiagnosticScope): URLSearchParams {
++export function diagnosticQuery(scope: DiagnosticScope, options:Pick<RequestInit,'signal'>={}): URLSearchParams {
+   const query = new URLSearchParams()
+   for (const key of ['start_date', 'end_date', 'product_id', 'area', 'sector', 'region', 'territory', 'category'] as const) {
+     const value = scope[key]
+@@ -9,6 +9,6 @@
+   }
+   return query
+ }
+-export function getSalesDiagnostics(scope: DiagnosticScope): Promise<SalesDiagnostics> {
+-  return getJson<SalesDiagnostics>(`/api/sales/diagnostics?${diagnosticQuery(scope)}`)
++export function getSalesDiagnostics(scope: DiagnosticScope, options:Pick<RequestInit,'signal'>={}): Promise<SalesDiagnostics> {
++  return getJson<SalesDiagnostics>(`/api/sales/diagnostics?${diagnosticQuery(scope)}`,options)
+ }
+--- before/frontend\services\api\historical-comparison-panel.ts
++++ final/frontend\services\api\historical-comparison-panel.ts
+@@ -102,10 +102,13 @@
+     const identity=document.createElement('p');identity.textContent='Sales dataset '+data.release.dataset_id+' · source fact '+data.release.fact_delta_version+' · financial release '+(data.release.financial_publication?.publication_id??'candidate')+'. PAGASA version '+data.sources.pagasa.version+'. Context checksum '+data.checksum+'. NASA last fetched '+(data.sources.nasa.last_fetched_at??'Unavailable')+'.';sources.append(identity)
+     exportButton.disabled=false
+   }
++  let loadController: AbortController | null = null
+   async function refresh(){
++    if(disposed)return
++    loadController?.abort();loadController=new AbortController()
+     const request=++sequence;data=null;clear();element('historicalContextStatus').textContent='Loading historical sources from Databricks…'
+     try{
+-      const value=await getJson<HistoricalComparison>('/api/sales/historical-context')
++      const value=await getJson<HistoricalComparison>('/api/sales/historical-context',{signal:loadController.signal})
+       if(disposed||request!==sequence)return
+       if(value.scope?.territory!=='Quezon'||value.scope.buyer_scope!=='All'||value.scope.start!=='2017-01'||value.scope.end!=='2025-12'||value.scope.alignment!=='same_calendar_month'||value.rows?.length!==108||!value.sources||!value.release)throw new Error('Invalid historical contract')
+       const expected=Array.from({length:108},(_,i)=>(2017+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0'))
+@@ -117,5 +120,5 @@
+   const onExport=()=>{if(!data)return;const url=URL.createObjectURL(new Blob([historicalComparisonCsv(data,select.value)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='medshield-historical-Quezon-'+select.value+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+   select.addEventListener('change',onYear);exportButton.addEventListener('click',onExport);element('historicalContextReload').addEventListener('click',onReload)
+   root.addEventListener('medshield:sales-output-change',onTab)
+-  return()=>{disposed=true;++sequence;clear();select.removeEventListener('change',onYear);exportButton.removeEventListener('click',onExport);element('historicalContextReload').removeEventListener('click',onReload);root.removeEventListener('medshield:sales-output-change',onTab);section.remove()}
++  return()=>{disposed=true;loadController?.abort();++sequence;clear();select.removeEventListener('change',onYear);exportButton.removeEventListener('click',onExport);element('historicalContextReload').removeEventListener('click',onReload);root.removeEventListener('medshield:sales-output-change',onTab);section.remove()}
+ }
+--- before/frontend\services\api\operating-input-review.ts
++++ final/frontend\services\api\operating-input-review.ts
+@@ -199,7 +199,7 @@
+   products:current.items.map(row=>({product:row.product,unit_label:'',stock_total:null,protected_reserve:null,batches:[],receipts:[],horizon_end:null,demand_calendar:[],proposed_receipts:[],purchase_constraints:null}))}
+ }
+ 
+-export function installOperatingInputReview(root:HTMLElement,serverReview?:(body:unknown)=>Promise<unknown>,serverSelect?:(body:unknown)=>Promise<unknown>){
++export function installOperatingInputReview(root:HTMLElement,serverReview?:(body:unknown,options:{signal:AbortSignal})=>Promise<unknown>,serverSelect?:(body:unknown,options:{signal:AbortSignal})=>Promise<unknown>){
+  const target=root.querySelector('#planInputs');if(!target)return()=>{}
+  const panel=document.createElement('details');panel.style.cssText='margin:16px 0;line-height:1.6;max-width:100%;overflow-wrap:anywhere'
+  panel.innerHTML='<summary>Dated stock, receipt and demand timeline review</summary><p>Download a template for this shortlist and enter batch/receipt records in one stated product unit. Optionally set horizon_end and demand_calendar with one explicit quantity for every day from the snapshot date, including zeros (maximum 366 days). Add up to five proposed_receipts per product (receipt_id, units, expected_on, expires_on) to compare each lot alone and all lots together against the same baseline. Individual effects must not be added. Costs, budget and supplier limits are not checked by this comparison. Import for structural review and a FEFO timeline scenario. Expiry is unavailable from the start of its date; expected receipts are assumed released at the start of their date. Daily demand consumes earliest-expiring stock while protecting reserve; unmet demand is not carried forward. This does not verify inputs, change allocation, measure expiry losses or approve purchases. Keep personal data and secrets out of references.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" data-supply-template>Download snapshot template</button><button type="button" class="btn btn-secondary" data-supply-import>Review entered snapshot</button><button type="button" class="btn btn-secondary" data-supply-export disabled>Export review record</button><input type="file" data-supply-file accept=".json,application/json" hidden></div><p data-supply-status role="status"></p><ul data-supply-findings></ul>'
+@@ -215,7 +215,8 @@
+  const selectButton=document.createElement('button');selectButton.type='button';selectButton.className='btn btn-secondary';selectButton.textContent='Select dated purchase quantities';selectButton.disabled=true
+  const selectStatus=document.createElement('p');selectStatus.setAttribute('role','status');panel.append(selectButton,selectStatus)
+  const selectHelp=document.createElement('p');selectHelp.textContent='Selection requires exactly one proposed dated receipt slot per product. Add selection_max_packs (0–20, within supplier cap) and selection_weight (0–100) in each purchase_constraints record. It searches quantities within those bounds to maximize entered-weighted fulfillment, then minimize spend. It does not optimize dates/suppliers or change planning inputs. Unverified assumptions; no procurement approval.';panel.append(selectHelp)
+- const clear=()=>{sequence++;review=null;snapshot=null;serverResult=null;selectionResult=null;signature='';serverButton.disabled=true;selectButton.disabled=true;serverStatus.textContent='';selectStatus.textContent='';findings.replaceChildren();exportButton.disabled=true;status.textContent='No current dated-input review. Reimport after changing planning inputs or scope.'}
++ let reviewController:AbortController|null=null,selectController:AbortController|null=null
++ const clear=()=>{sequence++;reviewController?.abort();selectController?.abort();reviewController=null;selectController=null;review=null;snapshot=null;serverResult=null;selectionResult=null;signature='';serverButton.disabled=true;selectButton.disabled=true;serverStatus.textContent='';selectStatus.textContent='';findings.replaceChildren();exportButton.disabled=true;status.textContent='No current dated-input review. Reimport after changing planning inputs or scope.'}
+  const download=(data:unknown,name:string)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+  el('[data-supply-template]').addEventListener('click',()=>{try{download(operatingTemplate(request()),'medshield-operating-snapshot-template.json')}catch(e){status.textContent=e instanceof Error?e.message:'Template unavailable'}})
+  el('[data-supply-import]').addEventListener('click',()=>file.click())
+@@ -245,25 +246,25 @@
+    status.textContent='Structural checks passed; source documents and product units remain unverified. Snapshot age: '+result.snapshot_age_days+' days. Planning values unchanged. '+(result.purchase_capacity_constraint?'Entered purchase capacity: '+result.purchase_capacity_constraint.units+' '+result.purchase_capacity_constraint.unit_label+' (Assumed); gateway checks full-pack usage with budget, expiry and service limits.':'Purchase capacity not entered; no shared dated cap.');exportButton.disabled=false
+   }catch(e){if(!disposed&&turn===sequence){review=null;findings.replaceChildren();exportButton.disabled=true;status.textContent=e instanceof Error?e.message:'Snapshot review failed'}}finally{file.value=''}
+  })()})
+- serverButton.addEventListener('click',()=>{void(async()=>{const turn=sequence;serverResult=null;serverStatus.textContent='Checking the fixed plan against current source, budget and entered limits…';serverButton.disabled=true
++ serverButton.addEventListener('click',()=>{void(async()=>{reviewController?.abort();const controller=new AbortController();reviewController=controller;const turn=sequence;serverResult=null;serverStatus.textContent='Checking the fixed plan against current source, budget and entered limits…';serverButton.disabled=true
+   try{
+    if(!review||!snapshot||!serverReview||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before server review.')
+-   const result=await serverReview({acknowledged:true,snapshot})
+-   if(disposed||turn!==sequence)return
++   const result=await serverReview({acknowledged:true,snapshot},{signal:controller.signal})
++   if(disposed||controller.signal.aborted||turn!==sequence)return
+    if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
+    const r=result as {status?:string;checksum?:string;spend_php?:string;budget_php?:string;conflicts?:string[];objective_optimized?:boolean;procurement_execution_approved?:boolean;source_inputs_verified?:boolean;expiry_outcome_measured?:boolean}
+    if(!['DATED_FIXED_PLAN_FEASIBLE','DATED_FIXED_PLAN_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||!/^\d+\.\d{2}$/.test(r.spend_php??'')||!/^\d+\.\d{2}$/.test(r.budget_php??'')||!Array.isArray(r.conflicts)||!r.conflicts.every(v=>typeof v==='string')||r.objective_optimized!==false||r.procurement_execution_approved!==false||r.source_inputs_verified!==false||r.expiry_outcome_measured!==false)throw Error('Invalid dated-plan response.')
+    if((r.status==='DATED_FIXED_PLAN_FEASIBLE')!==!r.conflicts.length)throw Error('Inconsistent dated-plan feasibility and conflicts.')
+    const capacitySummary=capacityReadback(result,snapshot,false)
+    serverResult=result;serverStatus.textContent=r.status+' · entered spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+capacitySummary+' '+(r.conflicts?.join('; ')||'Fixed plan satisfies the entered constraints; no optimum or operational approval.')
+-  }catch(error){if(!disposed&&turn===sequence){serverResult=null;serverStatus.textContent=(error instanceof Error?error.message:'Server dated review unavailable')+' No prior server result substituted.'}}
+-  finally{if(!disposed&&turn===sequence)serverButton.disabled=!review||!serverReview}
++  }catch(error){if(!disposed&&!controller.signal.aborted&&turn===sequence){serverResult=null;serverStatus.textContent=(error instanceof Error?error.message:'Server dated review unavailable')+' No prior server result substituted.'}}
++  finally{if(!disposed&&!controller.signal.aborted&&turn===sequence)serverButton.disabled=!review||!serverReview}
+  })()})
+- selectButton.addEventListener('click',()=>{void(async()=>{const turn=sequence;selectionResult=null;selectButton.disabled=true;selectStatus.textContent='Selecting dated quantities under the entered constraints…'
++ selectButton.addEventListener('click',()=>{void(async()=>{selectController?.abort();const controller=new AbortController();selectController=controller;const turn=sequence;selectionResult=null;selectButton.disabled=true;selectStatus.textContent='Selecting dated quantities under the entered constraints…'
+   try{
+    if(!review||!snapshot||!serverSelect||JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Reimport current dated inputs before selection.')
+-   const result=await serverSelect({acknowledged:true,snapshot})
+-   if(disposed||turn!==sequence)return
++   const result=await serverSelect({acknowledged:true,snapshot},{signal:controller.signal})
++   if(disposed||controller.signal.aborted||turn!==sequence)return
+    if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on)throw Error('Planning inputs or review date changed; reimport dated snapshot.')
+    const r=result as {status?:string;checksum?:string;proof_status?:string;weighted_fulfillment_pct?:number;absolute_gap_pp?:number;spend_php?:string;budget_php?:string;rows?:Array<{product:string;proposed_packs:number}>;conflicts?:string[];source_inputs_verified?:boolean;procurement_execution_approved?:boolean;expiry_outcome_measured?:boolean}
+    if(!['DATED_SELECTION_RESULT','DATED_SELECTION_INFEASIBLE'].includes(r.status??'')||r.checksum!==request().checksum||r.source_inputs_verified!==false||r.procurement_execution_approved!==false||r.expiry_outcome_measured!==false||!Array.isArray(r.rows)||!Array.isArray(r.conflicts)||!['optimal','feasible_bound','infeasible'].includes(r.proof_status??''))throw Error('Invalid dated selection response.')
+@@ -274,8 +275,8 @@
+     selectStatus.textContent=(r.proof_status==='optimal'?'Optimal within the entered quantity domain. ':'Feasible selection; optimality not proved. ')+'Weighted fulfillment '+Number(r.weighted_fulfillment_pct).toFixed(2)+'%; gap '+(Number(r.absolute_gap_pp)>0&&Number(r.absolute_gap_pp)<.01?'<0.01':Number(r.absolute_gap_pp).toFixed(2))+' percentage points; spend ₱'+r.spend_php+' / budget ₱'+r.budget_php+'. '+r.rows.map(row=>row.product+': '+row.proposed_packs+' packs').join('; ')+'. '+capacitySummary+' Entered assumptions; no order is placed. Export includes selected dated inputs.'
+    }
+    selectionResult=result
+-  }catch(error){if(!disposed&&turn===sequence){selectionResult=null;selectStatus.textContent=(error instanceof Error?error.message:'Dated selection unavailable')+' No previous selection substituted.'}}
+-  finally{if(!disposed&&turn===sequence)selectButton.disabled=!review||!serverSelect}
++  }catch(error){if(!disposed&&!controller.signal.aborted&&turn===sequence){selectionResult=null;selectStatus.textContent=(error instanceof Error?error.message:'Dated selection unavailable')+' No previous selection substituted.'}}
++  finally{if(!disposed&&!controller.signal.aborted&&turn===sequence)selectButton.disabled=!review||!serverSelect}
+  })()})
+  exportButton.addEventListener('click',()=>{try{if(!review)return;if(JSON.stringify(request())!==signature||manilaToday()!==review.reviewed_on){clear();return}download({...review,entered_snapshot:snapshot,server_dated_plan_review:serverResult,server_dated_purchase_selection:selectionResult},'medshield-operating-snapshot-review.json')}catch{clear();status.textContent='Current planning source is unavailable; restore it and reimport the snapshot.'}})
+  window.addEventListener('medshield:plan-invalidated',clear)
+--- before/frontend\services\api\overview-sector-comparison.ts
++++ final/frontend\services\api\overview-sector-comparison.ts
+@@ -88,6 +88,7 @@
+   const table=find<HTMLTableElement>('overviewSectorContributionTable'), status=find('overviewComparisonStatus'), finding=find('overviewComparisonFinding'), method=find('overviewComparisonMethod')
+   const exportButton=find<HTMLButtonElement>('overviewContributionExport'), retry=find<HTMLButtonElement>('overviewContributionRetry')
+   let disposed=false, revision=0, current:DiagnosticScope|null=null, exportRows:Record<string,unknown>[]=[]
++  const controllers=new Map<string,AbortController>()
+   const cache=new Map<string,SalesDiagnostics>(), pending=new Map<string,Promise<SalesDiagnostics>>()
+   const render=async(scope:DiagnosticScope, force=false)=>{
+     const request=++revision; current={...scope}; find('overviewComparisonNotes').hidden=true; exportRows=[]; exportButton.disabled=true; table.replaceChildren(); find('overviewContributionVisual').replaceChildren(); find('overviewContributionVisual').hidden=true; finding.textContent=''; method.textContent=''; retry.hidden=true
+@@ -96,13 +97,14 @@
+     find('overviewComparisonTitle').textContent='Itemized sales · '+(spansYears?'Which sector contributed most to the selected-period change?':`Which sector contributed most to the ${year} change?`)
+     status.textContent=`Loading ${selected}: ${scope.start_date} – ${scope.end_date} versus the same dates one year earlier…`
+     const allScope={...scope,sector:'All'}, key=JSON.stringify({...allScope,label:undefined})
++    for(const [old,controller] of controllers){if(force||old!==key){controller.abort();controllers.delete(old);pending.delete(old)}}
+     try {
+       if(force)cache.delete(key)
+       let data=cache.get(key)
+       if(!data){
+         let work=pending.get(key)
+-        if(!work){work=getSalesDiagnostics(allScope);pending.set(key,work);void work.finally(()=>pending.delete(key)).catch(()=>undefined)}
+-        data=await work; cache.set(key,data)
++        if(!work){const controller=new AbortController();controllers.set(key,controller);work=getSalesDiagnostics(allScope,{signal:controller.signal});pending.set(key,work);const owned=work;void work.finally(()=>{if(pending.get(key)===owned){pending.delete(key);controllers.delete(key)}}).catch(()=>undefined)}
++        data=await work; if(disposed||request!==revision)return;cache.set(key,data)
+       }
+       if(disposed||request!==revision)return
+       if(scope.expected_release&&!Object.keys(scope.expected_release).every(k=>JSON.stringify(scope.expected_release![k])===JSON.stringify(data!.release[k])))throw new Error('The source release changed. Refresh before comparing.')
+@@ -154,5 +156,5 @@
+     const csv=[keys,...scopedRows.map(row=>keys.map(k=>row[k]))].map(row=>row.map(cell).join(',')).join('\r\n')
+     const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='medshield-sector-contribution-All.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   }
+-  return()=>{disposed=true;revision++;window.removeEventListener('medshield:overview-scope',onScope);section.remove()}
++  return()=>{disposed=true;revision++;for(const controller of controllers.values())controller.abort();controllers.clear();pending.clear();cache.clear();window.removeEventListener('medshield:overview-scope',onScope);section.remove()}
+ }
+--- before/frontend\services\api\regional-decision-board.ts
++++ final/frontend\services\api\regional-decision-board.ts
+@@ -152,12 +152,13 @@
+   const table=panel.querySelector<HTMLTableElement>('[data-board-table]')!
+   let data:DecisionBoardResponse|null=null,loading=false,loaded=false,disposed=false,sequence=0
+   const clear=()=>{data=null;exportButton.disabled=true;table.replaceChildren();source.replaceChildren();limits.replaceChildren()}
++  let loadController: AbortController | null = null
+   const load=async()=>{
+     if(disposed||loading)return
+-    loading=true;loaded=true;loadButton.disabled=true;clear();status.textContent='Loading source-matched regional review…'
++    loading=true;loadController?.abort();loadController=new AbortController();loaded=true;loadButton.disabled=true;clear();status.textContent='Loading source-matched regional review…'
+     const request=++sequence
+     try{
+-      const value=await getJson<unknown>('/api/sales/regional-decision-board')
++      const value=await getJson<unknown>('/api/sales/regional-decision-board',{signal:loadController.signal})
+       if(disposed||request!==sequence)return
+       if(!validRegionalDecisionBoard(value))throw Error('Invalid decision board')
+       data=value
+@@ -182,9 +183,9 @@
+     setTimeout(()=>URL.revokeObjectURL(url),1000)
+   }
+   const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load()}
+-  const invalidate=()=>{sequence++;loading=false;loaded=false;loadButton.disabled=false;clear();status.textContent='Source changed. Reload the decision board before reviewing or exporting.'}
++  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;loadButton.disabled=false;clear();status.textContent='Source changed. Reload the decision board before reviewing or exporting.'}
+   loadButton.addEventListener('click',load);exportButton.addEventListener('click',download)
+   root.addEventListener('medshield:sales-output-change',activate);root.addEventListener('medshield:source-reloaded',invalidate)
+-  return()=>{disposed=true;sequence++;clear();root.removeEventListener('medshield:sales-output-change',activate);
++  return()=>{disposed=true;loadController?.abort();sequence++;clear();root.removeEventListener('medshield:sales-output-change',activate);
+     root.removeEventListener('medshield:source-reloaded',invalidate);panel.remove()}
+ }
+--- before/frontend\services\api\regional-sales-panel.ts
++++ final/frontend\services\api\regional-sales-panel.ts
+@@ -35,7 +35,8 @@
+     target.replaceChildren();const head=target.createTHead().insertRow();for(const label of headers){const th=document.createElement('th');th.textContent=label;th.scope='col';head.append(th)}
+     const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}
+   }
+-  const clearStl=()=>{stl=null;stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el<HTMLButtonElement>('regionalStlExport').disabled=true;for(const id of ['regionalStlChange','regionalStlPoints','regionalStlLimits','regionalStlStrength'])el(id).replaceChildren()}
++  let stlController:AbortController|null=null
++  const clearStl=()=>{stlController?.abort();++stlSequence;stl=null;stlChart?.destroy();stlChart=null;el('regionalStlChartWrap').hidden=true;el<HTMLButtonElement>('regionalStlExport').disabled=true;for(const id of ['regionalStlChange','regionalStlPoints','regionalStlLimits','regionalStlStrength'])el(id).replaceChildren()}
+   const clear=()=>{for(const id of ['regionalNet','regionalProfit','regionalMargin'])el(id).textContent='Unavailable';data=null;chart?.destroy();chart=null;clearStl();stlSequence++;el<HTMLButtonElement>('regionalStlLoad').disabled=true;el('regionalStlStatus').textContent='Load decomposition after regional sales are available.';el('regionalChartWrap').hidden=true;download.disabled=true;totalsDownload.disabled=true;findingsDownload.disabled=true;region.disabled=true;year.disabled=true;
+     el('regionalJuneReview').hidden=true
+     for(const id of ['regionalJuneAmounts','regionalJuneCosts','regionalJuneDates','regionalTakeaway','regionalQuality','regionalUnallocated','regionalCoverage','regionalSummary','regionalYoy','regionalComparisons','regionalTotals','regionalMonths','regionalMappings','regionalSource','regionalLimits'])el(id).replaceChildren()}
+@@ -90,12 +91,13 @@
+     el('regionalSource').textContent=`Gold ${data.source.fact_table} @ ${data.source.fact_version}; dataset ${data.source.dataset_id}; mapping ${data.source.mapping_table} @ 0, SHA-256 ${data.source.mapping_sha256}; monthly controls ${data.source.current_monthly_sha256}.`
+     el('regionalLimits').textContent=data.limitations.join(' ');region.disabled=false;year.disabled=false;download.disabled=false;totalsDownload.disabled=false;findingsDownload.disabled=false;el<HTMLButtonElement>('regionalStlLoad').disabled=false;renderStl()
+   }
++  let loadController: AbortController | null = null
+   const load=async()=>{
+-    if(disposed||loading)return;loading=true;loaded=true;const request=++sequence,previousYear=year.value;clear();el('regionalStatus').textContent='Loading source-matched regional sales…'
+-    try{const value=await getJson<RegionalData>('/api/sales/regional-source-review');if(disposed||request!==sequence)return;if(!validRegionalData(value))throw Error('Invalid regional source');data=value;
++    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;const request=++sequence,previousYear=year.value;clear();el('regionalStatus').textContent='Loading source-matched regional sales…'
++    try{const value=await getJson<RegionalData>('/api/sales/regional-source-review',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validRegionalData(value))throw Error('Invalid regional source');data=value;
+       const years=[...new Set(value.months.map(m=>m.period.slice(0,4)))].sort();year.replaceChildren();year.add(new Option('Full observed history','all'));for(const y of years)year.add(new Option(y,y));year.value=years.includes(previousYear)||previousYear==='all'?previousYear:years.at(-1)!;render()}
+     catch{if(!disposed&&request===sequence){clear();el('regionalStatus').textContent='Regional review unavailable. Reload to retry; no substitute values were used.'}}
+-    finally{loading=false}
++    finally{if(!disposed&&request===sequence)loading=false}
+   }
+   const exportCsv=(totals:boolean)=>{if(!data||download.disabled)return;const records=totals?regionalTotalsCsvRecords(data,year.value):regionalCsvRecords(data,region.value,year.value),quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';
+     const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`medshield-regional-${totals?'totals':region.value}-${year.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+@@ -106,8 +108,8 @@
+     const link=document.createElement('a');link.href=url;link.download=`medshield-regional-findings-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   })
+   el('regionalStlLoad').addEventListener('click',async()=>{
+-    if(!data)return;const current=data,request=++stlSequence;clearStl();el('regionalStlStatus').textContent='Loading source-matched decomposition…';el<HTMLButtonElement>('regionalStlLoad').disabled=true
+-    try{const value=await getJson<RegionalStl>('/api/sales/regional-stl-review');if(disposed||request!==stlSequence||data!==current)return;if(!validRegionalStl(value,current))throw Error('Invalid STL source');stl=value;renderStl()}
++    if(!data)return;const current=data;clearStl();const request=stlSequence;stlController=new AbortController();el('regionalStlStatus').textContent='Loading source-matched decomposition…';el<HTMLButtonElement>('regionalStlLoad').disabled=true
++    try{const value=await getJson<RegionalStl>('/api/sales/regional-stl-review',{signal:stlController.signal});if(disposed||request!==stlSequence||data!==current)return;if(!validRegionalStl(value,current))throw Error('Invalid STL source');stl=value;renderStl()}
+     catch{if(!disposed&&request===stlSequence){clearStl();el('regionalStlStatus').textContent='Regional decomposition unavailable. No substitute components were used; recorded financial values remain separate.'}}
+     finally{if(!disposed&&request===stlSequence&&data)el<HTMLButtonElement>('regionalStlLoad').disabled=false}
+   })
+@@ -119,5 +121,5 @@
+   region.addEventListener('change',render);year.addEventListener('change',render);download.addEventListener('click',()=>exportCsv(false));totalsDownload.addEventListener('click',()=>exportCsv(true));el('regionalReload').addEventListener('click',()=>void load())
+   const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load();else chart?.resize()}
+   root.addEventListener('medshield:sales-output-change',activate)
+-  return()=>{disposed=true;sequence++;stlSequence++;chart?.destroy();stlChart?.destroy();root.removeEventListener('medshield:sales-output-change',activate);panel.remove()}
++  return()=>{disposed=true;loadController?.abort();stlController?.abort();sequence++;stlSequence++;chart?.destroy();stlChart?.destroy();root.removeEventListener('medshield:sales-output-change',activate);panel.remove()}
+ }
+--- before/frontend\services\api\sales.service.ts
++++ final/frontend\services\api\sales.service.ts
+@@ -20,8 +20,8 @@
+   }
+ }
+ 
+-export function getSalesDatasetStatus(scope:FinancialScope=financialScopeSelection().scope): Promise<SalesDatasetStatus> {
+-  return getJson<SalesDatasetStatus>('/api/sales/status?financial_scope='+scope)
++export function getSalesDatasetStatus(scope:FinancialScope=financialScopeSelection().scope, options:Pick<RequestInit,'signal'>={}): Promise<SalesDatasetStatus> {
++  return getJson<SalesDatasetStatus>('/api/sales/status?financial_scope='+scope,options)
+ }
+ 
+ export function getSalesTransactions(params: {
+@@ -30,7 +30,7 @@
+   pageSize?: number
+   search?: string
+   qualityStatus?: string
+-} & SalesEvidenceFilters): Promise<SalesPage> {
++} & SalesEvidenceFilters, options:Pick<RequestInit,'signal'>={}): Promise<SalesPage> {
+   const query = new URLSearchParams({
+     year: params.year ?? 'all',
+     page: String(params.page ?? 1),
+@@ -39,27 +39,27 @@
+     quality_status: params.qualityStatus ?? 'all',
+   })
+   addEvidenceFilters(query, params)
+-  return getJson<SalesPage>(`/api/sales/transactions?${query.toString()}`)
++  return getJson<SalesPage>(`/api/sales/transactions?${query.toString()}`,options)
+ }
+ 
+ export function getSalesSummary(params: {
+   year?: string
+   search?: string
+   qualityStatus?: string
+-} & SalesEvidenceFilters): Promise<SalesSummary> {
++} & SalesEvidenceFilters, options:Pick<RequestInit,'signal'>={}): Promise<SalesSummary> {
+   const query = new URLSearchParams({
+     year: params.year ?? 'all',
+     search: params.search ?? '',
+     quality_status: params.qualityStatus ?? 'all',
+   })
+   addEvidenceFilters(query, params)
+-  return getJson<SalesSummary>(`/api/sales/summary?${query.toString()}`)
++  return getJson<SalesSummary>(`/api/sales/summary?${query.toString()}`,options)
+ }
+ 
+-export async function getSalesLedgerExport(params:SalesEvidenceFilters & {year?:string;search?:string;qualityStatus?:string}):Promise<Blob> {
++export async function getSalesLedgerExport(params:SalesEvidenceFilters & {year?:string;search?:string;qualityStatus?:string}, options:Pick<RequestInit,'signal'>={}):Promise<Blob> {
+   const query=new URLSearchParams({year:params.year??'all',search:params.search??'',quality_status:params.qualityStatus??'all'})
+   addEvidenceFilters(query,params)
+-  const response=await fetch(API_BASE_URL+'/api/sales/financial-export?'+query,{cache:'no-store',headers:await authHeaders()})
++  const response=await fetch(API_BASE_URL+'/api/sales/financial-export?'+query,{cache:'no-store',headers:await authHeaders(),signal:options.signal})
+   if(!response.ok) {
+     const body=await response.json().catch(()=>null)
+     throw new Error(body?.error??'Financial export unavailable.')
+--- before/frontend\services\api\so1-panel.ts
++++ final/frontend\services\api\so1-panel.ts
+@@ -134,11 +134,14 @@
+     el('so1Limits').textContent = data.interpretation + ' ' + data.limits.join(' ')
+     renderDaily()
+   }
++  let loadController: AbortController | null = null
+   async function load() {
++    if(disposed)return
++    loadController?.abort();loadController=new AbortController()
+     const request = ++sequence, expectedArea = area.value, expectedYear = year.value
+     data = null; clear(); el('so1Status').textContent = 'Loading validated Databricks territory diagnostics…'
+     try {
+-      const response = await getJson<So1Response>('/api/sales/so1?area=' + encodeURIComponent(expectedArea) + '&year=' + encodeURIComponent(expectedYear))
++      const response = await getJson<So1Response>('/api/sales/so1?area=' + encodeURIComponent(expectedArea) + '&year=' + encodeURIComponent(expectedYear),{signal:loadController.signal})
+       if (disposed || request !== sequence) return
+       if (response.schema_version !== 'medshield.so1.view.v1' || response.scope.area !== expectedArea || response.scope.year !== expectedYear || response.scope.buyer_scope !== 'All' ||
+         response.source.system_of_record !== 'databricks' || response.source.source_reconciled !== true || !response.months.length) throw Error('Wrong SO1 source/scope')
+@@ -169,5 +172,5 @@
+   el('so1FinancialExport').addEventListener('click',()=>{if(!data?.financial_yoy?.length)return;csv('medshield-matched-profit-'+area.value+'-'+year.value+'.csv',['base_year','target_year','common_margin_months','base_supported_gross_profit_php','base_matching_margin_revenue_php','base_margin_pct','base_margin_eligible_records','target_supported_gross_profit_php','target_matching_margin_revenue_php','target_margin_pct','target_margin_eligible_records','supported_profit_change_php',...identityHeaders],data.financial_yoy.map(r=>[r.base_year,r.target_year,r.common_margin_months.join(';'),r.base.gross_profit_php,r.base.margin_revenue_basis_php,r.base.margin_pct,r.base.margin_eligible_records,r.target.gross_profit_php,r.target.margin_revenue_basis_php,r.target.margin_pct,r.target.margin_eligible_records,r.gross_profit_change_php,...identity()]))})
+   el('so1ContributionExport').addEventListener('click',()=>{if(!data?.contributions?.length)return;csv('medshield-company-signed-contributions-'+year.value+'.csv',['comparison_base_year','comparison_target_year','recorded_label','company_common_months','base_recorded_php','target_recorded_php','signed_change_php','company_signed_change_php','missing_label_months','basis',...identityHeaders],data.contributions.map(r=>[r.base_year,r.target_year,r.area,r.common_months.join(';'),r.base_revenue,r.target_revenue,r.change,r.company_change,r.missing_label_months.join(';'),r.basis,...identity()]))});area.addEventListener('change', load); year.addEventListener('change', load); segment.addEventListener('change', renderDaily)
+   el('so1Reload').addEventListener('click', load); exportButton.addEventListener('click', exportMonthly); el('so1DailyExport').addEventListener('click', exportDaily)
+-  return () => { disposed = true; ++sequence; clear(); root.removeEventListener('medshield:sales-output-change', activate); section.remove() }
++  return () => { disposed = true;loadController?.abort(); ++sequence; clear(); root.removeEventListener('medshield:sales-output-change', activate); section.remove() }
+ }
+--- before/frontend\services\api\stl-panel.ts
++++ final/frontend\services\api\stl-panel.ts
+@@ -27,9 +27,10 @@
+   const title = document.createElement('h2'); title.textContent = 'Sales patterns across the full history — STL'
+   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Checking validated Databricks STL…'
+   section.append(title, status); host.append(section)
++  const controller = new AbortController()
+   let disposed = false
+   const charts: Chart[] = []
+-  void getJson<StlResponse>('/api/seasonality/stl').then(data => {
++  void getJson<StlResponse>('/api/seasonality/stl',{signal:controller.signal}).then(data => {
+     if (disposed) return
+     const view = stlViewModel(data.rows)
+     const investigate = (period: string) => {
+@@ -108,5 +109,5 @@
+     for (const row of data.rows) { const tr = body.insertRow(); for (const value of [row.period, row.observed, row.trend, row.seasonal, row.residual]) tr.insertCell().textContent = typeof value === 'number' ? value.toLocaleString('en-PH', { maximumFractionDigits: 2 }) : value }
+     scroll.append(table); details.append(summary, scroll); section.append(details)
+   }).catch(() => { if (!disposed) status.textContent = 'STL is unavailable for this dataset version. Calendar-month averages are not STL. Financial reporting remains available; an authorized operator must publish validated components in Databricks.' })
+-  return () => { disposed = true; charts.forEach(chart => chart.destroy()); section.remove() }
++  return () => { disposed = true; controller.abort(); charts.forEach(chart => chart.destroy()); section.remove() }
+ }
+--- before/frontend\services\api\tournament-research.ts
++++ final/frontend\services\api\tournament-research.ts
+@@ -136,17 +136,18 @@
+     el('source').textContent=`Gold ${d.source.storage_id} · Dataset ${d.source.dataset_id} · Fact Delta ${d.source.fact_version} · Artifact SHA-256 ${d.source.artifact_sha256} · Registration SHA-256 ${d.source.registration_sha256} · Execution ${d.source.execution_at}`
+     el('limits').textContent=d.limitations.join(' ');download.disabled=false
+   }
++  let loadController: AbortController | null = null
+   const load=async()=>{
+-    if(disposed||loading)return;loading=true;loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched tournament research…'
+-    try{const value=await getJson<unknown>('/api/sales/tournament-research');if(disposed||request!==sequence)return;if(!validTournamentResearch(value))throw Error('Invalid tournament');data=value;
++    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;reload.disabled=true;const request=++sequence;clear();el('status').textContent='Loading source-matched tournament research…'
++    try{const value=await getJson<unknown>('/api/sales/tournament-research',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validTournamentResearch(value))throw Error('Invalid tournament');data=value;
+       for(const s of stages)stage.add(new Option(stageLabels[s],s));stage.value='inspected_extension';lead.value='1';for(const m of data.models)model.add(new Option(m,m));model.value=data.selections[0].model_id;stage.disabled=false;lead.disabled=false;model.disabled=false;render()
+     }catch{if(!disposed&&request===sequence){clear();el('status').textContent='Tournament research unavailable. Reload to retry; no substitute or previous results are shown.'}}
+     finally{if(!disposed&&request===sequence){loading=false;reload.disabled=false}}
+   }
+   const exportCsv=()=>{if(!data||download.disabled||loading)return;const records=tournamentCsvRecords(data,stage.value as Stage,Number(lead.value),model.value);const quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`medshield-tournament-${stage.value}-lead-${lead.value}-${model.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+-  const invalidate=()=>{sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload tournament research before review or export.'}
++  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;reload.disabled=false;clear();el('status').textContent='Source changed. Reload tournament research before review or export.'}
+   const maybeLoad=()=>{if(!loaded&&host.closest('.page')?.classList.contains('active'))void load()}
+   const observer=new MutationObserver(maybeLoad);observer.observe(host.closest('.page')??host,{attributes:true,attributeFilter:['class']})
+   stage.addEventListener('change',render);lead.addEventListener('change',()=>{if(data)model.value=data.selections.find(s=>s.lead_months===Number(lead.value))!.model_id;render()});model.addEventListener('change',render);reload.addEventListener('click',()=>void load());download.addEventListener('click',exportCsv);root.addEventListener('medshield:source-reloaded',invalidate);maybeLoad()
+-  return()=>{disposed=true;sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
++  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener('medshield:source-reloaded',invalidate);clear();panel.remove()}
+ }
+--- before/frontend\services\api\unit-research-panel.ts
++++ final/frontend\services\api\unit-research-panel.ts
+@@ -136,11 +136,12 @@
+     el('unitResearchSource').textContent=`${data.scope.labels.join(' + ')} · ${data.evidence.unit_confirmation} Gold ${data.source.fact_table} @ ${data.source.fact_version} · Dataset ${data.source.dataset_id} · Artifact ${data.source.artifact_sha256} · Confirmation ${data.source.confirmation_sha256} · Protocol ${data.source.protocol_sha256}.`
+     el('unitResearchLimits').textContent=data.limitations.join(' ');lead.disabled=false;download.disabled=false;renderChart()
+   }
++  let loadController: AbortController | null = null
+   const load=async()=>{
+-    if(disposed||loading)return;loading=true;loaded=true;const request=++sequence;clear();el('unitResearchStatus').textContent='Loading source-matched unit research…'
+-    try{const value=await getJson<UnitResearch>('/api/sales/unit-baseline-research');if(disposed||request!==sequence)return;if(!validUnitResearch(value))throw Error('Invalid unit evidence');data=value;render()}
++    if(disposed||loading)return;loading=true;loadController?.abort();loadController=new AbortController();loaded=true;const request=++sequence;clear();el('unitResearchStatus').textContent='Loading source-matched unit research…'
++    try{const value=await getJson<UnitResearch>('/api/sales/unit-baseline-research',{signal:loadController.signal});if(disposed||request!==sequence)return;if(!validUnitResearch(value))throw Error('Invalid unit evidence');data=value;render()}
+     catch{if(!disposed&&request===sequence){clear();el('unitResearchStatus').textContent='Unit research unavailable. Reload to retry; no substitute results were used.'}}
+-    finally{loading=false}
++    finally{if(!disposed&&request===sequence)loading=false}
+   }
+   lead.addEventListener('change',render);el('unitResearchReload').addEventListener('click',()=>void load())
+   method.addEventListener('change',renderChart);el('unitResearchChartDetails').addEventListener('toggle',()=>chart?.resize())
+@@ -152,5 +153,5 @@
+   })
+   const maybeLoad=()=>{if(!loaded&&existing.closest('.page')?.classList.contains('active'))void load()}
+   const observer=new MutationObserver(maybeLoad);observer.observe(existing.closest('.page')??existing,{attributes:true,attributeFilter:['class']});maybeLoad()
+-  return()=>{disposed=true;sequence++;observer.disconnect();chart?.destroy();panel.remove()}
++  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();chart?.destroy();panel.remove()}
+ }
+--- before/frontend\services\api\weather.service.ts
++++ final/frontend\services\api\weather.service.ts
+@@ -8,7 +8,7 @@
+     area?: string
+     grain?: 'daily' | 'monthly'
+     provider?: WeatherProvider
+-  } = {}
++  } = {}, options:Pick<RequestInit,'signal'>={}
+ ): Promise<WeatherEffects> {
+   const query = new URLSearchParams({
+     year: params.year ?? 'all',
+@@ -16,7 +16,7 @@
+     grain: params.grain ?? 'monthly',
+     provider: params.provider ?? 'PAGASA',
+   })
+-  return getJson<WeatherEffects>(`/api/weather/effects?${query.toString()}`)
++  return getJson<WeatherEffects>(`/api/weather/effects?${query.toString()}`,options)
+ }
+ 
+ export function refreshWeatherData(input: {
+@@ -24,8 +24,9 @@
+   end: string
+   areas: string[]
+   provider: WeatherApiProvider
+-}): Promise<Record<string, unknown>> {
++}, options:Pick<RequestInit,'signal'>={}): Promise<Record<string, unknown>> {
+   return authenticatedJson<Record<string, unknown>>('/api/weather/refresh', {
++    signal:options.signal,
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify(input),
+--- before/frontend\hooks\use-dashboard-runtime.ts
++++ final/frontend\hooks\use-dashboard-runtime.ts
+@@ -164,7 +164,7 @@
+         disposeAbcResearch = installAbcResearch(root)
+         disposeUnitResearch = installUnitResearchPanel(root)
+         disposePlanningDrafts = installPlanningDrafts(root)
+-        disposeOperatingInputs = installOperatingInputReview(root,body=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),body=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))
++        disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
+ 
+         let sourceReady = false
+         const markSourceReady = () => {

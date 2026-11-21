@@ -1,0 +1,221 @@
+{
+  "same_harness": true,
+  "before_date": "2026-11-02T15:05:45.506Z",
+  "after_date": "2026-11-04T16:44:00.843Z",
+  "browser_before": {
+    "client_cold": {
+      "n": 3,
+      "p50_ms": 5642.773399999991,
+      "p95_ms": 22941.8998,
+      "minimum_ms": 2437.7446000000054,
+      "maximum_ms": 22941.8998
+    },
+    "authenticated_reload": {
+      "n": 3,
+      "p50_ms": 970.4822999999888,
+      "p95_ms": 983.2436000000016,
+      "minimum_ms": 922.955099999992,
+      "maximum_ms": 983.2436000000016
+    }
+  },
+  "browser_after": {
+    "client_cold": {
+      "n": 3,
+      "p50_ms": 8867.586300000024,
+      "p95_ms": 24455.0756,
+      "minimum_ms": 7028.177599999995,
+      "maximum_ms": 24455.0756
+    },
+    "authenticated_reload": {
+      "n": 3,
+      "p50_ms": 1840.3965999999782,
+      "p95_ms": 3258.7740999999987,
+      "minimum_ms": 1450.6905999999726,
+      "maximum_ms": 3258.7740999999987
+    }
+  },
+  "routes": [
+    {
+      "route": "/api/summary",
+      "before": {
+        "n": 20,
+        "p50_ms": 158.67859999999928,
+        "p95_ms": 205.5728999999992,
+        "minimum_ms": 120.39059999999881,
+        "maximum_ms": 244.32270000000426
+      },
+      "after": {
+        "n": 20,
+        "p50_ms": 315.7914000000019,
+        "p95_ms": 2682.7065999999904,
+        "minimum_ms": 265.5708000000013,
+        "maximum_ms": 8881.677899999995
+      },
+      "before_200": 20,
+      "after_200": 20,
+      "successful_numerical_parity": true,
+      "after_statement_counts": [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "after_failures": []
+    },
+    {
+      "route": "/api/dashboard_status",
+      "before": {
+        "n": 20,
+        "p50_ms": 158.95709999999963,
+        "p95_ms": 203.1059000000023,
+        "minimum_ms": 106.34719999999652,
+        "maximum_ms": 267.16100000000006
+      },
+      "after": {
+        "n": 20,
+        "p50_ms": 421.2268999999942,
+        "p95_ms": 552.3136000000086,
+        "minimum_ms": 270.1851000000024,
+        "maximum_ms": 587.4885000000068
+      },
+      "before_200": 20,
+      "after_200": 20,
+      "successful_numerical_parity": true,
+      "after_statement_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "after_failures": []
+    },
+    {
+      "route": "/api/sales/tournament-research",
+      "before": {
+        "n": 3,
+        "p50_ms": 5823.786500000002,
+        "p95_ms": 6240.788200000003,
+        "minimum_ms": 5762.7834000000075,
+        "maximum_ms": 6240.788200000003
+      },
+      "after": {
+        "n": 3,
+        "p50_ms": 23106.012600000002,
+        "p95_ms": 32038.73979999998,
+        "minimum_ms": 20279.140199999994,
+        "maximum_ms": 32038.73979999998
+      },
+      "before_200": 3,
+      "after_200": 2,
+      "successful_numerical_parity": true,
+      "after_statement_counts": [
+        7,
+        7,
+        0
+      ],
+      "after_failures": [
+        {
+          "status": 503,
+          "statements": 0,
+          "server_timing": "app;dur=20274.810, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\""
+        }
+      ]
+    },
+    {
+      "route": "/api/sales/abc-research",
+      "before": {
+        "n": 3,
+        "p50_ms": 9055.264200000005,
+        "p95_ms": 9279.390799999994,
+        "minimum_ms": 8351.656900000002,
+        "maximum_ms": 9279.390799999994
+      },
+      "after": {
+        "n": 3,
+        "p50_ms": 28943.1103,
+        "p95_ms": 31943.26980000001,
+        "minimum_ms": 15782.524900000019,
+        "maximum_ms": 31943.26980000001
+      },
+      "before_200": 3,
+      "after_200": 1,
+      "successful_numerical_parity": true,
+      "after_statement_counts": [
+        2,
+        0,
+        8
+      ],
+      "after_failures": [
+        {
+          "status": 503,
+          "statements": 2,
+          "server_timing": "app;dur=28937.655, warehouse;dur=10374.042, queue;dur=1.365, statements;desc=\"2\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\""
+        },
+        {
+          "status": 503,
+          "statements": 0,
+          "server_timing": "app;dur=15778.965, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\""
+        }
+      ]
+    },
+    {
+      "route": "/api/sales/unit-baseline-research",
+      "before": {
+        "n": 3,
+        "p50_ms": 5125.151899999997,
+        "p95_ms": 5369.397400000002,
+        "minimum_ms": 4969.080300000001,
+        "maximum_ms": 5369.397400000002
+      },
+      "after": {
+        "n": 3,
+        "p50_ms": 13259.932900000014,
+        "p95_ms": 16765.292200000025,
+        "minimum_ms": 8875.102300000028,
+        "maximum_ms": 16765.292200000025
+      },
+      "before_200": 3,
+      "after_200": 3,
+      "successful_numerical_parity": true,
+      "after_statement_counts": [
+        7,
+        7,
+        7
+      ],
+      "after_failures": []
+    }
+  ],
+  "comparison_scope": "Descriptive local timings from separate dates/process states and intermittent upstream authentication. No causal end-to-end performance claim."
+}

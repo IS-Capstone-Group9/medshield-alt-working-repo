@@ -1,0 +1,21 @@
+{
+  "status": "USER_CONFIRMED_PRODUCT_AND_BILLED_UNIT",
+  "recorded_date": "2026-10-27",
+  "timezone": "Asia/Manila",
+  "evidence_type": "direct_user_answer_in_current_chat",
+  "same_4ml_product_confirmed": true,
+  "exact_labels": [
+    "BUPIRIGHT",
+    "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML"
+  ],
+  "billed_unit": "one_ampoule_box_of_one",
+  "quantity_multiplier": 1,
+  "applied_raw_area": "HOSPITAL",
+  "applied_scope": "offline_original_Gold_research_candidate_only",
+  "source_sha256": "17a9a717bcee77359ddcd1a43f223cfc9aeb5ddc76c02f3c62625ea1e4a7b98a",
+  "other_labels_included": false,
+  "delivery_geography_confirmed": false,
+  "invoice_level_independent_verification": false,
+  "warehouse_master_changed": false,
+  "model_release_approved": false
+}

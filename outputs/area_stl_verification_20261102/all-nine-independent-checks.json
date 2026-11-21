@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "checks": 17052,
+  "historical_downloads": 18,
+  "coverage_downloads": 2,
+  "area_count": 9,
+  "source_identity": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "areas": [
+    {
+      "area": "QUEZON",
+      "observed_months": 103,
+      "latest": "2026-09",
+      "longest_continuous_months": 76,
+      "unavailable_2026_months": 0,
+      "missing_history_months": 14,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "BATANGAS",
+      "observed_months": 104,
+      "latest": "2026-09",
+      "longest_continuous_months": 81,
+      "unavailable_2026_months": 0,
+      "missing_history_months": 13,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "CAVITE",
+      "observed_months": 60,
+      "latest": "2023-02",
+      "longest_continuous_months": 35,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 57,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "LOWER CAVITE",
+      "observed_months": 48,
+      "latest": "2023-08",
+      "longest_continuous_months": 26,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 69,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "LAGUNA",
+      "observed_months": 40,
+      "latest": "2023-10",
+      "longest_continuous_months": 19,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 77,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "MARINDUQUE",
+      "observed_months": 79,
+      "latest": "2025-10",
+      "longest_continuous_months": 19,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 38,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "ALBAY",
+      "observed_months": 25,
+      "latest": "2022-02",
+      "longest_continuous_months": 12,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 92,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "CAM NORTE",
+      "observed_months": 58,
+      "latest": "2023-09",
+      "longest_continuous_months": 19,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 59,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    },
+    {
+      "area": "CAM SUR",
+      "observed_months": 54,
+      "latest": "2023-02",
+      "longest_continuous_months": 19,
+      "unavailable_2026_months": 9,
+      "missing_history_months": 63,
+      "current_delivery_status": "unknown",
+      "source_completeness": "unknown"
+    }
+  ],
+  "comparison_grid_cases": 90,
+  "comparison_grid_checks": 1200
+}

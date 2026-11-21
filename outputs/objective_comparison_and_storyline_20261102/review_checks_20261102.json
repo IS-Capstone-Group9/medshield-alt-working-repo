@@ -1,0 +1,202 @@
+{
+  "reviewed_at": "2026-11-02T22:28:42.529779+08:00",
+  "timezone": "Asia/Manila",
+  "git_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "tracked_diff_before": [
+    "frontend/services/api/abc-research-panel.ts",
+    "frontend/services/api/tournament-research.ts",
+    "frontend/services/api/unit-research-panel.ts"
+  ],
+  "source_hashes_before": {
+    "outputs/objective_comparison_and_storyline_20261102/MedShield_Objectives_Comparison_and_System_Storyline.pdf": "72f99df4a78ed251475bf64dd0037561ff807ace3bc6accfb6c302b78ac785f4",
+    "outputs/objective_comparison_and_storyline_20261102/generate_so_comparison_pdf.py": "b733fa61eebdd0064bfbda1b9e922dd49c2aa664d2689578bb6151dd03a41612",
+    "outputs/objective_comparison_and_storyline_20261102/README.md": "4bbfd081b77f8b1b022ce002b113e0e2e65e040ea943534a266e2fe85edcfbb3",
+    "outputs/accuracy_features_20261031/study/abc-results.json": "9140c5518b6266d3a1af50a69c98f55dfa84a38725134d22b2b63d1a793e3af4",
+    "outputs/accuracy_improvement_20261031/selected-comparison.csv": "638c846f774bea08da67ec62d69fa66c71758162a0f8b0837f79133231bb9d3f",
+    "outputs/accuracy_improvement_20261031/README.md": "5f6c661f9b712992fc87b508e8b35e1698769a9add9e8f07b26186efeabff43a",
+    "outputs/forecast_error_concentration_20261101/cases.csv": "4ef076d0108b29e9ca4ec7c308cd5a2fe114e437839e610b6faa13c55e18a4fb",
+    "outputs/wp4_new_tournament_20261030/results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+    "outputs/wp11_unit_planning_pilot_20261030/README.md": "64515139851510f5ecd49673562dc0367ca1cfe9fc772d8ebf63436738ccdf2b",
+    "services/analytics_service/jobs/test_all_models.py": "fc56181ce24784dedef5f9d2e7ae677eb1e9b229eb5f10772e6920d7bab85e1f",
+    "backend/src/auditStore.ts": "ef6fd3668b0903506955a12f834c3024dbacf0d600305fc06da1c8c52cc18664",
+    "frontend/package.json": "92df79f810008e584da746e525a3495315d8923a4c204dd68c733cef8a4b43d3",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "727722ce89cf84fe001dad2b6e3d841e62ba83909bf3d76e780dd3a82fe9ef95",
+    "docs/chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md": "76afd8c79e3a6aee51c88bc7cc9f527ccd02655e3989a79bb21dd8611d7d01fa"
+  },
+  "pdf": {
+    "pages": 6,
+    "text_nonempty_pages": 6,
+    "link_annotations": 0,
+    "visual_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "visual_observations": [
+      "No gross text overlap or clipped table rows observed",
+      "Less-than-or-equal glyph renders incorrectly on pages 2/4/5/6",
+      "Raw LaTeX visible in page 4 integer-pack cell",
+      "Page 2 extensive unused space; pages 3/5 dense"
+    ],
+    "renderer": "bundled Poppler pdftoppm, -scale-to 1900 -png",
+    "renderer_warnings": [
+      "No display font for Symbol",
+      "No display font for ArialUnicode"
+    ]
+  },
+  "independent_readonly_checks": {
+    "abc_confusion_recomputed": {
+      "portfolio_xgb_d2_ordinary": {
+        "samples": 83,
+        "correct": 52,
+        "accuracy_pct": 62.65060240963855,
+        "A_precision_pct": 83.33333333333334,
+        "A_recall_pct": 45.45454545454545,
+        "macro_f1": 0.5092906820847998
+      },
+      "prior_abc": {
+        "samples": 83,
+        "correct": 50,
+        "accuracy_pct": 60.24096385542169,
+        "A_precision_pct": 75.0,
+        "A_recall_pct": 54.54545454545454,
+        "macro_f1": 0.5367371420002999
+      },
+      "majority": {
+        "samples": 83,
+        "correct": 44,
+        "accuracy_pct": 53.01204819277108,
+        "A_precision_pct": null,
+        "A_recall_pct": 0.0,
+        "macro_f1": 0.23097112860892388
+      }
+    },
+    "top5_error_share_pct": 42.192263789208646,
+    "forecast_cases": 30,
+    "pareto_population_groups": 4144,
+    "legacy_pareto": {
+      "A": {
+        "groups": 361,
+        "group_share_pct": 8.711389961389962,
+        "revenue_share_pct": 79.95542049655866
+      },
+      "B": {
+        "groups": 793,
+        "group_share_pct": 19.136100386100384,
+        "revenue_share_pct": 15.041637731829917
+      },
+      "C": {
+        "groups": 2990,
+        "group_share_pct": 72.15250965250965,
+        "revenue_share_pct": 5.002941771611426
+      }
+    },
+    "lead3_comparison_rows": [
+      {
+        "stage": "development",
+        "lead_months": "3",
+        "selected_model": "bias_w24",
+        "reference": "seasonal_naive",
+        "n": "19",
+        "reference_wape": "103.14722041856932",
+        "selected_wape": "65.09679852544228",
+        "relative_mae_reduction_pct": "36.88943021316445",
+        "selected_normalized_bias": "-6.414202687022887",
+        "best_reference_by_stage": "mean_3",
+        "best_reference_wape": "68.41282620301116",
+        "mean6_wape": "80.51780137770703"
+      },
+      {
+        "stage": "retrospective_audit",
+        "lead_months": "3",
+        "selected_model": "bias_w24",
+        "reference": "seasonal_naive",
+        "n": "7",
+        "reference_wape": "63.97293878605527",
+        "selected_wape": "59.72384290132494",
+        "relative_mae_reduction_pct": "6.642020775285296",
+        "selected_normalized_bias": "-59.72384290132494",
+        "best_reference_by_stage": "last_value",
+        "best_reference_wape": "39.844752310603006",
+        "mean6_wape": "52.837175361407205"
+      },
+      {
+        "stage": "inspected_extension",
+        "lead_months": "3",
+        "selected_model": "bias_w24",
+        "reference": "seasonal_naive",
+        "n": "4",
+        "reference_wape": "48.81319729292242",
+        "selected_wape": "32.65013901487156",
+        "relative_mae_reduction_pct": "33.112066355863135",
+        "selected_normalized_bias": "-28.00671679858938",
+        "best_reference_by_stage": "mean_6",
+        "best_reference_wape": "33.648015765388074",
+        "mean6_wape": "33.648015765388074"
+      }
+    ],
+    "tournament": {
+      "registered_recipes": 22,
+      "prediction_attempts": 1980,
+      "supported_predictions": 1170,
+      "unavailable_model_counts": [
+        9
+      ]
+    },
+    "example_eoq": 5434.097143473411
+  },
+  "fresh_runtime_tests": "not run; document review only",
+  "live_warehouse": "not queried",
+  "source_pdf_edited": false,
+  "product_code_edited": false,
+  "source_model_operational_or_academic_approval_changed": false,
+  "attempts": [
+    "Initial console text extraction failed cp1252; -X utf8 extraction succeeded",
+    "Initial evidence command had a syntax error before execution; corrected command completed"
+  ],
+  "final_verification": {
+    "verified_at": "2026-11-02T22:36:37.752179+08:00",
+    "local_report_links_checked": 26,
+    "broken_local_links": [],
+    "reviewed_source_hash_count": 14,
+    "reviewed_source_hash_drift": [],
+    "tracked_paths_at_final_snapshot": [
+      "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md",
+      "docs/MODEL_EXPLAINER.md",
+      "frontend/services/api/abc-research-panel.ts",
+      "frontend/services/api/tournament-research.ts",
+      "frontend/services/api/unit-research-panel.ts"
+    ],
+    "concurrent_diff_sha256": "80adb0cc714d68a31cc732ff53bb0249cd700ebd9b3da62d54f9ad7466c36093",
+    "concurrent_file_sha256": {
+      "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md": "7ef83f64d7c5ea40ef5d6efcd1ff6be4e05eafe44b3e3048548f9dfe54301762",
+      "docs/MODEL_EXPLAINER.md": "57dd0283b82e7e6adbd9d750f3fb22ec4177b9be0156d639b6c8662818d20fc8",
+      "frontend/services/api/abc-research-panel.ts": "caed6c9f345748b7225ba3ca7fa2ae2c58360baca30b4ce06bc7bdf4934ee673",
+      "frontend/services/api/tournament-research.ts": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78",
+      "frontend/services/api/unit-research-panel.ts": "e0ce0bbaadfd0baca7af08abd52b32bfdc132354ff8e65bae32b3c187fa72da7"
+    },
+    "whole_tracked_tree_unchanged": false,
+    "whole_tree_limit": "Unrelated frontend and documentation edits appeared during review; no claim of full-tree behavioral verification",
+    "report_sha256": "a54a75c14e8f30a379b588b99c519851376c6f3ddc3eb8fc5192a1bdd0755d80",
+    "source_pdf_and_generator_unchanged": true,
+    "report_finding_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "memory_turn_status": "recorded",
+    "reviewed_application_behavior": "not rerun; concurrent changes outside this review certification"
+  }
+}

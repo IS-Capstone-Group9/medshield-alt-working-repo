@@ -1,0 +1,12 @@
+{
+ "status": "PASS",
+ "checks": 3834,
+ "failures": 0,
+ "failure_examples": [],
+ "rows_reconciled_to_551_table": {
+  "forecast": 284,
+  "abc": 21
+ },
+ "implementation": "standard library, exact fractions; no import of build.py or rolling_accuracy",
+ "review_mode": "same-agent self-review"
+}

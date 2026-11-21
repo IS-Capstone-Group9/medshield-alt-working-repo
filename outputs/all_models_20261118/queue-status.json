@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-18T08:42:32.439017+00:00",
+  "latest_month": "2026-09",
+  "new_target_months": [],
+  "new_months": 0,
+  "minimum_months": 12,
+  "results": {
+    "R1": "PENDING (0/12 new months)",
+    "R2": "PENDING (0/12 new months)",
+    "R4": "PENDING (0/12 new months)",
+    "R5": "PENDING (0/12 new months)",
+    "R3": "PENDING (0/12 new months); family fitting not executed",
+    "R6": "PENDING (0/12 new origins); family policy scoring not executed"
+  },
+  "source_sha256": "02bc8db427b20d47e730a8735d1b5277624152c466e11525d239bd84cf9b6701",
+  "frozen_runner_sha256": {
+    "run.py": "951d1dfedc500cc413d376f29551ab89546645eff7bc4950297649e614488f6d",
+    "addendum_r4_r5.py": "52b99f9f9a958065272a46180d9f159fba0f3644989a07b8faf70367b225b81c",
+    "addendum_r6.py": "6a5851a4ec9647ffadd0a6df329c847e590b218d52a74577cd90125afb37d548"
+  },
+  "scope": "R1/R2/R4/R5 pending guards executed on fresh Gold stream. R3/R6 not scored: verified calendar has no post-cutoff targets; no invented family quantities.",
+  "forecast_approved": false
+}

@@ -1,0 +1,9 @@
+{
+  "3000": {
+    "status": 200
+  },
+  "5000": {
+    "status": 200
+  },
+  "isolated_3101": "owned sessions stopped; no final listener observed"
+}

@@ -1,0 +1,198 @@
+{
+  "rules_sha256": "9510158de6968ede177670f8f1ac97f5ffcc3587e23f45ff079e0b493577394e",
+  "selected_generics": [
+    "carboprost",
+    "trimetazidine dihydrochloride",
+    "paracetamol / vitamin b1 / vitamin b6 / vitamin b12",
+    "hydrocortisone",
+    "phytomenadione",
+    "cefalexin",
+    "clopidogrel"
+  ],
+  "top40_considered": [
+    "cefuroxime",
+    "ceftriaxone",
+    "carboprost",
+    "bupivacaine hydrochloride",
+    "omeprazole",
+    "co-amoxiclav",
+    "remdesivir",
+    "trimetazidine dihydrochloride",
+    "iron sucrose",
+    "amlodipine",
+    "oxytocin",
+    "metronidazole",
+    "tetanus antitoxin",
+    "enoxaparin sodium",
+    "paracetamol / vitamin b1 / vitamin b6 / vitamin b12",
+    "quadrivalent inactivated split-virion influenza vaccine",
+    "chlorhexidine diguconate",
+    "ampicillin",
+    "propofol",
+    "hydrocortisone",
+    "hyoscine-n-butylbromide",
+    "cefoxitin",
+    "multivitamins",
+    "phytomenadione",
+    "atorvastatin",
+    "cefalexin",
+    "losartan potassium",
+    "favipiravir philippine product unverified",
+    "clopidogrel",
+    "ascorbic acid",
+    "ampicillin + sulbactam",
+    "epinephrine",
+    "ciprofloxacin",
+    "tetanus antitoxin refined",
+    "salbutamol",
+    "dexamethasone",
+    "clindamycin",
+    "azithromycin",
+    "mefenamic acid",
+    "tranexamic acid"
+  ],
+  "continuity": {
+    "carboprost": {
+      "labels_merged": 9,
+      "units_2020_2023": 1462.0,
+      "units_2024_2026": 1481.0,
+      "active_months_2024_2026": 28
+    },
+    "trimetazidine dihydrochloride": {
+      "labels_merged": 3,
+      "units_2020_2023": 3063.59,
+      "units_2024_2026": 204.0,
+      "active_months_2024_2026": 4
+    },
+    "paracetamol / vitamin b1 / vitamin b6 / vitamin b12": {
+      "labels_merged": 2,
+      "units_2020_2023": 1604.0,
+      "units_2024_2026": 379.0,
+      "active_months_2024_2026": 18
+    },
+    "hydrocortisone": {
+      "labels_merged": 22,
+      "units_2020_2023": 2194.5,
+      "units_2024_2026": 46545.0,
+      "active_months_2024_2026": 23
+    },
+    "phytomenadione": {
+      "labels_merged": 10,
+      "units_2020_2023": 2246.7,
+      "units_2024_2026": 17748.5,
+      "active_months_2024_2026": 32
+    },
+    "cefalexin": {
+      "labels_merged": 36,
+      "units_2020_2023": 5096.0,
+      "units_2024_2026": 1660.0,
+      "active_months_2024_2026": 33
+    },
+    "clopidogrel": {
+      "labels_merged": 17,
+      "units_2020_2023": 1076.62,
+      "units_2024_2026": 526.0,
+      "active_months_2024_2026": 19
+    }
+  },
+  "result": {
+    "test_months": 33,
+    "test_cases": 231,
+    "series": 7,
+    "REF": {
+      "development": {
+        "wape_pct": 68.2444043847494,
+        "bias_pct": 9.412572098515076
+      },
+      "test": {
+        "wape_pct": 82.75961007729886,
+        "bias_pct": -25.804780905556324
+      }
+    },
+    "SN": {
+      "development": {
+        "wape_pct": 76.12745337500283,
+        "bias_pct": -4.854027687259547
+      },
+      "test": {
+        "wape_pct": 99.91888362864456,
+        "bias_pct": -83.997899144339
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        13.421717171717155,
+        1167.2474747474746
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "SAR": {
+      "development": {
+        "wape_pct": 139.014976307266,
+        "bias_pct": 64.99280214064682
+      },
+      "test": {
+        "wape_pct": 97.53798433940241,
+        "bias_pct": -13.06934161373978
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        -50.88256371616831,
+        894.025482430231
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "RID": {
+      "development": {
+        "wape_pct": 95.49774908097358,
+        "bias_pct": 19.711176136579624
+      },
+      "test": {
+        "wape_pct": 193.8015568749185,
+        "bias_pct": 69.70823646438211
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        108.03192899417382,
+        4808.128821313733
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    },
+    "HGB": {
+      "development": {
+        "wape_pct": 85.41236008889953,
+        "bias_pct": 2.8744093366456527
+      },
+      "test": {
+        "wape_pct": 95.30994241096963,
+        "bias_pct": -23.228609667767508
+      },
+      "bootstrap_90pct_mean_abs_diff": [
+        35.688142771283786,
+        584.1949199083869
+      ],
+      "fallback_cases_test": 0,
+      "checks": {
+        "bootstrap_below_zero": false,
+        "bias_within_5pct": false,
+        "better_in_both_halves": false
+      },
+      "passed": false
+    }
+  },
+  "forecast_approved": false
+}

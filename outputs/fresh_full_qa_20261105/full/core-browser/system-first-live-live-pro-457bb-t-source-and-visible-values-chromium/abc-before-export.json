@@ -1,0 +1,17 @@
+{
+  "status": "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending.",
+  "apiStatuses": [
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/abc-research",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/sectors",
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "checked_at_utc": "2026-10-31T16:35:58.531542+00:00",
+  "timezone": "Asia/Manila",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "comparisons": [
+    {
+      "identity": "outputs/step4_role_permissions_20261101/source-identity.json",
+      "compared": 291,
+      "changed_or_missing": [],
+      "interpretation": "Document/source drift invalidates dependent claims only; no fresh runtime pass inferred"
+    },
+    {
+      "identity": "outputs/step5_recovery_20261101/source-identity.json",
+      "compared": 161,
+      "changed_or_missing": [],
+      "interpretation": "Document/source drift invalidates dependent claims only; no fresh runtime pass inferred"
+    },
+    {
+      "identity": "outputs/step3_ui_accessibility_20261031/identity.json",
+      "compared": 10,
+      "changed_or_missing": [],
+      "interpretation": "Document/source drift invalidates dependent claims only; no fresh runtime pass inferred"
+    },
+    {
+      "identity": "outputs/step3_acceptance_review_20261031/source-identity.json",
+      "compared": 4,
+      "changed_or_missing": [
+        "frontend/services/api/dashboard-markup.ts"
+      ],
+      "interpretation": "Document/source drift invalidates dependent claims only; no fresh runtime pass inferred"
+    },
+    {
+      "identity": "outputs/final_qa_focus_paths_20261031/SILENT_VERIFICATION_IDENTITY_20261101.json",
+      "compared": 17,
+      "changed_or_missing": [
+        "docs/CURRENT_STATE.md",
+        "docs/TESTING.md"
+      ],
+      "interpretation": "Document/source drift invalidates dependent claims only; no fresh runtime pass inferred"
+    }
+  ],
+  "scope": "Read-only inherited-evidence identity audit; not rerun application tests or CI"
+}

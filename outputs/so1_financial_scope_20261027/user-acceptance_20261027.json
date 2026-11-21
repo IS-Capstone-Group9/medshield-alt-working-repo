@@ -1,0 +1,25 @@
+{
+  "status": "USER_ACCEPTED_SO1_DELIVERED_IMPLEMENTATION_WITH_LIMITATIONS",
+  "accepted_on": "2026-10-27",
+  "timezone": "Asia/Manila",
+  "actor": "Adrian",
+  "authority_basis": "Direct user acceptance in this project conversation",
+  "scope": "Delivered SO1 original-source diagnostics, supported financial scope, regional evidence audit and working Chapters 4\u20135 integration; proceed to SO2 engineering.",
+  "evidence": {
+    "README.md": "040afd6f74527fb2487121669761ebf5d5777fd1ce9ed1429bf0aa212fa592d8",
+    "source-manifest.json": "bd6d7cd69a3d191fe18f500d64388e7d8dc02b114439f9b6194753bd23a2896e",
+    "verification.json": "3f806c0794a87ed55e98aabb99de84ab682a4ff4e0497dbb3bc016bc7fa3f34b"
+  },
+  "retained_open": [
+    "Original-source regional attribution and reporting completeness",
+    "Origin-safe SO3 linkage",
+    "Signed-in visual review",
+    "Formatted DOCX/PDF review",
+    "Any remaining academic objective acceptance"
+  ],
+  "financial_publication_approved": false,
+  "model_publication_approved": false,
+  "geographic_approvals_added": 0,
+  "operational_activation": false,
+  "note": "Acceptance of delivered implementation does not certify missing source facts or change runtime publication flags."
+}

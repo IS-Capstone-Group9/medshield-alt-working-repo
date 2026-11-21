@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "isolated_source": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-system-qa-246fU2",
+  "shared_dev_cache_used": false,
+  "environment_files_copied": false,
+  "dependency_junction": true,
+  "command": "node node_modules/next/dist/bin/next build --webpack"
+}

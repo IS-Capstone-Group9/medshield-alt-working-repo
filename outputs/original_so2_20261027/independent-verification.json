@@ -1,0 +1,10 @@
+{
+  "status": "PASS_SEPARATE_BIGINT_SO2_RECOMPUTATION",
+  "assertions": 150953,
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "results_sha256": "158f4c5c14958c72fec2a940e98731afe42440e26410297fde3d88a88e9e406c",
+  "verifier_sha256": "4c135deff2716afcf4c3ef954ca27f7e994d59a584945357c44992cd68b4f371",
+  "warehouse_writes": 0,
+  "models_trained": 0,
+  "note": "Separate arithmetic implementation; implementer self-review, not a separate reviewer."
+}

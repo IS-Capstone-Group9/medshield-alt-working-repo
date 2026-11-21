@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-11-01T22:47:04.629237+08:00",
+  "timezone": "Asia/Manila",
+  "working_tree": "Existing unrelated edits; checked study identified by registered hashes, not commit alone",
+  "commands": [
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_occurrence_rates -v",
+      "result": "PASS_BEFORE_REGISTRATION",
+      "tests": 7
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_occurrence_rates --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --panel outputs/product_occurrence_20261101/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/occurrence_rates_20261101/study",
+      "result": "REGISTERED_BEFORE_EXECUTION"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_occurrence_rates --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --panel outputs/product_occurrence_20261101/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/occurrence_rates_20261101/study",
+      "result": "EXECUTED",
+      "points": 240,
+      "groups": 24,
+      "failures": 0
+    },
+    {
+      "command": "python -X utf8 outputs/occurrence_rates_20261101/verify.py",
+      "result": "PASS",
+      "checks": 2329098
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_occurrence_initialization services.tests.test_occurrence_rates services.tests.test_report_forecast_metrics -v",
+      "result": "PASS",
+      "tests": 18
+    }
+  ],
+  "selection": {
+    "selected_model": "product_tsb_gap_a30_b10",
+    "best_development_baseline": "mean_6",
+    "candidate_passes_guard": true,
+    "below10_with_guard": false,
+    "below5_with_guard": false,
+    "stage": "development",
+    "audit_used": false,
+    "publication_approved": false
+  },
+  "fresh_warehouse_query": false,
+  "runtime_model_source_or_publication_changes": false,
+  "untouched_test": false,
+  "human_acceptance": false
+}

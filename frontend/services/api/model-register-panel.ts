@@ -2,9 +2,9 @@ import {getJson} from './api-client'
 import {PANEL_CSS, esc, onPageOpen} from './panel-kit'
 
 type Status = 'kept' | 'failed' | 'waiting' | 'benchmark'
-type Model = {name: string; layer: string; status: Status; result: string; use: string; evidence: string}
+type Model = {name: string; layer: string; status: Status; result: string; use: string; evidence: string; research_method_id?: string}
 type Register = {version: string; counts: Record<Status, number>; total: number; models: Model[]; note: string}
-const LABEL: Record<Status, string> = {kept: 'In use', failed: 'Failed test', waiting: 'Waiting for new months', benchmark: 'Benchmark (lost)'}
+const LABEL: Record<Status, string> = {kept: 'Retained method', failed: 'Failed test', waiting: 'Waiting for new months', benchmark: 'Benchmark (lost)'}
 const TAG: Record<Status, string> = {kept: 'pk-pass', failed: 'pk-fail', waiting: 'pk-wait', benchmark: ''}
 
 /** Forecast page: every model tested, with its result and status, filterable and searchable. */
@@ -18,7 +18,7 @@ export function installModelRegisterPanel(root: HTMLElement) {
     #modelRegister td:first-child{min-width:12rem;font-weight:600}#modelRegister td.mr-use{color:var(--text-secondary)}
     #modelRegister .mr-count{font-variant-numeric:tabular-nums;opacity:.85;margin-left:4px}</style>
     <h2 class="chart-title">Models tested</h2>
-    <p class="pk-lead">Every model MedShield tried, what it scored against its rule, and whether it is used. Failed and benchmark models are kept here on purpose: they show why the simpler methods were chosen.</p>
+    <p class="pk-lead">Every model MedShield tried, what it scored against its rule, and its retained role. Passing historical tests does not grant operational approval. Failed and benchmark models are kept here on purpose: they show why the simpler methods were chosen.</p>
     <p id="modelRegisterStatus" role="status">Open Forecast Modeling to load the model list.</p>
     <div id="modelRegisterBody" hidden>
       <div class="pk-cards" id="modelRegisterCards"></div>
@@ -36,7 +36,7 @@ export function installModelRegisterPanel(root: HTMLElement) {
     if (!data) return
     const term = search.value.trim().toLowerCase()
     const rows = data.models.filter(m => (filter === 'all' || m.status === filter) && (!term || `${m.name} ${m.layer} ${m.result} ${m.use}`.toLowerCase().includes(term)))
-    el('Rows').innerHTML = rows.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.layer)}</td><td><span class="pk-tag ${TAG[m.status]}">${LABEL[m.status]}</span></td><td>${esc(m.result)}</td><td class="mr-use">${esc(m.use)}</td></tr>`).join('')
+    el('Rows').innerHTML = rows.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.layer)}</td><td><span class="pk-tag ${TAG[m.status]}">${LABEL[m.status]}</span></td><td>${esc(m.result)}</td><td class="mr-use">${esc(m.use)}${m.name === 'SARIMA' ? ' <button type="button" class="btn btn-secondary" data-open-sarima>View comparison</button>' : m.name === 'Seasonal naive' ? ' <button type="button" class="btn btn-secondary" data-open-seasonal>View comparison</button>' : ''}${m.research_method_id ? ` <button type="button" class="btn btn-secondary" data-open-research-method="${esc(m.research_method_id)}">View results and next step</button>` : ''}</td></tr>`).join('')
       || '<tr><td colspan="5">No models match.</td></tr>'
     el('Shown').textContent = `Showing ${rows.length} of ${data.total} models.`
     el('Filter').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)))
@@ -44,7 +44,7 @@ export function installModelRegisterPanel(root: HTMLElement) {
   const render = (v: Register) => {
     data = v
     const card = (label: string, n: number, note: string) => `<div class="pk-card"><span>${label}</span><strong>${n}</strong><small>${note}</small></div>`
-    el('Cards').innerHTML = card('In use', v.counts.kept, 'Passed their test') + card('Failed test', v.counts.failed, 'Reported as findings')
+    el('Cards').innerHTML = card('Retained methods', v.counts.kept, 'Historical evidence; approval separate') + card('Failed test', v.counts.failed, 'Reported as findings')
       + card('Benchmarks', v.counts.benchmark, 'Lost to the simple average') + card('Waiting', v.counts.waiting, 'Need new months of data')
     el('Filter').innerHTML = (['all', 'kept', 'failed', 'benchmark', 'waiting'] as const).map(s =>
       `<button type="button" data-filter="${s}">${s === 'all' ? 'All' : LABEL[s]}<span class="mr-count">${s === 'all' ? v.total : v.counts[s]}</span></button>`).join('')
@@ -53,6 +53,19 @@ export function installModelRegisterPanel(root: HTMLElement) {
   }
   el('Filter').addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]'); if (b) { filter = b.dataset.filter as Status | 'all'; renderRows() } })
   search.addEventListener('input', renderRows)
+  const openComparison = (event: Event) => {
+    const trigger = (event.target as HTMLElement).closest('[data-open-sarima], [data-open-seasonal], [data-open-research-method]')
+    if (!trigger) return
+    root.querySelector<HTMLButtonElement>('#forecastTask-2')?.click()
+    const study = trigger.getAttribute('data-open-research-method')
+    const comparison = root.querySelector<HTMLElement>(study ? '#researchOutcomes' : trigger.hasAttribute('data-open-seasonal') ? '#seasonalComparison' : '#sarimaComparison')
+    if (study) root.dispatchEvent(new CustomEvent('medshield:open-research-method', {detail: {id: study}}))
+    const details = comparison?.closest('details')
+    if (details) details.open = true
+    const heading = comparison?.querySelector<HTMLElement>('h2')
+    if (heading) {heading.tabIndex = -1; heading.focus()}
+  }
+  el('Rows').addEventListener('click', openComparison)
   const load = async () => {
     if (disposed || loaded) return
     loaded = true; controller = new AbortController(); el('Status').hidden = false; el('Status').textContent = 'Loading the model list…'
@@ -60,5 +73,5 @@ export function installModelRegisterPanel(root: HTMLElement) {
     catch { if (disposed || controller.signal.aborted) return; loaded = false; el('Status').textContent = 'Model list unavailable. Please try again.' }
   }
   const off = onPageOpen(root, host, 'forecast', () => void load())
-  return () => { disposed = true; controller?.abort(); off(); panel.remove() }
+  return () => { disposed = true; controller?.abort(); off(); el('Rows').removeEventListener('click', openComparison); panel.remove() }
 }

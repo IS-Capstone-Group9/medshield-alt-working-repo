@@ -1,0 +1,609 @@
+{
+  "status": "CONDITIONAL_UNIT_ERROR_CONSEQUENCE_REVIEW",
+  "rows": [
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 1,
+      "method": "last_value",
+      "n": 6,
+      "mae_ampoules": "21.66666666666666666666666667",
+      "mae_equivalent_training_mean_demand_days": "17.16789587852494577006507592",
+      "mae_acquisition_value_php": "3578.900000000000000000000001",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 1,
+      "method": "mean_3",
+      "n": 6,
+      "mae_ampoules": "16.66666666666666666666666666",
+      "mae_equivalent_training_mean_demand_days": "13.20607375271149674620390454",
+      "mae_acquisition_value_php": "2752.999999999999999999999999",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 1,
+      "method": "mean_6",
+      "n": 6,
+      "mae_ampoules": "15.55555555555555555555555556",
+      "mae_equivalent_training_mean_demand_days": "12.32566883586406362979031092",
+      "mae_acquisition_value_php": "2569.466666666666666666666667",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 1,
+      "method": "seasonal_naive_12",
+      "n": 6,
+      "mae_ampoules": "13.16666666666666666666666667",
+      "mae_equivalent_training_mean_demand_days": "10.43279826464208242950108460",
+      "mae_acquisition_value_php": "2174.870000000000000000000001",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 3,
+      "method": "last_value",
+      "n": 4,
+      "mae_ampoules": "17.500000",
+      "mae_equivalent_training_mean_demand_days": "13.86637744034707158351409978",
+      "mae_acquisition_value_php": "2890.65000000",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 3,
+      "method": "mean_3",
+      "n": 4,
+      "mae_ampoules": "13.33333333333333333333333334",
+      "mae_equivalent_training_mean_demand_days": "10.56485900216919739696312364",
+      "mae_acquisition_value_php": "2202.400000000000000000000001",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 3,
+      "method": "mean_6",
+      "n": 4,
+      "mae_ampoules": "10.41666666666666666666666667",
+      "mae_equivalent_training_mean_demand_days": "8.253796095444685466377440346",
+      "mae_acquisition_value_php": "1720.625000000000000000000001",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    },
+    {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "evidence_label": "Derived",
+      "assumption_ids": [
+        "D1"
+      ],
+      "unit_scope": "user_confirmed_BUPIRIGHT_4mL_ampoule_HOSPITAL",
+      "lead_months": 3,
+      "method": "seasonal_naive_12",
+      "n": 4,
+      "mae_ampoules": "9.750000",
+      "mae_equivalent_training_mean_demand_days": "7.725553145336225596529284162",
+      "mae_acquisition_value_php": "1610.50500000",
+      "reference_monthly_ampoules": "38.41666666666666666666666667",
+      "reference_daily_ampoules": "1.262045554095488392466053439",
+      "reference_acquisition_php_per_ampoule": "165.18",
+      "reference_window": "2025-04_to_2026-03",
+      "days_per_month": "30.44",
+      "selected_method": false,
+      "operational_approval": false,
+      "interpretation": "error_scale_translation_not_actual_stockout_days_or_losses"
+    }
+  ],
+  "cases": [
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 12,
+      "actual_ampoules": "70.000000",
+      "predicted_ampoules": "40.000000",
+      "error_ampoules": "-30.000000"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 12,
+      "actual_ampoules": "70.000000",
+      "predicted_ampoules": "26.66666666666666666666666667",
+      "error_ampoules": "-43.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 12,
+      "actual_ampoules": "70.000000",
+      "predicted_ampoules": "40.000000",
+      "error_ampoules": "-30.000000"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-04",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 12,
+      "actual_ampoules": "70.000000",
+      "predicted_ampoules": "50.000000",
+      "error_ampoules": "-20.000000"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 12,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "40.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 12,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "26.66666666666666666666666667",
+      "error_ampoules": "6.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 12,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "40.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-03",
+      "target_month": "2026-06",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 12,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "6.000000",
+      "error_ampoules": "-14.000000"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "70.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "43.33333333333333333333333333",
+      "error_ampoules": "-6.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "43.33333333333333333333333333",
+      "error_ampoules": "-6.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-05",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "30.000000",
+      "error_ampoules": "-20.000000"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "70.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "43.33333333333333333333333333",
+      "error_ampoules": "-6.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "43.33333333333333333333333333",
+      "error_ampoules": "-6.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-04",
+      "target_month": "2026-07",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 13,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "55.000000",
+      "error_ampoules": "5.000000"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 14,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "50.000000",
+      "error_ampoules": "30.000000"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 14,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "53.33333333333333333333333333",
+      "error_ampoules": "33.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 14,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "38.33333333333333333333333333",
+      "error_ampoules": "18.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-06",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 14,
+      "actual_ampoules": "20.000000",
+      "predicted_ampoules": "6.000000",
+      "error_ampoules": "-14.000000"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 14,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "50.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 14,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "53.33333333333333333333333333",
+      "error_ampoules": "23.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 14,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "38.33333333333333333333333333",
+      "error_ampoules": "8.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-05",
+      "target_month": "2026-08",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 14,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "30.000000",
+      "error_ampoules": "0.000000"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 15,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "20.000000",
+      "error_ampoules": "-30.000000"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 15,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "46.66666666666666666666666667",
+      "error_ampoules": "-3.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 15,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "36.66666666666666666666666667",
+      "error_ampoules": "-13.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-07",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 15,
+      "actual_ampoules": "50.000000",
+      "predicted_ampoules": "55.000000",
+      "error_ampoules": "5.000000"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "last_value",
+      "training_months": 15,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "20.000000",
+      "error_ampoules": "-10.000000"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "mean_3",
+      "training_months": 15,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "46.66666666666666666666666667",
+      "error_ampoules": "16.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "mean_6",
+      "training_months": 15,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "36.66666666666666666666666667",
+      "error_ampoules": "6.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-06",
+      "target_month": "2026-09",
+      "lead": 3,
+      "method": "seasonal_naive_12",
+      "training_months": 15,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "50.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 16,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "50.000000",
+      "error_ampoules": "20.000000"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 16,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "40.000000",
+      "error_ampoules": "10.000000"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 16,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "41.66666666666666666666666667",
+      "error_ampoules": "11.66666666666666666666666667"
+    },
+    {
+      "origin": "2026-07",
+      "target_month": "2026-08",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 16,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "30.000000",
+      "error_ampoules": "0.000000"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "last_value",
+      "training_months": 17,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "30.000000",
+      "error_ampoules": "0.000000"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "mean_3",
+      "training_months": 17,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "33.33333333333333333333333333",
+      "error_ampoules": "3.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "mean_6",
+      "training_months": 17,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "43.33333333333333333333333333",
+      "error_ampoules": "13.33333333333333333333333333"
+    },
+    {
+      "origin": "2026-08",
+      "target_month": "2026-09",
+      "lead": 1,
+      "method": "seasonal_naive_12",
+      "training_months": 17,
+      "actual_ampoules": "30.000000",
+      "predicted_ampoules": "50.000000",
+      "error_ampoules": "20.000000"
+    }
+  ],
+  "selected_method": null,
+  "operational_approval": false,
+  "model_publication_approved": false,
+  "limitations": [
+    "Only six lead-one and four lead-three observed targets; unstable error estimates.",
+    "Historical source-revision availability is not reconstructed; conditional retrospective evidence.",
+    "No untouched holdout, method selection, uncertainty interval or seasonal-effect claim.",
+    "Recorded fulfilled ampoules are not market demand or stockout-adjusted demand.",
+    "HOSPITAL is not a verified delivery territory; original territorial SO3 remains open.",
+    "Acquisition exposure is absolute forecast error times derived training cost; not measured loss or safety-stock cost.",
+    "Equivalent days are a scale translation, not actual stockout duration or an operational error tolerance."
+  ],
+  "input_sha256": {
+    "outputs\\wp11_unit_planning_pilot_20261030\\inherited\\unit-candidate.json": "0f5c5d18d0c7078ce729a2dba9b1919744d950420949f6586561c3b1205b6936",
+    "outputs\\wp11_unit_planning_pilot_20261030\\inherited\\baseline-protocol.json": "99ca2475f6beb9ed20a04da490005670f78ef8ed383bbc610bd8ed2af4a5be4f",
+    "outputs\\wp11_unit_planning_pilot_20261030\\execution\\pilot.json": "eef493407df82291c6f51e9dc271597c0e1d0153c21b3e5b6692ba6e77fed227"
+  },
+  "code_sha256": "56a411727fb1ce14e0ff5a398c2667d5ffdf9cbb5430ee6c6afbd7ff274e89a8"
+}

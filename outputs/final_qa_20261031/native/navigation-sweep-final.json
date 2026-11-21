@@ -1,0 +1,332 @@
+[
+  {
+    "size": "desktop",
+    "page": "Overview",
+    "active": "page-overview",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Overview",
+    "height": 900,
+    "inert": null,
+    "loadingStatuses": [],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Sales Diagnostics",
+    "active": "page-revenue",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Sales Diagnostics",
+    "height": 900,
+    "inert": null,
+    "loadingStatuses": [
+      "Loading product-level quantities…"
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Product Prioritization",
+    "active": "page-products",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Product Prioritization",
+    "height": 900,
+    "inert": null,
+    "loadingStatuses": [
+      "Product financial evidence is loading or unavailable.",
+      "Product data is loading or unavailable."
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Area Prioritization",
+    "active": "page-territory",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Area Prioritization",
+    "height": 900,
+    "inert": null,
+    "loadingStatuses": [
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…"
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Forecast Modeling",
+    "active": "page-forecast",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Forecast Modeling",
+    "height": 900,
+    "inert": null,
+    "loadingStatuses": [
+      "Loading stored research evidence from Databricks Gold…"
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Prescriptive Planning",
+    "active": "page-inventory",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Prescriptive Planning",
+    "height": 900,
+    "loadingStatuses": [],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Data Source",
+    "active": "page-data",
+    "clientWidth": 1440,
+    "documentScrollWidth": 1440,
+    "focus": "Data Source",
+    "height": 900,
+    "loadingStatuses": [],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "View Sales Data",
+    "active": "page-sales-data",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "View Sales Data",
+    "height": 900,
+    "loadingStatuses": [
+      "Loading selected transaction evidence…"
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Weather API Validation",
+    "active": "page-weather-validation",
+    "clientWidth": 1419,
+    "documentScrollWidth": 1419,
+    "focus": "Weather API Validation",
+    "height": 900,
+    "loadingStatuses": [],
+    "width": 1440
+  },
+  {
+    "size": "tablet",
+    "page": "Overview",
+    "active": "page-overview",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Sales Diagnostics",
+    "active": "page-revenue",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading product-level quantities…"
+    ],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Product Prioritization",
+    "active": "page-products",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [
+      "Product financial evidence is loading or unavailable.",
+      "Product data is loading or unavailable."
+    ],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Area Prioritization",
+    "active": "page-territory",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Forecast Modeling",
+    "active": "page-forecast",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading stored research evidence from Databricks Gold…"
+    ],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Prescriptive Planning",
+    "active": "page-inventory",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Data Source",
+    "active": "page-data",
+    "clientWidth": 770,
+    "documentScrollWidth": 770,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "View Sales Data",
+    "active": "page-sales-data",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading selected transaction evidence…"
+    ],
+    "width": 770
+  },
+  {
+    "size": "tablet",
+    "page": "Weather API Validation",
+    "active": "page-weather-validation",
+    "clientWidth": 749,
+    "documentScrollWidth": 749,
+    "focus": "Open navigation",
+    "height": 1024,
+    "loadingStatuses": [],
+    "width": 770
+  },
+  {
+    "size": "phone",
+    "page": "Overview",
+    "active": "page-overview",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Sales Diagnostics",
+    "active": "page-revenue",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [
+      "Loading product-level quantities…"
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Product Prioritization",
+    "active": "page-products",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Area Prioritization",
+    "active": "page-territory",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Forecast Modeling",
+    "active": "page-forecast",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [
+      "Loading stored research evidence from Databricks Gold…"
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Prescriptive Planning",
+    "active": "page-inventory",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Data Source",
+    "active": "page-data",
+    "clientWidth": 391,
+    "documentScrollWidth": 391,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "View Sales Data",
+    "active": "page-sales-data",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [
+      "Loading selected transaction evidence…"
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Weather API Validation",
+    "active": "page-weather-validation",
+    "clientWidth": 371,
+    "documentScrollWidth": 371,
+    "focus": "Open navigation",
+    "height": 844,
+    "loadingStatuses": [],
+    "width": 391
+  }
+]

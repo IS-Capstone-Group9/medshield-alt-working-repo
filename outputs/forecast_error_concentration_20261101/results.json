@@ -1,0 +1,96 @@
+{
+  "status": "diagnostic_only",
+  "source_sha256": {
+    "outputs/wp4_new_tournament_20261030/results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+    "outputs/wp4_forecast_tournament_20261030/source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+    "outputs/original_forecast_diagnosis_20261027/input/source.json": "a5129b09e756352a4d3780374d619d99e8fb85541e41e12e5587b82d8e684f12",
+    "outputs/original_so1_20261027/input/source.json": "fc88db16d2bd93ffd0830c773456279c06a2754a32cb0291cd9447f5a28eba83"
+  },
+  "summaries": {
+    "development": {
+      "cases": 19,
+      "absolute_error_php": 57301790.675,
+      "top3_share": 0.41769780926076905,
+      "top5_share": 0.5720020076260325,
+      "signed_error_php": 2263496.705000001,
+      "top_months": [
+        "2023-02",
+        "2023-05",
+        "2023-07",
+        "2024-06",
+        "2023-08"
+      ]
+    },
+    "inspected_extension": {
+      "cases": 4,
+      "absolute_error_php": 27252751.821666665,
+      "top3_share": 0.9442336359298686,
+      "top5_share": 1.0,
+      "signed_error_php": -12704265.315000001,
+      "top_months": [
+        "2026-04",
+        "2026-02",
+        "2026-01",
+        "2026-03"
+      ]
+    },
+    "retrospective_audit": {
+      "cases": 7,
+      "absolute_error_php": 24431969.73,
+      "top3_share": 0.7543018191053835,
+      "top5_share": 0.9309193659515883,
+      "signed_error_php": -15801740.613333333,
+      "top_months": [
+        "2025-06",
+        "2025-02",
+        "2025-05",
+        "2025-07",
+        "2025-03"
+      ]
+    },
+    "all": {
+      "cases": 30,
+      "absolute_error_php": 108986512.22666666,
+      "top3_share": 0.269295799868883,
+      "top5_share": 0.4219226378920865,
+      "signed_error_php": -26242509.223333333,
+      "top_months": [
+        "2026-04",
+        "2026-02",
+        "2023-02",
+        "2023-05",
+        "2025-06"
+      ]
+    }
+  },
+  "gross_absolute_components_by_raw_label": {
+    "GOVERNMENT": 88850941.00166668,
+    "HOSPITAL": 35827308.17,
+    "QUEZON": 3308101.218333334,
+    "MARINDUQUE": 2921173.471666667,
+    "BATANGAS": 2315161.43,
+    "ADMIN": 1858043.14,
+    "CAM NORTE": 407662.5000000001,
+    "SUPPLIES": 368690.66666666657,
+    "PHARMA": 319397.50000000006,
+    "CAM SUR": 303718.83333333326,
+    "EQUIPMENT": 295483.3333333333,
+    "CAVITE": 187765.92166666663,
+    "LAGUNA": 81000.0,
+    "LOWER CAVITE": 58338.71666666665,
+    "PERSONAL": 1211.666666666667
+  },
+  "checks": {
+    "frozen_cases": 30,
+    "monthly_group_reconciliations": 81,
+    "signed_case_reconciliations": 30
+  },
+  "limitations": [
+    "Retrospective inspected windows; not untouched evaluation.",
+    "Signed error = prediction minus actual.",
+    "Absolute group components include cancellation and are not shares of company absolute error.",
+    "Raw area/channel labels are not approved territories.",
+    "Empty eligible financial row-set contributes zero; not observed zero demand.",
+    "Line concentration is descriptive, not evidence of causation. No rows removed or model changed."
+  ]
+}

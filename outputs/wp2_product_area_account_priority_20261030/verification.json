@@ -1,0 +1,19 @@
+{
+  "status": "PASS_INDEPENDENT_FINANCIAL_ABC_AND_READINESS_RECONCILIATION",
+  "checked_at": "2026-10-30T22:03:13.416978+08:00",
+  "checks": 44473,
+  "source_product_aggregates": 5874,
+  "recorded_labels": 5693,
+  "signed_net_sales": "638015351.530000",
+  "class_counts": {
+    "A": 627,
+    "B": 1220,
+    "C": 3748,
+    "Unclassified": 98
+  },
+  "xyz_verified": false,
+  "accounts_verified": false,
+  "warehouse_queries_this_run": 0,
+  "publication_approved": false,
+  "manifest_sha256": "762d94ab8a6bd2691ea106f3c651480b60a71b0cbc0d66d11650395b67c7e0d0"
+}

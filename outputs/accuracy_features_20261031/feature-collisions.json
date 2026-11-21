@@ -1,0 +1,10 @@
+{
+  "stage": "development_validation",
+  "n": 83,
+  "distinct_feature_vectors": 43,
+  "mixed_label_identical_feature_groups": 1,
+  "cases_in_mixed_groups": 41,
+  "maximum_correct_for_deterministic_identical_feature_predictions_on_this_sample": 65,
+  "sample_accuracy_ceiling": 0.7831325301204819,
+  "limitation": "In-sample feature-collision diagnostic,not a bound on other features,new data or future performance. No IDs/current targets as features."
+}

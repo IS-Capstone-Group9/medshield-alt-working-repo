@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: historical calendar preserves missing, genuine zero, negative sales and independent provider coverage
+ok 1 - historical calendar preserves missing, genuine zero, negative sales and independent provider coverage
+  ---
+  duration_ms: 2.9293
+  ...
+# Subtest: same-month context never shifts a signal or multiplies financial observations
+ok 2 - same-month context never shifts a signal or multiplies financial observations
+  ---
+  duration_ms: 0.9313
+  ...
+# Subtest: duplicate months, malformed dates, fractional counts and invalid measurements fail
+ok 3 - duplicate months, malformed dates, fractional counts and invalid measurements fail
+  ---
+  duration_ms: 0.5995
+  ...
+# Subtest: original and adjusted source financial contributions remain separate and reconcile
+ok 4 - original and adjusted source financial contributions remain separate and reconcile
+  ---
+  duration_ms: 7.2525
+  ...
+# Subtest: exact scope clamps leap boundaries and supports future years without fabricated data
+ok 5 - exact scope clamps leap boundaries and supports future years without fabricated data
+  ---
+  duration_ms: 1.4382
+  ...
+# Subtest: invalid and structured filters fail before data access
+ok 6 - invalid and structured filters fail before data access
+  ---
+  duration_ms: 0.8326
+  ...
+# Subtest: all external filters remain bound and overlapping long scopes keep separate sides
+ok 7 - all external filters remain bound and overlapping long scopes keep separate sides
+  ---
+  duration_ms: 1.0738
+  ...
+# Subtest: signed product changes reconcile across the full population without hiding offsets
+ok 8 - signed product changes reconcile across the full population without hiding offsets
+  ---
+  duration_ms: 1.5083
+  ...
+# Subtest: whole missing months remain null and unpaired observations are excluded from the bridge
+ok 9 - whole missing months remain null and unpaired observations are excluded from the bridge
+  ---
+  duration_ms: 0.4289
+  ...
+# Subtest: zero and negative prior denominators withhold growth; negative margin basis withholds margin
+ok 10 - zero and negative prior denominators withhold growth; negative margin basis withholds margin
+  ---
+  duration_ms: 0.7876
+  ...
+# Subtest: gross profit uses its eligible revenue basis and ineligible-only groups stay explicit
+ok 11 - gross profit uses its eligible revenue basis and ineligible-only groups stay explicit
+  ---
+  duration_ms: 0.4662
+  ...
+# Subtest: financial decimals reconcile before conversion and dropped groups fail visibly
+ok 12 - financial decimals reconcile before conversion and dropped groups fail visibly
+  ---
+  duration_ms: 0.9619
+  ...
+# Subtest: partial exact boundaries are disclosed and zero change has no contribution percentage
+ok 13 - partial exact boundaries are disclosed and zero change has no contribution percentage
+  ---
+  duration_ms: 0.7797
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1169.7069

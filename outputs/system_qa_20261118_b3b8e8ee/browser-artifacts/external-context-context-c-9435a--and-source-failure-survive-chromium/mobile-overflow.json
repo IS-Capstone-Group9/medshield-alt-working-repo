@@ -1,0 +1,212 @@
+[
+  {
+    "tag": "DIV",
+    "id": "",
+    "class": "",
+    "right": 518.390625,
+    "width": 266.390625
+  },
+  {
+    "tag": "DIV",
+    "id": "topbar-title",
+    "class": "page-title",
+    "right": 518.390625,
+    "width": 266.390625
+  },
+  {
+    "tag": "DIV",
+    "id": "topbar-sub",
+    "class": "page-sub",
+    "right": 518.390625,
+    "width": 266.390625
+  },
+  {
+    "tag": "BUTTON",
+    "id": "forecastExport",
+    "class": "btn btn-secondary",
+    "right": 454.859375,
+    "width": 197.859375
+  },
+  {
+    "tag": "DIV",
+    "id": "",
+    "class": "forecast-hero-card",
+    "right": 392.671875,
+    "width": 135.671875
+  },
+  {
+    "tag": "DIV",
+    "id": "",
+    "class": "forecast-hero-card",
+    "right": 392.671875,
+    "width": 135.671875
+  },
+  {
+    "tag": "DIV",
+    "id": "",
+    "class": "forecast-hero-card",
+    "right": 392.671875,
+    "width": 135.671875
+  },
+  {
+    "tag": "DIV",
+    "id": "",
+    "class": "forecast-hero-card",
+    "right": 392.671875,
+    "width": 135.671875
+  },
+  {
+    "tag": "TABLE",
+    "id": "forecastBenchmarkTable",
+    "class": "product-table",
+    "right": 937,
+    "width": 680
+  },
+  {
+    "tag": "TABLE",
+    "id": "forecastLeadTable",
+    "class": "product-table",
+    "right": 937,
+    "width": 680
+  },
+  {
+    "tag": "TABLE",
+    "id": "forecastEvidenceTable",
+    "class": "product-table",
+    "right": 937,
+    "width": 680
+  },
+  {
+    "tag": "BUTTON",
+    "id": "regExport",
+    "class": "btn btn-secondary",
+    "right": 423.8125,
+    "width": 151.8125
+  },
+  {
+    "tag": "BUTTON",
+    "id": "regContextExport",
+    "class": "btn btn-secondary",
+    "right": 462.5625,
+    "width": 190.5625
+  },
+  {
+    "tag": "TABLE",
+    "id": "regContextTable",
+    "class": "product-table",
+    "right": 952,
+    "width": 680
+  },
+  {
+    "tag": "THEAD",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 680
+  },
+  {
+    "tag": "TR",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 680
+  },
+  {
+    "tag": "TH",
+    "id": "",
+    "class": "",
+    "right": 414.375,
+    "width": 73.609375
+  },
+  {
+    "tag": "TH",
+    "id": "",
+    "class": "",
+    "right": 549.1875,
+    "width": 134.8125
+  },
+  {
+    "tag": "TH",
+    "id": "",
+    "class": "",
+    "right": 750.453125,
+    "width": 201.265625
+  },
+  {
+    "tag": "TH",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 201.546875
+  },
+  {
+    "tag": "TBODY",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 680
+  },
+  {
+    "tag": "TR",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 680
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 414.375,
+    "width": 73.609375
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 549.1875,
+    "width": 134.8125
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 750.453125,
+    "width": 201.265625
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 201.546875
+  },
+  {
+    "tag": "TR",
+    "id": "",
+    "class": "",
+    "right": 952,
+    "width": 680
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 414.375,
+    "width": 73.609375
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 549.1875,
+    "width": 134.8125
+  },
+  {
+    "tag": "TD",
+    "id": "",
+    "class": "",
+    "right": 750.453125,
+    "width": 201.265625
+  }
+]

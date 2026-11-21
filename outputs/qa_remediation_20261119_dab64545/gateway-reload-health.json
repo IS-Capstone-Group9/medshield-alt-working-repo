@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-19T22:31:57.468738+08:00",
+  "health_status": 200,
+  "denied_requests": [
+    {
+      "route": "/api/monthly",
+      "status": 401
+    },
+    {
+      "route": "/api/sales/research-outcomes",
+      "status": 401
+    }
+  ],
+  "server_content_unchanged": true
+}

@@ -86,6 +86,15 @@ P2, P3, P6 and P7 can run in parallel after P1. Estimates exclude waiting for ap
 
 ## P3 — Period coverage register
 
+**17 November local implementation.** The warehouse marts job can build and
+read back an immutable per-release `period_coverage` table for company itemized
+facts. The builder distinguishes observed, missing, partial, and attested-zero
+months and reconciles counts and signed net sales. Partial and attested-zero
+states require explicit evidence. A last delivery date alone does not establish
+partial or complete reporting. The data operator still needs to run the job in
+the intended Databricks environment and verify the exact release. The dashboard
+continues to display observed coverage from its existing source response.
+
 **Why:** missing months, observed zero and partial months must be distinguishable everywhere. Today completeness is only an operator assertion.
 
 **Design**
@@ -149,21 +158,27 @@ Run the workspace acceptance steps already listed in [CONTROLLED_SALES_INTAKE.md
 
 ## P6 — Decision log
 
-**Why:** the North Star cycle ends with "capture the decision and eventual outcome". Nothing records what a reviewer decided after a scenario.
+**17 November implementation:** the gateway signs a reviewer-bound receipt for a solved scenario. Planning can save a review decision, and the scenario CSV includes its matching checksum. The Supabase migration writes the decision and audit event atomically. See the [API contract](API.md#planning-decision-log) for deployment and role scope. Real inventory outcome measurement remains open.
 
-**Design**
+**Implemented scope**
 
-- Supabase table in the identity/audit domain (not analytical): `planning_decisions(id, scenario_checksum, shortlist_checksum, release_id, actor_id, role, decision ∈ {adopted, modified, rejected, deferred}, note, created_at)`. Service-role only; written through the gateway; each write also produces an audit event.
-- `POST /api/planning/decisions` (analyst, manager, admin) after a solved, acknowledged scenario; `GET` lists the actor's own decisions, admin/manager see all.
-- Outcome fields (`outcome_period`, `outcome_ref`) exist but stay empty until real stock/expiry records exist. No outcome is ever derived from sales data.
-- UI: after a scenario result, a "Record decision" control. Register any new inline handler in `DASHBOARD_GLOBAL_HANDLERS` and bridge it to `window`.
-- Migration under `supabase/migrations/`, applied through the reviewed process.
+- Supabase stores decision records in the identity and audit schema. The gateway owns access.
+- Analysts, managers and admins can save a decision after a solved, acknowledged scenario. Analysts can list their decisions. Managers and admins can list all recent decisions for this deployment.
+- The Planning form becomes available after a successful solve and clears when the scenario inputs change.
+- The migration is prepared for application with the gateway update. Inventory outcome capture requires its own operating records.
 
 **Exit test:** decision rejected without a matching solved scenario checksum (400); anonymous 401; disallowed role 403; write produces an audit event; no analytical value is read from this table anywhere (grep check in tests).
 
 ---
 
 ## P7 — External as-of and join-readiness registry
+
+**17 November local implementation.** The offline readiness module prepares
+versioned provider, territory, signal, period and vintage rows. It checks time
+of availability, mapping evidence and join review and returns reasons for
+ineligible records. The data steward still needs versioned source vintages and
+join review evidence to publish a populated registry. The gateway continues to
+use its current retrospective context contract. Decision 017 governs forecasts.
 
 **Design**
 
@@ -231,7 +246,7 @@ Evidence class: **F** fixture, **L** live integration, **H** human acceptance. A
 
 | Risk | Mitigation |
 |---|---|
-| Client export not supplied in time for P4 | P2, P3, P6, P7 proceed; P5 waits; P8 uses the existing September-close data and records the limitation |
+| Client export not supplied in time for P4 | P2, P3, P6 and P7 proceed. P5 waits. Use September-close evidence for the [P8 scope review](ADVISER_AMENDMENT_MEMO_20261030.md#september-close-evidence-for-adviser-review--17-november-2026). Record a missed December issue if the verified November-close snapshot is unavailable in the [registered window](../outputs/forward_test_december_2026/README.md). |
 | Gateway principal still gets 403 on Jobs | Workspace admin grant is the first P4 step; nothing downstream starts without it |
 | Cold reads stay at 64–82 s after cutover | Measure in P5; agree a latency target before any prewarm work |
 | Release binding changes numbers silently | P5 parity test on the seed release must pass to the cent before any new month is served |

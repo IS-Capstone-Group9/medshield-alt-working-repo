@@ -1,0 +1,41 @@
+{
+  "status": "READ_ONLY_CURRENT_SOURCE_PROFILE",
+  "dataset": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "observed_months": 107,
+  "first_month": "2017-01",
+  "last_month": "2026-09",
+  "observed_months_by_year": {
+    "2017": 7,
+    "2018": 10,
+    "2019": 9,
+    "2020": 12,
+    "2021": 12,
+    "2022": 12,
+    "2023": 12,
+    "2024": 12,
+    "2025": 12,
+    "2026": 9
+  },
+  "area_month_groups": 1032,
+  "negative_net_groups": 15,
+  "missing_net_groups": 11,
+  "limitations": [
+    "Observed coverage does not prove complete source submissions",
+    "Recorded labels do not establish stable accounts or verified SKU/pack units",
+    "Negative adjustments preserved; no missing period filled with zero"
+  ],
+  "owner": "Data steward/catalog owner",
+  "source_changes": 0
+}

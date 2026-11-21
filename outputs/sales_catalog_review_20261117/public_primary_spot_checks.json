@@ -1,0 +1,61 @@
+[
+  {
+    "brand": "Aerox",
+    "generic": "Cefuroxime (as axetil)",
+    "presentation": "500 mg Film-Coated Tablet",
+    "registration": "DRP-4975",
+    "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=BN-2025-04-22-2532&export=pdf",
+    "kind": "fresh_ph_fda_batch"
+  },
+  {
+    "brand": "Cefopti",
+    "generic": "Cefuroxime (as sodium)",
+    "presentation": "750 mg Powder for Injection",
+    "registration": "DRP-4313",
+    "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=2018-09-27-6464&export=pdf",
+    "kind": "fresh_ph_fda_batch"
+  },
+  {
+    "brand": "Triden",
+    "generic": "Fenofibrate",
+    "presentation": "160 mg Tablet",
+    "registration": "DRP-1391-03",
+    "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-1391-03",
+    "kind": "fresh_ph_fda_cpr",
+    "package": "Alu/PVC/PE/PVDC Blister Pack x 10's (Box of 100's)"
+  },
+  {
+    "brand": "Gavixone",
+    "generic": "Ceftriaxone (as sodium)",
+    "presentation": "1 g Powder for Injection",
+    "registration": "DRP-5929-01",
+    "source": "https://verification.fda.gov.ph/batch_notificationview.php?batch_notification_number=2018-02-20-1140&export=pdf",
+    "kind": "fresh_ph_fda_batch"
+  },
+  {
+    "brand": "Mecid",
+    "generic": "Mefenamic acid",
+    "presentation": "500 mg Capsule",
+    "registration": "DRP-9418",
+    "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-9418",
+    "kind": "fresh_ph_fda_cpr",
+    "package": "Alu/PVC Blister Pack x 10's (Box of 100's)"
+  },
+  {
+    "brand": "Regivasc",
+    "generic": "Amlodipine (as besilate)",
+    "presentation": "5 mg Tablet",
+    "registration": "DRP-5806-11",
+    "source": "https://verification.fda.gov.ph/drug_productsview.php?export=pdf&registration_number=DRP-5806-11",
+    "kind": "fresh_ph_fda_cpr",
+    "package": "Alu Clear PVC Blister Pack x 20's (Box of 60's and 100's)"
+  },
+  {
+    "brand": "Jubi-R",
+    "generic": "Remdesivir",
+    "presentation": "100 mg",
+    "registration": "",
+    "source": "https://dnfd.minsa.gob.pa/sites/default/files/2026-03/Informe%20de%20Productos%20Importados%20con%20Excepci%C3%B3n%20al%20Registro%20Sanitario%20por%20la%20COVID%20-19%20DEL%20A%C3%91O%202021.pdf",
+    "kind": "retained_foreign_regulator"
+  }
+]

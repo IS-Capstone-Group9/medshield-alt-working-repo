@@ -1,0 +1,37 @@
+{
+  "fixtures": {
+    "passed": 37,
+    "failed": 0,
+    "exit_code": 0,
+    "log": "playwright-baseline.log",
+    "specs": [
+      "overview-analytics-sections",
+      "graph-clarity",
+      "chart-initialization-contract",
+      "dashboard-filter-placement",
+      "forecast-validation"
+    ]
+  },
+  "serial": {
+    "requests": 9,
+    "successes": 8,
+    "retired_expected_503": [
+      "/api/sales/predictive-research"
+    ]
+  },
+  "desktop": {
+    "overview": {
+      "width": 1440,
+      "documentWidth": 1440,
+      "unnamedButtons": 0,
+      "sourceState": "ready"
+    },
+    "forecast": {
+      "width": 1440,
+      "documentWidth": 1440,
+      "unnamedButtons": 0
+    },
+    "forecast_network_settle_ms": 20530
+  },
+  "phase_scope": "baseline capture, no repairs"
+}

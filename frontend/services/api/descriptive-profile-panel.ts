@@ -62,7 +62,7 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
     <details><summary>Sales by buyer label</summary><p id="dpChannelNote"></p>${scroll('dpChannels', 'Share of sales by recorded label')}</details>
     <details><summary>Sales and margin by product type</summary><p id="dpMarginNote"></p>${scroll('dpCategories', 'Share of sales and gross margin by product type')}</details>
     <details><summary>Returns and discounts</summary>${scroll('dpReturns', 'Returns and discounts by year')}</details>
-    <p class="chart-subtitle"><strong>Limit:</strong> recorded figures only. The latest year may be partial, so compare it with care.</p>`)
+    <p class="chart-subtitle"><strong>Coverage:</strong> recorded figures only. The latest year may be partial, so compare it with care.</p>`)
   const profile = section('dpProfile', 'How product groups sell', `
     <p id="dpProfileStatus" role="status">Open Products to load the profile.</p>
     <p id="dpProfileFinding" class="analytical-finding"></p>
@@ -72,7 +72,7 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
       <div><dt>Seasonal · disease-linked</dt><dd id="dpTests">Unavailable</dd></div></dl>
     <p id="dpProfileNote"></p>
     ${scroll('dpProfileTable', 'Demand profile by product group')}
-    <p class="chart-subtitle"><strong>Limit:</strong> a description of the last 24 months, not a planning rule. Product groups come from a candidate mapping inferred from product names and not yet confirmed by the client. Nothing here authorizes a purchase.</p>`)
+    <p class="chart-subtitle"><strong>Mapping evidence:</strong> a description of the last 24 months, not a planning rule. Product groups come from a candidate mapping inferred from product names and not yet confirmed by the client. Nothing here authorizes a purchase.</p>`)
   if (revenue) { revenue.append(structure); panels.push(structure) }
   if (products) { products.append(profile); panels.push(profile) }
   const q = (id: string) => root.querySelector<HTMLElement>('#' + id)
@@ -123,7 +123,8 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
   const loadProfile = loader<Profile>('dpProfileStatus', '/api/sales/demand-profile', renderProfile, 'Demand profile')
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    const nav = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    const target = event.target as HTMLElement
+    const nav = target.closest?.('[data-sales-output-tab="growth"]') ? 'revenue' : target.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
     if (nav === 'revenue') loadStructure(); else if (nav === 'products') loadProfile()
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)

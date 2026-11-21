@@ -1,0 +1,131 @@
+{
+  "scope": {
+    "sector": "All",
+    "territory": "all"
+  },
+  "source": {
+    "file": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "view": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "analytical_scope": "itemized_product_sales",
+    "scope_note": "Itemized financial candidates. Contracts excluded; not complete company sales.",
+    "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+    "generated_at": "2026-10-28T19:26:46.700Z",
+    "system_of_record": "databricks",
+    "release": {
+      "fact_delta_version": 0,
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "area_mapping_sha256": null,
+      "product_master_sha256": "470afb59b6ef3f720c54c3d1bb27345ae1629665917b361c10362f8fb2d9f74c",
+      "publication_status": "CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE",
+      "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "source_audit_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+      "original_itemized": {
+        "batch_id": "original_fd95b9e3abab028c8e41",
+        "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "policy_version": "original_source_layers_v1_candidate_only",
+        "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "delta_version": 0,
+        "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+        "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+        "scope": "original_itemized_sales_contracts_excluded",
+        "complete_company_sales": false,
+        "contracts_excluded": true,
+        "financial_release_approved": false,
+        "unit_approval": false,
+        "forecast_approval": false,
+        "application_connection": "main_dashboard_candidate",
+        "note": "Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance."
+      },
+      "financial_scope": {
+        "id": "itemized",
+        "label": "Exclude Contracts",
+        "contracts_excluded": true,
+        "unreconciled": false,
+        "additivity": "unverified",
+        "complete_company_sales": false,
+        "financial_release_approved": false,
+        "product_analysis_scope": "itemized",
+        "area_analysis_scope": "itemized",
+        "diagnostic_analysis_scope": "itemized",
+        "model_scope": "itemized",
+        "record_count_semantics": "recorded_entries_not_unique_economic_transactions",
+        "dimension_policy": "contract_details_unavailable",
+        "source_tables": [
+          "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+        ],
+        "delta_version": 0,
+        "note": "Itemized financial candidates. Contracts excluded; not complete company sales."
+      }
+    },
+    "financial_scope": {
+      "id": "itemized",
+      "label": "Exclude Contracts",
+      "contracts_excluded": true,
+      "unreconciled": false,
+      "additivity": "unverified",
+      "complete_company_sales": false,
+      "financial_release_approved": false,
+      "product_analysis_scope": "itemized",
+      "area_analysis_scope": "itemized",
+      "diagnostic_analysis_scope": "itemized",
+      "model_scope": "itemized",
+      "record_count_semantics": "recorded_entries_not_unique_economic_transactions",
+      "dimension_policy": "contract_details_unavailable",
+      "source_tables": [
+        "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+      ],
+      "delta_version": 0,
+      "note": "Itemized financial candidates. Contracts excluded; not complete company sales."
+    },
+    "input_rows": 1799,
+    "included_rows": 1799,
+    "excluded": {},
+    "checksum_version": "planning_shortlist_release_scope_window_v1"
+  },
+  "products": [
+    {
+      "product": "SPEEDA",
+      "revenue": 19645000,
+      "quantity": null,
+      "observed_months": 7,
+      "revenue_share_pct": 11.958975246102098
+    },
+    {
+      "product": "SHARJVAX",
+      "revenue": 9879025,
+      "quantity": null,
+      "observed_months": 7,
+      "revenue_share_pct": 6.013897451291615
+    },
+    {
+      "product": "SEROALBUMIN",
+      "revenue": 8634183.36,
+      "quantity": null,
+      "observed_months": 4,
+      "revenue_share_pct": 5.256094938790869
+    },
+    {
+      "product": "SHARJVAX 1500IU/0.7ML",
+      "revenue": 4507250,
+      "quantity": null,
+      "observed_months": 2,
+      "revenue_share_pct": 2.7438071355557994
+    },
+    {
+      "product": "MONOWEL 1G IV",
+      "revenue": 3864000,
+      "quantity": null,
+      "observed_months": 2,
+      "revenue_share_pct": 2.3522260295718254
+    }
+  ],
+  "period_start": "2025-10",
+  "period_end": "2026-09",
+  "months_stale": 0,
+  "eligible_products": 1783,
+  "excluded_nonpositive_products": 16,
+  "shortlist_share_pct": 28.325000801312207,
+  "ranking_revenue": 164269927.78000006,
+  "territories": []
+}

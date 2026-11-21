@@ -1,0 +1,4 @@
+﻿criterion,log_positive_revenue_12m,winsorized_matched_net_growth,reviewed_disease_signal,weight,lambda_max,consistency_ratio
+log_positive_revenue_12m,1,2,4,0.5714285714285715,3.0,0.0
+winsorized_matched_net_growth,0.5,1,2,0.28571428571428564,3.0,0.0
+reviewed_disease_signal,0.25,0.5,1,0.14285714285714288,3.0,0.0

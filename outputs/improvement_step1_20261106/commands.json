@@ -1,0 +1,27 @@
+{
+  "gateway": [
+    "node",
+    "--import",
+    "tsx",
+    "src/server.ts"
+  ],
+  "frontend": [
+    "node",
+    "node_modules/next/dist/bin/next",
+    "dev"
+  ],
+  "playwright": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "e2e/overview-analytics-sections.spec.ts",
+    "e2e/graph-clarity.spec.ts",
+    "e2e/chart-initialization-contract.spec.ts",
+    "e2e/dashboard-filter-placement.spec.ts",
+    "e2e/forecast-validation.spec.ts",
+    "--workers=2",
+    "--reporter=list",
+    "--output=C:/Users/Adrian/projects/medshield-dss-migration-20261030/outputs/improvement_step1_20261106/test-results"
+  ],
+  "metrics_enabled": true
+}

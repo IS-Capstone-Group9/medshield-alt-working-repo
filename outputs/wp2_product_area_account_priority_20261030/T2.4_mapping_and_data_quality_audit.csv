@@ -1,0 +1,6 @@
+check,status,value,limitation,evidence_label,dataset_id,policy_version,assumption_ids
+signed_financial_conservation,PASS,638015351.530000,Itemized candidate; contracts excluded; not complete company sales,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,[]
+negative_financial_adjustments,RETAINED_SEPARATELY,-1622699.580000,Signed financial adjustments do not establish physical returned units,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,[]
+quantity_and_xyz,UNAVAILABLE,0 eligible captured quantities,No recorded_quantity is present; do not invent monthly quantity or unit conversion,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,[]
+derived_accounts,UNAVAILABLE,,No reviewed D2 mapping is supplied; no account Pareto or inactivity result,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,[]
+historical_mapping_capture,HISTORICAL_UNAPPROVED_CAPTURE,22,27 October capture predates later nine-label confirmation; no current mapping status or new territory allocation is inferred,Derived,e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,[]

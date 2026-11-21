@@ -1,0 +1,54 @@
+
+Running 9 tests using 1 worker
+
+(node:23228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\sales-intake.spec.ts:60:1 › correction preview replaces the scoped row set and exports only validated review controls (2.7s)
+  ok 2 [chromium] › e2e\sales-intake.spec.ts:96:1 › correction review rejects approval, raw fields, changed identity and inconsistent accounting; recovers after outage (1.5s)
+  ok 3 [chromium] › e2e\sales-intake.spec.ts:141:1 › correction inputs reject unasserted or identical candidates and pending source invalidation cannot restore preview (723ms)
+  x  4 [chromium] › e2e\sales-intake.spec.ts:166:1 › source invalidation clears review state without cancelling an explicit pending submission (5.5s)
+(node:1612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 [chromium] › e2e\sales-intake.spec.ts:190:1 › candidate submission, retry, status, reports and manual resume preserve publication boundary (1.9s)
+  ok 6 [chromium] › e2e\sales-intake.spec.ts:234:1 › unconfigured intake, invalid file, provider outage and malformed report clear results (771ms)
+  ok 7 [chromium] › e2e\sales-intake.spec.ts:270:1 › pending disposal cannot mutate or download and duplicate installation is cleaned up (426ms)
+  ok 8 [chromium] › e2e\sales-intake.spec.ts:287:34 › keyboard and layout at 1280px (572ms)
+  ok 9 [chromium] › e2e\sales-intake.spec.ts:287:34 › keyboard and layout at 390px (507ms)
+
+
+  1) [chromium] › e2e\sales-intake.spec.ts:166:1 › source invalidation clears review state without cancelling an explicit pending submission 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: getByRole('button', { name: 'Download correction review JSON' })
+    Expected: disabled
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeDisabled" with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Download correction review JSON' })
+
+
+      185 |   await expect(page.getByLabel('Candidate ID', { exact: true })).toHaveValue(candidate)
+      186 |   await expect(page.locator('[data-intake-feedback]')).toContainText('Candidate queued')
+    > 187 |   await expect(page.getByRole('button', { name: 'Download correction review JSON' })).toBeDisabled()
+          |                                                                                       ^
+      188 | })
+      189 |
+      190 | test('candidate submission, retry, status, reports and manual resume preserve publication boundary', async ({ page }) => {
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sales-intake.spec.ts:187:87
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\sales-intake-source-invali-f1cbf-explicit-pending-submission-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\sales-intake-source-invali-f1cbf-explicit-pending-submission-chromium\error-context.md
+
+  1 failed
+    [chromium] › e2e\sales-intake.spec.ts:166:1 › source invalidation clears review state without cancelling an explicit pending submission 
+  8 passed (24.3s)

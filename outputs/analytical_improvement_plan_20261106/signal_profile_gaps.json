@@ -1,0 +1,258 @@
+{
+ "evidence_class": "retrospective reconciliation; stated totals unverified; overlap unverified; no model fitted",
+ "reconciliation": [
+  {
+   "workbook": "2017",
+   "stated": null,
+   "kept_all_candidates": 10211167.35,
+   "itemized_eligible": 10211167.35,
+   "contract": 0.0,
+   "identity_review_rows": 3799,
+   "identity_review_net": 69841999.71,
+   "possible_duplicate_rows": 2,
+   "possible_duplicate_net": 704.0,
+   "other_withheld_net": 1869249.5,
+   "residual": null,
+   "itemized_share_of_stated": null
+  },
+  {
+   "workbook": "2018",
+   "stated": 36965969.86,
+   "kept_all_candidates": 36962473.9,
+   "itemized_eligible": 36962473.9,
+   "contract": 0.0,
+   "identity_review_rows": 0,
+   "identity_review_net": 0.0,
+   "possible_duplicate_rows": 10,
+   "possible_duplicate_net": 3496.0,
+   "other_withheld_net": 0.0,
+   "residual": -0.04,
+   "itemized_share_of_stated": 0.999905427613201
+  },
+  {
+   "workbook": "2019",
+   "stated": 104602158.39,
+   "kept_all_candidates": 77199521.86,
+   "itemized_eligible": 77199521.86,
+   "contract": 0.0,
+   "identity_review_rows": 1,
+   "identity_review_net": 510.0,
+   "possible_duplicate_rows": 22,
+   "possible_duplicate_net": 63734.0,
+   "other_withheld_net": 27338392.61,
+   "residual": -0.08,
+   "itemized_share_of_stated": 0.7380299130364818
+  },
+  {
+   "workbook": "2020",
+   "stated": 63606401.43,
+   "kept_all_candidates": 63593274.63,
+   "itemized_eligible": 53079522.63,
+   "contract": 10513752.0,
+   "identity_review_rows": 0,
+   "identity_review_net": 0.0,
+   "possible_duplicate_rows": 7,
+   "possible_duplicate_net": 13126.8,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.8344996955756879
+  },
+  {
+   "workbook": "2021",
+   "stated": 78185569.26,
+   "kept_all_candidates": 77860206.26,
+   "itemized_eligible": 77860206.26,
+   "contract": 0.0,
+   "identity_review_rows": 0,
+   "identity_review_net": 0.0,
+   "possible_duplicate_rows": 8,
+   "possible_duplicate_net": 325363.0,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.9958385798929463
+  },
+  {
+   "workbook": "2022",
+   "stated": 63416924.68,
+   "kept_all_candidates": 63234990.04,
+   "itemized_eligible": 63234990.04,
+   "contract": 0.0,
+   "identity_review_rows": 19,
+   "identity_review_net": 1250.0,
+   "possible_duplicate_rows": 27,
+   "possible_duplicate_net": 180684.64,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.9971311343002197
+  },
+  {
+   "workbook": "2023",
+   "stated": 74877055.93,
+   "kept_all_candidates": 62228966.85,
+   "itemized_eligible": 62228966.85,
+   "contract": 0.0,
+   "identity_review_rows": 502,
+   "identity_review_net": 12639557.08,
+   "possible_duplicate_rows": 6,
+   "possible_duplicate_net": 8532.0,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.8310819125711317
+  },
+  {
+   "workbook": "2024",
+   "stated": 58731059.63,
+   "kept_all_candidates": 50259319.88,
+   "itemized_eligible": 28468701.72,
+   "contract": 21790618.16,
+   "identity_review_rows": 108,
+   "identity_review_net": 8452019.75,
+   "possible_duplicate_rows": 5,
+   "possible_duplicate_net": 19720.0,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.48472991802548887
+  },
+  {
+   "workbook": "2025",
+   "stated": 185396821.04,
+   "kept_all_candidates": 173707025.29,
+   "itemized_eligible": 88350162.25,
+   "contract": 85356863.04,
+   "identity_review_rows": 107,
+   "identity_review_net": 11212854.75,
+   "possible_duplicate_rows": 36,
+   "possible_duplicate_net": 476941.0,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.47654626306099473
+  },
+  {
+   "workbook": "2026",
+   "stated": 142597413.2,
+   "kept_all_candidates": 141110714.42,
+   "itemized_eligible": 140419638.67,
+   "contract": 669016.75,
+   "identity_review_rows": 29,
+   "identity_review_net": 306993.0,
+   "possible_duplicate_rows": 48,
+   "possible_duplicate_net": 1179705.78,
+   "other_withheld_net": 0.0,
+   "residual": 0.0,
+   "itemized_share_of_stated": 0.9847278118085806
+  }
+ ],
+ "identity_review_profile": {
+  "2023": {
+   "no_product": 438
+  },
+  "2024": {
+   "no_product": 106
+  },
+  "2025": {
+   "no_product": 107
+  },
+  "2026": {
+   "no_date": 23
+  }
+ },
+ "identity_review_by_missing_field": {
+  "no_product": 32304431.58,
+  "no_date": 306993.0
+ },
+ "identity_review_top_areas": {
+  "GOVERNMENT": 31213570.08,
+  "HOSPITAL": 1328054.5,
+  "MARINDUQUE": 69800.0,
+  "ADMIN": 0.0
+ },
+ "identity_review_row_count": 674,
+ "identity_review_largest_values": [
+  7972500.0,
+  2595995.0,
+  2595995.0,
+  1307110.0,
+  1233325.0
+ ],
+ "identity_review_rows_at_least_500k": 8,
+ "series_consistency_sensitivity": {
+  "all_cases": {
+   "itemized": {
+    "cases": 57,
+    "wape": 0.4967293558729571,
+    "bias": -0.10763036170167181
+   },
+   "all_recorded_rows": {
+    "cases": 57,
+    "wape": 0.532611876483418,
+    "bias": -0.07878454752644252
+   }
+  },
+  "targets_2022_2024": {
+   "itemized": {
+    "cases": 36,
+    "wape": 0.6145983638513863,
+    "bias": 0.13809558816359177
+   },
+   "all_recorded_rows": {
+    "cases": 36,
+    "wape": 0.7055812584005093,
+    "bias": 0.003113633856680984
+   }
+  },
+  "targets_2025": {
+   "itemized": {
+    "cases": 12,
+    "wape": 0.45313303896843055,
+    "bias": -0.2664908650221633
+   },
+   "all_recorded_rows": {
+    "cases": 12,
+    "wape": 0.4165810327856593,
+    "bias": -0.22161517999230052
+   }
+  },
+  "targets_2026": {
+   "itemized": {
+    "cases": 9,
+    "wape": 0.3948562640952846,
+    "bias": -0.2770669659563298
+   },
+   "all_recorded_rows": {
+    "cases": 9,
+    "wape": 0.4434437026330246,
+    "bias": -0.0054898990006712195
+   }
+  }
+ },
+ "yearly_series": {
+  "2020": {
+   "itemized": 53079522.63,
+   "all_recorded": 63593274.629999995
+  },
+  "2021": {
+   "itemized": 77860206.26,
+   "all_recorded": 77860206.26
+  },
+  "2022": {
+   "itemized": 63234990.04,
+   "all_recorded": 63234990.04
+  },
+  "2023": {
+   "itemized": 62228966.85,
+   "all_recorded": 74868523.93
+  },
+  "2024": {
+   "itemized": 28468701.72,
+   "all_recorded": 58711339.63
+  },
+  "2025": {
+   "itemized": 88570398.25000001,
+   "all_recorded": 185140116.04000002
+  },
+  "2026": {
+   "itemized": 140199402.67,
+   "all_recorded": 140868419.42
+  }
+ }
+}

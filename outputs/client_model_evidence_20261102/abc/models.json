@@ -1,0 +1,178 @@
+{
+  "development": {
+    "model_id": "hierarchical_transition_sqrt_balance_v1",
+    "through_year": 2023,
+    "samples": 2314,
+    "training_identity_sha256": "0055d0f8f1e55ebd0cf4132b7e89f45c8b242c0eb5cf654f812e2362e8ec30e4",
+    "global_counts": {
+      "A": 403,
+      "B": 603,
+      "C": 1308
+    },
+    "prior_counts": {
+      "A": {
+        "A": 131,
+        "B": 42,
+        "C": 31
+      },
+      "B": {
+        "A": 41,
+        "B": 99,
+        "C": 87
+      },
+      "C": {
+        "A": 25,
+        "B": 92,
+        "C": 244
+      },
+      "unavailable": {
+        "A": 206,
+        "B": 370,
+        "C": 946
+      }
+    },
+    "cell_counts": {
+      "A|low_history_1_to_6_observed_months": {
+        "A": 55,
+        "B": 17,
+        "C": 27
+      },
+      "A|more_than_6_observed_months": {
+        "A": 76,
+        "B": 25,
+        "C": 4
+      },
+      "B|low_history_1_to_6_observed_months": {
+        "A": 30,
+        "B": 68,
+        "C": 75
+      },
+      "B|more_than_6_observed_months": {
+        "A": 11,
+        "B": 31,
+        "C": 12
+      },
+      "C|low_history_1_to_6_observed_months": {
+        "A": 25,
+        "B": 88,
+        "C": 239
+      },
+      "C|more_than_6_observed_months": {
+        "A": 0,
+        "B": 4,
+        "C": 5
+      },
+      "unavailable|low_history_1_to_6_observed_months": {
+        "A": 1,
+        "B": 1,
+        "C": 5
+      },
+      "unavailable|no_prior_observation": {
+        "A": 205,
+        "B": 369,
+        "C": 940
+      },
+      "unavailable|prior_ineligible_only": {
+        "A": 0,
+        "B": 0,
+        "C": 1
+      }
+    },
+    "class_weights": {
+      "A": 1.3834661161819815,
+      "B": 1.130999450385232,
+      "C": 0.7679221205840896
+    },
+    "pseudocount": 0.5,
+    "shrinkage": 10.0,
+    "probabilities_calibrated": false
+  },
+  "refit": {
+    "model_id": "hierarchical_transition_sqrt_balance_v1",
+    "through_year": 2024,
+    "samples": 2742,
+    "training_identity_sha256": "b9ad0d213cccd519618a178c3cfaa871154ccd4250a5c1f733f1bf45055f59a8",
+    "global_counts": {
+      "A": 481,
+      "B": 699,
+      "C": 1562
+    },
+    "prior_counts": {
+      "A": {
+        "A": 161,
+        "B": 54,
+        "C": 41
+      },
+      "B": {
+        "A": 59,
+        "B": 120,
+        "C": 101
+      },
+      "C": {
+        "A": 29,
+        "B": 102,
+        "C": 315
+      },
+      "unavailable": {
+        "A": 232,
+        "B": 423,
+        "C": 1105
+      }
+    },
+    "cell_counts": {
+      "A|low_history_1_to_6_observed_months": {
+        "A": 73,
+        "B": 29,
+        "C": 36
+      },
+      "A|more_than_6_observed_months": {
+        "A": 88,
+        "B": 25,
+        "C": 5
+      },
+      "B|low_history_1_to_6_observed_months": {
+        "A": 47,
+        "B": 89,
+        "C": 89
+      },
+      "B|more_than_6_observed_months": {
+        "A": 12,
+        "B": 31,
+        "C": 12
+      },
+      "C|low_history_1_to_6_observed_months": {
+        "A": 29,
+        "B": 98,
+        "C": 310
+      },
+      "C|more_than_6_observed_months": {
+        "A": 0,
+        "B": 4,
+        "C": 5
+      },
+      "unavailable|low_history_1_to_6_observed_months": {
+        "A": 1,
+        "B": 1,
+        "C": 5
+      },
+      "unavailable|no_prior_observation": {
+        "A": 230,
+        "B": 422,
+        "C": 1096
+      },
+      "unavailable|prior_ineligible_only": {
+        "A": 1,
+        "B": 0,
+        "C": 4
+      }
+    },
+    "class_weights": {
+      "A": 1.3784802864777936,
+      "B": 1.143495631986393,
+      "C": 0.7649491794355218
+    },
+    "pseudocount": 0.5,
+    "shrinkage": 10.0,
+    "probabilities_calibrated": false
+  }
+}

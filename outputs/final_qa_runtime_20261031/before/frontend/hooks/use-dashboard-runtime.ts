@@ -1,0 +1,240 @@
+import { installRegionalForecastResearch } from '@/services/api/regional-forecast-research'
+import { installStlPanel } from '@/services/api/stl-panel'
+import { installSo1Panel } from '@/services/api/so1-panel'
+import { installHistoricalComparisonPanel } from '@/services/api/historical-comparison-panel'
+import { installCurrentResearchPanel } from '@/services/api/current-research-panel'
+import { installTournamentResearch } from '@/services/api/tournament-research'
+import { installAbcResearch } from '@/services/api/abc-research-panel'
+import { installUnitResearchPanel } from '@/services/api/unit-research-panel'
+import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
+import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
+import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
+import { installPlanningDrafts } from '@/services/api/planning-drafts'
+import { installOperatingInputReview } from '@/services/api/operating-input-review'
+import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
+import { installSalesOutputSections } from '@/services/api/sales-output-sections'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import Chart from 'chart.js/auto'
+import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
+import {
+  DASHBOARD_GLOBAL_HANDLERS,
+  getExecutableDashboardScript,
+  runDashboardScript,
+  ListenerRecord,
+} from '@/services/api/dashboard-engine'
+import { enhanceDashboardContent } from '@/services/api/dashboard-enhancements'
+import { installDashboardEnhancements } from '@/services/api/dashboard-enhancement-listeners'
+import {
+  refreshDashboardFromGateway,
+  resetDashboardDeferredLoads,
+} from '@/services/api/dashboard-interactions'
+import { hydrateSidebarAccountCard } from '@/lib/sidebar-account-card'
+import type { User } from '@/lib/auth-tokens'
+import { ApiRequestError, authenticatedJson } from '@/services/api/api-client'
+import { installOverviewSectorComparison } from '@/services/api/overview-sector-comparison'
+
+export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | null) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null)
+  const logoutInFlight = useRef(false)
+  const logout = useEffectEvent(() => onLogout())
+  const installRuntimeEnhancements = useEffectEvent((root: HTMLElement, activeListeners: ListenerRecord[]) => {
+    installDashboardEnhancements(root, activeListeners, user)
+  })
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    const handleLogout = () => {
+      if (logoutInFlight.current) return
+      logoutInFlight.current = true
+      void logout().finally(() => { logoutInFlight.current = false })
+    }
+
+    let disposeStl = () => {}
+    let disposeSo1 = () => {}
+    let disposeHistorical = () => {}
+    let disposeCurrentResearch = () => {}
+    let disposeRollingResearch = () => {}
+    let disposeTournamentResearch = () => {}
+    let disposeRegionalForecastResearch = () => {}
+    let disposeAbcResearch = () => {}
+    let disposeUnitResearch = () => {}
+    let disposeRegionalSales = () => {}
+    let disposeDecisionBoard = () => {}
+    let disposeAreaPriority = () => {}
+    let disposePlanningDrafts = () => {}
+    let disposeOperatingInputs = () => {}
+    let disposeDiagnostics = () => {}
+    let disposeOverviewComparison = () => {}
+    let disposed = false
+    let activeListeners: ListenerRecord[] = []
+    const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
+    const destroyRootCharts = () => {
+      root.querySelectorAll<HTMLCanvasElement>('canvas').forEach((canvas) => {
+        ChartConstructor.getChart(canvas)?.destroy()
+      })
+    }
+
+    root.dataset.sourceState = 'loading'
+    root.setAttribute('aria-busy', 'true')
+    root.style.visibility = 'visible'
+    resetDashboardDeferredLoads()
+
+    const showDatabricksUnavailable = (error?: unknown) => {
+      if (disposed) return
+      const authenticationUnavailable = error instanceof ApiRequestError && error.code === 'AUTHENTICATION_UNAVAILABLE'
+      root.dataset.sourceState = 'unavailable'
+      root.removeAttribute('aria-busy')
+      root.style.visibility = 'visible'
+      destroyRootCharts()
+      root.innerHTML = `
+        <main role="alert" style="max-width:760px;margin:10vh auto;padding:32px;border:1px solid #d9e2e8;border-radius:14px;background:#fff;color:#12384e;font-family:Arial,sans-serif">
+          <h1 style="margin:0 0 12px;font-size:24px">${authenticationUnavailable ? 'Authentication service is unavailable' : 'Databricks data is unavailable'}</h1>
+          <p style="margin:0;line-height:1.6">${authenticationUnavailable ? 'Your session could not be verified. Charts and values are unavailable.' : 'Source data could not be loaded. Charts and values are unavailable.'} Reload this page to retry, or contact the administrator if the problem continues.</p>
+          <button type="button" style="margin-top:20px;padding:10px 18px;cursor:pointer">Retry loading dashboard</button>
+        </main>`
+      root.querySelector('button')?.addEventListener('click', () => window.location.reload(), { once: true })
+    }
+
+    const styleEl = document.createElement('style')
+    styleEl.id = 'medshield-dashboard-styles'
+    styleEl.textContent = MEDSHIELD_STYLE
+    document.head.appendChild(styleEl)
+
+    // Provide immediate synchronous showPage handler before DOM markup injection
+    ;(window as any).showPage = (window as any).showPage || function(name: string, el?: HTMLElement) {
+      document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'))
+      const target = document.getElementById('page-' + name)
+      if (target) target.classList.add('active')
+      document.querySelectorAll('.nav-item').forEach((n) => n.classList.remove('active'))
+      if (el) el.classList.add('active')
+    }
+
+    // Ensure robust Chart constructor resolution
+    ;(window as any).Chart = (window as any).Chart || ChartConstructor
+
+    root.innerHTML = MEDSHIELD_MARKUP
+    enhanceDashboardContent(root)
+
+    const loadingOverlay = document.createElement('div')
+    loadingOverlay.className = 'dashboard-loading-overlay'
+    loadingOverlay.setAttribute('role', 'status')
+    loadingOverlay.setAttribute('aria-live', 'polite')
+    loadingOverlay.innerHTML = `
+      <div class="dashboard-loading-card">
+        <svg class="dashboard-loading-spinner" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle class="dashboard-loading-spinner-track" cx="24" cy="24" r="19" />
+          <path class="dashboard-loading-spinner-arc" d="M24 5a19 19 0 0 1 19 19" />
+        </svg>
+        <strong class="dashboard-loading-title">Loading MedShield</strong>
+      </div>`
+    root.appendChild(loadingOverlay)
+
+    // Yield one frame so the loading shell paints before the legacy dashboard
+    // runtime parses and initializes its chart registry.
+    new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
+      .then(() => {
+        if (disposed) return []
+        return runDashboardScript(getExecutableDashboardScript())
+      })
+      .then((listeners) => {
+        activeListeners = listeners
+        if (disposed) {
+          for (const { target, type, listener, options } of activeListeners) {
+            target.removeEventListener(type, listener, options)
+          }
+          return
+        }
+        
+        installRuntimeEnhancements(root, activeListeners)
+        disposeDiagnostics = installDiagnosticPanel(root)
+        disposeOverviewComparison = installOverviewSectorComparison(root)
+        installSalesOutputSections(root)
+        disposeSo1 = installSo1Panel(root)
+        disposeRegionalSales = installRegionalSalesPanel(root)
+        disposeDecisionBoard = installRegionalDecisionBoard(root)
+        disposeAreaPriority = installAreaPriorityPanel(root)
+        disposeHistorical = installHistoricalComparisonPanel(root)
+        disposeCurrentResearch = installCurrentResearchPanel(root)
+        disposeRollingResearch = installCurrentResearchPanel(root,{rolling:true})
+        disposeTournamentResearch = installTournamentResearch(root)
+        disposeRegionalForecastResearch = installRegionalForecastResearch(root)
+        disposeAbcResearch = installAbcResearch(root)
+        disposeUnitResearch = installUnitResearchPanel(root)
+        disposePlanningDrafts = installPlanningDrafts(root)
+        disposeOperatingInputs = installOperatingInputReview(root,body=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),body=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))
+
+        void refreshDashboardFromGateway()
+          .then(() => {
+            if (disposed) return
+            root.dataset.sourceState = 'ready'
+            root.removeAttribute('aria-busy')
+            root.style.visibility = 'visible'
+            loadingOverlay.remove()
+            disposeStl = installStlPanel(root)
+          })
+          .catch((error) => {
+            if (error instanceof ApiRequestError) console.warn('Dashboard request unavailable:', error.message)
+            else console.error('Live Databricks dashboard load failed:', error)
+            showDatabricksUnavailable(error)
+          })
+
+        // Bind logout click
+        const logoutBtn = root.querySelector('#sidebarLogoutBtn')
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', handleLogout)
+          activeListeners.push({ target: logoutBtn, type: 'click', listener: handleLogout })
+        }
+      })
+      .catch((error) => {
+        console.error('Failed to initialize the MedShield dashboard runtime:', error)
+        showDatabricksUnavailable()
+      })
+
+    return () => {
+      disposed = true
+      resetDashboardDeferredLoads()
+      disposeStl()
+      disposeSo1()
+      disposeRegionalSales()
+      disposeDecisionBoard()
+      disposeAreaPriority()
+      disposeHistorical()
+      disposeCurrentResearch()
+      disposeRollingResearch()
+      disposeTournamentResearch()
+      disposeRegionalForecastResearch()
+      disposeAbcResearch()
+      disposeUnitResearch()
+      disposePlanningDrafts()
+      disposeOperatingInputs()
+      disposeDiagnostics()
+      disposeOverviewComparison()
+      setPortalContainer(null)
+      for (const { target, type, listener, options } of activeListeners) {
+        target.removeEventListener(type, listener, options)
+      }
+      // Legacy charts belong to this mount, too. Removing their canvases alone
+      // leaves Chart.js instances and responsive listeners alive across remounts.
+      destroyRootCharts()
+      root.innerHTML = ''
+      document.getElementById('medshield-dashboard-styles')?.remove()
+      
+      for (const name of DASHBOARD_GLOBAL_HANDLERS) {
+        delete (window as any)[name]
+      }
+      delete (window as any).__medshieldAuditInstalled
+      delete root.dataset.enhancementsInstalled
+      document.body.classList.remove('nav-collapsed', 'nav-hidden', 'nav-open')
+      delete document.body.dataset.navState
+    }
+  }, [])
+
+  useEffect(() => {
+    if (rootRef.current) hydrateSidebarAccountCard(rootRef.current, user)
+  }, [user])
+
+  return { rootRef, portalContainer }
+}

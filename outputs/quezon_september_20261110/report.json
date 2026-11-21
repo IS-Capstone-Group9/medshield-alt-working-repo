@@ -1,0 +1,85 @@
+{
+  "scope": {
+    "area": "QUEZON",
+    "years": [
+      2025,
+      2026
+    ],
+    "months": [
+      9
+    ],
+    "contracts_excluded": true,
+    "unit": "PHP"
+  },
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "years": {
+    "2025": {
+      "records": 54,
+      "net_eligible_records": 54,
+      "margin_eligible_records": 53,
+      "unreviewed_records": 0,
+      "negative_net_records": 0,
+      "net_sales_php": "309424.000000",
+      "gross_profit_php": "190241.080000",
+      "margin_revenue_basis_php": "300224.000000",
+      "positive_net_php": "309424.000000",
+      "negative_net_php": "0.000000",
+      "held_records": 0,
+      "gross_margin_pct": "63.366380"
+    },
+    "2026": {
+      "records": 48,
+      "net_eligible_records": 48,
+      "margin_eligible_records": 48,
+      "unreviewed_records": 48,
+      "negative_net_records": 0,
+      "net_sales_php": "212303.090000",
+      "gross_profit_php": "126902.470000",
+      "margin_revenue_basis_php": "212303.090000",
+      "positive_net_php": "212303.090000",
+      "negative_net_php": "0.000000",
+      "held_records": 0,
+      "gross_margin_pct": "59.774198"
+    }
+  },
+  "net_delta_php": "-97120.910000",
+  "yoy_pct": "-31.387646",
+  "gross_margin_change_pp": "-3.592182",
+  "bridges": {
+    "product-drivers": {
+      "positive_php": "212303.090000",
+      "negative_php": "-309424.000000",
+      "rows": 66
+    },
+    "delivery-drivers": {
+      "positive_php": "212303.090000",
+      "negative_php": "-309424.000000",
+      "rows": 70
+    }
+  },
+  "earlier_2026_warehouse_rows": {
+    "records": 535,
+    "net_eligible_records": 535,
+    "margin_eligible_records": 506,
+    "unreviewed_records": 535,
+    "negative_net_records": 0,
+    "net_sales_php": "3964571.120000",
+    "gross_profit_php": "2052241.500000",
+    "margin_revenue_basis_php": "3357574.400000",
+    "positive_net_php": "3964571.120000",
+    "negative_net_php": "0.000000"
+  },
+  "capture_sha256": "2a5af832398f489325b2a90bb62f9d896045d99a3b6ad3129afcec2b8851ee89"
+}

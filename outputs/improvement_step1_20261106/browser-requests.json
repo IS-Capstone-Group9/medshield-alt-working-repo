@@ -1,0 +1,15 @@
+[
+  {
+    "path": "/api/financial/dashboard",
+    "started": 132014.5015,
+    "status": 200,
+    "elapsed_ms": 3820
+  },
+  {
+    "path": "/api/sales/diagnostics",
+    "started": 132223.935,
+    "status": null,
+    "failure": "net::ERR_ABORTED",
+    "elapsed_ms": 3910
+  }
+]

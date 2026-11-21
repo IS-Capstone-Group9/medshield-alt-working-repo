@@ -1,0 +1,8 @@
+{
+  "status": "PASS_BOUNDED_UNIT_PILOT_ARITHMETIC",
+  "checks": 191608,
+  "runs_per_policy_cell": 1000,
+  "policy_runs": 27000,
+  "real_company_inventory_outcome": false,
+  "source": "retained_Gold_and_scoped_user_unit_confirmation"
+}

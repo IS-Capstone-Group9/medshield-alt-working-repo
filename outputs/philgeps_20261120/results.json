@@ -1,0 +1,184 @@
+{
+  "rules_sha256": "95a077b3dec7854c8ec08f2108337a0f6be4305046743ddddf93c99436e31b7a",
+  "months": [
+    "2024-02",
+    "2025-08"
+  ],
+  "awards_used": 804,
+  "monthly": {
+    "2024-02": {
+      "awards_php": 10022370.91,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-03": {
+      "awards_php": 23127567.29,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-04": {
+      "awards_php": 59597788.25,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-05": {
+      "awards_php": 65409948.580000006,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-06": {
+      "awards_php": 23616190.86,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-07": {
+      "awards_php": 41848736.56,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-08": {
+      "awards_php": 19316390.55,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-09": {
+      "awards_php": 51165013.730000004,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-10": {
+      "awards_php": 18631079.380000003,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-11": {
+      "awards_php": 40184741.599999994,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-12": {
+      "awards_php": 48468783.92000001,
+      "medshield_large_government_php": 1790639.4
+    },
+    "2025-01": {
+      "awards_php": 0.0,
+      "medshield_large_government_php": 803889.4
+    },
+    "2025-02": {
+      "awards_php": 32081517.94,
+      "medshield_large_government_php": 4524152.32
+    },
+    "2025-03": {
+      "awards_php": 27340915.85,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-04": {
+      "awards_php": 10834816.95,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-05": {
+      "awards_php": 17115156.73,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-06": {
+      "awards_php": 15370487.62,
+      "medshield_large_government_php": 4456008.9
+    },
+    "2025-07": {
+      "awards_php": 11316949.8,
+      "medshield_large_government_php": 1072249.0
+    },
+    "2025-08": {
+      "awards_php": 6169536.3100000005,
+      "medshield_large_government_php": 1650000.0
+    }
+  },
+  "primary_differences_government": [
+    {
+      "lag_months": 0,
+      "n": 18,
+      "rho": 0.313406835252216,
+      "p_one_sided": 0.101989801019898,
+      "p_holm": 0.407959204079592
+    },
+    {
+      "lag_months": 1,
+      "n": 18,
+      "rho": -0.25944515771910265,
+      "p_one_sided": 0.8572142785721428,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 2,
+      "n": 18,
+      "rho": -0.0474081187450254,
+      "p_one_sided": 0.5706429357064293,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 3,
+      "n": 18,
+      "rho": 0.21813122864335305,
+      "p_one_sided": 0.19338066193380662,
+      "p_holm": 0.5801419858014198
+    }
+  ],
+  "PASS": false,
+  "levels_government": [
+    {
+      "lag_months": 0,
+      "n": 19,
+      "rho": -0.261548251364149,
+      "p_one_sided": 0.8674132586741325,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 1,
+      "n": 19,
+      "rho": -0.4591100937097606,
+      "p_one_sided": 0.9788021197880212,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 2,
+      "n": 19,
+      "rho": -0.19458970859221641,
+      "p_one_sided": 0.7955204479552045,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 3,
+      "n": 19,
+      "rho": -0.09373998802374083,
+      "p_one_sided": 0.6468353164683531,
+      "p_holm": 1.0
+    }
+  ],
+  "differences_government_hospital": [
+    {
+      "lag_months": 0,
+      "n": 18,
+      "rho": -0.08655319374580309,
+      "p_one_sided": 0.6333366663333667,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 1,
+      "n": 18,
+      "rho": -0.2002101619331794,
+      "p_one_sided": 0.7923207679232077,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 2,
+      "n": 18,
+      "rho": 0.12099301990109881,
+      "p_one_sided": 0.3050694930506949,
+      "p_holm": 0.9152084791520847
+    },
+    {
+      "lag_months": 3,
+      "n": 18,
+      "rho": 0.2178627032716312,
+      "p_one_sided": 0.19288071192880712,
+      "p_holm": 0.7715228477152285
+    }
+  ],
+  "warning_hit_rate": {
+    "large_delivery_months": 19,
+    "preceded_by_high_award_months": 13,
+    "share_pct": 68.42105263157895,
+    "base_share_all_months_pct": 68.42105263157895
+  },
+  "forecast_input_approved": false
+}

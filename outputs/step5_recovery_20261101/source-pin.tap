@@ -1,0 +1,15 @@
+TAP version 13
+# Subtest: concurrent requests pin one fact version and all detail reads use it
+ok 1 - concurrent requests pin one fact version and all detail reads use it
+  ---
+  duration_ms: 41.1097
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 626.4413

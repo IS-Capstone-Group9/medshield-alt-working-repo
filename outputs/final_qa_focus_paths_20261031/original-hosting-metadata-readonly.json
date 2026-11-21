@@ -1,0 +1,6 @@
+{
+  "scope": "read-only named hosting metadata and remote in explicitly preserved original checkout; no writes or recursive cache/config copy",
+  "linkage": [],
+  "original_remote_without_credentials": "https://github.com/IS-Capstone-Group9/medshield.git",
+  "remote_read_exit": 0
+}

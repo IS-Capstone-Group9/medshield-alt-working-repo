@@ -1,0 +1,11 @@
+{
+  "status": "PASS_PROPOSED_LOT_COMPARISON_MODEL",
+  "grid_cases": 162,
+  "invalid_cases_rejected": 10,
+  "baseline_unchanged": true,
+  "late_and_short_life_cases": true,
+  "individual_effects_nonadditive": true,
+  "outside_horizon_disclosed": true,
+  "authority_flags_false": true,
+  "input_not_mutated": true
+}

@@ -1,0 +1,136 @@
+{
+  "checked_at": "2026-11-10T12:26:01.327969+08:00",
+  "base_revision": "d32df954456ecb58a8f9db5a48d9b167ef153d35",
+  "review_mode": "same-agent self-review with separate standard-library calculations",
+  "verification_status": "pass",
+  "test_command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "services.tests.test_model_assessment",
+    "services.tests.test_measurement_contract",
+    "services.tests.test_rolling_accuracy",
+    "services.tests.test_accuracy_improvement",
+    "services.tests.test_company_php_forward",
+    "services.tests.test_company_php_snapshot",
+    "services.tests.test_company_php_preflight",
+    "services.tests.test_unit_prospective_score",
+    "services.tests.test_unit_accuracy_evidence",
+    "services.tests.test_volatility_intervals",
+    "services.tests.test_abc_rank_policy",
+    "-q"
+  ],
+  "tests_passed": 86,
+  "independent_verification": {
+    "status": "pass",
+    "registration_sha256": "71a9b62023331c534cc749756765aa9f5925958fa7098921472d43883c585e65",
+    "paired_rows": 5123,
+    "checked_groups": 79,
+    "metric_checks": 5393,
+    "gold_control": {
+      "source_months": 107,
+      "source_records": 40171,
+      "eligible_records": 39286,
+      "net_php": "638015351.530000",
+      "training_months": {
+        "company": 81,
+        "BATANGAS": 81,
+        "QUEZON": 76
+      }
+    }
+  },
+  "independent_candidate_prediction_checks": {
+    "status": "pass",
+    "count": 293,
+    "absolute_tolerance_php": "0.000001",
+    "method": "Decimal reconstruction from pinned monthly Gold, using history at each origin"
+  },
+  "live_gold_recheck": {
+    "checked_at": "2026-11-10 04:25:04 UTC",
+    "sql": "SELECT COUNT(*) AS records, COUNT_IF(is_net_sales_technically_eligible) AS eligible, COUNT_IF(is_net_sales_technically_eligible AND net_sales IS NULL) AS invalid_eligible_net, COUNT_IF(dataset_id IS NULL OR policy_version IS NULL OR date_delivered IS NULL) AS invalid_identity_or_date, COUNT(DISTINCT DATE_FORMAT(date_delivered,'yyyy-MM')) AS months, CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net_php, MIN(dataset_id) AS dataset_id_min, MAX(dataset_id) AS dataset_id_max, MIN(policy_version) AS policy_min, MAX(policy_version) AS policy_max, DATE_FORMAT(MAX(date_delivered),'yyyy-MM') AS last_observed_month FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0 WHERE record_kind='itemized_sale'",
+    "ok": true,
+    "rows": [
+      {
+        "records": "40171",
+        "eligible": "39286",
+        "invalid_eligible_net": "0",
+        "invalid_identity_or_date": "0",
+        "months": "107",
+        "net_php": "638015351.530000",
+        "dataset_id_min": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "dataset_id_max": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "policy_min": "original_source_layers_v1_candidate_only",
+        "policy_max": "original_source_layers_v1_candidate_only",
+        "last_observed_month": "2026-09"
+      }
+    ]
+  },
+  "verifier_failure_probes": [
+    "altered forecast metric",
+    "missing reference prediction",
+    "duplicate case",
+    "feature timestamp after issue",
+    "changed Gold receipt"
+  ],
+  "failure_probes_rejected": 5,
+  "frozen_files_match": 16,
+  "second_run_refused_without_result_changes": true,
+  "prospective_draft_checks": "Parent protocol hashes, draft digest and maturity dates passed",
+  "live_clock_preflight": {
+    "checked_at": "2026-11-10T12:26:01.587723+08:00",
+    "forecast_scope": "original_itemized_sales_contracts_excluded",
+    "schedule": {
+      "issue_window_open_now": false,
+      "next_eligible_issue_month": "2026-12",
+      "required_history_end": "2026-11",
+      "one_month_target": "2027-01",
+      "one_month_source_relative_lead": 2,
+      "eligible_days": [
+        1,
+        2,
+        3
+      ]
+    },
+    "sales_snapshot": {
+      "status": "NOT_SUPPLIED"
+    },
+    "order_archive": {
+      "status": "NOT_SUPPLIED",
+      "confirmed_target_orders": null
+    },
+    "forecast_issued": false,
+    "independently_attested": false,
+    "accuracy_measured": false
+  },
+  "chart_checks": {
+    "rounded_values": 10,
+    "bar_widths": 10,
+    "target_marker_percent": 15,
+    "sha256": "a57f18dc83ce7149185e476dd7b665b17c36956ad4950964f1eff4103535b364",
+    "host_render_checked": false
+  },
+  "target_status": {
+    "historical_absolute_wape_below_15": "not met",
+    "prospective_improvement": "not yet verifiable",
+    "forecast_cells_under_15": 0,
+    "forecast_cells": 55
+  },
+  "limits": [
+    "Previously inspected outcomes only. Zero prospective cases.",
+    "No external feature join or measured operational outcomes.",
+    "Bootstrap uses registered shared helpers. Deterministic metrics and forecast predictions were recomputed separately.",
+    "Addenda are review drafts. Extended calendar issuance and actual scoring remain unverified."
+  ],
+  "sha256": {
+    "outputs/model_scorecard_20261107/registration.json": "71a9b62023331c534cc749756765aa9f5925958fa7098921472d43883c585e65",
+    "outputs/model_scorecard_20261107/live-gold.json": "98052fbba16a5ad9f83c095cb3452ffc06d8cbb79aa95db932f00e3032dec86a",
+    "outputs/model_scorecard_20261107/scorecard.json": "5e4546fc5b06193287909aadaa07280452ba3859e4dc1ed3b1dd96da976a03af",
+    "outputs/model_scorecard_20261107/paired_predictions.csv": "95c8c2eb8eb57fd55fd97343a54292c7eb47e72017d08fd33996ed8d4fdbd4e5",
+    "outputs/model_scorecard_20261107/prospective-addenda.json": "8d017f2ce5f5e877bea4a78dce4cb8f9881e9b0ea8d4db804bbdb66f1ae65812",
+    "outputs/model_scorecard_20261107/forward-preflight.json": "ebea5e6813bb7e58234a0d75f4e08f014a033d954af4e62d54f75ba8eed4916c",
+    "services/tests/test_model_assessment.py": "79c93415fc19b78f20045b375d91b7b66c89722e0c71c95389ca318b9fc52f5e"
+  }
+}

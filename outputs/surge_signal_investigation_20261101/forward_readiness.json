@@ -1,0 +1,22 @@
+{
+  "existing_protocol_check": {
+    "checked_at": "2026-11-01T23:59:12.569322+08:00",
+    "issue_window_open": true,
+    "required_history_end": "2026-10",
+    "controlled_snapshot_checked": false,
+    "issue_created": false
+  },
+  "verified_successor_snapshot_available": false,
+  "research_candidate": "product_tsb_gap_a30_b10",
+  "candidate_in_existing_frozen_protocol": false,
+  "candidate_later_regressions": true,
+  "candidate_promoted": false,
+  "forecast_issued": false,
+  "blockers": [
+    "verified latest controlled snapshot and custody not present in inspected evidence",
+    "no verified advance event history",
+    "candidate not part of existing frozen protocol; separate reviewed registration required before any future candidate issue",
+    "future outcomes not yet observable"
+  ],
+  "next_action": "operator provides real snapshot/receipt; model owner preserves existing protocol and registers separate candidate design before its first genuine issue"
+}

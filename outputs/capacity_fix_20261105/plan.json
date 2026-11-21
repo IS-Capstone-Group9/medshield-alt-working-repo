@@ -1,0 +1,45 @@
+{
+  "primary_role": "Backend Engineer",
+  "scope": [
+    "backend/src/catalogPages.ts",
+    "backend/src/databricksDashboard.ts",
+    "backend/src/originalItemizedSource.ts",
+    "backend/tests/catalogPages.test.ts",
+    "backend/tests/originalItemizedSource.test.ts",
+    "docs/CURRENT_STATE.md",
+    "docs/SETUP.md",
+    "docs/TESTING.md",
+    ".env.example",
+    "backend/.env (local admission setting only)"
+  ],
+  "acceptance": [
+    "Bound catalog pages without changing query content/order/completeness",
+    "Share overlapping original validation across HTTP/background readers; keep fresh retry/failure behavior",
+    "148 gateway regression tests pass and TypeScript compilation passes",
+    "Cold concurrent sectors/ABC/STL return 200 with no timeout relaxation",
+    "Previously failing Product native export and two model-understanding browser flows pass",
+    "Owned verification services stopped; source/build identity recorded"
+  ],
+  "runtime": "local isolated compiled gateway and inherited source-matched production frontend",
+  "unchanged": [
+    "source/model data and publication approval",
+    "authentication",
+    "warehouse capacity",
+    "30-second queue and 60-second statement budgets"
+  ],
+  "skills": [
+    ".skills/backend-standards.md",
+    ".skills/database-standards.md",
+    ".skills/coding-standards.md",
+    ".skills/testing-standards.md",
+    ".skills/technology-stack.md",
+    ".skills/security-standards.md"
+  ],
+  "review": "self-review",
+  "source_validation": "No completed validation retained by new sharing; in-flight only",
+  "verified_profile_candidate": {
+    "DATABRICKS_QUERY_CONCURRENCY": 6,
+    "catalog_pages": 4,
+    "page_rows": 2000
+  }
+}

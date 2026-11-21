@@ -1,0 +1,860 @@
+[
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--data-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/data-1440.png",
+    "source_sha256": "02866191da198a566fdd53f222ec5e600ced1b70eaddf061dae5bac1d277965d",
+    "native_size": [
+      1440,
+      900
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--data-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/data-390.png",
+    "source_sha256": "7331a1bf57169c8efdf42b2bed78324f28e8c1370ebacc6bb839f9e10a8a0196",
+    "native_size": [
+      390,
+      1024
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--data-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/data-824.png",
+    "source_sha256": "6d93853e223867fb3296257d9230f13a3c9385a7ec6df1ed390c3de7be57291b",
+    "native_size": [
+      824,
+      1024
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--forecast-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/forecast-1440.png",
+    "source_sha256": "6c3ca2760178573818ea1a297f1c8b0b26cff86827f582b03fd9bccbe12d6b75",
+    "native_size": [
+      1440,
+      2659
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--forecast-1440--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/forecast-1440.png",
+    "source_sha256": "6c3ca2760178573818ea1a297f1c8b0b26cff86827f582b03fd9bccbe12d6b75",
+    "native_size": [
+      1440,
+      2659
+    ],
+    "start_tile": 1,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--forecast-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/forecast-390.png",
+    "source_sha256": "8b32293dbddeaeb5e1eb20b447604ca593e4a7cb7770e25634e32bbb14b9dbc4",
+    "native_size": [
+      390,
+      9413
+    ],
+    "start_tile": 0,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--forecast-390--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/forecast-390.png",
+    "source_sha256": "8b32293dbddeaeb5e1eb20b447604ca593e4a7cb7770e25634e32bbb14b9dbc4",
+    "native_size": [
+      390,
+      9413
+    ],
+    "start_tile": 3,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--forecast-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/forecast-824.png",
+    "source_sha256": "282c84b31a14428cc41c8a02b2b8c1d863d0bb8c4378bb478558d6af451b28b0",
+    "native_size": [
+      824,
+      6139
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--forecast-824--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/forecast-824.png",
+    "source_sha256": "282c84b31a14428cc41c8a02b2b8c1d863d0bb8c4378bb478558d6af451b28b0",
+    "native_size": [
+      824,
+      6139
+    ],
+    "start_tile": 2,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--inventory-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/inventory-1440.png",
+    "source_sha256": "e294cff231d38b2d4b2213473e8d890e18c45ae49b80b3c843f986f0e720570a",
+    "native_size": [
+      1440,
+      1575
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--inventory-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/inventory-390.png",
+    "source_sha256": "c255a5ea446335896834444426541d3285c8ce120966b24ede91905985cdbcf2",
+    "native_size": [
+      390,
+      2487
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--inventory-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/inventory-824.png",
+    "source_sha256": "11d1ea4e5b0a630b4b0fe3df027ee6060b55f027b195492d0115f9f53b813ae7",
+    "native_size": [
+      824,
+      1833
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--overview-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/overview-1440.png",
+    "source_sha256": "f230ed55ff2f5ea496163b4ec597c8e61e31a52e99ecde2583ffde358577453b",
+    "native_size": [
+      1440,
+      3667
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--overview-1440--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/overview-1440.png",
+    "source_sha256": "f230ed55ff2f5ea496163b4ec597c8e61e31a52e99ecde2583ffde358577453b",
+    "native_size": [
+      1440,
+      3667
+    ],
+    "start_tile": 1,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--overview-1440--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/overview-1440.png",
+    "source_sha256": "f230ed55ff2f5ea496163b4ec597c8e61e31a52e99ecde2583ffde358577453b",
+    "native_size": [
+      1440,
+      3667
+    ],
+    "start_tile": 2,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--overview-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/overview-390.png",
+    "source_sha256": "c14ec5f74b01c2b74a8f8e1326f91e494d8727e1f3799bb4556e44952994fbb0",
+    "native_size": [
+      390,
+      4496
+    ],
+    "start_tile": 0,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--overview-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/overview-824.png",
+    "source_sha256": "8308f03ff0b4495a1df65d616757cb628485bfbababe6bb6cb254c21eb0a2aa0",
+    "native_size": [
+      824,
+      4173
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--overview-824--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/overview-824.png",
+    "source_sha256": "8308f03ff0b4495a1df65d616757cb628485bfbababe6bb6cb254c21eb0a2aa0",
+    "native_size": [
+      824,
+      4173
+    ],
+    "start_tile": 2,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-1440.png",
+    "source_sha256": "7781554ab2c860e20f1577872e0bd6ccb69f231e08c9a21c14f80bfd4870e74d",
+    "native_size": [
+      1440,
+      3827
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-1440--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-1440.png",
+    "source_sha256": "7781554ab2c860e20f1577872e0bd6ccb69f231e08c9a21c14f80bfd4870e74d",
+    "native_size": [
+      1440,
+      3827
+    ],
+    "start_tile": 1,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-1440--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-1440.png",
+    "source_sha256": "7781554ab2c860e20f1577872e0bd6ccb69f231e08c9a21c14f80bfd4870e74d",
+    "native_size": [
+      1440,
+      3827
+    ],
+    "start_tile": 2,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-390.png",
+    "source_sha256": "be434c0fc546586e502a7ae78465457363a0d67d9dd67535f790c5cba6ec4caa",
+    "native_size": [
+      390,
+      6972
+    ],
+    "start_tile": 0,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-390--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-390.png",
+    "source_sha256": "be434c0fc546586e502a7ae78465457363a0d67d9dd67535f790c5cba6ec4caa",
+    "native_size": [
+      390,
+      6972
+    ],
+    "start_tile": 3,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-824.png",
+    "source_sha256": "36c7820bd7a47d01a0f9c15b6c43e592d590165d8e896eac0177e3a6702c3329",
+    "native_size": [
+      824,
+      5225
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--products-824--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/products-824.png",
+    "source_sha256": "36c7820bd7a47d01a0f9c15b6c43e592d590165d8e896eac0177e3a6702c3329",
+    "native_size": [
+      824,
+      5225
+    ],
+    "start_tile": 2,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--revenue-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/revenue-1440.png",
+    "source_sha256": "5d92932ab9cb4709619633c5ac28e74682a4687a7982695d469cb202adfe2aba",
+    "native_size": [
+      1440,
+      1878
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--revenue-1440--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/revenue-1440.png",
+    "source_sha256": "5d92932ab9cb4709619633c5ac28e74682a4687a7982695d469cb202adfe2aba",
+    "native_size": [
+      1440,
+      1878
+    ],
+    "start_tile": 1,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--revenue-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/revenue-390.png",
+    "source_sha256": "1352b6330bae53b9c2f163d9c56e1954017848923b43cf640ace8e21a7ffeede",
+    "native_size": [
+      390,
+      2496
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--revenue-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/revenue-824.png",
+    "source_sha256": "1e796abf7d536d8e5cacf2cc7364ec075bf881865d593fdb6854057ee01d72e6",
+    "native_size": [
+      824,
+      1958
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--sales-data-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/sales-data-1440.png",
+    "source_sha256": "d80b333c5f6080df0aa58ef60caf6556d883b9ea8e3926b14227f55847fa3c9a",
+    "native_size": [
+      1440,
+      1209
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--sales-data-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/sales-data-390.png",
+    "source_sha256": "762937e0cae1eb8c9680ccf5f7384585cd640bf46ebd13672296119baa77c61e",
+    "native_size": [
+      390,
+      1928
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--sales-data-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/sales-data-824.png",
+    "source_sha256": "3d91c42ce2b1a9c9a0c63f6ba9d1e480b70a09b718661fe719a88fb91891d60d",
+    "native_size": [
+      824,
+      1434
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--territory-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/territory-1440.png",
+    "source_sha256": "eade754f5426dbccbf68d36c32ccbc20bc35340eed32bf87246b8b4df3330897",
+    "native_size": [
+      1440,
+      969
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--territory-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/territory-390.png",
+    "source_sha256": "498f5262b22d17ad49548a8adcc4e5a06f89f826163eebd8bc1cce65102d3568",
+    "native_size": [
+      390,
+      2881
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--territory-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/territory-824.png",
+    "source_sha256": "334e76efffda2555c3750f0e1fa87476fc61d2bcb65114c07a63fa50e5f635cc",
+    "native_size": [
+      824,
+      1865
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--weather-validation-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/weather-validation-1440.png",
+    "source_sha256": "a5624770a6fc0d22d9c1d0525e065bb2143324f4120e707344b1e0488275edd6",
+    "native_size": [
+      1440,
+      1137
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--weather-validation-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/weather-validation-390.png",
+    "source_sha256": "79733518102e09dc5196e13ff6dcdc51f7ca42c43c5f84d1cc0a4217c331336b",
+    "native_size": [
+      390,
+      1610
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/final-default-recovery--weather-validation-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/final-default-recovery/step3-accessibility-live-S-43fac-ponsive-accessibility-audit-chromium/weather-validation-824.png",
+    "source_sha256": "73909d35bad5e063a80467ec98fd8dcde5b0bfb535da38a8cf6df6d65de3cf56",
+    "native_size": [
+      824,
+      1310
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-1440.png",
+    "source_sha256": "c193d28e1a47a33295a364d6382b917067ad9b2c571d8d294e14880d0c3391f3",
+    "native_size": [
+      1440,
+      8705
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-1440--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-1440.png",
+    "source_sha256": "c193d28e1a47a33295a364d6382b917067ad9b2c571d8d294e14880d0c3391f3",
+    "native_size": [
+      1440,
+      8705
+    ],
+    "start_tile": 1,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-1440--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-1440.png",
+    "source_sha256": "c193d28e1a47a33295a364d6382b917067ad9b2c571d8d294e14880d0c3391f3",
+    "native_size": [
+      1440,
+      8705
+    ],
+    "start_tile": 2,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-1440--4.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-1440.png",
+    "source_sha256": "c193d28e1a47a33295a364d6382b917067ad9b2c571d8d294e14880d0c3391f3",
+    "native_size": [
+      1440,
+      8705
+    ],
+    "start_tile": 3,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-1440--5.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-1440.png",
+    "source_sha256": "c193d28e1a47a33295a364d6382b917067ad9b2c571d8d294e14880d0c3391f3",
+    "native_size": [
+      1440,
+      8705
+    ],
+    "start_tile": 4,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-390.png",
+    "source_sha256": "ce463a24bc0eaf99d279e80f3c00e07d92ef4e06a3d075659ceb631552fb0480",
+    "native_size": [
+      390,
+      25545
+    ],
+    "start_tile": 0,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-390--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-390.png",
+    "source_sha256": "ce463a24bc0eaf99d279e80f3c00e07d92ef4e06a3d075659ceb631552fb0480",
+    "native_size": [
+      390,
+      25545
+    ],
+    "start_tile": 3,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-390--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-390.png",
+    "source_sha256": "ce463a24bc0eaf99d279e80f3c00e07d92ef4e06a3d075659ceb631552fb0480",
+    "native_size": [
+      390,
+      25545
+    ],
+    "start_tile": 6,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-390--4.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-390.png",
+    "source_sha256": "ce463a24bc0eaf99d279e80f3c00e07d92ef4e06a3d075659ceb631552fb0480",
+    "native_size": [
+      390,
+      25545
+    ],
+    "start_tile": 9,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-390--5.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-390.png",
+    "source_sha256": "ce463a24bc0eaf99d279e80f3c00e07d92ef4e06a3d075659ceb631552fb0480",
+    "native_size": [
+      390,
+      25545
+    ],
+    "start_tile": 12,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-824.png",
+    "source_sha256": "4116ba6c39f5098f1aa2460ad77fc46b4f9e1a24db3f6b481ecf6bbb367f7759",
+    "native_size": [
+      824,
+      19499
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-824--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-824.png",
+    "source_sha256": "4116ba6c39f5098f1aa2460ad77fc46b4f9e1a24db3f6b481ecf6bbb367f7759",
+    "native_size": [
+      824,
+      19499
+    ],
+    "start_tile": 2,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-824--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-824.png",
+    "source_sha256": "4116ba6c39f5098f1aa2460ad77fc46b4f9e1a24db3f6b481ecf6bbb367f7759",
+    "native_size": [
+      824,
+      19499
+    ],
+    "start_tile": 4,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-824--4.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-824.png",
+    "source_sha256": "4116ba6c39f5098f1aa2460ad77fc46b4f9e1a24db3f6b481ecf6bbb367f7759",
+    "native_size": [
+      824,
+      19499
+    ],
+    "start_tile": 6,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-824--5.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-824.png",
+    "source_sha256": "4116ba6c39f5098f1aa2460ad77fc46b4f9e1a24db3f6b481ecf6bbb367f7759",
+    "native_size": [
+      824,
+      19499
+    ],
+    "start_tile": 8,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--forecast-expanded-824--6.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/forecast-expanded-824.png",
+    "source_sha256": "4116ba6c39f5098f1aa2460ad77fc46b4f9e1a24db3f6b481ecf6bbb367f7759",
+    "native_size": [
+      824,
+      19499
+    ],
+    "start_tile": 10,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-1440.png",
+    "source_sha256": "05ee929c03979d65cd8416db93e3f623bd68fdc39ecc7bb99647528425068c4f",
+    "native_size": [
+      1440,
+      5472
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-1440--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-1440.png",
+    "source_sha256": "05ee929c03979d65cd8416db93e3f623bd68fdc39ecc7bb99647528425068c4f",
+    "native_size": [
+      1440,
+      5472
+    ],
+    "start_tile": 1,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-1440--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-1440.png",
+    "source_sha256": "05ee929c03979d65cd8416db93e3f623bd68fdc39ecc7bb99647528425068c4f",
+    "native_size": [
+      1440,
+      5472
+    ],
+    "start_tile": 2,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-1440--4.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-1440.png",
+    "source_sha256": "05ee929c03979d65cd8416db93e3f623bd68fdc39ecc7bb99647528425068c4f",
+    "native_size": [
+      1440,
+      5472
+    ],
+    "start_tile": 3,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-390.png",
+    "source_sha256": "b620c85e166f2e50b32c02a284f6793ba8f05053f2d57507091f1586f47cd3cd",
+    "native_size": [
+      390,
+      10737
+    ],
+    "start_tile": 0,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-390--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-390.png",
+    "source_sha256": "b620c85e166f2e50b32c02a284f6793ba8f05053f2d57507091f1586f47cd3cd",
+    "native_size": [
+      390,
+      10737
+    ],
+    "start_tile": 3,
+    "tiles": 3,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-824.png",
+    "source_sha256": "a23546cdd277f15d81a1a92b57ca794b8c57ff603eab7dea68d685ff967455ec",
+    "native_size": [
+      824,
+      8066
+    ],
+    "start_tile": 0,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-824--2.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-824.png",
+    "source_sha256": "a23546cdd277f15d81a1a92b57ca794b8c57ff603eab7dea68d685ff967455ec",
+    "native_size": [
+      824,
+      8066
+    ],
+    "start_tile": 2,
+    "tiles": 2,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/expanded-final-v2--products-expanded-824--3.png",
+    "source": "outputs/step3_ui_accessibility_20261031/expanded-final-v2/step3-accessibility-live-S-0077d--and-help-keyboard-behavior-chromium/products-expanded-824.png",
+    "source_sha256": "a23546cdd277f15d81a1a92b57ca794b8c57ff603eab7dea68d685ff967455ec",
+    "native_size": [
+      824,
+      8066
+    ],
+    "start_tile": 4,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/planning-final--planning-expanded-1440--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/planning-final/step3-accessibility-live-S-f0cb0-n-names-and-keyboard-access-chromium/planning-expanded-1440.png",
+    "source_sha256": "c3a925ee4bb917aac2baa52b100bd1caf9a9b18196e81b6c0fe62bebce9aab8d",
+    "native_size": [
+      1440,
+      900
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/planning-final--planning-expanded-390--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/planning-final/step3-accessibility-live-S-f0cb0-n-names-and-keyboard-access-chromium/planning-expanded-390.png",
+    "source_sha256": "0292ab87502038b9f6deed75050fe89df801fff4ee47a018fc63e910a5c2540d",
+    "native_size": [
+      390,
+      900
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  },
+  {
+    "sheet": "outputs/step3_acceptance_review_20261031/sheets/planning-final--planning-expanded-824--1.png",
+    "source": "outputs/step3_ui_accessibility_20261031/planning-final/step3-accessibility-live-S-f0cb0-n-names-and-keyboard-access-chromium/planning-expanded-824.png",
+    "source_sha256": "d867e060961c01c4f01ade8caac893684b1615e2bb0b239a458bad48815c1aa0",
+    "native_size": [
+      824,
+      900
+    ],
+    "start_tile": 0,
+    "tiles": 1,
+    "reviewed": "visual_self_review",
+    "scope_note": "inherited capture; no screen-reader speech or physical-device evidence"
+  }
+]

@@ -1,0 +1,640 @@
+docs/CURRENT_STATE.md:3: trailing whitespace.
++## FINAL QA continuation — 31 October 2026
+docs/CURRENT_STATE.md:4: trailing whitespace.
++
+docs/CURRENT_STATE.md:5: trailing whitespace.
++[Scoped final-QA evidence](../outputs/final_qa_20261031/README.md) verifies the
+docs/CURRENT_STATE.md:6: trailing whitespace.
++repaired unavailable Planning scope and explicit All recovery in the existing
+docs/CURRENT_STATE.md:7: trailing whitespace.
++Admin browser. Actual incomplete/complete drafts, four atomic import rejections,
+docs/CURRENT_STATE.md:8: trailing whitespace.
++weighted/zero-capacity/legacy downloads and source/scope clearing pass. Five actual
+docs/CURRENT_STATE.md:9: trailing whitespace.
++CSVs/24 rows pass 460 independent checks. Repairs add owned-chart/global-handler
+docs/CURRENT_STATE.md:10: trailing whitespace.
++teardown, help dialog focus/Escape and named keyboard-scrollable Planning tables;
+docs/CURRENT_STATE.md:11: trailing whitespace.
++focused compiled/lifecycle checks, frontend types and lint pass.
+docs/CURRENT_STATE.md:12: trailing whitespace.
++
+docs/CURRENT_STATE.md:13: trailing whitespace.
++Nine-page keyboard navigation at measured 1440×900, 769×1024 and 391×845 has no
+docs/CURRENT_STATE.md:14: trailing whitespace.
++document overflow; loading panels and screenshot paint/scale artifacts prevent
+docs/CURRENT_STATE.md:15: trailing whitespace.
++full visual/accessibility acceptance. User confirms only one Admin user/session.
+docs/CURRENT_STATE.md:16: trailing whitespace.
++Real other-role/RLS acceptance remains unverified. Actual isolated Next dev
+docs/CURRENT_STATE.md:17: trailing whitespace.
++current/prior/reapply starts but port3101 is rejected by the unchanged gateway
+docs/CURRENT_STATE.md:18: trailing whitespace.
++CORS policy; each fails visibly. Full source-backed frontend rollback/pending-
+docs/CURRENT_STATE.md:19: trailing whitespace.
++network cancellation and hosted rollback remain unverified; no approved target/
+docs/CURRENT_STATE.md:20: trailing whitespace.
++release/operator was supplied. Owned isolated services stopped; automatic review
+docs/CURRENT_STATE.md:21: trailing whitespace.
++blocked scratch cleanup. Original services/source/models/publication/roles/scores
+docs/CURRENT_STATE.md:22: trailing whitespace.
++and paper are unchanged. FINAL QA and WP13 account study are not complete.
+docs/CURRENT_STATE.md:23: trailing whitespace.
++
+docs/CURRENT_STATE.md:24: trailing whitespace.
++## Retained test fixtures packaged — 31 October 2026
+docs/CURRENT_STATE.md:25: trailing whitespace.
++
+docs/CURRENT_STATE.md:26: trailing whitespace.
++[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
+docs/CURRENT_STATE.md:27: trailing whitespace.
++provides a versioned 58-file retained regression package, exact hashes and safe
+docs/CURRENT_STATE.md:28: trailing whitespace.
++create-only restoration before backend/Python CI jobs. Clean-workspace verification
+docs/CURRENT_STATE.md:29: trailing whitespace.
++starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
+docs/CURRENT_STATE.md:30: trailing whitespace.
++pass with zero skips. Backend build/script types also pass.
+docs/CURRENT_STATE.md:31: trailing whitespace.
++Tests for restoration safety cover corruption, traversal, links, conflicts and
+docs/CURRENT_STATE.md:32: trailing whitespace.
++idempotence. The frozen rolling method test separates code-drift rejection from
+docs/CURRENT_STATE.md:33: trailing whitespace.
++mocked scheduling; production guards and retained study bytes are unchanged.
+docs/CURRENT_STATE.md:34: trailing whitespace.
++This closes the missing-fixture engineering task for the checked suites. Hosted
+docs/CURRENT_STATE.md:35: trailing whitespace.
++CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
+docs/CURRENT_STATE.md:36: trailing whitespace.
++and human acceptance gates remain separate. No dashboard analytical fallback,
+docs/CURRENT_STATE.md:37: trailing whitespace.
++warehouse/source/model pointer, approval or original-objective score change.
+docs/CURRENT_STATE.md:38: trailing whitespace.
++
+docs/CURRENT_STATE.md:39: trailing whitespace.
++## Role/recovery and isolated rollback QA — 31 October 2026
+docs/CURRENT_STATE.md:40: trailing whitespace.
++
+docs/CURRENT_STATE.md:41: trailing whitespace.
++[Scoped QA and Planning repair](../outputs/wp13_integrated_qa_20261031/README.md)
+docs/CURRENT_STATE.md:42: trailing whitespace.
++extends actual middleware coverage to the newer research/Decision Board/dated
+docs/CURRENT_STATE.md:43: trailing whitespace.
++routes: 287 synthetic-identity HTTP observations and a four-phase isolated
+docs/CURRENT_STATE.md:44: trailing whitespace.
++regional-route code rollback/reapply pass (21 combined tests). Compiled checks
+docs/CURRENT_STATE.md:45: trailing whitespace.
++cover four Planning scope cases, eight valid/87 rejected drafts, weighted/legacy
+docs/CURRENT_STATE.md:46: trailing whitespace.
++round-trip, 33 ordinary capacity and 58 dated capacity cases. Types/lint pass.
+docs/CURRENT_STATE.md:47: trailing whitespace.
++Native Admin inspection found a blank territory selector when the requested
+docs/CURRENT_STATE.md:48: trailing whitespace.
++scope vanished from refreshed choices; the renderer now preserves an explicit
+docs/CURRENT_STATE.md:49: trailing whitespace.
++unavailable option instead of silently selecting All. Final compiled regression
+docs/CURRENT_STATE.md:50: trailing whitespace.
++passes; native verification of the repaired state remains open. After an
+docs/CURRENT_STATE.md:51: trailing whitespace.
++interruption, fresh browser access reported disabled in Work settings. Broader
+docs/CURRENT_STATE.md:52: trailing whitespace.
++native/device/all-role/hosted rollback and human/publication gates remain open;
+docs/CURRENT_STATE.md:53: trailing whitespace.
++no original-objective score, real identity, warehouse or approval change.
+docs/CURRENT_STATE.md:54: trailing whitespace.
++
+docs/CURRENT_STATE.md:55: trailing whitespace.
++## Gold-backed regional PHP review completed — 31 October 2026
+docs/CURRENT_STATE.md:56: trailing whitespace.
++
+docs/CURRENT_STATE.md:57: trailing whitespace.
++[Regional PHP integration](../outputs/wp4_regional_php_ui_20261031/README.md)
+docs/CURRENT_STATE.md:58: trailing whitespace.
++completes the previously handed-off research consumer: immutable Gold candidate,
+docs/CURRENT_STATE.md:59: trailing whitespace.
++fresh-source gateway reconciliation, authenticated API, separate Forecast panel
+docs/CURRENT_STATE.md:60: trailing whitespace.
++and attributable review CSV. One candidate insertion, exact readback and a
+docs/CURRENT_STATE.md:61: trailing whitespace.
++zero-insert retry passed. CALABARZON retains 1,980 retrospective cases and 198
+docs/CURRENT_STATE.md:62: trailing whitespace.
++score groups; incomplete MIMAROPA/Bicol remain unavailable. The panel exposes
+docs/CURRENT_STATE.md:63: trailing whitespace.
++842 unreviewed source records in the registered CALABARZON window and preserves
+docs/CURRENT_STATE.md:64: trailing whitespace.
++missing recipes, development-only selection and unpublished status.
+docs/CURRENT_STATE.md:65: trailing whitespace.
++
+docs/CURRENT_STATE.md:66: trailing whitespace.
++Fresh checks: 35 scoped backend/compiled frontend regressions, workspace/script
+docs/CURRENT_STATE.md:67: trailing whitespace.
++types, frontend lint, 198 actual-handler views, eight native Admin states and
+docs/CURRENT_STATE.md:68: trailing whitespace.
++seven actual CSV downloads (including narrow view). The independent receipt
+docs/CURRENT_STATE.md:69: trailing whitespace.
++records numerical/export reconciliation. Earlier 34 Python tests and 29,524
+docs/CURRENT_STATE.md:70: trailing whitespace.
++territorial-study assertions remain dated evidence, not newly executed here.
+docs/CURRENT_STATE.md:71: trailing whitespace.
++This closes the regional PHP review implementation, not territorial medicine-unit
+docs/CURRENT_STATE.md:72: trailing whitespace.
++forecasting, operational activation, broad all-role/rollback QA, publication,
+docs/CURRENT_STATE.md:73: trailing whitespace.
++client/SUS or adviser acceptance. No original-objective score is increased.
+docs/CURRENT_STATE.md:74: trailing whitespace.
++
+docs/DEPLOYMENT.md:3: trailing whitespace.
++## Frontend rollback continuation and limits — 31 October 2026
+docs/DEPLOYMENT.md:4: trailing whitespace.
++
+docs/DEPLOYMENT.md:5: trailing whitespace.
++[Final-QA packet](../outputs/final_qa_20261031/README.md) identifies current dirty
+docs/DEPLOYMENT.md:6: trailing whitespace.
++frontend snapshots and prior HEAD11d05eb7ad001cbc0a4849bc99dae99b30034110.
+docs/DEPLOYMENT.md:7: trailing whitespace.
++Separate-cache Next dev starts current → prior → reapply on loopback3101; the
+docs/DEPLOYMENT.md:8: trailing whitespace.
++existing Admin session restores, but the gateway rejects the unapproved origin.
+docs/DEPLOYMENT.md:9: trailing whitespace.
++Actual probe returns200 for localhost:3000 and403 CORS_ORIGIN_DENIED for3101.
+docs/DEPLOYMENT.md:10: trailing whitespace.
++All three frontend phases show explicit analytical unavailability. No allowlist,
+docs/DEPLOYMENT.md:11: trailing whitespace.
++account, source/model/policy pointer or approval was changed.
+docs/DEPLOYMENT.md:12: trailing whitespace.
++
+docs/DEPLOYMENT.md:13: trailing whitespace.
++The repaired hook's isolated lifecycle checks cover charts/global exports/styles/
+docs/DEPLOYMENT.md:14: trailing whitespace.
++listeners, disposal and late source responses; the prior hook reproduces a chart
+docs/DEPLOYMENT.md:15: trailing whitespace.
++leak. Original-origin Admin navigation/downloads are separate evidence. Full
+docs/DEPLOYMENT.md:16: trailing whitespace.
++source-backed frontend rollback, pending-network cancellation and deployment/
+docs/DEPLOYMENT.md:17: trailing whitespace.
++source/model/publication parity remain unverified. No approved staging target,
+docs/DEPLOYMENT.md:18: trailing whitespace.
++current/prior hosted release IDs, operator access or recovery procedure was found
+docs/DEPLOYMENT.md:19: trailing whitespace.
++or supplied. Release operator supplies that environment before QA can complete
+docs/DEPLOYMENT.md:20: trailing whitespace.
++hosted rehearsal; no production deployment or source switch was created.
+docs/DEPLOYMENT.md:21: trailing whitespace.
++
+docs/DEPLOYMENT.md:22: trailing whitespace.
++Only owned isolated dev processes were stopped. Automatic approval review
+docs/DEPLOYMENT.md:23: trailing whitespace.
++rejected scratch/cache/dependency-link/public-config cleanup as blocked by policy;
+docs/DEPLOYMENT.md:24: trailing whitespace.
++ignored local scratch remains. No Next production build ran while dev was active.
+docs/DEPLOYMENT.md:25: trailing whitespace.
++
+docs/DEPLOYMENT.md:26: trailing whitespace.
++## Local isolated code rollback rehearsal — 31 October 2026
+docs/DEPLOYMENT.md:27: trailing whitespace.
++
+docs/DEPLOYMENT.md:28: trailing whitespace.
++[QA rehearsal](../outputs/wp13_integrated_qa_20261031/README.md) exercises actual
+docs/DEPLOYMENT.md:29: trailing whitespace.
++Express gateway baseline, regional-route upgrade, rollback and reapply in a
+docs/DEPLOYMENT.md:30: trailing whitespace.
++secret-free temporary copy. Existing protected company research behavior persists;
+docs/DEPLOYMENT.md:31: trailing whitespace.
++regional route absence/presence and exact restored server hashes pass for Admin
+docs/DEPLOYMENT.md:32: trailing whitespace.
++and viewer fixtures, with no real external calls. The running checkout, Gold
+docs/DEPLOYMENT.md:33: trailing whitespace.
++candidate/source/mapping/model pointers and identities are unchanged. This is
+docs/DEPLOYMENT.md:34: trailing whitespace.
++local gateway code evidence only: no frontend native rollback, hosted image
+docs/DEPLOYMENT.md:35: trailing whitespace.
++rollback, data restoration or production release acceptance is claimed.
+docs/DEPLOYMENT.md:36: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:3: trailing whitespace.
++## FINAL QA continuation, acceptance still open — 31 October 2026
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:4: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:5: trailing whitespace.
++[Current QA packet](../outputs/final_qa_20261031/README.md) closes scoped Admin
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:6: trailing whitespace.
++selector/draft/import/download/source-clearing checks and repairs chart/global
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:7: trailing whitespace.
++teardown, help keyboard focus and Planning table scrolling. Five actual CSVs/24
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:8: trailing whitespace.
++rows pass 460 independent checks; focused compiled/lifecycle tests, types/lint
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:9: trailing whitespace.
++pass. Measured three-viewport keyboard navigation is bounded evidence, with
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:10: trailing whitespace.
++loading states and screenshot artifacts retained.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:11: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:12: trailing whitespace.
++User clarifies only Admin exists; real manager/analyst/viewer checks remain open.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:13: trailing whitespace.
++Isolated actual frontend current/prior/reapply is limited to explicit unavailable
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:14: trailing whitespace.
++states because localhost:3101 is not an approved gateway origin. No allowlist
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:15: trailing whitespace.
++change; source-backed rollback/pending-network and hosted release checks remain
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:16: trailing whitespace.
++unverified. Staging target/artifacts/operator/recovery are unsupplied. Final QA,
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:17: trailing whitespace.
++model/publication/client/adviser gates and the distinct WP13 account study remain
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:18: trailing whitespace.
++open; no original-objective score or paper change. QA/release operator owns the
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:19: trailing whitespace.
++remaining walkthrough and approved-environment prerequisites.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:20: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:21: trailing whitespace.
++## Fixture reproducibility engineering delivered — 31 October 2026
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:22: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:23: trailing whitespace.
++[Fixture packaging evidence](../outputs/ci_fixture_packaging_20261031/README.md)
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:24: trailing whitespace.
++provides a versioned 58-file retained regression package, exact hashes and safe
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:25: trailing whitespace.
++create-only restoration before backend/Python CI jobs. Clean-workspace verification
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:26: trailing whitespace.
++starts with no outputs directory; 453 backend, 458 Python service, 171 Databricks and 3 descriptive STL tests
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:27: trailing whitespace.
++pass with zero skips. Backend build/script types also pass.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:28: trailing whitespace.
++Tests for restoration safety cover corruption, traversal, links, conflicts and
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:29: trailing whitespace.
++idempotence. The frozen rolling method test separates code-drift rejection from
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:30: trailing whitespace.
++mocked scheduling; production guards and retained study bytes are unchanged.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:31: trailing whitespace.
++This closes the missing-fixture engineering task for the checked suites. Hosted
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:32: trailing whitespace.
++CI is not run or claimed; native/live-role/hosted-rollback, source/model/publication
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:33: trailing whitespace.
++and human acceptance gates remain separate. No dashboard analytical fallback,
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:34: trailing whitespace.
++warehouse/source/model pointer, approval or original-objective score change.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:35: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:36: trailing whitespace.
++## Role/recovery QA and Planning scope repair — 31 October 2026
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:37: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:38: trailing whitespace.
++[QA evidence](../outputs/wp13_integrated_qa_20261031/README.md) records 287 actual
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:39: trailing whitespace.
++middleware HTTP observations with synthetic identities, four-phase isolated
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:40: trailing whitespace.
++gateway code rollback/reapply and 21 passing tests. Actual compiled draft,
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:41: trailing whitespace.
++ordinary/dated capacity and Planning source/scope recovery checks pass. A missing
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:42: trailing whitespace.
++requested-territory dropdown value is repaired with an explicit unavailable
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:43: trailing whitespace.
++option; no automatic scope expansion occurs. Final native repaired-state and
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:44: trailing whitespace.
++draft/download/device/all-role checks remain unverified: fresh browser access
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:45: trailing whitespace.
++became disabled after interruption. This advances cross-cutting QA evidence,
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:46: trailing whitespace.
++not full native/hosted rollback/client/adviser acceptance. Engineering retains
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:47: trailing whitespace.
++reproducible fixture packaging as independent work; no publication/model change.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:48: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:49: trailing whitespace.
++## Regional PHP consumer delivered — 31 October 2026
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:50: trailing whitespace.
++
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:51: trailing whitespace.
++[Gold-backed regional PHP review](../outputs/wp4_regional_php_ui_20261031/README.md)
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:52: trailing whitespace.
++is technically delivered through immutable candidate storage, fresh regional
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:53: trailing whitespace.
++source reconciliation, authenticated gateway, Forecast chart/table controls and
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:54: trailing whitespace.
++CSV export. Actual readback and zero-insert retry pass. Fresh 35 scoped tests,
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:55: trailing whitespace.
++types/lint, 198 compiled views, eight native Admin states and seven downloads
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:56: trailing whitespace.
++are distinct from earlier study receipts. MIMAROPA/Bicol remain unavailable for
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:57: trailing whitespace.
++the registered full-history experiment; missing recipes and all quality/approval
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:58: trailing whitespace.
++limits are retained. No territorial-unit or prospective issuance is inferred.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:59: trailing whitespace.
++The prior engineering/model-owner handoff for this consumer is closed. Next
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:60: trailing whitespace.
++QA owns broader all-role/responsive/recovery/controlled-rollback acceptance;
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:61: trailing whitespace.
++source/model owners retain new qualified history and unit/publication contracts;
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:62: trailing whitespace.
++client/researcher/adviser own attributable walkthrough/SUS and academic review.
+docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md:63: trailing whitespace.
++
+docs/TESTING.md:3: trailing whitespace.
++## FINAL QA native and lifecycle continuation — 31 October 2026
+docs/TESTING.md:4: trailing whitespace.
++
+docs/TESTING.md:5: trailing whitespace.
++[Fresh scoped QA](../outputs/final_qa_20261031/README.md) retains actual Admin
+docs/TESTING.md:6: trailing whitespace.
++unavailable-territory/All recovery, incomplete/complete JSON round-trips, four
+docs/TESTING.md:7: trailing whitespace.
++atomic invalid imports, legacy/weighted/capacity fields, five actual CSVs/24 rows,
+docs/TESTING.md:8: trailing whitespace.
++and source/scope clearing. The independent stdlib verifier passes 460 checks.
+docs/TESTING.md:9: trailing whitespace.
++
+docs/TESTING.md:10: trailing whitespace.
++From repository root:
+docs/TESTING.md:11: trailing whitespace.
++
+docs/TESTING.md:12: trailing whitespace.
++```powershell
+docs/TESTING.md:13: trailing whitespace.
++node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/new_hook_receipt.json
+docs/TESTING.md:14: trailing whitespace.
++node frontend/e2e/dashboard-help-contracts.cjs
+docs/TESTING.md:15: trailing whitespace.
++node frontend/e2e/planning-scope-recovery.cjs
+docs/TESTING.md:16: trailing whitespace.
++python -X utf8 outputs/final_qa_20261031/verify_downloads.py
+docs/TESTING.md:17: trailing whitespace.
++```
+docs/TESTING.md:18: trailing whitespace.
++
+docs/TESTING.md:19: trailing whitespace.
++The actual-hook model checks owned-chart/global-export cleanup, current/reapply,
+docs/TESTING.md:20: trailing whitespace.
++early disposal, late source response and unavailable replacement; the prior HEAD
+docs/TESTING.md:21: trailing whitespace.
++hook retains its chart-leak finding. Hook dependencies are modeled, so this is
+docs/TESTING.md:22: trailing whitespace.
++not native network-abort or hosted rollback proof. Actual native help focus,
+docs/TESTING.md:23: trailing whitespace.
++Tab/Shift+Tab, Escape/return and phone ArrowRight table scrolling pass. Four scope,
+docs/TESTING.md:24: trailing whitespace.
++eight-valid/87-rejected draft, 33 ordinary/58 dated capacity and 198 regional
+docs/TESTING.md:25: trailing whitespace.
++compiled cases also pass; final frontend TypeScript/lint pass. Prior full-suite
+docs/TESTING.md:26: trailing whitespace.
++fixture receipts are inherited, not newly rerun; hosted CI was not run.
+docs/TESTING.md:27: trailing whitespace.
++
+docs/TESTING.md:28: trailing whitespace.
++Measured CSS viewports:1440×900,769×1024,391×845. All nine pages switch by keyboard
+docs/TESTING.md:29: trailing whitespace.
++with no document overflow; some analytical panels were loading. Screenshot paint/
+docs/TESTING.md:30: trailing whitespace.
++scale artifacts and early pointer-click uncertainty keep full visual/pointer/
+docs/TESTING.md:31: trailing whitespace.
++accessibility acceptance open. Only Admin exists per user; other real-role/RLS
+docs/TESTING.md:32: trailing whitespace.
++checks remain unverified. Actual isolated frontend current/prior/reapply mounts
+docs/TESTING.md:33: trailing whitespace.
++fail visibly at the unchanged gateway origin boundary; full source-backed/native
+docs/TESTING.md:34: trailing whitespace.
++release rollback and transport cancellation are unverified. No approved hosted
+docs/TESTING.md:35: trailing whitespace.
++target/releases/operator/recovery were supplied. FINAL QA is not complete.
+docs/TESTING.md:36: trailing whitespace.
++
+docs/TESTING.md:37: trailing whitespace.
++## Reproducible retained regression fixtures — 31 October 2026
+docs/TESTING.md:38: trailing whitespace.
++
+docs/TESTING.md:39: trailing whitespace.
++The versioned [fixture package](../tests/fixtures/retained/README.md) contains 58
+docs/TESTING.md:40: trailing whitespace.
++exact retained inputs with per-file sizes/hashes and a pinned compressed archive.
+docs/TESTING.md:41: trailing whitespace.
++CI restores it before backend/Python tests. It supplies offline regression inputs
+docs/TESTING.md:42: trailing whitespace.
++only; runtime analytics still use Gold. Restore preflight rejects changed archives,
+docs/TESTING.md:43: trailing whitespace.
++unsafe/duplicate members, links/junctions and any conflicting destination before
+docs/TESTING.md:44: trailing whitespace.
++writing missing files. Identical existing evidence is preserved; no raw source,
+docs/TESTING.md:45: trailing whitespace.
++protocol, approval or expected numerical value is regenerated to make tests pass.
+docs/TESTING.md:46: trailing whitespace.
++
+docs/TESTING.md:47: trailing whitespace.
++```powershell
+docs/TESTING.md:48: trailing whitespace.
++# From repository root; safe to repeat, or use --check for verification only.
+docs/TESTING.md:49: trailing whitespace.
++python scripts/restore_test_fixtures.py
+docs/TESTING.md:50: trailing whitespace.
++python scripts/restore_test_fixtures.py --check
+docs/TESTING.md:51: trailing whitespace.
++python -m unittest services.tests.test_retained_fixture_restore -v
+docs/TESTING.md:52: trailing whitespace.
++# Then use the normal documented backend/Python test commands.
+docs/TESTING.md:53: trailing whitespace.
++```
+docs/TESTING.md:54: trailing whitespace.
++
+docs/TESTING.md:55: trailing whitespace.
++[Clean-workspace evidence](../outputs/ci_fixture_packaging_20261031/README.md)
+docs/TESTING.md:56: trailing whitespace.
++starts without any outputs directory, restores all 58 entries and runs the full
+docs/TESTING.md:57: trailing whitespace.
++suites. This supersedes the earlier missing-fixture limitation for these commands;
+docs/TESTING.md:58: trailing whitespace.
++it does not retrospectively change their failed logs or imply hosted CI ran.
+docs/TESTING.md:59: trailing whitespace.
++The rolling-protocol test now separately proves code-drift rejection and exercises
+docs/TESTING.md:60: trailing whitespace.
++its mocked-forecast scheduling/cache behavior with a test-only identity handshake.
+docs/TESTING.md:61: trailing whitespace.
++Production frozen-source/code checks and historical registrations are unchanged.
+docs/TESTING.md:62: trailing whitespace.
++Offline CI numerical libraries use one thread to avoid excess thread-pool creation;
+docs/TESTING.md:63: trailing whitespace.
++this is not a runtime/model configuration or performance acceptance claim.
+docs/TESTING.md:64: trailing whitespace.
++
+docs/TESTING.md:65: trailing whitespace.
++## Integrated role, Planning recovery and rollback QA — 31 October 2026
+docs/TESTING.md:66: trailing whitespace.
++
+docs/TESTING.md:67: trailing whitespace.
++[QA packet](../outputs/wp13_integrated_qa_20261031/README.md) retains 287 synthetic
+docs/TESTING.md:68: trailing whitespace.
++identity observations through actual gateway middleware and four-phase actual
+docs/TESTING.md:69: trailing whitespace.
++Express code rollback/reapply in a secret-free scratch copy (21 tests, no skips).
+docs/TESTING.md:70: trailing whitespace.
++Eight research routes and two dated routes are included in denied-session
+docs/TESTING.md:71: trailing whitespace.
++coverage; linked roles reach validation/source failure without real external
+docs/TESTING.md:72: trailing whitespace.
++calls. Gateway code rehearsal is not hosted/data/frontend-native rollback.
+docs/TESTING.md:73: trailing whitespace.
++
+docs/TESTING.md:74: trailing whitespace.
++```powershell
+docs/TESTING.md:75: trailing whitespace.
++# backend/
+docs/TESTING.md:76: trailing whitespace.
++npx tsx --test --test-concurrency=1 tests/role-matrix.test.ts tests/regionalCodeRollback.test.ts
+docs/TESTING.md:77: trailing whitespace.
++# repository root
+docs/TESTING.md:78: trailing whitespace.
++node frontend/e2e/planning-scope-recovery.cjs
+docs/TESTING.md:79: trailing whitespace.
++```
+docs/TESTING.md:80: trailing whitespace.
++
+docs/TESTING.md:81: trailing whitespace.
++The new scope regression is portable and compiles the production renderer. It
+docs/TESTING.md:82: trailing whitespace.
++checks absent/available/all territory choices, selected scope, unavailable labels,
+docs/TESTING.md:83: trailing whitespace.
++calculation/export disabling and acknowledgment clearing. Existing local-packet
+docs/TESTING.md:84: trailing whitespace.
++harnesses also pass draft validation (8 valid/87 rejected), weighted/legacy round-
+docs/TESTING.md:85: trailing whitespace.
++trip, source/research boundary and ordinary/dated capacity (33/58 cases).
+docs/TESTING.md:86: trailing whitespace.
++Frontend types/lint and backend scripts types pass. Initial harness dependency
+docs/TESTING.md:87: trailing whitespace.
++failure and correction are retained. Native Admin reproduced the defect before
+docs/TESTING.md:88: trailing whitespace.
++the repair; final repaired-state/draft/download/responsive verification remains
+docs/TESTING.md:89: trailing whitespace.
++open because a fresh browser check reported automation disabled after interruption.
+docs/TESTING.md:90: trailing whitespace.
++Earlier native receipts do not validate this changed renderer. Live all-role/RLS,
+docs/TESTING.md:91: trailing whitespace.
++cloud recovery/rollback and human acceptance are not inferred from fixtures.
+docs/TESTING.md:92: trailing whitespace.
++
+docs/TESTING.md:93: trailing whitespace.
++## Regional PHP integration checks — 31 October 2026
+docs/TESTING.md:94: trailing whitespace.
++
+docs/TESTING.md:95: trailing whitespace.
++[Regional PHP evidence](../outputs/wp4_regional_php_ui_20261031/README.md) retains
+docs/TESTING.md:96: trailing whitespace.
++35 focused regressions, workspace/script types and frontend lint. New tests have
+docs/TESTING.md:97: trailing whitespace.
++portable byte-pin/reader/route failure checks; company-packet reconciliation
+docs/TESTING.md:98: trailing whitespace.
++checks explicitly skip when the retained local packet is absent. Such a skip is
+docs/TESTING.md:99: trailing whitespace.
++not live/company acceptance. Existing unrelated fixture-dependent CI failures
+docs/TESTING.md:100: trailing whitespace.
++are not claimed repaired by this task.
+docs/TESTING.md:101: trailing whitespace.
++
+docs/TESTING.md:102: trailing whitespace.
++```powershell
+docs/TESTING.md:103: trailing whitespace.
++# From backend/
+docs/TESTING.md:104: trailing whitespace.
++npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts
+docs/TESTING.md:105: trailing whitespace.
++# From repository root; use a new compiled-output destination
+docs/TESTING.md:106: trailing whitespace.
++node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/new_regional_php_check
+docs/TESTING.md:107: trailing whitespace.
++python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py
+docs/TESTING.md:108: trailing whitespace.
++```
+docs/TESTING.md:109: trailing whitespace.
++
+docs/TESTING.md:110: trailing whitespace.
++The compiled harness exercises actual panel handlers over all 198 model/window/
+docs/TESTING.md:111: trailing whitespace.
++lead scopes, unavailable regions, source invalidation, malformed responses,
+docs/TESTING.md:112: trailing whitespace.
++recovery, races and disposal. Native evidence covers Admin only, eight states
+docs/TESTING.md:113: trailing whitespace.
++and seven real downloads. Narrow layouts were measured at 520 and 391 CSS px
+docs/TESTING.md:114: trailing whitespace.
++under current browser scaling; the final 391 CSS px check confirms intact number
+docs/TESTING.md:115: trailing whitespace.
++cells and no panel overflow. Full-page screenshot capture paints at different
+docs/TESTING.md:116: trailing whitespace.
++geometry; DOM measurements, not screenshot pixel dimensions, own these claims. Full all-role/accessibility/rollback QA remains open. No Next build ran
+docs/TESTING.md:117: trailing whitespace.
++while Next dev was active. The independent stdlib verifier imports no application
+docs/TESTING.md:118: trailing whitespace.
++or model code and checks exact keys/nulls/CSV bytes, with numerical tolerance
+docs/TESTING.md:119: trailing whitespace.
++1e-7 absolute or 1e-10 relative.
+docs/TESTING.md:120: trailing whitespace.
++
+frontend/hooks/use-dashboard-runtime.ts:1: trailing whitespace.
++import { installRegionalForecastResearch } from '@/services/api/regional-forecast-research'
+frontend/hooks/use-dashboard-runtime.ts:20: trailing whitespace.
++  DASHBOARD_GLOBAL_HANDLERS,
+frontend/hooks/use-dashboard-runtime.ts:61: trailing whitespace.
++    let disposeRegionalForecastResearch = () => {}
+frontend/hooks/use-dashboard-runtime.ts:73: trailing whitespace.
++    const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
+frontend/hooks/use-dashboard-runtime.ts:74: trailing whitespace.
++    const destroyRootCharts = () => {
+frontend/hooks/use-dashboard-runtime.ts:75: trailing whitespace.
++      root.querySelectorAll<HTMLCanvasElement>('canvas').forEach((canvas) => {
+frontend/hooks/use-dashboard-runtime.ts:76: trailing whitespace.
++        ChartConstructor.getChart(canvas)?.destroy()
+frontend/hooks/use-dashboard-runtime.ts:77: trailing whitespace.
++      })
+frontend/hooks/use-dashboard-runtime.ts:78: trailing whitespace.
++    }
+frontend/hooks/use-dashboard-runtime.ts:91: trailing whitespace.
++      destroyRootCharts()
+frontend/hooks/use-dashboard-runtime.ts:163: trailing whitespace.
++        disposeRegionalForecastResearch = installRegionalForecastResearch(root)
+frontend/hooks/use-dashboard-runtime.ts:207: trailing whitespace.
++      disposeRegionalForecastResearch()
+frontend/hooks/use-dashboard-runtime.ts:218: trailing whitespace.
++      // Legacy charts belong to this mount, too. Removing their canvases alone
+frontend/hooks/use-dashboard-runtime.ts:219: trailing whitespace.
++      // leaves Chart.js instances and responsive listeners alive across remounts.
+frontend/hooks/use-dashboard-runtime.ts:220: trailing whitespace.
++      destroyRootCharts()
+frontend/hooks/use-dashboard-runtime.ts:224: trailing whitespace.
++      for (const name of DASHBOARD_GLOBAL_HANDLERS) {
+frontend/services/api/dashboard-engine.ts:31: trailing whitespace.
++export const DASHBOARD_GLOBAL_HANDLERS = [
+frontend/services/api/dashboard-interactions.ts:18: trailing whitespace.
++import { installDashboardHelp } from './dashboard-help'
+frontend/services/api/dashboard-interactions.ts:178: trailing whitespace.
++  installDashboardHelp(root, activeListeners)
+frontend/services/api/prescriptive-planning-runtime.ts:14: trailing whitespace.
++[data-planning] .plan-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+frontend/services/api/prescriptive-planning-runtime.ts:113: trailing whitespace.
++  <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario input table, scroll horizontally for all fields">
+frontend/services/api/prescriptive-planning-runtime.ts:150: trailing whitespace.
++  <details><summary>Lead-time and expiry checks</summary><p>Constant-rate screens from entered annual demand. Lead-time gaps protect reserve and deduct backorders. Inbound timing is unverified. Shelf capacity is a gross upper ceiling for the new lot after receipt; competing stock and batch expiry dates are not modeled. These screens do not constrain the allocation, prove expiry safety or measure wastage.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Lead-time and expiry table, scroll horizontally"><table id="planFeasibilityTable" class="product-table" aria-label="Entered lead-time and gross expiry capacity screens"></table></div></details>
+frontend/services/api/prescriptive-planning-runtime.ts:151: trailing whitespace.
++  <details><summary>What do the scenario purchases add?</summary><p>Compare the same entered demand with usable stock after protecting the reserve, first without new purchases and then with scenario purchases. Units stay product-specific. Demand and stock are entered assumptions; fulfillment is not a service guarantee. Review the selected method's proof status separately.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario baseline table, scroll horizontally"><table id="planBaselineTable" class="product-table" aria-label="Entered-stock baseline and additional scenario coverage"></table></div></details>
+frontend/services/api/prescriptive-planning-runtime.ts:152: trailing whitespace.
++  <details><summary>EOQ and reorder-point review</summary><p>Optional entered-input model: constant annual demand, a 365-day year and fixed calendar lead time. The safety reserve is added once to the reorder point; inventory position includes usable stock, inbound due within lead time and backorders. EOQ lot checks compare one lot with the total budget and supplier cap; they do not reserve budget across products. Inbound and backorders affect this review only, not the allocation above. Ordering/cycle-holding cost excludes purchases, reserve holding cost and expiry. No expiry benefit or service level is estimated.</p><div class="plan-scroll" tabindex="0" role="region" aria-label="EOQ and reorder-point table, scroll horizontally"><table id="planPolicyTable" class="product-table" aria-label="Entered-input EOQ and reorder-point review"></table></div></details>
+frontend/services/api/prescriptive-planning-runtime.ts:159: trailing whitespace.
++  <div class="plan-scroll" tabindex="0" role="region" aria-label="Scenario allocation table, scroll horizontally">
+frontend/services/api/prescriptive-planning-runtime.ts:160: trailing whitespace.
++    <table id="planResults" class="product-table" aria-label="Calculated scenario allocation"></table>
+frontend/services/api/prescriptive-planning-runtime.ts:299: trailing whitespace.
++  const territoryOptions = [new Option('All within selected cluster', 'all'), ...data.territories.map(t => new Option(t, t))];
+frontend/services/api/prescriptive-planning-runtime.ts:300: trailing whitespace.
++  // Preserve the requested scope when refreshed evidence no longer offers it.
+frontend/services/api/prescriptive-planning-runtime.ts:301: trailing whitespace.
++  // An explicit unavailable choice must not silently become the all-territory scope.
+frontend/services/api/prescriptive-planning-runtime.ts:302: trailing whitespace.
++  if (data.scope.territory !== 'all' && !data.territories.includes(data.scope.territory)) {
+frontend/services/api/prescriptive-planning-runtime.ts:303: trailing whitespace.
++    const unavailable = new Option(data.scope.territory + ' — unavailable in current source', data.scope.territory);
+frontend/services/api/prescriptive-planning-runtime.ts:304: trailing whitespace.
++    unavailable.disabled = true;
+frontend/services/api/prescriptive-planning-runtime.ts:305: trailing whitespace.
++    territoryOptions.push(unavailable);
+frontend/services/api/prescriptive-planning-runtime.ts:306: trailing whitespace.
++  }
+frontend/services/api/prescriptive-planning-runtime.ts:307: trailing whitespace.
++  el('planTerritory').replaceChildren(...territoryOptions);

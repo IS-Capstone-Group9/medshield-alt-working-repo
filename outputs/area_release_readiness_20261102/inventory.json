@@ -1,0 +1,130 @@
+{
+  "scope": "Review inventory only; not an isolated build or deployable bundle",
+  "source_drift_since_completed_qa": [],
+  "files": [
+    {
+      "path": "backend/src/server.ts",
+      "sha256": "96ae62ceea952d4a383baa842a056ed28b729fdfc4fdff7c46f8cc66d29b56f6",
+      "tracked": true,
+      "bytes": 51792
+    },
+    {
+      "path": "backend/src/regionalSalesReview.ts",
+      "sha256": "d2388b4799e15a17430d469af075f4e7a17ab915168364d4f7478dd6dbfebf86",
+      "tracked": true,
+      "bytes": 9041
+    },
+    {
+      "path": "backend/src/deliveryAreaReview.ts",
+      "sha256": "4b811d0bacc836496a9c4f4c108704e0a208693a0f6fcecd791fad0b8498b600",
+      "tracked": false,
+      "bytes": 3321
+    },
+    {
+      "path": "backend/src/deliveryAreaStl.ts",
+      "sha256": "1db5e9032982b7e1ae650f26072d678175996c1241da43a4f0823250bd41838e",
+      "tracked": false,
+      "bytes": 4624
+    },
+    {
+      "path": "frontend/services/api/delivery-area-panel.ts",
+      "sha256": "1e7a6ffaf00500cd7b606c814516e2140abcee9e275b7ed3b7923882529bbe66",
+      "tracked": false,
+      "bytes": 19866
+    },
+    {
+      "path": "frontend/services/api/delivery-area-model.ts",
+      "sha256": "5908f4c2c4ad832c1cd4460f3dde3f8f0e464c4c988205c486d7345d4706e4aa",
+      "tracked": false,
+      "bytes": 7823
+    },
+    {
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "sha256": "870b49161ea35ae512dce4168a2f923a2daf4bf460498f4782d074293010982f",
+      "tracked": true,
+      "bytes": 13836
+    },
+    {
+      "path": "backend/tests/deliveryAreaReview.test.ts",
+      "sha256": "87ca10ddb3dd36c62043cea6bcd7002156c08c84b73cbf1708e9c135a1db0887",
+      "tracked": false,
+      "bytes": 7215
+    },
+    {
+      "path": "frontend/e2e/delivery-area-live.spec.ts",
+      "sha256": "f2f1b0538551711bb086687006ecdd1fe5bd9286452b0336aad179642a16a41f",
+      "tracked": false,
+      "bytes": 5761
+    },
+    {
+      "path": "backend/tests/delivery-area-coverage-review.test.ts",
+      "sha256": "aca645c8cdff3ed3735daa7d17e822ca45b004469b1128c27d12ac43c8f896c4",
+      "tracked": false,
+      "bytes": 2153
+    },
+    {
+      "path": "frontend/e2e/delivery-area-integration.spec.ts",
+      "sha256": "3481257105579c0991d5cd46a3272a5b8fcc91d70a0a040a2f58126a7052f06f",
+      "tracked": false,
+      "bytes": 4487
+    },
+    {
+      "path": "frontend/e2e/all-delivery-areas-live.spec.ts",
+      "sha256": "2792b9c1091aed92d8ce02a50558252aa9912ea8f14353d4f343c841892006b0",
+      "tracked": false,
+      "bytes": 6278
+    },
+    {
+      "path": "backend/tests/deliveryAreaOverview.test.ts",
+      "sha256": "cdd00bf1c1b607ce982c5ea38a13284e39721ac37f65158b12b5c31bc1d3ce2c",
+      "tracked": false,
+      "bytes": 1603
+    },
+    {
+      "path": "services/analytics_service/delivery_area_stl.py",
+      "sha256": "2ac980a9e07ab17b6ed689e0a88fb7ca1cdd924bd2979db0189146ba1d8f6b48",
+      "tracked": false,
+      "bytes": 4682
+    }
+  ],
+  "external_test_fixtures": [
+    {
+      "test": "backend/tests/deliveryAreaReview.test.ts",
+      "required_path": "outputs/delivery_area_20261102/live-source.json",
+      "exists": true,
+      "tracked": false
+    },
+    {
+      "test": "backend/tests/deliveryAreaReview.test.ts",
+      "required_path": "outputs/delivery_area_20261102/stl-analysis.json",
+      "exists": true,
+      "tracked": false
+    },
+    {
+      "test": "backend/tests/deliveryAreaReview.test.ts",
+      "required_path": "outputs/so1_regional_connection_20261027/source.json",
+      "exists": true,
+      "tracked": false
+    },
+    {
+      "test": "backend/tests/deliveryAreaReview.test.ts",
+      "required_path": "outputs/so1_regional_connection_20261027/mapping.json",
+      "exists": true,
+      "tracked": false
+    },
+    {
+      "test": "backend/tests/delivery-area-coverage-review.test.ts",
+      "required_path": "outputs/area_stl_verification_20261102/live-source.json",
+      "exists": true,
+      "tracked": false
+    },
+    {
+      "test": "backend/tests/deliveryAreaOverview.test.ts",
+      "required_path": "outputs/delivery_area_20261102/live-source.json",
+      "exists": true,
+      "tracked": false
+    }
+  ],
+  "target": "not established for this candidate",
+  "process_inspection": "Get-Process node returned no usable inventory; no build or restart attempted"
+}

@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-10-31T11:49:06.653935+08:00",
+  "timing_limit": "Recording time only; individual native operation start times are retained where observations include at fields. No fabricated timings.",
+  "commands": [
+    {
+      "command": "git status --short and project-filtered Get-CimInstance Win32_Process",
+      "observed": "Dirty tree and existing gateway/Next dev inspected; unchanged services left running."
+    },
+    {
+      "command": "Native Enter on actual visible/nested summaries; Enter again to close; read open/focus/outline and document geometry",
+      "observed": "details.json retains complete and preliminary records. branch-summary.json selects latest scope records."
+    },
+    {
+      "command": "Native Sales analytical output tabs: Right x7, End, Right, Left, Home",
+      "observed": "11 key transitions; one selected/tabstop/visible associated panel at each step."
+    },
+    {
+      "command": "Native data/date/chart/overlay selects, custom date textbox fill, and actual overview Export CSV download",
+      "observed": "Six filter cases; real browser CSV preserved, no injected analytics."
+    },
+    {
+      "command": "python -X utf8 outputs/final_qa_branches_20261031/verify_filters.py",
+      "exit": 0,
+      "observed": "10 calendar/prior-year CSV rows, source/scope/false-approval metadata, blank-missing and whole-peso UI totals within0.50 PHP verified."
+    }
+  ],
+  "not_run": "No application edits, types/lint/build, unrelated numerical suites, remote deployment, role or source/model changes."
+}

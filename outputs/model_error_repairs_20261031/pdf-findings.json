@@ -1,0 +1,62 @@
+[
+  {
+    "pdf_pages": "2–3",
+    "claim": "mean_6 development33.80% / audit41.34% WAPE",
+    "finding": "Not reproduced by either checked source-bound tournament. Original21-model lead1:71.7982% development(n20),45.3133% retrospective2025(n12),39.4856% extension2026(n9). New22-recipe lead1:71.6609% development(n19),58.2291% audit(n7),56.5296% extension(n4). Never mix their schedules.",
+    "status": "REPORT_CORRECTION_REQUIRED"
+  },
+  {
+    "pdf_pages": "2–4",
+    "claim": "Forecast error target achieved using stockout, solver gap or AHP CR",
+    "finding": "Different quantities and denominators. A low signed bias can coexist with large absolute errors; e.g. actual100/100 and forecasts50/150 give0% bias but50% WAPE. Simulated97.61% fill is not97.61% forecast accuracy;1-fill is unfulfilled-unit share, not necessarily stockout-event incidence. Solver proof gap and judgment consistency are not predictive error.",
+    "status": "REPORT_CORRECTION_REQUIRED"
+  },
+  {
+    "pdf_pages": "2,9",
+    "claim": "WAPE below5% mathematically impossible;25–45% universal pharma benchmark; automatic exponential horizon error growth",
+    "finding": "No supporting primary evidence supplied. Exact forecasts are a mathematical counterexample to impossibility. Do not certify a universal industry range, exponential error law or interchangeable forecast/wastage target. Measure each actual target/horizon/cohort.",
+    "status": "UNSUPPORTED_GENERALIZATION"
+  },
+  {
+    "pdf_pages": "3–5",
+    "claim": "100% prior_abc accuracy for established labels and40.96% XGBoost audit error",
+    "finding": "The100% established prior_abc value is2/2 development-validation cases. Established retrospective2025 is4/9,partial2026 is3/8. XGBoost59.04% overall accuracy is development validation49/83; neither XGBoost challenger was evaluated on the held-out2025/2026 stages.40.96% is validation error,not audit error.",
+    "status": "REPORT_CORRECTION_REQUIRED"
+  },
+  {
+    "pdf_pages": "5,10",
+    "claim": "Cold-start XGBoost always wrong /0% recall for cold products",
+    "finding": "Both retained XGBoost models predictC for41 no-prior validation cases and get23/41 correct;A/B recall0,C recall1. Six allowed prior-only inputs cannot distinguish never-observed products with identical feature vectors. Cold cases are not verified new SKUs.",
+    "status": "FEATURE_AND_COHORT_LIMITATION"
+  },
+  {
+    "pdf_pages": "7–8",
+    "claim": "External DII/RSI ablation is an audited company holdout and operational clinical uplift",
+    "finding": "WP5 final results explicitly say fixture_only=true and historical_vintages_verified=false. The shown ablation is synthetic method evidence, not demonstrated company error improvement or a clinically reviewed replenishment signal.",
+    "status": "REPORT_CORRECTION_REQUIRED"
+  },
+  {
+    "pdf_pages": "4,7–8",
+    "claim": "AHP CR0 and90% Top10 stability establish company clinical ranking",
+    "finding": "These are15 synthetic items and31 test probes. Actual5693-label readiness remains unavailable for clinical/availability/judgment inputs. Consistent pairwise judgments alone do not validate their clinical truth.",
+    "status": "REPORT_CORRECTION_REQUIRED"
+  },
+  {
+    "pdf_pages": "1–4,6–8,10–12",
+    "claim": "P2 champion,27000runs,zero expiry and approved dual-track operational architecture",
+    "finding": "27000 policy runs span3 policies×9 shelf/lead cells×1000replicates. Base P2 fill97.61% and zero simulated expiry are bounded six-month assumed-inventory results without burn-in or terminal expiry follow-up. P2 is not an accepted unit champion,has no DII uplift,and has lower simulated turnover than P0. No new approval inferred.",
+    "status": "REPORT_CORRECTION_REQUIRED"
+  },
+  {
+    "pdf_pages": "3,9–11",
+    "claim": "Forecast errors can be fixed by adding models to all5693SKUs/three regions",
+    "finding": "5693 are recorded labels,not verified distinct SKU units. Missing presentation,territory,clinical/account/as-of or operating facts are factual dependencies; never fabricate quantities,accounts,vintages or approval to manufacture model coverage.",
+    "status": "DATA_DEPENDENCIES_REMAIN"
+  },
+  {
+    "pdf_pages": "3",
+    "claim": "ETS receives GOOD / production verdict labels without a convergence qualification",
+    "finding": "Reproduced old adapter emitting forecasts after ConvergenceWarning and changed restored forecasts under currency scaling. New separately versioned stable ETS normalizes origin-known values,reverses scale,and rejects missing/failed convergence.60/60 corrected fits converged;accuracy changes are mixed;selection unchanged.",
+    "status": "SUPPORTED_IMPLEMENTATION_REPAIR"
+  }
+]

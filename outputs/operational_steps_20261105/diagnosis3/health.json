@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-11-05T07:10:02.541Z",
+  "source": "databricks",
+  "auth_mode": "supabase-auth-jwt",
+  "analytical_source_adapter": "original_itemized_v1"
+}

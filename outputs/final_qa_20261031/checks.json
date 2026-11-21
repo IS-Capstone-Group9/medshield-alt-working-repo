@@ -1,0 +1,159 @@
+[
+  {
+    "name": "scope",
+    "command": [
+      "node",
+      "frontend/e2e/planning-scope-recovery.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:26:19.349139+08:00",
+    "end": "2026-10-31T09:26:19.939463+08:00",
+    "exit": 0,
+    "log": "scope.txt"
+  },
+  {
+    "name": "hook",
+    "command": [
+      "node",
+      "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\hook-lifecycle.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:26:19.940488+08:00",
+    "end": "2026-10-31T09:26:20.896190+08:00",
+    "exit": 0,
+    "log": "hook.txt"
+  },
+  {
+    "name": "drafts",
+    "command": [
+      "node",
+      "frontend/e2e/planning-draft-contracts.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\drafts"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:26:20.897054+08:00",
+    "end": "2026-10-31T09:26:21.465877+08:00",
+    "exit": 0,
+    "log": "drafts.txt"
+  },
+  {
+    "name": "roundtrip",
+    "command": [
+      "node",
+      "frontend/e2e/planning-draft-roundtrip.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\drafts"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:26:21.466670+08:00",
+    "end": "2026-10-31T09:26:22.034131+08:00",
+    "exit": 0,
+    "log": "roundtrip.txt"
+  },
+  {
+    "name": "ordinary",
+    "command": [
+      "node",
+      "--import",
+      "./backend/node_modules/tsx/dist/loader.mjs",
+      "frontend/e2e/planning-capacity-contracts.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\ordinary"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:26:22.034920+08:00",
+    "end": "2026-10-31T09:26:23.286753+08:00",
+    "exit": 0,
+    "log": "ordinary.txt"
+  },
+  {
+    "name": "dated",
+    "command": [
+      "node",
+      "--import",
+      "./backend/node_modules/tsx/dist/loader.mjs",
+      "frontend/e2e/dated-capacity-contracts.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\dated"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:26:23.287596+08:00",
+    "end": "2026-10-31T09:26:24.658366+08:00",
+    "exit": 0,
+    "log": "dated.txt"
+  },
+  {
+    "name": "help-final",
+    "command": [
+      "node",
+      "frontend/e2e/dashboard-help-contracts.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:29:45.251530+08:00",
+    "end": "2026-10-31T09:29:45.768174+08:00",
+    "exit": 0,
+    "log": "help-final.txt"
+  },
+  {
+    "name": "hook-final",
+    "command": [
+      "node",
+      "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_20261031\\hook-lifecycle.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:29:45.769113+08:00",
+    "end": "2026-10-31T09:29:46.718436+08:00",
+    "exit": 0,
+    "log": "hook-final.txt"
+  },
+  {
+    "name": "scope-final",
+    "command": [
+      "node",
+      "frontend/e2e/planning-scope-recovery.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:29:46.719222+08:00",
+    "end": "2026-10-31T09:29:47.337103+08:00",
+    "exit": 0,
+    "log": "scope-final.txt"
+  },
+  {
+    "name": "regional-final",
+    "command": [
+      "node",
+      "frontend/e2e/regional-forecast-contracts.cjs",
+      "outputs/wp4_regional_php_ui_20261031/response.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "start": "2026-10-31T09:29:47.338362+08:00",
+    "end": "2026-10-31T09:29:59.851141+08:00",
+    "exit": 0,
+    "log": "regional-final.txt"
+  },
+  {
+    "name": "frontend-types-final",
+    "command": [
+      "npx.cmd",
+      "tsc",
+      "--noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start": "2026-10-31T09:29:59.852593+08:00",
+    "end": "2026-10-31T09:30:09.351551+08:00",
+    "exit": 0,
+    "log": "frontend-types-final.txt"
+  },
+  {
+    "name": "frontend-lint-final",
+    "command": [
+      "npm.cmd",
+      "run",
+      "lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "start": "2026-10-31T09:30:09.352456+08:00",
+    "end": "2026-10-31T09:30:23.960133+08:00",
+    "exit": 0,
+    "log": "frontend-lint-final.txt"
+  }
+]

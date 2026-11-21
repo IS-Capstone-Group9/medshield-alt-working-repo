@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "isolated_source": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-research-outcomes-build-5FVx9Z",
+  "command": "node node_modules/next/dist/bin/next build --webpack",
+  "shared_dev_cache_used": false
+}

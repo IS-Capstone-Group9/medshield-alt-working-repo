@@ -1,0 +1,748 @@
+{
+  "registration_sha256": "85b3953633660770c817503dc7b0793c89d9789cdb01a34a8d08783eface9237",
+  "evidence_class": "retrospective development only",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "history_months": {
+    "company": 81,
+    "BATANGAS": 81,
+    "HOSPITAL": 74,
+    "QUEZON": 76,
+    "three_area_sum": 74
+  },
+  "cells": {
+    "company_L1": {
+      "reference": "mean_6",
+      "point_cases": 57,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 18,
+      "comparator_full": {
+        "cases": 45,
+        "hits": 36,
+        "coverage": 0.8,
+        "mean_width_php": 10810405.228003051,
+        "mean_relative_width": 1.6973427841789326
+      },
+      "candidate": {
+        "cases": 39,
+        "hits": 32,
+        "coverage": 0.8205128205128205,
+        "mean_width_php": 11264848.292537112,
+        "mean_relative_width": 1.904263070235639
+      },
+      "candidate_pre2026": {
+        "cases": 30,
+        "hits": 25,
+        "coverage": 0.8333333333333334,
+        "mean_width_php": 7982992.668452703,
+        "mean_relative_width": 1.884385529249341
+      },
+      "comparator": {
+        "cases": 39,
+        "hits": 33,
+        "coverage": 0.8461538461538461,
+        "mean_width_php": 11077914.403066024,
+        "mean_relative_width": 1.7104494696244499
+      },
+      "comparator_pre2026": {
+        "cases": 30,
+        "hits": 25,
+        "coverage": 0.8333333333333334,
+        "mean_width_php": 7096676.804375048,
+        "mean_relative_width": 1.5756785845926362
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.02564102564102566,
+        "mean_width_php": 186933.8894710876,
+        "mean_relative_width": 0.19381360061118902
+      }
+    },
+    "company_L3": {
+      "reference": "mean_3",
+      "point_cases": 55,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 22,
+      "comparator_full": {
+        "cases": 41,
+        "hits": 34,
+        "coverage": 0.8292682926829268,
+        "mean_width_php": 9199576.399596993,
+        "mean_relative_width": 1.5184141186023414
+      },
+      "candidate": {
+        "cases": 33,
+        "hits": 25,
+        "coverage": 0.7575757575757576,
+        "mean_width_php": 9757469.745130729,
+        "mean_relative_width": 2.046516300857305
+      },
+      "candidate_pre2026": {
+        "cases": 24,
+        "hits": 19,
+        "coverage": 0.7916666666666666,
+        "mean_width_php": 7016916.695871194,
+        "mean_relative_width": 2.216573228906001
+      },
+      "comparator": {
+        "cases": 33,
+        "hits": 27,
+        "coverage": 0.8181818181818182,
+        "mean_width_php": 8888718.422909977,
+        "mean_relative_width": 1.5019384177503639
+      },
+      "comparator_pre2026": {
+        "cases": 24,
+        "hits": 19,
+        "coverage": 0.7916666666666666,
+        "mean_width_php": 5430810.453621583,
+        "mean_relative_width": 1.4404219818465243
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.06060606060606066,
+        "mean_width_php": 868751.322220752,
+        "mean_relative_width": 0.544577883106941
+      }
+    },
+    "company_L6": {
+      "reference": "mean_3",
+      "point_cases": 52,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 28,
+      "comparator_full": {
+        "cases": 35,
+        "hits": 25,
+        "coverage": 0.7142857142857143,
+        "mean_width_php": 10844050.757106483,
+        "mean_relative_width": 2.076334218263953
+      },
+      "candidate": {
+        "cases": 24,
+        "hits": 13,
+        "coverage": 0.5416666666666666,
+        "mean_width_php": 9707026.786588026,
+        "mean_relative_width": 1.8651498096289687
+      },
+      "candidate_pre2026": {
+        "cases": 15,
+        "hits": 9,
+        "coverage": 0.6,
+        "mean_width_php": 5728354.65999074,
+        "mean_relative_width": 1.8628920312472907
+      },
+      "comparator": {
+        "cases": 24,
+        "hits": 16,
+        "coverage": 0.6666666666666666,
+        "mean_width_php": 11937227.087321967,
+        "mean_relative_width": 2.082118838418237
+      },
+      "comparator_pre2026": {
+        "cases": 15,
+        "hits": 10,
+        "coverage": 0.6666666666666666,
+        "mean_width_php": 6947124.713556048,
+        "mean_relative_width": 1.939557198655316
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.125,
+        "mean_width_php": -2230200.3007339407,
+        "mean_relative_width": -0.21696902878926827
+      }
+    },
+    "BATANGAS_L1": {
+      "reference": "mean_3",
+      "point_cases": 57,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 18,
+      "comparator_full": {
+        "cases": 45,
+        "hits": 40,
+        "coverage": 0.8888888888888888,
+        "mean_width_php": 289375.8666621937,
+        "mean_relative_width": 1.0494899388409062
+      },
+      "candidate": {
+        "cases": 39,
+        "hits": 31,
+        "coverage": 0.7948717948717948,
+        "mean_width_php": 250804.67326681523,
+        "mean_relative_width": 0.9564965176186693
+      },
+      "candidate_pre2026": {
+        "cases": 30,
+        "hits": 24,
+        "coverage": 0.8,
+        "mean_width_php": 274220.75483074423,
+        "mean_relative_width": 0.963279318841241
+      },
+      "comparator": {
+        "cases": 39,
+        "hits": 34,
+        "coverage": 0.8717948717948718,
+        "mean_width_php": 268210.6765664136,
+        "mean_relative_width": 0.9639957995663494
+      },
+      "comparator_pre2026": {
+        "cases": 30,
+        "hits": 26,
+        "coverage": 0.8666666666666667,
+        "mean_width_php": 296170.1396022979,
+        "mean_relative_width": 0.9813951896957198
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.07692307692307698,
+        "mean_width_php": -17406.00329959838,
+        "mean_relative_width": -0.007499281947680125
+      }
+    },
+    "BATANGAS_L3": {
+      "reference": "mean_3",
+      "point_cases": 55,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 22,
+      "comparator_full": {
+        "cases": 41,
+        "hits": 36,
+        "coverage": 0.8780487804878049,
+        "mean_width_php": 269704.44283241854,
+        "mean_relative_width": 0.9530779094275735
+      },
+      "candidate": {
+        "cases": 33,
+        "hits": 28,
+        "coverage": 0.8484848484848485,
+        "mean_width_php": 252331.597545439,
+        "mean_relative_width": 0.9251300961206456
+      },
+      "candidate_pre2026": {
+        "cases": 24,
+        "hits": 21,
+        "coverage": 0.875,
+        "mean_width_php": 281025.5475197955,
+        "mean_relative_width": 0.9695154408709432
+      },
+      "comparator": {
+        "cases": 33,
+        "hits": 29,
+        "coverage": 0.8787878787878788,
+        "mean_width_php": 258209.98315307812,
+        "mean_relative_width": 0.8844919461361507
+      },
+      "comparator_pre2026": {
+        "cases": 24,
+        "hits": 21,
+        "coverage": 0.875,
+        "mean_width_php": 293277.65422191995,
+        "mean_relative_width": 0.9431811013143162
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.030303030303030276,
+        "mean_width_php": -5878.385607639124,
+        "mean_relative_width": 0.04063814998449489
+      }
+    },
+    "BATANGAS_L6": {
+      "reference": "mean_3",
+      "point_cases": 52,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 28,
+      "comparator_full": {
+        "cases": 35,
+        "hits": 29,
+        "coverage": 0.8285714285714286,
+        "mean_width_php": 400243.91409224976,
+        "mean_relative_width": 1.3305230202386993
+      },
+      "candidate": {
+        "cases": 24,
+        "hits": 17,
+        "coverage": 0.7083333333333334,
+        "mean_width_php": 234815.86740691363,
+        "mean_relative_width": 0.8578029983381494
+      },
+      "candidate_pre2026": {
+        "cases": 15,
+        "hits": 13,
+        "coverage": 0.8666666666666667,
+        "mean_width_php": 257243.61318362493,
+        "mean_relative_width": 0.9258939082217535
+      },
+      "comparator": {
+        "cases": 24,
+        "hits": 18,
+        "coverage": 0.75,
+        "mean_width_php": 270529.2210046775,
+        "mean_relative_width": 0.9269760778226623
+      },
+      "comparator_pre2026": {
+        "cases": 15,
+        "hits": 14,
+        "coverage": 0.9333333333333333,
+        "mean_width_php": 318315.47457131837,
+        "mean_relative_width": 1.052471977133351
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.04166666666666663,
+        "mean_width_php": -35713.3535977639,
+        "mean_relative_width": -0.0691730794845129
+      }
+    },
+    "HOSPITAL_L1": {
+      "reference": "mean_6",
+      "point_cases": 50,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 18,
+      "comparator_full": {
+        "cases": 38,
+        "hits": 29,
+        "coverage": 0.7631578947368421,
+        "mean_width_php": 4988277.415343695,
+        "mean_relative_width": 1.9407965566510654
+      },
+      "candidate": {
+        "cases": 32,
+        "hits": 24,
+        "coverage": 0.75,
+        "mean_width_php": 5031481.612332371,
+        "mean_relative_width": 2.221146534635117
+      },
+      "candidate_pre2026": {
+        "cases": 23,
+        "hits": 18,
+        "coverage": 0.782608695652174,
+        "mean_width_php": 4383207.723395752,
+        "mean_relative_width": 2.5050902912454136
+      },
+      "comparator": {
+        "cases": 32,
+        "hits": 24,
+        "coverage": 0.75,
+        "mean_width_php": 5725502.122648953,
+        "mean_relative_width": 2.0000151713564533
+      },
+      "comparator_pre2026": {
+        "cases": 23,
+        "hits": 17,
+        "coverage": 0.7391304347826086,
+        "mean_width_php": 3892150.4719469147,
+        "mean_relative_width": 1.86146341915224
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": 0.0,
+        "mean_width_php": -694020.5103165824,
+        "mean_relative_width": 0.22113136327866378
+      }
+    },
+    "HOSPITAL_L3": {
+      "reference": "mean_3",
+      "point_cases": 48,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 22,
+      "comparator_full": {
+        "cases": 34,
+        "hits": 25,
+        "coverage": 0.7352941176470589,
+        "mean_width_php": 6692203.382956017,
+        "mean_relative_width": 2.3295703852749328
+      },
+      "candidate": {
+        "cases": 26,
+        "hits": 20,
+        "coverage": 0.7692307692307693,
+        "mean_width_php": 6279455.575259356,
+        "mean_relative_width": 2.8881855978141417
+      },
+      "candidate_pre2026": {
+        "cases": 17,
+        "hits": 13,
+        "coverage": 0.7647058823529411,
+        "mean_width_php": 5421527.364513411,
+        "mean_relative_width": 3.3973198486731215
+      },
+      "comparator": {
+        "cases": 26,
+        "hits": 22,
+        "coverage": 0.8461538461538461,
+        "mean_width_php": 8570093.634151805,
+        "mean_relative_width": 2.62140461606372
+      },
+      "comparator_pre2026": {
+        "cases": 17,
+        "hits": 14,
+        "coverage": 0.8235294117647058,
+        "mean_width_php": 6002005.57034245,
+        "mean_relative_width": 2.3558064249666333
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.07692307692307687,
+        "mean_width_php": -2290638.0588924494,
+        "mean_relative_width": 0.26678098175042164
+      }
+    },
+    "HOSPITAL_L6": {
+      "reference": "mean_6",
+      "point_cases": 45,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 28,
+      "comparator_full": {
+        "cases": 28,
+        "hits": 19,
+        "coverage": 0.6785714285714286,
+        "mean_width_php": 9038942.625259053,
+        "mean_relative_width": 3.00296860567702
+      },
+      "candidate": {
+        "cases": 17,
+        "hits": 11,
+        "coverage": 0.6470588235294118,
+        "mean_width_php": 12154035.66974351,
+        "mean_relative_width": 3.8395984939824275
+      },
+      "candidate_pre2026": {
+        "cases": 8,
+        "hits": 3,
+        "coverage": 0.375,
+        "mean_width_php": 3748071.508826633,
+        "mean_relative_width": 3.071013246397192
+      },
+      "comparator": {
+        "cases": 17,
+        "hits": 12,
+        "coverage": 0.7058823529411765,
+        "mean_width_php": 13784045.647155177,
+        "mean_relative_width": 3.8200722901830457
+      },
+      "comparator_pre2026": {
+        "cases": 8,
+        "hits": 3,
+        "coverage": 0.375,
+        "mean_width_php": 2822643.057052944,
+        "mean_relative_width": 1.9807331221847813
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.05882352941176472,
+        "mean_width_php": -1630009.977411667,
+        "mean_relative_width": 0.019526203799381747
+      }
+    },
+    "QUEZON_L1": {
+      "reference": "mean_6",
+      "point_cases": 52,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 18,
+      "comparator_full": {
+        "cases": 40,
+        "hits": 32,
+        "coverage": 0.8,
+        "mean_width_php": 327687.97009133466,
+        "mean_relative_width": 0.9794982333148596
+      },
+      "candidate": {
+        "cases": 34,
+        "hits": 29,
+        "coverage": 0.8529411764705882,
+        "mean_width_php": 451875.5547518148,
+        "mean_relative_width": 1.320763267642918
+      },
+      "candidate_pre2026": {
+        "cases": 25,
+        "hits": 21,
+        "coverage": 0.84,
+        "mean_width_php": 392060.0378240792,
+        "mean_relative_width": 1.2859767861356
+      },
+      "comparator": {
+        "cases": 34,
+        "hits": 27,
+        "coverage": 0.7941176470588235,
+        "mean_width_php": 315073.91942626203,
+        "mean_relative_width": 0.9632956187441333
+      },
+      "comparator_pre2026": {
+        "cases": 25,
+        "hits": 22,
+        "coverage": 0.88,
+        "mean_width_php": 305173.368864895,
+        "mean_relative_width": 0.9850222617639368
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": 0.05882352941176472,
+        "mean_width_php": 136801.63532555278,
+        "mean_relative_width": 0.3574676488987847
+      }
+    },
+    "QUEZON_L3": {
+      "reference": "mean_6",
+      "point_cases": 50,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 22,
+      "comparator_full": {
+        "cases": 36,
+        "hits": 28,
+        "coverage": 0.7777777777777778,
+        "mean_width_php": 321001.11787199986,
+        "mean_relative_width": 0.999282750061907
+      },
+      "candidate": {
+        "cases": 28,
+        "hits": 24,
+        "coverage": 0.8571428571428571,
+        "mean_width_php": 446526.6431880662,
+        "mean_relative_width": 1.4599155117013582
+      },
+      "candidate_pre2026": {
+        "cases": 19,
+        "hits": 16,
+        "coverage": 0.8421052631578947,
+        "mean_width_php": 455738.8917024602,
+        "mean_relative_width": 1.591026522099368
+      },
+      "comparator": {
+        "cases": 28,
+        "hits": 22,
+        "coverage": 0.7857142857142857,
+        "mean_width_php": 297831.2262179616,
+        "mean_relative_width": 0.9901097191946467
+      },
+      "comparator_pre2026": {
+        "cases": 19,
+        "hits": 15,
+        "coverage": 0.7894736842105263,
+        "mean_width_php": 288083.2103263479,
+        "mean_relative_width": 1.0024148302426577
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": 0.0714285714285714,
+        "mean_width_php": 148695.41697010462,
+        "mean_relative_width": 0.4698057925067115
+      }
+    },
+    "QUEZON_L6": {
+      "reference": "mean_3",
+      "point_cases": 47,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 28,
+      "comparator_full": {
+        "cases": 30,
+        "hits": 27,
+        "coverage": 0.9,
+        "mean_width_php": 361347.7275009392,
+        "mean_relative_width": 1.140776811945408
+      },
+      "candidate": {
+        "cases": 19,
+        "hits": 16,
+        "coverage": 0.8421052631578947,
+        "mean_width_php": 385596.31669374194,
+        "mean_relative_width": 1.3520462493190288
+      },
+      "candidate_pre2026": {
+        "cases": 10,
+        "hits": 10,
+        "coverage": 1.0,
+        "mean_width_php": 509769.3835080535,
+        "mean_relative_width": 1.8440730660437645
+      },
+      "comparator": {
+        "cases": 19,
+        "hits": 17,
+        "coverage": 0.8947368421052632,
+        "mean_width_php": 308662.64408837765,
+        "mean_relative_width": 1.0392312896173421
+      },
+      "comparator_pre2026": {
+        "cases": 10,
+        "hits": 9,
+        "coverage": 0.9,
+        "mean_width_php": 303707.75363948394,
+        "mean_relative_width": 1.0746453308298793
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": -0.052631578947368474,
+        "mean_width_php": 76933.67260536429,
+        "mean_relative_width": 0.3128149597016867
+      }
+    },
+    "three_area_sum_L1": {
+      "reference": "mean_6",
+      "point_cases": 50,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 18,
+      "comparator_full": {
+        "cases": 38,
+        "hits": 26,
+        "coverage": 0.6842105263157895,
+        "mean_width_php": 4541730.32366605,
+        "mean_relative_width": 1.3719322328053576
+      },
+      "candidate": {
+        "cases": 32,
+        "hits": 24,
+        "coverage": 0.75,
+        "mean_width_php": 5004018.798022998,
+        "mean_relative_width": 1.604835330510966
+      },
+      "candidate_pre2026": {
+        "cases": 23,
+        "hits": 18,
+        "coverage": 0.782608695652174,
+        "mean_width_php": 4401520.476412209,
+        "mean_relative_width": 1.7361849926184536
+      },
+      "comparator": {
+        "cases": 32,
+        "hits": 20,
+        "coverage": 0.625,
+        "mean_width_php": 5093590.36943359,
+        "mean_relative_width": 1.4039373992691992
+      },
+      "comparator_pre2026": {
+        "cases": 23,
+        "hits": 13,
+        "coverage": 0.5652173913043478,
+        "mean_width_php": 3303249.0644982895,
+        "mean_relative_width": 1.1986346682491429
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": 0.125,
+        "mean_width_php": -89571.57141059265,
+        "mean_relative_width": 0.2008979312417667
+      }
+    },
+    "three_area_sum_L3": {
+      "reference": "mean_3",
+      "point_cases": 48,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 22,
+      "comparator_full": {
+        "cases": 34,
+        "hits": 19,
+        "coverage": 0.5588235294117647,
+        "mean_width_php": 3793873.0834136466,
+        "mean_relative_width": 1.2013336254392302
+      },
+      "candidate": {
+        "cases": 26,
+        "hits": 20,
+        "coverage": 0.7692307692307693,
+        "mean_width_php": 7201888.609456303,
+        "mean_relative_width": 2.229873472046661
+      },
+      "candidate_pre2026": {
+        "cases": 17,
+        "hits": 13,
+        "coverage": 0.7647058823529411,
+        "mean_width_php": 5872817.291030624,
+        "mean_relative_width": 2.3104005464157384
+      },
+      "comparator": {
+        "cases": 26,
+        "hits": 14,
+        "coverage": 0.5384615384615384,
+        "mean_width_php": 4669817.963236322,
+        "mean_relative_width": 1.310960351733105
+      },
+      "comparator_pre2026": {
+        "cases": 17,
+        "hits": 10,
+        "coverage": 0.5882352941176471,
+        "mean_width_php": 3239122.320845963,
+        "mean_relative_width": 1.1973361171025323
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": 0.23076923076923084,
+        "mean_width_php": 2532070.646219981,
+        "mean_relative_width": 0.9189131203135559
+      }
+    },
+    "three_area_sum_L6": {
+      "reference": "mean_6",
+      "point_cases": 45,
+      "nonpositive_prediction_cases": 0,
+      "warmup_or_ineligible_cases": 28,
+      "comparator_full": {
+        "cases": 28,
+        "hits": 19,
+        "coverage": 0.6785714285714286,
+        "mean_width_php": 7014092.896388305,
+        "mean_relative_width": 1.9845307441948683
+      },
+      "candidate": {
+        "cases": 17,
+        "hits": 11,
+        "coverage": 0.6470588235294118,
+        "mean_width_php": 12985085.13710597,
+        "mean_relative_width": 3.2755136657868444
+      },
+      "candidate_pre2026": {
+        "cases": 8,
+        "hits": 3,
+        "coverage": 0.375,
+        "mean_width_php": 4236368.277198493,
+        "mean_relative_width": 2.2215835631672864
+      },
+      "comparator": {
+        "cases": 17,
+        "hits": 11,
+        "coverage": 0.6470588235294118,
+        "mean_width_php": 10255038.229360603,
+        "mean_relative_width": 2.4623912144854763
+      },
+      "comparator_pre2026": {
+        "cases": 8,
+        "hits": 3,
+        "coverage": 0.375,
+        "mean_width_php": 2600912.0576884462,
+        "mean_relative_width": 1.3368750257717235
+      },
+      "paired_difference_candidate_minus_comparator": {
+        "coverage": 0.0,
+        "mean_width_php": 2730046.907745367,
+        "mean_relative_width": 0.8131224513013682
+      }
+    }
+  },
+  "summary": {
+    "candidate": {
+      "mean_coverage": 0.7570809135824615,
+      "cells_70_90": 12,
+      "mean_width_php": 5427150.725268611,
+      "mean_relative_width": 1.9164824610825892,
+      "meets_rule": true
+    },
+    "comparator": {
+      "mean_coverage": 0.7612473611699618,
+      "cells_70_90": 11,
+      "mean_width_php": 5448031.0366494125,
+      "mean_relative_width": 1.6454258813310223,
+      "meets_rule": false
+    },
+    "candidate_pre2026": {
+      "mean_coverage": 0.7528934057223194,
+      "cells_70_90": 11,
+      "mean_width_php": 3397455.6596173677,
+      "mean_relative_width": 1.9190138880088339,
+      "meets_rule": false
+    },
+    "comparator_pre2026": {
+      "mean_coverage": 0.7334835255231001,
+      "cells_70_90": 9,
+      "mean_width_php": 2875961.4743435965,
+      "mean_relative_width": 1.395042482233426,
+      "meets_rule": false
+    }
+  },
+  "activation_allowed": false,
+  "publication_approved": false
+}

@@ -1,0 +1,18 @@
+{
+ "standard_products": 781,
+ "by_status": {
+  "approved (strong)": 132,
+  "estimated, not strong": 253,
+  "not testable": 396
+ },
+ "value_pct_by_status": {
+  "approved (strong)": 12.3,
+  "estimated, not strong": 72.3,
+  "not testable": 15.4
+ },
+ "median_spread_raw_vs_converted": [
+  5.35,
+  1.2
+ ],
+ "approval": "approved for analysis by Adrian 2026-11-20 on this check; not client-confirmed; not procurement quantities"
+}

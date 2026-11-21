@@ -22,6 +22,45 @@ PROVIDERS = {
 MONTH_RE = re.compile(r'^\d{4}-(0[1-9]|1[0-2])$')
 
 
+def build_readiness_registry(records: list[dict], *, origin_period: str, issue_date: str) -> list[dict]:
+    """Prepare offline P7 metadata from versioned monthly signal records."""
+    registry = {}
+    for record in records:
+        provider, territory, signal, period = (
+            record.get(field) for field in ('provider', 'territory', 'signal', 'period')
+        )
+        if not all(isinstance(field, str) and field.strip() for field in (provider, territory, signal, period)):
+            raise ValueError('Readiness row requires provider, territory, signal and period')
+        availability = evaluate_signal_readiness(
+            [record], provider=provider, territory=territory, origin_period=origin_period, issue_date=issue_date,
+        )
+        reasons = list(availability['blocked_reasons'])
+        if availability['future_or_unreleased_skipped']:
+            reasons.append('UNAVAILABLE_AT_ISSUE')
+        if not record.get('vintage'):
+            reasons.append('MISSING_VINTAGE_VERSION')
+        if not record.get('mapping_version'):
+            reasons.append('MISSING_MAPPING_VERSION')
+        review = record.get('join_status', 'not_reviewed')
+        if review not in ('not_reviewed', 'review_candidate', 'approved'):
+            raise ValueError('Unknown join review status')
+        if review == 'approved' and not record.get('join_evidence_ref'):
+            reasons.append('JOIN_APPROVAL_EVIDENCE_MISSING')
+        key = (provider, territory, signal, period, str(record.get('vintage') or ''))
+        if key in registry:
+            raise ValueError('Duplicate signal-period vintage')
+        registry[key] = {
+            'provider': provider, 'territory': territory, 'signal': signal, 'period': period,
+            'provenance': availability['evidence_label'],
+            'vintage': record.get('vintage'), 'mapping_version': record.get('mapping_version'),
+            'available_at': record.get('available_on'), 'issue_date': availability['issue_date'],
+            'join_status': 'not_reviewed' if reasons else review,
+            'reason': '; '.join(sorted(set(reasons))) if reasons else record.get('reason') or 'Issue-time evidence checked',
+            'forecast_approved': False,
+        }
+    return [registry[key] for key in sorted(registry)]
+
+
 def evaluate_signal_readiness(
     records: list[dict],
     *,

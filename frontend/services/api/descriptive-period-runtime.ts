@@ -97,7 +97,21 @@ const DESCRIPTIVE_SELECTED_METRICS = `  const descriptiveRows = getDescriptiveMo
   const hasAnnualValues = descriptiveRows.length > 0;
   const hasProfitValues = incomeRows.length === descriptiveRows.length && descriptiveRows.length > 0;
   const hasMarginBasis = descriptiveRows.length > 0 && descriptiveRows.every(row => row.margin_revenue_basis != null && Number.isFinite(Number(row.margin_revenue_basis)));
-  const selectedMargin = hasProfitValues && hasMarginBasis ? grossMarginPercent(selectedProfit, descriptiveRows.reduce((sum, row) => sum + Number(row.margin_revenue_basis), 0)) : null;`
+  const selectedMarginBasis = hasMarginBasis ? descriptiveRows.reduce((sum, row) => sum + Number(row.margin_revenue_basis), 0) : null;
+  const selectedMargin = hasProfitValues && selectedMarginBasis != null ? grossMarginPercent(selectedProfit, selectedMarginBasis) : null;
+  const profitCard = document.getElementById('salesGrossProfit')?.closest('.kpi-card');
+  if (profitCard) {
+    let basis = profitCard.querySelector('[data-sales-margin-basis]');
+    if (!basis) {
+      basis = document.createElement('p');
+      basis.className = 'kpi-sub';
+      basis.dataset.salesMarginBasis = '';
+      profitCard.append(basis);
+    }
+    basis.textContent = selectedMarginBasis == null ? 'Margin-eligible net sales unavailable'
+      : formatCurrency(selectedMarginBasis) + ' margin-eligible net sales'
+        + (selectedRevenue > 0 ? ' · ' + (100 * selectedMarginBasis / selectedRevenue).toFixed(2) + '% of recorded net sales' : '');
+  }`
 
 const LEGACY_SET_YEAR = `function setYear(year, targetEl) {
   var yearVal = typeof year === 'string' ? year : (targetEl && targetEl.value ? targetEl.value : 'all');
@@ -254,8 +268,9 @@ function syncDescriptiveFilterControls() {
   if (end) { end.min = descriptivePeriod === 'custom' && customDateStart > bounds.start ? customDateStart : bounds.start; end.max = bounds.end; }
   const periodSelect = document.getElementById('descriptivePeriodSelect');
   if (periodSelect) periodSelect.value = descriptivePeriod;
+  const supportsComparison = dashboardPageIsActive('overview') || dashboardPageIsActive('revenue');
   const comparison = document.getElementById('descriptiveComparisonSelect')?.closest('.dashboard-filter-field');
-  if (comparison) comparison.hidden = !dashboardPageIsActive('overview') && !dashboardPageIsActive('revenue');
+  if (comparison) comparison.hidden = !supportsComparison;
   const granularity = document.getElementById('chartGranularitySelect');
   if (granularity) {
     const resolved = descriptiveUsesDailyGrain() ? 'Daily' : descriptiveUsesYearlyGrain() ? 'Yearly' : 'Monthly';
@@ -268,6 +283,7 @@ function syncDescriptiveFilterControls() {
     const format = date => { const parts = Object.fromEntries(new Intl.DateTimeFormat('en-PH',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).formatToParts(new Date(date+'T00:00:00Z')).map(p=>[p.type,p.value])); return parts.day+' '+parts.month+' '+parts.year; };
     summary.textContent = selected ? format(selected.start_date) + ' – ' + format(selected.end_date)
       + ' · ' + (descriptiveUsesDailyGrain() ? 'Daily' : descriptiveUsesYearlyGrain() ? 'Yearly' : 'Monthly')
+      + (supportsComparison && comparisonMode === 'yoy' ? ' · Year-over-year' : '')
       + (latest ? ' · Latest recorded month: ' + latest.slice(0,7) : ' · No recorded sales in this data range') : 'No recorded dates available.';
   }
 }

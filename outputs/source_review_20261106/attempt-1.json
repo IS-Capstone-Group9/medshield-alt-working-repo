@@ -1,0 +1,5 @@
+{
+  "status": "FAILED_AUDIT_ASSUMPTION",
+  "failure": "Runtime representation for 2017 was not BOM-only; broadened to exact-hash-verified line-ending alternatives. No source data changed.",
+  "audit_code_sha256": "19256348b4f5d1bf5aa828742a0ea7e946f488ef79c72e90a0eeca0728706155"
+}

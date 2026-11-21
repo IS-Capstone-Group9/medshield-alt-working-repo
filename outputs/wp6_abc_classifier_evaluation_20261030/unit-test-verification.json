@@ -1,0 +1,11 @@
+{
+  "final_status": "PASS",
+  "checked_at": "2026-10-30T19:31:34.841763+08:00",
+  "command": "python -X utf8 -m unittest services.tests.test_abc_protocol services.tests.test_abc_evaluation -v",
+  "tests_passed": 17,
+  "duration_seconds": 14.631,
+  "initial_result": "17 tests: 10 passed, 7 missing-fixture errors in migrated checkout",
+  "recovery": "Restored two exact-byte preserved fixtures at unchanged expected paths; originals not modified",
+  "intermediate_result": "17 passed with explicit test-module fixture-path rebinding before direct fixture restoration; superseded by final unchanged normal command",
+  "model_fits_this_run": 0
+}

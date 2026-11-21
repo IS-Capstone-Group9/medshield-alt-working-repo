@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "checks": [
+    "frozen input SHA-256",
+    "live Gold/history Decimal reconciliation",
+    "calendar 12-month lag",
+    "origin-known six-recorded-month reference",
+    "independent errors/bias/coverage",
+    "prior study reproduction",
+    "approval flags",
+    "signed-in live export/source parity for both windows"
+  ],
+  "live_source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "history_sha256": "2e600040f63cf6149ed5b4bc52f8594fe85e2a080fbb3e04cfb8efee9f18e3a6",
+    "policy_sha256": "5d4b6e4f08c65651434de05b458456183ec838bb0395023822a76a299a3b7df6",
+    "current_gold_validated": true,
+    "calculation": "gateway_from_gold"
+  },
+  "summary": {
+    "seasonal_naive": {
+      "n": 33,
+      "mae": 2135271.172424243,
+      "rmse": 3041376.3859243905,
+      "wape": 57.44941813729345,
+      "bias": -927516.9184848485,
+      "normalized_bias": -24.9548197753981,
+      "unavailable_reason": null,
+      "expected": 33
+    },
+    "mean_6_common": {
+      "n": 33,
+      "mae": 1214393.293030303,
+      "rmse": 2024049.3975944007,
+      "wape": 32.67322154460353,
+      "bias": -744353.862020202,
+      "normalized_bias": -20.026822266680977,
+      "unavailable_reason": null,
+      "expected": 33
+    },
+    "mean_6_all": {
+      "n": 33,
+      "mae": 1214393.293030303,
+      "rmse": 2024049.3975944007,
+      "wape": 32.67322154460353,
+      "bias": -744353.862020202,
+      "normalized_bias": -20.026822266680977,
+      "unavailable_reason": null,
+      "expected": 33
+    },
+    "months_seasonal_better": 7,
+    "months_reference_better": 26,
+    "ties": 0,
+    "common_cases": 33,
+    "expected_cases": 33,
+    "missing_actual_cases": 0,
+    "missing_seasonal_cases": 0,
+    "missing_reference_cases": 0
+  }
+}

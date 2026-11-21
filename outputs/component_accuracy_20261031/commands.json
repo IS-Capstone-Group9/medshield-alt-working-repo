@@ -1,0 +1,31 @@
+{
+  "time": "2026-10-31T13:27:18.813478+08:00",
+  "commands": [
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_component_forecast -v",
+      "exit": 0,
+      "result": "5 new tests pass before execution;tests.log"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_component_accuracy --mode register --source outputs/wp4_forecast_tournament_20261030/source.json --components outputs/original_so2_20261027/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/component_accuracy_20261031/study",
+      "exit": 0,
+      "result": "Fixed12 recipes/source/code/Python registered before execution"
+    },
+    {
+      "command": "python -X utf8 -m services.analytics_service.jobs.run_component_accuracy --mode execute --source outputs/wp4_forecast_tournament_20261030/source.json --components outputs/original_so2_20261027/source.json --reference outputs/wp4_new_tournament_20261030/results.json --output outputs/component_accuracy_20261031/study",
+      "exit": 0,
+      "result": "480 points/48 groups;mean6 retained;no new candidate passes gate;no coefficient training"
+    },
+    {
+      "command": "python -X utf8 -m unittest services.tests.test_component_forecast services.tests.test_report_forecast_metrics -v",
+      "exit": 0,
+      "result": "8 focused tests pass;focused-tests.log"
+    },
+    {
+      "command": "python -X utf8 outputs/component_accuracy_20261031/verify.py",
+      "exit": 0,
+      "result": "4697 independent checks pass including90 algebraic controls"
+    }
+  ],
+  "runtime": "Existing migration Next/gateway inspected withCIM;manage_task unavailable;no build/restart."
+}

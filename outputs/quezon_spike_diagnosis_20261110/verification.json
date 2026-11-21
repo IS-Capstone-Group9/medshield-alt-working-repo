@@ -1,0 +1,140 @@
+{
+  "status": "pass",
+  "checked_at_manila": "2026-11-10T13:17:26.040141+08:00",
+  "revision": "d32df954456ecb58a8f9db5a48d9b167ef153d35",
+  "scope": "Attached Quezon chart, archived and September charts and their underlying exports",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "captured_at_utc": "2026-11-10T05:06:34.826Z",
+  "live_group_counts": {
+    "detail": 922,
+    "provenance": 18
+  },
+  "commands": [
+    "backend/node_modules/.bin/tsx.cmd ../outputs/quezon_spike_diagnosis_20261110/capture.ts (cwd backend)",
+    "python -B -X utf8 -m outputs.quezon_spike_diagnosis_20261110.build",
+    "python -B -X utf8 -m outputs.quezon_spike_diagnosis_20261110.build --verify",
+    "python -B -X utf8 -m outputs.quezon_spike_diagnosis_20261110.verify",
+    "python -B -X utf8 outputs/quezon_analytics_20261110/build.py --verify",
+    "python -B -X utf8 -m outputs.quezon_september_20261110.build --verify"
+  ],
+  "independent": {
+    "status": "pass",
+    "attached_bar_values": 18,
+    "attachment_sha256": "d726a82c15ee840a2f1fb3322527e24163d82132ae5ad25d15fd890040d1724a",
+    "checked_months": 9,
+    "independent_money_count_and_rate_checks": 180,
+    "existing_chart_numeric_marks": 132,
+    "failure_probes": [
+      "duplicate detail",
+      "wrong month",
+      "missing detail",
+      "missing provenance"
+    ]
+  },
+  "additional_level_screens": {
+    "base_gross_profit_php": {
+      "lower": "55235.5100000",
+      "upper": "290008.2300000",
+      "below": [],
+      "above": [
+        "01",
+        "07"
+      ]
+    },
+    "base_net_eligible_records": {
+      "lower": "18.0",
+      "upper": "58.0",
+      "below": [],
+      "above": []
+    },
+    "base_gross_margin_pct": {
+      "lower": "58.0686965",
+      "upper": "72.1958525",
+      "below": [],
+      "above": []
+    },
+    "target_gross_profit_php": {
+      "lower": "46893.1750000",
+      "upper": "260251.2950000",
+      "below": [],
+      "above": [
+        "01",
+        "06"
+      ]
+    },
+    "target_net_eligible_records": {
+      "lower": "18.5",
+      "upper": "78.5",
+      "below": [],
+      "above": [
+        "06"
+      ]
+    },
+    "target_gross_margin_pct": {
+      "lower": "54.9279710",
+      "upper": "67.8512430",
+      "below": [
+        "07",
+        "08"
+      ],
+      "above": []
+    }
+  },
+  "typescript_capture_check": "pass",
+  "review": "same-agent self-review with separate Fraction and rendered checks",
+  "questions_authored": 9,
+  "render": {
+    "existing_view_checks": 16,
+    "audit_month_selections": 27,
+    "widths_px": [
+      320,
+      390,
+      736
+    ],
+    "screenshot_inspected_widths_px": [
+      390,
+      736
+    ],
+    "first_failure": "The new detail heading selected the first chart bar and replaced the January label.",
+    "verified_fix": "Use a dedicated detail-heading attribute. All month selections passed on the final render.",
+    "audit_visual_sha256": "eb202ffc888f61dadb4bec29212dba1f6ff008e5724325261f49ede45122ab5d"
+  },
+  "inline_sources": {
+    "items": 2,
+    "rows": 27,
+    "sha256": "136a1b6d760ce60b7386b9273054fe93b0daeafe2f552ddfda9907c04ebb7883"
+  },
+  "open_limits": [
+    "Only September is the confirmed 2026 collection scope. Earlier dated rows require source provenance review.",
+    "The file hash and source flags establish recorded lineage. Actual delivery timing and recurrence are unverified.",
+    "Exact recorded product labels need catalog and pack reconciliation before causal price, volume or cost claims.",
+    "Headless Chromium checked the local fragments. The running dashboard was outside this screenshot audit."
+  ],
+  "sha256": {
+    "outputs/quezon_spike_diagnosis_20261110/PLAN.md": "2d7fe4b1a7ad07208f9f33222d19269de9fcdf565538423a02fca1817f474c97",
+    "outputs/quezon_spike_diagnosis_20261110/README.md": "d734e5d03afd903dee892e2726603604da4ee5fb8350ae5438c7f9bdddf4edff",
+    "outputs/quezon_spike_diagnosis_20261110/capture.ts": "87345185bd82b1143a5caebf5ab0122d982e256cb3c804a41744f3207b9f79dc",
+    "outputs/quezon_spike_diagnosis_20261110/capture.json": "35e0d040d6788f4ed4f66df81cc6a728a7a2dbbdad4672bd8fad6bad11bfe0df",
+    "outputs/quezon_spike_diagnosis_20261110/build.py": "0e80747ad7ee2c731eb8716af602a064c92fbb2b1d8cf29defa7e92e1fb71c90",
+    "outputs/quezon_spike_diagnosis_20261110/verify.py": "74fe1ca4efc014aa8b45d22a78a26d81ef8008776ede0a57cc5a35d691cef3cc",
+    "outputs/quezon_spike_diagnosis_20261110/audit.json": "41aea69790ae25d466c47bcc98239ff779cb4034d071e474e7d4e551af39adbb",
+    "outputs/quezon_spike_diagnosis_20261110/month-audit.csv": "9b438b63e7c2cd47575c645ba3b7b3bb7e344981fb82e348e11a825eb364a0c5",
+    "outputs/quezon_spike_diagnosis_20261110/month-product-drivers.csv": "f2367a04f354fd4705d216087f2f09076fadb98ff145c181bac03130f624115d",
+    "outputs/quezon_spike_diagnosis_20261110/month-delivery-drivers.csv": "c95699acf06326c44c75c9e1185359790d014c10803517f96c84bee06ccadcf6",
+    "outputs/quezon_spike_diagnosis_20261110/sources.json": "60becfcc536e23cf04fd3eb15bb7cb4610054b52cb3ae8c4677a74849ae6e10f",
+    "outputs/quezon_analytics_20261110/capture.json": "1dbbd9bcd301d1546fe02492ea3ff2f15d0d054d6c74884f84fa3d0cae1c141a",
+    "outputs/quezon_september_20261110/capture.json": "2a5af832398f489325b2a90bb62f9d896045d99a3b6ad3129afcec2b8851ee89"
+  }
+}

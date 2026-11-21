@@ -1,0 +1,19 @@
+{
+  "status": "VISUAL_REVIEW_AND_REPAIRS_VERIFIED_SCREEN_READER_BLOCKED",
+  "visual_review_sheets": 66,
+  "retained_source_captures": 36,
+  "fresh_playwright_tests_passed": 3,
+  "fresh_settled_page_viewports": 27,
+  "axe_rule_violations": 0,
+  "control_height_checks": 4,
+  "selector_height_px": 38,
+  "ledger_summary_values_checked": 16,
+  "types_exit": 0,
+  "lint_exit": 0,
+  "native_initialization_attempts": 2,
+  "actual_screen_reader_cases_verified": 0,
+  "at01_at10": "NOT_VERIFIED",
+  "human_signoff": false,
+  "full_step3_acceptance": false,
+  "no_model_source_publication_or_objective_score_change": true
+}

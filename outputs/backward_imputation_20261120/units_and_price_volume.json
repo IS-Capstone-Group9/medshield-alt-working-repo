@@ -1,0 +1,90 @@
+{
+ "value_share_pct": {
+  "imputed": 29.0,
+  "estimated": 45.1,
+  "no unit": 25.9
+ },
+ "price_volume": [
+  {
+   "years": "2018->2019",
+   "volume_effect_php": 10710472,
+   "price_effect_php": -1950484,
+   "new_products_php": 5960275,
+   "lost_products_php": -669015,
+   "unit_inconsistent_php": -151864,
+   "no_unit_change_php": -2959671,
+   "total_change_php": 10939712
+  },
+  {
+   "years": "2019->2020",
+   "volume_effect_php": -11970161,
+   "price_effect_php": 698501,
+   "new_products_php": 2582478,
+   "lost_products_php": -3066824,
+   "unit_inconsistent_php": 16938,
+   "no_unit_change_php": 3037103,
+   "total_change_php": -8701967
+  },
+  {
+   "years": "2020->2021",
+   "volume_effect_php": -1682463,
+   "price_effect_php": 161760,
+   "new_products_php": 15362909,
+   "lost_products_php": -2827583,
+   "unit_inconsistent_php": -17070,
+   "no_unit_change_php": 13101800,
+   "total_change_php": 24099353
+  },
+  {
+   "years": "2021->2022",
+   "volume_effect_php": -6338979,
+   "price_effect_php": -733982,
+   "new_products_php": 3933911,
+   "lost_products_php": -6683955,
+   "unit_inconsistent_php": 472071,
+   "no_unit_change_php": -5326849,
+   "total_change_php": -14677783
+  },
+  {
+   "years": "2022->2023",
+   "volume_effect_php": -1801035,
+   "price_effect_php": -882605,
+   "new_products_php": 8257208,
+   "lost_products_php": -5760437,
+   "unit_inconsistent_php": 0,
+   "no_unit_change_php": -816977,
+   "total_change_php": -1003845
+  },
+  {
+   "years": "2023->2024",
+   "volume_effect_php": -11454632,
+   "price_effect_php": -298130,
+   "new_products_php": 4764648,
+   "lost_products_php": -11958830,
+   "unit_inconsistent_php": -57350,
+   "no_unit_change_php": -14734158,
+   "total_change_php": -33738452
+  },
+  {
+   "years": "2024->2025",
+   "volume_effect_php": 40000483,
+   "price_effect_php": -1386008,
+   "new_products_php": 14008743,
+   "lost_products_php": -3821495,
+   "unit_inconsistent_php": 0,
+   "no_unit_change_php": 11229616,
+   "total_change_php": 60031339
+  },
+  {
+   "years": "2025->2026 (Jan-Sep)",
+   "volume_effect_php": 21408543,
+   "price_effect_php": 4147102,
+   "new_products_php": 37552377,
+   "lost_products_php": -13878920,
+   "unit_inconsistent_php": 4526008,
+   "no_unit_change_php": 21944419,
+   "total_change_php": 75699530
+  }
+ ],
+ "status": "pieces estimated (decision 023) or imputed from the same product's price per piece; description only"
+}

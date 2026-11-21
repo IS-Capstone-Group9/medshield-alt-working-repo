@@ -1159,7 +1159,12 @@ export async function solveDatabricksPlanningScenario(body: Record<string, unkno
   }
   const shortlist = await getDatabricksPlanningShortlist(scope)
   try {
-    return solvePlanningScenario(body, shortlist)
+    const result = solvePlanningScenario(body, shortlist)
+    const release = shortlist.source.release
+    return result.status === 'scenario_allocation' && release ? {
+      ...result,
+      source_release: { dataset_id: release.dataset_id, fact_delta_version: release.fact_delta_version },
+    } : result
   } catch (error) {
     if (error instanceof PlanningScenarioInputError) throw new DatabricksDashboardInputError(error.message)
     throw error

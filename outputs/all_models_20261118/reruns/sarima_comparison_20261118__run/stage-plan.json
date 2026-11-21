@@ -1,0 +1,10 @@
+{
+  "binding": {
+    "table": "workspace.medshield_warehouse.reference_sarima_comparison_42eccc649caea3cb_candidate",
+    "payloadSha256": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f"
+  },
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "status": "research_candidate_only",
+  "forecast_approved": false
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "width": 1440,
+    "select": {
+      "x": 293,
+      "y": 231.5,
+      "width": 310,
+      "height": 38,
+      "top": 231.5,
+      "right": 603,
+      "bottom": 269.5,
+      "left": 293
+    },
+    "label": {
+      "x": 293,
+      "y": 209,
+      "width": 310,
+      "height": 60.5,
+      "top": 209,
+      "right": 603,
+      "bottom": 269.5,
+      "left": 293
+    },
+    "direction": "row",
+    "labelFlex": "0 1 310px",
+    "selectHeight": "38px",
+    "documentWidth": 1440
+  },
+  {
+    "width": 824,
+    "select": {
+      "x": 45,
+      "y": 231.5,
+      "width": 310,
+      "height": 38,
+      "top": 231.5,
+      "right": 355,
+      "bottom": 269.5,
+      "left": 45
+    },
+    "label": {
+      "x": 45,
+      "y": 209,
+      "width": 310,
+      "height": 60.5,
+      "top": 209,
+      "right": 355,
+      "bottom": 269.5,
+      "left": 45
+    },
+    "direction": "row",
+    "labelFlex": "0 1 310px",
+    "selectHeight": "38px",
+    "documentWidth": 824
+  },
+  {
+    "width": 390,
+    "select": {
+      "x": 25,
+      "y": 250.390625,
+      "width": 310,
+      "height": 130,
+      "top": 250.390625,
+      "right": 335,
+      "bottom": 380.390625,
+      "left": 25
+    },
+    "label": {
+      "x": 25,
+      "y": 227.890625,
+      "width": 310,
+      "height": 152.5,
+      "top": 227.890625,
+      "right": 335,
+      "bottom": 380.390625,
+      "left": 25
+    },
+    "direction": "row",
+    "labelFlex": "0 1 310px",
+    "selectHeight": "130px",
+    "documentWidth": 390
+  },
+  {
+    "width": 320,
+    "select": {
+      "x": 25,
+      "y": 250.390625,
+      "width": 270,
+      "height": 130,
+      "top": 250.390625,
+      "right": 295,
+      "bottom": 380.390625,
+      "left": 25
+    },
+    "label": {
+      "x": 25,
+      "y": 227.890625,
+      "width": 270,
+      "height": 152.5,
+      "top": 227.890625,
+      "right": 295,
+      "bottom": 380.390625,
+      "left": 25
+    },
+    "direction": "row",
+    "labelFlex": "0 1 310px",
+    "selectHeight": "130px",
+    "documentWidth": 320
+  }
+]

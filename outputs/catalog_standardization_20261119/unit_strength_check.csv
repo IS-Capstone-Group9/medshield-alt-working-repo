@@ -1,0 +1,782 @@
+standard_product_label,periods,determined_periods,net_php,determined_value_pct,price_per_piece_spread,raw_price_spread,estimated_pieces,median_price_per_piece_php,unit_status
+rabies vaccine | 2.5IU/0.5ML | injection,7,5,32579281,99.6,1.2,5.35,21033,1432.05,"estimated, not strong"
+cefuroxime | 750MG | form not stated,19,6,26354130,50.8,1.36,32.56,180340,70.0,"estimated, not strong"
+ceftriaxone | 1G | injection,14,3,18852985,2.7,1.06,17.0,4780,102.67,"estimated, not strong"
+cefoxitin | 1G | injection,15,7,15545289,54.5,2.69,12.82,13140,600.0,"estimated, not strong"
+omeprazole | 40MG | form not stated,26,15,14753987,80.0,1.47,820.52,207722,56.74,"estimated, not strong"
+carboprost | 250MCG/ML | injection,4,2,12746162,34.1,1.18,3.59,678,6850.37,"estimated, not strong"
+bupivacaine | 5MG/ML | injection,9,5,12508172,56.4,1.86,5.06,16269,370.3,"estimated, not strong"
+human albumin | 20% | injection,2,2,11331183,100.0,1.89,1.89,2696,5090.91,"estimated, not strong"
+tetanus antitoxin | strength not stated | injection,3,2,10908515,93.6,1.21,4.13,38016,270.43,"estimated, not strong"
+co-amoxiclav | 500MG/125MG | tablet,10,3,8867896,13.7,1.38,14.39,1305,1019.7,"estimated, not strong"
+iron sucrose | 20MG/ML | injection,8,5,7977395,93.0,1.25,9.74,15163,489.33,approved (strong)
+enoxaparin | 40MG/0.4ML | injection,9,6,6712670,50.0,1.0,2.0,5414,619.72,"estimated, not strong"
+metronidazole | 5MG/ML | injection,9,2,5922042,20.4,1.05,5.25,37020,33.27,"estimated, not strong"
+cefuroxime | 500MG | tablet,23,13,5778775,68.6,1.42,23.93,14516,249.55,"estimated, not strong"
+clindamycin | 150MG/ML | injection,16,11,5616275,73.6,1.64,54.95,42013,87.32,"estimated, not strong"
+trimetazidine | 35MG | form not stated,11,6,5284447,93.5,1.79,33.2,4497,1097.44,"estimated, not strong"
+paracetamol vitamin b1 vitamin b6 vitamin b12 | 500MG/50MG | tablet,12,5,5054466,66.4,1.27,35.02,22118,141.11,"estimated, not strong"
+enoxaparin | 60MG/0.6ML | injection,3,3,4749820,100.0,1.24,1.24,4550,1042.25,"estimated, not strong"
+remdesivir | 100MG | form not stated,1,1,4592500,100.0,,,750,6123.33,not testable
+tetanus antitoxin | 1500IU/0.7ML | injection,2,1,4532450,99.4,,7.64,16390,275.0,not testable
+phytomenadione | 10MG/ML | injection,14,7,4042504,24.4,1.36,23.26,23390,44.2,"estimated, not strong"
+ipratropium + salbutamol | 500MCG | form not stated,12,10,3991591,96.1,1.22,41.21,137698,28.0,approved (strong)
+celecoxib | 200MG | capsule,30,10,3887572,16.1,1.42,1124.65,1589,397.8,"estimated, not strong"
+carboprost | 125MCG/ML | injection,2,1,3884053,7.2,,3.16,203,1371.85,not testable
+tetanus antitoxin refined | 1500IU/0.7ML | injection,2,1,3834892,2.2,,1.58,50,1700.0,not testable
+oxytocin | 10IU/ML | injection,5,3,3798484,1.5,1.03,2.12,149,375.0,"estimated, not strong"
+co-amoxiclav | 625MG | tablet,23,10,3441189,30.3,1.24,24.75,3187,331.39,"estimated, not strong"
+meropenem | 500MG | form not stated,3,2,3016450,82.1,1.31,2.05,7955,345.38,approved (strong)
+cefuroxime | 750MG | injection,8,7,2959227,94.6,1.28,10.18,41275,63.78,"estimated, not strong"
+hyoscine- | 20MG/ML | injection,9,3,2950944,11.9,1.28,32.43,929,368.78,"estimated, not strong"
+ampicillin | 1G | injection,11,6,2913299,85.9,1.29,52.14,19698,128.0,"estimated, not strong"
+hepatitis b vaccine | 10MCG/0.5ML | injection,4,3,2815010,50.3,1.08,432.98,1720,823.76,"estimated, not strong"
+ciprofloxacin | 500MG | tablet,20,8,2761877,6.4,1.17,49.34,351,515.0,"estimated, not strong"
+clopidogrel | 75MG | tablet,19,4,2670529,24.4,1.29,22.79,580,1001.58,"estimated, not strong"
+cefuroxime | strength not stated | form not stated,6,3,2650602,46.8,1.19,32.65,6007,207.32,"estimated, not strong"
+chlorhexidine | 60ML | gargle,4,1,2513847,5.2,,2.47,1144,113.27,not testable
+amlodipine | 5MG | tablet,30,18,2498423,93.0,1.3,164.88,48770,48.4,"estimated, not strong"
+ampicillin + sulbactam | 500MG/250MG | form not stated,12,8,2481484,61.8,1.14,152.1,28380,55.0,"estimated, not strong"
+quadrivalent inactivated split-virion influenza vaccine | strength not stated | injection,1,1,2424825,100.0,,,1408,1722.18,not testable
+hydrocortisone | 100MG | form not stated,3,0,2216103,0.0,,1.92,0,,not testable
+cefalexin | 500MG | capsule,16,6,2199114,61.7,1.44,25.33,1297,1049.81,"estimated, not strong"
+isoxsuprine | 10MG | tablet,11,6,2166700,87.3,1.17,6.94,2729,701.42,approved (strong)
+hydrocortisone | 100MG | vial,8,3,2126876,46.5,1.06,26.13,2730,354.46,"estimated, not strong"
+propofol | 10MG/ML | injection,2,2,2112220,100.0,1.14,11.41,5006,422.0,approved (strong)
+dried ferrous | 250MG | capsule,5,4,2096968,98.5,1.21,107.29,3471,593.49,"estimated, not strong"
+atorvastatin | 20MG | tablet,15,7,2091924,11.8,1.47,590.62,1056,236.25,"estimated, not strong"
+tramadol | 50MG/ML | injection,15,8,2076089,45.2,1.57,157.12,17405,53.92,"estimated, not strong"
+tetanus antitoxin | 0.7ML | injection,2,1,2063130,73.8,,1.26,1028,1481.45,not testable
+nicardipine | 1MG | form not stated,1,1,2022414,100.0,,,1803,1121.69,not testable
+multivitamins | 300MG/100MG | capsule,3,2,2005159,93.2,1.04,1.8,1396,1373.97,approved (strong)
+azithromycin | 500MG | tablet,21,10,1976175,34.4,1.4,88.69,18494,38.88,"estimated, not strong"
+ranitidine | 25MG/ML | injection,15,5,1943922,23.3,1.31,8.16,846,579.78,"estimated, not strong"
+tranexamic acid | 100MG/ML | injection,14,11,1892081,96.3,1.22,44.83,31405,58.0,approved (strong)
+levetiracetam | 100MG/ML | injection,7,5,1888811,94.2,1.17,2.04,1578,1126.76,approved (strong)
+cloxacillin | 500MG | capsule,16,7,1858570,13.6,1.15,283.69,592,424.53,"estimated, not strong"
+carvedilol | 6.25MG | tablet,18,10,1755038,67.5,1.19,197.61,11765,105.0,"estimated, not strong"
+nicardipine | 1MG/ML | injection,5,4,1718756,94.3,1.07,2.62,10370,154.93,approved (strong)
+epinephrine | strength not stated | form not stated,6,3,1631588,27.9,1.2,23.53,2349,232.35,"estimated, not strong"
+favipiravir philippine product unverified | 200MG | form not stated,2,1,1610000,77.0,,2.39,200,6200.0,not testable
+ceftazidime | 1G | injection,5,3,1601586,41.4,1.25,7.57,7020,95.38,"estimated, not strong"
+ampicillin | 500MG | form not stated,12,8,1597594,19.7,1.29,180.84,5991,56.2,"estimated, not strong"
+tetanus toxoid | 40IU/0.5ML | vial,2,2,1583703,100.0,1.17,8.54,16510,103.21,approved (strong)
+ascorbic acid + ferrous sulfate | 310MG | form not stated,2,1,1582000,84.1,,1.46,975,1364.1,not testable
+aceclofenac | 100MG | tablet,7,5,1541409,80.4,1.11,7.61,652,1905.25,approved (strong)
+insulin human (biphasic isophane 30/70) | strength not stated | injection,3,3,1522333,100.0,1.31,1.31,1868,1027.27,"estimated, not strong"
+salbutamol | strength not stated | form not stated,7,2,1495502,0.4,1.08,40.75,72,98.0,"estimated, not strong"
+co-amoxiclav | 250MG/62.5MG | form not stated,14,8,1486157,74.3,1.34,3.05,2996,366.08,"estimated, not strong"
+omeprazole | 40MG | injection,4,1,1484941,5.5,,15.93,1310,62.75,not testable
+tetanus toxoid | 40IU/0.5ML | injection,3,2,1461521,90.2,1.0,8.23,12720,103.64,approved (strong)
+norepinephrine | 1MG/ML | injection,12,5,1455526,39.6,11.8,45.71,2820,1648.0,"estimated, not strong"
+mefenamic acid | 500MG | capsule,20,11,1451032,82.8,1.2,10.12,8545,142.24,"estimated, not strong"
+ethanol | 70% | form not stated,2,1,1405500,0.3,,1.78,10,450.0,not testable
+ascorbic acid | 500MG | tablet,20,6,1396242,43.4,1.34,108.4,4701,127.32,"estimated, not strong"
+omeprazole | strength not stated | form not stated,5,2,1363940,10.7,1.0,3.55,4000,36.62,"estimated, not strong"
+sultamicillin | 750MG | tablet,9,4,1345254,81.1,1.25,2.21,357,3480.0,"estimated, not strong"
+paracetamol | 150MG/ML | injection,24,15,1345173,70.0,2.02,102.97,101413,8.49,"estimated, not strong"
+methylergometrine | 125MCG | tablet,13,7,1328546,42.8,1.15,333.33,5369,106.25,"estimated, not strong"
+tetanus antitoxin refined | 1500IU | injection,4,2,1313912,59.6,1.15,8.68,5010,180.0,"estimated, not strong"
+vitamin b-complex | 300MG/100MG | capsule,5,5,1288757,100.0,1.27,1.27,1135,1155.53,approved (strong)
+hydrocortisone | strength not stated | form not stated,3,1,1271191,79.2,,1.6,13410,75.11,not testable
+cefpodoxime | 100MG | tablet,2,2,1265000,100.0,1.01,1.01,231,5477.88,approved (strong)
+cefuroxime | 250MG/5ML | suspension,9,3,1214928,5.6,1.22,11.1,277,253.89,"estimated, not strong"
+fluticasone + salmeterol | 25MCG | form not stated,6,4,1210019,95.6,1.44,1.96,2255,576.0,approved (strong)
+acetylcysteine | 600MG | form not stated,23,6,1199011,10.4,1.2,130.5,555,237.5,"estimated, not strong"
+atorvastatin | 40MG | form not stated,18,8,1198139,20.2,1.34,1793.85,529,450.0,"estimated, not strong"
+epoetin alfa | 4000IU/0.4ML | injection,4,2,1176021,98.5,1.08,3.72,1955,636.36,approved (strong)
+dopamine | 40MG/ML | injection,10,2,1174790,15.2,1.04,14.71,274,654.74,"estimated, not strong"
+enoxaparin | 0.4ML | injection,1,1,1170650,100.0,,,840,1393.63,not testable
+ceftriaxone | 1G | vial,2,1,1165734,13.9,,3.55,1420,114.0,not testable
+isoflurane | 100% | form not stated,2,1,1113548,84.3,,1.38,210,4470.95,not testable
+budesonide | 250MCG/ML | injection,9,4,1111461,5.5,1.6,47.98,42,1442.86,"estimated, not strong"
+salbutamol | 1MG/ML | injection,12,6,1098789,40.8,1.18,49.24,949,480.0,"estimated, not strong"
+hydrocortisone | 250MG | vial,13,7,1090114,80.6,1.16,70.0,512,1722.94,approved (strong)
+cefpodoxime | 200MG | tablet,5,1,1089866,23.5,,1.81,38,6727.89,not testable
+clindamycin | 150MG | form not stated,7,2,1078210,27.3,1.13,18.57,175,1692.26,"estimated, not strong"
+losartan | 100MG | tablet,7,3,1057852,10.5,1.04,1824.24,329,335.0,"estimated, not strong"
+clindamyn | 300MG | capsule,3,2,990035,83.4,1.07,2.74,249,3390.42,approved (strong)
+sodium bicarbonate | 84MG/ML | injection,12,8,984974,87.7,1.41,105.97,3277,264.95,approved (strong)
+enoxaparin | 0.6ML | injection,2,1,983760,77.3,,2.06,700,1085.94,not testable
+fenofibrate | 160MG | tablet,4,4,983050,100.0,1.17,1.17,415,2560.0,approved (strong)
+amlodipine | 10MG | tablet,16,6,980347,37.9,1.44,137.09,2463,170.0,"estimated, not strong"
+ferrous salt | 190MG | form not stated,4,4,965405,100.0,3.87,5.02,7097,115.8,"estimated, not strong"
+ascorbic acid + zinc | 500MG | form not stated,10,5,948958,62.5,1.38,7.85,889,576.9,"estimated, not strong"
+dexamethasone | 4MG | form not stated,2,1,942217,36.1,,1.39,645,527.9,not testable
+ceftriaxone | strength not stated | form not stated,4,3,935975,96.5,1.0,12.08,17821,50.7,approved (strong)
+furosemide | 10MG/ML | injection,10,4,923520,90.6,1.21,22.28,9776,89.44,"estimated, not strong"
+losartan | 50MG | tablet,16,8,919576,18.7,1.48,1444.44,687,223.71,"estimated, not strong"
+cefaclor | 250MG/5ML | suspension,6,4,919150,96.0,1.14,3.05,2323,404.08,approved (strong)
+folic acid | 5MG | capsule,12,3,917554,0.5,1.24,4.27,17,230.0,"estimated, not strong"
+carboprost | 125MCG/0.5ML | form not stated,2,1,905123,17.5,,1.79,90,1759.11,not testable
+influenza vaccine (quadrivalent) | strength not stated | injection,1,1,899625,100.0,,,700,1285.18,not testable
+irbesartan | 150MG | tablet,6,4,885571,84.1,1.49,4.65,807,932.81,approved (strong)
+eperisone | 50MG | form not stated,2,2,878947,100.0,19.94,19.94,18650,877.53,"estimated, not strong"
+enoxaparin | 4000IU/0.4ML | injection,2,1,867669,53.6,,1.78,375,1239.44,not testable
+multivitamins | strength not stated | form not stated,13,7,839385,47.7,1.48,23.13,3975,90.04,"estimated, not strong"
+isopropyl alcohol | 70% | form not stated,7,2,832822,17.1,1.15,8.36,1355,109.61,"estimated, not strong"
+potassium chloride | 600MG | form not stated,8,2,826591,25.8,1.21,156.2,5306,40.72,"estimated, not strong"
+clonidine | 75MCG | tablet,8,3,820530,6.9,1.34,336.39,155,395.27,"estimated, not strong"
+oxytocin | strength not stated | form not stated,8,4,815261,66.6,1.11,50.6,5648,101.15,"estimated, not strong"
+ketorolac | 30MG | form not stated,6,2,813569,43.6,1.0,6.47,592,600.0,"estimated, not strong"
+tetanus antitoxin | 1500IU | injection,2,1,797000,69.0,,2.81,2000,275.0,not testable
+losartan | strength not stated | form not stated,7,3,772833,81.9,1.44,4.77,5257,126.0,"estimated, not strong"
+methyldopa | 250MG | tablet,13,4,765766,47.9,1.12,21.56,497,780.0,"estimated, not strong"
+epinephrine | 1MG/ML | injection,9,5,756438,54.4,1.25,12.54,5290,79.54,"estimated, not strong"
+ciprofloxacin | 2MG | form not stated,3,2,756219,53.4,1.02,19.59,9140,44.93,"estimated, not strong"
+enoxaparin | 6000IU/0.6ML | injection,1,1,740004,100.0,,,355,2084.52,not testable
+dexamethasone | 4MG/ML | injection,13,6,730139,33.5,1.33,9.86,1443,180.07,"estimated, not strong"
+tetanus toxoid adsorbed | 40IU/0.5ML | injection,4,3,720002,79.2,1.22,1.78,483,1161.25,"estimated, not strong"
+ampicillin | 250MG | injection,3,1,709467,39.1,,1.79,10440,26.58,not testable
+metformin | 500MG | tablet,16,2,688809,1.8,1.06,11.53,66,198.67,"estimated, not strong"
+insulin human | strength not stated | injection,2,2,686750,100.0,1.08,1.08,644,1113.24,approved (strong)
+azithromycin | 50MG | form not stated,4,3,682413,100.0,1.32,1.91,1418,417.45,approved (strong)
+telmisartan | 80MG | form not stated,3,2,679854,99.3,1.12,1.77,796,858.85,approved (strong)
+calcium carbonate + colecalciferol | 1500MG | form not stated,3,3,642492,100.0,1.12,1.12,849,747.83,approved (strong)
+isoxsuprine | 5MG/ML | injection,2,2,638020,100.0,1.15,5.74,1694,430.4,"estimated, not strong"
+minerals + multivitamins | 120ML | tablet,4,1,636822,6.5,,7.21,267,154.04,not testable
+amlodipine + losartan | 5MG/50MG | form not stated,2,2,631829,100.0,4.25,4.25,1061,2502.5,"estimated, not strong"
+telmisartan | 40MG | form not stated,13,8,631270,82.2,1.41,5.37,1031,498.8,"estimated, not strong"
+hydrochlorothiazide + losartan | 50MG/12.5MG | tablet,11,4,630159,38.3,1.24,16.93,611,420.0,"estimated, not strong"
+amoxicillin | 500MG | capsule,15,9,629934,44.1,1.38,106.16,1212,250.0,"estimated, not strong"
+methylergometrine | 200MCG/ML | injection,9,4,626860,34.2,1.24,78.43,4220,51.06,"estimated, not strong"
+diclofenac | 75MG/3ML | form not stated,2,1,623061,16.0,,1.73,274,364.03,not testable
+acetylcysteine | strength not stated | form not stated,8,5,613353,77.1,1.11,228.17,26000,18.0,"estimated, not strong"
+chlorhexidine | 0.12% | gargle,8,5,612929,27.1,1.4,5.52,906,163.06,"estimated, not strong"
+furosemide | strength not stated | form not stated,10,6,607116,82.9,1.28,696.38,433707,1.24,approved (strong)
+cefalexin | 250MG/5ML | suspension,14,3,605424,10.2,1.02,16.25,784,79.06,"estimated, not strong"
+multivitamins | 120ML | form not stated,7,3,601595,79.8,1.27,1.94,2598,193.33,"estimated, not strong"
+mupirocin | strength not stated | form not stated,7,2,590413,7.7,1.04,3.13,491,94.76,"estimated, not strong"
+piperacillin + tazobactam | 4G/500MG | injection,3,2,589812,72.1,1.19,4.19,2408,210.0,"estimated, not strong"
+cefazolin | 1G | injection,7,5,588945,22.5,1.4,15.64,976,145.5,"estimated, not strong"
+acetylcysteine | 200MG | solution,12,4,578671,39.7,1.21,5.4,1218,190.0,"estimated, not strong"
+"epoetin alfa | 10,000IU/1ML | injection",1,1,566500,100.0,,,100,5665.0,not testable
+erythromycin | 0.5% | form not stated,1,1,563116,100.0,,,2160,260.7,not testable
+ambroxol | 30MG | tablet,10,6,558517,98.9,1.14,23.4,837,670.0,approved (strong)
+roxithromycin | 150MG | form not stated,2,2,553950,100.0,2.11,2.11,232,4146.67,"estimated, not strong"
+tranexamic acid | 500MG | form not stated,11,5,549406,31.5,1.2,1.87,146,1089.5,"estimated, not strong"
+paracetamol + tramadol | 325MG/37.5MG | tablet,10,5,547677,73.9,1.3,4.38,386,1041.8,"estimated, not strong"
+gentamicin | 40MG | form not stated,5,2,536404,13.9,1.18,4.84,294,300.0,"estimated, not strong"
+potassium chloride | 20ML | form not stated,10,7,533798,47.6,1.44,16.58,4509,54.55,"estimated, not strong"
+ampicillin | 250MG | vial,5,4,531805,98.3,1.12,52.22,20230,25.6,approved (strong)
+carboprost | 125MG | form not stated,6,3,508732,41.5,1.19,4.68,525,396.0,"estimated, not strong"
+mupirocin | 20MG | form not stated,5,3,508414,57.7,1.08,2.65,2580,113.57,"estimated, not strong"
+tetanus toxoid vaccine | 0.5ML | injection,1,1,498250,100.0,,,650,766.54,not testable
+metronidazole | 500MG | tablet,13,6,491578,87.5,1.36,332.38,3052,146.18,"estimated, not strong"
+cefalexin | 100MG | form not stated,11,5,485722,88.8,1.29,36.94,10095,43.09,approved (strong)
+metoclopramide | 5MG/ML | injection,11,8,481515,78.7,1.36,43.08,25730,15.4,"estimated, not strong"
+paracetamol | 500MG | tablet,25,7,479804,60.4,1.27,411.91,3555,80.48,"estimated, not strong"
+erythromycin | 5MG/G | injection,3,0,479803,0.0,,1.62,0,,not testable
+ciprofloxacin | 2MG/ML | injection,7,6,459437,72.6,1.09,1.61,8916,37.08,"estimated, not strong"
+paracetamol | 150MG/2ML | form not stated,4,2,453601,54.2,1.4,3.56,1123,274.13,"estimated, not strong"
+cotrimazine | 205MG/45MG | form not stated,5,5,450344,100.0,9.86,9.86,1065,311.11,"estimated, not strong"
+multivitamins | 60ML | syrup,12,5,447598,43.5,1.38,32.62,2310,70.54,"estimated, not strong"
+hyoscine butylbromide | 20MG/1ML | ampoule,3,2,447130,99.1,1.21,4.13,6301,82.38,"estimated, not strong"
+clindamycin | 300MG | capsule,11,6,445213,49.6,1.22,7.0,282,772.25,"estimated, not strong"
+cetirizine | 10MG | tablet,15,8,428716,23.5,1.33,27.78,987,100.98,"estimated, not strong"
+tetanus antitoxin | 0.95ML | injection,1,1,427500,100.0,,,150,2850.0,not testable
+febuxostat | 40MG | form not stated,8,6,426513,96.2,1.26,7.88,1317,343.09,"estimated, not strong"
+hydralazine | 20MG/ML | ampoule,2,1,423400,92.8,,4.11,1010,389.21,not testable
+propofol | 10MG/20ML | form not stated,4,2,417315,87.7,1.32,2.04,750,488.42,approved (strong)
+co-amoxiclav | 125MG/31.25MG | form not stated,11,5,417120,47.6,1.22,5.98,1072,192.43,"estimated, not strong"
+rosuvastatin | 20MG | form not stated,10,3,412721,25.0,1.25,18.69,231,479.39,"estimated, not strong"
+povidone iodine | 10% | form not stated,10,3,412628,2.2,1.2,25.61,23,375.0,"estimated, not strong"
+isosorbide dinitrate | strength not stated | form not stated,4,2,408386,2.5,1.0,1512.2,2400,4.31,"estimated, not strong"
+phenytoin | strength not stated | form not stated,2,1,406242,87.4,,2.47,990,358.52,not testable
+doxycycline | 100MG | form not stated,10,7,394575,88.8,1.29,280.03,1961,179.8,"estimated, not strong"
+atropine | 1MG/ML | injection,8,4,392706,30.4,1.26,4.54,224,526.38,"estimated, not strong"
+ceftriaxone | 1G | powder for injection,1,1,391620,100.0,,,4080,95.99,not testable
+folic acid + iron | 60MG | capsule,14,9,390882,69.1,1.25,20.93,2076,128.57,"estimated, not strong"
+tranexamic acid | 100MG | form not stated,3,2,389825,4.2,1.0,1.53,41,400.0,"estimated, not strong"
+clopidogrel | strength not stated | form not stated,3,2,389376,99.9,1.01,19.84,19300,20.16,approved (strong)
+co-amoxiclav | strength not stated | form not stated,8,3,388697,34.8,1.07,10.52,848,159.9,"estimated, not strong"
+guaifenesin + salbutamol | 1MG/50MG | syrup,7,4,386248,86.8,1.31,1.82,4221,97.1,approved (strong)
+ampicillin | strength not stated | form not stated,5,3,384857,83.2,1.06,12.47,12479,25.04,approved (strong)
+hydralazine | 20MG | form not stated,3,2,380710,85.4,1.15,14.48,1555,240.0,approved (strong)
+atorvastatin | strength not stated | form not stated,7,3,378977,57.4,1.01,189.5,78710,2.79,"estimated, not strong"
+diphenhydramine . | 50MG/ML | injection,4,3,377394,66.1,1.12,23.08,6491,36.0,"estimated, not strong"
+bcg vaccine | 500MG/ML | injection,1,1,373986,100.0,,,7,53426.57,not testable
+paracetamol | 250MG | suspension,10,7,371386,86.8,1.28,50.6,13659,23.63,"estimated, not strong"
+hepatitis b immunoglobulin | 0.5ML | injection,1,1,357300,100.0,,,100,3573.0,not testable
+butamirate | 50MG | tablet,13,6,353636,38.6,1.46,259.54,342,369.8,"estimated, not strong"
+clindamycin | 600MG/4ML | form not stated,2,1,353550,51.9,,6.44,313,586.42,not testable
+cefixime | 200MG | form not stated,8,7,351811,95.0,1.09,27.27,1426,234.89,"estimated, not strong"
+anti-rabies serum | 200IU/ML | injection,3,3,350962,100.0,1.02,9.79,160,2195.0,approved (strong)
+enoxaparin | 60MG | injection,2,1,348327,9.6,,1.9,15,2240.0,not testable
+essential amino acids + ketoanalogues | 600MG | form not stated,2,1,337614,96.8,,1.32,70,4670.91,not testable
+atracurium | 10MG/2.5ML | form not stated,1,1,333500,100.0,,,200,1667.5,not testable
+amiodarone | 50MG/ML | injection,8,5,332531,95.1,1.19,9.47,615,532.75,approved (strong)
+ketorolac | 30MG/ML | injection,8,1,331257,12.0,,4.7,97,411.28,not testable
+cyanocobalamin + pyridoxine + thiamine | 100MG | ampoule,5,4,329550,94.3,1.3,9.86,4480,79.0,approved (strong)
+isopropyl alcohol | 500ML | form not stated,3,3,328019,100.0,1.2,1.2,2950,111.58,approved (strong)
+tranexamic acid | 500MG/5ML | form not stated,5,3,320720,62.4,1.44,1.67,272,756.06,"estimated, not strong"
+amino acids | 6% | form not stated,2,2,320456,100.0,1.29,1.29,450,814.04,approved (strong)
+phenytoin | 50MG/ML | injection,5,1,318560,6.9,,31.19,20,1105.0,not testable
+hydroxyzine | 25MG | form not stated,1,1,316405,100.0,,,78,4056.47,not testable
+ondansetron | 2MG | form not stated,1,1,315100,100.0,,,50,6302.0,not testable
+cholecalciferol | strength not stated | form not stated,2,1,311476,0.8,,3.01,3,833.33,not testable
+diclofenac | 25MG/ML | injection,5,2,310503,76.6,1.07,11.16,1900,133.82,"estimated, not strong"
+cefotaxime | 1G | injection,2,1,309600,40.7,,3.17,870,144.83,not testable
+chlorhexidine | 1% | wash,6,4,307509,57.8,1.23,2.04,625,285.96,"estimated, not strong"
+omeprazole | 20MG | form not stated,15,7,306317,14.9,1.16,17.82,178,265.0,"estimated, not strong"
+furosemide | 10MG/2ML | form not stated,2,1,302681,94.8,,1.47,627,457.86,not testable
+cinnarizine | 25MG | tablet,11,5,300539,3.9,1.09,2.99,63,192.63,"estimated, not strong"
+mupirocin | 20MG/G | injection,4,2,296962,52.7,1.23,2.29,1200,132.52,"estimated, not strong"
+cetirizine | 5MG/5ML | form not stated,9,4,294659,11.7,1.5,6.84,1364,27.0,"estimated, not strong"
+cyanocobalamin + pyridoxine + thiamine | 100MG/5MG | form not stated,5,1,293529,32.1,,10.1,750,125.8,not testable
+ketorolac | strength not stated | form not stated,2,2,290358,100.0,1.0,1.0,8404,34.55,approved (strong)
+omeprazole | 40MG | capsule,9,4,287039,44.6,1.08,258.46,2013,65.33,"estimated, not strong"
+omeprazole | 40MG | vial,2,0,282810,0.0,,5.83,0,,not testable
+levocetirizine | 5MG | form not stated,1,1,282484,100.0,,,102,2769.45,not testable
+betahistine | 16MG | tablet,6,1,281638,3.3,,3.91,13,713.08,not testable
+oxytocin | 10IU | injection,3,3,277499,100.0,1.04,49.9,13925,19.96,approved (strong)
+fenofibrate | 200MG | capsule,9,3,276558,52.8,1.21,3.62,161,875.0,"estimated, not strong"
+multivitamins | 30ML | drops,4,3,274864,89.9,1.27,1.67,1506,161.72,approved (strong)
+phenytoin | 50MG | form not stated,4,2,272953,21.1,1.05,11.0,33,1800.0,"estimated, not strong"
+tetanus toxoid | 40IU | injection,3,2,268994,92.9,1.07,1.92,214,1184.74,approved (strong)
+ambroxol | 15MG/5ML | syrup,11,6,268830,77.2,1.39,2.54,3180,66.92,"estimated, not strong"
+cyanocobalamin + pyridoxine + thiamine | 500MG/50MG | form not stated,1,1,268024,100.0,,,184,1456.65,not testable
+hyoscine | 20MG/ML | injection,3,2,264612,95.9,1.0,15.88,7450,34.08,approved (strong)
+cyanocobalamin + pyridoxine + thiamine | strength not stated | form not stated,5,1,262048,5.5,,49.74,185,78.38,not testable
+cetirizine | 1MG | form not stated,4,3,259993,97.0,1.38,6.9,860,301.46,"estimated, not strong"
+hyoscine | strength not stated | form not stated,2,2,257380,100.0,1.2,1.2,6850,40.65,approved (strong)
+amino acids | 500ML | form not stated,2,2,255900,100.0,1.03,1.03,192,1350.0,approved (strong)
+metronidazole | 125MG/5ML | form not stated,5,2,251592,3.9,1.13,3.86,250,39.9,"estimated, not strong"
+nicardipine | 1MG/ML | ampoule,1,0,250840,0.0,,,0,,not testable
+iron | 20MG/ML | injection,1,1,250650,100.0,,,106,2364.62,not testable
+gliclazide | 80MG | tablet,7,2,250388,3.0,1.18,3.38,25,325.0,"estimated, not strong"
+fusidic acid | 20MG/G | injection,1,1,250000,100.0,,,1000,250.0,not testable
+piperacillin + tazobactam | strength not stated | form not stated,2,2,246656,100.0,1.15,4.35,910,291.83,"estimated, not strong"
+vitex negundo l. | 300MG | form not stated,3,2,245289,71.3,1.01,3.6,1780,98.41,"estimated, not strong"
+bisacodyl | 10MG | form not stated,7,5,242179,61.1,1.39,87.63,3075,47.5,"estimated, not strong"
+isosorbide | 30MG | tablet,6,2,240639,19.6,1.23,222.85,81,708.0,"estimated, not strong"
+epoetin beta | 5000IU/0.3ML | injection,1,1,240000,100.0,,,20,12000.0,not testable
+vancomycin | strength not stated | form not stated,1,1,239875,100.0,,,500,479.75,not testable
+phenytoin | 10MG/ML | injection,3,2,234440,65.2,1.04,9.6,154,1000.81,"estimated, not strong"
+cefuroxime | 750MG | vial,1,1,233720,100.0,,,3540,66.02,not testable
+tetanus toxoid + vaccine | 40IU/0.5ML | injection,1,1,232222,100.0,,,264,879.63,not testable
+bupivacaine | 5MG | form not stated,1,1,227800,100.0,,,34,6700.0,not testable
+natrasol | 100MG | form not stated,2,1,226500,14.1,,1.85,47,677.66,not testable
+atorvastatin | 80MG | form not stated,9,3,222783,49.7,1.17,4.22,131,821.43,"estimated, not strong"
+aminophylline | 25MG/ML | injection,11,4,221611,31.6,1.07,24.19,1380,52.0,"estimated, not strong"
+chlorhexidine | 4G/100ML | form not stated,3,2,219232,8.2,1.03,20.66,110,165.0,"estimated, not strong"
+ascorbic acid | 100MG/5ML | form not stated,9,3,218664,22.7,1.31,8.71,1150,43.0,"estimated, not strong"
+metoclopramide | 5MG | form not stated,1,1,217883,100.0,,,689,316.23,not testable
+ethambutol + isoniazid + pyrazinamide + rifampicin | 150MG/75MG | form not stated,4,4,214946,100.0,1.13,4.79,190,1175.0,"estimated, not strong"
+epinephrine + lidocaine | 20MG/ML | injection,2,2,213990,100.0,1.0,50.18,7250,29.61,approved (strong)
+zinc | 120ML | syrup,2,2,213521,100.0,1.02,1.02,1296,166.39,approved (strong)
+hydrocortisone | 100MG | injection,3,0,211626,0.0,,20.29,0,,not testable
+guaifenesin + salbutamol | 100MG/2MG | tablet,4,3,211392,68.3,1.11,9.06,1996,72.51,"estimated, not strong"
+paracetamol | 100MG | drops,7,3,209425,21.7,1.1,2.2,1312,34.64,"estimated, not strong"
+cyanocobalamin + pyridoxine + thiamine | 100MG/100MG | solution,2,2,206770,100.0,1.11,4.51,1126,200.0,"estimated, not strong"
+salbutamol | 2.5ML | nebule,2,1,205414,9.1,,14.01,529,35.35,not testable
+furosemide | 10MG | form not stated,4,3,204270,78.2,1.28,2.13,475,333.96,"estimated, not strong"
+salbutamol | 2MG/5ML | syrup,11,4,201734,2.5,1.16,4.79,132,40.0,"estimated, not strong"
+hydralazine | 20MG/ML | injection,5,4,199821,94.5,1.05,56.61,493,390.0,"estimated, not strong"
+epoetin alfa | 4000IU | injection,1,1,199800,100.0,,,14,14271.43,not testable
+cetirizine | 2.5MG/ML | drops,3,1,199220,29.9,,4.06,1485,40.14,not testable
+cefalexin | 100MG/ML | injection,5,4,198533,99.8,1.24,4.98,1837,119.02,"estimated, not strong"
+betahistine | 8MG | tablet,3,1,198106,3.1,,2.73,10,612.1,not testable
+ampicillin | 250MG | form not stated,5,4,197959,90.1,1.07,46.54,7330,24.51,approved (strong)
+guaifenesin salbutamol | 100MG/2MG | capsule,4,2,195666,69.1,1.08,5.14,160,912.0,"estimated, not strong"
+amino acids + multivitamins | 120ML | form not stated,1,1,193000,100.0,,,323,597.52,not testable
+methylergometrine | 200MCG | form not stated,1,1,188350,100.0,,,45,4185.56,not testable
+epoetin beta | 5000IU | injection,3,3,187875,100.0,1.04,1.04,102,1830.0,approved (strong)
+chloramphenicol | 125MG/5ML | form not stated,4,2,187132,60.3,1.13,3.75,1247,93.2,"estimated, not strong"
+paracetamol + vitamin b1 + vitamin b12 + vitamin b6 | 500MG | form not stated,1,1,182956,100.0,,,125,1463.65,not testable
+tobramycin | 3MG/ML | injection,3,2,182400,4.1,1.06,1.94,40,190.0,"estimated, not strong"
+hyoscine n butyl | 20MG | form not stated,1,1,182280,100.0,,,196,930.0,not testable
+digoxin | 250MCG/ML | injection,5,3,181058,66.2,1.14,4.39,200,660.0,"estimated, not strong"
+lactulose | 3.33G/5ML | syrup,2,1,175982,96.4,,2.64,1400,121.13,not testable
+dobutamine | strength not stated | form not stated,3,1,175420,80.8,,1.76,520,272.73,not testable
+povidone iodine | 75MG/ML | injection,1,1,172584,100.0,,,1440,119.85,not testable
+isopropyl alcohol | strength not stated | form not stated,1,1,170390,100.0,,,254,670.83,not testable
+permethrin | 50MG/ML | injection,1,1,169900,100.0,,,600,283.17,not testable
+cefixime | 100MG/5ML | form not stated,7,6,168849,94.5,1.33,1.48,1242,116.0,approved (strong)
+insulin human (regular) | strength not stated | injection,1,1,168626,100.0,,,240,702.61,not testable
+guaifenesin salbutamol | 2MG/100MG | capsule,2,2,168327,100.0,1.23,1.23,218,784.12,approved (strong)
+mefenamic acid | 500MG | form not stated,8,3,167109,90.5,1.23,177.74,1124,127.35,approved (strong)
+butamirate | strength not stated | form not stated,2,2,166860,100.0,1.0,1.0,10800,15.45,approved (strong)
+guaifenesin + salbutamol | 50MG/1MG | syrup,4,4,161918,100.0,1.24,1.24,1922,87.42,approved (strong)
+tranexamic acid | 500MG | capsule,4,2,160400,12.7,1.06,1.77,17,1246.43,"estimated, not strong"
+cloxacillin | 250MG | suspension,3,1,159597,8.5,,2.19,160,85.0,not testable
+hydrogen peroxide | 3% | form not stated,4,1,159091,36.0,,2.51,1440,39.8,not testable
+mupirocin | 5G | injection,2,1,158400,9.1,,2.43,139,103.6,not testable
+orphenadrine + paracetamol | 450MG/35MG | tablet,3,3,157004,100.0,1.28,1.28,221,700.0,"estimated, not strong"
+calcium + cholecalciferol | 500MG | form not stated,1,1,154275,100.0,,,561,275.0,not testable
+dydrogesterone | 10MG | form not stated,2,1,152300,50.4,,4.68,200,384.0,not testable
+haloperidol | 5MG/ML | injection,2,2,150989,100.0,1.42,1.42,70,2203.65,approved (strong)
+carbocisteine | 100MG/5ML | form not stated,4,2,150604,85.1,1.04,1.71,1441,92.0,approved (strong)
+oral rehydration salts | 250ML | form not stated,4,1,150009,13.1,,29.17,446,44.06,not testable
+montelukast | 10MG | tablet,9,5,148383,57.0,1.15,230.49,1055,80.04,"estimated, not strong"
+clarithromycin | 500MG | tablet,7,3,145476,15.2,1.2,130.21,80,288.0,"estimated, not strong"
+sitagliptin | 50MG | form not stated,1,1,141624,100.0,,,143,990.38,not testable
+water for injection | 10ML | form not stated,1,1,140360,100.0,,,155,905.55,not testable
+erythromycin | strength not stated | form not stated,1,1,135487,100.0,,,529,256.12,not testable
+ascorbic acid + zinc | 500MG/10MG | form not stated,3,1,135274,71.3,,3.09,735,131.18,not testable
+amikacin | 125MG/ML | injection,3,1,135169,3.7,,6.02,20,250.0,not testable
+diphenhydramine | 50MG | form not stated,4,3,135120,81.3,1.16,5.8,318,301.15,"estimated, not strong"
+levofloxacin | 500MG | form not stated,4,1,132585,0.3,,3.75,1,451.0,not testable
+cinnarizine | 75MG | capsule,5,3,131779,77.4,1.13,1.83,628,177.26,"estimated, not strong"
+finasteride | 5MG | form not stated,2,1,131500,1.5,,3.24,1,2000.0,not testable
+natrasol | 50MG | form not stated,3,2,131400,85.6,1.43,2.6,145,800.77,approved (strong)
+ibuprofen | 200MG/ML | injection,3,2,130907,71.5,1.35,2.44,902,110.47,"estimated, not strong"
+lidocaine | 20MG/ML | injection,3,1,130710,52.0,,7.82,1100,61.82,not testable
+co-amoxiclav | 228.5MG | form not stated,1,1,129000,100.0,,,300,430.0,not testable
+paracetamol + tramadol | 325MG | form not stated,2,1,127664,0.3,,3.51,1,412.0,not testable
+nitrofurantoin | 100MG | capsule,5,5,127403,100.0,1.04,1.04,181,706.53,approved (strong)
+folic acid + iron + multivitamins | strength not stated | form not stated,6,2,124726,22.7,1.05,3.17,79,374.0,"estimated, not strong"
+oxacillin | 500MG | injection,3,2,123155,88.8,1.06,1.36,75,1539.0,approved (strong)
+spironolactone | 25MG | form not stated,3,2,120350,83.0,1.03,1.43,70,1459.0,approved (strong)
+evening primrose oil | 1000MG | form not stated,1,1,120230,100.0,,,116,1036.47,not testable
+clotrimazole + lidocaine | 15ML | drops,1,1,120000,100.0,,,200,600.0,not testable
+lactulose | 3.35MG | form not stated,1,1,119627,100.0,,,464,257.82,not testable
+simvastatin | 20MG | form not stated,7,4,119359,57.4,1.45,6.69,495,164.34,"estimated, not strong"
+budesonide | 250MCG | form not stated,2,1,118808,79.3,,1.87,50,1883.16,not testable
+salbutamol | 1MG | form not stated,1,1,117530,100.0,,,271,433.69,not testable
+chlorhexidine | 120ML | gargle,4,2,117313,78.8,1.2,1.61,504,189.66,"estimated, not strong"
+atorvastatin | 10MG | form not stated,5,1,115602,42.5,,3.79,286,171.72,not testable
+cefepime | strength not stated | form not stated,2,2,115500,100.0,1.0,1.0,660,175.0,approved (strong)
+"benzylpenicillin | 000,000IU | injection",9,6,115438,74.1,7.6,118.97,828,170.0,"estimated, not strong"
+carbocisteine | 50MG/ML | drops,3,3,114339,100.0,1.15,1.15,1434,78.55,approved (strong)
+ampicillin | 500MG/250MG | form not stated,2,1,111330,65.8,,6.12,200,366.2,not testable
+minerals + multivitamins | 120ML | syrup,1,1,110399,100.0,,,695,158.85,not testable
+levetiracetam | 500MG | form not stated,5,3,110207,92.9,1.17,17.03,290,388.8,approved (strong)
+fluocinolone acetonide + neomycin + polymyxin b | 250MCG | form not stated,1,1,110000,100.0,,,250,440.0,not testable
+dopamine | 200MG/5ML | form not stated,2,1,109929,4.5,,3.63,15,328.67,not testable
+co-amoxiclav | 250MG | form not stated,6,5,109486,99.6,1.4,191.54,383,286.3,approved (strong)
+cefaclor | 50MG/ML | drops,3,2,109437,97.0,1.02,1.49,691,153.67,"estimated, not strong"
+paracetamol | 300MG/2ML | form not stated,1,1,109025,100.0,,,239,456.17,not testable
+iron + multivitamins | 325MG/100MG | form not stated,3,2,107700,99.4,8.86,37.2,1608,150.0,"estimated, not strong"
+potassium citrate | 1.080G | injection,2,2,107530,100.0,1.12,1.12,259,457.34,approved (strong)
+ampicillin + sulbactam | 500MG | vial,6,5,105085,87.9,1.15,57.35,2450,36.62,approved (strong)
+cilostazol | 50MG | form not stated,1,1,105000,100.0,,,50,2100.0,not testable
+amoxicillin | 5ML | form not stated,3,2,103407,60.9,1.24,3.02,1647,38.29,"estimated, not strong"
+silver sulfadiazine | 10MG | form not stated,5,3,103073,53.8,2.69,2.69,632,170.0,"estimated, not strong"
+minerals + multivitamins | strength not stated | form not stated,3,1,102234,2.4,,1.96,3,826.0,not testable
+hyoscine | 20MG/ML | ampoule,1,1,102000,100.0,,,3000,34.0,not testable
+metamizole | 500MG/ML | injection,1,1,102000,100.0,,,17,6000.0,not testable
+cefuroxime | 125MG | form not stated,6,5,101269,84.0,1.32,2.45,329,275.17,approved (strong)
+magnesium sulfate | 250MG/ML | injection,3,1,100310,92.3,,1.82,1250,74.05,not testable
+clindamycin | 300MG/2ML | form not stated,2,1,99738,19.9,,2.37,100,198.0,not testable
+multivitamins | 100MG | drops,5,3,98068,42.8,1.18,5.88,1322,32.9,"estimated, not strong"
+dexamethasone | 500MCG | form not stated,3,2,97993,98.7,1.38,2.19,1627,82.0,approved (strong)
+metoclopramide | 10MG | form not stated,6,3,97155,65.7,1.33,31.75,341,187.33,"estimated, not strong"
+azithromycin | 200MG/5ML | suspension,5,3,97002,38.0,1.19,4.24,428,85.4,"estimated, not strong"
+metformin + sitagliptin | strength not stated | form not stated,1,1,96000,100.0,,,15,6400.0,not testable
+gliclazide | 30MG | tablet,7,4,94976,90.2,1.44,21.11,782,149.0,"estimated, not strong"
+amikacin | strength not stated | form not stated,3,3,93795,100.0,1.39,4.61,1495,54.0,"estimated, not strong"
+isoniazid + rifampicin | 150MG/75MG | form not stated,1,1,93650,100.0,,,96,975.52,not testable
+ibuprofen + paracetamol | 325MG | form not stated,2,1,93551,95.6,,1.49,161,555.44,not testable
+povidone-iodine | 10% | form not stated,3,1,93550,3.3,,1.68,4,780.0,not testable
+clarithromycin | 250MG/5ML | form not stated,1,1,93400,100.0,,,200,467.0,not testable
+dobutamine | 12.5MG | form not stated,3,2,91850,65.7,1.04,1.56,130,466.36,"estimated, not strong"
+celecoxib | 400MG | form not stated,2,1,91422,2.0,,1.48,3,607.33,not testable
+cefalexin | 100MG/ML | drops,4,3,90975,77.9,1.2,1.48,670,95.0,"estimated, not strong"
+domperidone | 1MG/ML | injection,7,5,90898,79.7,1.43,7.14,466,152.5,"estimated, not strong"
+ivermectin | 15MG | form not stated,2,2,90559,100.0,1.05,4.85,156,602.88,approved (strong)
+iron | 325MG | tablet,3,2,90322,33.0,1.29,2.24,140,249.24,"estimated, not strong"
+amoxicillin | 250MG/5ML | suspension,7,3,90243,81.6,1.18,5.84,773,87.96,approved (strong)
+ascorbic acid + vitamin d3 + zinc | 500MG/10MG | form not stated,4,3,90168,23.0,1.48,2.97,27,775.88,"estimated, not strong"
+cefixime | 100MG | form not stated,2,1,90130,25.7,,2.6,90,257.44,not testable
+domperidone | 10MG | tablet,7,4,89813,31.1,1.39,7.75,102,350.0,"estimated, not strong"
+loratadine | 10MG | tablet,7,5,89021,74.7,1.06,16.0,311,216.01,"estimated, not strong"
+trimetazidime | 35MG | tablet,3,1,88437,5.2,,3.65,17,269.24,not testable
+paracetamol | 250MG/5ML | form not stated,8,5,88250,55.4,1.29,5.28,1689,29.82,"estimated, not strong"
+folic acid | 5MG/5ML | form not stated,3,2,88228,17.4,1.39,3.84,27,615.0,"estimated, not strong"
+metoprolol | strength not stated | form not stated,4,3,88007,2.3,1.3,3.21,13,163.33,"estimated, not strong"
+iron | strength not stated | form not stated,1,1,86588,100.0,,,750,115.45,not testable
+erythromycin | 500MG | tablet,4,1,86538,0.1,,13.62,1,88.0,not testable
+allopurinol | 300MG | form not stated,5,4,86380,97.0,1.22,5.07,231,363.03,"estimated, not strong"
+ethyl alcohol | 70% | form not stated,3,2,85100,53.0,1.01,2.68,300,151.0,"estimated, not strong"
+ranitidine | 150MG | tablet,4,2,83909,3.3,1.0,21.54,11,250.0,"estimated, not strong"
+povidone iodine | 7.5% | form not stated,3,2,83580,97.9,1.07,1.42,65,1320.0,approved (strong)
+clarithromycin | 125MG | form not stated,5,4,83432,83.8,1.02,11.78,303,230.0,approved (strong)
+ascorbic acid | 100MG | drops,5,2,82262,1.3,1.0,2.93,23,48.0,"estimated, not strong"
+cefixime | strength not stated | form not stated,4,2,81572,84.9,1.06,23.69,500,140.35,approved (strong)
+ascorbic acid + zinc | 97.5MG/9MG | form not stated,1,1,81557,100.0,,,1169,69.77,not testable
+adenosine | strength not stated | form not stated,1,1,81263,100.0,,,175,464.36,not testable
+tramadol | 50MG | capsule,8,4,81197,32.8,1.25,4.56,78,335.2,"estimated, not strong"
+carbocisteine | 500MG | form not stated,3,1,79768,3.7,,1.61,5,587.6,not testable
+mefenamic acid | 50MG/5ML | suspension,3,2,79334,88.9,1.12,7.47,917,82.71,approved (strong)
+cefpodoxime | 50MG/5ML | form not stated,4,2,75426,34.1,1.37,1.71,77,400.0,"estimated, not strong"
+digoxin | 250MCG | tablet,6,2,74893,35.9,1.1,10.98,86,324.9,"estimated, not strong"
+domperidone | 1ML/ML | injection,5,3,74881,60.8,1.27,1.98,442,105.45,"estimated, not strong"
+butorphanol | 2MG/ML | injection,1,1,74250,100.0,,,11,6750.0,not testable
+clarithromycin | 250MG | form not stated,2,1,73990,69.8,,3.25,75,688.2,not testable
+rosuvastatin | 10MG | form not stated,4,2,73890,5.5,1.17,8.57,14,325.0,"estimated, not strong"
+cyanocobalamin + pyridoxine + thiamine | strength not stated | tablet,2,0,70750,0.0,,322.85,0,,not testable
+amoxicillin | 100MG/ML | injection,8,3,70602,58.7,1.32,4.7,2640,13.0,"estimated, not strong"
+lactulose | 3.35G/5ML | form not stated,4,2,70542,16.8,1.03,1.83,66,179.82,"estimated, not strong"
+meropenem | 1G | injection,1,1,70000,100.0,,,100,700.0,not testable
+citicoline | 500MG | form not stated,1,1,69800,100.0,,,12,5816.67,not testable
+amlodipine + atorvastatin | 5MG/10MG | form not stated,1,1,69660,100.0,,,73,954.25,not testable
+co-amoxiclav | 1.2G | injection,2,1,69396,21.6,,13.95,50,300.0,not testable
+zinc | 10MG/ML | drops,2,1,68938,65.2,,1.48,523,85.94,not testable
+zinc | 60ML | form not stated,1,1,68626,100.0,,,761,90.18,not testable
+cetirizine | 5MG | drops,4,2,67818,70.6,1.34,1.91,469,110.72,"estimated, not strong"
+isopropanol + mecetronium ethylsulfate + n-propanol | strength not stated | form not stated,3,2,67600,57.4,1.44,2.0,18,2600.0,"estimated, not strong"
+diphenhydramine | 50MG/ML | injection,3,1,66310,12.7,,10.88,70,120.0,not testable
+dapagliflozin | strength not stated | form not stated,1,1,66300,100.0,,,15,4420.0,not testable
+cefalexin | 125MG/5ML | suspension,6,5,64748,98.5,1.32,2.48,571,105.08,approved (strong)
+cefaclor | 50MG/ML | injection,4,3,64590,91.6,1.45,3.67,424,131.54,approved (strong)
+cefuroxime | 250MG | form not stated,1,1,63546,100.0,,,235,270.41,not testable
+paracetamol | 250MG/5ML | syrup,2,0,63208,0.0,,1.13,0,,not testable
+hyoscine | 10MG | tablet,7,4,62942,76.9,1.1,118.55,2046,23.57,"estimated, not strong"
+cyanocobalamin + pyridoxine + thiamine | 300MG/100MG | form not stated,3,1,62925,1.5,,1.88,2,484.5,not testable
+ibuprofen | 200MG/5ML | form not stated,6,4,62917,58.3,1.4,1.67,358,105.31,"estimated, not strong"
+acetylcysteine | 100MG | form not stated,3,1,62700,43.1,,2.22,20,1350.0,not testable
+erythromycin | 3.5G | injection,3,1,62100,16.0,,2.21,50,199.0,not testable
+iron | 100MG/5ML | form not stated,1,1,61950,100.0,,,70,885.0,not testable
+povidone-iodine | 7.5MG/ML | injection,3,2,61268,68.3,1.02,1.49,32,1320.0,"estimated, not strong"
+tranexamic acid | 500MG | ampoule,2,1,61180,29.4,,1.6,20,900.0,not testable
+aminophylline | 25MG/ML | ampoule,1,1,61146,100.0,,,1040,58.79,not testable
+co-amoxiclav | 500MG | form not stated,2,2,60950,100.0,1.04,9.58,217,281.98,approved (strong)
+hyoscine butylbromide | 20MG/ML | injection,2,2,60860,100.0,1.0,10.0,1790,34.0,approved (strong)
+gliclazide | 60G | injection,1,1,60400,100.0,,,40,1510.0,not testable
+paracetamol | 125MG | suspension,6,1,60302,6.4,,70.33,150,25.68,not testable
+paracetamol | 100MG/ML | injection,7,5,59050,88.3,1.22,16.04,790,65.4,"estimated, not strong"
+chloramphenicol | 500MG | form not stated,6,2,58970,54.2,1.29,3.7,40,831.45,"estimated, not strong"
+cetirizine | 1MG/ML | injection,4,2,58816,64.7,1.18,2.91,434,90.92,"estimated, not strong"
+itraconazole | 100MG | form not stated,1,1,58800,100.0,,,30,1960.0,not testable
+ofloxacin | 3MG/ML | injection,2,2,58056,100.0,1.24,1.24,203,352.0,approved (strong)
+calcium gluconate | 50ML | form not stated,1,1,58000,100.0,,,50,1160.0,not testable
+lactulose | strength not stated | form not stated,4,1,57617,63.1,,2.64,300,121.13,not testable
+captopril | 25MG | tablet,11,5,57333,73.3,1.31,9.52,456,89.0,"estimated, not strong"
+clarithromycin | strength not stated | form not stated,2,2,56926,100.0,1.23,1.23,215,309.0,approved (strong)
+allopurinol | 100MG | tablet,7,4,56585,12.5,1.5,4.06,30,242.86,"estimated, not strong"
+zinc | 27.5MG/ML | injection,3,2,56500,35.0,1.5,1.62,290,69.7,"estimated, not strong"
+paracetamol + vitamin b1 + vitamin b12 + vitamin b6 | 500MG/50MG | form not stated,1,1,56025,100.0,,,39,1436.54,not testable
+amiodarone bp | strength not stated | form not stated,1,1,55939,100.0,,,105,532.75,not testable
+vitex negundo l. | 300MG/5ML | syrup,5,1,55451,8.8,,2.06,72,68.0,not testable
+pantoprazole | 40MG | form not stated,2,1,55146,98.6,,,37,1470.16,not testable
+linagliptin | strength not stated | form not stated,1,1,55000,100.0,,,10,5500.0,not testable
+co-amoxiclav | 156.25MG/5ML | form not stated,1,1,54580,100.0,,,246,221.87,not testable
+mefenamic acid | 500MG | tablet,2,2,54455,100.0,1.3,7.69,460,153.0,approved (strong)
+lactulose | 120ML | form not stated,2,2,54298,100.0,1.05,1.05,199,280.0,approved (strong)
+paracetamol | 125MG/5ML | syrup,10,5,53677,30.7,1.32,5.32,955,20.0,"estimated, not strong"
+candesartan | 16MG | form not stated,5,1,51772,7.5,,2.95,7,557.14,not testable
+co-amoxiclav | 312.5MG/5ML | form not stated,1,1,51762,100.0,,,155,333.95,not testable
+simvastatin | 40MG | tablet,5,3,51640,59.6,1.13,2.8,54,560.0,"estimated, not strong"
+colchicine | 500MCG | tablet,8,4,51080,7.8,1.2,155.27,21,199.2,"estimated, not strong"
+clonidine | 75MG | tablet,1,1,49832,100.0,,,24,2076.33,not testable
+ofloxacin | 200MG | form not stated,3,0,49816,0.0,,1.72,0,,not testable
+amikacin | 250MG/ML | injection,1,1,49662,100.0,,,93,534.0,not testable
+citicoline | strength not stated | form not stated,3,2,48800,69.4,1.21,4.15,69,544.83,"estimated, not strong"
+ascorbic acid + cholecalciferol + zinc | 500MG/10MG | form not stated,3,3,48640,100.0,1.1,1.1,28,1752.0,approved (strong)
+levofloxacin | 5MG/ML | injection,3,3,48627,100.0,1.17,29.16,1282,38.77,approved (strong)
+carboprost | 250MG | form not stated,1,1,48000,100.0,,,50,960.0,not testable
+clobetasol | 500MCG/G | injection,1,1,48000,100.0,,,150,320.0,not testable
+glibenclamide | 5MG | form not stated,2,2,47961,100.0,1.32,1.32,258,233.75,approved (strong)
+clindamycin + clotrimazole + metronidazole | strength not stated | form not stated,2,2,47860,100.0,1.11,1.11,52,995.0,approved (strong)
+dextrose | 50ML | form not stated,1,1,47780,100.0,,,26,1837.69,not testable
+aspirin | 80MG | tablet,8,4,47684,31.1,1.0,90.91,165,90.0,"estimated, not strong"
+ciprofloxacin | strength not stated | form not stated,2,1,47014,93.5,,16.77,1200,36.62,not testable
+potassium chloride | 750MG | form not stated,2,1,46690,5.8,,3.27,2,1345.0,not testable
+citicoline | 1G | injection,2,2,46200,100.0,1.0,1.0,14,3300.0,approved (strong)
+cetirizine | 2.5MG/ML | injection,8,4,46119,35.1,1.12,8.32,495,35.5,"estimated, not strong"
+paracetamol | 150MG | form not stated,3,3,44500,100.0,1.06,10.64,900,49.0,approved (strong)
+hyoscine- | 20MG | form not stated,2,1,43500,86.2,,2.02,63,595.24,not testable
+atracurium | 10MG/ML | injection,2,1,42870,6.9,,2.42,5,590.0,not testable
+cloxacillin | 125MG | form not stated,1,1,42785,100.0,,,658,65.02,not testable
+tetanus toxoid + vaccine | 40IU/0.5ML | vial,1,1,42625,100.0,,,50,852.5,not testable
+nimodipine | 30MG | form not stated,1,1,41936,100.0,,,4,10484.0,not testable
+ibuprofen | 400MG | tablet,4,2,41705,34.0,1.18,5.88,85,169.93,"estimated, not strong"
+diclofenac | 75MG/ML | injection,1,1,40800,100.0,,,58,703.45,not testable
+montelukast | 4MG | form not stated,3,2,40665,26.0,1.12,1.86,11,1010.0,"estimated, not strong"
+ascorbic acid | 5ML | form not stated,2,1,39918,71.6,,1.82,527,54.2,not testable
+sultamicillin | 375MG | form not stated,1,1,39900,100.0,,,16,2493.75,not testable
+escitalopram | strength not stated | form not stated,1,1,38925,100.0,,,150,259.5,not testable
+cotrimoxazole | 800MG/160MG | form not stated,1,1,38700,100.0,,,50,774.0,not testable
+silver sulfadiazine | 10MG/G | injection,3,2,38609,87.5,1.28,1.65,156,233.17,"estimated, not strong"
+tamsulosin | 200MG | form not stated,3,2,37500,87.2,1.35,1.73,20,1880.0,approved (strong)
+epoetin alfa | 4000IU/ML | injection,1,1,37400,100.0,,,17,2200.0,not testable
+betahistine | strength not stated | form not stated,2,1,37357,90.7,,1.68,4905,6.91,not testable
+enalapril | 5MG | tablet,4,0,36885,0.0,,92.31,0,,not testable
+cefaclor | 50MG | drops,1,1,36738,100.0,,,223,164.74,not testable
+metoclopramide | strength not stated | form not stated,1,1,36620,100.0,,,1000,36.62,not testable
+tetanus antitoxin | 3000IU/0.95ML | injection,1,1,36600,100.0,,,12,3050.0,not testable
+calcium carbonate + cholecalciferol + simethicone | 750MG | form not stated,1,1,36529,100.0,,,31,1178.35,not testable
+cetirizine hydrochoride | 10MG | form not stated,1,1,35317,100.0,,,20,1765.85,not testable
+cloxacillin | strength not stated | form not stated,3,1,34959,11.5,,1.72,89,45.0,not testable
+erythromycin | 200MG/5ML | form not stated,4,2,34668,20.8,1.0,2.94,150,48.0,"estimated, not strong"
+vitex negundo l. | 600MG | form not stated,1,1,34564,100.0,,,72,480.06,not testable
+ascorbic acid + zinc | 60ML | form not stated,2,1,33870,8.5,,3.0,60,48.0,not testable
+chlorpheniramine + phenylephrine | 1MG | form not stated,2,1,33847,3.8,,1.66,20,64.45,not testable
+cotrimoxazole | 160MG | form not stated,2,1,33385,19.5,,1.96,19,342.11,not testable
+gentamicin | 80MG/2ML | injection,2,1,33062,18.7,,2.42,40,154.3,not testable
+ranitidine | strength not stated | form not stated,3,3,33020,100.0,1.17,94.61,1001,32.56,approved (strong)
+hyoscine n butyl | strength not stated | form not stated,1,1,33000,100.0,,,330,100.0,not testable
+multivitamins | strength not stated | capsule,5,2,32808,90.5,1.17,4.52,251,118.66,"estimated, not strong"
+dicycloverine | 10MG | form not stated,6,2,32662,69.1,1.17,28.68,318,75.92,"estimated, not strong"
+calcium + cholecalciferol | 600MG | form not stated,1,1,32400,100.0,,,180,180.0,not testable
+amoxicillin | 250MG/ML | injection,5,3,32387,87.4,1.26,4.51,1079,27.16,"estimated, not strong"
+ketoconazole | 20MG/G | injection,2,2,32371,100.0,1.46,1.46,223,150.0,approved (strong)
+paracetamol + tramadol | strength not stated | form not stated,1,1,32000,100.0,,,8,4000.0,not testable
+hyoscine- | 10MG | form not stated,4,2,31802,38.0,1.09,149.75,2205,5.8,"estimated, not strong"
+paracetamol | 250MG/5ML | suspension,1,0,31680,0.0,,,0,,not testable
+silymarin + vitamin b complex | strength not stated | form not stated,1,1,31500,100.0,,,9,3500.0,not testable
+carbocisteine | strength not stated | form not stated,1,1,31200,100.0,,,80,390.0,not testable
+dextrose | 5% | form not stated,1,1,30815,100.0,,,186,165.67,not testable
+iron | 150MG | form not stated,3,2,30688,91.1,1.43,1.77,892,31.54,approved (strong)
+paracetamol | 100MG/ML | drops,3,1,29461,66.9,,2.02,276,71.36,not testable
+erythromycin | 5MG | form not stated,1,1,28650,100.0,,,110,260.45,not testable
+salbutamol | 2MG | tablet,5,2,28076,56.0,1.13,16.07,160,110.0,"estimated, not strong"
+iron | 250MG | form not stated,2,2,27886,100.0,1.08,1.08,95,299.26,approved (strong)
+chlorhexidine + ethyl alcohol | 2% | form not stated,4,3,27075,82.7,1.04,19.32,71,310.5,approved (strong)
+metronidazole | 125MG | suspension,3,3,26784,100.0,1.28,1.28,643,45.0,"estimated, not strong"
+montelukast | 5MG | form not stated,2,1,26718,13.9,,2.47,4,929.5,not testable
+atropine | 1MG | form not stated,3,3,26715,100.0,1.22,1.22,310,87.5,approved (strong)
+gentamicin | 3MG/ML | drops,2,1,26696,98.5,,2.15,415,63.34,not testable
+bacillus clausii | 5ML | form not stated,3,2,26172,73.4,1.0,10.0,160,120.0,"estimated, not strong"
+gliclazide | 60MG | form not stated,4,4,26116,100.0,1.34,1.34,37,682.1,approved (strong)
+doxofylline | 400MG | tablet,2,2,26004,100.0,1.03,1.03,26,1014.55,approved (strong)
+adenosine | 3MG/ML | injection,2,1,25942,75.9,,2.54,8,2460.5,not testable
+zinc | 55MG/ML | injection,3,2,25906,68.4,1.04,1.33,204,87.18,"estimated, not strong"
+"nystatin | 100,000IU | suspension",2,1,25638,2.5,,2.74,7,91.14,not testable
+carvedilol | 12.50MG | form not stated,4,2,25485,14.4,1.21,6.28,11,340.0,"estimated, not strong"
+calcium gluconate | strength not stated | form not stated,4,2,25400,62.2,1.15,2.0,350,46.0,"estimated, not strong"
+amlodipine + telmisartan | 40MG/5MG | form not stated,1,1,24816,100.0,,,25,992.64,not testable
+amino acid + sorbitol | strength not stated | form not stated,1,1,24800,100.0,,,20,1240.0,not testable
+rifampicin | 200MG | suspension,1,1,24774,100.0,,,121,204.74,not testable
+co-amoxiclav | 312.5MG | form not stated,1,1,24560,100.0,,,64,383.75,not testable
+brompheniramine + phenylpropanolamine | 6.25MG/2ML | drops,1,1,24514,100.0,,,195,125.71,not testable
+candesartan | 8MG | form not stated,2,1,24490,6.7,,1.89,3,550.0,not testable
+aluminum hydroxide + magnesium hydroxide | 200MG/100MG | form not stated,5,2,23771,64.0,1.06,4.7,263,58.86,"estimated, not strong"
+amoxicillin | 125MG/5ML | suspension,5,1,23657,49.2,,5.83,475,24.51,not testable
+isosorbide dinitrate | 5MG | form not stated,4,1,23319,5.0,,5.26,15,78.0,not testable
+erythromycin | 200MG | form not stated,4,2,22958,39.1,1.49,3.4,161,70.0,"estimated, not strong"
+dextromethorphan hydrobromide + paracetamol + phenylephrine | strength not stated | form not stated,2,1,22950,49.9,,1.41,14,817.86,not testable
+ambroxol | 75MG | form not stated,1,1,22900,100.0,,,38,602.63,not testable
+epinephrine | 1ML | form not stated,1,1,22560,100.0,,,200,112.8,not testable
+iron | 75MG | form not stated,2,1,22164,97.8,,1.46,646,33.55,not testable
+human normal immunoglobulin | strength not stated | injection,1,1,22000,100.0,,,1,22000.0,not testable
+olanzapine | strength not stated | form not stated,1,1,21555,100.0,,,60,359.25,not testable
+calcium + multivitamins | strength not stated | form not stated,2,1,21445,42.0,,1.51,12,750.0,not testable
+nifedipine | strength not stated | form not stated,5,2,21352,44.1,1.02,102.02,1500,6.33,"estimated, not strong"
+cefixime | 400MG | form not stated,2,1,21050,86.0,,3.26,100,181.0,not testable
+butamirate | 7.5MG/5ML | form not stated,3,2,20950,71.6,1.0,2.83,100,150.0,"estimated, not strong"
+co-amoxiclav | 70ML | form not stated,1,1,20900,100.0,,,50,418.0,not testable
+metronidazole | strength not stated | form not stated,3,1,20550,3.6,,2.4,20,37.5,not testable
+calcium gluconate | 10ML | form not stated,1,1,20400,100.0,,,300,68.0,not testable
+cefuroxime | 125MG/5ML | form not stated,1,1,20000,100.0,,,100,200.0,not testable
+ranitidine | 25MG/2ML | form not stated,1,1,20000,100.0,,,53,377.36,not testable
+digoxin | strength not stated | form not stated,2,2,19920,100.0,1.49,1.49,1735,12.69,approved (strong)
+ferrous sulfate | 500MG | capsule,2,1,19760,3.4,,1.87,2,340.0,not testable
+chlorhexidine + ethanol | 0.5% | form not stated,1,1,19447,100.0,,,57,341.18,not testable
+dobutamine | 50MG/ML | injection,3,3,19372,100.0,1.14,9.66,73,263.5,"estimated, not strong"
+amlodipine + atorvastatin | 5MG | form not stated,1,1,19258,100.0,,,8,2407.25,not testable
+hyoscine | 100MG | form not stated,2,1,19250,98.2,,129.63,7000,2.7,not testable
+ascorbic acid + zinc | 30ML | form not stated,1,1,19070,100.0,,,135,141.26,not testable
+dextromethophan hydrobromide + paracetamol + phenylephrine | 325MG/10MG | form not stated,1,1,18883,100.0,,,163,115.85,not testable
+tranexamic acid | 100MG/5ML | ampoule,1,1,18850,100.0,,,34,554.41,not testable
+diphenhydramine | 12.5MG/5ML | syrup,4,4,18286,100.0,1.35,1.35,568,34.54,approved (strong)
+cefuroxime | 125MG/ML | injection,1,1,18222,100.0,,,144,126.54,not testable
+"nystatin | 100,000IU/ML | injection",5,4,17765,85.9,1.22,2.02,110,148.0,approved (strong)
+alendronic acid | 70MG | form not stated,1,1,17700,100.0,,,30,590.0,not testable
+cefaclor | 125MG/5ML | suspension,1,1,17625,100.0,,,95,185.53,not testable
+bupivacaine | 5MG/80MG | form not stated,1,1,17550,100.0,,,3,5850.0,not testable
+adenosine | 3MG | form not stated,2,1,17496,26.8,,1.82,2,2341.0,not testable
+ranitidine | 25MG | form not stated,1,1,17400,100.0,,,30,580.0,not testable
+ascorbic acid + zinc | 120ML | form not stated,2,2,17370,100.0,1.36,1.36,154,122.5,approved (strong)
+potassium chloride | strength not stated | form not stated,1,1,17358,100.0,,,63,275.52,not testable
+cotrimoxazole | 400MG | form not stated,2,2,17215,100.0,1.02,1.02,580,30.0,approved (strong)
+spironolactone | 50MG | tablet,3,1,17059,5.3,,2.22,1,900.0,not testable
+co-amoxiclav | 228.5MG/5ML | form not stated,3,2,16580,48.1,1.01,2.7,50,160.0,"estimated, not strong"
+carbocisteine | 250MG/5ML | form not stated,1,1,16323,100.0,,,205,79.62,not testable
+hyoscine n butyl | 10MG | form not stated,1,1,16000,100.0,,,22,727.27,not testable
+prednisone | 20MG | form not stated,3,1,15755,21.9,,77.54,500,6.9,not testable
+cotrimoxazole | 800MG | form not stated,2,2,15600,100.0,1.03,4.86,75,210.0,approved (strong)
+amlodipine | strength not stated | form not stated,3,3,15594,100.0,1.25,5.64,210,74.4,approved (strong)
+clonidine | 150MCG/ML | injection,2,2,14837,100.0,1.05,32.26,177,86.74,approved (strong)
+amoxicillin | 100MG/ML | drops,2,1,14696,1.3,,6.63,12,15.75,not testable
+budesonide | strength not stated | form not stated,2,2,14645,100.0,1.0,1.0,290,50.5,approved (strong)
+minerals + multivitamins | 120ML | form not stated,2,1,14528,35.0,,3.26,40,127.25,not testable
+nifedipine | 5MG | form not stated,2,1,13838,1.7,,1.89,1,240.0,not testable
+hyoscine butylbromide | 10MG | form not stated,1,1,13760,100.0,,,48,286.67,not testable
+ascorbic acid | strength not stated | form not stated,3,2,13530,98.4,1.0,1.29,296,45.0,approved (strong)
+bisacodyl | 5MG | form not stated,5,4,12817,83.6,1.44,11.94,65,180.0,approved (strong)
+carbocisteine | 50MG | drops,2,2,12809,100.0,1.17,1.17,200,67.16,approved (strong)
+streptomycin | 1G | injection,1,0,12675,0.0,,,0,,not testable
+chlorhexidine | strength not stated | gargle,2,1,12499,22.9,,1.72,22,130.0,not testable
+ursodeoxycholic acid | 250MG | form not stated,1,1,12390,100.0,,,3,4130.0,not testable
+dicycloverine | 10MG/5ML | syrup,2,1,12265,11.6,,2.53,56,25.46,not testable
+cefalexin | 250MG | form not stated,1,1,11520,100.0,,,144,80.0,not testable
+pyrazinamide | 250MG | syrup,1,1,11520,100.0,,,89,129.44,not testable
+sodium bicarbonate | 650MG | tablet,2,1,11426,18.4,,1.45,17,123.82,not testable
+aluminum hydroxide + magnesium hydroxide | 60ML | form not stated,1,1,11088,100.0,,,144,77.0,not testable
+amoxicillin | 100MG | drops,2,2,11043,100.0,1.03,9.69,1510,7.5,approved (strong)
+naproxen | 550MG | form not stated,1,1,10870,100.0,,,5,2174.0,not testable
+ambroxol | 15MG | form not stated,4,3,10613,84.9,1.15,13.29,148,60.2,approved (strong)
+simvastatin | 10MG | form not stated,3,2,10531,78.7,1.77,52.98,181,45.92,"estimated, not strong"
+clonidine | strength not stated | form not stated,2,1,10452,72.4,,2.52,1002,7.56,not testable
+brompheniramine + phenylpropanolamine | 12.5MG | form not stated,1,1,10405,100.0,,,80,130.06,not testable
+ibuprofen | 100MG/5ML | form not stated,3,1,10325,23.1,,2.02,48,49.58,not testable
+terbutaline | 500MCG/ML | ampoule,1,0,10300,0.0,,,0,,not testable
+sodium chloride | strength not stated | form not stated,2,1,10285,26.3,,1.69,15,180.0,not testable
+digoxin | 250MG/ML | injection,1,1,10250,100.0,,,4,2562.5,not testable
+pyrazinamide | 250MG | suspension,2,1,10190,31.9,,1.39,25,130.0,not testable
+clindamycin | 600MG | form not stated,1,1,10000,100.0,,,50,200.0,not testable
+guaifenesin + salbutamol | strength not stated | tablet,1,1,9680,100.0,,,1006,9.62,not testable
+lansoprazole | 30MG | form not stated,1,1,9500,100.0,,,5,1900.0,not testable
+ofloxacin | 250MG | form not stated,1,1,9000,100.0,,,3,3000.0,not testable
+prednisone | 5MG | tablet,10,3,8818,13.9,1.25,236.84,9,126.67,"estimated, not strong"
+isosorbide dinitrate | 1MG/1ML | form not stated,1,1,8800,100.0,,,1,8800.0,not testable
+povidone iodine | 100MG/ML | injection,1,1,8580,100.0,,,10,858.0,not testable
+essential amino acids + ketoanalogues | 630MG | form not stated,2,2,8575,100.0,1.0,1.0,4,2144.0,approved (strong)
+carvedilol | 25MG | form not stated,3,2,8550,36.8,1.07,2.4,4,800.0,"estimated, not strong"
+hydrochlorothiazide | 25MG | tablet,3,1,8502,55.0,,3.95,70,66.86,not testable
+calcium carbonate | strength not stated | form not stated,3,1,8429,14.8,,239.45,500,2.5,not testable
+calcium | 500MG | tablet,3,1,8290,6.0,,3.66,5,100.0,not testable
+nifedipine | 10MG | form not stated,4,2,7980,18.5,1.29,1.86,4,417.0,"estimated, not strong"
+ascorbic acid | 100MG/ML | injection,2,1,7956,33.9,,2.7,100,27.0,not testable
+clarithromycin | 125MG/ML | injection,1,1,7950,100.0,,,50,159.0,not testable
+silver sulfadiazine | 25G | injection,1,1,7920,100.0,,,40,198.0,not testable
+ferrous sulfate | 325MG | form not stated,2,1,7900,68.4,,1.67,18,300.0,not testable
+isosorbide | 60MG | form not stated,2,2,7865,100.0,1.04,5.78,28,285.31,"estimated, not strong"
+cloxacillin | 250MG/5ML | form not stated,4,2,7839,33.0,1.33,2.07,60,45.0,"estimated, not strong"
+metoprolol | 50MG | tablet,3,2,7795,77.0,1.16,71.23,2525,2.44,"estimated, not strong"
+cotrimoxazole | 400MG/80MG | suspension,1,1,7750,100.0,,,250,31.0,not testable
+prednisone | 10MG | form not stated,3,2,7736,96.8,1.0,20.01,390,19.2,approved (strong)
+butamirate | 7.5MG | form not stated,1,1,7560,100.0,,,50,151.2,not testable
+guaifenesin + salbutamol | strength not stated | form not stated,1,0,7500,0.0,,,0,,not testable
+guaifenesin | 100MG | form not stated,1,1,7500,100.0,,,375,20.0,not testable
+dobutamine | 12.50MG/ML | injection,1,1,7496,100.0,,,26,288.31,not testable
+zinc | 55MG | form not stated,1,1,7421,100.0,,,88,84.33,not testable
+rocuronium | strength not stated | form not stated,1,1,7400,100.0,,,5,1480.0,not testable
+chlorhexidine | strength not stated | form not stated,3,1,7297,16.0,,24.04,10,116.7,not testable
+calcium gluconate | 100MG/ML | injection,1,1,7250,100.0,,,110,65.91,not testable
+loratadine | strength not stated | form not stated,1,1,7210,100.0,,,520,13.87,not testable
+dexamethasone + tobramycin | 5ML | form not stated,4,3,7160,84.9,1.0,1.35,21,290.0,approved (strong)
+clarithromycin | 125MG/60ML | form not stated,1,1,6878,100.0,,,30,229.27,not testable
+gliclazide | 80G | injection,1,1,6800,100.0,,,20,340.0,not testable
+calcitriol + minerals | strength not stated | form not stated,1,1,6750,100.0,,,30,225.0,not testable
+paracetamol | 100MG/5ML | drops,1,1,6600,100.0,,,294,22.45,not testable
+baclofen | strength not stated | form not stated,2,2,6546,100.0,1.0,1.0,300,21.82,approved (strong)
+levofloxacin as | 500MG | form not stated,1,1,6408,100.0,,,5,1281.6,not testable
+dl-camphor + l-menthol + methyl salicylate + tocopherol | 3% | spray,1,1,6300,100.0,,,21,300.0,not testable
+enalapril | 10MG | form not stated,2,2,6270,100.0,1.04,1.04,9,710.0,approved (strong)
+metoprolol | 100MG | form not stated,4,2,6005,32.1,1.03,51.43,550,3.6,"estimated, not strong"
+chlorphenamine | 10MG/ML | ampoule,1,1,6000,100.0,,,30,200.0,not testable
+digoxin | 250MG | form not stated,1,1,6000,100.0,,,10,600.0,not testable
+paracetamol + vitamin b-complex | strength not stated | form not stated,2,2,5925,100.0,1.42,1.42,5,1260.0,approved (strong)
+dibasic heptahydrate + monobasic | strength not stated | form not stated,1,1,5920,100.0,,,20,296.0,not testable
+dobutamine | 12.5MG/ML | injection,2,2,5650,100.0,1.33,1.33,20,322.0,approved (strong)
+aluminum hydroxide + magnesium hydroxide | strength not stated | form not stated,3,2,5574,86.2,1.02,1.48,92,53.0,approved (strong)
+atenolol | strength not stated | form not stated,2,2,5500,100.0,1.44,1.44,1000,6.5,approved (strong)
+celecoxib | strength not stated | form not stated,1,1,5500,100.0,,,105,52.38,not testable
+aciclovir | 400MG | tablet,2,2,5455,100.0,1.45,1.45,28,240.0,approved (strong)
+propranolol | 40MG | form not stated,1,1,5398,100.0,,,3,1799.33,not testable
+potassium citrate | 1080MG | form not stated,1,1,5250,100.0,,,3,1750.0,not testable
+co-amoxiclav | 125MG/37.25MG | form not stated,1,1,5200,100.0,,,20,260.0,not testable
+dobutamine | 50MG/5ML | form not stated,1,1,5190,100.0,,,10,519.0,not testable
+pantoprazole | strength not stated | form not stated,2,1,5185,7.4,,2.49,2,192.5,not testable
+metoclopramide | 5MG/5ML | form not stated,3,2,4872,34.3,1.03,1.47,60,28.0,"estimated, not strong"
+dopamine | strength not stated | form not stated,2,1,4770,27.0,,3.51,13,99.23,not testable
+amlodipine losartan | 5MG/50MG | form not stated,1,1,4700,100.0,,,9,522.22,not testable
+diphenhydramine | 25MG | tablet,5,1,4634,21.6,,81.2,500,2.0,not testable
+piperacillin + tazobactam | 4.5G | vial,1,1,4550,100.0,,,20,227.5,not testable
+tetanus antitoxin refined | 5000IU | injection,1,1,4500,100.0,,,10,450.0,not testable
+ferrous sulfate + folic acid + vitamin b complex | strength not stated | form not stated,1,1,4455,100.0,,,5,891.0,not testable
+clonidine | 150MCG | form not stated,2,1,4166,32.8,,3.07,3,455.33,not testable
+silver sulfadiazine | strength not stated | form not stated,1,1,4095,100.0,,,20,204.75,not testable
+hyoscine- | strength not stated | form not stated,1,1,4050,100.0,,,1500,2.7,not testable
+prednisone | 10MG/5ML | form not stated,2,2,4045,100.0,1.01,1.01,30,135.25,approved (strong)
+cyanocobalamin. + pyridoxine + thiamine | strength not stated | form not stated,1,1,4000,100.0,,,200,20.0,not testable
+tamsulosin | 400MCG | form not stated,1,1,3849,100.0,,,1,3849.0,not testable
+tamsulosin | 200MCG | form not stated,1,1,3839,100.0,,,1,3839.0,not testable
+chlorpheniramine | 10MG | form not stated,2,1,3780,95.2,,2.25,90,40.0,not testable
+isoxsuprine | strength not stated | form not stated,1,1,3750,100.0,,,5,750.0,not testable
+chlorhexidine | 4% | form not stated,2,2,3730,100.0,1.29,1.29,3,1460.0,approved (strong)
+amoxicillin | strength not stated | form not stated,3,2,3725,90.9,1.18,4.24,40,88.0,"estimated, not strong"
+loperamide | 2MG | capsule,7,1,3633,23.1,,19.5,30,28.0,not testable
+amiodarone | 50MG/3ML | ampoule,1,1,3579,100.0,,,1,3579.0,not testable
+cefaclor | 10ML | drops,1,1,3500,100.0,,,20,175.0,not testable
+furosemide | 20MG/2ML | form not stated,1,1,3448,100.0,,,7,492.57,not testable
+montelukast | strength not stated | form not stated,1,1,3422,100.0,,,800,4.28,not testable
+essential amino acids + ketoanalogues | strength not stated | form not stated,1,1,3400,100.0,,,5,680.0,not testable
+dicycloverine | 60ML | form not stated,1,1,3250,100.0,,,50,65.0,not testable
+carbocisteine | 250MG | suspension,3,2,3249,52.6,1.02,4.89,74,23.5,"estimated, not strong"
+salbutamol | 2.5MG/2.5ML | form not stated,1,1,3120,100.0,,,8,390.0,not testable
+zinc | 27.5MG | form not stated,1,1,3060,100.0,,,36,85.0,not testable
+ferrous 500 mg + folic acid 1 mg + zinc 41.17 mg | strength not stated | form not stated,2,1,3035,10.4,,2.16,1,315.0,not testable
+salbutamol | 100MCG | form not stated,1,1,3030,100.0,,,10,303.0,not testable
+clindamycin | 250MG/5ML | form not stated,1,1,3000,100.0,,,200,15.0,not testable
+paracetamol + vitamin b1 + vitamin b12 + vitamin b6 | strength not stated | form not stated,1,1,3000,100.0,,,2,1500.0,not testable
+gabapentin | strength not stated | form not stated,2,1,2905,74.7,,67.74,200,10.85,not testable
+ampicillin | 115MG | form not stated,1,1,2900,100.0,,,5,580.0,not testable
+aspirin | strength not stated | form not stated,1,1,2880,100.0,,,20,144.0,not testable
+aciclovir | 200MG | form not stated,2,2,2720,100.0,1.27,1.27,2,1520.0,approved (strong)
+zinc | 29.27MG | drops,1,1,2720,100.0,,,32,85.0,not testable
+amikacin | 50MG/ML | injection,1,1,2668,100.0,,,2,1334.0,not testable
+diphenhydramine | strength not stated | form not stated,2,2,2612,100.0,1.11,18.04,300,9.0,approved (strong)
+chloramphenicol | 125MG | form not stated,1,1,2550,100.0,,,50,51.0,not testable
+zinc | strength not stated | drops,3,0,2520,0.0,,1.06,0,,not testable
+aluminum hydroxide + magnesium hydroxide | 225MG/200MG | form not stated,2,2,2509,100.0,1.01,1.01,45,56.0,approved (strong)
+irbesartan | 300MG | form not stated,1,1,2500,100.0,,,1,2500.0,not testable
+mefenamic acid | strength not stated | form not stated,1,1,2500,100.0,,,1000,2.5,not testable
+ceftazidime | 1G | vial,1,1,2400,100.0,,,20,120.0,not testable
+gentamicin | strength not stated | form not stated,1,1,2400,100.0,,,80,30.0,not testable
+metoprolol | 500MG | form not stated,1,1,2400,100.0,,,80,30.0,not testable
+clonidine | 150MG | tablet,1,1,2390,100.0,,,2,1195.0,not testable
+furosemide | 20MG | tablet,3,1,2322,23.7,,465.45,500,1.1,not testable
+dextrose + multivitamins | strength not stated | injection,1,1,2300,100.0,,,5,460.0,not testable
+cefradine | 500MG | form not stated,1,1,2250,100.0,,,1,2250.0,not testable
+promethazine | strength not stated | form not stated,1,1,2250,100.0,,,3,750.0,not testable
+salmeterol fluticasone | 25MCG | form not stated,1,1,2200,100.0,,,5,440.0,not testable
+co-amoxiclav | 642.9MG/5ML | form not stated,1,1,2100,100.0,,,6,350.0,not testable
+iron | 150MG/5ML | form not stated,1,1,2052,100.0,,,27,76.0,not testable
+camphor + menthol + methyl salicylate | 30ML | form not stated,1,1,2040,100.0,,,24,85.0,not testable
+folic acid + iron zinc | 48MG/22.5MG | form not stated,1,1,2007,100.0,,,3,669.0,not testable
+cotrimoxazole | strength not stated | form not stated,3,2,2001,66.0,1.15,1.78,20,73.2,"estimated, not strong"
+propranolol | 10MG | form not stated,1,1,1808,100.0,,,3,602.67,not testable
+zinc | 70MG/5ML | syrup,1,1,1760,100.0,,,20,88.0,not testable
+diclofenac | strength not stated | form not stated,2,2,1744,100.0,1.08,5.38,45,40.0,"estimated, not strong"
+hyoscine n- | 10MG | form not stated,1,1,1620,100.0,,,6,270.0,not testable
+rosuvastatin | 5MG | form not stated,1,1,1620,100.0,,,6,270.0,not testable
+methylprednisolone | 4MG | form not stated,1,1,1530,100.0,,,10,153.0,not testable
+cefixime | 20MG/ML | injection,1,1,1500,100.0,,,10,150.0,not testable
+diphenhydramine | 12.5MG | form not stated,1,1,1350,100.0,,,30,45.0,not testable
+levothyroxine | strength not stated | form not stated,1,1,1350,100.0,,,1,1350.0,not testable
+terbutaline | 500MCG/ML | injection,1,1,1235,100.0,,,1,1235.0,not testable
+ibuprofen | strength not stated | form not stated,1,1,1218,100.0,,,12,101.5,not testable
+terbutaline | 2.5MG | form not stated,1,1,1200,100.0,,,5,240.0,not testable
+furosemide | 40MG | tablet,2,1,1193,12.2,,240.92,100,1.45,not testable
+loratadine | 5MG | form not stated,1,1,1181,100.0,,,10,118.1,not testable
+calamine + zinc oxide | strength not stated | form not stated,1,1,1140,100.0,,,1,1140.0,not testable
+aciclovir | 800MG | tablet,1,1,1118,100.0,,,2,559.0,not testable
+naproxen | 500MG | form not stated,1,1,1080,100.0,,,2,540.0,not testable
+stardine | 60ML | form not stated,1,1,1080,100.0,,,12,90.0,not testable
+levofloxacin | strength not stated | form not stated,1,1,1025,100.0,,,1,1025.0,not testable
+hyoscine n butyl | 20MG/ML | injection,1,1,990,100.0,,,2,495.0,not testable
+mefenamic acid | 250MG | form not stated,2,1,990,61.4,,6.7,32,19.0,not testable
+ampicillin | 1G | vial,1,0,887,0.0,,,0,,not testable
+chlorphenamine + paracetamol + phenylpropanolamine | 325MG | form not stated,1,1,820,100.0,,,20,41.0,not testable
+brompheniramine + phenylephrine | 12.5MG/4MG | form not stated,1,1,810,100.0,,,6,135.0,not testable
+isoniazid | 300MG | form not stated,1,1,800,100.0,,,500,1.6,not testable
+mannitol | 200MG/ML | injection,1,1,800,100.0,,,5,160.0,not testable
+streptomycin | 1G | vial,1,1,800,100.0,,,10,80.0,not testable
+methylprednisolone | 16MG | form not stated,1,1,780,100.0,,,1,780.0,not testable
+dicycloverine | strength not stated | form not stated,2,2,770,100.0,1.21,1.21,30,29.0,approved (strong)
+brompheniramine + phenylephrine | 6.25MG/2ML | drops,1,1,750,100.0,,,6,125.0,not testable
+pantoprazole | 20MG | form not stated,1,1,750,100.0,,,1,750.0,not testable
+allopurinol | strength not stated | form not stated,1,1,740,100.0,,,2,370.0,not testable
+dexamethasone + tobramycin | 3MG/ML | injection,1,1,725,100.0,,,5,145.0,not testable
+cotrimoxazole | 480MG/5ML | form not stated,1,1,700,100.0,,,20,35.0,not testable
+multivitamins | 15ML | drops,1,1,680,100.0,,,10,68.0,not testable
+isosorbide dinitrate | 10MG | form not stated,2,1,652,57.1,,2.26,3,124.0,not testable
+captopril | strength not stated | tablet,2,2,586,100.0,1.08,46.5,150,4.0,approved (strong)
+clobetasol | 500MCG/MG | form not stated,1,1,468,100.0,,,2,234.0,not testable
+cetirizine | 2.5MG | drops,1,1,440,100.0,,,10,44.0,not testable
+ferrous sulfate + folic acid | 300MG | form not stated,2,2,430,100.0,1.15,1.15,3,150.0,approved (strong)
+metoclopramide | 5ML/5ML | form not stated,1,1,400,100.0,,,10,40.0,not testable
+iron | 15MG/0.6ML | form not stated,1,1,364,100.0,,,15,24.27,not testable
+hyoscine + paracetamol | strength not stated | form not stated,1,1,308,100.0,,,50,6.16,not testable
+saphcodyl-t5 | 5MG | form not stated,1,1,260,100.0,,,2,130.0,not testable
+betamethasone | 1MG/G | injection,1,1,212,100.0,,,3,70.67,not testable
+brompheniramine + phenylpropanolamine | 6.25MG/5ML | form not stated,1,1,192,100.0,,,3,64.0,not testable
+ambroxol | 15ML | drops,1,1,160,100.0,,,10,16.0,not testable
+hydrochlorothiazide | 12.5MG | tablet,1,1,152,100.0,,,1,152.0,not testable
+dicycloverine | 10MG/60ML | form not stated,1,1,136,100.0,,,4,34.0,not testable
+povidone-iodine | 15ML | form not stated,1,1,118,100.0,,,1,118.0,not testable
+fluconazole | 150MG | form not stated,1,1,90,100.0,,,1,90.0,not testable

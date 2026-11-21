@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: all nine source labels retain own coverage and only two individual STL-eligible histories
+ok 1 - all nine source labels retain own coverage and only two individual STL-eligible histories
+  ---
+  duration_ms: 51.9764
+  ...
+# Subtest: historical coverage preserves gaps and does not label scattered months as a continuous fit
+ok 2 - historical coverage preserves gaps and does not label scattered months as a continuous fit
+  ---
+  duration_ms: 18.1236
+  ...
+# Subtest: one validated read conserves every area/region/company; Cavite rollup replaces members
+ok 3 - one validated read conserves every area/region/company; Cavite rollup replaces members
+  ---
+  duration_ms: 74.9928
+  ...
+# Subtest: Jan–Sep partial year common months, paired margin and explicit October–December gaps
+ok 4 - Jan–Sep partial year common months, paired margin and explicit October–December gaps
+  ---
+  duration_ms: 13.172
+  ...
+# Subtest: historical view intersects observations instead of ranking unequal lifetime totals
+ok 5 - historical view intersects observations instead of ranking unequal lifetime totals
+  ---
+  duration_ms: 4.6197
+  ...
+# Subtest: hand-solvable missing/zero and paired populations with absent base-year peer
+ok 6 - hand-solvable missing/zero and paired populations with absent base-year peer
+  ---
+  duration_ms: 14.1809
+  ...
+# Subtest: separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+ok 7 - separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+  ---
+  duration_ms: 33.3039
+  ...
+# Subtest: warehouse failure and wrong candidate version fail closed without local/regional fallback
+ok 8 - warehouse failure and wrong candidate version fail closed without local/regional fallback
+  ---
+  duration_ms: 1.3346
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+ok 9 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+  ---
+  duration_ms: 1862.5365
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+ok 10 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+  ---
+  duration_ms: 111.136
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3325.0073

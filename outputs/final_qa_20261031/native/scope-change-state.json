@@ -1,0 +1,44 @@
+{
+  "ack": false,
+  "controls": [
+    {
+      "id": "planHorizon",
+      "value": "1"
+    },
+    {
+      "id": "planBudget",
+      "value": "100"
+    },
+    {
+      "id": "planMinimum",
+      "value": "0"
+    },
+    {
+      "id": "planAllocationMethod",
+      "value": "balanced"
+    },
+    {
+      "id": "planPurchaseCapacity",
+      "value": ""
+    },
+    {
+      "id": "planCapacityUnit",
+      "value": ""
+    },
+    {
+      "id": "planRevenueWeight",
+      "value": ""
+    },
+    {
+      "id": "planGrowthWeight",
+      "value": ""
+    },
+    {
+      "id": "planOutbreakWeight",
+      "value": ""
+    }
+  ],
+  "disabled": true,
+  "inputs": [],
+  "result": ""
+}

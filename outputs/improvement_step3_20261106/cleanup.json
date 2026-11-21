@@ -1,0 +1,17 @@
+{
+  "services": [
+    {
+      "name": "frontend",
+      "pid": 27788,
+      "stopped": true
+    },
+    {
+      "name": "gateway",
+      "pid": 23796,
+      "stopped": true
+    }
+  ],
+  "browserClosed": true,
+  "loginStateCleared": true,
+  "ports_3000_5000_listeners": 0
+}

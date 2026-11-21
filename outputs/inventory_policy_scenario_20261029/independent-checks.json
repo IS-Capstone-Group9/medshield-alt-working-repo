@@ -1,0 +1,7 @@
+{
+  "status": "PASS_INDEPENDENT_POLICY_AND_ALLOCATION",
+  "grid_cases": 48,
+  "checks": 496,
+  "oracle": "Decimal cost enumeration over 3000 positive pack counts per grid case, exact integer ROP and allocation/CSV conservation.",
+  "scope": "Synthetic inputs only; no operational inventory or expiry outcome validation."
+}

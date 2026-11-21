@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "quezon-september",
+      "title": "Quezon September sales and paired margin",
+      "queries": [
+        {
+          "id": "september-net-and-margin",
+          "source": {
+            "label": "Databricks original itemized Gold v0",
+            "tables": [
+              {
+                "name": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+              }
+            ],
+            "executedAt": "2026-11-10T04:56:56.521Z",
+            "sql": "SELECT CAST(YEAR(date_delivered) AS STRING) AS study_year, DATE_FORMAT(date_delivered, 'yyyy-MM') AS month,\n    COUNT(*) AS records,\n    COUNT_IF(is_net_sales_technically_eligible) AS net_eligible_records,\n    COUNT_IF(is_gross_margin_technically_eligible) AS margin_eligible_records,\n    COUNT_IF(source_data_status = 'UNREVIEWED_SOURCE_EXPORT') AS unreviewed_records,\n    COUNT_IF(is_net_sales_technically_eligible AND net_sales < 0) AS negative_net_records,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net_sales_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales >= 0 THEN net_sales ELSE 0 END) AS STRING) AS positive_net_php,\n    CAST(SUM(CASE WHEN is_net_sales_technically_eligible AND net_sales < 0 THEN net_sales ELSE 0 END) AS STRING) AS negative_net_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN gross_margin_amount END) AS STRING) AS gross_profit_php,\n    CAST(SUM(CASE WHEN is_gross_margin_technically_eligible THEN net_sales END) AS STRING) AS margin_revenue_basis_php,\n    COUNT_IF(NOT (dataset_id <=> 'e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10') OR NOT (policy_version <=> 'original_source_layers_v1_candidate_only')\n      OR is_net_sales_technically_eligible IS NULL OR is_gross_margin_technically_eligible IS NULL\n      OR (is_net_sales_technically_eligible AND net_sales IS NULL)\n      OR (is_gross_margin_technically_eligible AND (NOT is_net_sales_technically_eligible OR gross_margin_amount IS NULL))\n    ) AS invalid_records\n  FROM `workspace`.`medshield_original_gold_20261026`.`original_fd95b9e3abab028c8e41_itemized_candidates` VERSION AS OF 0\n  WHERE record_kind = 'itemized_sale' AND area = 'QUEZON'\n    AND ((date_delivered >= DATE '2025-09-01' AND date_delivered < DATE '2025-10-01') OR (date_delivered >= DATE '2026-09-01' AND date_delivered < DATE '2026-10-01'))\n  GROUP BY YEAR(date_delivered), DATE_FORMAT(date_delivered, 'yyyy-MM')\n  ORDER BY study_year, month",
+            "metricDefinitions": [
+              {
+                "label": "Recorded net sales",
+                "definition": "Recorded net sales sum eligible itemized lines in PHP."
+              },
+              {
+                "label": "Paired gross margin",
+                "definition": "Paired gross margin divides supported gross profit by net sales on the same eligible lines."
+              }
+            ],
+            "filters": [
+              "Recorded area: QUEZON",
+              "Currency: PHP",
+              "Contract summaries: excluded"
+            ],
+            "caveats": [
+              "Adrian confirmed September as the 2026 collection month.",
+              "The 48 September 2026 lines have an unreviewed source flag.",
+              "The 535 January–August 2026 Quezon lines in the warehouse are excluded pending source reconciliation."
+            ],
+            "evidenceFlow": [
+              {
+                "kind": "validation",
+                "title": "September totals",
+                "detail": "The two live aggregates matched the same-source area controls. Both driver breakdowns sum to the same signed change."
+              }
+            ]
+          },
+          "reportingPeriod": "September 2025 vs September 2026",
+          "columns": [
+            "month",
+            "net_sales_php",
+            "net_eligible_records",
+            "gross_profit_php",
+            "margin_revenue_basis_php",
+            "unreviewed_records"
+          ],
+          "rows": [
+            {
+              "month": "2025-09",
+              "net_sales_php": "309424.000000",
+              "net_eligible_records": "54",
+              "gross_profit_php": "190241.080000",
+              "margin_revenue_basis_php": "300224.000000",
+              "unreviewed_records": "0"
+            },
+            {
+              "month": "2026-09",
+              "net_sales_php": "212303.090000",
+              "net_eligible_records": "48",
+              "gross_profit_php": "126902.470000",
+              "margin_revenue_basis_php": "212303.090000",
+              "unreviewed_records": "48"
+            }
+          ],
+          "methods": [
+            {
+              "language": "calculation",
+              "code": "₱212,303.09 − ₱309,424.00 = −₱97,120.91\n−₱97,120.91 ÷ ₱309,424.00 × 100 = −31.39%"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

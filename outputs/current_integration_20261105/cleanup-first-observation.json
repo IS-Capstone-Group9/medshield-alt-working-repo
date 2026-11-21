@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-05T10:36:37.8607748+08:00",
+  "owned_servers_stopped": true,
+  "verification_ports_free": false,
+  "owned_pids": [
+    17020,
+    14552
+  ],
+  "remaining_owned_pids": [
+    null
+  ],
+  "listening_ports": [
+    3000
+  ]
+}

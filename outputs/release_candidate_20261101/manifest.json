@@ -1,0 +1,112 @@
+{
+  "created_at_utc": "2026-10-31T16:41:03.736892+00:00",
+  "timezone": "Asia/Manila",
+  "base_head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "candidate_path": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-qa-release-d140cq4g",
+  "selected": [
+    {
+      "path": "frontend/app/overrides.css",
+      "sha256": "f096bf93ba9eea3a3d9d83ed4847892689d84f48bd413ff49f539b83b59fc178",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/e2e/dashboard-navigation-contracts.cjs",
+      "sha256": "747fb0a6d66d49295e101684d0c1a08763153e42e8606bc30d08d51e4bd1796c",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/e2e/qa-remediation-live.spec.ts",
+      "sha256": "35d0b3f190bfd86a2dc7e23de4554b454f575dc03db8f090f1537408f0f21a7b",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/abc-research-panel.ts",
+      "sha256": "c32e48ddd80ec88389a4bb6c93caa9a46bc6c08884821e3c6f3a1b7fea23db9d",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/dashboard-filter-panel.ts",
+      "sha256": "def9c721293376417bb0c7180beccf4686a593a3d7556e48bdfcedb0c0b269ac",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/dashboard-markup.ts",
+      "sha256": "07a71424fad22248758779d7c26e3e1391310eb271a2302f40314e66a2a659e6",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/dashboard-navigation-runtime.ts",
+      "sha256": "edf8e3b010ddd859f56c6c5a1733252a0ad9d98f39c005a86331195dad31ce9c",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "26076f453b9d0d8a7eebd1650529a086e0c0dd10c47d6894ea266b57eebf9a81",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/external-regression-runtime.ts",
+      "sha256": "8478c1ed217fa7a964c299ba59b48bc1139ff0cd8da8e97e4301014626bf3c8b",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/forecast-validation-runtime.ts",
+      "sha256": "5ddbf3b695f195dc3dcf07e83da8f2048dde64d63026f2601dcbb2ea7e3ddb0e",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/prescriptive-planning-runtime.ts",
+      "sha256": "60804a693dde9360db434a39c0040e44976b39f563057ddedf3fa69376181854",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/regional-forecast-research.ts",
+      "sha256": "619ae608d968f11c766e86b12d01444bbad710b42edcedb4cc3901355de39455",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/services/api/tournament-research.ts",
+      "sha256": "16ae5a81c1c51dc583c6bdeedb4a6ba1edf00130decdcb302f6a6fa08ce33b19",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/e2e/step3-accessibility-live.spec.ts",
+      "sha256": "485ccb38a14e3701b0673a31aa4bb0bbda29db4a465d84d77013e26f269fabd8",
+      "matches_working_tree": true
+    },
+    {
+      "path": "frontend/e2e/step3-visual-acceptance.spec.ts",
+      "sha256": "603d38c93b8bc1b8c911ae297c09eba9be24ac9d1d41407f568ffdf54ed22d61",
+      "matches_working_tree": true
+    },
+    {
+      "path": "backend/tests/fixtures/role-gateway-fixture.cjs",
+      "sha256": "2ded95a4ecd33d3178b24b44656a6f3d27658c4d61d07706d6cf9ab71d159723",
+      "matches_working_tree": true
+    },
+    {
+      "path": "backend/tests/role-matrix.test.ts",
+      "sha256": "355b1b10cc406354d0f6ffef2e2754b83b7aed7b517482fe9c5db4ce0f32c895",
+      "matches_working_tree": false
+    },
+    {
+      "path": "backend/tests/step4-session-expiry.test.ts",
+      "sha256": "75b39ba7d7bc91c6e300083493f9501c4bc0f016d2623bd337e9f7c502ff5d78",
+      "matches_working_tree": true
+    }
+  ],
+  "excluded": [
+    "backend/src/server.ts dirty ingestion mount",
+    "backend/src/salesIngestion.ts",
+    "backend/src/salesIngestionRoutes.ts",
+    "databricks_updated_2/medshield_project/controlled_sales_intake.py",
+    "backend/tests/role-matrix.test.ts ingestion-only assertions",
+    "all dirty canonical docs and untracked evidence/business files"
+  ],
+  "notes": [
+    "Secret-free HEAD archive plus selected QA files; original working tree and index untouched.",
+    "Role matrix retains expiry/role coverage; only unrelated new ingestion assertions removed.",
+    "No commit,branch,push,deployment or approval created.",
+    "Temporary candidate retained for review; node_modules junctions are test-only."
+  ]
+}

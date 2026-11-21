@@ -1,0 +1,49 @@
+{
+  "rules_sha256": "cd5610b26d9163aad53ba9aa7c27df911b7de296a08618025c4cb4fccc96ca68",
+  "check1_gauge": {
+    "rho": 0.7044632194842833,
+    "pairs": 383,
+    "pass": true
+  },
+  "check2_disease": [
+    {
+      "rho": 0.11386840748595149,
+      "pairs": 728,
+      "p_one_sided": 0.001799640071985603,
+      "disease": "Leptospirosis",
+      "lag": 1,
+      "p_holm": 0.003599280143971206
+    },
+    {
+      "rho": 0.029745575098330125,
+      "pairs": 728,
+      "p_one_sided": 0.22175564887022595,
+      "disease": "Dengue",
+      "lag": 1,
+      "p_holm": 0.22175564887022595
+    }
+  ],
+  "PASS": false,
+  "comparison_2021_2025": [
+    {
+      "index": "old NASA proxy",
+      "disease": "Leptospirosis",
+      "rho": 0.4594945623675277
+    },
+    {
+      "index": "RSI v1, same months",
+      "disease": "Leptospirosis",
+      "rho": 0.1244136260141612
+    },
+    {
+      "index": "old NASA proxy",
+      "disease": "Dengue",
+      "rho": 0.24849915869599618
+    },
+    {
+      "index": "RSI v1, same months",
+      "disease": "Dengue",
+      "rho": 0.04538396994954082
+    }
+  ]
+}

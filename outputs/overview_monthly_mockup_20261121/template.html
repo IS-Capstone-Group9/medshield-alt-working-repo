@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedShield Overview · Monthly · Design mockup</title>
+<style>
+:root{
+  --page:#EDF1F6; --card:#FFFFFF; --line:#D5DEE9; --navy:#0F2A44; --muted:#51647A; --blue:#2F6DB5; --blue-dark:#1F4E8C;
+  --slate:#52637A; --green:#1F7A55; --red:#B4422F; --amber-bg:#FCEFC7; --amber:#7A4B00; --grid:#E6ECF3; --zero:#334155;
+  --gutter:20px; --pad:24px; --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#D8DFE8;color:var(--navy);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.sheet{padding:32px 24px 64px;display:grid;gap:48px;justify-items:center}
+.sheet h1.sheet-title{font-size:15px;font-weight:700;color:#334155;margin:0 0 -28px;letter-spacing:.02em;text-transform:uppercase;justify-self:start}
+.board-label{font:700 13px/1 Inter,system-ui,sans-serif;color:#334155;letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px}
+button{font:inherit;color:inherit}
+/* ---------- app frame ---------- */
+.app{background:var(--page);width:1440px;box-shadow:0 8px 30px rgba(15,42,68,.18);overflow:hidden}
+.appbar{height:56px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:32px;padding:0 40px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand small{font-weight:600;font-size:11px;letter-spacing:.14em;margin-left:8px;opacity:.75}
+.appbar nav{display:flex;gap:24px;font-size:15px;font-weight:600}
+.appbar nav span{opacity:.75;padding:18px 0}
+.appbar nav span.on{opacity:1;border-bottom:3px solid #6EA6E8}
+.content{padding:36px 40px 48px;display:grid;gap:var(--gutter)}
+/* header */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.head h1{margin:0;font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.scope{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px;font-size:16px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.chip.amber{background:var(--amber-bg);color:var(--amber)} .chip.amber::before{content:"";width:8px;height:8px;border-radius:50%;background:#D99A06}
+.filters{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.field{display:grid;gap:6px;align-content:end;font-size:13px;font-weight:700;color:var(--muted)}
+.select{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:176px;padding:0 14px;background:#fff;border:1px solid #B9C6D6;border-radius:10px;font-size:16px;font-weight:600;color:var(--navy)}
+.select::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
+.seg{display:inline-flex;padding:4px;background:#E3E9F1;border-radius:10px;gap:4px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:transparent;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:800;box-shadow:0 1px 3px rgba(15,42,68,.3)}
+.seg button:focus-visible,.btn:focus-visible,summary:focus-visible,.row-link:focus-visible,[tabindex]:focus-visible{outline:3px solid #F4BE47;outline-offset:2px}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px var(--pad)}
+.kpi .label{font-size:15px;font-weight:700;color:var(--muted)}
+.kpi .value{font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.kpi .value.pos{color:var(--green)} .kpi .value small{font-size:20px;font-weight:700;margin-left:2px}
+.kpi .ctx{font-size:14px;color:var(--muted)}
+.meter{height:6px;border-radius:99px;background:#E3E9F1;margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--green)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.card-head h2{margin:0;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.card-head p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--navy);font-weight:600;margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw-col{width:14px;height:14px;border-radius:3px;background:var(--blue)}
+.sw-line{width:28px;height:0;border-top:3px dashed var(--slate)}
+.chartwrap{position:relative}
+.chartwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;line-height:1.4;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;transform:translate(-50%,-100%);transition:opacity .08s;z-index:3;box-shadow:0 4px 14px rgba(15,42,68,.3)}
+.tip b{font-weight:800}
+.tip.on{opacity:1}
+.hit:focus{outline:none}.hit:focus-visible .focus-ring,.hit:focus .focus-ring{stroke:#F4BE47;stroke-width:3}
+.focus-ring{fill:none;stroke:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#fff;border:1.5px solid #B9C6D6;border-radius:10px;font-size:15px;font-weight:700;color:var(--blue-dark);cursor:pointer}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+details.vals summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--blue-dark)}
+details.vals summary::-webkit-details-marker{display:none}
+details.vals summary::before{content:"▸"} details.vals[open] summary::before{content:"▾"}
+.tbl-scroll{overflow-x:auto}
+table.vals{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+table.vals th,table.vals td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)} table.vals th:first-child,table.vals td:first-child{text-align:left}
+table.vals thead th{font-weight:800;color:var(--muted);font-size:13px}
+.up{color:var(--green);font-weight:700}.down{color:var(--red);font-weight:700}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+/* lower grid */
+.lower{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--gutter);align-items:stretch}
+.sector-rows{display:grid;gap:14px;margin:8px 0 4px}
+.srow{display:grid;grid-template-columns:120px minmax(0,1fr) 112px;align-items:center;gap:16px;min-height:44px}
+.srow .name{font-size:16px;font-weight:700}
+.srow .amt{font-size:17px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.sbar{position:relative;height:28px}
+.sbar .zero{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--zero)}
+.sbar i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.sbar i.inc{background:var(--green)} .sbar i.dec{background:var(--red)}
+.axis{display:grid;grid-template-columns:120px minmax(0,1fr) 112px;gap:16px;margin-top:4px;font-size:13px;color:var(--muted)}
+.axis .scale{position:relative;height:18px}.axis .scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.stack{display:grid;gap:14px;align-content:stretch}
+.row-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;text-decoration:none;color:inherit;min-height:88px}
+.row-link h3{margin:0;font-size:18px;font-weight:800}
+.row-link p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.row-link .status{font-weight:700;color:var(--navy)}
+.row-link .go{font-size:22px;color:var(--blue-dark);font-weight:800}
+.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.na{display:inline-flex;align-items:center;gap:6px;color:#7A4B00;font-weight:700}
+/* ---------- phone ---------- */
+.phone{width:390px;background:var(--page);box-shadow:0 8px 30px rgba(15,42,68,.18);overflow:hidden}
+.phone .appbar{height:52px;padding:0 16px}
+.phone .content{padding:16px 16px 32px;gap:16px}
+.phone .head h1{font-size:30px}
+.phone .scope{font-size:14px;margin-top:8px}
+.phone .filter-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 16px;background:#fff;border:1.5px solid #B9C6D6;border-radius:12px;font-size:16px;font-weight:700}
+.phone .filter-btn>span:first-child{text-align:left;line-height:1.4}.phone .arrow{display:none}.phone .filter-btn small{font-size:14px;font-weight:600;color:var(--muted)}
+.phone .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.phone .kpi{padding:14px 16px}
+.phone .kpi .label{font-size:14px}.phone .kpi .value{font-size:28px}.phone .kpi .value small{font-size:16px}.phone .kpi .ctx{font-size:13px}
+.phone .card{padding:16px}.phone .card-head h2{font-size:21px}
+.phone .seg{display:flex;width:100%}.phone .seg button{flex:1;padding:0 6px;font-size:14px}
+.phone .legend{gap:6px 16px;font-size:13px}
+.phone .lower{grid-template-columns:1fr}
+.phone .srow{grid-template-columns:78px minmax(0,1fr) 84px;gap:10px}
+.phone .srow .name{font-size:15px}.phone .srow .amt{font-size:15px}
+.phone .axis{grid-template-columns:78px minmax(0,1fr) 84px;gap:10px;font-size:12px}
+.phone .row-link{padding:16px}
+.phone .tip{font-size:13px}
+/* ---------- history board ---------- */
+.board{width:1440px}
+.board .card{padding:var(--pad)}
+.ranger{margin-top:8px}
+.notes{width:1440px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 32px;font-size:15px;line-height:1.6}
+.notes h2{font-size:22px;margin:0 0 8px}.notes h3{font-size:16px;margin:20px 0 6px}.notes ul{margin:0;padding-left:20px}.notes li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1 class="sheet-title">MedShield · Overview · Monthly · design mockup for review (nothing in the app has changed)</h1>
+
+  <!-- ===================== A. DESKTOP 1440 ===================== -->
+  <section aria-label="Desktop mockup">
+    <p class="board-label">A · Desktop 1440 px · Monthly · Jan–Sep 2026 · all buyer sectors</p>
+    <div class="app" id="desktop">
+      <div class="appbar"><span class="brand">MedShield<small>PHARMA CORP.</small></span><nav><span class="on">Overview</span><span>Sales Diagnostics</span><span>Products</span><span>Areas</span><span>Forecast</span><span>Planning</span></nav></div>
+      <div class="content">
+        <header class="head">
+          <div>
+            <h1>Sales overview</h1>
+            <div class="scope"><span>Recorded sales · Contracts excluded</span><span class="chip amber">Candidate data · Approval pending</span></div>
+          </div>
+          <div class="filters" role="group" aria-label="Filters">
+            <div class="field">Date range<div class="select">Jan–Sep 2026</div></div>
+            <div class="field">Interval<div class="seg" role="group" aria-label="Interval"><button type="button" aria-pressed="false">Yearly</button><button type="button" aria-pressed="true">Monthly</button></div></div>
+            <div class="field">Buyer sector<div class="select">All sectors</div></div>
+          </div>
+        </header>
+
+        <section class="kpis" aria-label="Headline metrics">
+          <div class="kpi"><div class="label">Net sales</div><div class="value">₱140.2M</div><div class="ctx">Jan–Sep 2026</div></div>
+          <div class="kpi"><div class="label">Sales growth</div><div class="value pos"><span class="arrow">▲ </span>+117.4%</div><div class="ctx">vs Jan–Sep 2025</div></div>
+          <div class="kpi"><div class="label">Latest gross margin</div><div class="value">≈47%</div><div class="ctx">September 2026</div></div>
+          <div class="kpi"><div class="label">Sales records</div><div class="value">9 of 9</div><div class="ctx">months recorded · Jan–Sep 2026</div><div class="meter"><i style="width:100%"></i></div></div>
+        </section>
+
+        <section class="card" aria-labelledby="mp-title">
+          <div class="card-head">
+            <div><h2 id="mp-title">Monthly performance</h2><p id="mp-sub-d">Net sales (₱ millions) · 2026 is a partial year, Jan–Sep recorded</p></div>
+            <div class="seg" role="group" aria-label="Measure" id="seg-d"><button type="button" aria-pressed="true" data-m="net">Net sales</button><button type="button" aria-pressed="false" data-m="gp">Gross profit</button><button type="button" aria-pressed="false" data-m="mg">Gross margin</button></div>
+          </div>
+          <p class="legend" id="legend-d"></p>
+          <div class="chartwrap" id="chart-d"><div class="tip" role="status"></div></div>
+          <div class="foot">
+            <details class="vals" id="vals-d"><summary>View monthly values</summary><div class="tbl-scroll"><table class="vals" id="tbl-d"></table></div></details>
+            <span class="note" style="margin:0">Hover or focus a month for its exact value. Missing months stay blank; real zeros sit on the zero line.</span>
+          </div>
+        </section>
+
+        <div class="lower">
+          <section class="card" aria-labelledby="sc-title">
+            <div class="card-head">
+              <div><h2 id="sc-title">Sales change by buyer sector</h2><p>Jan–Sep 2026 vs Jan–Sep 2025 · 9 of 9 matched months · change in recorded sales</p></div>
+              <div style="text-align:right"><div style="font-size:34px;font-weight:800;color:var(--green);line-height:1.1;letter-spacing:-.02em">+₱75.7M</div><span class="chip amber" style="margin-top:8px">Mapping under review</span></div>
+            </div>
+            <div class="sector-rows" id="sectors-d"></div>
+            <div class="foot"><button class="btn" type="button">View sector details</button><span class="note" style="margin:0">Percentages, mapping notes and CSV export are in the details.</span></div>
+          </section>
+          <div class="stack">
+            <a class="row-link" href="#" onclick="return false"><div><h3>Sales history</h3><p>Monthly averages · sales calendar · record coverage</p></div><span class="go" aria-hidden="true">›</span></a>
+            <a class="row-link" href="#" onclick="return false"><div><h3>Sales outlook</h3><p class="status"><span class="na">Estimates unavailable</span></p><span class="tag">Forecast evidence</span></div><span class="go" aria-hidden="true">›</span></a>
+            <a class="row-link" href="#" onclick="return false"><div><h3>Planning brief</h3><p class="status">November season watch</p><span class="tag">Planning · disease and weather context</span></div><span class="go" aria-hidden="true">›</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== B. MOBILE 390 ===================== -->
+  <section aria-label="Mobile mockup">
+    <p class="board-label">B · Phone 390 px · filter, KPIs and chart</p>
+    <div class="phone" id="phone">
+      <div class="appbar"><span class="brand" style="font-size:18px">MedShield</span><nav style="gap:0"><span class="on" style="padding:16px 0">Overview</span></nav></div>
+      <div class="content">
+        <header class="head" style="display:grid;gap:0">
+          <h1>Sales overview</h1>
+          <div class="scope"><span>Recorded sales · Contracts excluded</span><span class="chip amber">Candidate data · Approval pending</span></div>
+        </header>
+        <button class="filter-btn" type="button" aria-expanded="false"><span>Filters<br><small>Jan–Sep 2026 · Monthly · All sectors</small></span><span aria-hidden="true" style="font-size:20px">⌄</span></button>
+        <section class="kpis" aria-label="Headline metrics">
+          <div class="kpi"><div class="label">Net sales</div><div class="value">₱140.2M</div><div class="ctx">Jan–Sep 2026</div></div>
+          <div class="kpi"><div class="label">Sales growth</div><div class="value pos"><span class="arrow">▲ </span>+117.4%</div><div class="ctx">vs Jan–Sep 2025</div></div>
+          <div class="kpi"><div class="label">Latest gross margin</div><div class="value">≈47%</div><div class="ctx">September 2026</div></div>
+          <div class="kpi"><div class="label">Sales records</div><div class="value">9 of 9</div><div class="ctx">months recorded</div><div class="meter"><i style="width:100%"></i></div></div>
+        </section>
+        <section class="card" aria-labelledby="mp-title-m">
+          <div class="card-head" style="margin-bottom:12px"><div><h2 id="mp-title-m">Monthly performance</h2><p id="mp-sub-m">Net sales (₱ millions)</p></div></div>
+          <div class="seg" role="group" aria-label="Measure" id="seg-m" style="margin-bottom:12px"><button type="button" aria-pressed="true" data-m="net">Net sales</button><button type="button" aria-pressed="false" data-m="gp">Gross profit</button><button type="button" aria-pressed="false" data-m="mg">Margin</button></div>
+          <p class="legend" id="legend-m"></p>
+          <div class="chartwrap" id="chart-m"><div class="tip" role="status"></div></div>
+          <div class="foot"><details class="vals"><summary>View monthly values</summary><div class="tbl-scroll"><table class="vals" id="tbl-m"></table></div></details></div>
+        </section>
+        <section class="card" aria-labelledby="sc-title-m">
+          <div class="card-head" style="margin-bottom:8px"><div><h2 id="sc-title-m">Sales change by buyer sector</h2><p>Jan–Sep 2026 vs Jan–Sep 2025</p></div></div>
+          <div style="font-size:30px;font-weight:800;color:var(--green);letter-spacing:-.02em">+₱75.7M</div><span class="chip amber" style="margin:8px 0 12px">Mapping under review</span>
+          <div class="sector-rows" id="sectors-m"></div>
+          <div class="foot"><button class="btn" type="button">View sector details</button></div>
+        </section>
+        <div class="stack">
+          <a class="row-link" href="#" onclick="return false"><div><h3>Sales history</h3><p>Averages · calendar · record coverage</p></div><span class="go">›</span></a>
+          <a class="row-link" href="#" onclick="return false"><div><h3>Sales outlook</h3><p class="status"><span class="na">Estimates unavailable</span></p><span class="tag">Forecast evidence</span></div><span class="go">›</span></a>
+          <a class="row-link" href="#" onclick="return false"><div><h3>Planning brief</h3><p class="status">November season watch</p><span class="tag">Planning · disease and weather</span></div><span class="go">›</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== C. FULL HISTORY ===================== -->
+  <section class="board" aria-label="Full-history example">
+    <p class="board-label">C · Full-history example · Monthly · Jan 2017–Sep 2026 · year labels only, every month plotted</p>
+    <div class="card" id="history-card">
+      <div class="card-head">
+        <div><h2>Monthly performance</h2><p>Net sales (₱ millions) · 107 of 117 months recorded · 2026 is a partial year (Jan–Sep)</p></div>
+        <div class="seg" role="group" aria-label="Measure"><button type="button" aria-pressed="true">Net sales</button><button type="button" aria-pressed="false">Gross profit</button><button type="button" aria-pressed="false">Gross margin</button></div>
+      </div>
+      <p class="legend"><span><i class="sw-col"></i>Recorded month</span><span><i style="width:14px;height:14px;border:2px solid #9AA9BC;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 3px,#DDE3EC 3px 4px)"></i>No records (gap)</span><span><i style="width:14px;height:14px;background:#FDF3D6;border:1px dashed #D99A06;border-radius:3px"></i>Partial year (YTD)</span></p>
+      <div class="chartwrap" id="chart-h"><div class="tip" role="status"></div></div>
+      <div class="ranger" id="ranger"></div>
+      <div class="foot"><details class="vals"><summary>View monthly values</summary><p class="note">The full table lists all 117 months; gaps read “No records”.</p></details><span class="note" style="margin:0">Drag the handles to narrow the range; the chart above then shows month labels.</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== D. NOTES ===================== -->
+  <section class="notes" aria-label="Design notes">
+    <h2>Design notes</h2>
+    <h3>Main decisions</h3>
+    <ul>
+      <li><b>One finding, one place.</b> Net sales, growth, margin and coverage appear once in the KPI strip. The sector total appears once in its panel header. The September callout is the only annotation on the chart.</li>
+      <li><b>The monthly chart gets the full width</b> and one measure at a time. The comparison is a thin dashed 2025 line with a white halo so it stays readable where it crosses the columns.</li>
+      <li><b>Filters move up beside the title</b> (date range, interval, buyer sector). “Monthly” is the selected state of the interval control. On phones they collapse into one Filters control whose summary line keeps dates, interval and sector visible.</li>
+      <li><b>Status labels are short and appear once:</b> “Candidate data · Approval pending” beside the recorded-sales scope, “Mapping under review” in the sector header.</li>
+      <li><b>Supporting views become three single-purpose rows.</b> Calendar and coverage stay one click away under “Sales history”. Forecast evidence and disease- and weather-informed planning are labelled separately.</li>
+      <li><b>Long histories:</b> every month is plotted, labels show years only, and gaps stay blank with a hatched legend entry. A range strip lets people narrow to exact months; month labels return once the range is short.</li>
+    </ul>
+    <h3>Values and what I could and could not verify</h3>
+    <ul>
+      <li><b>Verified against the pinned Gold table today:</b> every monthly net sales, gross profit and gross margin value for 2025–2026, the Jan–Sep totals (₱140.2M and ₱64.5M, so +117.4%), September 2026 net sales (₱26.05M) and September 2026 gross margin (47.1%, shown as ≈47%), and the full-history series including the 10 months with no records.</li>
+      <li><b>Taken from your screenshot, not queried separately:</b> the buyer-sector amounts (Government +₱48.09M, Private +₱28.09M, Internal −₱482.92K). They sum to the +₱75.7M total, which I did verify, but the split depends on the buyer mapping that is still under review.</li>
+      <li><b>Illustrative only:</b> “Estimates unavailable” and “November season watch” are the current source states from your references; the live UI will read them from the existing sources. The range strip in section C is a static picture of the control.</li>
+      <li><b>Open question for you:</b> the existing interval control offers Automatic, Monthly and Yearly. The mockup shows Yearly and Monthly only; say if Automatic should stay.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const DATA = /*DATA*/;
+const NAVY='#0F2A44', BLUE='#2F6DB5', BLUE_DARK='#1F4E8C', SLATE='#52637A', GRID='#E6ECF3', ZERO='#334155', TXT='#334155';
+const NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs={},text)=>{const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!=null)e.textContent=text;return e};
+const MEASURES={
+  net:{label:'Net sales',unit:'₱ millions',cur:DATA.net26,prev:DATA.net25,ticks:[0,10,20,30],fmt:v=>'₱'+v.toFixed(2)+'M',tick:v=>v===0?'₱0':'₱'+v+'M',axis:'Net sales (₱ millions)'},
+  gp:{label:'Gross profit',unit:'₱ millions',cur:DATA.gp26,prev:DATA.gp25,ticks:[0,5,10,15],fmt:v=>'₱'+v.toFixed(2)+'M',tick:v=>v===0?'₱0':'₱'+v+'M',axis:'Gross profit (₱ millions)'},
+  mg:{label:'Gross margin',unit:'%',cur:DATA.mg26,prev:DATA.mg25,ticks:[0,20,40,60,80],fmt:v=>v.toFixed(1)+'%',tick:v=>v+'%',axis:'Gross margin (%)'},
+};
+function tipFor(wrap){return wrap.querySelector('.tip')}
+function showTip(wrap,x,y,html){const t=tipFor(wrap);t.innerHTML=html;t.style.left=x+'px';t.style.top=y+'px';t.classList.add('on')}
+function hideTip(wrap){tipFor(wrap).classList.remove('on')}
+
+function renderMonthly(wrap,{width,height,measure,narrow}){
+  const M=MEASURES[measure];wrap.querySelectorAll('svg').forEach(s=>s.remove());
+  const m={l:narrow?72:76,r:narrow?12:20,t:narrow?36:44,b:narrow?58:66};
+  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':`${M.label} by month, 2026 columns with 2025 dashed line`});
+  const W=width-m.l-m.r,H=height-m.t-m.b,n=DATA.months.length,band=W/n,bw=band*(narrow?0.6:0.5);
+  const max=M.ticks[M.ticks.length-1],y=v=>m.t+H-(v/max)*H,fs=narrow?13:15;
+  for(const t of M.ticks){svg.append(el('line',{x1:m.l,x2:width-m.r,y1:y(t),y2:y(t),stroke:t===0?ZERO:GRID,'stroke-width':t===0?2:1}));svg.append(el('text',{x:m.l-10,y:y(t)+5,'text-anchor':'end','font-size':fs,fill:TXT},M.tick(t)))}
+  svg.append(el('text',{transform:`translate(${narrow?12:18} ${m.t+H/2}) rotate(-90)`,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:NAVY},M.axis));
+  svg.append(el('line',{x1:m.l,x2:m.l,y1:m.t,y2:m.t+H,stroke:ZERO,'stroke-width':1.5}));
+  const last=n-1;
+  M.cur.forEach((v,i)=>{ // columns
+    const cx=m.l+band*i+band/2;
+    if(v!=null){svg.append(el('rect',{x:cx-bw/2,y:y(v),width:bw,height:Math.max(1,y(0)-y(v)),rx:3,fill:i===last?BLUE_DARK:BLUE}))}
+  });
+  // 2025 dashed line with a white halo, drawn over the columns
+  const pts=M.prev.map((v,i)=>v==null?null:[m.l+band*i+band/2,y(v)]);
+  const path=pts.filter(Boolean).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  svg.append(el('path',{d:path,fill:'none',stroke:'#fff','stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  svg.append(el('path',{d:path,fill:'none',stroke:SLATE,'stroke-width':2.25,'stroke-dasharray':'7 5','stroke-linejoin':'round'}));
+  pts.forEach(p=>{if(p)svg.append(el('circle',{cx:p[0],cy:p[1],r:narrow?3.5:4.5,fill:'#fff',stroke:SLATE,'stroke-width':2}))});
+  // x labels (horizontal; fewer on phones)
+  DATA.months.forEach((mo,i)=>{if(narrow&&i%2!==0)return;svg.append(el('text',{x:m.l+band*i+band/2,y:m.t+H+26,'text-anchor':'middle','font-size':fs,fill:TXT},mo))});
+  svg.append(el('text',{x:m.l+W/2,y:height-8,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:NAVY},narrow?'Month, 2026':'Month, 2026 (Jan–Sep recorded)'));
+  // single annotation: latest month
+  const lv=M.cur[last],ax=m.l+band*last+band/2,ay=y(lv)-10,txt=`Sep 2026 · ${M.fmt(lv)}`;
+  const tw=txt.length*(narrow?7.6:8.6)+20,bx=Math.min(ax-tw/2,width-m.r-tw);
+  svg.append(el('rect',{x:bx,y:ay-30,width:tw,height:28,rx:7,fill:NAVY}));
+  svg.append(el('text',{x:bx+tw/2,y:ay-11,'text-anchor':'middle','font-size':narrow?13:15,'font-weight':800,fill:'#fff'},txt));
+  svg.append(el('path',{d:`M${ax-6} ${ay-2} L${ax} ${ay+5} L${ax+6} ${ay-2}`,fill:NAVY}));
+  // keyboard- and hover-accessible hit areas
+  DATA.months.forEach((mo,i)=>{
+    const g=el('g',{class:'hit',tabindex:0,role:'img','aria-label':`${mo} 2026: ${M.cur[i]==null?'no record':M.fmt(M.cur[i])}. ${mo} 2025: ${M.prev[i]==null?'no record':M.fmt(M.prev[i])}.`});
+    const x=m.l+band*i;g.append(el('rect',{x,y:m.t,width:band,height:H,fill:'transparent'}));g.append(el('rect',{x:x+2,y:m.t,width:band-4,height:H,class:'focus-ring',rx:6}));
+    const show=()=>showTip(wrap,(x+band/2)/width*wrap.clientWidth,y(Math.max(M.cur[i]??0,M.prev[i]??0))/height*wrap.clientHeight-8,`<b>${mo}</b><br>2026: <b>${M.cur[i]==null?'no record':M.fmt(M.cur[i])}</b><br>2025: ${M.prev[i]==null?'no record':M.fmt(M.prev[i])}`);
+    g.addEventListener('mouseenter',show);g.addEventListener('focus',show);g.addEventListener('mouseleave',()=>hideTip(wrap));g.addEventListener('blur',()=>hideTip(wrap));svg.append(g);
+  });
+  wrap.prepend(svg);
+}
+function legend(node,measure){const M=MEASURES[measure];node.innerHTML=`<span><i class="sw-col"></i>2026 ${M.label.toLowerCase()} (recorded)</span><span><i class="sw-line"></i>2025 ${M.label.toLowerCase()} (same months)</span>`}
+function table(node,measure){const M=MEASURES[measure];const rows=DATA.months.map((mo,i)=>{const c=M.cur[i],p=M.prev[i];const d=measure==='mg'?(c-p).toFixed(1)+' pts':((c-p)/p*100).toFixed(1)+'%';return `<tr><td>${mo}</td><td>${M.fmt(c)}</td><td>${M.fmt(p)}</td><td class="${c>=p?'up':'down'}">${c>=p?'+':'−'}${d.replace('-','')}</td></tr>`}).join('');node.innerHTML=`<thead><tr><th>Month</th><th>2026</th><th>2025</th><th>Change</th></tr></thead><tbody>${rows}</tbody>`}
+function sectors(node,narrow){const ticks=narrow?[0,20,40]:[0,10,20,30,40];
+  const rows=[['Government',48.09,'+₱48.09M'],['Private',28.09,'+₱28.09M'],['Internal',-0.48292,'−₱482.92K']];const lo=-2,hi=50,span=hi-lo,z=(0-lo)/span*100;
+  node.innerHTML=rows.map(([name,v,label])=>{const w=Math.abs(v)/span*100,left=v>=0?z:z-w;return `<div class="srow"><div class="name">${name}</div><div class="sbar" role="img" aria-label="${name}: ${label} change in recorded sales"><span class="zero" style="left:${z}%"></span><i class="${v>=0?'inc':'dec'}" style="left:${left}%;width:${w}%"></i></div><div class="amt" style="color:${v>=0?'var(--green)':'var(--red)'}">${label}</div></div>`}).join('')+`<div class="axis"><span></span><div class="scale">${ticks.map(t=>`<span style="left:${(t-lo)/span*100}%">${t===0?'₱0':'+₱'+t+'M'}</span>`).join('')}</div><span></span></div>`;
+}
+function wireSeg(segId,legendId,chartId,tblId,subId,opts){
+  const seg=document.getElementById(segId),chart=document.getElementById(chartId);
+  const apply=measure=>{seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===measure)));legend(document.getElementById(legendId),measure);renderMonthly(chart,{...opts,measure});if(tblId)table(document.getElementById(tblId),measure);if(subId)document.getElementById(subId).textContent=(MEASURES[measure].label+' ('+MEASURES[measure].unit+')')+(opts.narrow?'':' · 2026 is a partial year, Jan–Sep recorded')};
+  seg.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)apply(b.dataset.m)});apply('net');
+}
+wireSeg('seg-d','legend-d','chart-d','tbl-d','mp-sub-d',{width:1360-48,height:380,narrow:false});
+wireSeg('seg-m','legend-m','chart-m','tbl-m','mp-sub-m',{width:358-32,height:330,narrow:true});
+sectors(document.getElementById('sectors-d'),false);sectors(document.getElementById('sectors-m'),true);
+
+// ---- full history: every month plotted, year labels only, gaps blank ----
+(function(){
+  const wrap=document.getElementById('chart-h'),H=DATA.history,width=1360-48,height=340,m={l:76,r:20,t:28,b:62};
+  const svg=el('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'Net sales by month, January 2017 to September 2026'});
+  const W=width-m.l-m.r,hh=height-m.t-m.b,n=H.length,band=W/n,max=30,y=v=>m.t+hh-(v/max)*hh;
+  const idx2026=H.findIndex(h=>h[0]==='2026-01');
+  svg.append(el('rect',{x:m.l+band*idx2026,y:m.t,width:band*(n-idx2026),height:hh,fill:'#FDF3D6',stroke:'#D99A06','stroke-dasharray':'5 4'}));
+  svg.append(el('text',{x:m.l+band*idx2026+band*(n-idx2026)/2,y:m.t+16,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#7A4B00'},'2026 YTD'));
+  for(const t of [0,10,20,30]){svg.append(el('line',{x1:m.l,x2:width-m.r,y1:y(t),y2:y(t),stroke:t===0?ZERO:GRID,'stroke-width':t===0?2:1}));svg.append(el('text',{x:m.l-10,y:y(t)+5,'text-anchor':'end','font-size':15,fill:TXT},t===0?'₱0':'₱'+t+'M'))}
+  svg.append(el('text',{transform:`translate(18 ${m.t+hh/2}) rotate(-90)`,'text-anchor':'middle','font-size':15,'font-weight':700,fill:NAVY},'Net sales (₱ millions)'));
+  svg.append(el('line',{x1:m.l,x2:m.l,y1:m.t,y2:m.t+hh,stroke:ZERO,'stroke-width':1.5}));
+  H.forEach(([p,v],i)=>{
+    const x=m.l+band*i,bw=Math.max(3,band*0.72),cx=x+band/2;
+    if(p.endsWith('-01')){svg.append(el('line',{x1:x,x2:x,y1:m.t+hh,y2:m.t+hh+8,stroke:ZERO,'stroke-width':1.5}));svg.append(el('text',{x:x+band*6,y:m.t+hh+30,'text-anchor':'middle','font-size':15,fill:TXT,'font-weight':600},p.slice(0,4)))}
+    if(v==null){svg.append(el('rect',{x:cx-bw/2,y:m.t+hh-12,width:bw,height:12,fill:'url(#gap)',stroke:'#9AA9BC','stroke-width':1}));return}
+    svg.append(el('rect',{x:cx-bw/2,y:y(v),width:bw,height:Math.max(1,y(0)-y(v)),rx:1.5,fill:BLUE}));
+  });
+  const defs=el('defs');const pat=el('pattern',{id:'gap',width:4,height:4,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});pat.append(el('rect',{width:4,height:4,fill:'#fff'}));pat.append(el('line',{x1:0,y1:0,x2:0,y2:4,stroke:'#9AA9BC','stroke-width':1.5}));defs.append(pat);svg.prepend(defs);
+  svg.append(el('text',{x:m.l+W/2,y:height-6,'text-anchor':'middle','font-size':15,'font-weight':700,fill:NAVY},'Year (every month is plotted; labels sit at January)'));
+  H.forEach(([p,v],i)=>{const x=m.l+band*i,[yy,mm]=p.split('-'),name=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+mm-1];
+    const g=el('g',{class:'hit',tabindex:0,role:'img','aria-label':`${name} ${yy}: ${v==null?'no records':'₱'+v.toFixed(2)+'M'}`});
+    g.append(el('rect',{x,y:m.t,width:band,height:hh,fill:'transparent'}));g.append(el('rect',{x:x-1,y:m.t,width:band+2,height:hh,class:'focus-ring'}));
+    const show=()=>showTip(wrap,(x+band/2)/width*wrap.clientWidth,(v==null?y(2):y(v))/height*wrap.clientHeight-10,`<b>${name} ${yy}</b><br>${v==null?'No records':'₱'+v.toFixed(2)+'M'}`);
+    g.addEventListener('mouseenter',show);g.addEventListener('focus',show);g.addEventListener('mouseleave',()=>hideTip(wrap));g.addEventListener('blur',()=>hideTip(wrap));svg.append(g)});
+  wrap.prepend(svg);
+  // static picture of the range control
+  const r=document.getElementById('ranger'),rh=96,rs=el('svg',{viewBox:`0 0 ${width} ${rh}`,role:'img','aria-label':'Date range control showing the full range'});
+  const rb=W/n;H.forEach(([p,v],i)=>{if(v!=null)rs.append(el('rect',{x:m.l+rb*i+rb*.14,y:62-(v/30)*44,width:Math.max(2,rb*.72),height:(v/30)*44,fill:'#9DB6D6'}))});
+  rs.append(el('rect',{x:m.l,y:6,width:W,height:60,fill:'rgba(47,109,181,.10)',stroke:BLUE,'stroke-width':1.5,rx:4}));
+  for(const x of [m.l,m.l+W]){rs.append(el('rect',{x:x-6,y:16,width:12,height:36,rx:4,fill:BLUE_DARK}));}
+  rs.append(el('text',{x:m.l,y:rh-12,'font-size':14,'font-weight':700,fill:NAVY},'From Jan 2017'));rs.append(el('text',{x:m.l+W,y:rh-12,'text-anchor':'end','font-size':14,'font-weight':700,fill:NAVY},'To Sep 2026'));
+  r.append(rs);
+})();
+</script>
+</body>
+</html>

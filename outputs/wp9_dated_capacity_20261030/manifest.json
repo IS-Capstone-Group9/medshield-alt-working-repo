@@ -1,0 +1,10 @@
+{
+  "files": {
+    "backend/src/datedPlanReview.ts": "d1e4795f3e4e3f4465afe4224c25f2fd775f40b61c821bf3689a2c8a94738b61",
+    "backend/src/datedPlanSelection.ts": "1918581df2b0f4c368b923e42f257bbc44e4631253c5e1aacc611289eb723633",
+    "backend/src/planningInputs.ts": "5c10f8b7f05eea016951db52b914b00079c341945b1b0c8a04e88e926f4c0cc8",
+    "backend/tests/datedCapacity.test.ts": "4f6470ee5998e8b144129e20c2aaed81cdefbea9d8ec57dccaad7f263be79436",
+    "outputs/wp9_dated_capacity_20261030/cases.json": "d0e6b61012a54245e7bba692a2f6dbc946e97cfb9af3718fe13094f98099b4a6",
+    "outputs/wp9_dated_capacity_20261030/T9.4_dated_capacity_cases.csv": "f0f7a15034f5290aa3f00fdd01f8732d946f5a7f3b8321e1d0fc8d30fd6a24bf"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "deferredErrors": [],
+  "directProbe": {
+    "passed": true
+  },
+  "at": "2026-11-05T07:15:01.487Z",
+  "events": [
+    {
+      "request": "/api/auth/login"
+    },
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "request": "/api/auth/me"
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "request": "/api/financial/dashboard"
+    },
+    {
+      "request": "/api/sales/diagnostics"
+    },
+    {
+      "path": "/api/financial/dashboard",
+      "status": 200
+    },
+    {
+      "request": "/api/sales/diagnostics"
+    },
+    {
+      "request": "/api/seasonality/stl"
+    },
+    {
+      "failed": "/api/sales/diagnostics",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "request": "/api/sales/sectors"
+    },
+    {
+      "request": "/api/sales/abc-research"
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/sectors",
+      "status": 503
+    },
+    {
+      "path": "/api/seasonality/stl",
+      "status": 503
+    },
+    {
+      "path": "/api/sales/abc-research",
+      "status": 503
+    }
+  ],
+  "errors": [],
+  "messages": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "before": {
+    "handlers": {
+      "setSalesSectorsData": "function",
+      "showPage": "function",
+      "renderProductPrioritizationTimeline": "function"
+    },
+    "enhanced": "true",
+    "active": "page-overview",
+    "abc": 1,
+    "nav": "<div class=\"nav-item\" role=\"button\" tabindex=\"0\" data-dashboard-page=\"products\" aria-label=\"Product Prioritization\" title=\"Product Prioritization\">\n      <svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path></svg>\n      <span class=\"nav-label\">Product Prioritization</span>\n    </div>"
+  },
+  "after": {
+    "handlers": {
+      "setSalesSectorsData": "function",
+      "showPage": "function",
+      "renderProductPrioritizationTimeline": "function"
+    },
+    "enhanced": "true",
+    "active": "page-products",
+    "abc": 1,
+    "nav": "<div class=\"nav-item active\" role=\"button\" tabindex=\"0\" data-dashboard-page=\"products\" aria-label=\"Product Prioritization\" title=\"Product Prioritization\" aria-current=\"page\">\n      <svg class=\"nav-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"></path></svg>\n      <span class=\"nav-label\">Product Prioritization</span>\n    </div>",
+    "source": "Product data is loading or unavailable."
+  },
+  "disabled": true
+}

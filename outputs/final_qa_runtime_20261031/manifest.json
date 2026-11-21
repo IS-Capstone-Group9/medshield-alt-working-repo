@@ -1,0 +1,186 @@
+{
+  "sealed_at": "2026-10-31T10:38:47.412011+08:00",
+  "scope": "this packet only; no prior scratch caches/config/junctions/environment/credentials",
+  "files": {
+    "artifact-checks.json": {
+      "bytes": 2195,
+      "sha256": "b229af3bb52907638ac2f9c51bca3ec07513778ce0de87fc5c1c20e233078338"
+    },
+    "baseline-common.log": {
+      "bytes": 282,
+      "sha256": "026d0cb3e322258e964d48c2f4c118e25b42423afa805d784de93d467ab2133c"
+    },
+    "before/docs/CURRENT_STATE.md": {
+      "bytes": 378534,
+      "sha256": "f060515a8083ec6eb48b3c715b920bcc90872b8e2d5919ca9c2871d869fdb804"
+    },
+    "before/docs/DEPLOYMENT.md": {
+      "bytes": 6789,
+      "sha256": "fc5dc564e303e48dd0c9cfa5e482a5bd2e84adf164f1e422f1074a195d59f89c"
+    },
+    "before/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": {
+      "bytes": 19589,
+      "sha256": "c36bc280db651cb085568a3106637482b001438b18efcb637e0cf4b9090e4ee2"
+    },
+    "before/docs/TESTING.md": {
+      "bytes": 157842,
+      "sha256": "12ea56b7d910aec83d52544f01a503fea2098ba20e8bd4f094498adc5049f5bd"
+    },
+    "before/frontend/e2e/dashboard-runtime-lifecycle.cjs": {
+      "bytes": 7436,
+      "sha256": "b7b5b3e6ef45363ffffcb19bb7e587977adc4febd5a2229126b845e798e50efe"
+    },
+    "before/frontend/e2e/request-cancellation-contracts.cjs": {
+      "bytes": 8005,
+      "sha256": "b417c060e623e29530f5636ac4f2ff6845cb04638b0200bda125530701ee144b"
+    },
+    "before/frontend/hooks/use-dashboard-runtime.ts": {
+      "bytes": 11669,
+      "sha256": "d444733a8310aea230502e0068a42efe37cd3bcb1edafa24c048539d82d7017a"
+    },
+    "before/frontend/services/api/dashboard-enhancement-listeners.ts": {
+      "bytes": 23914,
+      "sha256": "0f0c1a38bd5e7f91d66e945c0f1838d856b53f3a1f7daa221ed66b56eedbbd1c"
+    },
+    "before/frontend/services/api/dashboard-interactions.ts": {
+      "bytes": 19477,
+      "sha256": "f59417783cc2e4b8259cf8f24500d952afaf91a9ab8e27a2ddff76f022731467"
+    },
+    "before/frontend/services/api/dashboard.service.ts": {
+      "bytes": 4097,
+      "sha256": "c8a05233541da62d1c78a99807456e49a344389f813cea55a14ebcd1e859410c"
+    },
+    "commands.json": {
+      "bytes": 2056,
+      "sha256": "b1b22990161304d741c559ab8ad47c28843c55f14c7d08dba0c34f19cf4e1de3"
+    },
+    "common-requests.json": {
+      "bytes": 6932,
+      "sha256": "ed1702464221d9157707c34202ed9618df802475c72208846a9d4efb75fcb6d5"
+    },
+    "common-requests.log": {
+      "bytes": 5347,
+      "sha256": "c819858813fc94d71de753936eef40c96fce1437bb99b9798593842bec6badee"
+    },
+    "diff-check-crlf-attempt.log": {
+      "bytes": 78794,
+      "sha256": "2b9ef419d77a33b3bb970df389f1e653cc76dddf59be0f19b2b605e907bdf475"
+    },
+    "diff-check.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final/docs/CURRENT_STATE.md": {
+      "bytes": 380107,
+      "sha256": "83dcfd04201a74533530d8f36f4e9000ddb8db4134054c8a5b12ec7308f26d75"
+    },
+    "final/docs/DEPLOYMENT.md": {
+      "bytes": 8045,
+      "sha256": "e44b1fa91d280f5c118159891fb98019068fd9bfa917411e1ba2c3ebbffbb5ce"
+    },
+    "final/docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": {
+      "bytes": 20801,
+      "sha256": "09a700ac3741ea2b4165ad265c99d7e2da0f5a5cebe0292d6ec35e05dc368b8b"
+    },
+    "final/docs/TESTING.md": {
+      "bytes": 159825,
+      "sha256": "a50964b6e837868453b9a3aab0a9fa1480396614bfab3832dd39b343d6d19412"
+    },
+    "final/frontend/e2e/common-request-cancellation.cjs": {
+      "bytes": 13753,
+      "sha256": "9218791e27c6092aac07fcb5e71f39b94ceb115523c9cf8b395ce876d67733aa"
+    },
+    "final/frontend/e2e/dashboard-runtime-lifecycle.cjs": {
+      "bytes": 8593,
+      "sha256": "bb5cf4f7ff629c2b8041e34009cbaf8f25b7afefd9a4cd53715d39a49e40ffc5"
+    },
+    "final/frontend/e2e/request-cancellation-contracts.cjs": {
+      "bytes": 8005,
+      "sha256": "b417c060e623e29530f5636ac4f2ff6845cb04638b0200bda125530701ee144b"
+    },
+    "final/frontend/hooks/use-dashboard-runtime.ts": {
+      "bytes": 12530,
+      "sha256": "ce42552ba8f4dbfa1bba2dd7b6ec06e0f35f4e56ebafd4be5a527887e97d028a"
+    },
+    "final/frontend/services/api/dashboard-enhancement-listeners.ts": {
+      "bytes": 23951,
+      "sha256": "da058c3a498c708c235d3fcc4f63d520ed7c5d3b79d2e6b58783083950d5956a"
+    },
+    "final/frontend/services/api/dashboard-interactions.ts": {
+      "bytes": 22561,
+      "sha256": "b547e5568b08e75f201f9e6faf047bdbdfd732b8efeede56f3b88fade52ec18b"
+    },
+    "final/frontend/services/api/dashboard.service.ts": {
+      "bytes": 4148,
+      "sha256": "c47a21bc1c93175cb7137d0b5bb547cfdf4a9fea9053b90df7e71ecdb9819f22"
+    },
+    "final-lint.log": {
+      "bytes": 106,
+      "sha256": "56118c5a81fe023637d0299b415bb51228b40e5eb737e5cba7a167f108cfd91c"
+    },
+    "final-services.json": {
+      "bytes": 773,
+      "sha256": "da770365595a36c5bf3972d6529177edada83ae7f11e24e0acf0a4c30f6b7343"
+    },
+    "final-types.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hook-lifecycle.json": {
+      "bytes": 10561,
+      "sha256": "d1472fff34b2a81af6e0faae8c6fd2a11dc22f7d2cad9b08a7d3426e7517a1b1"
+    },
+    "hook-lifecycle.log": {
+      "bytes": 8282,
+      "sha256": "214db298dba48caf04ec567576c8e6cc5f9233de1d32963a7313133a0c4909ec"
+    },
+    "identity.json": {
+      "bytes": 9121,
+      "sha256": "b0b05a21f5e3b98d589c18a5c56edd0b27249991415e50a77ea745dd74334f57"
+    },
+    "incremental-docs.patch": {
+      "bytes": 6969,
+      "sha256": "12e0cf5906d7e4c748d914e8872777c188df6e389b50845bfea30e9e107b4832"
+    },
+    "incremental-source.patch": {
+      "bytes": 37496,
+      "sha256": "83b0db267c86a72004721654b41cfce13e2da4a349fc9bf2ba56eacf1a1594a9"
+    },
+    "lint.log": {
+      "bytes": 106,
+      "sha256": "56118c5a81fe023637d0299b415bb51228b40e5eb737e5cba7a167f108cfd91c"
+    },
+    "native/access-observations.json": {
+      "bytes": 1443,
+      "sha256": "731891934e80666d58fad81eb5c9d903170e52ebe1dab2c11c4b31457a580df7"
+    },
+    "PLAN.md": {
+      "bytes": 2225,
+      "sha256": "1dfe8c019b30162382851ddc3365a026e9b346093452ed8ed3f71cd237778927"
+    },
+    "planning-client-requests.json": {
+      "bytes": 2457,
+      "sha256": "639ea5ace07296b623e6d55d33e1f54bb1ceb84335376a61b1353e9bd27ab02c"
+    },
+    "planning-client-requests.log": {
+      "bytes": 1870,
+      "sha256": "0fd84376a2517d3e974ccf03fbf5bff1b1f1eae4b6a8aaf636a73954b1ac8385"
+    },
+    "README.md": {
+      "bytes": 8848,
+      "sha256": "12b3f349a0c86973ab7219e09770928981bad14a36a95f8dee11398ab780469c"
+    },
+    "service-ownership.json": {
+      "bytes": 1849,
+      "sha256": "df91b635c1ae6d63e29ecb0d675cdac612b579d401a1b3c5c398ce3d54a52eb1"
+    },
+    "startup.json": {
+      "bytes": 7172,
+      "sha256": "7d6acfe87b422e52ef3e4d4d1e263127c4a7f8021724a32e1d519b739dcfb25a"
+    },
+    "types.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SCOPED_NATIVE_FILTER_EXPORT",
+  "at": "2026-10-31T11:47:01.706939+08:00",
+  "filter_cases": 6,
+  "actual_export_rows": 10,
+  "calendar_dates_and_prior_year": true,
+  "candidate_approval_scope_metadata": true,
+  "blank_missing_not_zero": true,
+  "ui_export_rounded_total_comparison": {
+    "net_sales": {
+      "csv_sum": "320167.20",
+      "ui_rounded_value": "320167",
+      "tolerance_php": ".5"
+    },
+    "gross_profit": {
+      "csv_sum": "203714.70",
+      "ui_rounded_value": "203715",
+      "tolerance_php": ".5"
+    }
+  },
+  "csv_sha256": "ddac98868ea90514ca57cc8ae33848416294c37247fb86c3ba1afee91f44906f",
+  "limit": "Actual UI/download parity and scope checks; not new backend/model or business acceptance."
+}

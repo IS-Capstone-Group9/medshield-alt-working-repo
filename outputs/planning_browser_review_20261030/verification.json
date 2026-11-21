@@ -1,0 +1,15 @@
+{
+  "status": "PASS_BROWSER_DOWNLOAD_ARITHMETIC",
+  "checks": 55,
+  "enumerated_combinations": 1024,
+  "optimal_packs": [
+    3,
+    3,
+    3,
+    1,
+    0
+  ],
+  "weighted_fulfillment_exact": "38/45",
+  "synthetic_operating_inputs": true,
+  "client_acceptance": false
+}

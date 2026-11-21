@@ -1,0 +1,760 @@
+diff --git a/backend/src/databricks.ts b/backend/src/databricks.ts
+index 0ce564b..1ef3409 100644
+--- a/backend/src/databricks.ts
++++ b/backend/src/databricks.ts
+@@ -1,4 +1,6 @@
+ import { createHash } from 'node:crypto'
++import { currentRequestSignal, recordRequestMetric } from './requestContext'
++import { OperationDeadline, StatementAdmission, isSafelyCancellableRead, runtimeClock, type RuntimeClock } from './databricksRuntime'
+ 
+ const YEARLY_DASHBOARD_VIEW = 'vw_dashboard_yearly_sales_candidate'
+ const EXTERNAL_SIGNALS_VIEW = 'vw_dss_external_signals_candidate'
+@@ -148,7 +150,7 @@ export interface DatabricksExternalConnectionStatus {
+   checked_at: string
+ }
+ 
+-interface DatabricksConfiguration {
++export interface DatabricksConfiguration {
+   host: string
+   token: string
+   warehouseId: string
+@@ -164,6 +166,10 @@ export interface DatabricksStatementResult {
+ export interface DatabricksStatementOptions {
+   rowLimit?: number
+   timeoutMs?: number
++  /** Defaults to the exclusive HTTP caller signal; shared loaders supply their own signal. */
++  signal?: AbortSignal
++  /** Mutating/uncertain SQL is never automatically cancelled, regardless of this option. */
++  cancellation?: 'safe-read' | 'never'
+   /** Values are sent separately from SQL, using Databricks named parameters. */
+   parameters?: Array<{ name: string; value: string; type: 'STRING' | 'DATE' }>
+ }
+@@ -242,37 +248,6 @@ export function databricksConfigured(): boolean {
+   )
+ }
+ 
+-async function databricksFetch(
+-  url: string,
+-  token: string,
+-  init: RequestInit,
+-  timeoutMs = 55_000,
+-): Promise<StatementResponse> {
+-  const controller = new AbortController()
+-  const timeout = setTimeout(() => controller.abort(), timeoutMs)
+-  const headers = new Headers(init.headers)
+-  headers.set('Authorization', `Bearer ${token}`)
+-  headers.set('Content-Type', 'application/json')
+-
+-  try {
+-    const response = await fetch(url, {
+-      ...init,
+-      headers,
+-      signal: controller.signal,
+-    })
+-    const body = (await response.json().catch(() => ({}))) as StatementResponse
+-    if (!response.ok) {
+-      const detail = [body.error_code, body.message].filter(Boolean).join(': ')
+-      throw new Error(
+-        `Databricks request returned HTTP ${response.status}${detail ? ` (${detail})` : ''}`,
+-      )
+-    }
+-    return body
+-  } finally {
+-    clearTimeout(timeout)
+-  }
+-}
+-
+ function statementError(response: StatementResponse): Error {
+   const state = response.status?.state ?? 'UNKNOWN'
+   const code = response.status?.error?.error_code
+@@ -281,107 +256,142 @@ function statementError(response: StatementResponse): Error {
+   return new Error(`Databricks SQL statement did not succeed${detail ? ` (${detail})` : ''}`)
+ }
+ 
+-function delay(milliseconds: number): Promise<void> {
+-  return new Promise((resolve) => setTimeout(resolve, milliseconds))
++function positiveInteger(name: string, fallback: number): number {
++  const value = Number(process.env[name])
++  return Number.isInteger(value) && value > 0 ? value : fallback
+ }
+ 
+-export async function executeDatabricksStatement(
+-  statement: string,
+-  options: DatabricksStatementOptions = {},
+-): Promise<DatabricksStatementResult> {
+-  const config = configuration()
+-  const endpoint = `${config.host}/api/2.0/sql/statements`
+-  const rowLimit = Math.min(Math.max(options.rowLimit ?? 100, 1), 50_000)
+-  const timeoutMs = Math.min(Math.max(options.timeoutMs ?? 60_000, 5_000), 120_000)
+-  let response = await databricksFetch(endpoint, config.token, {
+-    method: 'POST',
+-    body: JSON.stringify({
+-      warehouse_id: config.warehouseId,
+-      catalog: config.catalog,
+-      schema: config.schema,
+-      statement,
+-      ...(options.parameters?.length ? { parameters: options.parameters } : {}),
+-      wait_timeout: '50s',
+-      on_wait_timeout: 'CONTINUE',
+-      format: 'JSON_ARRAY',
+-      disposition: 'INLINE',
+-      row_limit: rowLimit,
+-    }),
+-  })
+-
+-  const deadline = Date.now() + timeoutMs
+-  while (
+-    response.status?.state &&
+-    !TERMINAL_STATES.has(response.status.state) &&
+-    Date.now() < deadline
+-  ) {
+-    if (!response.statement_id) {
+-      throw new Error('Databricks did not return a statement ID')
++let sharedAdmission: StatementAdmission | undefined
++function statementAdmission(): StatementAdmission {
++  return sharedAdmission ??= new StatementAdmission(positiveInteger('DATABRICKS_QUERY_CONCURRENCY', 3),
++    positiveInteger('DATABRICKS_QUERY_MAX_QUEUED', 100), positiveInteger('DATABRICKS_QUERY_QUEUE_TIMEOUT_MS', 30_000))
++}
++
++export interface StatementExecutorDependencies {
++  configuration?: () => DatabricksConfiguration
++  fetch?: typeof fetch
++  clock?: RuntimeClock
++  admission?: StatementAdmission
++}
++
++/** The factory makes real request sequencing testable without a live warehouse. */
++export function createDatabricksStatementExecutor(dependencies: StatementExecutorDependencies = {}) {
++  const clock = dependencies.clock ?? runtimeClock
++  const send: typeof fetch = dependencies.fetch ?? ((input, init) => globalThis.fetch(input, init))
++  return async (statement: string, options: DatabricksStatementOptions = {}): Promise<DatabricksStatementResult> => {
++    const config = (dependencies.configuration ?? configuration)()
++    const endpoint = `${config.host}/api/2.0/sql/statements`
++    const rowLimit = Math.min(Math.max(options.rowLimit ?? 100, 1), 50_000)
++    const timeoutMs = Math.min(Math.max(options.timeoutMs ?? 60_000, 5_000), 120_000)
++    const canCancel = options.cancellation !== 'never' && isSafelyCancellableRead(statement)
++    const operation = new OperationDeadline(timeoutMs, clock, options.signal ?? (canCancel ? currentRequestSignal() : undefined))
++    const admission = dependencies.admission ?? statementAdmission()
++    let release: (() => void) | undefined
++    let statementId: string | undefined
++    let running = false
++    let warehouseStarted: number | undefined
++
++    const request = async (url: string, init: RequestInit): Promise<StatementResponse> => {
++      const headers = new Headers(init.headers)
++      headers.set('Authorization', `Bearer ${config.token}`)
++      headers.set('Content-Type', 'application/json')
++      const response = await operation.run(() => send(url, { ...init, headers, signal: operation.signal }))
++      const body = await operation.run(() => response.json().catch(() => ({}))) as StatementResponse
++      if (!response.ok) {
++        const detail = [body.error_code, body.message].filter(Boolean).join(': ')
++        throw new Error(`Databricks request returned HTTP ${response.status}${detail ? ` (${detail})` : ''}`)
++      }
++      return body
+     }
+-    await delay(750)
+-    response = await databricksFetch(
+-      `${endpoint}/${encodeURIComponent(response.statement_id)}`,
+-      config.token,
+-      { method: 'GET' },
+-      15_000,
+-    )
+-  }
+ 
+-  if (response.status?.state !== 'SUCCEEDED') {
+-    throw statementError(response)
+-  }
+-  if (response.manifest?.truncated === true) {
+-    throw new Error(
+-      `Databricks result exceeded the ${rowLimit}-row safety limit; narrow the requested scope`,
+-    )
+-  }
++    const cancelOwnedRead = () => {
++      if (!canCancel || !statementId || !running) return
++      // A receipt only acknowledges the request, not terminal remote cancellation.
++      // Independent bounded cleanup must not extend the caller's expired budget.
++      const cleanup = new AbortController()
++      const timer = clock.setTimeout(() => cleanup.abort(), 2000)
++      try {
++        void send(`${endpoint}/${encodeURIComponent(statementId)}/cancel`, { method: 'POST',
++          headers: { Authorization: `Bearer ${config.token}`, 'Content-Type': 'application/json' },
++          body: '{}', signal: cleanup.signal }).then(response => response.body?.cancel()).catch(() => undefined)
++          .finally(() => clock.clearTimeout(timer))
++      } catch { clock.clearTimeout(timer) }
++    }
+ 
+-  const manifestColumns = [...(response.manifest?.schema?.columns ?? [])].sort(
+-    (left, right) => left.position - right.position,
+-  )
+-  if (manifestColumns.length === 0) {
+-    // Successful DDL/DML statements do not return a tabular schema. Treat
+-    // those as an empty result while retaining strict schema checks for
+-    // statements that claim to have returned rows.
+-    if ((response.manifest?.total_row_count ?? 0) === 0) {
+-      return { columns: [], rows: [] }
++    try {
++      const queuedAt = clock.now()
++      try { release = await admission.acquire(operation) }
++      finally { recordRequestMetric('queueWaitMs', clock.now() - queuedAt) }
++      operation.check()
++      warehouseStarted = clock.now()
++      recordRequestMetric('warehouseStatements')
++      const waitSeconds = Math.min(50, Math.floor(operation.remaining()/1000)-1)
++      let response = await request(endpoint, { method: 'POST', body: JSON.stringify({
++        warehouse_id: config.warehouseId, catalog: config.catalog, schema: config.schema, statement,
++        ...(options.parameters?.length ? { parameters: options.parameters } : {}),
++        wait_timeout: waitSeconds >= 5 ? `${waitSeconds}s` : '0s', on_wait_timeout: 'CONTINUE',
++        format: 'JSON_ARRAY', disposition: 'INLINE', row_limit: rowLimit,
++      }) })
++      statementId = response.statement_id
++      running = Boolean(statementId && !TERMINAL_STATES.has(response.status?.state as StatementState))
++      while (response.status?.state && !TERMINAL_STATES.has(response.status.state)) {
++        if (!statementId) throw new Error('Databricks did not return a statement ID')
++        await operation.sleep(750)
++        response = await request(`${endpoint}/${encodeURIComponent(statementId)}`, { method: 'GET' })
++        running = !TERMINAL_STATES.has(response.status?.state as StatementState)
++      }
++      if (response.status?.state !== 'SUCCEEDED') throw statementError(response)
++      running = false
++      if (response.manifest?.truncated === true)
++        throw new Error(`Databricks result exceeded the ${rowLimit}-row safety limit; narrow the requested scope`)
++      const manifestColumns = [...(response.manifest?.schema?.columns ?? [])].sort((left, right) => left.position-right.position)
++      if (!manifestColumns.length) {
++        if ((response.manifest?.total_row_count ?? 0) === 0) return { columns: [], rows: [] }
++        throw new Error('Databricks returned rows without a result schema')
++      }
++      if (!statementId) throw new Error('Databricks did not return a statement ID')
++      const data = [...(response.result?.data_array ?? [])]
++      const expectedRows = response.manifest?.total_row_count ?? data.length
++      if (!Number.isSafeInteger(expectedRows) || expectedRows < 0 || expectedRows > rowLimit)
++        throw new Error(`Databricks result manifest exceeds the ${rowLimit}-row safety limit`)
++      let nextChunkLink = response.result?.next_chunk_internal_link
++      let nextChunkIndex = 1
++      const chunkPrefix = `/api/2.0/sql/statements/${encodeURIComponent(statementId)}/result/chunks/`
++      while (data.length < expectedRows) {
++        operation.check()
++        const chunkUrl = new URL(nextChunkLink || `${chunkPrefix}${nextChunkIndex}`, config.host)
++        if (chunkUrl.origin !== config.host || !chunkUrl.pathname.startsWith(chunkPrefix))
++          throw new Error('Databricks returned an invalid result chunk path')
++        const chunk = await request(chunkUrl.toString(), { method: 'GET' })
++        const chunkRows = ((chunk as StatementResponse & { data_array?: Array<Array<string | null>> }).data_array
++          ?? chunk.result?.data_array ?? [])
++        if (!chunkRows.length) break
++        data.push(...chunkRows)
++        nextChunkLink = (chunk as StatementResponse & { next_chunk_internal_link?: string }).next_chunk_internal_link
++          ?? chunk.result?.next_chunk_internal_link
++        nextChunkIndex += 1
++      }
++      operation.check()
++      if (data.length !== expectedRows)
++        throw new Error(`Databricks returned ${data.length} rows but the result manifest declared ${expectedRows}`)
++      return { columns: manifestColumns.map(column => column.name), rows: data.map(values => Object.fromEntries(
++        manifestColumns.map((column, index) => [column.name, values[index] ?? null]))) }
++    } finally {
++      if (operation.signal.aborted) cancelOwnedRead()
++      if (warehouseStarted !== undefined) recordRequestMetric('warehouseMs', clock.now()-warehouseStarted)
++      release?.()
++      operation.dispose()
+     }
+-    throw new Error('Databricks returned rows without a result schema')
+   }
++}
+ 
+-  const statementId = response.statement_id
+-  if (!statementId) {
+-    throw new Error('Databricks did not return a statement ID')
+-  }
++const executeStatement = createDatabricksStatementExecutor()
+ 
+-  const data = [...(response.result?.data_array ?? [])]
+-  const expectedRows = response.manifest?.total_row_count ?? data.length
+-  let nextChunkLink = response.result?.next_chunk_internal_link
+-  let nextChunkIndex = 1
+-
+-  while (data.length < expectedRows) {
+-    const chunkPath = nextChunkLink || `${endpoint}/${encodeURIComponent(statementId)}/result/chunks/${nextChunkIndex}`
+-    const chunkUrl = new URL(chunkPath, config.host).toString()
+-    const chunk = await databricksFetch(chunkUrl, config.token, { method: 'GET' }, 15_000)
+-    const chunkRows = ((chunk as any).data_array ?? chunk.result?.data_array ?? []) as Array<Array<string | null>>
+-    if (chunkRows.length === 0) break
+-    data.push(...chunkRows)
+-    nextChunkLink = (chunk as any).next_chunk_internal_link ?? chunk.result?.next_chunk_internal_link
+-    nextChunkIndex += 1
+-  }
+-  if (data.length !== expectedRows) {
+-    throw new Error(
+-      `Databricks returned ${data.length} rows but the result manifest declared ${expectedRows}`,
+-    )
+-  }
+-  return {
+-    columns: manifestColumns.map((column) => column.name),
+-    rows: data.map((values) =>
+-      Object.fromEntries(
+-        manifestColumns.map((column, index) => [column.name, values[index] ?? null]),
+-      ),
+-    ),
+-  }
++export async function executeDatabricksStatement(
++  statement: string,
++  options: DatabricksStatementOptions = {},
++): Promise<DatabricksStatementResult> {
++  return executeStatement(statement, options)
+ }
+ 
+ function numberValue(row: Record<string, string | null>, column: string): number {
+diff --git a/backend/src/databricksDashboard.ts b/backend/src/databricksDashboard.ts
+index 9a20414..5860c63 100644
+--- a/backend/src/databricksDashboard.ts
++++ b/backend/src/databricksDashboard.ts
+@@ -13,6 +13,8 @@ import { buildExternalContext } from './externalContext'
+ import { parseMonthlyYear } from './monthlyQuery'
+ import { createHash } from 'node:crypto'
+ import { databricksConfigured, executeDatabricksStatement } from './databricks'
++import { BoundedQueryCache } from './databricksRuntime'
++import { currentRequestSignal, recordRequestMetric, withoutRequestCancellation } from './requestContext'
+ import { databricksLiteral } from './databricksLiteral'
+ import { financialHash, financialTableSql } from './financialPublication'
+ import { buildHistoricalComparison } from './historicalComparison'
+@@ -81,25 +83,14 @@ function positiveIntegerEnvironment(name: string, fallback: number): number {
+   return Number.isInteger(value) && value > 0 ? value : fallback
+ }
+ 
+-const QUERY_CACHE_TTL_MS = positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_TTL_MS', 60_000)
+-const QUERY_CONCURRENCY = positiveIntegerEnvironment('DATABRICKS_QUERY_CONCURRENCY', 3)
+-const queryCache = new Map<string, { rows: Row[]; expiresAt: number }>()
+-const queryLoads = new Map<string, Promise<Row[]>>()
+-const queryWaiters: Array<() => void> = []
+-let activeQueries = 0
+-
+-async function acquireQuerySlot(): Promise<void> {
+-  if (activeQueries < QUERY_CONCURRENCY) {
+-    activeQueries += 1
+-    return
+-  }
+-  await new Promise<void>((resolve) => queryWaiters.push(resolve))
+-}
+-
+-function releaseQuerySlot(): void {
+-  const next = queryWaiters.shift()
+-  if (next) next()
+-  else activeQueries = Math.max(0, activeQueries - 1)
++let queryCache: BoundedQueryCache<Row[]> | undefined
++function descriptiveQueryCache(): BoundedQueryCache<Row[]> {
++  return queryCache ??= new BoundedQueryCache<Row[]>({
++    ttlMs: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_TTL_MS', 60_000),
++    maxEntries: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_ENTRIES', 256),
++    maxBytes: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_BYTES', 32 * 1024 * 1024),
++    maxPending: positiveIntegerEnvironment('DATABRICKS_QUERY_CACHE_MAX_PENDING', 128),
++  }, undefined, event => recordRequestMetric(event === 'hit' ? 'cacheHits' : event === 'shared' ? 'cacheSharedLoads' : 'cacheMisses'))
+ }
+ 
+ function numberValue(value: string | null | undefined, fallback = 0): number {
+@@ -193,12 +184,12 @@ function requireDatabricksSource(): void {
+ /** Pin every descriptive fact read for this gateway process; activation requires a restart. */
+ export function descriptiveRelease(): Promise<DescriptiveRelease> {
+   requireDatabricksSource()
+-  if (!releasePromise) releasePromise = (async () => {
++  if (!releasePromise) releasePromise = withoutRequestCancellation(async () => {
+     activeRelease = await readDescriptiveRelease(descriptiveBinding())
+     const truth = activeRelease.original_itemized ? undefined : await readAnalyticalTruth(activeRelease)
+     if (truth) activeRelease = {...activeRelease, analytical_integrity: truth}
+     return activeRelease
+-  })().catch(error => { releasePromise = undefined; throw error })
++  }).catch(error => { releasePromise = undefined; throw error })
+   return releasePromise
+ }
+ 
+@@ -221,28 +212,16 @@ async function query(statement: string, rowLimit = 1000, parameters?: Diagnostic
+       ? `${financialTableSql(approval.serving_table)} VERSION AS OF ${approval.serving_version}`
+       : `${qualifiedTable(schema, table)} VERSION AS OF ${release.fact_delta_version}`)
+   }
+-  const cacheKey = `${rowLimit}:${statement}:${JSON.stringify(parameters || [])}`
+-  const cached = queryCache.get(cacheKey)
+-  if (cached && cached.expiresAt > Date.now()) return cached.rows
+-  const existing = queryLoads.get(cacheKey)
+-  if (existing) return existing
+-
+-  const load = (async () => {
+-    await acquireQuerySlot()
++  const cacheKey = JSON.stringify([currentFinancialScope(), activeRelease?.dataset_id, activeRelease?.policy_version,
++    activeRelease?.source_table, activeRelease?.fact_delta_version, rowLimit, statement, parameters || []])
++  return descriptiveQueryCache().getOrLoad(cacheKey, async signal => {
+     try {
+-      const rows = (await executeDatabricksStatement(statement, { rowLimit, parameters })).rows
+-      queryCache.set(cacheKey, { rows, expiresAt: Date.now() + QUERY_CACHE_TTL_MS })
+-      return rows
++      return (await executeDatabricksStatement(statement, { rowLimit, parameters, signal })).rows
+     } catch (error) {
+       const message = error instanceof Error ? error.message : 'Unknown Databricks error'
+       throw new DatabricksSourceUnavailableError(message)
+-    } finally {
+-      releaseQuerySlot()
+     }
+-  })().finally(() => queryLoads.delete(cacheKey))
+-
+-  queryLoads.set(cacheKey, load)
+-  return load
++  }, currentRequestSignal())
+ }
+ 
+ function databricksSource(rows: unknown, extra: Record<string, unknown> = {}) {
+@@ -756,7 +735,8 @@ export async function getDatabricksSalesHeatmap(category = 'All') {
+ // Failed loads are evicted; no local/offline substitute is used.
+ let catalogLoad: ReturnType<typeof loadDatabricksCatalog> | undefined
+ export async function getDatabricksSalesSectors(category = 'All') {
+-  catalogLoad ??= withFinancialScope('itemized',()=>loadDatabricksCatalog()).catch(error => { catalogLoad = undefined; throw error })
++  catalogLoad ??= withoutRequestCancellation(() => withFinancialScope('itemized',()=>loadDatabricksCatalog()))
++    .catch(error => { catalogLoad = undefined; throw error })
+   const data = await catalogLoad
+   const rows = data.rows.filter(row => category === 'All' || row.category === category)
+   return {...data, rows, coverage: {...data.coverage, category_scope: category,
+diff --git a/backend/src/descriptiveSource.ts b/backend/src/descriptiveSource.ts
+index f0ccb71..48b5d8b 100644
+--- a/backend/src/descriptiveSource.ts
++++ b/backend/src/descriptiveSource.ts
+@@ -3,6 +3,7 @@ import { readFinancialPublication, type FinancialPublication } from './financial
+ import type { AnalyticalTruth } from './analyticalTruth'
+ import {ORIGINAL_ITEMIZED_ADAPTER,readOriginalItemizedRelease,type OriginalItemizedSource} from './originalItemizedSource'
+ import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
++import {withoutRequestCancellation} from './requestContext'
+ 
+ export const CATALOG_POLICIES = new Set(['sales_restart_gold_v7_independent_catalog', 'sales_restart_gold_v8_isolated_source_rebuild'])
+ export const SOURCE_REBUILD_POLICY = 'sales_restart_gold_v8_isolated_source_rebuild'
+@@ -93,6 +94,6 @@ let researchPromise: Promise<DescriptiveRelease> | undefined
+ export function researchRelease() {
+   const configured = process.env.DATABRICKS_RESEARCH_FACT_VERSION?.trim() || undefined
+   if (configured !== undefined && !/^(0|[1-9][0-9]*)$/.test(configured)) return Promise.reject(new Error('Invalid research fact version'))
+-  researchPromise ??= readDescriptiveRelease({schema: 'medshield_gold', table: qualifiedTable('medshield_gold', 'sales_restart_fact_candidate'), version: configured === undefined ? undefined : Number(configured)}).catch(error => {researchPromise = undefined; throw error})
++  researchPromise ??= withoutRequestCancellation(()=>readDescriptiveRelease({schema: 'medshield_gold', table: qualifiedTable('medshield_gold', 'sales_restart_fact_candidate'), version: configured === undefined ? undefined : Number(configured)})).catch(error => {researchPromise = undefined; throw error})
+   return researchPromise
+ }
+diff --git a/backend/src/originalItemizedSource.ts b/backend/src/originalItemizedSource.ts
+index e4cc6a3..55f25ee 100644
+--- a/backend/src/originalItemizedSource.ts
++++ b/backend/src/originalItemizedSource.ts
+@@ -5,11 +5,12 @@ import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
+ import {currentFinancialScope, type FinancialScope} from './financialScope'
+ import {readContractReviewSource} from './contractReview'
+ import {decimalMicros} from './itemizedPreview'
++import {withoutRequestCancellation} from './requestContext'
+ 
+ let contractValidation:Promise<unknown>|undefined
+ export async function validateFinancialScope(scope=currentFinancialScope()) {
+   if(scope==='itemized') return
+-  contractValidation ??= validateCombinedFinancialSource().catch(error=>{contractValidation=undefined;throw error})
++  contractValidation ??= withoutRequestCancellation(()=>validateCombinedFinancialSource()).catch(error=>{contractValidation=undefined;throw error})
+   await contractValidation
+ }
+ 
+diff --git a/backend/src/server.ts b/backend/src/server.ts
+index 0973d84..c71ca82 100644
+--- a/backend/src/server.ts
++++ b/backend/src/server.ts
+@@ -76,6 +76,7 @@ import {
+   SupabaseServerSecretMissingError,
+ } from './supabaseIdentity'
+ import { SupabaseWarehouseError, supabaseWarehouseConfigured } from './supabaseWarehouse'
++import { requestContextMiddleware } from './requestContext'
+ 
+ function loadEnvironment(): void {
+   const candidates = [
+@@ -101,6 +102,7 @@ const authenticationMode = resolveAuthenticationMode()
+ 
+ const app = express()
+ const port = Number(process.env.PORT ?? '5000')
++app.use(requestContextMiddleware)
+ 
+ // C-2 fix: restrict CORS to known frontend origins instead of wildcard.
+ // Set CORS_ALLOWED_ORIGINS to a comma-separated list for production
+@@ -127,6 +129,7 @@ app.use(
+     },
+     credentials: true,
+     allowedHeaders: ['Content-Type', 'Authorization'],
++    exposedHeaders: ['X-Request-ID', 'Server-Timing'],
+   }),
+ )
+ app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
+diff --git a/backend/src/snapshot.ts b/backend/src/snapshot.ts
+index bb2e19e..41cac96 100644
+--- a/backend/src/snapshot.ts
++++ b/backend/src/snapshot.ts
+@@ -1,5 +1,6 @@
+ import {currentFinancialScope} from './financialScope'
+ import { loadDatabricksDashboardSnapshot } from './databricksDashboard'
++import { recordRequestMetric, withoutRequestCancellation } from './requestContext'
+ 
+ export interface DashboardSnapshot {
+   data_status: {
+@@ -42,15 +43,21 @@ const loads = new Map<string,Promise<DashboardSnapshot>>()
+ export async function loadSnapshot(): Promise<DashboardSnapshot> {
+   const scope=currentFinancialScope()
+   const cached=snapshots.get(scope)
+-  if(cached && cached.expiresAt>Date.now()) return cached.data
++  if(cached && cached.expiresAt>Date.now()) {
++    recordRequestMetric('cacheHits')
++    return cached.data
++  }
+   let pending=loads.get(scope)
+   if(!pending) {
+-    pending=loadDatabricksDashboardSnapshot().then(data=>{
++    recordRequestMetric('cacheMisses')
++    pending=withoutRequestCancellation(loadDatabricksDashboardSnapshot).then(data=>{
+       const snapshot=data as DashboardSnapshot
+       snapshots.set(scope,{data:snapshot,expiresAt:Date.now()+SNAPSHOT_CACHE_TTL_MS})
+       return snapshot
+     }).finally(()=>loads.delete(scope))
+     loads.set(scope,pending)
++  } else {
++    recordRequestMetric('cacheSharedLoads')
+   }
+   return pending
+ }
+diff --git a/backend/tests/financialScope.test.ts b/backend/tests/financialScope.test.ts
+index 50a94d5..0e5a38b 100644
+--- a/backend/tests/financialScope.test.ts
++++ b/backend/tests/financialScope.test.ts
+@@ -78,7 +78,8 @@ test('combined relation validates both immutable partitions, key uniqueness and
+ 
+ test('snapshot cache and in-flight loads are keyed by scope; failed load is evicted',async()=>{
+   let reads=0,fail=true
+-  const context=vm.createContext({exports:{},Date,Map,require:(name:string)=>name==='./financialScope'?{currentFinancialScope}:{loadDatabricksDashboardSnapshot:async()=>{
++  const requestContext = await import('../src/requestContext')
++  const context=vm.createContext({exports:{},Date,Map,require:(name:string)=>name==='./financialScope'?{currentFinancialScope}:name==='./requestContext'?requestContext:{loadDatabricksDashboardSnapshot:async()=>{
+     reads++;const scope=currentFinancialScope();await Promise.resolve()
+     if(scope==='contracts'&&fail) throw new Error('required source offline')
+     return {scope}
+diff --git a/docs/API.md b/docs/API.md
+index ffb383e..36dba53 100644
+--- a/docs/API.md
++++ b/docs/API.md
+@@ -1,5 +1,31 @@
+ # API Gateway
+ 
++## Request timing and Databricks execution limits
++
++The gateway generates an `X-Request-ID` for each request. JSON responses also
++include `Server-Timing` entries for elapsed application work, cumulative warehouse
++and queue time, statement submissions, and cache events. Parallel work contributes
++to cumulative time, so those entries can exceed application elapsed time. Response
++body transfer happens after these timings are captured. Approved CORS origins can
++read both headers.
++
++Databricks statements share a bounded FIFO queue within each gateway process.
++The statement budget starts before admission and covers submission, polling,
++response bodies and result chunks. The default budget is 60 seconds. An HTTP
++disconnect cancels work owned by that caller when the SQL is a conservatively
++recognized read. An explicit caller signal can end other local waits. A known
++running read receives a best-effort Databricks cancel request. Unknown statement
++IDs and uncertain SQL, including generic `WITH` statements, stay outside automatic
++remote cancellation. A cancel receipt acknowledges the request. Remote execution
++may take additional time to finish. See the [Databricks cancel contract](https://docs.databricks.com/api/statement-execution/v1/cancel-statement).
++
++Shared snapshot and source-validation promises use their own execution budget.
++The query cache detaches a cancelled consumer while other consumers continue to
++wait. Cache keys bind the financial scope and resolved query/source identity.
++Expired entries are pruned and failed or abandoned loads are excluded. Capacity
++and deadline errors follow the route's existing unavailable response contract.
++Configuration defaults are listed in [Setup](SETUP.md#gateway-execution-settings).
++
+ ## Delivery-area diagnostics — 2 November 2026
+ 
+ Authenticated, no-store GET `/api/sales/delivery-area-review` returns validated
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index ec4977a..d4b3f3f 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,32 @@
+ # MedShield Current State
+ 
++## Gateway and evaluation optimization — 5 November 2026
++
++The gateway now bounds statement execution, queued work and descriptive query
++caches. JSON timing headers expose where request time is spent. The dashboard
++updates affected summary panels. The offline unit evaluator reuses forecasts
++within each origin and lead. Its repeated local benchmark and the frontend DOM
++work benchmark show lower work with equivalent outputs. The live after profile
++was slower across the five measured routes and had three unavailable responses.
++Successful numerical fingerprints agree with the baseline. The profiles ran on
++different dates with varying upstream conditions. Details and scoped verification
++are in the [optimization evidence](../outputs/optimization_steps_20261102/README.md).
++Client review, business error limits and prospective model evaluation remain pending.
++
++## Client interpretation and bounded accuracy evidence — 2 November 2026
++
++The [new evidence packet](../outputs/client_model_evidence_20261102/README.md)
++adds plain-language PHP, ABC and confirmed-unit research readouts using the
++existing gateway values, plus a client comprehension rubric with unrun response
++fields. New offline studies retain all cases and preregistered comparisons:
++company mean6 point accuracy is unchanged and the new interval candidate fails;
++the ABC transition learner matches persistence; the unit median improves on
++mean6 but remains worse than seasonal naive on six/four targets. None qualifies
++as an overall accuracy solution or changes runtime source/model bindings.
++Independent numerical receipts and actual test results belong to that packet.
++Client understanding, business tolerances, successor-source/prospective evidence
++and model/publication acceptance remain with their named owners. Paper is unchanged.
++
+ ## Proposed SO5 local integrated acceptance complete — 2 November 2026
+ 
+ [Final integrated evidence](../outputs/so5_acceptance_20261102/README.md) binds one
+diff --git a/docs/SETUP.md b/docs/SETUP.md
+index bbf6bdd..8648cae 100644
+--- a/docs/SETUP.md
++++ b/docs/SETUP.md
+@@ -1,5 +1,26 @@
+ # MedShield Project Setup
+ 
++## Gateway execution settings
++
++Set these positive integer values in the backend environment before gateway
++startup. Defaults apply when values are absent or invalid.
++
++| Setting | Default | Controls |
++|---|---:|---|
++| `DATABRICKS_QUERY_CONCURRENCY` | 3 | Active statement operations per process |
++| `DATABRICKS_QUERY_MAX_QUEUED` | 100 | Waiting statement operations per process |
++| `DATABRICKS_QUERY_QUEUE_TIMEOUT_MS` | 30000 | Queue wait limit, subject to the statement budget |
++| `DATABRICKS_QUERY_CACHE_TTL_MS` | 60000 | Descriptive query result retention |
++| `DATABRICKS_QUERY_CACHE_MAX_ENTRIES` | 256 | Cached results per process |
++| `DATABRICKS_QUERY_CACHE_MAX_BYTES` | 33554432 | Serialized key and result byte budget |
++| `DATABRICKS_QUERY_CACHE_MAX_PENDING` | 128 | Distinct pending descriptive queries |
++
++Set `GATEWAY_REQUEST_METRICS=1` to emit one timing event per completed HTTP
++request. Events contain the generated request ID, method, route template,
++status, elapsed time and counters. Keep tokens, SQL, request bodies and query
++strings out of timing logs. [API timing details](API.md#request-timing-and-databricks-execution-limits)
++describe the response headers and cancellation ownership.
++
+ ## Main original itemized source — 27 October 2026
+ 
+ The ignored local gateway profile now selects
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 439a379..349a653 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,53 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Gateway and dashboard optimization — 5 November 2026
++
++From `backend/`, run `node --import tsx --test --test-concurrency=1
++tests/databricks-runtime.test.ts tests/query-cache.test.ts
++tests/request-context.test.ts tests/financialScope.test.ts tests/http-boundaries.test.ts`
++for queue, deadline, cancellation, cache and response boundaries. The [final
++gateway receipt](../outputs/optimization_steps_20261102/backend/verified.tap)
++also covers linked roles and source-matched analytical readers.
++
++The [optimization packet](../outputs/optimization_steps_20261102/README.md)
++records the repeated native output hub benchmark, actual local browser checks,
++isolated lifecycle fixtures, exact-parity offline profile and separate production
++build checks. To collect a fresh comparison, copy `profile-live.cjs` into a new
++directory directly under `outputs/` and pass `before` or `after` on the named
++local verification target. Treat end-to-end
++timings as descriptive when service state or upstream availability differs.
++
++## Model understanding and accuracy evidence — 2 November 2026
++
++The [current packet](../outputs/client_model_evidence_20261102/README.md) binds
++the three panel changes, new offline studies, original-line-ending patch,
++registered input/code identities and actual check results. From repository root:
++
++```powershell
++python -X utf8 -m unittest services.tests.test_company_accuracy_evidence services.tests.test_report_forecast_metrics -v
++python -X utf8 -m unittest services.tests.test_abc_accuracy_evidence services.tests.test_abc_protocol services.tests.test_abc_evaluation services.tests.test_abc_comparator_extension -v
++python -X utf8 -m unittest services.tests.test_unit_accuracy_evidence -v
++```
++
++From `frontend/`, run `npm run lint` and
++`node node_modules/typescript/bin/tsc --noEmit --incremental false`.
++The three synthetic explanation fixtures run with
++`node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --grep-invert live --workers=1 --trace=off --output=<new destination>`.
++For authenticated source-backed readouts, explicitly set
++`MEDSHIELD_MODEL_EVIDENCE_LIVE=1` and omit `--grep-invert live`. Native details
++keyboard checks, 320/390/824/1440px and 720 CSS-pixel desktop-reflow equivalent,
++real gateway metric parity, browser-only503/recovery and source invalidation
++remain separate from fixtures. A 720px viewport is not proof of native200% zoom;
++human screen-reader/client acceptance is also separate. Retain environment
++failures and only claim live checks that actually completed.
++
++Offline verifiers independently reconstruct company intervals/baselines, ABC
++fits/confusion metrics and all unit predictions/paired metrics. Their receipts
++do not prove fresh warehouse truth or future accuracy; use absent output paths
++where verifiers intentionally create receipts exclusively. A test pass does
++not rescue a failed model-selection guard. Never repeat execution into an
++existing registered study or change its protocol to obtain a favorable result.
++
+ ## Final proposed SO5 local acceptance — 2 November 2026
+ 
+ [Current integrated receipt](../outputs/so5_acceptance_20261102/README.md) combines
+diff --git a/frontend/e2e/dashboard-runtime-lifecycle.cjs b/frontend/e2e/dashboard-runtime-lifecycle.cjs
+index e6f3247..34e3d60 100644
+--- a/frontend/e2e/dashboard-runtime-lifecycle.cjs
++++ b/frontend/e2e/dashboard-runtime-lifecycle.cjs
+@@ -25,7 +25,7 @@ async function phase(source, name, early = false, pending = false, unavailable =
+     querySelector(selector) {return selector === '#sidebarLogoutBtn' ? button : null},
+     querySelectorAll(selector) {return selector === 'canvas' ? [canvas] : []}, innerHTML: ''}
+   const button = {addEventListener(type, listener) {liveListeners.add(listener)}, removeEventListener(type, listener) {liveListeners.delete(listener)}}
+-  const document = {createElement() {return {setAttribute() {}, remove() {styles.delete(this)}, style: {}}},
++  const document = {createElement() {return {children: [], append(...children) {this.children.push(...children)}, setAttribute() {}, remove() {styles.delete(this)}, style: {}}},
+     head: {appendChild(style) {styles.add(style)}},
+     getElementById(id) {return [...styles].find(style => style.id === id)},
+     body: {classList: {remove() {}}, dataset: {}}, querySelectorAll() {return []}}
+diff --git a/frontend/services/api/analytics-output-hub.ts b/frontend/services/api/analytics-output-hub.ts
+index 0101b22..a43b5b4 100644
+--- a/frontend/services/api/analytics-output-hub.ts
++++ b/frontend/services/api/analytics-output-hub.ts
+@@ -197,6 +197,8 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
+   let disposed = false
+   let frame = 0
+   const bindings: Array<{ hub: HTMLElement; dispose: () => void; refresh: () => void }> = []
++  const refreshByPage = new Map<HTMLElement, () => void>()
++  const pendingRefreshes = new Set<() => void>()
+   const visible = (element: HTMLElement | null): element is HTMLElement =>
+     Boolean(element?.isConnected && !element.closest('[hidden], [aria-hidden="true"]') && element.getClientRects().length)
+   const sourceReady = () => !disposed && root.dataset.sourceState === 'ready'
+@@ -338,18 +340,31 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
+     }
+     hub.addEventListener('click', click)
+     bindings.push({ hub, refresh, dispose: () => { hub.removeEventListener('click', click); hub.remove() } })
++    refreshByPage.set(page, refresh)
+   }
+-  const schedule = () => {
+-    if (disposed || frame) return
++  const schedule = (refresh?: () => void) => {
++    if (disposed) return
++    if (refresh) pendingRefreshes.add(refresh)
++    else bindings.forEach(binding => pendingRefreshes.add(binding.refresh))
++    if (frame) return
+     frame = window.requestAnimationFrame(() => {
+       frame = 0
+-      bindings.forEach(binding => binding.refresh())
++      const current = [...pendingRefreshes]
++      pendingRefreshes.clear()
++      current.forEach(update => update())
+     })
+   }
+   const observer = new MutationObserver(records => {
+-    if (records.some(record => !(record.target instanceof Element
+-      ? record.target.closest('.analytics-output-hub')
+-      : record.target.parentElement?.closest('.analytics-output-hub')))) schedule()
++    // Page-local findings and controls cannot change another page's companion.
++    // Source/root changes remain global; navigation dirties both departing and arriving pages.
++    for (const target of new Set(records.map(record => record.target))) {
++      const element = target instanceof Element ? target : target.parentElement
++      if (element?.closest('.analytics-output-hub')) continue
++      const page = element?.closest<HTMLElement>('.page')
++      const refresh = page ? refreshByPage.get(page) : undefined
++      schedule(refresh)
++      if (!refresh) return
++    }
+   })
+   observer.observe(root, {
+     subtree: true, childList: true, characterData: true, attributes: true,
+@@ -361,6 +376,8 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
+     disposed = true
+     observer.disconnect()
+     if (frame) window.cancelAnimationFrame(frame)
++    pendingRefreshes.clear()
++    refreshByPage.clear()
+     bindings.forEach(binding => binding.dispose())
+     style.remove()
+     if (installations.get(root) === dispose) installations.delete(root)

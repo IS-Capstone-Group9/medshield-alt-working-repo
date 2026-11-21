@@ -1,0 +1,46 @@
+{
+  "objective": "Trace the five largest routine-PHP mean_6 misses before choosing any new challenger.",
+  "owner": "Data Analyst accountable; documentation support applied in the same turn.",
+  "status": "diagnosis_complete_no_model_change",
+  "checked_at": "2026-11-18T16:06:28.355494+08:00",
+  "revision": "2a09df0e1a9d85445a9f842a410358ae15a9943e",
+  "review_mode": "implementer self-review with separate independent calculation",
+  "acceptance": {
+    "1_identity_and_cases": "PASS: fresh validated Gold Delta0; all 33 reference errors and top-five ranking match retained evidence.",
+    "2_contributions": "PASS: signed label/family/buyer and count/value identities reconcile to each miss; independent label/buyer/date/source checks pass.",
+    "3_verification": "PASS: 4,040 independent assertions; 3 focused unit tests. Initial Decimal residual and repair retained.",
+    "4_challenger_decision": "COMPLETE: no new model fitted; latest source ends September 2026 with zero unseen months. Missing issue-time order signal/accepted future outcomes and existing registered queue prevent a new supported promotion claim.",
+    "5_scope": "PASS: no warehouse write, source removal, target/denominator change, runtime/model activation, confidential-itemization request or business approval. Existing unrelated dirty work/services preserved."
+  },
+  "skills_applied": {
+    ".skills/analytics-frameworks.md": "same population, signed error reconciliation and causal/predictive limits",
+    ".skills/database-standards.md": "validated source grain and aggregate-only read",
+    ".skills/coding-standards.md": "small reproducible offline helpers",
+    ".skills/testing-standards.md": "independent expected values and meaningful zero/absence/offset probes",
+    ".skills/technology-stack.md": "offline analysis; no runtime fallback or training",
+    ".skills/security-standards.md": "no secrets/customer/reference identifiers retained",
+    ".skills/documentation-standards.md": "canonical evidence/limitation update"
+  },
+  "file_sha256": {
+    "outputs\\routine_error_diagnosis_20261118\\analysis-log.json": "fc18bbaf838a3524041b458f7ee483c186adb1ed77f225cc3fa0dd0175c3b0f1",
+    "outputs\\routine_error_diagnosis_20261118\\analyze.py": "e3e5b9233b873bf37d6ee76082413f3192c97b9e8f1a48a8f3b2f42bad1e95f3",
+    "outputs\\routine_error_diagnosis_20261118\\attempts.json": "2806d20e00a083eaf3ed3c05862b6d521f6a181d42b23f6b071ce68a6671617e",
+    "outputs\\routine_error_diagnosis_20261118\\capture.json": "d6a62eee9256d1e496f39b2e095d2252d382c6f9b00f5b5ad404ef6498224e56",
+    "outputs\\routine_error_diagnosis_20261118\\capture.ts": "83a39597c9168b9ef4b5ba01d8d08491e77a95965fbce84b7176e12f64c7c9fc",
+    "outputs\\routine_error_diagnosis_20261118\\five_misses.csv": "708792a6f7344af94d52479bd2224e5eedc926887352ab2d009457cb98bb2d25",
+    "outputs\\routine_error_diagnosis_20261118\\PROTOCOL.md": "89030a30068190b21bba56a98298e66753f459fcca9e6c8a066678874a907cae",
+    "outputs\\routine_error_diagnosis_20261118\\README.md": "8935723b6cab0f8227787d20fda0ca87da2d722912b865b49609667f5efd266d",
+    "outputs\\routine_error_diagnosis_20261118\\results.json": "2a3b3610ad47f153052a9621540749a064ad64cf9a0874037ab4d6e7a285409e",
+    "outputs\\routine_error_diagnosis_20261118\\test_analysis.py": "ee4683b7fa50706d093140b5b785c00ab7d732b1238d0838836b10b35c86c8ab",
+    "outputs\\routine_error_diagnosis_20261118\\verification.json": "81f396a6c47996ab17268c9722152ae54f6484a7697a4c3fdeb0ca9acc47ea01",
+    "outputs\\routine_error_diagnosis_20261118\\verify.py": "6bb6a85f896c2b42d11bd4c63391f047bf888a0ed222883a2e93e7883e799119",
+    "docs\\CURRENT_STATE.md": "bd49331658c050d91c2b999303396ca9e964c354550025ed9b90dfdc4726f278"
+  },
+  "limitations": [
+    "Source technical reconciliation is not completeness/source-owner approval.",
+    "Buyer labels are not accounts or delivery geography; candidate mappings are not verified identities.",
+    "No issue-time order/entry vintage; date concentration is not causal proof.",
+    "No WAPE reduction or new model validated; no untouched post-September months."
+  ],
+  "next_action": "Source steward/Sales review permissible timing/coverage; analyst/model owner registers an order-aware challenger only after same-scope issue-time data is available, evaluated on later untouched accepted months. Otherwise retain the registered queue."
+}

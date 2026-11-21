@@ -1,0 +1,116 @@
+TAP version 13
+# Subtest: regional PHP code upgrade, rollback and reapply preserve existing protected routes without external writes
+ok 1 - regional PHP code upgrade, rollback and reapply preserve existing protected routes without external writes
+  ---
+  duration_ms: 7013.1295
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+    # Subtest: identity outages fail closed with a distinct 503 code after bounded retries
+    ok 1 - identity outages fail closed with a distinct 503 code after bounded retries
+      ---
+      duration_ms: 1606.4569
+      ...
+    # Subtest: two transient resets recover through actual authentication middleware
+    ok 2 - two transient resets recover through actual authentication middleware
+      ---
+      duration_ms: 772.737
+      ...
+    # Subtest: absent: all protected routes reject before service side effects
+    ok 3 - absent: all protected routes reject before service side effects
+      ---
+      duration_ms: 113.1296
+      ...
+    # Subtest: invalid: all protected routes reject before service side effects
+    ok 4 - invalid: all protected routes reject before service side effects
+      ---
+      duration_ms: 80.2
+      ...
+    # Subtest: unlinked: all protected routes reject before service side effects
+    ok 5 - unlinked: all protected routes reject before service side effects
+      ---
+      duration_ms: 89.7694
+      ...
+    # Subtest: inactive: all protected routes reject before service side effects
+    ok 6 - inactive: all protected routes reject before service side effects
+      ---
+      duration_ms: 96.271
+      ...
+    # Subtest: reset: all protected routes reject before service side effects
+    ok 7 - reset: all protected routes reject before service side effects
+      ---
+      duration_ms: 75.9091
+      ...
+    # Subtest: admin: source boundaries, privileged operations, audit and disabled upload
+    ok 8 - admin: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 48.275
+      ...
+    # Subtest: manager: source boundaries, privileged operations, audit and disabled upload
+    ok 9 - manager: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 46.5652
+      ...
+    # Subtest: analyst: source boundaries, privileged operations, audit and disabled upload
+    ok 10 - analyst: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 45.4731
+      ...
+    # Subtest: viewer: source boundaries, privileged operations, audit and disabled upload
+    ok 11 - viewer: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 48.0049
+      ...
+    # Subtest: admin: research reads fail closed and dated inputs validate without external writes
+    ok 12 - admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 62.6102
+      ...
+    # Subtest: manager: research reads fail closed and dated inputs validate without external writes
+    ok 13 - manager: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 62.8493
+      ...
+    # Subtest: analyst: research reads fail closed and dated inputs validate without external writes
+    ok 14 - analyst: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 50.5106
+      ...
+    # Subtest: viewer: research reads fail closed and dated inputs validate without external writes
+    ok 15 - viewer: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 53.6645
+      ...
+    # Subtest: metadata_admin: research reads fail closed and dated inputs validate without external writes
+    ok 16 - metadata_admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 46.7722
+      ...
+    # Subtest: metadata admin claim cannot elevate linked viewer role
+    ok 17 - metadata admin claim cannot elevate linked viewer role
+      ---
+      duration_ms: 9.5191
+      ...
+    # Subtest: reset-exception endpoints still reject invalid and unlinked sessions
+    ok 18 - reset-exception endpoints still reject invalid and unlinked sessions
+      ---
+      duration_ms: 32.6601
+      ...
+    # Subtest: reset session can inspect itself and reach reset validation, then logout
+    ok 19 - reset session can inspect itself and reach reset validation, then logout
+      ---
+      duration_ms: 43.9155
+      ...
+    1..19
+ok 2 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 4805.9708
+  ...
+1..2
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13015.5914

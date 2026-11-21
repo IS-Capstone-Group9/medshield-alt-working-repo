@@ -1,0 +1,21 @@
+{
+  "observed_via": "CUA in-app browser 2, agent-created tab 4, localhost:3000, existing Admin",
+  "before_browser_access_disabled": {
+    "innerWidth": 1706,
+    "innerHeight": 960,
+    "documentScrollWidth": 1686,
+    "sourceState": "ready",
+    "ariaBusy": null,
+    "loadingOverlay": false,
+    "dashboardStyleOwners": 1,
+    "heading": "Recorded sales overview",
+    "captured_warn_error_logs": []
+  },
+  "limitations": "DOM observation only; no screenshot captured. Initial pending shell was observed, then source reached ready. After user continuation/workspace-context change CUA listTabs returned Local browser use is disabled in Work settings. No fallback/browser bypass or final source navigation/download/accessibility/physical network claim. No viewport override or visible browser settings changed this pass; tab lifecycle cleanup is unavailable while disabled. Prior packets retain earlier native screenshots/downloads only.",
+  "current_access": "still disabled after user reported enabling; further native checks/screenshot/download unavailable",
+  "date": "2026-10-31",
+  "subsequent_access_checks": [
+    "User reported enabling browser use; fresh CUA getState still returned browsers[] and Local browser use is disabled in Work settings.",
+    "A later recheck and a fresh CUA session reset/getState returned the same setting-level refusal. No browser/OS/alternate automation used to bypass it."
+  ]
+}

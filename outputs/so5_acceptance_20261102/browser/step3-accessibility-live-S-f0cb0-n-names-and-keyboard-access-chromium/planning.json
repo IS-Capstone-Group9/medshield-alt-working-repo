@@ -1,0 +1,23 @@
+[
+  {
+    "width": 1440,
+    "opened": 15,
+    "blank_inputs": 90,
+    "focus_steps": 20,
+    "violations": []
+  },
+  {
+    "width": 824,
+    "opened": 0,
+    "blank_inputs": 90,
+    "focus_steps": 20,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "opened": 0,
+    "blank_inputs": 90,
+    "focus_steps": 20,
+    "violations": []
+  }
+]

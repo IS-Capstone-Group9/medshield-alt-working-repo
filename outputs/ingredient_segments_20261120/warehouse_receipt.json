@@ -1,0 +1,9 @@
+{
+  "loaded_at": "2026-11-20T06:27:32.059Z",
+  "segment_rows": 227,
+  "check_rows": 7,
+  "table_w2_net": 172922410.1,
+  "live_view_w2_net": 172922410.1,
+  "rules_sha256": "769d5506aff82d97b85ba0f3aced9de279c9d19391cf92896391d2801fd9ec14",
+  "pass": true
+}

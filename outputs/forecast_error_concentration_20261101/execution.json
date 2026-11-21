@@ -1,0 +1,15 @@
+{
+  "review_mode": "self-review plus separate arithmetic recomputation",
+  "git_head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "dirty; unrelated changes preserved",
+  "code_sha256": {
+    "services/analytics_service/jobs/audit_forecast_error_concentration.py": "4d6ecb54aef6ad63c9c809797c759456c1d0e2eeb42fa5e748e3c088cca982f9",
+    "services/tests/test_forecast_error_concentration.py": "806c3151181e825c72617022e43e17b6654eda4fd1f29d06efeaf7fa95f12941"
+  },
+  "commands": [
+    "python services/analytics_service/jobs/audit_forecast_error_concentration.py",
+    "PYTHONPATH=services python -m unittest services.tests.test_forecast_error_concentration -v"
+  ],
+  "results": "3 tests pass;94 independent CSV checks pass;81 exact monthly net reconciliations;30 signed case reconciliations",
+  "cloud_writes": 0
+}

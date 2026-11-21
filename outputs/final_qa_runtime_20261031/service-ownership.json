@@ -1,0 +1,28 @@
+{
+  "time": "2026-10-31T10:38:46.8765781+08:00",
+  "processes": [
+    {
+      "ProcessId": 12412,
+      "ParentProcessId": 25612,
+      "CommandLine": "\"node\"   \"C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\node_modules\\.bin\\\\..\\tsx\\dist\\cli.mjs\" watch src/server.ts"
+    },
+    {
+      "ProcessId": 32300,
+      "ParentProcessId": 26120,
+      "CommandLine": "\"node\"   \"C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\.bin\\\\..\\next\\dist\\bin\\next\" dev"
+    },
+    {
+      "ProcessId": 31332,
+      "ParentProcessId": 32300,
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\next\\dist\\server\\lib\\start-server.js"
+    },
+    {
+      "ProcessId": 24516,
+      "ParentProcessId": 12412,
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" --require C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\node_modules\\tsx\\dist\\preflight.cjs --import file:///C:/Users/Adrian/projects/medshield-dss-migration-20261030/backend/node_modules/tsx/dist/loader.mjs src/server.ts"
+    }
+  ],
+  "listenerInspection": "Get-NetTCPConnection -LocalPort 3000,5000 -State Listen returned no matches; netstat reported CLOSED/FIN_WAIT_1 while subsequent HTTP probes returned200. OS TCP-state attribution is inconclusive; do not infer service failure or listener proof.",
+  "initialSealAttempt": "An over-strict two-listener assertion failed; corrected to observed process ownership and fresh HTTP evidence. Unrelated automation-runtime process details excluded.",
+  "note": "Read-only inspection of previously identified project service IDs; no project dev process stopped or restarted. No manage_task tool is available."
+}

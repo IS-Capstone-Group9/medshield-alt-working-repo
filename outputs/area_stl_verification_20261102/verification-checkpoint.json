@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-11-02T20:45:44.590553+08:00",
+  "source_sha256": {
+    "backend/src/server.ts": "96ae62ceea952d4a383baa842a056ed28b729fdfc4fdff7c46f8cc66d29b56f6",
+    "backend/src/regionalSalesReview.ts": "d2388b4799e15a17430d469af075f4e7a17ab915168364d4f7478dd6dbfebf86",
+    "backend/src/deliveryAreaReview.ts": "4b811d0bacc836496a9c4f4c108704e0a208693a0f6fcecd791fad0b8498b600",
+    "backend/src/deliveryAreaStl.ts": "1db5e9032982b7e1ae650f26072d678175996c1241da43a4f0823250bd41838e",
+    "frontend/services/api/delivery-area-panel.ts": "4065150169fac6e4232b64df4f4a014a2efba8ce42aea5a3e9dc4609e8ab584f",
+    "frontend/services/api/delivery-area-model.ts": "5fcc15df723124145560c8e47f8a35e1517685688eb49867ec64ae60c2d86684",
+    "frontend/hooks/use-dashboard-runtime.ts": "870b49161ea35ae512dce4168a2f923a2daf4bf460498f4782d074293010982f",
+    "backend/tests/deliveryAreaReview.test.ts": "87ca10ddb3dd36c62043cea6bcd7002156c08c84b73cbf1708e9c135a1db0887",
+    "frontend/e2e/delivery-area-live.spec.ts": "f2f1b0538551711bb086687006ecdd1fe5bd9286452b0336aad179642a16a41f"
+  },
+  "adopted_concurrent_updates": "Area export year/base/end metadata and source-owner test extensions preserved; latest snapshot checked by final targeted rerun."
+}

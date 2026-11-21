@@ -1,0 +1,13 @@
+{
+  "status": "PASS_OFFLINE_REGIONAL_ARITHMETIC",
+  "checks": 668,
+  "checked_at": "2026-10-30T22:03:12.345302+08:00",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "policy_version": "original_source_layers_v1_candidate_only",
+  "evidence_label": "Derived",
+  "tolerance_php": 1e-06,
+  "limitations": [
+    "Retained capture, no fresh Databricks query.",
+    "New strength API/UI publication and full WP1 acceptance remain unverified."
+  ]
+}

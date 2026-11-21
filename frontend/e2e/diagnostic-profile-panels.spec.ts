@@ -68,6 +68,9 @@ const fits = (page: Page) => expect.poll(() => page.evaluate(() => document.docu
 test('Sales Diagnostics shows the breakdowns and the yearly structure, and other pages wait their turn', async ({ page }) => {
   await mountDashboardHarness(page, responses())
   await openPage(page, 'revenue')
+  await expect(page.locator('#dxDiagnostics')).toBeHidden()
+  await expect(page.locator('#dpStructure')).toBeHidden()
+  await page.locator('#salesBreakdownDetails > summary').press('Enter')
   for (const id of ['dxDiagnostics', 'dpStructure']) await reveal(page, id)
   await expect(page.locator('#dxMargin')).toHaveText('70% → 50%')
   await expect(page.locator('#dxMix')).toHaveText('−15.0 pts')
@@ -93,6 +96,9 @@ test('Sales Diagnostics shows the breakdowns and the yearly structure, and other
 test('Products shows survival and the product-group profile as a description, not a rule', async ({ page }) => {
   await mountDashboardHarness(page, responses())
   await openPage(page, 'products')
+  // Planning evidence opens the full studies from one action.
+  await page.getByRole('button', { name: 'View planning studies' }).click()
+  await expect(page.locator('#familyAbc')).toBeVisible()
   // The Products page removes the reference markup's sample tables when it opens; gateway panels must survive that.
   for (const id of ['familyAbc', 'dxSurvival', 'dpProfile']) await reveal(page, id)
   await expect(page.locator('#dxSurvY2')).toHaveText('23.4%')
@@ -155,6 +161,8 @@ test('signed-in dashboard loads all five sections from the live gateway', async 
     ['forecast', ['#dxReadinessStatus'], ['#dxReadiness']],
   ] as const) {
     await openPage(page, nav)
+    if (nav === 'products') await page.locator('#productPatternsDetails > summary').press('Enter')
+    if (nav === 'revenue') await page.locator('#salesBreakdownDetails > summary').press('Enter')
     for (const section of sections) await reveal(page, section.slice(1))
     for (const status of statuses) await expect(page.locator(status)).toContainText('Live data', { timeout: 120000 })
     for (const section of sections) {

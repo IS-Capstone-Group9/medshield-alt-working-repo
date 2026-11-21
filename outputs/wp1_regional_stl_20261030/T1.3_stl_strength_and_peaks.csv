@@ -1,0 +1,4 @@
+dataset_id,policy_version,evidence_label,assumption_ids,region,start,end,months,trend_strength,seasonal_strength,reconstruction_error_php,peak_month,trough_month,seasonal_swing_php
+e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,Derived,D4,CALABARZON,2020-01,2026-09,81,0.033754372684375644,0.08340968146015038,1.1641532182693481e-10,10,05,261527.54642186387
+e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,Derived,D4,MIMAROPA,,,19,,,,,,
+e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,Derived,D4,BICOL,,,31,,,,,,

@@ -1,0 +1,29 @@
+{
+ "notes_scanned": 982,
+ "notes_changed": 138,
+ "notes_skipped": 0,
+ "links": {
+  "rewritten": 751,
+  "kept_old_only": 929
+ },
+ "reversible_notes": 138,
+ "new_links_resolving": 996,
+ "new_links_not_resolving": 0,
+ "notes_still_linking_old": 136,
+ "distinct_old_only_targets": 174,
+ "sample_old_only": [
+  ".github/dependabot.yml",
+  "lessons/REVIEW.md",
+  "outputs/accuracy_2026_assessment_20261022/README.md",
+  "outputs/adaptive_revenue_experiment_20261020/README.md",
+  "outputs/analytical_qa_20261020/QA_REPORT.md",
+  "outputs/analytical_readiness_20261017/README.md",
+  "outputs/analytics_completion_20261017/README.md",
+  "outputs/analytics_completion_20261024/README.md",
+  "outputs/analytics_external_audit_20261020/CLIENT_REVIEW.md",
+  "outputs/analytics_external_audit_20261020/README.md",
+  "outputs/analytics_finish_20261017/README.md",
+  "outputs/analytics_progress_20261017/README.md"
+ ],
+ "backup": "C:\\Users\\Adrian\\Documents\\Obsidian Vault\\MedShield\\history\\link-migration-20261106\\notes-before-link-migration.zip"
+}

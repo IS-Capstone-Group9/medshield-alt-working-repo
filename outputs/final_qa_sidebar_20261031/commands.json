@@ -1,0 +1,31 @@
+{
+  "time": "2026-10-31T12:26:58.144198+08:00",
+  "commands": [
+    {
+      "command": "CIM Win32_Process filtered node.exe next/tsx frontend/backend; excluding --eval",
+      "result": "Existing migration gateway/Next dev processes observed; no service mutations. manage_task unavailable."
+    },
+    {
+      "command": "python -X utf8 outputs/final_qa_sidebar_20261031/verify_evidence.py",
+      "attempt": 1,
+      "exit": 1,
+      "result": "Verifier self-output link missing before receipt generated; harness ordering failure retained."
+    },
+    {
+      "command": "python -X utf8 outputs/final_qa_sidebar_20261031/verify_evidence.py",
+      "attempt": 2,
+      "exit": 0,
+      "result": "226 consistency/preservation assertions;161 source and16 protected hashes unchanged. Native data are browser observations, not Python execution of UI."
+    },
+    {
+      "command": "git diff --check -- docs/CURRENT_STATE.md docs/TESTING.md docs/DEPLOYMENT.md docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md",
+      "exit": 1,
+      "result": "CRLF treated as trailing whitespace, including inherited changes; no formatting repair to unrelated content."
+    },
+    {
+      "command": "git -c core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol diff --check -- docs/CURRENT_STATE.md docs/TESTING.md docs/DEPLOYMENT.md docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md",
+      "exit": 0,
+      "result": "No actual whitespace errors in checked docs under CRLF-aware rule."
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-11-18T08:29:41.943Z",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "gold_controls": [
+      {
+        "period": "2017-01",
+        "eligible": 512,
+        "net_php": "2288688.880000"
+      },
+      {
+        "period": "2017-02",
+        "eligible": 454,
+        "net_php": "2478761.200000"
+      },
+      {
+        "period": "2017-03",
+        "eligible": 557,
+        "net_php": "2697198.470000"
+      },
+      {
+        "period": "2017-04",
+        "eligible": 352,
+        "net_php": "2655938.800000"
+      },
+      {
+        "period": "2017-09",
+        "eligible": 1,
+        "net_php": "480.000000"
+      },
+      {
+        "period": "2017-11",
+        "eligible": 9,
+        "net_php": "86200.000000"
+      },
+      {
+        "period": "2017-12",
+        "eligible": 1,
+        "net_php": "3900.000000"
+      },
+      {
+        "period": "2018-03",
+        "eligible": 416,
+        "net_php": "3457920.700000"
+      },
+      {
+        "period": "2018-04",
+        "eligible": 682,
+        "net_php": "6403396.280000"
+      },
+      {
+        "period": "2018-05",
+        "eligible": 634,
+        "net_php": "4591195.170000"
+      },
+      {
+        "period": "2018-06",
+        "eligible": 515,
+        "net_php": "4599086.640000"
+      },
+      {
+        "period": "2018-07",
+        "eligible": 587,
+        "net_php": "5034975.380000"
+      },
+      {
+        "period": "2018-08",
+        "eligible": 585,
+        "net_php": "4085611.820000"
+      },
+      {
+        "period": "2018-09",
+        "eligible": 684,
+        "net_php": "4066997.220000"
+      },
+      {
+        "period": "2018-10",
+        "eligible": 807,
+        "net_php": "7274326.830000"
+      },
+      {
+        "period": "2018-11",
+        "eligible": 845,
+        "net_php": "7571263.890000"
+      },
+      {
+        "period": "2018-12",
+        "eligible": 424,
+        "net_php": "4534917.340000"
+      },
+      {
+        "period": "2019-01",
+        "eligible": 737,
+        "net_php": "4459965.470000"
+      },
+      {
+        "period": "2019-02",
+        "eligible": 482,
+        "net_php": "5473644.670000"
+      },
+      {
+        "period": "2019-03",
+        "eligible": 521,
+        "net_php": "6995759.140000"
+      },
+      {
+        "period": "2019-04",
+        "eligible": 789,
+        "net_php": "9438917.290000"
+      },
+      {
+        "period": "2019-05",
+        "eligible": 643,
+        "net_php": "9568922.120000"
+      },
+      {
+        "period": "2019-06",
+        "eligible": 539,
+        "net_php": "6948030.480000"
+      },
+      {
+        "period": "2019-07",
+        "eligible": 639,
+        "net_php": "8694463.130000"
+      },
+      {
+        "period": "2019-08",
+        "eligible": 510,
+        "net_php": "5568251.580000"
+      },
+      {
+        "period": "2019-09",
+        "eligible": 541,
+        "net_php": "5394350.610000"
+      },
+      {
+        "period": "2020-01",
+        "eligible": 611,
+        "net_php": "7514695.050000"
+      },
+      {
+        "period": "2020-02",
+        "eligible": 458,
+        "net_php": "4691903.000000"
+      },
+      {
+        "period": "2020-03",
+        "eligible": 464,
+        "net_php": "6637589.080000"
+      },
+      {
+        "period": "2020-04",
+        "eligible": 207,
+        "net_php": "1525751.320000"
+      },
+      {
+        "period": "2020-05",
+        "eligible": 418,
+        "net_php": "10486809.300000"
+      },
+      {
+        "period": "2020-06",
+        "eligible": 330,
+        "net_php": "4471548.750000"
+      },
+      {
+        "period": "2020-07",
+        "eligible": 170,
+        "net_php": "1553987.810000"
+      },
+      {
+        "period": "2020-08",
+        "eligible": 267,
+        "net_php": "2983110.790000"
+      },
+      {
+        "period": "2020-09",
+        "eligible": 174,
+        "net_php": "2102633.270000"
+      },
+      {
+        "period": "2020-10",
+        "eligible": 421,
+        "net_php": "2469548.120000"
+      },
+      {
+        "period": "2020-11",
+        "eligible": 252,
+        "net_php": "4870933.120000"
+      },
+      {
+        "period": "2020-12",
+        "eligible": 196,
+        "net_php": "3771013.020000"
+      },
+      {
+        "period": "2021-01",
+        "eligible": 258,
+        "net_php": "5364380.250000"
+      },
+      {
+        "period": "2021-02",
+        "eligible": 209,
+        "net_php": "3682482.140000"
+      },
+      {
+        "period": "2021-03",
+        "eligible": 206,
+        "net_php": "2318360.720000"
+      },
+      {
+        "period": "2021-04",
+        "eligible": 258,
+        "net_php": "4928899.800000"
+      },
+      {
+        "period": "2021-05",
+        "eligible": 183,
+        "net_php": "2012916.830000"
+      },
+      {
+        "period": "2021-06",
+        "eligible": 252,
+        "net_php": "5225498.200000"
+      },
+      {
+        "period": "2021-07",
+        "eligible": 345,
+        "net_php": "9573660.330000"
+      },
+      {
+        "period": "2021-08",
+        "eligible": 305,
+        "net_php": "10533739.530000"
+      },
+      {
+        "period": "2021-09",
+        "eligible": 286,
+        "net_php": "8287059.600000"
+      },
+      {
+        "period": "2021-10",
+        "eligible": 381,
+        "net_php": "15279603.640000"
+      },
+      {
+        "period": "2021-11",
+        "eligible": 503,
+        "net_php": "6713804.040000"
+      },
+      {
+        "period": "2021-12",
+        "eligible": 215,
+        "net_php": "3939801.180000"
+      },
+      {
+        "period": "2022-01",
+        "eligible": 371,
+        "net_php": "5270833.750000"
+      },
+      {
+        "period": "2022-02",
+        "eligible": 452,
+        "net_php": "10568697.090000"
+      },
+      {
+        "period": "2022-03",
+        "eligible": 298,
+        "net_php": "5791537.630000"
+      },
+      {
+        "period": "2022-04",
+        "eligible": 313,
+        "net_php": "5638889.710000"
+      },
+      {
+        "period": "2022-05",
+        "eligible": 324,
+        "net_php": "3871579.020000"
+      },
+      {
+        "period": "2022-06",
+        "eligible": 489,
+        "net_php": "10350221.030000"
+      },
+      {
+        "period": "2022-07",
+        "eligible": 295,
+        "net_php": "3049922.430000"
+      },
+      {
+        "period": "2022-08",
+        "eligible": 194,
+        "net_php": "2138525.120000"
+      },
+      {
+        "period": "2022-09",
+        "eligible": 417,
+        "net_php": "6498970.540000"
+      },
+      {
+        "period": "2022-10",
+        "eligible": 295,
+        "net_php": "2788157.480000"
+      },
+      {
+        "period": "2022-11",
+        "eligible": 300,
+        "net_php": "3642191.630000"
+      },
+      {
+        "period": "2022-12",
+        "eligible": 222,
+        "net_php": "3625464.610000"
+      },
+      {
+        "period": "2023-01",
+        "eligible": 423,
+        "net_php": "7844551.200000"
+      },
+      {
+        "period": "2023-02",
+        "eligible": 753,
+        "net_php": "13794078.180000"
+      },
+      {
+        "period": "2023-03",
+        "eligible": 357,
+        "net_php": "2344746.440000"
+      },
+      {
+        "period": "2023-04",
+        "eligible": 213,
+        "net_php": "1559602.950000"
+      },
+      {
+        "period": "2023-05",
+        "eligible": 624,
+        "net_php": "14537368.300000"
+      },
+      {
+        "period": "2023-06",
+        "eligible": 793,
+        "net_php": "6910935.230000"
+      },
+      {
+        "period": "2023-07",
+        "eligible": 278,
+        "net_php": "2337078.500000"
+      },
+      {
+        "period": "2023-08",
+        "eligible": 348,
+        "net_php": "2588026.900000"
+      },
+      {
+        "period": "2023-09",
+        "eligible": 235,
+        "net_php": "5029660.600000"
+      },
+      {
+        "period": "2023-10",
+        "eligible": 243,
+        "net_php": "2411760.400000"
+      },
+      {
+        "period": "2023-11",
+        "eligible": 245,
+        "net_php": "1975407.650000"
+      },
+      {
+        "period": "2023-12",
+        "eligible": 153,
+        "net_php": "895750.500000"
+      },
+      {
+        "period": "2024-01",
+        "eligible": 271,
+        "net_php": "2124201.870000"
+      },
+      {
+        "period": "2024-02",
+        "eligible": 167,
+        "net_php": "1079764.410000"
+      },
+      {
+        "period": "2024-03",
+        "eligible": 371,
+        "net_php": "2060009.790000"
+      },
+      {
+        "period": "2024-04",
+        "eligible": 179,
+        "net_php": "1929517.020000"
+      },
+      {
+        "period": "2024-05",
+        "eligible": 232,
+        "net_php": "1848212.320000"
+      },
+      {
+        "period": "2024-06",
+        "eligible": 234,
+        "net_php": "6172208.160000"
+      },
+      {
+        "period": "2024-07",
+        "eligible": 247,
+        "net_php": "2519509.110000"
+      },
+      {
+        "period": "2024-08",
+        "eligible": 248,
+        "net_php": "2735618.080000"
+      },
+      {
+        "period": "2024-09",
+        "eligible": 196,
+        "net_php": "1935311.570000"
+      },
+      {
+        "period": "2024-10",
+        "eligible": 228,
+        "net_php": "1405131.230000"
+      },
+      {
+        "period": "2024-11",
+        "eligible": 159,
+        "net_php": "1088480.000000"
+      },
+      {
+        "period": "2024-12",
+        "eligible": 175,
+        "net_php": "3570738.160000"
+      },
+      {
+        "period": "2025-01",
+        "eligible": 215,
+        "net_php": "2737512.180000"
+      },
+      {
+        "period": "2025-02",
+        "eligible": 329,
+        "net_php": "8895702.320000"
+      },
+      {
+        "period": "2025-03",
+        "eligible": 231,
+        "net_php": "1982968.500000"
+      },
+      {
+        "period": "2025-04",
+        "eligible": 186,
+        "net_php": "4439483.870000"
+      },
+      {
+        "period": "2025-05",
+        "eligible": 186,
+        "net_php": "7999318.650000"
+      },
+      {
+        "period": "2025-06",
+        "eligible": 473,
+        "net_php": "12502958.230000"
+      },
+      {
+        "period": "2025-07",
+        "eligible": 216,
+        "net_php": "3400386.810000"
+      },
+      {
+        "period": "2025-08",
+        "eligible": 209,
+        "net_php": "6359262.810000"
+      },
+      {
+        "period": "2025-09",
+        "eligible": 477,
+        "net_php": "16182279.770000"
+      },
+      {
+        "period": "2025-10",
+        "eligible": 289,
+        "net_php": "7489003.910000"
+      },
+      {
+        "period": "2025-11",
+        "eligible": 314,
+        "net_php": "6207648.450000"
+      },
+      {
+        "period": "2025-12",
+        "eligible": 662,
+        "net_php": "10373872.750000"
+      },
+      {
+        "period": "2026-01",
+        "eligible": 167,
+        "net_php": "2580952.710000"
+      },
+      {
+        "period": "2026-02",
+        "eligible": 414,
+        "net_php": "17872095.250000"
+      },
+      {
+        "period": "2026-03",
+        "eligible": 293,
+        "net_php": "8597855.260000"
+      },
+      {
+        "period": "2026-04",
+        "eligible": 354,
+        "net_php": "19158821.440000"
+      },
+      {
+        "period": "2026-05",
+        "eligible": 252,
+        "net_php": "9815789.610000"
+      },
+      {
+        "period": "2026-06",
+        "eligible": 443,
+        "net_php": "15028453.900000"
+      },
+      {
+        "period": "2026-07",
+        "eligible": 403,
+        "net_php": "24686328.780000"
+      },
+      {
+        "period": "2026-08",
+        "eligible": 377,
+        "net_php": "16404726.910000"
+      },
+      {
+        "period": "2026-09",
+        "eligible": 619,
+        "net_php": "26054378.810000"
+      }
+    ],
+    "controls_artifact": "outputs/forecast_accuracy_study_20261107/live_monthly.json",
+    "latest_month": "2026-09",
+    "external_scope": "Historical provider/mapping vintages from source studies; not freshly revalidated live external joins."
+  },
+  "binding": {
+    "table": "workspace.medshield_warehouse.reference_research_outcomes_e06c9bb9d7beec7b_candidate",
+    "version": 0,
+    "payload_sha256": "e06c9bb9d7beec7b5c74abed0a47bfffade569dfd38d5e4891b9c3ad89fc5c9b",
+    "current_gold_reconciled": true
+  },
+  "checked": [
+    {
+      "id": "split_total",
+      "evidence_rows": 12,
+      "comparison_rows": 3,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "day15",
+      "evidence_rows": 3,
+      "comparison_rows": 3,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "signals",
+      "evidence_rows": 12,
+      "comparison_rows": 12,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "category_link",
+      "evidence_rows": 64,
+      "comparison_rows": 8,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "surge_alerts",
+      "evidence_rows": 8,
+      "comparison_rows": 8,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "weather_ranges",
+      "evidence_rows": 62,
+      "comparison_rows": 5,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "typhoon_disruption",
+      "evidence_rows": 25,
+      "comparison_rows": 25,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "segment_chance",
+      "evidence_rows": 3,
+      "comparison_rows": 3,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "product_survival",
+      "evidence_rows": 3,
+      "comparison_rows": 3,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "readiness_reserve",
+      "evidence_rows": 8,
+      "comparison_rows": 8,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    }
+  ],
+  "viewport_widths": [
+    1440,
+    390
+  ],
+  "new_fits": 0,
+  "forecast_approved": false
+}

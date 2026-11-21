@@ -1,0 +1,505 @@
+--- before/frontend\e2e\dashboard-runtime-lifecycle.cjs
++++ current/frontend\e2e\dashboard-runtime-lifecycle.cjs
+@@ -12,12 +12,16 @@
+ const hash = text => crypto.createHash('sha256').update(text).digest('hex')
+ const tick = () => new Promise(resolve => setImmediate(resolve))
+ 
+-async function phase(source, name, early = false, pending = false, unavailable = false) {
++async function phase(source, name, early = false, pending = false, unavailable = false, sourceEvent = '') {
+   const effects = [], styles = new Set(), liveListeners = new Set(), installed = [], disposed = []
++  const rootListeners = new Map()
+   let requestResets = 0
+-  let resolveLoad, load = pending ? new Promise(resolve => { resolveLoad = resolve }) : unavailable ? Promise.reject(new Error('isolated source unavailable')) : Promise.resolve()
++  let resolveLoad, load = pending ? new Promise(resolve => { resolveLoad = resolve }) : unavailable ? Promise.reject(new Error('isolated source unavailable')) : Promise.resolve(sourceEvent ? false : true)
+   const canvas = {}, chart = {destroyed: false, destroy() {this.destroyed = true}}
+   const root = {dataset: {}, style: {}, setAttribute() {}, removeAttribute() {}, appendChild() {},
++    addEventListener(type, listener) {rootListeners.set(type,listener);liveListeners.add(listener)},
++    removeEventListener(type, listener) {rootListeners.delete(type);liveListeners.delete(listener)},
++    dispatchEvent(event) {rootListeners.get(event.type)?.(event)},
+     querySelector(selector) {return selector === '#sidebarLogoutBtn' ? button : null},
+     querySelectorAll(selector) {return selector === 'canvas' ? [canvas] : []}, innerHTML: ''}
+   const button = {addEventListener(type, listener) {liveListeners.add(listener)}, removeEventListener(type, listener) {liveListeners.delete(listener)}}
+@@ -56,8 +60,16 @@
+     assert.equal(styles.size, 1, name + ': exactly one style owner')
+     if (pending) {cleanup(); resolveLoad(); await tick(); assert.equal(root.dataset.sourceState, 'loading', name + ': late source response cannot mark disposed root ready')}
+     else {
+-      assert.equal(root.dataset.sourceState, unavailable ? 'unavailable' : 'ready')
+-      if (unavailable) assert.equal(chart.destroyed, true, name + ': unavailable replacement destroys charts before removing canvases')
++      if (sourceEvent) {
++        assert.equal(root.dataset.sourceState, 'loading', name + ': old false completion cannot report ready')
++        root.dispatchEvent({type: 'medshield:' + sourceEvent, detail: new Error('synthetic replacement failure')})
++        if (sourceEvent === 'source-ready') {
++          root.dispatchEvent({type: 'medshield:source-ready'})
++          assert.equal(installed.filter(key => key === 'installStlPanel').length, 1, 'ready event and completion cannot install STL twice')
++        }
++      }
++      assert.equal(root.dataset.sourceState, unavailable || sourceEvent === 'source-error' ? 'unavailable' : 'ready')
++      if (unavailable || sourceEvent === 'source-error') assert.equal(chart.destroyed, true, name + ': unavailable replacement destroys charts before removing canvases')
+       cleanup()
+     }
+   }
+@@ -87,6 +99,8 @@
+   results.push(await phase(current, 'dispose-before-frame', true))
+   results.push(await phase(current, 'dispose-pending-source', false, true))
+   results.push(await phase(current, 'source-unavailable', false, false, true))
++  results.push(await phase(current, 'replacement-source-ready', false, false, false, 'source-ready'))
++  results.push(await phase(current, 'replacement-source-unavailable', false, false, false, 'source-error'))
+   const report = {status: 'PASS_ISOLATED_HOOK_LIFECYCLE', prior_head: cp.execFileSync('git', ['rev-parse', 'HEAD'], {cwd: rootPath, encoding: 'utf8'}).trim(), results,
+     scope: 'actual hook; modeled React, DOM, engine/network and panel dependencies; not native/Next artifact/hosted rollback or network abort proof'}
+   if (process.argv[2]) fs.writeFileSync(path.resolve(process.argv[2]), JSON.stringify(report, null, 2) + '\n')
+--- before/frontend\hooks\use-dashboard-runtime.ts
++++ current/frontend\hooks\use-dashboard-runtime.ts
+@@ -83,7 +83,7 @@
+     resetDashboardDeferredLoads()
+ 
+     const showDatabricksUnavailable = (error?: unknown) => {
+-      if (disposed) return
++      if (disposed || root.dataset.sourceState === 'unavailable') return
+       const authenticationUnavailable = error instanceof ApiRequestError && error.code === 'AUTHENTICATION_UNAVAILABLE'
+       root.dataset.sourceState = 'unavailable'
+       root.removeAttribute('aria-busy')
+@@ -166,16 +166,27 @@
+         disposePlanningDrafts = installPlanningDrafts(root)
+         disposeOperatingInputs = installOperatingInputReview(root,body=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),body=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}))
+ 
++        let sourceReady = false
++        const markSourceReady = () => {
++          if (disposed || sourceReady) return
++          sourceReady = true
++          root.dataset.sourceState = 'ready'
++          root.removeAttribute('aria-busy')
++          root.style.visibility = 'visible'
++          loadingOverlay.remove()
++          disposeStl = installStlPanel(root)
++        }
++        // A financial-scope refresh may replace the initial request. Only the
++        // successful publication for this root can finish its loading shell.
++        const sourceError = (event: Event) => showDatabricksUnavailable((event as CustomEvent<unknown>).detail)
++        root.addEventListener('medshield:source-error', sourceError)
++        activeListeners.push({ target: root, type: 'medshield:source-error', listener: sourceError })
++        root.addEventListener('medshield:source-ready', markSourceReady)
++        activeListeners.push({ target: root, type: 'medshield:source-ready', listener: markSourceReady })
+         void refreshDashboardFromGateway()
+-          .then(() => {
++          .then((applied) => { if (applied !== false) markSourceReady() })
++          .catch((error) => {
+             if (disposed) return
+-            root.dataset.sourceState = 'ready'
+-            root.removeAttribute('aria-busy')
+-            root.style.visibility = 'visible'
+-            loadingOverlay.remove()
+-            disposeStl = installStlPanel(root)
+-          })
+-          .catch((error) => {
+             if (error instanceof ApiRequestError) console.warn('Dashboard request unavailable:', error.message)
+             else console.error('Live Databricks dashboard load failed:', error)
+             showDatabricksUnavailable(error)
+--- before/frontend\services\api\dashboard-enhancement-listeners.ts
++++ current/frontend\services\api\dashboard-enhancement-listeners.ts
+@@ -213,8 +213,8 @@
+     salesState.requestRevision=(salesState.requestRevision||0)+1
+     setSalesViewError(root,'Loading selected financial scope…')
+     try {
+-      await refreshDashboardFromGateway()
+-      if(!financialSelectionIsCurrent(selection)) return
++      const applied = await refreshDashboardFromGateway()
++      if(applied === false || !financialSelectionIsCurrent(selection)) return
+       pages.forEach(page=>{page.style.visibility='';page.removeAttribute('aria-busy')})
+       updateSalesScopeStatus(root,(selection.scope==='combined_unreconciled'
+         ?'Unreconciled arithmetic sum of itemized and contract entries. Overlap and additivity are unverified; this is not confirmed company sales. '
+--- before/frontend\services\api\dashboard-interactions.ts
++++ current/frontend\services\api\dashboard-interactions.ts
+@@ -17,45 +17,66 @@
+ import { publishedForecastEvidence } from './published-forecast-adapter'
+ import { installDashboardHelp } from './dashboard-help'
+ 
++// These controllers belong to this dashboard runtime, never to the shared API
++// client. Replacing one family must not cancel a different panel's transport.
++type DashboardRequestFamily = 'heatmap' | 'sectors' | 'forecast' | 'research' | 'regression' | 'source'
++const dashboardRequestControllers = new Map<DashboardRequestFamily, AbortController>()
++function beginDashboardRequest(family: DashboardRequestFamily) {
++  dashboardRequestControllers.get(family)?.abort()
++  const controller = new AbortController()
++  dashboardRequestControllers.set(family, controller)
++  return controller
++}
++function finishDashboardRequest(family: DashboardRequestFamily, controller: AbortController) {
++  if (dashboardRequestControllers.get(family) === controller) dashboardRequestControllers.delete(family)
++}
++
+ let heatmapRequest = 0
+ export async function refreshSalesHeatmap(): Promise<boolean> {
+   const request = ++heatmapRequest
++  const controller = beginDashboardRequest('heatmap')
+   const apply = (window as any).setSalesHeatmapData
+-  if (typeof apply !== 'function') return false
++  if (typeof apply !== 'function') { finishDashboardRequest('heatmap', controller); return false }
+   apply(null, 'Loading product-level quantities…')
+   try {
+-    const data = await getJson('/api/sales/heatmap')
++    const data = await getJson('/api/sales/heatmap', { signal: controller.signal })
+     if (request !== heatmapRequest || (window as any).setSalesHeatmapData !== apply) return false
+     apply(data)
+     return true
+   } catch {
+-    if (request === heatmapRequest) apply(null, 'Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.')
+-    return false
++    if (request === heatmapRequest && (window as any).setSalesHeatmapData === apply) apply(null, 'Product quantities unavailable from Databricks Gold; no local or demonstration quantities were substituted.')
++    return false
++  } finally {
++    finishDashboardRequest('heatmap', controller)
+   }
+ }
+ 
+ let sectorRequest = 0
+ export async function refreshSalesSectors(): Promise<boolean> {
+   const request = ++sectorRequest
++  const controller = beginDashboardRequest('sectors')
+   const apply = (window as any).setSalesSectorsData
+-  if (typeof apply !== 'function') return false
++  if (typeof apply !== 'function') { finishDashboardRequest('sectors', controller); return false }
+   apply(null, 'Loading buyer-sector analysis…')
+   try {
+-    const data = await getJson('/api/sales/sectors')
++    const data = await getJson('/api/sales/sectors', { signal: controller.signal })
+     if (request !== sectorRequest || (window as any).setSalesSectorsData !== apply) return false
+     apply(data)
+     return true
+   } catch {
+-    if (request === sectorRequest) apply(null, 'Buyer-sector analysis unavailable from Databricks Gold; no local or demonstration classifications were substituted.')
+-    return false
++    if (request === sectorRequest && (window as any).setSalesSectorsData === apply) apply(null, 'Buyer-sector analysis unavailable from Databricks Gold; no local or demonstration classifications were substituted.')
++    return false
++  } finally {
++    finishDashboardRequest('sectors', controller)
+   }
+ }
+ 
+ let forecastRequest = 0
+ export async function refreshForecastValidation(): Promise<boolean> {
+   const request = ++forecastRequest
++  const controller = beginDashboardRequest('forecast')
+   const apply = (window as any).setForecastValidationData
+-  if (typeof apply !== 'function') return false
++  if (typeof apply !== 'function') { finishDashboardRequest('forecast', controller); return false }
+   const value = (id: string) => (document.getElementById(id) as HTMLSelectElement | null)?.value ?? ''
+   const params = new URLSearchParams({ sector: value('forecastSector') || 'Unknown', product: value('forecastProduct'), metric: value('forecastMetric') || 'revenue' })
+   apply(null, 'Loading source-backed forecast evidence…')
+@@ -63,7 +84,7 @@
+     let publicationNote = ''
+     if (params.get('sector') === 'All' && !params.get('product') && params.get('metric') === 'revenue') {
+       try {
+-        const release: any = await getJson('/api/forecasts?schema_version=2&horizon=12')
++        const release: any = await getJson('/api/forecasts?schema_version=2&horizon=12', { signal: controller.signal })
+         const evidence = publishedForecastEvidence(release)
+         if (evidence) {
+           if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
+@@ -71,9 +92,13 @@
+           return true
+         }
+         publicationNote = release.reason || 'No published model release.'
+-      } catch { publicationNote = 'Published model storage is unavailable; the following is separately computed retrospective benchmark evidence.' }
+-    }
+-    const data = await getJson(`/api/sales/forecast-validation?${params}`)
++      } catch {
++        if (controller.signal.aborted) return false
++        publicationNote = 'Published model storage is unavailable; the following is separately computed retrospective benchmark evidence.'
++      }
++    }
++    if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
++    const data = await getJson(`/api/sales/forecast-validation?${params}`, { signal: controller.signal })
+     if (publicationNote && data && typeof data === 'object') (data as any).limitations = [...((data as any).limitations || []), publicationNote]
+     if (request !== forecastRequest || (window as any).setForecastValidationData !== apply) return false
+     apply(data)
+@@ -81,6 +106,8 @@
+   } catch {
+     if (request === forecastRequest && (window as any).setForecastValidationData === apply) apply(null, 'Forecast evidence unavailable from Databricks Gold for the selected scope; no example forecasts were substituted.')
+     return false
++  } finally {
++    finishDashboardRequest('forecast', controller)
+   }
+ }
+ 
+@@ -89,14 +116,15 @@
+ 
+ export async function refreshPredictiveResearch(runId?: string): Promise<boolean> {
+   const request = ++predictiveResearchRequest
++  const controller = beginDashboardRequest('research')
+   const apply = (window as any).setPredictiveResearchData
+-  if (typeof apply !== 'function') return false
++  if (typeof apply !== 'function') { finishDashboardRequest('research', controller); return false }
+   const selected = runId ?? (document.getElementById('researchRun') as HTMLSelectElement | null)?.value ?? ''
+   const params = new URLSearchParams()
+   if (selected) params.set('run_id', selected)
+   apply(null, 'Loading stored research evidence from Databricks Gold…')
+   try {
+-    const data = await getJson(`/api/sales/predictive-research${params.size ? `?${params}` : ''}`)
++    const data = await getJson(`/api/sales/predictive-research${params.size ? `?${params}` : ''}`, { signal: controller.signal })
+     if (request !== predictiveResearchRequest || (window as any).setPredictiveResearchData !== apply) return false
+     apply(data)
+     return true
+@@ -105,13 +133,16 @@
+       apply(null, 'Stored research evidence unavailable from Databricks Gold; no local model results substituted.')
+     }
+     return false
++  } finally {
++    finishDashboardRequest('research', controller)
+   }
+ }
+ 
+ export async function refreshExternalRegression(): Promise<boolean> {
+   const request = ++regressionRequest
++  const controller = beginDashboardRequest('regression')
+   const apply = (window as any).setExternalRegressionData
+-  if (typeof apply !== 'function') return false
++  if (typeof apply !== 'function') { finishDashboardRequest('regression', controller); return false }
+   const fields: Record<string, string> = { sector: 'regSector', territory: 'regTerritory', product: 'regProduct', metric: 'regMetric', mode: 'regMode', provider: 'regProvider', disease: 'regDisease', lag: 'regLag', rainfall_lag: 'regRainLag' }
+   const params = new URLSearchParams()
+   for (const [key, id] of Object.entries(fields)) {
+@@ -120,13 +151,15 @@
+   }
+   apply(null, 'Loading matched sales and external evidence…')
+   try {
+-    const data = await getJson(`/api/sales/external-regression?${params}`)
++    const data = await getJson(`/api/sales/external-regression?${params}`, { signal: controller.signal })
+     if (request !== regressionRequest || (window as any).setExternalRegressionData !== apply) return false
+     apply(data)
+     return true
+   } catch {
+     if (request === regressionRequest && (window as any).setExternalRegressionData === apply) apply(null, 'Regression evidence unavailable from Databricks Gold for the selected scope; no demonstration results were substituted.')
+     return false
++  } finally {
++    finishDashboardRequest('regression', controller)
+   }
+ }
+ 
+@@ -215,6 +248,8 @@
+   planningLoadController = null
+   cancelPlanningSolve()
+   ++dashboardRequestRevision
++  for (const controller of dashboardRequestControllers.values()) controller.abort()
++  dashboardRequestControllers.clear()
+ }
+ 
+ export function refreshDashboardModulesForPage(pageName: string): Promise<boolean> {
+@@ -245,51 +280,64 @@
+ let dashboardRequestRevision=0
+ export async function refreshDashboardFromGateway() {
+   const request=++dashboardRequestRevision
++  const controller=beginDashboardRequest('source')
+   const selection=financialScopeSelection()
+   const applyDatasetPatch = (window as any).applyDatasetPatch
+   if (typeof applyDatasetPatch !== 'function') {
++    finishDashboardRequest('source', controller)
+     throw new Error('Dashboard live-data adapter is unavailable')
+   }
+ 
+-  const data=await loadDashboardData(selection.scope)
+-  if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)) return
+-  const sectors=data.financialSectors
+-  if (!data.dataStatus?.release || !Object.keys(data.dataStatus.release).every(key=>JSON.stringify(sectors.source?.release?.[key])===JSON.stringify((data.dataStatus!.release as any)[key]))) {
+-    throw new Error('Buyer-sector and dashboard source releases differ. Reload before comparing.')
+-  }
+-  ;(window as any).setOverviewSectorData(sectors)
+-  const root = document.querySelector<HTMLElement>('.medshield-root')
+-  if (root) {
+-    updateDashboardProvenance(root, data.dataStatus, data.yearSummary.map((row) => row.year))
+-    const currency = new Intl.NumberFormat('en-PH', {
+-      style: 'currency',
+-      currency: 'PHP',
+-      notation: 'compact',
+-      maximumFractionDigits: 1,
++  try {
++    const data=await loadDashboardData(selection.scope, { signal: controller.signal })
++    if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)||(window as any).applyDatasetPatch!==applyDatasetPatch) return false
++    const sectors=data.financialSectors
++    if (!data.dataStatus?.release || !Object.keys(data.dataStatus.release).every(key=>JSON.stringify(sectors.source?.release?.[key])===JSON.stringify((data.dataStatus!.release as any)[key]))) {
++      throw new Error('Buyer-sector and dashboard source releases differ. Reload before comparing.')
++    }
++    ;(window as any).setOverviewSectorData(sectors)
++    const root = document.querySelector<HTMLElement>('.medshield-root')
++    if (root) {
++      updateDashboardProvenance(root, data.dataStatus, data.yearSummary.map((row) => row.year))
++      const currency = new Intl.NumberFormat('en-PH', {
++        style: 'currency',
++        currency: 'PHP',
++        notation: 'compact',
++        maximumFractionDigits: 1,
++      })
++      const integer = new Intl.NumberFormat('en-PH', { maximumFractionDigits: 0 })
++      const metrics: Record<string, string> = {
++        kpiOverviewTotalRevenue: data.summary.total_revenue == null ? 'Unavailable' : currency.format(data.summary.total_revenue),
++        kpiOverviewGrossProfit: data.summary.total_income == null ? 'Unavailable' : currency.format(data.summary.total_income),
++        kpiOverviewTransactions: integer.format(data.summary.total_transactions),
++        kpiOverviewGrossMargin: data.summary.avg_margin == null
++          ? 'Unavailable'
++          : `${data.summary.avg_margin.toFixed(2)}%`,
++      }
++      for (const [id, value] of Object.entries(metrics)) {
++        const element = root.querySelector<HTMLElement>(`#${id}`)
++        if (element) element.textContent = value
++      }
++    }
++    applyDatasetPatch({
++      release: data.dataStatus?.release,
++      monthly: data.monthly,
++      by_area: data.byArea,
++      top_products: data.products,
++      year_summary: data.yearSummary,
++      seasonality: data.seasonality,
+     })
+-    const integer = new Intl.NumberFormat('en-PH', { maximumFractionDigits: 0 })
+-    const metrics: Record<string, string> = {
+-      kpiOverviewTotalRevenue: data.summary.total_revenue == null ? 'Unavailable' : currency.format(data.summary.total_revenue),
+-      kpiOverviewGrossProfit: data.summary.total_income == null ? 'Unavailable' : currency.format(data.summary.total_income),
+-      kpiOverviewTransactions: integer.format(data.summary.total_transactions),
+-      kpiOverviewGrossMargin: data.summary.avg_margin == null
+-        ? 'Unavailable'
+-        : `${data.summary.avg_margin.toFixed(2)}%`,
+-    }
+-    for (const [id, value] of Object.entries(metrics)) {
+-      const element = root.querySelector<HTMLElement>(`#${id}`)
+-      if (element) element.textContent = value
+-    }
+-  }
+-  applyDatasetPatch({
+-    release: data.dataStatus?.release,
+-    monthly: data.monthly,
+-    by_area: data.byArea,
+-    top_products: data.products,
+-    year_summary: data.yearSummary,
+-    seasonality: data.seasonality,
+-  })
+-  if (root) setDecisionSupportChartData(root, data)
++    if (root) setDecisionSupportChartData(root, data)
++    root?.dispatchEvent(new Event('medshield:source-ready'))
++    return true
++  } catch (error) {
++    if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)||(window as any).applyDatasetPatch!==applyDatasetPatch) return false
++    const root = document.querySelector<HTMLElement>('.medshield-root')
++    if (root?.dataset.sourceState === 'loading') root.dispatchEvent(new CustomEvent('medshield:source-error', { detail: error }))
++    throw error
++  } finally {
++    finishDashboardRequest('source', controller)
++  }
+ }
+ 
+ export async function loadSalesDataView(root: HTMLElement, state: any) {
+--- before/frontend\services\api\dashboard.service.ts
++++ current/frontend\services\api\dashboard.service.ts
+@@ -78,8 +78,8 @@
+   return data
+ }
+ 
+-export async function loadDashboardData(scope:FinancialScope=financialScopeSelection().scope): Promise<DashboardData & {financialSectors:any}> {
+-  const {snapshot,sectors}=await getJson<any>('/api/financial/dashboard?financial_scope='+scope)
++export async function loadDashboardData(scope:FinancialScope=financialScopeSelection().scope, options:Pick<RequestInit, 'signal'> = {}): Promise<DashboardData & {financialSectors:any}> {
++  const {snapshot,sectors}=await getJson<any>('/api/financial/dashboard?financial_scope='+scope, options)
+   const dataStatus=snapshot.data_status
+   if(dataStatus.source!=='databricks'||dataStatus.mode!=='live'||dataStatus.release?.financial_scope?.id!==scope)
+     throw new Error('The gateway did not return a live Databricks data contract for the requested financial scope')
+--- /dev/null
++++ current/frontend/e2e/common-request-cancellation.cjs
+@@ -0,0 +1,102 @@
++// Real loopback HTTP/fetch + compiled production client/events. No external calls.
++const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),http=require('node:http'),assert=require('node:assert/strict')
++const ts=require('../node_modules/typescript'),root=path.resolve(__dirname,'../..'),receipts=[]
++const transpile=name=>ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api',name+'.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
++const timeout=(promise,label)=>{let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Deadline: '+label)),2500)})]).finally(()=>clearTimeout(timer))}
++let arrivals=[],waiters=[],responses=[]
++const server=http.createServer((req,res)=>{
++ const record={path:req.url,closed:false,complete:false};arrivals.push(record);responses.push(res)
++ res.on('close',()=>{record.closed=true;record.complete=res.writableEnded})
++ if(req.url.startsWith('/success')){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({observed:0,missing:null}));return}
++ if(req.url==='/failure-html'){res.writeHead(503,{'Content-Type':'text/html'});res.end('<html>Synthetic unavailable</html>');return}
++ if(req.url==='/empty-error'){res.writeHead(502);res.end();return}
++ if(req.url==='/empty-success'){res.writeHead(200);res.end();return}
++ if(req.url.startsWith('/failure')){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Synthetic unavailable',code:'QA_UNAVAILABLE'}));return}
++ if(req.url.includes('body-pending')){res.writeHead(200,{'Content-Type':'application/json'});res.flushHeaders();res.write('{')}
++ for(const waiter of waiters.splice(0))waiter()
++})
++const nextArrival=async count=>{while(arrivals.length<=count)await timeout(new Promise(resolve=>waiters.push(resolve)),'server arrival');return arrivals[count]}
++const closed=async record=>{for(let i=0;i<30&&!record.closed;i++)await new Promise(resolve=>setTimeout(resolve,10));assert.equal(record.closed,true,'owned request connection closes');assert.equal(record.complete,false,'cancelled response did not finish')}
++function client(base,{auth=async()=>null,configured=false}={}){
++ const api={};vm.runInNewContext(transpile('api-client'),{exports:api,require:name=>name.includes('supabase')?{isSupabaseBrowserConfigured:()=>configured,getSupabaseAccessToken:auth}:{getStoredToken:()=>null},process:{env:{NEXT_PUBLIC_API_BASE_URL:base}},fetch,Headers,URL,console});return api
++}
++async function main(){
++ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const api=client('http://127.0.0.1:'+server.address().port)
++ const sourceEvents=[],sourceRoot={dataset:{sourceState:'loading'},querySelector:()=>null,dispatchEvent:event=>{sourceEvents.push(event.type);return true}}
++ const window={},nodes={forecastSector:{value:'Unknown'}},document={getElementById:id=>nodes[id],querySelector:()=>sourceRoot}
++ const scope={scope:'exclude_contracts',revision:0},financial={financialScopeSelection:()=>({...scope}),financialSelectionIsCurrent:selection=>selection.revision===scope.revision}
++ const service={};vm.runInNewContext(transpile('dashboard.service'),{exports:service,require:name=>name==='./api-client'?api:financial,console})
++ const createInteractions=transport=>{const module={};vm.runInNewContext(transpile('dashboard-interactions'),{exports:module,require:name=>name==='./api-client'?transport:name==='@/lib/api'?service:name==='./financial-scope'?financial:new Proxy({},{get:()=>()=>{}}),window,document,AbortController,URLSearchParams,Event,CustomEvent,console});return module}
++ const interactions=createInteractions(api)
++ const source=()=>{const release={financial_scope:{id:scope.scope},synthetic_qa_only:true};return {snapshot:{data_status:{source:'databricks',mode:'live',release},totals:{total_revenue:0,total_income:null,total_transactions:0,avg_margin:null},monthly:[{period:'2026-01',revenue:0,income:null}],year_summary:[{year:'2026',revenue:0,income:null}],by_area:[{area:'Synthetic QA',revenue:0,income:null}],top_products:[{product:'Synthetic QA',revenue:0,income:null}],seasonality:[{month:'Jan',avg_revenue:0}]},sectors:{source:{release}}}}
++ const finish=(index,body,status=200)=>{responses[index].writeHead(status,{'Content-Type':'application/json'});responses[index].end(JSON.stringify(body))}
++ const families=[['heatmap','refreshSalesHeatmap','setSalesHeatmapData'],['sectors','refreshSalesSectors','setSalesSectorsData'],['forecast','refreshForecastValidation','setForecastValidationData'],['research','refreshPredictiveResearch','setPredictiveResearchData'],['regression','refreshExternalRegression','setExternalRegressionData']]
++ try{
++  for(const [name,method,handler] of families){
++   const applied=[];window[handler]=(...args)=>applied.push(args)
++   let index=arrivals.length,pending=interactions[method](),record=await nextArrival(index)
++   interactions.resetDashboardDeferredLoads();assert.equal(await timeout(pending,name+' reset'),false);await closed(record)
++   assert.equal(applied.length,1,'cancel cannot render unavailable/data');receipts.push(name+': reset closes pending HTTP without applying')
++   index=arrivals.length;pending=interactions[method]();record=await nextArrival(index)
++   const next=arrivals.length,replacement=interactions[method]();await nextArrival(next)
++   assert.equal(await timeout(pending,name+' replacement'),false);await closed(record)
++   finish(next,{synthetic_qa:name,observed:0,missing:null});assert.equal(await replacement,true);assert.equal(applied.at(-1)[0].synthetic_qa,name)
++   receipts.push(name+': replacement closes old HTTP and current request recovers')
++  }
++  nodes.forecastSector.value='All'
++  let index=arrivals.length,pending=interactions.refreshForecastValidation(),record=await nextArrival(index)
++  assert.ok(record.path.startsWith('/api/forecasts?'));const count=arrivals.length
++  interactions.resetDashboardDeferredLoads();assert.equal(await timeout(pending,'published forecast cancellation'),false);await closed(record)
++  assert.equal(arrivals.length,count,'cancelled publication cannot launch benchmark');receipts.push('published forecast reset sends no retrospective follow-up')
++  // Genuine publication failure retains the separately labeled benchmark path.
++  index=arrivals.length;pending=interactions.refreshForecastValidation();await nextArrival(index)
++  const benchmarkIndex=arrivals.length;finish(index,{error:'Synthetic publication outage'},503)
++  const benchmark=await nextArrival(benchmarkIndex);assert.ok(benchmark.path.startsWith('/api/sales/forecast-validation?'))
++  finish(benchmarkIndex,{limitations:[],synthetic_qa:true});assert.equal(await pending,true);receipts.push('genuine publication outage still loads the separate retrospective benchmark')
++  nodes.forecastSector.value='Unknown'
++  // Production cache/deduplication cannot retain aborted generation success.
++  interactions.resetDashboardDeferredLoads();index=arrivals.length;pending=interactions.refreshDashboardModulesForPage('territory')
++  assert.equal(pending,interactions.refreshDashboardModulesForPage('territory'));record=await nextArrival(index)
++  interactions.resetDashboardDeferredLoads();assert.equal(await pending,false);await closed(record)
++  index=arrivals.length;pending=interactions.refreshDashboardModulesForPage('territory');await nextArrival(index);finish(index,{synthetic_qa:'fresh generation'});assert.equal(await pending,true)
++  const cachedCount=arrivals.length;assert.equal(await interactions.refreshDashboardModulesForPage('territory'),true);assert.equal(arrivals.length,cachedCount);receipts.push('deferred page deduplicates, resets without caching cancellation, and caches successful recovery')
++  interactions.resetDashboardDeferredLoads();const savedHandler=window.setSalesSectorsData;delete window.setSalesSectorsData
++  const missingCount=arrivals.length;assert.equal(await interactions.refreshDashboardModulesForPage('territory'),false);assert.equal(arrivals.length,missingCount)
++  window.setSalesSectorsData=savedHandler;index=arrivals.length;pending=interactions.refreshDashboardModulesForPage('territory');await nextArrival(index);finish(index,{synthetic_qa:'installed later'});assert.equal(await pending,true);receipts.push('missing handler sends no HTTP and does not poison deferred cache')
++  interactions.resetDashboardDeferredLoads()
++  // A transport may ignore abort (e.g. an already-settled provider). Generations
++  // and handler identity remain required even when physical cancellation fails.
++  const ignoreAbort=createInteractions({...api,getJson:url=>api.getJson(url)})
++  for(const [name,method,handler] of families){
++   const applied=[];window[handler]=(...args)=>applied.push(args)
++   index=arrivals.length;pending=ignoreAbort[method]();await nextArrival(index);ignoreAbort.resetDashboardDeferredLoads();finish(index,{stale:true});assert.equal(await pending,false);assert.equal(applied.length,1)
++   index=arrivals.length;pending=ignoreAbort[method]();await nextArrival(index);window[handler]=()=>{throw Error('replacement handler must not receive old request')}
++   finish(index,{error:'Synthetic old failure'},503);assert.equal(await pending,false);assert.equal(applied.length,2);receipts.push(name+': unabortable late data and replaced-handler failure remain stale')
++  }
++  // Replacing one common family cannot abort a different common family.
++  for(const [, ,handler] of families)window[handler]=()=>{}
++  index=arrivals.length;const other=interactions.refreshSalesSectors();const otherRecord=await nextArrival(index),otherIndex=index
++  index=arrivals.length;pending=interactions.refreshSalesHeatmap();record=await nextArrival(index)
++  const next=arrivals.length,replacement=interactions.refreshSalesHeatmap();await nextArrival(next);await pending;await closed(record)
++  assert.equal(otherRecord.closed,false);finish(otherIndex,{other_family:true});assert.equal(await other,true);finish(next,{new_heatmap:true});assert.equal(await replacement,true);receipts.push('heatmap replacement preserves a sector request')
++  index=arrivals.length;const unowned=api.getJson('/unrelated-panel'),unownedRecord=await nextArrival(index)
++  interactions.resetDashboardDeferredLoads();assert.equal(unownedRecord.closed,false);finish(index,{unowned:true});assert.equal((await unowned).unowned,true);receipts.push('dashboard-owned reset preserves unrelated client request')
++  const patches=[],sectors=[];window.applyDatasetPatch=value=>patches.push(value);window.setOverviewSectorData=value=>sectors.push(value)
++  index=arrivals.length;pending=interactions.refreshDashboardFromGateway();record=await nextArrival(index);interactions.resetDashboardDeferredLoads()
++  assert.equal(await timeout(pending,'main source reset'),false);await closed(record);assert.equal(patches.length,0);assert.equal(sectors.length,0);receipts.push('main source reset closes transport and cannot apply')
++  index=arrivals.length;pending=interactions.refreshDashboardFromGateway();record=await nextArrival(index)
++  const mainIndex=arrivals.length,mainReplacement=interactions.refreshDashboardFromGateway();await nextArrival(mainIndex)
++  assert.equal(await timeout(pending,'main source replacement'),false);await closed(record);finish(mainIndex,source());assert.equal(await mainReplacement,true);assert.equal(patches.at(-1).monthly[0].revenue,0);assert.deepEqual(sourceEvents,['medshield:source-ready']);receipts.push('main source replacement cancels old HTTP and preserves real zero/null contract')
++  index=arrivals.length;pending=interactions.refreshDashboardFromGateway();await nextArrival(index);scope.revision++;finish(index,{error:'Synthetic old failure'},503)
++  assert.equal(await pending,false);assert.equal(patches.length,1);receipts.push('superseded selection suppresses old source failure')
++  index=arrivals.length;pending=interactions.refreshDashboardFromGateway();await nextArrival(index);finish(index,{error:'Synthetic current failure'},503)
++  await assert.rejects(pending,error=>error.status===503);assert.deepEqual(sourceEvents,['medshield:source-ready','medshield:source-error']);receipts.push('current source failure still rejects for unavailable UI')
++  index=arrivals.length;pending=interactions.refreshDashboardFromGateway();await nextArrival(index);finish(index,{snapshot:{data_status:{source:'local',mode:'demo'}},sectors:{}})
++  await assert.rejects(pending,/live Databricks data contract/);assert.equal(patches.length,1);receipts.push('non-live source remains fail-closed; no rendered replacement')
++  index=arrivals.length;pending=interactions.refreshDashboardFromGateway();await nextArrival(index);const mismatched=source();mismatched.sectors.source.release={...mismatched.sectors.source.release,synthetic_qa_only:'different identity'};finish(index,mismatched)
++  await assert.rejects(pending,/source releases differ/);assert.equal(patches.length,1);receipts.push('cross-release source/sector mismatch cannot apply data')
++  const report={status:'PASS_REAL_LOOPBACK_COMMON_CANCELLATION',checks:receipts,requests:arrivals,scope:'real Node HTTP/fetch and compiled production client/dashboard reader/common loaders; synthetic loopback source only, renderer spies; not browser network/warehouse job/all-panel/role/hosted acceptance'}
++  if(process.argv[2])fs.writeFileSync(path.resolve(process.argv[2]),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report))
++ }finally{interactions.resetDashboardDeferredLoads();for(const response of responses)response.destroy();server.closeAllConnections();await new Promise(resolve=>server.close(resolve))}
++}
++main().catch(error=>{console.error(error);process.exitCode=1})

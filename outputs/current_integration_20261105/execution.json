@@ -1,0 +1,7 @@
+{
+  "started_at": "2026-11-05T01:53:07.159Z",
+  "runs": [],
+  "status": "FAILED_CHECK",
+  "failure": "Error: ENOENT: no such file or directory, open 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\optimization_steps_20261102\\isolated-build\\frontend\\playwright.config.ts'",
+  "finished_at": "2026-11-05T01:53:07.508Z"
+}

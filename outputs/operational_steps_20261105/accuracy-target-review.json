@@ -1,0 +1,822 @@
+{
+  "status": "POST_HOC_HISTORICAL_TARGET_FEASIBILITY",
+  "screen": "Illustrative WAPE <=10% and absolute normalized bias <=5%; not an accepted business limit or original selection rule",
+  "complete_development_groups": 90,
+  "qualifying_groups": 0,
+  "rows": [
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "ets_damped",
+      "n": 19,
+      "wape": 84.46311447074477,
+      "normalized_bias": 19.035246157656882,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "ets_none",
+      "n": 19,
+      "wape": 78.86329256776865,
+      "normalized_bias": 14.121708527160036,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "hist_gbdt_direct",
+      "n": 19,
+      "wape": 81.27458002020867,
+      "normalized_bias": 13.637813204852472,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "last_value",
+      "n": 19,
+      "wape": 82.35029381568808,
+      "normalized_bias": 1.383094610479433,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "mean_3",
+      "n": 19,
+      "wape": 73.07874700027114,
+      "normalized_bias": -0.33441613601730974,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "mean_6",
+      "n": 19,
+      "wape": 71.66092835870259,
+      "normalized_bias": 2.830701681508389,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "recent_level_with_seasonal_effect",
+      "n": 19,
+      "wape": 77.00250418102199,
+      "normalized_bias": -7.548441751879864,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "ridge_direct_a1",
+      "n": 19,
+      "wape": 90.73642629528072,
+      "normalized_bias": 25.407570965211438,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "ridge_direct_a10",
+      "n": 19,
+      "wape": 89.09312437479485,
+      "normalized_bias": 27.539684231492103,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "ridge_recursive_a1",
+      "n": 19,
+      "wape": 90.73642629528072,
+      "normalized_bias": 25.407570965211438,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "ridge_recursive_a10",
+      "n": 19,
+      "wape": 89.09312437479485,
+      "normalized_bias": 27.539684231492103,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "sarima_airline",
+      "n": 19,
+      "wape": 80.8231168915083,
+      "normalized_bias": 8.305145480076224,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "sarima_ar_seasonal",
+      "n": 19,
+      "wape": 89.80125414823434,
+      "normalized_bias": 24.53435667194357,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "seasonal_drift",
+      "n": 19,
+      "wape": 92.06357885588314,
+      "normalized_bias": 11.960886090176679,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "seasonal_naive",
+      "n": 19,
+      "wape": 84.45774353036646,
+      "normalized_bias": 40.77036904677403,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "ets_damped",
+      "n": 19,
+      "wape": 93.88510139033477,
+      "normalized_bias": 47.03448200555822,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "ets_none",
+      "n": 19,
+      "wape": 78.67449042415517,
+      "normalized_bias": 37.29108594455873,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "hist_gbdt_direct",
+      "n": 19,
+      "wape": 123.82450936410147,
+      "normalized_bias": 83.83880870466861,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "last_value",
+      "n": 19,
+      "wape": 72.13550052277581,
+      "normalized_bias": 28.69075994719796,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "mean_3",
+      "n": 19,
+      "wape": 68.41282620301116,
+      "normalized_bias": 26.5106354990999,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "mean_6",
+      "n": 19,
+      "wape": 80.51780137770703,
+      "normalized_bias": 30.52828182193858,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "recent_level_with_seasonal_effect",
+      "n": 19,
+      "wape": 85.42479796381717,
+      "normalized_bias": 17.24611801631042,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "ridge_direct_a1",
+      "n": 19,
+      "wape": 114.88264068404578,
+      "normalized_bias": 72.154284530846,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "ridge_direct_a10",
+      "n": 19,
+      "wape": 110.17827647676883,
+      "normalized_bias": 75.11589551706278,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "ridge_recursive_a1",
+      "n": 19,
+      "wape": 108.53930677241567,
+      "normalized_bias": 71.42156291629672,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "ridge_recursive_a10",
+      "n": 19,
+      "wape": 108.27101104255861,
+      "normalized_bias": 74.09274969615174,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "sarima_airline",
+      "n": 19,
+      "wape": 78.72447285425459,
+      "normalized_bias": 34.46961878879287,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "sarima_ar_seasonal",
+      "n": 19,
+      "wape": 104.25041339790042,
+      "normalized_bias": 66.37535821720024,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "seasonal_drift",
+      "n": 19,
+      "wape": 92.52205578233782,
+      "normalized_bias": 29.066047907845505,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "seasonal_naive",
+      "n": 19,
+      "wape": 103.14722041856932,
+      "normalized_bias": 65.63540170016044,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "ets_damped",
+      "n": 19,
+      "wape": 111.11700422298348,
+      "normalized_bias": 88.86449164102814,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "ets_none",
+      "n": 19,
+      "wape": 92.53303997389551,
+      "normalized_bias": 66.82298100581613,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "hist_gbdt_direct",
+      "n": 19,
+      "wape": 175.81446814761273,
+      "normalized_bias": 174.93511055857917,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "last_value",
+      "n": 19,
+      "wape": 116.06964451882347,
+      "normalized_bias": 60.15929454109894,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "mean_3",
+      "n": 19,
+      "wape": 99.44122867768364,
+      "normalized_bias": 57.44606793677667,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "mean_6",
+      "n": 19,
+      "wape": 96.54701448725743,
+      "normalized_bias": 62.44614254233109,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "recent_level_with_seasonal_effect",
+      "n": 19,
+      "wape": 110.47179285273586,
+      "normalized_bias": 52.88481916593842,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "ridge_direct_a1",
+      "n": 19,
+      "wape": 208.07022684450618,
+      "normalized_bias": 196.2056255995605,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "ridge_direct_a10",
+      "n": 19,
+      "wape": 183.12218509024194,
+      "normalized_bias": 182.91632241855248,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "ridge_recursive_a1",
+      "n": 19,
+      "wape": 170.16528981378636,
+      "normalized_bias": 154.15435205539973,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "ridge_recursive_a10",
+      "n": 19,
+      "wape": 155.64518040388245,
+      "normalized_bias": 144.70816233468858,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "sarima_airline",
+      "n": 19,
+      "wape": 107.63833815143967,
+      "normalized_bias": 66.04405029242004,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "sarima_ar_seasonal",
+      "n": 19,
+      "wape": 128.37406250770044,
+      "normalized_bias": 110.06559889232551,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "seasonal_drift",
+      "n": 19,
+      "wape": 96.31866721092041,
+      "normalized_bias": 40.83255809311575,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "seasonal_naive",
+      "n": 19,
+      "wape": 101.45528698115723,
+      "normalized_bias": 86.34415432274503,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "ets_damped",
+      "n": 19,
+      "wape": 25.848618034248194,
+      "normalized_bias": 4.4134135336416875,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "ets_none",
+      "n": 19,
+      "wape": 22.350349984488243,
+      "normalized_bias": -10.881511575316095,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "hist_gbdt_direct",
+      "n": 19,
+      "wape": 20.230334990240316,
+      "normalized_bias": -8.275965371287052,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "last_value",
+      "n": 19,
+      "wape": 28.996484353608526,
+      "normalized_bias": 1.361269532006136,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "mean_3",
+      "n": 19,
+      "wape": 24.240558155408117,
+      "normalized_bias": 1.9553024510697439,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "mean_6",
+      "n": 19,
+      "wape": 22.193981247726768,
+      "normalized_bias": 2.950238002450347,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "recent_level_with_seasonal_effect",
+      "n": 19,
+      "wape": 22.643070891485763,
+      "normalized_bias": 2.2264735245460994,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "ridge_direct_a1",
+      "n": 19,
+      "wape": 26.585479409946863,
+      "normalized_bias": -15.45728160983614,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "ridge_direct_a10",
+      "n": 19,
+      "wape": 23.02016410695509,
+      "normalized_bias": -13.372866250422215,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "ridge_recursive_a1",
+      "n": 19,
+      "wape": 26.585479409946863,
+      "normalized_bias": -15.45728160983614,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "ridge_recursive_a10",
+      "n": 19,
+      "wape": 23.02016410695509,
+      "normalized_bias": -13.372866250422215,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "sarima_airline",
+      "n": 19,
+      "wape": 22.98250062513092,
+      "normalized_bias": 4.070781834218534,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "sarima_ar_seasonal",
+      "n": 19,
+      "wape": 23.212557807286654,
+      "normalized_bias": -13.93465642659024,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "seasonal_drift",
+      "n": 19,
+      "wape": 26.36055631140338,
+      "normalized_bias": 0.03640931716609707,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "seasonal_naive",
+      "n": 19,
+      "wape": 25.57328932252582,
+      "normalized_bias": -7.40121759264932,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "ets_damped",
+      "n": 19,
+      "wape": 27.709088772073752,
+      "normalized_bias": 7.165262616572627,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "ets_none",
+      "n": 19,
+      "wape": 24.97619494125559,
+      "normalized_bias": -11.809342998667349,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "hist_gbdt_direct",
+      "n": 19,
+      "wape": 23.68564026399357,
+      "normalized_bias": 2.1552879840976935,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "last_value",
+      "n": 19,
+      "wape": 28.65934432834217,
+      "normalized_bias": 1.1571638416126275,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "mean_3",
+      "n": 19,
+      "wape": 23.331013152104834,
+      "normalized_bias": 1.7500005888087982,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "mean_6",
+      "n": 19,
+      "wape": 21.427152813710023,
+      "normalized_bias": 2.7429326924371265,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "recent_level_with_seasonal_effect",
+      "n": 19,
+      "wape": 24.5782494832936,
+      "normalized_bias": 3.469387354004396,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "ridge_direct_a1",
+      "n": 19,
+      "wape": 23.816328030593947,
+      "normalized_bias": -5.466375553260148,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "ridge_direct_a10",
+      "n": 19,
+      "wape": 21.902589768068236,
+      "normalized_bias": -4.499992412698011,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "ridge_recursive_a1",
+      "n": 19,
+      "wape": 27.099629385060172,
+      "normalized_bias": -5.91826163897029,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "ridge_recursive_a10",
+      "n": 19,
+      "wape": 24.2650127084362,
+      "normalized_bias": -8.174302805579934,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "sarima_airline",
+      "n": 19,
+      "wape": 22.028425036769903,
+      "normalized_bias": 4.0059103830675955,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "sarima_ar_seasonal",
+      "n": 19,
+      "wape": 24.762922894742974,
+      "normalized_bias": -15.566226754965319,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "seasonal_drift",
+      "n": 19,
+      "wape": 26.5978170474282,
+      "normalized_bias": 1.1895633518341773,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "seasonal_naive",
+      "n": 19,
+      "wape": 24.915181487119682,
+      "normalized_bias": -6.233086812106544,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "ets_damped",
+      "n": 19,
+      "wape": 27.59405380476043,
+      "normalized_bias": 18.955489513725407,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "ets_none",
+      "n": 19,
+      "wape": 24.511739123778526,
+      "normalized_bias": -1.8458573151728817,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "hist_gbdt_direct",
+      "n": 19,
+      "wape": 26.809168589499123,
+      "normalized_bias": 14.95200645208267,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "last_value",
+      "n": 19,
+      "wape": 27.95950146098416,
+      "normalized_bias": 6.831681284232849,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "mean_3",
+      "n": 19,
+      "wape": 20.984085133417025,
+      "normalized_bias": 7.4577738319559925,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "mean_6",
+      "n": 19,
+      "wape": 23.593317331852987,
+      "normalized_bias": 8.506405505712628,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "recent_level_with_seasonal_effect",
+      "n": 19,
+      "wape": 23.62590702983623,
+      "normalized_bias": 15.49343863125498,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "ridge_direct_a1",
+      "n": 19,
+      "wape": 24.136372115172396,
+      "normalized_bias": 5.00484134197862,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "ridge_direct_a10",
+      "n": 19,
+      "wape": 21.932088369175407,
+      "normalized_bias": 3.680075961260339,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "ridge_recursive_a1",
+      "n": 19,
+      "wape": 26.132776605670887,
+      "normalized_bias": 3.6764595330869723,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "ridge_recursive_a10",
+      "n": 19,
+      "wape": 23.712520123796583,
+      "normalized_bias": 1.273024931863981,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "sarima_airline",
+      "n": 19,
+      "wape": 24.453383300309103,
+      "normalized_bias": 16.624874901389095,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "sarima_ar_seasonal",
+      "n": 19,
+      "wape": 20.744713583348883,
+      "normalized_bias": -12.317097465760563,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "seasonal_drift",
+      "n": 19,
+      "wape": 29.872779928468677,
+      "normalized_bias": 15.575179475874927,
+      "meets_proposed_error_screen": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "seasonal_naive",
+      "n": 19,
+      "wape": 27.799754418827288,
+      "normalized_bias": 7.7361479482603555,
+      "meets_proposed_error_screen": false
+    }
+  ],
+  "original_model_selection_changed": false,
+  "new_model_fits": 0,
+  "future_accuracy_measured": false,
+  "interpretation": "No promise of 90\u201395% accuracy. Keep original baseline and failed-candidate decisions; proposed target attainment must be observed, not manufactured."
+}

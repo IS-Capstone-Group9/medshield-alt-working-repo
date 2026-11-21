@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-02T07:05:04.162Z",
+  "read_only": true,
+  "status": "FAILED",
+  "error_name": "Error",
+  "message": "Databricks SQL statement did not succeed (FAILED: BAD_REQUEST: [DELTA_UNSUPPORTED_TIME_TRAVEL_BEYOND_DELETED_FILE_RETENTION_DURATION] Cannot time travel beyond delta.deletedFileRetentionDuration (168 HOURS) set on the table.)",
+  "events": [
+    {
+      "http_status": 200,
+      "statement_state": "SUCCEEDED",
+      "message": ""
+    },
+    {
+      "http_status": 200,
+      "statement_state": "SUCCEEDED",
+      "message": ""
+    },
+    {
+      "http_status": 200,
+      "statement_state": "SUCCEEDED",
+      "message": ""
+    },
+    {
+      "http_status": 200,
+      "statement_state": "SUCCEEDED",
+      "message": ""
+    },
+    {
+      "http_status": 200,
+      "statement_state": "FAILED",
+      "error_code": "BAD_REQUEST",
+      "message": "[DELTA_UNSUPPORTED_TIME_TRAVEL_BEYOND_DELETED_FILE_RETENTION_DURATION] Cannot time travel beyond delta.deletedFileRetentionDuration (168 HOURS) set on the table."
+    }
+  ]
+}

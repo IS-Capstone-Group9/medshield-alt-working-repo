@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "assertions": 33556,
+  "verification": "Independent source/Decimal forecast/metric/bootstrap plus augmented least-squares Ridge reconstruction; not an independent human review",
+  "results_sha256": "94335fd76abed8dfd75e50b5880a114f5958c5f1e2c63baf4b8a64b4ffec0188",
+  "registration_sha256": "2cf009d4816177bf2535b5d4061111f8cf9aab88287603556bd99d01bab4ce40",
+  "new_accepted_months": 0
+}

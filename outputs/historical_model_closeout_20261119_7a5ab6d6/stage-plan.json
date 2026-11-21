@@ -1,0 +1,11 @@
+{
+  "binding": {
+    "table": "workspace.medshield_warehouse.reference_historical_closeout_48d1356f35fa214a_candidate",
+    "sha256": "48d1356f35fa214a827cd992b58fe472c0c37d2253e0d0b71438adae3cd2c74c"
+  },
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "methods": 9,
+  "misses": 5,
+  "activation_allowed": false
+}

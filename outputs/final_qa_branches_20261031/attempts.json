@@ -1,0 +1,22 @@
+[
+  {
+    "attempt": "source search",
+    "observed": "Initial rg used Windows-unsupported shell wildcard paths and one guessed runtime filename; corrected to explicit existing files / rg -g. No source edit followed."
+  },
+  {
+    "attempt": "Product branch batch",
+    "observed": "Initial nth-summary locator timed out during asynchronous product-content population; partial batch excluded. Fresh settled snapshot then tested32 initially visible summaries, followed by34 including nested summaries while parents remained open. Latest nested record supplies acceptance."
+  },
+  {
+    "attempt": "preliminary source loads",
+    "observed": "Area/Planning/ledger early captures included Loading states. Later loaded Area and All-shortlist Planning records replace preliminary cases; ledger handled separately after settlement. Retain earlier attempts, do not count them twice."
+  },
+  {
+    "attempt": "unavailable quantity picker",
+    "observed": "Generic open assertion initially returned open=false. Source inspection and actual aria-disabled=true/Enter probe confirm the unavailable picker deliberately stays closed and focused. Count as one expected-disabled case, not an enabled open failure or a repaired product defect."
+  },
+  {
+    "attempt": "visual capture",
+    "observed": "Capture after Planning branch test is taken after branches restore their initial states; filename is not evidence that all sections are simultaneously expanded. Existing capture-scale/padding/scrolled-paint limitation remains; no full visual or screen-reader acceptance inferred."
+  }
+]

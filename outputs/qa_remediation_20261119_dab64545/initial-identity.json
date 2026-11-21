@@ -1,0 +1,11 @@
+{
+  "head": "022ae10ef2c6a5a21767e366fb754498f0114792",
+  "captured_at": "2026-11-19T22:24:33.450883+08:00",
+  "files": {
+    "backend/package.json": "96238174e9ba5125396ac195f94feaf73493e821ea681b7863527b06ba463c6f",
+    "backend/package-lock.json": "f52c4e341c05ba9806a075252a94e6827d38342f3a63a45551dafb35be67c988",
+    "frontend/package.json": "5e8190407676a4728f4350c60c7022a63857aaca59d973c252cba97f7fd3db36",
+    "frontend/package-lock.json": "9538fd94fe46155dde641aa03fc0b96c0abaf17d772d781b81e6a25755af432f",
+    "backend/tests/regionalCodeRollback.test.ts": "0340cefc5ff0728451da10f8bfa4acba9ed4d0dafaebe2bf4c538f59ab94711d"
+  }
+}

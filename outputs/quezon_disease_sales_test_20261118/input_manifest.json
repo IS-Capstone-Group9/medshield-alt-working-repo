@@ -1,0 +1,8 @@
+{
+  "rows": 4692,
+  "total_net_php": 638015351.53,
+  "quezon_net_php": 512638824.02,
+  "sha256": "f93c15d154818af4d6d185ec7c411503dd67749eacdc045ad7989469446c375b",
+  "reused": "../rain_disease_test_20261118 doh_cases.csv, population.csv; ../climate_disease_test_20261118 nasa_power.csv (committed)",
+  "extracted_at": "2026-11-18T10:39:40.561Z"
+}

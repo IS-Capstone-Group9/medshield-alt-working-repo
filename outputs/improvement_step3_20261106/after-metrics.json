@@ -1,0 +1,2744 @@
+{
+  "gateway": [
+    {
+      "event": "gateway_request",
+      "request_id": "de5316c6-8273-4080-a05c-73bae6e13e0a",
+      "method": "GET",
+      "route": "/api/forecasts",
+      "status": 200,
+      "elapsed_ms": 1442.259,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "c65eb24f-ba0c-466b-9548-a423322ff124",
+      "method": "GET",
+      "route": "/api/sales/external-regression",
+      "status": 200,
+      "elapsed_ms": 3022.498,
+      "warehouseStatements": 4,
+      "warehouseMs": 6099.405600000002,
+      "queueWaitMs": 7.863800000002811,
+      "cacheHits": 0,
+      "cacheMisses": 4,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "cb5b3a7e-3d40-4fd0-9a09-b5be54fcffc6",
+      "method": "GET",
+      "route": "/api/sales/forecast-validation",
+      "status": 200,
+      "elapsed_ms": 4643.204,
+      "warehouseStatements": 2,
+      "warehouseMs": 1714.4945000000007,
+      "queueWaitMs": 1477.126100000005,
+      "cacheHits": 0,
+      "cacheMisses": 2,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "f76082c9-3fe5-497a-8d72-b7a71de0b09a",
+      "method": "GET",
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 9642.454,
+      "warehouseStatements": 2,
+      "warehouseMs": 2591.802900000006,
+      "queueWaitMs": 2.97190000000046,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "6b431605-7f77-438e-8f62-b71fa564537a",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 10040.9,
+      "warehouseStatements": 1,
+      "warehouseMs": 1904.5777000000016,
+      "queueWaitMs": 1.8654999999998836,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "0d13c2b4-5b7f-42ff-b2ce-b4a05fa72e37",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 10532.743,
+      "warehouseStatements": 7,
+      "warehouseMs": 12970.017,
+      "queueWaitMs": 4.516400000000431,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "c7da9ff6-b6a9-49e2-8718-32f76e733c65",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 10930.341,
+      "warehouseStatements": 1,
+      "warehouseMs": 2859.0818999999974,
+      "queueWaitMs": 1.988999999997759,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "0a8f659f-3196-456b-98cf-86d0f38f0466",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 13698.04,
+      "warehouseStatements": 4,
+      "warehouseMs": 5779.0661,
+      "queueWaitMs": 3445.0391999999956,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "4b31be70-8c21-4b3a-9711-c7808486e560",
+      "method": "GET",
+      "route": "/api/forecasts",
+      "status": 200,
+      "elapsed_ms": 410.895,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "5d5fdb81-4a16-4bca-ad50-fcc1a582870e",
+      "method": "GET",
+      "route": "/api/sales/external-regression",
+      "status": 200,
+      "elapsed_ms": 465.326,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 4,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "4eda625a-7ff2-4143-95a7-1dfa0b085097",
+      "method": "GET",
+      "route": "/api/sales/forecast-validation",
+      "status": 200,
+      "elapsed_ms": 540.371,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 2,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "82a9b494-e04a-42b1-b84a-e312dec78215",
+      "method": "GET",
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 8051.765,
+      "warehouseStatements": 2,
+      "warehouseMs": 2155.2714999999953,
+      "queueWaitMs": 1744.0869999999995,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "1eac02bd-8340-4732-87e1-6ada97effafb",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 8528.309,
+      "warehouseStatements": 1,
+      "warehouseMs": 2463.894699999997,
+      "queueWaitMs": 2.0389999999970314,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "42b64159-db6b-45b5-9e76-005d7d89cf5e",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 8667.977,
+      "warehouseStatements": 2,
+      "warehouseMs": 4314.068200000009,
+      "queueWaitMs": 3.1379999999990105,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "e4c3470d-3401-490f-8c74-ddc9f3aa23ab",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 10368.108,
+      "warehouseStatements": 1,
+      "warehouseMs": 2531.091100000005,
+      "queueWaitMs": 1755.878300000004,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "f8a32044-277a-4522-8e71-d97a8849bb8d",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 12352.727,
+      "warehouseStatements": 9,
+      "warehouseMs": 15275.066399999996,
+      "queueWaitMs": 3.89170000001468,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "31261de8-6090-4ca9-8677-840062d79ccb",
+      "method": "GET",
+      "route": "/api/sales/forecast-validation",
+      "status": 200,
+      "elapsed_ms": 1028.818,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 2,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "9f1ef747-eefa-4622-acda-c0749cfe4ea5",
+      "method": "GET",
+      "route": "/api/forecasts",
+      "status": 200,
+      "elapsed_ms": 1197.74,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "18b76fa6-55a2-481a-a971-9021a35fb319",
+      "method": "GET",
+      "route": "/api/sales/external-regression",
+      "status": 200,
+      "elapsed_ms": 1525.697,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 4,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "d5c1fa9d-3367-454b-91a1-86d8457d4c6c",
+      "method": "GET",
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 8634.222,
+      "warehouseStatements": 2,
+      "warehouseMs": 2460.6594999999943,
+      "queueWaitMs": 820.2086999999883,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "e6903745-8afd-4d1b-9523-1f4be8672089",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 8756.291,
+      "warehouseStatements": 7,
+      "warehouseMs": 12340.388300000006,
+      "queueWaitMs": 2.1230999999970663,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "ad741e02-e4e4-4c72-b49b-8e846c35f368",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 10348.461,
+      "warehouseStatements": 1,
+      "warehouseMs": 1792.4811999999947,
+      "queueWaitMs": 1583.6190999999963,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "5658907f-8b36-4ddc-9680-776dd609a0a9",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 11880.265,
+      "warehouseStatements": 4,
+      "warehouseMs": 8011.256200000003,
+      "queueWaitMs": 4.122999999992317,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "607f7a8f-1196-49da-8928-505b44c2fed0",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 12552.573,
+      "warehouseStatements": 1,
+      "warehouseMs": 4193.156600000002,
+      "queueWaitMs": 1390.5213999999978,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "f9f670ad-31dd-4fbc-a865-23e593f47c5e",
+      "method": "GET",
+      "route": "/api/sales/forecast-validation",
+      "status": 200,
+      "elapsed_ms": 350.479,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 2,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "e395c630-a3ca-4045-9f96-caaf376631d5",
+      "method": "GET",
+      "route": "/api/forecasts",
+      "status": 200,
+      "elapsed_ms": 494.37,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "cd36a0cb-61c0-40ff-899c-aae1d992df8a",
+      "method": "GET",
+      "route": "/api/sales/external-regression",
+      "status": 200,
+      "elapsed_ms": 1884.838,
+      "warehouseStatements": 4,
+      "warehouseMs": 3874.908100000015,
+      "queueWaitMs": 1.6374999999970896,
+      "cacheHits": 0,
+      "cacheMisses": 4,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "139c9050-869c-439c-917c-90579154f82d",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 17305.527,
+      "warehouseStatements": 1,
+      "warehouseMs": 2365.3585999999923,
+      "queueWaitMs": 1.861399999994319,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "33264ab1-99be-4497-ab9c-ee1dd6fa770b",
+      "method": "GET",
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 17443.138,
+      "warehouseStatements": 2,
+      "warehouseMs": 2081.795000000013,
+      "queueWaitMs": 4164.650299999994,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "3ab6d9ac-38c1-4639-84d5-37780527eb17",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 17816.217,
+      "warehouseStatements": 1,
+      "warehouseMs": 1127.3125,
+      "queueWaitMs": 2367.023000000001,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "67d59abc-5c9a-4c12-a81a-ddd149d1758b",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 19190.795,
+      "warehouseStatements": 7,
+      "warehouseMs": 23233.54270000002,
+      "queueWaitMs": 2.271699999982957,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "0ebe011b-259b-467b-895a-78b7c5857b28",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 200,
+      "elapsed_ms": 22010.84,
+      "warehouseStatements": 4,
+      "warehouseMs": 11750.546199999997,
+      "queueWaitMs": 4.253800000005867,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "170de3e4-2c37-4cc7-a099-d9d0529067ca",
+      "method": "GET",
+      "route": "/api/sales/external-regression",
+      "status": 200,
+      "elapsed_ms": 386.854,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 4,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "a37e8eeb-beff-402e-90e3-04bd7ea13523",
+      "method": "GET",
+      "route": "/api/forecasts",
+      "status": 200,
+      "elapsed_ms": 397.306,
+      "warehouseStatements": 0,
+      "warehouseMs": 0,
+      "queueWaitMs": 0,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "218db1dc-de43-44d0-859a-9861cdb1e86f",
+      "method": "GET",
+      "route": "/api/sales/forecast-validation",
+      "status": 200,
+      "elapsed_ms": 2413.971,
+      "warehouseStatements": 2,
+      "warehouseMs": 2044.4668999999994,
+      "queueWaitMs": 0.026499999992665835,
+      "cacheHits": 0,
+      "cacheMisses": 2,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "ba726e3e-facd-4426-9433-9b2496fa92d2",
+      "method": "GET",
+      "route": "/api/sales/unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 12916.417,
+      "warehouseStatements": 2,
+      "warehouseMs": 1911.1519000000117,
+      "queueWaitMs": 11233.282400000026,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "e09f5e2a-1f40-4b08-9d27-5d9105f8fc45",
+      "method": "GET",
+      "route": "/api/sales/tournament-research",
+      "status": 200,
+      "elapsed_ms": 13300.886,
+      "warehouseStatements": 1,
+      "warehouseMs": 6933.3171,
+      "queueWaitMs": 1.0393000000040047,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "ae0f7a8f-42e0-4450-a324-253f2be15d38",
+      "method": "GET",
+      "route": "/api/sales/current-source-research",
+      "status": 200,
+      "elapsed_ms": 15462.351,
+      "warehouseStatements": 7,
+      "warehouseMs": 20894.568499999965,
+      "queueWaitMs": 1.8986000000149943,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 0
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "728a729d-b533-4043-bc8a-352a36fbb04a",
+      "method": "GET",
+      "route": "/api/sales/rolling-source-research",
+      "status": 200,
+      "elapsed_ms": 16657.624,
+      "warehouseStatements": 1,
+      "warehouseMs": 10348.440499999997,
+      "queueWaitMs": 1.2793999999994412,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 2
+    },
+    {
+      "event": "gateway_request",
+      "request_id": "ce53bc90-e40a-446c-935a-8e3da8929604",
+      "method": "GET",
+      "route": "/api/sales/regional-php-research",
+      "status": 503,
+      "elapsed_ms": 16886.952,
+      "warehouseStatements": 3,
+      "warehouseMs": 17469.2819,
+      "queueWaitMs": 4360.496599999999,
+      "cacheHits": 0,
+      "cacheMisses": 0,
+      "cacheSharedLoads": 1
+    }
+  ],
+  "provider": [
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972018600,
+      "elapsed_ms": 3165.7937,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972018600,
+      "elapsed_ms": 3170.1728000000003,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972018611,
+      "elapsed_ms": 3254.3705,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972018611,
+      "elapsed_ms": 3256.1939,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972021869,
+      "elapsed_ms": 2121.1493,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972021869,
+      "elapsed_ms": 2122.3188,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972023992,
+      "elapsed_ms": 834.009,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972023992,
+      "elapsed_ms": 835.0380000000005,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972024829,
+      "elapsed_ms": 884.7103999999999,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972024829,
+      "elapsed_ms": 885.7317999999996,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036482,
+      "elapsed_ms": 566.2642000000014,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036488,
+      "elapsed_ms": 561.9258000000009,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036492,
+      "elapsed_ms": 559.8372999999992,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036498,
+      "elapsed_ms": 556.7700000000004,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036484,
+      "elapsed_ms": 572.4383000000016,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036478,
+      "elapsed_ms": 580.5393999999978,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036494,
+      "elapsed_ms": 565.612000000001,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972036471,
+      "elapsed_ms": 591.9840000000004,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037070,
+      "elapsed_ms": 699.9696000000004,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037068,
+      "elapsed_ms": 702.2901999999995,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037066,
+      "elapsed_ms": 715.4804999999978,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037071,
+      "elapsed_ms": 712.3173999999999,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037069,
+      "elapsed_ms": 718.5894999999982,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037064,
+      "elapsed_ms": 726.0511999999981,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037065,
+      "elapsed_ms": 726.3356999999996,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972037061,
+      "elapsed_ms": 731.3812999999973,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972037916,
+      "elapsed_ms": 1482.1270000000004,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972037916,
+      "elapsed_ms": 1483.9549000000006,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972037915,
+      "elapsed_ms": 1495.3668999999973,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972037915,
+      "elapsed_ms": 1496.0280999999995,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972037916,
+      "elapsed_ms": 1534.6699999999983,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972037916,
+      "elapsed_ms": 1535.3359999999993,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972037911,
+      "elapsed_ms": 1582.286500000002,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972037911,
+      "elapsed_ms": 1582.9527000000016,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972039401,
+      "elapsed_ms": 834.0593999999983,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972039401,
+      "elapsed_ms": 835.4621000000006,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972037775,
+      "elapsed_ms": 2919.856599999999,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972037775,
+      "elapsed_ms": 2920.7674000000006,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972040237,
+      "elapsed_ms": 877.5620000000017,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972040237,
+      "elapsed_ms": 878.3388000000014,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972037776,
+      "elapsed_ms": 3622.3871,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972037776,
+      "elapsed_ms": 3623.125899999999,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972041400,
+      "elapsed_ms": 1592.7889000000032,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972041400,
+      "elapsed_ms": 1593.5250000000015,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972042994,
+      "elapsed_ms": 721.4206999999988,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972042994,
+      "elapsed_ms": 722.9845999999998,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972043718,
+      "elapsed_ms": 795.7857000000004,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972043718,
+      "elapsed_ms": 796.5453999999991,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972044517,
+      "elapsed_ms": 741.6938000000009,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972044516,
+      "elapsed_ms": 847.7193999999981,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972044516,
+      "elapsed_ms": 848.3097999999991,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972044516,
+      "elapsed_ms": 849.8848999999973,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972044517,
+      "elapsed_ms": 990.5858000000007,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972044517,
+      "elapsed_ms": 1431.3986000000004,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972044517,
+      "elapsed_ms": 1599.5455000000002,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972044517,
+      "elapsed_ms": 1600.4199000000008,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972045367,
+      "elapsed_ms": 825.7479999999996,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972045367,
+      "elapsed_ms": 826.4124000000011,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972044518,
+      "elapsed_ms": 1718.6811000000016,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972045508,
+      "elapsed_ms": 824.027399999999,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972044517,
+      "elapsed_ms": 1904.2952000000005,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972045508,
+      "elapsed_ms": 1038.108699999997,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972044516,
+      "elapsed_ms": 2460.6041000000005,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972044518,
+      "elapsed_ms": 2858.8135,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972046118,
+      "elapsed_ms": 1653.4156000000003,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972046118,
+      "elapsed_ms": 1654.1339999999982,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972047809,
+      "elapsed_ms": 740.8845999999976,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972047809,
+      "elapsed_ms": 2255.0792,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050250,
+      "elapsed_ms": 255.7013999999981,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050249,
+      "elapsed_ms": 258.1999999999971,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050237,
+      "elapsed_ms": 270.17699999999604,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050242,
+      "elapsed_ms": 266.33179999999993,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050244,
+      "elapsed_ms": 265.26580000000104,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050234,
+      "elapsed_ms": 283.206299999998,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050247,
+      "elapsed_ms": 289.10949999999866,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972050246,
+      "elapsed_ms": 382.9659999999931,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050515,
+      "elapsed_ms": 132.01789999999892,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050514,
+      "elapsed_ms": 135.27930000000197,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050512,
+      "elapsed_ms": 143.94120000000112,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050513,
+      "elapsed_ms": 150.5326999999961,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050537,
+      "elapsed_ms": 136.11549999999988,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050516,
+      "elapsed_ms": 188.42029999999795,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050518,
+      "elapsed_ms": 187.0943000000043,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972050630,
+      "elapsed_ms": 151.20910000000003,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972050658,
+      "elapsed_ms": 1741.6178,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972050658,
+      "elapsed_ms": 1742.875,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972050658,
+      "elapsed_ms": 2186.787199999999,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972050658,
+      "elapsed_ms": 2187.448700000001,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972052846,
+      "elapsed_ms": 1582.121699999996,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972052846,
+      "elapsed_ms": 1582.7823999999964,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972054430,
+      "elapsed_ms": 1014.1454000000012,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972054430,
+      "elapsed_ms": 1014.768799999998,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972055445,
+      "elapsed_ms": 828.9340999999986,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972055445,
+      "elapsed_ms": 829.754399999998,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056276,
+      "elapsed_ms": 678.6168000000034,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056276,
+      "elapsed_ms": 679.4851000000053,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056276,
+      "elapsed_ms": 803.0979999999981,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056276,
+      "elapsed_ms": 1059.8233999999939,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056955,
+      "elapsed_ms": 809.0492000000013,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056277,
+      "elapsed_ms": 1753.1141999999963,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056277,
+      "elapsed_ms": 1753.8859999999986,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056277,
+      "elapsed_ms": 1761.512800000004,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056277,
+      "elapsed_ms": 1866.121100000004,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972057340,
+      "elapsed_ms": 814.2123000000065,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972057340,
+      "elapsed_ms": 815.2249000000011,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056955,
+      "elapsed_ms": 1338.7932,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056277,
+      "elapsed_ms": 2463.556500000006,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972056276,
+      "elapsed_ms": 2505.3353999999963,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056276,
+      "elapsed_ms": 2506.3004,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972058032,
+      "elapsed_ms": 798.2339999999967,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972056277,
+      "elapsed_ms": 2559.507700000002,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972058822,
+      "elapsed_ms": 769.5529999999999,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972058032,
+      "elapsed_ms": 2530.8129999999946,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972058822,
+      "elapsed_ms": 3665.996100000004,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086822,
+      "elapsed_ms": 245.04379999999946,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086825,
+      "elapsed_ms": 243.0274000000063,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086818,
+      "elapsed_ms": 250.93349999999919,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086820,
+      "elapsed_ms": 264.96650000000955,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086819,
+      "elapsed_ms": 295.26600000000326,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086814,
+      "elapsed_ms": 330.97179999999935,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086823,
+      "elapsed_ms": 326.10759999998845,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087071,
+      "elapsed_ms": 146.4105000000127,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972086816,
+      "elapsed_ms": 865.4858999999997,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087071,
+      "elapsed_ms": 770.0299999999988,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087070,
+      "elapsed_ms": 863.2084999999934,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087115,
+      "elapsed_ms": 890.4415000000008,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087086,
+      "elapsed_ms": 920.9380999999994,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087151,
+      "elapsed_ms": 857.2136000000028,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087146,
+      "elapsed_ms": 862.7746999999945,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972087682,
+      "elapsed_ms": 655.7217999999993,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972087219,
+      "elapsed_ms": 3249.4570999999996,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972087219,
+      "elapsed_ms": 3250.3922999999922,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972087218,
+      "elapsed_ms": 3325.0290999999997,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972087218,
+      "elapsed_ms": 3325.760699999999,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972090545,
+      "elapsed_ms": 1562.9752000000008,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972090545,
+      "elapsed_ms": 1563.6360999999888,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972092109,
+      "elapsed_ms": 750.0010000000038,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972092109,
+      "elapsed_ms": 750.578800000003,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972092860,
+      "elapsed_ms": 890.5182999999961,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972092860,
+      "elapsed_ms": 891.1575000000012,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972093752,
+      "elapsed_ms": 742.7219999999943,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972093752,
+      "elapsed_ms": 816.4745000000112,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972093752,
+      "elapsed_ms": 817.1949000000022,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972093754,
+      "elapsed_ms": 1377.33140000001,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972093753,
+      "elapsed_ms": 1388.8493000000017,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972093753,
+      "elapsed_ms": 1389.4526000000042,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972093753,
+      "elapsed_ms": 1564.2473000000027,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972093754,
+      "elapsed_ms": 1581.7130000000034,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972094570,
+      "elapsed_ms": 877.3187000000034,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972094570,
+      "elapsed_ms": 878.213499999998,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972093752,
+      "elapsed_ms": 1739.8459000000003,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972093753,
+      "elapsed_ms": 1831.5489000000089,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972095142,
+      "elapsed_ms": 781.9447999999975,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972093753,
+      "elapsed_ms": 2280.667399999991,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972093753,
+      "elapsed_ms": 2281.3603999999905,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972095336,
+      "elapsed_ms": 799.9588999999978,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972096067,
+      "elapsed_ms": 831.4977999999974,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972095336,
+      "elapsed_ms": 1792.1503999999986,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972096067,
+      "elapsed_ms": 2503.5579,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972095142,
+      "elapsed_ms": 4192.859800000006,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099402,
+      "elapsed_ms": 221.49669999998878,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099391,
+      "elapsed_ms": 233.261599999998,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099393,
+      "elapsed_ms": 234.15320000000065,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099400,
+      "elapsed_ms": 268.93159999999625,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099404,
+      "elapsed_ms": 271.67029999999795,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099407,
+      "elapsed_ms": 269.7213999999949,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099626,
+      "elapsed_ms": 120.90480000000389,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099626,
+      "elapsed_ms": 126.19060000000172,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099399,
+      "elapsed_ms": 359.627999999997,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099628,
+      "elapsed_ms": 130.94989999999234,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972099396,
+      "elapsed_ms": 369.08839999999327,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099670,
+      "elapsed_ms": 157.93499999999767,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099678,
+      "elapsed_ms": 155.92669999999634,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099678,
+      "elapsed_ms": 163.67639999999665,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099760,
+      "elapsed_ms": 130.61710000000312,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972099766,
+      "elapsed_ms": 139.45169999999052,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972099831,
+      "elapsed_ms": 764.3993999999948,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972099831,
+      "elapsed_ms": 765.4875999999931,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972099831,
+      "elapsed_ms": 789.0013000000035,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972099831,
+      "elapsed_ms": 789.6831000000093,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972099830,
+      "elapsed_ms": 865.1993000000075,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972099830,
+      "elapsed_ms": 866.6794999999984,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972099754,
+      "elapsed_ms": 1507.9820000000036,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972099754,
+      "elapsed_ms": 1508.5944000000018,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972099831,
+      "elapsed_ms": 1451.4498000000021,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972099831,
+      "elapsed_ms": 1452.2024000000092,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972099754,
+      "elapsed_ms": 2258.5753000000113,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972099754,
+      "elapsed_ms": 2259.4910999999993,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972102014,
+      "elapsed_ms": 2201.097099999999,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972102014,
+      "elapsed_ms": 2201.6956000000064,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972104216,
+      "elapsed_ms": 8174.648799999995,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972104216,
+      "elapsed_ms": 8175.2409999999945,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972112392,
+      "elapsed_ms": 1291.9107999999978,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972112392,
+      "elapsed_ms": 1292.5219999999972,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972113686,
+      "elapsed_ms": 762.9689999999973,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972113687,
+      "elapsed_ms": 1910.7294999999867,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972113687,
+      "elapsed_ms": 1919.005600000004,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972113687,
+      "elapsed_ms": 1919.624100000001,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972113687,
+      "elapsed_ms": 1997.6876000000047,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972113687,
+      "elapsed_ms": 2239.132899999997,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972113687,
+      "elapsed_ms": 2365.1489,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972113686,
+      "elapsed_ms": 2939.9204000000027,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972113686,
+      "elapsed_ms": 2940.6270000000077,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972115606,
+      "elapsed_ms": 1164.8157999999967,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972115606,
+      "elapsed_ms": 1167.4728999999934,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972115930,
+      "elapsed_ms": 912.7007000000012,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972115930,
+      "elapsed_ms": 913.5714999999909,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972116053,
+      "elapsed_ms": 839.059699999998,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972116053,
+      "elapsed_ms": 1127.0725999999995,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972113687,
+      "elapsed_ms": 3588.228099999993,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972113687,
+      "elapsed_ms": 3588.994599999991,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972117302,
+      "elapsed_ms": 706.0682000000088,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972113686,
+      "elapsed_ms": 4853.703899999993,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972117302,
+      "elapsed_ms": 3998.5783000000083,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121464,
+      "elapsed_ms": 209.41969999999856,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121468,
+      "elapsed_ms": 238.42250000000058,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121470,
+      "elapsed_ms": 238.5899000000063,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121462,
+      "elapsed_ms": 246.95200000000477,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121456,
+      "elapsed_ms": 259.8125,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121461,
+      "elapsed_ms": 260.8698000000004,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121458,
+      "elapsed_ms": 268.0246999999945,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "validate_token",
+      "phase": "headers",
+      "started": 1793972121465,
+      "elapsed_ms": 321.00210000001243,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121674,
+      "elapsed_ms": 153.75209999999788,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121712,
+      "elapsed_ms": 134.05890000000363,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121716,
+      "elapsed_ms": 132.96779999999853,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121723,
+      "elapsed_ms": 131.83879999999772,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121711,
+      "elapsed_ms": 143.76260000000184,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121710,
+      "elapsed_ms": 145.7432000000117,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121727,
+      "elapsed_ms": 143.3929999999964,
+      "status": 200
+    },
+    {
+      "provider": "supabase",
+      "operation": "identity_lookup",
+      "phase": "headers",
+      "started": 1793972121787,
+      "elapsed_ms": 131.78949999999895,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972121829,
+      "elapsed_ms": 1111.7070999999996,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972121829,
+      "elapsed_ms": 1112.3776999999973,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972121850,
+      "elapsed_ms": 1507.9529000000039,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972121850,
+      "elapsed_ms": 1508.5397999999986,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972122942,
+      "elapsed_ms": 930.5714000000007,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972122942,
+      "elapsed_ms": 931.3439999999973,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972121851,
+      "elapsed_ms": 2714.4302999999927,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972121851,
+      "elapsed_ms": 2715.0699000000022,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972124566,
+      "elapsed_ms": 1571.030899999998,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972124566,
+      "elapsed_ms": 1571.701000000001,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972126138,
+      "elapsed_ms": 729.0144,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972126138,
+      "elapsed_ms": 729.5964999999997,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972126869,
+      "elapsed_ms": 876.8873000000021,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972126869,
+      "elapsed_ms": 877.696299999996,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972127748,
+      "elapsed_ms": 720.0402000000031,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972127747,
+      "elapsed_ms": 785.8395000000019,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972127749,
+      "elapsed_ms": 3931.660699999993,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972127748,
+      "elapsed_ms": 4352.543399999995,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972127748,
+      "elapsed_ms": 4354.654799999989,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972127748,
+      "elapsed_ms": 5319.6222000000125,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972127749,
+      "elapsed_ms": 5392.750700000004,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972132105,
+      "elapsed_ms": 1476.3699999999953,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972132105,
+      "elapsed_ms": 1476.9965999999986,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972133146,
+      "elapsed_ms": 661.684699999998,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972133146,
+      "elapsed_ms": 1114.4577999999892,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "headers",
+      "started": 1793972133582,
+      "elapsed_ms": 795.0032999999967,
+      "status": 200
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972133582,
+      "elapsed_ms": 795.8353000000061,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972127748,
+      "elapsed_ms": 6933.0754000000015,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972127747,
+      "elapsed_ms": 9134.18789999999,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "body",
+      "started": 1793972127748,
+      "elapsed_ms": 10348.224200000011,
+      "status": 200,
+      "state": "SUCCEEDED"
+    },
+    {
+      "provider": "databricks",
+      "operation": "submit",
+      "phase": "transport_error",
+      "started": 1793972127749,
+      "elapsed_ms": 10594.504100000006,
+      "error": "UND_ERR_CONNECT_TIMEOUT"
+    }
+  ]
+}

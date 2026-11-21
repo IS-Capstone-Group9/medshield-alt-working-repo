@@ -1,0 +1,551 @@
+[
+  {
+    "recorded_product_label": "SPEEDA",
+    "positive_surge_contribution_php": "8400000.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T1-R11",
+        "page": 2,
+        "generic_description": "Rabies Vaccine, Vero Cell (purified) 2.5 IU/0.5mL lyophillized powder",
+        "brand_text": "SPEEDA",
+        "sku_column_as_printed": "Box of 5's",
+        "package_qty_as_printed": "5"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "SHARJVAX 1500IU/0.7ML",
+    "positive_surge_contribution_php": "3819750.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T1-R17",
+        "page": 2,
+        "generic_description": "Vaccine, Anti Tetanus serum (equine) 1,500 IU/0.7mL solution for injection ampoule/vial",
+        "brand_text": "SHARJVAX/ANTITET",
+        "sku_column_as_printed": "Box of 10's",
+        "package_qty_as_printed": "10"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "SEROALBUMIN",
+    "positive_surge_contribution_php": "2375758.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "PROHAB 10MG/ML 20ML",
+    "positive_surge_contribution_php": "2110000.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+    "positive_surge_contribution_php": "1865000.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T2-R7",
+        "page": 2,
+        "generic_description": "Bupivacaine + Dextrose 0.5% + 8%, 4 mL",
+        "brand_text": "BUPIRIGHT/BUPILON",
+        "sku_column_as_printed": "Box of 1's",
+        "package_qty_as_printed": "1"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "ZINACARE 750MG W/ DILUENT",
+    "positive_surge_contribution_php": "1487460.000000000000000000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T2-R13",
+        "page": 2,
+        "generic_description": "Cefuroxime (as Sodium) w/ Diluent 750mg",
+        "brand_text": "ZINACARE / DANOXIME",
+        "sku_column_as_printed": "Box of 1's",
+        "package_qty_as_printed": "1"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "SHARJVAX",
+    "positive_surge_contribution_php": "1388566.666666666666666666667",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T1-R17",
+        "page": 2,
+        "generic_description": "Vaccine, Anti Tetanus serum (equine) 1,500 IU/0.7mL solution for injection ampoule/vial",
+        "brand_text": "SHARJVAX/ANTITET",
+        "sku_column_as_printed": "Box of 10's",
+        "package_qty_as_printed": "10"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "OMCARE 40MG WITH DILUENT",
+    "positive_surge_contribution_php": "1175905.416666666666666666667",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "DOCOR 250MG VIAL",
+    "positive_surge_contribution_php": "860028.3333333333333333333333",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "RABIES VACCINE",
+    "positive_surge_contribution_php": "800000.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "XED",
+    "positive_surge_contribution_php": "781066.6666666666666666666667",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "RELAXSAPH",
+    "positive_surge_contribution_php": "728000.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "ABHAY-TOX 40IU/0.5ML VIAL",
+    "positive_surge_contribution_php": "711659.800000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "LOMOH-60 60MG/0.6ML",
+    "positive_surge_contribution_php": "708730.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P1-T1-R24",
+        "page": 1,
+        "generic_description": "Enoxaparin (as sodium salt) 0.6 mL pre‐filled syringe (SC)",
+        "brand_text": "LOMOH-60",
+        "sku_column_as_printed": "Box of 1's",
+        "package_qty_as_printed": "1"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "ENDOPROST 250MCG/ML",
+    "positive_surge_contribution_php": "688050.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "MORNEM",
+    "positive_surge_contribution_php": "682000.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "TAMPARIN",
+    "positive_surge_contribution_php": "680452.560000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "DOPABAS 40MG/ML",
+    "positive_surge_contribution_php": "629853.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P1-T1-R21",
+        "page": 1,
+        "generic_description": "Dopamine HCL 40mg/ml",
+        "brand_text": "DOPABAS",
+        "sku_column_as_printed": "Box of 10's",
+        "package_qty_as_printed": "10"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "CARDIMICA",
+    "positive_surge_contribution_php": "619461.7833333333333333333333",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "AIRCONDITION SPLIT TYPE INVERTER 2HP (CARRIER)",
+    "positive_surge_contribution_php": "598500.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "SAPHLOR-50",
+    "positive_surge_contribution_php": "581700.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "HAIXONE",
+    "positive_surge_contribution_php": "552630.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "LUPINSULIN 30:70",
+    "positive_surge_contribution_php": "535849.995000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P1-T1-R30",
+        "page": 1,
+        "generic_description": "Insulin Human + Isophane Insulin Human 30 I.U/70 I.U,10ml",
+        "brand_text": "LUPINSULIN 30:70",
+        "sku_column_as_printed": "Box of 1's",
+        "package_qty_as_printed": "1"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "SHARJVAX 1500 I.U. / 0.7ML",
+    "positive_surge_contribution_php": "535433.3333333333333333333334",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T1-R17",
+        "page": 2,
+        "generic_description": "Vaccine, Anti Tetanus serum (equine) 1,500 IU/0.7mL solution for injection ampoule/vial",
+        "brand_text": "SHARJVAX/ANTITET",
+        "sku_column_as_printed": "Box of 10's",
+        "package_qty_as_printed": "10"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "OPTRYL EYE OINTMENT 0.5% 5G",
+    "positive_surge_contribution_php": "526809.6666666666666666666666",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "HAIXONE WITH DILUENT 1G",
+    "positive_surge_contribution_php": "526214.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P2-T2-R10",
+        "page": 2,
+        "generic_description": "Ceftriaxone (as Sodium) w/ Diluent 1g",
+        "brand_text": "SITIXON / CEFZOX/HAIXONE",
+        "sku_column_as_printed": "Box of 1's",
+        "package_qty_as_printed": "1"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "LOMOH-60",
+    "positive_surge_contribution_php": "521125.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "ENOXAGET-40 40MG/0.4ML",
+    "positive_surge_contribution_php": "476151.5333333333333333333333",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "MAXIFER 20MG/ML",
+    "positive_surge_contribution_php": "467785.000000",
+    "match_status": "prior_brand_text_candidate_needs_original_label_and_historical_pack_review",
+    "catalog_candidates": [
+      {
+        "evidence_id": "PL2026-P1-T1-R34",
+        "page": 1,
+        "generic_description": "Iron Sucrose 20mg/ml (100mg/5ml)",
+        "brand_text": "MAXIFER",
+        "sku_column_as_printed": "Box of 5's",
+        "package_qty_as_printed": "5"
+      }
+    ],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  },
+  {
+    "recorded_product_label": "DUOMED",
+    "positive_surge_contribution_php": "456400.000000",
+    "match_status": "no_exact_label_in_prior_candidate_queue",
+    "catalog_candidates": [],
+    "identity_approved": false,
+    "historical_unit_approved": false,
+    "historical_availability_verified": false,
+    "required_evidence": [
+      "dated product/invoice code",
+      "generic/strength/form/pack",
+      "recorded quantity basis",
+      "reviewer/evidence hash/as-of date"
+    ]
+  }
+]

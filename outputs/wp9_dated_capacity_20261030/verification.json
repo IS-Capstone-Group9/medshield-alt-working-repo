@@ -1,0 +1,8 @@
+{
+  "status": "PASS_INDEPENDENT_DATED_CAPACITY_ENUMERATION",
+  "cases": 144,
+  "checks": 2264,
+  "native_ui_verified": false,
+  "actual_operating_inputs_verified": false,
+  "full_wp9_complete": false
+}

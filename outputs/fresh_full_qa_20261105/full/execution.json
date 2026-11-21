@@ -1,0 +1,81 @@
+{
+  "started_at": "2026-11-05T08:36:39.764Z",
+  "runs": [
+    {
+      "name": "csv-binding-regression",
+      "exit_code": 0,
+      "elapsed_ms": 2005,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "frontend/e2e/dashboard-script-bindings.cjs"
+      ]
+    },
+    {
+      "name": "frontend-types",
+      "exit_code": 0,
+      "elapsed_ms": 19873,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ]
+    },
+    {
+      "name": "frontend-lint",
+      "exit_code": 0,
+      "elapsed_ms": 23125,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/eslint/bin/eslint.js",
+        "app",
+        "components",
+        "hooks",
+        "lib",
+        "services",
+        "proxy.ts",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "name": "browser-core",
+      "exit_code": 0,
+      "elapsed_ms": 209167,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "e2e/system-first-live.spec.ts",
+        "--workers=1",
+        "--retries=0",
+        "--trace=off",
+        "--output=C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\fresh_full_qa_20261105\\full\\core-browser"
+      ]
+    },
+    {
+      "name": "browser",
+      "exit_code": 0,
+      "elapsed_ms": 810578,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "e2e/model-understanding.spec.ts",
+        "e2e/tournament-opening.spec.ts",
+        "e2e/step3-accessibility-live.spec.ts",
+        "e2e/step3-visual-acceptance.spec.ts",
+        "e2e/all-delivery-areas-live.spec.ts",
+        "e2e/delivery-area-integration.spec.ts",
+        "e2e/analytics-output-hub.spec.ts",
+        "e2e/overview-analytics-sections.spec.ts",
+        "--workers=1",
+        "--retries=0",
+        "--trace=off",
+        "--output=C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\fresh_full_qa_20261105\\full\\browser"
+      ]
+    }
+  ],
+  "status": "PASS_SCOPED_CURRENT_INTEGRATION",
+  "finished_at": "2026-11-05T08:54:39.327Z"
+}

@@ -1,0 +1,428 @@
+diff --git a/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md b/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md
+index 15ab2b3..4d23a62 100644
+--- a/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md
++++ b/docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md
+@@ -100,6 +100,43 @@ contains actual signed-in downloads and independent checks. It does not supply
+ client responses. The facilitator asks the reviewer to explain full packs,
+ explicit zero, incompatible units and why a scenario does not approve purchasing.
+ 
++### Model understanding supplement — 2 November 2026
++
++The Forecast/Product research panels now explain the current target, unit,
++baseline error and permitted review action. This supplement checks understanding
++of **all three** model families using the actual current gateway values. New
++offline experiments in the [model evidence packet](../outputs/client_model_evidence_20261102/README.md)
++are separate from the frozen dashboard runs. Do not expect the new offline ABC
++or unit candidate to appear in the old dashboard artifact.
++
++Use the [model-understanding record](../outputs/client_model_evidence_20261102/client-understanding-review.json)
++alongside A1–A6. Identify an attributable reviewer and role, actual date,
++viewport/device, panel selections and displayed source/run identity. Leave
++responses, timing, rubric scores and decisions empty until observed. Let the
++reviewer answer in their own words before giving corrective explanations.
++
++| Task | Ask the reviewer | Observable understanding |
++|---|---|---|
++| M1 · Monthly sales | Open the company tournament readout. What is being forecast, what does the current WAPE/bias say, and does changing the main Analysis period change this frozen experiment? | Separates PHP sales from units; treats WAPE as aggregate error and bias as direction; identifies the displayed lead/cohort/period and independent experiment scope. Does not compute an accuracy percentage as 100−WAPE. |
++| M2 · Product priorities | Open ABC research and its plain-language details. What do macro-F1 and A recall tell you that overall accuracy does not? Is an observed ABC chart the same as predicting next year's class? | Distinguishes observed contribution from predicted class; checks A support/misses and the selected history cohort; does not infer clinical urgency, verified SKU identity or calibrated individual confidence. |
++| M3 · Physical units | Select both leads and a method in BUPIRIGHT unit research. What is the unit, how many targets were scored, and is the lowest historical error enough to order stock? | Identifies ampoules, confirmed product scope and HOSPITAL channel; reads six/four target counts and lead-specific errors; explains that a small retrospective comparison supplies neither a future forecast nor procurement approval. |
++| M4 · Missing evidence | Use a browser-only simulated unavailable-source case under QA supervision, then restore it. What does the unavailable state mean? | Distinguishes unknown from observed zero, sees old readouts/exports clear and real-source recovery. Never disrupt the warehouse to demonstrate this task. |
++
++Score each applicable dimension only after observing the answer: 0 incorrect,
++1 partial/assisted, 2 correct unassisted. Dimensions are target/unit, evaluation
++scope, error meaning and safe decision/next action. Record the actual assistance
++and any critical interpretation mistake. All applicable dimensions need 2 and
++no critical mistake for this task rubric to pass; a later coached retry is
++recorded separately from the first attempt. Missing/unrun answers stay null,
++not zero or passed. This is a local comprehension rubric, not a validated
++psychometric score, SUS replacement or automatic formal acceptance.
++
++Record business tolerances separately: named intended decision and allowable
++sales error/bias, minimum A recall/review capacity, and allowable unit error per
++lead. The prepared record leaves these unset. Clients/model owners choose them
++before prospective acceptance; engineering must not infer them from a favorable
++historical result or invent unavailable stock/supplier data.
++
+ ### SUS administration preparation
+ 
+ After tasks, administer the complete ten-item SUS using a fixed instrument and
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index ec4977a..810ce51 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,19 @@
+ # MedShield Current State
+ 
++## Client interpretation and bounded accuracy evidence — 2 November 2026
++
++The [new evidence packet](../outputs/client_model_evidence_20261102/README.md)
++adds plain-language PHP, ABC and confirmed-unit research readouts using the
++existing gateway values, plus a client comprehension rubric with unrun response
++fields. New offline studies retain all cases and preregistered comparisons:
++company mean6 point accuracy is unchanged and the new interval candidate fails;
++the ABC transition learner matches persistence; the unit median improves on
++mean6 but remains worse than seasonal naive on six/four targets. None qualifies
++as an overall accuracy solution or changes runtime source/model bindings.
++Independent numerical receipts and actual test results belong to that packet.
++Client understanding, business tolerances, successor-source/prospective evidence
++and model/publication acceptance remain with their named owners. Paper is unchanged.
++
+ ## Proposed SO5 local integrated acceptance complete — 2 November 2026
+ 
+ [Final integrated evidence](../outputs/so5_acceptance_20261102/README.md) binds one
+diff --git a/docs/MODEL_EXPLAINER.md b/docs/MODEL_EXPLAINER.md
+index ea5310b..5029414 100644
+--- a/docs/MODEL_EXPLAINER.md
++++ b/docs/MODEL_EXPLAINER.md
+@@ -1,40 +1,105 @@
+ # Model Status and Interpretation
+ 
+-Last reviewed: 2026-09-25
++Last reviewed: 2 November 2026, Asia/Manila.
+ 
+-This document distinguishes implemented analytical evidence from candidate methods. Earlier fixed model numbers and 2026 sales projections were removed because they were tied to local/generated populations and were not verified against the current Databricks publication.
++Use this guide to explain what each model result measures and what decision it
++can support. [Current State](CURRENT_STATE.md) owns source/model readiness;
++[Predictive Operations](PREDICTIVE_OPERATIONS.md) owns evaluation and issue-time
++contracts. The [current evidence packet](../outputs/client_model_evidence_20261102/README.md)
++records the new bounded experiments, including failed improvement attempts.
++
++The working sales source covers 2017–September 2026. Each frozen experiment
++retains its actual history, target months, population and lead. A dashboard
++filter does not rewrite an independent frozen research cohort. Runtime values
++come through authenticated, source-validating Gold readers; local experiment
++files never replace unavailable dashboard data.
+ 
+ ## Descriptive layer
+ 
+ | Method | Purpose | Current status |
+ |---|---|---|
+-| Year/month aggregation | Revenue, cost, gross margin, quantity, coverage, YoY | Databricks-backed candidate evidence |
+-| Pareto/ABC | Identify cumulative value concentration | Deterministic candidate; recomputed by scope |
+-| Seasonality/heatmap | Describe recurring monthly activity and quantity | Databricks-backed descriptive evidence |
+-| Area/buyer/product ranking | Compare mapped commercial evidence | Implemented with derived mapping limitations |
++| Year/month aggregation | Recorded sales, supported gross margin and coverage; matching-month YoY | Source-bound candidate evidence; partial periods remain visible |
++| Observed Pareto/ABC | Describe positive eligible financial contribution | Deterministic calculation for a historical scope, not a future classifier |
++| STL/seasonality | Describe components of supported monthly financial history | Retrospective diagnostic; missing periods and weak seasonal findings retained |
++| Delivery-area/buyer/product ranking | Compare supported commercial evidence | Confirmed delivery mappings and recorded channel labels remain distinct |
+ 
+ ## Predictive layer
+ 
+ | Method | Purpose | Current status |
+ |---|---|---|
+-| Seasonal naive | Same season from prior cycle | Implemented baseline evidence |
+-| Last observation | Simple persistence comparison | Implemented baseline evidence |
+-| Prophet or other statistical forecast | Candidate trend/seasonality forecast | Requires frozen dataset, rolling validation, and publication |
+-| DOH/PAGASA/NASA regressors | Test incremental external-signal value | Blocked until approved joins; must beat sales-only baseline |
+-| XGBoost | Candidate forward-looking urgency/risk target | Target, mappings, validation, and publication not approved |
++| Company itemized-PHP forecasts | Compare predictions of signed recorded net sales | Frozen mean6 and other baseline/challenger research; large errors remain; money is not physical medicine demand |
++| Next-period financial ABC | Predict A/B/C contribution for exact recorded labels | Original baseline selection is prior-year ABC; class balance and A recall matter alongside accuracy; source labels are not verified SKUs |
++| BUPIRIGHT 4 mL / HOSPITAL units | Compare recorded ampoules for two user-confirmed labels | Four baseline methods at leads 1/3; only six/four targets; no selected operational method or verified geographic scope |
++| DOH/PAGASA/NASA regression | Test external-signal value in a declared eligible cohort | Provider/mapping/as-of limits remain; no blanket operational disease-demand approval |
++
++The three research panels now explain their target, units, current displayed
++error, period and review boundary in plain language. They use the existing
++gateway response. Newly evaluated offline candidates below are not inserted
++into those original runs or loaded from local files.
++
++## Read the error before using the prediction
++
++- **WAPE is an error measure:** `100 × sum(abs(prediction − actual)) / sum(abs(actual))`.
++  The unchanged company mean6 development WAPE of 71.66% means aggregate absolute
++  error of ₱71.66 per ₱100 of absolute actual sales across those 19 cases. It is
++  not a guarantee for one month, a confidence probability or “28.34% accuracy.”
++  A zero denominator makes the rate unavailable. Bias uses prediction minus actual;
++  negative aggregate bias means underforecasting.
++- **ABC accuracy is the share of correct classes.** A recall is the share of
++  actual A labels detected; macro-F1 weights the defined classes equally. The
++  new offline partial-2026 comparison has 67.62% accuracy but detects only 4 of
++  25 actual A labels. High headline accuracy can still miss important review
++  cases. This is retrospective exact-label evidence, not verified product identity.
++- **Unit MAE is average absolute error in ampoules.** Seasonal naive has the
++  lowest observed MAE, 13.17/9.75 ampoules at leads 1/3, on only six/four scored
++  targets. That neither selects a dependable future method nor supplies an
++  order quantity. Leads have different cohorts; compare methods within each lead.
++- **An empirical prediction range is evaluated evidence, not a guarantee.**
++  Report its tested coverage, width, case count and period. Do not display a new
++  range as calibrated future confidence when its development guard fails.
++
++## New bounded accuracy work — 2 November 2026
++
++All protocols were recorded before their execution; outcomes had already been
++historically inspected. None is an untouched prospective test or publication approval.
++
++| Family | New comparison and result | Decision |
++|---|---|---|
++| Company PHP | Fixed asymmetric scaled-error range around unchanged mean6; development interval score improves 2.35% but empirical coverage falls 84.21%→63.16% | Fails the declared range guard; point accuracy unchanged |
++| ABC | Fixed train-only smoothed transition learner; all 433 new class predictions equal persistence | No accuracy/macro-F1/A-recall gain; new comparison guard fails |
++| Confirmed ampoules | Fixed median of four existing baseline predictions; MAE improves 5.36%/4.00% versus mean6 | Seasonal naive still has lower error at both leads; no method selected |
+ 
+-No 2026 MedShield sales actuals exist in the current Gold contract. Validation must therefore use rolling windows within approved 2017-2025 history rather than claiming a 2026 holdout.
++See the [company](../outputs/client_model_evidence_20261102/company/README.md),
++[ABC](../outputs/client_model_evidence_20261102/abc/README.md) and
++[unit](../outputs/client_model_evidence_20261102/unit/README.md) receipts for
++all cases, regressions, source/code identities and independent numerical checks.
++No overall accuracy solution, original-objective completion or operational
++benefit follows. Repeating already-inspected tests cannot create future evidence.
+ 
+ ## Prescriptive layer
+ 
+ | Method | Required evidence | Current status |
+ |---|---|---|
+-| Commercial MCDA | Historical sales scale and coverage | Implemented sensitivity candidate |
+-| Scenario allocation | Demand, stock, reserve, pack, cost, supplier, budget, horizon assumptions | Implemented user-entered scenario |
+-| EOQ | Annual demand, ordering cost, holding cost | Formula/methodology only without approved inputs |
+-| ROP/safety stock | Demand variation, lead time, service level, stock position | Formula/methodology only without approved inputs |
+-| MILP or other optimization | Explicit objective, constraints, validated inputs | Candidate future method |
++| Commercial priority/MCDA | Supported financial criteria and explicit weights | Commercial review/sensitivity; no automatic clinical priority |
++| Scenario allocation / dated purchase selection | Explicit demand, stock, reserve, pack, costs, supplier, budget and timeline assumptions | Implemented entered-input methods; feasible arithmetic does not verify operating inputs |
++| EOQ / ROP / safety stock | Compatible units, ordering/holding policy, lead-time and stock evidence | Implemented scenario/formula evidence; operational acceptance remains separate |
++| Offline optimization | Declared objective, constraints, solver and independent feasibility checks | Research/scenario evidence; retain differences from the gateway's objective |
+ 
+ ## Interpretation standard
+ 
+-Every reported result must state the source dataset/version, population, period, method/version, evaluation design, metric, status, and limitation. Do not copy numbers from `outputs/` into the paper or dashboard until the output has been regenerated from the accepted current publication.
++Every reported result states its dataset/version, population, period, method,
++design, metric, status and limits. Scholarly discussion can cite source-bound
++offline research with its actual limitations; that does not make it a runtime
++source or approved operational model.
++
++Before claiming stronger future accuracy, source/model owners need legitimate
++origin-known predictors and reviewed identities, a controlled successor source
++snapshot, correctly timed immutable issues and later actuals under the existing
++forward contracts. Missing observations stay unavailable. Client/model owners
++define acceptable error and intended use before business acceptance; no limit
++is inferred from the errors already observed. Inventory/supplier/lead-time/expiry
++evidence is still required for operational replenishment.
++
++Use the [client understanding tasks](CLIENT_ACCEPTANCE_WALKTHROUGH.md#model-understanding-supplement--2-november-2026)
++to check whether a representative can interpret the displayed evidence. Prepared
++tasks and automated UI checks are not actual client comprehension or signoff.
+diff --git a/docs/PREDICTIVE_OPERATIONS.md b/docs/PREDICTIVE_OPERATIONS.md
+index ebeb8ef..5787c5e 100644
+--- a/docs/PREDICTIVE_OPERATIONS.md
++++ b/docs/PREDICTIVE_OPERATIONS.md
+@@ -1,5 +1,23 @@
+ # Predictive operation and review
+ 
++## Client understanding and new bounded evidence — 2 November 2026
++
++[Current packet](../outputs/client_model_evidence_20261102/README.md) records
++three separate new offline studies and their registered decisions. The fixed
++company-PHP empirical interval candidate fails its development score/coverage
++guard; mean6 point predictions stay unchanged. The fixed ABC transition learner
++has no class-prediction gain over persistence. The fixed unit median lowers MAE
++relative to mean6 by 5.36%/4.00% but seasonal naive remains better at both leads;
++no unit method is selected. Previously inspected histories are not new holdouts.
++
++Current dashboard explanations use existing source-validating gateway values,
++not these local experiment artifacts. Updated [model interpretation](MODEL_EXPLAINER.md)
++and [client tasks](CLIENT_ACCEPTANCE_WALKTHROUGH.md#model-understanding-supplement--2-november-2026)
++distinguish error, class support and small unit cohorts. Actual client results
++and acceptable-use/error limits remain unset until recorded by their owners.
++No future issue, new warehouse extraction, source/model pointer, activation,
++procurement authority or original-objective acceptance is created here.
++
+ ## Separate SO2 comparator extension — 2 November 2026
+ 
+ [Declared and executed fixed-recipe extension](../outputs/so2_closeout_20261102/README.md)
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 439a379..459f03f 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,36 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Model understanding and accuracy evidence — 2 November 2026
++
++The [current packet](../outputs/client_model_evidence_20261102/README.md) binds
++the three panel changes, new offline studies, original-line-ending patch,
++registered input/code identities and actual check results. From repository root:
++
++```powershell
++python -X utf8 -m unittest services.tests.test_company_accuracy_evidence services.tests.test_report_forecast_metrics -v
++python -X utf8 -m unittest services.tests.test_abc_accuracy_evidence services.tests.test_abc_protocol services.tests.test_abc_evaluation services.tests.test_abc_comparator_extension -v
++python -X utf8 -m unittest services.tests.test_unit_accuracy_evidence -v
++```
++
++From `frontend/`, run `npm run lint` and
++`node node_modules/typescript/bin/tsc --noEmit --incremental false`.
++The three synthetic explanation fixtures run with
++`node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --grep-invert live --workers=1 --trace=off --output=<new destination>`.
++For authenticated source-backed readouts, explicitly set
++`MEDSHIELD_MODEL_EVIDENCE_LIVE=1` and omit `--grep-invert live`. Native details
++keyboard checks, 320/390/824/1440px and 720 CSS-pixel desktop-reflow equivalent,
++real gateway metric parity, browser-only503/recovery and source invalidation
++remain separate from fixtures. A 720px viewport is not proof of native200% zoom;
++human screen-reader/client acceptance is also separate. Retain environment
++failures and only claim live checks that actually completed.
++
++Offline verifiers independently reconstruct company intervals/baselines, ABC
++fits/confusion metrics and all unit predictions/paired metrics. Their receipts
++do not prove fresh warehouse truth or future accuracy; use absent output paths
++where verifiers intentionally create receipts exclusively. A test pass does
++not rescue a failed model-selection guard. Never repeat execution into an
++existing registered study or change its protocol to obtain a favorable result.
++
+ ## Final proposed SO5 local acceptance — 2 November 2026
+ 
+ [Current integrated receipt](../outputs/so5_acceptance_20261102/README.md) combines
+diff --git a/frontend/services/api/abc-research-panel.ts b/frontend/services/api/abc-research-panel.ts
+index ee33f45..dd1da59 100644
+--- a/frontend/services/api/abc-research-panel.ts
++++ b/frontend/services/api/abc-research-panel.ts
+@@ -1,6 +1,20 @@
+ import {getJson} from './api-client'
+ import {ABC_CLASSES,ABC_STAGES,ABC_MODELS,ABC_COHORTS,abcReviewView,abcCaseCsvRecords,abcMetricCsvRecords,abcCsv,validAbcResearch,type AbcResearch} from './abc-research-model'
+ 
++/** Classification scores describe evaluated labels, not calibrated future confidence. */
++export function abcUnderstanding(d:Pick<AbcResearch,'selection'|'groups'>,stage:string,model:string,cohort:string,view:ReturnType<typeof abcReviewView>){
++  const group=view.group
++  const name=(id:string)=>id==='prior_abc'?'Carry forward prior ABC':id==='majority'?'Most common class':id.replaceAll('_',' ')
++  const score=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?value.toFixed(3):'Unavailable'
++  const rate=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?(value*100).toFixed(2)+'%':'Unavailable'
++  const baseline=d.groups.find(g=>g.stage===stage&&g.model_id===d.selection.best_baseline&&g.cohort===cohort)
++  const windows=[...new Set(view.cases.map(row=>row.target_window_end))].sort()
++  return {
++    summary:`Predicts next-year sales-contribution classes A/B/C for recorded source labels, not medicine quantities or clinical priority. ${name(model)}: macro-F1 ${score(group?.macro_f1)}; A recall ${rate(group?.per_class.A.recall)} across ${group?.samples??0} evaluated labels. ${view.status==='model_not_evaluated'?'This model has no result for the selected period.':'Historical research only; future reliability is not established.'}`,
++    detail:`Selected period: ${stage.replaceAll('_',' ')}; cohort: ${cohort.replaceAll('_',' ')}; target window ends ${windows.at(-1)??'Unavailable'}. Partial 2026 covers January–September and is not annualized. Development reference: ${name(d.selection.model_id)}; later results do not change it. The same-period/cohort ${name(d.selection.best_baseline)} baseline has macro-F1 ${score(baseline?.macro_f1)}. Macro-F1 balances class precision and recall; A recall is the share of actual A labels found. Missing classes or unevaluated models remain unavailable, not zero. Scores do not provide calibrated confidence for an individual label. Model owner reviews A-class misses and class support; source owner verifies product identity before operational use.`,
++  }
++}
++
+ export function installAbcResearch(root:HTMLElement):()=>void{
+   const host=root.querySelector<HTMLElement>('#page-products');if(!host)return()=>{}
+   const panel=document.createElement('section');panel.className='chart-card abc-research';panel.setAttribute('aria-label','ABC classifier research review');panel.setAttribute('data-abc-research','')
+@@ -8,7 +22,9 @@ export function installAbcResearch(root:HTMLElement):()=>void{
+   <h2 class="chart-title">ABC classifier · Retrospective research</h2>
+   <p>Next-year financial ABC for recorded source labels · All buyers · Contracts excluded. Independent of Analysis filters. This experiment differs from the observed ABC concentration chart. Exact label groups are not verified SKU families or clinical priorities.</p>
+   <div class="abc-controls"><label>Research period<select data-abc-stage disabled></select></label><label>Research model<select data-abc-model disabled></select></label><label>Prior-history cohort<select data-abc-cohort disabled></select></label><button type="button" class="btn btn-secondary" data-abc-reload>Reload ABC research</button><button type="button" class="btn btn-secondary" data-abc-metric-export disabled>Export ABC metrics</button><button type="button" class="btn btn-secondary" data-abc-case-export disabled>Export evaluated labels</button></div>
+-  <p role="status" data-abc-status>Open Product Prioritization to load ABC research.</p><p data-abc-selection></p><p data-abc-metrics></p>
++  <p role="status" data-abc-status>Open Product Prioritization to load ABC research.</p>
++  <div data-abc-understandingbox hidden role="note" aria-label="How to use the ABC evidence"><p data-abc-understanding></p><details><summary>What does this result mean for priorities?</summary><p data-abc-understandingdetail></p></details></div>
++  <p data-abc-selection></p><p data-abc-metrics></p>
+   <h3>Confusion counts · Rows are actual, columns are predicted</h3><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC confusion counts"><table class="cluster-table" data-abc-matrix></table></div>
+   <h3>Class performance and support</h3><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC per-class performance"><table class="cluster-table" data-abc-classes></table></div>
+   <details><summary>Evaluated source labels</summary><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC evaluated source labels"><table class="cluster-table" data-abc-cases></table></div></details>
+@@ -17,12 +33,14 @@ export function installAbcResearch(root:HTMLElement):()=>void{
+   const el=<T extends HTMLElement>(n:string)=>panel.querySelector<T>('[data-abc-'+n+']')!
+   const stage=el<HTMLSelectElement>('stage'),model=el<HTMLSelectElement>('model'),cohort=el<HTMLSelectElement>('cohort'),reload=el<HTMLButtonElement>('reload'),metricsExport=el<HTMLButtonElement>('metric-export'),caseExport=el<HTMLButtonElement>('case-export')
+   let data:AbcResearch|null=null,loading=false,loaded=false,disposed=false,sequence=0
+-  const clear=()=>{data=null;metricsExport.disabled=true;caseExport.disabled=true;for(const s of [stage,model,cohort]){s.disabled=true;s.replaceChildren()}for(const n of ['selection','metrics','matrix','classes','cases','source','limits'])el(n).replaceChildren()}
++  const clear=()=>{data=null;el('understandingbox').hidden=true;metricsExport.disabled=true;caseExport.disabled=true;for(const s of [stage,model,cohort]){s.disabled=true;s.replaceChildren()}for(const n of ['understanding','understandingdetail','selection','metrics','matrix','classes','cases','source','limits'])el(n).replaceChildren()}
+   const table=(target:HTMLTableElement,head:string[],rows:string[][])=>{target.replaceChildren();const h=target.createTHead().insertRow();for(const label of head){const th=document.createElement('th');th.scope='col';th.textContent=label;h.append(th)}const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}}
+   const rate=(v:number|null|undefined)=>v==null?'Unavailable':(v*100).toFixed(2)+'%'
+   const render=()=>{
+     if(!data)return
+     const d=data,v=abcReviewView(d,stage.value,model.value,cohort.value),g=v.group
++    const understanding=abcUnderstanding(d,stage.value,model.value,cohort.value,v)
++    el('understanding').textContent=understanding.summary;el('understandingdetail').textContent=understanding.detail;el('understandingbox').hidden=false
+     el('status').textContent=v.status==='model_not_evaluated'?'This model was not evaluated for this period. No held-out challenger result is available.':v.status==='empty_evaluated_cohort'?'No evaluated labels in this prior-history cohort. Metrics remain unavailable; support is zero.':`${g!.samples} evaluated labels · ${rate(g!.coverage_of_stage)} of this stage/model population. Research only; model publication is pending.`
+     el('selection').textContent=`Development-selected baseline: ${d.selection.model_id}. Frozen 2024 validation rule requires macro-F1 gain ≥ 0.02 and no lower A recall. Later periods do not change selection. Missing prior observations are not zero sales; cohort membership is retrospective, not verified catalog cold-start.`
+     el('metrics').textContent=`Macro-F1 ${rate(g?.macro_f1)} · Balanced accuracy ${rate(g?.balanced_accuracy)} · Accuracy ${rate(g?.accuracy)}. Partial 2026 covers January–September; it is not annualized. Two unclassified 2025 test labels were excluded from three-class evaluation. Labels with unreviewed-export provenance in this view: target ${g?v.cases.filter(c=>c.target_provenance.includes('UNREVIEWED_SOURCE_EXPORT')).length:'unavailable'}; prior features ${g?v.cases.filter(c=>c.feature_provenance.includes('UNREVIEWED_SOURCE_EXPORT')).length:'unavailable'}. These are label cases, not transaction counts.`
+diff --git a/frontend/services/api/tournament-research.ts b/frontend/services/api/tournament-research.ts
+index d5f726a..df3a945 100644
+--- a/frontend/services/api/tournament-research.ts
++++ b/frontend/services/api/tournament-research.ts
+@@ -102,6 +102,19 @@ export function tournamentCsvRecords(d:TournamentResearch,stage:Stage,lead:numbe
+       d.source.monthly_sha256,d.source.input_sha256,d.source.artifact_sha256,d.source.registration_sha256,d.source.storage_id,d.source.execution_at,'PHP',true,'all','unknown',false,false,false,false])]
+ }
+ 
++/** Explain the displayed, already-validated historical group without granting model approval. */
++export function tournamentUnderstanding(d:TournamentResearch,stage:Stage,lead:number,model:string){
++  const group=d.groups.find(g=>g.stage===stage&&g.lead_months===lead&&g.model_id===model)
++  const points=d.points.filter(p=>p.stage===stage&&p.lead_months===lead&&p.model_id===model)
++  const targets=points.map(p=>p.target_period).sort(),choice=d.selections.find(s=>s.lead_months===lead)
++  const money=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?'₱'+value.toLocaleString('en-PH',{maximumFractionDigits:2,minimumFractionDigits:2}):'Unavailable'
++  const reference=(id:string)=>money(d.groups.find(g=>g.stage===stage&&g.lead_months===lead&&g.model_id===id)?.mae)
++  return {
++    summary:`Predicts monthly recorded itemized sales in pesos, not medicine units. ${model.replaceAll('_',' ')} at ${lead} month(s) ahead: average absolute miss ${money(group?.mae)} across ${group?.n??0}/${group?.expected_cases??0} historical predictions. Research only; future reliability is not established.`,
++    detail:`Scored target months: ${targets[0]??'Unavailable'}–${targets.at(-1)??'Unavailable'}; source history ends ${d.scope.source_end}. At this same window and lead, Last value MAE is ${reference('last_value')} and Seasonal naive MAE is ${reference('seasonal_naive')}. Compare complete matching cases; unavailable predictions are not zero error. Development reference: ${choice?.model_id.replaceAll('_',' ')??'Unavailable'} (${choice?.status==='NO_PROMOTION_RETAIN_BASELINE'?'baseline retained; no challenger qualified':'research-rule selection only'}). Later audit and extension results do not select a new winner. WAPE measures total absolute error relative to actual sales; it is not a percent-correct score. This excludes contracts and does not establish complete company sales. Model owner reviews prospective errors and source coverage before any operating forecast is approved.`,
++  }
++}
++
+ export function installTournamentResearch(root:HTMLElement):()=>void{
+   const host=root.querySelector<HTMLElement>('[data-forecast-validation]');if(!host)return()=>{}
+   const panel=document.createElement('section');panel.className='chart-card tournament-research';panel.setAttribute('aria-label','Lead 1, 3 and 6 PHP tournament research')
+@@ -109,7 +122,9 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
+   <h2 class="chart-title">Lead 1, 3 and 6 · PHP forecast research</h2>
+   <p>Recorded itemized net sales · All buyers · Contracts excluded · PHP. Independent of Analysis filters. Model execution used retained history; current Gold is checked before display. This is retrospective research, with no operational activation.</p>
+   <div class="tournament-controls"><label>Research window<select data-tournament-stage disabled></select></label><label>Months ahead<select data-tournament-lead disabled><option>1</option><option>3</option><option>6</option></select></label><label>Model<select data-tournament-model disabled></select></label><button type="button" class="btn btn-secondary" data-tournament-reload>Reload tournament research</button><button type="button" class="btn btn-secondary" data-tournament-export disabled>Export tournament review</button></div>
+-  <p role="status" data-tournament-status>Open Forecast to load the tournament review.</p><p data-tournament-selection></p><p data-tournament-metrics></p>
++  <p role="status" data-tournament-status>Open Forecast to load the tournament review.</p>
++  <div data-tournament-understandingbox hidden role="note" aria-label="How to use the sales forecast evidence"><p data-tournament-understanding></p><details><summary>What does this result mean for planning?</summary><p data-tournament-understandingdetail></p></details></div>
++  <p data-tournament-selection></p><p data-tournament-metrics></p>
+   <div class="tournament-chart" hidden><canvas data-tournament-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
+   <div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament prediction table"><table class="cluster-table" data-tournament-points></table></div>
+   <details><summary>All models at this window and lead</summary><div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament model comparison"><table class="cluster-table" data-tournament-groups></table></div></details>
+@@ -118,7 +133,7 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
+   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-tournament-'+name+']')!
+   const stage=el<HTMLSelectElement>('stage'),lead=el<HTMLSelectElement>('lead'),model=el<HTMLSelectElement>('model'),reload=el<HTMLButtonElement>('reload'),download=el<HTMLButtonElement>('export')
+   let data:TournamentResearch|null=null,chart:Chart|null=null,loading=false,loaded=false,disposed=false,sequence=0
+-  const clear=()=>{data=null;chart?.destroy();chart=null;el('chart').parentElement!.hidden=true;download.disabled=true;stage.disabled=true;lead.disabled=true;model.disabled=true;stage.replaceChildren();model.replaceChildren();for(const n of ['selection','metrics','points','groups','source','limits'])el(n).replaceChildren()}
++  const clear=()=>{data=null;chart?.destroy();chart=null;el('chart').parentElement!.hidden=true;el('understandingbox').hidden=true;download.disabled=true;stage.disabled=true;lead.disabled=true;model.disabled=true;stage.replaceChildren();model.replaceChildren();for(const n of ['understanding','understandingdetail','selection','metrics','points','groups','source','limits'])el(n).replaceChildren()}
+   const table=(target:HTMLTableElement,headers:string[],rows:string[][])=>{target.replaceChildren();const head=target.createTHead().insertRow();for(const text of headers){const th=document.createElement('th');th.scope='col';th.textContent=text;head.append(th)}const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}}
+   const amount=(v:number|null)=>v===null?'Unavailable':v.toLocaleString('en-PH',{maximumFractionDigits:2})
+   const render=()=>{
+@@ -126,6 +141,8 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
+     const d=data,l=Number(lead.value),s=stage.value as Stage
+     const selection=d.selections.find(v=>v.lead_months===l)!,g=d.groups.find(g=>g.stage===s&&g.lead_months===l&&g.model_id===model.value)!
+     const points=d.points.filter(p=>p.stage===s&&p.lead_months===l&&p.model_id===model.value).sort((a,b)=>a.target_period.localeCompare(b.target_period))
++    const understanding=tournamentUnderstanding(d,s,l,model.value)
++    el('understanding').textContent=understanding.summary;el('understandingdetail').textContent=understanding.detail;el('understandingbox').hidden=false
+     el('status').textContent=`${g.n}/${g.expected_cases} predictions available · ${l} month(s) ahead · ${stageLabels[s]}. Publication and operational approval are pending.`
+     el('selection').textContent=`Development-only reference for lead ${l}: ${selection.model_id} · ${selection.status}. Frozen rule: MASE < 1, MAE below last-value and seasonal-naive baselines, absolute normalized bias ≤ 5%. Audit/extension results do not select a winner. Existing model selections remain unchanged.`
+     el('metrics').textContent=`MAE PHP ${amount(g.mae)} · WAPE ${g.wape===null?'Unavailable':amount(g.wape)+'%'} · Signed bias PHP ${amount(g.bias)} · MASE ${amount(g.mase)}. Positive bias means overprediction. Origin-local seasonal-naive training scale; MASE < 1 alone does not establish holdout superiority.`
+diff --git a/frontend/services/api/unit-research-panel.ts b/frontend/services/api/unit-research-panel.ts
+index fabd6ba..d6132e0 100644
+--- a/frontend/services/api/unit-research-panel.ts
++++ b/frontend/services/api/unit-research-panel.ts
+@@ -63,6 +63,16 @@ export function unitResearchReadout(data:UnitResearch,lead:number){
+     decemberPredictionAvailable:data.points.some(point=>point.target_month==='2026-12'),
+     operationalForecastingApproved:false,selectedOperationalMethod:null}
+ }
++/** The selected chart baseline is an inspection choice, never an operational selection. */
++export function unitUnderstanding(data:UnitResearch,lead:number,method:string){
++  const metric=data.metrics.find(row=>row.lead===lead&&row.method===method)
++  const points=data.points.filter(point=>point.lead===lead&&point.method===method).sort((a,b)=>a.target_month.localeCompare(b.target_month))
++  const amount=(value:number|null|undefined)=>typeof value==='number'&&Number.isFinite(value)?number(value):'Unavailable'
++  return {
++    summary:`Predicts recorded fulfilled ampoules for ${data.scope.product} in the ${data.scope.recorded_channel} channel. ${names[method]??method} at ${lead} month(s) ahead: average absolute miss ${amount(metric?.mae)} ampoules across ${metric?.n??0} historical target months. One product/channel pilot; operational forecasting is not approved.`,
++    detail:`Scored target months: ${points[0]?.target_month??'Unavailable'}–${points.at(-1)?.target_month??'Unavailable'}; source history ends ${data.evidence.research_window_end}. Current chart baseline: ${names[method]??method}; changing it only changes the historical comparison. WAPE ${metric?.wape==null?'Unavailable':amount(metric.wape)+'%'} is aggregate absolute error relative to recorded ampoules, not percent correct. A short retrospective comparison does not establish reliability for other medicines or future months. No operational method is selected. Model owner reviews prospective errors; source owner verifies product/unit coverage and inventory, supplier, lead-time and expiry inputs before operating use.`,
++  }
++}
+ export function unitResearchCsvRecords(data:UnitResearch,lead:number){
+   const readout=unitResearchReadout(data,lead)
+   const robustness=researchRobustness(data.points,lead)
+@@ -87,6 +97,7 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
+     <p>Recorded fulfilled ampoules · Contracts excluded · Independent of Analysis filters. HOSPITAL is a recorded channel, not a verified delivery territory.</p>
+     <p><strong>Research display authorized. Operational forecasting is not approved.</strong> No operational model is selected and no future forecast or reorder instruction is supplied.</p>
+     <p id="unitResearchStatus" role="status">Open Forecast to load the comparison.</p>
++    <div id="unitResearchUnderstandingBox" hidden role="note" aria-label="How to use the medicine-unit evidence"><p id="unitResearchUnderstanding"></p><details><summary>What does this result mean for medicine units?</summary><p id="unitResearchUnderstandingDetail"></p></details></div>
+     <div class="unit-controls"><label>Forecast lead <select id="unitResearchLead" disabled><option value="1">1 month ahead</option><option value="3">3 months ahead</option></select></label><button id="unitResearchReload" type="button" class="btn btn-secondary">Reload comparison</button><button id="unitResearchExport" type="button" class="btn btn-secondary" disabled>Export comparison CSV</button></div>
+     <p id="unitResearchCoverage"></p><p>MAE, RMSE and bias are in ampoules. WAPE is aggregate absolute error relative to actual recorded ampoules. Positive bias means overprediction. The comparison CSV includes all four baselines at the selected lead.</p>
+     <p id="unitResearchTakeaway"></p><p id="unitResearchCalendar"></p>
+@@ -104,11 +115,13 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
+     for(const label of headers){const th=document.createElement('th');th.textContent=label;th.scope='col';header.append(th)}
+     const body=target.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)tr.insertCell().textContent=value}
+   }
+-  const clear=()=>{data=null;download.disabled=true;lead.disabled=true;method.disabled=true;chart?.destroy();chart=null;el('unitResearchChartWrap').hidden=true;for(const id of ['unitResearchCoverage','unitResearchMetrics','unitResearchPoints','unitResearchSource','unitResearchLimits','unitResearchTakeaway','unitResearchCalendar','unitResearchRobustness','unitResearchRobustnessSummary'])el(id).replaceChildren()}
++  const clear=()=>{data=null;download.disabled=true;lead.disabled=true;method.disabled=true;chart?.destroy();chart=null;el('unitResearchChartWrap').hidden=true;el('unitResearchUnderstandingBox').hidden=true;for(const id of ['unitResearchUnderstanding','unitResearchUnderstandingDetail','unitResearchCoverage','unitResearchMetrics','unitResearchPoints','unitResearchSource','unitResearchLimits','unitResearchTakeaway','unitResearchCalendar','unitResearchRobustness','unitResearchRobustnessSummary'])el(id).replaceChildren()}
+   const renderChart=()=>{
+     chart?.destroy();chart=null;el('unitResearchChartWrap').hidden=true
+     if(!data)return
+     if(!methods.includes(method.value))method.value='last_value'
++    const understanding=unitUnderstanding(data,Number(lead.value),method.value)
++    el('unitResearchUnderstanding').textContent=understanding.summary;el('unitResearchUnderstandingDetail').textContent=understanding.detail;el('unitResearchUnderstandingBox').hidden=false
+     const points=data.points.filter(point=>point.lead===Number(lead.value)&&point.method===method.value).sort((a,b)=>a.target_month.localeCompare(b.target_month))
+     const first=monthIndex(points[0].target_month),last=monthIndex(points.at(-1)!.target_month)
+     const months=Array.from({length:last-first+1},(_,offset)=>{const i=first+offset;return Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0')}),lookup=new Map(points.map(point=>[point.target_month,point]))
+@@ -152,6 +165,8 @@ export function installUnitResearchPanel(root:HTMLElement):()=>void{
+     const a=document.createElement('a');a.href=url;a.download=`medshield-bupiright-HOSPITAL-research-lead-${lead.value}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+   })
+   const maybeLoad=()=>{if(!loaded&&existing.closest('.page')?.classList.contains('active'))void load()}
++  const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;clear();el('unitResearchStatus').textContent='Source changed. Reload unit research before review or export.'}
++  root.addEventListener?.('medshield:source-reloaded',invalidate)
+   const observer=new MutationObserver(maybeLoad);observer.observe(existing.closest('.page')??existing,{attributes:true,attributeFilter:['class']});maybeLoad()
+-  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();chart?.destroy();panel.remove()}
++  return()=>{disposed=true;loadController?.abort();sequence++;observer.disconnect();root.removeEventListener?.('medshield:source-reloaded',invalidate);chart?.destroy();panel.remove()}
+ }

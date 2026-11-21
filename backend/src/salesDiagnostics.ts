@@ -1,4 +1,5 @@
 /** Diagnostic accounting contributions locate change; they do not establish cause. */
+import {PRODUCT_EVIDENCE_POLICY} from './productEvidencePolicy'
 export type DiagnosticRow = Record<string, string | null>
 export type DiagnosticParameter = { name: string; value: string; type: 'STRING' | 'DATE' }
 export class SalesDiagnosticInputError extends Error {
@@ -234,7 +235,7 @@ export function buildSalesDiagnostics(scope: DiagnosticScope, rows: DiagnosticRo
   const missingPrior = months.filter(month => !observed(month,'prior'))
   const lastDay = new Date(Date.UTC(Number(scope.end_date.slice(0,4)), Number(scope.end_date.slice(5,7)), 0)).getUTCDate()
   const partial = [...new Set([...(scope.start_date.endsWith('-01') ? [] : [scope.start_date.slice(0,7)]), ...(Number(scope.end_date.slice(8)) === lastDay ? [] : [scope.end_date.slice(0,7)])])]
-  return {scope, totals:{current:amount(currentFixed), prior:amount(priorFixed), delta:amount(deltaFixed),
+  return {scope, product_evidence_policy: PRODUCT_EVIDENCE_POLICY, totals:{current:amount(currentFixed), prior:amount(priorFixed), delta:amount(deltaFixed),
     growth_pct:deltaFixed !== null && priorFixed !== null && priorFixed > 0n ? Number(deltaFixed) / Number(priorFixed) * 100 : null,
     current_rows:current.rows, prior_rows:prior.rows, current_eligible_rows:current.net_sales_eligible_rows, prior_eligible_rows:prior.net_sales_eligible_rows,
     matched_months:matched.length, expected_months:months.length, current_financial:current, prior_financial:prior,

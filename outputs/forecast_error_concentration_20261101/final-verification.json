@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "code_sha256": {
+    "services/analytics_service/jobs/audit_forecast_error_concentration.py": "4d6ecb54aef6ad63c9c809797c759456c1d0e2eeb42fa5e748e3c088cca982f9",
+    "services/analytics_service/predictive/grouped_sales_forecast.py": "9e0bfb04944c32608a36e041e470080e90851cfb633289b9bed165c0f5c22762",
+    "services/analytics_service/jobs/run_grouped_sales_forecast.py": "23613fd44057bae9cf40d7dbea7c0a03b2fb26a21ca46273fba62a2210967f72",
+    "services/tests/test_forecast_error_concentration.py": "806c3151181e825c72617022e43e17b6654eda4fd1f29d06efeaf7fa95f12941",
+    "services/tests/test_grouped_sales_forecast.py": "efc5abbeddcdef1523265e020eb473aca642f34fffc0adafb1a8d1cf3245628a"
+  },
+  "combined_fresh_tests": 12,
+  "audit_independent_checks": 94,
+  "grouped_independent_checks": 8385,
+  "model_selection": "mean_6",
+  "accuracy_gain": false,
+  "publication_approved": false,
+  "whitespace_check": "PASS with cr-at-eol matching existing CRLF; initial default check flagged CRLF in existing/concurrent documentation changes",
+  "concurrent_changes": "Other category-study documentation observed and preserved; this receipt covers only price review, error audit and raw-label grouped study.",
+  "scoped_local_links": 15
+}

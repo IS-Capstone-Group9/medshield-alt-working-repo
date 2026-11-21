@@ -1,0 +1,305 @@
+{
+  "description": "Post-selection diagnostic: first observed eligible positive/zero financial label appearance is not an authenticated product launch or SKU identity. No prediction feature or selection input.",
+  "rows": [
+    {
+      "stage": "development",
+      "origin_period": "2022-12",
+      "target_period": "2023-01",
+      "unseen_label_positive_php": 2310728.0,
+      "target_positive_php": 7844551.2,
+      "share_pct": 29.456471646204566,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-01",
+      "target_period": "2023-02",
+      "unseen_label_positive_php": 3690821.5,
+      "target_positive_php": 13871254.18,
+      "share_pct": 26.60769856933009,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-02",
+      "target_period": "2023-03",
+      "unseen_label_positive_php": 496936.92,
+      "target_positive_php": 2344746.44,
+      "share_pct": 21.19363149560854,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-03",
+      "target_period": "2023-04",
+      "unseen_label_positive_php": 678969.65,
+      "target_positive_php": 1559602.95,
+      "share_pct": 43.53477595050715,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-04",
+      "target_period": "2023-05",
+      "unseen_label_positive_php": 7007711.0,
+      "target_positive_php": 14537368.3,
+      "share_pct": 48.20481159578243,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-05",
+      "target_period": "2023-06",
+      "unseen_label_positive_php": 1965137.22,
+      "target_positive_php": 6910935.23,
+      "share_pct": 28.435185030666247,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-06",
+      "target_period": "2023-07",
+      "unseen_label_positive_php": 1040977.5,
+      "target_positive_php": 2337078.5,
+      "share_pct": 44.54182861208984,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-07",
+      "target_period": "2023-08",
+      "unseen_label_positive_php": 915051.4,
+      "target_positive_php": 2588026.9,
+      "share_pct": 35.35710544585143,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-08",
+      "target_period": "2023-09",
+      "unseen_label_positive_php": 2022501.0,
+      "target_positive_php": 5029660.6,
+      "share_pct": 40.211480671280285,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-09",
+      "target_period": "2023-10",
+      "unseen_label_positive_php": 1207158.0,
+      "target_positive_php": 2411760.4,
+      "share_pct": 50.05298204581185,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-10",
+      "target_period": "2023-11",
+      "unseen_label_positive_php": 510294.05,
+      "target_positive_php": 1975407.65,
+      "share_pct": 25.832341491640978,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-11",
+      "target_period": "2023-12",
+      "unseen_label_positive_php": 64061.0,
+      "target_positive_php": 895750.5,
+      "share_pct": 7.151656627598868,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2023-12",
+      "target_period": "2024-01",
+      "unseen_label_positive_php": 403832.71,
+      "target_positive_php": 2124201.87,
+      "share_pct": 19.01103260021139,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2024-01",
+      "target_period": "2024-02",
+      "unseen_label_positive_php": 40493.3,
+      "target_positive_php": 1137739.41,
+      "share_pct": 3.5591014641920515,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2024-02",
+      "target_period": "2024-03",
+      "unseen_label_positive_php": 373621.08,
+      "target_positive_php": 2060009.79,
+      "share_pct": 18.13685943696413,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2024-03",
+      "target_period": "2024-04",
+      "unseen_label_positive_php": 858543.98,
+      "target_positive_php": 1929517.02,
+      "share_pct": 44.49527892736598,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2024-04",
+      "target_period": "2024-05",
+      "unseen_label_positive_php": 114880.0,
+      "target_positive_php": 1848212.32,
+      "share_pct": 6.215736079499783,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2024-05",
+      "target_period": "2024-06",
+      "unseen_label_positive_php": 3221290.0,
+      "target_positive_php": 6172208.16,
+      "share_pct": 52.19023591712435,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "development",
+      "origin_period": "2024-06",
+      "target_period": "2024-07",
+      "unseen_label_positive_php": 1008511.1,
+      "target_positive_php": 2519509.11,
+      "share_pct": 40.02807912053948,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2024-12",
+      "target_period": "2025-01",
+      "unseen_label_positive_php": 188392.0,
+      "target_positive_php": 2737512.18,
+      "share_pct": 6.881868923775893,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2025-01",
+      "target_period": "2025-02",
+      "unseen_label_positive_php": 2042812.18,
+      "target_positive_php": 8895702.32,
+      "share_pct": 22.964034839690992,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2025-02",
+      "target_period": "2025-03",
+      "unseen_label_positive_php": 515457.21,
+      "target_positive_php": 1982968.5,
+      "share_pct": 25.994220785655447,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2025-03",
+      "target_period": "2025-04",
+      "unseen_label_positive_php": 1069326.0,
+      "target_positive_php": 4439483.87,
+      "share_pct": 24.08671889149132,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2025-04",
+      "target_period": "2025-05",
+      "unseen_label_positive_php": 2655545.0,
+      "target_positive_php": 7999318.65,
+      "share_pct": 33.19713985890536,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2025-05",
+      "target_period": "2025-06",
+      "unseen_label_positive_php": 4687488.18,
+      "target_positive_php": 12502958.23,
+      "share_pct": 37.49103287214613,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "retrospective_audit",
+      "origin_period": "2025-06",
+      "target_period": "2025-07",
+      "unseen_label_positive_php": 483572.97,
+      "target_positive_php": 3400386.81,
+      "share_pct": 14.22111650880095,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "inspected_extension",
+      "origin_period": "2025-12",
+      "target_period": "2026-01",
+      "unseen_label_positive_php": 1051679.75,
+      "target_positive_php": 2580952.71,
+      "share_pct": 40.74773419618371,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "inspected_extension",
+      "origin_period": "2026-01",
+      "target_period": "2026-02",
+      "unseen_label_positive_php": 8790293.59,
+      "target_positive_php": 17872095.25,
+      "share_pct": 49.184460283133284,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "inspected_extension",
+      "origin_period": "2026-02",
+      "target_period": "2026-03",
+      "unseen_label_positive_php": 2837025.05,
+      "target_positive_php": 8597855.26,
+      "share_pct": 32.99689241337612,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    },
+    {
+      "stage": "inspected_extension",
+      "origin_period": "2026-03",
+      "target_period": "2026-04",
+      "unseen_label_positive_php": 5295602.14,
+      "target_positive_php": 19158821.44,
+      "share_pct": 27.640542277531654,
+      "diagnostic_only": true,
+      "used_for_selection": false
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "run_at": "2026-11-19T14:55:19.844Z",
+  "sql_file": "databricks_updated_2/medshield_project/area_classification_v2_20261119.sql",
+  "sql_sha256": "3587a8fd9e2c9fbda3c714f15ba9fca89338ca232b55c03f7e171261c84f1f18",
+  "objects": [
+    "workspace.medshield_warehouse.reference_area_classification_v2",
+    "workspace.medshield_warehouse.vw_itemized_area_classified_v2"
+  ],
+  "checks": [
+    {
+      "check": "one reference row per label",
+      "pass": true,
+      "detail": "22 rows, 22 labels"
+    },
+    {
+      "check": "every itemized row is classified",
+      "pass": true,
+      "detail": "all rows mapped"
+    },
+    {
+      "check": "view equals pinned Gold (rows and eligible net)",
+      "pass": true,
+      "detail": "40171 rows, ₱638015351.53"
+    }
+  ],
+  "passed": true,
+  "eligible_net_php": 638015351.53,
+  "province_known_pct": 93.56963756567684,
+  "by_status": [
+    {
+      "geography_status": "meaning_confirmed_place_unstated",
+      "buyer_type": "business_line_supplies",
+      "lines": "635",
+      "net": "6358926.840000"
+    },
+    {
+      "geography_status": "unresolved",
+      "buyer_type": "internal_adjustment",
+      "lines": "51",
+      "net": "50286.250000"
+    },
+    {
+      "geography_status": "client_confirmed",
+      "buyer_type": "government",
+      "lines": "8755",
+      "net": "270635618.690000"
+    },
+    {
+      "geography_status": "client_confirmed",
+      "buyer_type": "hospital",
+      "lines": "5903",
+      "net": "210738137.580000"
+    },
+    {
+      "geography_status": "user_confirmed",
+      "buyer_type": "private_accounts",
+      "lines": "40",
+      "net": "177512.500000"
+    },
+    {
+      "geography_status": "meaning_confirmed_place_unstated",
+      "buyer_type": "house_accounts",
+      "lines": "4405",
+      "net": "17459450.740000"
+    },
+    {
+      "geography_status": "meaning_confirmed_place_unstated",
+      "buyer_type": "business_line_ppe",
+      "lines": "113",
+      "net": "14475259.730000"
+    },
+    {
+      "geography_status": "region_only",
+      "buyer_type": "private_accounts",
+      "lines": "368",
+      "net": "1378883.430000"
+    },
+    {
+      "geography_status": "label_name",
+      "buyer_type": "private_accounts",
+      "lines": "18920",
+      "net": "115614895.770000"
+    },
+    {
+      "geography_status": "meaning_confirmed_place_unstated",
+      "buyer_type": "hospital_pharmacy",
+      "lines": "96",
+      "net": "1126380.000000"
+    }
+  ],
+  "by_year": [
+    {
+      "y": "2017",
+      "province_pct": "89.8",
+      "quezon_pct": "30.5"
+    },
+    {
+      "y": "2018",
+      "province_pct": "88.6",
+      "quezon_pct": "45.1"
+    },
+    {
+      "y": "2019",
+      "province_pct": "93.8",
+      "quezon_pct": "67.4"
+    },
+    {
+      "y": "2020",
+      "province_pct": "91.7",
+      "quezon_pct": "80.9"
+    },
+    {
+      "y": "2021",
+      "province_pct": "80.3",
+      "quezon_pct": "70.7"
+    },
+    {
+      "y": "2022",
+      "province_pct": "93.4",
+      "quezon_pct": "75.2"
+    },
+    {
+      "y": "2023",
+      "province_pct": "98.8",
+      "quezon_pct": "90.9"
+    },
+    {
+      "y": "2024",
+      "province_pct": "91.9",
+      "quezon_pct": "77.1"
+    },
+    {
+      "y": "2025",
+      "province_pct": "97.7",
+      "quezon_pct": "93.3"
+    },
+    {
+      "y": "2026",
+      "province_pct": "99.2",
+      "quezon_pct": "98.1"
+    }
+  ]
+}

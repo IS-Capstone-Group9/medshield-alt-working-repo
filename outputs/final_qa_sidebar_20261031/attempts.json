@@ -1,0 +1,22 @@
+[
+  {
+    "step": "Tablet viewport first request 824x1024",
+    "observed": "Actual 1098x1365 due browser sizing scale; recalibrated to actual824x1024 using618x768. Transient offscreen wrapping during closed-drawer resize is not final-open geometry."
+  },
+  {
+    "step": "Phone drawer click while root loading",
+    "observed": "Stayed closed; waited source ready then successful open. Not counted as passed loading interaction."
+  },
+  {
+    "step": "Phone preview Dashboard link then ready locator wait",
+    "observed": "Playwright selector deadline exceeded: no_matches; next snapshot retained; not counted as completed remount until observed."
+  },
+  {
+    "step": "First evidence verifier execution",
+    "observed": "Failed README link existence for verification.json before verifier generated its own receipt; harness ordering error, not product failure. Create explicit pending receipt, then rerun to replace with actual results."
+  },
+  {
+    "step": "git diff --check on four dirty canonical docs",
+    "observed": "Exit1 reported CRLF carriage returns as trailing whitespace, including inherited lines. Rechecked with explicit cr-at-eol whitespace rule; exit0. Existing line endings preserved."
+  }
+]

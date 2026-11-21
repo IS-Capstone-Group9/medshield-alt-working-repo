@@ -1,0 +1,2638 @@
+TAP version 13
+# Subtest: hand-solvable confusion counts retain absent denominators and empty groups
+ok 1 - hand-solvable confusion counts retain absent denominators and empty groups
+  ---
+  duration_ms: 3.1796
+  ...
+# Subtest: actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+ok 2 - actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+  ---
+  duration_ms: 62.3231
+  ...
+# Subtest: source version mismatch fails closed
+ok 3 - source version mismatch fails closed
+  ---
+  duration_ms: 17.3132
+  ...
+# Subtest: source source mismatch fails closed
+ok 4 - source source mismatch fails closed
+  ---
+  duration_ms: 7.7097
+  ...
+# Subtest: source approval mismatch fails closed
+ok 5 - source approval mismatch fails closed
+  ---
+  duration_ms: 6.9749
+  ...
+# Subtest: source receipt mismatch fails closed
+ok 6 - source receipt mismatch fails closed
+  ---
+  duration_ms: 6.7784
+  ...
+# Subtest: source catalog mismatch fails closed
+ok 7 - source catalog mismatch fails closed
+  ---
+  duration_ms: 7.0176
+  ...
+# Subtest: missing, duplicated or changed aggregate groups and altered payload reject
+ok 8 - missing, duplicated or changed aggregate groups and altered payload reject
+  ---
+  duration_ms: 131.4971
+  ...
+# Subtest: reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+ok 9 - reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+  ---
+  duration_ms: 53.8409
+  ...
+# Subtest: actual route denies unauthenticated access, rejects filters and masks provider failures
+ok 10 - actual route denies unauthenticated access, rejects filters and masks provider failures
+  ---
+  duration_ms: 311.6551
+  ...
+# Subtest: actual Product cleanup preserves marked research tables while removing illustrative tables
+ok 11 - actual Product cleanup preserves marked research tables while removing illustrative tables
+  ---
+  duration_ms: 2.5337
+  ...
+# Subtest: compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+ok 12 - compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+  ---
+  duration_ms: 1187.7892
+  ...
+# Subtest: frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+ok 13 - frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+  ---
+  duration_ms: 641.8468
+  ...
+# Subtest: affected dataset requires correction and unconfigured unrelated fixture remains compatible
+ok 14 - affected dataset requires correction and unconfigured unrelated fixture remains compatible
+  ---
+  duration_ms: 5.6729
+  ...
+# Subtest: source, counts, scope and output identifiers are bound
+ok 15 - source, counts, scope and output identifiers are bound
+  ---
+  duration_ms: 3.5613
+  ...
+# Subtest: warehouse hash, unique keys and population count fail closed
+ok 16 - warehouse hash, unique keys and population count fail closed
+  ---
+  duration_ms: 2.5959
+  ...
+# Subtest: superseded research cannot be relabelled as corrected forecasts
+ok 17 - superseded research cannot be relabelled as corrected forecasts
+  ---
+  duration_ms: 0.2836
+  ...
+# Subtest: hand-calculated financial, ABC and forecast examples agree with published formulas
+ok 18 - hand-calculated financial, ABC and forecast examples agree with published formulas
+  ---
+  duration_ms: 2.7597
+  ...
+# Subtest: hand-calculated pack purchase respects protected stock, budget and fulfillment
+ok 19 - hand-calculated pack purchase respects protected stock, budget and fulfillment
+  ---
+  duration_ms: 2.5251
+  ...
+# Subtest: pinned controls produce conserving confirmed and unallocated area-month records
+ok 20 - pinned controls produce conserving confirmed and unallocated area-month records
+  ---
+  duration_ms: 4.9707
+  ...
+# Subtest: changed, missing or duplicated source controls are rejected before delivery
+ok 21 - changed, missing or duplicated source controls are rejected before delivery
+  ---
+  duration_ms: 24.5528
+  ...
+# Subtest: actual confirmed-area route authenticates, rejects query overrides and fails safely
+ok 22 - actual confirmed-area route authenticates, rejects query overrides and fails safely
+  ---
+  duration_ms: 244.0439
+  ...
+# Subtest: local persistence creates its directory, serializes concurrent writers, and resumes the durable chain
+ok 23 - local persistence creates its directory, serializes concurrent writers, and resumes the durable chain
+  ---
+  duration_ms: 178.4863
+  ...
+# Subtest: both exhausted persistence paths reject instead of acknowledging a lost event
+ok 24 - both exhausted persistence paths reject instead of acknowledging a lost event
+  ---
+  duration_ms: 37.3895
+  ...
+# Subtest: fallback records remain discoverable after a successful remote read and legacy records make no integrity claim
+ok 25 - fallback records remain discoverable after a successful remote read and legacy records make no integrity claim
+  ---
+  duration_ms: 16.9922
+  ...
+# Subtest: remote RPC receipt is checked and a committed remote event with a lost receipt is deduplicated from fallback
+ok 26 - remote RPC receipt is checked and a committed remote event with a lost receipt is deduplicated from fallback
+  ---
+  duration_ms: 12.0671
+  ...
+# Subtest: valid remote receipts use the remote durable chain, including its predecessor
+ok 27 - valid remote receipts use the remote durable chain, including its predecessor
+  ---
+  duration_ms: 3.9546
+  ...
+# Subtest: corruption blocks append and cannot silently reset the chain; read failures cannot hide fallback evidence
+ok 28 - corruption blocks append and cannot silently reset the chain; read failures cannot hide fallback evidence
+  ---
+  duration_ms: 22.3907
+  ...
+# Subtest: remote outages explicitly mark partial reads and reject an empty unavailable view
+ok 29 - remote outages explicitly mark partial reads and reject an empty unavailable view
+  ---
+  duration_ms: 15.2707
+  ...
+# Subtest: production and incomplete Supabase configuration cannot fall back to demo auth
+ok 30 - production and incomplete Supabase configuration cannot fall back to demo auth
+  ---
+  duration_ms: 2.2766
+  ...
+# Subtest: local accounts require an explicit development mode before reading or provisioning accounts
+ok 31 - local accounts require an explicit development mode before reading or provisioning accounts
+  ---
+  duration_ms: 1.0996
+  ...
+# Subtest: Supabase mode never consults or accepts the local token validator
+ok 32 - Supabase mode never consults or accepts the local token validator
+  ---
+  duration_ms: 1.361
+  ...
+# Subtest: intentional development sessions work, revoke, and cannot be verified in production
+ok 33 - intentional development sessions work, revoke, and cannot be verified in production
+  ---
+  duration_ms: 3.0177
+  ...
+# Subtest: recovery dry-run is read-only; apply audits before creating and linking with both reset guards
+ok 34 - recovery dry-run is read-only; apply audits before creating and linking with both reset guards
+  ---
+  duration_ms: 49.3738
+  ...
+# Subtest: missing ownership attestation, weak credentials and malformed operator fail before any request
+ok 35 - missing ownership attestation, weak credentials and malformed operator fail before any request
+  ---
+  duration_ms: 1.3791
+  ...
+# Subtest: uncertain create is retained for explicit operation-bound resume, never deleted or falsely rolled back
+ok 36 - uncertain create is retained for explicit operation-bound resume, never deleted or falsely rolled back
+  ---
+  duration_ms: 7.2233
+  ...
+# Subtest: completion-audit failure reports linked partial state; resume adds audit without changing credentials
+ok 37 - completion-audit failure reports linked partial state; resume adds audit without changing credentials
+  ---
+  duration_ms: 4.1518
+  ...
+# Subtest: failed remote audit prevents credential or account writes even if local audit is durable
+ok 38 - failed remote audit prevents credential or account writes even if local audit is durable
+  ---
+  duration_ms: 1.206
+  ...
+# Subtest: category precedes ABC denominator; Top-N follows; UI and API totals and IDs agree
+ok 39 - category precedes ABC denominator; Top-N follows; UI and API totals and IDs agree
+  ---
+  duration_ms: 4.5691
+  ...
+# Subtest: stable IDs do not merge same display text and input order does not alter classification
+ok 40 - stable IDs do not merge same display text and input order does not alter classification
+  ---
+  duration_ms: 0.6633
+  ...
+# Subtest: accepted reporting categories preserve unresolved identity and include Unclassified revenue
+ok 41 - accepted reporting categories preserve unresolved identity and include Unclassified revenue
+  ---
+  duration_ms: 0.8406
+  ...
+# Subtest: category boundary rejects structured/repeated inputs; legacy projection uses existing key
+ok 42 - category boundary rejects structured/repeated inputs; legacy projection uses existing key
+  ---
+  duration_ms: 0.893
+  ...
+# Subtest: UI and both API classifiers agree on dominant, crossing and exact-cutoff products
+ok 43 - UI and both API classifiers agree on dominant, crossing and exact-cutoff products
+  ---
+  duration_ms: 48.199
+  ...
+# Subtest: apostrophes, backslashes and Unicode reach the bound parameter unchanged
+ok 44 - apostrophes, backslashes and Unicode reach the bound parameter unchanged
+  ---
+  duration_ms: 3.2876
+  ...
+# Subtest: SQL-looking text stays in data and only the three receipt fields are projected
+ok 45 - SQL-looking text stays in data and only the three receipt fields are projected
+  ---
+  duration_ms: 0.6011
+  ...
+# Subtest: chunks accept the 1 and 500 row boundaries and reject other sizes
+ok 46 - chunks accept the 1 and 500 row boundaries and reject other sizes
+  ---
+  duration_ms: 1.9731
+  ...
+# Subtest: required decision fields reject missing, empty and non-string values
+ok 47 - required decision fields reject missing, empty and non-string values
+  ---
+  duration_ms: 0.9363
+  ...
+# Subtest: all 4561 receipt decisions survive bounded chunks exactly once in receipt order
+ok 48 - all 4561 receipt decisions survive bounded chunks exactly once in receipt order
+  ---
+  duration_ms: 70.5216
+  ...
+# Subtest: separate contract review uses immutable contract measures and never combines itemized net
+ok 49 - separate contract review uses immutable contract measures and never combines itemized net
+  ---
+  duration_ms: 8.1184
+  ...
+# Subtest: product, area, combined scope, arrays and product export fail before warehouse reads
+ok 50 - product, area, combined scope, arrays and product export fail before warehouse reads
+  ---
+  duration_ms: 1.6641
+  ...
+# Subtest: changed source, fabricated itemization/approval, duplicate keys and net mismatch fail closed
+ok 51 - changed source, fabricated itemization/approval, duplicate keys and net mismatch fail closed
+  ---
+  duration_ms: 16.8043
+  ...
+# Subtest: year-only parameters and contract CSV carry scope, no added revenue or invented product detail
+ok 52 - year-only parameters and contract CSV carry scope, no added revenue or invented product detail
+  ---
+  duration_ms: 1.4062
+  ...
+# Subtest: contract endpoints require auth/role, reject unknown input and suppress provider diagnostics
+ok 53 - contract endpoints require auth/role, reject unknown input and suppress provider diagnostics
+  ---
+  duration_ms: 140.9908
+  ...
+# Subtest: dashboard filters preserve apostrophes, backslashes and Unicode source labels
+ok 54 - dashboard filters preserve apostrophes, backslashes and Unicode source labels
+  ---
+  duration_ms: 2.7139
+  ...
+# Subtest: search filters preserve punctuation and LIKE wildcards as value text
+ok 55 - search filters preserve punctuation and LIKE wildcards as value text
+  ---
+  duration_ms: 0.3007
+  ...
+# Subtest: dashboard SQL values retain length and control-character validation
+ok 56 - dashboard SQL values retain length and control-character validation
+  ---
+  duration_ms: 1.0825
+  ...
+# Subtest: dashboard validator separates company benchmarks from empty buyer scope
+ok 57 - dashboard validator separates company benchmarks from empty buyer scope
+  ---
+  duration_ms: 12.3567
+  ...
+# Subtest: buyer evidence validates its own series keys and empty never means observed zero
+ok 58 - buyer evidence validates its own series keys and empty never means observed zero
+  ---
+  duration_ms: 21.7065
+  ...
+# Subtest: dashboard validator rejects company evidence missing supported horizons
+ok 59 - dashboard validator rejects company evidence missing supported horizons
+  ---
+  duration_ms: 6.2811
+  ...
+# Subtest: dashboard validator rejects a consistently shifted future window and stale as-of date
+ok 60 - dashboard validator rejects a consistently shifted future window and stale as-of date
+  ---
+  duration_ms: 9.4197
+  ...
+# Subtest: dashboard validator uses Manila date at a UTC month boundary without changing model origin
+ok 61 - dashboard validator uses Manila date at a UTC month boundary without changing model origin
+  ---
+  duration_ms: 2.953
+  ...
+# Subtest: dashboard validator rejects forecast or model choices on an empty buyer scope
+ok 62 - dashboard validator rejects forecast or model choices on an empty buyer scope
+  ---
+  duration_ms: 10.6508
+  ...
+# Subtest: dashboard validator does not confuse exploratory benchmarks with publication
+ok 63 - dashboard validator does not confuse exploratory benchmarks with publication
+  ---
+  duration_ms: 2.4487
+  ...
+# Subtest: dashboard validator requires exact company and blocked request scopes
+ok 64 - dashboard validator requires exact company and blocked request scopes
+  ---
+  duration_ms: 32.4165
+  ...
+# Subtest: dashboard validator binds both forecast scopes to the exact captured source and catalog release
+ok 65 - dashboard validator binds both forecast scopes to the exact captured source and catalog release
+  ---
+  duration_ms: 54.9534
+  ...
+# Subtest: dashboard validator rejects truncated, duplicate or wrong-origin evaluation keys despite correct horizon labels
+ok 66 - dashboard validator rejects truncated, duplicate or wrong-origin evaluation keys despite correct horizon labels
+  ---
+  duration_ms: 28.428
+  ...
+# Subtest: dashboard validator retains null gaps and exact common-key intersections with different missing model support
+ok 67 - dashboard validator retains null gaps and exact common-key intersections with different missing model support
+  ---
+  duration_ms: 6.0005
+  ...
+# Subtest: dashboard validator rejects nonfinite, source-mismatched and unexplained missing values
+ok 68 - dashboard validator rejects nonfinite, source-mismatched and unexplained missing values
+  ---
+  duration_ms: 15.2411
+  ...
+# Subtest: dashboard validator derives calendar gaps and later years from Gold instead of a fixed study count
+ok 69 - dashboard validator derives calendar gaps and later years from Gold instead of a fixed study count
+  ---
+  duration_ms: 1.2868
+  ...
+# Subtest: dashboard validator exposes extra label-based exclusion of an eligible Gold survivor
+ok 70 - dashboard validator exposes extra label-based exclusion of an eligible Gold survivor
+  ---
+  duration_ms: 0.9788
+  ...
+# Subtest: dashboard validator applies the snapshot cap only after counting the complete source population
+ok 71 - dashboard validator applies the snapshot cap only after counting the complete source population
+  ---
+  duration_ms: 0.6382
+  ...
+# Subtest: financial validation distinguishes observed zero from absent or nonfinite amounts
+ok 72 - financial validation distinguishes observed zero from absent or nonfinite amounts
+  ---
+  duration_ms: 1.372
+  ...
+# Subtest: an empty Unknown planning scope truthfully reports absent history without invented products
+ok 73 - an empty Unknown planning scope truthfully reports absent history without invented products
+  ---
+  duration_ms: 2.0522
+  ...
+# Subtest: observed planning history with no positive products remains distinct from absent history
+ok 74 - observed planning history with no positive products remains distinct from absent history
+  ---
+  duration_ms: 0.9235
+  ...
+# Subtest: nonempty planning shortlist reconciles selected positive revenue to its complete ranking denominator
+ok 75 - nonempty planning shortlist reconciles selected positive revenue to its complete ranking denominator
+  ---
+  duration_ms: 1.1246
+  ...
+# Subtest: external readiness validates a known buyer separately from absent Unknown and rejects leaked or zero-filled sales
+ok 76 - external readiness validates a known buyer separately from absent Unknown and rejects leaked or zero-filled sales
+  ---
+  duration_ms: 4.3684
+  ...
+# Subtest: SQL values preserve quote, backslash and Unicode bytes without interpolation
+ok 77 - SQL values preserve quote, backslash and Unicode bytes without interpolation
+  ---
+  duration_ms: 2.1103
+  ...
+# Subtest: fixed review counts full proposed units and zero capacity without altering expiry semantics
+ok 78 - fixed review counts full proposed units and zero capacity without altering expiry semantics
+  ---
+  duration_ms: 9.5214
+  ...
+# Subtest: selection honors shared capacity, minimum and full dated readback
+ok 79 - selection honors shared capacity, minimum and full dated readback
+  ---
+  duration_ms: 9.0949
+  ...
+# Subtest: capacity validation rejects missing/mixed labels and nonnumeric quantities
+ok 80 - capacity validation rejects missing/mixed labels and nonnumeric quantities
+  ---
+  duration_ms: 1.081
+  ...
+# Subtest: node exhaustion retains a capacity-feasible incumbent and honest bounds
+ok 81 - node exhaustion retains a capacity-feasible incumbent and honest bounds
+  ---
+  duration_ms: 1.0057
+  ...
+# Subtest: all combinations agree with independent one-day-per-unit dated enumeration
+ok 82 - all combinations agree with independent one-day-per-unit dated enumeration
+  ---
+  duration_ms: 120.4087
+  ...
+# Subtest: server recomputes dated supply and exact cost without trusting supplied review flags
+ok 83 - server recomputes dated supply and exact cost without trusting supplied review flags
+  ---
+  duration_ms: 6.7099
+  ...
+# Subtest: shared budget and product supplier cap are hard fixed-plan checks
+ok 84 - shared budget and product supplier cap are hard fixed-plan checks
+  ---
+  duration_ms: 1.052
+  ...
+# Subtest: short-lived or late stock fails explicit expiry and fulfillment constraints
+ok 85 - short-lived or late stock fails explicit expiry and fulfillment constraints
+  ---
+  duration_ms: 0.6179
+  ...
+# Subtest: whole pack, absent constraints, fractional cents and missing demand are rejected
+ok 86 - whole pack, absent constraints, fractional cents and missing demand are rejected
+  ---
+  duration_ms: 1.5099
+  ...
+# Subtest: source scope, duplicate products, future snapshot and missing acknowledgment fail
+ok 87 - source scope, duplicate products, future snapshot and missing acknowledgment fail
+  ---
+  duration_ms: 0.4158
+  ...
+# Subtest: unmodeled proposed arrivals reject; existing outside-horizon receipts are not consumed
+ok 88 - unmodeled proposed arrivals reject; existing outside-horizon receipts are not consumed
+  ---
+  duration_ms: 0.7073
+  ...
+# Subtest: expired and held batches cannot satisfy reserve or demand; input stays unchanged
+ok 89 - expired and held batches cannot satisfy reserve or demand; input stays unchanged
+  ---
+  duration_ms: 0.8336
+  ...
+# Subtest: null proposals, invalid references and nonnumeric snapshot quantities reject at the server boundary
+ok 90 - null proposals, invalid references and nonnumeric snapshot quantities reject at the server boundary
+  ---
+  duration_ms: 0.9037
+  ...
+# Subtest: dated quantity selection maximizes entered weighted fulfillment and rechecks full feasible plan
+ok 91 - dated quantity selection maximizes entered weighted fulfillment and rechecks full feasible plan
+  ---
+  duration_ms: 18.6956
+  ...
+# Subtest: zero-node stop retains a feasible incumbent with honest primary bound and unproved secondary spend
+ok 92 - zero-node stop retains a feasible incumbent with honest primary bound and unproved secondary spend
+  ---
+  duration_ms: 2.61
+  ...
+# Subtest: entered minimum coverage can prove infeasible under shared budget
+ok 93 - entered minimum coverage can prove infeasible under shared budget
+  ---
+  duration_ms: 1.6886
+  ...
+# Subtest: late arrivals cannot satisfy first-day demand even with a large budget
+ok 94 - late arrivals cannot satisfy first-day demand even with a large budget
+  ---
+  duration_ms: 1.5134
+  ...
+# Subtest: scope is explicit: one slot, at most20 packs, supplier/quantity bounds and nonzero objective
+ok 95 - scope is explicit: one slot, at most20 packs, supplier/quantity bounds and nonzero objective
+  ---
+  duration_ms: 1.5737
+  ...
+# Subtest: secondary minimum spend avoids unnecessary packs with identical objective
+ok 96 - secondary minimum spend avoids unnecessary packs with identical objective
+  ---
+  duration_ms: 2.3041
+  ...
+# Subtest: selection leaves original receipt prototypes and their quantities unchanged
+ok 97 - selection leaves original receipt prototypes and their quantities unchanged
+  ---
+  duration_ms: 4.0581
+  ...
+# Subtest: monthly totals cannot manufacture daily observations
+ok 98 - monthly totals cannot manufacture daily observations
+  ---
+  duration_ms: 4.0251
+  ...
+# Subtest: exact dates preserve uneven sales and eligible gross profit
+ok 99 - exact dates preserve uneven sales and eligible gross profit
+  ---
+  duration_ms: 2.6821
+  ...
+# Subtest: empty selections do not borrow all-history area values
+ok 100 - empty selections do not borrow all-history area values
+  ---
+  duration_ms: 1.5857
+  ...
+# Subtest: unknown profit remains null and estimates are not actual area totals
+ok 101 - unknown profit remains null and estimates are not actual area totals
+  ---
+  duration_ms: 1.2836
+  ...
+# Subtest: receipt binds the configured immutable source, predicate and complete isolated audit
+ok 102 - receipt binds the configured immutable source, predicate and complete isolated audit
+  ---
+  duration_ms: 12.5305
+  ...
+# Subtest: receipt rejects wrong source, pin, policy, population and conflicting provenance
+ok 103 - receipt rejects wrong source, pin, policy, population and conflicting provenance
+  ---
+  duration_ms: 13.6666
+  ...
+# Subtest: independent reconciliation checks monthly, yearly, totals and source-review strata
+ok 104 - independent reconciliation checks monthly, yearly, totals and source-review strata
+  ---
+  duration_ms: 5.8332
+  ...
+# Subtest: unreviewed observations remain separate and missing coverage never becomes training approval or zero
+ok 105 - unreviewed observations remain separate and missing coverage never becomes training approval or zero
+  ---
+  duration_ms: 32.3909
+  ...
+# Subtest: only applicable coverage decisions can enable rows and contradictory zero is rejected
+ok 106 - only applicable coverage decisions can enable rows and contradictory zero is rejected
+  ---
+  duration_ms: 2.1728
+  ...
+# Subtest: historical full-fact receipts are explicit and cannot masquerade as a new isolated receipt
+ok 107 - historical full-fact receipts are explicit and cannot masquerade as a new isolated receipt
+  ---
+  duration_ms: 1.0416
+  ...
+# Subtest: a current-month closure claim cannot create a confirmed zero before the calendar closes
+ok 108 - a current-month closure claim cannot create a confirmed zero before the calendar closes
+  ---
+  duration_ms: 1.0833
+  ...
+# Subtest: explicit historical receipts normalize recorded string versions without rewriting approval bindings
+ok 109 - explicit historical receipts normalize recorded string versions without rewriting approval bindings
+  ---
+  duration_ms: 2.6715
+  ...
+# Subtest: ABC retains the crossing item and starts the next class after exact cutoffs
+ok 110 - ABC retains the crossing item and starts the next class after exact cutoffs
+  ---
+  duration_ms: 2.5296
+  ...
+# Subtest: ABC with a zero or negative population is explicitly unclassified
+ok 111 - ABC with a zero or negative population is explicitly unclassified
+  ---
+  duration_ms: 0.2747
+  ...
+# Subtest: margin denominator is revenue for margin-eligible rows, not total revenue
+ok 112 - margin denominator is revenue for margin-eligible rows, not total revenue
+  ---
+  duration_ms: 0.2476
+  ...
+# Subtest: gateway preserves missing measurements, observed zeros and partial totals
+ok 113 - gateway preserves missing measurements, observed zeros and partial totals
+  ---
+  duration_ms: 271.2893
+  ...
+# Subtest: full population determines ABC before cohort selection
+ok 114 - full population determines ABC before cohort selection
+  ---
+  duration_ms: 38.9409
+  ...
+# Subtest: negative revenue stays in totals and holds cumulative classification
+ok 115 - negative revenue stays in totals and holds cumulative classification
+  ---
+  duration_ms: 0.7669
+  ...
+# Subtest: estimates are excluded; absent revenue is not observed zero
+ok 116 - estimates are excluded; absent revenue is not observed zero
+  ---
+  duration_ms: 0.6328
+  ...
+# Subtest: candidate ABC ranks positive sales without concealing returns
+ok 117 - candidate ABC ranks positive sales without concealing returns
+  ---
+  duration_ms: 0.5585
+  ...
+# Subtest: candidate ABC cannot infer gross sales from a net aggregate
+ok 118 - candidate ABC cannot infer gross sales from a net aggregate
+  ---
+  duration_ms: 0.2404
+  ...
+# Subtest: concurrent requests pin one fact version and all detail reads use it
+ok 119 - concurrent requests pin one fact version and all detail reads use it
+  ---
+  duration_ms: 46.4328
+  ...
+# Subtest: isolated activation requires an explicit safe schema, version, dataset and policy
+ok 120 - isolated activation requires an explicit safe schema, version, dataset and policy
+  ---
+  duration_ms: 2.7991
+  ...
+# Subtest: v8 retains catalog identity and only selects the validated immutable fact
+ok 121 - v8 retains catalog identity and only selects the validated immutable fact
+  ---
+  duration_ms: 2.9626
+  ...
+# Subtest: activation rejects missing, failed, duplicated or wrong-source publication evidence
+ok 122 - activation rejects missing, failed, duplicated or wrong-source publication evidence
+  ---
+  duration_ms: 3.2131
+  ...
+# Subtest: unreviewed 2026 money remains visible and never becomes original or adjusted evidence
+ok 123 - unreviewed 2026 money remains visible and never becomes original or adjusted evidence
+  ---
+  duration_ms: 19.1288
+  ...
+# Subtest: 2026 financial benchmark evaluates the same three targets without future leakage
+ok 124 - 2026 financial benchmark evaluates the same three targets without future leakage
+  ---
+  duration_ms: 6.0654
+  ...
+# Subtest: current-source research retains frozen selection and all identical-case errors; future has no actual/error
+ok 125 - current-source research retains frozen selection and all identical-case errors; future has no actual/error
+  ---
+  duration_ms: 50.8884
+  ...
+# Subtest: changed source/hash, selected policy, duplicate/changed cases, fabricated scores and future actuals fail closed
+ok 126 - changed source/hash, selected policy, duplicate/changed cases, fabricated scores and future actuals fail closed
+  ---
+  duration_ms: 292.6202
+  ...
+# Subtest: Gold reader accepts only one pinned payload and propagates warehouse failures without local fallback
+ok 127 - Gold reader accepts only one pinned payload and propagates warehouse failures without local fallback
+  ---
+  duration_ms: 8.1223
+  ...
+# Subtest: context aligns lags without multiplying sales, preserves zero/signed/null and pending mapping
+ok 128 - context aligns lags without multiplying sales, preserves zero/signed/null and pending mapping
+  ---
+  duration_ms: 5.2803
+  ...
+# Subtest: gateway context uses selected buyer, product and approved geography, validates options and fails closed
+ok 129 - gateway context uses selected buyer, product and approved geography, validates options and fails closed
+  ---
+  duration_ms: 45.4407
+  ...
+# Subtest: approved finance contract is source/hash/count bound and does not approve model or procurement
+ok 130 - approved finance contract is source/hash/count bound and does not approve model or procurement
+  ---
+  duration_ms: 4.2374
+  ...
+# Subtest: rejects tampering, wrong source, population, serving scope and cardinality
+ok 131 - rejects tampering, wrong source, population, serving scope and cardinality
+  ---
+  duration_ms: 9.6809
+  ...
+# Subtest: configuration is paired and research/candidate mode remains the default
+ok 132 - configuration is paired and research/candidate mode remains the default
+  ---
+  duration_ms: 1.3111
+  ...
+# Subtest: strict scope parsing and contract role authorization precede provider access
+ok 133 - strict scope parsing and contract role authorization precede provider access
+  ---
+  duration_ms: 3.4297
+  ...
+# Subtest: concurrent users and nested itemized product readers never share mutable financial selection
+ok 134 - concurrent users and nested itemized product readers never share mutable financial selection
+  ---
+  duration_ms: 1.4969
+  ...
+# Subtest: typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+ok 135 - typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+  ---
+  duration_ms: 0.7183
+  ...
+# Subtest: contract dimension/search filters fail explicitly before SQL reads
+ok 136 - contract dimension/search filters fail explicitly before SQL reads
+  ---
+  duration_ms: 1.5203
+  ...
+# Subtest: combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+ok 137 - combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+  ---
+  duration_ms: 40.3027
+  ...
+# Subtest: snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+ok 138 - snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+  ---
+  duration_ms: 128.5723
+  ...
+# Subtest: actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+ok 139 - actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+  ---
+  duration_ms: 290.2649
+  ...
+# Subtest: fixed origin last value and means never consume held-out actuals
+ok 140 - fixed origin last value and means never consume held-out actuals
+  ---
+  duration_ms: 4.8302
+  ...
+# Subtest: seasonal naive recurs only to origin-known matching calendar months
+ok 141 - seasonal naive recurs only to origin-known matching calendar months
+  ---
+  duration_ms: 0.2904
+  ...
+# Subtest: common observations intersect exact keys, not minimum counts
+ok 142 - common observations intersect exact keys, not minimum counts
+  ---
+  duration_ms: 0.3967
+  ...
+# Subtest: metrics preserve signed returns and unavailable denominators
+ok 143 - metrics preserve signed returns and unavailable denominators
+  ---
+  duration_ms: 0.4124
+  ...
+# Subtest: Manila rollover and stale display use true lead; unsupported future stays unavailable
+ok 144 - Manila rollover and stale display use true lead; unsupported future stays unavailable
+  ---
+  duration_ms: 1.0997
+  ...
+# Subtest: bounded extraction handles more than 150 months and rejects truncation/duplicates
+ok 145 - bounded extraction handles more than 150 months and rejects truncation/duplicates
+  ---
+  duration_ms: 1.4773
+  ...
+# Subtest: Q4 review estimates use September observations, preserve actuals and keep published forecasts empty
+ok 146 - Q4 review estimates use September observations, preserve actuals and keep published forecasts empty
+  ---
+  duration_ms: 1.2252
+  ...
+# Subtest: review estimates retain missing and zero inputs and reject past or unsupported leads
+ok 147 - review estimates retain missing and zero inputs and reject past or unsupported leads
+  ---
+  duration_ms: 0.7542
+  ...
+# Subtest: actual gateway preserves missing/zero, excludes future, isolates Unknown and fails on warehouse outage
+ok 148 - actual gateway preserves missing/zero, excludes future, isolates Unknown and fails on warehouse outage
+  ---
+  duration_ms: 63.737
+  ...
+# Subtest: reader retains approved financial identity, fixed pilot scope, named stations and pinned weather version
+ok 149 - reader retains approved financial identity, fixed pilot scope, named stations and pinned weather version
+  ---
+  duration_ms: 149.9256
+  ...
+# Subtest: required source outages, version drift and duplicate station-months fail explicitly
+ok 150 - required source outages, version drift and duplicate station-months fail explicitly
+  ---
+  duration_ms: 63.0185
+  ...
+# Subtest: historical calendar preserves missing, genuine zero, negative sales and independent provider coverage
+ok 151 - historical calendar preserves missing, genuine zero, negative sales and independent provider coverage
+  ---
+  duration_ms: 4.3495
+  ...
+# Subtest: same-month context never shifts a signal or multiplies financial observations
+ok 152 - same-month context never shifts a signal or multiplies financial observations
+  ---
+  duration_ms: 1.5643
+  ...
+# Subtest: duplicate months, malformed dates, fractional counts and invalid measurements fail
+ok 153 - duplicate months, malformed dates, fractional counts and invalid measurements fail
+  ---
+  duration_ms: 0.9477
+  ...
+# Subtest: actual protected gateway HTTP boundaries with no configured warehouse
+    # Subtest: authentication precedes repeated and structured scalar validation
+    ok 1 - authentication precedes repeated and structured scalar validation
+      ---
+      duration_ms: 31.8002
+      ...
+    # Subtest: password-reset and role restrictions remain forbidden
+    ok 2 - password-reset and role restrictions remain forbidden
+      ---
+      duration_ms: 16.6551
+      ...
+    # Subtest: public login validation and malformed JSON remain 400
+    ok 3 - public login validation and malformed JSON remain 400
+      ---
+      duration_ms: 53.229
+      ...
+    # Subtest: seven missing-source routes return 503 JSON and no analytical fallback
+    ok 4 - seven missing-source routes return 503 JSON and no analytical fallback
+      ---
+      duration_ms: 27.1219
+      ...
+    # Subtest: CORS rejects actual requests and preflights with generic 403 JSON
+    ok 5 - CORS rejects actual requests and preflights with generic 403 JSON
+      ---
+      duration_ms: 9.4432
+      ...
+    1..5
+ok 154 - actual protected gateway HTTP boundaries with no configured warehouse
+  ---
+  duration_ms: 1607.2581
+  ...
+# Subtest: configured actual release query failure retains upstream 502 JSON
+ok 155 - configured actual release query failure retains upstream 502 JSON
+  ---
+  duration_ms: 1460.8809
+  ...
+# Subtest: whole-period subtraction/addition retains outside rows and signed/unknown controls
+ok 156 - whole-period subtraction/addition retains outside rows and signed/unknown controls
+  ---
+  duration_ms: 6.3743
+  ...
+# Subtest: 100 independently generated signed-money cases reconcile row-count and monthly controls
+ok 157 - 100 independently generated signed-money cases reconcile row-count and monthly controls
+  ---
+  duration_ms: 9.5296
+  ...
+# Subtest: exact decimal totals above Number precision and repeated source records are preserved
+ok 158 - exact decimal totals above Number precision and repeated source records are preserved
+  ---
+  duration_ms: 0.4248
+  ...
+# Subtest: observed month union preserves gaps, earlier/future years and full declared replacement
+ok 159 - observed month union preserves gaps, earlier/future years and full declared replacement
+  ---
+  duration_ms: 0.3698
+  ...
+# Subtest: request rejects unasserted
+ok 160 - request rejects unasserted
+  ---
+  duration_ms: 0.7077
+  ...
+# Subtest: request rejects id
+ok 161 - request rejects id
+  ---
+  duration_ms: 0.1541
+  ...
+# Subtest: request rejects month
+ok 162 - request rejects month
+  ---
+  duration_ms: 0.3005
+  ...
+# Subtest: request rejects reverse
+ok 163 - request rejects reverse
+  ---
+  duration_ms: 0.1551
+  ...
+# Subtest: request rejects tooWide
+ok 164 - request rejects tooWide
+  ---
+  duration_ms: 0.4002
+  ...
+# Subtest: request rejects old
+ok 165 - request rejects old
+  ---
+  duration_ms: 0.5077
+  ...
+# Subtest: request rejects extra
+ok 166 - request rejects extra
+  ---
+  duration_ms: 0.1831
+  ...
+# Subtest: out-of-scope correction, empty prior period and duplicate references fail closed
+ok 167 - out-of-scope correction, empty prior period and duplicate references fail closed
+  ---
+  duration_ms: 0.5124
+  ...
+# Subtest: row revalidation rejects date
+ok 168 - row revalidation rejects date
+  ---
+  duration_ms: 0.2585
+  ...
+# Subtest: row revalidation rejects money
+ok 169 - row revalidation rejects money
+  ---
+  duration_ms: 0.2148
+  ...
+# Subtest: row revalidation rejects quantity
+ok 170 - row revalidation rejects quantity
+  ---
+  duration_ms: 0.1422
+  ...
+# Subtest: row revalidation rejects profit
+ok 171 - row revalidation rejects profit
+  ---
+  duration_ms: 0.2765
+  ...
+# Subtest: row revalidation rejects missing product
+ok 172 - row revalidation rejects missing product
+  ---
+  duration_ms: 0.1533
+  ...
+# Subtest: actual service binds exact source identities and deterministic proposal without any provider writes
+ok 173 - actual service binds exact source identities and deterministic proposal without any provider writes
+  ---
+  duration_ms: 47.936
+  ...
+# Subtest: service rejects owner
+ok 174 - service rejects owner
+  ---
+  duration_ms: 1.2057
+  ...
+# Subtest: service rejects same
+ok 175 - service rejects same
+  ---
+  duration_ms: 0.3865
+  ...
+# Subtest: service rejects missing-report
+ok 176 - service rejects missing-report
+  ---
+  duration_ms: 1.3844
+  ...
+# Subtest: service rejects rejected
+ok 177 - service rejects rejected
+  ---
+  duration_ms: 1.7402
+  ...
+# Subtest: service rejects reference
+ok 178 - service rejects reference
+  ---
+  duration_ms: 2.481
+  ...
+# Subtest: service rejects source-bytes
+ok 179 - service rejects source-bytes
+  ---
+  duration_ms: 3.1127
+  ...
+# Subtest: service rejects report-money
+ok 180 - service rejects report-money
+  ---
+  duration_ms: 3.5004
+  ...
+# Subtest: service rejects cross-owner
+ok 181 - service rejects cross-owner
+  ---
+  duration_ms: 1.4663
+  ...
+# Subtest: actual HTTP correction route enforces auth/role, JSON bounds and zero provider writes
+ok 182 - actual HTTP correction route enforces auth/role, JSON bounds and zero provider writes
+  ---
+  duration_ms: 185.2306
+  ...
+# Subtest: lead-time gap separates current usable stock from optimistic timely inbound
+ok 183 - lead-time gap separates current usable stock from optimistic timely inbound
+  ---
+  duration_ms: 2.7467
+  ...
+# Subtest: insufficient timely supply and no receipt gap produce distinct review messages
+ok 184 - insufficient timely supply and no receipt gap produce distinct review messages
+  ---
+  duration_ms: 0.548
+  ...
+# Subtest: gross shelf capacity floors demand and packs; equality is not excess or a safety approval
+ok 185 - gross shelf capacity floors demand and packs; equality is not excess or a safety approval
+  ---
+  duration_ms: 0.4925
+  ...
+# Subtest: zero days is a known zero-capacity assumption; blank shelf life stays unknown
+ok 186 - zero days is a known zero-capacity assumption; blank shelf life stays unknown
+  ---
+  duration_ms: 0.338
+  ...
+# Subtest: shelf inputs without model evidence, malformed days and unsafe reference shapes fail
+ok 187 - shelf inputs without model evidence, malformed days and unsafe reference shapes fail
+  ---
+  duration_ms: 1.4001
+  ...
+# Subtest: post-allocation screen warns but does not silently constrain purchases or claim measured expiry
+ok 188 - post-allocation screen warns but does not silently constrain purchases or claim measured expiry
+  ---
+  duration_ms: 2.3948
+  ...
+# Subtest: known EOQ, annual cost and exact ceil reorder point remain product-specific
+ok 189 - known EOQ, annual cost and exact ceil reorder point remain product-specific
+  ---
+  duration_ms: 2.766
+  ...
+# Subtest: pack-size optimum compares both adjacent costs instead of rounding units
+ok 190 - pack-size optimum compares both adjacent costs instead of rounding units
+  ---
+  duration_ms: 0.4868
+  ...
+# Subtest: reserve is added once and an exact reorder threshold triggers review
+ok 191 - reserve is added once and an exact reorder threshold triggers review
+  ---
+  duration_ms: 0.604
+  ...
+# Subtest: inbound and backorders change only the separate inventory-position review
+ok 192 - inbound and backorders change only the separate inventory-position review
+  ---
+  duration_ms: 0.2699
+  ...
+# Subtest: unconstrained EOQ lot reports budget and supplier conflicts without relabelling it feasible
+ok 193 - unconstrained EOQ lot reports budget and supplier conflicts without relabelling it feasible
+  ---
+  duration_ms: 0.2639
+  ...
+# Subtest: optional blank policy skips; partially entered or nonnumeric assumptions fail
+ok 194 - optional blank policy skips; partially entered or nonnumeric assumptions fail
+  ---
+  duration_ms: 1.5473
+  ...
+# Subtest: money precision, zero costs and fractional physical counts fail instead of changing inputs
+ok 195 - money precision, zero costs and fractional physical counts fail instead of changing inputs
+  ---
+  duration_ms: 0.5887
+  ...
+# Subtest: bounded maximum inputs remain finite and preserve safe whole-pack arithmetic
+ok 196 - bounded maximum inputs remain finite and preserve safe whole-pack arithmetic
+  ---
+  duration_ms: 0.4767
+  ...
+# Subtest: policy results do not rewrite allocation inputs or override budget/supplier caps
+ok 197 - policy results do not rewrite allocation inputs or override budget/supplier caps
+  ---
+  duration_ms: 2.2834
+  ...
+# Subtest: filters reject arrays, objects, unknown keys and invalid scopes before any provider read
+ok 198 - filters reject arrays, objects, unknown keys and invalid scopes before any provider read
+  ---
+  duration_ms: 3.5736
+  ...
+# Subtest: exact decimal controls preserve signed cents and six-place precision
+ok 199 - exact decimal controls preserve signed cents and six-place precision
+  ---
+  duration_ms: 7.008
+  ...
+# Subtest: receipt, exact record keys, eligibility and signed net are pinned before measures
+ok 200 - receipt, exact record keys, eligibility and signed net are pinned before measures
+  ---
+  duration_ms: 4.1999
+  ...
+# Subtest: modified version, keys, totals, contracts or approvals fail closed
+ok 201 - modified version, keys, totals, contracts or approvals fail closed
+  ---
+  duration_ms: 9.6163
+  ...
+# Subtest: empty exports fail explicitly and cannot produce a context-free file
+ok 202 - empty exports fail explicitly and cannot produce a context-free file
+  ---
+  duration_ms: 1.3521
+  ...
+# Subtest: valid filter values are SQL parameters and monetary/margin populations stay explicit
+ok 203 - valid filter values are SQL parameters and monetary/margin populations stay explicit
+  ---
+  duration_ms: 1.5535
+  ...
+# Subtest: CSV retains signed values, prevents formulas, and includes scope and matching filters
+ok 204 - CSV retains signed values, prevents formulas, and includes scope and matching filters
+  ---
+  duration_ms: 1.1495
+  ...
+# Subtest: HTTP routes enforce auth and role before queries, preserve safe failures and never cache exports
+ok 205 - HTTP routes enforce auth and role before queries, preserve safe failures and never cache exports
+  ---
+  duration_ms: 128.7979
+  ...
+# Subtest: monthly year permits omitted, historical, and future years
+ok 206 - monthly year permits omitted, historical, and future years
+  ---
+  duration_ms: 1.4233
+  ...
+# Subtest: monthly year rejects malformed, partial, repeated, and structured values
+ok 207 - monthly year rejects malformed, partial, repeated, and structured values
+  ---
+  duration_ms: 0.2874
+  ...
+# Subtest: monthly filtering preserves all rows or selects only the complete year
+ok 208 - monthly filtering preserves all rows or selects only the complete year
+  ---
+  duration_ms: 1.1891
+  ...
+# Subtest: repeated and structured filters cannot silently turn into all-history queries
+ok 209 - repeated and structured filters cannot silently turn into all-history queries
+  ---
+  duration_ms: 0.2731
+  ...
+# Subtest: NASA comparison uses the shared descriptive query resolver and preserves proxy limits
+ok 210 - NASA comparison uses the shared descriptive query resolver and preserves proxy limits
+  ---
+  duration_ms: 110.8172
+  ...
+# Subtest: NASA comparison source failure remains explicit without substitute sales
+ok 211 - NASA comparison source failure remains explicit without substitute sales
+  ---
+  duration_ms: 22.1135
+  ...
+# Subtest: absent NASA publication returns not-refreshed rather than invented observations
+ok 212 - absent NASA publication returns not-refreshed rather than invented observations
+  ---
+  duration_ms: 20.3577
+  ...
+# Subtest: last closed month follows Manila at the UTC month boundary
+ok 213 - last closed month follows Manila at the UTC month boundary
+  ---
+  duration_ms: 31.876
+  ...
+# Subtest: NASA accepts closed 2026 months and all target regions without granting mappings
+ok 214 - NASA accepts closed 2026 months and all target regions without granting mappings
+  ---
+  duration_ms: 1.9065
+  ...
+# Subtest: partial or open months cannot overwrite a complete monthly total
+ok 215 - partial or open months cannot overwrite a complete monthly total
+  ---
+  duration_ms: 1.7345
+  ...
+# Subtest: invalid dates, providers and inherited object properties are denied
+ok 216 - invalid dates, providers and inherited object properties are denied
+  ---
+  duration_ms: 0.6621
+  ...
+# Subtest: complete January reconciles rainfall and rainy days to hand-computed values
+ok 217 - complete January reconciles rainfall and rainy days to hand-computed values
+  ---
+  duration_ms: 1.6122
+  ...
+# Subtest: missing, duplicate and invalid rainfall days fail rather than become a low monthly total
+ok 218 - missing, duplicate and invalid rainfall days fail rather than become a low monthly total
+  ---
+  duration_ms: 0.9748
+  ...
+# Subtest: an incomplete optional measure remains unavailable instead of averaging fewer days
+ok 219 - an incomplete optional measure remains unavailable instead of averaging fewer days
+  ---
+  duration_ms: 0.3708
+  ...
+# Subtest: compiled context markup and CSV retain unavailable official status even with a claimed proxy alert
+ok 220 - compiled context markup and CSV retain unavailable official status even with a claimed proxy alert
+  ---
+  duration_ms: 111.1194
+  ...
+# Subtest: explicit original adapter binds the source and cannot inherit previous financial approval
+ok 221 - explicit original adapter binds the source and cannot inherit previous financial approval
+  ---
+  duration_ms: 27.7344
+  ...
+# Subtest: original adapter rejects unknown configuration and mismatched original source without fallback
+ok 222 - original adapter rejects unknown configuration and mismatched original source without fallback
+  ---
+  duration_ms: 10.5177
+  ...
+# Subtest: compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+ok 223 - compatibility projection aliases recorded fields and preserves unsupported facts as unavailable
+  ---
+  duration_ms: 2.2187
+  ...
+# Subtest: stored models cannot appear current under a different connected original dataset
+ok 224 - stored models cannot appear current under a different connected original dataset
+  ---
+  duration_ms: 0.9109
+  ...
+# Subtest: old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+ok 225 - old trained releases and frozen research stay unavailable until a full original itemized publication contract exists
+  ---
+  duration_ms: 20.2523
+  ...
+# Subtest: original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+ok 226 - original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+  ---
+  duration_ms: 46.2235
+  ...
+# Subtest: mismatched version fails closed
+ok 227 - mismatched version fails closed
+  ---
+  duration_ms: 18.8114
+  ...
+# Subtest: mismatched source fails closed
+ok 228 - mismatched source fails closed
+  ---
+  duration_ms: 11.6501
+  ...
+# Subtest: mismatched approval fails closed
+ok 229 - mismatched approval fails closed
+  ---
+  duration_ms: 11.6418
+  ...
+# Subtest: mismatched receipt fails closed
+ok 230 - mismatched receipt fails closed
+  ---
+  duration_ms: 12.1344
+  ...
+# Subtest: mismatched category fails closed
+ok 231 - mismatched category fails closed
+  ---
+  duration_ms: 11.0184
+  ...
+# Subtest: changed Gold target history, missing month and saved payload reject without substitution
+ok 232 - changed Gold target history, missing month and saved payload reject without substitution
+  ---
+  duration_ms: 103.4757
+  ...
+# Subtest: reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+ok 233 - reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+  ---
+  duration_ms: 59.7829
+  ...
+# Subtest: combined Financial scope never brings contracts into the research population
+ok 234 - combined Financial scope never brings contracts into the research population
+  ---
+  duration_ms: 39.6826
+  ...
+# Subtest: current-source selector chooses original reader only for the active original adapter
+ok 235 - current-source selector chooses original reader only for the active original adapter
+  ---
+  duration_ms: 123.5648
+  ...
+# Subtest: actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+ok 236 - actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+  ---
+  duration_ms: 326.2046
+  ...
+# Subtest: original package reconstructs exact source-bound company and all recorded labels without geographic approval
+ok 237 - original package reconstructs exact source-bound company and all recorded labels without geographic approval
+  ---
+  duration_ms: 106.5636
+  ...
+# Subtest: matched observed-month YoY and signed label bridge conserve recorded company change
+ok 238 - matched observed-month YoY and signed label bridge conserve recorded company change
+  ---
+  duration_ms: 16.2304
+  ...
+# Subtest: signed contribution identity handles negative adjustments and missing-label observations without a zero-sales claim
+ok 239 - signed contribution identity handles negative adjustments and missing-label observations without a zero-sales claim
+  ---
+  duration_ms: 1.0849
+  ...
+# Subtest: original source cannot inherit approved mapping, adjusted records or changed master identity
+ok 240 - original source cannot inherit approved mapping, adjusted records or changed master identity
+  ---
+  duration_ms: 68.4968
+  ...
+# Subtest: actual original reader uses Delta0 source/candidate and is independent of financial scope
+ok 241 - actual original reader uses Delta0 source/candidate and is independent of financial scope
+  ---
+  duration_ms: 79.9222
+  ...
+# Subtest: changed candidate/version/source population and unavailable warehouse fail without old-source fallback
+ok 242 - changed candidate/version/source population and unavailable warehouse fail without old-source fallback
+  ---
+  duration_ms: 69.9
+  ...
+# Subtest: actual SO1 route enforces auth, safe failure and fixed-scope validation
+ok 243 - actual SO1 route enforces auth, safe failure and fixed-scope validation
+  ---
+  duration_ms: 320.9792
+  ...
+# Subtest: immutable source, 202 saved records and live monthly controls yield 81 source-bound diagnostic components
+ok 244 - immutable source, 202 saved records and live monthly controls yield 81 source-bound diagnostic components
+  ---
+  duration_ms: 23.8898
+  ...
+# Subtest: changed source or active identity cannot reuse candidate evidence
+ok 245 - changed source or active identity cannot reuse candidate evidence
+  ---
+  duration_ms: 14.6717
+  ...
+# Subtest: changed candidate version, keys, payload, approval flags or counts fail without fallback
+ok 246 - changed candidate version, keys, payload, approval flags or counts fail without fallback
+  ---
+  duration_ms: 26.182
+  ...
+# Subtest: live monthly changes in money, matched margin basis, counts or coverage fail source parity
+ok 247 - live monthly changes in money, matched margin basis, counts or coverage fail source parity
+  ---
+  duration_ms: 46.483
+  ...
+# Subtest: required warehouse failure has no previous-source or local-value fallback
+ok 248 - required warehouse failure has no previous-source or local-value fallback
+  ---
+  duration_ms: 1.2848
+  ...
+# Subtest: financial scope context never changes the independent itemized STL population
+ok 249 - financial scope context never changes the independent itemized STL population
+  ---
+  duration_ms: 9.6752
+  ...
+# Subtest: actual main STL branch selects the verified original reader and never the old STL tables
+ok 250 - actual main STL branch selects the verified original reader and never the old STL tables
+  ---
+  duration_ms: 140.1167
+  ...
+# Subtest: existing HTTP STL route preserves authentication and safe 503 on provider failure
+ok 251 - existing HTTP STL route preserves authentication and safe 503 on provider failure
+  ---
+  duration_ms: 228.6303
+  ...
+# Subtest: planning identity is stable for identical evidence, but binds release, scope, window, mappings and ranking population
+ok 252 - planning identity is stable for identical evidence, but binds release, scope, window, mappings and ranking population
+  ---
+  duration_ms: 3.2442
+  ...
+# Subtest: publication manifest changes invalidate the checksum even with identical underlying totals
+ok 253 - publication manifest changes invalidate the checksum even with identical underlying totals
+  ---
+  duration_ms: 0.509
+  ...
+# Subtest: same-source allocation retains hand-solvable results while changed release rejects old assumptions
+ok 254 - same-source allocation retains hand-solvable results while changed release rejects old assumptions
+  ---
+  duration_ms: 2.7286
+  ...
+# Subtest: original-source correction invalidates older drafts even for identical ranking values
+ok 255 - original-source correction invalidates older drafts even for identical ranking values
+  ---
+  duration_ms: 0.3342
+  ...
+# Subtest: actual shortlist reader preserves values/rank and carries scope/window/release checksum for populated and empty evidence
+ok 256 - actual shortlist reader preserves values/rank and carries scope/window/release checksum for populated and empty evidence
+  ---
+  duration_ms: 5.6136
+  ...
+# Subtest: actual shortlist reader propagates required warehouse failures
+ok 257 - actual shortlist reader propagates required warehouse failures
+  ---
+  duration_ms: 0.9759
+  ...
+# Subtest: unknown planning source quantity remains null instead of becoming observed zero
+ok 258 - unknown planning source quantity remains null instead of becoming observed zero
+  ---
+  duration_ms: 0.6801
+  ...
+# Subtest: planning scopes distinguish Unknown from All and use exclusive buyer classification
+ok 259 - planning scopes distinguish Unknown from All and use exclusive buyer classification
+  ---
+  duration_ms: 64.7761
+  ...
+# Subtest: no-purchase baseline respects reserve and separates additional coverage from pack excess
+ok 260 - no-purchase baseline respects reserve and separates additional coverage from pack excess
+  ---
+  duration_ms: 5.2066
+  ...
+# Subtest: baseline means weight products equally rather than pooling incompatible units
+ok 261 - baseline means weight products equally rather than pooling incompatible units
+  ---
+  duration_ms: 0.897
+  ...
+# Subtest: unused budget explains supplier caps separately from unaffordable next packs
+ok 262 - unused budget explains supplier caps separately from unaffordable next packs
+  ---
+  duration_ms: 0.4217
+  ...
+# Subtest: missing, blank and Boolean scenario values cannot become zero assumptions
+ok 263 - missing, blank and Boolean scenario values cannot become zero assumptions
+  ---
+  duration_ms: 3.5317
+  ...
+# Subtest: each shortlisted product must occur exactly once, independent of order
+ok 264 - each shortlisted product must occur exactly once, independent of order
+  ---
+  duration_ms: 26.4132
+  ...
+# Subtest: currency retains exact cents and rejects fractional cents including exponent strings
+ok 265 - currency retains exact cents and rejects fractional cents including exponent strings
+  ---
+  duration_ms: 0.6814
+  ...
+# Subtest: large infeasible money requests do not multiply beyond safe integer cents
+ok 266 - large infeasible money requests do not multiply beyond safe integer cents
+  ---
+  duration_ms: 0.4401
+  ...
+# Subtest: computation exhaustion returns no fabricated completed allocation
+ok 267 - computation exhaustion returns no fabricated completed allocation
+  ---
+  duration_ms: 145.7832
+  ...
+# Subtest: the exact iteration boundary may complete successfully
+ok 268 - the exact iteration boundary may complete successfully
+  ---
+  duration_ms: 10.2811
+  ...
+# Subtest: minimum service, protected stock and stale input checks retain scenario behavior
+ok 269 - minimum service, protected stock and stale input checks retain scenario behavior
+  ---
+  duration_ms: 1.031
+  ...
+# Subtest: shortlist evidence excludes the current open and all future Manila months
+ok 270 - shortlist evidence excludes the current open and all future Manila months
+  ---
+  duration_ms: 0.4635
+  ...
+# Subtest: original and explicitly unapproved exploratory candidates retain immutable storage identities
+ok 271 - original and explicitly unapproved exploratory candidates retain immutable storage identities
+  ---
+  duration_ms: 27.0791
+  ...
+# Subtest: candidate persistence rejects approval, changed protocol, blockers and audit-based selection
+ok 272 - candidate persistence rejects approval, changed protocol, blockers and audit-based selection
+  ---
+  duration_ms: 13.6656
+  ...
+# Subtest: mixed models, duplicate keys, future actuals and incorrect calendar leads fail before warehouse access
+ok 273 - mixed models, duplicate keys, future actuals and incorrect calendar leads fail before warehouse access
+  ---
+  duration_ms: 106.8452
+  ...
+# Subtest: every retained artifact is verified and unsafe manifest paths are rejected
+ok 274 - every retained artifact is verified and unsafe manifest paths are rejected
+  ---
+  duration_ms: 22.4377
+  ...
+# Subtest: acceptance binds exact source and preserves independent publication decision
+ok 275 - acceptance binds exact source and preserves independent publication decision
+  ---
+  duration_ms: 2.7635
+  ...
+# Subtest: reject malformed or unsupported acceptance and zero assertions
+ok 276 - reject malformed or unsupported acceptance and zero assertions
+  ---
+  duration_ms: 0.5689
+  ...
+# Subtest: strict filters reject repeated, structured, unknown and malformed values
+ok 277 - strict filters reject repeated, structured, unknown and malformed values
+  ---
+  duration_ms: 32.3068
+  ...
+# Subtest: calendar counts true lead and keeps unsupported display months null
+ok 278 - calendar counts true lead and keeps unsupported display months null
+  ---
+  duration_ms: 2.4338
+  ...
+# Subtest: mixed runs, incomplete manifest, unsupported predictions, bad intervals fail closed
+ok 279 - mixed runs, incomplete manifest, unsupported predictions, bad intervals fail closed
+  ---
+  duration_ms: 1.8773
+  ...
+# Subtest: empty, unsupported, unpublished, outage and pointer rollback stay distinct
+ok 280 - empty, unsupported, unpublished, outage and pointer rollback stay distinct
+  ---
+  duration_ms: 3.8508
+  ...
+# Subtest: artifact-bound review is required and interrupted staging never activates
+ok 281 - artifact-bound review is required and interrupted staging never activates
+  ---
+  duration_ms: 2.7752
+  ...
+# Subtest: signed revenue, explicit zero and hand-solvable same-cohort errors are preserved
+ok 282 - signed revenue, explicit zero and hand-solvable same-cohort errors are preserved
+  ---
+  duration_ms: 59.3754
+  ...
+# Subtest: one unavailable model stays visible without collapsing valid comparisons
+ok 283 - one unavailable model stays visible without collapsing valid comparisons
+  ---
+  duration_ms: 13.3063
+  ...
+# Subtest: a missing origin key excludes only that model and preserves explicit unavailable points
+ok 284 - a missing origin key excludes only that model and preserves explicit unavailable points
+  ---
+  duration_ms: 13.136
+  ...
+# Subtest: missing actuals stay null and prevent same-key model scores
+ok 285 - missing actuals stay null and prevent same-key model scores
+  ---
+  duration_ms: 12.5032
+  ...
+# Subtest: zero absolute actual denominator returns null WAPE instead of zero or accuracy
+ok 286 - zero absolute actual denominator returns null WAPE instead of zero or accuracy
+  ---
+  duration_ms: 12.583
+  ...
+# Subtest: origin keys remain distinct when target months overlap
+ok 287 - origin keys remain distinct when target months overlap
+  ---
+  duration_ms: 11.1711
+  ...
+# Subtest: candidate projections use issue time, true leads and no invented future errors or bands
+ok 288 - candidate projections use issue time, true leads and no invented future errors or bands
+  ---
+  duration_ms: 64.9588
+  ...
+# Subtest: strict scalar filters reject malformed, repeated, structured, blank and unknown values before queries
+ok 289 - strict scalar filters reject malformed, repeated, structured, blank and unknown values before queries
+  ---
+  duration_ms: 1.6312
+  ...
+# Subtest: default chooses largest matching grid without calling it winner/latest; explicit run works
+ok 290 - default chooses largest matching grid without calling it winner/latest; explicit run works
+  ---
+  duration_ms: 25.1396
+  ...
+# Subtest: empty source is distinct from unavailable warehouse or mismatched selected source
+ok 291 - empty source is distinct from unavailable warehouse or mismatched selected source
+  ---
+  duration_ms: 6.4681
+  ...
+# Subtest: artifact hash, metadata, grid and point corruption fail closed
+ok 292 - artifact hash, metadata, grid and point corruption fail closed
+  ---
+  duration_ms: 98.0036
+  ...
+# Subtest: catalog/geography/policy/source status mismatch cannot be selected or activated
+ok 293 - catalog/geography/policy/source status mismatch cannot be selected or activated
+  ---
+  duration_ms: 17.9066
+  ...
+# Subtest: identity drift, duplicate experiment rows and oversized stores fail visibly
+ok 294 - identity drift, duplicate experiment rows and oversized stores fail visibly
+  ---
+  duration_ms: 10.0546
+  ...
+# Subtest: frozen baseline failures and release drift after the added read mask the complete response
+ok 295 - frozen baseline failures and release drift after the added read mask the complete response
+  ---
+  duration_ms: 15.6788
+  ...
+# Subtest: data publication approval and legacy absent model flag do not approve a candidate model
+ok 296 - data publication approval and legacy absent model flag do not approve a candidate model
+  ---
+  duration_ms: 21.7669
+  ...
+# Subtest: development rows cannot extend into the retrospective audit target period
+ok 297 - development rows cannot extend into the retrospective audit target period
+  ---
+  duration_ms: 3.4786
+  ...
+# Subtest: finite but overflowing individual errors fail even in an incomplete model grid
+ok 298 - finite but overflowing individual errors fail even in an incomplete model grid
+  ---
+  duration_ms: 10.8651
+  ...
+# Subtest: HTTP route uses authentication and fixed masked failure response
+ok 299 - HTTP route uses authentication and fixed masked failure response
+  ---
+  duration_ms: 1.7273
+  ...
+# Subtest: Python canonical JSON probes preserve integer/float type, exponents, Unicode and code-point key order
+ok 300 - Python canonical JSON probes preserve integer/float type, exponents, Unicode and code-point key order
+  ---
+  duration_ms: 4.4991
+  ...
+# Subtest: hand-solvable forecast change preserves signed predictions without inventing forecast error
+ok 301 - hand-solvable forecast change preserves signed predictions without inventing forecast error
+  ---
+  duration_ms: 1.0638
+  ...
+# Subtest: zero, negative, missing, partial and blocked baselines retain evidence and a null derived percentage
+ok 302 - zero, negative, missing, partial and blocked baselines retain evidence and a null derived percentage
+  ---
+  duration_ms: 0.7441
+  ...
+# Subtest: calendar rollover and genuine supported leads do not reset the origin
+ok 303 - calendar rollover and genuine supported leads do not reset the origin
+  ---
+  duration_ms: 0.4456
+  ...
+# Subtest: resolver returns the separately identified complete frozen input and a bounded read-only query
+ok 304 - resolver returns the separately identified complete frozen input and a bounded read-only query
+  ---
+  duration_ms: 28.2852
+  ...
+# Subtest: resolver refuses duplicated, incomplete, ambiguous, mismatched and changed-value input
+ok 305 - resolver refuses duplicated, incomplete, ambiguous, mismatched and changed-value input
+  ---
+  duration_ms: 18.3471
+  ...
+# Subtest: null and signed frozen amounts are preserved while invalid payload amounts cannot bypass typed columns
+ok 306 - null and signed frozen amounts are preserved while invalid payload amounts cannot bypass typed columns
+  ---
+  duration_ms: 10.3663
+  ...
+# Subtest: retained current 108-month input reconstructs its Python content digest, distinct from storage SHA
+ok 307 - retained current 108-month input reconstructs its Python content digest, distinct from storage SHA
+  ---
+  duration_ms: 136.6173
+  ...
+# Subtest: paired weighted margin and support counts retain ineligible-only product rows
+ok 308 - paired weighted margin and support counts retain ineligible-only product rows
+  ---
+  duration_ms: 4.0101
+  ...
+# Subtest: supported zero and signed profit are retained; nonpositive margin denominator has no rate
+ok 309 - supported zero and signed profit are retained; nonpositive margin denominator has no rate
+  ---
+  duration_ms: 0.7614
+  ...
+# Subtest: matching months apply before category; missing product is not a zero-sale claim
+ok 310 - matching months apply before category; missing product is not a zero-sale claim
+  ---
+  duration_ms: 4.1369
+  ...
+# Subtest: partial date bounds exclude outside rows and leap-day shift is explicit
+ok 311 - partial date bounds exclude outside rows and leap-day shift is explicit
+  ---
+  duration_ms: 0.7442
+  ...
+# Subtest: positive-baseline percentages only; negative or zero baselines retain signed change
+ok 312 - positive-baseline percentages only; negative or zero baselines retain signed change
+  ---
+  duration_ms: 0.8746
+  ...
+# Subtest: long, overlapping, monthly-only and invalid date windows cannot create growth
+ok 313 - long, overlapping, monthly-only and invalid date windows cannot create growth
+  ---
+  duration_ms: 0.5987
+  ...
+# Subtest: estimates excluded, observed zeros retained, aggregate support unknown and malformed contribution held
+ok 314 - estimates excluded, observed zeros retained, aggregate support unknown and malformed contribution held
+  ---
+  duration_ms: 0.6489
+  ...
+# Subtest: decimal accumulation does not invent tiny declines from differently partitioned equal amounts
+ok 315 - decimal accumulation does not invent tiny declines from differently partitioned equal amounts
+  ---
+  duration_ms: 0.4527
+  ...
+# Subtest: margin gaps rank unsupported eligible net rather than high record-count coverage or total sales
+ok 316 - margin gaps rank unsupported eligible net rather than high record-count coverage or total sales
+  ---
+  duration_ms: 0.7272
+  ...
+# Subtest: CSV supports quoted evidence and rejects broken contracts
+ok 317 - CSV supports quoted evidence and rejects broken contracts
+  ---
+  duration_ms: 4.1345
+  ...
+# Subtest: Pending mapping cannot inherit approved geographic identity
+ok 318 - Pending mapping cannot inherit approved geographic identity
+  ---
+  duration_ms: 1.474
+  ...
+# Subtest: Missing evidence cannot produce a technical pass; technical pass does not grant approval
+ok 319 - Missing evidence cannot produce a technical pass; technical pass does not grant approval
+  ---
+  duration_ms: 0.5337
+  ...
+# Subtest: Equal financial totals cannot pass for a different descriptive release
+ok 320 - Equal financial totals cannot pass for a different descriptive release
+  ---
+  duration_ms: 1.068
+  ...
+# Subtest: Missing or incomplete captured and gateway releases cannot pass
+ok 321 - Missing or incomplete captured and gateway releases cannot pass
+  ---
+  duration_ms: 0.5142
+  ...
+# Subtest: STL must match every captured fact source identity and version
+ok 322 - STL must match every captured fact source identity and version
+  ---
+  duration_ms: 0.8463
+  ...
+# Subtest: Matching financial totals do not excuse mislabeled replacement provenance
+ok 323 - Matching financial totals do not excuse mislabeled replacement provenance
+  ---
+  duration_ms: 0.4272
+  ...
+# Subtest: weighted and balanced allocations honor shared compatible-unit purchase capacity
+ok 324 - weighted and balanced allocations honor shared compatible-unit purchase capacity
+  ---
+  duration_ms: 25.7201
+  ...
+# Subtest: zero and infeasible minimum capacity remain explicit and omitted capacity retains prior behavior
+ok 325 - zero and infeasible minimum capacity remain explicit and omitted capacity retains prior behavior
+  ---
+  duration_ms: 1.2585
+  ...
+# Subtest: capacity rejects missing/mixed units and malformed numeric constraints
+ok 326 - capacity rejects missing/mixed units and malformed numeric constraints
+  ---
+  duration_ms: 1.5794
+  ...
+# Subtest: capacity counts full purchased packs including units beyond capped demand
+ok 327 - capacity counts full purchased packs including units beyond capped demand
+  ---
+  duration_ms: 1.9363
+  ...
+# Subtest: weighted objective matches exhaustive capacities including existing stock and minimum fulfillment
+ok 328 - weighted objective matches exhaustive capacities including existing stock and minimum fulfillment
+  ---
+  duration_ms: 2.4407
+  ...
+# Subtest: regional PHP code upgrade, rollback and reapply preserve existing protected routes without external writes
+ok 329 - regional PHP code upgrade, rollback and reapply preserve existing protected routes without external writes
+  ---
+  duration_ms: 6347.3545
+  ...
+# Subtest: board reconciles retained regional finances and keeps unsupported domains unavailable
+ok 330 - board reconciles retained regional finances and keeps unsupported domains unavailable
+  ---
+  duration_ms: 12.4434
+  ...
+# Subtest: board requires identical source and propagates source failures without fallback
+ok 331 - board requires identical source and propagates source failures without fallback
+  ---
+  duration_ms: 11.3268
+  ...
+# Subtest: actual decision board route authenticates, rejects filters and hides upstream detail
+ok 332 - actual decision board route authenticates, rejects filters and hides upstream detail
+  ---
+  duration_ms: 160.3029
+  ...
+# Subtest: immutable byte pin rejects missing, malformed, changed and oversized artifacts without fallback
+ok 333 - immutable byte pin rejects missing, malformed, changed and oversized artifacts without fallback
+  ---
+  duration_ms: 216.4456
+  ...
+# Subtest: reader rejects missing/duplicate/conflicting candidates and source/provider outages
+ok 334 - reader rejects missing/duplicate/conflicting candidates and source/provider outages
+  ---
+  duration_ms: 2.9642
+  ...
+# Subtest: actual route enforces auth/fixed scope and sanitized source failure
+ok 335 - actual route enforces auth/fixed scope and sanitized source failure
+  ---
+  duration_ms: 270.9091
+  ...
+# Subtest: actual retained regional artifact reconciles all cases and eligible/missing histories
+ok 336 - actual retained regional artifact reconciles all cases and eligible/missing histories
+  ---
+  duration_ms: 131.4306
+  ...
+# Subtest: reconciliation rejects altered actuals, calendars, source quality, scores, selection and missing history
+ok 337 - reconciliation rejects altered actuals, calendars, source quality, scores, selection and missing history
+  ---
+  duration_ms: 319.5568
+  ...
+# Subtest: compiled frontend validates all 198 score views and rejects unsafe responses/exports
+ok 338 - compiled frontend validates all 198 score views and rejects unsafe responses/exports
+  ---
+  duration_ms: 4748.7801
+  ...
+# Subtest: priority SQL is read-only, version-pinned and uses only confirmed delivery labels
+ok 339 - priority SQL is read-only, version-pinned and uses only confirmed delivery labels
+  ---
+  duration_ms: 13.6252
+  ...
+# Subtest: signed offsets reconcile; missing regional/product periods remain unavailable
+ok 340 - signed offsets reconcile; missing regional/product periods remain unavailable
+  ---
+  duration_ms: 8.9058
+  ...
+# Subtest: partial, duplicate, wrong-scope, changed-source and unreconciled data fail closed
+ok 341 - partial, duplicate, wrong-scope, changed-source and unreconciled data fail closed
+  ---
+  duration_ms: 92.3977
+  ...
+# Subtest: actual board/frontend/CSV retain validated priority and reject inconsistent metadata
+ok 342 - actual board/frontend/CSV retain validated priority and reject inconsistent metadata
+  ---
+  duration_ms: 10.3384
+  ...
+# Subtest: optional product-query failure leaves domain unavailable; required source failures propagate
+ok 343 - optional product-query failure leaves domain unavailable; required source failures propagate
+  ---
+  duration_ms: 3.9003
+  ...
+# Subtest: nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+ok 344 - nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+  ---
+  duration_ms: 70.6192
+  ...
+# Subtest: changed regional source version rejects
+ok 345 - changed regional source version rejects
+  ---
+  duration_ms: 7.3509
+  ...
+# Subtest: changed regional source table rejects
+ok 346 - changed regional source table rejects
+  ---
+  duration_ms: 1.5799
+  ...
+# Subtest: changed regional source approval rejects
+ok 347 - changed regional source approval rejects
+  ---
+  duration_ms: 1.0482
+  ...
+# Subtest: changed regional source receipt rejects
+ok 348 - changed regional source receipt rejects
+  ---
+  duration_ms: 0.6506
+  ...
+# Subtest: changed regional source master rejects
+ok 349 - changed regional source master rejects
+  ---
+  duration_ms: 0.6944
+  ...
+# Subtest: changed or duplicate mapping, source group or cancelling source amounts fail closed
+ok 350 - changed or duplicate mapping, source group or cancelling source amounts fail closed
+  ---
+  duration_ms: 8.3136
+  ...
+# Subtest: candidate reader validates immutable version, single row and source; unavailable never substitutes
+ok 351 - candidate reader validates immutable version, single row and source; unavailable never substitutes
+  ---
+  duration_ms: 28.1498
+  ...
+# Subtest: actual regional route authenticates, refuses all filters and returns safe 503
+ok 352 - actual regional route authenticates, refuses all filters and returns safe 503
+  ---
+  duration_ms: 285.6773
+  ...
+# Subtest: supported regional components reconstruct and shorter regional runs remain unfitted
+ok 353 - supported regional components reconstruct and shorter regional runs remain unfitted
+  ---
+  duration_ms: 8.4884
+  ...
+# Subtest: changed regional STL dataset fails closed
+ok 354 - changed regional STL dataset fails closed
+  ---
+  duration_ms: 12.3856
+  ...
+# Subtest: changed regional STL mapping fails closed
+ok 355 - changed regional STL mapping fails closed
+  ---
+  duration_ms: 3.809
+  ...
+# Subtest: changed regional STL approval fails closed
+ok 356 - changed regional STL approval fails closed
+  ---
+  duration_ms: 5.9722
+  ...
+# Subtest: changed regional STL observation fails closed
+ok 357 - changed regional STL observation fails closed
+  ---
+  duration_ms: 4.4282
+  ...
+# Subtest: payload/component mutation cannot bypass the immutable artifact binding
+ok 358 - payload/component mutation cannot bypass the immutable artifact binding
+  ---
+  duration_ms: 2.5486
+  ...
+# Subtest: reader rejects missing/duplicate/versioned candidate or warehouse failure
+ok 359 - reader rejects missing/duplicate/versioned candidate or warehouse failure
+  ---
+  duration_ms: 7.0078
+  ...
+# Subtest: actual route requires authentication, refuses filters and returns safe 503
+ok 360 - actual route requires authentication, refuses filters and returns safe 503
+  ---
+  duration_ms: 283.357
+  ...
+# Subtest: Gold-derived API strengths, client model and CSV agree with independent Python variance receipt
+ok 361 - Gold-derived API strengths, client model and CSV agree with independent Python variance receipt
+  ---
+  duration_ms: 20.0122
+  ...
+# Subtest: constant denominators are unavailable, not perfect strength
+ok 362 - constant denominators are unavailable, not perfect strength
+  ---
+  duration_ms: 0.3996
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+    # Subtest: identity outages fail closed with a distinct 503 code after bounded retries
+    ok 1 - identity outages fail closed with a distinct 503 code after bounded retries
+      ---
+      duration_ms: 1586.1213
+      ...
+    # Subtest: two transient resets recover through actual authentication middleware
+    ok 2 - two transient resets recover through actual authentication middleware
+      ---
+      duration_ms: 769.6948
+      ...
+    # Subtest: absent: all protected routes reject before service side effects
+    ok 3 - absent: all protected routes reject before service side effects
+      ---
+      duration_ms: 113.1437
+      ...
+    # Subtest: invalid: all protected routes reject before service side effects
+    ok 4 - invalid: all protected routes reject before service side effects
+      ---
+      duration_ms: 70.4959
+      ...
+    # Subtest: expired: all protected routes reject before service side effects
+    ok 5 - expired: all protected routes reject before service side effects
+      ---
+      duration_ms: 62.2064
+      ...
+    # Subtest: unlinked: all protected routes reject before service side effects
+    ok 6 - unlinked: all protected routes reject before service side effects
+      ---
+      duration_ms: 81.8108
+      ...
+    # Subtest: inactive: all protected routes reject before service side effects
+    ok 7 - inactive: all protected routes reject before service side effects
+      ---
+      duration_ms: 84.4246
+      ...
+    # Subtest: reset: all protected routes reject before service side effects
+    ok 8 - reset: all protected routes reject before service side effects
+      ---
+      duration_ms: 67.3171
+      ...
+    # Subtest: admin: source boundaries, privileged operations, audit and disabled upload
+    ok 9 - admin: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 45.1091
+      ...
+    # Subtest: manager: source boundaries, privileged operations, audit and disabled upload
+    ok 10 - manager: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 56.8131
+      ...
+    # Subtest: analyst: source boundaries, privileged operations, audit and disabled upload
+    ok 11 - analyst: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 51.0651
+      ...
+    # Subtest: viewer: source boundaries, privileged operations, audit and disabled upload
+    ok 12 - viewer: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 50.5659
+      ...
+    # Subtest: admin: research reads fail closed and dated inputs validate without external writes
+    ok 13 - admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 67.4878
+      ...
+    # Subtest: manager: research reads fail closed and dated inputs validate without external writes
+    ok 14 - manager: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 49.3387
+      ...
+    # Subtest: analyst: research reads fail closed and dated inputs validate without external writes
+    ok 15 - analyst: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 55.9966
+      ...
+    # Subtest: viewer: research reads fail closed and dated inputs validate without external writes
+    ok 16 - viewer: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 48.7895
+      ...
+    # Subtest: metadata_admin: research reads fail closed and dated inputs validate without external writes
+    ok 17 - metadata_admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 54.7243
+      ...
+    # Subtest: metadata admin claim cannot elevate linked viewer role
+    ok 18 - metadata admin claim cannot elevate linked viewer role
+      ---
+      duration_ms: 8.8003
+      ...
+    # Subtest: reset-exception endpoints still reject invalid and unlinked sessions
+    ok 19 - reset-exception endpoints still reject invalid and unlinked sessions
+      ---
+      duration_ms: 49.9491
+      ...
+    # Subtest: reset session can inspect itself and reach reset validation, then logout
+    ok 20 - reset session can inspect itself and reach reset validation, then logout
+      ---
+      duration_ms: 35.7309
+      ...
+    1..20
+ok 363 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 4860.3564
+  ...
+# Subtest: rolling Gold-bound research exposes both lead views without unsupported future projections
+ok 364 - rolling Gold-bound research exposes both lead views without unsupported future projections
+  ---
+  duration_ms: 67.2015
+  ...
+# Subtest: mismatched version fails closed
+ok 365 - mismatched version fails closed
+  ---
+  duration_ms: 24.6727
+  ...
+# Subtest: mismatched source fails closed
+ok 366 - mismatched source fails closed
+  ---
+  duration_ms: 13.5515
+  ...
+# Subtest: mismatched approval fails closed
+ok 367 - mismatched approval fails closed
+  ---
+  duration_ms: 16.0063
+  ...
+# Subtest: mismatched receipt fails closed
+ok 368 - mismatched receipt fails closed
+  ---
+  duration_ms: 12.617
+  ...
+# Subtest: mismatched category fails closed
+ok 369 - mismatched category fails closed
+  ---
+  duration_ms: 12.4443
+  ...
+# Subtest: changed Gold target history, missing month and saved payload reject without substitution
+ok 370 - changed Gold target history, missing month and saved payload reject without substitution
+  ---
+  duration_ms: 52.2558
+  ...
+# Subtest: reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+ok 371 - reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+  ---
+  duration_ms: 39.6664
+  ...
+# Subtest: actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+ok 372 - actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+  ---
+  duration_ms: 325.6788
+  ...
+# Subtest: gateway binds exact scope and lineage reads to one release; distinct scopes cannot share cached data
+ok 373 - gateway binds exact scope and lineage reads to one release; distinct scopes cannot share cached data
+  ---
+  duration_ms: 97.5847
+  ...
+# Subtest: original and adjusted source financial contributions remain separate and reconcile
+ok 374 - original and adjusted source financial contributions remain separate and reconcile
+  ---
+  duration_ms: 10.247
+  ...
+# Subtest: exact scope clamps leap boundaries and supports future years without fabricated data
+ok 375 - exact scope clamps leap boundaries and supports future years without fabricated data
+  ---
+  duration_ms: 2.0254
+  ...
+# Subtest: invalid and structured filters fail before data access
+ok 376 - invalid and structured filters fail before data access
+  ---
+  duration_ms: 1.2641
+  ...
+# Subtest: all external filters remain bound and overlapping long scopes keep separate sides
+ok 377 - all external filters remain bound and overlapping long scopes keep separate sides
+  ---
+  duration_ms: 1.5368
+  ...
+# Subtest: signed product changes reconcile across the full population without hiding offsets
+ok 378 - signed product changes reconcile across the full population without hiding offsets
+  ---
+  duration_ms: 0.8367
+  ...
+# Subtest: whole missing months remain null and unpaired observations are excluded from the bridge
+ok 379 - whole missing months remain null and unpaired observations are excluded from the bridge
+  ---
+  duration_ms: 0.5678
+  ...
+# Subtest: zero and negative prior denominators withhold growth; negative margin basis withholds margin
+ok 380 - zero and negative prior denominators withhold growth; negative margin basis withholds margin
+  ---
+  duration_ms: 1.0706
+  ...
+# Subtest: gross profit uses its eligible revenue basis and ineligible-only groups stay explicit
+ok 381 - gross profit uses its eligible revenue basis and ineligible-only groups stay explicit
+  ---
+  duration_ms: 0.6176
+  ...
+# Subtest: financial decimals reconcile before conversion and dropped groups fail visibly
+ok 382 - financial decimals reconcile before conversion and dropped groups fail visibly
+  ---
+  duration_ms: 1.3701
+  ...
+# Subtest: partial exact boundaries are disclosed and zero change has no contribution percentage
+ok 383 - partial exact boundaries are disclosed and zero change has no contribution percentage
+  ---
+  duration_ms: 1.1169
+  ...
+# Subtest: real Python report → gateway status/download: valid signed transactions
+ok 384 - real Python report → gateway status/download: valid signed transactions
+  ---
+  duration_ms: 253.0952
+  ...
+# Subtest: real Python report → gateway status/download: invalid date is quarantined and unknown category retained
+ok 385 - real Python report → gateway status/download: invalid date is quarantined and unknown category retained
+  ---
+  duration_ms: 186.8352
+  ...
+# Subtest: CSV preserves UTF8 BOM, quoted commas/quotes and multiline fields
+ok 386 - CSV preserves UTF8 BOM, quoted commas/quotes and multiline fields
+  ---
+  duration_ms: 5.5039
+  ...
+# Subtest: CSV rejects empty
+ok 387 - CSV rejects empty
+  ---
+  duration_ms: 1.3347
+  ...
+# Subtest: CSV rejects size
+ok 388 - CSV rejects size
+  ---
+  duration_ms: 0.2342
+  ...
+# Subtest: CSV rejects utf8
+ok 389 - CSV rejects utf8
+  ---
+  duration_ms: 0.3071
+  ...
+# Subtest: CSV rejects binary
+ok 390 - CSV rejects binary
+  ---
+  duration_ms: 0.2836
+  ...
+# Subtest: CSV rejects header
+ok 391 - CSV rejects header
+  ---
+  duration_ms: 0.2368
+  ...
+# Subtest: CSV rejects headerOnly
+ok 392 - CSV rejects headerOnly
+  ---
+  duration_ms: 0.3681
+  ...
+# Subtest: CSV rejects unclosed
+ok 393 - CSV rejects unclosed
+  ---
+  duration_ms: 0.2481
+  ...
+# Subtest: CSV rejects strayQuote
+ok 394 - CSV rejects strayQuote
+  ---
+  duration_ms: 4.5556
+  ...
+# Subtest: CSV rejects afterQuote
+ok 395 - CSV rejects afterQuote
+  ---
+  duration_ms: 1.1127
+  ...
+# Subtest: CSV rejects columns
+ok 396 - CSV rejects columns
+  ---
+  duration_ms: 0.3679
+  ...
+# Subtest: CSV rejects blank
+ok 397 - CSV rejects blank
+  ---
+  duration_ms: 0.2853
+  ...
+# Subtest: CSV rejects field
+ok 398 - CSV rejects field
+  ---
+  duration_ms: 2.4046
+  ...
+# Subtest: renamed retry keeps immutable bytes and idempotency token with no publication
+ok 399 - renamed retry keeps immutable bytes and idempotency token with no publication
+  ---
+  duration_ms: 58.3673
+  ...
+# Subtest: interrupted provider submission reports incomplete and identical retry resumes
+ok 400 - interrupted provider submission reports incomplete and identical retry resumes
+  ---
+  duration_ms: 3.6744
+  ...
+# Subtest: existing source conflict blocks job
+ok 401 - existing source conflict blocks job
+  ---
+  duration_ms: 1.1638
+  ...
+# Subtest: ownership denied, Admin read allowed, actor/ID/filename validation
+ok 402 - ownership denied, Admin read allowed, actor/ID/filename validation
+  ---
+  duration_ms: 2.7784
+  ...
+# Subtest: report allowlist removes remote secrets and report downloads require digest
+ok 403 - report allowlist removes remote secrets and report downloads require digest
+  ---
+  duration_ms: 4.6565
+  ...
+# Subtest: report rejects source
+ok 404 - report rejects source
+  ---
+  duration_ms: 2.7667
+  ...
+# Subtest: report rejects policy
+ok 405 - report rejects policy
+  ---
+  duration_ms: 5.1904
+  ...
+# Subtest: report rejects publication
+ok 406 - report rejects publication
+  ---
+  duration_ms: 2.7311
+  ...
+# Subtest: report rejects status
+ok 407 - report rejects status
+  ---
+  duration_ms: 2.6719
+  ...
+# Subtest: report rejects counts
+ok 408 - report rejects counts
+  ---
+  duration_ms: 2.2432
+  ...
+# Subtest: report rejects category
+ok 409 - report rejects category
+  ---
+  duration_ms: 3.126
+  ...
+# Subtest: report rejects hash
+ok 410 - report rejects hash
+  ---
+  duration_ms: 3.5975
+  ...
+# Subtest: report rejects size
+ok 411 - report rejects size
+  ---
+  duration_ms: 2.6886
+  ...
+# Subtest: report rejects null
+ok 412 - report rejects null
+  ---
+  duration_ms: 2.6538
+  ...
+# Subtest: unbound report cannot download before manifest
+ok 413 - unbound report cannot download before manifest
+  ---
+  duration_ms: 1.77
+  ...
+# Subtest: invalid provider run null
+ok 414 - invalid provider run null
+  ---
+  duration_ms: 1.2994
+  ...
+# Subtest: invalid provider run []
+ok 415 - invalid provider run []
+  ---
+  duration_ms: 0.9763
+  ...
+# Subtest: invalid provider run "secret-fixture-only"
+ok 416 - invalid provider run "secret-fixture-only"
+  ---
+  duration_ms: 1.1358
+  ...
+# Subtest: invalid provider run {"run_id":-1}
+ok 417 - invalid provider run {"run_id":-1}
+  ---
+  duration_ms: 0.9258
+  ...
+# Subtest: invalid provider run {"run_id":0}
+ok 418 - invalid provider run {"run_id":0}
+  ---
+  duration_ms: 1.3101
+  ...
+# Subtest: invalid provider run {"run_id":1.5}
+ok 419 - invalid provider run {"run_id":1.5}
+  ---
+  duration_ms: 1.0149
+  ...
+# Subtest: malformed JSON, oversized body, stream interruption and denial are sanitized
+ok 420 - malformed JSON, oversized body, stream interruption and denial are sanitized
+  ---
+  duration_ms: 6.8484
+  ...
+# Subtest: configuration validates job, volume, host and disabled switch
+ok 421 - configuration validates job, volume, host and disabled switch
+  ---
+  duration_ms: 1.9837
+  ...
+# Subtest: HTTP auth/role/audit failures and raw body errors fail closed
+ok 422 - HTTP auth/role/audit failures and raw body errors fail closed
+  ---
+  duration_ms: 202.0545
+  ...
+# Subtest: record-count ceiling accepts 100000 and rejects 100001
+ok 423 - record-count ceiling accepts 100000 and rejects 100001
+  ---
+  duration_ms: 172.244
+  ...
+# Subtest: manifest identity, malformed JSON, missing objects and run identity fail closed
+ok 424 - manifest identity, malformed JSON, missing objects and run identity fail closed
+  ---
+  duration_ms: 10.3102
+  ...
+# Subtest: provider advertised oversize rejected without returning its contents
+ok 425 - provider advertised oversize rejected without returning its contents
+  ---
+  duration_ms: 2.3287
+  ...
+# Subtest: sector trend reconciles signed eligible amounts and matching margin basis without filling absent groups
+ok 426 - sector trend reconciles signed eligible amounts and matching margin basis without filling absent groups
+  ---
+  duration_ms: 26.7549
+  ...
+# Subtest: persisted Gold records reconstruct exact bytes and reject tampering, missing or duplicate series
+ok 427 - persisted Gold records reconstruct exact bytes and reject tampering, missing or duplicate series
+  ---
+  duration_ms: 100.8811
+  ...
+# Subtest: actual verified package passes source/protocol/component/calendar contracts
+ok 428 - actual verified package passes source/protocol/component/calendar contracts
+  ---
+  duration_ms: 25.4506
+  ...
+# Subtest: source mismatch, changed protocol, duplicate component and filled source gap fail
+ok 429 - source mismatch, changed protocol, duplicate component and filled source gap fail
+  ---
+  duration_ms: 30.1357
+  ...
+# Subtest: whole missing month cannot receive assumed zeros
+ok 430 - whole missing month cannot receive assumed zeros
+  ---
+  duration_ms: 6.6472
+  ...
+# Subtest: 2026 Quezon comparison uses Jan–Sep 2025, with all original flags and fitting context
+ok 431 - 2026 Quezon comparison uses Jan–Sep 2025, with all original flags and fitting context
+  ---
+  duration_ms: 15.5325
+  ...
+# Subtest: no-history territory has recorded output but no company decomposition substitution
+ok 432 - no-history territory has recorded output but no company decomposition substitution
+  ---
+  duration_ms: 25.3842
+  ...
+# Subtest: invalid, repeated, out-of-scope filters and channels as geography fail
+ok 433 - invalid, repeated, out-of-scope filters and channels as geography fail
+  ---
+  duration_ms: 6.1385
+  ...
+# Subtest: independent SQL control rows reconcile; changed revenue and duplicate keys fail
+ok 434 - independent SQL control rows reconcile; changed revenue and duplicate keys fail
+  ---
+  duration_ms: 23.2753
+  ...
+# Subtest: same-population margin is weighted on matching basis, not averaged rates or all net sales
+ok 435 - same-population margin is weighted on matching basis, not averaged rates or all net sales
+  ---
+  duration_ms: 1.6557
+  ...
+# Subtest: no support stays null; zero or negative matching basis makes only the rate unavailable
+ok 436 - no support stays null; zero or negative matching basis makes only the rate unavailable
+  ---
+  duration_ms: 0.3936
+  ...
+# Subtest: original full-population financial controls reconcile; all group views preserve margin support and paired YoY months
+ok 437 - original full-population financial controls reconcile; all group views preserve margin support and paired YoY months
+  ---
+  duration_ms: 702.9409
+  ...
+# Subtest: changed money, eligibility, numerator/denominator support, duplicate rows and lost months fail source controls
+ok 438 - changed money, eligibility, numerator/denominator support, duplicate rows and lost months fail source controls
+  ---
+  duration_ms: 160.0904
+  ...
+# Subtest: complete bounded stats/property history is accepted without accepting data/schema operations
+ok 439 - complete bounded stats/property history is accepted without accepting data/schema operations
+  ---
+  duration_ms: 13.703
+  ...
+# Subtest: actual source reader accepts metadata maintenance and still checks pinned receipt and full controls
+ok 440 - actual source reader accepts metadata maintenance and still checks pinned receipt and full controls
+  ---
+  duration_ms: 7.453
+  ...
+# Subtest: development ordinary session denies access at the exact expiry boundary
+ok 441 - development ordinary session denies access at the exact expiry boundary
+  ---
+  duration_ms: 7.7509
+  ...
+# Subtest: development remembered session denies access at the exact expiry boundary
+ok 442 - development remembered session denies access at the exact expiry boundary
+  ---
+  duration_ms: 1.31
+  ...
+# Subtest: STL package binds exact raw bytes, isolated source, parameters and reconstructing components
+ok 443 - STL package binds exact raw bytes, isolated source, parameters and reconstructing components
+  ---
+  duration_ms: 27.0829
+  ...
+# Subtest: preparation revalidates full source audit and exact live monthly values before any writes
+ok 444 - preparation revalidates full source audit and exact live monthly values before any writes
+  ---
+  duration_ms: 14.27
+  ...
+# Subtest: candidate apply uses only isolated output and verifies every persisted value; retry is idempotent
+ok 445 - candidate apply uses only isolated output and verifies every persisted value; retry is idempotent
+  ---
+  duration_ms: 23.3499
+  ...
+# Subtest: conflicting existing content, extra rows or duplicate periods fail without overwrite
+ok 446 - conflicting existing content, extra rows or duplicate periods fail without overwrite
+  ---
+  duration_ms: 12.4885
+  ...
+# Subtest: missing monthly observations remain unavailable instead of recorded zero
+ok 447 - missing monthly observations remain unavailable instead of recorded zero
+  ---
+  duration_ms: 0.4067
+  ...
+# Subtest: new-source STL reads its isolated sibling and retains identity plus population parameters
+ok 448 - new-source STL reads its isolated sibling and retains identity plus population parameters
+  ---
+  duration_ms: 105.1509
+  ...
+# Subtest: missing new-source STL fails independently rather than reading the old table
+ok 449 - missing new-source STL fails independently rather than reading the old table
+  ---
+  duration_ms: 19.8081
+  ...
+# Subtest: STL rejects source, population, reference, duplicate and arithmetic mismatches
+ok 450 - STL rejects source, population, reference, duplicate and arithmetic mismatches
+  ---
+  duration_ms: 179.742
+  ...
+# Subtest: original-source STL remains compatible while unsupported sibling paths are rejected
+ok 451 - original-source STL remains compatible while unsupported sibling paths are rejected
+  ---
+  duration_ms: 11.8282
+  ...
+# Subtest: STL inserts calendar gaps and preserves separate contiguous segment boundaries
+ok 452 - STL inserts calendar gaps and preserves separate contiguous segment boundaries
+  ---
+  duration_ms: 21.5778
+  ...
+# Subtest: STL empty, duplicate and invalid periods fail explicitly
+ok 453 - STL empty, duplicate and invalid periods fail explicitly
+  ---
+  duration_ms: 0.5937
+  ...
+# Subtest: identity dependency recovery never bypasses current token and account checks
+    # Subtest: recovers two connection resets at user without skipping either check
+    ok 1 - recovers two connection resets at user without skipping either check
+      ---
+      duration_ms: 797.6628
+      ...
+    # Subtest: recovers two connection resets at accounts without skipping either check
+    ok 2 - recovers two connection resets at accounts without skipping either check
+      ---
+      duration_ms: 754.9206
+      ...
+    # Subtest: persistent transport failure exhausts three attempts and denies access
+    ok 3 - persistent transport failure exhausts three attempts and denies access
+      ---
+      duration_ms: 756.4502
+      ...
+    # Subtest: attempt timeout and interrupted response body recover within the same bounded policy
+    ok 4 - attempt timeout and interrupted response body recover within the same bounded policy
+      ---
+      duration_ms: 763.125
+      ...
+    # Subtest: temporary upstream 503 recovers; persistent 503 is unavailable, never an invalid session
+    ok 5 - temporary upstream 503 recovers; persistent 503 is unavailable, never an invalid session
+      ---
+      duration_ms: 1533.9304
+      ...
+    # Subtest: invalid session 401 is denied once without retry or account lookup
+    ok 6 - invalid session 401 is denied once without retry or account lookup
+      ---
+      duration_ms: 0.6215
+      ...
+    # Subtest: invalid session 403 is denied once without retry or account lookup
+    ok 7 - invalid session 403 is denied once without retry or account lookup
+      ---
+      duration_ms: 0.7599
+      ...
+    # Subtest: later requests revalidate active status and linked role instead of caching authority
+    ok 8 - later requests revalidate active status and linked role instead of caching authority
+      ---
+      duration_ms: 3.7299
+      ...
+    # Subtest: permission and malformed responses fail without automatic retries
+    ok 9 - permission and malformed responses fail without automatic retries
+      ---
+      duration_ms: 2.9972
+      ...
+    # Subtest: password sign-in POST is never replayed on transport failure
+    ok 10 - password sign-in POST is never replayed on transport failure
+      ---
+      duration_ms: 1.6089
+      ...
+    1..10
+ok 454 - identity dependency recovery never bypasses current token and account checks
+  ---
+  duration_ms: 4621.9502
+  ...
+# Subtest: actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+ok 455 - actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+  ---
+  duration_ms: 111.0895
+  ...
+# Subtest: rejects changed dataset before returning research
+ok 456 - rejects changed dataset before returning research
+  ---
+  duration_ms: 21.0536
+  ...
+# Subtest: rejects changed version before returning research
+ok 457 - rejects changed version before returning research
+  ---
+  duration_ms: 12.6783
+  ...
+# Subtest: rejects changed receipt before returning research
+ok 458 - rejects changed receipt before returning research
+  ---
+  duration_ms: 13.6643
+  ...
+# Subtest: rejects changed approval before returning research
+ok 459 - rejects changed approval before returning research
+  ---
+  duration_ms: 11.8143
+  ...
+# Subtest: rejects changed product before returning research
+ok 460 - rejects changed product before returning research
+  ---
+  duration_ms: 11.969
+  ...
+# Subtest: rejects changed policy before returning research
+ok 461 - rejects changed policy before returning research
+  ---
+  duration_ms: 12.6106
+  ...
+# Subtest: changed monthly inputs, incomplete months, duplicate months and altered payload reject
+ok 462 - changed monthly inputs, incomplete months, duplicate months and altered payload reject
+  ---
+  duration_ms: 43.2559
+  ...
+# Subtest: reader accepts only one immutable Gold candidate and propagates unavailable sources
+ok 463 - reader accepts only one immutable Gold candidate and propagates unavailable sources
+  ---
+  duration_ms: 88.701
+  ...
+# Subtest: actual authenticated route rejects all filters and returns safe source failure
+ok 464 - actual authenticated route rejects all filters and returns safe source failure
+  ---
+  duration_ms: 413.7009
+  ...
+# Subtest: compiled actual frontend validates gateway response and exports every stage/model/lead
+ok 465 - compiled actual frontend validates gateway response and exports every stage/model/lead
+  ---
+  duration_ms: 2220.6302
+  ...
+# Subtest: frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+ok 466 - frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+  ---
+  duration_ms: 1131.1614
+  ...
+# Subtest: unit research conserves confirmed channel scope, all cases and false activation
+ok 467 - unit research conserves confirmed channel scope, all cases and false activation
+  ---
+  duration_ms: 12.5038
+  ...
+# Subtest: unit reader rejects changed version
+ok 468 - unit reader rejects changed version
+  ---
+  duration_ms: 6.5351
+  ...
+# Subtest: unit reader rejects changed source
+ok 469 - unit reader rejects changed source
+  ---
+  duration_ms: 1.7843
+  ...
+# Subtest: unit reader rejects changed approval
+ok 470 - unit reader rejects changed approval
+  ---
+  duration_ms: 1.416
+  ...
+# Subtest: unit reader rejects changed receipt
+ok 471 - unit reader rejects changed receipt
+  ---
+  duration_ms: 1.273
+  ...
+# Subtest: unit reader rejects changed category
+ok 472 - unit reader rejects changed category
+  ---
+  duration_ms: 1.4114
+  ...
+# Subtest: changed row, duplicate/missing source evidence or changed package rejects
+ok 473 - changed row, duplicate/missing source evidence or changed package rejects
+  ---
+  duration_ms: 46.8704
+  ...
+# Subtest: actual candidate reader refuses duplicate/missing rows, wrong hash and unavailable warehouse
+ok 474 - actual candidate reader refuses duplicate/missing rows, wrong hash and unavailable warehouse
+  ---
+  duration_ms: 6.4641
+  ...
+# Subtest: actual HTTP route enforces auth and fixed scope, safe unavailability and no substitute
+ok 475 - actual HTTP route enforces auth and fixed scope, safe unavailability and no substitute
+  ---
+  duration_ms: 283.2943
+  ...
+# Subtest: provider variants require closed whole months, literal territory names and explicit model
+ok 476 - provider variants require closed whole months, literal territory names and explicit model
+  ---
+  duration_ms: 38.7916
+  ...
+# Subtest: units, timezone, duplicate dates and malformed arrays cannot become candidate observations
+ok 477 - units, timezone, duplicate dates and malformed arrays cannot become candidate observations
+  ---
+  duration_ms: 1.3723
+  ...
+# Subtest: January totals reconcile and missing optional metrics stay null with coverage
+ok 478 - January totals reconcile and missing optional metrics stay null with coverage
+  ---
+  duration_ms: 1.1584
+  ...
+# Subtest: incomplete rainfall or provider errors perform zero warehouse operations
+ok 479 - incomplete rainfall or provider errors perform zero warehouse operations
+  ---
+  duration_ms: 34.1657
+  ...
+# Subtest: successful refresh uses fixed HTTPS archive and candidate lineage, then verifies exact readback
+ok 480 - successful refresh uses fixed HTTPS archive and candidate lineage, then verifies exact readback
+  ---
+  duration_ms: 3.1961
+  ...
+# Subtest: wrong readback and unknown provider fail visibly
+ok 481 - wrong readback and unknown provider fail visibly
+  ---
+  duration_ms: 2.1499
+  ...
+# Subtest: integer allocation beats an equal-density expensive-pack greedy trap
+ok 482 - integer allocation beats an equal-density expensive-pack greedy trap
+  ---
+  duration_ms: 30.0243
+  ...
+# Subtest: node exhaustion returns a feasible incumbent with an honest enclosing bound
+ok 483 - node exhaustion returns a feasible incumbent with an honest enclosing bound
+  ---
+  duration_ms: 0.6531
+  ...
+# Subtest: entered weights and active criterion values are explicit; unused criteria remain unknown
+ok 484 - entered weights and active criterion values are explicit; unused criteria remain unknown
+  ---
+  duration_ms: 0.8962
+  ...
+# Subtest: all-zero priorities reject a meaningless weighted objective
+ok 485 - all-zero priorities reject a meaningless weighted objective
+  ---
+  duration_ms: 0.6916
+  ...
+# Subtest: minimum service, reserve, supplier caps and infeasibility remain hard constraints
+ok 486 - minimum service, reserve, supplier caps and infeasibility remain hard constraints
+  ---
+  duration_ms: 2.1007
+  ...
+# Subtest: zero gain products retain demand and an explicit weighted-objective review reason
+ok 487 - zero gain products retain demand and an explicit weighted-objective review reason
+  ---
+  duration_ms: 0.5557
+  ...
+# Subtest: balanced default is preserved and no scoring fact or approval is inferred
+ok 488 - balanced default is preserved and no scoring fact or approval is inferred
+  ---
+  duration_ms: 0.4959
+  ...
+# Subtest: pack overshoot caps fulfillment, while the fractional bound still encloses integer optimality
+ok 489 - pack overshoot caps fulfillment, while the fractional bound still encloses integer optimality
+  ---
+  duration_ms: 0.7947
+  ...
+# Subtest: decimal minimum fulfillment does not falsely require an extra unit at a binary rounding boundary
+ok 490 - decimal minimum fulfillment does not falsely require an extra unit at a binary rounding boundary
+  ---
+  duration_ms: 0.7865
+  ...
+1..490
+# tests 525
+# suites 0
+# pass 525
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107760.4665

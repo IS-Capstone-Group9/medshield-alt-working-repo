@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-02T11:52:43.161Z",
+  "status": "PASS_LIVE_PINNED_GATEWAY_READERS",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "source_version": 0,
+  "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+  "results": [
+    {
+      "name": "sales_status",
+      "status": "PASS",
+      "records": 40171,
+      "period_start": "2017-01-02",
+      "period_end": "2026-09-30"
+    },
+    {
+      "name": "contract_source",
+      "status": "PASS"
+    },
+    {
+      "name": "combined_financial_conservation",
+      "status": "PASS"
+    },
+    {
+      "name": "company_tournament",
+      "status": "PASS"
+    },
+    {
+      "name": "abc_research",
+      "status": "PASS"
+    },
+    {
+      "name": "regional_sales",
+      "status": "PASS"
+    },
+    {
+      "name": "regional_forecast",
+      "status": "PASS"
+    },
+    {
+      "name": "unit_research",
+      "status": "PASS"
+    },
+    {
+      "name": "original_stl",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Actual configured Databricks gateway readers, not authenticated HTTP/browser or publication approval."
+}

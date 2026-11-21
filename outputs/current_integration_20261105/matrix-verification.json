@@ -1,0 +1,186 @@
+{
+  "status": "PASS_DOCUMENTATION_CROSSWALK",
+  "checked_at": "2026-11-05T10:38:21.242774+08:00",
+  "accountable_role": "QA Engineer",
+  "review_mode": "self-review",
+  "base_commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "dirty_working_tree": true,
+  "criteria": 25,
+  "objectives": 5,
+  "checks": 423,
+  "matrix_links": 133,
+  "retained_artifacts_checked": 34,
+  "current_full_integration": "PASS_SCOPED_CURRENT_INTEGRATION",
+  "new_source_capture_routes": 4,
+  "fresh_browser_queries": true,
+  "new_model_fits": 0,
+  "formal_acceptance": "PENDING",
+  "initial_check_recovery": "Whitespace check narrowed to new matrix and changed diff lines after existing documentation whitespace was found.",
+  "checkpoint_comparison": {
+    "reference": "outputs/so5_acceptance_20261102/source-after.json",
+    "total": 411,
+    "matching": 397,
+    "changed": [
+      {
+        "path": "backend/src/databricks.ts",
+        "checkpoint_sha256": "77a7fbfc61bcc674cbed14612fc194750ebdb2a31840eb5b89ce7da017dfa1db",
+        "current_sha256": "bd67ee55411fae01bf5912c0e106f3ffe181479aa43f912567b813f97f672df3"
+      },
+      {
+        "path": "backend/src/databricksDashboard.ts",
+        "checkpoint_sha256": "88d2a20e05c2625c5ffb7ef4d217cd85b906c341906bada857871705d6a2ebda",
+        "current_sha256": "dc4c792a098f5a7f6286c10925811cb5786a6403b42f6a6cdd3a0efc77463c01"
+      },
+      {
+        "path": "backend/src/descriptiveSource.ts",
+        "checkpoint_sha256": "da912ad6833947ef18a4b5ea922f45bd5c4330c87b1cb0feb8a25d567ab2479e",
+        "current_sha256": "916b49a6bcb138f675abc0a3b3dc7532799c11d99987717f93948d32a4c2fc88"
+      },
+      {
+        "path": "backend/src/originalItemizedSource.ts",
+        "checkpoint_sha256": "51b878695aa930861e8b91e145917cf0a4ea27a2ec8bb92c264ec0735952c69b",
+        "current_sha256": "8bbb9f8377302ff7179d0eb6a4502845daab62f305658ff9646edb88513f9a7f"
+      },
+      {
+        "path": "backend/src/server.ts",
+        "checkpoint_sha256": "96ae62ceea952d4a383baa842a056ed28b729fdfc4fdff7c46f8cc66d29b56f6",
+        "current_sha256": "c35ea1e551677febd0aa34d9beb39b7ae70bf7e9906086e3165df0a6baf1ba62"
+      },
+      {
+        "path": "backend/src/snapshot.ts",
+        "checkpoint_sha256": "e8d57a03ec934203bcedf4b8314d482a32f069329c5b580acefd594cebe6e3ed",
+        "current_sha256": "afbb654871d082070b5010c1b14edc5f4d23c4a446fb72a5e58e685fd33b64fd"
+      },
+      {
+        "path": "backend/tests/financialScope.test.ts",
+        "checkpoint_sha256": "593d645de7763bdff6ed64233c7537ca4f89753fb341254f85c2e14968db425c",
+        "current_sha256": "7924905fe2c4a64c365e1797eb3f7e6cdcbf1961275d0a0de794f55f2142fcb3"
+      },
+      {
+        "path": "backend/tests/originalItemizedSource.test.ts",
+        "checkpoint_sha256": "14e0fef4076368ab366537f077e310005f5e2598573c1611b8b079fada150880",
+        "current_sha256": "9a882b76e2ba370e8d612bde349742d468d56e233f353fcbd447da33370ad5cc"
+      },
+      {
+        "path": "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+        "checkpoint_sha256": "bb5cf4f7ff629c2b8041e34009cbaf8f25b7afefd9a4cd53715d39a49e40ffc5",
+        "current_sha256": "f46766d9545019c8c7987ff66787a636cf3b3beccfc60ee2653bd04867eae0c3"
+      },
+      {
+        "path": "frontend/services/api/abc-research-panel.ts",
+        "checkpoint_sha256": "c32e48ddd80ec88389a4bb6c93caa9a46bc6c08884821e3c6f3a1b7fea23db9d",
+        "current_sha256": "caed6c9f345748b7225ba3ca7fa2ae2c58360baca30b4ce06bc7bdf4934ee673"
+      },
+      {
+        "path": "frontend/services/api/analytics-output-hub.ts",
+        "checkpoint_sha256": "9fe1f3a895a611a9fb56659be746809473864782a255d1897f780a1cc9d887d0",
+        "current_sha256": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd"
+      },
+      {
+        "path": "frontend/services/api/dashboard-engine.ts",
+        "checkpoint_sha256": "0b6d6bdc825797c3cc41d986bd7d46874c40b788d1d6a93f607d6bdcc271b145",
+        "current_sha256": "a7a1f2ef0ec9055c6259b566e7f6d53919361089daeb0804fe48b9d7b0a9aa1e"
+      },
+      {
+        "path": "frontend/services/api/tournament-research.ts",
+        "checkpoint_sha256": "9313bb996725a96a5ed41ace754d9e7f36c8b11fe7ce0a0c4b66371245bbd6b2",
+        "current_sha256": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78"
+      },
+      {
+        "path": "frontend/services/api/unit-research-panel.ts",
+        "checkpoint_sha256": "1f6b0db6d0faf9d98f7bfcffec444d0c2529f0f2cd89f0de6d23b738382125a0",
+        "current_sha256": "e0ce0bbaadfd0baca7af08abd52b32bfdc132354ff8e65bae32b3c187fa72da7"
+      }
+    ],
+    "missing": []
+  },
+  "source_hashes": {
+    "backend/src/abcResearch.ts": "097095f0694feb6306717b9d9d719745b51685a9cd3569c7852e38f28e5d98ba",
+    "backend/src/areaPriorityReview.ts": "32140f1db736f7e77448db8889081640e00e2c7fc8ff846d7564d08dc525439b",
+    "backend/src/databricksDashboard.ts": "dc4c792a098f5a7f6286c10925811cb5786a6403b42f6a6cdd3a0efc77463c01",
+    "backend/src/datedPlanReview.ts": "d1e4795f3e4e3f4465afe4224c25f2fd775f40b61c821bf3689a2c8a94738b61",
+    "backend/src/datedPlanSelection.ts": "1918581df2b0f4c368b923e42f257bbc44e4631253c5e1aacc611289eb723633",
+    "backend/src/deliveryAreaReview.ts": "4b811d0bacc836496a9c4f4c108704e0a208693a0f6fcecd791fad0b8498b600",
+    "backend/src/deliveryAreaStl.ts": "1db5e9032982b7e1ae650f26072d678175996c1241da43a4f0823250bd41838e",
+    "backend/src/descriptiveSource.ts": "916b49a6bcb138f675abc0a3b3dc7532799c11d99987717f93948d32a4c2fc88",
+    "backend/src/inventoryPolicyScenario.ts": "f5d3e8ed59d44bec9708b4e559ecb4c3aba5b9ac177545ce93e83d8b138342f3",
+    "backend/src/originalItemizedSource.ts": "8bbb9f8377302ff7179d0eb6a4502845daab62f305658ff9646edb88513f9a7f",
+    "backend/src/regionalForecastResearch.ts": "f49b6c1047795ad289eaadc8db9185dd9f67f457526a4856cb4bf46358c0ac6b",
+    "backend/src/server.ts": "c35ea1e551677febd0aa34d9beb39b7ae70bf7e9906086e3165df0a6baf1ba62",
+    "backend/src/tournamentResearch.ts": "234339258c10119ba2619f035a1909442ce9552ffde332d20ced4b1b65ac9e22",
+    "backend/src/unitBaselineResearch.ts": "e96f911caf08a1ca038a4bf6f3f1975961070d1159cfa716845da47a73e947da",
+    "backend/src/weightedPlanning.ts": "59da2f545fb2066390bafdb2f905b7657a8be55dd2dabf15f6a6b58c1ca0b579",
+    "docs/ANALYTICS_EVIDENCE_MATRIX.md": "3b3c52dc931713e1825e7df7f212e82e3e5e070013b1aaffbd3241377a581fb8",
+    "docs/ANALYTICS_TAB_OUTPUTS.md": "d606e051a80ca3b1f3ebaa3469aa1a18d907359214fc589c8844f5f6504cebb8",
+    "docs/API.md": "dc34838dbf552ed7c31c686f2c782a9116e00d1871f6f763598dfa4eddf65db2",
+    "docs/BUSINESS_DEFINITIONS.md": "47a2cf0af16110c3c6389c3b54a803d6e90207634e62d3258e5fc5366b10626b",
+    "docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md": "cb6ac89edad3942ac9958e5bac13ed1c9d734e877123d3e9eee262a5008f1188",
+    "docs/chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md": "76afd8c79e3a6aee51c88bc7cc9f527ccd02655e3989a79bb21dd8611d7d01fa",
+    "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md": "7ef83f64d7c5ea40ef5d6efcd1ff6be4e05eafe44b3e3048548f9dfe54301762",
+    "docs/DOCUMENTATION_INDEX.md": "d04525b1ced81f54d9c71fee81d4786867ad0bd12df11ee972a453e767825b52",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "d025380f79eac57e1adc77303b373fd6a2e8983a73e9edfaf306080c9c4fde79",
+    "docs/PREDICTIVE_OPERATIONS.md": "e2339cdf7c523a6e5a96ae040e412a0f089137e83b42c35f57b6155f489361a1",
+    "docs/TESTING.md": "04925d0b01bd818e7bf80c0a05be4a2286b0e726e87dd8b00717faae57221f4d",
+    "frontend/services/api/abc-research-panel.ts": "caed6c9f345748b7225ba3ca7fa2ae2c58360baca30b4ce06bc7bdf4934ee673",
+    "frontend/services/api/analytics-output-hub.ts": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd",
+    "frontend/services/api/area-priority-panel.ts": "019522a80bebea3c4854c1e6eee0b3ee0bbffd99bd48d519a813872ae73af468",
+    "frontend/services/api/delivery-area-model.ts": "5908f4c2c4ad832c1cd4460f3dde3f8f0e464c4c988205c486d7345d4706e4aa",
+    "frontend/services/api/delivery-area-panel.ts": "1e7a6ffaf00500cd7b606c814516e2140abcee9e275b7ed3b7923882529bbe66",
+    "frontend/services/api/descriptive-period-runtime.ts": "9ecdfcc43ea96a0ec77a03bc3f7695a65f033c8f8ad76cbb148117c63976a527",
+    "frontend/services/api/descriptive-products-runtime.ts": "d438324378f3f45adc6a3a3dc3b1fb4508aab860c7d00ec2b453fc523be683cc",
+    "frontend/services/api/descriptive-products.ts": "e2945a59ed82f4c1538097047683b83fd3a2fe68ca3d5413ead3298b7c90810d",
+    "frontend/services/api/prescriptive-planning-runtime.ts": "60804a693dde9360db434a39c0040e44976b39f563057ddedf3fa69376181854",
+    "frontend/services/api/regional-forecast-research.ts": "619ae608d968f11c766e86b12d01444bbad710b42edcedb4cc3901355de39455",
+    "frontend/services/api/tournament-research.ts": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78",
+    "frontend/services/api/unit-research-panel.ts": "e0ce0bbaadfd0baca7af08abd52b32bfdc132354ff8e65bae32b3c187fa72da7",
+    "outputs/all_area_acceptance_20261102/independent-checks.json": "fdfeb082b7c75b2250d5f730760f7f12760240bdbba866025f7bac86e8c2a986",
+    "outputs/all_area_acceptance_20261102/README.md": "81ea2e98ebd4844b6485e2c485b4096442e7c573cda4145b906c0daf4982eacf",
+    "outputs/all_area_acceptance_20261102/source-review-queue.csv": "45f4c9dbcf9ac4c04f7de5511bda806379c16517e46cc154c8588d2ade33788c",
+    "outputs/all_area_acceptance_20261102/verification.json": "75423389178b71c88a783bb43f798b81dafc3d5d6e97be28078aaf1c8485c017",
+    "outputs/analytics_evidence_matrix_20261105/verification.json": "0d739db9f9f63b555cac7f1db4325ec999382d3a23566888f430f075bec65dbe",
+    "outputs/client_model_evidence_20261102/README.md": "0567565bb3a6700b659d7e3c15b44847ce6086486de5427d4e75b00db99c7f83",
+    "outputs/client_model_evidence_20261102/verification.json": "c033f17e3a36f1066994de230a8f303b927b1b2df476c47d18349234636b1b90",
+    "outputs/current_integration_20261105/final/execution.json": "1b237cffd75c99551d15a340535f6a6b5903c97bab4e5d27d665778694fd78ba",
+    "outputs/current_integration_20261105/README.md": "8c5fba17b1cd18935c5f18458e080b1aa2149172fd75ba23069cd23f054aae81",
+    "outputs/current_integration_20261105/verify_matrix.py": "73f2b47265f7d1389024faefb7b51087e4fe033334470128c15face5e27c7f9d",
+    "outputs/delivery_area_20261102/actual-response.json": "de86cedf3f030564e61979aae2fb57a442ee4eda30bcf8591689a00e1643bab1",
+    "outputs/delivery_area_20261102/independent-checks.json": "f9916663f48028afd1892a634e5a5f4b7eab061ca3d8450d9a6423b45d5ae671",
+    "outputs/delivery_area_20261102/README.md": "1ec07e0d952ced05106046745537153214b17ff83f6c1ee27e13813d40dc9d85",
+    "outputs/delivery_area_20261102/stage-verification.json": "557a8273a906edb5e74216d5976f8113c0c45faa5d1396bdd8a7b81d1dbf70fb",
+    "outputs/delivery_area_20261102/verification.json": "26727d4bf4e1f7bb390de125342adb052ffc1d55db17eb26aa3670303f05d9da",
+    "outputs/gateway_concurrency_20261105/README.md": "c8184bb17901a6c11f2be600de593024e8afb1e8fa83cc81e76409562cfb7c3b",
+    "outputs/gateway_concurrency_20261105/verification.json": "88bc1647ed5e09f5fd3ef09c1ff1834c846d48b86af622e657c9979749956578",
+    "outputs/model_error_comparison_20261105/development-gates.json": "868948d405c4bc31dfc7b55c216fd54612f82d98ba5934101d7796283956e7ec",
+    "outputs/model_error_comparison_20261105/model-metrics.csv": "cc7922da81000c0216a6b13cb504e4a62c1257b79b2fcf0e1d9e518670de4522",
+    "outputs/model_error_comparison_20261105/README.md": "736e0be3a3538f92f70134e9540bc0ea8f5ee68b6a35c99c9e6c251099761cba",
+    "outputs/model_error_comparison_20261105/summary.json": "b8337cb5a34c8160634ffdcaa13361cad522438a585d7a76775c0a151c571a93",
+    "outputs/model_error_comparison_20261105/verification.json": "aa69f80665bb4a1e52f84790f08208296e4509726a0b0e8f3f7acec835a81ea2",
+    "outputs/objective_progress_20261030/README.md": "9aa50cc891460fcc77f91d217e20cfc58d0952d0af7c15aa2a615ed9a4d1273d",
+    "outputs/so2_closeout_20261102/model-comparison.csv": "84e1d8c78b636af645675bf8655f8406336e47c0ba0d440d6af85e3a4829b2d2",
+    "outputs/so2_closeout_20261102/README.md": "f702bea32682ea4b7233296dccb1bc65dbade2b3f9864ca3992137abc05e1398",
+    "outputs/so2_closeout_20261102/results.json": "778766191a15929d98c3f04adebc0c61c0cfe55ef1b710b14a916d38446b953b",
+    "outputs/so2_closeout_20261102/verification.json": "5a89aa9fdc09b8c70314ec01bd5bef337a6838deca1147a92ac6c43473860a94",
+    "outputs/so3_calendar_exposure_20261105/README.md": "0a5f2aca28e103326cfcca72f643945e706337317c3bd82b68f0d86c1d63d7cd",
+    "outputs/so3_calendar_exposure_20261105/results.json": "9f7c45e4a8dc46f3250fea307dceaa9e00d6bbbb685df58b99ce13262d067598",
+    "outputs/so3_calendar_exposure_20261105/verification.json": "0e3c1de4bab27cf6ed2414000fc68fd532287e2e2aebda99fc48b80e6f2fa005",
+    "outputs/so5_acceptance_20261102/independent-verification.json": "0d484a97bc13b66ed9c6e9a2d054b4ac4550271448b51c8674c99d909c90e69b",
+    "outputs/so5_acceptance_20261102/live-receipt.json": "443650a1f07fb68f2b53579574942ad8ce86cdb9cecef5c811dbbcd7a3bd8724",
+    "outputs/so5_acceptance_20261102/README.md": "3c6cbc812d22e02ea93fcc27e012122881237d4ae82b58f183f76704ae11b8ef",
+    "outputs/so5_acceptance_20261102/source-after.json": "37a030c34457ae987d6505fc02a96dcc8704e1f342c920309f17ef8fedd92dae",
+    "outputs/so5_acceptance_20261102/source-area.json": "56844f75ebc95cfe4db6a3c152f933b98e218d157716b2991bfefc1a13a75736",
+    "outputs/so5_acceptance_20261102/updated-proposed-scorecard.json": "02747514b9e90b2dcbe7a1872362454d59a374612f08a22f948a21f944d7ae02",
+    "outputs/so5_acceptance_20261102/verification.json": "007ee5e637270a34330b7610558937c5a586a3c3e4e3ccafbde613e68279d8bf",
+    "outputs/system_first_20261102/filters/README.md": "6c9f893f2057265410c3be9c846a3d6e3226bfcdf5ade92a6f0b1d3fb0c525e3",
+    "outputs/system_first_20261102/filters/source-reconciliation.json": "7c1ce57140bdf4674af9438e10db9b31387947b1e00b90b2c38ab514f1c2aff7",
+    "outputs/system_first_20261102/models/README.md": "d96c3da0a0d16c4229ea6cd3aa6ed04eac18d400d0ff60c6bf4983feee5158b3",
+    "outputs/system_first_20261102/models/verification.json": "723d29745b547ac35aa99d34a37563103dda7eb08cd9c0eed9dc9f4d41c361d2",
+    "outputs/system_first_20261102/planning/casebook.csv": "84ecf3017f0cf016faff27fb28a949b145977a3a5a374c7484d66d2d107c24c9",
+    "outputs/system_first_20261102/planning/casebook.json": "b7bfa04353cf31038d86af76195b603147a354ee5dcbeb650349583ec3b3c6d5",
+    "outputs/system_first_20261102/planning/parity.json": "a2604d6044661e23de89e188a685f29590aff0e0416f1922c7850fc251371897",
+    "outputs/system_first_20261102/planning/README.md": "a4ffe49023de8485932dfc5a82fc0e98161c0d5c6aabb1cdef2885ab6b2d03fe",
+    "outputs/wp5_external_dii_rsi_ablation_20261030/README.md": "ea95ef45cb7ce156b711f538497a28973c4212aacae5b184b247bb4779dd1544",
+    "outputs/wp5_external_dii_rsi_ablation_20261030/verification.json": "354b29e4b9dfc69851831221d8f4b5c4d3ec04c205bad7f347bbecf12c632db3",
+    "services/analytics_service/abc_comparator_extension.py": "30ca1abc0e99b84dccc1d4e0f3125d48aa2b7cb5f6af99e22d8b76d684ef92ea",
+    "services/analytics_service/delivery_area_stl.py": "2ac980a9e07ab17b6ed689e0a88fb7ca1cdd924bd2979db0189146ba1d8f6b48"
+  }
+}

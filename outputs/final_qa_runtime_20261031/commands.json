@@ -1,0 +1,57 @@
+[
+  {
+    "name": "final_common",
+    "command": "node frontend/e2e/common-request-cancellation.cjs outputs/final_qa_runtime_20261031/common-requests.json > outputs/final_qa_runtime_20261031/common-requests.log 2>&1",
+    "started": "2026-10-31T02:33:36.267Z",
+    "chunk_id": "1a76c9",
+    "wall_time_seconds": 1.7188769000000002,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": "",
+    "finished": "2026-10-31T02:33:38.173Z"
+  },
+  {
+    "name": "final_hook",
+    "command": "node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/final_qa_runtime_20261031/hook-lifecycle.json > outputs/final_qa_runtime_20261031/hook-lifecycle.log 2>&1",
+    "started": "2026-10-31T02:33:36.267Z",
+    "chunk_id": "246525",
+    "wall_time_seconds": 1.7511386,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": "",
+    "finished": "2026-10-31T02:33:38.219Z"
+  },
+  {
+    "started": "2026-10-31T02:23:24.293Z",
+    "cmd": "node frontend/e2e/request-cancellation-contracts.cjs outputs/final_qa_runtime_20261031/planning-client-requests.json > outputs/final_qa_runtime_20261031/planning-client-requests.log 2>&1",
+    "chunk_id": "cd99b4",
+    "wall_time_seconds": 2.2733471,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  {
+    "name": "final_types",
+    "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false > ../outputs/final_qa_runtime_20261031/final-types.log 2>&1",
+    "started": "2026-10-31T02:32:17.391Z",
+    "chunk_id": "316526",
+    "wall_time_seconds": 0.0000111,
+    "session_id": 53021,
+    "original_token_count": 0,
+    "output": "",
+    "exit_code": 0,
+    "finished": "2026-10-31T02:33:09.204Z"
+  },
+  {
+    "name": "final_lint",
+    "command": "npm run lint > ../outputs/final_qa_runtime_20261031/final-lint.log 2>&1",
+    "started": "2026-10-31T02:32:17.391Z",
+    "chunk_id": "3f6da5",
+    "wall_time_seconds": 0.0000099,
+    "session_id": 1011,
+    "original_token_count": 0,
+    "output": "",
+    "exit_code": 0,
+    "finished": "2026-10-31T02:33:09.206Z"
+  }
+]

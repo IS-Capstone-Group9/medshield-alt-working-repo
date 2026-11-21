@@ -1,0 +1,10 @@
+[
+  {
+    "port": 3000,
+    "available": true
+  },
+  {
+    "port": 5000,
+    "available": true
+  }
+]

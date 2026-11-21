@@ -1,0 +1,11 @@
+# FINAL QA common runtime continuation — 31 October 2026
+Accountable QA Engineer; supporting frontend engineering/documentation sequentially, self-review. Reuse current role/skill guidance previously read, with fresh worker/execution/QA/testing review and connected memory validation. Frontend/coding/stack/security/analytics/UI/documentation guidance still applies. Existing dirty work, chapters/test and original workspace preserved. Existing migration dev services owned/inspected; no build while dev runs. No commit/push/deploy/account/role/CORS/source/model/publication change; prior scratch cleanup rejection not retried.
+
+Acceptance and order:
+1. Reproduce common refresh lifetime gaps with compiled production modules and real loopback HTTP, never injected live analytics. Main source, heatmap, sector, forecast and external/stored research requests must cancel on their owning dashboard reset/replacement. Unrelated client requests must survive.
+2. Preserve stale guards, fail-closed errors, auth/source contracts and normal source recovery. Cancelled published-forecast check must not start a benchmark follow-up. Aborted/stale main load must not make the hook report ready or unavailable for a newer mount/request.
+3. Implement minimal module-owned controllers, optional source-reader signal, and hook completion guard. Run targeted transport/lifecycle checks and types/lint. Record commands/identities/failed attempts.
+4. Continue available native accessibility inspection and confirm current-source chart/table/export recovery plus clean teardown/remount. Actual screen-reader announcements remain unverified without attributable output; never infer them from AX/DOM alone. Real non-Admin/staging gates remain open and no identities/approval/host may be fabricated.
+5. Update canonical guidance/evidence and supplied turn memory. No passing unit/fixture is whole release or business acceptance.
+
+Example: resetting while /api/forecasts is pending closes that HTTP operation and does not request benchmark data afterward. An unrelated itemized/client read continues. Main source abort returns false so the old promise cannot mark its shell ready; a genuine source failure still surfaces unavailable.

@@ -52,7 +52,7 @@ function section(id: string, title: string, html: string) {
   return panel
 }
 const scroll = (id: string, label: string) => `<div class="dx-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="${label}"><table id="${id}" class="product-table"></table></div>`
-const LIMIT = '<p class="chart-subtitle"><strong>Limit:</strong> past records only, contracts excluded. These describe what happened; they are not forecasts and do not authorize purchases.</p>'
+const LIMIT = '<p class="chart-subtitle"><strong>Scope:</strong> past records only, contracts excluded. These describe what happened; they are not forecasts and do not authorize purchases.</p>'
 
 /**
  * Validated offline breakdowns (15 Nov 2026) served live from Gold through /api/sales/diagnostic-breakdowns:
@@ -93,7 +93,7 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
       <div><dt>Year 2, if sold early and often</dt><dd id="dxSurvSignal">Unavailable</dd></div></dl>
     <p id="dxSurvivalNote"></p>
     ${scroll('dxCohorts', 'Survival by year of introduction')}
-    <p class="chart-subtitle"><strong>Limit:</strong> product families come from candidate mapping v1.1; unmerged label variants make products look newer and shorter-lived, especially in 2023. The 3-in-6 signal is a guide, not a forecast.</p>`)
+    <p class="chart-subtitle"><strong>Mapping evidence:</strong> product families come from candidate mapping v1.1; unmerged label variants make products look newer and shorter-lived, especially in 2023. The 3-in-6 signal is a guide, not a forecast.</p>`)
   const ready = section('dxReadiness', 'Getting ready for large orders', `
     <p>Large orders cannot be predicted from past sales. This shows how often they come and how big they are, so cash, supplier credit and delivery capacity can be ready.</p>
     <p id="dxReadinessStatus" role="status">Open Forecast to load readiness.</p>
@@ -179,7 +179,8 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
   }
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    const nav = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    const target = event.target as HTMLElement
+    const nav = target.closest?.('[data-sales-output-tab="growth"]') ? 'revenue' : target.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
     if (nav === 'revenue' || nav === 'products' || nav === 'forecast') pageLoad(nav)
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)

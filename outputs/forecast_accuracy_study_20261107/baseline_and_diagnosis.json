@@ -1,0 +1,310 @@
+{
+ "series_vs_live_max_abs_diff_php": 0.0,
+ "months_absent_in_eval_window": [],
+ "source_months_after_gap": [
+  "2017-09",
+  "2017-11",
+  "2018-03",
+  "2020-01"
+ ],
+ "baseline_metrics": {
+  "last_value": {
+   "n": 57,
+   "mae": 4432748.994210526,
+   "rmse": 5840743.895444393,
+   "bias_php": -387975.04614035087,
+   "wape_percent": 66.02170599590659,
+   "normalized_bias_percent": -5.778530312336923
+  },
+  "mean_3": {
+   "n": 57,
+   "mae": 3338997.355730994,
+   "rmse": 4471009.787488941,
+   "bias_php": -556329.2618128655,
+   "wape_percent": 49.73128458866026,
+   "normalized_bias_percent": -8.286011007684031
+  },
+  "mean_6": {
+   "n": 57,
+   "mae": 3335079.758128655,
+   "rmse": 4571473.793132535,
+   "bias_php": -722638.6691812865,
+   "wape_percent": 49.672935587295704,
+   "normalized_bias_percent": -10.763036170167183
+  },
+  "seasonal_naive_12": {
+   "n": 57,
+   "mae": 4602527.92877193,
+   "rmse": 6495423.361657427,
+   "bias_php": -1515960.0266666666,
+   "wape_percent": 68.55040656445921,
+   "normalized_bias_percent": -22.578825760911094
+  },
+  "mean_6_n_check": 57
+ },
+ "top5_abs_error_share": 0.2787825808144033,
+ "top10_abs_error_share": 0.48083493927661397,
+ "groups": {
+  "top3_doc_share_above_median": {
+   "n": 28,
+   "abs_error_share": 0.38951865811874525,
+   "signed_error_sum": 12049761.639999999
+  },
+  "months_with_returns": {
+   "n": 8,
+   "abs_error_share": 0.1384778781575385,
+   "signed_error_sum": 4864662.864999997
+  },
+  "rainy_season_jun_sep": {
+   "n": 20,
+   "abs_error_share": 0.4098560547109217,
+   "signed_error_sum": -32624349.099999998
+  },
+  "targets_2025_2026": {
+   "n": 21,
+   "abs_error_share": 0.5023304262976489,
+   "signed_error_sum": -62447825.17166667
+  },
+  "underforecasts": {
+   "n": 24,
+   "abs_error_share": 0.6083390385822086,
+   "signed_error_sum": -115644975.17833334
+  }
+ },
+ "by_target_year": {
+  "2022": {
+   "n": 12,
+   "wape": 0.5087090066430779,
+   "norm_bias": 0.2527300680349724,
+   "abs_error_share": 0.1692177051923814
+  },
+  "2023": {
+   "n": 12,
+   "wape": 0.8098267193337901,
+   "norm_bias": 0.08152570689298956,
+   "abs_error_share": 0.26509626706374567
+  },
+  "2024": {
+   "n": 12,
+   "wape": 0.42305656237702155,
+   "norm_bias": 0.0071228109964779395,
+   "abs_error_share": 0.06335560144622407
+  },
+  "2025": {
+   "n": 12,
+   "wape": 0.45313303896843055,
+   "norm_bias": -0.26649086502216335,
+   "abs_error_share": 0.2111218807257295
+  },
+  "2026": {
+   "n": 9,
+   "wape": 0.3948562640952846,
+   "norm_bias": -0.27706696595632985,
+   "abs_error_share": 0.29120854557191933
+  }
+ },
+ "corr_abs_error_vs_top3_doc_share": -0.19436985063006346,
+ "error_lag1_autocorr": -0.06913378537399562,
+ "largest_misses": [
+  {
+   "last_observable": "2026-06",
+   "issue_month": "2026-07",
+   "target": "2026-07",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 24686328.78,
+   "forecast": 12175661.3617,
+   "signed_error": -12510667.4183,
+   "abs_share": 0.0658,
+   "top_doc_share": 0.1872,
+   "top3_doc_share": 0.284,
+   "returns_php": 0.0,
+   "gov_share": 0.4887,
+   "hosp_share": 0.4855,
+   "docs": 126,
+   "first_day": "2026-07-01",
+   "last_day": "2026-07-31",
+   "month_of_year": 7
+  },
+  {
+   "last_observable": "2026-08",
+   "issue_month": "2026-09",
+   "target": "2026-09",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 26054378.81,
+   "forecast": 15615329.3167,
+   "signed_error": -10439049.4933,
+   "abs_share": 0.0549,
+   "top_doc_share": 0.1026,
+   "top3_doc_share": 0.2312,
+   "returns_php": 0.0,
+   "gov_share": 0.3457,
+   "hosp_share": 0.639,
+   "docs": 167,
+   "first_day": "2026-09-01",
+   "last_day": "2026-09-30",
+   "month_of_year": 9
+  },
+  {
+   "last_observable": "2026-03",
+   "issue_month": "2026-04",
+   "target": "2026-04",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 19158821.44,
+   "forecast": 8853571.3883,
+   "signed_error": -10305250.0517,
+   "abs_share": 0.0542,
+   "top_doc_share": 0.1153,
+   "top3_doc_share": 0.3189,
+   "returns_php": 0.0,
+   "gov_share": 0.6769,
+   "hosp_share": 0.2977,
+   "docs": 101,
+   "first_day": "2026-04-01",
+   "last_day": "2026-04-30",
+   "month_of_year": 4
+  },
+  {
+   "last_observable": "2025-08",
+   "issue_month": "2025-09",
+   "target": "2025-09",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 16182279.77,
+   "forecast": 6114063.145,
+   "signed_error": -10068216.625,
+   "abs_share": 0.053,
+   "top_doc_share": 0.0729,
+   "top3_doc_share": 0.2042,
+   "returns_php": 0.0,
+   "gov_share": 0.378,
+   "hosp_share": 0.5726,
+   "docs": 136,
+   "first_day": "2025-09-02",
+   "last_day": "2025-09-30",
+   "month_of_year": 9
+  },
+  {
+   "last_observable": "2026-01",
+   "issue_month": "2026-02",
+   "target": "2026-02",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 17872095.25,
+   "forecast": 8198836.7333,
+   "signed_error": -9673258.5167,
+   "abs_share": 0.0509,
+   "top_doc_share": 0.0952,
+   "top3_doc_share": 0.2597,
+   "returns_php": 0.0,
+   "gov_share": 0.6937,
+   "hosp_share": 0.2701,
+   "docs": 96,
+   "first_day": "2026-02-02",
+   "last_day": "2026-02-27",
+   "month_of_year": 2
+  },
+  {
+   "last_observable": "2023-01",
+   "issue_month": "2023-02",
+   "target": "2023-02",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 13794078.18,
+   "forecast": 4422976.7633,
+   "signed_error": -9371101.4167,
+   "abs_share": 0.0493,
+   "top_doc_share": 0.1639,
+   "top3_doc_share": 0.2646,
+   "returns_php": -77176.0,
+   "gov_share": 0.8755,
+   "hosp_share": 0.0837,
+   "docs": 154,
+   "first_day": "2023-02-01",
+   "last_day": "2023-02-28",
+   "month_of_year": 2
+  },
+  {
+   "last_observable": "2023-04",
+   "issue_month": "2023-05",
+   "target": "2023-05",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 14537368.3,
+   "forecast": 5468439.1683,
+   "signed_error": -9068929.1317,
+   "abs_share": 0.0477,
+   "top_doc_share": 0.3363,
+   "top3_doc_share": 0.5003,
+   "returns_php": 0.0,
+   "gov_share": 0.8519,
+   "hosp_share": 0.0738,
+   "docs": 157,
+   "first_day": "2023-05-02",
+   "last_day": "2023-05-31",
+   "month_of_year": 5
+  },
+  {
+   "last_observable": "2025-05",
+   "issue_month": "2025-06",
+   "target": "2025-06",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 12502958.23,
+   "forecast": 4937620.6133,
+   "signed_error": -7565337.6167,
+   "abs_share": 0.0398,
+   "top_doc_share": 0.1239,
+   "top3_doc_share": 0.2904,
+   "returns_php": 0.0,
+   "gov_share": 0.5403,
+   "hosp_share": 0.3914,
+   "docs": 91,
+   "first_day": "2025-06-04",
+   "last_day": "2025-06-30",
+   "month_of_year": 6
+  },
+  {
+   "last_observable": "2025-01",
+   "issue_month": "2025-02",
+   "target": "2025-02",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 8895702.32,
+   "forecast": 2245465.2033,
+   "signed_error": -6650237.1167,
+   "abs_share": 0.035,
+   "top_doc_share": 0.2103,
+   "top3_doc_share": 0.4491,
+   "returns_php": 0.0,
+   "gov_share": 0.8256,
+   "hosp_share": 0.0679,
+   "docs": 110,
+   "first_day": "2025-02-01",
+   "last_day": "2025-02-28",
+   "month_of_year": 2
+  },
+  {
+   "last_observable": "2025-12",
+   "issue_month": "2026-01",
+   "target": "2026-01",
+   "calendar_lead_from_issue": 0,
+   "source_lead": 1,
+   "actual": 2580952.71,
+   "forecast": 8335409.0833,
+   "signed_error": 5754456.3733,
+   "abs_share": 0.0303,
+   "top_doc_share": 0.2614,
+   "top3_doc_share": 0.4933,
+   "returns_php": 0.0,
+   "gov_share": 0.1082,
+   "hosp_share": 0.5491,
+   "docs": 96,
+   "first_day": "2026-01-02",
+   "last_day": "2026-01-31",
+   "month_of_year": 1
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-05T09:39:20.117Z",
+  "health_status": 200,
+  "source": "databricks",
+  "auth_mode": "supabase-auth-jwt",
+  "anonymous_status": 401,
+  "node_env": "production (explicit container setting)",
+  "container": "medshield-qa-gateway-20261105-http"
+}

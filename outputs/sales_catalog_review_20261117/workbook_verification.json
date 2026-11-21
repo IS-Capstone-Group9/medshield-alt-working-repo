@@ -1,0 +1,21 @@
+{
+  "workbook": "MedShield Sales Catalog Review 2017-2026.xlsx",
+  "sha256": "e9e2d5a407d0ffe61453df3a5513b5d2596495f1fe7cc8b67981f199eff5a69c",
+  "normalized_product_rows_compared_cell_by_cell": 5717,
+  "price_comparison_rows_compared_cell_by_cell": 101,
+  "native_filter_tables": [
+    "A1:X5718",
+    "A1:N102"
+  ],
+  "reconciled_totals": {
+    "itemized_lines": 40171,
+    "eligible_itemized_lines": 39286,
+    "named_withheld_occurrences": 3287,
+    "eligible_itemized_net_php": "638015351.53",
+    "normalized_generic_leads": 1989,
+    "valid_cp_lines": 37907
+  },
+  "existing_billed_unit_evidence_labels": 3,
+  "new_billed_unit_confirmations": 0,
+  "verified_public_evidence_and_unit_csv_hashes": true
+}

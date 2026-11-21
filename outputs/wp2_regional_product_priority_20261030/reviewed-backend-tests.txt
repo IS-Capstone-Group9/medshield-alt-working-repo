@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: board reconciles retained regional finances and keeps unsupported domains unavailable
+ok 1 - board reconciles retained regional finances and keeps unsupported domains unavailable
+  ---
+  duration_ms: 19.6684
+  ...
+# Subtest: board requires identical source and propagates source failures without fallback
+ok 2 - board requires identical source and propagates source failures without fallback
+  ---
+  duration_ms: 20.8608
+  ...
+# Subtest: actual decision board route authenticates, rejects filters and hides upstream detail
+ok 3 - actual decision board route authenticates, rejects filters and hides upstream detail
+  ---
+  duration_ms: 316.4092
+  ...
+# Subtest: priority SQL is read-only, version-pinned and uses only confirmed delivery labels
+ok 4 - priority SQL is read-only, version-pinned and uses only confirmed delivery labels
+  ---
+  duration_ms: 21.8948
+  ...
+# Subtest: signed offsets reconcile; missing regional/product periods remain unavailable
+ok 5 - signed offsets reconcile; missing regional/product periods remain unavailable
+  ---
+  duration_ms: 18.8579
+  ...
+# Subtest: partial, duplicate, wrong-scope, changed-source and unreconciled data fail closed
+ok 6 - partial, duplicate, wrong-scope, changed-source and unreconciled data fail closed
+  ---
+  duration_ms: 201.1567
+  ...
+# Subtest: actual board/frontend/CSV retain validated priority and reject inconsistent metadata
+ok 7 - actual board/frontend/CSV retain validated priority and reject inconsistent metadata
+  ---
+  duration_ms: 20.4635
+  ...
+# Subtest: optional product-query failure leaves domain unavailable; required source failures propagate
+ok 8 - optional product-query failure leaves domain unavailable; required source failures propagate
+  ---
+  duration_ms: 16.142
+  ...
+# Subtest: nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+ok 9 - nine confirmed labels allocate once; unallocated plus regions conserve all original finances
+  ---
+  duration_ms: 133.7006
+  ...
+# Subtest: changed regional source version rejects
+ok 10 - changed regional source version rejects
+  ---
+  duration_ms: 12.0002
+  ...
+# Subtest: changed regional source table rejects
+ok 11 - changed regional source table rejects
+  ---
+  duration_ms: 1.5751
+  ...
+# Subtest: changed regional source approval rejects
+ok 12 - changed regional source approval rejects
+  ---
+  duration_ms: 1.4044
+  ...
+# Subtest: changed regional source receipt rejects
+ok 13 - changed regional source receipt rejects
+  ---
+  duration_ms: 1.1139
+  ...
+# Subtest: changed regional source master rejects
+ok 14 - changed regional source master rejects
+  ---
+  duration_ms: 1.2482
+  ...
+# Subtest: changed or duplicate mapping, source group or cancelling source amounts fail closed
+ok 15 - changed or duplicate mapping, source group or cancelling source amounts fail closed
+  ---
+  duration_ms: 19.6731
+  ...
+# Subtest: candidate reader validates immutable version, single row and source; unavailable never substitutes
+ok 16 - candidate reader validates immutable version, single row and source; unavailable never substitutes
+  ---
+  duration_ms: 76.2123
+  ...
+# Subtest: actual regional route authenticates, refuses all filters and returns safe 503
+ok 17 - actual regional route authenticates, refuses all filters and returns safe 503
+  ---
+  duration_ms: 704.4063
+  ...
+# Subtest: supported regional components reconstruct and shorter regional runs remain unfitted
+ok 18 - supported regional components reconstruct and shorter regional runs remain unfitted
+  ---
+  duration_ms: 19.9817
+  ...
+# Subtest: changed regional STL dataset fails closed
+ok 19 - changed regional STL dataset fails closed
+  ---
+  duration_ms: 17.2741
+  ...
+# Subtest: changed regional STL mapping fails closed
+ok 20 - changed regional STL mapping fails closed
+  ---
+  duration_ms: 9.3559
+  ...
+# Subtest: changed regional STL approval fails closed
+ok 21 - changed regional STL approval fails closed
+  ---
+  duration_ms: 12.8822
+  ...
+# Subtest: changed regional STL observation fails closed
+ok 22 - changed regional STL observation fails closed
+  ---
+  duration_ms: 11.3138
+  ...
+# Subtest: payload/component mutation cannot bypass the immutable artifact binding
+ok 23 - payload/component mutation cannot bypass the immutable artifact binding
+  ---
+  duration_ms: 5.879
+  ...
+# Subtest: reader rejects missing/duplicate/versioned candidate or warehouse failure
+ok 24 - reader rejects missing/duplicate/versioned candidate or warehouse failure
+  ---
+  duration_ms: 10.0551
+  ...
+# Subtest: actual route requires authentication, refuses filters and returns safe 503
+ok 25 - actual route requires authentication, refuses filters and returns safe 503
+  ---
+  duration_ms: 665.2865
+  ...
+# Subtest: Gold-derived API strengths, client model and CSV agree with independent Python variance receipt
+ok 26 - Gold-derived API strengths, client model and CSV agree with independent Python variance receipt
+  ---
+  duration_ms: 46.9934
+  ...
+# Subtest: constant denominators are unavailable, not perfect strength
+ok 27 - constant denominators are unavailable, not perfect strength
+  ---
+  duration_ms: 0.9053
+  ...
+# Subtest: complete bounded stats/property history is accepted without accepting data/schema operations
+ok 28 - complete bounded stats/property history is accepted without accepting data/schema operations
+  ---
+  duration_ms: 28.0917
+  ...
+# Subtest: actual source reader accepts metadata maintenance and still checks pinned receipt and full controls
+ok 29 - actual source reader accepts metadata maintenance and still checks pinned receipt and full controls
+  ---
+  duration_ms: 23.6244
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4311.1368

@@ -1,0 +1,9 @@
+{
+  "selected_model": "mean_6",
+  "candidate_passes_guard": false,
+  "strongest_baseline": "mean_6",
+  "below10_with_guard": false,
+  "below5_with_guard": false,
+  "audit_used": false,
+  "publication_approved": false
+}

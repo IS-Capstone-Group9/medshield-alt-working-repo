@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-11-02T01:47:23.989873+08:00",
+  "timezone": "Asia/Manila",
+  "status": "RECORDED",
+  "turn_note_relative": "turns/2026-11-02-78a81542008b3d9ce1a8759b96bce58a27c1a34ebd1524f74ae3dcabc793e741.md",
+  "existing_checkpoint_body_preserved": true,
+  "overview_notes_updated": [
+    "PROGRESS.md",
+    "TASKS.md",
+    "workstreams/Graphs.md",
+    "workstreams/Pipeline.md",
+    "workstreams/Documentation.md",
+    "workstreams/Paper.md"
+  ],
+  "workstreams": [
+    "Graphs",
+    "Pipeline",
+    "Documentation",
+    "Paper"
+  ],
+  "scope": "concise sanitized planning outcome, actual checks/limits and next owners",
+  "no_application_data_model_release_manuscript_or_approval_change": true
+}

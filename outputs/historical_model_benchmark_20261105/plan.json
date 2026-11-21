@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-11-05T11:48:32.070699+08:00",
+  "primary_role": "Data Analyst",
+  "review_mode": "self-review",
+  "objective": "Finalize an inspected historical benchmark, fixed-reference decision table and error diagnosis using existing cases only",
+  "allowed_paths": [
+    "outputs/historical_model_benchmark_20261105/",
+    "docs/CURRENT_STATE.md",
+    "docs/MODEL_EXPLAINER.md"
+  ],
+  "acceptance": [
+    "All 551 existing score rows reconcile independently with retained cases, preserving unavailable scores and undefined denominators",
+    "Comparisons use identical case keys and actuals within each target, stage, lead and cohort; only complete groups are ranked",
+    "Original frozen selections and latest transparent comparators remain separate; the existing 14 candidate gate outcomes are retained",
+    "Rankings, paired errors, concentration and ABC A-label misses have reproducible aggregate outputs with explicit inspected-retrospective labels",
+    "Existing study artifacts and the 426-file application/test/configuration snapshot remain unchanged; documentation and memory reflect actual results"
+  ],
+  "tolerances": {
+    "metric_absolute": 1e-07,
+    "metric_relative": 1e-11,
+    "currency_pair_tie": 1e-06,
+    "ranking_absolute": 1e-07
+  },
+  "scope": "Offline, already-inspected historical evidence. No model fits, new recipes, future issue, source ingestion, runtime selection or publication changes.",
+  "commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "dirty_working_tree": true,
+  "application_reference": "outputs/current_integration_20261105/final/source-after.json",
+  "application_files": 426,
+  "documents_before_sha256": {
+    "docs/CURRENT_STATE.md": "01d99fd17f6c08a81823c7c9712dfed5d8c874c77e66556771b20e4def65817d",
+    "docs/MODEL_EXPLAINER.md": "1393226d8e82fbf6faeeae87ad93b954595b1f6888005e02a9467656dedad5d4"
+  }
+}

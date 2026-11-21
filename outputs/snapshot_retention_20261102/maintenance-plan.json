@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "source_version": 0,
+  "history": [
+    {
+      "version": "2",
+      "timestamp": "2026-10-30T12:11:36.000Z",
+      "operation": "COMPUTE STATS"
+    },
+    {
+      "version": "1",
+      "timestamp": "2026-10-30T12:11:23.000Z",
+      "operation": "SET TBLPROPERTIES"
+    },
+    {
+      "version": "0",
+      "timestamp": "2026-10-26T11:40:49.000Z",
+      "operation": "CREATE TABLE AS SELECT"
+    }
+  ],
+  "properties": [],
+  "sql": "ALTER TABLE `workspace`.`medshield_original_gold_20261026`.`original_fd95b9e3abab028c8e41_itemized_candidates` SET TBLPROPERTIES ('delta.logRetentionDuration' = 'interval 365 days', 'delta.deletedFileRetentionDuration' = 'interval 365 days')",
+  "plan_sha256": "a295566cf407435ab00f0a4375db81b42d800087b93c9177997ed4e2f0dfa7b8"
+}

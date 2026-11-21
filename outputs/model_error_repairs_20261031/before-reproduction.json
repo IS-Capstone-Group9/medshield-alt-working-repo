@@ -1,0 +1,48 @@
+[
+  {
+    "damped": false,
+    "magnitude": 1,
+    "restored": {
+      "1": 140.5934993344398,
+      "3": 160.6470011784939,
+      "6": 190.726035605212
+    },
+    "reason": null,
+    "warnings": []
+  },
+  {
+    "damped": false,
+    "magnitude": 1000000,
+    "restored": {
+      "1": 142.31642130032807,
+      "3": 159.50392221043114,
+      "6": 192.3164220283135
+    },
+    "reason": null,
+    "warnings": []
+  },
+  {
+    "damped": true,
+    "magnitude": 1,
+    "restored": {
+      "1": 141.44424476395568,
+      "3": 162.4340604032684,
+      "6": 193.9230553599722
+    },
+    "reason": null,
+    "warnings": []
+  },
+  {
+    "damped": true,
+    "magnitude": 1000000,
+    "restored": {
+      "1": 143.5757184624429,
+      "3": 161.9934900783054,
+      "6": 196.62842556406494
+    },
+    "reason": null,
+    "warnings": [
+      "Optimization failed to converge. Check mle_retvals."
+    ]
+  }
+]

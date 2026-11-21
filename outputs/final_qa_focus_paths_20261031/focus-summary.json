@@ -1,0 +1,96 @@
+{
+  "scope": "actual desktop native Tab sequences from Source details to the development-tool boundary; default/collapsed panels and current selected scopes only; focus-order observations are not spoken announcements or settled geometry",
+  "total_observations": 345,
+  "pages": [
+    {
+      "page": "overview",
+      "observations": 145,
+      "application_controls": 144,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 120
+    },
+    {
+      "page": "revenue",
+      "observations": 14,
+      "application_controls": 13,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "products",
+      "observations": 71,
+      "application_controls": 70,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "territory",
+      "observations": 17,
+      "application_controls": 16,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "forecast",
+      "observations": 55,
+      "application_controls": 54,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "inventory",
+      "observations": 19,
+      "application_controls": 18,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "data",
+      "observations": 3,
+      "application_controls": 2,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "sales-data",
+      "observations": 15,
+      "application_controls": 14,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    },
+    {
+      "page": "weather-validation",
+      "observations": 6,
+      "application_controls": 5,
+      "dev_tool_boundary_reached": true,
+      "inactive_or_inert": 0,
+      "disabled": 0,
+      "missing_outline_app": 0,
+      "calendar_buttons": 0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "width": 1440,
+    "id": "products",
+    "expanded": 12,
+    "regions": 3,
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "id": "forecast",
+    "expanded": 23,
+    "regions": 4,
+    "violations": []
+  },
+  {
+    "width": 824,
+    "id": "products",
+    "expanded": 25,
+    "regions": 3,
+    "violations": []
+  },
+  {
+    "width": 824,
+    "id": "forecast",
+    "expanded": 2,
+    "regions": 4,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "id": "products",
+    "expanded": 25,
+    "regions": 3,
+    "violations": []
+  },
+  {
+    "width": 390,
+    "id": "forecast",
+    "expanded": 0,
+    "regions": 4,
+    "violations": []
+  }
+]

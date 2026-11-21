@@ -1,0 +1,88 @@
+{
+  "scope": {
+    "area": "QUEZON",
+    "years": [
+      2025,
+      2026
+    ],
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "contracts_excluded": true,
+    "unit": "PHP"
+  },
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "years": {
+    "2025": {
+      "records": 352,
+      "net_eligible_records": 352,
+      "margin_eligible_records": 351,
+      "unreviewed_records": 0,
+      "negative_net_records": 0,
+      "net_sales_php": "2869780.210000",
+      "gross_profit_php": "1874045.630000",
+      "margin_revenue_basis_php": "2860580.210000",
+      "positive_net_php": "2869780.210000",
+      "negative_net_php": "0.000000",
+      "held_records": 0,
+      "gross_margin_pct": "65.512780"
+    },
+    "2026": {
+      "records": 583,
+      "net_eligible_records": 583,
+      "margin_eligible_records": 554,
+      "unreviewed_records": 583,
+      "negative_net_records": 0,
+      "net_sales_php": "4176874.210000",
+      "gross_profit_php": "2179143.970000",
+      "margin_revenue_basis_php": "3569877.490000",
+      "positive_net_php": "4176874.210000",
+      "negative_net_php": "0.000000",
+      "held_records": 0,
+      "gross_margin_pct": "61.042542"
+    }
+  },
+  "net_delta_php": "1307094.000000",
+  "yoy_pct": "45.546833",
+  "bridges": {
+    "monthly": {
+      "positive_php": "1893523.310000",
+      "negative_php": "-586429.310000",
+      "delta_php": "1307094.000000",
+      "rows": 9
+    },
+    "product-drivers": {
+      "positive_php": "3295974.210000",
+      "negative_php": "-1988880.210000",
+      "delta_php": "1307094.000000",
+      "rows": 351
+    },
+    "delivery-drivers": {
+      "positive_php": "4176874.210000",
+      "negative_php": "-2869780.210000",
+      "delta_php": "1307094.000000",
+      "rows": 525
+    }
+  },
+  "capture_sha256": "1dbbd9bcd301d1546fe02492ea3ff2f15d0d054d6c74884f84fa3d0cae1c141a"
+}

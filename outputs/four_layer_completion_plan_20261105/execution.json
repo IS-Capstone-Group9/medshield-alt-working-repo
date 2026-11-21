@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-11-05T14:40:09.615580+08:00",
+  "commands": [
+    {
+      "name": "verified-browser",
+      "cwd": "frontend",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/tournament-opening.spec.ts e2e/model-understanding.spec.ts --grep-invert live --workers=1 --retries=0 --trace=off --output=../outputs/four_layer_completion_plan_20261105/verified-browser",
+      "exit_code": 0,
+      "log": "verified-browser.log"
+    },
+    {
+      "name": "verified-types",
+      "cwd": "frontend",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exit_code": 0,
+      "log": "verified-types.log"
+    },
+    {
+      "name": "verified-lint",
+      "cwd": "frontend",
+      "command": "node node_modules/eslint/bin/eslint.js services/api/tournament-research.ts e2e/tournament-opening.spec.ts e2e/model-understanding.spec.ts",
+      "exit_code": 0,
+      "log": "verified-lint.log"
+    },
+    {
+      "name": "final-contracts",
+      "cwd": "repository root",
+      "command": "node frontend/e2e/tournament-research-contracts.cjs outputs/current_integration_20261105/final/source-tournament.json",
+      "exit_code": 0,
+      "log": "final-contracts.log"
+    }
+  ],
+  "retained_failures": [
+    "before-browser.log",
+    "mobile-before-browser.log",
+    "final-browser.log"
+  ],
+  "new_live_source_reads": 0,
+  "full_production_build": "NOT_RUN",
+  "full_live_browser_suite": "NOT_RERUN",
+  "scope": "Scoped replay/compiled/pure tests and type/lint checks; actual process exit codes observed by orchestrator."
+}

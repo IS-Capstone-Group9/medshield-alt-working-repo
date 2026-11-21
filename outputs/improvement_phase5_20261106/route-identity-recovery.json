@@ -1,0 +1,105 @@
+{
+  "scope": "Fresh serial-versus-concurrent repeat equality; source identities compared with prior controls. Numerical hash format differs from the prior harness: no old numeric-hash equality claimed.",
+  "read_only_analytics": true,
+  "unauthenticated_status": 401,
+  "serial": [
+    {
+      "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 2412,
+      "numeric_fields": 1109,
+      "numerical_fingerprint": "30d2621c2fb4c6c2c33a6eba57217af9fe9d5ccad23981167e4ad4eed53480d2",
+      "identities": {
+        "context.checksum": "73a4bf0514f0e55a1328037cb44c31292f9be9ef3dcfb400338f42f3ae91a019",
+        "sales_source.checksum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "sales_source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.fact_delta_version": 0,
+        "sales_source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "sales_source.release.original_itemized.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "sales_source.release.policy_version": "original_source_layers_v1_candidate_only",
+        "sales_source.release.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 9
+    },
+    {
+      "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 2383,
+      "numeric_fields": 2400,
+      "numerical_fingerprint": "df383562c551ae4f660ce0672e320ed63a24c88835c55e2b8666685ce7c0162d",
+      "identities": {
+        "source.checksum": "e09da1c07fe0633624b1cffa314b2c388101d444de038cccc9895dc7521c0b68",
+        "source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.fact_delta_version": 0,
+        "source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "source.release.original_itemized.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.release.policy_version": "original_source_layers_v1_candidate_only",
+        "source.release.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 8
+    }
+  ],
+  "repeated": [
+    {
+      "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 254,
+      "numeric_fields": 1109,
+      "numerical_fingerprint": "30d2621c2fb4c6c2c33a6eba57217af9fe9d5ccad23981167e4ad4eed53480d2",
+      "identities": {
+        "context.checksum": "73a4bf0514f0e55a1328037cb44c31292f9be9ef3dcfb400338f42f3ae91a019",
+        "sales_source.checksum": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "sales_source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.fact_delta_version": 0,
+        "sales_source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "sales_source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "sales_source.release.original_itemized.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "sales_source.release.policy_version": "original_source_layers_v1_candidate_only",
+        "sales_source.release.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 9
+    },
+    {
+      "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "status": 200,
+      "elapsed_ms": 373,
+      "numeric_fields": 2400,
+      "numerical_fingerprint": "df383562c551ae4f660ce0672e320ed63a24c88835c55e2b8666685ce7c0162d",
+      "identities": {
+        "source.checksum": "e09da1c07fe0633624b1cffa314b2c388101d444de038cccc9895dc7521c0b68",
+        "source.release.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.fact_delta_version": 0,
+        "source.release.original_itemized.dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "source.release.original_itemized.policy_version": "original_source_layers_v1_candidate_only",
+        "source.release.original_itemized.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source.release.policy_version": "original_source_layers_v1_candidate_only",
+        "source.release.source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+      },
+      "previous_identity_fields_equal": true,
+      "previous_identity_field_count": 8
+    }
+  ],
+  "checks": [
+    {
+      "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    },
+    {
+      "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+      "both_200": true,
+      "numerical_repeat_equal": true,
+      "identity_repeat_equal": true,
+      "prior_source_identity_equal": true
+    }
+  ],
+  "recovery_of_omitted_identity_fields": true,
+  "pass": true
+}

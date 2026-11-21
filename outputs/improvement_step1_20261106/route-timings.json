@@ -1,0 +1,219 @@
+[
+  {
+    "route": "/api/forecasts?schema_version=2&horizon=12",
+    "status": 200,
+    "elapsed_ms": 1269,
+    "server_timing": "app;dur=1253.396, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 381,
+    "response_sha256": "be8589cf6d42a4bd53e6280c8e9b0f38b22de759ee0765545d17575a22ec9418"
+  },
+  {
+    "route": "/api/sales/predictive-research",
+    "status": 503,
+    "elapsed_ms": 370,
+    "server_timing": "app;dur=364.739, warehouse;dur=0.000, queue;dur=0.000, statements;desc=\"0\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 218,
+    "response_sha256": "34cc9dd3934dfd31ad88c389abcca66516854636cdcc81abb1f7b5b6bc4cd646",
+    "error_code": "PREDICTIVE_RESEARCH_UNAVAILABLE"
+  },
+  {
+    "route": "/api/sales/external-regression?sector=All&territory=All&metric=revenue",
+    "status": 200,
+    "elapsed_ms": 4488,
+    "server_timing": "app;dur=4477.730, warehouse;dur=13913.421, queue;dur=5.468, statements;desc=\"4\", cachehit;desc=\"0\", cachemiss;desc=\"4\", shared;desc=\"0\"",
+    "body_bytes": 46814,
+    "response_sha256": "da0ac9cf7009f4ac3a7ae56c27148dee76657028a481ff7d9a008e10b60df184"
+  },
+  {
+    "route": "/api/sales/forecast-validation?sector=All&product=&metric=revenue",
+    "status": 200,
+    "elapsed_ms": 3269,
+    "server_timing": "app;dur=3258.956, warehouse;dur=2913.539, queue;dur=0.054, statements;desc=\"2\", cachehit;desc=\"0\", cachemiss;desc=\"2\", shared;desc=\"0\"",
+    "body_bytes": 104584,
+    "response_sha256": "4eb8047c74cabbed477a819eca862af34890dab1f3362c03e1863adbfcba37c5",
+    "source": {
+      "file": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "view": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "analytical_scope": "itemized_product_sales",
+      "scope_note": "Itemized financial candidates. Contracts excluded; not complete company sales.",
+      "checksum": "e09da1c07fe0633624b1cffa314b2c388101d444de038cccc9895dc7521c0b68",
+      "generated_at": "2026-11-06T12:34:42.675Z",
+      "system_of_record": "databricks",
+      "release": {
+        "fact_delta_version": 0,
+        "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "policy_version": "original_source_layers_v1_candidate_only",
+        "area_mapping_sha256": null,
+        "product_master_sha256": "470afb59b6ef3f720c54c3d1bb27345ae1629665917b361c10362f8fb2d9f74c",
+        "publication_status": "CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE",
+        "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+        "source_audit_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+        "original_itemized": {
+          "batch_id": "original_fd95b9e3abab028c8e41",
+          "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+          "policy_version": "original_source_layers_v1_candidate_only",
+          "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+          "delta_version": 0,
+          "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+          "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+          "scope": "original_itemized_sales_contracts_excluded",
+          "complete_company_sales": false,
+          "contracts_excluded": true,
+          "financial_release_approved": false,
+          "unit_approval": false,
+          "forecast_approval": false,
+          "application_connection": "main_dashboard_candidate",
+          "note": "Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance."
+        },
+        "financial_scope": {
+          "id": "itemized",
+          "label": "Exclude Contracts",
+          "contracts_excluded": true,
+          "unreconciled": false,
+          "additivity": "unverified",
+          "complete_company_sales": false,
+          "financial_release_approved": false,
+          "product_analysis_scope": "itemized",
+          "area_analysis_scope": "itemized",
+          "diagnostic_analysis_scope": "itemized",
+          "model_scope": "itemized",
+          "record_count_semantics": "recorded_entries_not_unique_economic_transactions",
+          "dimension_policy": "contract_details_unavailable",
+          "source_tables": [
+            "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+          ],
+          "delta_version": 0,
+          "note": "Itemized financial candidates. Contracts excluded; not complete company sales."
+        }
+      },
+      "financial_scope": {
+        "id": "itemized",
+        "label": "Exclude Contracts",
+        "contracts_excluded": true,
+        "unreconciled": false,
+        "additivity": "unverified",
+        "complete_company_sales": false,
+        "financial_release_approved": false,
+        "product_analysis_scope": "itemized",
+        "area_analysis_scope": "itemized",
+        "diagnostic_analysis_scope": "itemized",
+        "model_scope": "itemized",
+        "record_count_semantics": "recorded_entries_not_unique_economic_transactions",
+        "dimension_policy": "contract_details_unavailable",
+        "source_tables": [
+          "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates"
+        ],
+        "delta_version": 0,
+        "note": "Itemized financial candidates. Contracts excluded; not complete company sales."
+      },
+      "as_of": "2026-11-06",
+      "input_rows": 107,
+      "included_rows": 107,
+      "scoped_rows": 107,
+      "excluded": {
+        "not_closed": 0
+      },
+      "excluded_not_closed": 0,
+      "excluded_outside_history": 0,
+      "reporting_coverage_status": "unverified",
+      "buyer_mapping_status": "not_applicable"
+    }
+  },
+  {
+    "route": "/api/sales/unit-baseline-research",
+    "status": 200,
+    "elapsed_ms": 7343,
+    "server_timing": "app;dur=7334.071, warehouse;dur=10550.593, queue;dur=1.611, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 8708,
+    "response_sha256": "70f712cc6fcf912cf76fd3979c4e6174feb10cb3694dbd2ef3c4a8a20b512cd3",
+    "source": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "fact_version": 0,
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "artifact_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+      "storage_id": "unit_baseline_3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+      "confirmation_sha256": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+      "protocol_sha256": "99ca2475f6beb9ed20a04da490005670f78ef8ed383bbc610bd8ed2af4a5be4f"
+    }
+  },
+  {
+    "route": "/api/sales/current-source-research",
+    "status": 200,
+    "elapsed_ms": 9265,
+    "server_timing": "app;dur=9252.012, warehouse;dur=11416.820, queue;dur=2.005, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 205572,
+    "response_sha256": "06ad5bd75d3c13b4b7875f529bae677a2586c9192c4438d445341de8c9e6fb94",
+    "source": {
+      "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+      "storage_id": "original_ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5",
+      "artifact_sha256": "ee42ea80960c9954c9ba9e8e84c58e023206d241f0e906ccafd053232d5b8bf5",
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "fact_version": 0,
+      "input_sha256": "9cb44b4b031f172844f616c55b37df9ebb9851df1c6a5060370e8b2842956da0",
+      "monthly_sha256": "9d087afd9dce2ee41da1701d34cbb0083d92d5b5b24dc8aac6471d83e5ed8d0e",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "base_run_id": "a40d4493b69a5f2ed99432269b49fd2e091fc971538e2fa3653c3756c2f67e63",
+      "extension_run_id": "a40d4493b69a5f2ed99432269b49fd2e091fc971538e2fa3653c3756c2f67e63"
+    }
+  },
+  {
+    "route": "/api/sales/regional-php-research",
+    "status": 200,
+    "elapsed_ms": 12537,
+    "server_timing": "app;dur=12491.848, warehouse;dur=15670.056, queue;dur=7.850, statements;desc=\"9\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 1066084,
+    "response_sha256": "45e6077fc86cb9cc7996a6903685dbcfd207e7628e787b8ae7156e65a56db69b",
+    "source": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "fact_version": 0,
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+      "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+      "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+      "calendar_start": "2017-01",
+      "calendar_end": "2026-09",
+      "source_months": 107,
+      "artifact_sha256": "dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+      "registration_sha256": "f1d38b475de2190519bc104b6ce80c575d3310594816b1ed01b7f8d9363da7ae",
+      "storage_id": "regional_php_dbb21eef89a5a90ba68460650b4490fb5c2cd5694ff95351734abaab13e92ce1",
+      "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+      "execution_at": "2026-10-31T00:36:24.031533+08:00"
+    }
+  },
+  {
+    "route": "/api/sales/rolling-source-research",
+    "status": 200,
+    "elapsed_ms": 17033,
+    "server_timing": "app;dur=17018.176, warehouse;dur=20692.268, queue;dur=1.947, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 222867,
+    "response_sha256": "a08b22ddb48a20a5e8c4bf1d537c872963b607d8de4bb2b4fcdd136aa279ae1b"
+  },
+  {
+    "route": "/api/sales/tournament-research",
+    "status": 200,
+    "elapsed_ms": 9548,
+    "server_timing": "app;dur=9531.085, warehouse;dur=11639.560, queue;dur=1.007, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+    "body_bytes": 731338,
+    "response_sha256": "e2e3c5fd3fb14312f3e6a2cfb0baf4703ab1b8be5e701ddfcf3ac49525c5f92b",
+    "source": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "fact_version": 0,
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "monthly_sha256": "9d087afd9dce2ee41da1701d34cbb0083d92d5b5b24dc8aac6471d83e5ed8d0e",
+      "artifact_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+      "registration_sha256": "de9493b198e85768cbdbd42ea05ebb52618c51fd93cae020cc086d2eecc03c65",
+      "input_sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+      "storage_id": "tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+      "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+      "execution_at": "2026-10-30T19:52:07.191736+08:00"
+    }
+  }
+]

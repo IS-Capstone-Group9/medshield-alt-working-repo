@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-11-18T06:36:45.526388+00:00",
+  "identity": {
+    "script_sha256": "9189203b4581f9080a3559f447f4a49466a659640c81c7e6b030edf9863f57a6",
+    "protocol_sha256": "af45c3bbaed2389c701032713447484ef5b3dca2ed0e8df660be27f3bca9292f",
+    "loader_sha256": "6af167d039fab3d151b02339dfab85ff7f26debd0d17763d361b5f4eb7411547",
+    "input_manifest": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_version": 0,
+      "rows": 21688,
+      "total_net_php": 638015351.53,
+      "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+      "extracted_at": "2026-11-18T03:59:39.753Z"
+    },
+    "python": "3.13.3",
+    "numpy": "2.3.5",
+    "statsmodels": "0.14.6"
+  }
+}

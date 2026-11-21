@@ -1,0 +1,83 @@
+{
+  "commit": "2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6",
+  "branch": "codex/qa-closure-20261101",
+  "base": "medshield/update_02",
+  "pr": {
+    "number": 3,
+    "url": "https://github.com/IS-Capstone-Group9/medshield-dss-project/pull/3",
+    "draft": true
+  },
+  "runs": [
+    {
+      "id": 41221091850,
+      "url": "https://github.com/IS-Capstone-Group9/medshield-dss-project/actions/runs/41221091850",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6",
+      "jobs": [
+        {
+          "name": "Python offline regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Frontend lint and build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Backend build and tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Docker build validation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "CI required",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 41221043956,
+      "url": "https://github.com/IS-Capstone-Group9/medshield-dss-project/actions/runs/41221043956",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "2ff16698f7e78828d6dbbd60b2b0c778a1e6e2a6",
+      "jobs": [
+        {
+          "name": "Frontend lint and build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Python offline regression tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Backend build and tests",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Docker build validation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "CI required",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "verified_at_utc": "2026-10-31T16:50:02.870516+00:00"
+}

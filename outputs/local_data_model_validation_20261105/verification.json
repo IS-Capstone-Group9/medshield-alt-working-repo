@@ -1,0 +1,75 @@
+{
+  "status": "PASS_HISTORICAL_DATA_AND_MODEL_VALIDATION",
+  "checked_at": "2026-11-05T10:20:29.186472+00:00",
+  "primary_role": "Data Analyst",
+  "checks": 29876,
+  "historical_score_rows": 551,
+  "fresh_served_groups_matched": 444,
+  "origin_local_baseline_predictions_checked": 720,
+  "origin_only_scales_checked": 3960,
+  "source_rows": 40171,
+  "observed_months": 107,
+  "absent_calendar_months": [
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-10",
+    "2018-01",
+    "2018-02",
+    "2019-10",
+    "2019-11",
+    "2019-12"
+  ],
+  "duplicate_source_ids": 0,
+  "negative_eligible_net_records": 432,
+  "unreviewed_source_records": 3343,
+  "sku_unit_pack_approval": "UNVERIFIED_GENERAL_CATALOG; confirmed ampoule research remains separately bounded",
+  "model_fits": 0,
+  "selections_changed": false,
+  "accuracy_improvement_established": false,
+  "publication_approval": false,
+  "input_sha256": {
+    "outputs/local_data_model_validation_20261105/catalog-profile.json": "6cb799926b65fd4dfc0e2f74ad9aff49d611d8933a2023d99e30a1ba82a0c8a1",
+    "outputs/local_data_model_validation_20261105/source-area.json": "6ea864f2d24aefb399b75a817011d8ca05ce795d9e65d45756e00013aec249ab",
+    "outputs/local_data_model_validation_20261105/source-company.json": "ffadf1fba40e445a8a6462b20987b21a7eadcd4376f01440abb5d3160a5566f4",
+    "outputs/local_data_model_validation_20261105/source-regional.json": "d3a0dcf6d9181990599774954a5b8a62abdafbbb5e695fef11d1a57f608a5f7e",
+    "outputs/local_data_model_validation_20261105/source-abc.json": "4cd7e2a9fb63393ec6b58cff1422d60c287b1be9bda477f08b32524d3a94cf5e",
+    "outputs/local_data_model_validation_20261105/source-unit.json": "511aa546adb6ee608a772dd77043419bc04125c4e18259bcfab81ef63e47f467",
+    "outputs/historical_model_benchmark_20261105/benchmark.json": "b283a1b3f7e7b7f6d704d14492b685abbfe0b64ac6cfe7444120d65eaab92c40",
+    "outputs/model_error_comparison_20261105/cases.json": "1f030f785b21416d48c21c0b74a71e0d80675696ecdc135cad637f9fdfbbea58",
+    "outputs/model_error_comparison_20261105/summary.json": "b8337cb5a34c8160634ffdcaa13361cad522438a585d7a76775c0a151c571a93"
+  },
+  "limits": [
+    "Current revised/pinned historical source, not historical publication vintages or new prospective outcomes",
+    "Retained test/audit/extension were already inspected",
+    "Technical arithmetic agreement does not approve model accuracy, units, procurement or clinical/business use"
+  ],
+  "regional_unscored": [
+    {
+      "region": "MIMAROPA",
+      "status": "unavailable_incomplete_registered_history",
+      "observed_months": 56,
+      "expected_months": 81
+    },
+    {
+      "region": "BICOL",
+      "status": "unavailable_incomplete_registered_history",
+      "observed_months": 38,
+      "expected_months": 81
+    }
+  ],
+  "fresh_capture_valid_sources": 6,
+  "source_review_queue_buckets": 6,
+  "output_sha256": {
+    "validated-model-summary.csv": "d093699e0fe6df420aa226ca129332efc34bdcd4b35ed5a95b1af1e76faba8bd",
+    "source-review-queue.csv": "f28c7ee74c717d5f0716f5bc8633d7a6bad7eb0c8744ec0302203288ae654d6a"
+  },
+  "cleanup_confirmed": true,
+  "analytical_code_sha256": {
+    "review.py": "1d0791f1d0ee8e2488bbc4f4c832b19ffb426490da1634aac8de20c6d5c8d023",
+    "report.py": "4cb4d35c58df15615d699db54aad1a9e2352a29fbca36221213bfe027caee797",
+    "capture.cjs": "50edde960aede3df0eb90b519f51e6fb577cee7db6ed3b068a8e9e344380d470",
+    "capture-remaining.cjs": "2953dd7ca4d14a6c98df1e65339522f2386676e9b0e4e3858a823b4d4bd1a0ba"
+  }
+}

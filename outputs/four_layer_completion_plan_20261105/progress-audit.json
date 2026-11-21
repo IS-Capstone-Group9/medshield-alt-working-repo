@@ -1,0 +1,89 @@
+{
+  "status": "PASS_READ_ONLY_PROGRESS_RECHECK",
+  "checked_at": "2026-11-05T14:25:24.999007+08:00",
+  "primary_role": "Orchestrator",
+  "review_mode": "self-review",
+  "commit": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "dirty_working_tree": true,
+  "runtime_test_configuration_files_matched": 426,
+  "runtime_drift": [],
+  "prior_qa_bound_document_drift": [
+    "docs/CURRENT_STATE.md"
+  ],
+  "prior_matrix_bound_document_drift": [
+    "docs/ANALYTICS_TAB_OUTPUTS.md",
+    "docs/DOCUMENTATION_INDEX.md"
+  ],
+  "historical_benchmark_bound_files_match": 33,
+  "dated_proposed_checklist": {
+    "date": "2026-11-02",
+    "earned": 25,
+    "possible": 25,
+    "formal_acceptance": false
+  },
+  "inherited_qa": {
+    "browser_cases": 40,
+    "authenticated_live": 20,
+    "isolated_or_pure": 20,
+    "gateway_tests": 146,
+    "independent_assertions": 11283
+  },
+  "inherited_historical_benchmark": {
+    "score_rows": 551,
+    "checks": 55621,
+    "new_fits": 0
+  },
+  "inherited_planning_cases": 44,
+  "confirmed_first_task": {
+    "current_company_stage_default": "inspected_extension",
+    "planned_default": "development",
+    "lead_months": 1,
+    "method": "mean_6",
+    "current_named_source_windows": {
+      "development": {
+        "cases": 19,
+        "wape": 71.66
+      },
+      "retrospective_audit": {
+        "cases": 7,
+        "wape": 58.23
+      },
+      "inspected_extension": {
+        "cases": 4,
+        "wape": 56.53
+      }
+    },
+    "source_identity": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "fact_version": 0,
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "monthly_sha256": "9d087afd9dce2ee41da1701d34cbb0083d92d5b5b24dc8aac6471d83e5ed8d0e",
+      "artifact_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+      "registration_sha256": "de9493b198e85768cbdbd42ea05ebb52618c51fd93cae020cc086d2eecc03c65",
+      "input_sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+      "storage_id": "tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+      "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+      "execution_at": "2026-10-30T19:52:07.191736+08:00"
+    }
+  },
+  "new_browser_runs": 0,
+  "new_gateway_tests": 0,
+  "new_source_queries": 0,
+  "new_model_fits": 0,
+  "runtime_changes": 0,
+  "source_hashes": {
+    "outputs/current_integration_20261105/verification.json": "046e7d6e880a81ab543d9563d51372384263529b96d92e132e82cb5093e3979f",
+    "outputs/current_integration_20261105/matrix-verification.json": "d067f35381e665327188d7e8bbf2cd1fbe3a66365ecf3bbc6fd25e15cd258d93",
+    "outputs/current_integration_20261105/final/source-after.json": "62f68e374ebd20c245c1b6ceb8018657da7fc553fdbeffd19a5319ea561d9147",
+    "outputs/historical_model_benchmark_20261105/verification.json": "935aa716172c2e7de8a22a7890f2331ac3e06b0e41a4787def9484051681a583",
+    "outputs/so5_acceptance_20261102/updated-proposed-scorecard.json": "02747514b9e90b2dcbe7a1872362454d59a374612f08a22f948a21f944d7ae02",
+    "docs/ANALYTICS_EVIDENCE_MATRIX.md": "3b3c52dc931713e1825e7df7f212e82e3e5e070013b1aaffbd3241377a581fb8",
+    "frontend/services/api/tournament-research.ts": "79a60231b0b1b58b22245532b4cc4156a7625d97d6968834092b5a5a726dac78",
+    "outputs/current_integration_20261105/final/source-tournament.json": "ffadf1fba40e445a8a6462b20987b21a7eadcd4376f01440abb5d3160a5566f4",
+    "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md": "7ef83f64d7c5ea40ef5d6efcd1ff6be4e05eafe44b3e3048548f9dfe54301762",
+    "outputs/system_first_20261102/planning/casebook.json": "b7bfa04353cf31038d86af76195b603147a354ee5dcbeb650349583ec3b3c6d5"
+  },
+  "completion_steps_before_sha256": "074790ef815d72e7ee35b29915ae3090b2f6c3314b086156523ccd29c3d1a5fc"
+}

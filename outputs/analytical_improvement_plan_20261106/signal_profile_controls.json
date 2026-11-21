@@ -1,0 +1,208 @@
+{
+ "evidence_class": "retrospective profile; stated footers unverified; contract overlap unverified; no model fitted",
+ "workbook_controls": [
+  {
+   "workbook": "2017",
+   "position": "no footer found",
+   "stated_net_php": null,
+   "itemized_eligible_php": 10211167.35,
+   "contract_rows": 0,
+   "contract_php": 0.0,
+   "itemized_plus_contract_php": 10211167.35,
+   "gap_php": null,
+   "gap_share": null
+  },
+  {
+   "workbook": "2018",
+   "position": "footer row",
+   "stated_net_php": 36965969.86,
+   "itemized_eligible_php": 36962473.9,
+   "contract_rows": 0,
+   "contract_php": 0.0,
+   "itemized_plus_contract_php": 36962473.9,
+   "gap_php": 3495.96,
+   "gap_share": 9.45723867989974e-05
+  },
+  {
+   "workbook": "2019",
+   "position": "footer row",
+   "stated_net_php": 104602158.39,
+   "itemized_eligible_php": 77199521.86,
+   "contract_rows": 0,
+   "contract_php": 0.0,
+   "itemized_plus_contract_php": 77199521.86,
+   "gap_php": 27402636.53,
+   "gap_share": 0.26197008696351815
+  },
+  {
+   "workbook": "2020",
+   "position": "footer row",
+   "stated_net_php": 63606401.43,
+   "itemized_eligible_php": 53079522.63,
+   "contract_rows": 3,
+   "contract_php": 10513752.0,
+   "itemized_plus_contract_php": 63593274.63,
+   "gap_php": 13126.8,
+   "gap_share": 0.00020637545443356488
+  },
+  {
+   "workbook": "2021",
+   "position": "footer row",
+   "stated_net_php": 78185569.26,
+   "itemized_eligible_php": 77860206.26,
+   "contract_rows": 0,
+   "contract_php": 0.0,
+   "itemized_plus_contract_php": 77860206.26,
+   "gap_php": 325363.0,
+   "gap_share": 0.004161420107053653
+  },
+  {
+   "workbook": "2022",
+   "position": "footer row",
+   "stated_net_php": 63416924.68,
+   "itemized_eligible_php": 63234990.04,
+   "contract_rows": 0,
+   "contract_php": 0.0,
+   "itemized_plus_contract_php": 63234990.04,
+   "gap_php": 181934.64,
+   "gap_share": 0.0028688656997802563
+  },
+  {
+   "workbook": "2023",
+   "position": "footer row",
+   "stated_net_php": 74877055.93,
+   "itemized_eligible_php": 62228966.85,
+   "contract_rows": 0,
+   "contract_php": 0.0,
+   "itemized_plus_contract_php": 62228966.85,
+   "gap_php": 12648089.08,
+   "gap_share": 0.16891808742886827
+  },
+  {
+   "workbook": "2024",
+   "position": "footer row",
+   "stated_net_php": 58731059.63,
+   "itemized_eligible_php": 28468701.72,
+   "contract_rows": 124,
+   "contract_php": 21790618.16,
+   "itemized_plus_contract_php": 50259319.88,
+   "gap_php": 8471739.75,
+   "gap_share": 0.1442463290015733
+  },
+  {
+   "workbook": "2025",
+   "position": "footer row",
+   "stated_net_php": 185396821.04,
+   "itemized_eligible_php": 88350162.25,
+   "contract_rows": 223,
+   "contract_php": 85356863.04,
+   "itemized_plus_contract_php": 173707025.29,
+   "gap_php": 11689795.75,
+   "gap_share": 0.06305283814698143
+  },
+  {
+   "workbook": "2026",
+   "position": "header row",
+   "stated_net_php": 142597413.2,
+   "itemized_eligible_php": 140419638.67,
+   "contract_rows": 2,
+   "contract_php": 669016.75,
+   "itemized_plus_contract_php": 141088655.42,
+   "gap_php": 1508757.78,
+   "gap_share": 0.01058054102204429
+  }
+ ],
+ "contract_candidates_by_delivery_year": {
+  "2020": {
+   "net": 10513752.0,
+   "rows": 3
+  },
+  "2024": {
+   "net": 21790618.16,
+   "rows": 124
+  },
+  "2025": {
+   "net": 85356863.04,
+   "rows": 223
+  },
+  "2026": {
+   "net": 669016.75,
+   "rows": 2
+  }
+ },
+ "contract_rows_total": 352,
+ "contract_net_total": 118330249.95,
+ "contract_rows_on_dec_31": 42,
+ "contract_month_concentration": [
+  [
+   "2025-07",
+   16858584.0
+  ],
+  [
+   "2025-11",
+   15603668.75
+  ],
+  [
+   "2025-01",
+   13636580.0
+  ],
+  [
+   "2024-12",
+   13174232.35
+  ],
+  [
+   "2025-05",
+   12619244.6
+  ],
+  [
+   "2025-12",
+   11293824.59
+  ]
+ ],
+ "baseline_effect": {
+  "itemized": {
+   "lead1": {
+    "cases": 57,
+    "wape": 0.4967293558729571,
+    "bias": -0.10763036170167181
+   },
+   "lead3": {
+    "cases": 55,
+    "wape": 0.5366823287371132,
+    "bias": -0.15489734416497783
+   },
+   "total_3m": {
+    "cases": 55,
+    "wape": 0.33379855464252084,
+    "bias": -0.10501678432885858
+   },
+   "total_12m": {
+    "cases": 46,
+    "wape": 0.5223933448118177,
+    "bias": -0.12366915667486854
+   }
+  },
+  "itemized_plus_contract": {
+   "lead1": {
+    "cases": 57,
+    "wape": 0.49844012920398095,
+    "bias": -0.08397311360797466
+   },
+   "lead3": {
+    "cases": 55,
+    "wape": 0.5340756672129112,
+    "bias": -0.11994957633062783
+   },
+   "total_3m": {
+    "cases": 55,
+    "wape": 0.36340551350563566,
+    "bias": -0.08043699271542785
+   },
+   "total_12m": {
+    "cases": 46,
+    "wape": 0.4955739221321179,
+    "bias": -0.2607482411386031
+   }
+  }
+ }
+}

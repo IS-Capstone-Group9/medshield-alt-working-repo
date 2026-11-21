@@ -1,0 +1,55 @@
+{
+  "pdf_sha256": "e9461277cfd5a06278d082da0926045f8d3c4b3a3b55d24bb080a44c349fa9f5",
+  "rendered_and_reviewed_pages": 18,
+  "dpi": 105,
+  "sheets": [
+    {
+      "file": "paper-01-04.png",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sha256": "abb1da675c5e7fd8317eafb13f4178ac91c59deb41a05b5b0555a23e913d8d22"
+    },
+    {
+      "file": "paper-05-08.png",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "sha256": "43297f6f7bfc92206423b6e9b53387e4a9d0ae79efa2910121b06e084f5fa324"
+    },
+    {
+      "file": "paper-09-12.png",
+      "pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "sha256": "053c60be64384d75982c45a8a9f8b87af9edb69e9fb4731b7e654f2cbf1e7dba"
+    },
+    {
+      "file": "paper-13-16.png",
+      "pages": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "sha256": "a25d5069c49a075e5b7512640adcb01608f2836f1ff0df391938203477df909f"
+    },
+    {
+      "file": "paper-17-18.png",
+      "pages": [
+        17,
+        18
+      ],
+      "sha256": "dcc99a25256d025d8e6b8ddbb0ad8db01d073309c3d3358b60d62b57aeb06464"
+    }
+  ]
+}

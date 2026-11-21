@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-18T20:47:44.664430+08:00",
+  "initial_revision": "1c4a49c151205312ac4bd104dc606d91c99e39be",
+  "manifest_revision": "e2a256c376b38c21e6bea9f90e182debdc4e463b",
+  "final_revision": "e2a256c376b38c21e6bea9f90e182debdc4e463b",
+  "manifest_files": 858,
+  "changed_since_midrun_manifest": [],
+  "scope_limitation": "Initial untracked source hashes were not captured; tests used the active dirty worktree, not a frozen checkout."
+}

@@ -1,0 +1,488 @@
+[
+  {
+    "period": "2020-01",
+    "positive": 7514695.05,
+    "negative": 0.0,
+    "net": 7514695.05
+  },
+  {
+    "period": "2020-02",
+    "positive": 4721413.0,
+    "negative": -29510.0,
+    "net": 4691903.0
+  },
+  {
+    "period": "2020-03",
+    "positive": 6842724.67,
+    "negative": -205135.59,
+    "net": 6637589.08
+  },
+  {
+    "period": "2020-04",
+    "positive": 1525751.32,
+    "negative": 0.0,
+    "net": 1525751.32
+  },
+  {
+    "period": "2020-05",
+    "positive": 10486809.3,
+    "negative": 0.0,
+    "net": 10486809.3
+  },
+  {
+    "period": "2020-06",
+    "positive": 4471548.75,
+    "negative": 0.0,
+    "net": 4471548.75
+  },
+  {
+    "period": "2020-07",
+    "positive": 1553987.81,
+    "negative": 0.0,
+    "net": 1553987.81
+  },
+  {
+    "period": "2020-08",
+    "positive": 3011999.29,
+    "negative": -28888.5,
+    "net": 2983110.79
+  },
+  {
+    "period": "2020-09",
+    "positive": 2102633.27,
+    "negative": 0.0,
+    "net": 2102633.27
+  },
+  {
+    "period": "2020-10",
+    "positive": 3318395.22,
+    "negative": -848847.1,
+    "net": 2469548.12
+  },
+  {
+    "period": "2020-11",
+    "positive": 4901453.12,
+    "negative": -30520.0,
+    "net": 4870933.12
+  },
+  {
+    "period": "2020-12",
+    "positive": 3799513.02,
+    "negative": -28500.0,
+    "net": 3771013.02
+  },
+  {
+    "period": "2021-01",
+    "positive": 5408645.26,
+    "negative": -44265.01,
+    "net": 5364380.25
+  },
+  {
+    "period": "2021-02",
+    "positive": 3689074.14,
+    "negative": -6592.0,
+    "net": 3682482.14
+  },
+  {
+    "period": "2021-03",
+    "positive": 2334208.04,
+    "negative": -15847.32,
+    "net": 2318360.72
+  },
+  {
+    "period": "2021-04",
+    "positive": 4950499.8,
+    "negative": -21600.0,
+    "net": 4928899.8
+  },
+  {
+    "period": "2021-05",
+    "positive": 2038418.83,
+    "negative": -25502.0,
+    "net": 2012916.83
+  },
+  {
+    "period": "2021-06",
+    "positive": 5226323.2,
+    "negative": -825.0,
+    "net": 5225498.2
+  },
+  {
+    "period": "2021-07",
+    "positive": 9577027.79,
+    "negative": -3367.46,
+    "net": 9573660.33
+  },
+  {
+    "period": "2021-08",
+    "positive": 10533739.53,
+    "negative": 0.0,
+    "net": 10533739.53
+  },
+  {
+    "period": "2021-09",
+    "positive": 8294719.6,
+    "negative": -7660.0,
+    "net": 8287059.6
+  },
+  {
+    "period": "2021-10",
+    "positive": 15279603.64,
+    "negative": 0.0,
+    "net": 15279603.64
+  },
+  {
+    "period": "2021-11",
+    "positive": 6718268.04,
+    "negative": -4464.0,
+    "net": 6713804.04
+  },
+  {
+    "period": "2021-12",
+    "positive": 3939801.18,
+    "negative": 0.0,
+    "net": 3939801.18
+  },
+  {
+    "period": "2022-01",
+    "positive": 5272333.75,
+    "negative": -1500.0,
+    "net": 5270833.75
+  },
+  {
+    "period": "2022-02",
+    "positive": 10568697.09,
+    "negative": 0.0,
+    "net": 10568697.09
+  },
+  {
+    "period": "2022-03",
+    "positive": 5820835.63,
+    "negative": -29298.0,
+    "net": 5791537.63
+  },
+  {
+    "period": "2022-04",
+    "positive": 5649176.21,
+    "negative": -10286.5,
+    "net": 5638889.71
+  },
+  {
+    "period": "2022-05",
+    "positive": 3871579.02,
+    "negative": 0.0,
+    "net": 3871579.02
+  },
+  {
+    "period": "2022-06",
+    "positive": 10350221.03,
+    "negative": 0.0,
+    "net": 10350221.03
+  },
+  {
+    "period": "2022-07",
+    "positive": 3078634.93,
+    "negative": -28712.5,
+    "net": 3049922.43
+  },
+  {
+    "period": "2022-08",
+    "positive": 2138525.12,
+    "negative": 0.0,
+    "net": 2138525.12
+  },
+  {
+    "period": "2022-09",
+    "positive": 6501356.14,
+    "negative": -2385.6,
+    "net": 6498970.54
+  },
+  {
+    "period": "2022-10",
+    "positive": 2788157.48,
+    "negative": 0.0,
+    "net": 2788157.48
+  },
+  {
+    "period": "2022-11",
+    "positive": 3642191.63,
+    "negative": 0.0,
+    "net": 3642191.63
+  },
+  {
+    "period": "2022-12",
+    "positive": 3625464.61,
+    "negative": 0.0,
+    "net": 3625464.61
+  },
+  {
+    "period": "2023-01",
+    "positive": 7844551.2,
+    "negative": 0.0,
+    "net": 7844551.2
+  },
+  {
+    "period": "2023-02",
+    "positive": 13871254.18,
+    "negative": -77176.0,
+    "net": 13794078.18
+  },
+  {
+    "period": "2023-03",
+    "positive": 2344746.44,
+    "negative": 0.0,
+    "net": 2344746.44
+  },
+  {
+    "period": "2023-04",
+    "positive": 1559602.95,
+    "negative": 0.0,
+    "net": 1559602.95
+  },
+  {
+    "period": "2023-05",
+    "positive": 14537368.3,
+    "negative": 0.0,
+    "net": 14537368.3
+  },
+  {
+    "period": "2023-06",
+    "positive": 6910935.23,
+    "negative": 0.0,
+    "net": 6910935.23
+  },
+  {
+    "period": "2023-07",
+    "positive": 2337078.5,
+    "negative": 0.0,
+    "net": 2337078.5
+  },
+  {
+    "period": "2023-08",
+    "positive": 2588026.9,
+    "negative": 0.0,
+    "net": 2588026.9
+  },
+  {
+    "period": "2023-09",
+    "positive": 5029660.6,
+    "negative": 0.0,
+    "net": 5029660.6
+  },
+  {
+    "period": "2023-10",
+    "positive": 2411760.4,
+    "negative": 0.0,
+    "net": 2411760.4
+  },
+  {
+    "period": "2023-11",
+    "positive": 1975407.65,
+    "negative": 0.0,
+    "net": 1975407.65
+  },
+  {
+    "period": "2023-12",
+    "positive": 895750.5,
+    "negative": 0.0,
+    "net": 895750.5
+  },
+  {
+    "period": "2024-01",
+    "positive": 2124201.87,
+    "negative": 0.0,
+    "net": 2124201.87
+  },
+  {
+    "period": "2024-02",
+    "positive": 1137739.41,
+    "negative": -57975.0,
+    "net": 1079764.41
+  },
+  {
+    "period": "2024-03",
+    "positive": 2060009.79,
+    "negative": 0.0,
+    "net": 2060009.79
+  },
+  {
+    "period": "2024-04",
+    "positive": 1929517.02,
+    "negative": 0.0,
+    "net": 1929517.02
+  },
+  {
+    "period": "2024-05",
+    "positive": 1848212.32,
+    "negative": 0.0,
+    "net": 1848212.32
+  },
+  {
+    "period": "2024-06",
+    "positive": 6172208.16,
+    "negative": 0.0,
+    "net": 6172208.16
+  },
+  {
+    "period": "2024-07",
+    "positive": 2519509.11,
+    "negative": 0.0,
+    "net": 2519509.11
+  },
+  {
+    "period": "2024-08",
+    "positive": 2735618.08,
+    "negative": 0.0,
+    "net": 2735618.08
+  },
+  {
+    "period": "2024-09",
+    "positive": 1935311.57,
+    "negative": 0.0,
+    "net": 1935311.57
+  },
+  {
+    "period": "2024-10",
+    "positive": 1405131.23,
+    "negative": 0.0,
+    "net": 1405131.23
+  },
+  {
+    "period": "2024-11",
+    "positive": 1102438.0,
+    "negative": -13958.0,
+    "net": 1088480.0
+  },
+  {
+    "period": "2024-12",
+    "positive": 3570738.16,
+    "negative": 0.0,
+    "net": 3570738.16
+  },
+  {
+    "period": "2025-01",
+    "positive": 2737512.18,
+    "negative": 0.0,
+    "net": 2737512.18
+  },
+  {
+    "period": "2025-02",
+    "positive": 8895702.32,
+    "negative": 0.0,
+    "net": 8895702.32
+  },
+  {
+    "period": "2025-03",
+    "positive": 1982968.5,
+    "negative": 0.0,
+    "net": 1982968.5
+  },
+  {
+    "period": "2025-04",
+    "positive": 4439483.87,
+    "negative": 0.0,
+    "net": 4439483.87
+  },
+  {
+    "period": "2025-05",
+    "positive": 7999318.65,
+    "negative": 0.0,
+    "net": 7999318.65
+  },
+  {
+    "period": "2025-06",
+    "positive": 12502958.23,
+    "negative": 0.0,
+    "net": 12502958.23
+  },
+  {
+    "period": "2025-07",
+    "positive": 3400386.81,
+    "negative": 0.0,
+    "net": 3400386.81
+  },
+  {
+    "period": "2025-08",
+    "positive": 6359262.81,
+    "negative": 0.0,
+    "net": 6359262.81
+  },
+  {
+    "period": "2025-09",
+    "positive": 16182279.77,
+    "negative": 0.0,
+    "net": 16182279.77
+  },
+  {
+    "period": "2025-10",
+    "positive": 7489003.91,
+    "negative": 0.0,
+    "net": 7489003.91
+  },
+  {
+    "period": "2025-11",
+    "positive": 6207648.45,
+    "negative": 0.0,
+    "net": 6207648.45
+  },
+  {
+    "period": "2025-12",
+    "positive": 10373872.75,
+    "negative": 0.0,
+    "net": 10373872.75
+  },
+  {
+    "period": "2026-01",
+    "positive": 2580952.71,
+    "negative": 0.0,
+    "net": 2580952.71
+  },
+  {
+    "period": "2026-02",
+    "positive": 17872095.25,
+    "negative": 0.0,
+    "net": 17872095.25
+  },
+  {
+    "period": "2026-03",
+    "positive": 8597855.26,
+    "negative": 0.0,
+    "net": 8597855.26
+  },
+  {
+    "period": "2026-04",
+    "positive": 19158821.44,
+    "negative": 0.0,
+    "net": 19158821.44
+  },
+  {
+    "period": "2026-05",
+    "positive": 9815789.61,
+    "negative": 0.0,
+    "net": 9815789.61
+  },
+  {
+    "period": "2026-06",
+    "positive": 15028453.9,
+    "negative": 0.0,
+    "net": 15028453.9
+  },
+  {
+    "period": "2026-07",
+    "positive": 24686328.78,
+    "negative": 0.0,
+    "net": 24686328.78
+  },
+  {
+    "period": "2026-08",
+    "positive": 16404726.91,
+    "negative": 0.0,
+    "net": 16404726.91
+  },
+  {
+    "period": "2026-09",
+    "positive": 26054378.81,
+    "negative": 0.0,
+    "net": 26054378.81
+  }
+]

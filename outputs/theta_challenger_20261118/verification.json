@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "assertions": 1016,
+  "results_sha256": "6b7127365eeec7ded7261193ea46747f5adf2cf20eea76c42103bc692e6b875e",
+  "scope": "Fresh Gold controls, origin/calendar/reference, independent Decimal OLS/SES/Theta arithmetic, errors/bootstrap/guards/CSV. No independent alpha optimization or historical entry-vintage verification.",
+  "new_unseen_months": 0,
+  "forecast_approved": false
+}

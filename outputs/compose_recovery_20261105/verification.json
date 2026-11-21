@@ -1,0 +1,48 @@
+{
+  "status": "PASS_LOCAL_COMPOSE_CONFIGURATION_RECOVERY",
+  "checked_at": "2026-11-05T10:04:17.138966+00:00",
+  "primary_role": "DevOps Engineer",
+  "review": "self-review",
+  "images": {
+    "backend": "sha256:bec00feef237638c7c778e85222267711d0b0a7c64a8e7981925b7d2b298fd9e",
+    "frontend": "sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787"
+  },
+  "acceptance_checks_passed": 8,
+  "catalog_rows_before_and_after": 40171,
+  "source_rows_hash_unchanged": true,
+  "baseline_ms": 48506,
+  "restored_ms": 42704,
+  "invalid_source_status": 503,
+  "invalid_source_has_no_analytical_payload": true,
+  "browser_native_export_cases_passed": 1,
+  "cleanup": [
+    {
+      "resource": "ps",
+      "no_owned_resources_remain": true
+    },
+    {
+      "resource": "volume",
+      "no_owned_resources_remain": true
+    },
+    {
+      "resource": "network",
+      "no_owned_resources_remain": true
+    }
+  ],
+  "loopback_only": true,
+  "audit_volume_isolated": true,
+  "registry_or_hosted_deployment": false,
+  "approved_artifact_rollback": false,
+  "limitations": [
+    "Local one-identity Compose/configuration rehearsal",
+    "Hosted target/origin/operator/rollback baseline still unbound",
+    "Not a full browser rerun, sustained production SLA or model improvement"
+  ],
+  "evidence": [
+    "execution.json",
+    "browser.log",
+    "qa.compose.yml",
+    "invalid-source.compose.yml"
+  ],
+  "script_sha256": "17cf6bd5f9d1084f37a2c0a66d5b171f6b65fd0ff70b1abce4f75cb32d6d9a33"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS_ANOMALY_GOLD_LEDGER_INDEPENDENT_RECONCILIATION",
+  "checks": 1816,
+  "months": 5,
+  "records": 863,
+  "warehouse_writes": 0,
+  "customer_or_causal_claim": false
+}

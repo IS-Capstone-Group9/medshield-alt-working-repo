@@ -1,0 +1,80 @@
+{
+  "verified_at": "2026-11-01T21:10:02.688900+08:00",
+  "checked_head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree_scope": "Existing dirty changes and unfinished intake modules were present; this turn integrates assigned intake code and new tests/docs. No source/master/pin/environment modification.",
+  "checks": {
+    "backend-tests-sequential.txt": "PASS",
+    "cross-layer-tests.txt": "PASS",
+    "pipeline-tests.txt": "PASS",
+    "browser-tests.txt": "PASS",
+    "frontend-types.txt": "PASS",
+    "backend-types.txt": "PASS",
+    "frontend-lint.txt": "PASS",
+    "frontend-lint-full.txt": "PASS"
+  },
+  "local_links": 33,
+  "isolated_local_checks_pass": true,
+  "cloud_intake_verified": false,
+  "deployment_dependency": "intake disabled; volume/job ID absent; Jobs and candidate volume metadata403",
+  "publication_or_objective_acceptance": false,
+  "startup": {
+    "checked_at": "2026-11-01T13:06:28.479Z",
+    "checks": [
+      {
+        "name": "gateway_health",
+        "http_status": 200
+      },
+      {
+        "name": "frontend_login",
+        "http_status": 200
+      },
+      {
+        "name": "anonymous_intake",
+        "http_status": 401
+      }
+    ]
+  },
+  "source_sha256": {
+    "backend/src/salesIngestion.ts": "ba05d267a3e8c6088ba7b8d3d32e6e132e6c6f4d024819c1065baa8265d5c428",
+    "backend/src/salesIngestionRoutes.ts": "69161e19fd864da678145a11d028a6f4ebe785badb56b945255d7a530f052607",
+    "backend/tests/sales-ingestion.test.ts": "760c8cb165c077c35d9f2e8371f3e7c5d063f42c96e962636ecdb56471321cb1",
+    "backend/tests/sales-ingestion-pipeline.test.ts": "bede77040123302924592ab4507c4ef01e585bdb289e71540a1f16d4a07c0263",
+    "frontend/services/api/sales-intake-panel.ts": "8e0e6221c44afe6ad6d03e1f084d4e15d12937a2ff13f70937b676b9afae97f5",
+    "frontend/hooks/use-dashboard-runtime.ts": "22d527db21509309bf4efdc4bcba12b89278178ddfc5783ddc6f9af209ae3144",
+    "frontend/services/api/dashboard-markup.ts": "68432c07df00e6e751eb274e945d2f3620986203299f1f142068e84f2a98d261",
+    "frontend/app/overrides.css": "090add9c4e6fb3dbe83e9fed69f122f044847447e9f66966fb17a1c7bbd382ba",
+    "frontend/e2e/sales-intake.spec.ts": "21130264c48865a2e52f6ee8595579f2b2cbfddbb58cd822302a0e50f164e45b",
+    "databricks_updated_2/medshield_project/controlled_sales_intake.py": "623054e6b465d2fd2b4ad07d883f970a59e095df78aa55df914284bec6ecb321",
+    "databricks_updated_2/medshield_project/tests/test_controlled_sales_intake.py": "a655716b99dff7d4f1bd5871ee86fb174a732b96b3c9e16f29a564244f95c924",
+    "databricks_updated_2/README.md": "917560c429f19fada87abb188a6662a9637764d12fa0ef148b524f5d7786ffbc",
+    "docs/CONTROLLED_SALES_INTAKE.md": "58b01e4c49ddeee9076daf8bf9392ad71566d0ffa09d3c4730c455d249408519",
+    "docs/API.md": "ef4a87344bc7d47aedbed9d89ab7a738d792e2646be5303da824e30648e5e754",
+    "docs/DATABASE.md": "2f05e07a91c7d86066787930a05e1c3ffb9e463c0a2b762a9dd62de528a7e4ad",
+    "docs/SECURITY.md": "72fcd8e5cf8bf0a5bd06c8eea0967f80eb20cd77647610f5bc209de8fe2a652e",
+    "docs/TESTING.md": "d98ea3b235a0de475996427b9daef899eb658a64e99b516316ff0c188edf3849",
+    "docs/CURRENT_STATE.md": "29894e07f57ae52df1e6b7f0cb6e3bd6333d6752d1d280168d8d94ac4b0cfdb2",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "44bd88ee47519771461f5d9209668703b9c9bff787d84d5895da46166cb71f97"
+  },
+  "evidence_sha256": {
+    "backend-tests-sequential.txt": "5e8e2efe7296dbb577e232076cdd21794cdd0ec3d5156ad5569a43a47ac365b5",
+    "backend-tests.txt": "bb73a09c08960555c04a783784d7d520e36824f5582bed41bbc17e805a49de80",
+    "backend-types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "browser-tests.txt": "7e80c8bb94ad86b5f8366f05c062aad87686b3b5a41c1e8335bb5c1e296f9758",
+    "cross-layer-tests.txt": "afc56020ea8322d9fd2b36ade675447c85fef2749ca11307f08cb21cc6436010",
+    "deployment-readiness.json": "a84af3a4d99b8b28d57edbab97112552dd7294d1c3c05ad3dc734eb6254e7e09",
+    "frontend-dev-errors.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-dev.txt": "2da5eaec12002bb5ed3c0acb43b32daf1bdebc9d9a21d9b79e66aed60b770e93",
+    "frontend-lint-full.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-lint.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend-types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gateway-dev-errors.txt": "eb7954ffa7e33a8e32174caad03bf5776474366afcec50fc77b63dbfb8ea1931",
+    "gateway-dev.txt": "962da000bfaf4a8c000ad8142720ca72b3490d8af2ec4970c577e44da47a9030",
+    "intake-1280.png": "cabe5dfaa6857d7bdb9a979ddd49f66f502833047f37ecd83a9b88744a8c7b89",
+    "intake-390.png": "e58241a5764b01a0ede1488b6475875d7c7098e6f9e330989c7070243d0031a6",
+    "local-startup.json": "4470869752dae41a6d32a2762bd4c73830d83adf088f8bdacb0db02556c57177",
+    "pipeline-tests.txt": "a360ef017340eb56a3258f7b8d23f9e8d7d72526b662f2b2e916d53ebd44cbc0",
+    "README.md": "4f33c87a0409d2f27dc3613236303e6236f12ef19f312a354d23bf751a25c809"
+  },
+  "initial_unconstrained_test_run": "incomplete; retained; completed serial496-case run supersedes test attempt only",
+  "review": "supporting workers self-review; primary integration/self-review"
+}

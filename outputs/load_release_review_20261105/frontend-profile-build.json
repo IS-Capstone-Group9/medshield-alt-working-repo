@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-05T09:40:39.296Z",
+  "tag": "medshield-frontend:qa-20261105-profile",
+  "local_qa_api_override": "http://localhost:5000",
+  "public_supabase_configured": true,
+  "exit_code": 0,
+  "finished_at": "2026-11-05T09:42:04.463Z",
+  "image_id": "sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787"
+}

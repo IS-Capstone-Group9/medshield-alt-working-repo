@@ -1,0 +1,128 @@
+{
+  "status": "PASS_LOCAL_ORIGINAL_CONTRACT_ROW_EXPORT",
+  "rows": 352,
+  "net_sales_php": "118330249.950000",
+  "by_recorded_year": [
+    {
+      "recorded_year": 2017,
+      "rows": 0,
+      "net_sales_php": "0"
+    },
+    {
+      "recorded_year": 2018,
+      "rows": 0,
+      "net_sales_php": "0"
+    },
+    {
+      "recorded_year": 2019,
+      "rows": 0,
+      "net_sales_php": "0"
+    },
+    {
+      "recorded_year": 2020,
+      "rows": 3,
+      "net_sales_php": "10513752.000000"
+    },
+    {
+      "recorded_year": 2021,
+      "rows": 0,
+      "net_sales_php": "0"
+    },
+    {
+      "recorded_year": 2022,
+      "rows": 0,
+      "net_sales_php": "0"
+    },
+    {
+      "recorded_year": 2023,
+      "rows": 0,
+      "net_sales_php": "0"
+    },
+    {
+      "recorded_year": 2024,
+      "rows": 124,
+      "net_sales_php": "21790618.160000"
+    },
+    {
+      "recorded_year": 2025,
+      "rows": 223,
+      "net_sales_php": "85356863.040000"
+    },
+    {
+      "recorded_year": 2026,
+      "rows": 2,
+      "net_sales_php": "669016.750000"
+    }
+  ],
+  "sources": [
+    {
+      "file": "medshield_data_2017.csv",
+      "sha256": "9756376c5559a2b4539c3311a0416ec17eab7d3e36a9043920d0a70e1e16db67",
+      "identity": "HISTORICAL_BYTE_HASH_MISMATCH_CURRENT_LOCAL_SOURCE",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2018.csv",
+      "sha256": "d7a1b8ad107e176e642aab540e464eab05b19dc116131b712c33e29fb355b200",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2019.csv",
+      "sha256": "3afc789aa0ad798da14cbe87153049eb7f7d7ca15df944a8e27b25f97d419fc8",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2020.csv",
+      "sha256": "98c83e6a440298e145b8bbfc2463791f393f0946f26a11c6b0472752d30ce733",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2021.csv",
+      "sha256": "d40850359d18a9251425a843f2507ad289da9393e4b6bc1c0ecfee35c30366d3",
+      "identity": "CONTENT_MATCH_AFTER_CRLF_TO_LF",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2022.csv",
+      "sha256": "1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2023.csv",
+      "sha256": "83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2024.csv",
+      "sha256": "c38245983b918c0e44eecfccb3b63be00e8de9c848048dd007d1c086c714831f",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2025.csv",
+      "sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+      "identity": "PASS",
+      "provenance": "ORIGINAL_SOURCE_EXPORT"
+    },
+    {
+      "file": "medshield_data_2026.csv",
+      "sha256": "2e5f1b6b10f2e9e439e3ed2599bdad4409cf46dd5a6a9d7ae68d640d70e10693",
+      "identity": "PASS",
+      "provenance": "UNREVIEWED_SOURCE_EXPORT"
+    }
+  ],
+  "matched_dispositions": {
+    "KEEP_SOURCE_YEAR_ALIGNED": 352
+  },
+  "scope": "Existing reviewed-label contract candidates in ten supplied original CSVs; not distinct business contracts or publication approval.",
+  "product_breakdown": "unavailable; source quantity fields are not verified physical medicine units",
+  "csv_sha256": "850162a6e6f52cfdd0a4c81874b7dd06506c76ff7af2b09e10386ed01ea75d81",
+  "verification": "Eight exact source hash matches; 2021 matches after CRLF-to-LF normalization; 2017 differs from historical byte hash and contributes no matched contract labels. Unique source keys; Decimal and integer-microunit reconciliation; full CSV roundtrip.",
+  "live_databricks_query": false,
+  "source_changes": false
+}

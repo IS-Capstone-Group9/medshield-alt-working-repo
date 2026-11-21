@@ -1,0 +1,1 @@
+{"status":"PASS_COMPILED_ABC_HANDLERS","views":60,"model_not_evaluated":20,"empty_cohorts":4,"checks":["API/matrix/classes/case/CSV parity","all 60 stage/model/cohort scopes","unassessed and empty distinction","source invalidation","malformed/outage clearing and recovery","concurrency","invalidation race","disposal"],"native_browser":"not claimed"}

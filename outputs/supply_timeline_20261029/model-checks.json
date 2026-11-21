@@ -1,0 +1,12 @@
+{
+  "status": "PASS_ENTERED_SUPPLY_TIMELINE_MODEL",
+  "grid_cases": 54,
+  "invalid_timeline_cases_rejected": 11,
+  "known_fefo_and_receipt_expiry_order": true,
+  "reserve_protection_and_shortfall": true,
+  "unmet_not_carried": true,
+  "outside_receipts_excluded": true,
+  "legacy_snapshot_supported": true,
+  "inputs_not_mutated": true,
+  "actual_operating_data": false
+}

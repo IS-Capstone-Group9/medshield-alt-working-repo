@@ -1,0 +1,57 @@
+--- before/frontend/hooks/use-dashboard-runtime.ts
++++ after/frontend/hooks/use-dashboard-runtime.ts
+@@ -33,6 +33,7 @@
+ import type { User } from '@/lib/auth-tokens'
+ import { ApiRequestError, authenticatedJson } from '@/services/api/api-client'
+ import { installOverviewSectorComparison } from '@/services/api/overview-sector-comparison'
++import { installAnalyticsOutputHub } from '@/services/api/analytics-output-hub'
+ 
+ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | null) {
+   const rootRef = useRef<HTMLDivElement>(null)
+@@ -71,6 +72,7 @@
+     let disposeOperatingInputs = () => {}
+     let disposeDiagnostics = () => {}
+     let disposeOverviewComparison = () => {}
++    let disposeAnalyticsOutputs = () => {}
+     let disposed = false
+     let activeListeners: ListenerRecord[] = []
+     const ChartConstructor = (Chart as any)?.Chart || (Chart as any)?.default || Chart
+@@ -169,6 +171,7 @@
+         disposePlanningDrafts = installPlanningDrafts(root)
+         disposeSalesIntake = installIntake(root)
+         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
++        disposeAnalyticsOutputs = installAnalyticsOutputHub(root)
+ 
+         let sourceReady = false
+         const markSourceReady = () => {
+@@ -228,6 +231,7 @@
+       disposeOperatingInputs()
+       disposeDiagnostics()
+       disposeOverviewComparison()
++      disposeAnalyticsOutputs()
+       setPortalContainer(null)
+       for (const { target, type, listener, options } of activeListeners) {
+         target.removeEventListener(type, listener, options)
+--- before/frontend/services/api/descriptive-products-runtime.ts
++++ after/frontend/services/api/descriptive-products-runtime.ts
+@@ -182,7 +182,7 @@
+     select.add(new Option(text, value, false, String(productCohortPercent) === value));
+   }
+   select.onchange = () => setProductCohort(select.value);
+-  const exportButton = document.createElement('button'); exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
++  const exportButton = document.createElement('button'); exportButton.id = 'productPriorityExport'; exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
+   exportButton.textContent = 'Export selected rows'; exportButton.onclick = exportProductPriorityCSV;
+   exportButton.disabled = !hasSource || !productExportRows.length;
+   const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
+--- before/docs/DOCUMENTATION_INDEX.md
++++ after/docs/DOCUMENTATION_INDEX.md
+@@ -1,4 +1,9 @@
+ # Documentation Index and Status Policy
++
++Analytics tab presentation (2 November 2026): [nine-page readout and output companions](ANALYTICS_TAB_OUTPUTS.md)
++and [proposed Chapter 1–5 objective-change guide](chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md).
++Presentation code and a conditional paper companion are delivered; original objectives,
++manuscript, data/model approvals and complete-release acceptance remain separately scoped.
+ 
+ Occurrence calibration (1 November 2026): [completed-error calibration, full results and separate source/cache verification](../outputs/occurrence_calibration_20261101/README.md).
+ No new recipe passes development; inspected later benefits do not authorize selection.

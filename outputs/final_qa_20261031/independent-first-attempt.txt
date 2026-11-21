@@ -1,0 +1,9 @@
+{
+  "status": "PASS_INDEPENDENT_ACTUAL_DOWNLOADS",
+  "checks": 395,
+  "actual_csvs": 4,
+  "rows": 20,
+  "enumerated_domains_per_weighted_case": 243,
+  "arithmetic": "exact Decimal/integer; no imported application arithmetic",
+  "limitations": "navigation sweep includes loading states; screenshots have capture geometry artifacts; not real-role/hosted/human acceptance"
+}

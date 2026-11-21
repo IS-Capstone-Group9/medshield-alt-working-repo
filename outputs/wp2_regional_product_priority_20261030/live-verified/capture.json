@@ -1,0 +1,27 @@
+{
+  "status": "PASS_READ_ONLY_REGIONAL_RECORDED_PRODUCT_PRIORITY",
+  "started_at": "2026-10-30T15:01:26.932Z",
+  "finished_at": "2026-10-30T15:01:39.558Z",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "query_sha256": "81174645e7887f968bf43bf3615f0450984c8d29180d417b0a39fcbff05f43c1",
+  "aggregate_sha256": "1c4fd7990e5a063a2536915f52f0c9d555faf9d9142f83e00fe6f81ec8d14942",
+  "warehouse_writes": 0,
+  "approvals_created": 0,
+  "code_sha256": {
+    "src/regionalProductPriority.ts": "9f45ae09a6e9e9f66049c30eac6d007bcab19f8250dc730c7973e0ba600ddece",
+    "src/regionalDecisionBoard.ts": "77b237685e81305b2b332be3fbca422ca16d918dbc69dbd84960c73f955da294",
+    "scripts/capture-regional-product-priority.ts": "ffbad431f5eb92f93a69ea09bd6aa8f03d9f86d4842c0f51485590d4df0fad3b"
+  }
+}

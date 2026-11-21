@@ -1,0 +1,1 @@
+{"status":"PASS_COMPILED_NAVIGATION_BREAKPOINTS","cases":9,"css_drawer_boundary":1024,"checks":["script/CSS boundary parity","drawer toggle","closed drawer inert","expanded state","focus return on close"]}

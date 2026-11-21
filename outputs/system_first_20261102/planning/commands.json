@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-11-02T06:54:37.107061+00:00",
+  "working_directory": "repository root",
+  "commands": [
+    {
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs --test backend/tests/planningScenario.test.ts backend/tests/inventoryPolicyScenario.test.ts backend/tests/weightedPlanning.test.ts backend/tests/inventoryFeasibility.test.ts backend/tests/datedPlanReview.test.ts backend/tests/datedPlanSelection.test.ts backend/tests/purchaseCapacity.test.ts backend/tests/datedCapacity.test.ts",
+      "exit_code": 0,
+      "pass": 60,
+      "fail": 0,
+      "skip": 0,
+      "evidence": "method-tests.txt"
+    },
+    {
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs frontend/e2e/planning-capacity-contracts.cjs outputs/system_first_20261102/planning/capacity-ui",
+      "exit_code": 0,
+      "cases": 33,
+      "evidence": "capacity-ui/results.json"
+    },
+    {
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs frontend/e2e/dated-capacity-contracts.cjs outputs/system_first_20261102/planning/dated-ui",
+      "exit_code": 0,
+      "cases": 59,
+      "evidence": "dated-ui/results.json"
+    },
+    {
+      "command": "node frontend/e2e/planning-scope-recovery.cjs",
+      "exit_code": 0,
+      "cases": 4,
+      "result": "PASS_COMPILED_PLANNING_SCOPE_RECOVERY; unavailable_scope_preserved; no_automatic_all_scope"
+    },
+    {
+      "command": "node frontend/e2e/planning-research-boundary.cjs",
+      "exit_code": 0,
+      "products": 5,
+      "blank_inputs": 90,
+      "result": "PASS_PLANNING_RESEARCH_BOUNDARY; forecast_fields_ignored; replacement_clears; source_failure_clears"
+    },
+    {
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs outputs/system_first_20261102/planning/build-casebook.cjs",
+      "exit_code": 0,
+      "cases": 44,
+      "checks": 190,
+      "evidence": "casebook.json"
+    }
+  ],
+  "live_source": false,
+  "actual_browser": false
+}

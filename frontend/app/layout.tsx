@@ -22,6 +22,13 @@ const leagueSpartan = localFont({
 export const metadata: Metadata = {
   title: 'MedShield Pharma Corp. - Decision Support System',
   description: 'MedShield Pharma Corp. Enterprise Decision Support System for pharmaceutical supply chain optimization.',
+  icons: {
+    icon: [
+      { url: '/medshield_logo.png', type: 'image/png' },
+    ],
+    shortcut: '/medshield_logo.png',
+    apple: '/medshield_logo.png',
+  },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

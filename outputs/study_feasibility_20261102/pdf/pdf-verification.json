@@ -1,0 +1,221 @@
+{
+  "verified_at": "2026-11-02T02:10:58.373828+08:00",
+  "timezone": "Asia/Manila",
+  "status": "PASS",
+  "scope": "Document production; earlier application/model checks are inherited, not rerun.",
+  "pdf": "output/pdf/MedShield_Detailed_Implementation_Plan_2026-11-02.pdf",
+  "pdf_sha256": "cda4ab47c0965e326b3be7b909c42d33972cda968079c43fdbcb46c288048a1d",
+  "pages": 43,
+  "words": 14074,
+  "references": 75,
+  "navigation_links": 178,
+  "checks": [
+    {
+      "check": "PDF matches built bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "43 readable A4 pages",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "five objective labels retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "eight detailed package headings retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "42 task-level actions retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "12 integrated acceptance cases retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "nine scenario cases retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "audited money and coverage controls retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "peso glyph extracts correctly",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "check": "no replacement or black-square glyphs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "inherited checks and unverified HTTP failures retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "single contents page",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "page numbering present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all 75 source references present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all cited source hashes unchanged",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "all navigation and citation links resolve to PDF pages",
+      "passed": true,
+      "detail": {
+        "links": 178,
+        "bad_pages": []
+      }
+    },
+    {
+      "check": "all outline destinations resolve",
+      "passed": true,
+      "detail": 26
+    },
+    {
+      "check": "all PDF pages rendered and retained in review evidence",
+      "passed": true,
+      "detail": 43
+    },
+    {
+      "check": "all 43 pages visually reviewed",
+      "passed": true,
+      "detail": "Reviewed final page images in 11 contact sheets; checked cover/contents, tables, diagrams, commands, currency, references, headers and footers. No clipping/overlap/missing glyphs observed."
+    },
+    {
+      "check": "planned command test-file paths exist",
+      "passed": true,
+      "detail": [
+        "services/tests/test_abc_evaluation.py",
+        "services/tests/test_abc_protocol.py",
+        "services/tests/test_bupiright_lineage.py",
+        "services/tests/test_regional_stl.py",
+        "services/tests/test_sales_external_tournament.py",
+        "backend/tests/abcResearch.test.ts",
+        "backend/tests/areaPriorityReview.test.ts",
+        "backend/tests/datedCapacity.test.ts",
+        "backend/tests/datedPlanReview.test.ts",
+        "backend/tests/datedPlanSelection.test.ts",
+        "backend/tests/inventoryFeasibility.test.ts",
+        "backend/tests/inventoryPolicyScenario.test.ts",
+        "backend/tests/originalStl.test.ts",
+        "backend/tests/planningScenario.test.ts",
+        "backend/tests/purchaseCapacity.test.ts",
+        "backend/tests/regionalProductPriority.test.ts",
+        "backend/tests/regionalStrength.test.ts",
+        "backend/tests/tournamentResearch.test.ts",
+        "backend/tests/unitBaselineResearch.test.ts",
+        "backend/tests/weightedPlanning.test.ts",
+        "frontend/e2e/dashboard-navigation-contracts.cjs",
+        "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+        "frontend/e2e/descriptive-export-scope.cjs",
+        "frontend/e2e/planning-research-boundary.cjs",
+        "frontend/e2e/planning-scope-recovery.cjs"
+      ]
+    },
+    {
+      "check": "earlier assessment packet/source bytes preserved",
+      "passed": true,
+      "detail": []
+    }
+  ],
+  "visual_review": {
+    "reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "contact_sheets": 11,
+    "result": "PASS"
+  },
+  "rendering": "Poppler pdftoppm, 105 dpi, all pages. Nonfatal display-font warnings for unused Symbol/ArialUnicode fallback names; embedded text rendered and extracted correctly.",
+  "source_drift": [],
+  "files": [
+    {
+      "path": "output/pdf/MedShield_Detailed_Implementation_Plan_2026-11-02.pdf",
+      "sha256": "cda4ab47c0965e326b3be7b909c42d33972cda968079c43fdbcb46c288048a1d"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/pdf/build_detailed_plan.py",
+      "sha256": "e47738422a51c2a7d236967b4c9d4caaf5ae676b1a38236b42f899c1573fa3da"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/pdf/DETAILED_EXECUTION_BACKLOG.md",
+      "sha256": "1152a14cee0b4b50a45a0f7f71f617526c6194794a727e6f83e155a6d84aeffd"
+    },
+    {
+      "path": "outputs/study_feasibility_20261102/pdf/build-manifest.json",
+      "sha256": "4f87556ce02b8e4316d8bbba5622245c6620fcb6fb5ec5c627ff1a423d4ce7d7"
+    }
+  ],
+  "limits": [
+    "No new live-source, application/model, deployment or operational acceptance checks.",
+    "Proposed four-week sequence is an assumption; task execution and actual reviewer approvals remain open."
+  ]
+}

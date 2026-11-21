@@ -1,0 +1,14 @@
+{
+  "status": "PASS_INDEPENDENT_INHERITED_PREDICTION_RECONCILIATION",
+  "checked_at": "2026-10-30T22:03:19.750474+08:00",
+  "checks": 7375,
+  "prediction_cases": 1032,
+  "score_groups": 40,
+  "raw_probability_cases": 166,
+  "model_fits_this_run": 0,
+  "warehouse_queries_this_run": 0,
+  "publication_approved": false,
+  "review": "Separate Fraction/Counter arithmetic over inherited predictions; no model reload/refit",
+  "manifest_sha256": "67cd5dafd2fcab773b30daf036341d552b768ff974df27897ad3f68efa612c7a",
+  "verifier_sha256": "673833e0c6bbf83eb762ddc5409e81163ef4718c10ce1346ffa57ab51dbda918"
+}

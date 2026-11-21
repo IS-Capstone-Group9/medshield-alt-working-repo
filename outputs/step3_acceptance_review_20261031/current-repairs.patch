@@ -1,0 +1,51 @@
+diff --git a/frontend/app/overrides.css b/frontend/app/overrides.css
+index 84b6e4b..aa4d208 100644
+--- a/frontend/app/overrides.css
++++ b/frontend/app/overrides.css
+@@ -716,7 +716,7 @@ body .topbar {
+   text-transform: uppercase;
+ }
+ .sales-quality-valid { background: #dcfce7; color: #166534; }
+-.sales-quality-warning { background: var(--amber-light); color: var(--amber); }
++.sales-quality-warning { background: var(--amber-light); color: #854d0e; }
+ .sales-quality-rejected { background: var(--red-light); color: var(--red); }
+ .sales-primary-button {
+   padding: 9px 13px;
+@@ -997,6 +997,11 @@ body .topbar {
+   #page-sales-data #salesDrilldownContext { margin-left: 14px; margin-right: 14px; }
+   #page-sales-data #salesReconciliationStatus { display: block; margin: 6px 0 0 16px; }
+ }
++@media (max-width: 480px) {
++  #page-sales-data #salesComputationGrid { grid-template-columns: minmax(0, 1fr); }
++  #page-sales-data #salesComputationGrid .sales-status-card { border-right: 0; border-bottom: 1px solid var(--border); }
++  #page-sales-data #salesComputationGrid .sales-status-card:last-child { border-bottom: 0; }
++}
+ .dashboard-focus-panel {
+   display: grid;
+   grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.7fr);
+diff --git a/frontend/services/api/dashboard-filter-panel.ts b/frontend/services/api/dashboard-filter-panel.ts
+index 462c797..8ccc0d2 100644
+--- a/frontend/services/api/dashboard-filter-panel.ts
++++ b/frontend/services/api/dashboard-filter-panel.ts
+@@ -91,7 +91,7 @@ export const DASHBOARD_FILTER_PANEL_STYLE = `
+ .sales-scope-control { grid-column: 1 / -1; display: flex; align-items: end; flex-wrap: wrap; gap: 10px 14px; min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+ .sales-scope-control label { display: flex; flex: 0 1 310px; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text-secondary); min-width: 0; max-width: 100%; }
+ .sales-scope-control p { flex: 1 1 220px; font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+-.sales-scope-control .topbar-select { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; }
++.sales-scope-control .topbar-select { width: 100%; min-width: 0; max-width: 100%; min-height: 38px; flex: none; }
+ .sales-scope-control .btn { min-height: 38px; }
+ .sales-scope-control :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ .sales-scope-ledger { margin-bottom: 14px; }
+diff --git a/frontend/services/api/dashboard-markup.ts b/frontend/services/api/dashboard-markup.ts
+index f05fa69..411a5d6 100644
+--- a/frontend/services/api/dashboard-markup.ts
++++ b/frontend/services/api/dashboard-markup.ts
+@@ -111,7 +111,7 @@ export const WEATHER_VALIDATION_PAGE = `
+         <div class="uploaded-data-field"><label for="weatherColumns">Columns</label><select id="weatherColumns"><option value="compact">Compact</option><option value="full">Full evidence</option></select></div>
+       </div>
+       <div class="sales-note" id="weatherEffectStatus" aria-live="polite">Loading PAGASA observations from Databricks Gold.</div>
+-      <div class="uploaded-data-table-wrap"><table class="uploaded-data-table" id="weatherEffectTable"><tbody><tr><td class="uploaded-data-empty">Loading Weather Metrics...</td></tr></tbody></table></div>
++      <div class="uploaded-data-table-wrap" role="region" tabindex="0" aria-label="Weather observations, scroll for all columns"><table class="uploaded-data-table" id="weatherEffectTable"><tbody><tr><td class="uploaded-data-empty">Loading Weather Metrics...</td></tr></tbody></table></div>
+       <div class="uploaded-data-footer"><div class="uploaded-data-status" id="weatherEffectCount">Loading...</div></div>
+       <details><summary>Coverage and interpretation</summary><p id="weatherEffectEvidence"></p><p>Compact shows available weather measurements. Full evidence includes empty measurements, derived indicators and sales matches. Missing values remain unavailable; historical agreement does not establish forecast accuracy.</p></details>
+     </section>

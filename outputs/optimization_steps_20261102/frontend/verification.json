@@ -1,0 +1,77 @@
+{
+  "recorded_at": "2026-11-02T23:10:02.383694+08:00",
+  "head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "before_source": "outputs/optimization_steps_20261102/frontend/before-analytics-output-hub.ts",
+  "before_sha256": "9fe1f3a895a611a9fb56659be746809473864782a255d1897f780a1cc9d887d0",
+  "current_files": {
+    "frontend/services/api/analytics-output-hub.ts": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd",
+    "frontend/e2e/analytics-output-performance.spec.ts": "3f273d44f8e2e3e209c4a3fae4388576631f4109928c80db234b9bd2d3fdd96f"
+  },
+  "scoped_patch_sha256": "c5d2093f7b0c356dcac25535d447b2d39b4bc6f6f62346484c4128b01c98a3d1",
+  "changes": [
+    "page-to-existing-refresh map and one-frame dirty set",
+    "deduplicated mutation targets; root/source/outside-page changes refresh every existing binding",
+    "pending work cleared on teardown; existing visibility/source/export predicates and delegated analytical outputs unchanged"
+  ],
+  "checks": [
+    {
+      "status": "pass",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=C:\\Users\\Adrian\\AppData\\Local\\ms-playwright node node_modules/@playwright/test/cli.js test e2e/analytics-output-performance.spec.ts --workers=1 --trace=off --output=../outputs/optimization_steps_20261102/frontend/baseline-native",
+      "cwd": "frontend",
+      "scope": "pre-edit native original/current equality,3 repeated synthetic presentation workloads"
+    },
+    {
+      "status": "pass",
+      "command": "PLAYWRIGHT_BROWSERS_PATH=C:\\Users\\Adrian\\AppData\\Local\\ms-playwright MEDSHIELD_ASSERT_OUTPUT_OPTIMIZATION=1 node node_modules/@playwright/test/cli.js test e2e/analytics-output-performance.spec.ts e2e/analytics-output-hub.spec.ts --workers=1 --trace=off --output=../outputs/optimization_steps_20261102/frontend/revised-native",
+      "cwd": "frontend",
+      "scope": "10 native cases including3 repeated before/after trials and9 existing source/readout/export/lifecycle/responsive cases"
+    },
+    {
+      "status": "pass",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "cwd": "frontend"
+    },
+    {
+      "status": "pass",
+      "command": "node node_modules/eslint/bin/eslint.js services/api/analytics-output-hub.ts e2e/analytics-output-performance.spec.ts",
+      "cwd": "frontend"
+    },
+    {
+      "status": "pass",
+      "command": "node frontend/e2e/panel-request-lifetimes.cjs outputs/optimization_steps_20261102/frontend/panel-lifetimes.json",
+      "scope": "13 compiled isolated installer configurations;no live acceptance"
+    },
+    {
+      "status": "pass",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/model-understanding.spec.ts --grep-invert live --workers=1 --trace=off --output=../outputs/optimization_steps_20261102/frontend/model-fixtures",
+      "cwd": "frontend",
+      "scope": "3 existing model explanation fixtures"
+    },
+    {
+      "status": "pass",
+      "command": "git -c core.whitespace=cr-at-eol diff --check -- frontend/services/api/analytics-output-hub.ts frontend/e2e/analytics-output-performance.spec.ts"
+    },
+    {
+      "status": "fail_existing_harness_gap",
+      "command": "node frontend/e2e/dashboard-runtime-lifecycle.cjs outputs/optimization_steps_20261102/frontend/runtime-lifecycle.json",
+      "scope": "unchanged hook builds regional details; modeled createElement lacks append; hub installer is stubbed and no hub implementation executes",
+      "next_owner": "root owns harness correction/integration; no worker pass claimed"
+    }
+  ],
+  "skills_applied": {
+    ".skills/frontend-standards.md": "preserve scoped state,visibility,teardown and accessibility",
+    ".skills/analytics-frameworks.md": "no formula/source/evidence-status change;source-specific exports delegated unchanged",
+    ".skills/coding-standards.md": "narrow existing-map/set implementation",
+    ".skills/testing-standards.md": "freeze original and compare repeated native workloads with expected behavior",
+    ".skills/technology-stack.md": "retain gateway/Gold analytical boundary;no build alongside dev",
+    ".agents/rules/ux-ui-design-rules.md": "existing labels/layout and responsive controls retained"
+  },
+  "review_mode": "implementer self-review;root owns final integration/live regression",
+  "measured_work": "measured-summary.json",
+  "limitations": [
+    "Count reductions concern instrumented native DOM calls in declared synthetic workloads,not measured page-load latency or backend throughput",
+    "Global source transitions deliberately refresh all pages and add10closest calls over10transitions",
+    "Root live profile and final integration remain separate evidence",
+    "No actual client review,model training/publication,server restart,provider refresh or analytical fallback"
+  ]
+}

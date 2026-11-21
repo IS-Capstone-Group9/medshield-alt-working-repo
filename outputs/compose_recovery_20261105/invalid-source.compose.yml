@@ -1,0 +1,4 @@
+services:
+  backend:
+    environment:
+      DATABRICKS_DESCRIPTIVE_ADAPTER: invalid_qa_probe

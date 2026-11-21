@@ -1,0 +1,1 @@
+{"status":"PASS_COMPILED_TOURNAMENT_HANDLERS","views":198,"exported_points":1980,"checks":["actual gateway/chart/table/export parity","stage/lead/model changes","missing models remain null","source invalidation","malformed/source failure clearing and recovery","concurrency","invalidation race","disposal"],"native_browser":"not claimed"}

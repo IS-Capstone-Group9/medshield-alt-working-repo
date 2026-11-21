@@ -1,0 +1,889 @@
+{
+  "status": "EXECUTED_SYNTHETIC_WP10_METHOD_ONLY",
+  "evidence_label": "Simulated",
+  "dataset_id": "synthetic_wp10_contract_fixture",
+  "policy_version": "wp10_explicit_criteria_v1",
+  "scope": "Synthetic product cohort, no real territory or disease linkage",
+  "as_of": "2026-10-01",
+  "window_start": "2025-10-01",
+  "window_end": "2026-09-30",
+  "input_provenance": "Synthetic criterion vectors; no company findings",
+  "base_year": 2025,
+  "target_year": 2026,
+  "matched_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "criteria": [
+    "log_positive_revenue_12m",
+    "winsorized_matched_net_growth",
+    "reviewed_disease_signal"
+  ],
+  "ahp": {
+    "weights": [
+      0.5714285714285715,
+      0.28571428571428564,
+      0.14285714285714288
+    ],
+    "lambda_max": 3.0,
+    "consistency_index": 0,
+    "consistency_ratio": 0.0,
+    "evidence_label": "Assumed",
+    "operational_approval": false
+  },
+  "rankings": [
+    {
+      "product_key": "fixture_12",
+      "product": "Synthetic item 12",
+      "revenue_12m": 169000.0,
+      "log_revenue": 12.037653993905211,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1100.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 10.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 3.0,
+      "outbreak_score": 100.0,
+      "winsorized_growth_pct": 10.0,
+      "revenue_score": 94.71572411831843,
+      "growth_score": 65.87301587301589,
+      "mcda_score": 87.22984688847222,
+      "score_rank": 1.0,
+      "display_rank": 1
+    },
+    {
+      "product_key": "fixture_10",
+      "product": "Synthetic item 10",
+      "revenue_12m": 121000.0,
+      "log_revenue": 11.703545824578878,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1150.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 15.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.5,
+      "outbreak_score": 83.33333333333334,
+      "winsorized_growth_pct": 15.0,
+      "revenue_score": 88.54692840710254,
+      "growth_score": 73.80952380952381,
+      "mcda_score": 83.59144208297016,
+      "score_rank": 2.0,
+      "display_rank": 2
+    },
+    {
+      "product_key": "fixture_08",
+      "product": "Synthetic item 08",
+      "revenue_12m": 81000.0,
+      "log_revenue": 11.302204433654575,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1200.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 20.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.0,
+      "outbreak_score": 66.66666666666666,
+      "winsorized_growth_pct": 20.0,
+      "revenue_score": 81.13677421644255,
+      "growth_score": 81.74603174603176,
+      "mcda_score": 79.24368957492862,
+      "score_rank": 3.0,
+      "display_rank": 3
+    },
+    {
+      "product_key": "fixture_14",
+      "product": "Synthetic item 14",
+      "revenue_12m": 225000.0,
+      "log_revenue": 12.323855681186558,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1050.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 5.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.3333333333333333,
+      "outbreak_score": 11.11111111111111,
+      "winsorized_growth_pct": 5.0,
+      "revenue_score": 100.0,
+      "growth_score": 57.936507936507944,
+      "mcda_score": 75.28344671201815,
+      "score_rank": 4.0,
+      "display_rank": 4
+    },
+    {
+      "product_key": "fixture_06",
+      "product": "Synthetic item 06",
+      "revenue_12m": 49000.0,
+      "log_revenue": 10.799575577092764,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1250.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 25.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.5,
+      "outbreak_score": 50.0,
+      "winsorized_growth_pct": 25.0,
+      "revenue_score": 71.85650207899778,
+      "growth_score": 89.6825396825397,
+      "mcda_score": 73.82729824015293,
+      "score_rank": 5.0,
+      "display_rank": 5
+    },
+    {
+      "product_key": "fixture_04",
+      "product": "Synthetic item 04",
+      "revenue_12m": 25000.0,
+      "log_revenue": 10.126631103850338,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1300.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 30.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.0,
+      "outbreak_score": 33.33333333333333,
+      "winsorized_growth_pct": 30.0,
+      "revenue_score": 59.431612891778705,
+      "growth_score": 97.61904761904762,
+      "mcda_score": 66.61398287693477,
+      "score_rank": 6.0,
+      "display_rank": 6
+    },
+    {
+      "product_key": "fixture_13",
+      "product": "Synthetic item 13",
+      "revenue_12m": 196000.0,
+      "log_revenue": 12.185869938212655,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 700.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -30.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.6666666666666667,
+      "outbreak_score": 55.55555555555556,
+      "winsorized_growth_pct": -30.0,
+      "revenue_score": 97.45230455997932,
+      "growth_score": 2.3809523809523814,
+      "mcda_score": 64.30381122248252,
+      "score_rank": 7.0,
+      "display_rank": 7
+    },
+    {
+      "product_key": "fixture_05",
+      "product": "Synthetic item 05",
+      "revenue_12m": 36000.0,
+      "log_revenue": 10.491274217438248,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 900.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -10.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.8333333333333335,
+      "outbreak_score": 94.44444444444446,
+      "winsorized_growth_pct": -10.0,
+      "revenue_score": 66.16418958920283,
+      "growth_score": 34.126984126984134,
+      "mcda_score": 61.05073872217487,
+      "score_rank": 8.0,
+      "display_rank": 8
+    },
+    {
+      "product_key": "fixture_11",
+      "product": "Synthetic item 11",
+      "revenue_12m": 144000.0,
+      "log_revenue": 11.877568578558138,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 750.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -25.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.1666666666666667,
+      "outbreak_score": 38.88888888888889,
+      "winsorized_growth_pct": -25.0,
+      "revenue_score": 91.7599920701844,
+      "growth_score": 10.317460317460318,
+      "mcda_score": 60.93768254350674,
+      "score_rank": 9.0,
+      "display_rank": 9
+    },
+    {
+      "product_key": "fixture_09",
+      "product": "Synthetic item 09",
+      "revenue_12m": 100000.0,
+      "log_revenue": 11.512925464970229,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 800.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -20.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.6666666666666666,
+      "outbreak_score": 22.22222222222222,
+      "winsorized_growth_pct": -20.0,
+      "revenue_score": 85.02741537276025,
+      "growth_score": 18.253968253968257,
+      "mcda_score": 56.977117174457106,
+      "score_rank": 10.0,
+      "display_rank": 10
+    },
+    {
+      "product_key": "fixture_02",
+      "product": "Synthetic item 02",
+      "revenue_12m": 9000.0,
+      "log_revenue": 9.104979856318357,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1350.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 35.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.5,
+      "outbreak_score": 16.666666666666664,
+      "winsorized_growth_pct": 31.499999999999993,
+      "revenue_score": 40.568387108221295,
+      "growth_score": 100.0,
+      "mcda_score": 54.13431644279312,
+      "score_rank": 11.0,
+      "display_rank": 11
+    },
+    {
+      "product_key": "fixture_03",
+      "product": "Synthetic item 03",
+      "revenue_12m": 16000.0,
+      "log_revenue": 9.680344001221918,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 950.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -5.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.3333333333333335,
+      "outbreak_score": 77.77777777777779,
+      "winsorized_growth_pct": -5.0,
+      "revenue_score": 51.1916049619631,
+      "growth_score": 42.06349206349207,
+      "mcda_score": 52.38159739323062,
+      "score_rank": 12.0,
+      "display_rank": 12
+    },
+    {
+      "product_key": "fixture_07",
+      "product": "Synthetic item 07",
+      "revenue_12m": 64000.0,
+      "log_revenue": 11.06663836234181,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 850.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -15.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.16666666666666666,
+      "outbreak_score": 5.555555555555555,
+      "winsorized_growth_pct": -15.0,
+      "revenue_score": 76.78740744294464,
+      "growth_score": 26.190476190476193,
+      "mcda_score": 52.15516252975522,
+      "score_rank": 13.0,
+      "display_rank": 13
+    },
+    {
+      "product_key": "fixture_01",
+      "product": "Synthetic item 01",
+      "revenue_12m": 4000.0,
+      "log_revenue": 8.294049640102028,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 1000.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": 0.0,
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.8333333333333333,
+      "outbreak_score": 61.11111111111111,
+      "winsorized_growth_pct": 0.0,
+      "revenue_score": 25.59580248098155,
+      "growth_score": 50.000000000000014,
+      "mcda_score": 37.642045862148194,
+      "score_rank": 14.0,
+      "display_rank": 14
+    },
+    {
+      "product_key": "fixture_00",
+      "product": "Synthetic item 00",
+      "revenue_12m": 1000.0,
+      "log_revenue": 6.907755278982137,
+      "matched_base_net": 1000.0,
+      "matched_target_net": 649.9999999999999,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "matched_net_growth_pct": -35.00000000000001,
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.0,
+      "outbreak_score": 0.0,
+      "winsorized_growth_pct": -31.5,
+      "revenue_score": 0.0,
+      "growth_score": 0.0,
+      "mcda_score": 0.0,
+      "score_rank": 15.0,
+      "display_rank": 15
+    }
+  ],
+  "excluded": [],
+  "probes": [
+    {
+      "probe": "criterion_0_0.8",
+      "weights": [
+        0.5161290322580646,
+        0.3225806451612902,
+        0.16129032258064516
+      ],
+      "spearman_rho": 0.9892857142857142,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "criterion_0_1.2",
+      "weights": [
+        0.6153846153846154,
+        0.25641025641025633,
+        0.12820512820512822
+      ],
+      "spearman_rho": 0.982142857142857,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "criterion_1_0.8",
+      "weights": [
+        0.6060606060606061,
+        0.24242424242424238,
+        0.15151515151515152
+      ],
+      "spearman_rho": 0.9785714285714284,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "criterion_1_1.2",
+      "weights": [
+        0.5405405405405406,
+        0.32432432432432423,
+        0.13513513513513514
+      ],
+      "spearman_rho": 0.9928571428571428,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "criterion_2_0.8",
+      "weights": [
+        0.5882352941176471,
+        0.29411764705882343,
+        0.11764705882352942
+      ],
+      "spearman_rho": 0.9928571428571428,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "criterion_2_1.2",
+      "weights": [
+        0.5555555555555556,
+        0.2777777777777777,
+        0.16666666666666669
+      ],
+      "spearman_rho": 1.0,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.8_0.8",
+      "weights": [
+        0.5517241379310346,
+        0.2758620689655172,
+        0.1724137931034483
+      ],
+      "spearman_rho": 0.9964285714285712,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.8_0.9",
+      "weights": [
+        0.5333333333333334,
+        0.2999999999999999,
+        0.16666666666666669
+      ],
+      "spearman_rho": 0.9964285714285712,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.8_1.0",
+      "weights": [
+        0.5161290322580646,
+        0.3225806451612902,
+        0.16129032258064516
+      ],
+      "spearman_rho": 0.9892857142857142,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.8_1.1",
+      "weights": [
+        0.5000000000000001,
+        0.3437499999999999,
+        0.15625
+      ],
+      "spearman_rho": 0.982142857142857,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.8_1.2",
+      "weights": [
+        0.4848484848484849,
+        0.3636363636363635,
+        0.15151515151515152
+      ],
+      "spearman_rho": 0.9607142857142855,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.9_0.8",
+      "weights": [
+        0.5806451612903226,
+        0.2580645161290322,
+        0.16129032258064516
+      ],
+      "spearman_rho": 0.9857142857142854,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.9_0.9",
+      "weights": [
+        0.5625000000000001,
+        0.28124999999999994,
+        0.15625000000000003
+      ],
+      "spearman_rho": 1.0,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.9_1.0",
+      "weights": [
+        0.5454545454545454,
+        0.3030303030303029,
+        0.15151515151515152
+      ],
+      "spearman_rho": 0.9964285714285712,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.9_1.1",
+      "weights": [
+        0.5294117647058825,
+        0.32352941176470584,
+        0.1470588235294118
+      ],
+      "spearman_rho": 0.9928571428571428,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_0.9_1.2",
+      "weights": [
+        0.5142857142857143,
+        0.34285714285714275,
+        0.14285714285714288
+      ],
+      "spearman_rho": 0.982142857142857,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.0_0.8",
+      "weights": [
+        0.6060606060606061,
+        0.24242424242424238,
+        0.15151515151515152
+      ],
+      "spearman_rho": 0.9785714285714284,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.0_0.9",
+      "weights": [
+        0.5882352941176472,
+        0.26470588235294107,
+        0.1470588235294118
+      ],
+      "spearman_rho": 0.982142857142857,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.0_1.0",
+      "weights": [
+        0.5714285714285715,
+        0.28571428571428564,
+        0.14285714285714288
+      ],
+      "spearman_rho": 1.0,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.0_1.1",
+      "weights": [
+        0.5555555555555557,
+        0.3055555555555555,
+        0.13888888888888892
+      ],
+      "spearman_rho": 1.0,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.0_1.2",
+      "weights": [
+        0.5405405405405406,
+        0.32432432432432423,
+        0.13513513513513514
+      ],
+      "spearman_rho": 0.9928571428571428,
+      "top_k": 10,
+      "top_k_overlap_pct": 90.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.1_0.8",
+      "weights": [
+        0.6285714285714287,
+        0.22857142857142854,
+        0.14285714285714288
+      ],
+      "spearman_rho": 0.9678571428571429,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.1_0.9",
+      "weights": [
+        0.6111111111111113,
+        0.24999999999999994,
+        0.13888888888888892
+      ],
+      "spearman_rho": 0.9785714285714284,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.1_1.0",
+      "weights": [
+        0.5945945945945946,
+        0.2702702702702702,
+        0.13513513513513514
+      ],
+      "spearman_rho": 0.9857142857142854,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.1_1.1",
+      "weights": [
+        0.5789473684210528,
+        0.28947368421052627,
+        0.13157894736842107
+      ],
+      "spearman_rho": 0.9928571428571428,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.1_1.2",
+      "weights": [
+        0.5641025641025642,
+        0.3076923076923076,
+        0.12820512820512822
+      ],
+      "spearman_rho": 0.9964285714285712,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.2_0.8",
+      "weights": [
+        0.6486486486486488,
+        0.21621621621621617,
+        0.13513513513513514
+      ],
+      "spearman_rho": 0.9678571428571429,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.2_0.9",
+      "weights": [
+        0.6315789473684212,
+        0.23684210526315783,
+        0.13157894736842107
+      ],
+      "spearman_rho": 0.9678571428571429,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.2_1.0",
+      "weights": [
+        0.6153846153846154,
+        0.25641025641025633,
+        0.12820512820512822
+      ],
+      "spearman_rho": 0.982142857142857,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.2_1.1",
+      "weights": [
+        0.6000000000000001,
+        0.27499999999999997,
+        0.12500000000000003
+      ],
+      "spearman_rho": 0.9857142857142854,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    },
+    {
+      "probe": "grid_1.2_1.2",
+      "weights": [
+        0.5853658536585368,
+        0.2926829268292682,
+        0.12195121951219516
+      ],
+      "spearman_rho": 0.9928571428571428,
+      "top_k": 10,
+      "top_k_overlap_pct": 100.0,
+      "evidence_label": "Assumed"
+    }
+  ],
+  "normalization": {
+    "revenue": {
+      "min": 6.907755278982137,
+      "max": 12.323855681186558,
+      "constant": false
+    },
+    "growth": {
+      "min": -31.5,
+      "max": 31.499999999999993,
+      "constant": false
+    },
+    "winsor_p5": -31.5,
+    "winsor_p95": 31.499999999999993,
+    "percentile_method": "linear",
+    "constant_criterion_score": 0,
+    "dii_scale_ceiling": 3.0,
+    "growth_meaning": "matched eligible recorded net sales growth, not unconstrained physical demand"
+  },
+  "ties": "average score ranks for Spearman; product-key order for display and top-k ties",
+  "sensitivity_gate_passed": true,
+  "minimum_spearman_rho": 0.9607142857142855,
+  "source_reviews_declared": {},
+  "assumption_ids": [
+    "D3",
+    "D4"
+  ],
+  "weights_status": "explicit scenario judgments, not accepted business weights",
+  "source_bindings": [],
+  "clinical_effectiveness_measured": false,
+  "operational_approval": false,
+  "business_publication_approved": false,
+  "full_wp10_complete": false,
+  "input_sha256": "8f884339bfeb1c3425da9f72013c527d7e4839e7a6211a824a3dc2574d4c8b1a",
+  "job_sha256": "ebe3b14c8de2cd43514544786b0994b53d893fc5f9795d2979bbef1b9d839081",
+  "method_sha256": "731a5b4dfaedf25c776e31ccaceaf6010c61ad609416bc69d7915ab00e51a054",
+  "checked_at": "2026-10-30T20:56:02.430430+08:00"
+}

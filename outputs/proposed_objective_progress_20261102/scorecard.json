@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-02",
+  "timezone": "Asia/Manila",
+  "assessment_type": "provisional_analyst_defined_proposed_scope_delivery_checklist",
+  "rubric": "Five equal-weight deliverables per objective;1 evidenced,0.5 partial,0 missing; equal objective weights",
+  "earned": 24.0,
+  "possible": 25,
+  "overall_percentage": 96.0,
+  "objectives": [
+    {
+      "objective": "SO1",
+      "wording": "To analyze MedShield’s recorded sales performance from 2017 to September 2026 using financial summaries, matched-period year-over-year comparisons, and STL decomposition where sufficient historical data are available, to identify sales trends, seasonal patterns, and differences across supported delivery areas through the Sales Diagnostic module.",
+      "criteria": [
+        {
+          "deliverable": "Financial summaries with paired margins",
+          "credit": 1
+        },
+        {
+          "deliverable": "Matched-period YoY and partial-year handling",
+          "credit": 1
+        },
+        {
+          "deliverable": "All nine supported delivery labels and historical coverage",
+          "credit": 1
+        },
+        {
+          "deliverable": "Actually executed eligible area/province STL with weak findings retained",
+          "credit": 1
+        },
+        {
+          "deliverable": "Source/API/chart/table/native-export verification",
+          "credit": 1
+        }
+      ],
+      "earned": 5,
+      "possible": 5,
+      "percentage": 100.0,
+      "evidence": [
+        "outputs/all_area_acceptance_20261102/README.md",
+        "outputs/delivery_area_20261102/README.md",
+        "outputs/area_release_20261102/confirmed-local-browser.log"
+      ]
+    },
+    {
+      "objective": "SO2",
+      "wording": "To identify products and delivery areas that warrant commercial review using recorded sales, revenue contribution, matched-period growth, Pareto analysis, and descriptive ABC classification, supported by a comparative evaluation of baseline and XGBoost ABC classifiers through the Product and Area Prioritization modules.",
+      "criteria": [
+        {
+          "deliverable": "Recorded product and area review",
+          "credit": 1
+        },
+        {
+          "deliverable": "Revenue contribution and matched growth",
+          "credit": 1
+        },
+        {
+          "deliverable": "Pareto and descriptive ABC",
+          "credit": 1
+        },
+        {
+          "deliverable": "Executed baseline-versus-XGBoost comparison",
+          "credit": 1
+        },
+        {
+          "deliverable": "Final evaluation scope/held-out challenger reporting closeout",
+          "credit": 0.5
+        }
+      ],
+      "earned": 4.5,
+      "possible": 5,
+      "percentage": 90.0,
+      "evidence": [
+        "outputs/system_first_20261102/models/README.md",
+        "outputs/study_feasibility_20261102/IMPLEMENTATION_PLAN_AND_FEASIBILITY.md"
+      ]
+    },
+    {
+      "objective": "SO3",
+      "wording": "To evaluate the forecasting performance of baseline and selected statistical and machine-learning models on supported sales series and a documented product-unit pilot using time-ordered historical evaluation, error metrics, and external variables where valid data are available, and to present the results and limitations through the Forecast Modeling module.",
+      "criteria": [
+        {
+          "deliverable": "Supported baseline/statistical/ML historical comparisons",
+          "credit": 1
+        },
+        {
+          "deliverable": "Time-ordered evaluation and metric reporting",
+          "credit": 1
+        },
+        {
+          "deliverable": "Documented product-unit pilot",
+          "credit": 1
+        },
+        {
+          "deliverable": "External-feature admissibility and unavailable-model boundaries",
+          "credit": 1
+        },
+        {
+          "deliverable": "Model matrix, dashboard reporting and bounded findings",
+          "credit": 1
+        }
+      ],
+      "earned": 5,
+      "possible": 5,
+      "percentage": 100.0,
+      "evidence": [
+        "outputs/system_first_20261102/models/README.md",
+        "outputs/wp4_tournament_ui_20261030/README.md"
+      ]
+    },
+    {
+      "objective": "SO4",
+      "wording": "To develop and evaluate procurement planning scenarios using explicitly entered inventory, demand, cost, lead-time, and expiry assumptions through EOQ, ROP, weighted integer-pack allocation, and dated supply-feasibility checks, to compare budget use, demand coverage, and potential expiry exposure through the Prescriptive Planning module.",
+      "criteria": [
+        {
+          "deliverable": "Entered-assumption EOQ/ROP",
+          "credit": 1
+        },
+        {
+          "deliverable": "Weighted integer-pack allocation",
+          "credit": 1
+        },
+        {
+          "deliverable": "Dated supply/expiry feasibility",
+          "credit": 1
+        },
+        {
+          "deliverable": "Budget/coverage/expiry and no-purchase comparisons",
+          "credit": 1
+        },
+        {
+          "deliverable": "Executed scenario casebook and API/UI/export verification",
+          "credit": 1
+        }
+      ],
+      "earned": 5,
+      "possible": 5,
+      "percentage": 100.0,
+      "evidence": [
+        "outputs/system_first_20261102/planning/README.md",
+        "outputs/live_dashboard_acceptance_20261102/README.md"
+      ]
+    },
+    {
+      "objective": "SO5",
+      "wording": "To integrate sales diagnostics, product prioritization, area prioritization, forecast evaluation, and prescriptive planning into a decision-support dashboard that provides filters, source provenance, data-availability notices, exportable results, and evidence-based review recommendations to support MedShield’s sales and inventory planning.",
+      "criteria": [
+        {
+          "deliverable": "Five analytical module integration",
+          "credit": 1
+        },
+        {
+          "deliverable": "Filters and partial/missing period behavior",
+          "credit": 1
+        },
+        {
+          "deliverable": "Source provenance and availability notices",
+          "credit": 1
+        },
+        {
+          "deliverable": "Exportable results and bounded review recommendations",
+          "credit": 1
+        },
+        {
+          "deliverable": "One final whole-dashboard revision/source acceptance closure",
+          "credit": 0.5
+        }
+      ],
+      "earned": 4.5,
+      "possible": 5,
+      "percentage": 90.0,
+      "evidence": [
+        "outputs/live_dashboard_acceptance_20261102/README.md",
+        "outputs/all_area_acceptance_20261102/README.md",
+        "outputs/area_release_20261102/README.md"
+      ]
+    }
+  ],
+  "original_objective_score_unchanged": true,
+  "formal_approval_or_capstone_completion": false,
+  "tests_rerun": false
+}

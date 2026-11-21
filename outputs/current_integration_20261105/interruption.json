@@ -1,0 +1,5 @@
+{
+  "reason": "Reproduced production CSV helper binding error",
+  "stopped_owned_browser_processes": 7,
+  "cli_pid": 6260
+}

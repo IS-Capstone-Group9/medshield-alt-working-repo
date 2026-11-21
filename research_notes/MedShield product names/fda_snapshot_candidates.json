@@ -1,0 +1,2513 @@
+{
+  "source": "Renal Care Matters: secondary discovery snapshot",
+  "brand_index": "https://www.renalcarematters.com/drugs/search-index.json",
+  "errors": [],
+  "count": 100,
+  "families": [
+    {
+      "rank": 1,
+      "family": "SPEEDA",
+      "candidates": [
+        {
+          "brand_name": "Speeda",
+          "generic_name": "Purified Rabies Vaccine (Vero Cell)",
+          "dosage_strength_form": "2.5 I.U. Freeze-Dried Powder for Injection (IM/ID)",
+          "registration_number": "BR-669",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/purified-rabies-vaccine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-669",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "family": "SHARJVAX",
+      "candidates": [
+        {
+          "brand_name": "Sharjvax",
+          "generic_name": "Tetanus Antitoxin",
+          "dosage_strength_form": "1,500 IU/0.7mL Solution For Injection (Equine)",
+          "registration_number": "BRP-073",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-073",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1BtMw7152j6uAqEBlZR8hLuCaIN2rI3Vr/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Sharjvax",
+          "generic_name": "Tetanus Antitoxin (Equine)",
+          "dosage_strength_form": "10,000 IU/ 10mL (1000 IU/mL) Solution for Injection (IM)",
+          "registration_number": "BR-807",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-807",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Sharjvax",
+          "generic_name": "Tetanus Antitoxin (Equine)",
+          "dosage_strength_form": "5000 IU/ 2 mL Solution for Injection (IM)",
+          "registration_number": "BR-808",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-808",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Sharjvax",
+          "generic_name": "Tetanus Antitoxin (Equine)",
+          "dosage_strength_form": "3000 IU/0.95 mL Solution for Injection (IM)",
+          "registration_number": "BR-809",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-809",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "family": "EVAPROST",
+      "candidates": [
+        {
+          "brand_name": "Evaprost",
+          "generic_name": "Carboprost (as trometamol)",
+          "dosage_strength_form": "250 mcg/mL (as 125 mcg/0.5 mL and as 250 mcg/mL) Solution for Intramuscular Injection",
+          "registration_number": "DRP-10595",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/carboprost/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-10595",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "family": "BUPIRIGHT",
+      "candidates": [
+        {
+          "brand_name": "Bupiright",
+          "generic_name": "Bupivacaine Hydrochloride In Dextrose",
+          "dosage_strength_form": "5mg/80 mg (0.5%/8% w/v) per mL Solution For injection (Intrathecal)",
+          "registration_number": "DRP-19063",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/bupivacaine-hydrochloride-in-dextrose/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-19063",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Bupiright",
+          "generic_name": "Bupivacaine Hydrochloride in 8% Dextrose",
+          "dosage_strength_form": "5 mg/mL (0.5%) Solution for Spinal Injection",
+          "registration_number": "DRP-4877",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/bupivacaine-hydrochloride-in-8-dextrose/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4877",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "family": "PROFUREX",
+      "candidates": [
+        {
+          "brand_name": "Profurex",
+          "generic_name": "Cefuroxime (as Sodium)",
+          "dosage_strength_form": "750 mg Sterile Powder for Injection (IM/IV)",
+          "registration_number": "DR-XY19897",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY19897",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1GIVv_UFh4IZPf3yR_DBMgM8kspcRD2T6/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "family": "MONOWEL",
+      "candidates": [
+        {
+          "brand_name": "Monowel",
+          "generic_name": "Cefoxitin (as sodium)",
+          "dosage_strength_form": "1 g Sterile Powder for Injection (I.M./ I.V.)",
+          "registration_number": "DR-XY27927",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefoxitin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY27927",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1m6KzCpn4nOSuqugbijc2lTo3BQyXUgOM/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "family": "ZINACARE",
+      "candidates": [
+        {
+          "brand_name": "ZINACARE",
+          "generic_name": "Cefuroxime (As Sodium)",
+          "dosage_strength_form": "1.5 g Powder For Injection (IM/IV)",
+          "registration_number": "DRP-9400",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9400",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Zinacare",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "750 mg Powder for Injection (I.M./I.V.)",
+          "registration_number": "DRP-6570",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-6570",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "family": "SEROALBUMIN",
+      "candidates": [
+        {
+          "brand_name": "Seroalbumin",
+          "generic_name": "Human Albumin",
+          "dosage_strength_form": "200 g/L (20% w/v) Solution for Infusion (IV)",
+          "registration_number": "BRP-044",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/human-albumin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-044",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "family": "LACTAMOX",
+      "candidates": [
+        {
+          "brand_name": "Lactamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "457mg/5mL Powder For Suspension",
+          "registration_number": "DRP-14790",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-14790",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Lactamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "625 mg Film-Coated Tablet",
+          "registration_number": "DRP-3603-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3603-01",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Lactamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "125 mg/31.25 mg per 5 mL Powder for Suspension (see reverse for formulation)",
+          "registration_number": "DRP-941-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-941-02",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Lactamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "250 mg/62.5 mg per 5 mL Powder for Suspension (see reverse for formulation)",
+          "registration_number": "DRP-942-03",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-942-03",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "family": "EUROXONE",
+      "candidates": [
+        {
+          "brand_name": "Euroxone",
+          "generic_name": "Ceftriaxone (as Sodium)",
+          "dosage_strength_form": "1 g/vial Powder for Injection (IM/IV)",
+          "registration_number": "DRP-2060",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ceftriaxone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-2060",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "family": "MAXIFER",
+      "candidates": [
+        {
+          "brand_name": "Maxifer",
+          "generic_name": "Iron Sucrose",
+          "dosage_strength_form": "20 mg/mL (100mg/5mL) Solution for Injection (IV)",
+          "registration_number": "DRP-5540-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/iron-sucrose/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5540-02",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "family": "ANTIZOAL",
+      "candidates": [
+        {
+          "brand_name": "Antizoal",
+          "generic_name": "Metronidazole",
+          "dosage_strength_form": "5 mg/mL (500 mg/100 mL) Solution for I.V. Infusion",
+          "registration_number": "DRP-5460",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/metronidazole/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5460",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "family": "SITIXON",
+      "candidates": [
+        {
+          "brand_name": "Sitixon",
+          "generic_name": "Ceftriaxone (as sodium)",
+          "dosage_strength_form": "1 g Powder for Injection (I.M./I.V.)",
+          "registration_number": "DRP-5929",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ceftriaxone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5929",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "family": "ANTITET",
+      "candidates": [
+        {
+          "brand_name": "Antitet 1500 IU",
+          "generic_name": "Tetanus Antitoxin Refined",
+          "dosage_strength_form": "1500 IU/0.7 mL Solution for Injection (IM/IV/SC)",
+          "registration_number": "BR-525",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin-refined/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-525",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Antitet 5000 IU",
+          "generic_name": "Tetanus Antitoxin Refined",
+          "dosage_strength_form": "5000 IU/2 mL Solution for Injection (IM/IV/SC)",
+          "registration_number": "BR-526",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin-refined/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-526",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Antitet 3000 IU",
+          "generic_name": "Tetanus Antitoxin Refined",
+          "dosage_strength_form": "3000 IU/0.95 mL Solution for Injection (IM/IV/SC)",
+          "registration_number": "BR-527",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-antitoxin-refined/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-527",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "family": "MERAZOL",
+      "candidates": [
+        {
+          "brand_name": "Merazol 40",
+          "generic_name": "Omeprazole (as Sodium)",
+          "dosage_strength_form": "40 mg Lyophilized Powder For I.V. Injection",
+          "registration_number": "DRP-2116",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/omeprazole/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-2116",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "family": "JUBI R",
+      "candidates": []
+    },
+    {
+      "rank": 17,
+      "family": "LOMOH",
+      "candidates": [
+        {
+          "brand_name": "Lomoh-40",
+          "generic_name": "Enoxaparin Sodium",
+          "dosage_strength_form": "40 mg/0.4 mL Solution for Injection (SC)",
+          "registration_number": "BR-1099",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/enoxaparin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-1099",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1YiN6oAF4kQ0M-d-rxg7jgjUdBiAQyY8t/view?usp=drivesdk"
+          ],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Lomoh-60",
+          "generic_name": "Enoxaparin sodium",
+          "dosage_strength_form": "60 mg/0.6 mL Solution for Injection (S.C)",
+          "registration_number": "BR-1098",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/enoxaparin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-1098",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1vJpRAK_8WHvy90kfWhJ3_4T7_SWVtypN/view?usp=drivesdk"
+          ],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "family": "ZEFXON",
+      "candidates": [
+        {
+          "brand_name": "Zefxon",
+          "generic_name": "Omeprazole",
+          "dosage_strength_form": "40 mg Lyophilized Powder for Injection (IV)",
+          "registration_number": "DR-XY35911",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/omeprazole/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY35911",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1RNe_oga1WjB6BRthmjecSnAcM9ZE-l0a/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "family": "TRIVASC",
+      "candidates": [
+        {
+          "brand_name": "Trivasc",
+          "generic_name": "Trimetazidine Dihydrochloride",
+          "dosage_strength_form": "35mg Modified-Release Tablet",
+          "registration_number": "DRP-12117",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/trimetazidine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12117",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "family": "HAIXONE",
+      "candidates": [
+        {
+          "brand_name": "Haixone",
+          "generic_name": "Ceftriaxone (as sodium)",
+          "dosage_strength_form": "1 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-10246",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ceftriaxone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-10246",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1nAJl8Jf_57dtEFK4RuZeGPv2O6CKxMkK/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "family": "DOLO JAGA",
+      "candidates": [
+        {
+          "brand_name": "Dolo-Jaga",
+          "generic_name": "Paracetamol / Vitamin B1 / Vitamin B6 / Vitamin B12",
+          "dosage_strength_form": "500 mg /50 mg/100 mg/100 mcg Film-Coated Tablet",
+          "registration_number": "DRP-3264-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/paracetamol-thiamine-vitamin-b12-vitamin-b6/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3264-01",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1pIZVIUwNyhSM-Ae_Czle_5nSzQ_1h68I/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "family": "GYNE TOCIN",
+      "candidates": [
+        {
+          "brand_name": "Gyne-Tocin",
+          "generic_name": "Oxytocin",
+          "dosage_strength_form": "10 IU/mL Solution for Injection (IM/IV)",
+          "registration_number": "DRP-9991",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/oxytocin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9991",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "family": "DANOXIME",
+      "candidates": [
+        {
+          "brand_name": "Danoxime",
+          "generic_name": "Cefuroxime (as Sodium)",
+          "dosage_strength_form": "750 mg Powder for Injection (I.M./I.V.)",
+          "registration_number": "DRP-5060",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5060",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Danoxime",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "1.5 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-7062",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-7062",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1gEpCpp8zbVEQW8XIzS7a8uBrPEZrAp1y/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Danoxime",
+          "generic_name": "Cefuroxime sodium",
+          "dosage_strength_form": "1g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-3615",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3615",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "family": "DALAMYCIN",
+      "candidates": [
+        {
+          "brand_name": "Dalamycin",
+          "generic_name": "Clindamycin (as phosphate)",
+          "dosage_strength_form": "150 mg/mL (600 mg/4 mL) Solution for Injection (IM/IV)",
+          "registration_number": "DRP-13816",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clindamycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13816",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "family": "CEFOXITIN",
+      "candidates": []
+    },
+    {
+      "rank": 26,
+      "family": "TROYNOXA",
+      "candidates": []
+    },
+    {
+      "rank": 27,
+      "family": "SPASBASCINE",
+      "candidates": [
+        {
+          "brand_name": "Spasbascine",
+          "generic_name": "Hyoscine-N-Butylbromide",
+          "dosage_strength_form": "20 mg/mL Solution for Injection (IM/IV/SC)",
+          "registration_number": "DRP-9323",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hyoscine-n-butylbromide/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9323",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "family": "ABHAY TOX",
+      "candidates": [
+        {
+          "brand_name": "Abhay-TOX",
+          "generic_name": "Tetanus Toxoid (Adsorbed)",
+          "dosage_strength_form": "40 IU/0.5 mL Suspension for Injection (IM)",
+          "registration_number": "BR-1370",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tetanus-toxoid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-1370",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "family": "OMCARE",
+      "candidates": [
+        {
+          "brand_name": "Omcare",
+          "generic_name": "Omeprazole Sodium",
+          "dosage_strength_form": "40 mg Lyophilized Powder for Injection",
+          "registration_number": "DRP-5930",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/omeprazole/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5930",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/146JBdG2T_dkYR7cNn6qElI7r8jM3s7Gh/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "family": "ENOXAGET",
+      "candidates": []
+    },
+    {
+      "rank": 31,
+      "family": "ALBUMINAR",
+      "candidates": []
+    },
+    {
+      "rank": 32,
+      "family": "HYCLENS SKIN CLEANSER",
+      "candidates": [
+        {
+          "brand_name": "Hyclens",
+          "generic_name": "Chlorhexidine Digluconate",
+          "dosage_strength_form": "1.2mg/mL (0.12% w/v) Gargle",
+          "registration_number": "DR-XY45027",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/chlorhexidine-digluconate/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY45027",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Hyclens",
+          "generic_name": "Chlorhexidine Digluconate",
+          "dosage_strength_form": "4 mL/100 mL (4% v/v) Solution",
+          "registration_number": "DRHR-1627",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/chlorhexidine-digluconate/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRHR-1627",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Hyclens Skin Cleanser",
+          "generic_name": "Chlorhexidine Diguconate",
+          "dosage_strength_form": "40 mg/mL (4 % w/v) Solution",
+          "registration_number": "DRHR-2213",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/chlorhexidine-diguconate/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRHR-2213",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "family": "CORBAL",
+      "candidates": [
+        {
+          "brand_name": "Corbal",
+          "generic_name": "Hydrocortisone (as sodium succinate)",
+          "dosage_strength_form": "100 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-1272-03",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hydrocortisone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-1272-03",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "family": "MORNEM",
+      "candidates": [
+        {
+          "brand_name": "Mornem",
+          "generic_name": "Meropenem",
+          "dosage_strength_form": "500 mg Powder for Injection (IV)",
+          "registration_number": "DRP-11926",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/meropenem/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-11926",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/18PA_2dUdLZLJI-q0QnxI_RBuE2muII5_/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Mornem",
+          "generic_name": "Meropenem",
+          "dosage_strength_form": "1 g Powder For Injection (I.V.)",
+          "registration_number": "DRP-11927",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/meropenem/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-11927",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "family": "VAXIGRIP TETRA INFLUENZA VACCINE",
+      "candidates": [
+        {
+          "brand_name": "Vaxigrip Tetra",
+          "generic_name": "Diphtheria, Tetanus, Pertussis (Acellular Component), And Poliomyelitis (Inactivated) Vaccine (Adsorbed)",
+          "dosage_strength_form": "MULTICOMPONENT/0.5ML Suspension For Injection (IM)",
+          "registration_number": "BR-518",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/and-poliomyelitis-vaccine-diphtheria-pertussis-tetanus/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-518",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1Ny8pvvS8LOsO6qjjkt4OuaeI2k0uDwby/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "family": "RABIES VACCINE",
+      "candidates": []
+    },
+    {
+      "rank": 37,
+      "family": "SODAMPEN",
+      "candidates": [
+        {
+          "brand_name": "Sodampen",
+          "generic_name": "Ampicillin (as Sodium)",
+          "dosage_strength_form": "1 g Powder For Injection (I.M./I.V.)",
+          "registration_number": "DRP-590",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-590",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "family": "EPIX",
+      "candidates": [
+        {
+          "brand_name": "Epix",
+          "generic_name": "Epinephrine (As Hydrochloride)",
+          "dosage_strength_form": "1 mg/mL Solution For Injection (I.M./I.V./S.C.)",
+          "registration_number": "DR-XY44310",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/epinephrine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY44310",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Epix",
+          "generic_name": "Epinephrine (as hydrochloride)",
+          "dosage_strength_form": "1 mg/mL Solution for Injection (I.M./I.V./S.C.)",
+          "registration_number": "DRP-12078",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/epinephrine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12078",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1X_u2tm8KIzbzlVTdDXsoke9o4im4XZ4f/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "family": "CEFZIME",
+      "candidates": [
+        {
+          "brand_name": "Cefzime",
+          "generic_name": "Cefuroxime (as Axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-4975-10",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4975-10",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cefzime",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-5385-04",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5385-04",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1AbkqRA-PwiLEYCdmlFYqobtXsUPmwbWq/view?usp=drivesdk",
+            "https://drive.google.com/file/d/15tAtbxEsdUArucZAoonA8Zg_0Papi16x/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "family": "RELAXSAPH",
+      "candidates": [
+        {
+          "brand_name": "Relaxsaph",
+          "generic_name": "Ipratropium (as Bromide) + Salbutamol (as Sulfate)",
+          "dosage_strength_form": "200 mcg/ 1 mg per mL (500 mcg/ 2.5 mg per 2.5 mL) Solution For Inhalation",
+          "registration_number": "DRP-10970",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ipratropium-salbutamol/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-10970",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "family": "CEFUSAPH",
+      "candidates": [
+        {
+          "brand_name": "Cefusaph-750",
+          "generic_name": "Cefuroxime (as Sodium)",
+          "dosage_strength_form": "750 mg Powder For Injection (IV/IM)",
+          "registration_number": "DRP-11017",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-11017",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Cefusaph-1500",
+          "generic_name": "Cefuroxime (as Sodium)",
+          "dosage_strength_form": "1.5 g Powder For Injection (I.M./I.V.)",
+          "registration_number": "DRP-13148",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13148",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Cefusaph",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-4857",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4857",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cefusaph-250",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "250 mg/5 mL Powder for Suspension",
+          "registration_number": "DRP-8287",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8287",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Cefusaph-125",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "125 mg/5 mL Powder for Suspension",
+          "registration_number": "DRP-8291",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8291",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "family": "CARDOWIN",
+      "candidates": [
+        {
+          "brand_name": "Cardowin",
+          "generic_name": "Nicardipine hydrochloride",
+          "dosage_strength_form": "1 mg/mL (10 mg/10 mL) Solution for Injection (IV)",
+          "registration_number": "DRP-7066",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/nicardipine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-7066",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "family": "CIMEX",
+      "candidates": [
+        {
+          "brand_name": "Cimex",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-1908-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-1908-01",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/18YdFdZdoJ0KnWe9BdJT4TW5eIVdfvZuv/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cimex",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "250 mg / 5 mL Powder for Suspension",
+          "registration_number": "DRP-4443",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4443",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1KyxtKEsW1N6RrNmJqL3Q7QUudG3JNyaU/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cimex",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "750 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-4342",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4342",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1QlvEgY0rNOOO2xyWBpBOYqXGs7s9acDK/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cimex",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "1.5 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-4505",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4505",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/138GHWYTGy5X_3CeoJUsbimW80F4Q6rh-/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "family": "ENOX",
+      "candidates": []
+    },
+    {
+      "rank": 45,
+      "family": "ENDOPROST",
+      "candidates": [
+        {
+          "brand_name": "Endoprost",
+          "generic_name": "Carboprost (as tromethamine)",
+          "dosage_strength_form": "125 mcg/0.5 mL Solution for Injection (I.M.)",
+          "registration_number": "DR-XY44686",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/carboprost/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY44686",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1T_sqvMG57rhG9w4ojc9DaJ1S80tAz91Q/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Endoprost",
+          "generic_name": "Carboprost (as tromethamine)",
+          "dosage_strength_form": "250 mcg/mL Solution for Injection (I.M.)",
+          "registration_number": "DR-XY44687",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/carboprost/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY44687",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1jC6iBnaub7RF5lBXFAh84WRzU08mJbvi/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "family": "PHYTOMEN",
+      "candidates": [
+        {
+          "brand_name": "Phytomen",
+          "generic_name": "Phytomenadione",
+          "dosage_strength_form": "10 mg/mL Solution for Injection (I.V./I.M./S.C.)",
+          "registration_number": "DRP-7266",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/phytomenadione/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-7266",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "family": "FERGLOBIN",
+      "candidates": [
+        {
+          "brand_name": "Ferglobin",
+          "generic_name": "Dried Ferrous Sulfate",
+          "dosage_strength_form": "250 mg Capsule",
+          "registration_number": "DRP-5879",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/dried-ferrous/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5879",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1rBBW-xJxM_hk3jXeTqqjDsukswic_UQf/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "family": "AMPICARE",
+      "candidates": [
+        {
+          "brand_name": "Ampicare",
+          "generic_name": "Ampicillin (as sodium) + Sulbactam (as sodium)",
+          "dosage_strength_form": "500 mg/250 mg Powder for Injection (I.M./I.V.)",
+          "registration_number": "DRP-8057",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin-sulbactam/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8057",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "family": "TRIZEF",
+      "candidates": [
+        {
+          "brand_name": "Trizef",
+          "generic_name": "Cefpodoxime (as Proxetil)",
+          "dosage_strength_form": "200 mg Film-Coated Tablet",
+          "registration_number": "DRP-7109-03",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefpodoxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-7109-03",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1VBd_9uffLWYomOlthbPt_fPsIyKwjnjW/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Trizef",
+          "generic_name": "Cefpodoxime Proxetil",
+          "dosage_strength_form": "50 mg/5 mL Granules for Suspension",
+          "registration_number": "DR-XY35252",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefpodoxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY35252",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1b-nJ_3VRAK7ROR1FjruBKFy8sKDwmhZT/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Trizef",
+          "generic_name": "Cefpodoxime Proxetil",
+          "dosage_strength_form": "50 mg / 5 mL Granules for Suspension",
+          "registration_number": "DRP-16521",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefpodoxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-16521",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "family": "JAGA",
+      "candidates": [
+        {
+          "brand_name": "Jaga",
+          "generic_name": "Multivitamins",
+          "dosage_strength_form": "Capsule (see reverse for formulation)",
+          "registration_number": "DR-XY23191",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/multivitamins/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY23191",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1AHkppOlXHnQG7ShJH215iagGm0q0fI-S/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Jaga",
+          "generic_name": "Multivitamins",
+          "dosage_strength_form": "Capsule",
+          "registration_number": "DRP-12011",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/multivitamins/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12011",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 51,
+      "family": "CORSIN",
+      "candidates": [
+        {
+          "brand_name": "Corsin-300",
+          "generic_name": "Clindamycin (as phosphate)",
+          "dosage_strength_form": "150 mg/mL (300 mg/2 mL) Solution for Injection (I.M./I.V.)",
+          "registration_number": "DRP-4324-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clindamycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4324-01",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/12jUIHI0BUhzLKOItaXXbJKqUNU_5IMkG/view?usp=drivesdk"
+          ],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Corsin-600",
+          "generic_name": "Clindamycin (as phosphate)",
+          "dosage_strength_form": "150 mg/mL (600 mg/4 mL) Solution for Injection (I.M./I.V.)",
+          "registration_number": "DRP-4355-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clindamycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4355-01",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/18CaL3K9pwNqKeQrOSyBMRmA-4HRHv3Ao/view?usp=drivesdk"
+          ],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 52,
+      "family": "ATOVAS",
+      "candidates": [
+        {
+          "brand_name": "Atovas",
+          "generic_name": "Atorvastatin (as calcium)",
+          "dosage_strength_form": "80 mg Film-Coated Tablet",
+          "registration_number": "DR-XY37436",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/atorvastatin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY37436",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Atovas",
+          "generic_name": "Atorvastatin (as calcium)",
+          "dosage_strength_form": "20 mg Film-Coated Tablet",
+          "registration_number": "DR-XY38983",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/atorvastatin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY38983",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 53,
+      "family": "ENHAMOX",
+      "candidates": [
+        {
+          "brand_name": "Enhamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "312.5 mg per 5 mL Powder for Suspension",
+          "registration_number": "DR-XY29391",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY29391",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Enhamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "400 mg/57 mg per 5 mL Powder for Suspension",
+          "registration_number": "DRP-12542",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12542",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Enhamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "312.5mg per 5mL Powder for Suspension",
+          "registration_number": "DRP-15169",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15169",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Enhamox",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "625 mg Film-Coated Tablet",
+          "registration_number": "DRP-3603",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3603",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 54,
+      "family": "OLXARIN",
+      "candidates": [
+        {
+          "brand_name": "Olxarin",
+          "generic_name": "Enoxaparin sodium",
+          "dosage_strength_form": "6000 IU/0.6 mL (60 mg/0.6 mL) Solution for Injection (SC)",
+          "registration_number": "BRP-097",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/enoxaparin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-097",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Olxarin",
+          "generic_name": "Enoxaparin sodium",
+          "dosage_strength_form": "4000 IU/0.4 mL (40 mg/0.4 mL) Solution for Injection (SC)",
+          "registration_number": "BRP-098",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/enoxaparin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-098",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 55,
+      "family": "AMBIDOL",
+      "candidates": [
+        {
+          "brand_name": "Ambidol",
+          "generic_name": "Tramadol Hydrochloride",
+          "dosage_strength_form": "50mg Capsule",
+          "registration_number": "DRP-13487",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tramadol/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13487",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Ambidol",
+          "generic_name": "Tramadol hydrochloride",
+          "dosage_strength_form": "50 mg/mL Solution for Injection (IM/IV)",
+          "registration_number": "DRP-8397",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tramadol/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8397",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 56,
+      "family": "CORPILYN",
+      "candidates": [
+        {
+          "brand_name": "Corpilyn",
+          "generic_name": "Ampicillin (As Sodium)",
+          "dosage_strength_form": "500 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-13673",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13673",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1Md37N2iZCqy1jqV5Nnc-sLCoASdXgOhR/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Corpilyn",
+          "generic_name": "Ampicillin (As Sodium)",
+          "dosage_strength_form": "250 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-13674",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13674",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1ihLLgqIQaEdQVv2xPmuaToOdc8D8CFCx/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Corpilyn",
+          "generic_name": "Ampicillin (as sodium)",
+          "dosage_strength_form": "1 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-13672",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13672",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/19jRhB3mZCnE2ek4KJasJ3b0CYDiCx6yJ/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 57,
+      "family": "SYVIR",
+      "candidates": []
+    },
+    {
+      "rank": 58,
+      "family": "ZEFTACARE",
+      "candidates": [
+        {
+          "brand_name": "Zeftacare",
+          "generic_name": "Ceftazidime (as Pentahydrate)",
+          "dosage_strength_form": "1 g Powder For Injection (I.M./I.V.)",
+          "registration_number": "DRP-6180",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ceftazidime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-6180",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/18DBteKd6GFfznrqCWYXHaSekQ5yrKub1/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 59,
+      "family": "SORBIFER",
+      "candidates": []
+    },
+    {
+      "rank": 60,
+      "family": "ZELEX",
+      "candidates": [
+        {
+          "brand_name": "Zelex",
+          "generic_name": "Celecoxib",
+          "dosage_strength_form": "200 mg Capsule",
+          "registration_number": "DR-XY41715",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/celecoxib/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY41715",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Zelex",
+          "generic_name": "Celecoxib",
+          "dosage_strength_form": "200 mg Capsule",
+          "registration_number": "DRP-15458",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/celecoxib/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15458",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 61,
+      "family": "SOLVAPRINE",
+      "candidates": [
+        {
+          "brand_name": "Solvaprine",
+          "generic_name": "Isoxsuprine Hydrochloride",
+          "dosage_strength_form": "10 mg Tablet",
+          "registration_number": "DRP-3597-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/isoxsuprine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3597-01",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/166i-lXN4u_iPGo4nAqEG-ivR7S4hMhun/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 62,
+      "family": "CLOVAS",
+      "candidates": [
+        {
+          "brand_name": "Clovas",
+          "generic_name": "Clopidogrel (as bisulfate)",
+          "dosage_strength_form": "75 mg Film-Coated Tablet",
+          "registration_number": "DRP-4028",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clopidogrel/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4028",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1nlUP6UsWnMivFUHicz8BlZB22zr76axp/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 63,
+      "family": "OPREX",
+      "candidates": [
+        {
+          "brand_name": "Oprex",
+          "generic_name": "Omeprazole (as sodium)",
+          "dosage_strength_form": "40 mg Lyophilized Powder for Injection (I.V.)",
+          "registration_number": "DRP-9122",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/omeprazole/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9122",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 64,
+      "family": "AFENAX",
+      "candidates": [
+        {
+          "brand_name": "Afenax",
+          "generic_name": "Aceclofenac",
+          "dosage_strength_form": "100 mg Film-Coated Tablet",
+          "registration_number": "DRP-9980",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/aceclofenac/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9980",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1h8hGfZ3xep98C_UcQRsKF3YSXvYsWvXr/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 65,
+      "family": "HYTRIX",
+      "candidates": [
+        {
+          "brand_name": "Hytrix",
+          "generic_name": "Hydrocortisone (As Sodium Succinate)",
+          "dosage_strength_form": "100 mg Powder For Injection (I.M. /I.V.)",
+          "registration_number": "DRP-13249",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hydrocortisone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13249",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 66,
+      "family": "GENVAC B",
+      "candidates": [
+        {
+          "brand_name": "Genvac B",
+          "generic_name": "Hepatitis B Vaccine (rDNA)",
+          "dosage_strength_form": "10 mcg/0.5 mL Suspension for Injection (IM)",
+          "registration_number": "BR-567",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hepatitis-b-vaccine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-567",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Genvac-B",
+          "generic_name": "Hepatitis B Vaccine (rDNA)",
+          "dosage_strength_form": "20mcg/mL Suspension for Injection (IM) (Single Dose) (Adult)",
+          "registration_number": "BR-574",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hepatitis-b-vaccine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-574",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Genvac-B",
+          "generic_name": "Hepatitis B Vaccine (rDNA)",
+          "dosage_strength_form": "20 mcg/mL Suspension For Injection (IM)",
+          "registration_number": "BR-680",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hepatitis-b-vaccine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-680",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 67,
+      "family": "PHYTOBAS",
+      "candidates": [
+        {
+          "brand_name": "Phytobas",
+          "generic_name": "Phytomenadione",
+          "dosage_strength_form": "10 mg/mL Solution for Injection (I.M/I.V/S.C)",
+          "registration_number": "DRP-9329",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/phytomenadione/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9329",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 68,
+      "family": "HEPA B",
+      "candidates": []
+    },
+    {
+      "rank": 69,
+      "family": "TOSYLAM",
+      "candidates": [
+        {
+          "brand_name": "Tosylam",
+          "generic_name": "Sultamicillin (as tosylate)",
+          "dosage_strength_form": "375 mg Film-Coated Tablet",
+          "registration_number": "DRP-1168-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/sultamicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-1168-02",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Tosylam",
+          "generic_name": "Sultamicillin (as tosylate)",
+          "dosage_strength_form": "750 mg Film-Coated Tablet",
+          "registration_number": "DRP-3489-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/sultamicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3489-02",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 70,
+      "family": "CENDALEX",
+      "candidates": [
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin",
+          "dosage_strength_form": "125 mg / 5 mL Powder for Suspension",
+          "registration_number": "DRP-15259",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15259",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as Monohydrate)",
+          "dosage_strength_form": "125 mg/5 mL Powder for Suspension",
+          "registration_number": "DR-XY19424",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY19424",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "100 mg/mL Granules for Suspension (Oral Drops)",
+          "registration_number": "DR-XY19994-B",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY19994-B",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "250 mg/5 mL Powder for Suspension",
+          "registration_number": "DR-XY20605",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY20605",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "500 mg Capsule",
+          "registration_number": "DR-XY21057",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY21057",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "250 mg / 5mL Powder for Suspension",
+          "registration_number": "DRP-15238",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15238",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "500 mg Capsule",
+          "registration_number": "DRP-15257",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15257",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Cendalex",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "100 mg /mL Granules for Suspension (Oral Drops)",
+          "registration_number": "DRP-15260",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15260",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 71,
+      "family": "REGIVASC",
+      "candidates": [
+        {
+          "brand_name": "Regivasc",
+          "generic_name": "Amlodipine (as Besilate)",
+          "dosage_strength_form": "10 mg Tablet",
+          "registration_number": "DRP-5800-13",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amlodipine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5800-13",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Regivasc",
+          "generic_name": "Amlodipine (as Besilate)",
+          "dosage_strength_form": "5 mg Tablet",
+          "registration_number": "DRP-5806-11",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amlodipine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5806-11",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 72,
+      "family": "HYPHEN",
+      "candidates": [
+        {
+          "brand_name": "Hyphen",
+          "generic_name": "Diphenhydramine Hydrochloride",
+          "dosage_strength_form": "50 mg/mL Solution for Injection (IM/IV)",
+          "registration_number": "DRP-13364",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/diphenhydramine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-13364",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 73,
+      "family": "LEVETROY",
+      "candidates": [
+        {
+          "brand_name": "Levetroy",
+          "generic_name": "Levetiracetam",
+          "dosage_strength_form": "100 mg/mL Concentrate Solution for Injection (IV Infusion)",
+          "registration_number": "DR-XY49106",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/levetiracetam/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY49106",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Levetroy",
+          "generic_name": "Levetiracetam",
+          "dosage_strength_form": "100 mg / mL Concentrate Solution for Injection (IV Infusion)",
+          "registration_number": "DRP-15623",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/levetiracetam/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15623",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Levetroy",
+          "generic_name": "Levetiracetam",
+          "dosage_strength_form": "100mg/mL Concentrate Solution for Injection (IV Infusion)",
+          "registration_number": "DRP-16685",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/levetiracetam/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-16685",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 74,
+      "family": "LUPINSULIN",
+      "candidates": [
+        {
+          "brand_name": "Lupinsulin-30/70",
+          "generic_name": "Biphasic Isophane Insulin (rDNA Origin)",
+          "dosage_strength_form": "100 IU/mL Suspension for Injection (SC)",
+          "registration_number": "BRP-034-04",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/biphasic-isophane-insulin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-034-04",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Lupinsulin 30:70",
+          "generic_name": "Insulin Human (rDNA)",
+          "dosage_strength_form": "100 IU/mL Suspension for Injection (IM/SC) (30% Soluble Insulin Human / 70% Isophane Insulin Human) Suspension for Injection (IM/SC)",
+          "registration_number": "BRP-074-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/insulin-human/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-074-01",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 75,
+      "family": "RANICLAV",
+      "candidates": [
+        {
+          "brand_name": "Raniclav",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "625 mg Film-Coated Tablet",
+          "registration_number": "DRP-14462-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-14462-01",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Raniclav",
+          "generic_name": "Co-Amoxiclav",
+          "dosage_strength_form": "625 mg Film-Coated Tablet",
+          "registration_number": "DRP-8498-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/amoxicillin-clavulanic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8498-01",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 76,
+      "family": "TAMPARIN",
+      "candidates": [
+        {
+          "brand_name": "Tamparin",
+          "generic_name": "Enoxaparin sodium",
+          "dosage_strength_form": "6000 IU Anti-Factor Xa (equivalent to 60 mg)/0.6 mL Solution for Injection (SC)",
+          "registration_number": "BRP-040-08",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/enoxaparin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-040-08",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1qFWoSwBM4MUfawhaS_2wq56rscJqn2Jl/view?usp=drivesdk",
+            "https://drive.google.com/file/d/1jGrGIerow6lOXP_19d5q59KUQ8iB4FF0/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Tamparin",
+          "generic_name": "Enoxaparin sodium",
+          "dosage_strength_form": "4000 IU Anti-Factor Xa (Equivalent to 40 mg) / 0.4 mL Solution for Injection (SC)",
+          "registration_number": "BRP-041-15",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/enoxaparin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BRP-041-15",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 77,
+      "family": "CARDIMICA",
+      "candidates": [
+        {
+          "brand_name": "Cardimica",
+          "generic_name": "Nicardipine Hydochloride",
+          "dosage_strength_form": "1 mg/mL (10 mg/10 mL) Solution for Injection (IV)",
+          "registration_number": "DRP-7066-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/nicardipine-hydochloride/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-7066-01",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 78,
+      "family": "DOCOR",
+      "candidates": []
+    },
+    {
+      "rank": 79,
+      "family": "EMZART",
+      "candidates": [
+        {
+          "brand_name": "Emzart 40",
+          "generic_name": "Telmisartan",
+          "dosage_strength_form": "40 mg Tablet",
+          "registration_number": "DRP-10475-08",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/telmisartan/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-10475-08",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Emzart 80",
+          "generic_name": "Telmisartan",
+          "dosage_strength_form": "80 mg Tablet",
+          "registration_number": "DRP-10476-07",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/telmisartan/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-10476-07",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 80,
+      "family": "XED",
+      "candidates": [
+        {
+          "brand_name": "Xed",
+          "generic_name": "Tranexamic Acid",
+          "dosage_strength_form": "100 mg/mL Solution for Injection (IV/IM)",
+          "registration_number": "DRP-11171",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/tranexamic-acid/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-11171",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1-f1JjK3e2-SPsautvos8IA9gW7LrA_Ts/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 81,
+      "family": "CEPROTRON",
+      "candidates": []
+    },
+    {
+      "rank": 82,
+      "family": "SAPHLECOX",
+      "candidates": [
+        {
+          "brand_name": "Saphlecox 200",
+          "generic_name": "Celecoxib",
+          "dosage_strength_form": "200 mg Capsule",
+          "registration_number": "DRP-4859",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/celecoxib/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4859",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Saphlecox-400",
+          "generic_name": "Celecoxib",
+          "dosage_strength_form": "400 mg Capsule",
+          "registration_number": "DRP-9808",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/celecoxib/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9808",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    },
+    {
+      "rank": 83,
+      "family": "EPOGEN",
+      "candidates": [
+        {
+          "brand_name": "Epogen",
+          "generic_name": "Epoetin Alfa",
+          "dosage_strength_form": "4000 IU/mL Solution for Injection (IV/SC)",
+          "registration_number": "BR-645",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/epoetin-alfa/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=BR-645",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 84,
+      "family": "EXECORE",
+      "candidates": [
+        {
+          "brand_name": "Execore",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-9975",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-9975",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/17scmG_EA9BjTmeNKMFRb6yD8TiEb-wvX/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Execore",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "750 mg Powder for Injection (I.M./I.V.)",
+          "registration_number": "DRP-8745",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8745",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/156il9_t6jj0cOk3tkF1mGnjNEiAoEOHc/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Execore",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "1.5 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-8746",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8746",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1xhuYTQk8xq2ZkA71EqSGwPSARjy0QvsC/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 85,
+      "family": "BENERVA PLUS",
+      "candidates": [
+        {
+          "brand_name": "Benerva Plus",
+          "generic_name": "Paracetamol/Vitamin B1/ Vitamin B6/Vitamin B12",
+          "dosage_strength_form": "500 mg/50 mg/100 mg/100 mcg Film-Coated Tablet",
+          "registration_number": "DRP-3264-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/paracetamol-thiamine-vitamin-b12-vitamin-b6/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3264-02",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 86,
+      "family": "CEFZOX",
+      "candidates": [
+        {
+          "brand_name": "Cefzox",
+          "generic_name": "Ceftriaxone (as sodium)",
+          "dosage_strength_form": "1 g per vial Powder for Injection (IM/IV)",
+          "registration_number": "DRP-5799",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ceftriaxone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5799",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 87,
+      "family": "KZIDINE",
+      "candidates": [
+        {
+          "brand_name": "Kzidine",
+          "generic_name": "Trimetazidine Hydrochloride",
+          "dosage_strength_form": "35 mg Modified-Release Tablet",
+          "registration_number": "DRP-12623-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/trimetazidine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12623-01",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 88,
+      "family": "LIFERZIN",
+      "candidates": [
+        {
+          "brand_name": "Liferzin",
+          "generic_name": "Ampicillin (as Sodium)",
+          "dosage_strength_form": "500 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-1972",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-1972",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Liferzin",
+          "generic_name": "Ampicillin (as Sodium)",
+          "dosage_strength_form": "250 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-2019",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-2019",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Liferzin",
+          "generic_name": "Ampicillin (as Sodium)",
+          "dosage_strength_form": "1 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-6294",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/ampicillin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-6294",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 89,
+      "family": "BENERVA FORTE",
+      "candidates": [
+        {
+          "brand_name": "Benerva Forte",
+          "generic_name": "Vitamin B-Complex",
+          "dosage_strength_form": "(See reverse for formulation) Capsule",
+          "registration_number": "DRP-4229-03",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/vitamin-b-complex/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4229-03",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1yJE1dPtwxMaUODLKR5NYQncaKgzT1eYJ/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 90,
+      "family": "BERCEF",
+      "candidates": [
+        {
+          "brand_name": "Bercef",
+          "generic_name": "Cefaclor",
+          "dosage_strength_form": "250 mg/5 mL Granules for Suspension",
+          "registration_number": "DRP-3573-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefaclor/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3573-02",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Bercef",
+          "generic_name": "Cefaclor (as monohydrate)",
+          "dosage_strength_form": "50 mg/mL Granules for Suspension (Oral Drops)",
+          "registration_number": "DRP-3423-01`",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefaclor/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3423-01%60",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 91,
+      "family": "EXEL",
+      "candidates": [
+        {
+          "brand_name": "Exel",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "250 mg/5 mL Powder for Suspension",
+          "registration_number": "DRP-096",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-096",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1G3HZ8jqJ7yMzhDLmzCa_htcCpzPFXl60/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Exel",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "125 mg/5 mL Powder for Suspension",
+          "registration_number": "DRP-098",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-098",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1NFteUF-e_AgqPDzK8m0vA1b7BIGWSIn_/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Exel",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "500 mg Capsule",
+          "registration_number": "DRP-231",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-231",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/18zt-tJJWyaMFNdq70KRxzxZBUhGI2A1m/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Exel",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "100 mg/mL Powder for Suspension (Oral Drops)",
+          "registration_number": "DRP-324",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-324",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1zzGPn-FLKyoxKI_NBVtj2fpC8YN11Eo_/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Exel",
+          "generic_name": "Cefalexin (as monohydrate)",
+          "dosage_strength_form": "250 mg Capsule",
+          "registration_number": "DRP-3557",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefalexin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3557",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1Y9uPf4mxeB1v7BCYAECvZ7o16dzpdJkN/view?usp=drivesdk",
+            "https://drive.google.com/file/d/1xCLCHkwrfr0p0eA4LoMvY4Fl0axEQboR/view?usp=drivesdk",
+            "https://drive.google.com/file/d/1-tJdrNJckVgaexWMIX0_gSfiljmE1vhz/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 92,
+      "family": "ISORANE",
+      "candidates": [
+        {
+          "brand_name": "Isorane",
+          "generic_name": "Isoflurane",
+          "dosage_strength_form": "100% v/v Liquid Inhalation",
+          "registration_number": "DRP-971",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/isoflurane/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-971",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 93,
+      "family": "AZCORE",
+      "candidates": [
+        {
+          "brand_name": "Azcore",
+          "generic_name": "Azithromycin (as dihydrate)",
+          "dosage_strength_form": "200 mg/ 5 mL Powder for Oral Suspension",
+          "registration_number": "DRP-14138-03",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/azithromycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-14138-03",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1IlXQXY5LTqRE095SaN9nmXC4tMV9AZ4-/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Azcore",
+          "generic_name": "Azithromycin (as dihydrate)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-8640",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/azithromycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8640",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/10l9M1YEF4uKFWj1fiTaEDsm_-78i-dRA/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 94,
+      "family": "DEXAMAX",
+      "candidates": [
+        {
+          "brand_name": "Dexamax",
+          "generic_name": "Dexamethasone (as sodium Phosphate)",
+          "dosage_strength_form": "4 mg/mL Solution for Injection (I.M./I.V.)",
+          "registration_number": "DRP-8114",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/dexamethasone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8114",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 95,
+      "family": "KOVENT SF",
+      "candidates": [
+        {
+          "brand_name": "Kovent SF",
+          "generic_name": "Salmeterol (as xinafoate) + Fluticasone Propionate",
+          "dosage_strength_form": "25 mcg/250 mcg Metered Dose Inhaler (CFC Free)",
+          "registration_number": "DRP-4720",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/fluticasone-salmeterol/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4720",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 96,
+      "family": "GLOVEDOL",
+      "candidates": [
+        {
+          "brand_name": "Glovedol",
+          "generic_name": "Carvedilol",
+          "dosage_strength_form": "6.25 mg Tablet",
+          "registration_number": "DRP-8055",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/carvedilol/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8055",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/13BCg_oBkfkxYrM0XlzKd90zUmU9vYB8p/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 97,
+      "family": "ERGON",
+      "candidates": [
+        {
+          "brand_name": "Ergon",
+          "generic_name": "Methylergometrine Maleate",
+          "dosage_strength_form": "125 mcg Film-Coated Tablet",
+          "registration_number": "DRP-4222",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/methylergometrine/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4222",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 98,
+      "family": "EROXIME",
+      "candidates": [
+        {
+          "brand_name": "Eroxime-500",
+          "generic_name": "Cefuroxime (as Axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-4975-05",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-4975-05",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Eroxime-1500",
+          "generic_name": "Cefuroxime (as Sodium)",
+          "dosage_strength_form": "1.5 g Powder for Injection (IM/IV)",
+          "registration_number": "DRP-5947-01",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-5947-01",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Eroxime +",
+          "generic_name": "Cefuroxime (as Sodium)",
+          "dosage_strength_form": "750 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-8403-10",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-8403-10",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Eroxime",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500mg Film-coated Tablet",
+          "registration_number": "DRP-12213",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12213",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Eroxime-500",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-12213-03",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-12213-03",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Eroxime-500",
+          "generic_name": "Cefuroxime (as axetil)",
+          "dosage_strength_form": "500 mg Film-Coated Tablet",
+          "registration_number": "DRP-6113-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-6113-02",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Eroxime",
+          "generic_name": "Cefuroxime (as sodium)",
+          "dosage_strength_form": "750 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-3600-02",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/cefuroxime/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-3600-02",
+          "package_insert_links": [],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 99,
+      "family": "ANEROCIN",
+      "candidates": [
+        {
+          "brand_name": "Anerocin",
+          "generic_name": "Clindamycin (as hydrochloride)",
+          "dosage_strength_form": "150 mg Capsule",
+          "registration_number": "DR-XY23377",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clindamycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DR-XY23377",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1-qdExYWkjp88FiCEDkNasiL8pzHdY5Ab/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Anerocin",
+          "generic_name": "Clindamycin (as hydrochloride)",
+          "dosage_strength_form": "150 mg Capsule",
+          "registration_number": "DRP-15993",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clindamycin/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15993",
+          "package_insert_links": [],
+          "match": "exact"
+        },
+        {
+          "brand_name": "Anerocin",
+          "generic_name": "Clindamyn (as hydrochloride)",
+          "dosage_strength_form": "300 mg Capsule",
+          "registration_number": "DRP-7619",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/clindamyn/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-7619",
+          "package_insert_links": [
+            "https://drive.google.com/file/d/1ZVA0zf_0S-7qvy_-InCay9U7KM9Vvcj4/view?usp=drivesdk"
+          ],
+          "match": "exact"
+        }
+      ]
+    },
+    {
+      "rank": 100,
+      "family": "DROXISUR",
+      "candidates": [
+        {
+          "brand_name": "Droxisur 250",
+          "generic_name": "Hydrocortisone (as Sodium Succinate)",
+          "dosage_strength_form": "250 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-16477",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hydrocortisone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-16477",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Droxisur 100",
+          "generic_name": "Hydrocortisone (as sodium succinate)",
+          "dosage_strength_form": "100 mg Powder for Solution for Injection (IM/IV)",
+          "registration_number": "DRP-15066",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hydrocortisone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-15066",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        },
+        {
+          "brand_name": "Droxisur 500",
+          "generic_name": "Hydrocortisone (as sodium succinate)",
+          "dosage_strength_form": "500 mg Powder for Injection (IM/IV)",
+          "registration_number": "DRP-17224",
+          "source_kind": "secondary_snapshot",
+          "source_url": "https://www.renalcarematters.com/drugs/hydrocortisone/",
+          "public_portal_search_url": "https://verification.fda.gov.ph/api/search?q=DRP-17224",
+          "package_insert_links": [],
+          "match": "formula_suffix"
+        }
+      ]
+    }
+  ]
+}

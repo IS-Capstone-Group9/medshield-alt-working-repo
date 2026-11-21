@@ -1,0 +1,422 @@
+[
+  {
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "synthetic_capacity_ui",
+      "horizon": "1",
+      "budget": "100",
+      "minimum_pct": "0",
+      "allocation_method": "weighted",
+      "revenue_weight": "100",
+      "growth_weight": "0",
+      "outbreak_weight": "0",
+      "acknowledged": true,
+      "items": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "ampoules",
+          "demand": "4",
+          "stock": "0",
+          "reserve": "0",
+          "pack": "2",
+          "pack_cost": "1",
+          "max_packs": "2",
+          "annual_demand": "",
+          "order_cost": "",
+          "holding_cost": "",
+          "lead_days": "",
+          "on_order": "",
+          "backorders": "",
+          "shelf_life_days": "",
+          "policy_input_reference": "",
+          "revenue_score": "100",
+          "growth_score": "",
+          "outbreak_score": ""
+        },
+        {
+          "product": "Synthetic B",
+          "unit_label": "ampoules",
+          "demand": "3",
+          "stock": "0",
+          "reserve": "0",
+          "pack": "1",
+          "pack_cost": "1",
+          "max_packs": "3",
+          "annual_demand": "",
+          "order_cost": "",
+          "holding_cost": "",
+          "lead_days": "",
+          "on_order": "",
+          "backorders": "",
+          "shelf_life_days": "",
+          "policy_input_reference": "",
+          "revenue_score": "60",
+          "growth_score": "",
+          "outbreak_score": ""
+        }
+      ],
+      "purchase_capacity_units": "0",
+      "capacity_unit_label": "ampoules"
+    },
+    "result": {
+      "status": "scenario_allocation",
+      "rows": [
+        {
+          "product": "Synthetic A",
+          "demand": 4,
+          "stock": 0,
+          "reserve": 0,
+          "pack": 2,
+          "pack_cost_cents": 100,
+          "max_packs": 2,
+          "inventory_policy": null,
+          "priority": {
+            "revenue": 100,
+            "growth": null,
+            "outbreak": null,
+            "composite_score": 10000,
+            "evidence": "entered_normalized_scores_not_observed_risk"
+          },
+          "available": 0,
+          "purchase_packs": 0,
+          "fulfilled": 0,
+          "purchase_units": 0,
+          "unmet": 4,
+          "expiry_screen": {
+            "status": "unavailable",
+            "purchase_units": 0,
+            "gross_demand_capacity_units": null,
+            "review": "Shelf-life screen unavailable; enter usable days after receipt",
+            "allocation_constrained_by_expiry": false,
+            "expiry_outcome_measured": false
+          },
+          "fulfillment_pct": 0,
+          "spend": 0,
+          "ending_stock": 0,
+          "baseline_fulfilled": 0,
+          "baseline_unmet": 4,
+          "baseline_fulfillment_pct": 0,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining purchase capacity cannot fit the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "Synthetic B",
+          "demand": 3,
+          "stock": 0,
+          "reserve": 0,
+          "pack": 1,
+          "pack_cost_cents": 100,
+          "max_packs": 3,
+          "inventory_policy": null,
+          "priority": {
+            "revenue": 60,
+            "growth": null,
+            "outbreak": null,
+            "composite_score": 6000,
+            "evidence": "entered_normalized_scores_not_observed_risk"
+          },
+          "available": 0,
+          "purchase_packs": 0,
+          "fulfilled": 0,
+          "purchase_units": 0,
+          "unmet": 3,
+          "expiry_screen": {
+            "status": "unavailable",
+            "purchase_units": 0,
+            "gross_demand_capacity_units": null,
+            "review": "Shelf-life screen unavailable; enter usable days after receipt",
+            "allocation_constrained_by_expiry": false,
+            "expiry_outcome_measured": false
+          },
+          "fulfillment_pct": 0,
+          "spend": 0,
+          "ending_stock": 0,
+          "baseline_fulfilled": 0,
+          "baseline_unmet": 3,
+          "baseline_fulfillment_pct": 0,
+          "additional_fulfilled": 0,
+          "additional_fulfillment_pct": 0,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining purchase capacity cannot fit the next pack"
+          ],
+          "binding": []
+        }
+      ],
+      "budget": 100,
+      "spent": 0,
+      "remaining": 100,
+      "mean_fulfillment_pct": 0,
+      "baseline_mean_fulfillment_pct": 0,
+      "additional_mean_fulfillment_pp": 0,
+      "allocation_stop_reasons": [
+        "Remaining purchase capacity cannot fit the next pack"
+      ],
+      "budget_binding": false,
+      "optimization": {
+        "remaining_cents": 10000,
+        "method": "mcda_integer_pack_branch_bound_v1",
+        "proof_status": "optimal",
+        "nodes_visited": 3,
+        "node_limit": 25000,
+        "objective": "Maximize entered-priority-weighted product fulfillment; no secondary cost optimum",
+        "weighted_fulfillment_pct": 0,
+        "upper_bound_pct": 0,
+        "absolute_gap_pp": 0,
+        "objective_numerator": "0",
+        "certified_upper_bound_numerator": "0",
+        "relaxation_upper_bound_numerator": "192000",
+        "objective_denominator": "192000",
+        "criteria_status": "entered_normalized_scores_not_verified_revenue_growth_or_outbreak",
+        "procurement_execution_approved": false
+      },
+      "purchase_capacity": {
+        "units": 0,
+        "unit_label": "ampoules",
+        "used_units": 0,
+        "remaining_units": 0,
+        "evidence_label": "Assumed",
+        "physical_storage_verified": false
+      },
+      "assumptions": {
+        "horizon": 1,
+        "minimum_pct": 0,
+        "scope": {
+          "sector": "All",
+          "territory": "all"
+        },
+        "checksum": "synthetic_capacity_ui",
+        "objective": "Maximize entered-priority-weighted product fulfillment",
+        "method": "mcda_integer_pack_branch_bound_v1",
+        "weights": {
+          "revenue": 100,
+          "growth": 0,
+          "outbreak": 0
+        },
+        "comparison_policy": "entered_stock_only_no_new_purchases_v1",
+        "operational_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false,
+        "status": "Scenario only; Databricks supplies historical shortlist evidence"
+      }
+    }
+  },
+  {
+    "request": {
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "checksum": "synthetic_capacity_ui",
+      "horizon": "1",
+      "budget": "100",
+      "minimum_pct": "0",
+      "allocation_method": "weighted",
+      "revenue_weight": "100",
+      "growth_weight": "0",
+      "outbreak_weight": "0",
+      "acknowledged": true,
+      "items": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "ampoules",
+          "demand": "4",
+          "stock": "0",
+          "reserve": "0",
+          "pack": "2",
+          "pack_cost": "1",
+          "max_packs": "2",
+          "annual_demand": "",
+          "order_cost": "",
+          "holding_cost": "",
+          "lead_days": "",
+          "on_order": "",
+          "backorders": "",
+          "shelf_life_days": "",
+          "policy_input_reference": "",
+          "revenue_score": "100",
+          "growth_score": "",
+          "outbreak_score": ""
+        },
+        {
+          "product": "Synthetic B",
+          "unit_label": "ampoules",
+          "demand": "3",
+          "stock": "0",
+          "reserve": "0",
+          "pack": "1",
+          "pack_cost": "1",
+          "max_packs": "3",
+          "annual_demand": "",
+          "order_cost": "",
+          "holding_cost": "",
+          "lead_days": "",
+          "on_order": "",
+          "backorders": "",
+          "shelf_life_days": "",
+          "policy_input_reference": "",
+          "revenue_score": "60",
+          "growth_score": "",
+          "outbreak_score": ""
+        }
+      ],
+      "purchase_capacity_units": "3",
+      "capacity_unit_label": "ampoules"
+    },
+    "result": {
+      "status": "scenario_allocation",
+      "rows": [
+        {
+          "product": "Synthetic A",
+          "demand": 4,
+          "stock": 0,
+          "reserve": 0,
+          "pack": 2,
+          "pack_cost_cents": 100,
+          "max_packs": 2,
+          "inventory_policy": null,
+          "priority": {
+            "revenue": 100,
+            "growth": null,
+            "outbreak": null,
+            "composite_score": 10000,
+            "evidence": "entered_normalized_scores_not_observed_risk"
+          },
+          "available": 0,
+          "purchase_packs": 1,
+          "fulfilled": 2,
+          "purchase_units": 2,
+          "unmet": 2,
+          "expiry_screen": {
+            "status": "unavailable",
+            "purchase_units": 2,
+            "gross_demand_capacity_units": null,
+            "review": "Shelf-life screen unavailable; enter usable days after receipt",
+            "allocation_constrained_by_expiry": false,
+            "expiry_outcome_measured": false
+          },
+          "fulfillment_pct": 50,
+          "spend": 1,
+          "ending_stock": 0,
+          "baseline_fulfilled": 0,
+          "baseline_unmet": 4,
+          "baseline_fulfillment_pct": 0,
+          "additional_fulfilled": 2,
+          "additional_fulfillment_pct": 50,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining purchase capacity cannot fit the next pack"
+          ],
+          "binding": []
+        },
+        {
+          "product": "Synthetic B",
+          "demand": 3,
+          "stock": 0,
+          "reserve": 0,
+          "pack": 1,
+          "pack_cost_cents": 100,
+          "max_packs": 3,
+          "inventory_policy": null,
+          "priority": {
+            "revenue": 60,
+            "growth": null,
+            "outbreak": null,
+            "composite_score": 6000,
+            "evidence": "entered_normalized_scores_not_observed_risk"
+          },
+          "available": 0,
+          "purchase_packs": 1,
+          "fulfilled": 1,
+          "purchase_units": 1,
+          "unmet": 2,
+          "expiry_screen": {
+            "status": "unavailable",
+            "purchase_units": 1,
+            "gross_demand_capacity_units": null,
+            "review": "Shelf-life screen unavailable; enter usable days after receipt",
+            "allocation_constrained_by_expiry": false,
+            "expiry_outcome_measured": false
+          },
+          "fulfillment_pct": 33.33333333333333,
+          "spend": 1,
+          "ending_stock": 0,
+          "baseline_fulfilled": 0,
+          "baseline_unmet": 3,
+          "baseline_fulfillment_pct": 0,
+          "additional_fulfilled": 1,
+          "additional_fulfillment_pct": 33.33333333333333,
+          "purchased_units_not_needed_for_entered_demand": 0,
+          "unmet_reasons": [
+            "Remaining purchase capacity cannot fit the next pack"
+          ],
+          "binding": []
+        }
+      ],
+      "budget": 100,
+      "spent": 2,
+      "remaining": 98,
+      "mean_fulfillment_pct": 41.666666666666664,
+      "baseline_mean_fulfillment_pct": 0,
+      "additional_mean_fulfillment_pp": 41.666666666666664,
+      "allocation_stop_reasons": [
+        "Remaining purchase capacity cannot fit the next pack"
+      ],
+      "budget_binding": false,
+      "optimization": {
+        "remaining_cents": 9800,
+        "method": "mcda_integer_pack_branch_bound_v1",
+        "proof_status": "optimal",
+        "nodes_visited": 4,
+        "node_limit": 25000,
+        "objective": "Maximize entered-priority-weighted product fulfillment; no secondary cost optimum",
+        "weighted_fulfillment_pct": 43.75,
+        "upper_bound_pct": 43.75,
+        "absolute_gap_pp": 0,
+        "objective_numerator": "84000",
+        "certified_upper_bound_numerator": "84000",
+        "relaxation_upper_bound_numerator": "192000",
+        "objective_denominator": "192000",
+        "criteria_status": "entered_normalized_scores_not_verified_revenue_growth_or_outbreak",
+        "procurement_execution_approved": false
+      },
+      "purchase_capacity": {
+        "units": 3,
+        "unit_label": "ampoules",
+        "used_units": 3,
+        "remaining_units": 0,
+        "evidence_label": "Assumed",
+        "physical_storage_verified": false
+      },
+      "assumptions": {
+        "horizon": 1,
+        "minimum_pct": 0,
+        "scope": {
+          "sector": "All",
+          "territory": "all"
+        },
+        "checksum": "synthetic_capacity_ui",
+        "objective": "Maximize entered-priority-weighted product fulfillment",
+        "method": "mcda_integer_pack_branch_bound_v1",
+        "weights": {
+          "revenue": 100,
+          "growth": 0,
+          "outbreak": 0
+        },
+        "comparison_policy": "entered_stock_only_no_new_purchases_v1",
+        "operational_inputs_verified": false,
+        "procurement_execution_approved": false,
+        "expiry_outcome_measured": false,
+        "status": "Scenario only; Databricks supplies historical shortlist evidence"
+      }
+    }
+  }
+]

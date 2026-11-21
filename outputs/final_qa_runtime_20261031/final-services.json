@@ -1,0 +1,28 @@
+{
+  "services": [
+    {
+      "url": "http://localhost:3000/",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "http://localhost:5000/api/health",
+      "status": 200
+    }
+  ],
+  "note": "existing dev services left running, no build/server restart or production action; retained /health404 was a wrong-path probe, corrected from server.ts to /api/health200; neither response proves warehouse availability",
+  "late_recheck_time": "2026-10-31T02:38:20.810862+00:00",
+  "late_recheck": [
+    {
+      "url": "http://localhost:3000/",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/api/health",
+      "status": 200
+    }
+  ]
+}

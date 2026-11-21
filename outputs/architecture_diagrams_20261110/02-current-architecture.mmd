@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph Users
+    A[Admin]
+    AN[Analyst]
+    M[Manager]
+    O[Other roles]
+  end
+  subgraph Browser
+    UI[Next.js 16 dashboard]
+  end
+  subgraph Gateway[Express gateway - server only]
+    AU[sessionAuth / supabaseIdentity]
+    RT[Routes + validation + requireRole]
+    Q[Databricks queue, cache, literal escaping]
+    ING[salesIngestion + intakeCorrection]
+    RS[Research / publication readers]
+    AD[auditStore]
+  end
+  subgraph Databricks[Databricks Unity Catalog]
+    GOLD[(Pinned Gold + candidate views)]
+    INT[(medshield_intake)]
+    WH[(medshield_warehouse)]
+    JOB[Upload and promote Jobs]
+  end
+  SB[(Supabase: Auth, linked roles, audit)]
+  PY[Offline Python jobs]
+  NASA[NASA POWER / Open-Meteo]
+  LF[(local_audit_logs.jsonl)]
+  Users --> UI --> RT
+  RT --> AU --> SB
+  RT --> Q --> GOLD
+  RT --> ING --> JOB --> INT --> WH
+  RT --> RS --> GOLD
+  RT --> AD --> SB
+  AD -. audit-only local fallback .-> LF
+  RT --> NASA
+  GOLD --> PY
+  PY -. reviewed candidate via governed publication .-> GOLD

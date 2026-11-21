@@ -1,0 +1,161 @@
+TAP version 13
+# Subtest: all nine source labels retain own coverage and only two individual STL-eligible histories
+ok 1 - all nine source labels retain own coverage and only two individual STL-eligible histories
+  ---
+  duration_ms: 40.7796
+  ...
+# Subtest: historical coverage preserves gaps and does not label scattered months as a continuous fit
+ok 2 - historical coverage preserves gaps and does not label scattered months as a continuous fit
+  ---
+  duration_ms: 13.9363
+  ...
+# Subtest: one validated read conserves every area/region/company; Cavite rollup replaces members
+ok 3 - one validated read conserves every area/region/company; Cavite rollup replaces members
+  ---
+  duration_ms: 55.1623
+  ...
+# Subtest: Jan–Sep partial year common months, paired margin and explicit October–December gaps
+ok 4 - Jan–Sep partial year common months, paired margin and explicit October–December gaps
+  ---
+  duration_ms: 8.4616
+  ...
+# Subtest: historical view intersects observations instead of ranking unequal lifetime totals
+ok 5 - historical view intersects observations instead of ranking unequal lifetime totals
+  ---
+  duration_ms: 2.4009
+  ...
+# Subtest: hand-solvable missing/zero and paired populations with absent base-year peer
+ok 6 - hand-solvable missing/zero and paired populations with absent base-year peer
+  ---
+  duration_ms: 9.9759
+  ...
+# Subtest: separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+ok 7 - separate STL source-bound windows reconstruct; weak seasonality retained; mutations reject
+  ---
+  duration_ms: 24.5119
+  ...
+# Subtest: warehouse failure and wrong candidate version fail closed without local/regional fallback
+ok 8 - warehouse failure and wrong candidate version fail closed without local/regional fallback
+  ---
+  duration_ms: 1.4857
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+ok 9 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-review
+  ---
+  duration_ms: 1941.9855
+  ...
+# Subtest: actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+ok 10 - actual protected route success, query rejection and safe outage /api/sales/delivery-area-stl
+  ---
+  duration_ms: 79.5002
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+    # Subtest: identity outages fail closed with a distinct 503 code after bounded retries
+    ok 1 - identity outages fail closed with a distinct 503 code after bounded retries
+      ---
+      duration_ms: 1579.1988
+      ...
+    # Subtest: two transient resets recover through actual authentication middleware
+    ok 2 - two transient resets recover through actual authentication middleware
+      ---
+      duration_ms: 777.3897
+      ...
+    # Subtest: absent: all protected routes reject before service side effects
+    ok 3 - absent: all protected routes reject before service side effects
+      ---
+      duration_ms: 123.1697
+      ...
+    # Subtest: invalid: all protected routes reject before service side effects
+    ok 4 - invalid: all protected routes reject before service side effects
+      ---
+      duration_ms: 54.5312
+      ...
+    # Subtest: unlinked: all protected routes reject before service side effects
+    ok 5 - unlinked: all protected routes reject before service side effects
+      ---
+      duration_ms: 63.906
+      ...
+    # Subtest: inactive: all protected routes reject before service side effects
+    ok 6 - inactive: all protected routes reject before service side effects
+      ---
+      duration_ms: 62.3707
+      ...
+    # Subtest: reset: all protected routes reject before service side effects
+    ok 7 - reset: all protected routes reject before service side effects
+      ---
+      duration_ms: 62.5644
+      ...
+    # Subtest: admin: source boundaries, privileged operations, audit and disabled upload
+    ok 8 - admin: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 35.6477
+      ...
+    # Subtest: manager: source boundaries, privileged operations, audit and disabled upload
+    ok 9 - manager: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 31.6707
+      ...
+    # Subtest: analyst: source boundaries, privileged operations, audit and disabled upload
+    ok 10 - analyst: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 36.3435
+      ...
+    # Subtest: viewer: source boundaries, privileged operations, audit and disabled upload
+    ok 11 - viewer: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 30.6699
+      ...
+    # Subtest: admin: research reads fail closed and dated inputs validate without external writes
+    ok 12 - admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 59.3717
+      ...
+    # Subtest: manager: research reads fail closed and dated inputs validate without external writes
+    ok 13 - manager: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 51.5433
+      ...
+    # Subtest: analyst: research reads fail closed and dated inputs validate without external writes
+    ok 14 - analyst: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 49.0922
+      ...
+    # Subtest: viewer: research reads fail closed and dated inputs validate without external writes
+    ok 15 - viewer: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 40.1052
+      ...
+    # Subtest: metadata_admin: research reads fail closed and dated inputs validate without external writes
+    ok 16 - metadata_admin: research reads fail closed and dated inputs validate without external writes
+      ---
+      duration_ms: 42.9513
+      ...
+    # Subtest: metadata admin claim cannot elevate linked viewer role
+    ok 17 - metadata admin claim cannot elevate linked viewer role
+      ---
+      duration_ms: 5.3528
+      ...
+    # Subtest: reset-exception endpoints still reject invalid and unlinked sessions
+    ok 18 - reset-exception endpoints still reject invalid and unlinked sessions
+      ---
+      duration_ms: 20.8839
+      ...
+    # Subtest: reset session can inspect itself and reach reset validation, then logout
+    ok 19 - reset session can inspect itself and reach reset validation, then logout
+      ---
+      duration_ms: 30.2308
+      ...
+    1..19
+ok 11 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 5176.9005
+  ...
+1..11
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5818.821

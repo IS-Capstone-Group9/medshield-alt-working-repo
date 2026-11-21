@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "second_run_refused": true,
+  "existing_results_unchanged": true,
+  "returncode": 1,
+  "expected_exception": "FileExistsError",
+  "file_hashes": {
+    "results.json": "94335fd76abed8dfd75e50b5880a114f5958c5f1e2c63baf4b8a64b4ffec0188",
+    "selection.json": "c490cc2095e434c299d4514e339ce5d6717bf4760f34305f9bd47493f7b58dc0",
+    "predictions.csv": "f8703c2fd9b620af35b3aba320f1db279c3505e7675bf51a80e68a8499a21630",
+    "attempt.txt": "667c53e69defecad20a6291a7afafafa84a25c8aedc084f508defb8c6d16c55b",
+    "registration.json": "2cf009d4816177bf2535b5d4061111f8cf9aab88287603556bd99d01bab4ce40"
+  }
+}

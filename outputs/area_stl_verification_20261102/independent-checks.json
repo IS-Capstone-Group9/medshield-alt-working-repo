@@ -1,0 +1,30 @@
+{
+  "status": "PASS_INDEPENDENT_DECIMAL",
+  "checks": 8665,
+  "source_row_groups": 1032,
+  "reconstruction_tolerance_php": "0.000001",
+  "strength_tolerance": 1e-12,
+  "comparisons": [
+    {
+      "area": "QUEZON",
+      "net_sales_php": "4176874.210000",
+      "gross_profit_php": "2179143.970000",
+      "margin_revenue_basis_php": "3569877.490000",
+      "previous_net_sales_php": "2869780.210000",
+      "change_php": "1307094.000000",
+      "growth_pct": "45.54683300990496411570139025",
+      "gross_margin_pct": "61.04254210695616896365818985"
+    },
+    {
+      "area": "BATANGAS",
+      "net_sales_php": "1602265.300000",
+      "gross_profit_php": "1107183.760000",
+      "margin_revenue_basis_php": "1602265.300000",
+      "previous_net_sales_php": "2784651.010000",
+      "change_php": "-1182385.710000",
+      "growth_pct": "-42.46082204749958954461586194",
+      "gross_margin_pct": "69.10115072703627794972530454"
+    }
+  ],
+  "downloaded_csv_checks": 480
+}

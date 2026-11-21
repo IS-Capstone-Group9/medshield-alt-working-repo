@@ -1,0 +1,125 @@
+[
+  {
+    "name": "quality-backend-tests",
+    "command": [
+      "node",
+      "--import",
+      "tsx",
+      "--test",
+      "tests/regionalProductPriority.test.ts",
+      "tests/regionalDecisionBoard.test.ts",
+      "tests/regionalSalesReview.test.ts",
+      "tests/regionalStlReview.test.ts",
+      "tests/regionalStrength.test.ts",
+      "tests/sourceMetadataHistory.test.ts"
+    ],
+    "cwd": "backend",
+    "started_at": "2026-10-30T23:30:15.514443+08:00",
+    "finished_at": "2026-10-30T23:30:20.394329+08:00",
+    "exit_code": 0,
+    "evidence": "quality-backend-tests.txt"
+  },
+  {
+    "name": "quality-backend-types",
+    "command": [
+      "node",
+      "backend/node_modules/typescript/bin/tsc",
+      "-p",
+      "backend/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:30:20.396400+08:00",
+    "finished_at": "2026-10-30T23:30:30.032362+08:00",
+    "exit_code": 0,
+    "evidence": "quality-backend-types.txt"
+  },
+  {
+    "name": "quality-script-types",
+    "command": [
+      "node",
+      "backend/node_modules/typescript/bin/tsc",
+      "-p",
+      "backend/tsconfig.scripts.json"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:30:30.033683+08:00",
+    "finished_at": "2026-10-30T23:30:41.825472+08:00",
+    "exit_code": 0,
+    "evidence": "quality-script-types.txt"
+  },
+  {
+    "name": "quality-frontend-types",
+    "command": [
+      "node",
+      "frontend/node_modules/typescript/bin/tsc",
+      "-p",
+      "frontend/tsconfig.json",
+      "--noEmit"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:30:41.826584+08:00",
+    "finished_at": "2026-10-30T23:30:51.497086+08:00",
+    "exit_code": 0,
+    "evidence": "quality-frontend-types.txt"
+  },
+  {
+    "name": "quality-frontend-lint",
+    "command": [
+      "node",
+      "node_modules/eslint/bin/eslint.js",
+      "app",
+      "components",
+      "hooks",
+      "lib",
+      "services",
+      "proxy.ts",
+      "next.config.mjs"
+    ],
+    "cwd": "frontend",
+    "started_at": "2026-10-30T23:30:51.499029+08:00",
+    "finished_at": "2026-10-30T23:31:16.435636+08:00",
+    "exit_code": 0,
+    "evidence": "quality-frontend-lint.txt"
+  },
+  {
+    "name": "quality-compiled-v2",
+    "command": [
+      "node",
+      "frontend/e2e/regional-decision-board-contracts.cjs",
+      "outputs/wp2_regional_product_priority_20261030/live-final/board.json",
+      "outputs/wp2_regional_product_priority_20261030/compiled-quality"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:31:16.436695+08:00",
+    "finished_at": "2026-10-30T23:31:17.617846+08:00",
+    "exit_code": 0,
+    "evidence": "quality-compiled-v2.txt"
+  },
+  {
+    "name": "quality-compiled-v1",
+    "command": [
+      "node",
+      "frontend/e2e/regional-decision-board-contracts.cjs"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:31:17.619749+08:00",
+    "finished_at": "2026-10-30T23:31:18.814310+08:00",
+    "exit_code": 0,
+    "evidence": "quality-compiled-v1.txt"
+  },
+  {
+    "name": "quality-independent",
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "outputs/wp2_regional_product_priority_20261030/verify.py"
+    ],
+    "cwd": ".",
+    "started_at": "2026-10-30T23:31:18.815626+08:00",
+    "finished_at": "2026-10-30T23:31:19.352246+08:00",
+    "exit_code": 0,
+    "evidence": "quality-independent.txt"
+  }
+]

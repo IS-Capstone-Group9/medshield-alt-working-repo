@@ -1,0 +1,7 @@
+{
+  "status": "PASS_PACKET_AND_WORKSPACE_SEAL",
+  "packet_files": 437,
+  "checked_workspace_files": 14,
+  "checked_at": "2026-10-31T01:42:15.508979+08:00",
+  "seal_sha256": "9be4ac165bb125a426a5f14a39389ba5b77c7f8881d2a0370099a287120f389f"
+}

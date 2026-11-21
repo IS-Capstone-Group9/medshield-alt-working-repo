@@ -1,0 +1,8 @@
+{
+  "status": "PASS_SCOPED_EVIDENCE_SEAL",
+  "checked_at": "2026-10-30T22:45:38.330219+08:00",
+  "bound_files": 91,
+  "scoped_links_checked": 12,
+  "whitespace_check": "pass; CRLF-aware; preserved existing Windows line endings",
+  "full_project_complete": false
+}

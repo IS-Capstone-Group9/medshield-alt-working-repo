@@ -169,7 +169,8 @@ function installDescriptivePeriodControls(root: HTMLElement) {
 export function updateDashboardProvenance(
   root: HTMLElement,
   status: DashboardDataStatus,
-  availableYears: string[]
+  availableYears: string[],
+  latestRecordedPeriod?: string
 ) {
   const financial = status.release?.financial_publication
   const truth = status.release?.analytical_integrity
@@ -178,6 +179,22 @@ export function updateDashboardProvenance(
   root.dataset.analyticalScope = scope?.id && scope.id!=='itemized' ? scope.id : original || truth ? 'itemized_product_sales' : 'legacy'
   const financialApproved = !original && status.source === 'databricks' && status.mode === 'live' && financial?.status === 'approved'
     && financial.scope === 'descriptive_company_financial_history_and_source_label_commercial_reporting'
+  const review = root.querySelector<HTMLElement>('#sourcePageReview')
+  if (review) {
+    const values = {
+      sourceLatestPeriod: latestRecordedPeriod ?? 'Unavailable',
+      sourceTechnicalReview: original?.receipt_sha256 ? 'Pinned itemized source reconciled to its receipt' : 'No reconciliation receipt shown for this source',
+      sourceCompleteness: original?.complete_company_sales === true ? 'Complete company sales recorded in source evidence' : 'Source-owner completeness unverified',
+      sourcePublicationReview: financialApproved || original?.financial_release_approved === true
+        ? 'Approved for the stated financial scope'
+        : status.release ? 'Approval not established for this release' : 'Unavailable',
+    }
+    for (const [id, value] of Object.entries(values)) {
+      const field = review.querySelector<HTMLElement>('#' + id)
+      if (field) field.textContent = value
+    }
+    review.hidden = false
+  }
   root.dataset.financialPublication = financialApproved ? 'approved' : 'candidate'
   const financialLabel = root.querySelector<HTMLElement>('[data-financial-status]')
   if (financialLabel) financialLabel.textContent = original ? 'Financial scope · '+(scope?.label??'Exclude Contracts') : truth ? 'Sales · Original itemized records' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'

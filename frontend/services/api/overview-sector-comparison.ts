@@ -4,9 +4,16 @@ import type { DiagnosticScope, SalesDiagnostics } from '@/types/diagnostics.type
 const sectors = ['Government','Private','Internal']
 const money = (v: number | null) => v == null ? 'Unavailable' : v.toLocaleString('en-PH',{style:'currency',currency:'PHP',maximumFractionDigits:2})
 const percent = (v: number | null | undefined) => v == null ? 'Unavailable' : v.toFixed(2)+'%'
+// "Jan–Sep 2026" for a same-year span; full months on both ends otherwise.
+const dateSpan = (start: string, end: string) => {
+  const month = (date: string) => new Date(date + 'T00:00:00Z').toLocaleString('en-PH', {month:'short', timeZone:'UTC'})
+  return start.slice(0,4) === end.slice(0,4) ? (start.slice(0,7) === end.slice(0,7) ? `${month(start)} ${start.slice(0,4)}` : `${month(start)}–${month(end)} ${end.slice(0,4)}`) : `${month(start)} ${start.slice(0,4)}–${month(end)} ${end.slice(0,4)}`
+}
 const compactMoney = (value: number) => `${value < 0 ? '−' : value > 0 ? '+' : ''}₱${Math.abs(value).toLocaleString('en-PH', {notation:'compact',maximumFractionDigits:2})}`
 
 // Every sector shares the same peso scale and zero position, including offsets.
+const compact2 = (value: number) => `₱${Math.abs(value).toLocaleString('en-PH', {notation:'compact',minimumFractionDigits:2,maximumFractionDigits:2})}`
+
 function renderContributionChart(container: HTMLElement, data: SalesDiagnostics, selected: string, inspect: (name: string) => void) {
   const rows = data.contributions.sector
   const available = data.totals.delta != null
@@ -19,13 +26,21 @@ function renderContributionChart(container: HTMLElement, data: SalesDiagnostics,
   const zero = span === 1 && !negative && !positive ? 50 : negative / span * 100
   const summary = document.createElement('div'); summary.className = 'contribution-summary'
   const total = document.createElement('div'); total.className = 'contribution-total'
-  const caption = document.createElement('span'); caption.textContent = 'NET SALES CHANGE · ALL SECTORS'
-  const amount = document.createElement('strong'); amount.textContent = compactMoney(data.totals.delta!)
-  const comparison = document.createElement('span'); comparison.textContent = `${money(data.totals.prior)} → ${money(data.totals.current)}`
-  total.append(caption, amount, comparison)
+  const amount = document.createElement('strong'); amount.textContent = compactMoney(data.totals.delta!); amount.title = money(data.totals.delta)
+  const caption = document.createElement('span'); caption.textContent = 'Net sales change across all sectors'
+  const comparison = document.createElement('span'); comparison.className = 'contribution-endpoints'
+  comparison.textContent = data.totals.prior != null && data.totals.current != null ? `${compact2(data.totals.prior)} → ${compact2(data.totals.current)}` : ''
+  comparison.title = `${money(data.totals.prior)} → ${money(data.totals.current)}`
+  total.append(amount, caption, comparison)
   const explanation = document.createElement('div'); explanation.className = 'contribution-explanation'
-  const title = document.createElement('h3'); title.textContent = 'What added to or reduced the change?'
-  const hint = document.createElement('p'); hint.textContent = 'Left of zero: decrease · Right of zero: increase. Select a sector to investigate.'
+  const delta = data.totals.delta!
+  const leader = values.filter(({row}) => row?.delta != null && (delta >= 0 ? row.delta > 0 : row.delta < 0))
+    .sort((a, b) => Math.abs(b.row!.delta!) - Math.abs(a.row!.delta!))[0]
+  const title = document.createElement('h3')
+  title.textContent = delta === 0 ? 'Sector increases and decreases offset completely.'
+    : leader ? `${leader.name} contributed the most to the ${delta > 0 ? 'increase' : 'decrease'}.` : 'No named sector moved in the same direction as the total.'
+  const hint = document.createElement('p')
+  hint.textContent = selected === 'All' ? 'All sectors selected · select a sector below to investigate it.' : `${selected} selected for details.`
   explanation.append(title, hint); summary.append(total, explanation); container.append(summary)
   const chart = document.createElement('div'); chart.className = 'contribution-chart'; chart.setAttribute('role', 'group'); chart.setAttribute('aria-label', 'Sector contributions to net sales change, in Philippine pesos')
   for (const {name, row} of values) {
@@ -45,14 +60,14 @@ function renderContributionChart(container: HTMLElement, data: SalesDiagnostics,
   const scale = document.createElement('div'); scale.className = 'contribution-scale'
   const zeroLabel = document.createElement('span'); zeroLabel.textContent = '₱0'; zeroLabel.style.left = `${zero}%`; scale.append(zeroLabel); axis.append(scale); chart.append(axis)
   container.append(chart)
-  const note = document.createElement('p'); note.className = 'contribution-offset-note'; note.textContent = 'Shares use the signed net change, so they can exceed 100% or be negative when sectors offset one another. No eligible records means accounting absence, not zero demand.'; container.append(note)
+  const note = document.createElement('p'); note.className = 'contribution-offset-note'; note.textContent = 'Percentages show each sector\'s share of the net change. Bars right of zero are increases and left of zero are decreases. Shares use the signed net change, so they can exceed 100% or be negative when sectors offset one another. No eligible records means accounting absence, not zero demand.'; container.append(note)
 }
 
 export function installOverviewSectorComparison(root: HTMLElement): () => void {
   const page = root.querySelector('#page-overview')
   if (!page) return () => {}
   const section = document.createElement('section'); section.className='chart-card'; section.id='overviewSectorComparison'
-  section.innerHTML='<h2 class="chart-title" id="overviewComparisonTitle">Which sector contributed most to the sales change?</h2><p id="overviewComparisonStatus" role="status" aria-live="polite">Loading comparable-period evidence…</p><p id="overviewComparisonFinding"></p><div id="overviewContributionVisual" hidden></div><details id="overviewContributionDetails"><summary>View sales, margins and source details</summary><div class="overview-comparison-scroll" role="region" tabindex="0" aria-label="Scrollable sector comparison"><table id="overviewSectorContributionTable" class="product-table"></table></div></details><div class="diagnostic-controls"><button id="overviewContributionExport" type="button" class="btn btn-secondary" disabled>Export contribution CSV</button><button id="overviewContributionRetry" type="button" class="btn btn-secondary" hidden>Retry comparison</button></div><details class="chart-method" id="overviewComparisonNotes" hidden><summary>How this comparison works</summary><p id="overviewComparisonMethod"></p></details>'
+  section.innerHTML='<div class="overview-comparison-head"><div><h2 class="chart-title" id="overviewComparisonTitle">Which sector contributed most to the sales change?</h2><p id="overviewComparisonScope" class="overview-comparison-scope"></p></div><p class="overview-mapping-badge" id="overviewMappingBadge">Candidate · Buyer mapping under review</p></div><p id="overviewComparisonStatus" role="status" aria-live="polite">Loading comparable-period evidence…</p><p id="overviewComparisonFinding"></p><div id="overviewContributionVisual" hidden></div><div class="overview-comparison-footer"><details id="overviewContributionDetails"><summary>Sales, margins and source details</summary><div class="overview-comparison-scroll" role="region" tabindex="0" aria-label="Scrollable sector comparison"><table id="overviewSectorContributionTable" class="product-table"></table></div></details><details class="chart-method" id="overviewComparisonNotes" hidden><summary>How this comparison works</summary><p id="overviewComparisonMethod"></p></details><div class="diagnostic-controls"><button id="overviewContributionExport" type="button" class="btn btn-secondary" disabled>Export CSV</button><button id="overviewContributionRetry" type="button" class="btn btn-secondary" hidden>Retry comparison</button></div></div>'
   const style=document.createElement('style'); style.textContent='#overviewSectorControls{min-height:0;margin-bottom:20px}#overviewSectorControls .diagnostic-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end}#overviewSectorControls label{display:grid;gap:6px}#overviewSectorControls select{padding:8px;max-width:100%}#overviewSectorControls p,#overviewSectorComparison p{font-size:12px;line-height:1.6;margin:10px 0}#overviewSectorControls :focus-visible,#overviewSectorComparison :focus-visible{outline:2px solid #D97706;outline-offset:2px}#overviewSectorComparison{min-height:0;margin:20px 0}#overviewSectorComparison .overview-comparison-scroll{overflow:auto;max-width:100%}#overviewSectorContributionTable{width:100%;min-width:1050px;font-size:12px}#overviewSectorContributionTable th,#overviewSectorContributionTable td{padding:10px;text-align:right;white-space:nowrap}#overviewSectorContributionTable th:first-child,#overviewSectorContributionTable td:first-child{text-align:left}#overviewSectorContributionTable tfoot{font-weight:700}#overviewSectorComparison [hidden]{display:none!important}#overviewComparisonFinding{font-weight:700}#overviewTrendValues{min-width:850px}#overviewSectorScope{font-weight:700}'
   style.textContent += `
 #overviewSectorComparison .contribution-summary{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:28px;align-items:center;margin:20px 0 24px}
@@ -69,8 +84,8 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
 #overviewSectorComparison .contribution-sector{font-size:12px;font-weight:600}
 #overviewSectorComparison .contribution-track{position:relative;display:block;height:26px;background:var(--bg-secondary,#f1f5f9);border-radius:3px}
 #overviewSectorComparison .contribution-track:after{content:"";position:absolute;left:var(--zero);top:-7px;bottom:-7px;border-left:1px solid var(--text-secondary,#64748b)}
-#overviewSectorComparison .contribution-bar{position:absolute;top:0;height:100%;background:#157568;border-radius:3px}
-#overviewSectorComparison [data-direction=decrease] .contribution-bar{background:#bd5b44}
+#overviewSectorComparison .contribution-bar{position:absolute;top:0;height:100%;background:#1F6FB2;border-radius:3px}
+#overviewSectorComparison [data-direction=decrease] .contribution-bar{background:#C2553A}
 #overviewSectorComparison .contribution-value{text-align:right;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 #overviewSectorComparison .contribution-value small{display:block;font-size:10px;font-weight:400;margin-top:4px;color:var(--text-secondary,#526477)}
 #overviewSectorComparison .contribution-axis{display:grid;grid-template-columns:112px minmax(40px,1fr) 155px;gap:20px;padding:0 12px;margin:4px 0 20px}
@@ -98,7 +113,7 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
   const controllers=new Map<string,AbortController>()
   const cache=new Map<string,SalesDiagnostics>(), pending=new Map<string,Promise<SalesDiagnostics>>()
   const render=async(scope:DiagnosticScope, force=false)=>{
-    const request=++revision; current={...scope}; find('overviewComparisonNotes').hidden=true; exportRows=[]; exportButton.disabled=true; table.replaceChildren(); find('overviewContributionVisual').replaceChildren(); find('overviewContributionVisual').hidden=true; finding.textContent=''; method.textContent=''; retry.hidden=true
+    const request=++revision; current={...scope}; find('overviewComparisonScope').textContent=''; delete status.dataset.state; find('overviewComparisonNotes').hidden=true; exportRows=[]; exportButton.disabled=true; table.replaceChildren(); find('overviewContributionVisual').replaceChildren(); find('overviewContributionVisual').hidden=true; finding.textContent=''; method.textContent=''; retry.hidden=true
     const year=Number(scope.end_date.slice(0,4)), selected=scope.sector||'All'
     const spansYears=scope.start_date.slice(0,4)!==scope.end_date.slice(0,4)
     find('overviewComparisonTitle').textContent='Itemized sales · '+(spansYears?'Which sector contributed most to the selected-period change?':`Which sector contributed most to the ${year} change?`)
@@ -147,7 +162,9 @@ export function installOverviewSectorComparison(root: HTMLElement): () => void {
       const unclassified = rows.some(row => !sectors.includes(row.key) && [row.current,row.prior,row.delta].some(value => value != null && value !== 0))
       finding.textContent=data.totals.delta==null?'No comparable recorded change is available.':leader?`The largest sector change was ${leader.label}: ${compactMoney(leader.delta!)}. ${data.totals.delta===0?'Sector increases and decreases offset completely.':'Named-sector increases and decreases are shown below.'}`:'No net sales change across the matched periods.'
       status.textContent=`${selected} · selected detail; table includes All sectors · ${scope.start_date} – ${scope.end_date} vs ${data.scope.prior_start_date} – ${data.scope.prior_end_date} · ${data.totals.matched_months}/${data.totals.expected_months} matched recorded months. Candidate; mapping review pending.`
-      if (unclassified) status.textContent += ' All-sector totals also include unclassified records, which are omitted from the named-sector display and CSV.'
+      find('overviewComparisonScope').textContent=`All sectors · ${dateSpan(scope.start_date,scope.end_date)} vs ${dateSpan(data.scope.prior_start_date,data.scope.prior_end_date)} · ${data.totals.matched_months} of ${data.totals.expected_months} matched recorded months`
+      status.dataset.state='ready'
+      if (unclassified) { status.textContent += ' All-sector totals also include unclassified records, which are omitted from the named-sector display and CSV.'; status.dataset.state='note' }
       method.textContent='Comparison uses common company month pairs before sector grouping, preserving signed offsets. A missing company month is excluded from both years. An absent sector within matched company periods is an accounting zero, not observed zero demand. Gross margin uses matching eligible profit/revenue; its eligible basis can cover less than total sales and can differ between years. Review the basis in the trend table/CSV before interpreting margin changes. Source row counts refer to the selected comparison period. Inspect a sector, then months → products → raw area labels; original/adjusted evidence stays separate. Raw area labels and client-reference candidates do not establish transaction-to-account linkage or a proven cause.'
       find('overviewComparisonNotes').hidden=false
       exportButton.disabled=!exportRows.length

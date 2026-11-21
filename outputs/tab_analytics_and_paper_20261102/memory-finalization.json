@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-11-02T14:36:32.373104+08:00",
+  "status": "RECORDED",
+  "turn_note_relative": "turns/2026-11-02-60993a34fd4b8523d120944a6e2b1ab30546ab6ebd1fea11776377a1f999adf2.md",
+  "overview_notes_updated": [
+    "PROGRESS.md",
+    "TASKS.md",
+    "workstreams/Graphs.md",
+    "workstreams/Pipeline.md",
+    "workstreams/Documentation.md",
+    "workstreams/Paper.md"
+  ],
+  "workstreams": [
+    "Graphs",
+    "Pipeline",
+    "Documentation",
+    "Paper"
+  ],
+  "application_change": "Frontend presentation only",
+  "original_paper_objectives_data_models_and_publication_unchanged": true
+}

@@ -1,0 +1,215 @@
+{
+  "assessed_at": "2026-10-26T18:25:54.377493+08:00",
+  "status": "provisional_documentary_requirement_coverage_not_acceptance",
+  "source_of_scores": "Original 33-clause rubric; SO1 updated by 26 October review; O2-O5 carried forward after documentary review, not fresh complete runtime certification.",
+  "points_by_clause": {
+    "O1.01": 0.5,
+    "O1.02": 0.5,
+    "O1.03": 0.5,
+    "O1.04": 0.5,
+    "O1.05": 0.5,
+    "O2.01": 0.5,
+    "O2.02": 0.0,
+    "O2.03": 0.5,
+    "O2.04": 0.5,
+    "O2.05": 0.5,
+    "O2.06": 0.0,
+    "O2.07": 0.5,
+    "O3.01": 0.0,
+    "O3.02": 0.5,
+    "O3.03": 0.0,
+    "O3.04": 0.5,
+    "O3.05": 0.0,
+    "O3.06": 0.0,
+    "O3.07": 0.0,
+    "O3.08": 0.5,
+    "O4.01": 0.5,
+    "O4.02": 0.0,
+    "O4.03": 0.0,
+    "O4.04": 0.0,
+    "O4.05": 0.0,
+    "O4.06": 0.5,
+    "O4.07": 0.5,
+    "O4.08": 0.5,
+    "O5.01": 0.5,
+    "O5.02": 0.5,
+    "O5.03": 0.5,
+    "O5.04": 0.0,
+    "O5.05": 0.0
+  },
+  "aggregate": {
+    "clauses": [
+      "O1.01",
+      "O1.02",
+      "O1.03",
+      "O1.04",
+      "O1.05",
+      "O2.01",
+      "O2.02",
+      "O2.03",
+      "O2.04",
+      "O2.05",
+      "O2.06",
+      "O2.07",
+      "O3.01",
+      "O3.02",
+      "O3.03",
+      "O3.04",
+      "O3.05",
+      "O3.06",
+      "O3.07",
+      "O3.08",
+      "O4.01",
+      "O4.02",
+      "O4.03",
+      "O4.04",
+      "O4.05",
+      "O4.06",
+      "O4.07",
+      "O4.08",
+      "O5.01",
+      "O5.02",
+      "O5.03",
+      "O5.04",
+      "O5.05"
+    ],
+    "points": 10.0,
+    "maximum": 33,
+    "percentage": 30.3
+  },
+  "objectives": {
+    "O1": {
+      "clauses": [
+        "O1.01",
+        "O1.02",
+        "O1.03",
+        "O1.04",
+        "O1.05"
+      ],
+      "points": 2.5,
+      "maximum": 5,
+      "percentage": 50.0
+    },
+    "O2": {
+      "clauses": [
+        "O2.01",
+        "O2.02",
+        "O2.03",
+        "O2.04",
+        "O2.05",
+        "O2.06",
+        "O2.07"
+      ],
+      "points": 2.5,
+      "maximum": 7,
+      "percentage": 35.7
+    },
+    "O3": {
+      "clauses": [
+        "O3.01",
+        "O3.02",
+        "O3.03",
+        "O3.04",
+        "O3.05",
+        "O3.06",
+        "O3.07",
+        "O3.08"
+      ],
+      "points": 1.5,
+      "maximum": 8,
+      "percentage": 18.8
+    },
+    "O4": {
+      "clauses": [
+        "O4.01",
+        "O4.02",
+        "O4.03",
+        "O4.04",
+        "O4.05",
+        "O4.06",
+        "O4.07",
+        "O4.08"
+      ],
+      "points": 2.0,
+      "maximum": 8,
+      "percentage": 25.0
+    },
+    "O5": {
+      "clauses": [
+        "O5.01",
+        "O5.02",
+        "O5.03",
+        "O5.04",
+        "O5.05"
+      ],
+      "points": 1.5,
+      "maximum": 5,
+      "percentage": 30.0
+    }
+  },
+  "analytics": {
+    "descriptive": {
+      "clauses": [
+        "O1.01",
+        "O1.02",
+        "O1.03",
+        "O1.04",
+        "O1.05",
+        "O2.01",
+        "O2.02",
+        "O2.03",
+        "O2.04",
+        "O2.05",
+        "O2.07"
+      ],
+      "points": 5.0,
+      "maximum": 11,
+      "percentage": 45.5
+    },
+    "diagnostic": {
+      "clauses": [
+        "O1.03",
+        "O1.04",
+        "O1.05",
+        "O2.04"
+      ],
+      "points": 2.0,
+      "maximum": 4,
+      "percentage": 50.0
+    },
+    "predictive": {
+      "clauses": [
+        "O2.06",
+        "O3.01",
+        "O3.02",
+        "O3.03",
+        "O3.04",
+        "O3.05",
+        "O3.06",
+        "O3.07",
+        "O3.08"
+      ],
+      "points": 1.5,
+      "maximum": 9,
+      "percentage": 16.7
+    },
+    "prescriptive": {
+      "clauses": [
+        "O4.01",
+        "O4.02",
+        "O4.03",
+        "O4.04",
+        "O4.05",
+        "O4.06",
+        "O4.07",
+        "O4.08"
+      ],
+      "points": 2.0,
+      "maximum": 8,
+      "percentage": 25.0
+    }
+  },
+  "analytics_limit": "Overlapping clause mappings; diagnostic is a selected-clause proxy; no averaging or summing analytical percentages.",
+  "fully_demonstrated_objectives": 0,
+  "business_benefit_percentage": null
+}

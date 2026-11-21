@@ -1,0 +1,117 @@
+{
+  "pdf_sha256": "cda4ab47c0965e326b3be7b909c42d33972cda968079c43fdbcb46c288048a1d",
+  "rendered_pages": 43,
+  "dpi": 105,
+  "visual_review": "All43 pages inspected in11 contact sheets; cover, contents, tables, currency, charts, footers and source register checked.",
+  "contact_sheets": [
+    {
+      "file": "pages-01-04.png",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sha256": "bcecdd056eb8d488e4676cc7ad42d57e941cdeda9f6771d4e1e754f681f88221"
+    },
+    {
+      "file": "pages-05-08.png",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "sha256": "06ab8ad595508f9202f50649baea3939a2fabc5e0b0454ec98c337284e73c1d6"
+    },
+    {
+      "file": "pages-09-12.png",
+      "pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "sha256": "b1eaa213b38f2a8e134a3a975cd57c393a6e397b79c0ca6c21bf5f8f57f4de19"
+    },
+    {
+      "file": "pages-13-16.png",
+      "pages": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "sha256": "b936ce1829615d79f452aa6b7d1aca6b5e5e74bf7361548f23d1121be15a5b35"
+    },
+    {
+      "file": "pages-17-20.png",
+      "pages": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "sha256": "8f12b088c8cfa662847a4014cad3746fe7008def6647aac6200daebc0460ce7b"
+    },
+    {
+      "file": "pages-21-24.png",
+      "pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "sha256": "92f3739896335d11b883ca44c441b2e439ddd1cbaff13709b49c0a0c7b4bdd65"
+    },
+    {
+      "file": "pages-25-28.png",
+      "pages": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "sha256": "343a2b0d51c7557e1669737734cd9d1bbf48cc476f323b41e11499e1bdde8a01"
+    },
+    {
+      "file": "pages-29-32.png",
+      "pages": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "sha256": "3ed82bcfb7505c2b7f8813d3910b1f2c7b0aa8213a91a63716e25c2d95c39271"
+    },
+    {
+      "file": "pages-33-36.png",
+      "pages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "sha256": "5667d8cbb7b9cae573c0ea2c8ed1a9a802d09fc4f3fa2eb25a20ffe3c1453f86"
+    },
+    {
+      "file": "pages-37-40.png",
+      "pages": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "sha256": "2aad6003af4594563dea48426b1034c4f2991560396c1fc44ca6b7eecf1d1d2c"
+    },
+    {
+      "file": "pages-41-43.png",
+      "pages": [
+        41,
+        42,
+        43
+      ],
+      "sha256": "27e8c69930189460af45ce6a6d020158607d56d733705bc580986179217e0a1f"
+    }
+  ]
+}

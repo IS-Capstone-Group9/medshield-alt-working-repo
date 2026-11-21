@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-11-04T17:09:14.823Z",
+  "input_sha256": "6dc584b71ca84061a25e706124d37d148769e3f9c57be2baac3db2739a99a4b1",
+  "plan_sha256": "6c2a9ba75722ab83e0f510518ffa2f41ba32c72025764270b0cd3230c4d9a587",
+  "verifier_sha256": "71c3362596f207bdbbc9dd0901ed7379d2bf4204259e777e4376e4972f2f8864",
+  "observed": 18,
+  "expected": 18,
+  "successful": 18,
+  "matched_numeric_pairs": 9,
+  "successes_matching_prior": 18,
+  "failure_stage": null,
+  "failures": [],
+  "workloads": {
+    "mixed_research": {
+      "baseline": {
+        "bursts": 3,
+        "median_wall_ms": 16724.892200000002,
+        "sql_submissions": [
+          25,
+          22,
+          22
+        ],
+        "peak_submission_header_exchanges": 3,
+        "max_cumulative_queue_ms": 14824.758
+      },
+      "current": {
+        "bursts": 3,
+        "median_wall_ms": 11408.238400000002,
+        "sql_submissions": [
+          12,
+          12,
+          12
+        ],
+        "peak_submission_header_exchanges": 3,
+        "max_cumulative_queue_ms": 2934.664
+      }
+    }
+  },
+  "bursts": [
+    {
+      "variant": "baseline",
+      "workload": "mixed_research",
+      "round": 1,
+      "elapsed_ms": 19511.7741,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 25,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 14824.758,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "mixed_research",
+      "round": 1,
+      "elapsed_ms": 11408.238400000002,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 12,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 2764.772,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "mixed_research",
+      "round": 2,
+      "elapsed_ms": 10520.479500000001,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 12,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 2785.072,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "mixed_research",
+      "round": 2,
+      "elapsed_ms": 16724.892200000002,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 7596.017,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "baseline",
+      "workload": "mixed_research",
+      "round": 3,
+      "elapsed_ms": 13298.650100000006,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 22,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 5074.199,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    },
+    {
+      "variant": "current",
+      "workload": "mixed_research",
+      "round": 3,
+      "elapsed_ms": 14212.299900000013,
+      "statuses": {
+        "200": 3
+      },
+      "sql_submissions": 12,
+      "peak_submission_header_exchanges": 3,
+      "max_cumulative_queue_ms": 2934.664,
+      "identity_http_calls": 6,
+      "provider_errors": []
+    }
+  ],
+  "scope": "Peak overlapping client HTTP submissions to the warehouse, measured to response headers. Serial burst pairs on one machine with live upstream variability."
+}

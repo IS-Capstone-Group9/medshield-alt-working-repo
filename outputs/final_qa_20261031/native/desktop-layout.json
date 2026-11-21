@@ -1,0 +1,51 @@
+{
+  "focus": {
+    "id": "planExport",
+    "outline": "rgb(16, 16, 16) auto 1.18519px",
+    "tag": "BUTTON"
+  },
+  "panel": [
+    {
+      "scrollWidth": 1111,
+      "width": 1111
+    }
+  ],
+  "scrollers": [
+    {
+      "label": null,
+      "scrollWidth": 1284,
+      "tabindex": null,
+      "width": 1065
+    },
+    {
+      "label": null,
+      "scrollWidth": 1065,
+      "tabindex": null,
+      "width": 1065
+    },
+    {
+      "label": null,
+      "scrollWidth": 1065,
+      "tabindex": null,
+      "width": 1065
+    },
+    {
+      "label": null,
+      "scrollWidth": 1065,
+      "tabindex": null,
+      "width": 1065
+    },
+    {
+      "label": null,
+      "scrollWidth": 1065,
+      "tabindex": null,
+      "width": 1065
+    }
+  ],
+  "viewport": {
+    "clientWidth": 1417,
+    "height": 900,
+    "scrollWidth": 1417,
+    "width": 1440
+  }
+}

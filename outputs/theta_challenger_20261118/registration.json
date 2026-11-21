@@ -1,0 +1,26 @@
+{
+  "registered_at": "2026-11-18T10:35:48.775963+00:00",
+  "identity": {
+    "files": {
+      "outputs/theta_challenger_20261118/PROTOCOL.md": "a9c6863419c16ce35721d55b284a4b92278e4e911a871884dbab4a575ee2b0bf",
+      "outputs/theta_challenger_20261118/run.py": "f4a76c4095e9b31fbc3b5a4b98506334c85c48f6ac409626bbefa215af7a4957",
+      "outputs/theta_challenger_20261118/verify.py": "58b1db73ad454fdf247d9cd8d2e6d94103e957ffaef8f9f454a07612c775cb95",
+      "outputs/theta_challenger_20261118/capture.json": "5476783d091f75e3d88f23bd7088ade977516a4895d616d642f07ba9dedca905",
+      "outputs/theta_challenger_20261118/order-feasibility.json": "c790f247ed535273bd26d69c9b65e1ca836a6aed628e3146534cd8abd3293e5c",
+      "services/analytics_service/predictive/theta_challenger.py": "8e9d617c39dcf282e4c28297dfc93360a559b6b7eead6bb42553fdf4248425ff",
+      "services/tests/test_theta_challenger.py": "6befddb886b04880182715e19573224cf39c8af9415c1c01035fc80799c16d4d",
+      "backend/scripts/capture-theta-challenger.ts": "bd063bc531544bbadc231b2dca320fd2693eb2fa7a25b4ab92e93cd9f6fabce0"
+    },
+    "python": "3.13.3",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "statsmodels": "0.14.6"
+    },
+    "theta_library_sha256": "cd8463d4852b7ec8946634461e2a113e3dad97a18dcb5a7ee056bb482852a454"
+  },
+  "revision": "aec60ad8a085dc6a5b51be15a9a454f71f79ce0f",
+  "new_specifications": 1,
+  "future_confirmation": "First 12 eligible unseen accepted target months after September 2026; same frozen candidate and exploratory numerical guard; no activation authority."
+}

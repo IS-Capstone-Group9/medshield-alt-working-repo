@@ -1,0 +1,31 @@
+{
+  "training": {
+    "feature_order": [
+      "prior_net_sales_php",
+      "prior_positive_sales_php",
+      "prior_returns_php",
+      "prior_eligible_records",
+      "prior_observed_months",
+      "prior_label_observed"
+    ],
+    "medians": [
+      25262.5,
+      25575.8,
+      0.0,
+      3.0,
+      3.0,
+      0.0
+    ],
+    "indicator_order": [
+      "prior_net_sales_php_missing",
+      "prior_positive_sales_php_missing",
+      "prior_returns_php_missing",
+      "prior_eligible_records_missing",
+      "prior_observed_months_missing",
+      "prior_label_observed_missing"
+    ],
+    "training_rows": 2742,
+    "training_sample_sha256": "b9ad0d213cccd519618a178c3cfaa871154ccd4250a5c1f733f1bf45055f59a8"
+  },
+  "majority": "C"
+}

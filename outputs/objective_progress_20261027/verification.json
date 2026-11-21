@@ -1,0 +1,29 @@
+{
+  "status": "PASS_UNCHANGED_33_CLAUSE_RUBRIC_AND_SEPARATE_ARITHMETIC",
+  "checked_at": "2026-10-27T08:35:39.422Z",
+  "clauses": 33,
+  "changed_clauses": [
+    "O1.01",
+    "O2.06",
+    "O3.01"
+  ],
+  "aggregate": "11.5/33 = 34.8%",
+  "objective_rates": {
+    "O1": 60,
+    "O2": 42.9,
+    "O3": 25,
+    "O4": 25,
+    "O5": 30
+  },
+  "analytics_rates": {
+    "descriptive": 50,
+    "diagnostic": 50,
+    "predictive": 27.8,
+    "prescriptive": 25
+  },
+  "inherited_evidence_hashes_checked": 26,
+  "local_links_checked": 28,
+  "assessment_sha256": "7a53bb69d6277237b9f33881c9125da007067c32c7d3f175cfabd5edc35135a4",
+  "verifier_sha256": "64aee547e5b6e1ff4c07ccb072170785aabd43fa0451e8f210368f0a1bb7a3d2",
+  "review": "Separate JavaScript recomputation; same-agent evidence/semantic self-review. No new runtime/model/warehouse test."
+}

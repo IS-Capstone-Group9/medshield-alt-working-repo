@@ -26,11 +26,10 @@ for(const width of [1440,390]) {
   test(`growth spacing, header control and single margin frame at ${width}px`,async({page},testInfo)=>{
     await page.setViewportSize({width,height:1100})
     await page.evaluate(()=>(window as any).buildCharts())
-    await expect(page.locator('#salesMarginDetails')).not.toHaveAttribute('open','')
+    await expect(page.locator('#marginChart')).toBeVisible()
     await expect(page.locator('#salesMarginSnapshot')).toContainText('50.0%')
     await expect(page.locator('#salesGrowthMeasureSelect')).toHaveCount(0)
     await expect(page.locator('[data-sales-output-panel="growth"]')).not.toContainText('DSS Executive Takeaway')
-    await page.locator('#salesMarginDetails > summary').click()
     const result=await page.evaluate(()=>{
       const app=window as any
       return ['growthChart','marginChart'].map(id=>{
@@ -38,11 +37,11 @@ for(const width of [1440,390]) {
         return {background:style.backgroundColor,border:style.borderTopWidth,height:wrap.getBoundingClientRect().height,legend:chart.options.plugins.legend.display,values:chart.data.datasets[0].data,maxBar:chart.data.datasets[0].maxBarThickness}
       })
     })
-    for(const chart of result){expect(chart.background).toBe('rgb(255, 255, 255)');expect(chart.border).toBe('0px');expect(chart.height).toBeGreaterThanOrEqual(240);expect(chart.legend).toBe(false);expect(chart.maxBar).toBe(44)}
+    for(const chart of result){expect(chart.background).toBe('rgb(255, 255, 255)');expect(chart.border).toBe('0px');expect(chart.height).toBeGreaterThanOrEqual(240);expect(chart.maxBar).toBe(44)}
+    expect(result.map(chart=>chart.legend)).toEqual([true,false])
     expect(result[0].values.slice(0,5)).toEqual([null,300,200,-300,150])
     result[1].values.forEach((value:number,i:number)=>expect(value).toBeCloseTo([68,63,70,70,65,67,56,39,55,50][i],8))
-    const inner=await page.locator('#salesMarginDetails > .chart-card').evaluate(el=>({border:getComputedStyle(el).borderTopWidth,padding:getComputedStyle(el).padding,shadow:getComputedStyle(el).boxShadow}))
-    expect(inner).toEqual({border:'0px',padding:'0px',shadow:'none'})
+    await expect(page.locator('#salesMarginDetails .chart-card')).toHaveCount(0)
     const box=await page.locator('[data-sales-output-panel="growth"]').boundingBox()
     expect(box!.x+box!.width).toBeLessThanOrEqual(width+1)
     const growthBox=await page.locator('[data-sales-growth-chart]').boundingBox()
@@ -68,6 +67,5 @@ test('margin snapshot clears and unavailable denominators stay null after refres
   })
   await expect(page.locator('#salesMarginSnapshot')).toHaveText('No interpretable margin')
   expect(await page.evaluate(()=>(window as any).Chart.getChart('marginChart').data.datasets[0].data)).toEqual([null])
-  await page.locator('#salesMarginDetails > summary').click()
   await expect(page.locator('#salesMarginDetails .chart-subtitle')).toContainText('0/1 periods available')
 })

@@ -1,0 +1,12 @@
+{
+  "status": "PASS_OPERATING_SNAPSHOT_MODEL_AND_ISOLATED_UI",
+  "invalid_cases_rejected": 24,
+  "zero_unknown_date_and_balance_cases": true,
+  "template_import_export": true,
+  "failure_clears_stale_values": true,
+  "scope_source_invalidation": true,
+  "disposal_race": true,
+  "inputs_not_changed": true,
+  "actual_browser": false,
+  "source_documents_verified": false
+}

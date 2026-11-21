@@ -1,0 +1,18 @@
+{
+  "source": "workspace.medshield_silver.weather_nasa_power_monthly_candidate",
+  "rows": 826,
+  "per_territory": {
+    "Batangas": 118,
+    "Camarines Norte": 118,
+    "Camarines Sur": 118,
+    "Cavite": 118,
+    "Laguna": 118,
+    "Marinduque": 118,
+    "Quezon": 118
+  },
+  "first": "2017-01",
+  "last": "2026-10",
+  "sha256": "f1bf82da81ae26d43d839645005526d06c08fb4d3e9d2f0a24f4cdc4f3be9f4f",
+  "reused": "../rain_disease_test_20261118/doh_cases.csv and population.csv (committed bcc1064)",
+  "extracted_at": "2026-11-18T04:57:34.797Z"
+}

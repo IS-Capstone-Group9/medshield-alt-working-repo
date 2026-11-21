@@ -1,0 +1,15 @@
+TAP version 13
+# Subtest: regional PHP code upgrade, rollback and reapply preserve existing protected routes without external writes
+ok 1 - regional PHP code upgrade, rollback and reapply preserve existing protected routes without external writes
+  ---
+  duration_ms: 6582.9133
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7129.543

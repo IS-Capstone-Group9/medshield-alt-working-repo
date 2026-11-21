@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SCOPED_FOCUS_AND_READONLY_DISCOVERY",
+  "default_pages": 9,
+  "native_focus_observations": 345,
+  "inactive_inert_disabled_focus": 0,
+  "default_app_outline_missing": 0,
+  "calendar_buttons_traversed": 120,
+  "application_source_unchanged": true,
+  "two_github_repository_reads_six_endpoints": 200,
+  "github_deployments_environments_releases_found": 0,
+  "accessible_vercel_medshield_matches": 0,
+  "reviewer_available": true,
+  "spoken_cases_executed": 0,
+  "memory_recorded": true,
+  "temporary_tab_closed": true,
+  "final_qa_complete": false,
+  "protected_files_checked_against_current_startup": 8,
+  "protected_files_checked_against_inherited_panel_startup": 16,
+  "inherited_protected_baseline": "outputs/final_qa_panels_20261031/startup.json"
+}

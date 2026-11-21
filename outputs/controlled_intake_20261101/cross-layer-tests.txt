@@ -1,0 +1,20 @@
+TAP version 13
+# Subtest: real Python report → gateway status/download: valid signed transactions
+ok 1 - real Python report → gateway status/download: valid signed transactions
+  ---
+  duration_ms: 556.71
+  ...
+# Subtest: real Python report → gateway status/download: invalid date is quarantined and unknown category retained
+ok 2 - real Python report → gateway status/download: invalid date is quarantined and unknown category retained
+  ---
+  duration_ms: 172.8563
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1310.2768

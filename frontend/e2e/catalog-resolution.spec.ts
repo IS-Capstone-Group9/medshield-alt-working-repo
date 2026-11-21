@@ -29,6 +29,7 @@ test('catalog filter, stable identity, safe aliases and export share one full de
   await expect(page.locator('#productTable tbody img')).toHaveCount(0)
   await page.selectOption('#productCohortSelect','20')
   await expect(page.locator('#productTable tbody tr')).toHaveCount(1)
+  await page.locator('#productLookupDetails > summary').press('Enter')
   await page.locator('#productTable tbody .product-catalog-evidence summary').click()
   await expect(page.locator('#productTable tbody .product-catalog-evidence')).toHaveAttribute('open','')
   await expect(page.locator('#productTable tbody')).toContainText('80.00')

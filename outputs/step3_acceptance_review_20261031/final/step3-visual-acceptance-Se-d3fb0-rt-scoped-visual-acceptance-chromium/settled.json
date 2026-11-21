@@ -1,0 +1,206 @@
+[
+  {
+    "id": "overview",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "revenue",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "products",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "territory",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "forecast",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "inventory",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "data",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "sales-data",
+    "width": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          [
+            "tr:nth-child(1) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(2) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(3) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(4) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(5) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(6) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(7) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(8) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ],
+          [
+            "tr:nth-child(9) > td:nth-child(9) > .sales-quality.sales-quality-warning"
+          ]
+        ]
+      }
+    ],
+    "documentWidth": 1440
+  },
+  {
+    "id": "weather-validation",
+    "width": 1440,
+    "violations": [],
+    "documentWidth": 1440
+  },
+  {
+    "id": "overview",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "revenue",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "products",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "territory",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "forecast",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "inventory",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "data",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "sales-data",
+    "width": 824,
+    "violations": [],
+    "documentWidth": 824
+  },
+  {
+    "id": "weather-validation",
+    "width": 824,
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "nodes": [
+          [
+            "section[aria-labelledby=\"weatherEffectTitle\"] > .uploaded-data-table-wrap"
+          ]
+        ]
+      }
+    ],
+    "documentWidth": 824
+  },
+  {
+    "id": "overview",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "revenue",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "products",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "territory",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "forecast",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "inventory",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "data",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "sales-data",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  },
+  {
+    "id": "weather-validation",
+    "width": 390,
+    "violations": [],
+    "documentWidth": 390
+  }
+]

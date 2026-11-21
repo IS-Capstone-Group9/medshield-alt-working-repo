@@ -1,0 +1,31 @@
+{
+  "scope": "New analytical-improvement programme from this registration onward; historical inventory not asserted complete",
+  "new_recipe_total": 1,
+  "new_evaluation_cell_total": 4,
+  "fitted_model_total": 0,
+  "entries": [
+    {
+      "experiment_id": "PD0-PD2-itemized-stable-totals-v1",
+      "registration_sha256": "94a32168a6bf0dbbbbd5c7b19788246e56aa9a7ec78fab39f7869812c81c319b",
+      "results_sha256": "5fdffd5beda63663bd0863a0d090d44dccee74280aacf1fba001404b18558dcb",
+      "candidate_recipe": "half_growth_0.5_previous_equal_window",
+      "candidate_cells": [
+        "BATANGAS_total_6",
+        "BATANGAS_total_12",
+        "QUEZON_total_6",
+        "QUEZON_total_12"
+      ],
+      "new_recipes": 1,
+      "evaluated_cells": 4,
+      "fitted_models": 0,
+      "retrospective_rule_passes": 0,
+      "outcome": "Stop: no registered cell passed; references retained"
+    }
+  ],
+  "historical_receipts": [
+    "outputs/model_accuracy_run_20261106/README.md",
+    "docs/REFINED_OBJECTIVE_EXPERIMENT_REGISTER.md"
+  ],
+  "historical_complete_attempt_count": null,
+  "publication_approved": false
+}

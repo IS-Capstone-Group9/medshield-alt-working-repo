@@ -1,0 +1,13 @@
+{
+  "status": "PASS_INDEPENDENT_FINAL_CAPTURE",
+  "checks": 11283,
+  "historical_csv_downloads": 18,
+  "area_groups": 1032,
+  "stl_components": 195,
+  "abc_groups": 40,
+  "tournament_groups": 198,
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "numerical_tolerance": "Financial/STL1e-6;ABC1e-12;forecast max1e-7 or relative1e-12",
+  "new_tests_or_fits": false
+}

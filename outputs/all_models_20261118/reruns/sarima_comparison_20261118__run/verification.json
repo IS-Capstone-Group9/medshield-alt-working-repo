@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "checks": [
+    "input SHA/Decimal conservation",
+    "protocol/code identity",
+    "missing periods preserved",
+    "all origin-local training hashes and references",
+    "independent Decimal metrics",
+    "independent paired bootstrap",
+    "original score replay"
+  ],
+  "points": 57,
+  "legacy_wape_pct": {
+    "development": 3157497364196.319,
+    "retrospective": 35.929587393785255
+  },
+  "legacy_peak_prediction_php": 1.0182877920945482e+18,
+  "safer_converged": 57,
+  "safer_warning_fits": 24,
+  "safer_warning_fits_by_stage": {
+    "development": 23,
+    "retrospective": 1
+  },
+  "payload_sha256": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f"
+}

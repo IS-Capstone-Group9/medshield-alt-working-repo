@@ -1,0 +1,15 @@
+flowchart TB
+  UI[Next.js dashboard] --> GW[Express gateway]
+  GW --> SB[(Supabase: Auth, roles, audit)]
+  GW --> BIND[Release binding]
+  BIND --> PIN[(Pinned Gold Delta 0 - rollback target)]
+  BIND -. PROPOSED .-> WH[(Warehouse release via pointer)]
+  GW -. PROPOSED .-> COV[(PROPOSED: period coverage register in Databricks)]
+  GW -. PROPOSED .-> DEC[(PROPOSED: decision log in Supabase audit domain)]
+  INTAKE[Controlled intake Jobs] --> WH
+  INTAKE -. PROPOSED revert mode .-> WH
+  OUT[DEFERRED: outcome records via controlled intake] -. DEFERRED .-> WH
+  PY[Offline Python] --> CAND[(Model candidate tables)] --> REL[(Model release manifest + pointer)] --> GW
+  EXT[External Silver/Gold] -. PROPOSED as-of and readiness registry .-> GW
+  classDef proposed stroke-dasharray: 5 5,fill:#fff7e0,stroke:#b7791f
+  class COV,DEC,OUT proposed

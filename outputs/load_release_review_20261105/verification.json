@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-11-05T09:50:08.011394+00:00",
+  "status": "PASS_LOCAL_ENVELOPE_AND_COMPOSE_CONFIG",
+  "release_status": "NOT_READY_FOR_HOSTED_RELEASE",
+  "primary_role": "QA Engineer",
+  "supporting_responsibilities": "DevOps/security performed sequentially; self-review",
+  "fresh_catalog_reads_passed": 32,
+  "fresh_mixed_reads_passed": 6,
+  "client_workers": 4,
+  "test_identities": 1,
+  "catalog_rounds": 8,
+  "cold_ms": [
+    64269,
+    68391,
+    66661,
+    70098
+  ],
+  "warm_ms": {
+    "min": 2087,
+    "median": 5341.5,
+    "max": 8186
+  },
+  "anonymous_status": 401,
+  "compose_profile_checks": "PASS",
+  "runtime_source_files_unchanged": 81,
+  "gateway_tests": "Inherited preceding 150-test execution, not rerun; no gateway runtime changes this turn",
+  "container_build": "PASS_LOCAL_IMAGES",
+  "hosted_target": "NOT_IDENTIFIED_BY_REPOSITORY_CONTRACT",
+  "deployment": false,
+  "limits": [
+    "Local finite test envelope, not agreed production SLA or distinct-role capacity",
+    "Local Docker images and three flows verified; Compose orchestration, hosted auth/CORS/proxy and rollback not verified",
+    "Full 43-case browser suite was not rerun this turn; three image-backed flows were run",
+    "No model accuracy change, data approval, client acceptance or operational pilot"
+  ],
+  "changed_file_sha256": {
+    "docker-compose.yml": "1fee6276320e9592ea654849b5593099680bd59cf8a02cce462a3cb12da5b258",
+    ".env.example": "82d3591f8c2b06057339a8ac1f4eb5b9db5265d986fa78b4159195caaef24c76",
+    "backend/.dockerignore": "adbbf89cd2fd3716c78ccfa7f67ad66b335bcc10827c692a8aa52e9eb223d4ed",
+    "frontend/.dockerignore": "fb8ea1925b87dc3490f967bcbfdfa1e2f06c5ddb7aec2bf8454877d2564a8e0b"
+  },
+  "git_head": "67fd558676db0eab7b35e9674a8ca1a63824fdf8",
+  "working_tree": "Dirty; unrelated edits preserved",
+  "container_browser_cases_passed": 3,
+  "image_checks": {
+    "status": "PASS_IMAGE_ENV_FILE_EXCLUSION",
+    "images": [
+      {
+        "tag": "medshield-backend:qa-20261105-http",
+        "image_id": "sha256:bec00feef237638c7c778e85222267711d0b0a7c64a8e7981925b7d2b298fd9e",
+        "node": "v22.23.4",
+        "envFilesAbsent": true
+      },
+      {
+        "tag": "medshield-frontend:qa-20261105-profile",
+        "image_id": "sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787",
+        "node": "v22.23.4",
+        "envFilesAbsent": true
+      }
+    ]
+  },
+  "container_health": {
+    "checked_at": "2026-11-05T09:39:20.117Z",
+    "health_status": 200,
+    "source": "databricks",
+    "auth_mode": "supabase-auth-jwt",
+    "anonymous_status": 401,
+    "node_env": "production (explicit container setting)",
+    "container": "medshield-qa-gateway-20261105-http"
+  },
+  "docker_engine_started_for_verification": true
+}

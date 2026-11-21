@@ -20,6 +20,7 @@ import { installMcdaSensitivity, renderMcdaSensitivity } from './dashboard-mcda'
 import type { User } from '@/lib/auth-tokens'
 import { installSalesScopeControl, updateSalesScopeStatus } from './sales-scope-control'
 import { installSourceRecheck } from './source-recheck'
+import { installDashboardNavigation } from './dashboard-navigation'
 
 const DASHBOARD_PAGE_META = {
   overview: ['Recorded sales overview', 'Sales, profit and coverage'],
@@ -101,25 +102,7 @@ export function installDashboardEnhancements(
   root.dataset.enhancementsInstalled = 'true'
   installSalesScopeControl(root,activeListeners,user)
   installSourceRecheck(root, activeListeners)
-  if (['admin', 'analyst'].includes(user?.role.toLowerCase() ?? '')) {
-    const nav = root.querySelector('.sidebar .nav')
-    if (nav && !nav.querySelector('[data-itemized-preview-link]')) {
-      const link = document.createElement('a')
-      link.href = '/itemized-preview'
-      link.className = 'nav-item'
-      link.setAttribute('aria-label', 'Itemized sales preview')
-      link.title = 'Itemized sales preview'
-      const icon = root.querySelector('#salesDataNavItem .nav-icon')?.cloneNode(true)
-      if (icon) link.append(icon)
-      const label = document.createElement('span')
-      label.className = 'nav-label'
-      label.textContent = 'Itemized sales preview'
-      link.append(label)
-      link.dataset.itemizedPreviewLink = 'true'
-      Object.assign(link.style, {marginTop: '12px', textDecoration: 'none', borderTop: '1px solid #334155'})
-      nav.append(link)
-    }
-  }
+  installDashboardNavigation(root, activeListeners, user)
   ;(window as any).__medshieldAuditInstalled = true
 
   installCommonInteractions(root, activeListeners)

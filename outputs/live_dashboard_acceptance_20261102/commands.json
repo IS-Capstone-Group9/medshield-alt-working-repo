@@ -1,0 +1,103 @@
+{
+  "recorded_at": "2026-11-02T20:30:43.893222+08:00",
+  "cwd": "frontend",
+  "runner": "node node_modules/@playwright/test/cli.js test e2e/<spec> --workers=1 --trace=off --output=<fresh packet destination>",
+  "runs": [
+    {
+      "log": "browser-smoke.log",
+      "passed": 1,
+      "failed": 0,
+      "selection": "step3-visual-acceptance.spec.ts --grep Financial scope selector",
+      "exit_code": 0
+    },
+    {
+      "log": "accessibility.log",
+      "passed": 2,
+      "failed": 3,
+      "selection": "initial step3-accessibility-live.spec.ts",
+      "exit_code": 1
+    },
+    {
+      "log": "accessibility-repaired.log",
+      "passed": 5,
+      "failed": 0,
+      "selection": "step3-accessibility-live.spec.ts after UI fixes",
+      "exit_code": 0
+    },
+    {
+      "log": "parity.log",
+      "passed": 1,
+      "failed": 1,
+      "selection": "initial two-case system-first-live.spec.ts",
+      "exit_code": 1
+    },
+    {
+      "log": "parity-repaired.log",
+      "passed": 2,
+      "failed": 1,
+      "selection": "three-case parity; ABC wait timed out",
+      "exit_code": 1
+    },
+    {
+      "log": "native-diagnostic.log",
+      "passed": 1,
+      "failed": 0,
+      "selection": "system-first-live.spec.ts --grep product, area",
+      "exit_code": 0
+    },
+    {
+      "log": "parity-final.log",
+      "passed": 3,
+      "failed": 0,
+      "selection": "strengthened three-case system-first-live.spec.ts",
+      "exit_code": 0
+    },
+    {
+      "log": "partial-year.log",
+      "passed": 1,
+      "failed": 0,
+      "selection": "system-first-live.spec.ts --grep partial-year",
+      "exit_code": 0
+    },
+    {
+      "log": "overview-forecast.log",
+      "passed": 1,
+      "failed": 0,
+      "selection": "system-first-live.spec.ts --grep Overview forecast refresh",
+      "exit_code": 0
+    },
+    {
+      "log": "diagnostic-ledger.log",
+      "passed": 1,
+      "failed": 0,
+      "selection": "system-first-live.spec.ts --grep diagnostic margin export",
+      "exit_code": 0
+    },
+    {
+      "log": "settled-visual.log",
+      "passed": 1,
+      "failed": 1,
+      "selection": "step3-visual-acceptance.spec.ts --grep Settled nine-page|Ledger summary",
+      "exit_code": 1
+    },
+    {
+      "log": "settled-final.log",
+      "passed": 1,
+      "failed": 0,
+      "selection": "step3-visual-acceptance.spec.ts --grep Settled nine-page after animation wait",
+      "exit_code": 0
+    }
+  ],
+  "distinct_current_passed_cases": 14,
+  "final_types": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exit_code": 0,
+    "log": "frontend-types-final.log"
+  },
+  "frontend_lint": {
+    "command": "npm run lint",
+    "exit_code": 0,
+    "log": "frontend-lint.log"
+  },
+  "limitations": "Local authenticated current development services; not production build/all-role/hosted release or human acceptance."
+}

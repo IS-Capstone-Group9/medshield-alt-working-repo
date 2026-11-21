@@ -1,0 +1,8 @@
+{
+  "started": "Calculating allocation scenario from the entered assumptions…",
+  "invalidated": {
+    "ack": false,
+    "disabled": true,
+    "status": "Inputs changed. Calculate the scenario again to refresh allocations."
+  }
+}

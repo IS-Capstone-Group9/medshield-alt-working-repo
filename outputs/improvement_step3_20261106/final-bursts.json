@@ -1,0 +1,32 @@
+[
+  {
+    "round": 1,
+    "elapsed_ms": 14045,
+    "successful": 8,
+    "routes": 8
+  },
+  {
+    "round": 2,
+    "elapsed_ms": 10775,
+    "successful": 8,
+    "routes": 8
+  },
+  {
+    "round": 3,
+    "elapsed_ms": 13190,
+    "successful": 8,
+    "routes": 8
+  },
+  {
+    "round": 4,
+    "elapsed_ms": 10297,
+    "successful": 8,
+    "routes": 8
+  },
+  {
+    "round": 5,
+    "elapsed_ms": 12123,
+    "successful": 8,
+    "routes": 8
+  }
+]

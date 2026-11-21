@@ -1,0 +1,22 @@
+{
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "preexisting_dirty_files_captured": [
+    {
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "sha256": "22d527db21509309bf4efdc4bcba12b89278178ddfc5783ddc6f9af209ae3144",
+      "before_copy": "outputs\\tab_analytics_and_paper_20261102\\baseline\\use-dashboard-runtime.ts"
+    },
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "26076f453b9d0d8a7eebd1650529a086e0c0dd10c47d6894ea266b57eebf9a81",
+      "before_copy": "outputs\\tab_analytics_and_paper_20261102\\baseline\\descriptive-products-runtime.ts"
+    },
+    {
+      "path": "docs\\DOCUMENTATION_INDEX.md",
+      "sha256": "06d4ea0e9688d3d08d6165fa60f167dd1787dd10bdd24bc211d1cc8b6920d5a6",
+      "before_copy": "outputs\\tab_analytics_and_paper_20261102\\baseline\\DOCUMENTATION_INDEX.md"
+    }
+  ],
+  "services": "Detailed process inspection interrupted; no service restarts/builds will be used. Isolated browser fixtures planned.",
+  "scope": "Presentation and proposed Chapter1\u20135 alignment only; no data/model/source release change."
+}

@@ -1,0 +1,75 @@
+{
+  "status": "PASS_CONNECTED_BUPIRIGHT_UNIT_RESEARCH",
+  "backend_tests_passed": 29,
+  "new_backend_tests": 9,
+  "prior_backend_regressions": 20,
+  "backend_source_types": "pass",
+  "backend_script_types": "pass",
+  "frontend_types": "pass",
+  "scoped_frontend_lint": "pass",
+  "canonical_links_checked": 6,
+  "scoped_whitespace": "pass",
+  "verification_note": "Initial file-wide whitespace scan encountered pre-existing hook whitespace; preserved unrelated code and used changed-line git diff checks plus new-file scans.",
+  "live": {
+    "status": "PASS_LIVE_UNIT_RESEARCH_READER",
+    "checked_at": "2026-10-27T08:13:49.139Z",
+    "candidate": {
+      "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+      "artifactSha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+      "storageId": "unit_baseline_3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4"
+    },
+    "points": 40,
+    "metric_groups": 8,
+    "channel": "HOSPITAL",
+    "unit": "ampoules",
+    "research_display_authorized": true,
+    "operational_forecasting_approved": false,
+    "runtime": {
+      "health": 200,
+      "unauthenticated_route": 401,
+      "frontend": 200
+    },
+    "warehouse_writes": 0,
+    "visual_browser_review": "unverified"
+  },
+  "frontend": {
+    "status": "PASS_COMPILED_UNIT_RESEARCH_UI",
+    "cases_compared": 40,
+    "lead_views": 2,
+    "csv_exports": 2,
+    "invalid_contract_cases": 7,
+    "checks": [
+      "channel/unit/approval labels",
+      "all metrics and exact table/CSV populations",
+      "no future option",
+      "loading and failure clear stale data",
+      "safe contract rejection and recovery",
+      "disposal race"
+    ],
+    "requests": 5,
+    "visual_responsive_browser_review": "unverified; isolated DOM models only"
+  },
+  "staging": {
+    "new_candidate_row_inserted": true,
+    "identical_verify_inserted": false
+  },
+  "prior_ui_regressions": {
+    "fixed_cases": 441,
+    "rolling_cases": 882
+  },
+  "code_sha256": {
+    "backend/src/unitBaselineResearch.ts": "e96f911caf08a1ca038a4bf6f3f1975961070d1159cfa716845da47a73e947da",
+    "backend/src/server.ts": "1599baf712db630628572f1708afa6eabad3408650c3355510f7c09bbb880311",
+    "backend/scripts/stage-unit-research.ts": "9f7c9af081d84cbb9cfb7ad3b840aff241baddb91e9408e5e2e79606352f86d3",
+    "backend/scripts/verify-unit-research.ts": "98e57d7c0b6e7791ab49ee3c9cfd42b223e51ef48d3ec878d34dd74af7b98105",
+    "backend/tests/unitBaselineResearch.test.ts": "632accfb4d3522270dfca8531ffde0df3c91ced55e721a8a89369e63107c88ca",
+    "frontend/services/api/unit-research-panel.ts": "3dcdd1bcb7080785d8443dadf54b8657bc1cf8b269bb4497f120610af84cc44c",
+    "frontend/hooks/use-dashboard-runtime.ts": "8c790568bc81659e7c6408176c7a9fafdd9a3c68be667fee15747845c5318775",
+    "frontend/e2e/unit-research-contracts.cjs": "bbe141259c068bd530a86dd6d3da4e9fb4c6536c3ede1800dc937131af8af8d8"
+  },
+  "signed_in_visual_responsive_review": "unverified",
+  "operational_forecasting_approved": false,
+  "learned_models_trained": 0,
+  "source_tables_modified": false,
+  "model_pointer_modified": false
+}

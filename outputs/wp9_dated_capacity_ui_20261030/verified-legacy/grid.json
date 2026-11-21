@@ -1,0 +1,4124 @@
+[
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 0,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 0,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 0,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 3,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 3,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 3,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 3,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 2,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 2,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 2,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 2,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 5,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 5,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 5,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 5,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 7,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 7,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 7,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 7,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 10,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 10,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 10,
+          "protected_reserve": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 10,
+          "released_unexpired_units": 0,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 0,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 1,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 1,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 1,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 1,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 4,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 4,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 4,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 4,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 3,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 3,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 3,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 3,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 6,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 6,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 6,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 6,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 8,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 8,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 8,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 8,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 11,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 11,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 11,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 11,
+          "released_unexpired_units": 1,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 0,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 1,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 50,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 50,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 50,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 50,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 53,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 53,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 53,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 53,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 0,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 52,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 52,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 52,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 52,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 55,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 55,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 55,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 55,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 2,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 2,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 57,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 57,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 57,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 57,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 0,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 0,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 60,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": []
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 60,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 0,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  },
+  {
+    "input": {
+      "schema_version": 1,
+      "classification": "entered_unverified_operating_snapshot",
+      "as_of": "2026-10-29",
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "stock_total": 60,
+          "protected_reserve": 1,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released"
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined"
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01"
+            }
+          ]
+        }
+      ]
+    },
+    "review": {
+      "status": "STRUCTURALLY_VALID_UNVERIFIED_OPERATING_SNAPSHOT",
+      "policy": "dated_supply_snapshot_review_v1",
+      "as_of": "2026-10-29",
+      "reviewed_on": "2026-10-29",
+      "snapshot_age_days": 0,
+      "input_reference": "Synthetic QA ledger",
+      "checksum": "test-source",
+      "scope": {
+        "sector": "All",
+        "territory": "all"
+      },
+      "products": [
+        {
+          "product": "Synthetic A",
+          "unit_label": "entered units",
+          "declared_stock_units": 60,
+          "released_unexpired_units": 50,
+          "expired_as_of_units": 3,
+          "held_unexpired_units": 7,
+          "protected_reserve_units": 1,
+          "available_after_reserve_units": 49,
+          "entered_expected_receipt_units": 11,
+          "batches": [
+            {
+              "batch_id": "released",
+              "units": 50,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-11-01",
+              "disposition": "released",
+              "eligible_as_of": true
+            },
+            {
+              "batch_id": "expired",
+              "units": 3,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-10-29",
+              "disposition": "released",
+              "eligible_as_of": false
+            },
+            {
+              "batch_id": "held",
+              "units": 7,
+              "received_on": "2026-10-01",
+              "expires_on": "2026-12-01",
+              "disposition": "quarantined",
+              "eligible_as_of": false
+            }
+          ],
+          "receipts": [
+            {
+              "receipt_id": "R1",
+              "units": 11,
+              "expected_on": "2026-10-30",
+              "expires_on": "2027-01-01",
+              "arrival_status": "entered_expected_not_confirmed"
+            }
+          ],
+          "mismatches": [],
+          "timeline": null,
+          "purchase_comparison": null
+        }
+      ],
+      "purchase_capacity_constraint": null,
+      "source_documents_verified": false,
+      "unit_mapping_approved": false,
+      "procurement_execution_approved": false,
+      "expiry_outcome_measured": false,
+      "planning_values_changed": false
+    }
+  }
+]

@@ -1,0 +1,45 @@
+TAP version 13
+# Subtest: strict scope parsing and contract role authorization precede provider access
+ok 1 - strict scope parsing and contract role authorization precede provider access
+  ---
+  duration_ms: 5.0264
+  ...
+# Subtest: concurrent users and nested itemized product readers never share mutable financial selection
+ok 2 - concurrent users and nested itemized product readers never share mutable financial selection
+  ---
+  duration_ms: 2.9362
+  ...
+# Subtest: typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+ok 3 - typed SQL relations retain both grains, immutable versions, signed eligibility and unavailable units
+  ---
+  duration_ms: 1.0063
+  ...
+# Subtest: contract dimension/search filters fail explicitly before SQL reads
+ok 4 - contract dimension/search filters fail explicitly before SQL reads
+  ---
+  duration_ms: 1.882
+  ...
+# Subtest: combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+ok 5 - combined relation validates both immutable partitions, key uniqueness and exact decimal conservation
+  ---
+  duration_ms: 49.7858
+  ...
+# Subtest: snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+ok 6 - snapshot cache and in-flight loads are keyed by scope; failed load is evicted
+  ---
+  duration_ms: 269.1953
+  ...
+# Subtest: actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+ok 7 - actual financial route handlers enforce auth/role, preserve filters and expose no partial fallback
+  ---
+  duration_ms: 548.753
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4161.8784

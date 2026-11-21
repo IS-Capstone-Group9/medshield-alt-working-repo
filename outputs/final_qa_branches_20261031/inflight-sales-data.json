@@ -1,0 +1,15 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "Source and validationNo reconciliation differences"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "solid",
+      "tables": 0
+    }
+  }
+]

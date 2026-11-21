@@ -1,0 +1,64 @@
+{
+  "warehouse_release": "5df98130b9ec13ef",
+  "approved_mapping": [
+    [
+      "REGION IV-A (CALABARZON)",
+      "BATANGAS",
+      "PH-PROVINCE-BATANGAS"
+    ],
+    [
+      "REGION IV-A (CALABARZON)",
+      "CAVITE",
+      "PH-PROVINCE-CAVITE"
+    ],
+    [
+      "REGION IV-A (CALABARZON)",
+      "LAGUNA",
+      "PH-PROVINCE-LAGUNA"
+    ],
+    [
+      "REGION IV-A (CALABARZON)",
+      "QUEZON",
+      "PH-PROVINCE-QUEZON"
+    ],
+    [
+      "REGION V (BICOL REGION)",
+      "CAMARINES NORTE",
+      "PH-PROVINCE-CAMARINES-NORTE"
+    ],
+    [
+      "REGION V (BICOL REGION)",
+      "CAMARINES SUR",
+      "PH-PROVINCE-CAMARINES-SUR"
+    ],
+    [
+      "MIMAROPA REGION",
+      "MARINDUQUE",
+      "PH-PROVINCE-MARINDUQUE"
+    ],
+    [
+      "REGION IV-B (MIMAROPA)",
+      "MARINDUQUE",
+      "PH-PROVINCE-MARINDUQUE"
+    ]
+  ],
+  "extracted_at": "2026-11-18T04:33:35.635Z",
+  "files": {
+    "rsi": [
+      420,
+      "3ca9e443138e0bcfe660e51e9dd7fcfcd50f5a13e7a1485ec7bd5ea75db23384"
+    ],
+    "rain": [
+      383,
+      "1897e74392d2043adbb737ffc8c57ee77ec34cdbeaaf3368360feddcdce12a21"
+    ],
+    "cases": [
+      1942,
+      "589825384b2a63998c25c27d87dbe8db62132bcb4b0aa2e5da179d91aa8f260c"
+    ],
+    "population": [
+      80,
+      "793ffed3475dd370d5f2a89eebce4f13be832dfc9bc2b7bbd9e5bd1f03d5529b"
+    ]
+  }
+}

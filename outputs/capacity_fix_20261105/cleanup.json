@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-05T08:30:34.114Z",
+  "ports": [
+    {
+      "port": 3000,
+      "available": true
+    },
+    {
+      "port": 5000,
+      "available": true
+    }
+  ]
+}

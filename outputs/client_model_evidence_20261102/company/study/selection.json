@@ -1,0 +1,11 @@
+{
+  "selected_interval": "mean6_symmetric_absolute24",
+  "candidate_passed_development_guard": false,
+  "guard": "at least5% lower mean80% interval score;coverage>=80% and no worse than reference;complete same-case cohort",
+  "point_model_unchanged": "mean_6",
+  "point_accuracy_improved": false,
+  "stage": "development",
+  "later_results_used": false,
+  "publication_approved": false,
+  "coverage_guaranteed": false
+}

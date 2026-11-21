@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-02T11:51:40.766Z",
+  "status": "PASS_PINNED_ORIGINAL_RETENTION",
+  "changed": true,
+  "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "source_version": 0,
+  "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+  "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+  "before": {
+    "history": [
+      {
+        "version": "2",
+        "timestamp": "2026-10-30T12:11:36.000Z",
+        "operation": "COMPUTE STATS"
+      },
+      {
+        "version": "1",
+        "timestamp": "2026-10-30T12:11:23.000Z",
+        "operation": "SET TBLPROPERTIES"
+      },
+      {
+        "version": "0",
+        "timestamp": "2026-10-26T11:40:49.000Z",
+        "operation": "CREATE TABLE AS SELECT"
+      }
+    ],
+    "properties": []
+  },
+  "after": {
+    "history": [
+      {
+        "version": "3",
+        "timestamp": "2026-11-02T12:54:54.000Z",
+        "operation": "SET TBLPROPERTIES"
+      },
+      {
+        "version": "2",
+        "timestamp": "2026-10-30T12:11:36.000Z",
+        "operation": "COMPUTE STATS"
+      },
+      {
+        "version": "1",
+        "timestamp": "2026-10-30T12:11:23.000Z",
+        "operation": "SET TBLPROPERTIES"
+      },
+      {
+        "version": "0",
+        "timestamp": "2026-10-26T11:40:49.000Z",
+        "operation": "CREATE TABLE AS SELECT"
+      }
+    ],
+    "properties": [
+      {
+        "key": "delta.deletedFileRetentionDuration",
+        "value": "interval 365 days"
+      },
+      {
+        "key": "delta.logRetentionDuration",
+        "value": "interval 365 days"
+      }
+    ]
+  },
+  "plan_sha256": "a295566cf407435ab00f0a4375db81b42d800087b93c9177997ed4e2f0dfa7b8",
+  "retained_days": 365,
+  "publication_changed": false,
+  "analytical_data_changed": false
+}

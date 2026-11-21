@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-01T13:42:31.487Z",
+  "checks": [
+    {
+      "name": "health",
+      "http_status": 200
+    },
+    {
+      "name": "anonymous_source_recheck",
+      "http_status": 401
+    }
+  ]
+}

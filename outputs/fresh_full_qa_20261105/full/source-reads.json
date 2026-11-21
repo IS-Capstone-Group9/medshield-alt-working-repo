@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-05T08:36:44.948Z",
+  "reads": [
+    {
+      "route": "delivery-area-review",
+      "status": 200,
+      "timing": "app;dur=6328.666, warehouse;dur=6036.111, queue;dur=3.240, statements;desc=\"3\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"1\""
+    },
+    {
+      "route": "delivery-area-stl",
+      "status": 200,
+      "timing": "app;dur=10245.951, warehouse;dur=15139.232, queue;dur=4.351, statements;desc=\"10\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\""
+    },
+    {
+      "route": "abc-research",
+      "status": 200,
+      "timing": "app;dur=29136.436, warehouse;dur=34891.863, queue;dur=1.149, statements;desc=\"8\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\""
+    },
+    {
+      "route": "tournament-research",
+      "status": 200,
+      "timing": "app;dur=8123.545, warehouse;dur=10090.657, queue;dur=1.168, statements;desc=\"7\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\""
+    }
+  ],
+  "anonymous_research_status": 401
+}

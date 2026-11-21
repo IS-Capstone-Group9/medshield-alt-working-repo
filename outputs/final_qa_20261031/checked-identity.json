@@ -1,0 +1,28 @@
+{
+  "time": "2026-10-31T09:50:03.334090+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "changed_source_hashes": {
+    "frontend/hooks/use-dashboard-runtime.ts": "9e3cc7ee722b3a8fb23fb32f80c672abf64fff0a27c69c25377d4ed9e15b1f81",
+    "frontend/services/api/dashboard-engine.ts": "0b6d6bdc825797c3cc41d986bd7d46874c40b788d1d6a93f607d6bdcc271b145",
+    "frontend/services/api/dashboard-interactions.ts": "04877a2842b67ef431699f52f51fab5972fe1176822cee82f9d3c2858003198b",
+    "frontend/services/api/prescriptive-planning-runtime.ts": "aa205bd6c4596888bf7f93700331cfb76dd89007e1d70b38e57b5a2dca190c62",
+    "docs/CURRENT_STATE.md": "17cb2b04c3c0995b3bdaa4968f1b88a975ae3f3462f99d732a98957f5e92ccb2",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "d8defcb01d10b01319ebe5e542153ab5309457feedbc8236cfb9ca57204a2d79",
+    "docs/TESTING.md": "387ed9e5815cea34a32b9dcf176058a63114e0fa0993ad00635ef9786248cbe5",
+    "docs/DEPLOYMENT.md": "41282c997491662c239230ccf9b9f121a1b151f1928c154212f63be2dbff6e9b",
+    "frontend/services/api/dashboard-help.ts": "63712b5287019a62816f8d1398eb9fd4edbe3ed52f31f896bdf6c4101d197d60",
+    "frontend/e2e/dashboard-help-contracts.cjs": "ed158c15c817225e11b99dfae2fc3f56341d1ba7374e2ffcef1a2b5ae95955fa",
+    "frontend/e2e/dashboard-runtime-lifecycle.cjs": "103e258a2d9b1b8b9d48aecff21ca87c5036c36f91c91ee15329044b79a5757d",
+    "frontend/services/api/dashboard-navigation-runtime.ts": "64cca7d90f4c83f3cb7616d730ece208a1e7fea96550ce74d4ed592e067fc9e6",
+    "frontend/e2e/dashboard-navigation-contracts.cjs": "870726f7ac7e27c79f059c6cb5201751db6a9bcca2f53aebc7608493099bc706"
+  },
+  "patch": "tracked-current-vs-head.patch",
+  "patch_scope": "Full checked tracked files vs HEAD includes retained user changes; startup.json binds initial dirty state. This turn additions/repairs enumerated in README. New files included separately by source hashes.",
+  "protected_paths_unchanged": {
+    "backend/tests/originalItemizedSource.test.ts": true
+  },
+  "role_sessions": "User clarified only one Admin user/session exists; no other real role created or checked.",
+  "hosted_prerequisites": "No approved target/release IDs/operator/recovery supplied.",
+  "original_workspace": "Never written. No commit/push/publication/model/source/role change.",
+  "isolated_snapshot_limit": "Isolated current/prior/reapply snapshots predate final tablet-navigation patch; full final-source rollback unverified."
+}

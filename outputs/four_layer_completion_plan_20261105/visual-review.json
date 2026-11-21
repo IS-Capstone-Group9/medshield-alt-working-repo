@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-05T14:37:19.159737+08:00",
+  "status": "PASS_REVIEWED_CAPTURES",
+  "scope": "Self-review of current compiled panel in a captured-response Chromium replay with actual Chart.js and global design styles",
+  "captures": [
+    {
+      "path": "outputs/four_layer_completion_plan_20261105/verified-browser/tournament-opening-company-188f0-dow-export-aligned-at-390px-chromium/tournament-390.png",
+      "observation": "Readable one-line dates and amounts, horizontally scrollable focusable table at 390px, wrapped controls and provenance. Desktop table retains every column. Audit view selected by keyboard before capture; default development was separately asserted."
+    },
+    {
+      "path": "outputs/four_layer_completion_plan_20261105/verified-browser/tournament-opening-company-aed7d-ow-export-aligned-at-1440px-chromium/tournament-1440.png",
+      "observation": "Readable one-line dates and amounts, horizontally scrollable focusable table at 390px, wrapped controls and provenance. Desktop table retains every column. Audit view selected by keyboard before capture; default development was separately asserted."
+    }
+  ],
+  "limits": "Two selected replay captures, not a hosted/production build, native AT or actual client acceptance."
+}

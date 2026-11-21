@@ -1,0 +1,186 @@
+{
+  "status": "PASS_LOCAL_EVIDENCE_LINKS",
+  "links": 36,
+  "checks": [
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "PLAN.md",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "initial-context.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "final-manifest.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "link-check.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "filters/README.md",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "filters/README.md",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "filters/source-reconciliation.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/backend-contracts.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "models/README.md",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "planning/README.md",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/browser-retry.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/navigation.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/lifecycle.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/frontend-types.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/backend-types.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/frontend-lint.log",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/live-source-probe.cjs",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/live-source-status.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "integration/live-source-first-attempt.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\README.md",
+      "target": "filters/financial-compiled.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\models\\README.md",
+      "target": "forecast_series_model_lead_matrix.csv",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\models\\README.md",
+      "target": "abc_comparative_matrix.csv",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\models\\README.md",
+      "target": "build_report.py",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\models\\README.md",
+      "target": "verification.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "build-casebook.cjs",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "casebook.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "casebook.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "method-tests.txt",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "casebook.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "casebook.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "capacity-ui/results.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "dated-ui/results.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "commands.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "casebook.json",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "casebook.csv",
+      "exists": true
+    },
+    {
+      "document": "outputs\\system_first_20261102\\planning\\README.md",
+      "target": "parity.json",
+      "exists": true
+    }
+  ]
+}

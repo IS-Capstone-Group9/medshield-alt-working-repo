@@ -1,0 +1,456 @@
+{
+  "evidence": "exploratory retrospective; no operational approval",
+  "source_identity": {
+    "gold_dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "delta_version": 0,
+    "series": "QUEZON"
+  },
+  "input_sha256": {
+    "data/PAGASA 2017-2024/2017-2020/Tayabas Daily Data.csv": "a1e8c1c75c7a9a5b64a7789a5c1004a82cfd3415ffb546a9cd0cb90501436b87",
+    "data/PAGASA 2017-2024/2021-2024/Tayabas Daily Data.csv": "0e6375072849c075569a6ffd860add7a96fe19da59d744b4d454a012c3a8201a",
+    "datasources/raw/pagasa/PAR_0km_2021_2024.xlsx": "2cefa0bfc7cb5dcd36beac8efb469c64f7182dc9d79b4ab73f42df5daf7ea0d3",
+    "outputs/model_scorecard_20261107/live-gold.json": "98052fbba16a5ad9f83c095cb3452ffc06d8cbb79aa95db932f00e3032dec86a"
+  },
+  "runner_sha256": "3560619211349ad307d156c456cecf474266cf60e48127b368ac05351d0d16ea",
+  "calibration_days_observed": 1461,
+  "evaluation_days_observed": 1461,
+  "calendar_month_rain_p95_mm": {
+    "1": "42.7",
+    "2": "17.5",
+    "3": "7.5",
+    "4": "15.5",
+    "5": "36",
+    "6": "32",
+    "7": "36.5",
+    "8": "32.5",
+    "9": "38.5",
+    "10": "97.6",
+    "11": "59.7",
+    "12": "91.6"
+  },
+  "par_records": 60,
+  "primary": {
+    "tp": 6,
+    "fp": 9,
+    "fn": 5,
+    "tn": 24,
+    "precision": 0.4,
+    "base_rate": 0.25,
+    "recall": 0.5454545454545454,
+    "false_alarm_rate": 0.2727272727272727,
+    "lift": 1.6,
+    "p_value": 0.375,
+    "permutations": 24,
+    "supported": false
+  },
+  "comparison_rules": {
+    "rain_only_rule": {
+      "tp": 11,
+      "fp": 26,
+      "fn": 0,
+      "tn": 7,
+      "precision": 0.2972972972972973,
+      "base_rate": 0.25,
+      "recall": 1.0,
+      "false_alarm_rate": 0.7878787878787878,
+      "lift": 1.1891891891891893
+    },
+    "par_only_rule": {
+      "tp": 8,
+      "fp": 22,
+      "fn": 3,
+      "tn": 11,
+      "precision": 0.26666666666666666,
+      "base_rate": 0.25,
+      "recall": 0.7272727272727273,
+      "false_alarm_rate": 0.6666666666666666,
+      "lift": 1.0666666666666667
+    }
+  },
+  "cases": [
+    {
+      "origin": "2021-01",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": null,
+      "excluded": "12-calendar-month baseline incomplete"
+    },
+    {
+      "origin": "2021-02",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": null,
+      "excluded": "12-calendar-month baseline incomplete"
+    },
+    {
+      "origin": "2021-03",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": null,
+      "excluded": "12-calendar-month baseline incomplete"
+    },
+    {
+      "origin": "2021-04",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": null,
+      "excluded": "12-calendar-month baseline incomplete"
+    },
+    {
+      "origin": "2021-05",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2021-06",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2021-07",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2021-08",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2021-09",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2021-10",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2021-11",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2021-12",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-01",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2022-02",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-03",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-04",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-05",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2022-06",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-07",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-08",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-09",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-10",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2022-11",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2022-12",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-01",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-02",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2023-03",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-04",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2023-05",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2023-06",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-07",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-08",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-09",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    },
+    {
+      "origin": "2023-10",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-11",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2023-12",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-01",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-02",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-03",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-04",
+      "rain_and_par": false,
+      "rain_only_rule": false,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-05",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-06",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": false,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-07",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-08",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-09",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-10",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-11",
+      "rain_and_par": false,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": false,
+      "excluded": null
+    },
+    {
+      "origin": "2024-12",
+      "rain_and_par": true,
+      "rain_only_rule": true,
+      "par_only_rule": true,
+      "sales_event": true,
+      "excluded": null
+    }
+  ]
+}

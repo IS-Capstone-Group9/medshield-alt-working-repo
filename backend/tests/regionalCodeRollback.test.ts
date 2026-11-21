@@ -23,7 +23,7 @@ test('regional PHP code upgrade, rollback and reapply preserve existing protecte
  const envFile=path.join(workspace,'empty.env');await writeFile(envFile,'')
  let child:ChildProcess|undefined
  t.after(async()=>{
-  if(child&&child.exitCode===null)await new Promise<void>(resolve=>{child!.once('exit',()=>resolve());child!.kill()})
+  if(child?.pid&&child.exitCode===null&&child.signalCode===null)await new Promise<void>(resolve=>{child!.once('exit',()=>resolve());child!.kill()})
   assert.equal(await realpath(workspace),workspace)
   assert.ok(workspace.startsWith(path.resolve(os.tmpdir())+path.sep+'medshield-code-rollback-'))
   assert.ok((await lstat(modules)).isSymbolicLink());await unlink(modules)
@@ -41,11 +41,25 @@ test('regional PHP code upgrade, rollback and reapply preserve existing protecte
   await writeFile(path.join(src,'server.ts'),bytes);assert.equal(digest(await readFile(path.join(src,'server.ts'))),digest(bytes))
   const listener=createServer();await new Promise<void>(r=>listener.listen(0,'127.0.0.1',r));const address=listener.address();assert.ok(address&&typeof address!=='string');const port=address.port;await new Promise<void>(r=>listener.close(()=>r()))
   child=fork(path.join(backend,'tests/fixtures/role-gateway-fixture.cjs'),[],{cwd:backend,execArgv:['--import','tsx'],silent:true,env:{...process.env,NODE_ENV:'production',USE_SUPABASE:'true',PORT:String(port),MEDSHIELD_ENV_FILE:envFile,MEDSHIELD_AUDIT_LOG_PATH:path.join(workspace,'audit.jsonl'),SUPABASE_URL:'https://identity.fixture.invalid',SUPABASE_ANON_KEY:'synthetic-publishable',SUPABASE_SECRET_KEY:'sb_secret_synthetic_fixture',SUPABASE_SERVICE_ROLE_KEY:'',DATABRICKS_HOST:'',DATABRICKS_TOKEN:'',DATABRICKS_SQL_WAREHOUSE_ID:''}})
-  let stderr='';child.stderr?.on('data',b=>{stderr=(stderr+b.toString()).slice(-1600)})
+  let stderr='',spawnFailure:Error|undefined
+  child.stderr?.on('data',b=>{stderr=(stderr+b.toString()).slice(-1600)})
+  child.once('error',error=>{spawnFailure=error})
   const base='http://127.0.0.1:'+port
-  let ready=false
-  for(let i=0;i<150;i++){assert.equal(child.exitCode,null,stderr);try{if((await fetch(base+'/api/health')).ok){ready=true;break}}catch{}await delay(30)}
-  assert.ok(ready,'Scratch gateway must start')
+  // Cold tsx compilation on a busy host can exceed the old 150 × 30ms window.
+  // Bound both total startup and each health request; never retry a dead child.
+  const readyDeadline=performance.now()+30000
+  while(true){
+   if(spawnFailure)throw new Error(`${phase}: scratch gateway spawn failed`,{cause:spawnFailure})
+   assert.ok(child.exitCode===null&&child.signalCode===null,`${phase}: scratch gateway exited (${child.exitCode??child.signalCode}): ${stderr}`)
+   const remaining=readyDeadline-performance.now()
+   assert.ok(remaining>0,`${phase}: scratch gateway did not become healthy within 30s: ${stderr}`)
+   try{
+    const requestTimeout=Math.max(1,Math.min(1000,Math.ceil(remaining)))
+    const response=await fetch(base+'/api/health',{signal:AbortSignal.timeout(requestTimeout)})
+    if(response.ok)break
+   }catch{/* Connection refusal or a bounded health timeout while starting. */}
+   await delay(75)
+  }
   for(const actor of ['admin','viewer']){
    const headers={authorization:'Bearer synthetic-role-'+actor}
    const old=await fetch(base+'/api/sales/tournament-research',{headers});assert.equal(old.status,503);assert.equal((await old.json() as any).code,'TOURNAMENT_RESEARCH_UNAVAILABLE')

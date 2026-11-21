@@ -18,6 +18,8 @@ export function installSalesOutputSections(root: Element) {
       ['so1', 'Territory baseline', 'Monthly recorded sales, matched-year territory comparisons and conditional daily sensitivity. All buyer groups; this tab has its own territory and year controls.'],
     ]
     const activate = (name: string, focus = false) => {
+      const scope = container!.querySelector<HTMLElement>('#salesOutputScope')!
+      scope.hidden = ['trend', 'external', 'so1'].includes(name)
       for (const button of container!.querySelectorAll<HTMLButtonElement>('[data-sales-output-tab]')) {
         const selected = button.dataset.salesOutputTab === name
         button.setAttribute('aria-selected', String(selected))
@@ -53,7 +55,7 @@ export function installSalesOutputSections(root: Element) {
       const panel = document.createElement('section')
       panel.id = 'salesOutputPanel-' + name; panel.dataset.salesOutputPanel = name
       panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', button.id)
-      panel.innerHTML = name === 'so1' ? '' : '<h2 class="sales-output-heading">' + label + '</h2><p class="sales-output-description">' + note + '</p>'
+      panel.innerHTML = ['trend', 'so1'].includes(name) ? '' : '<h2 class="sales-output-heading">' + label + '</h2><p class="sales-output-description">' + note + '</p>'
       container!.append(panel)
     })
     const first = page.querySelector('#revenueDetailChart')?.closest('.chart-card')

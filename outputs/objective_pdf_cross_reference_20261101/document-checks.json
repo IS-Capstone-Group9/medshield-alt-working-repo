@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "local_links_checked": 288,
+  "clauses": 33,
+  "points": 12.5,
+  "maximum": 33,
+  "percentage": 37.9,
+  "runtime_tests_run": false,
+  "original_scores_changed": false
+}

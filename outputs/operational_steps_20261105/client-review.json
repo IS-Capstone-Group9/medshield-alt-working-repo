@@ -1,0 +1,34 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_BY_CLIENT",
+  "reviewer": null,
+  "role": null,
+  "reviewed_at": null,
+  "tasks": [
+    {
+      "model": "company_PHP",
+      "question": "What are the target unit, case count, error and permitted use in the selected window?",
+      "actual_response": null,
+      "accepted": null
+    },
+    {
+      "model": "ABC",
+      "question": "Would 67.62% accuracy justify relying on this alone when 21 of 25 actual A labels are missed? Explain the tradeoff.",
+      "actual_response": null,
+      "accepted": null
+    },
+    {
+      "model": "ampoules",
+      "question": "What can six/four historical cases establish, and what remains uncertain?",
+      "actual_response": null,
+      "accepted": null
+    },
+    {
+      "model": "planning",
+      "question": "Which inputs are entered assumptions and which constraints make the result infeasible?",
+      "actual_response": null,
+      "accepted": null
+    }
+  ],
+  "owner": "Facilitator/client",
+  "business_approval": false
+}

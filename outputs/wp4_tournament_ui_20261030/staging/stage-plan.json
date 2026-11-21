@@ -1,0 +1,14 @@
+{
+  "mode": "research_candidate_only",
+  "table": "workspace.medshield_gold.fact_forecast_run_candidate",
+  "storage_id": "tournament_6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+  "artifact_sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d",
+  "run_id": "de9493b198e85768cbdbd42ea05ebb52618c51fd93cae020cc086d2eecc03c65",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+  "source_version": 0,
+  "input_sha256": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+  "protocol_sha256": "f5ce32219a33c8758704ec97e2ea74e3e43d6f5722f5da67b3b94b86e3a7593e",
+  "model_pointer_modified": false,
+  "publication_approved": false
+}

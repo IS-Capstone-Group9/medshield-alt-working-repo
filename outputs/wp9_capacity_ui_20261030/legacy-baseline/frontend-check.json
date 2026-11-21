@@ -1,0 +1,11 @@
+{
+  "status": "PASS_COMPILED_PLANNING_BASELINE",
+  "cases": 5,
+  "solved_exports": 4,
+  "legacy_baseline_unavailable": true,
+  "input_invalidation_clears_results": true,
+  "infeasible_clears_results": true,
+  "source_error_clears_results": true,
+  "expiry_unavailable": true,
+  "visual_scope": "isolated model; live evidence separate"
+}

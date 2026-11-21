@@ -1,0 +1,173 @@
+diff --git a/frontend/e2e/dashboard-navigation-contracts.cjs b/frontend/e2e/dashboard-navigation-contracts.cjs
+index 7133460..e8995aa 100644
+--- a/frontend/e2e/dashboard-navigation-contracts.cjs
++++ b/frontend/e2e/dashboard-navigation-contracts.cjs
+@@ -25,7 +25,11 @@ for(const width of [390,760,769,824,1024,1025,1180,1181,1440]){
+   assert.equal(sidebar.inert,true);assert.equal(attrs['aria-expanded'],'false')
+   vm.runInContext('toggleNavigation()',context);assert.equal(classes.has('nav-open'),true);assert.equal(sidebar.inert,false);assert.equal(attrs['aria-expanded'],'true')
+   document.activeElement=navItem;vm.runInContext('closeNavigation()',context);assert.equal(sidebar.inert,true);assert.equal(document.activeElement,button);assert.equal(attrs['aria-expanded'],'false')
+- }else assert.equal(sidebar.inert,false)
++ }else {
++  assert.equal(sidebar.inert,false)
++  document.activeElement=navItem;vm.runInContext('closeNavigation()',context)
++  assert.equal(document.activeElement,navItem,'desktop close must preserve the available help opener')
++ }
+  cases++
+ }
+ console.log(JSON.stringify({status:'PASS_COMPILED_NAVIGATION_BREAKPOINTS',cases,css_drawer_boundary:1024,checks:['script/CSS boundary parity','drawer toggle','closed drawer inert','expanded state','focus return on close']}))
+diff --git a/frontend/e2e/qa-remediation-live.spec.ts b/frontend/e2e/qa-remediation-live.spec.ts
+index 68bc875..101570f 100644
+--- a/frontend/e2e/qa-remediation-live.spec.ts
++++ b/frontend/e2e/qa-remediation-live.spec.ts
+@@ -46,9 +46,10 @@ test('navigation stays named, keyboard usable and synchronized with the drawer',
+   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false')
+   await expect(page.locator('body')).not.toHaveClass(/nav-open/)
+   await page.setViewportSize({ width: 800, height: 900 })
+-  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'collapsed')
++  // Tablet widths use the same off-canvas drawer as phones (CSS boundary 1024px).
++  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'hidden')
+   await page.locator('.nav-toggle').click()
+-  await expect(page.locator('body')).toHaveAttribute('data-nav-state', 'expanded')
++  await expect(page.locator('body')).toHaveClass(/nav-open/)
+   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'true')
+ })
+ 
+diff --git a/frontend/services/api/abc-research-panel.ts b/frontend/services/api/abc-research-panel.ts
+index 5e0bdd5..ee33f45 100644
+--- a/frontend/services/api/abc-research-panel.ts
++++ b/frontend/services/api/abc-research-panel.ts
+@@ -9,9 +9,9 @@ export function installAbcResearch(root:HTMLElement):()=>void{
+   <p>Next-year financial ABC for recorded source labels · All buyers · Contracts excluded. Independent of Analysis filters. This experiment differs from the observed ABC concentration chart. Exact label groups are not verified SKU families or clinical priorities.</p>
+   <div class="abc-controls"><label>Research period<select data-abc-stage disabled></select></label><label>Research model<select data-abc-model disabled></select></label><label>Prior-history cohort<select data-abc-cohort disabled></select></label><button type="button" class="btn btn-secondary" data-abc-reload>Reload ABC research</button><button type="button" class="btn btn-secondary" data-abc-metric-export disabled>Export ABC metrics</button><button type="button" class="btn btn-secondary" data-abc-case-export disabled>Export evaluated labels</button></div>
+   <p role="status" data-abc-status>Open Product Prioritization to load ABC research.</p><p data-abc-selection></p><p data-abc-metrics></p>
+-  <h3>Confusion counts · Rows are actual, columns are predicted</h3><div class="abc-scroll" tabindex="0" aria-label="ABC confusion counts"><table class="cluster-table" data-abc-matrix></table></div>
+-  <h3>Class performance and support</h3><div class="abc-scroll" tabindex="0" aria-label="ABC per-class performance"><table class="cluster-table" data-abc-classes></table></div>
+-  <details><summary>Evaluated source labels</summary><div class="abc-scroll" tabindex="0" aria-label="ABC evaluated source labels"><table class="cluster-table" data-abc-cases></table></div></details>
++  <h3>Confusion counts · Rows are actual, columns are predicted</h3><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC confusion counts"><table class="cluster-table" data-abc-matrix></table></div>
++  <h3>Class performance and support</h3><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC per-class performance"><table class="cluster-table" data-abc-classes></table></div>
++  <details><summary>Evaluated source labels</summary><div class="abc-scroll" role="region" tabindex="0" aria-label="ABC evaluated source labels"><table class="cluster-table" data-abc-cases></table></div></details>
+   <p>Selected-baseline held-out probability calibration is unavailable. XGBoost probabilities exist only for development validation and remain raw and uncalibrated. No held-out challenger result is inferred.</p><p data-abc-source></p><p data-abc-limits></p>`
+   host.append(panel)
+   const el=<T extends HTMLElement>(n:string)=>panel.querySelector<T>('[data-abc-'+n+']')!
+diff --git a/frontend/services/api/dashboard-navigation-runtime.ts b/frontend/services/api/dashboard-navigation-runtime.ts
+index db3f610..d4ddc35 100644
+--- a/frontend/services/api/dashboard-navigation-runtime.ts
++++ b/frontend/services/api/dashboard-navigation-runtime.ts
+@@ -37,7 +37,7 @@ export function patchDashboardNavigation(script: string): string {
+ 
+ function closeNavigation() {
+   const sidebar = document.querySelector('.sidebar');
+-  const returnFocus = sidebar && sidebar.contains(document.activeElement);
++  const returnFocus = getResponsiveNavState() === 'hidden' && sidebar && sidebar.contains(document.activeElement);
+   document.body.classList.remove('nav-open');
+   const backdrop = document.getElementById('sidebarBackdrop');
+   if (backdrop) backdrop.style.display = 'none';
+diff --git a/frontend/services/api/descriptive-products-runtime.ts b/frontend/services/api/descriptive-products-runtime.ts
+index cc3dd5e..a72d569 100644
+--- a/frontend/services/api/descriptive-products-runtime.ts
++++ b/frontend/services/api/descriptive-products-runtime.ts
+@@ -65,7 +65,9 @@ function renderProductPerformanceTable() {
+     const cell = tr.insertCell(), details = document.createElement('details'), summary = document.createElement('summary');
+     details.className = 'product-catalog-evidence'; summary.textContent = 'View evidence'; summary.setAttribute('aria-label', 'View evidence for ' + row.name); details.append(summary);
+     cell.dataset.label = 'Details';
+-    const evidence = document.createElement('dl');
++    const evidence = document.createElement('dl');
++    evidence.tabIndex = 0;
++    evidence.style.setProperty('outline-offset', '3px');
+     for (const [name, value] of [
+       ['Positive amounts', productTableBasisAvailable ? formatCurrency(row.positiveSales) : 'Unavailable: contribution basis does not reconcile'],
+       ['Negative adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable: contribution basis does not reconcile'],
+@@ -243,7 +245,9 @@ function renderProductPrioritizationTimeline() {
+     const canvas = document.getElementById(id); if (!canvas) return;
+     canvas.style.minHeight = '0';
+     canvas.style.maxWidth = '100%';
+-    canvas.setAttribute('role', 'img');
++    canvas.setAttribute('role', 'img');
++    const chartNames = { abcChart: 'Candidate ABC source-label counts for the selected period and category', paretoCurveChart: 'Cumulative positive-sales share across the selected product cohort', productBubbleChart: 'Net sales and months with source records for top product labels' };
++    if (chartNames[id]) canvas.setAttribute('aria-label', chartNames[id]);
+     const old = Chart.getChart(canvas); if (old) old.destroy();
+     const wrap = canvas.closest('.chart-wrap');
+     if (wrap) wrap.hidden = result.products.length === 0;
+diff --git a/frontend/services/api/external-regression-runtime.ts b/frontend/services/api/external-regression-runtime.ts
+index 355866e..a6dd63f 100644
+--- a/frontend/services/api/external-regression-runtime.ts
++++ b/frontend/services/api/external-regression-runtime.ts
+@@ -35,7 +35,7 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
+  <p>Each external point shows the selected earlier month aligned with the sales month. Separate axes retain pesos, reported cases and millimetres. Co-observation does not establish a cause or an approved model join.</p>
+  <div class="reg-charts" id="regContextCharts"></div>
+  <button id="regContextExport" class="btn btn-secondary" onclick="exportExternalContextCSV()" disabled>Export displayed context CSV</button>
+- <details><summary>Monthly context values and mapping status</summary><div style="overflow-x:auto;max-height:420px"><table class="product-table" id="regContextTable"></table></div></details>
++ <details><summary>Monthly context values and mapping status</summary><div role="region" tabindex="0" aria-label="Monthly external context and mapping status" style="overflow-x:auto;max-height:420px"><table class="product-table" id="regContextTable"></table></div></details>
+  </section>
+  <p>Regression estimates conditional associations, not causality. Revenue is a financial target; use one product's delivered units to investigate fulfilled demand. Different drug families and pack sizes are not interchangeable.</p>
+  <p id="regResult"></p>
+@@ -43,9 +43,9 @@ export const EXTERNAL_REGRESSION_MARKUP = String.raw`
+   <div><h3>Holdout: predicted versus actual</h3><div class="reg-wrap"><canvas id="regPredictionChart"></canvas></div></div>
+   <div><h3>Earlier signal coefficient</h3><div class="reg-wrap"><canvas id="regCoefficientChart"></canvas></div></div>
+  </div>
+- <div style="overflow-x:auto"><table class="product-table" id="regMetrics"></table></div>
+- <details style="margin-top:16px"><summary>Source readiness and coverage</summary><div style="overflow-x:auto"><table class="product-table" id="regSources"></table></div></details>
+- <details style="margin-top:16px"><summary>Holdout observations and residuals</summary><div style="overflow-x:auto"><table class="product-table" id="regEvidence"></table></div></details>
++ <div role="region" tabindex="0" aria-label="External regression model metrics" style="overflow-x:auto"><table class="product-table" id="regMetrics"></table></div>
++ <details style="margin-top:16px"><summary>Source readiness and coverage</summary><div role="region" tabindex="0" aria-label="External source readiness and coverage" style="overflow-x:auto"><table class="product-table" id="regSources"></table></div></details>
++ <details style="margin-top:16px"><summary>Holdout observations and residuals</summary><div role="region" tabindex="0" aria-label="External regression holdout observations and residuals" style="overflow-x:auto"><table class="product-table" id="regEvidence"></table></div></details>
+  <details style="margin-top:16px"><summary>Model specification and limits</summary>
+  <p>Sales-only regression: intercept + time trend + annual sine/cosine seasonality + previous-month sales. The augmented regression adds the selected earlier disease count (per 100 cases), rainfall (per 100 mm), or both. A lag of 8 means March's signal is paired with November's sales.</p>
+  <p>At least 36 matched pre-holdout months and 6 observations in the last 12 calendar months are required. Both models use identical training and evaluation observations. Each held-out month is predicted using an expanding fit ending before that month; this is one-month rolling evaluation, not a fixed 12-month forecast. No missing observations are imputed as zero.</p>
+diff --git a/frontend/services/api/forecast-validation-runtime.ts b/frontend/services/api/forecast-validation-runtime.ts
+index 82fc91b..856b5fa 100644
+--- a/frontend/services/api/forecast-validation-runtime.ts
++++ b/frontend/services/api/forecast-validation-runtime.ts
+@@ -58,7 +58,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
+   <section id="forecastEstimatePanel" hidden aria-label="Unpublished revenue baseline estimates">
+     <h3 class="chart-title">Revenue baseline estimates · Unpublished</h3>
+     <p id="forecastEstimateSummary" role="status"></p>
+-    <div style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
++    <div role="region" tabindex="0" aria-label="Missing-month revenue estimates" style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
+   </section>
+   <div class="forecast-hero-grid" id="forecastMetrics">
+     <div class="forecast-hero-card"><div class="hero-label">Historical MAE</div><div class="hero-val" id="kpiForecastMae">Unavailable</div><div class="hero-sub">Mean absolute error in target units</div></div>
+@@ -70,10 +70,10 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
+   <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
+   <details><summary>Compare historical models</summary>
+   <p class="chart-subtitle">Compare errors on common evaluation keys. A lower historical error does not establish future accuracy or model approval.</p>
+-  <div style="overflow-x:auto"><table id="forecastBenchmarkTable" class="product-table" aria-label="Models compared on common evaluation keys"></table></div>
++  <div role="region" tabindex="0" aria-label="Historical model comparison" style="overflow-x:auto"><table id="forecastBenchmarkTable" class="product-table" aria-label="Models compared on common evaluation keys"></table></div>
+   </details>
+-  <details><summary>Backtest error and bias by forecast lead</summary><div style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
+-  <details><summary>Monthly actuals, predictions and historical errors</summary><div style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
++  <details><summary>Backtest error and bias by forecast lead</summary><div role="region" tabindex="0" aria-label="Backtest errors by forecast lead" style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
++  <details><summary>Monthly actuals, predictions and historical errors</summary><div role="region" tabindex="0" aria-label="Monthly actuals predictions and historical errors" style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
+   <details class="analytical-output-notes"><summary>Validation methods, coverage and source</summary>
+     <p id="forecastWindow"></p>
+     <p id="forecastAssumptions">Historical error is retrospective evidence. Revenue measures commercial sales; source units require product eligibility.</p>
+diff --git a/frontend/services/api/regional-forecast-research.ts b/frontend/services/api/regional-forecast-research.ts
+index 3c74ff1..7b22110 100644
+--- a/frontend/services/api/regional-forecast-research.ts
++++ b/frontend/services/api/regional-forecast-research.ts
+@@ -60,8 +60,8 @@ export function installRegionalForecastResearch(root:HTMLElement):()=>void{
+   <div class="regional-php-controls"><label>Confirmed delivery region<select data-regional-php-region disabled></select></label><label>Research window<select data-regional-php-stage disabled></select></label><label>Months ahead<select data-regional-php-lead disabled><option>1</option><option>3</option><option>6</option></select></label><label>Model<select data-regional-php-model disabled></select></label><button type="button" class="btn btn-secondary" data-regional-php-reload>Reload regional PHP research</button><button type="button" class="btn btn-secondary" data-regional-php-export disabled>Export regional PHP review</button></div>
+   <p role="status" data-regional-php-status>Open Forecast to load the regional PHP review.</p><p data-regional-php-selection></p><p data-regional-php-metrics></p>
+   <div class="regional-php-chart" hidden><canvas data-regional-php-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
+-  <div class="regional-php-scroll" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
+-  <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
++  <div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP prediction table"><table class="cluster-table" data-regional-php-points></table></div>
++  <details><summary>All models at this window and lead</summary><div class="regional-php-scroll" role="region" tabindex="0" aria-label="Regional PHP model comparison"><table class="cluster-table" data-regional-php-groups></table></div></details>
+   <p data-regional-php-source></p><p data-regional-php-limits></p>`
+   host.before(panel)
+   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-regional-php-'+name+']')!
+diff --git a/frontend/services/api/tournament-research.ts b/frontend/services/api/tournament-research.ts
+index 042212a..7bfb687 100644
+--- a/frontend/services/api/tournament-research.ts
++++ b/frontend/services/api/tournament-research.ts
+@@ -111,8 +111,8 @@ export function installTournamentResearch(root:HTMLElement):()=>void{
+   <div class="tournament-controls"><label>Research window<select data-tournament-stage disabled></select></label><label>Months ahead<select data-tournament-lead disabled><option>1</option><option>3</option><option>6</option></select></label><label>Model<select data-tournament-model disabled></select></label><button type="button" class="btn btn-secondary" data-tournament-reload>Reload tournament research</button><button type="button" class="btn btn-secondary" data-tournament-export disabled>Export tournament review</button></div>
+   <p role="status" data-tournament-status>Open Forecast to load the tournament review.</p><p data-tournament-selection></p><p data-tournament-metrics></p>
+   <div class="tournament-chart" hidden><canvas data-tournament-chart aria-label="Recorded PHP sales and retrospective predictions; exact values in table"></canvas></div>
+-  <div class="tournament-scroll" tabindex="0" aria-label="Tournament prediction table"><table class="cluster-table" data-tournament-points></table></div>
+-  <details><summary>All models at this window and lead</summary><div class="tournament-scroll" tabindex="0" aria-label="Tournament model comparison"><table class="cluster-table" data-tournament-groups></table></div></details>
++  <div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament prediction table"><table class="cluster-table" data-tournament-points></table></div>
++  <details><summary>All models at this window and lead</summary><div class="tournament-scroll" role="region" tabindex="0" aria-label="Tournament model comparison"><table class="cluster-table" data-tournament-groups></table></div></details>
+   <p data-tournament-source></p><p data-tournament-limits></p>`
+   host.before(panel)
+   const el=<T extends HTMLElement>(name:string)=>panel.querySelector<T>('[data-tournament-'+name+']')!

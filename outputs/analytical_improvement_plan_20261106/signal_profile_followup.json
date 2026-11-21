@@ -1,0 +1,192 @@
+{
+ "evidence_class": "retrospective profile; brand token is a sizing sensitivity, not an identity",
+ "abc_by_grain": {
+  "exact_label": [
+   {
+    "year": 2022,
+    "keys": 836,
+    "actual_a": 145,
+    "a_recall": 0.38620689655172413,
+    "cold_share_of_a": 0.35172413793103446,
+    "max_recall_history_only": 0.6482758620689655,
+    "revenue_in_cold_a": 0.22892787381951227,
+    "revenue_captured_by_prior_a": 0.463986344438964
+   },
+   {
+    "year": 2023,
+    "keys": 1727,
+    "actual_a": 303,
+    "a_recall": 0.20462046204620463,
+    "cold_share_of_a": 0.6138613861386139,
+    "max_recall_history_only": 0.38613861386138615,
+    "revenue_in_cold_a": 0.45535111791950705,
+    "revenue_captured_by_prior_a": 0.24883573771089249
+   },
+   {
+    "year": 2024,
+    "keys": 595,
+    "actual_a": 109,
+    "a_recall": 0.3669724770642202,
+    "cold_share_of_a": 0.3669724770642202,
+    "max_recall_history_only": 0.6330275229357798,
+    "revenue_in_cold_a": 0.34256769325275893,
+    "revenue_captured_by_prior_a": 0.36152680629661904
+   },
+   {
+    "year": 2025,
+    "keys": 909,
+    "actual_a": 134,
+    "a_recall": 0.3582089552238806,
+    "cold_share_of_a": 0.4626865671641791,
+    "max_recall_history_only": 0.5373134328358209,
+    "revenue_in_cold_a": 0.3741918214757491,
+    "revenue_captured_by_prior_a": 0.3234262250819223
+   }
+  ],
+  "punctuation_spacing_removed": [
+   {
+    "year": 2022,
+    "keys": 836,
+    "actual_a": 145,
+    "a_recall": 0.38620689655172413,
+    "cold_share_of_a": 0.35172413793103446,
+    "max_recall_history_only": 0.6482758620689655,
+    "revenue_in_cold_a": 0.22892787381951227,
+    "revenue_captured_by_prior_a": 0.463986344438964
+   },
+   {
+    "year": 2023,
+    "keys": 1714,
+    "actual_a": 300,
+    "a_recall": 0.20333333333333334,
+    "cold_share_of_a": 0.6033333333333334,
+    "max_recall_history_only": 0.3966666666666666,
+    "revenue_in_cold_a": 0.44818898302256244,
+    "revenue_captured_by_prior_a": 0.25375499584468336
+   },
+   {
+    "year": 2024,
+    "keys": 593,
+    "actual_a": 108,
+    "a_recall": 0.37037037037037035,
+    "cold_share_of_a": 0.37037037037037035,
+    "max_recall_history_only": 0.6296296296296297,
+    "revenue_in_cold_a": 0.34256769325275893,
+    "revenue_captured_by_prior_a": 0.36889670966644855
+   },
+   {
+    "year": 2025,
+    "keys": 908,
+    "actual_a": 133,
+    "a_recall": 0.3609022556390977,
+    "cold_share_of_a": 0.45864661654135336,
+    "max_recall_history_only": 0.5413533834586466,
+    "revenue_in_cold_a": 0.3728898481045274,
+    "revenue_captured_by_prior_a": 0.3234262250819223
+   }
+  ],
+  "first_brand_token_sensitivity": [
+   {
+    "year": 2022,
+    "keys": 617,
+    "actual_a": 115,
+    "a_recall": 0.40869565217391307,
+    "cold_share_of_a": 0.2782608695652174,
+    "max_recall_history_only": 0.7217391304347827,
+    "revenue_in_cold_a": 0.1701444849109281,
+    "revenue_captured_by_prior_a": 0.5147550126004173
+   },
+   {
+    "year": 2023,
+    "keys": 848,
+    "actual_a": 159,
+    "a_recall": 0.3522012578616352,
+    "cold_share_of_a": 0.2830188679245283,
+    "max_recall_history_only": 0.7169811320754718,
+    "revenue_in_cold_a": 0.20256457746685888,
+    "revenue_captured_by_prior_a": 0.3963733705913397
+   },
+   {
+    "year": 2024,
+    "keys": 435,
+    "actual_a": 81,
+    "a_recall": 0.5679012345679012,
+    "cold_share_of_a": 0.19753086419753085,
+    "max_recall_history_only": 0.8024691358024691,
+    "revenue_in_cold_a": 0.20319916697353677,
+    "revenue_captured_by_prior_a": 0.5281392347394859
+   },
+   {
+    "year": 2025,
+    "keys": 658,
+    "actual_a": 103,
+    "a_recall": 0.3300970873786408,
+    "cold_share_of_a": 0.3883495145631068,
+    "max_recall_history_only": 0.6116504854368932,
+    "revenue_in_cold_a": 0.30177768575179686,
+    "revenue_captured_by_prior_a": 0.3289155954540376
+   }
+  ]
+ },
+ "distinct_keys_2020_2026": {
+  "exact": 4821,
+  "compact": 4755,
+  "first_brand_token": 2219
+ },
+ "trailing_totals": {
+  "company": {
+   "h3": {
+    "cases": 55,
+    "wape": 0.33379855464252084,
+    "bias": -0.10501678432885858
+   },
+   "h6": {
+    "cases": 52,
+    "wape": 0.4145864448711668,
+    "bias": -0.12267032989306703
+   },
+   "h12": {
+    "cases": 46,
+    "wape": 0.5223933448118177,
+    "bias": -0.12366915667486854
+   }
+  },
+  "base_under_500k": {
+   "h3": {
+    "cases": 55,
+    "wape": 0.2752211219598312,
+    "bias": -0.059995511315878144
+   },
+   "h6": {
+    "cases": 52,
+    "wape": 0.2917257293651545,
+    "bias": -0.032523077070073333
+   },
+   "h12": {
+    "cases": 46,
+    "wape": 0.3880990596322287,
+    "bias": -0.011357326239629111
+   }
+  }
+ },
+ "lag1_autocorrelation": {
+  "company": 0.4121327313239524,
+  "base_under_500k": 0.43946631700406824,
+  "large_500k_plus": 0.3365175176606353
+ },
+ "large_share_by_calendar_quarter_2020_2025": {
+  "Q1": 0.2103800588933081,
+  "Q2": 0.37282077910790495,
+  "Q3": 0.21484059523311302,
+  "Q4": 0.20195856676567384
+ },
+ "large_php_by_year": {
+  "2020": 20746883.79,
+  "2021": 31923639.49,
+  "2022": 18854666.28,
+  "2023": 23015053.0,
+  "2024": 6757289.4,
+  "2025": 43457542.5,
+  "2026": 84369776.28
+ }
+}

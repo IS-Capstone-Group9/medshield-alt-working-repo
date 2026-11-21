@@ -1,0 +1,467 @@
+{
+ "label_years": 4335,
+ "value_with_determined_unit_pct": 60.4,
+ "classes": {
+  "per pack of 10": 142,
+  "per pack of 100": 14,
+  "per pack of 20": 54,
+  "per pack of 25": 34,
+  "per pack of 30": 22,
+  "per pack of 5": 263,
+  "per pack of 50": 26,
+  "per piece": 1804,
+  "per piece (label states 1)": 3,
+  "undetermined": 1973
+ },
+ "strength_filled_from_family_label_years": 378,
+ "families_billed_both_ways": 174,
+ "top_families_billed_both_ways": [
+  {
+   "family": "SPEEDA",
+   "generic": "rabies vaccine",
+   "labels": [
+    "SPEEDA",
+    "SPEEDA 2.5IU/0.5ML"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 30179281
+  },
+  {
+   "family": "SHARJVAX",
+   "generic": "tetanus antitoxin",
+   "labels": [
+    "SHARJVAX",
+    "SHARJVAX 1500 I.U. / 0.7ML",
+    "SHARJVAX 1500IU",
+    "SHARJVAX 1500IU/0.7ML",
+    "SHARJVAX 3000 I.U. / 0.95ML",
+    "SHARJVAX 3000IU/0.95ML"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 18215195
+  },
+  {
+   "family": "EVAPROST",
+   "generic": "carboprost",
+   "labels": [
+    "EVAPROST",
+    "EVAPROST 125",
+    "EVAPROST 125MCG/0.5ML",
+    "EVAPROST 125MCG/ML",
+    "EVAPROST 125MG",
+    "EVAPROST 250",
+    "EVAPROST 250MCG/ML",
+    "EVAPROST 250MCG/ML IV"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 15952320
+  },
+  {
+   "family": "BUPIRIGHT",
+   "generic": "bupivacaine",
+   "labels": [
+    "BUPIRIGHT",
+    "BUPIRIGHT 1'S VIALS",
+    "BUPIRIGHT 5MG/ML",
+    "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+    "BUPIRIGHT AMPULE"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece",
+    "per piece (label states 1)"
+   ],
+   "net_php": 12508172
+  },
+  {
+   "family": "LACTAMOX",
+   "generic": "co-amoxiclav",
+   "labels": [
+    "LACTAMOX 125MG/31.25MG/5ML",
+    "LACTAMOX 156.25MG/5ML",
+    "LACTAMOX 250MG/62.5MG/5ML",
+    "LACTAMOX 250MG/62.5MG/5ML 60ML",
+    "LACTAMOX 312.5MG/5ML",
+    "LACTAMOX 500MG/125MG",
+    "LACTAMOX 500MG/125MG TAB",
+    "LACTAMOX 625MG"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 8263939
+  },
+  {
+   "family": "MAXIFER",
+   "generic": "iron sucrose",
+   "labels": [
+    "MAXIFER",
+    "MAXIFER 20MG/ML",
+    "MAXIFER 20MG/ML (100MG/5ML) 5ML"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 7781966
+  },
+  {
+   "family": "ANTITET",
+   "generic": "tetanus antitoxin refined",
+   "labels": [
+    "ANTITET 1500IU",
+    "ANTITET 1500IU/0.7ML",
+    "ANTITET 5000IU"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per piece"
+   ],
+   "net_php": 5153304
+  },
+  {
+   "family": "MERAZOL",
+   "generic": "omeprazole",
+   "labels": [
+    "MERAZOL 40MG",
+    "MERAZOL-40 40MG"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per pack of 50"
+   ],
+   "net_php": 4723190
+  },
+  {
+   "family": "DALAMYCIN",
+   "generic": "clindamycin",
+   "labels": [
+    "DALAMYCIN",
+    "DALAMYCIN 150 MG",
+    "DALAMYCIN 150MG",
+    "DALAMYCIN 600MG/4ML",
+    "DALAMYCIN-600 150MG/ML (600MG/4ML) 4ML"
+   ],
+   "classes": [
+    "per pack of 20",
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 3149455
+  },
+  {
+   "family": "ABHAY TOX",
+   "generic": "tetanus toxoid",
+   "labels": [
+    "ABHAY-TOX",
+    "ABHAY-TOX 40IU/0.5ML IM",
+    "ABHAY-TOX 40IU/0.5ML VIAL"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per piece"
+   ],
+   "net_php": 2817215
+  },
+  {
+   "family": "HYCLENS SKIN CLEANSER",
+   "generic": "chlorhexidine",
+   "labels": [
+    "HYCLENS 4% SKIN CLEANSER",
+    "HYCLENS 4% SKIN CLEASER 1L",
+    "HYCLENS SKIN CLEANSER",
+    "HYCLENS SKIN CLEANSER (60ML)",
+    "HYCLENS SKIN CLEANSER 4G/100ML 60ML",
+    "HYCLENS SKIN CLEANSER 4G/100ML GALLON",
+    "HYCLENS SKIN CLEANSER 60ML",
+    "HYCLENS SKIN CLEASER 1L"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per pack of 20",
+    "per piece"
+   ],
+   "net_php": 2612572
+  },
+  {
+   "family": "CORBAL",
+   "generic": "hydrocortisone",
+   "labels": [
+    "CORBAL 100MG",
+    "CORBAL 250MG"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 2575129
+  },
+  {
+   "family": "SODAMPEN",
+   "generic": "ampicillin",
+   "labels": [
+    "SODAMPEN 1G IM/IV",
+    "SODAMPEN 250MG VIAL"
+   ],
+   "classes": [
+    "per pack of 20",
+    "per pack of 50",
+    "per piece"
+   ],
+   "net_php": 2387534
+  },
+  {
+   "family": "EPIX",
+   "generic": "epinephrine",
+   "labels": [
+    "EPIX",
+    "EPIX 1MG/ML",
+    "EPIX 1MG/ML IV",
+    "EPIX 1ML",
+    "EPIX BY 10'S"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 2319615
+  },
+  {
+   "family": "CEFZIME",
+   "generic": "cefuroxime",
+   "labels": [
+    "CEFZIME 750MG",
+    "CEFZIME 750MG IM/IV"
+   ],
+   "classes": [
+    "per pack of 30",
+    "per pack of 5",
+    "per pack of 50"
+   ],
+   "net_php": 2292708
+  },
+  {
+   "family": "RELAXSAPH",
+   "generic": "ipratropium + salbutamol",
+   "labels": [
+    "RELAXSAPH",
+    "RELAXSAPH 500MCG+2.5MG/2.5ML"
+   ],
+   "classes": [
+    "per pack of 30",
+    "per piece"
+   ],
+   "net_php": 2269041
+  },
+  {
+   "family": "CEFUSAPH",
+   "generic": "cefuroxime",
+   "labels": [
+    "CEFUSAPH",
+    "CEFUSAPH 125MG SUSP 60ML",
+    "CEFUSAPH 125MG/ML"
+   ],
+   "classes": [
+    "per pack of 25",
+    "per piece"
+   ],
+   "net_php": 2262866
+  },
+  {
+   "family": "PHYTOMEN",
+   "generic": "phytomenadione",
+   "labels": [
+    "PHYTOMEN",
+    "PHYTOMEN 10MG/ML",
+    "PHYTOMEN 10MG/ML IV"
+   ],
+   "classes": [
+    "per pack of 20",
+    "per piece"
+   ],
+   "net_php": 2121621
+  },
+  {
+   "family": "FERGLOBIN",
+   "generic": "dried ferrous",
+   "labels": [
+    "FERGLOBIN",
+    "FERGLOBIN 250MG",
+    "FERGLOBIN 250MG CAP"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 2096969
+  },
+  {
+   "family": "AMPICARE",
+   "generic": "ampicillin + sulbactam",
+   "labels": [
+    "AMPICARE 500MG/250MG"
+   ],
+   "classes": [
+    "per pack of 100",
+    "per pack of 25"
+   ],
+   "net_php": 2094242
+  },
+  {
+   "family": "CORSIN",
+   "generic": "clindamycin",
+   "labels": [
+    "CORSIN",
+    "CORSIN 300MG/2ML",
+    "CORSIN-300 150MG/ML (300MG/2ML) 2ML",
+    "CORSIN-600 150MG/ML (600MG/4ML)",
+    "CORSIN-600 150MG/ML (600MG/4ML) 4ML",
+    "CORSIN-600MG"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 2000135
+  },
+  {
+   "family": "ATOVAS",
+   "generic": "atorvastatin",
+   "labels": [
+    "ATOVAS 20MG",
+    "ATOVAS 80MG"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 1879793
+  },
+  {
+   "family": "ENHAMOX",
+   "generic": "co-amoxiclav",
+   "labels": [
+    "ENHAMOX",
+    "ENHAMOX 250MG/62.5MG/5ML 60ML",
+    "ENHAMOX 312.5",
+    "ENHAMOX 312.5MG",
+    "ENHAMOX 312.MG",
+    "ENHAMOX 500MG/125MG",
+    "ENHAMOX 625MG"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per piece"
+   ],
+   "net_php": 1774707
+  },
+  {
+   "family": "AMBIDOL",
+   "generic": "tramadol",
+   "labels": [
+    "AMBIDOL",
+    "AMBIDOL 50MG/ML (100MG/2ML)",
+    "AMBIDOL 50MG/ML (100MG/2ML) 2ML"
+   ],
+   "classes": [
+    "per pack of 10",
+    "per pack of 20"
+   ],
+   "net_php": 1674963
+  },
+  {
+   "family": "ZEFTACARE",
+   "generic": "ceftazidime",
+   "labels": [
+    "ZEFTACARE",
+    "ZEFTACARE 1G",
+    "ZEFTACARE 1G IV",
+    "ZEFTACARE 1G VIAL"
+   ],
+   "classes": [
+    "per pack of 5",
+    "per piece"
+   ],
+   "net_php": 1603986
+  }
+ ],
+ "speeda_check": [
+  {
+   "product_label": "SPEEDA",
+   "year": "2018",
+   "unit_price_php": 8655.57,
+   "ratio": 5.884,
+   "billed_unit_estimate": "per pack of 5",
+   "confidence": "low"
+  },
+  {
+   "product_label": "SPEEDA",
+   "year": "2019",
+   "unit_price_php": 6157.0,
+   "ratio": 4.185,
+   "billed_unit_estimate": "per pack of 5",
+   "confidence": "low"
+  },
+  {
+   "product_label": "SPEEDA",
+   "year": "2020",
+   "unit_price_php": 1338.46,
+   "ratio": 0.91,
+   "billed_unit_estimate": "per piece",
+   "confidence": "medium"
+  },
+  {
+   "product_label": "SPEEDA",
+   "year": "2021",
+   "unit_price_php": 4418.09,
+   "ratio": 3.003,
+   "billed_unit_estimate": "undetermined",
+   "confidence": "low"
+  },
+  {
+   "product_label": "SPEEDA 2.5IU/0.5ML",
+   "year": "2023",
+   "unit_price_php": 5000.0,
+   "ratio": 3.399,
+   "billed_unit_estimate": "undetermined",
+   "confidence": "low"
+  },
+  {
+   "product_label": "SPEEDA 2.5IU/0.5ML",
+   "year": "2024",
+   "unit_price_php": 6975.0,
+   "ratio": 4.741,
+   "billed_unit_estimate": "per pack of 5",
+   "confidence": "low"
+  },
+  {
+   "product_label": "SPEEDA 2.5IU/0.5ML",
+   "year": "2025",
+   "unit_price_php": 7138.72,
+   "ratio": 4.853,
+   "billed_unit_estimate": "per pack of 5",
+   "confidence": "medium"
+  },
+  {
+   "product_label": "SPEEDA",
+   "year": "2026",
+   "unit_price_php": 1603.67,
+   "ratio": 1.09,
+   "billed_unit_estimate": "per piece",
+   "confidence": "medium"
+  }
+ ],
+ "status": "estimated from price, not verified"
+}

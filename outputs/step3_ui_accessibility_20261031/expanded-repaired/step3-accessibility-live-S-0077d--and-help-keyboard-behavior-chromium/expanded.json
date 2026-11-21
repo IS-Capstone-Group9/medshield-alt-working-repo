@@ -1,0 +1,16 @@
+[
+  {
+    "width": 1440,
+    "id": "products",
+    "expanded": 10,
+    "regions": 3,
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "id": "forecast",
+    "expanded": 22,
+    "regions": 4,
+    "violations": []
+  }
+]

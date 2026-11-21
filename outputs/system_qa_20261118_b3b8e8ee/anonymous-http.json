@@ -1,0 +1,64 @@
+[
+  {
+    "path": "http://localhost:3000/login",
+    "status": 200,
+    "final_url": "http://localhost:3000/login",
+    "content_type": "text/html; charset=utf-8",
+    "expected": 200,
+    "seconds": 2.646
+  },
+  {
+    "path": "http://localhost:3000/",
+    "status": 200,
+    "final_url": "http://localhost:3000/login",
+    "content_type": "text/html; charset=utf-8",
+    "expected": null,
+    "seconds": 0.397
+  },
+  {
+    "path": "http://localhost:5000/api/health",
+    "status": 200,
+    "final_url": "http://localhost:5000/api/health",
+    "content_type": "application/json; charset=utf-8",
+    "expected": 200,
+    "seconds": 0.329
+  },
+  {
+    "path": "http://localhost:5000/api/sales/monthly",
+    "status": 404,
+    "final_url": "http://localhost:5000/api/sales/monthly",
+    "content_type": "text/html; charset=utf-8",
+    "expected": 401,
+    "seconds": 0.057,
+    "classification": "Invalid probe path; /api/monthly is the implemented contract. 404 is not a product defect."
+  },
+  {
+    "path": "http://localhost:5000/api/sales/research-outcomes",
+    "status": 401,
+    "final_url": "http://localhost:5000/api/sales/research-outcomes",
+    "content_type": "application/json; charset=utf-8",
+    "expected": 401,
+    "seconds": 0.006
+  },
+  {
+    "path": "http://localhost:5000/api/sales/prescriptive-policy",
+    "status": 401,
+    "final_url": "http://localhost:5000/api/sales/prescriptive-policy",
+    "content_type": "application/json; charset=utf-8",
+    "expected": 401,
+    "seconds": 0.017
+  },
+  {
+    "path": "http://localhost:5000/api/models/register",
+    "status": 401,
+    "final_url": "http://localhost:5000/api/models/register",
+    "content_type": "application/json; charset=utf-8",
+    "expected": 401,
+    "seconds": 0.004
+  },
+  {
+    "path": "http://localhost:5000/api/monthly",
+    "status": 401,
+    "expected": 401
+  }
+]

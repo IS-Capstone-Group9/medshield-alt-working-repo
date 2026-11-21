@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_hashes_match": true,
+  "source_financial_and_coverage_reconstruction_passed": true,
+  "calendar_rows_checked": 117,
+  "recorded_values_checked": 104,
+  "missing_values_checked": 13,
+  "saved_value_tolerance_php": "0.000001",
+  "typed_dates_and_stages_passed": true,
+  "formula_error_cells": 0,
+  "original_order_workbook_unchanged": true,
+  "no_order_records_created": true,
+  "no_model_fit": true,
+  "native_excel_verified": false
+}

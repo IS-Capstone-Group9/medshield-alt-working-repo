@@ -1,0 +1,17 @@
+{
+  "status": "PASS_IMAGE_ENV_FILE_EXCLUSION",
+  "images": [
+    {
+      "tag": "medshield-backend:qa-20261105-http",
+      "image_id": "sha256:bec00feef237638c7c778e85222267711d0b0a7c64a8e7981925b7d2b298fd9e",
+      "node": "v22.23.4",
+      "envFilesAbsent": true
+    },
+    {
+      "tag": "medshield-frontend:qa-20261105-profile",
+      "image_id": "sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787",
+      "node": "v22.23.4",
+      "envFilesAbsent": true
+    }
+  ]
+}

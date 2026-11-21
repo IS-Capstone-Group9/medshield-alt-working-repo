@@ -1,0 +1,55 @@
+{
+  "status": "historical_synthesis_delivered",
+  "date_manila": "2026-11-19",
+  "owner": "Orchestrator",
+  "review": "implementer self-review, no separate reviewer",
+  "revision": "ee19a0e1ab97c72c252576da5fc0979a9ce8adc8 plus pre-existing dirty tree",
+  "criteria": [
+    {
+      "id": 1,
+      "outcome": "Nine methods share33 original routine-PHP lead1 targets; settings and diagnosis reconcile",
+      "status": "PASS",
+      "evidence": "verification.json"
+    },
+    {
+      "id": 2,
+      "outcome": "Research chart/table/selectors/CSV/failure/recovery and mobile behavior",
+      "status": "PASS_FIXTURE",
+      "evidence": "browser-tests.log"
+    },
+    {
+      "id": 3,
+      "outcome": "Working Chapters4/5 and source links match retained results",
+      "status": "PASS_WORKING_TEXT",
+      "evidence": "documentation-verification.json"
+    },
+    {
+      "id": 4,
+      "outcome": "Immutable research candidate and107 current Gold controls",
+      "status": "PASS_LIVE_WAREHOUSE",
+      "evidence": "stage-verification.json"
+    }
+  ],
+  "checks": {
+    "gateway_tests": 22,
+    "browser_new_and_shared": 15,
+    "browser_final_focused": 3,
+    "backend_script_types": "PASS",
+    "frontend_types": "PASS",
+    "focused_lint": "PASS",
+    "independent_numerical_assertions": 867,
+    "paper_link_assertions": 30
+  },
+  "new_models_fitted": 0,
+  "new_accepted_months": 0,
+  "activation_allowed": false,
+  "signed_in_live_ui": "not repeated",
+  "formatted_manuscript_acceptance": "unverified",
+  "code_sha256": {
+    "backend/src/historicalModelReview.ts": "c9b35ed349eb5166f7acb7821b17d35612024064242c11224e93bf6157744ce9",
+    "backend/scripts/stage-historical-model-review.ts": "cee1dddb61f26e74110f4f5d94a96158cf81f1344afb8a6df3623413c3b19a98",
+    "backend/tests/historicalModelReview.test.ts": "92747767f4b82d0d8929a75dbaff70fa6a8ea6007e8969b3c4ff32781443da44",
+    "frontend/services/api/historical-model-panel.ts": "686dc6c6f98ab949271112cd56433a06edf74087a06b60ed87177e78803c1501",
+    "frontend/e2e/historical-model-review.spec.ts": "32c627ce48f63130797f90b8567204846dec7870da318cd80d57f9d3ff1ef1f5"
+  }
+}

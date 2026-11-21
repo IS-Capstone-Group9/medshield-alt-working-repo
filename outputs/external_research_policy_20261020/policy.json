@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "policy_id": "quezon_external_retrospective_proposal_20261020_v1",
+  "status": "proposed_owner_review_required",
+  "owner_decision": null,
+  "owner_identity": null,
+  "decision_evidence": null,
+  "overall_study": "2017-2025",
+  "target": {
+    "territory": "Quezon",
+    "buyer_scope": "All",
+    "measure": "eligible recorded net sales",
+    "unit": "PHP",
+    "meaning": "Existing province-label financial population; no private ownership, medicine-unit or province-wide demand assertion"
+  },
+  "weather": {
+    "provider": "PAGASA",
+    "primary_station": "Tayabas",
+    "sensitivity_station": "Alabat",
+    "interpretation": "Explicit named-station point proxies; representativeness is not established",
+    "station_policy_status": "proposed_not_accepted",
+    "combined_station_average": false,
+    "one_station_per_model_and_source_policy": true,
+    "trace_policy": "existing lower_bound_zero for trace days; missing remains missing"
+  },
+  "disease": {
+    "provider": "DOH",
+    "province": "QUEZON",
+    "signal": "Dengue",
+    "included_classifications": ["CONFIRMED", "PROBABLE", "SUSPECT_OR_COMPATIBLE"],
+    "unit": "reported non-discarded surveillance cases",
+    "time_basis": "onset month in final revised extract",
+    "report_revision_dates_available": false,
+    "classifications_policy_status": "proposed_not_accepted"
+  },
+  "temporal": {
+    "target_start": "2018-01",
+    "target_end": "2024-12",
+    "evaluation_start": "2024-01",
+    "evaluation_end": "2024-12",
+    "actual_forecast_lead_months": 1,
+    "disease_calendar_lag_months": 1,
+    "rainfall_calendar_lag_months": 1,
+    "evaluation": "expanding one-step monthly; training target labels end by origin",
+    "claim": "inspected retrospective sensitivity; not an issue-time or untouched test",
+    "2025_evaluation": false,
+    "2025_exclusion_reason": "Only one complete lagged official-weather case; below existing six-case minimum"
+  },
+  "cohort": {
+    "strategy": "Identical complete target/prior-sales/disease/both-station cases for every model",
+    "minimum_initial_training": 36,
+    "minimum_evaluation": 6,
+    "expected_initial_training": 63,
+    "expected_evaluation": 12,
+    "fill_missing_with_zero": false,
+    "calendar_gaps_preserved": true
+  },
+  "comparison": {
+    "models": ["last_value", "sales_calendar_baseline", "combined_tayabas_primary", "combined_alabat_sensitivity"],
+    "baseline_features": ["intercept", "calendar_month_index_since_2018_01", "annual_sine", "annual_cosine", "prior_month_net_sales"],
+    "combined_added_features": ["prior_month_Dengue_cases_per_100", "prior_month_one_station_rainfall_mm_per_100"],
+    "target_and_sales_computational_scale": "PHP millions; scored and exported back in PHP",
+    "regression": "Ordinary least squares via SVD least squares; intercept included; full-rank training design required",
+    "preprocessing": "Training-only centering and population-standard-deviation scaling for non-intercept features; no target/outcome-period preprocessing",
+    "constant_feature_policy": "Unavailable fit; do not silently drop predictors or alter the recipe",
+    "signed_predictions_preserved": true,
+    "lag_search": false,
+    "winner_selection": false,
+    "metrics": ["PHP MAE", "PHP RMSE", "WAPE percent", "mean prediction-minus-actual PHP bias", "normalized bias percent"],
+    "comparison_population": "Same Quezon cases and origins; company-wide historical scores are a different population",
+    "business_acceptance_thresholds": null,
+    "automatic_promotion": false
+  },
+  "execution_requirements": [
+    "Attributable owner review of this target, point-proxy interpretation, disease definition and retrospective scope",
+    "Supported and versioned external mapping/source eligibility, including separate primary/sensitivity station policies",
+    "Fresh source/code/runtime registration matching the reviewed accepted identities before fitting",
+    "Adequate identical training/evaluation cohorts and origin-local processing",
+    "Keep gateway publication and model-release acceptance separate"
+  ],
+  "warehouse_external_joins_accepted": false,
+  "model_execution_ready": false,
+  "model_fit": false,
+  "production_approval": false
+}

@@ -1,0 +1,105 @@
+{
+ "uploaded_at": "2026-11-20T16:51:52.007Z",
+ "files": [
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/area_classification/area_classification_20261118.sql",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/area_classification/area_classification_v2_20261119.sql",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/area_classification/run_v2.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/area_classification/estimate.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/area_classification/load_warehouse.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/standardize.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/research_top200.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/finalize_catalog.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/billed_unit_v2.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/product_unit_breakdown.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/unit_strength_check.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/catalog_units/load_warehouse.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/decomposition/extract.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/decomposition/decompose.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/decomposition/load_warehouse.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/ingredient_segments/run.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/ingredient_segments/load_warehouse.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/external_sources/build.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/external_sources/validate_rsi.py",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/external_sources/load_warehouse.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/quarterlyRange.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/decompositionInsights.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/activeIngredientDemand.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/gateway_logic/areaClassification.ts",
+   "status": 200
+  },
+  {
+   "path": "/Workspace/medshield/medshield_project/analytics_20261121/docs/NEW_MONTH_REFRESH_RUNBOOK.md",
+   "status": 200
+  }
+ ]
+}

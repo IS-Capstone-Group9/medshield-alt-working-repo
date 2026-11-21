@@ -1,0 +1,11 @@
+{
+  "status": "PASS_INDEPENDENT_PROFILE_ARITHMETIC_AND_BINDINGS",
+  "checks": 194,
+  "protocol_sha256": "e7343bb169fd535156fd45cda01d93a73ee09a1a768245effa17881af5718060",
+  "result_sha256": "d0e18611f4cd06ea04d3b730a2f9cdeedf1b756f0f037782e9a665e041eb7411",
+  "verifier_sha256": "24a902cdc67d272d442483ff7fc922098595b6696ccf221e29f56100007adeb3",
+  "executed_at": "2026-11-02T23:01:54.350684+08:00",
+  "timing_ratio_tolerance": 1e-12,
+  "parity": "Exact full canonical retained unit JSON SHA256",
+  "limitation": "Recomputes saved samples/bindings;does not independently measure wall clock or prove production performance"
+}

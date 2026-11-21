@@ -1,0 +1,22 @@
+[
+  {
+    "path": "outputs/so4_baseline_review_20261029/source.json",
+    "sha256": "1e158236eeef49411bd600f0c5d7be8a5abc290d29e1c05480a7234f37e8d015",
+    "restored": true
+  },
+  {
+    "path": "outputs/so4_baseline_review_20261029/scenarios.json",
+    "sha256": "e85144358adfb5b8a421d89300a1ee6d210ce8e56c66a4e32cc0a7852ec8bd1e",
+    "restored": true
+  },
+  {
+    "path": "outputs/so5_workflow_review_20261029/full-draft.json",
+    "sha256": "f9517e5075d8fd314e4c8206d4289b04c28d8ef450676c1d8fa31568a35a86f0",
+    "restored": true
+  },
+  {
+    "path": "outputs/so5_workflow_review_20261029/incomplete-draft.json",
+    "sha256": "598657da18319f372a3e53c5a054de875c4e3c09e8bb1ac58eee8c2f3e6e7dbe",
+    "restored": true
+  }
+]

@@ -1,0 +1,863 @@
+{
+  "status": "sales_stream_split",
+  "threshold_php": 500000,
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0
+  },
+  "months": [
+    {
+      "period": "2017-01",
+      "base_php": 2288688.88,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2288688.88
+    },
+    {
+      "period": "2017-02",
+      "base_php": 2478761.2,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2478761.2
+    },
+    {
+      "period": "2017-03",
+      "base_php": 2697198.47,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2697198.47
+    },
+    {
+      "period": "2017-04",
+      "base_php": 2655938.8,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2655938.8
+    },
+    {
+      "period": "2017-09",
+      "base_php": 480,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 480
+    },
+    {
+      "period": "2017-11",
+      "base_php": 86200,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 86200
+    },
+    {
+      "period": "2017-12",
+      "base_php": 3900,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 3900
+    },
+    {
+      "period": "2018-03",
+      "base_php": 3457920.7,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 3457920.7
+    },
+    {
+      "period": "2018-04",
+      "base_php": 4154436.28,
+      "large_php": 2248960,
+      "large_documents": 3,
+      "total_php": 6403396.28
+    },
+    {
+      "period": "2018-05",
+      "base_php": 4591195.17,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 4591195.17
+    },
+    {
+      "period": "2018-06",
+      "base_php": 4034606.64,
+      "large_php": 564480,
+      "large_documents": 1,
+      "total_php": 4599086.64
+    },
+    {
+      "period": "2018-07",
+      "base_php": 3854175.38,
+      "large_php": 1180800,
+      "large_documents": 2,
+      "total_php": 5034975.38
+    },
+    {
+      "period": "2018-08",
+      "base_php": 3480811.82,
+      "large_php": 604800,
+      "large_documents": 1,
+      "total_php": 4085611.82
+    },
+    {
+      "period": "2018-09",
+      "base_php": 4066997.22,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 4066997.22
+    },
+    {
+      "period": "2018-10",
+      "base_php": 6064726.83,
+      "large_php": 1209600,
+      "large_documents": 2,
+      "total_php": 7274326.83
+    },
+    {
+      "period": "2018-11",
+      "base_php": 6312443.89,
+      "large_php": 1258820,
+      "large_documents": 2,
+      "total_php": 7571263.89
+    },
+    {
+      "period": "2018-12",
+      "base_php": 3269057.34,
+      "large_php": 1265860,
+      "large_documents": 2,
+      "total_php": 4534917.34
+    },
+    {
+      "period": "2019-01",
+      "base_php": 3365781.47,
+      "large_php": 1094184,
+      "large_documents": 1,
+      "total_php": 4459965.47
+    },
+    {
+      "period": "2019-02",
+      "base_php": 2810584.67,
+      "large_php": 2663060,
+      "large_documents": 2,
+      "total_php": 5473644.67
+    },
+    {
+      "period": "2019-03",
+      "base_php": 4839088.14,
+      "large_php": 2156671,
+      "large_documents": 3,
+      "total_php": 6995759.14
+    },
+    {
+      "period": "2019-04",
+      "base_php": 6759447.29,
+      "large_php": 2679470,
+      "large_documents": 3,
+      "total_php": 9438917.29
+    },
+    {
+      "period": "2019-05",
+      "base_php": 8290042.12,
+      "large_php": 1278880,
+      "large_documents": 1,
+      "total_php": 9568922.12
+    },
+    {
+      "period": "2019-06",
+      "base_php": 5017446.48,
+      "large_php": 1930584,
+      "large_documents": 3,
+      "total_php": 6948030.48
+    },
+    {
+      "period": "2019-07",
+      "base_php": 5197311.69,
+      "large_php": 3497151.44,
+      "large_documents": 6,
+      "total_php": 8694463.13
+    },
+    {
+      "period": "2019-08",
+      "base_php": 4529183.58,
+      "large_php": 1039068,
+      "large_documents": 2,
+      "total_php": 5568251.58
+    },
+    {
+      "period": "2019-09",
+      "base_php": 4131670.61,
+      "large_php": 1262680,
+      "large_documents": 2,
+      "total_php": 5394350.61
+    },
+    {
+      "period": "2020-01",
+      "base_php": 5641887.05,
+      "large_php": 1872808,
+      "large_documents": 2,
+      "total_php": 7514695.05
+    },
+    {
+      "period": "2020-02",
+      "base_php": 2943241,
+      "large_php": 1748662,
+      "large_documents": 2,
+      "total_php": 4691903
+    },
+    {
+      "period": "2020-03",
+      "base_php": 3885035.36,
+      "large_php": 2752553.72,
+      "large_documents": 4,
+      "total_php": 6637589.08
+    },
+    {
+      "period": "2020-04",
+      "base_php": 1525751.32,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1525751.32
+    },
+    {
+      "period": "2020-05",
+      "base_php": 2720762.23,
+      "large_php": 7766047.07,
+      "large_documents": 10,
+      "total_php": 10486809.3
+    },
+    {
+      "period": "2020-06",
+      "base_php": 2303709.75,
+      "large_php": 2167839,
+      "large_documents": 3,
+      "total_php": 4471548.75
+    },
+    {
+      "period": "2020-07",
+      "base_php": 1553987.81,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1553987.81
+    },
+    {
+      "period": "2020-08",
+      "base_php": 2983110.79,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2983110.79
+    },
+    {
+      "period": "2020-09",
+      "base_php": 2102633.27,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2102633.27
+    },
+    {
+      "period": "2020-10",
+      "base_php": 1780954.12,
+      "large_php": 688594,
+      "large_documents": 1,
+      "total_php": 2469548.12
+    },
+    {
+      "period": "2020-11",
+      "base_php": 3200201.12,
+      "large_php": 1670732,
+      "large_documents": 2,
+      "total_php": 4870933.12
+    },
+    {
+      "period": "2020-12",
+      "base_php": 1691365.02,
+      "large_php": 2079648,
+      "large_documents": 3,
+      "total_php": 3771013.02
+    },
+    {
+      "period": "2021-01",
+      "base_php": 3995259.25,
+      "large_php": 1369121,
+      "large_documents": 2,
+      "total_php": 5364380.25
+    },
+    {
+      "period": "2021-02",
+      "base_php": 1783119.64,
+      "large_php": 1899362.5,
+      "large_documents": 3,
+      "total_php": 3682482.14
+    },
+    {
+      "period": "2021-03",
+      "base_php": 2318360.72,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2318360.72
+    },
+    {
+      "period": "2021-04",
+      "base_php": 2667049.49,
+      "large_php": 2261850.31,
+      "large_documents": 2,
+      "total_php": 4928899.8
+    },
+    {
+      "period": "2021-05",
+      "base_php": 2012916.83,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2012916.83
+    },
+    {
+      "period": "2021-06",
+      "base_php": 3001203.29,
+      "large_php": 2224294.91,
+      "large_documents": 1,
+      "total_php": 5225498.2
+    },
+    {
+      "period": "2021-07",
+      "base_php": 5171080.82,
+      "large_php": 4402579.51,
+      "large_documents": 5,
+      "total_php": 9573660.33
+    },
+    {
+      "period": "2021-08",
+      "base_php": 5374804.8,
+      "large_php": 5158934.73,
+      "large_documents": 6,
+      "total_php": 10533739.53
+    },
+    {
+      "period": "2021-09",
+      "base_php": 4676959.7,
+      "large_php": 3610099.9,
+      "large_documents": 4,
+      "total_php": 8287059.6
+    },
+    {
+      "period": "2021-10",
+      "base_php": 6761054.72,
+      "large_php": 8518548.92,
+      "large_documents": 8,
+      "total_php": 15279603.64
+    },
+    {
+      "period": "2021-11",
+      "base_php": 4234956.33,
+      "large_php": 2478847.71,
+      "large_documents": 3,
+      "total_php": 6713804.04
+    },
+    {
+      "period": "2021-12",
+      "base_php": 3939801.18,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 3939801.18
+    },
+    {
+      "period": "2022-01",
+      "base_php": 2721855.06,
+      "large_php": 2548978.69,
+      "large_documents": 3,
+      "total_php": 5270833.75
+    },
+    {
+      "period": "2022-02",
+      "base_php": 6527598.63,
+      "large_php": 4041098.46,
+      "large_documents": 4,
+      "total_php": 10568697.09
+    },
+    {
+      "period": "2022-03",
+      "base_php": 4134253.63,
+      "large_php": 1657284,
+      "large_documents": 2,
+      "total_php": 5791537.63
+    },
+    {
+      "period": "2022-04",
+      "base_php": 2606877.78,
+      "large_php": 3032011.93,
+      "large_documents": 4,
+      "total_php": 5638889.71
+    },
+    {
+      "period": "2022-05",
+      "base_php": 3871579.02,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 3871579.02
+    },
+    {
+      "period": "2022-06",
+      "base_php": 5693696.83,
+      "large_php": 4656524.2,
+      "large_documents": 6,
+      "total_php": 10350221.03
+    },
+    {
+      "period": "2022-07",
+      "base_php": 3049922.43,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 3049922.43
+    },
+    {
+      "period": "2022-08",
+      "base_php": 2138525.12,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2138525.12
+    },
+    {
+      "period": "2022-09",
+      "base_php": 4709920.54,
+      "large_php": 1789050,
+      "large_documents": 2,
+      "total_php": 6498970.54
+    },
+    {
+      "period": "2022-10",
+      "base_php": 2788157.48,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2788157.48
+    },
+    {
+      "period": "2022-11",
+      "base_php": 3048239.63,
+      "large_php": 593952,
+      "large_documents": 1,
+      "total_php": 3642191.63
+    },
+    {
+      "period": "2022-12",
+      "base_php": 3089697.61,
+      "large_php": 535767,
+      "large_documents": 1,
+      "total_php": 3625464.61
+    },
+    {
+      "period": "2023-01",
+      "base_php": 6498429.2,
+      "large_php": 1346122,
+      "large_documents": 2,
+      "total_php": 7844551.2
+    },
+    {
+      "period": "2023-02",
+      "base_php": 7904529.18,
+      "large_php": 5889549,
+      "large_documents": 7,
+      "total_php": 13794078.18
+    },
+    {
+      "period": "2023-03",
+      "base_php": 2344746.44,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2344746.44
+    },
+    {
+      "period": "2023-04",
+      "base_php": 1559602.95,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1559602.95
+    },
+    {
+      "period": "2023-05",
+      "base_php": 5148225.3,
+      "large_php": 9389143,
+      "large_documents": 6,
+      "total_php": 14537368.3
+    },
+    {
+      "period": "2023-06",
+      "base_php": 4916993.23,
+      "large_php": 1993942,
+      "large_documents": 2,
+      "total_php": 6910935.23
+    },
+    {
+      "period": "2023-07",
+      "base_php": 2337078.5,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2337078.5
+    },
+    {
+      "period": "2023-08",
+      "base_php": 2588026.9,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2588026.9
+    },
+    {
+      "period": "2023-09",
+      "base_php": 1432982.6,
+      "large_php": 3596678,
+      "large_documents": 1,
+      "total_php": 5029660.6
+    },
+    {
+      "period": "2023-10",
+      "base_php": 1612141.4,
+      "large_php": 799619,
+      "large_documents": 1,
+      "total_php": 2411760.4
+    },
+    {
+      "period": "2023-11",
+      "base_php": 1975407.65,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1975407.65
+    },
+    {
+      "period": "2023-12",
+      "base_php": 895750.5,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 895750.5
+    },
+    {
+      "period": "2024-01",
+      "base_php": 2124201.87,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2124201.87
+    },
+    {
+      "period": "2024-02",
+      "base_php": 1079764.41,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1079764.41
+    },
+    {
+      "period": "2024-03",
+      "base_php": 2060009.79,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2060009.79
+    },
+    {
+      "period": "2024-04",
+      "base_php": 1929517.02,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1929517.02
+    },
+    {
+      "period": "2024-05",
+      "base_php": 1848212.32,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1848212.32
+    },
+    {
+      "period": "2024-06",
+      "base_php": 1919318.16,
+      "large_php": 4252890,
+      "large_documents": 2,
+      "total_php": 6172208.16
+    },
+    {
+      "period": "2024-07",
+      "base_php": 2519509.11,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 2519509.11
+    },
+    {
+      "period": "2024-08",
+      "base_php": 2021858.08,
+      "large_php": 713760,
+      "large_documents": 1,
+      "total_php": 2735618.08
+    },
+    {
+      "period": "2024-09",
+      "base_php": 1935311.57,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1935311.57
+    },
+    {
+      "period": "2024-10",
+      "base_php": 1405131.23,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1405131.23
+    },
+    {
+      "period": "2024-11",
+      "base_php": 1088480,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1088480
+    },
+    {
+      "period": "2024-12",
+      "base_php": 1780098.76,
+      "large_php": 1790639.4,
+      "large_documents": 2,
+      "total_php": 3570738.16
+    },
+    {
+      "period": "2025-01",
+      "base_php": 1933622.78,
+      "large_php": 803889.4,
+      "large_documents": 1,
+      "total_php": 2737512.18
+    },
+    {
+      "period": "2025-02",
+      "base_php": 4371550,
+      "large_php": 4524152.32,
+      "large_documents": 4,
+      "total_php": 8895702.32
+    },
+    {
+      "period": "2025-03",
+      "base_php": 1982968.5,
+      "large_php": 0,
+      "large_documents": 0,
+      "total_php": 1982968.5
+    },
+    {
+      "period": "2025-04",
+      "base_php": 2046629.37,
+      "large_php": 2392854.5,
+      "large_documents": 2,
+      "total_php": 4439483.87
+    },
+    {
+      "period": "2025-05",
+      "base_php": 2963818.65,
+      "large_php": 5035500,
+      "large_documents": 6,
+      "total_php": 7999318.65
+    },
+    {
+      "period": "2025-06",
+      "base_php": 3708155.51,
+      "large_php": 8794802.72,
+      "large_documents": 10,
+      "total_php": 12502958.23
+    },
+    {
+      "period": "2025-07",
+      "base_php": 2328137.81,
+      "large_php": 1072249,
+      "large_documents": 1,
+      "total_php": 3400386.81
+    },
+    {
+      "period": "2025-08",
+      "base_php": 2821956.69,
+      "large_php": 3537306.12,
+      "large_documents": 4,
+      "total_php": 6359262.81
+    },
+    {
+      "period": "2025-09",
+      "base_php": 8963670.67,
+      "large_php": 7218609.1,
+      "large_documents": 9,
+      "total_php": 16182279.77
+    },
+    {
+      "period": "2025-10",
+      "base_php": 3466033.91,
+      "large_php": 4022970,
+      "large_documents": 5,
+      "total_php": 7489003.91
+    },
+    {
+      "period": "2025-11",
+      "base_php": 3168364.81,
+      "large_php": 3039283.64,
+      "large_documents": 3,
+      "total_php": 6207648.45
+    },
+    {
+      "period": "2025-12",
+      "base_php": 7357947.05,
+      "large_php": 3015925.7,
+      "large_documents": 4,
+      "total_php": 10373872.75
+    },
+    {
+      "period": "2026-01",
+      "base_php": 1906192.71,
+      "large_php": 674760,
+      "large_documents": 1,
+      "total_php": 2580952.71
+    },
+    {
+      "period": "2026-02",
+      "base_php": 4868271.52,
+      "large_php": 13003823.73,
+      "large_documents": 12,
+      "total_php": 17872095.25
+    },
+    {
+      "period": "2026-03",
+      "base_php": 4362032.64,
+      "large_php": 4235822.62,
+      "large_documents": 3,
+      "total_php": 8597855.26
+    },
+    {
+      "period": "2026-04",
+      "base_php": 4853985.45,
+      "large_php": 14304835.99,
+      "large_documents": 13,
+      "total_php": 19158821.44
+    },
+    {
+      "period": "2026-05",
+      "base_php": 4300111.69,
+      "large_php": 5515677.92,
+      "large_documents": 6,
+      "total_php": 9815789.61
+    },
+    {
+      "period": "2026-06",
+      "base_php": 6043736.3,
+      "large_php": 8984717.6,
+      "large_documents": 8,
+      "total_php": 15028453.9
+    },
+    {
+      "period": "2026-07",
+      "base_php": 9515099.62,
+      "large_php": 15171229.16,
+      "large_documents": 12,
+      "total_php": 24686328.78
+    },
+    {
+      "period": "2026-08",
+      "base_php": 8632743.34,
+      "large_php": 7771983.57,
+      "large_documents": 8,
+      "total_php": 16404726.91
+    },
+    {
+      "period": "2026-09",
+      "base_php": 11347453.12,
+      "large_php": 14706925.69,
+      "large_documents": 11,
+      "total_php": 26054378.81
+    }
+  ],
+  "totals": {
+    "base_php": 382955432.34999996,
+    "large_php": 255059919.17999995,
+    "total_php": 638015351.53,
+    "large_documents": 267
+  },
+  "base_next_month_reference_php": 7448854.920000001,
+  "retrospective_lead1": {
+    "base": {
+      "cases": 101,
+      "wape_pct": 36.71272236488856,
+      "bias_pct": -6.904263353427015
+    },
+    "total": {
+      "cases": 101,
+      "wape_pct": 46.5738397271366,
+      "bias_pct": -10.472675566006654
+    }
+  },
+  "large_order_patterns": [
+    {
+      "area": "GOVERNMENT",
+      "documents": 154,
+      "net_php": 142992892.23000005,
+      "months_with_large": 53,
+      "recent24_share_pct": 70.83333333333333,
+      "median_gap_recorded_months": 1,
+      "last_month": "2026-09",
+      "typical_large_php": 3746480.670588236
+    },
+    {
+      "area": "HOSPITAL",
+      "documents": 93,
+      "net_php": 97537208.72,
+      "months_with_large": 43,
+      "recent24_share_pct": 70.83333333333333,
+      "median_gap_recorded_months": 1,
+      "last_month": "2026-09",
+      "typical_large_php": 3878105.1047058823
+    },
+    {
+      "area": "EQUIPMENT",
+      "documents": 10,
+      "net_php": 6840909.73,
+      "months_with_large": 4,
+      "recent24_share_pct": 0,
+      "median_gap_recorded_months": 1,
+      "last_month": "2021-10",
+      "typical_large_php": null
+    },
+    {
+      "area": "MARINDUQUE",
+      "documents": 5,
+      "net_php": 4482708.5,
+      "months_with_large": 4,
+      "recent24_share_pct": 0,
+      "median_gap_recorded_months": 2,
+      "last_month": "2023-01",
+      "typical_large_php": null
+    },
+    {
+      "area": "SUPPLIES",
+      "documents": 2,
+      "net_php": 1118500,
+      "months_with_large": 2,
+      "recent24_share_pct": 0,
+      "median_gap_recorded_months": 47,
+      "last_month": "2022-06",
+      "typical_large_php": null
+    },
+    {
+      "area": "LAGUNA",
+      "documents": 1,
+      "net_php": 912000,
+      "months_with_large": 1,
+      "recent24_share_pct": 0,
+      "median_gap_recorded_months": null,
+      "last_month": "2021-10",
+      "typical_large_php": null
+    },
+    {
+      "area": "CAM NORTE",
+      "documents": 1,
+      "net_php": 599700,
+      "months_with_large": 1,
+      "recent24_share_pct": 0,
+      "median_gap_recorded_months": null,
+      "last_month": "2018-12",
+      "typical_large_php": null
+    },
+    {
+      "area": "CAVITE",
+      "documents": 1,
+      "net_php": 576000,
+      "months_with_large": 1,
+      "recent24_share_pct": 0,
+      "median_gap_recorded_months": null,
+      "last_month": "2018-07",
+      "typical_large_php": null
+    }
+  ],
+  "large_order_pattern_note": "Historical frequency by recorded label over the last 24 recorded months. Labels are channels or delivery areas, not verified buyers. Not a forecast or commitment.",
+  "interpretation": "base_is_routine_flow_large_orders_need_dated_pipeline",
+  "forecast_approved": false
+}

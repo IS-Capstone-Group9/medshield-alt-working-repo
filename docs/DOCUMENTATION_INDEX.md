@@ -78,6 +78,7 @@ The repository contains more than 100 Markdown files across product documentatio
 | [SYSTEM_TESTING_SPECIFICATION.md](SYSTEM_TESTING_SPECIFICATION.md) | Canonical | System test boundary reference; 20 October numeric/label examples are historical, with current execution routed through the source-bound client walkthrough |
 | [SECURITY.md](SECURITY.md) | Canonical | Authentication, secrets, and trust boundaries |
 | [DATABASE.md](DATABASE.md) | Canonical | Databricks analytical store and Supabase identity/audit roles |
+| [NEW_MONTH_REFRESH_RUNBOOK.md](NEW_MONTH_REFRESH_RUNBOOK.md) | Canonical, reviewed 21 November 2026 | Lineage from each dashboard card to its route, warehouse object and build script; ordered refresh steps when a new Gold release lands |
 | [Schema documentation snapshot](../outputs/schema_documentation_20261017/README.md) | Dated structural evidence, 17 October 2026 | Read-only catalog metadata, source inventories and connected Obsidian field dictionaries/relationship maps; later rollout evidence may supersede this snapshot |
 | [IMPLEMENTATION.md](IMPLEMENTATION.md) | Canonical implementation narrative | Current Chapter 4 technical baseline |
 | [ANALYTICS.md](ANALYTICS.md) | Canonical analytics status | Published evidence, limitations, and promotion rules |

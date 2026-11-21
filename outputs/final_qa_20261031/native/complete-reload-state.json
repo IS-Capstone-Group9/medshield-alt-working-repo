@@ -1,0 +1,495 @@
+{
+  "ack": false,
+  "controls": [
+    {
+      "id": "planHorizon",
+      "value": "1"
+    },
+    {
+      "id": "planBudget",
+      "value": "100"
+    },
+    {
+      "id": "planMinimum",
+      "value": "0"
+    },
+    {
+      "id": "planAllocationMethod",
+      "value": "weighted"
+    },
+    {
+      "id": "planPurchaseCapacity",
+      "value": "6"
+    },
+    {
+      "id": "planCapacityUnit",
+      "value": "synthetic QA units"
+    },
+    {
+      "id": "planRevenueWeight",
+      "value": "100"
+    },
+    {
+      "id": "planGrowthWeight",
+      "value": "0"
+    },
+    {
+      "id": "planOutbreakWeight",
+      "value": "0"
+    }
+  ],
+  "disabled": true,
+  "inputs": [
+    {
+      "field": "unit_label",
+      "index": "0",
+      "value": "synthetic QA units"
+    },
+    {
+      "field": "demand",
+      "index": "0",
+      "value": "4"
+    },
+    {
+      "field": "stock",
+      "index": "0",
+      "value": "0"
+    },
+    {
+      "field": "reserve",
+      "index": "0",
+      "value": "0"
+    },
+    {
+      "field": "pack",
+      "index": "0",
+      "value": "2"
+    },
+    {
+      "field": "pack_cost",
+      "index": "0",
+      "value": "1"
+    },
+    {
+      "field": "max_packs",
+      "index": "0",
+      "value": "2"
+    },
+    {
+      "field": "annual_demand",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "order_cost",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "holding_cost",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "lead_days",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "on_order",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "backorders",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "shelf_life_days",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "policy_input_reference",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "revenue_score",
+      "index": "0",
+      "value": "100"
+    },
+    {
+      "field": "growth_score",
+      "index": "0",
+      "value": "0"
+    },
+    {
+      "field": "outbreak_score",
+      "index": "0",
+      "value": ""
+    },
+    {
+      "field": "unit_label",
+      "index": "1",
+      "value": "synthetic QA units"
+    },
+    {
+      "field": "demand",
+      "index": "1",
+      "value": "4"
+    },
+    {
+      "field": "stock",
+      "index": "1",
+      "value": "0"
+    },
+    {
+      "field": "reserve",
+      "index": "1",
+      "value": "0"
+    },
+    {
+      "field": "pack",
+      "index": "1",
+      "value": "2"
+    },
+    {
+      "field": "pack_cost",
+      "index": "1",
+      "value": "1"
+    },
+    {
+      "field": "max_packs",
+      "index": "1",
+      "value": "2"
+    },
+    {
+      "field": "annual_demand",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "order_cost",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "holding_cost",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "lead_days",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "on_order",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "backorders",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "shelf_life_days",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "policy_input_reference",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "revenue_score",
+      "index": "1",
+      "value": "100"
+    },
+    {
+      "field": "growth_score",
+      "index": "1",
+      "value": "0"
+    },
+    {
+      "field": "outbreak_score",
+      "index": "1",
+      "value": ""
+    },
+    {
+      "field": "unit_label",
+      "index": "2",
+      "value": "synthetic QA units"
+    },
+    {
+      "field": "demand",
+      "index": "2",
+      "value": "4"
+    },
+    {
+      "field": "stock",
+      "index": "2",
+      "value": "0"
+    },
+    {
+      "field": "reserve",
+      "index": "2",
+      "value": "0"
+    },
+    {
+      "field": "pack",
+      "index": "2",
+      "value": "2"
+    },
+    {
+      "field": "pack_cost",
+      "index": "2",
+      "value": "1"
+    },
+    {
+      "field": "max_packs",
+      "index": "2",
+      "value": "2"
+    },
+    {
+      "field": "annual_demand",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "order_cost",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "holding_cost",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "lead_days",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "on_order",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "backorders",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "shelf_life_days",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "policy_input_reference",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "revenue_score",
+      "index": "2",
+      "value": "100"
+    },
+    {
+      "field": "growth_score",
+      "index": "2",
+      "value": "0"
+    },
+    {
+      "field": "outbreak_score",
+      "index": "2",
+      "value": ""
+    },
+    {
+      "field": "unit_label",
+      "index": "3",
+      "value": "synthetic QA units"
+    },
+    {
+      "field": "demand",
+      "index": "3",
+      "value": "4"
+    },
+    {
+      "field": "stock",
+      "index": "3",
+      "value": "0"
+    },
+    {
+      "field": "reserve",
+      "index": "3",
+      "value": "0"
+    },
+    {
+      "field": "pack",
+      "index": "3",
+      "value": "2"
+    },
+    {
+      "field": "pack_cost",
+      "index": "3",
+      "value": "1"
+    },
+    {
+      "field": "max_packs",
+      "index": "3",
+      "value": "2"
+    },
+    {
+      "field": "annual_demand",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "order_cost",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "holding_cost",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "lead_days",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "on_order",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "backorders",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "shelf_life_days",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "policy_input_reference",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "revenue_score",
+      "index": "3",
+      "value": "100"
+    },
+    {
+      "field": "growth_score",
+      "index": "3",
+      "value": "0"
+    },
+    {
+      "field": "outbreak_score",
+      "index": "3",
+      "value": ""
+    },
+    {
+      "field": "unit_label",
+      "index": "4",
+      "value": "synthetic QA units"
+    },
+    {
+      "field": "demand",
+      "index": "4",
+      "value": "4"
+    },
+    {
+      "field": "stock",
+      "index": "4",
+      "value": "0"
+    },
+    {
+      "field": "reserve",
+      "index": "4",
+      "value": "0"
+    },
+    {
+      "field": "pack",
+      "index": "4",
+      "value": "2"
+    },
+    {
+      "field": "pack_cost",
+      "index": "4",
+      "value": "1"
+    },
+    {
+      "field": "max_packs",
+      "index": "4",
+      "value": "2"
+    },
+    {
+      "field": "annual_demand",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "order_cost",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "holding_cost",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "lead_days",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "on_order",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "backorders",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "shelf_life_days",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "policy_input_reference",
+      "index": "4",
+      "value": ""
+    },
+    {
+      "field": "revenue_score",
+      "index": "4",
+      "value": "100"
+    },
+    {
+      "field": "growth_score",
+      "index": "4",
+      "value": "0"
+    },
+    {
+      "field": "outbreak_score",
+      "index": "4",
+      "value": ""
+    }
+  ],
+  "result": "Inputs changed. Calculate the scenario again to refresh allocations."
+}

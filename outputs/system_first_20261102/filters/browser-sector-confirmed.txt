@@ -1,0 +1,43 @@
+
+Running 1 test using 1 worker
+
+(node:17480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent (7.2s)
+
+
+  1) [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#overviewObservationCoverageNote')
+    Expected substring: "105 months without sales records"
+    Received string:    "3.1% of selected months · 95 months without sales records. Record presence does not verify complete monthly reporting."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 5000ms
+      - waiting for locator('#overviewObservationCoverageNote')
+        13 × locator resolved to <p class="overview-kpi-note" id="overviewObservationCoverageNote">3.1% of selected months · 95 months without sales…</p>
+           - unexpected value "3.1% of selected months · 95 months without sales records. Record presence does not verify complete monthly reporting."
+
+
+      73 |   await expect(page.locator('#kpiOverviewMatchedGrowth')).toHaveText('0.0%')
+      74 |   await expect(page.locator('#overviewMatchedGrowthNote')).toContainText('₱100 → ₱100')
+    > 75 |   await expect(page.locator('#overviewObservationCoverageNote')).toContainText('105 months without sales records')
+         |                                                                  ^
+      76 |   const charts=await page.evaluate(()=>{
+      77 |     const app=window as any,trend=app.Chart.getChart(document.getElementById('overviewBaselineChart')),margin=app.Chart.getChart(document.getElementById('overviewMarginChart'))
+      78 |     return{trend:trend.data.datasets.map((d:any)=>d.data),margin:margin.data.datasets[0].data,labels:margin.data.labels}
+        at C:\Users\Adrian\projects\medshield-dss-migration-20261030\frontend\e2e\sector-overview.spec.ts:75:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\outputs\system_first_20261102\filters\browser-sector-confirmed\sector-overview-recorded-s-e64b5-denominator-remain-coherent-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser-sector-confirmed\sector-overview-recorded-s-e64b5-denominator-remain-coherent-chromium\error-context.md
+
+  1 failed
+    [chromium] › e2e\sector-overview.spec.ts:62:1 › recorded source period within the study, sector totals and matching margin denominator remain coherent 

@@ -1,0 +1,25 @@
+{
+  "status": "UNAVAILABLE_REAL_MCDA_REVIEWED_CRITERIA_NOT_BOUND",
+  "evidence_label": "Derived",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "policy_version": "original_source_layers_v1_candidate_only",
+  "source_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "recorded_labels": 5693,
+  "available": "Recorded financial aggregates and matched-year financial capture",
+  "missing": [
+    "Reviewed per-product therapeutic/territory DII linkage and origin-availability contract",
+    "Bound twelve-closed-month and matching-month criterion population",
+    "Explicit AHP judgments plus attributable criterion/weight review"
+  ],
+  "rankings": null,
+  "disease_score": null,
+  "weights": null,
+  "stability_measured": false,
+  "warehouse_queries_this_run": 0,
+  "business_publication_approved": false,
+  "full_wp10_complete": false,
+  "input_sha256": "9c48b9da2353d184420f1c5dea0713b7360d09130520e44d87384ef88f531673",
+  "job_sha256": "10720eba9d770c8b4c725e81ac1d6903b17da29d8a609189612f96470c1c3c48",
+  "method_sha256": "731a5b4dfaedf25c776e31ccaceaf6010c61ad609416bc69d7915ab00e51a054",
+  "checked_at": "2026-10-30T20:52:42.511347+08:00"
+}

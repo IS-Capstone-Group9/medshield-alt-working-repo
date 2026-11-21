@@ -51,13 +51,16 @@ build/
 *.log
 coverage/
 /.cache
+/tmp/
 docs/~$*.docx
 docs/MedShield_Chapter_4_5_Draft.docx
 frontend/test-results/
+frontend/test-results-*/
 frontend/playwright-report/
 test-results/
 playwright-report/
 *.tsbuildinfo
+*.xlsx.inspect.ndjson
 
 # Runtime ingestion outputs
 data/medshield/uploads/
@@ -94,3 +97,4 @@ outputs/contract_backward_allocation_20260623/yearly_daily/
 /outputs/ui_simplification_20261107/live-final/
 /outputs/ui_simplification_20261107/live-before-values/
 /outputs/ui_simplification_20261107/live-final-values/
+

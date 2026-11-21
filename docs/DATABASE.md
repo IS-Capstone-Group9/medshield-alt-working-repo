@@ -1,5 +1,52 @@
 # Data Stores
 
+## Analytical warehouse objects, 18–21 November 2026
+
+All in `workspace.medshield_warehouse`, derived from the pinned itemized Gold release (v0, sales through September 2026)
+unless noted. Each loader writes a receipt and refuses to pass when totals do not reconcile. Refresh order and lineage:
+[NEW_MONTH_REFRESH_RUNBOOK.md](NEW_MONTH_REFRESH_RUNBOOK.md).
+
+| Object | Rows | Contents | Built by | Checks |
+|---|---:|---|---|---|
+| `reference_area_classification_v1` | 22 | Area label → province, territory, region, buyer type (decision 021) | `area_classification_20261118.sql` | Every Gold area label classified |
+| `reference_area_classification_v2` | 22 | v1 plus business-line and route meanings (decision 022) and `estimated_province` / `estimate_basis` (product-mix estimate, weak; not used in province results) | `area_classification_v2_20261119.sql`; `outputs/business_line_location_20261120/load_warehouse.ts` | Same; estimate kept separate from confirmed province |
+| `vw_itemized_area_classified_v1` / `_v2` | 40,171 | Pinned Gold rows with the classification | Same SQL | View rows and eligible net equal Gold |
+| `reference_generic_candidate_v1`, `vw_itemized_generic_v1` | 5,717 / 40,171 | First candidate generic mapping (superseded by v2) | `outputs/generic_mapping_20261118/load_warehouse.ts` | Net equals Gold |
+| `reference_generic_v2` | 5,717 | Per recorded label: INN, salt, strength, form, WHO ATC, evidence tier, status (names verified by Adrian), price-based billing unit, `standard_product_label` (781 products), `unit_status` (approved / accepted, decision 025 / working estimate, decision 023) | Catalog chain in `outputs/catalog_standardization_20261119/` ending with `load_warehouse.ts` | One row per label; view rows 40,171; eligible net ₱638,015,351.53; 200 apostrophe labels intact (Spark reads `'a''b'` as `ab`, so values are backslash-escaped) |
+| `vw_itemized_generic_v2` | 40,171 | Area v2 rows plus catalog v2 fields | Same loader | Same; 74.7% of eligible net has a generic, 61.0% an ATC class |
+| `reference_ingredient_segment_v1`, `_checks_v1` | 227 / 7 | Ingredient ABC, demand pattern, large-order lead (decision 024) | `outputs/ingredient_segments_20261120/` | W2 net equals the live view |
+| `reference_decomposition_v1` | 1 | JSON payload: margin mix/rate by standard product (imputed costs) and price-volume by buyer (estimated units), with its SHA-256 | `outputs/decomposition_20261120/load_warehouse.ts` | Gateway binds the hash and reconciles each year pair to Gold |
+| `ext_rsi_v1_monthly` | 2,480 | NASA POWER rainfall, MedShield rainfall severity index v1, temperature, humidity per territory and month | `outputs/external_sources_20261118/scripts/load_warehouse.ts` | Source and threshold columns retained |
+| `ext_era5_rain_monthly` | 2,480 | ERA5 rainfall and RSI per territory and month | Same | — |
+| `ext_enso_oni_monthly` | 921 | NOAA Oceanic Niño Index, phase and strength | Same | — |
+| `ext_psa_cpi_health_monthly` | 1,152 | PSA consumer price index, health and medicines | Same | — |
+
+PhilGEPS public procurement data (2023–2026) is kept as a repository extract (`outputs/philgeps_20261120/quezon_medical_awards.csv`,
+coded buyers, no supplier names) and is not loaded into the warehouse; it describes market context only (four pre-registered
+tests found no forecasting or prescriptive gain).
+
+## Ingredient demand segments v1 — 20 November 2026
+
+`workspace.medshield_warehouse.reference_ingredient_segment_v1` (227 rows: ingredient, ATC group, ABC and demand pattern for W1 Oct 2022–Sep 2024 and W2 Oct 2024–Sep 2026, large-order lead, W2 net, rules SHA, catalog version) and `reference_ingredient_segment_checks_v1` (C1–C3 outcomes and mean_6 error per pattern) are loaded by `outputs/ingredient_segments_20261120/load_warehouse.ts`. The receipt requires one row per ingredient and the table's W2 net to equal the live `vw_itemized_generic_v2` W2 net for medicines with a generic (₱172,922,410.10, passed). Candidate planning attributes (decision 024). The catalog v2 loader now backslash-escapes quotes: Spark reads `'a''b'` as `ab`, so 200 apostrophe labels had been stored without the apostrophe; its receipt now checks the apostrophe count (200, passed).
+
+## Historical model synthesis candidate — 19 November 2026
+
+`backend/scripts/stage-historical-model-review.ts` prepares/applies/verifies immutable `workspace.medshield_warehouse.reference_historical_closeout_48d1356f35fa214a_candidate` Delta0 (`payload_sha256`, `payload_json`, one row). Dataset/fact identity and107 Gold monthly count/net controls reconcile. Gateway pins version0, rejects later Delta history, checks byte hash and semantic reconciliation. Actual staging/readback and separate verification pass. This retained research candidate does not alter source facts, serving pointers, older candidates or operational model approval. [Evidence](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md).
+
+## Full model-review candidate — 18 November 2026
+
+`workspace.medshield_warehouse.reference_model_review_da1f3ab0ab0190bd_candidate` is an immutable Delta0 envelope containing all 36 register entries. Stored-byte SHA-256 is `da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d`; 34 source-artifact identities and 107 Gold monthly controls bind historical outputs plus fresh-reproduction verification. `backend/scripts/stage-full-model-review.ts` prepare/apply/readback and separate verify pass. The gateway now uses this candidate; the ten-method candidate below remains retained and is not overwritten. No source fact, active forecast/release pointer or Supabase analytical data changed. [Evidence](../outputs/all_models_20261118/README.md).
+
+
+## Ten-method historical research candidate — 18 November 2026
+
+`workspace.medshield_warehouse.reference_research_outcomes_e06c9bb9d7beec7b_candidate` stores one immutable `payload_sha256`/`payload_json` row at Delta0, SHA-256 `e06c9bb9d7beec7b5c74abed0a47bfffade569dfd38d5e4891b9c3ad89fc5c9b`. It compiles ten retained evaluations and improvement reviews with 13 source-artifact identities and 107 Gold monthly controls; it contains no new fitted predictions or approval. `backend/scripts/stage-research-outcomes.ts --prepare/--apply/--verify` verifies the fixed payload/source controls, refuses overwrites and reads back via the runtime validator. All three stages passed. Each dashboard read reconciles the same source controls and fails closed on change. No active forecast/release pointer, fact table or Supabase analytical store changed. [Receipts](../outputs/research_outcomes_20261118/README.md).
+
+
+## SARIMA retrospective comparison candidate — 18 November 2026
+
+`workspace.medshield_warehouse.reference_sarima_comparison_42eccc649caea3cb_candidate` stores one immutable research envelope (`payload_sha256`, `payload_json`) at Delta0. The payload hash binds origin-local routine itemized PHP predictions, diagnostics, errors and experiment provenance. `backend/scripts/stage-sarima-comparison.ts` follows prepare/apply/verify with fresh Gold source/target reconciliation, refuses to overwrite the candidate, and reads back the full hash/version. `backend/src/sarimaComparison.ts` validates that contract and current Gold inputs on dashboard reads. No active forecast/release pointer, source fact, model approval or Supabase analytical table is changed. [Receipt and scope](../outputs/sarima_comparison_20261118/README.md).
+
 ## Staged upload pipeline and warehouse release model — 7 November 2026
 
 Provisioned and run live on 7 November 2026. Current head `5df98130b9ec13ef` holds the itemized 2017–2026 history seeded from pinned Gold (39,286 rows, ₱638,015,351.53 net); three earlier

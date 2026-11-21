@@ -1,0 +1,87 @@
+{
+  "schema": "medshield_model_understanding_review_v1",
+  "status": "prepared_not_run",
+  "prepared_date": "2026-11-02",
+  "timezone": "Asia/Manila",
+  "reviewer_attribution": null,
+  "reviewer_role": null,
+  "is_attributable_client_representative": null,
+  "reviewed_at": null,
+  "device_viewport": null,
+  "source_run_identity": null,
+  "facilitation_note": "A scenario question was offered in chat. The user delegated implementation decisions; no reviewer role or substantive comprehension answer was supplied. All task results remain not_run and no score or acceptance is inferred.",
+  "rubric": {
+    "dimensions": ["target_and_unit", "evaluation_scope", "error_meaning", "decision_and_next_owner"],
+    "scale": {"0": "Incorrect", "1": "Partial or assisted", "2": "Correct unassisted"},
+    "task_pass_rule": "Every applicable dimension is 2 with no critical interpretation error. Unrun or missing answers remain null. Record coached retry separately.",
+    "not_a_validated_psychometric_score": true
+  },
+  "tasks": [
+    {
+      "id": "M1",
+      "panel": "Forecast: monthly sales tournament",
+      "question": "What is predicted, what does its displayed historical error/bias mean, and do main Analysis filters change this fixed experiment?",
+      "selections_and_displayed_values": null,
+      "response_in_own_words": null,
+      "assistance_given": null,
+      "elapsed_seconds": null,
+      "dimension_scores": null,
+      "critical_interpretation_error": null,
+      "result": "not_run",
+      "retry_record": null
+    },
+    {
+      "id": "M2",
+      "panel": "Products: ABC classifier research",
+      "question": "What do A recall and macro-F1 show beyond headline accuracy? How does observed historical ABC differ from predicting next-period class?",
+      "selections_and_displayed_values": null,
+      "response_in_own_words": null,
+      "assistance_given": null,
+      "elapsed_seconds": null,
+      "dimension_scores": null,
+      "critical_interpretation_error": null,
+      "result": "not_run",
+      "retry_record": null
+    },
+    {
+      "id": "M3",
+      "panel": "Forecast: BUPIRIGHT unit research",
+      "question": "What are the unit, scope and scored counts at both leads? Does the lowest historical error supply an approved future order quantity?",
+      "selections_and_displayed_values": null,
+      "response_in_own_words": null,
+      "assistance_given": null,
+      "elapsed_seconds": null,
+      "dimension_scores": null,
+      "critical_interpretation_error": null,
+      "result": "not_run",
+      "retry_record": null
+    },
+    {
+      "id": "M4",
+      "panel": "QA-supervised browser-only source failure and recovery",
+      "question": "Does unavailable mean zero? What happens to previous explanations and exports when evidence fails?",
+      "selections_and_displayed_values": null,
+      "response_in_own_words": null,
+      "assistance_given": null,
+      "elapsed_seconds": null,
+      "dimension_scores": null,
+      "critical_interpretation_error": null,
+      "result": "not_run",
+      "retry_record": null
+    }
+  ],
+  "business_tolerances_before_prospective_acceptance": {
+    "decision_owner": null,
+    "intended_use": null,
+    "sales_maximum_wape_percent_by_lead": null,
+    "sales_maximum_absolute_bias_percent_by_lead": null,
+    "abc_minimum_a_recall": null,
+    "abc_review_capacity": null,
+    "unit_maximum_mae_ampoules_by_lead": null,
+    "agreed_at": null
+  },
+  "formal_client_acceptance": null,
+  "model_activation_allowed": false,
+  "procurement_authorized": false,
+  "automated_checks_are_client_answers": false
+}

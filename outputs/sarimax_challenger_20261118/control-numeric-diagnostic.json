@@ -1,0 +1,13 @@
+{
+  "purpose": "Fixed no-X control diagnostic at the largest prior-versus-fresh forecast difference; no candidate/parameter search or result changes.",
+  "period": "2025-02",
+  "diagnostic_control_fits": 2,
+  "old_stored_prediction": 1988235.9511733733,
+  "old_input_replay_prediction": 1988235.9511733733,
+  "fresh_stored_prediction": 1987062.198767607,
+  "fresh_input_replay_prediction": 1987062.198767607,
+  "max_monthly_input_difference_php": "4E-9",
+  "old_replay_matches_cent": true,
+  "fresh_replay_matches_cent": true,
+  "limitation": "Diagnostic at one fixed origin; does not prove every numerical difference has the same mechanism."
+}

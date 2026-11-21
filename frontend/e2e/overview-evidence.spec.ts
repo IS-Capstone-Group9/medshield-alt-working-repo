@@ -37,7 +37,7 @@ test('overview and help show publication limits without fabricated alerts or for
   await expect(help).not.toContainText(/Prophet|12\.4%|weather-disease cross-correlations|All models feature live tuning/)
 })
 
-test('overview leads with compact metrics and trend, with supporting charts on demand', async ({ page }, testInfo) => {
+test('overview leads with compact metrics and trend, with the supporting charts visible by default', async ({ page }, testInfo) => {
   await page.evaluate(() => {
     const app = window as any
     app.applyDatasetPatch({ monthly: Array.from({ length: 24 }, (_, index) => ({
@@ -56,11 +56,9 @@ test('overview leads with compact metrics and trend, with supporting charts on d
   await expect(page.locator('[data-overview-trend-notes] #overviewSectorControls')).not.toBeVisible()
   await expect(page.locator('#page-overview > #overviewSectorControls')).toHaveCount(0)
   await expect(page.locator('.chart-card:has(#overviewBaselineChart) > footer#overviewPublicationStrip')).toBeVisible()
-  await expect(page.locator('.chart-card:has(#overviewBaselineChart) + #overviewAnalyticsSections')).toHaveCount(1)
-  await expect(page.locator('#overviewMonthAverageChart')).not.toBeVisible()
-  await page.locator('#overviewSalesDetails > summary').focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('#overviewSalesDetails')).toHaveAttribute('open', '')
+  await expect(page.locator('.chart-card:has(#overviewBaselineChart) + #overviewAnalyticsDetails')).toHaveJSProperty('open', false)
+  await expect(page.locator('#overviewMonthAverageChart')).toBeVisible()
+  await expect(page.locator('#overviewSalesDetails')).toHaveCount(0)
   await expect(page.locator('#overviewCoverageChart')).toBeVisible()
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
   await expect(page.locator('details#overviewPatternDetails, #overviewPatternDetails > summary')).toHaveCount(0)
@@ -96,7 +94,7 @@ test('overview measure selection preserves values and explains only recorded end
   expect(profit.max).toBeLessThan(100)
   await expect(page.locator('#overviewTrendReading')).toContainText('recorded gross profit fell by ₱10')
   await expect(page.locator('#overviewTrendReadCue')).toContainText('gaps stay blank')
-  await expect(page.locator('#overviewObservationCoverageNote')).toContainText('66.7% of selected months · 1 month without sales records')
+  await expect(page.locator('#overviewObservationCoverageNote')).toContainText('1 month without sales records')
   await page.selectOption('#overviewTrendMeasureSelect', 'both')
   expect((await state()).visible).toEqual([true, true])
   await expect(page.locator('#kpiOverviewTotalRevenue')).toHaveText('₱3,000')
@@ -237,7 +235,11 @@ test('overview decision cards reconcile observed profit, matched growth and miss
   await expect(page.locator('#kpiOverviewGrossProfit')).toHaveText('₱60')
   await expect(page.locator('#kpiOverviewMatchedGrowth')).toHaveText('0.0%')
   await expect(page.locator('#overviewMatchedGrowthNote')).toContainText('2/2 observed month pairs matched')
-  await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('2/3')
+  const comparison = page.locator('#overviewComparisonMonths')
+  await comparison.getByText('Month pairs', { exact: true }).press('Enter')
+  await expect(comparison.locator('p:not(#overviewMatchedGrowthNote)').first()).toHaveText('Matched months: 2025-01, 2025-02')
+  await expect(comparison.locator('p:not(#overviewMatchedGrowthNote)').last()).toHaveText('Excluded months: 2025-03')
+  await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('2 of 3')
   await expect(page.locator('#overviewDecisionReview')).toHaveCount(0)
   await expect(page.locator('#overviewPublicationStrip')).toContainText(/business approval (?:is )?pending/)
   await expect(page.locator('#page-overview .kpi-grid > .kpi-card')).toHaveCount(4)

@@ -1,0 +1,1512 @@
+{
+  "schema_version": "seasonal_naive_comparison_v1",
+  "status": "retrospective_benchmark_comparison",
+  "policy": {
+    "version": "seasonal_naive_comparison_v1",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "development_start": "2022-01",
+    "development_end": "2023-12",
+    "assessment_start": "2024-01",
+    "assessment_end": "2026-09",
+    "lag_calendar_months": 12,
+    "lead_months": 1,
+    "reference_recorded_months": 6,
+    "recorded_min_lines": 50,
+    "large_document_threshold_php": 500000,
+    "target": "company_routine_itemized_net_sales_php",
+    "missing_policy": "unavailable_without_substitution",
+    "reference_policy": "last_six_recorded_before_target"
+  },
+  "forecast_approved": false,
+  "activation_allowed": false,
+  "procurement_approved": false,
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "history_sha256": "2e600040f63cf6149ed5b4bc52f8594fe85e2a080fbb3e04cfb8efee9f18e3a6",
+    "policy_sha256": "5d4b6e4f08c65651434de05b458456183ec838bb0395023822a76a299a3b7df6",
+    "current_gold_validated": true,
+    "calculation": "gateway_from_gold"
+  },
+  "history": [
+    {
+      "period": "2017-01",
+      "eligible_lines": 512,
+      "recorded": true,
+      "actual": 2288688.88
+    },
+    {
+      "period": "2017-02",
+      "eligible_lines": 454,
+      "recorded": true,
+      "actual": 2478761.2
+    },
+    {
+      "period": "2017-03",
+      "eligible_lines": 557,
+      "recorded": true,
+      "actual": 2697198.47
+    },
+    {
+      "period": "2017-04",
+      "eligible_lines": 352,
+      "recorded": true,
+      "actual": 2655938.8
+    },
+    {
+      "period": "2017-05",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-06",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-07",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-08",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-09",
+      "eligible_lines": 1,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-10",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-11",
+      "eligible_lines": 9,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2017-12",
+      "eligible_lines": 1,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2018-01",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2018-02",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2018-03",
+      "eligible_lines": 416,
+      "recorded": true,
+      "actual": 3457920.7
+    },
+    {
+      "period": "2018-04",
+      "eligible_lines": 682,
+      "recorded": true,
+      "actual": 4154436.28
+    },
+    {
+      "period": "2018-05",
+      "eligible_lines": 634,
+      "recorded": true,
+      "actual": 4591195.17
+    },
+    {
+      "period": "2018-06",
+      "eligible_lines": 515,
+      "recorded": true,
+      "actual": 4034606.64
+    },
+    {
+      "period": "2018-07",
+      "eligible_lines": 587,
+      "recorded": true,
+      "actual": 3854175.38
+    },
+    {
+      "period": "2018-08",
+      "eligible_lines": 585,
+      "recorded": true,
+      "actual": 3480811.82
+    },
+    {
+      "period": "2018-09",
+      "eligible_lines": 684,
+      "recorded": true,
+      "actual": 4066997.22
+    },
+    {
+      "period": "2018-10",
+      "eligible_lines": 807,
+      "recorded": true,
+      "actual": 6064726.83
+    },
+    {
+      "period": "2018-11",
+      "eligible_lines": 845,
+      "recorded": true,
+      "actual": 6312443.89
+    },
+    {
+      "period": "2018-12",
+      "eligible_lines": 424,
+      "recorded": true,
+      "actual": 3269057.34
+    },
+    {
+      "period": "2019-01",
+      "eligible_lines": 737,
+      "recorded": true,
+      "actual": 3365781.47
+    },
+    {
+      "period": "2019-02",
+      "eligible_lines": 482,
+      "recorded": true,
+      "actual": 2810584.67
+    },
+    {
+      "period": "2019-03",
+      "eligible_lines": 521,
+      "recorded": true,
+      "actual": 4839088.14
+    },
+    {
+      "period": "2019-04",
+      "eligible_lines": 789,
+      "recorded": true,
+      "actual": 6759447.29
+    },
+    {
+      "period": "2019-05",
+      "eligible_lines": 643,
+      "recorded": true,
+      "actual": 8290042.12
+    },
+    {
+      "period": "2019-06",
+      "eligible_lines": 539,
+      "recorded": true,
+      "actual": 5017446.48
+    },
+    {
+      "period": "2019-07",
+      "eligible_lines": 639,
+      "recorded": true,
+      "actual": 5197311.69
+    },
+    {
+      "period": "2019-08",
+      "eligible_lines": 510,
+      "recorded": true,
+      "actual": 4529183.58
+    },
+    {
+      "period": "2019-09",
+      "eligible_lines": 541,
+      "recorded": true,
+      "actual": 4131670.61
+    },
+    {
+      "period": "2019-10",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2019-11",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2019-12",
+      "eligible_lines": 0,
+      "recorded": false,
+      "actual": null
+    },
+    {
+      "period": "2020-01",
+      "eligible_lines": 611,
+      "recorded": true,
+      "actual": 5641887.05
+    },
+    {
+      "period": "2020-02",
+      "eligible_lines": 458,
+      "recorded": true,
+      "actual": 2943241
+    },
+    {
+      "period": "2020-03",
+      "eligible_lines": 464,
+      "recorded": true,
+      "actual": 3885035.36
+    },
+    {
+      "period": "2020-04",
+      "eligible_lines": 207,
+      "recorded": true,
+      "actual": 1525751.32
+    },
+    {
+      "period": "2020-05",
+      "eligible_lines": 418,
+      "recorded": true,
+      "actual": 2720762.23
+    },
+    {
+      "period": "2020-06",
+      "eligible_lines": 330,
+      "recorded": true,
+      "actual": 2303709.75
+    },
+    {
+      "period": "2020-07",
+      "eligible_lines": 170,
+      "recorded": true,
+      "actual": 1553987.81
+    },
+    {
+      "period": "2020-08",
+      "eligible_lines": 267,
+      "recorded": true,
+      "actual": 2983110.79
+    },
+    {
+      "period": "2020-09",
+      "eligible_lines": 174,
+      "recorded": true,
+      "actual": 2102633.27
+    },
+    {
+      "period": "2020-10",
+      "eligible_lines": 421,
+      "recorded": true,
+      "actual": 1780954.12
+    },
+    {
+      "period": "2020-11",
+      "eligible_lines": 252,
+      "recorded": true,
+      "actual": 3200201.12
+    },
+    {
+      "period": "2020-12",
+      "eligible_lines": 196,
+      "recorded": true,
+      "actual": 1691365.02
+    },
+    {
+      "period": "2021-01",
+      "eligible_lines": 258,
+      "recorded": true,
+      "actual": 3995259.25
+    },
+    {
+      "period": "2021-02",
+      "eligible_lines": 209,
+      "recorded": true,
+      "actual": 1783119.64
+    },
+    {
+      "period": "2021-03",
+      "eligible_lines": 206,
+      "recorded": true,
+      "actual": 2318360.72
+    },
+    {
+      "period": "2021-04",
+      "eligible_lines": 258,
+      "recorded": true,
+      "actual": 2667049.49
+    },
+    {
+      "period": "2021-05",
+      "eligible_lines": 183,
+      "recorded": true,
+      "actual": 2012916.83
+    },
+    {
+      "period": "2021-06",
+      "eligible_lines": 252,
+      "recorded": true,
+      "actual": 3001203.29
+    },
+    {
+      "period": "2021-07",
+      "eligible_lines": 345,
+      "recorded": true,
+      "actual": 5171080.82
+    },
+    {
+      "period": "2021-08",
+      "eligible_lines": 305,
+      "recorded": true,
+      "actual": 5374804.8
+    },
+    {
+      "period": "2021-09",
+      "eligible_lines": 286,
+      "recorded": true,
+      "actual": 4676959.7
+    },
+    {
+      "period": "2021-10",
+      "eligible_lines": 381,
+      "recorded": true,
+      "actual": 6761054.72
+    },
+    {
+      "period": "2021-11",
+      "eligible_lines": 503,
+      "recorded": true,
+      "actual": 4234956.33
+    },
+    {
+      "period": "2021-12",
+      "eligible_lines": 215,
+      "recorded": true,
+      "actual": 3939801.18
+    },
+    {
+      "period": "2022-01",
+      "eligible_lines": 371,
+      "recorded": true,
+      "actual": 2721855.06
+    },
+    {
+      "period": "2022-02",
+      "eligible_lines": 452,
+      "recorded": true,
+      "actual": 6527598.63
+    },
+    {
+      "period": "2022-03",
+      "eligible_lines": 298,
+      "recorded": true,
+      "actual": 4134253.63
+    },
+    {
+      "period": "2022-04",
+      "eligible_lines": 313,
+      "recorded": true,
+      "actual": 2606877.78
+    },
+    {
+      "period": "2022-05",
+      "eligible_lines": 324,
+      "recorded": true,
+      "actual": 3871579.02
+    },
+    {
+      "period": "2022-06",
+      "eligible_lines": 489,
+      "recorded": true,
+      "actual": 5693696.83
+    },
+    {
+      "period": "2022-07",
+      "eligible_lines": 295,
+      "recorded": true,
+      "actual": 3049922.43
+    },
+    {
+      "period": "2022-08",
+      "eligible_lines": 194,
+      "recorded": true,
+      "actual": 2138525.12
+    },
+    {
+      "period": "2022-09",
+      "eligible_lines": 417,
+      "recorded": true,
+      "actual": 4709920.54
+    },
+    {
+      "period": "2022-10",
+      "eligible_lines": 295,
+      "recorded": true,
+      "actual": 2788157.48
+    },
+    {
+      "period": "2022-11",
+      "eligible_lines": 300,
+      "recorded": true,
+      "actual": 3048239.63
+    },
+    {
+      "period": "2022-12",
+      "eligible_lines": 222,
+      "recorded": true,
+      "actual": 3089697.61
+    },
+    {
+      "period": "2023-01",
+      "eligible_lines": 423,
+      "recorded": true,
+      "actual": 6498429.2
+    },
+    {
+      "period": "2023-02",
+      "eligible_lines": 753,
+      "recorded": true,
+      "actual": 7904529.18
+    },
+    {
+      "period": "2023-03",
+      "eligible_lines": 357,
+      "recorded": true,
+      "actual": 2344746.44
+    },
+    {
+      "period": "2023-04",
+      "eligible_lines": 213,
+      "recorded": true,
+      "actual": 1559602.95
+    },
+    {
+      "period": "2023-05",
+      "eligible_lines": 624,
+      "recorded": true,
+      "actual": 5148225.3
+    },
+    {
+      "period": "2023-06",
+      "eligible_lines": 793,
+      "recorded": true,
+      "actual": 4916993.23
+    },
+    {
+      "period": "2023-07",
+      "eligible_lines": 278,
+      "recorded": true,
+      "actual": 2337078.5
+    },
+    {
+      "period": "2023-08",
+      "eligible_lines": 348,
+      "recorded": true,
+      "actual": 2588026.9
+    },
+    {
+      "period": "2023-09",
+      "eligible_lines": 235,
+      "recorded": true,
+      "actual": 1432982.6
+    },
+    {
+      "period": "2023-10",
+      "eligible_lines": 243,
+      "recorded": true,
+      "actual": 1612141.4
+    },
+    {
+      "period": "2023-11",
+      "eligible_lines": 245,
+      "recorded": true,
+      "actual": 1975407.65
+    },
+    {
+      "period": "2023-12",
+      "eligible_lines": 153,
+      "recorded": true,
+      "actual": 895750.5
+    },
+    {
+      "period": "2024-01",
+      "eligible_lines": 271,
+      "recorded": true,
+      "actual": 2124201.87
+    },
+    {
+      "period": "2024-02",
+      "eligible_lines": 167,
+      "recorded": true,
+      "actual": 1079764.41
+    },
+    {
+      "period": "2024-03",
+      "eligible_lines": 371,
+      "recorded": true,
+      "actual": 2060009.79
+    },
+    {
+      "period": "2024-04",
+      "eligible_lines": 179,
+      "recorded": true,
+      "actual": 1929517.02
+    },
+    {
+      "period": "2024-05",
+      "eligible_lines": 232,
+      "recorded": true,
+      "actual": 1848212.32
+    },
+    {
+      "period": "2024-06",
+      "eligible_lines": 234,
+      "recorded": true,
+      "actual": 1919318.16
+    },
+    {
+      "period": "2024-07",
+      "eligible_lines": 247,
+      "recorded": true,
+      "actual": 2519509.11
+    },
+    {
+      "period": "2024-08",
+      "eligible_lines": 248,
+      "recorded": true,
+      "actual": 2021858.08
+    },
+    {
+      "period": "2024-09",
+      "eligible_lines": 196,
+      "recorded": true,
+      "actual": 1935311.57
+    },
+    {
+      "period": "2024-10",
+      "eligible_lines": 228,
+      "recorded": true,
+      "actual": 1405131.23
+    },
+    {
+      "period": "2024-11",
+      "eligible_lines": 159,
+      "recorded": true,
+      "actual": 1088480
+    },
+    {
+      "period": "2024-12",
+      "eligible_lines": 175,
+      "recorded": true,
+      "actual": 1780098.76
+    },
+    {
+      "period": "2025-01",
+      "eligible_lines": 215,
+      "recorded": true,
+      "actual": 1933622.78
+    },
+    {
+      "period": "2025-02",
+      "eligible_lines": 329,
+      "recorded": true,
+      "actual": 4371550
+    },
+    {
+      "period": "2025-03",
+      "eligible_lines": 231,
+      "recorded": true,
+      "actual": 1982968.5
+    },
+    {
+      "period": "2025-04",
+      "eligible_lines": 186,
+      "recorded": true,
+      "actual": 2046629.37
+    },
+    {
+      "period": "2025-05",
+      "eligible_lines": 186,
+      "recorded": true,
+      "actual": 2963818.65
+    },
+    {
+      "period": "2025-06",
+      "eligible_lines": 473,
+      "recorded": true,
+      "actual": 3708155.51
+    },
+    {
+      "period": "2025-07",
+      "eligible_lines": 216,
+      "recorded": true,
+      "actual": 2328137.81
+    },
+    {
+      "period": "2025-08",
+      "eligible_lines": 209,
+      "recorded": true,
+      "actual": 2821956.69
+    },
+    {
+      "period": "2025-09",
+      "eligible_lines": 477,
+      "recorded": true,
+      "actual": 8963670.67
+    },
+    {
+      "period": "2025-10",
+      "eligible_lines": 289,
+      "recorded": true,
+      "actual": 3466033.91
+    },
+    {
+      "period": "2025-11",
+      "eligible_lines": 314,
+      "recorded": true,
+      "actual": 3168364.81
+    },
+    {
+      "period": "2025-12",
+      "eligible_lines": 662,
+      "recorded": true,
+      "actual": 7357947.05
+    },
+    {
+      "period": "2026-01",
+      "eligible_lines": 167,
+      "recorded": true,
+      "actual": 1906192.71
+    },
+    {
+      "period": "2026-02",
+      "eligible_lines": 414,
+      "recorded": true,
+      "actual": 4868271.52
+    },
+    {
+      "period": "2026-03",
+      "eligible_lines": 293,
+      "recorded": true,
+      "actual": 4362032.64
+    },
+    {
+      "period": "2026-04",
+      "eligible_lines": 354,
+      "recorded": true,
+      "actual": 4853985.45
+    },
+    {
+      "period": "2026-05",
+      "eligible_lines": 252,
+      "recorded": true,
+      "actual": 4300111.69
+    },
+    {
+      "period": "2026-06",
+      "eligible_lines": 443,
+      "recorded": true,
+      "actual": 6043736.3
+    },
+    {
+      "period": "2026-07",
+      "eligible_lines": 403,
+      "recorded": true,
+      "actual": 9515099.62
+    },
+    {
+      "period": "2026-08",
+      "eligible_lines": 377,
+      "recorded": true,
+      "actual": 8632743.34
+    },
+    {
+      "period": "2026-09",
+      "eligible_lines": 619,
+      "recorded": true,
+      "actual": 11347453.12
+    }
+  ],
+  "points": [
+    {
+      "period": "2022-01",
+      "origin_period": "2021-12",
+      "lag_period": "2021-01",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2721855.06,
+      "seasonal_naive": 3995259.25,
+      "mean_6": 5026442.925,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-02",
+      "origin_period": "2022-01",
+      "lag_period": "2021-02",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 6527598.63,
+      "seasonal_naive": 1783119.64,
+      "mean_6": 4618238.631666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-03",
+      "origin_period": "2022-02",
+      "lag_period": "2021-03",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 4134253.63,
+      "seasonal_naive": 2318360.72,
+      "mean_6": 4810370.9366666665,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-04",
+      "origin_period": "2022-03",
+      "lag_period": "2021-04",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2606877.78,
+      "seasonal_naive": 2667049.49,
+      "mean_6": 4719919.925,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-05",
+      "origin_period": "2022-04",
+      "lag_period": "2021-05",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3871579.02,
+      "seasonal_naive": 2012916.83,
+      "mean_6": 4027557.1016666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-06",
+      "origin_period": "2022-05",
+      "lag_period": "2021-06",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 5693696.83,
+      "seasonal_naive": 3001203.29,
+      "mean_6": 3966994.216666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-07",
+      "origin_period": "2022-06",
+      "lag_period": "2021-07",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3049922.43,
+      "seasonal_naive": 5171080.82,
+      "mean_6": 4259310.158333334,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-08",
+      "origin_period": "2022-07",
+      "lag_period": "2021-08",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2138525.12,
+      "seasonal_naive": 5374804.8,
+      "mean_6": 4313988.053333334,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-09",
+      "origin_period": "2022-08",
+      "lag_period": "2021-09",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 4709920.54,
+      "seasonal_naive": 4676959.7,
+      "mean_6": 3582475.801666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-10",
+      "origin_period": "2022-09",
+      "lag_period": "2021-10",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2788157.48,
+      "seasonal_naive": 6761054.72,
+      "mean_6": 3678420.2866666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-11",
+      "origin_period": "2022-10",
+      "lag_period": "2021-11",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3048239.63,
+      "seasonal_naive": 4234956.33,
+      "mean_6": 3708633.57,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2022-12",
+      "origin_period": "2022-11",
+      "lag_period": "2021-12",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 3089697.61,
+      "seasonal_naive": 3939801.18,
+      "mean_6": 3571410.338333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-01",
+      "origin_period": "2022-12",
+      "lag_period": "2022-01",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 6498429.2,
+      "seasonal_naive": 2721855.06,
+      "mean_6": 3137410.4683333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-02",
+      "origin_period": "2023-01",
+      "lag_period": "2022-02",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 7904529.18,
+      "seasonal_naive": 6527598.63,
+      "mean_6": 3712161.596666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-03",
+      "origin_period": "2023-02",
+      "lag_period": "2022-03",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2344746.44,
+      "seasonal_naive": 4134253.63,
+      "mean_6": 4673162.2733333325,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-04",
+      "origin_period": "2023-03",
+      "lag_period": "2022-04",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1559602.95,
+      "seasonal_naive": 2606877.78,
+      "mean_6": 4278966.59,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-05",
+      "origin_period": "2023-04",
+      "lag_period": "2022-05",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 5148225.3,
+      "seasonal_naive": 3871579.02,
+      "mean_6": 4074207.501666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-06",
+      "origin_period": "2023-05",
+      "lag_period": "2022-06",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 4916993.23,
+      "seasonal_naive": 5693696.83,
+      "mean_6": 4424205.113333334,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-07",
+      "origin_period": "2023-06",
+      "lag_period": "2022-07",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2337078.5,
+      "seasonal_naive": 3049922.43,
+      "mean_6": 4728754.383333334,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-08",
+      "origin_period": "2023-07",
+      "lag_period": "2022-08",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 2588026.9,
+      "seasonal_naive": 2138525.12,
+      "mean_6": 4035195.933333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-09",
+      "origin_period": "2023-08",
+      "lag_period": "2022-09",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1432982.6,
+      "seasonal_naive": 4709920.54,
+      "mean_6": 3149112.22,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-10",
+      "origin_period": "2023-09",
+      "lag_period": "2022-10",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1612141.4,
+      "seasonal_naive": 2788157.48,
+      "mean_6": 2997151.58,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-11",
+      "origin_period": "2023-10",
+      "lag_period": "2022-11",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 1975407.65,
+      "seasonal_naive": 3048239.63,
+      "mean_6": 3005907.9883333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2023-12",
+      "origin_period": "2023-11",
+      "lag_period": "2022-12",
+      "lead_months": 1,
+      "stage": "development",
+      "actual": 895750.5,
+      "seasonal_naive": 3089697.61,
+      "mean_6": 2477105.046666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-01",
+      "origin_period": "2023-12",
+      "lag_period": "2023-01",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2124201.87,
+      "seasonal_naive": 6498429.2,
+      "mean_6": 1806897.925,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-02",
+      "origin_period": "2024-01",
+      "lag_period": "2023-02",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1079764.41,
+      "seasonal_naive": 7904529.18,
+      "mean_6": 1771418.486666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-03",
+      "origin_period": "2024-02",
+      "lag_period": "2023-03",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2060009.79,
+      "seasonal_naive": 2344746.44,
+      "mean_6": 1520041.405,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-04",
+      "origin_period": "2024-03",
+      "lag_period": "2023-04",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1929517.02,
+      "seasonal_naive": 1559602.95,
+      "mean_6": 1624545.9366666668,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-05",
+      "origin_period": "2024-04",
+      "lag_period": "2023-05",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1848212.32,
+      "seasonal_naive": 5148225.3,
+      "mean_6": 1677441.8733333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-06",
+      "origin_period": "2024-05",
+      "lag_period": "2023-06",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1919318.16,
+      "seasonal_naive": 4916993.23,
+      "mean_6": 1656242.6516666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-07",
+      "origin_period": "2024-06",
+      "lag_period": "2023-07",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2519509.11,
+      "seasonal_naive": 2337078.5,
+      "mean_6": 1826837.2616666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-08",
+      "origin_period": "2024-07",
+      "lag_period": "2023-08",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2021858.08,
+      "seasonal_naive": 2588026.9,
+      "mean_6": 1892721.8016666668,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-09",
+      "origin_period": "2024-08",
+      "lag_period": "2023-09",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1935311.57,
+      "seasonal_naive": 1432982.6,
+      "mean_6": 2049737.4133333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-10",
+      "origin_period": "2024-09",
+      "lag_period": "2023-10",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1405131.23,
+      "seasonal_naive": 1612141.4,
+      "mean_6": 2028954.3766666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-11",
+      "origin_period": "2024-10",
+      "lag_period": "2023-11",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1088480,
+      "seasonal_naive": 1975407.65,
+      "mean_6": 1941556.745,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2024-12",
+      "origin_period": "2024-11",
+      "lag_period": "2023-12",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1780098.76,
+      "seasonal_naive": 895750.5,
+      "mean_6": 1814934.6916666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-01",
+      "origin_period": "2024-12",
+      "lag_period": "2024-01",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1933622.78,
+      "seasonal_naive": 2124201.87,
+      "mean_6": 1791731.4583333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-02",
+      "origin_period": "2025-01",
+      "lag_period": "2024-02",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4371550,
+      "seasonal_naive": 1079764.41,
+      "mean_6": 1694083.7366666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-03",
+      "origin_period": "2025-02",
+      "lag_period": "2024-03",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1982968.5,
+      "seasonal_naive": 2060009.79,
+      "mean_6": 2085699.0566666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-04",
+      "origin_period": "2025-03",
+      "lag_period": "2024-04",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2046629.37,
+      "seasonal_naive": 1929517.02,
+      "mean_6": 2093641.8783333332,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-05",
+      "origin_period": "2025-04",
+      "lag_period": "2024-05",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2963818.65,
+      "seasonal_naive": 1848212.32,
+      "mean_6": 2200558.235,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-06",
+      "origin_period": "2025-05",
+      "lag_period": "2024-06",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 3708155.51,
+      "seasonal_naive": 1919318.16,
+      "mean_6": 2513114.6766666668,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-07",
+      "origin_period": "2025-06",
+      "lag_period": "2024-07",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2328137.81,
+      "seasonal_naive": 2519509.11,
+      "mean_6": 2834457.4683333337,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-08",
+      "origin_period": "2025-07",
+      "lag_period": "2024-08",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 2821956.69,
+      "seasonal_naive": 2021858.08,
+      "mean_6": 2900209.973333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-09",
+      "origin_period": "2025-08",
+      "lag_period": "2024-09",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 8963670.67,
+      "seasonal_naive": 1935311.57,
+      "mean_6": 2641944.4216666664,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-10",
+      "origin_period": "2025-09",
+      "lag_period": "2024-10",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 3466033.91,
+      "seasonal_naive": 1405131.23,
+      "mean_6": 3805394.783333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-11",
+      "origin_period": "2025-10",
+      "lag_period": "2024-11",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 3168364.81,
+      "seasonal_naive": 1088480,
+      "mean_6": 4041962.2066666665,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2025-12",
+      "origin_period": "2025-11",
+      "lag_period": "2024-12",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 7357947.05,
+      "seasonal_naive": 1780098.76,
+      "mean_6": 4076053.233333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-01",
+      "origin_period": "2025-12",
+      "lag_period": "2025-01",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 1906192.71,
+      "seasonal_naive": 1933622.78,
+      "mean_6": 4684351.823333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-02",
+      "origin_period": "2026-01",
+      "lag_period": "2025-02",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4868271.52,
+      "seasonal_naive": 4371550,
+      "mean_6": 4614027.64,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-03",
+      "origin_period": "2026-02",
+      "lag_period": "2025-03",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4362032.64,
+      "seasonal_naive": 1982968.5,
+      "mean_6": 4955080.111666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-04",
+      "origin_period": "2026-03",
+      "lag_period": "2025-04",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4853985.45,
+      "seasonal_naive": 2046629.37,
+      "mean_6": 4188140.44,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-05",
+      "origin_period": "2026-04",
+      "lag_period": "2025-05",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 4300111.69,
+      "seasonal_naive": 2963818.65,
+      "mean_6": 4419465.696666666,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-06",
+      "origin_period": "2026-05",
+      "lag_period": "2025-06",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 6043736.3,
+      "seasonal_naive": 3708155.51,
+      "mean_6": 4608090.176666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-07",
+      "origin_period": "2026-06",
+      "lag_period": "2025-07",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 9515099.62,
+      "seasonal_naive": 2328137.81,
+      "mean_6": 4389055.051666667,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-08",
+      "origin_period": "2026-07",
+      "lag_period": "2025-08",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 8632743.34,
+      "seasonal_naive": 2821956.69,
+      "mean_6": 5657206.203333333,
+      "missing_reason": null,
+      "common_case": true
+    },
+    {
+      "period": "2026-09",
+      "origin_period": "2026-08",
+      "lag_period": "2025-09",
+      "lead_months": 1,
+      "stage": "retrospective",
+      "actual": 11347453.12,
+      "seasonal_naive": 8963670.67,
+      "mean_6": 6284618.173333335,
+      "missing_reason": null,
+      "common_case": true
+    }
+  ],
+  "summaries": {
+    "development": {
+      "seasonal_naive": {
+        "n": 24,
+        "mae": 1782122.3066666664,
+        "rmse": 2165181.2425247175,
+        "wape": 51.164932635121595,
+        "bias": 280110.53833333333,
+        "normalized_bias": 8.04200518146217,
+        "unavailable_reason": null,
+        "expected": 24
+      },
+      "mean_6_common": {
+        "n": 24,
+        "mae": 1631261.0079166663,
+        "rmse": 1883452.0963250115,
+        "wape": 46.833687714997005,
+        "bias": 474286.0429166667,
+        "normalized_bias": 13.616805841457087,
+        "unavailable_reason": null,
+        "expected": 24
+      },
+      "mean_6_all": {
+        "n": 24,
+        "mae": 1631261.0079166663,
+        "rmse": 1883452.0963250115,
+        "wape": 46.833687714997005,
+        "bias": 474286.0429166667,
+        "normalized_bias": 13.616805841457087,
+        "unavailable_reason": null,
+        "expected": 24
+      },
+      "months_seasonal_better": 9,
+      "months_reference_better": 15,
+      "ties": 0,
+      "common_cases": 24,
+      "expected_cases": 24,
+      "missing_actual_cases": 0,
+      "missing_seasonal_cases": 0,
+      "missing_reference_cases": 0
+    },
+    "retrospective": {
+      "seasonal_naive": {
+        "n": 33,
+        "mae": 2135271.172424243,
+        "rmse": 3041376.3859243905,
+        "wape": 57.44941813729345,
+        "bias": -927516.9184848485,
+        "normalized_bias": -24.9548197753981,
+        "unavailable_reason": null,
+        "expected": 33
+      },
+      "mean_6_common": {
+        "n": 33,
+        "mae": 1214393.293030303,
+        "rmse": 2024049.3975944007,
+        "wape": 32.67322154460353,
+        "bias": -744353.862020202,
+        "normalized_bias": -20.026822266680977,
+        "unavailable_reason": null,
+        "expected": 33
+      },
+      "mean_6_all": {
+        "n": 33,
+        "mae": 1214393.293030303,
+        "rmse": 2024049.3975944007,
+        "wape": 32.67322154460353,
+        "bias": -744353.862020202,
+        "normalized_bias": -20.026822266680977,
+        "unavailable_reason": null,
+        "expected": 33
+      },
+      "months_seasonal_better": 7,
+      "months_reference_better": 26,
+      "ties": 0,
+      "common_cases": 33,
+      "expected_cases": 33,
+      "missing_actual_cases": 0,
+      "missing_seasonal_cases": 0,
+      "missing_reference_cases": 0
+    }
+  },
+  "limitations": [
+    "Already inspected history; no untouched holdout or prospective accuracy.",
+    "Routine itemized net sales in PHP, not physical medicine demand or complete company sales.",
+    "Repeating last year is a benchmark; its errors do not prove that all seasonality is absent.",
+    "Reference uses the last six recorded observations. Missing actuals or lags remain unavailable.",
+    "No promotion verdict, prediction interval, operational procurement or model activation approval."
+  ],
+  "captured_at": "2026-11-18T07:25:16.327Z"
+}

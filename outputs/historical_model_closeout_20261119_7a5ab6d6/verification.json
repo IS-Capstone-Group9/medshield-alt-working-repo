@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "assertions": 867,
+  "methods": 9,
+  "monthly_values": 297,
+  "misses": 5,
+  "source_hashes_unchanged": true,
+  "new_fitting": false,
+  "scope": "Retained source transcription and independent Decimal metrics/contributions; not a refit or fresh accuracy validation"
+}

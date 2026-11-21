@@ -51,7 +51,7 @@ test('Q4 baseline estimates use latest actuals with chart, table and CSV parity'
   await expect(page.locator('#forecastEstimateTable tbody td:nth-child(2)')).toHaveText(['1,710', '1,710', '1,710'])
   const chart = await page.evaluate(() => {
     const data = (window as any).Chart.getChart(document.getElementById('forecastChart')).data
-    return {labels:data.labels.slice(-3), predictions:data.datasets.find((d: {label:string;data:number[]}) => d.label.includes('unpublished baseline')).data.slice(-3)}
+    return {labels:data.labels.slice(-3), predictions:data.datasets.find((d: {label:string;data:number[]}) => d.label.includes('estimate (unpublished)')).data.slice(-3)}
   })
   expect(chart).toEqual({labels:['2026-10', '2026-11', '2026-12'], predictions:[1710, 1710, 1710]})
   const download = page.waitForEvent('download')
@@ -288,7 +288,7 @@ async function exportedRows(page: import('@playwright/test').Page) {
 
 test('monthly evidence and CSV expose only matched historical errors and the historical summary', async ({ page }, testInfo) => {
   await page.evaluate(data => (window as any).setForecastValidationData(data), errorOutputEvidence())
-  await expect(page.locator('#forecastMetrics')).toContainText('Historical MAE')
+  await expect(page.locator('#forecastMetrics')).toContainText('Average miss')
   await expect(page.locator('#kpiForecastMae')).toHaveText('₱4.33')
   await expect(page.locator('#kpiForecastRmse')).toHaveText('₱6.03')
   await expect(page.locator('#kpiForecastBias')).toHaveText('₱2.33')
@@ -414,7 +414,7 @@ test('forecast joins the adjacent last actual without inventing evidence or brid
   await page.selectOption('#forecastModel','last_value');
   const chart = await page.evaluate(() => {
     const chart = (window as any).Chart.getChart(document.getElementById('forecastChart'));
-    const future = chart.data.datasets.find((d:any) => d.label.includes('unpublished baseline'));
+    const future = chart.data.datasets.find((d:any) => d.label.includes('estimate (unpublished)'));
     return {labels:chart.data.labels.slice(-4),values:future.data.slice(-4)};
   });
   expect(chart).toEqual({labels:['2026-09','2026-10','2026-11','2026-12'],values:[1710,1710,1710,1710]});

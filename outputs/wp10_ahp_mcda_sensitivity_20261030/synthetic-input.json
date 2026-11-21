@@ -1,0 +1,345 @@
+{
+  "dataset_id": "synthetic_wp10_contract_fixture",
+  "policy_version": "wp10_explicit_criteria_v1",
+  "scope": "Synthetic product cohort, no real territory or disease linkage",
+  "input_provenance": "Synthetic criterion vectors; no company findings",
+  "evidence_kind": "synthetic_fixture",
+  "as_of": "2026-10-01",
+  "window_start": "2025-10-01",
+  "window_end": "2026-09-30",
+  "base_year": 2025,
+  "target_year": 2026,
+  "matched_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "source_bindings": [],
+  "reviews": {},
+  "dii_scale_ceiling": 3,
+  "pairwise_matrix": [
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      0.5,
+      1,
+      2
+    ],
+    [
+      0.25,
+      0.5,
+      1
+    ]
+  ],
+  "items": [
+    {
+      "product_key": "fixture_00",
+      "product": "Synthetic item 00",
+      "revenue_12m": 1000,
+      "matched_base_net": 1000,
+      "matched_target_net": 649.9999999999999,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.0
+    },
+    {
+      "product_key": "fixture_01",
+      "product": "Synthetic item 01",
+      "revenue_12m": 4000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1000.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.8333333333333333
+    },
+    {
+      "product_key": "fixture_02",
+      "product": "Synthetic item 02",
+      "revenue_12m": 9000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1350.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.5
+    },
+    {
+      "product_key": "fixture_03",
+      "product": "Synthetic item 03",
+      "revenue_12m": 16000,
+      "matched_base_net": 1000,
+      "matched_target_net": 950.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.3333333333333335
+    },
+    {
+      "product_key": "fixture_04",
+      "product": "Synthetic item 04",
+      "revenue_12m": 25000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1300.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.0
+    },
+    {
+      "product_key": "fixture_05",
+      "product": "Synthetic item 05",
+      "revenue_12m": 36000,
+      "matched_base_net": 1000,
+      "matched_target_net": 900.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.8333333333333335
+    },
+    {
+      "product_key": "fixture_06",
+      "product": "Synthetic item 06",
+      "revenue_12m": 49000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1250.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.5
+    },
+    {
+      "product_key": "fixture_07",
+      "product": "Synthetic item 07",
+      "revenue_12m": 64000,
+      "matched_base_net": 1000,
+      "matched_target_net": 850.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.16666666666666666
+    },
+    {
+      "product_key": "fixture_08",
+      "product": "Synthetic item 08",
+      "revenue_12m": 81000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1200.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.0
+    },
+    {
+      "product_key": "fixture_09",
+      "product": "Synthetic item 09",
+      "revenue_12m": 100000,
+      "matched_base_net": 1000,
+      "matched_target_net": 800.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.6666666666666666
+    },
+    {
+      "product_key": "fixture_10",
+      "product": "Synthetic item 10",
+      "revenue_12m": 121000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1150.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 2.5
+    },
+    {
+      "product_key": "fixture_11",
+      "product": "Synthetic item 11",
+      "revenue_12m": 144000,
+      "matched_base_net": 1000,
+      "matched_target_net": 750.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.1666666666666667
+    },
+    {
+      "product_key": "fixture_12",
+      "product": "Synthetic item 12",
+      "revenue_12m": 169000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1100.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 3.0
+    },
+    {
+      "product_key": "fixture_13",
+      "product": "Synthetic item 13",
+      "revenue_12m": 196000,
+      "matched_base_net": 1000,
+      "matched_target_net": 700.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 1.6666666666666667
+    },
+    {
+      "product_key": "fixture_14",
+      "product": "Synthetic item 14",
+      "revenue_12m": 225000,
+      "matched_base_net": 1000,
+      "matched_target_net": 1050.0,
+      "matched_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "disease_linkage": "reviewed_linked",
+      "dii": 0.3333333333333333
+    }
+  ]
+}

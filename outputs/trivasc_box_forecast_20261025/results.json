@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-10-24T21:09:10.963918+00:00",
+  "timezone": "Asia/Manila",
+  "plan_sha256": "6ac60598f95ede9e231ec1eb3ee40ed42f3cdde246303a4008d1f454819a6d4a",
+  "runner_sha256": "e60adff87d4b9c06701237d66235b4ef9da6149f679844c25ec53a28ee1ae603",
+  "source_hashes": {
+    "databricks_updated\\medshield_project_csv\\medshield_data_2021.csv": "c1cc109b73a0b073a051cd2fbdd7df2e0c2c8ea52a98be8b8c443b0388d12477",
+    "databricks_updated\\medshield_project_csv\\medshield_data_2022.csv": "1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74",
+    "databricks_updated\\medshield_project_csv\\medshield_data_2023.csv": "83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea"
+  },
+  "retained_gold_source_sha256": "f8d97d67d4f6e636fed746edb1ebd31a67c34c5d375d15c255754ae1b68c092c",
+  "retained_gold_capture_time": "2026-10-24T20:59:38.761Z",
+  "retained_gold_release": {
+    "dataset_id": "abb5af9adc151cc7a88b5e2241ea6d4d0a1c78bbd7875a10e66fa67c1353f94d",
+    "policy_version": "sales_restart_gold_v8_isolated_source_rebuild",
+    "area_mapping_sha256": "a40f380b50305ebeb9ab1fe21a3d7483750f56598de36b1dea1e85647a3ac949",
+    "product_master_sha256": "2e2e937215da5b7f7726fe1db89025df0f8eb8856815a850e53ede69ad4e5e29",
+    "publication_status": "CANDIDATE_PENDING_BUSINESS_AND_PRODUCT_MASTER_REVIEW",
+    "resolution_policy": "catalog_v1_independent_evidence",
+    "transaction_evidence_sha256": "5e1a839d551293b51149e7c35d863ce680573e02275f65d17512d6099ff88786",
+    "catalog_helper_sha256": "20888a90253718dabf2aea3390ecc8d7ca707b388e8a4d45123e894c98f688c9",
+    "fact_delta_version": 0,
+    "source_table": "workspace.medshield_gold_source_20261022.sales_restart_fact_candidate",
+    "source_audit_table": "workspace.medshield_audit_source_20261022.sales_restart_gold_publication_candidate",
+    "financial_publication": {
+      "status": "approved",
+      "scope": "descriptive_company_financial_history_and_source_label_commercial_reporting",
+      "publication_id": "financial_0b178092136f93e0",
+      "manifest_sha256": "780a2fde7240e0f6f8406acbc86aba2bff6b12c00d410e91e7436ed765c8fa34",
+      "serving_table": "workspace.medshield_gold_source_20261022.financial_0b178092136f93e0_fact",
+      "serving_version": 0,
+      "reviewer": {
+        "name": "Janice Palima",
+        "role": "COO"
+      },
+      "decision_date": "2026-10-25",
+      "population_sha256": "77670fa65af076adc944814e263af3588894b8a2f13d34b3591071ba7976f2b1",
+      "limitations": [
+        "Source completeness is user-attested, not independently proven.",
+        "Estimated and unreviewed provenance, exclusions and missing observations remain disclosed.",
+        "Buyer and territory groupings are derived; physical SKU identity and units remain unapproved.",
+        "Financial acceptance does not approve external joins, trained forecasts, live alerts or purchases."
+      ],
+      "excluded_approvals": [
+        "canonical_medicine_identity_and_units",
+        "external_disease_weather_joins",
+        "trained_model_publication",
+        "live_disease_alerts",
+        "operational_procurement",
+        "academic_scope_amendment"
+      ]
+    }
+  },
+  "fresh_cloud_query": false,
+  "unit": "price_supported_inferred_boxes",
+  "target": "positive_recorded_sales_not_unmet_demand",
+  "reconciliation": {
+    "rows": 165,
+    "positive_rows": 164,
+    "negative_rows": 1,
+    "positive_boxes": "1841.00",
+    "adjustment_boxes": "-60.00",
+    "net_boxes": "1781.00",
+    "observed_months": 30,
+    "unknown_months": 39,
+    "calendar_end": "2026-09"
+  },
+  "selection_scores": {
+    "last_value": 31.191378736533203,
+    "seasonal_naive_12": 34.80132873119567,
+    "mean_3": 27.318284985072353,
+    "mean_6": 28.36304558809472,
+    "ses_alpha_0.3": 27.400913515261685
+  },
+  "selected_model": "mean_3",
+  "scores": [
+    {
+      "phase": "development_2022",
+      "lead": 1,
+      "model": "last_value",
+      "cases": 12,
+      "mae": 18.5,
+      "rmse": 25.166114784235834,
+      "bias": -2.6666666666666665,
+      "wape": 29.878869448183043,
+      "mape": 31.30396448384623
+    },
+    {
+      "phase": "development_2022",
+      "lead": 1,
+      "model": "seasonal_naive_12",
+      "cases": 12,
+      "mae": 21.333333333333332,
+      "rmse": 25.436194683953808,
+      "bias": -3.1666666666666665,
+      "wape": 34.45491251682369,
+      "mape": 32.62263284466135
+    },
+    {
+      "phase": "development_2022",
+      "lead": 1,
+      "model": "mean_3",
+      "cases": 12,
+      "mae": 17.555555555555554,
+      "rmse": 21.63673145713437,
+      "bias": -4.722222222222223,
+      "wape": 28.353521758636155,
+      "mape": 30.097694089090385
+    },
+    {
+      "phase": "development_2022",
+      "lead": 1,
+      "model": "mean_6",
+      "cases": 12,
+      "mae": 16.666666666666668,
+      "rmse": 19.514595677196198,
+      "bias": -4.166666666666665,
+      "wape": 26.917900403768506,
+      "mape": 28.881757408958237
+    },
+    {
+      "phase": "development_2022",
+      "lead": 1,
+      "model": "ses_alpha_0.3",
+      "cases": 12,
+      "mae": 17.076657227702864,
+      "rmse": 20.076869519386623,
+      "bias": -4.285436628250458,
+      "wape": 27.58006550907596,
+      "mape": 29.65110167975079
+    },
+    {
+      "phase": "development_2022",
+      "lead": 3,
+      "model": "last_value",
+      "cases": 10,
+      "mae": 20.9,
+      "rmse": 24.71639132235934,
+      "bias": -6.9,
+      "wape": 32.50388802488336,
+      "mape": 34.101782465563545
+    },
+    {
+      "phase": "development_2022",
+      "lead": 3,
+      "model": "seasonal_naive_12",
+      "cases": 10,
+      "mae": 22.6,
+      "rmse": 26.951808844676826,
+      "bias": -6.8,
+      "wape": 35.14774494556765,
+      "mape": 32.48049274692695
+    },
+    {
+      "phase": "development_2022",
+      "lead": 3,
+      "model": "mean_3",
+      "cases": 10,
+      "mae": 16.9,
+      "rmse": 18.954624179280838,
+      "bias": -6.566666666666668,
+      "wape": 26.283048211508554,
+      "mape": 28.13518574669272
+    },
+    {
+      "phase": "development_2022",
+      "lead": 3,
+      "model": "mean_6",
+      "cases": 10,
+      "mae": 19.166666666666664,
+      "rmse": 19.837394542182757,
+      "bias": -7.266666666666666,
+      "wape": 29.80819077242094,
+      "mape": 32.23410175639557
+    },
+    {
+      "phase": "development_2022",
+      "lead": 3,
+      "model": "ses_alpha_0.3",
+      "cases": 10,
+      "mae": 17.50359265829069,
+      "rmse": 19.082297902197116,
+      "bias": -6.956770383182738,
+      "wape": 27.221761521447412,
+      "mape": 28.9465723079864
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 1,
+      "model": "last_value",
+      "cases": 6,
+      "mae": 33.166666666666664,
+      "rmse": 42.12877085001808,
+      "bias": 5.833333333333333,
+      "wape": 50.63613231552163,
+      "mape": 74.69185601509298
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 1,
+      "model": "seasonal_naive_12",
+      "cases": 6,
+      "mae": 19.666666666666668,
+      "rmse": 21.77919496522618,
+      "bias": -7.0,
+      "wape": 30.025445292620866,
+      "mape": 33.664594776849555
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 1,
+      "model": "mean_3",
+      "cases": 6,
+      "mae": 22.38888888888889,
+      "rmse": 29.59948698254126,
+      "bias": 9.055555555555557,
+      "wape": 34.18150975402884,
+      "mape": 51.177732006756685
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 1,
+      "model": "mean_6",
+      "cases": 6,
+      "mae": 22.416666666666668,
+      "rmse": 29.27559026194323,
+      "bias": 4.472222222222219,
+      "wape": 34.223918575063614,
+      "mape": 48.792081872773515
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 1,
+      "model": "ses_alpha_0.3",
+      "cases": 6,
+      "mae": 21.569988637901133,
+      "rmse": 28.985581010711766,
+      "bias": 4.929102993629232,
+      "wape": 32.93128036320784,
+      "mape": 48.71672164172003
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 3,
+      "model": "last_value",
+      "cases": 6,
+      "mae": 33.5,
+      "rmse": 38.93798488194615,
+      "bias": 11.5,
+      "wape": 51.14503816793893,
+      "mape": 69.87376351303188
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 3,
+      "model": "seasonal_naive_12",
+      "cases": 6,
+      "mae": 19.666666666666668,
+      "rmse": 21.77919496522618,
+      "bias": -7.0,
+      "wape": 30.025445292620866,
+      "mape": 33.664594776849555
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 3,
+      "model": "mean_3",
+      "cases": 6,
+      "mae": 27.555555555555554,
+      "rmse": 32.81090604594081,
+      "bias": 3.7777777777777786,
+      "wape": 42.06955046649703,
+      "mape": 59.87218632945135
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 3,
+      "model": "mean_6",
+      "cases": 6,
+      "mae": 23.638888888888886,
+      "rmse": 28.164447644346076,
+      "bias": 0.47222222222222143,
+      "wape": 36.08990670059372,
+      "mape": 47.77764950568993
+    },
+    {
+      "phase": "retrospective_audit_2023",
+      "lead": 3,
+      "model": "ses_alpha_0.3",
+      "cases": 6,
+      "mae": 24.52038497530843,
+      "rmse": 29.497566292506185,
+      "bias": 2.273679578835182,
+      "wape": 37.435702252379286,
+      "mape": 51.29802884900957
+    }
+  ],
+  "failed_models": [],
+  "monthly_sha256": "88dfe4372664c1f60fc20a912b47ec8f78f143940e9a5b7e471bf19ec00fea73",
+  "cases_sha256": "2494715b46f80c37fe5816556a1747e11c680b7a2c6a2b1bc665796ccae76d91",
+  "limitations": "Already inspected historical data: retrospective development/audit, not untouched validation. Research only; no operational model publication, future-accuracy or unmet-demand claim. No prediction intervals estimated."
+}

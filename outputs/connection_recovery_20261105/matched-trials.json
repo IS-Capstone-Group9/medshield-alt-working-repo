@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "baseline",
+    "trial": 2,
+    "result": {
+      "at": 1793870328413,
+      "event": "FAIL",
+      "code": "ECONNRESET",
+      "message": "read ECONNRESET"
+    },
+    "node": "v22.14.0",
+    "keepAliveTimeout": 5000
+  },
+  {
+    "mode": "baseline",
+    "trial": 3,
+    "result": {
+      "at": 1793870336867,
+      "event": "FAIL",
+      "code": "ECONNRESET",
+      "message": "read ECONNRESET"
+    },
+    "node": "v22.14.0",
+    "keepAliveTimeout": 5000
+  },
+  {
+    "mode": "revised",
+    "trial": 1,
+    "result": {
+      "at": 1793870354427,
+      "event": "PASS"
+    },
+    "node": "v22.14.0",
+    "keepAliveTimeout": 10000
+  },
+  {
+    "mode": "revised",
+    "trial": 2,
+    "result": {
+      "at": 1793870370935,
+      "event": "PASS"
+    },
+    "node": "v22.14.0",
+    "keepAliveTimeout": 10000
+  },
+  {
+    "mode": "revised",
+    "trial": 3,
+    "result": {
+      "at": 1793870387278,
+      "event": "PASS"
+    },
+    "node": "v22.14.0",
+    "keepAliveTimeout": 10000
+  }
+]

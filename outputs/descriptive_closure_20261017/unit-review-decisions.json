@@ -1,0 +1,2344 @@
+{
+  "status": "PASS_OFFLINE_UNIT_REVIEW_NOT_WAREHOUSE_READY",
+  "review_date": "2026-10-17",
+  "source_release": {
+    "dataset_id": "b1d48fb58a6d8bdfcfc8db303cfa87141e36ddb7af8b489049adb95fb75943c4",
+    "policy_version": "sales_restart_gold_v7_independent_catalog",
+    "area_mapping_sha256": "a40f380b50305ebeb9ab1fe21a3d7483750f56598de36b1dea1e85647a3ac949",
+    "product_master_sha256": "2e2e937215da5b7f7726fe1db89025df0f8eb8856815a850e53ede69ad4e5e29",
+    "publication_status": "CANDIDATE_PENDING_BUSINESS_AND_PRODUCT_MASTER_REVIEW",
+    "resolution_policy": "catalog_v1_independent_evidence",
+    "transaction_evidence_sha256": "5e1a839d551293b51149e7c35d863ce680573e02275f65d17512d6099ff88786",
+    "catalog_helper_sha256": "20888a90253718dabf2aea3390ecc8d7ca707b388e8a4d45123e894c98f688c9",
+    "fact_delta_version": 20
+  },
+  "products": [
+    {
+      "source_label": "SPEEDA 2.5IU/0.5ML",
+      "product_key": "3814ad8a2ba8d854bc3fbc1f4bef7e2bd3a5a8489d1206bb4a26b8e57aadbbe5",
+      "records": 15,
+      "original_records": 1,
+      "adjusted_records": 14,
+      "review_decision": "hold_pack_interpretation_for_source_review",
+      "research_status_unchanged": "tentative_pack_interpretation",
+      "descriptive_reference": "Box",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T1-R11",
+          "page": 2,
+          "generic_description": "Rabies Vaccine, Vero Cell (purified) 2.5 IU/0.5mL lyophillized powder",
+          "brand_text": "SPEEDA",
+          "brand_candidates": [
+            "SPEEDA"
+          ],
+          "dosage_form_as_printed": "Vials",
+          "sku_column_as_printed": "Box of 5's",
+          "package_qty_as_printed": "5",
+          "price_cp_as_printed": "",
+          "price_cp_unit_as_printed": ""
+        }
+      ],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 1,
+      "year_price_groups": [
+        {
+          "source_year": 2023,
+          "original_records": 1,
+          "positive_priced_records": 1,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "5000.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "2026 company list agrees on a five-vial box. Its printed price is blank; the single original sale cannot establish box billing.",
+      "existing_evidence_ids": [
+        "S01"
+      ],
+      "existing_limitation": "One original record; 14 adjusted rows are not independent corroboration. Pack match and wholesale price basis unconfirmed.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "PROHAB 10MG/ML 20ML",
+      "product_key": "4837d2aadbd3ba9956df92e53942ed9012439a42d13b0b6b1123954a65ec116c",
+      "records": 4,
+      "original_records": 1,
+      "adjusted_records": 3,
+      "review_decision": "hold_pack_interpretation_for_source_review",
+      "research_status_unchanged": "tentative_pack_interpretation",
+      "descriptive_reference": "Box",
+      "company_catalog_candidates": [],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 1,
+      "year_price_groups": [
+        {
+          "source_year": 2023,
+          "original_records": 1,
+          "positive_priced_records": 1,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "4220.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "No match in this company injectable catalog. Keep the five-vial FDA presentation as a pack candidate; one original sale cannot decide box versus vial.",
+      "existing_evidence_ids": [
+        "S02"
+      ],
+      "existing_limitation": "Only one original record, Qty500. Price alone cannot distinguish box from vial; three adjusted rows do not increase independent support.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "product_key": "65848d9b5fedc47fe09a40fcf0ed6278673d8a910ba059d6c094f5e9e3a130fd",
+      "records": 53,
+      "original_records": 9,
+      "adjusted_records": 44,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Ampoule",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T2-R7",
+          "page": 2,
+          "generic_description": "Bupivacaine + Dextrose 0.5% + 8%, 4 mL",
+          "brand_text": "BUPIRIGHT/BUPILON",
+          "brand_candidates": [
+            "BUPIRIGHT",
+            "BUPILON"
+          ],
+          "dosage_form_as_printed": "Ampules",
+          "sku_column_as_printed": "Box of 1's",
+          "package_qty_as_printed": "1",
+          "price_cp_as_printed": "6 47.50",
+          "price_cp_unit_as_printed": "647.50"
+        }
+      ],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 9,
+      "year_price_groups": [
+        {
+          "source_year": 2023,
+          "original_records": 9,
+          "positive_priced_records": 9,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "373.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "550.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "620.000000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "647.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "925.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S03",
+        "S04"
+      ],
+      "existing_limitation": "Supplier, carton count and historical billing not verified; no automatic alias with other Bupiright labels.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "SITIXON 1G",
+      "product_key": "f87f654996fce9c5b4ef370f10ea8dbc76c9e275b5a338a5fbfb8bec05624fed",
+      "records": 90,
+      "original_records": 61,
+      "adjusted_records": 29,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Vial kit",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T2-R10",
+          "page": 2,
+          "generic_description": "Ceftriaxone (as Sodium) w/ Diluent 1g",
+          "brand_text": "SITIXON / CEFZOX/HAIXONE",
+          "brand_candidates": [
+            "SITIXON",
+            "CEFZOX",
+            "HAIXONE"
+          ],
+          "dosage_form_as_printed": "Vials",
+          "sku_column_as_printed": "Box of 1's",
+          "package_qty_as_printed": "1",
+          "price_cp_as_printed": "1 20.00",
+          "price_cp_unit_as_printed": "120.00"
+        }
+      ],
+      "original_flags": {
+        "historical_backfill": 1,
+        "gross_arithmetic_difference_over_0_02_php": 1,
+        "qty_missing_zero_or_negative": 1
+      },
+      "original_rows_with_flags": 3,
+      "original_rows_without_these_flags": 58,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 10,
+          "positive_priced_records": 10,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "90.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "264.000000",
+              "records": 9
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 19,
+          "positive_priced_records": 19,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "90.000000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "264.000000",
+              "records": 11
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 14,
+          "positive_priced_records": 14,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "262.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "285.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "379.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "434.780000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 8,
+          "positive_priced_records": 8,
+          "distinct_recorded_prices": 4,
+          "price_groups": [
+            {
+              "selling_price_php": "250.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "285.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "379.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 4
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 10,
+          "positive_priced_records": 9,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "54.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "65.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "110.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "114.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S05"
+      ],
+      "existing_limitation": "Label omits diluent/pack size and original prices span PHP54\u2013434.78. Single-vial kit is the reference interpretation, not proven constant across rows.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "MONOWEL 1G IV",
+      "product_key": "2d19d328c096eca2e5fa6e1f8c89c89682a5919efeee29dc9bf8767ca969cf39",
+      "records": 16,
+      "original_records": 0,
+      "adjusted_records": 16,
+      "review_decision": "retain_presentation_reference_only",
+      "research_status_unchanged": "presentation_only_adjusted_source",
+      "descriptive_reference": "Vial",
+      "company_catalog_candidates": [],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 0,
+      "year_price_groups": [],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S06"
+      ],
+      "existing_limitation": "All 16 retained records are adjusted allocations. Presentation reference cannot establish original billed Qty.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "PROFUREX 750MG",
+      "product_key": "e514a8d5a4bfbd3fa9deb1bf570130448fcb67d9bd3176d976678ea7d89be0fc",
+      "records": 30,
+      "original_records": 27,
+      "adjusted_records": 3,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Vial",
+      "company_catalog_candidates": [],
+      "original_flags": {
+        "historical_backfill": 1
+      },
+      "original_rows_with_flags": 1,
+      "original_rows_without_these_flags": 26,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 9,
+          "positive_priced_records": 9,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "377.440000",
+              "records": 9
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 10,
+          "positive_priced_records": 10,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "377.440000",
+              "records": 10
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 4,
+          "positive_priced_records": 4,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "377.440000",
+              "records": 4
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 3,
+          "positive_priced_records": 3,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "377.440000",
+              "records": 3
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 1,
+          "positive_priced_records": 1,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "377.440000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S07",
+        "S08"
+      ],
+      "existing_limitation": "Matching a nominal reference price is supporting context, not proof of an historical price date or invoice unit.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "EVAPROST 250MCG/ML",
+      "product_key": "10833ad4960298f7955e6096e2db0f0e7af46c54e0489b80ec89de2441f55bc7",
+      "records": 214,
+      "original_records": 174,
+      "adjusted_records": 40,
+      "review_decision": "hold_pack_interpretation_for_source_review",
+      "research_status_unchanged": "tentative_pack_interpretation",
+      "descriptive_reference": "Box",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P1-T1-R12",
+          "page": 1,
+          "generic_description": "Carboprost Trometamol 125mcg/0.5ml",
+          "brand_text": "EVAPROST",
+          "brand_candidates": [
+            "EVAPROST"
+          ],
+          "dosage_form_as_printed": "Ampules",
+          "sku_column_as_printed": "Box of 10's",
+          "package_qty_as_printed": "10",
+          "price_cp_as_printed": "4,800.00",
+          "price_cp_unit_as_printed": "480.00"
+        },
+        {
+          "evidence_id": "PL2026-P1-T1-R13",
+          "page": 1,
+          "generic_description": "Carboprost Trometamol 250mcg/ml",
+          "brand_text": "EVAPROST",
+          "brand_candidates": [
+            "EVAPROST"
+          ],
+          "dosage_form_as_printed": "Ampules",
+          "sku_column_as_printed": "Box of 10's",
+          "package_qty_as_printed": "10",
+          "price_cp_as_printed": "9,600.00",
+          "price_cp_unit_as_printed": "960.00"
+        }
+      ],
+      "original_flags": {
+        "historical_backfill": 7,
+        "positive_qty_missing_price": 4,
+        "qty_missing_zero_or_negative": 3
+      },
+      "original_rows_with_flags": 14,
+      "original_rows_without_these_flags": 160,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 30,
+          "positive_priced_records": 30,
+          "distinct_recorded_prices": 7,
+          "price_groups": [
+            {
+              "selling_price_php": "4800.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "5500.000000",
+              "records": 16
+            },
+            {
+              "selling_price_php": "5760.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "7920.000000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "9000.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "9600.000000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "11000.000000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 36,
+          "positive_priced_records": 36,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "5500.000000",
+              "records": 11
+            },
+            {
+              "selling_price_php": "5760.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "7920.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "9600.000000",
+              "records": 15
+            },
+            {
+              "selling_price_php": "9800.000000",
+              "records": 4
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 33,
+          "positive_priced_records": 33,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "3960.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "4800.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "5500.000000",
+              "records": 9
+            },
+            {
+              "selling_price_php": "5760.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "9600.000000",
+              "records": 19
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 52,
+          "positive_priced_records": 52,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "4950.000000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "5500.000000",
+              "records": 12
+            },
+            {
+              "selling_price_php": "5750.000000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "5760.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "9600.000000",
+              "records": 27
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 23,
+          "positive_priced_records": 16,
+          "distinct_recorded_prices": 4,
+          "price_groups": [
+            {
+              "selling_price_php": "4950.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "5500.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "7600.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "9600.000000",
+              "records": 10
+            }
+          ]
+        }
+      ],
+      "review_note": "Company list has two ten-ampoule presentations: 125mcg/0.5ml and 250mcg/ml. Both concentrations equal 250mcg/ml; source text omits volume. Keep box as tentative and keep presentation alternatives separate.",
+      "existing_evidence_ids": [
+        "S09"
+      ],
+      "existing_limitation": "Strength alone does not distinguish 0.5 mL from 1 mL; a ten-pack label does not mean that procurement or MedShield counts boxes. No container-volume or conversion approval.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "F6 FETAL MONITOR SINGLE",
+      "product_key": "450d05333ffe4d2fd9ac391b75a5739d0652e9c091dc0fce024011fa965e3098",
+      "records": 11,
+      "original_records": 1,
+      "adjusted_records": 10,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Equipment unit",
+      "company_catalog_candidates": [],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 1,
+      "year_price_groups": [
+        {
+          "source_year": 2022,
+          "original_records": 1,
+          "positive_priced_records": 1,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "390000.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Keep equipment unit as the reference. One original record does not establish the manufacturer, accessory bundle or configuration.",
+      "existing_evidence_ids": [
+        "S10",
+        "S11"
+      ],
+      "existing_limitation": "One original record; manufacturer, accessories and exact configuration not established. Do not infer units from adjusted quantities.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "SPEEDA",
+      "product_key": "8e4d9cb129295613f33760a118c9eb8ca6640b568f04073cba64c23c8731ec27",
+      "records": 47,
+      "original_records": 45,
+      "adjusted_records": 2,
+      "review_decision": "hold_historical_unit_unresolved",
+      "research_status_unchanged": "unresolved_unit_ambiguity",
+      "descriptive_reference": "Vial/diluent or five-vial box",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T1-R11",
+          "page": 2,
+          "generic_description": "Rabies Vaccine, Vero Cell (purified) 2.5 IU/0.5mL lyophillized powder",
+          "brand_text": "SPEEDA",
+          "brand_candidates": [
+            "SPEEDA"
+          ],
+          "dosage_form_as_printed": "Vials",
+          "sku_column_as_printed": "Box of 5's",
+          "package_qty_as_printed": "5",
+          "price_cp_as_printed": "",
+          "price_cp_unit_as_printed": ""
+        }
+      ],
+      "original_flags": {
+        "historical_backfill": 6,
+        "positive_qty_missing_price": 1
+      },
+      "original_rows_with_flags": 7,
+      "original_rows_without_these_flags": 38,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 13,
+          "positive_priced_records": 13,
+          "distinct_recorded_prices": 4,
+          "price_groups": [
+            {
+              "selling_price_php": "5250.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6750.000000",
+              "records": 4
+            },
+            {
+              "selling_price_php": "7500.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "9985.000000",
+              "records": 5
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 29,
+          "positive_priced_records": 29,
+          "distinct_recorded_prices": 13,
+          "price_groups": [
+            {
+              "selling_price_php": "1050.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "5250.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "6235.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6245.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "6246.250000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6375.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6497.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6500.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "6745.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6750.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "7500.000000",
+              "records": 11
+            },
+            {
+              "selling_price_php": "9995.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "50000.000000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 2,
+          "positive_priced_records": 2,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "2219.790000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6250.000000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 1,
+          "positive_priced_records": 0,
+          "distinct_recorded_prices": 0,
+          "price_groups": []
+        }
+      ],
+      "review_note": "Company list supplies the missing presentation lead, but the short sales label and broad historical price range still cannot distinguish vial from box. Do not merge with the specific label.",
+      "existing_evidence_ids": [
+        "S01",
+        "S24"
+      ],
+      "existing_limitation": "One fixed unit cannot be assigned to this entire label. Do not merge it with the more specific Speeda label or back-compute a conversion from price.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "EUROXONE 1G",
+      "product_key": "b293ac0a0d417bd28d24bfcec76dcd4ce38ef5e6b6602e2c3cfacc82eead90c3",
+      "records": 240,
+      "original_records": 223,
+      "adjusted_records": 17,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Vial kit",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T2-R11",
+          "page": 2,
+          "generic_description": "Ceftriaxone (as Sodium) w/ Diluent 1g",
+          "brand_text": "EUROXONE",
+          "brand_candidates": [
+            "EUROXONE"
+          ],
+          "dosage_form_as_printed": "Vials (IM/IV)",
+          "sku_column_as_printed": "Box of 1's",
+          "package_qty_as_printed": "1",
+          "price_cp_as_printed": "2 55.50",
+          "price_cp_unit_as_printed": "255.50"
+        }
+      ],
+      "original_flags": {
+        "gross_arithmetic_difference_over_0_02_php": 20,
+        "historical_backfill": 12,
+        "qty_missing_zero_or_negative": 4,
+        "positive_qty_missing_price": 1
+      },
+      "original_rows_with_flags": 36,
+      "original_rows_without_these_flags": 187,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 70,
+          "positive_priced_records": 70,
+          "distinct_recorded_prices": 10,
+          "price_groups": [
+            {
+              "selling_price_php": "190.000000",
+              "records": 31
+            },
+            {
+              "selling_price_php": "264.000000",
+              "records": 9
+            },
+            {
+              "selling_price_php": "292.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "320.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "345.450000",
+              "records": 10
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 6
+            },
+            {
+              "selling_price_php": "400.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "420.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "460.000000",
+              "records": 4
+            },
+            {
+              "selling_price_php": "480.000000",
+              "records": 4
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 76,
+          "positive_priced_records": 76,
+          "distinct_recorded_prices": 11,
+          "price_groups": [
+            {
+              "selling_price_php": "190.000000",
+              "records": 37
+            },
+            {
+              "selling_price_php": "264.000000",
+              "records": 6
+            },
+            {
+              "selling_price_php": "300.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "320.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "345.450000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "350.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 10
+            },
+            {
+              "selling_price_php": "400.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "450.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "460.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "480.000000",
+              "records": 8
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 33,
+          "positive_priced_records": 33,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "320.000000",
+              "records": 4
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 13
+            },
+            {
+              "selling_price_php": "400.000000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "420.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "480.000000",
+              "records": 10
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 31,
+          "positive_priced_records": 30,
+          "distinct_recorded_prices": 9,
+          "price_groups": [
+            {
+              "selling_price_php": "90.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "285.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "339.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "345.450000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "379.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "380.000000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "400.000000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "401.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "480.000000",
+              "records": 6
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 13,
+          "positive_priced_records": 9,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "380.000000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "400.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S12"
+      ],
+      "existing_limitation": "Price variability remains; source label does not confirm diluent inclusion or historical supplier.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "MAXIFER 20MG/ML",
+      "product_key": "e043be28e0e78140719eb8759638b6706d65ef1a32a61565ef3bac9fe7496c47",
+      "records": 113,
+      "original_records": 96,
+      "adjusted_records": 17,
+      "review_decision": "hold_pack_interpretation_for_source_review",
+      "research_status_unchanged": "tentative_pack_interpretation",
+      "descriptive_reference": "Box",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P1-T1-R34",
+          "page": 1,
+          "generic_description": "Iron Sucrose 20mg/ml (100mg/5ml)",
+          "brand_text": "MAXIFER",
+          "brand_candidates": [
+            "MAXIFER"
+          ],
+          "dosage_form_as_printed": "Ampules",
+          "sku_column_as_printed": "Box of 5's",
+          "package_qty_as_printed": "5",
+          "price_cp_as_printed": "4,228.36",
+          "price_cp_unit_as_printed": "845.67"
+        }
+      ],
+      "original_flags": {
+        "historical_backfill": 1,
+        "qty_missing_zero_or_negative": 1
+      },
+      "original_rows_with_flags": 2,
+      "original_rows_without_these_flags": 94,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 33,
+          "positive_priced_records": 33,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "490.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "2450.000000",
+              "records": 32
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 26,
+          "positive_priced_records": 26,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "2450.000000",
+              "records": 26
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 19,
+          "positive_priced_records": 19,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "2450.000000",
+              "records": 15
+            },
+            {
+              "selling_price_php": "2490.000000",
+              "records": 4
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 10,
+          "positive_priced_records": 10,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "2450.000000",
+              "records": 10
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 8,
+          "positive_priced_records": 7,
+          "distinct_recorded_prices": 3,
+          "price_groups": [
+            {
+              "selling_price_php": "2450.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "2490.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "4425.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Company list narrows its 2026 offering to five 5ml ampoules per box; external registration also lists other box sizes. This improves the reference pack, not historical billed-unit or effective-date evidence.",
+      "existing_evidence_ids": [
+        "S13"
+      ],
+      "existing_limitation": "Ratio is suggestive only and may reflect pricing rather than packaging. Do not apply one multiplier; older registration reference is not current authorization.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "TROYNOXA-60 60MG/0.6ML",
+      "product_key": "9dfb67208e02362fecd05a2633d5a4e73f2db330405dc51e40ea2fc2fc5bf5e5",
+      "records": 5,
+      "original_records": 0,
+      "adjusted_records": 5,
+      "review_decision": "retain_presentation_reference_only",
+      "research_status_unchanged": "presentation_only_adjusted_source",
+      "descriptive_reference": "Prefilled syringe",
+      "company_catalog_candidates": [],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 0,
+      "year_price_groups": [],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S14"
+      ],
+      "existing_limitation": "All five retained records are adjusted; Philippine presentation and historical billed unit unresolved.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "BUPIRIGHT AMPULE",
+      "product_key": "f846f62e1fb3a058cd5d886cfc6bc61e2512927180d89c89291ea7f63401ea97",
+      "records": 179,
+      "original_records": 178,
+      "adjusted_records": 1,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Ampoule",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T2-R7",
+          "page": 2,
+          "generic_description": "Bupivacaine + Dextrose 0.5% + 8%, 4 mL",
+          "brand_text": "BUPIRIGHT/BUPILON",
+          "brand_candidates": [
+            "BUPIRIGHT",
+            "BUPILON"
+          ],
+          "dosage_form_as_printed": "Ampules",
+          "sku_column_as_printed": "Box of 1's",
+          "package_qty_as_printed": "1",
+          "price_cp_as_printed": "6 47.50",
+          "price_cp_unit_as_printed": "647.50"
+        }
+      ],
+      "original_flags": {
+        "gross_arithmetic_difference_over_0_02_php": 58,
+        "qty_missing_zero_or_negative": 3,
+        "positive_qty_missing_price": 2
+      },
+      "original_rows_with_flags": 63,
+      "original_rows_without_these_flags": 115,
+      "year_price_groups": [
+        {
+          "source_year": 2021,
+          "original_records": 74,
+          "positive_priced_records": 74,
+          "distinct_recorded_prices": 7,
+          "price_groups": [
+            {
+              "selling_price_php": "464.290000",
+              "records": 31
+            },
+            {
+              "selling_price_php": "620.000000",
+              "records": 18
+            },
+            {
+              "selling_price_php": "650.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "715.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "775.000000",
+              "records": 17
+            },
+            {
+              "selling_price_php": "799.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "799.990000",
+              "records": 4
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 79,
+          "positive_priced_records": 79,
+          "distinct_recorded_prices": 12,
+          "price_groups": [
+            {
+              "selling_price_php": "245.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "440.480000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "464.290000",
+              "records": 26
+            },
+            {
+              "selling_price_php": "495.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "620.000000",
+              "records": 17
+            },
+            {
+              "selling_price_php": "647.500000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "650.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "680.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "775.000000",
+              "records": 21
+            },
+            {
+              "selling_price_php": "799.000000",
+              "records": 4
+            },
+            {
+              "selling_price_php": "799.990000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "873.090000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 25,
+          "positive_priced_records": 20,
+          "distinct_recorded_prices": 9,
+          "price_groups": [
+            {
+              "selling_price_php": "455.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "499.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "500.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "500.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "549.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "620.000000",
+              "records": 9
+            },
+            {
+              "selling_price_php": "647.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "775.000000",
+              "records": 4
+            },
+            {
+              "selling_price_php": "925.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Company list supports an ampoule in a box of one. The shorter label does not identify strength/volume; do not automatically merge with the fully specified Bupiright label.",
+      "existing_evidence_ids": [
+        "S03",
+        "S04"
+      ],
+      "existing_limitation": "Strength/volume omitted in source label. Do not transfer the 4 mL specification or merge aliases automatically.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "ANTITET 1500IU/0.7ML",
+      "product_key": "744d532c5a157a93784ae47e482bf5f042b207aaa589679ab7806002db24b721",
+      "records": 16,
+      "original_records": 0,
+      "adjusted_records": 16,
+      "review_decision": "retain_presentation_reference_only",
+      "research_status_unchanged": "presentation_only_adjusted_source",
+      "descriptive_reference": "Ampoule",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T1-R17",
+          "page": 2,
+          "generic_description": "Vaccine, Anti Tetanus serum (equine) 1,500 IU/0.7mL solution for injection ampoule/vial",
+          "brand_text": "SHARJVAX/ANTITET",
+          "brand_candidates": [
+            "SHARJVAX",
+            "ANTITET"
+          ],
+          "dosage_form_as_printed": "Ampules (IM/IV/SC)",
+          "sku_column_as_printed": "Box of 10's",
+          "package_qty_as_printed": "10",
+          "price_cp_as_printed": "",
+          "price_cp_unit_as_printed": ""
+        }
+      ],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 0,
+      "year_price_groups": [],
+      "review_note": "Company list describes an ampoule presentation in a ten-unit box. All retained sales rows are adjusted; neither ampoule billing nor box billing is established.",
+      "existing_evidence_ids": [
+        "S15"
+      ],
+      "existing_limitation": "All 16 retained records are adjusted. Do not infer a box count by dividing adjusted price by another buyer's price.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "JUBI -R 100MG",
+      "product_key": "f119a50a47dbe3f7f8940fbe7748d62b2123c3292fe5788abe2479e873167f25",
+      "records": 5,
+      "original_records": 5,
+      "adjusted_records": 0,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Vial",
+      "company_catalog_candidates": [],
+      "original_flags": {},
+      "original_rows_with_flags": 0,
+      "original_rows_without_these_flags": 5,
+      "year_price_groups": [
+        {
+          "source_year": 2021,
+          "original_records": 1,
+          "positive_priced_records": 1,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "6750.000000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 4,
+          "positive_priced_records": 4,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "4400.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "6750.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S16"
+      ],
+      "existing_limitation": "Manufacturer describes remdesivir, not rituximab. Source label has no manufacturer/registration identifier; external presentation does not approve historical row identity or local authorization.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "DANOXIME 750MG",
+      "product_key": "ee8f318e9b408a0f237a65cd781449b17587c1fca94619f8c9de9b0f1db5ce64",
+      "records": 23,
+      "original_records": 11,
+      "adjusted_records": 12,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Vial kit",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P2-T2-R13",
+          "page": 2,
+          "generic_description": "Cefuroxime (as Sodium) w/ Diluent 750mg",
+          "brand_text": "ZINACARE / DANOXIME",
+          "brand_candidates": [
+            "ZINACARE",
+            "DANOXIME"
+          ],
+          "dosage_form_as_printed": "Vials (IM/IV)",
+          "sku_column_as_printed": "Box of 1's",
+          "package_qty_as_printed": "1",
+          "price_cp_as_printed": "1 20.00",
+          "price_cp_unit_as_printed": "120.00"
+        }
+      ],
+      "original_flags": {
+        "historical_backfill": 1,
+        "qty_missing_zero_or_negative": 1
+      },
+      "original_rows_with_flags": 2,
+      "original_rows_without_these_flags": 9,
+      "year_price_groups": [
+        {
+          "source_year": 2019,
+          "original_records": 2,
+          "positive_priced_records": 2,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "156.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "250.000000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 2,
+          "positive_priced_records": 2,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "250.000000",
+              "records": 2
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 5,
+          "positive_priced_records": 4,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "224.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "250.000000",
+              "records": 3
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 2,
+          "positive_priced_records": 2,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "96.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "249.250000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S17"
+      ],
+      "existing_limitation": "Historical diluent inclusion and box wording not source-recorded; retain price spread and supplier uncertainty.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "ZEFXON 40MG",
+      "product_key": "4d9e3defb45f72495e11f969b2fbe4f2705cf568906202cbb1758c11382d3ec4",
+      "records": 45,
+      "original_records": 43,
+      "adjusted_records": 2,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Vial",
+      "company_catalog_candidates": [],
+      "original_flags": {
+        "historical_backfill": 3
+      },
+      "original_rows_with_flags": 3,
+      "original_rows_without_these_flags": 40,
+      "year_price_groups": [
+        {
+          "source_year": 2018,
+          "original_records": 13,
+          "positive_priced_records": 13,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "533.400000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "580.000000",
+              "records": 5
+            }
+          ]
+        },
+        {
+          "source_year": 2019,
+          "original_records": 16,
+          "positive_priced_records": 16,
+          "distinct_recorded_prices": 2,
+          "price_groups": [
+            {
+              "selling_price_php": "533.400000",
+              "records": 6
+            },
+            {
+              "selling_price_php": "580.000000",
+              "records": 10
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 8,
+          "positive_priced_records": 8,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "533.400000",
+              "records": 8
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 6,
+          "positive_priced_records": 6,
+          "distinct_recorded_prices": 1,
+          "price_groups": [
+            {
+              "selling_price_php": "533.400000",
+              "records": 6
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S18",
+        "S08"
+      ],
+      "existing_limitation": "Local supplier/registration and historical kit contents not independently linked. No cross-country packaging equivalence inferred.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "HYCLENS 0.2% WOUND SPRAY 60ML",
+      "product_key": "48385171fe87ac6ac3267d6a22f80ce39a2818af8c9e95ff4930c280a6690861",
+      "records": 115,
+      "original_records": 115,
+      "adjusted_records": 0,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Bottle",
+      "company_catalog_candidates": [],
+      "original_flags": {
+        "historical_backfill": 41,
+        "positive_qty_missing_price": 18
+      },
+      "original_rows_with_flags": 59,
+      "original_rows_without_these_flags": 56,
+      "year_price_groups": [
+        {
+          "source_year": 2019,
+          "original_records": 115,
+          "positive_priced_records": 97,
+          "distinct_recorded_prices": 10,
+          "price_groups": [
+            {
+              "selling_price_php": "229.320000",
+              "records": 33
+            },
+            {
+              "selling_price_php": "230.000000",
+              "records": 8
+            },
+            {
+              "selling_price_php": "269.790000",
+              "records": 5
+            },
+            {
+              "selling_price_php": "270.000000",
+              "records": 16
+            },
+            {
+              "selling_price_php": "280.000000",
+              "records": 17
+            },
+            {
+              "selling_price_php": "286.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "290.000000",
+              "records": 14
+            },
+            {
+              "selling_price_php": "2293.200000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "2948.400000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "3558.080000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S19",
+        "S20",
+        "S25"
+      ],
+      "existing_limitation": "Original maximum price PHP3558.08 requires separate review. Do not substitute the different 4% Hyclens skin-cleanser registration or apply carton count to transactions.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "OPTRYL EYE OINTMENT 0.5% 5G",
+      "product_key": "f80d8a34e0a8a44936db46bb7c0522d09c66745f736eb715e331d9ea5bd32a17",
+      "records": 10,
+      "original_records": 7,
+      "adjusted_records": 3,
+      "review_decision": "retain_research_reference_with_row_cautions",
+      "research_status_unchanged": "research_supported_unit_interpretation",
+      "descriptive_reference": "Tube",
+      "company_catalog_candidates": [],
+      "original_flags": {
+        "positive_qty_missing_price": 1
+      },
+      "original_rows_with_flags": 1,
+      "original_rows_without_these_flags": 6,
+      "year_price_groups": [
+        {
+          "source_year": 2023,
+          "original_records": 7,
+          "positive_priced_records": 6,
+          "distinct_recorded_prices": 5,
+          "price_groups": [
+            {
+              "selling_price_php": "179.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "190.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "261.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "270.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "600.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Retain the existing presentation reference. Review price groups and arithmetic flags separately; a consistent price does not prove the billed unit.",
+      "existing_evidence_ids": [
+        "S21",
+        "S22"
+      ],
+      "existing_limitation": "External records also show 3.5 g variants; retain exact 5 g label. Only seven original records; source price PHP600 remains a review item.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    },
+    {
+      "source_label": "MERAZOL 40MG",
+      "product_key": "a12215953d72fbc4d8cd87ab3a2e1f2c811d82b9c1bf9574c886cf372fd576da",
+      "records": 116,
+      "original_records": 80,
+      "adjusted_records": 36,
+      "review_decision": "hold_historical_unit_unresolved",
+      "research_status_unchanged": "unresolved_unit_ambiguity",
+      "descriptive_reference": "Vial; 2026 company box contains one",
+      "company_catalog_candidates": [
+        {
+          "evidence_id": "PL2026-P1-T1-R47",
+          "page": 1,
+          "generic_description": "Omeprazole 40mg w/o Diluent",
+          "brand_text": "OPREX / MERAZOL / RANZOLE",
+          "brand_candidates": [
+            "OPREX",
+            "MERAZOL",
+            "RANZOLE"
+          ],
+          "dosage_form_as_printed": "Vials",
+          "sku_column_as_printed": "Box of 1's",
+          "package_qty_as_printed": "1",
+          "price_cp_as_printed": "1 20.00",
+          "price_cp_unit_as_printed": "120.00"
+        }
+      ],
+      "original_flags": {
+        "qty_missing_zero_or_negative": 4,
+        "positive_qty_missing_price": 1
+      },
+      "original_rows_with_flags": 5,
+      "original_rows_without_these_flags": 75,
+      "year_price_groups": [
+        {
+          "source_year": 2019,
+          "original_records": 31,
+          "positive_priced_records": 30,
+          "distinct_recorded_prices": 9,
+          "price_groups": [
+            {
+              "selling_price_php": "358.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "390.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "1580.000000",
+              "records": 11
+            },
+            {
+              "selling_price_php": "1800.000000",
+              "records": 7
+            },
+            {
+              "selling_price_php": "2300.000000",
+              "records": 4
+            },
+            {
+              "selling_price_php": "2500.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "3380.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "3400.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "4180.000000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2021,
+          "original_records": 22,
+          "positive_priced_records": 22,
+          "distinct_recorded_prices": 7,
+          "price_groups": [
+            {
+              "selling_price_php": "624.810000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "1300.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "1800.000000",
+              "records": 11
+            },
+            {
+              "selling_price_php": "2300.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "6240.000000",
+              "records": 3
+            },
+            {
+              "selling_price_php": "6247.500000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6248.100000",
+              "records": 2
+            }
+          ]
+        },
+        {
+          "source_year": 2022,
+          "original_records": 19,
+          "positive_priced_records": 19,
+          "distinct_recorded_prices": 12,
+          "price_groups": [
+            {
+              "selling_price_php": "375.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "450.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "500.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "624.810000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "750.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "1300.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "1800.000000",
+              "records": 7
+            },
+            {
+              "selling_price_php": "4200.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "5800.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6245.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "6248.060000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "6248.100000",
+              "records": 1
+            }
+          ]
+        },
+        {
+          "source_year": 2023,
+          "original_records": 8,
+          "positive_priced_records": 4,
+          "distinct_recorded_prices": 3,
+          "price_groups": [
+            {
+              "selling_price_php": "1600.000000",
+              "records": 1
+            },
+            {
+              "selling_price_php": "2400.000000",
+              "records": 2
+            },
+            {
+              "selling_price_php": "24000.000000",
+              "records": 1
+            }
+          ]
+        }
+      ],
+      "review_note": "Improved presentation evidence: company list explicitly includes MERAZOL under omeprazole 40mg without diluent, vial, box of one. Slash-separated brands are alternatives, not aliases. Historical price variability still leaves sales-unit linkage unresolved; do not infer a ten-vial box from price.",
+      "existing_evidence_ids": [
+        "S23"
+      ],
+      "existing_limitation": "Do not infer a ten-vial box from an unattributed price list or match foreign oral capsules to this label. Retain unknown unit.",
+      "historical_unit_approved": false,
+      "live_unit_mapping_ready": false,
+      "quantity_conversion_allowed": false,
+      "forecast_eligible": false
+    }
+  ],
+  "decision_counts": {
+    "hold_pack_interpretation_for_source_review": 4,
+    "retain_research_reference_with_row_cautions": 11,
+    "retain_presentation_reference_only": 3,
+    "hold_historical_unit_unresolved": 2
+  },
+  "catalog_matched_labels": 11,
+  "original_rows_with_flags": 196,
+  "flag_counts_overlap": true,
+  "records": 1347,
+  "checks": [
+    {
+      "name": "company_pdf_hash_matches_existing_extraction",
+      "pass": true
+    },
+    {
+      "name": "current_master_matches_batch",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2017.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2018.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2019.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2020.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2021.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2022.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2023.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2024.csv",
+      "pass": true
+    },
+    {
+      "name": "source_hash_medshield_data_2025.csv",
+      "pass": true
+    },
+    {
+      "name": "retained_count_SPEEDA 2.5IU/0.5ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_SPEEDA 2.5IU/0.5ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_SPEEDA 2.5IU/0.5ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_PROHAB 10MG/ML 20ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_PROHAB 10MG/ML 20ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_PROHAB 10MG/ML 20ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_SITIXON 1G",
+      "pass": true
+    },
+    {
+      "name": "original_count_SITIXON 1G",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_SITIXON 1G",
+      "pass": true
+    },
+    {
+      "name": "retained_count_MONOWEL 1G IV",
+      "pass": true
+    },
+    {
+      "name": "original_count_MONOWEL 1G IV",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_MONOWEL 1G IV",
+      "pass": true
+    },
+    {
+      "name": "retained_count_PROFUREX 750MG",
+      "pass": true
+    },
+    {
+      "name": "original_count_PROFUREX 750MG",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_PROFUREX 750MG",
+      "pass": true
+    },
+    {
+      "name": "retained_count_EVAPROST 250MCG/ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_EVAPROST 250MCG/ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_EVAPROST 250MCG/ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_F6 FETAL MONITOR SINGLE",
+      "pass": true
+    },
+    {
+      "name": "original_count_F6 FETAL MONITOR SINGLE",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_F6 FETAL MONITOR SINGLE",
+      "pass": true
+    },
+    {
+      "name": "retained_count_SPEEDA",
+      "pass": true
+    },
+    {
+      "name": "original_count_SPEEDA",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_SPEEDA",
+      "pass": true
+    },
+    {
+      "name": "retained_count_EUROXONE 1G",
+      "pass": true
+    },
+    {
+      "name": "original_count_EUROXONE 1G",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_EUROXONE 1G",
+      "pass": true
+    },
+    {
+      "name": "retained_count_MAXIFER 20MG/ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_MAXIFER 20MG/ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_MAXIFER 20MG/ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_TROYNOXA-60 60MG/0.6ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_TROYNOXA-60 60MG/0.6ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_TROYNOXA-60 60MG/0.6ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_BUPIRIGHT AMPULE",
+      "pass": true
+    },
+    {
+      "name": "original_count_BUPIRIGHT AMPULE",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_BUPIRIGHT AMPULE",
+      "pass": true
+    },
+    {
+      "name": "retained_count_ANTITET 1500IU/0.7ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_ANTITET 1500IU/0.7ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_ANTITET 1500IU/0.7ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_JUBI -R 100MG",
+      "pass": true
+    },
+    {
+      "name": "original_count_JUBI -R 100MG",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_JUBI -R 100MG",
+      "pass": true
+    },
+    {
+      "name": "retained_count_DANOXIME 750MG",
+      "pass": true
+    },
+    {
+      "name": "original_count_DANOXIME 750MG",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_DANOXIME 750MG",
+      "pass": true
+    },
+    {
+      "name": "retained_count_ZEFXON 40MG",
+      "pass": true
+    },
+    {
+      "name": "original_count_ZEFXON 40MG",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_ZEFXON 40MG",
+      "pass": true
+    },
+    {
+      "name": "retained_count_HYCLENS 0.2% WOUND SPRAY 60ML",
+      "pass": true
+    },
+    {
+      "name": "original_count_HYCLENS 0.2% WOUND SPRAY 60ML",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_HYCLENS 0.2% WOUND SPRAY 60ML",
+      "pass": true
+    },
+    {
+      "name": "retained_count_OPTRYL EYE OINTMENT 0.5% 5G",
+      "pass": true
+    },
+    {
+      "name": "original_count_OPTRYL EYE OINTMENT 0.5% 5G",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_OPTRYL EYE OINTMENT 0.5% 5G",
+      "pass": true
+    },
+    {
+      "name": "retained_count_MERAZOL 40MG",
+      "pass": true
+    },
+    {
+      "name": "original_count_MERAZOL 40MG",
+      "pass": true
+    },
+    {
+      "name": "year_groups_conserve_originals_MERAZOL 40MG",
+      "pass": true
+    },
+    {
+      "name": "exact20_priority_order",
+      "pass": true
+    },
+    {
+      "name": "retained_records_reconcile",
+      "pass": true
+    },
+    {
+      "name": "review_flags_partition_originals",
+      "pass": true
+    },
+    {
+      "name": "master_bytes_unchanged_after_review",
+      "pass": true
+    },
+    {
+      "name": "no_unit_or_forecast_approval",
+      "pass": true
+    }
+  ],
+  "input_sha256": {
+    "priority-batch-research.json": "c29e40920bd88a34d8304d7497e921f45f7ecf665df13ef70fea65fdcc49b01c",
+    "company_catalog_extraction": "332ae959fa79948df7880aa48f945536d2eed3676e0fdd52fb2e1da5e39f0957",
+    "company_pdf": "f4d5b87cbff348ac3fb1e6845af359e4a98103e26ad8bb14c032a39f408b2c55",
+    "source_audit": "e168550caf332ca680f846f865747e7fcdafe5896f644b00d29a43a46be7ac7b",
+    "review_script": "77782a90a54f74a9c72be35778884bc551e2aeb6b35b087580d8e6e67444ce19"
+  },
+  "catalog_year": 2026,
+  "catalog_fact19_totals_reused": false,
+  "pdf_pages_visually_reviewed": [
+    1,
+    2
+  ],
+  "raw_records_exported": false,
+  "remote_writes": false,
+  "master_changed": false,
+  "method": "Exact source labels; original and adjusted separate. Source-year price groups are descriptive, not error classes. Positive-Qty gross arithmetic uses existing PHP0.02 profile tolerance. Nonpositive Qty and arithmetic differences are review flags, not permission to remove or repair rows. CP headings retained without assuming cost or historical price equivalence."
+}

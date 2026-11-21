@@ -1,0 +1,11 @@
+{
+  "time": "2026-10-31T13:04:50.181295+08:00",
+  "checks": 25121,
+  "failed": 0,
+  "forecast_points": 1260,
+  "forecast_reports": 126,
+  "abc_cases": 848,
+  "abc_reports": 40,
+  "historical_files_unchanged": true,
+  "scope": "Independent stdlib source/cutoff/recipe/metric/cohort/CSV/selection checks;no operational/prospective acceptance."
+}

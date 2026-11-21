@@ -1,0 +1,60 @@
+{
+  "started_at": "2026-11-05T06:56:11.935Z",
+  "runs": [
+    {
+      "name": "csv-binding-regression",
+      "exit_code": 0,
+      "elapsed_ms": 1935,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "frontend/e2e/dashboard-script-bindings.cjs"
+      ]
+    },
+    {
+      "name": "frontend-types",
+      "exit_code": 0,
+      "elapsed_ms": 16517,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false"
+      ]
+    },
+    {
+      "name": "frontend-lint",
+      "exit_code": 0,
+      "elapsed_ms": 21228,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/eslint/bin/eslint.js",
+        "app",
+        "components",
+        "hooks",
+        "lib",
+        "services",
+        "proxy.ts",
+        "next.config.mjs"
+      ]
+    },
+    {
+      "name": "browser-core",
+      "exit_code": 1,
+      "elapsed_ms": 299976,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/@playwright/test/cli.js",
+        "test",
+        "e2e/system-first-live.spec.ts",
+        "--workers=1",
+        "--retries=0",
+        "--trace=off",
+        "--output=C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\operational_steps_20261105\\live\\core-browser"
+      ]
+    }
+  ],
+  "finished_at": "2026-11-05T07:02:55.983Z",
+  "status": "FAILED_CHECK",
+  "failure": "AssertionError: Core export integration needs repair\n\n1 !== 0\n"
+}

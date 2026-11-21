@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "calendar_months": 117,
+  "recorded_months": 104,
+  "missing_months_preserved": 13,
+  "all_source_values_equal": true,
+  "zero_vs_blank_recalculation_passed": true,
+  "source_payload_sha256": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f",
+  "retained_capture": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+    "extracted_at": "2026-11-18T03:59:39.753Z"
+  },
+  "source_scope": "company_routine_itemized_net_sales_php_lead1_fixed_all_buyers",
+  "no_order_records_created": true,
+  "new_model_fitted": false,
+  "native_excel_verified": false
+}

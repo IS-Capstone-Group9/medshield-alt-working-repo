@@ -1,0 +1,13 @@
+{
+  "status": "PASS_INDEPENDENT_UNIT_RECONSTRUCTION",
+  "checks": 400,
+  "predictions": 50,
+  "groups": 10,
+  "original_predictions_reconciled": 40,
+  "source_sha256": "0f5c5d18d0c7078ce729a2dba9b1919744d950420949f6586561c3b1205b6936",
+  "protocol_sha256": "ec8f867a761955bbbee59dceff7f66a37cdd60519fe42efe3c7d52000adb58d7",
+  "result_sha256": "58fb221094c59f54cd1212c7f2af95247b3c1b781c80edc50757b5ad80c39d14",
+  "verifier_sha256": "ac509e6ad06607468cfca7d2fbfd3e52b3ea89e048349edb598393c8320eda17",
+  "tolerance": "relative/absolute 1e-24",
+  "verification_scope": "Retained aggregate source and arithmetic; no fresh warehouse attestation or future accuracy."
+}

@@ -1,0 +1,7 @@
+{
+  "independent_checks": 94,
+  "status": "PASS",
+  "method": "CSV arithmetic with math.fsum, signed component reconciliation and independently sorted shares",
+  "absolute_tolerance_php": 1e-06,
+  "share_tolerance": 1e-12
+}

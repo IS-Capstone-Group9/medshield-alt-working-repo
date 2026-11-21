@@ -1,0 +1,24 @@
+{
+  "status": "PASS_ACTUAL_ORIGINAL_SO1_SOURCE_AND_CANDIDATE",
+  "checked_at": "2026-10-26T20:26:10.530Z",
+  "package_sha256": "d25cea62e59712b6fdf5e635649c6bdd2430f364ac59a2278bc5e4fa59e1b865",
+  "actual_views": [
+    "COMPANY|all",
+    "COMPANY|2026",
+    "QUEZON|2026",
+    "ALBAY|all",
+    "GOVERNMENT|2026",
+    "HOSPITAL|2026"
+  ],
+  "monthly_controls": 1032,
+  "series": 23,
+  "contracts_excluded": true,
+  "source_matched": true,
+  "geography_approved": false,
+  "financial_release_approved": false,
+  "model_publication_approved": false,
+  "warehouse_writes": 0,
+  "limits": [
+    "Actual API module/Databricks reads; signed-in visual acceptance remains separate."
+  ]
+}

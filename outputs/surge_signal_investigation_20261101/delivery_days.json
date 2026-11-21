@@ -1,0 +1,668 @@
+[
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-01",
+    "net": "5100.000000",
+    "records": 5,
+    "eligible_records": 5,
+    "positive": "5100.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-04",
+    "net": "548193.000000",
+    "records": 67,
+    "eligible_records": 67,
+    "positive": "548193.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-06",
+    "net": "33468.000000",
+    "records": 2,
+    "eligible_records": 2,
+    "positive": "33468.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-11",
+    "net": "12254327.680000",
+    "records": 546,
+    "eligible_records": 546,
+    "positive": "12254327.680000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-15",
+    "net": "-4550.000000",
+    "records": 2,
+    "eligible_records": 2,
+    "positive": "0",
+    "negative": "-4550.000000"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-16",
+    "net": "-68306.000000",
+    "records": 22,
+    "eligible_records": 22,
+    "positive": "4320.000000",
+    "negative": "-72626.000000"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-18",
+    "net": "245620.600000",
+    "records": 35,
+    "eligible_records": 35,
+    "positive": "245620.600000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-23",
+    "net": "269980.000000",
+    "records": 19,
+    "eligible_records": 19,
+    "positive": "269980.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-25",
+    "net": "152276.400000",
+    "records": 34,
+    "eligible_records": 34,
+    "positive": "152276.400000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-27",
+    "net": "299000.000000",
+    "records": 8,
+    "eligible_records": 8,
+    "positive": "299000.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-02",
+    "delivery_day": "2023-02-28",
+    "net": "58968.500000",
+    "records": 13,
+    "eligible_records": 13,
+    "positive": "58968.500000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-02",
+    "net": "141500.000000",
+    "records": 4,
+    "eligible_records": 4,
+    "positive": "141500.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-06",
+    "net": "209989.000000",
+    "records": 41,
+    "eligible_records": 41,
+    "positive": "209989.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-08",
+    "net": "182133.000000",
+    "records": 29,
+    "eligible_records": 29,
+    "positive": "182133.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-11",
+    "net": "699659.000000",
+    "records": 28,
+    "eligible_records": 28,
+    "positive": "699659.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-13",
+    "net": "531930.500000",
+    "records": 64,
+    "eligible_records": 64,
+    "positive": "531930.500000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-15",
+    "net": "65800.000000",
+    "records": 1,
+    "eligible_records": 1,
+    "positive": "65800.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-17",
+    "net": "4888500.000000",
+    "records": 5,
+    "eligible_records": 5,
+    "positive": "4888500.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-19",
+    "net": "817738.000000",
+    "records": 140,
+    "eligible_records": 140,
+    "positive": "817738.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-20",
+    "net": "165232.800000",
+    "records": 33,
+    "eligible_records": 33,
+    "positive": "165232.800000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-23",
+    "net": "198472.000000",
+    "records": 43,
+    "eligible_records": 43,
+    "positive": "198472.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-26",
+    "net": "598500.000000",
+    "records": 1,
+    "eligible_records": 1,
+    "positive": "598500.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-27",
+    "net": "285548.000000",
+    "records": 38,
+    "eligible_records": 38,
+    "positive": "285548.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-29",
+    "net": "263597.000000",
+    "records": 39,
+    "eligible_records": 39,
+    "positive": "263597.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-30",
+    "net": "2384000.000000",
+    "records": 9,
+    "eligible_records": 8,
+    "positive": "2384000.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2023-05",
+    "delivery_day": "2023-05-31",
+    "net": "3104769.000000",
+    "records": 150,
+    "eligible_records": 150,
+    "positive": "3104769.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-04",
+    "net": "47139.670000",
+    "records": 9,
+    "eligible_records": 9,
+    "positive": "47139.670000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-07",
+    "net": "10098189.740000",
+    "records": 296,
+    "eligible_records": 296,
+    "positive": "10098189.740000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-10",
+    "net": "29427.480000",
+    "records": 8,
+    "eligible_records": 8,
+    "positive": "29427.480000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-14",
+    "net": "74142.000000",
+    "records": 16,
+    "eligible_records": 16,
+    "positive": "74142.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-17",
+    "net": "41618.230000",
+    "records": 7,
+    "eligible_records": 7,
+    "positive": "41618.230000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-18",
+    "net": "2400.000000",
+    "records": 1,
+    "eligible_records": 1,
+    "positive": "2400.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-21",
+    "net": "72692.000000",
+    "records": 11,
+    "eligible_records": 11,
+    "positive": "72692.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-24",
+    "net": "18700.010000",
+    "records": 4,
+    "eligible_records": 4,
+    "positive": "18700.010000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-28",
+    "net": "363018.910000",
+    "records": 63,
+    "eligible_records": 63,
+    "positive": "363018.910000",
+    "negative": "0"
+  },
+  {
+    "target": "2025-06",
+    "delivery_day": "2025-06-30",
+    "net": "1755630.190000",
+    "records": 58,
+    "eligible_records": 58,
+    "positive": "1755630.190000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-02",
+    "net": "95235.000000",
+    "records": 9,
+    "eligible_records": 9,
+    "positive": "95235.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-04",
+    "net": "118539.000000",
+    "records": 9,
+    "eligible_records": 9,
+    "positive": "118539.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-05",
+    "net": "48462.000000",
+    "records": 8,
+    "eligible_records": 8,
+    "positive": "48462.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-06",
+    "net": "2405804.400000",
+    "records": 54,
+    "eligible_records": 54,
+    "positive": "2405804.400000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-09",
+    "net": "12282.500000",
+    "records": 3,
+    "eligible_records": 3,
+    "positive": "12282.500000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-10",
+    "net": "11389.000000",
+    "records": 3,
+    "eligible_records": 3,
+    "positive": "11389.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-11",
+    "net": "145661.960000",
+    "records": 18,
+    "eligible_records": 18,
+    "positive": "145661.960000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-12",
+    "net": "3239826.580000",
+    "records": 64,
+    "eligible_records": 64,
+    "positive": "3239826.580000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-13",
+    "net": "3802122.600000",
+    "records": 56,
+    "eligible_records": 56,
+    "positive": "3802122.600000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-16",
+    "net": "1700924.200000",
+    "records": 9,
+    "eligible_records": 9,
+    "positive": "1700924.200000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-18",
+    "net": "86842.260000",
+    "records": 24,
+    "eligible_records": 24,
+    "positive": "86842.260000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-19",
+    "net": "59624.000000",
+    "records": 11,
+    "eligible_records": 11,
+    "positive": "59624.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-20",
+    "net": "33462.000000",
+    "records": 3,
+    "eligible_records": 3,
+    "positive": "33462.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-23",
+    "net": "108717.900000",
+    "records": 8,
+    "eligible_records": 8,
+    "positive": "108717.900000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-24",
+    "net": "19114.000000",
+    "records": 2,
+    "eligible_records": 2,
+    "positive": "19114.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-25",
+    "net": "5526472.330000",
+    "records": 96,
+    "eligible_records": 96,
+    "positive": "5526472.330000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-26",
+    "net": "304630.520000",
+    "records": 23,
+    "eligible_records": 22,
+    "positive": "304630.520000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-02",
+    "delivery_day": "2026-02-27",
+    "net": "152985.000000",
+    "records": 15,
+    "eligible_records": 15,
+    "positive": "152985.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-01",
+    "net": "1844223.300000",
+    "records": 23,
+    "eligible_records": 23,
+    "positive": "1844223.300000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-06",
+    "net": "211242.600000",
+    "records": 11,
+    "eligible_records": 11,
+    "positive": "211242.600000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-07",
+    "net": "565230.000000",
+    "records": 23,
+    "eligible_records": 22,
+    "positive": "565230.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-08",
+    "net": "389341.400000",
+    "records": 10,
+    "eligible_records": 10,
+    "positive": "389341.400000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-09",
+    "net": "108.000000",
+    "records": 1,
+    "eligible_records": 1,
+    "positive": "108.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-12",
+    "net": "2750.000000",
+    "records": 2,
+    "eligible_records": 2,
+    "positive": "2750.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-13",
+    "net": "72728.700000",
+    "records": 8,
+    "eligible_records": 8,
+    "positive": "72728.700000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-14",
+    "net": "32436.410000",
+    "records": 9,
+    "eligible_records": 9,
+    "positive": "32436.410000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-15",
+    "net": "361749.400000",
+    "records": 16,
+    "eligible_records": 16,
+    "positive": "361749.400000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-17",
+    "net": "3008726.400000",
+    "records": 16,
+    "eligible_records": 16,
+    "positive": "3008726.400000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-21",
+    "net": "222334.600000",
+    "records": 21,
+    "eligible_records": 21,
+    "positive": "222334.600000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-22",
+    "net": "463066.250000",
+    "records": 11,
+    "eligible_records": 11,
+    "positive": "463066.250000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-23",
+    "net": "4166542.640000",
+    "records": 59,
+    "eligible_records": 59,
+    "positive": "4166542.640000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-24",
+    "net": "2575721.800000",
+    "records": 24,
+    "eligible_records": 24,
+    "positive": "2575721.800000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-25",
+    "net": "105881.000000",
+    "records": 60,
+    "eligible_records": 60,
+    "positive": "105881.000000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-26",
+    "net": "821803.900000",
+    "records": 4,
+    "eligible_records": 4,
+    "positive": "821803.900000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-27",
+    "net": "898964.800000",
+    "records": 13,
+    "eligible_records": 13,
+    "positive": "898964.800000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-28",
+    "net": "85328.490000",
+    "records": 14,
+    "eligible_records": 14,
+    "positive": "85328.490000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-29",
+    "net": "2700806.750000",
+    "records": 19,
+    "eligible_records": 18,
+    "positive": "2700806.750000",
+    "negative": "0"
+  },
+  {
+    "target": "2026-04",
+    "delivery_day": "2026-04-30",
+    "net": "629835.000000",
+    "records": 12,
+    "eligible_records": 12,
+    "positive": "629835.000000",
+    "negative": "0"
+  }
+]

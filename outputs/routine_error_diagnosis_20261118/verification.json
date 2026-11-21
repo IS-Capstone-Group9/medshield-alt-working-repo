@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "independent_assertions": 4040,
+  "latest_source_period": "2026-09",
+  "new_months_after_202609": 0,
+  "top_five_error_share_pct": "56.81359659390348133818898594",
+  "checks": [
+    "input identity",
+    "33 exact errors and rank",
+    "same-case concentration",
+    "all signed label/buyer contributions",
+    "count/value decomposition",
+    "day/provenance controls"
+  ],
+  "limitations": [
+    "Technical equality is not source completeness or approval.",
+    "No model experiment or WAPE reduction achieved."
+  ]
+}

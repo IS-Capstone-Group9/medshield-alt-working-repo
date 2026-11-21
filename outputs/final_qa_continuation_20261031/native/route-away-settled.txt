@@ -1,0 +1,69 @@
+- main:
+  - link "← Dashboard":
+    - /url: /
+  - heading "Original itemized sales" [level=1]
+  - paragraph: Contract amounts excluded · Not complete company sales
+  - generic: Release preview
+  - region "Reporting scope": This preview reads the newly reconciled itemized records. Contract amounts remain separate while their financial scope is reviewed. Product category acceptance does not approve physical units or forecasts. Financial publication remains pending.
+  - text: Sales scope
+  - combobox "Sales scope":
+    - option "Itemized sales — contracts excluded" [selected]
+    - option "Contract summaries — separate review"
+  - paragraph: Switching scope opens a separate view and resets filters. Contract amounts are not added to itemized totals while overlap is unresolved.
+  - text: Delivery year
+  - combobox "Delivery year":
+    - option "All observed years" [selected]
+    - option "2017"
+    - option "2018"
+    - option "2019"
+    - option "2020"
+    - option "2021"
+    - option "2022"
+    - option "2023"
+    - option "2024"
+    - option "2025"
+    - option "2026"
+  - text: Recorded area label
+  - combobox "Recorded area label":
+    - option "All recorded areas" [selected]
+    - option "ADMIN"
+    - option "ALBAY"
+    - option "BATANGAS"
+    - option "BICOL"
+    - option "CAM NORTE"
+    - option "CAM SUR"
+    - option "CAVITE"
+    - option "EAST"
+    - option "EASTERN"
+    - option "EQUIPMENT"
+    - option "GOVERNMENT"
+    - option "HOSPITAL"
+    - option "LAGUNA"
+    - option "LOSSES"
+    - option "LOWER CAVITE"
+    - option "MARINDUQUE"
+    - option "MINDORO"
+    - option "PERSONAL"
+    - option "PHARMA"
+    - option "QUEZON"
+    - option "SUPPLIES"
+    - option "SUPPLIES AND EQUIPMENT"
+  - text: Product category
+  - combobox "Product category":
+    - option "All categories" [selected]
+    - option "Medicine"
+    - option "Medical supply"
+    - option "Medical equipment"
+    - option "Non-medical"
+    - option "Unclassified"
+  - button "Refresh"
+  - heading "Eligible signed net sales" [level=2]
+  - strong: ₱638,015,351.53
+  - paragraph: Includes eligible signed returns
+  - heading "Recorded itemized rows" [level=2]
+  - strong: 40,171
+  - paragraph: 39,286 rows eligible for net totals
+  - heading "Signed returns / adjustments" [level=2]
+  - strong: "-₱1,622,699.58"
+  - paragraph: Eligible negative net values retained
+  - heading "Cost-supported gross marg

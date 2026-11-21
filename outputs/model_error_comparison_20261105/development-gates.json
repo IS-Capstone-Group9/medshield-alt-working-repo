@@ -1,0 +1,100 @@
+{
+  "PHP": [
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "candidate": "seasonal_drift",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "candidate": "recent_level_with_seasonal_effect",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "candidate": "seasonal_drift",
+      "comparator": "mean_3",
+      "passes": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "candidate": "recent_level_with_seasonal_effect",
+      "comparator": "mean_3",
+      "passes": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "candidate": "seasonal_drift",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "candidate": "recent_level_with_seasonal_effect",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "candidate": "seasonal_drift",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "candidate": "recent_level_with_seasonal_effect",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "candidate": "seasonal_drift",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "candidate": "recent_level_with_seasonal_effect",
+      "comparator": "mean_6",
+      "passes": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "candidate": "seasonal_drift",
+      "comparator": "mean_3",
+      "passes": false
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "candidate": "recent_level_with_seasonal_effect",
+      "comparator": "mean_3",
+      "passes": false
+    }
+  ],
+  "ABC": [
+    {
+      "candidate": "three_year_class_memory",
+      "comparator": "prior_abc",
+      "passes": false
+    },
+    {
+      "candidate": "three_year_balanced_logistic",
+      "comparator": "prior_abc",
+      "passes": false
+    }
+  ]
+}

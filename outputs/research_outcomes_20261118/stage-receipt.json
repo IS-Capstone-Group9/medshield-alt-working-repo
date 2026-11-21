@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-11-18T08:23:43.887Z",
+  "mode": "--apply",
+  "binding": {
+    "table": "workspace.medshield_warehouse.reference_research_outcomes_e06c9bb9d7beec7b_candidate",
+    "sha256": "e06c9bb9d7beec7b5c74abed0a47bfffade569dfd38d5e4891b9c3ad89fc5c9b"
+  },
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "methods": [
+    "split_total",
+    "day15",
+    "signals",
+    "category_link",
+    "surge_alerts",
+    "weather_ranges",
+    "typhoon_disruption",
+    "segment_chance",
+    "product_survival",
+    "readiness_reserve"
+  ],
+  "activation_allowed": false,
+  "current_gold_reconciled": true
+}

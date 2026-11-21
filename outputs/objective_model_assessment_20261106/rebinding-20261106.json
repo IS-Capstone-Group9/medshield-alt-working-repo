@@ -1,0 +1,44 @@
+{
+ "recorded_at": "2026-11-06T18:41:53.802536+08:00",
+ "timezone": "Asia/Manila",
+ "git_head": "229240083e7337823c5b75a4cd676e78e0573910",
+ "drifted_files_with_uncommitted_changes": "none",
+ "inherits": "outputs/objective_progress_20261030/assessment.json (unchanged; clause scores and rubric not re-decided)",
+ "bound_files_checked": 45,
+ "drifted_files": [
+  "backend/src/weightedPlanning.ts",
+  "databricks_updated_2/README.md",
+  "frontend/services/api/prescriptive-planning-runtime.ts"
+ ],
+ "drift_detail": {
+  "backend/src/weightedPlanning.ts": {
+   "bound_sha256": "811903ccc3498927fcb5d655217a131c51618c0e1e0eaaa43193c47b5def135f",
+   "current_sha256": "59da2f545fb2066390bafdb2f905b7657a8be55dd2dabf15f6a6b58c1ca0b579",
+   "unchanged": false
+  },
+  "databricks_updated_2/README.md": {
+   "bound_sha256": "877e5b5a719cc6657c3c5195c4ee8a573f1a2e0a53bf7f51fdd238d90bfcf77c",
+   "current_sha256": "c7e619a64a5d581a0fff1f965e7c023968a4df37e5596a1b3c9743883583864e",
+   "unchanged": false
+  },
+  "frontend/services/api/prescriptive-planning-runtime.ts": {
+   "bound_sha256": "180b3fa26fb87153d690ad185534fa6de2dcbd9642fcb5493937779fbd456490",
+   "current_sha256": "60804a693dde9360db434a39c0040e44976b39f563057ddedf3fa69376181854",
+   "unchanged": false
+  }
+ },
+ "drift_classification": {
+  "backend/src/weightedPlanning.ts": "additive: optional shared purchase-capacity argument to allocateWeighted; default Infinity preserves prior behavior (diff vs commit 84e49f7)",
+  "frontend/services/api/prescriptive-planning-runtime.ts": "additive: shared-capacity inputs, accessibility roles/labels, unavailable-territory handling (diff vs commit 84e49f7)",
+  "databricks_updated_2/README.md": "documentation only; the bound version was never committed"
+ },
+ "targeted_tests": {
+  "command": "cd backend && npx tsx --test tests/inventoryPolicyScenario.test.ts tests/inventoryFeasibility.test.ts tests/weightedPlanning.test.ts",
+  "passed": 24,
+  "failed": 0,
+  "covers": "backend method only; the frontend runtime change is not covered by these tests"
+ },
+ "score_decision": "unchanged: 12.5/33 = 37.9%; no clause raised. The capacity constraint and UI changes are new features after 30 Oct and are not mapped to any original clause by inference.",
+ "recomputed_total": 12.5,
+ "unchanged_bound_files": 42
+}

@@ -1,0 +1,13 @@
+[
+  "outputs/analytics_completion_20261024/evaluated/164d72c531ff068749b43ae976f47584013d8aa465359d6f8b28ed9dbad37fbd/extension-run.json",
+  "outputs/bupiright_lineage_20261027/source.json",
+  "outputs/bupiright_research_connection_20261027/artifact.json",
+  "outputs/commercial_case_review_20261027/source.json",
+  "outputs/external_research_policy_20261020/policy.json",
+  "outputs/original_forecast_diagnosis_20261027/analysis/next-experiment-protocol.json",
+  "outputs/original_forecast_diagnosis_20261027/input/source.json",
+  "outputs/original_medicine_screen_20261027/source.json",
+  "outputs/original_rolling_evaluation_20261027/run/evaluation.json",
+  "outputs/so1_dashboard_20261025/payload.json",
+  "outputs/so1_regional_completion_20261029/actual-response.json"
+]

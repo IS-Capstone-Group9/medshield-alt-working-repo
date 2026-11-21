@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-05T07:01:29.564Z",
+  "events": [
+    {
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/financial/dashboard",
+      "status": 200
+    },
+    {
+      "path": "/api/sales/diagnostics",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "disabled": true,
+  "rows": 1,
+  "filterValues": [
+    {
+      "id": "productCategorySelect",
+      "value": "All"
+    },
+    {
+      "id": "productCohortSelect",
+      "value": "all"
+    },
+    {
+      "id": "",
+      "value": ""
+    },
+    {
+      "id": "",
+      "value": ""
+    },
+    {
+      "id": "",
+      "value": ""
+    }
+  ],
+  "sourceState": "ready"
+}

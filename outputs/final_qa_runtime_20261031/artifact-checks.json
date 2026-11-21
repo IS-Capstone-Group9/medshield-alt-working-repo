@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "diff_check_command": [
+    "git",
+    "-c",
+    "core.whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol",
+    "diff",
+    "--check",
+    "--",
+    "frontend/hooks/use-dashboard-runtime.ts",
+    "frontend/services/api/dashboard-interactions.ts",
+    "frontend/services/api/dashboard.service.ts",
+    "frontend/services/api/dashboard-enhancement-listeners.ts",
+    "docs/CURRENT_STATE.md",
+    "docs/TESTING.md",
+    "docs/DEPLOYMENT.md",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md"
+  ],
+  "diff_check_exit": 0,
+  "first_attempt": "raw Git check failed on tracked CRLF; kept failed log, confirmed index and worktree CRLF, preserved line endings",
+  "checked_links": [
+    "outputs\\final_qa_runtime_20261031\\PLAN.md",
+    "outputs\\final_qa_runtime_20261031\\baseline-common.log",
+    "outputs\\final_qa_runtime_20261031\\incremental-source.patch",
+    "outputs\\final_qa_runtime_20261031\\identity.json",
+    "outputs\\final_qa_runtime_20261031\\common-requests.json",
+    "outputs\\final_qa_runtime_20261031\\planning-client-requests.json",
+    "outputs\\final_qa_runtime_20261031\\hook-lifecycle.json",
+    "outputs\\final_qa_runtime_20261031\\final-types.log",
+    "outputs\\final_qa_runtime_20261031\\final-lint.log",
+    "outputs\\final_qa_runtime_20261031\\native\\access-observations.json",
+    "outputs\\final_qa_runtime_20261031\\final-services.json",
+    "outputs\\final_qa_runtime_20261031\\commands.json",
+    "outputs\\final_qa_runtime_20261031\\diff-check-crlf-attempt.log",
+    "outputs\\final_qa_runtime_20261031\\diff-check.log",
+    "outputs\\final_qa_runtime_20261031\\..\\final_qa_continuation_20261031\\README.md",
+    "outputs\\final_qa_runtime_20261031\\..\\final_qa_20261031\\README.md",
+    "docs\\..\\outputs\\final_qa_runtime_20261031\\README.md",
+    "docs\\..\\outputs\\final_qa_runtime_20261031\\README.md",
+    "docs\\..\\outputs\\final_qa_runtime_20261031\\README.md",
+    "docs\\..\\outputs\\final_qa_runtime_20261031\\README.md"
+  ],
+  "protected_hashes_unchanged": 16,
+  "expected_reports": {
+    "common": 27,
+    "client_planning": 11,
+    "hook_phases": 8
+  }
+}

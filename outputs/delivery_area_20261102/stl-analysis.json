@@ -1,0 +1,7029 @@
+{
+  "schema_version": "delivery_area_stl_v1",
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "protocol": {
+    "period": 12,
+    "seasonal_window": 13,
+    "robust": true,
+    "minimum_contiguous_months": 36,
+    "missing_policy": "no_imputation_split_at_gaps",
+    "interpretation": "full_segment_retrospective_not_origin_safe_forecast_feature"
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "statsmodels": "0.14.6"
+  },
+  "series": [
+    {
+      "area": "QUEZON",
+      "members": [
+        "QUEZON"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "211066.680000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "120656.200000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "112211.200000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "86280.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "244632.000000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "553266.790000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "293411.380000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "385903.750000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "448693.600000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "403799.180000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "315191.040000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "456813.050000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "364913.550000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "173277.420000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "252810.600000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "257367.900000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "182023.160000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "259812.820000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "454798.870000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "177497.300000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "348917.410000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "187128.000000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "324770.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "460909.790000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "281934.500000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "163188.930000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": "114300.000000"
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": "319315.500000"
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "84985.960000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "133088.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": "200183.500000"
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "227438.000000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "127738.500000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "234644.650000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "247962.000000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "209395.440000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "160728.750000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "265002.000000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "375061.500000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "181028.000000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "283132.740000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "330150.500000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "305436.500000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "365387.260000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "186445.400000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "286251.950000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "183089.500000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "378827.000000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "287193.500000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "256264.500000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "250436.250000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "376294.220000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "298826.000000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "300039.500000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "375620.000000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "173644.200000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "386414.000000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "309758.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "318881.000000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "228037.500000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": "463437.000000"
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "150434.500000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": "605001.300000"
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": "474803.660000"
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": "205673.500000"
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": "343611.300000"
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": "373657.600000"
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": "560606.600000"
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": "420366.450000"
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": "357813.500000"
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": "486386.500000"
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": "244507.000000"
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": "208383.000000"
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": "196986.500000"
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": "349196.000000"
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": "203218.500000"
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": "210785.870000"
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": "307771.000000"
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": "267500.410000"
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": "150092.000000"
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": "314434.000000"
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": "250166.000000"
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": "607503.100000"
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": "218289.000000"
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": "202090.110000"
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": "261612.500000"
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": "314790.400000"
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": "195431.000000"
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": "473729.100000"
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": "286911.000000"
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": "309424.000000"
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": "433354.100000"
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": "147230.000000"
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": "210720.600000"
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": "442097.750000"
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": "288172.400000"
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": "291139.300000"
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": "180590.700000"
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": "248519.750000"
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": "1930021.720000"
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": "305399.700000"
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": "278629.800000"
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": "212303.090000"
+        }
+      ],
+      "observed_months": 103,
+      "first": "2017-01",
+      "latest": "2026-09",
+      "maximum_contiguous_months": 76,
+      "fitted_segments": [
+        {
+          "start": "2020-06",
+          "end": "2026-09",
+          "months": 76,
+          "max_reconstruction_error_php": 4.656612873077393e-10,
+          "trend_strength": 0.043120525477110205,
+          "seasonal_strength": 0.0
+        }
+      ],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2020-01",
+          "end": "2020-04",
+          "months": 4
+        }
+      ],
+      "components": [
+        {
+          "period": "2020-06",
+          "observed_net_sales_php": "319315.500000",
+          "trend_php": 129340.65048366213,
+          "seasonal_php": 187899.30932821464,
+          "residual_php": 2075.5401881232247,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-07",
+          "observed_net_sales_php": "84985.960000",
+          "trend_php": 144529.16065617718,
+          "seasonal_php": -47226.93207764758,
+          "residual_php": -12316.26857852959,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-08",
+          "observed_net_sales_php": "133088.000000",
+          "trend_php": 159494.61998138973,
+          "seasonal_php": -6243.416561163124,
+          "residual_php": -20163.203420226608,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-09",
+          "observed_net_sales_php": "200183.500000",
+          "trend_php": 174198.29394885604,
+          "seasonal_php": 35903.21012709095,
+          "residual_php": -9918.004075946985,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-10",
+          "observed_net_sales_php": "227438.000000",
+          "trend_php": 188615.6546585228,
+          "seasonal_php": 45165.38874656303,
+          "residual_php": -6343.043405085831,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-11",
+          "observed_net_sales_php": "127738.500000",
+          "trend_php": 202735.11787162282,
+          "seasonal_php": -87873.73561301923,
+          "residual_php": 12877.117741396418,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-12",
+          "observed_net_sales_php": "234644.650000",
+          "trend_php": 216558.484612356,
+          "seasonal_php": 15374.427131331397,
+          "residual_php": 2711.7382563125866,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-01",
+          "observed_net_sales_php": "247962.000000",
+          "trend_php": 230101.08337864856,
+          "seasonal_php": -36315.465100268506,
+          "residual_php": 54176.381721619924,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-02",
+          "observed_net_sales_php": "209395.440000",
+          "trend_php": 243408.56749847843,
+          "seasonal_php": -32206.06281595591,
+          "residual_php": -1807.0646825225267,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-03",
+          "observed_net_sales_php": "160728.750000",
+          "trend_php": 256532.101711371,
+          "seasonal_php": -78763.53730739807,
+          "residual_php": -17039.814403972938,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-04",
+          "observed_net_sales_php": "265002.000000",
+          "trend_php": 269175.1932220726,
+          "seasonal_php": -42055.30872448276,
+          "residual_php": 37882.11550241016,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-05",
+          "observed_net_sales_php": "375061.500000",
+          "trend_php": 275685.0323454381,
+          "seasonal_php": 59366.313602701826,
+          "residual_php": 40010.154051860096,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-06",
+          "observed_net_sales_php": "181028.000000",
+          "trend_php": 280877.94544100773,
+          "seasonal_php": 128721.29914546928,
+          "residual_php": -228571.244586477,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-07",
+          "observed_net_sales_php": "283132.740000",
+          "trend_php": 285476.99725859705,
+          "seasonal_php": -48498.85847741054,
+          "residual_php": 46154.60121881345,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-08",
+          "observed_net_sales_php": "330150.500000",
+          "trend_php": 289792.26365854096,
+          "seasonal_php": -3284.5072914325233,
+          "residual_php": 43642.743632891565,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-09",
+          "observed_net_sales_php": "305436.500000",
+          "trend_php": 293391.54696299456,
+          "seasonal_php": 28263.95154075171,
+          "residual_php": -16218.99850374629,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-10",
+          "observed_net_sales_php": "365387.260000",
+          "trend_php": 295988.8727274849,
+          "seasonal_php": 75418.17875976268,
+          "residual_php": -6019.791487247567,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-11",
+          "observed_net_sales_php": "186445.400000",
+          "trend_php": 297690.13748154463,
+          "seasonal_php": -44207.905589375696,
+          "residual_php": -67036.83189216894,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-12",
+          "observed_net_sales_php": "286251.950000",
+          "trend_php": 298442.70623855287,
+          "seasonal_php": 3720.224806803561,
+          "residual_php": -15910.981045356428,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-01",
+          "observed_net_sales_php": "183089.500000",
+          "trend_php": 298990.820813357,
+          "seasonal_php": 2385.931490249257,
+          "residual_php": -118287.25230360628,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-02",
+          "observed_net_sales_php": "378827.000000",
+          "trend_php": 300358.7491410479,
+          "seasonal_php": -40263.951618932006,
+          "residual_php": 118732.20247788413,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-03",
+          "observed_net_sales_php": "287193.500000",
+          "trend_php": 303259.2220473131,
+          "seasonal_php": -75683.73682401243,
+          "residual_php": 59618.0147766993,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-04",
+          "observed_net_sales_php": "256264.500000",
+          "trend_php": 307342.12008512364,
+          "seasonal_php": -57675.03428925131,
+          "residual_php": 6597.414204127679,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-05",
+          "observed_net_sales_php": "250436.250000",
+          "trend_php": 311676.11039052496,
+          "seasonal_php": 46060.393119961205,
+          "residual_php": -107300.25351048616,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-06",
+          "observed_net_sales_php": "376294.220000",
+          "trend_php": 315282.6000346551,
+          "seasonal_php": 69310.38541787627,
+          "residual_php": -8298.7654525314,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-07",
+          "observed_net_sales_php": "298826.000000",
+          "trend_php": 317497.8879705334,
+          "seasonal_php": -47650.19755694351,
+          "residual_php": 28978.30958641012,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-08",
+          "observed_net_sales_php": "300039.500000",
+          "trend_php": 317552.5553305515,
+          "seasonal_php": -508.3609978864547,
+          "residual_php": -17004.694332665065,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-09",
+          "observed_net_sales_php": "375620.000000",
+          "trend_php": 315486.65179615404,
+          "seasonal_php": 19585.625924776217,
+          "residual_php": 40547.72227906977,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-10",
+          "observed_net_sales_php": "173644.200000",
+          "trend_php": 312617.81536579994,
+          "seasonal_php": 102875.83538201345,
+          "residual_php": -241849.4507478134,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-11",
+          "observed_net_sales_php": "386414.000000",
+          "trend_php": 310117.05911311205,
+          "seasonal_php": -2571.048719190558,
+          "residual_php": 78867.98960607854,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-12",
+          "observed_net_sales_php": "309758.000000",
+          "trend_php": 309338.14766787406,
+          "seasonal_php": -9208.63738350172,
+          "residual_php": 9628.489715627686,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-01",
+          "observed_net_sales_php": "318881.000000",
+          "trend_php": 310835.82366767956,
+          "seasonal_php": 40538.496617698554,
+          "residual_php": -32493.32028537814,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-02",
+          "observed_net_sales_php": "228037.500000",
+          "trend_php": 313896.48150272423,
+          "seasonal_php": -45902.832955429156,
+          "residual_php": -39956.14854729507,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-03",
+          "observed_net_sales_php": "463437.000000",
+          "trend_php": 317325.71440537553,
+          "seasonal_php": -70585.04963440388,
+          "residual_php": 216696.33522902837,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-04",
+          "observed_net_sales_php": "150434.500000",
+          "trend_php": 320790.5466970749,
+          "seasonal_php": -71607.09533965445,
+          "residual_php": -98748.95135742045,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-05",
+          "observed_net_sales_php": "605001.300000",
+          "trend_php": 324528.92954664736,
+          "seasonal_php": 31512.74224648692,
+          "residual_php": 248959.62820686575,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-06",
+          "observed_net_sales_php": "474803.660000",
+          "trend_php": 328290.509196463,
+          "seasonal_php": 10049.421279847778,
+          "residual_php": 136463.7295236892,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-07",
+          "observed_net_sales_php": "205673.500000",
+          "trend_php": 331858.06212616974,
+          "seasonal_php": -44287.90608002084,
+          "residual_php": -81896.65604614891,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-08",
+          "observed_net_sales_php": "343611.300000",
+          "trend_php": 335313.81672185176,
+          "seasonal_php": 1945.2613867788648,
+          "residual_php": 6352.22189136938,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-09",
+          "observed_net_sales_php": "373657.600000",
+          "trend_php": 339751.7205396465,
+          "seasonal_php": 10345.974902870486,
+          "residual_php": 23559.90455748298,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-10",
+          "observed_net_sales_php": "560606.600000",
+          "trend_php": 343448.0552686195,
+          "seasonal_php": 125785.1589972089,
+          "residual_php": 91373.38573417155,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-11",
+          "observed_net_sales_php": "420366.450000",
+          "trend_php": 343419.9117442848,
+          "seasonal_php": 37748.430807014076,
+          "residual_php": 39198.107448701165,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-12",
+          "observed_net_sales_php": "357813.500000",
+          "trend_php": 339576.57298471825,
+          "seasonal_php": -24237.190053214712,
+          "residual_php": 42474.117068496475,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-01",
+          "observed_net_sales_php": "486386.500000",
+          "trend_php": 333683.6201114299,
+          "seasonal_php": 78886.48441533222,
+          "residual_php": 73816.3954732379,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-02",
+          "observed_net_sales_php": "244507.000000",
+          "trend_php": 326471.33544311346,
+          "seasonal_php": -48692.601790236644,
+          "residual_php": -33271.73365287681,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-03",
+          "observed_net_sales_php": "208383.000000",
+          "trend_php": 318426.19802172034,
+          "seasonal_php": -63106.588295219066,
+          "residual_php": -46936.60972650128,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-04",
+          "observed_net_sales_php": "196986.500000",
+          "trend_php": 309626.81247928797,
+          "seasonal_php": -83864.05533711636,
+          "residual_php": -28776.257142171613,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-05",
+          "observed_net_sales_php": "349196.000000",
+          "trend_php": 300159.0526519792,
+          "seasonal_php": 16190.687508693356,
+          "residual_php": 32846.259839327424,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-06",
+          "observed_net_sales_php": "203218.500000",
+          "trend_php": 291383.64189763233,
+          "seasonal_php": -49236.15496168457,
+          "residual_php": -38928.98693594776,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-07",
+          "observed_net_sales_php": "210785.870000",
+          "trend_php": 284463.1431801714,
+          "seasonal_php": -36089.81771022654,
+          "residual_php": -37587.455469944834,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-08",
+          "observed_net_sales_php": "307771.000000",
+          "trend_php": 280182.9673306685,
+          "seasonal_php": 2305.2899662663344,
+          "residual_php": 25282.74270306516,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-09",
+          "observed_net_sales_php": "267500.410000",
+          "trend_php": 278579.58450732677,
+          "seasonal_php": -3027.076822128958,
+          "residual_php": -8052.097685197834,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-10",
+          "observed_net_sales_php": "150092.000000",
+          "trend_php": 278996.73296926066,
+          "seasonal_php": 146933.91464675002,
+          "residual_php": -275838.6476160107,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-11",
+          "observed_net_sales_php": "314434.000000",
+          "trend_php": 280508.20558771194,
+          "seasonal_php": 76554.26216795505,
+          "residual_php": -42628.46775566699,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-12",
+          "observed_net_sales_php": "250166.000000",
+          "trend_php": 282343.0620302281,
+          "seasonal_php": -40881.02838184962,
+          "residual_php": 8703.966351621551,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-01",
+          "observed_net_sales_php": "607503.100000",
+          "trend_php": 284360.16453733086,
+          "seasonal_php": 119737.73305215126,
+          "residual_php": 203405.20241051784,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-02",
+          "observed_net_sales_php": "218289.000000",
+          "trend_php": 286482.5799268972,
+          "seasonal_php": -49131.30158962629,
+          "residual_php": -19062.278337270895,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-03",
+          "observed_net_sales_php": "202090.110000",
+          "trend_php": 288680.9706187888,
+          "seasonal_php": -55204.31835407803,
+          "residual_php": -31386.542264710763,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-04",
+          "observed_net_sales_php": "261612.500000",
+          "trend_php": 290439.84987329325,
+          "seasonal_php": -93485.56788740013,
+          "residual_php": 64658.21801410691,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-05",
+          "observed_net_sales_php": "314790.400000",
+          "trend_php": 291857.1066588955,
+          "seasonal_php": 1985.5936021941325,
+          "residual_php": 20947.699738910364,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-06",
+          "observed_net_sales_php": "195431.000000",
+          "trend_php": 293431.8844683086,
+          "seasonal_php": -109252.59863742901,
+          "residual_php": 11251.714169120416,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-07",
+          "observed_net_sales_php": "473729.100000",
+          "trend_php": 295231.65347612725,
+          "seasonal_php": -28372.4220829243,
+          "residual_php": 206869.868606797,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-08",
+          "observed_net_sales_php": "286911.000000",
+          "trend_php": 296868.32276614726,
+          "seasonal_php": 2365.888795764754,
+          "residual_php": -12323.21156191203,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-09",
+          "observed_net_sales_php": "309424.000000",
+          "trend_php": 297758.46558424545,
+          "seasonal_php": -17458.596010412435,
+          "residual_php": 29124.130426166987,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-10",
+          "observed_net_sales_php": "433354.100000",
+          "trend_php": 297929.26926442725,
+          "seasonal_php": 166900.86378762883,
+          "residual_php": -31476.033052056096,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-11",
+          "observed_net_sales_php": "147230.000000",
+          "trend_php": 297475.56636951014,
+          "seasonal_php": 112640.73333841571,
+          "residual_php": -262886.2997079259,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-12",
+          "observed_net_sales_php": "210720.600000",
+          "trend_php": 296360.83467163105,
+          "seasonal_php": -58409.384156202745,
+          "residual_php": -27230.85051542829,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-01",
+          "observed_net_sales_php": "442097.750000",
+          "trend_php": 294528.70596410526,
+          "seasonal_php": 161437.69966887898,
+          "residual_php": -13868.655632984242,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-02",
+          "observed_net_sales_php": "288172.400000",
+          "trend_php": 292543.4552731169,
+          "seasonal_php": -47864.10370243354,
+          "residual_php": 43493.04842931667,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-03",
+          "observed_net_sales_php": "291139.300000",
+          "trend_php": 290595.2371519592,
+          "seasonal_php": -46749.82534041475,
+          "residual_php": 47293.888188455545,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-04",
+          "observed_net_sales_php": "180590.700000",
+          "trend_php": 288696.8644829932,
+          "seasonal_php": -100678.96551118768,
+          "residual_php": -7427.198971805512,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-05",
+          "observed_net_sales_php": "248519.750000",
+          "trend_php": 286806.88945952797,
+          "seasonal_php": -12007.41351293685,
+          "residual_php": -26279.72594659112,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-06",
+          "observed_net_sales_php": "1930021.720000",
+          "trend_php": 284893.44970821694,
+          "seasonal_php": -169501.17195261462,
+          "residual_php": 1814629.442244398,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-07",
+          "observed_net_sales_php": "305399.700000",
+          "trend_php": 282945.4100081191,
+          "seasonal_php": -19301.608005898554,
+          "residual_php": 41755.89799777942,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-08",
+          "observed_net_sales_php": "278629.800000",
+          "trend_php": 280947.7520270309,
+          "seasonal_php": 2108.2115687974056,
+          "residual_php": -4426.163595828344,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-09",
+          "observed_net_sales_php": "212303.090000",
+          "trend_php": 278860.4219797449,
+          "seasonal_php": -32736.176833864,
+          "residual_php": -33821.15514588091,
+          "segment_start": "2020-06",
+          "segment_end": "2026-09"
+        }
+      ]
+    },
+    {
+      "area": "BATANGAS",
+      "members": [
+        "BATANGAS"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "513563.400000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "411797.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "319496.600000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "373193.200000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "760263.800000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "195874.200000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "234410.000000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "1021365.400000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "292897.200000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "365126.000000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "822669.200000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "660810.980000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "2008285.680000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "362844.000000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "818793.000000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "290508.000000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "643270.400000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "382557.000000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "229894.000000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "552773.800000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "493362.000000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "714875.000000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "358348.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "163096.000000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "177192.000000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "257823.000000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": "104840.000000"
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": "30060.000000"
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": "107623.000000"
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "67268.200000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "108470.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": "127840.000000"
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "92878.000000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "93994.000000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "39230.000000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "40938.990000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "116895.000000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "90580.000000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "45700.000000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "24235.000000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "104448.890000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "158204.000000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "54239.000000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "218126.000000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "167044.000000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "88550.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "128172.500000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "101612.000000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "258287.000000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "166671.000000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "109394.000000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "170074.000000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "156770.000000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "260697.000000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "170661.000000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "259914.760000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "419876.000000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "302652.000000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "333452.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "154150.000000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "213555.600000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": "311953.120000"
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "178853.050000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": "356122.000000"
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": "180701.720000"
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": "374943.000000"
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": "237364.000000"
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": "247706.000000"
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": "393586.200000"
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": "358676.000000"
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": "313923.000000"
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": "418545.600000"
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": "322269.300000"
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": "309522.950000"
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": "377030.000000"
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": "293264.500000"
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": "465561.050000"
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": "268434.000000"
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": "321524.650000"
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": "109162.000000"
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": "299357.900000"
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": "222046.000000"
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": "188416.500000"
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": "320331.400000"
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": "396907.500000"
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": "308063.000000"
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": "331309.900000"
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": "167364.000000"
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": "418341.710000"
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": "222415.500000"
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": "326556.000000"
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": "293362.000000"
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": "272557.900000"
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": "214885.500000"
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": "223007.500000"
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": "300294.000000"
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": "215729.000000"
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": "164026.000000"
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": "167168.500000"
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": "214566.000000"
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": "89488.000000"
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": "164905.000000"
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": "139251.000000"
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": "146837.800000"
+        }
+      ],
+      "observed_months": 104,
+      "first": "2017-01",
+      "latest": "2026-09",
+      "maximum_contiguous_months": 81,
+      "fitted_segments": [
+        {
+          "start": "2020-01",
+          "end": "2026-09",
+          "months": 81,
+          "max_reconstruction_error_php": 2.9103830456733704e-11,
+          "trend_strength": 0.6366890722994649,
+          "seasonal_strength": 0.07369249186228954
+        }
+      ],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        }
+      ],
+      "components": [
+        {
+          "period": "2020-01",
+          "observed_net_sales_php": "163096.000000",
+          "trend_php": 171619.06280191775,
+          "seasonal_php": -44738.166091757994,
+          "residual_php": 36215.10328984025,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-02",
+          "observed_net_sales_php": "177192.000000",
+          "trend_php": 161817.67024034951,
+          "seasonal_php": 34204.812571760616,
+          "residual_php": -18830.48281211013,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-03",
+          "observed_net_sales_php": "257823.000000",
+          "trend_php": 152284.6647828651,
+          "seasonal_php": 65134.05809594294,
+          "residual_php": 40404.27712119196,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-04",
+          "observed_net_sales_php": "104840.000000",
+          "trend_php": 143037.44258168602,
+          "seasonal_php": -58194.98619032033,
+          "residual_php": 19997.543608634325,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-05",
+          "observed_net_sales_php": "30060.000000",
+          "trend_php": 134065.85312338785,
+          "seasonal_php": -75839.01370846051,
+          "residual_php": -28166.839414927337,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-06",
+          "observed_net_sales_php": "107623.000000",
+          "trend_php": 125334.22816377573,
+          "seasonal_php": -5285.0723953326615,
+          "residual_php": -12426.155768443059,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-07",
+          "observed_net_sales_php": "67268.200000",
+          "trend_php": 116806.8389253528,
+          "seasonal_php": 31892.949824686588,
+          "residual_php": -81431.58875003939,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-08",
+          "observed_net_sales_php": "108470.000000",
+          "trend_php": 108448.86650683165,
+          "seasonal_php": -40385.74573364316,
+          "residual_php": 40406.87922681151,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-09",
+          "observed_net_sales_php": "127840.000000",
+          "trend_php": 100238.95698240589,
+          "seasonal_php": 51871.00606830607,
+          "residual_php": -24269.96305071196,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-10",
+          "observed_net_sales_php": "92878.000000",
+          "trend_php": 92156.5915389975,
+          "seasonal_php": 32871.8398656489,
+          "residual_php": -32150.4314046464,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-11",
+          "observed_net_sales_php": "93994.000000",
+          "trend_php": 84821.68277044382,
+          "seasonal_php": 13456.192735438339,
+          "residual_php": -4283.875505882155,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2020-12",
+          "observed_net_sales_php": "39230.000000",
+          "trend_php": 82909.00342637331,
+          "seasonal_php": -11846.865721902766,
+          "residual_php": -31832.137704470544,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-01",
+          "observed_net_sales_php": "40938.990000",
+          "trend_php": 83235.22272999956,
+          "seasonal_php": -28461.278766071446,
+          "residual_php": -13834.953963928114,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-02",
+          "observed_net_sales_php": "116895.000000",
+          "trend_php": 85388.70192736582,
+          "seasonal_php": 31556.20912360554,
+          "residual_php": -49.9110509713646,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-03",
+          "observed_net_sales_php": "90580.000000",
+          "trend_php": 88581.36900186902,
+          "seasonal_php": 49739.790487582344,
+          "residual_php": -47741.15948945137,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-04",
+          "observed_net_sales_php": "45700.000000",
+          "trend_php": 92396.97643101755,
+          "seasonal_php": -46200.87207994392,
+          "residual_php": -496.10435107363446,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-05",
+          "observed_net_sales_php": "24235.000000",
+          "trend_php": 96735.28702062338,
+          "seasonal_php": -59168.035774914315,
+          "residual_php": -13332.251245709063,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-06",
+          "observed_net_sales_php": "104448.890000",
+          "trend_php": 102068.19208460762,
+          "seasonal_php": -24765.07846659465,
+          "residual_php": 27145.776381987016,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-07",
+          "observed_net_sales_php": "158204.000000",
+          "trend_php": 108086.38251917252,
+          "seasonal_php": 26406.12468811696,
+          "residual_php": 23711.49279271053,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-08",
+          "observed_net_sales_php": "54239.000000",
+          "trend_php": 114461.64256787395,
+          "seasonal_php": -32174.440096665185,
+          "residual_php": -28048.20247120876,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-09",
+          "observed_net_sales_php": "218126.000000",
+          "trend_php": 121261.49536895551,
+          "seasonal_php": 41972.836795187475,
+          "residual_php": 54891.66783585702,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-10",
+          "observed_net_sales_php": "167044.000000",
+          "trend_php": 128533.53274404696,
+          "seasonal_php": 36716.47488736949,
+          "residual_php": 1793.992368583553,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-11",
+          "observed_net_sales_php": "88550.000000",
+          "trend_php": 136271.22212177108,
+          "seasonal_php": 8371.933193018649,
+          "residual_php": -56093.15531478972,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2021-12",
+          "observed_net_sales_php": "128172.500000",
+          "trend_php": 144102.26121423868,
+          "seasonal_php": -13248.137278034872,
+          "residual_php": -2681.623936203803,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-01",
+          "observed_net_sales_php": "101612.000000",
+          "trend_php": 151860.72968778675,
+          "seasonal_php": -11045.042306675921,
+          "residual_php": -39203.68738111082,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-02",
+          "observed_net_sales_php": "258287.000000",
+          "trend_php": 159995.0047442454,
+          "seasonal_php": 29521.359637222635,
+          "residual_php": 68770.63561853196,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-03",
+          "observed_net_sales_php": "166671.000000",
+          "trend_php": 169251.94768247474,
+          "seasonal_php": 34564.66552406085,
+          "residual_php": -37145.61320653558,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-04",
+          "observed_net_sales_php": "109394.000000",
+          "trend_php": 180014.25129082287,
+          "seasonal_php": -33550.17251348496,
+          "residual_php": -37070.07877733791,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-05",
+          "observed_net_sales_php": "170074.000000",
+          "trend_php": 191501.0948416359,
+          "seasonal_php": -43544.553619830265,
+          "residual_php": 22117.458778194356,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-06",
+          "observed_net_sales_php": "156770.000000",
+          "trend_php": 202441.30545377085,
+          "seasonal_php": -42505.28409539385,
+          "residual_php": -3166.021358377009,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-07",
+          "observed_net_sales_php": "260697.000000",
+          "trend_php": 212071.58964883018,
+          "seasonal_php": 20121.616951389828,
+          "residual_php": 28503.79339978,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-08",
+          "observed_net_sales_php": "170661.000000",
+          "trend_php": 220034.60670327392,
+          "seasonal_php": -23280.582671205855,
+          "residual_php": -26093.02403206806,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-09",
+          "observed_net_sales_php": "259914.760000",
+          "trend_php": 227038.16235922143,
+          "seasonal_php": 33397.3464924387,
+          "residual_php": -520.7488516601152,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-10",
+          "observed_net_sales_php": "419876.000000",
+          "trend_php": 233645.92097153224,
+          "seasonal_php": 39369.49488612787,
+          "residual_php": 146860.58414233988,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-11",
+          "observed_net_sales_php": "302652.000000",
+          "trend_php": 240529.04469363208,
+          "seasonal_php": 1799.2428115416797,
+          "residual_php": 60323.712494826264,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2022-12",
+          "observed_net_sales_php": "333452.000000",
+          "trend_php": 247390.4715653735,
+          "seasonal_php": -15288.996718171218,
+          "residual_php": 101350.52515279772,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-01",
+          "observed_net_sales_php": "154150.000000",
+          "trend_php": 253384.4079637972,
+          "seasonal_php": 6583.012414396507,
+          "residual_php": -105817.4203781937,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-02",
+          "observed_net_sales_php": "213555.600000",
+          "trend_php": 258772.6570115923,
+          "seasonal_php": 28254.988185494592,
+          "residual_php": -73472.04519708687,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-03",
+          "observed_net_sales_php": "311953.120000",
+          "trend_php": 264139.52831849403,
+          "seasonal_php": 19301.95507659321,
+          "residual_php": 28511.636604912754,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-04",
+          "observed_net_sales_php": "178853.050000",
+          "trend_php": 269542.1878191745,
+          "seasonal_php": -21288.660609687366,
+          "residual_php": -69400.47720948714,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-05",
+          "observed_net_sales_php": "356122.000000",
+          "trend_php": 275129.662128182,
+          "seasonal_php": -28232.57566062334,
+          "residual_php": 109224.91353244131,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-06",
+          "observed_net_sales_php": "180701.720000",
+          "trend_php": 281056.6965652002,
+          "seasonal_php": -58768.382691275205,
+          "residual_php": -41586.59387392501,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-07",
+          "observed_net_sales_php": "374943.000000",
+          "trend_php": 287682.0799540882,
+          "seasonal_php": 13843.338211345557,
+          "residual_php": 73417.58183456626,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-08",
+          "observed_net_sales_php": "237364.000000",
+          "trend_php": 295156.3560908048,
+          "seasonal_php": -14473.393744264538,
+          "residual_php": -43318.96234654027,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-09",
+          "observed_net_sales_php": "247706.000000",
+          "trend_php": 302889.2512965552,
+          "seasonal_php": 25539.810975863114,
+          "residual_php": -80723.06227241832,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-10",
+          "observed_net_sales_php": "393586.200000",
+          "trend_php": 309874.56072402035,
+          "seasonal_php": 39917.62941713147,
+          "residual_php": 43794.00985884818,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-11",
+          "observed_net_sales_php": "358676.000000",
+          "trend_php": 315009.6104711425,
+          "seasonal_php": -5790.579981263561,
+          "residual_php": 49456.96951012104,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2023-12",
+          "observed_net_sales_php": "313923.000000",
+          "trend_php": 318402.423769143,
+          "seasonal_php": -17742.429944772048,
+          "residual_php": 13263.006175629038,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-01",
+          "observed_net_sales_php": "418545.600000",
+          "trend_php": 320437.59739177895,
+          "seasonal_php": 27880.102053185317,
+          "residual_php": 70227.90055503568,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-02",
+          "observed_net_sales_php": "322269.300000",
+          "trend_php": 320640.6370076044,
+          "seasonal_php": 25661.222170723075,
+          "residual_php": -24032.5591783275,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-03",
+          "observed_net_sales_php": "309522.950000",
+          "trend_php": 318555.4726166371,
+          "seasonal_php": 6190.377816391359,
+          "residual_php": -15222.900433028466,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-04",
+          "observed_net_sales_php": "377030.000000",
+          "trend_php": 313984.29093245487,
+          "seasonal_php": -9310.990230290745,
+          "residual_php": 72356.69929783588,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-05",
+          "observed_net_sales_php": "293264.500000",
+          "trend_php": 307961.0571235865,
+          "seasonal_php": -14438.430437746829,
+          "residual_php": -258.12668583967024,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-06",
+          "observed_net_sales_php": "465561.050000",
+          "trend_php": 301595.9782496806,
+          "seasonal_php": -72111.90544150892,
+          "residual_php": 236076.9771918283,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-07",
+          "observed_net_sales_php": "268434.000000",
+          "trend_php": 296007.4971970172,
+          "seasonal_php": 4176.201065019375,
+          "residual_php": -31749.698262036545,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-08",
+          "observed_net_sales_php": "321524.650000",
+          "trend_php": 291770.10253167234,
+          "seasonal_php": -4061.8252021619446,
+          "residual_php": 33816.372670489654,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-09",
+          "observed_net_sales_php": "109162.000000",
+          "trend_php": 288213.8098438299,
+          "seasonal_php": 17993.8527292605,
+          "residual_php": -197045.6625730904,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-10",
+          "observed_net_sales_php": "299357.900000",
+          "trend_php": 284778.07604427723,
+          "seasonal_php": 38128.76108850987,
+          "residual_php": -23548.937132787076,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-11",
+          "observed_net_sales_php": "222046.000000",
+          "trend_php": 281236.58095601934,
+          "seasonal_php": -14259.771944937092,
+          "residual_php": -44930.80901108225,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2024-12",
+          "observed_net_sales_php": "188416.500000",
+          "trend_php": 277845.7975189779,
+          "seasonal_php": -21665.493543988283,
+          "residual_php": -67763.80397498963,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-01",
+          "observed_net_sales_php": "320331.400000",
+          "trend_php": 275294.8979708075,
+          "seasonal_php": 51076.379357046084,
+          "residual_php": -6039.877327853581,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-02",
+          "observed_net_sales_php": "396907.500000",
+          "trend_php": 273655.6787729185,
+          "seasonal_php": 23107.33440176381,
+          "residual_php": 100144.48682531773,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-03",
+          "observed_net_sales_php": "308063.000000",
+          "trend_php": 272414.2531201397,
+          "seasonal_php": -5915.7570425356635,
+          "residual_php": 41564.50392239593,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-04",
+          "observed_net_sales_php": "331309.900000",
+          "trend_php": 271319.13866015285,
+          "seasonal_php": 4342.115936150305,
+          "residual_php": 55648.645403696864,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-05",
+          "observed_net_sales_php": "167364.000000",
+          "trend_php": 270193.0424365922,
+          "seasonal_php": -1442.4682090726137,
+          "residual_php": -101386.5742275196,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-06",
+          "observed_net_sales_php": "418341.710000",
+          "trend_php": 268517.55150308757,
+          "seasonal_php": -85345.4428573371,
+          "residual_php": 235169.60135424958,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-07",
+          "observed_net_sales_php": "222415.500000",
+          "trend_php": 265500.6143048247,
+          "seasonal_php": -6907.4039524302825,
+          "residual_php": -36177.71035239438,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-08",
+          "observed_net_sales_php": "326556.000000",
+          "trend_php": 260400.64788636987,
+          "seasonal_php": 7921.18096572534,
+          "residual_php": 58234.171147904795,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-09",
+          "observed_net_sales_php": "293362.000000",
+          "trend_php": 253195.29909298228,
+          "seasonal_php": 10983.030530808304,
+          "residual_php": 29183.670376209397,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-10",
+          "observed_net_sales_php": "272557.900000",
+          "trend_php": 244672.83118630265,
+          "seasonal_php": 34702.12692093705,
+          "residual_php": -6817.05810723966,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-11",
+          "observed_net_sales_php": "214885.500000",
+          "trend_php": 236023.11591638366,
+          "seasonal_php": -24144.99257735443,
+          "residual_php": 3007.3766609707673,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2025-12",
+          "observed_net_sales_php": "223007.500000",
+          "trend_php": 227078.38431829572,
+          "seasonal_php": -27149.904341530386,
+          "residual_php": 23079.020023234654,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-01",
+          "observed_net_sales_php": "300294.000000",
+          "trend_php": 217844.59338115444,
+          "seasonal_php": 75665.59797390028,
+          "residual_php": 6783.808644945297,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-02",
+          "observed_net_sales_php": "215729.000000",
+          "trend_php": 208364.70513326986,
+          "seasonal_php": 21349.897691713202,
+          "residual_php": -13985.60282498307,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-03",
+          "observed_net_sales_php": "164026.000000",
+          "trend_php": 198686.5697328784,
+          "seasonal_php": -17270.741287914854,
+          "residual_php": -17389.828444963525,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-04",
+          "observed_net_sales_php": "167168.500000",
+          "trend_php": 188865.21265123266,
+          "seasonal_php": 19173.41155124813,
+          "residual_php": -40870.1242024808,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-05",
+          "observed_net_sales_php": "214566.000000",
+          "trend_php": 178959.38062209822,
+          "seasonal_php": 10282.462025941242,
+          "residual_php": 25324.157351960544,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-06",
+          "observed_net_sales_php": "89488.000000",
+          "trend_php": 169027.38342234693,
+          "seasonal_php": -97636.32396042025,
+          "residual_php": 18096.940538073337,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-07",
+          "observed_net_sales_php": "164905.000000",
+          "trend_php": 159097.57461443904,
+          "seasonal_php": -19250.711591744315,
+          "residual_php": 25058.136977305287,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-08",
+          "observed_net_sales_php": "139251.000000",
+          "trend_php": 149171.30459177986,
+          "seasonal_php": 21138.795000382543,
+          "residual_php": -31059.099592162398,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        },
+        {
+          "period": "2026-09",
+          "observed_net_sales_php": "146837.800000",
+          "trend_php": 139233.94504437956,
+          "seasonal_php": 5057.226852601935,
+          "residual_php": 2546.6281030184764,
+          "segment_start": "2020-01",
+          "segment_end": "2026-09"
+        }
+      ]
+    },
+    {
+      "area": "CAVITE",
+      "members": [
+        "CAVITE"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "4195.000000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "70930.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "119460.000000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "66620.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": "480.000000"
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "152079.200000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "173140.000000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "274352.000000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "64360.000000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "590422.180000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "91286.400000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "139498.980000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "201653.000000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "142547.040000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "87766.920000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "70760.240000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "146679.480000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "60100.000000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "180540.390000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "230080.040000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "128572.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "153092.690000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "153863.750000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "228979.860000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "129870.590000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "68772.150000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "185382.090000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": "33205.920000"
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": "141467.230000"
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": "94864.180000"
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "134788.660000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "150135.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": "108978.900000"
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "100535.150000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "39983.020000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "27179.130000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "79110.540000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "101693.400000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "6945.750000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "190185.140000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "44713.410000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "59703.500000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "107466.970000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "91134.210000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "32256.800000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "95114.670000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "84883.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "35983.460000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "26377.490000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "26796.870000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "75735.000000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "39087.740000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "36630.620000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "86090.940000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "59868.740000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "45393.200000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "68174.960000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "74534.220000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "43361.130000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "59950.000000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 60,
+      "first": "2017-01",
+      "latest": "2023-02",
+      "maximum_contiguous_months": 35,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2017-09",
+          "end": "2017-09",
+          "months": 1
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2020-01",
+          "end": "2022-11",
+          "months": 35
+        },
+        {
+          "start": "2023-02",
+          "end": "2023-02",
+          "months": 1
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "LOWER CAVITE",
+      "members": [
+        "LOWER CAVITE"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "24996.350000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "110033.920000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "51710.000000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "42177.000000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "73210.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "66386.200000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "103821.900000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "77652.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "41576.000000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "57612.840000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "32530.400000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": "137464.000000"
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": "7050.000000"
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": "46440.000000"
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "41751.840000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "52660.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": "78270.000000"
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "56800.000000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "8000.000000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "62458.000000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "39000.000000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "46010.000000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "1134.000000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "14438.000000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "-9722.000000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "10958.000000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "13669.500000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "10319.000000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "8482.740000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "11495.000000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "8450.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "8000.000000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "10220.000000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "11364.000000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "1260.000000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "1134.000000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "12280.000000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "12603.200000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "4426.500000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "10698.700000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "63035.000000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "1620.000000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "3420.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "2520.000000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "4050.000000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "3660.000000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": "2160.000000"
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": "2500.000000"
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 48,
+      "first": "2019-02",
+      "latest": "2023-08",
+      "maximum_contiguous_months": 26,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2019-02",
+          "end": "2019-09",
+          "months": 8
+        },
+        {
+          "start": "2020-01",
+          "end": "2022-02",
+          "months": 26
+        },
+        {
+          "start": "2022-04",
+          "end": "2023-02",
+          "months": 11
+        },
+        {
+          "start": "2023-04",
+          "end": "2023-04",
+          "months": 1
+        },
+        {
+          "start": "2023-07",
+          "end": "2023-08",
+          "months": 2
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "LAGUNA",
+      "members": [
+        "LAGUNA"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "282231.800000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "772225.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "1190466.020000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "566470.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "894838.000000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "932778.400000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "1375711.000000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "163099.400000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "70855.000000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "339304.000000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "234638.000000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "589460.000000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "558999.000000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "397382.000000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "345869.000000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "250825.000000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "480042.000000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "1034581.000000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "1080244.000000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "532528.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "692904.000000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "283529.000000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "104405.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "104277.000000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "1746.000000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "25468.000000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "-555004.100000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "17500.000000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "42620.000000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "36024.000000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "21168.000000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "37160.000000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "1339778.000000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "7690.000000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "41340.000000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "20961.400000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "16912.000000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "9600.000000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": "9600.000000"
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": "26100.000000"
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 40,
+      "first": "2017-01",
+      "latest": "2023-10",
+      "maximum_contiguous_months": 19,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2020-01",
+          "end": "2020-03",
+          "months": 3
+        },
+        {
+          "start": "2020-10",
+          "end": "2020-11",
+          "months": 2
+        },
+        {
+          "start": "2021-01",
+          "end": "2021-03",
+          "months": 3
+        },
+        {
+          "start": "2021-07",
+          "end": "2021-07",
+          "months": 1
+        },
+        {
+          "start": "2021-10",
+          "end": "2021-10",
+          "months": 1
+        },
+        {
+          "start": "2021-12",
+          "end": "2021-12",
+          "months": 1
+        },
+        {
+          "start": "2022-02",
+          "end": "2022-02",
+          "months": 1
+        },
+        {
+          "start": "2022-04",
+          "end": "2022-04",
+          "months": 1
+        },
+        {
+          "start": "2022-06",
+          "end": "2022-06",
+          "months": 1
+        },
+        {
+          "start": "2023-04",
+          "end": "2023-04",
+          "months": 1
+        },
+        {
+          "start": "2023-07",
+          "end": "2023-07",
+          "months": 1
+        },
+        {
+          "start": "2023-10",
+          "end": "2023-10",
+          "months": 1
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "MARINDUQUE",
+      "members": [
+        "MARINDUQUE"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "86200.000000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "64270.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "43976.000000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "29216.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "107523.000000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "137606.790000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "58652.600000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "163576.250000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "156043.600000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "135908.180000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "80251.600000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "91473.650000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "149495.350000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "110338.600000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "151032.960000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "42017.770000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "193391.120000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "106303.040000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "47200.000000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "117916.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "36650.000000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "26630.000000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "75645.100000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "169020.000000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "82267.100000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "73179.000000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": "88568.380000"
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "104046.750000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "129370.750000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": "70862.750000"
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "75082.000000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "41877.600000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "126852.650000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "77333.000000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "332961.000000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "20735.000000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "82926.000000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "339555.000000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "-3675.000000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "69180.000000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "78180.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "159675.000000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "2610866.250000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "455838.800000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "17500.000000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "101011.000000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "101030.000000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "125936.000000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "1111771.000000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "38685.000000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "865708.000000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "39795.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "837631.700000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "56413.400000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": "99645.000000"
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "49335.400000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": "3060.000000"
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": "55970.000000"
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": "26100.000000"
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": "123377.000000"
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": "83697.000000"
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": "67292.280000"
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": "5250.000000"
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": "74449.400000"
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": "52006.000000"
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": "69276.000000"
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": "54879.280000"
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": "16770.000000"
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": "79352.000000"
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": "173094.550000"
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": "32350.000000"
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": "126966.000000"
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": "13132.000000"
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": "4956.000000"
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": "38195.000000"
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": "49650.000000"
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": "69752.000000"
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": "49154.000000"
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": "45298.000000"
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 79,
+      "first": "2017-01",
+      "latest": "2025-10",
+      "maximum_contiguous_months": 19,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2020-01",
+          "end": "2020-03",
+          "months": 3
+        },
+        {
+          "start": "2020-06",
+          "end": "2020-09",
+          "months": 4
+        },
+        {
+          "start": "2020-11",
+          "end": "2021-01",
+          "months": 3
+        },
+        {
+          "start": "2021-03",
+          "end": "2021-03",
+          "months": 1
+        },
+        {
+          "start": "2021-05",
+          "end": "2021-11",
+          "months": 7
+        },
+        {
+          "start": "2022-01",
+          "end": "2022-07",
+          "months": 7
+        },
+        {
+          "start": "2022-09",
+          "end": "2023-07",
+          "months": 11
+        },
+        {
+          "start": "2023-09",
+          "end": "2023-09",
+          "months": 1
+        },
+        {
+          "start": "2023-12",
+          "end": "2024-10",
+          "months": 11
+        },
+        {
+          "start": "2025-02",
+          "end": "2025-08",
+          "months": 7
+        },
+        {
+          "start": "2025-10",
+          "end": "2025-10",
+          "months": 1
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "ALBAY",
+      "members": [
+        "ALBAY"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "13771.600000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "67229.980000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "37003.200000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "6394.000000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "5760.000000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "22018.400000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "-5090.000000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "8000.000000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "-6640.800000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "39942.500000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "8461.000000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "280089.920000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "7043.730000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "85393.200000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "2100.000000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "14281.690000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "14592.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "411080.000000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "116276.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "-1950.000000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "5710.200000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "1056.000000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "487100.000000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "1978.370000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "22018.400000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 25,
+      "first": "2018-03",
+      "latest": "2022-02",
+      "maximum_contiguous_months": 12,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2018-03",
+          "end": "2018-07",
+          "months": 5
+        },
+        {
+          "start": "2018-10",
+          "end": "2019-09",
+          "months": 12
+        },
+        {
+          "start": "2020-07",
+          "end": "2020-08",
+          "months": 2
+        },
+        {
+          "start": "2020-10",
+          "end": "2020-10",
+          "months": 1
+        },
+        {
+          "start": "2021-02",
+          "end": "2021-02",
+          "months": 1
+        },
+        {
+          "start": "2021-04",
+          "end": "2021-04",
+          "months": 1
+        },
+        {
+          "start": "2021-08",
+          "end": "2021-09",
+          "months": 2
+        },
+        {
+          "start": "2022-02",
+          "end": "2022-02",
+          "months": 1
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "CAM NORTE",
+      "members": [
+        "CAM NORTE"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "278928.000000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "130032.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "121341.800000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "3465.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "80692.400000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "126473.000000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "141432.600000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "129306.640000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "460431.000000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "368334.520000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "520264.500000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "871457.700000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "839526.000000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "999024.190000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "438593.300000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "328584.800000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "26608.000000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "363516.000000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "201567.000000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "283104.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "195825.000000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "116892.500000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "210367.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "183725.000000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "260110.000000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "-13267.000000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": "277390.000000"
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "182069.400000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "-26398.500000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "396690.000000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "91810.400000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "197690.000000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "108220.000000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "58075.000000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "141116.000000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "40400.000000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "317139.320000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "151185.000000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "134680.000000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "186979.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "115546.000000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "81690.000000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "198074.000000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "201748.000000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "202645.000000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "74936.000000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "79348.000000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "181449.000000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "99175.000000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "110134.000000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "68800.000000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "95934.000000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "96784.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "137157.500000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "-32629.000000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": "1128.000000"
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "2256.000000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": "595.000000"
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 58,
+      "first": "2017-01",
+      "latest": "2023-09",
+      "maximum_contiguous_months": 19,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2020-01",
+          "end": "2020-03",
+          "months": 3
+        },
+        {
+          "start": "2020-05",
+          "end": "2020-05",
+          "months": 1
+        },
+        {
+          "start": "2020-07",
+          "end": "2020-08",
+          "months": 2
+        },
+        {
+          "start": "2020-10",
+          "end": "2020-11",
+          "months": 2
+        },
+        {
+          "start": "2021-01",
+          "end": "2021-05",
+          "months": 5
+        },
+        {
+          "start": "2021-07",
+          "end": "2021-09",
+          "months": 3
+        },
+        {
+          "start": "2021-11",
+          "end": "2023-04",
+          "months": 18
+        },
+        {
+          "start": "2023-09",
+          "end": "2023-09",
+          "months": 1
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "CAM SUR",
+      "members": [
+        "CAM SUR"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "208725.000000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "143327.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "97969.300000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "155458.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "33984.000000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "148764.000000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "182800.000000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "195549.000000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "214446.000000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "153761.000000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "374777.000000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "340240.000000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "455960.000000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "266725.200000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "184849.000000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "315717.000000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "513049.000000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "343877.000000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "269830.000000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "46902.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "67272.000000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "114857.000000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "52354.000000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "54891.000000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "222696.990000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "-137723.590000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "37400.000000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "48810.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "-44326.000000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "41807.000000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "82910.000000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "38962.000000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "36741.000000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "48153.000000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "49893.000000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "9148.000000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "68947.500000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "31252.000000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "54362.000000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "59749.000000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "45203.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "35946.000000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "103192.000000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "66762.000000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "54784.000000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "63530.000000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "114785.000000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "103070.000000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "48695.000000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "94589.000000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "59890.000000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "172264.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "64000.000000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "-32471.000000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 54,
+      "first": "2017-01",
+      "latest": "2023-02",
+      "maximum_contiguous_months": 19,
+      "fitted_segments": [],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2020-01",
+          "end": "2020-03",
+          "months": 3
+        },
+        {
+          "start": "2020-07",
+          "end": "2020-08",
+          "months": 2
+        },
+        {
+          "start": "2020-10",
+          "end": "2020-10",
+          "months": 1
+        },
+        {
+          "start": "2020-12",
+          "end": "2021-12",
+          "months": 13
+        },
+        {
+          "start": "2022-02",
+          "end": "2022-10",
+          "months": 9
+        },
+        {
+          "start": "2022-12",
+          "end": "2023-02",
+          "months": 3
+        }
+      ],
+      "components": []
+    },
+    {
+      "area": "CAVITE PROVINCE",
+      "members": [
+        "CAVITE",
+        "LOWER CAVITE"
+      ],
+      "calendar": [
+        {
+          "period": "2017-01",
+          "net_sales_php": "4195.000000"
+        },
+        {
+          "period": "2017-02",
+          "net_sales_php": "70930.000000"
+        },
+        {
+          "period": "2017-03",
+          "net_sales_php": "119460.000000"
+        },
+        {
+          "period": "2017-04",
+          "net_sales_php": "66620.000000"
+        },
+        {
+          "period": "2017-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-09",
+          "net_sales_php": "480.000000"
+        },
+        {
+          "period": "2017-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2017-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2018-03",
+          "net_sales_php": "152079.200000"
+        },
+        {
+          "period": "2018-04",
+          "net_sales_php": "173140.000000"
+        },
+        {
+          "period": "2018-05",
+          "net_sales_php": "274352.000000"
+        },
+        {
+          "period": "2018-06",
+          "net_sales_php": "64360.000000"
+        },
+        {
+          "period": "2018-07",
+          "net_sales_php": "590422.180000"
+        },
+        {
+          "period": "2018-08",
+          "net_sales_php": "91286.400000"
+        },
+        {
+          "period": "2018-09",
+          "net_sales_php": "139498.980000"
+        },
+        {
+          "period": "2018-10",
+          "net_sales_php": "201653.000000"
+        },
+        {
+          "period": "2018-11",
+          "net_sales_php": "142547.040000"
+        },
+        {
+          "period": "2018-12",
+          "net_sales_php": "87766.920000"
+        },
+        {
+          "period": "2019-01",
+          "net_sales_php": "70760.240000"
+        },
+        {
+          "period": "2019-02",
+          "net_sales_php": "171675.830000"
+        },
+        {
+          "period": "2019-03",
+          "net_sales_php": "170133.920000"
+        },
+        {
+          "period": "2019-04",
+          "net_sales_php": "232250.390000"
+        },
+        {
+          "period": "2019-05",
+          "net_sales_php": "272257.040000"
+        },
+        {
+          "period": "2019-06",
+          "net_sales_php": "201782.000000"
+        },
+        {
+          "period": "2019-07",
+          "net_sales_php": "219478.890000"
+        },
+        {
+          "period": "2019-08",
+          "net_sales_php": "257685.650000"
+        },
+        {
+          "period": "2019-09",
+          "net_sales_php": "306631.860000"
+        },
+        {
+          "period": "2019-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2019-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2020-01",
+          "net_sales_php": "171446.590000"
+        },
+        {
+          "period": "2020-02",
+          "net_sales_php": "126384.990000"
+        },
+        {
+          "period": "2020-03",
+          "net_sales_php": "217912.490000"
+        },
+        {
+          "period": "2020-04",
+          "net_sales_php": "170669.920000"
+        },
+        {
+          "period": "2020-05",
+          "net_sales_php": "148517.230000"
+        },
+        {
+          "period": "2020-06",
+          "net_sales_php": "141304.180000"
+        },
+        {
+          "period": "2020-07",
+          "net_sales_php": "176540.500000"
+        },
+        {
+          "period": "2020-08",
+          "net_sales_php": "202795.000000"
+        },
+        {
+          "period": "2020-09",
+          "net_sales_php": "187248.900000"
+        },
+        {
+          "period": "2020-10",
+          "net_sales_php": "157335.150000"
+        },
+        {
+          "period": "2020-11",
+          "net_sales_php": "47983.020000"
+        },
+        {
+          "period": "2020-12",
+          "net_sales_php": "89637.130000"
+        },
+        {
+          "period": "2021-01",
+          "net_sales_php": "118110.540000"
+        },
+        {
+          "period": "2021-02",
+          "net_sales_php": "147703.400000"
+        },
+        {
+          "period": "2021-03",
+          "net_sales_php": "8079.750000"
+        },
+        {
+          "period": "2021-04",
+          "net_sales_php": "204623.140000"
+        },
+        {
+          "period": "2021-05",
+          "net_sales_php": "34991.410000"
+        },
+        {
+          "period": "2021-06",
+          "net_sales_php": "70661.500000"
+        },
+        {
+          "period": "2021-07",
+          "net_sales_php": "121136.470000"
+        },
+        {
+          "period": "2021-08",
+          "net_sales_php": "101453.210000"
+        },
+        {
+          "period": "2021-09",
+          "net_sales_php": "40739.540000"
+        },
+        {
+          "period": "2021-10",
+          "net_sales_php": "106609.670000"
+        },
+        {
+          "period": "2021-11",
+          "net_sales_php": "93333.000000"
+        },
+        {
+          "period": "2021-12",
+          "net_sales_php": "43983.460000"
+        },
+        {
+          "period": "2022-01",
+          "net_sales_php": "36597.490000"
+        },
+        {
+          "period": "2022-02",
+          "net_sales_php": "38160.870000"
+        },
+        {
+          "period": "2022-03",
+          "net_sales_php": "75735.000000"
+        },
+        {
+          "period": "2022-04",
+          "net_sales_php": "40347.740000"
+        },
+        {
+          "period": "2022-05",
+          "net_sales_php": "37764.620000"
+        },
+        {
+          "period": "2022-06",
+          "net_sales_php": "98370.940000"
+        },
+        {
+          "period": "2022-07",
+          "net_sales_php": "72471.940000"
+        },
+        {
+          "period": "2022-08",
+          "net_sales_php": "49819.700000"
+        },
+        {
+          "period": "2022-09",
+          "net_sales_php": "78873.660000"
+        },
+        {
+          "period": "2022-10",
+          "net_sales_php": "137569.220000"
+        },
+        {
+          "period": "2022-11",
+          "net_sales_php": "44981.130000"
+        },
+        {
+          "period": "2022-12",
+          "net_sales_php": "3420.000000"
+        },
+        {
+          "period": "2023-01",
+          "net_sales_php": "2520.000000"
+        },
+        {
+          "period": "2023-02",
+          "net_sales_php": "64000.000000"
+        },
+        {
+          "period": "2023-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-04",
+          "net_sales_php": "3660.000000"
+        },
+        {
+          "period": "2023-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-07",
+          "net_sales_php": "2160.000000"
+        },
+        {
+          "period": "2023-08",
+          "net_sales_php": "2500.000000"
+        },
+        {
+          "period": "2023-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2023-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2024-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-09",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-10",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-11",
+          "net_sales_php": null
+        },
+        {
+          "period": "2025-12",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-01",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-02",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-03",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-04",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-05",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-06",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-07",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-08",
+          "net_sales_php": null
+        },
+        {
+          "period": "2026-09",
+          "net_sales_php": null
+        }
+      ],
+      "observed_months": 65,
+      "first": "2017-01",
+      "latest": "2023-08",
+      "maximum_contiguous_months": 38,
+      "fitted_segments": [
+        {
+          "start": "2020-01",
+          "end": "2023-02",
+          "months": 38,
+          "max_reconstruction_error_php": 1.4551915228366852e-11,
+          "trend_strength": 0.5631060677945985,
+          "seasonal_strength": 0.29851805625682903
+        }
+      ],
+      "excluded_segments": [
+        {
+          "start": "2017-01",
+          "end": "2017-04",
+          "months": 4
+        },
+        {
+          "start": "2017-09",
+          "end": "2017-09",
+          "months": 1
+        },
+        {
+          "start": "2018-03",
+          "end": "2019-09",
+          "months": 19
+        },
+        {
+          "start": "2023-04",
+          "end": "2023-04",
+          "months": 1
+        },
+        {
+          "start": "2023-07",
+          "end": "2023-08",
+          "months": 2
+        }
+      ],
+      "components": [
+        {
+          "period": "2020-01",
+          "observed_net_sales_php": "171446.590000",
+          "trend_php": 173143.4137169066,
+          "seasonal_php": -1699.8804556637367,
+          "residual_php": 3.056738757150015,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-02",
+          "observed_net_sales_php": "126384.990000",
+          "trend_php": 169108.8712574238,
+          "seasonal_php": -42725.587358292236,
+          "residual_php": 1.7061008684395347,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-03",
+          "observed_net_sales_php": "217912.490000",
+          "trend_php": 165074.36358054704,
+          "seasonal_php": 52837.66102170245,
+          "residual_php": 0.46539775049313903,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-04",
+          "observed_net_sales_php": "170669.920000",
+          "trend_php": 161039.88979179703,
+          "seasonal_php": 9630.694971943398,
+          "residual_php": -0.6647637404093985,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-05",
+          "observed_net_sales_php": "148517.230000",
+          "trend_php": 157005.44886850973,
+          "seasonal_php": -8486.53276121964,
+          "residual_php": -1.686107290093787,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-06",
+          "observed_net_sales_php": "141304.180000",
+          "trend_php": 152971.0421915291,
+          "seasonal_php": -11664.265130763433,
+          "residual_php": -2.5970607656636275,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-07",
+          "observed_net_sales_php": "176540.500000",
+          "trend_php": 148936.67811707067,
+          "seasonal_php": 27603.3469928694,
+          "residual_php": 0.4748900599370245,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-08",
+          "observed_net_sales_php": "202795.000000",
+          "trend_php": 144902.38188387384,
+          "seasonal_php": 57896.60113771129,
+          "residual_php": -3.9830215851252433,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-09",
+          "observed_net_sales_php": "187248.900000",
+          "trend_php": 140868.2208411455,
+          "seasonal_php": 46384.89767180358,
+          "residual_php": -4.218512949068099,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-10",
+          "observed_net_sales_php": "157335.150000",
+          "trend_php": 136834.3914049029,
+          "seasonal_php": 20504.2734388478,
+          "residual_php": -3.5148437507159542,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-11",
+          "observed_net_sales_php": "47983.020000",
+          "trend_php": 132801.3183783111,
+          "seasonal_php": -84817.78055641988,
+          "residual_php": -0.5178218912042212,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2020-12",
+          "observed_net_sales_php": "89637.130000",
+          "trend_php": 128769.47447210031,
+          "seasonal_php": -39136.54109777939,
+          "residual_php": 4.196625679076533,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-01",
+          "observed_net_sales_php": "118110.540000",
+          "trend_php": 124739.74299613727,
+          "seasonal_php": -14541.461393160409,
+          "residual_php": 7912.258397023135,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-02",
+          "observed_net_sales_php": "147703.400000",
+          "trend_php": 120713.74263821388,
+          "seasonal_php": -20430.875078436933,
+          "residual_php": 47420.53244022306,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-03",
+          "observed_net_sales_php": "8079.750000",
+          "trend_php": 116694.73183738116,
+          "seasonal_php": 28322.406935722163,
+          "residual_php": -136937.38877310333,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-04",
+          "observed_net_sales_php": "204623.140000",
+          "trend_php": 112689.77494079297,
+          "seasonal_php": -9493.148324065809,
+          "residual_php": 101426.51338327286,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-05",
+          "observed_net_sales_php": "34991.410000",
+          "trend_php": 108715.77974644232,
+          "seasonal_php": -18371.69884795506,
+          "residual_php": -55352.67089848725,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-06",
+          "observed_net_sales_php": "70661.500000",
+          "trend_php": 105874.59286544898,
+          "seasonal_php": 11803.776772983172,
+          "residual_php": -47016.86963843215,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-07",
+          "observed_net_sales_php": "121136.470000",
+          "trend_php": 102325.72022782092,
+          "seasonal_php": 19942.95675955447,
+          "residual_php": -1132.206987375379,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-08",
+          "observed_net_sales_php": "101453.210000",
+          "trend_php": 98605.25784608045,
+          "seasonal_php": 25220.43740113971,
+          "residual_php": -22372.48524722016,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-09",
+          "observed_net_sales_php": "40739.540000",
+          "trend_php": 94491.22660463788,
+          "seasonal_php": 35445.725602694845,
+          "residual_php": -89197.41220733273,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-10",
+          "observed_net_sales_php": "106609.670000",
+          "trend_php": 87618.88351775645,
+          "seasonal_php": 53306.74965714254,
+          "residual_php": -34315.96317489899,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-11",
+          "observed_net_sales_php": "93333.000000",
+          "trend_php": 84082.55290805765,
+          "seasonal_php": -44195.27819293348,
+          "residual_php": 53445.72528487582,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2021-12",
+          "observed_net_sales_php": "43983.460000",
+          "trend_php": 80883.11377738326,
+          "seasonal_php": -40682.66919688316,
+          "residual_php": 3783.0154194998904,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-01",
+          "observed_net_sales_php": "36597.490000",
+          "trend_php": 77830.52221639143,
+          "seasonal_php": -27383.062702682502,
+          "residual_php": -13849.96951370893,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-02",
+          "observed_net_sales_php": "38160.870000",
+          "trend_php": 74845.8663872689,
+          "seasonal_php": 1863.8175481505102,
+          "residual_php": -38548.81393541941,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-03",
+          "observed_net_sales_php": "75735.000000",
+          "trend_php": 71895.83404655766,
+          "seasonal_php": 3807.133866455294,
+          "residual_php": 32.03208698704839,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-04",
+          "observed_net_sales_php": "40347.740000",
+          "trend_php": 68964.34565577598,
+          "seasonal_php": -28617.00998319699,
+          "residual_php": 0.40432742101256736,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-05",
+          "observed_net_sales_php": "37764.620000",
+          "trend_php": 66041.3706890465,
+          "seasonal_php": -28256.882723390845,
+          "residual_php": -19.86796565564873,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-06",
+          "observed_net_sales_php": "98370.940000",
+          "trend_php": 63124.13548208311,
+          "seasonal_php": 35271.801430480744,
+          "residual_php": -24.996912563852675,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-07",
+          "observed_net_sales_php": "72471.940000",
+          "trend_php": 60209.44236391717,
+          "seasonal_php": 12282.722831175774,
+          "residual_php": -20.22519509294216,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-08",
+          "observed_net_sales_php": "49819.700000",
+          "trend_php": 57295.75765780563,
+          "seasonal_php": -7455.743284462644,
+          "residual_php": -20.31437334298971,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-09",
+          "observed_net_sales_php": "78873.660000",
+          "trend_php": 54382.557849208504,
+          "seasonal_php": 24506.535813708397,
+          "residual_php": -15.433662916897447,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-10",
+          "observed_net_sales_php": "137569.220000",
+          "trend_php": 51469.66604371226,
+          "seasonal_php": 86109.20733727518,
+          "residual_php": -9.65338098743814,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-11",
+          "observed_net_sales_php": "44981.130000",
+          "trend_php": 48557.02954807021,
+          "seasonal_php": -3572.795214465194,
+          "residual_php": -3.1043336050206563,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2022-12",
+          "observed_net_sales_php": "3420.000000",
+          "trend_php": 45644.64216359212,
+          "seasonal_php": -42228.81756384346,
+          "residual_php": 4.175400251340761,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2023-01",
+          "observed_net_sales_php": "2520.000000",
+          "trend_php": 42732.51229337908,
+          "seasonal_php": -40224.68519914229,
+          "residual_php": 12.17290576321102,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        },
+        {
+          "period": "2023-02",
+          "observed_net_sales_php": "64000.000000",
+          "trend_php": 39820.645693653205,
+          "seasonal_php": 24158.488048196785,
+          "residual_php": 20.866258150010253,
+          "segment_start": "2020-01",
+          "segment_end": "2023-02"
+        }
+      ]
+    }
+  ],
+  "diagnostic_fits": 3,
+  "forecast_approved": false,
+  "financial_publication_approved": false,
+  "external_join_approved": false,
+  "future_forecasts_generated": false,
+  "interpretation": "Retrospective PHP diagnostics, not medicine-unit demand, causal attribution or forecast activation. Cavite province replaces constituent labels; no imputation.",
+  "input_sha256": "42646e772fbf41d7f47b67b79ee09b14ac69e431b8a2c9f5da046e86f38801e9",
+  "analyzer_sha256": "2ac980a9e07ab17b6ed689e0a88fb7ca1cdd924bd2979db0189146ba1d8f6b48"
+}

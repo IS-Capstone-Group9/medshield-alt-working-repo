@@ -1,0 +1,2 @@
+﻿dataset_id,policy_version,evidence_label,assumption_ids,status,reason
+e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10,original_source_layers_v1_candidate_only,Derived,A1;A2;A3;A4;A5;A6;D1,unavailable,Retained cohort capture lacks DR identifiers and verified procurement purchase orders; sales delivery frequency is not supplier ordering frequency.

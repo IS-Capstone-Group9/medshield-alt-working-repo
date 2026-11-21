@@ -89,6 +89,7 @@ async function openPage(page: Page, name: string) {
   }).toPass({ timeout: 10000, intervals: [250] })
   await target.click({ timeout: 10000 })
   if (name === 'forecast' || name === 'products') {
+    if (name === 'forecast') await page.getByRole('tab', { name: 'Research', exact: true }).click()
     const research = page.locator(name === 'forecast' ? '#forecastResearchDetails' : '#productResearchDetails')
     if (!await research.evaluate((details: HTMLDetailsElement) => details.open)) {
       await research.locator('> summary').click()

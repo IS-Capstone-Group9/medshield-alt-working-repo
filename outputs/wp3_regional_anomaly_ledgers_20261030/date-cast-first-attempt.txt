@@ -1,0 +1,3 @@
+READ_ONLY_PHASE: validate_current_regional_source
+READ_ONLY_PHASE: current_source_validated
+REGIONAL_ANOMALY_SOURCE_UNAVAILABLE_OR_MISMATCHED: source_request_or_configuration_failure; no substitute data used

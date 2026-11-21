@@ -1,30 +1,107 @@
 import { salesMonthlyMovement } from './sales-movement-view'
 import { installSalesOutputSections } from './sales-output-sections'
+import type { Chart, Plugin } from 'chart.js'
+
+// Growth tab: highlight the partial reporting year while preserving the series color.
+function drawSalesPartialYears(chart: Chart) {
+  const x = chart.scales.x, area = chart.chartArea, labels = chart.data.labels ?? []
+  if (!x || !area || !labels.length) return
+  const ctx = chart.ctx, band = Math.min(x.width / labels.length * 0.92, 72)
+  labels.forEach((label, index) => {
+    if (!/ YTD$/.test(String(label))) return
+    const center = x.getPixelForValue(index), left = center - band / 2, height = area.bottom - area.top
+    ctx.save()
+    ctx.fillStyle = 'rgba(253, 230, 170, 0.35)'
+    ctx.fillRect(left, area.top, band, height)
+    ctx.beginPath()
+    ctx.rect(left, area.top, band, height)
+    ctx.clip()
+    ctx.strokeStyle = 'rgba(214, 158, 46, 0.28)'
+    ctx.lineWidth = 1
+    for (let offset = -height; offset < band; offset += 8) {
+      ctx.beginPath()
+      ctx.moveTo(left + offset, area.bottom)
+      ctx.lineTo(left + offset + height, area.top)
+      ctx.stroke()
+    }
+    ctx.restore()
+    ctx.save()
+    ctx.strokeStyle = '#E3B04B'
+    ctx.setLineDash([4, 3])
+    ctx.lineWidth = 1
+    ctx.strokeRect(left + 0.5, area.top + 0.5, band - 1, height - 1)
+    ctx.restore()
+  })
+}
+
+export const salesPartialYearPlugin: Plugin<'bar'> = { id: 'salesPartialYear', beforeDatasetsDraw: drawSalesPartialYears }
 
 // Runs inside the existing dashboard closure, sharing DATA and filter state.
 // Calculations live here so the chart, explanatory table and export use identical rows.
 export const SALES_DIAGNOSTICS_SCRIPT = String.raw`
 const diagnosticMonthlyMovement = ${salesMonthlyMovement.toString()};
 const installSalesOutputSections = ${installSalesOutputSections.toString()};
+const salesPartialYearPlugin = { id: 'salesPartialYear', beforeDatasetsDraw: ${drawSalesPartialYears.toString()} };
 
 function polishSalesGrowthChart(id, config) {
   if (id!=='growthChart' && id!=='marginChart') return;
-  config.options.plugins.legend={display:false};
+  const AXIS='#1E293B', GRID='#E2E8F0', INCREASE='#2F6DB5', DECREASE='#B4462F', MARGIN='#3B6EA8';
+  const narrow=window.innerWidth<600;
+  config.options.plugins.legend=id==='growthChart'
+    ? {display:true,position:'top',align:'start',onClick:()=>{},labels:{color:AXIS,usePointStyle:true,pointStyle:'rect',boxWidth:10,boxHeight:10,padding:14,font:{size:12},
+        generateLabels:()=>[{text:'Increase',fillStyle:INCREASE,strokeStyle:INCREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS},{text:'Decrease',fillStyle:DECREASE,strokeStyle:DECREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS}]}}
+    : {display:false};
   config.data.datasets.forEach(dataset=>{
     dataset.maxBarThickness=44;dataset.borderRadius=3;dataset.borderWidth=0;
-    dataset.backgroundColor=id==='marginChart'?'#B59B4F':dataset.data.map(value=>value<0?'#B4534B':'#365D80');
+    dataset.backgroundColor=id==='marginChart'?MARGIN:dataset.data.map(value=>value<0?DECREASE:INCREASE);
   });
-  const scales=config.options.scales;
-  scales.x={...scales.x,border:{display:false},grid:{display:false},ticks:{...scales.x?.ticks,maxRotation:0,autoSkip:true,maxTicksLimit:window.innerWidth<600?5:12}};
+  config.plugins=[...(config.plugins||[]).filter(plugin=>plugin?.id!=='salesPartialYear'),salesPartialYearPlugin];
+  const scales=config.options.scales, labels=config.data.labels||[];
+  const step=Math.max(1,Math.ceil(labels.length/(narrow?5:12)));
+  const xTitle=descriptiveUsesYearlyGrain()?'Year':descriptiveUsesDailyGrain()?'Day':'Month';
+  // Keep every partial-year label (e.g. "2026 YTD") and thin the rest evenly on narrow screens.
+  scales.x={...scales.x,border:{display:true,color:AXIS,width:1.25},grid:{display:false,drawTicks:true,tickColor:AXIS,tickLength:5},
+    title:{display:true,text:xTitle,color:AXIS,font:{size:12,weight:600}},
+    ticks:{...scales.x?.ticks,color:AXIS,maxRotation:0,minRotation:0,autoSkip:false,
+      callback:(value,index)=>index===labels.length-1||/YTD/.test(String(labels[index]))||(index%step===0&&labels.length-1-index>=step)?labels[index]:null}};
   const axis=id==='growthChart'?'growth':'y';
-  scales[axis]={...scales[axis],border:{display:false},grid:{color:context=>context.tick.value===0?'#94A3B8':Chart.defaults.scale.grid.color},ticks:{...scales[axis]?.ticks,maxTicksLimit:6},title:{display:false}};
+  const percent=value=>Number(value).toLocaleString('en-PH',{maximumFractionDigits:1})+'%';
+  scales[axis]={...scales[axis],border:{display:true,color:AXIS,width:1.25},
+    grid:{color:context=>context.tick.value===0?'#475569':GRID,lineWidth:context=>context.tick.value===0?1.5:1,drawTicks:true,tickColor:AXIS,tickLength:5},
+    ticks:{...scales[axis]?.ticks,color:AXIS,maxTicksLimit:narrow?5:6,...(id==='marginChart'?{callback:percent}:{})},
+    title:{display:true,text:id==='growthChart'?'Net sales change (₱)':'Gross margin (%)',color:AXIS,font:{size:12,weight:600}}};
+}
+
+function salesGrowthYearToDateEnd(period) {
+  const year = String(period);
+  if (!/^\d{4}$/.test(year)) return null;
+  const latest = descriptiveLatestObservedDate();
+  if (!latest || !latest.startsWith(year + '-') || latest === year + '-12-31') return null;
+  const scope = getDiagnosticScope();
+  if (!scope || scope.start_date > year + '-01-01' || scope.end_date < year + '-01-01') return null;
+  return scope.end_date < latest ? scope.end_date : latest;
+}
+
+function salesGrowthPointLabel(period) {
+  return salesGrowthYearToDateEnd(period) ? period + ' YTD' : descriptivePointLabel(period).replace(/ YTD$/, '');
+}
+
+function salesGrowthMonthLabel(date) {
+  return new Intl.DateTimeFormat('en-PH', {month:'short', timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
 }
 
 function installSalesMeasureControls() {
   if (!document.getElementById('salesGrowthLayoutStyles')) {
     const style=document.createElement('style');style.id='salesGrowthLayoutStyles';
-    style.textContent='[data-sales-output-panel="growth"] .chart-grid-2{gap:16px;margin-top:16px!important;margin-bottom:16px!important;} [data-sales-growth-chart],#salesMarginDetails{min-width:0;padding:20px!important;margin-bottom:0!important;} [data-sales-growth-chart] .chart-header{align-items:center;gap:12px;margin-bottom:12px;} [data-sales-growth-chart] .sales-growth-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;} [data-sales-growth-chart] .sales-measure-control{margin:0!important;flex-shrink:0;} [data-sales-growth-chart] .chart-wrap,#salesMarginDetails .chart-wrap{height:280px!important;background:white!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;} #salesGrowthReadCue{margin:0 0 12px!important;} #salesMarginDetails{margin-top:16px!important;} #salesMarginDetails>.chart-card{border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important;} #salesMarginDetails>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;cursor:pointer;font-size:13px;font-weight:600;list-style:none;} #salesMarginDetails>summary::-webkit-details-marker{display:none;} #salesMarginDetails>summary::before{content:"▸";} #salesMarginDetails[open]>summary::before{content:"▾";} #salesMarginDetails[open]>summary{padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border);} #salesMarginSnapshot{margin-left:auto;font-size:12px;font-weight:400;color:var(--text-secondary);} #salesMarginDetails .chart-header{margin-bottom:12px;} #salesMarginDetails .chart-title{display:none;} #salesGrowthMethod,#salesMarginMethod{margin-top:12px;font-size:12px;} #salesGrowthMethod p,#salesMarginMethod p{margin-top:8px;line-height:1.6;} @media(max-width:600px){[data-sales-growth-chart],#salesMarginDetails{padding:16px!important;} [data-sales-growth-chart] .chart-wrap,#salesMarginDetails .chart-wrap{height:240px!important;} #salesMarginSnapshot{font-size:11px;}}';
-    style.textContent+=' [data-sales-growth-chart]{margin-bottom:16px!important;}';
+    style.textContent=[
+      '[data-sales-output-panel="growth"] .chart-grid-2{gap:16px;margin:20px 0!important;}',
+      '[data-sales-growth-chart],#salesMarginDetails{min-width:0;padding:20px!important;margin-bottom:0!important;}',
+      '[data-sales-growth-chart] .chart-header,#salesMarginDetails .chart-header{align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;}',
+      '[data-sales-growth-chart] .chart-wrap,#salesMarginDetails .chart-wrap{height:280px!important;background:white!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}',
+      '#salesGrowthReadCue{margin:0 0 12px!important;}',
+      '#salesGrowthMethod,#salesMarginMethod{margin-top:12px;font-size:12px;} #salesGrowthMethod p,#salesMarginMethod p{margin-top:8px;line-height:1.6;}',
+      '@media(max-width:600px){[data-sales-growth-chart],#salesMarginDetails{padding:16px!important;} [data-sales-growth-chart] .chart-wrap,#salesMarginDetails .chart-wrap{height:240px!important;}}',
+    ].join('');
     document.head.append(style);
   }
   const scopeBanner = document.querySelector('#page-revenue .compliance-warning-banner');
@@ -53,7 +130,7 @@ function installSalesMeasureControls() {
   }
   const growthCard = growthCanvas?.closest('.chart-card');
   for (const [card, id, label, choices] of [
-    [trendCard, 'salesTrendMeasureSelect', 'Show', [['sales','Net sales'],['profit','Gross profit'],['both','Sales and gross profit']]],
+    [trendCard, 'salesTrendMeasureSelect', 'Show', [['sales','Net sales'],['profit','Gross profit'],['both','Sales + profit']]],
   ]) {
     if (!card || document.getElementById(id)) continue;
     const control = document.createElement('label'); control.className = 'sales-measure-control';
@@ -71,25 +148,25 @@ function installSalesMeasureControls() {
     cue.style.margin = '10px 0'; card.querySelector('.chart-wrap')?.before(cue);
   }
   if (trendCard && !document.getElementById('salesTrendReading')) {
-    const reading = document.createElement('p'); reading.id = 'salesTrendReading'; reading.setAttribute('aria-live','polite');
-    const detail = document.createElement('details'); detail.className = 'chart-method';
-    const heading = document.createElement('summary'); heading.textContent = 'Trend summary';
-    detail.append(heading, reading); trendCard.append(detail);
+    const reading = document.createElement('p'); reading.id = 'salesTrendReading';
+    reading.className = 'analytical-finding'; reading.setAttribute('aria-live','polite');
+    trendCard.querySelector('.chart-wrap')?.after(reading);
   }
   const marginCard = document.getElementById('marginChart')?.closest('.chart-card');
   if (marginCard && !document.getElementById('salesMarginDetails')) {
     const grid = marginCard.closest('.chart-grid-2');
     if (grid) grid.style.gridTemplateColumns = 'minmax(0,1fr)';
-    const detail = document.createElement('details'); detail.id = 'salesMarginDetails'; detail.className = 'chart-card chart-method';
-    const heading = document.createElement('summary'); heading.textContent = 'Gross margin (%)';
-    const snapshot=document.createElement('span');snapshot.id='salesMarginSnapshot';heading.append(snapshot);
-    marginCard.before(detail); detail.append(heading, marginCard);
-    marginCard.style.cssText = 'border:0;box-shadow:none;padding:12px 0 0;margin:0;';
-    detail.addEventListener('toggle', () => { if (detail.open) Chart.getChart(document.getElementById('marginChart'))?.resize(); });
+    marginCard.id = 'salesMarginDetails';
+    const snapshot = document.createElement('p'); snapshot.id = 'salesMarginSnapshot';
+    marginCard.querySelector('.chart-header')?.append(snapshot);
   }
   if(growthCard) {
     growthCard.setAttribute('data-sales-growth-chart','');
     growthCard.querySelector('.chart-badge')?.remove();
+    if (!document.getElementById('salesGrowthCoverage')) {
+      const coverage = document.createElement('p'); coverage.id = 'salesGrowthCoverage'; coverage.className = 'chart-subtitle'; coverage.hidden = true;
+      growthCard.querySelector('.chart-wrap')?.after(coverage);
+    }
     if (!document.getElementById('salesGrowthMethod')) {
       const method=document.createElement('details');method.id='salesGrowthMethod';method.className='chart-method';
       const heading=document.createElement('summary');heading.textContent='Comparison notes';
@@ -113,7 +190,7 @@ function installSalesMeasureControls() {
     const wrap = table.parentElement;
     const note = wrap.previousElementSibling;
     const detail = document.createElement('details'); detail.id = 'salesGrowthDetails'; detail.className = 'chart-method';
-    const heading = document.createElement('summary'); heading.textContent = 'Exact matched-period values and coverage';
+    const heading = document.createElement('summary'); heading.textContent = 'Exact values';
     wrap.before(detail); detail.append(heading);
     if (note?.classList.contains('chart-subtitle')) detail.append(note);
     detail.append(wrap);
@@ -163,9 +240,11 @@ function renderSalesMovement(opts) {
   const movementCanvas = document.getElementById('salesMovementChart');
   movementCanvas.closest('.chart-wrap').hidden = !matches.length;
   if (!matches.length) Chart.getChart(movementCanvas)?.destroy();
-  else createChart('salesMovementChart', { type:'bar', data:{labels:rows.map(row=>row.period),datasets:[{label:'Month-to-month change (₱)',data:rows.map(row=>row.delta),backgroundColor:rows.map(row=>row.delta < 0 ? getRed(.8) : getColor(.8)),borderRadius:3}]}, options:{...opts,plugins:{...opts.plugins,legend:{display:false},tooltip:{callbacks:{label:context=>diagnosticCurrency(context.raw),afterBody:contexts=>{const row=rows[contexts[0]?.dataIndex];return row ? [row.previousPeriod+': '+diagnosticCurrency(row.previous),row.period+': '+diagnosticCurrency(row.current),'Change: '+diagnosticRate(row.rate)] : [];}}}},scales:{x:{ticks:{autoSkip:false,maxRotation:0,callback:function(value) {
+  else createChart('salesMovementChart', { type:'bar', data:{labels:rows.map(row=>row.period),datasets:[{label:'Month-to-month change (₱)',data:rows.map(row=>row.delta),backgroundColor:rows.map(row=>row.delta < 0 ? getRed(.8) : getColor(.8)),borderRadius:3}]}, options:{...opts,plugins:{...opts.plugins,legend:{display:false},tooltip:{callbacks:{label:context=>diagnosticCurrency(context.raw),afterBody:contexts=>{const row=rows[contexts[0]?.dataIndex];return row ? [row.previousPeriod+': '+diagnosticCurrency(row.previous),row.period+': '+diagnosticCurrency(row.current),'Change: '+diagnosticRate(row.rate)] : [];}}}},scales:{x:{title:{display:true,text:'Year'},ticks:{autoSkip:false,maxRotation:0,callback:function(value) {
     const label = this.getLabelForValue(value);
-    return label.endsWith('-01') ? label.slice(0, 4) : undefined;
+    // Narrow charts label every other January so year labels do not collide.
+    const everyOther = this.chart.width < 520 && (Number(label.slice(0, 4)) - Number(String(this.getLabelForValue(0)).slice(0, 4))) % 2 !== 0;
+    return label.endsWith('-01') && !everyOther ? label.slice(0, 4) : undefined;
   }}},y:diagnosticAxis(rows.map(row=>row.delta),'Net sales change (₱)','left',true)}} });
   const table = document.getElementById('salesMovementTable'); table.replaceChildren();
   const head = table.createTHead().insertRow();
@@ -384,8 +463,6 @@ function renderSalesDiagnostics(opts) {
   if (trendCue) trendCue.textContent = 'Higher points mean larger peso amounts; gaps stay blank when records are unavailable. The trend summary compares the endpoints; it does not describe every intervening period.'
     + (trendMeasure === 'both' ? ' Sales and gross profit share one peso scale.' : '')
     + (daily ? ' Daily views show sales only; dated gross-profit evidence is unavailable.' : '');
-  const trendNotes = trendCue?.closest('.chart-card')?.querySelector('details:last-of-type');
-  if (trendNotes && !trendNotes.contains(trendCue)) trendNotes.append(trendCue);
   const trendReading = document.getElementById('salesTrendReading');
   if (trendReading) trendReading.textContent = trendMeasure === 'both'
     ? salesTrendReading(selectedRows,'revenue') + ' ' + salesTrendReading(selectedRows,'income')
@@ -411,7 +488,10 @@ function renderSalesDiagnostics(opts) {
       const heading = document.createElement('summary'); heading.textContent = 'Scope and calculation notes';
       const text = document.createElement('p'); notes.append(heading, text); card.append(notes);
     }
-    if (notes) notes.querySelector('p').textContent = subtitle.textContent;
+    if (notes) {
+      notes.querySelector('p').textContent = subtitle.textContent;
+      if (trendCue && !notes.contains(trendCue)) notes.append(trendCue);
+    }
     subtitle.textContent = dailyUnavailable ? 'Daily observations are unavailable for this selection.'
       : descriptivePeriodLabel() + ' · Values in pesos; blank periods are unavailable.'
         + (daily ? ' Sales only; dated gross-profit evidence is unavailable.' : '')
@@ -460,7 +540,7 @@ function renderSalesDiagnostics(opts) {
     if (yearly) {
       const { current, previous, matchedMonths } = descriptiveYearComparison(row.period);
       const delta = matchedMonths ? current - previous : null;
-      return { label: descriptivePointLabel(row.period) + ' · ' + matchedMonths + '/12 months matched', period: String(row.period), previousPeriod,
+      return { label: salesGrowthPointLabel(row.period) + ' · ' + matchedMonths + '/12 months matched', period: String(row.period), previousPeriod,
         current: matchedMonths ? current : null, previous: matchedMonths ? previous : null,
         delta, rate: delta != null && previous > 0 ? delta / previous * 100 : null };
     }
@@ -487,9 +567,15 @@ function renderSalesDiagnostics(opts) {
   const growthValues = rows.map(row => row.delta);
   const growthCard = document.getElementById('growthChart')?.closest('.chart-card');
   const growthTitle = growthCard?.querySelector('.chart-title');
-  if (growthTitle) growthTitle.textContent = 'Year-over-year sales change (₱)';
+  if (growthTitle) growthTitle.textContent = 'Year-over-year sales change';
   const growthCaption = growthCard?.querySelector('.chart-subtitle');
   if (growthCaption) growthCaption.textContent = 'Matched calendar periods · '+growthValues.filter(value=>value!=null && Number.isFinite(value)).length+'/'+rows.length+' comparisons available';
+  const coverage = document.getElementById('salesGrowthCoverage');
+  if (coverage) {
+    const period = rows.at(-1)?.period, end = salesGrowthYearToDateEnd(period);
+    coverage.hidden = !end;
+    coverage.textContent = end ? period+' YTD · through '+salesGrowthMonthLabel(end) : '';
+  }
   const growthCue = document.getElementById('salesGrowthReadCue');
   if (growthCue) growthCue.textContent = 'Above 0: increase · Below 0: decrease · Blank: unavailable';
   const growthMethod=document.getElementById('salesGrowthMethodText');
@@ -497,7 +583,7 @@ function renderSalesDiagnostics(opts) {
   createChart('growthChart', {
     type: 'bar',
     data: {
-      labels: rows.map(row => descriptivePointLabel(row.period)),
+      labels: rows.map(row => salesGrowthPointLabel(row.period)),
       datasets: [{ label: 'YoY net sales change (₱)',
         data: growthValues, yAxisID: 'growth', backgroundColor: growthValues.map(value => value < 0 ? getRed(.8) : getColor(.8)), borderRadius: 4 }]
     },

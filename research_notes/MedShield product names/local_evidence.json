@@ -1,0 +1,1104 @@
+{
+  "source": "MedShield Pharma Corp. standard injectable price list (2026), three pages",
+  "source_evidence": "outputs/catalog_preparation/product_evidence/REVIEW_QUEUE.md",
+  "source_extraction": "outputs/catalog_preparation/product_evidence/review_candidates.json",
+  "source_pdf_sha256": "f4d5b87cbff348ac3fb1e6845af359e4a98103e26ad8bb14c032a39f408b2c55",
+  "target_worksheet": "outputs/product_family_draft_20261111/generic_worksheet_top100.csv",
+  "target_worksheet_sha256": "e63563b01d4e0ed350e810a87164919e58f05fd212ba20865288ac5db11ed398",
+  "limitations": [
+    "Exact brand matching normalizes punctuation and spaces. Explicitly recorded brand suffixes and the catalog typo are separately marked.",
+    "Evidence covers the named 2026 catalog presentation; it does not establish historical sales-unit conversion or current regulator registration.",
+    "ENOXATROY was excluded as support for ENOX because the catalog brand is different."
+  ],
+  "coverage": {
+    "worksheet_rows": 100,
+    "families_with_named_catalog_presentation": 32,
+    "families_with_catalog_variant": 3,
+    "families_with_catalog_spelling_lead": 1,
+    "families_without_catalog_match": 64
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "family": "SPEEDA",
+      "generic_candidate": "Purified rabies vaccine (Vero cell)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R11",
+          "source_page": 2,
+          "catalog_brand": "SPEEDA",
+          "catalog_presentation": "Rabies Vaccine, Vero Cell (purified) 2.5 IU/0.5mL lyophillized powder"
+        }
+      ],
+      "note": "Catalog presentation is 2.5 IU/0.5 mL. Physical catalog pack and historical billed quantity are separate facts."
+    },
+    {
+      "rank": 2,
+      "family": "SHARJVAX",
+      "generic_candidate": "Equine tetanus antitoxin",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R17",
+          "source_page": 2,
+          "catalog_brand": "SHARJVAX/ANTITET",
+          "catalog_presentation": "Vaccine, Anti Tetanus serum (equine) 1,500 IU/0.7mL solution for injection ampoule/vial"
+        }
+      ],
+      "note": "Catalog row is 1,500 IU/0.7 mL; use the matching regulator record or lot label for 3,000 IU/0.95 mL."
+    },
+    {
+      "rank": 3,
+      "family": "EVAPROST",
+      "generic_candidate": "Carboprost trometamol",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R12",
+          "source_page": 1,
+          "catalog_brand": "EVAPROST",
+          "catalog_presentation": "Carboprost Trometamol 125mcg/0.5ml"
+        },
+        {
+          "source_id": "PL2026-P1-T1-R13",
+          "source_page": 1,
+          "catalog_brand": "EVAPROST",
+          "catalog_presentation": "Carboprost Trometamol 250mcg/ml"
+        }
+      ],
+      "note": "The 125 mcg/0.5 mL and 250 mcg/mL rows are separate catalog presentations. Do not treat inconsistent historical strength text or route text as proof."
+    },
+    {
+      "rank": 4,
+      "family": "BUPIRIGHT",
+      "generic_candidate": "Bupivacaine + dextrose",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R7",
+          "source_page": 2,
+          "catalog_brand": "BUPIRIGHT/BUPILON",
+          "catalog_presentation": "Bupivacaine + Dextrose 0.5% + 8%, 4 mL"
+        }
+      ],
+      "note": "Catalog variant is the hyperbaric 0.5% bupivacaine + 8% dextrose, 4 mL presentation. Unit confirmation is only for the existing HOSPITAL scope."
+    },
+    {
+      "rank": 5,
+      "family": "PROFUREX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 6,
+      "family": "MONOWEL",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 7,
+      "family": "ZINACARE",
+      "generic_candidate": "Cefuroxime (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R13",
+          "source_page": 2,
+          "catalog_brand": "ZINACARE / DANOXIME",
+          "catalog_presentation": "Cefuroxime (as Sodium) w/ Diluent 750mg"
+        }
+      ],
+      "note": "Catalog row is with diluent; separate historical with- and without-diluent packs remain distinct."
+    },
+    {
+      "rank": 8,
+      "family": "SEROALBUMIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 9,
+      "family": "LACTAMOX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 10,
+      "family": "EUROXONE",
+      "generic_candidate": "Ceftriaxone (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R11",
+          "source_page": 2,
+          "catalog_brand": "EUROXONE",
+          "catalog_presentation": "Ceftriaxone (as Sodium) w/ Diluent 1g"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 11,
+      "family": "MAXIFER",
+      "generic_candidate": "Iron sucrose",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R34",
+          "source_page": 1,
+          "catalog_brand": "MAXIFER",
+          "catalog_presentation": "Iron Sucrose 20mg/ml (100mg/5ml)"
+        }
+      ],
+      "note": "Iron sucrose is specific to the matched injectable concentration; oral or foreign same-name products do not establish a match."
+    },
+    {
+      "rank": 12,
+      "family": "ANTIZOAL",
+      "generic_candidate": "Metronidazole",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P3-T1-R4",
+          "source_page": 3,
+          "catalog_brand": "ANTIZOAL",
+          "catalog_presentation": "Metronidazole 5mg/ml (500mg/100ml)"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 13,
+      "family": "SITIXON",
+      "generic_candidate": "Ceftriaxone (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R10",
+          "source_page": 2,
+          "catalog_brand": "SITIXON / CEFZOX/HAIXONE",
+          "catalog_presentation": "Ceftriaxone (as Sodium) w/ Diluent 1g"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 14,
+      "family": "ANTITET",
+      "generic_candidate": "Equine tetanus antitoxin",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R17",
+          "source_page": 2,
+          "catalog_brand": "SHARJVAX/ANTITET",
+          "catalog_presentation": "Vaccine, Anti Tetanus serum (equine) 1,500 IU/0.7mL solution for injection ampoule/vial"
+        }
+      ],
+      "note": "Catalog row is 1,500 IU/0.7 mL; the worksheet also contains 5,000 IU, which needs presentation-level evidence."
+    },
+    {
+      "rank": 15,
+      "family": "MERAZOL",
+      "generic_candidate": "Omeprazole",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R47",
+          "source_page": 1,
+          "catalog_brand": "OPREX / MERAZOL / RANZOLE",
+          "catalog_presentation": "Omeprazole 40mg w/o Diluent"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 16,
+      "family": "JUBI R",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 17,
+      "family": "LOMOH",
+      "generic_candidate": "Enoxaparin sodium",
+      "evidence_status": "variant_catalog_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R24",
+          "source_page": 1,
+          "catalog_brand": "LOMOH-60",
+          "catalog_presentation": "Enoxaparin (as sodium salt) 0.6 mL pre‐filled syringe (SC)"
+        }
+      ],
+      "note": "Explicit brand-line variant LOMOH-60 is named; the unit worksheet has LOMOH-40. Confirm regulator or lot-specific evidence for each strength."
+    },
+    {
+      "rank": 18,
+      "family": "ZEFXON",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 19,
+      "family": "TRIVASC",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 20,
+      "family": "HAIXONE",
+      "generic_candidate": "Ceftriaxone (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R10",
+          "source_page": 2,
+          "catalog_brand": "SITIXON / CEFZOX/HAIXONE",
+          "catalog_presentation": "Ceftriaxone (as Sodium) w/ Diluent 1g"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 21,
+      "family": "DOLO JAGA",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 22,
+      "family": "GYNE TOCIN",
+      "generic_candidate": "Oxytocin",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R4",
+          "source_page": 2,
+          "catalog_brand": "GYNE-TOCIN / AMBTOCYN",
+          "catalog_presentation": "Oxytocin 10iu/ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 23,
+      "family": "DANOXIME",
+      "generic_candidate": "Cefuroxime (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R13",
+          "source_page": 2,
+          "catalog_brand": "ZINACARE / DANOXIME",
+          "catalog_presentation": "Cefuroxime (as Sodium) w/ Diluent 750mg"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 24,
+      "family": "DALAMYCIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 25,
+      "family": "CEFOXITIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 26,
+      "family": "TROYNOXA",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 27,
+      "family": "SPASBASCINE",
+      "generic_candidate": "Hyoscine N-butylbromide",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R29",
+          "source_page": 1,
+          "catalog_brand": "SPASBASCINE / SPASMOSON",
+          "catalog_presentation": "Hyoscine N Butyl Bromide 20mg/ml 1ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 28,
+      "family": "ABHAY TOX",
+      "generic_candidate": "Tetanus toxoid vaccine",
+      "evidence_status": "spelling_lead_requires_independent_confirmation",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R16",
+          "source_page": 2,
+          "catalog_brand": "AHBAY-TOX",
+          "catalog_presentation": "Vaccine, Tetanus Toxoid 40 IU (5 lf)/0.5 mL, 0.5 mL"
+        }
+      ],
+      "note": "Catalog extraction reads AHBAY-TOX. Treat it as a spelling lead; use exact ABHAY-TOX regulator or manufacturer evidence for identification."
+    },
+    {
+      "rank": 29,
+      "family": "OMCARE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 30,
+      "family": "ENOXAGET",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 31,
+      "family": "ALBUMINAR",
+      "generic_candidate": "Human albumin",
+      "evidence_status": "variant_catalog_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R26",
+          "source_page": 1,
+          "catalog_brand": "ALBUMINAR-20",
+          "catalog_presentation": "Human Albumin 20% 50ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 32,
+      "family": "HYCLENS SKIN CLEANSER",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 33,
+      "family": "CORBAL",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 34,
+      "family": "MORNEM",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 35,
+      "family": "VAXIGRIP TETRA INFLUENZA VACCINE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 36,
+      "family": "RABIES VACCINE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 37,
+      "family": "SODAMPEN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 38,
+      "family": "EPIX",
+      "generic_candidate": "Epinephrine (as hydrochloride)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R23",
+          "source_page": 1,
+          "catalog_brand": "EPIX",
+          "catalog_presentation": "Epinephrine (as Hydrochloride) 1mg/ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 39,
+      "family": "CEFZIME",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 40,
+      "family": "RELAXSAPH",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 41,
+      "family": "CEFUSAPH",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 42,
+      "family": "CARDOWIN",
+      "generic_candidate": "Nicardipine",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P3-T1-R5",
+          "source_page": 3,
+          "catalog_brand": "CARDOWIN / AGYNAPIN/NICARSAPH",
+          "catalog_presentation": "Nicardipine 1mg/ml x 10ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 43,
+      "family": "CIMEX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 44,
+      "family": "ENOX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 45,
+      "family": "ENDOPROST",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 46,
+      "family": "PHYTOMEN",
+      "generic_candidate": "Phytomenadione",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R7",
+          "source_page": 2,
+          "catalog_brand": "PHYTOMEN / PHYTOBAS",
+          "catalog_presentation": "Phytomenadione 10mg/ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 47,
+      "family": "FERGLOBIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 48,
+      "family": "AMPICARE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 49,
+      "family": "TRIZEF",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 50,
+      "family": "JAGA",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 51,
+      "family": "CORSIN",
+      "generic_candidate": "Clindamycin",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R16",
+          "source_page": 2,
+          "catalog_brand": "CORSIN / EUROMYCIN/CLINDACAR E",
+          "catalog_presentation": "Clindamycin (as Hydrochloride) 150mg/ml (300mg/2ml) (IM/IV)"
+        },
+        {
+          "source_id": "PL2026-P2-T2-R17",
+          "source_page": 2,
+          "catalog_brand": "CORSIN",
+          "catalog_presentation": "Clindamycin (as Hydrochloride) 150mg/ml (600mg/4ml) (IM/IV)"
+        }
+      ],
+      "note": "The 300 mg/2 mL and 600 mg/4 mL injection rows are separate. Catalog prints an HCl salt; retain the base name only here until the corresponding FDA form/label resolves salt."
+    },
+    {
+      "rank": 52,
+      "family": "ATOVAS",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 53,
+      "family": "ENHAMOX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 54,
+      "family": "OLXARIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 55,
+      "family": "AMBIDOL",
+      "generic_candidate": "Tramadol hydrochloride",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R19",
+          "source_page": 2,
+          "catalog_brand": "AMBIDOL",
+          "catalog_presentation": "Tramadol Hydrochloride 50mg/ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 56,
+      "family": "CORPILYN",
+      "generic_candidate": "Ampicillin (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R6",
+          "source_page": 1,
+          "catalog_brand": "ELCILIN/CORPILYN",
+          "catalog_presentation": "Ampicillin (as Sodium) 500mg"
+        }
+      ],
+      "note": "Catalog row is 500 mg injectable only. Worksheet also mentions 250 mg and 1 g labels."
+    },
+    {
+      "rank": 57,
+      "family": "SYVIR",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 58,
+      "family": "ZEFTACARE",
+      "generic_candidate": "Ceftazidime (as pentahydrate)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R9",
+          "source_page": 2,
+          "catalog_brand": "ZEFTACARE",
+          "catalog_presentation": "Ceftazidime (as Pentahydrate) 1g"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 59,
+      "family": "SORBIFER",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 60,
+      "family": "ZELEX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 61,
+      "family": "SOLVAPRINE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 62,
+      "family": "CLOVAS",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 63,
+      "family": "OPREX",
+      "generic_candidate": "Omeprazole",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R47",
+          "source_page": 1,
+          "catalog_brand": "OPREX / MERAZOL / RANZOLE",
+          "catalog_presentation": "Omeprazole 40mg w/o Diluent"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 64,
+      "family": "AFENAX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 65,
+      "family": "HYTRIX",
+      "generic_candidate": "Hydrocortisone (as sodium succinate)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R27",
+          "source_page": 1,
+          "catalog_brand": "LYCORTIS / HYTRIX",
+          "catalog_presentation": "Hydrocortisone (as Sodium Succinate) 100mg"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 66,
+      "family": "GENVAC B",
+      "generic_candidate": "Recombinant hepatitis B vaccine",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R25",
+          "source_page": 1,
+          "catalog_brand": "GENVAC B",
+          "catalog_presentation": "Hepatitis B Vaccine (rDNA) 10mcg/0.5ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 67,
+      "family": "PHYTOBAS",
+      "generic_candidate": "Phytomenadione",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T1-R7",
+          "source_page": 2,
+          "catalog_brand": "PHYTOMEN / PHYTOBAS",
+          "catalog_presentation": "Phytomenadione 10mg/ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 68,
+      "family": "HEPA B",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 69,
+      "family": "TOSYLAM",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 70,
+      "family": "CENDALEX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 71,
+      "family": "REGIVASC",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 72,
+      "family": "HYPHEN",
+      "generic_candidate": "Diphenhydramine hydrochloride",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R18",
+          "source_page": 1,
+          "catalog_brand": "HYPHEN",
+          "catalog_presentation": "Diphenhydramine Hydrohloride 50mg/ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 73,
+      "family": "LEVETROY",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 74,
+      "family": "LUPINSULIN",
+      "generic_candidate": "Human insulin (multiple formulations)",
+      "evidence_status": "variant_catalog_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R30",
+          "source_page": 1,
+          "catalog_brand": "LUPINSULIN 30:70",
+          "catalog_presentation": "Insulin Human + Isophane Insulin Human 30 I.U/70 I.U,10ml"
+        },
+        {
+          "source_id": "PL2026-P1-T1-R31",
+          "source_page": 1,
+          "catalog_brand": "LUPINSULIN R",
+          "catalog_presentation": "Insulin Human 100 I.Uml 10ml, Regular"
+        },
+        {
+          "source_id": "PL2026-P1-T1-R32",
+          "source_page": 1,
+          "catalog_brand": "LUPINSULIN N",
+          "catalog_presentation": "Isophane Insulin Human 100 I.Uml 10ml"
+        }
+      ],
+      "note": "Worksheet examples show 30/70 human regular plus isophane insulin. Catalog separately includes R (human regular) and N (human isophane); do not copy one formula across the family."
+    },
+    {
+      "rank": 75,
+      "family": "RANICLAV",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 76,
+      "family": "TAMPARIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 77,
+      "family": "CARDIMICA",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 78,
+      "family": "DOCOR",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 79,
+      "family": "EMZART",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 80,
+      "family": "XED",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 81,
+      "family": "CEPROTRON",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 82,
+      "family": "SAPHLECOX",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 83,
+      "family": "EPOGEN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 84,
+      "family": "EXECORE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 85,
+      "family": "BENERVA PLUS",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 86,
+      "family": "CEFZOX",
+      "generic_candidate": "Ceftriaxone (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R10",
+          "source_page": 2,
+          "catalog_brand": "SITIXON / CEFZOX/HAIXONE",
+          "catalog_presentation": "Ceftriaxone (as Sodium) w/ Diluent 1g"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 87,
+      "family": "KZIDINE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 88,
+      "family": "LIFERZIN",
+      "generic_candidate": "Ampicillin (as sodium)",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R2",
+          "source_page": 2,
+          "catalog_brand": "GIOCILLIN/LIFERZIN/AMPI",
+          "catalog_presentation": "Ampicillin (as Sodium) 1g"
+        },
+        {
+          "source_id": "PL2026-P2-T2-R3",
+          "source_page": 2,
+          "catalog_brand": "ELCILIN / LIFERZIN",
+          "catalog_presentation": "Ampicillin (as Sodium) 250mg"
+        }
+      ],
+      "note": "Catalog evidence covers 250 mg and 1 g injectable variants. A worksheet 500 mg label needs its own check."
+    },
+    {
+      "rank": 89,
+      "family": "BENERVA FORTE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 90,
+      "family": "BERCEF",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 91,
+      "family": "EXEL",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 92,
+      "family": "ISORANE",
+      "generic_candidate": "Isoflurane",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P1-T1-R33",
+          "source_page": 1,
+          "catalog_brand": "ISORANE",
+          "catalog_presentation": "Isoflurane 100% 100ml"
+        }
+      ],
+      "note": "Use name and 100%/100 mL to locate regulator evidence. The catalog dosage-form column appears inconsistent with the worksheet; do not import that column."
+    },
+    {
+      "rank": 93,
+      "family": "AZCORE",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 94,
+      "family": "DEXAMAX",
+      "generic_candidate": "Dexamethasone",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R19",
+          "source_page": 2,
+          "catalog_brand": "DEXAMAX",
+          "catalog_presentation": "Dexamethasone 4mg/ml, 2ml"
+        }
+      ],
+      "note": null
+    },
+    {
+      "rank": 95,
+      "family": "KOVENT SF",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 96,
+      "family": "GLOVEDOL",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 97,
+      "family": "ERGON",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 98,
+      "family": "EROXIME",
+      "generic_candidate": "Cefuroxime (as sodium) for the 750 mg injectable presentation",
+      "evidence_status": "named_catalog_presentation_evidence",
+      "catalog_matches": [
+        {
+          "source_id": "PL2026-P2-T2-R14",
+          "source_page": 2,
+          "catalog_brand": "EROXIME",
+          "catalog_presentation": "Cefuroxime (as Sodium) w/o Diluent 750mg"
+        }
+      ],
+      "note": "Catalog only supports the 750 mg injectable. Worksheet also contains a 500 mg label; verify the oral presentation independently before a family-wide formulation claim."
+    },
+    {
+      "rank": 99,
+      "family": "ANEROCIN",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    },
+    {
+      "rank": 100,
+      "family": "DROXISUR",
+      "generic_candidate": null,
+      "evidence_status": "no_match_in_local_injectable_catalog",
+      "catalog_matches": [],
+      "note": null
+    }
+  ]
+}

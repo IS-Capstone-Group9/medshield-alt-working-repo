@@ -19,11 +19,26 @@ import { installMarginDriversPanel } from '@/services/api/margin-drivers-panel'
 import { installCatalogAreaPanels } from '@/services/api/catalog-area-panel'
 import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
+import { installQuarterlyRangePanel } from '@/services/api/quarterly-range-panel'
+import { installEarlyWarningPanel } from '@/services/api/early-warning-panel'
+import { installAreaClassificationPanel } from '@/services/api/area-classification-panel'
+import { installActiveIngredientPanel } from '@/services/api/active-ingredient-panel'
+import { installDecompositionPanel } from '@/services/api/decomposition-panel'
+import { installIngredientSegmentPanel } from '@/services/api/ingredient-segment-panel'
+import { installMonthEndEstimatePanel } from '@/services/api/month-end-estimate-panel'
+import { installSalesGrowthLayout } from '@/services/api/sales-growth-layout'
+import { installOverviewCompactCards } from '@/services/api/overview-compact-cards'
+import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
+import { installLocalCsvPreview } from '@/services/api/csv-view-helpers'
 import { installReadinessPanel } from '@/services/api/readiness-panel'
 import { installModelRegisterPanel } from '@/services/api/model-register-panel'
+import { installSarimaComparisonPanel } from '@/services/api/sarima-comparison-panel'
+import { installSeasonalNaivePanel } from '@/services/api/seasonal-naive-panel'
+import { installResearchOutcomesPanel } from '@/services/api/research-outcomes-panel'
+import { installHistoricalModelPanel } from '@/services/api/historical-model-panel'
 import { installAcceptanceSurveyPanel } from '@/services/api/acceptance-survey-panel'
 import { installManagementSummaryPanel } from '@/services/api/management-summary-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
@@ -35,6 +50,7 @@ import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
 import { installSalesOutputSections } from '@/services/api/sales-output-sections'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import Chart from 'chart.js/auto'
+import { chartAxisStandard } from '@/services/api/chart-axis-standard'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
 import {
   DASHBOARD_GLOBAL_HANDLERS,
@@ -51,8 +67,10 @@ import {
 import { hydrateSidebarAccountCard } from '@/lib/sidebar-account-card'
 import type { User } from '@/lib/auth-tokens'
 import { ApiRequestError, authenticatedJson } from '@/services/api/api-client'
+import { installProductPageLayout } from '@/services/api/product-page-layout'
 import { installOverviewSectorComparison } from '@/services/api/overview-sector-comparison'
 import { installAnalyticsOutputHub } from '@/services/api/analytics-output-hub'
+import { installOverviewFlatLayout } from '@/services/api/overview-flat-layout'
 
 export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | null) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -95,6 +113,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeCapstonePanels = () => {}
     let disposePlanningDrafts = () => {}
     let disposeSalesIntake = () => {}
+    let disposeCsvPreview = () => {}
     let disposeOperatingInputs = () => {}
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
@@ -156,6 +175,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     Chart.defaults.set('scale.ticks', { padding: 8, font: { size: 12 } })
     Chart.defaults.set('scale.grid', { color: '#e3ecf2' })
     Chart.defaults.set('plugins.legend', { position: 'top', align: 'end' })
+    if (!Chart.registry.plugins.get('medshieldAxisStandard')) Chart.register(chartAxisStandard)
 
     root.innerHTML = MEDSHIELD_MARKUP
     enhanceDashboardContent(root)
@@ -210,13 +230,13 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
         disposeSurgePrep = installSurgePreparednessPanel(root)
         {
-          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
+          const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installSarimaComparisonPanel(root), installSeasonalNaivePanel(root), installResearchOutcomesPanel(root), installHistoricalModelPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
           disposeCapstonePanels = () => disposers.forEach(dispose => dispose())
         }
         disposeHistorical = installHistoricalComparisonPanel(root)
@@ -232,10 +252,11 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         }
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)
+        disposeCsvPreview = installLocalCsvPreview(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
-        disposeAnalyticsOutputs = installAnalyticsOutputHub(root)
+        { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
 
         let sourceReady = false
         const markSourceReady = () => {
@@ -301,6 +322,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeUnitResearch()
       disposePlanningDrafts()
       disposeSalesIntake()
+      disposeCsvPreview()
       disposeOperatingInputs()
       disposeDiagnostics()
       disposeOverviewComparison()

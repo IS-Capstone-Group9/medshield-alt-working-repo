@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: hand-solvable confusion counts retain absent denominators and empty groups
+ok 1 - hand-solvable confusion counts retain absent denominators and empty groups
+  ---
+  duration_ms: 5.6231
+  ...
+# Subtest: actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+ok 2 - actual retained cases reconcile selected baseline, complete cohorts and unassessed challengers
+  ---
+  duration_ms: 136.6713
+  ...
+# Subtest: source version mismatch fails closed
+ok 3 - source version mismatch fails closed
+  ---
+  duration_ms: 27.3309
+  ...
+# Subtest: source source mismatch fails closed
+ok 4 - source source mismatch fails closed
+  ---
+  duration_ms: 20.5973
+  ...
+# Subtest: source approval mismatch fails closed
+ok 5 - source approval mismatch fails closed
+  ---
+  duration_ms: 20.2041
+  ...
+# Subtest: source receipt mismatch fails closed
+ok 6 - source receipt mismatch fails closed
+  ---
+  duration_ms: 19.7811
+  ...
+# Subtest: source catalog mismatch fails closed
+ok 7 - source catalog mismatch fails closed
+  ---
+  duration_ms: 17.1981
+  ...
+# Subtest: missing, duplicated or changed aggregate groups and altered payload reject
+ok 8 - missing, duplicated or changed aggregate groups and altered payload reject
+  ---
+  duration_ms: 306.4616
+  ...
+# Subtest: reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+ok 9 - reader gets one exact Gold candidate and validates both source queries; outage never substitutes
+  ---
+  duration_ms: 154.237
+  ...
+# Subtest: actual route denies unauthenticated access, rejects filters and masks provider failures
+ok 10 - actual route denies unauthenticated access, rejects filters and masks provider failures
+  ---
+  duration_ms: 781.1899
+  ...
+# Subtest: actual Product cleanup preserves marked research tables while removing illustrative tables
+not ok 11 - actual Product cleanup preserves marked research tables while removing illustrative tables
+  ---
+  duration_ms: 9.3425
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\abcResearch.test.ts:2:7503'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\Adrian\projects\medshield-dss-migration-20261030\backend\tests\abcResearch.test.ts:69:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+ok 12 - compiled frontend validates actual gateway, all 60 review scopes and both CSV types
+  ---
+  duration_ms: 2613.5426
+  ...
+# Subtest: frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+ok 13 - frontend rejects false metrics, identities, dates, unavailable-cohort zeros, selection and missing cases
+  ---
+  duration_ms: 1367.5751
+  ...
+# Subtest: fixed origin last value and means never consume held-out actuals
+ok 14 - fixed origin last value and means never consume held-out actuals
+  ---
+  duration_ms: 20.9935
+  ...
+# Subtest: seasonal naive recurs only to origin-known matching calendar months
+ok 15 - seasonal naive recurs only to origin-known matching calendar months
+  ---
+  duration_ms: 0.9745
+  ...
+# Subtest: common observations intersect exact keys, not minimum counts
+ok 16 - common observations intersect exact keys, not minimum counts
+  ---
+  duration_ms: 2.0706
+  ...
+# Subtest: metrics preserve signed returns and unavailable denominators
+ok 17 - metrics preserve signed returns and unavailable denominators
+  ---
+  duration_ms: 0.8283
+  ...
+# Subtest: Manila rollover and stale display use true lead; unsupported future stays unavailable
+ok 18 - Manila rollover and stale display use true lead; unsupported future stays unavailable
+  ---
+  duration_ms: 1.8878
+  ...
+# Subtest: bounded extraction handles more than 150 months and rejects truncation/duplicates
+ok 19 - bounded extraction handles more than 150 months and rejects truncation/duplicates
+  ---
+  duration_ms: 4.7475
+  ...
+# Subtest: Q4 review estimates use September observations, preserve actuals and keep published forecasts empty
+ok 20 - Q4 review estimates use September observations, preserve actuals and keep published forecasts empty
+  ---
+  duration_ms: 4.3136
+  ...
+# Subtest: review estimates retain missing and zero inputs and reject past or unsupported leads
+ok 21 - review estimates retain missing and zero inputs and reject past or unsupported leads
+  ---
+  duration_ms: 1.4371
+  ...
+# Subtest: original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+ok 22 - original Gold-bound research exposes all 21 models and 441 audit cases with no future projections
+  ---
+  duration_ms: 114.5402
+  ...
+# Subtest: mismatched version fails closed
+ok 23 - mismatched version fails closed
+  ---
+  duration_ms: 37.0303
+  ...
+# Subtest: mismatched source fails closed
+ok 24 - mismatched source fails closed
+  ---
+  duration_ms: 25.0087
+  ...
+# Subtest: mismatched approval fails closed
+ok 25 - mismatched approval fails closed
+  ---
+  duration_ms: 34.6656
+  ...
+# Subtest: mismatched receipt fails closed
+ok 26 - mismatched receipt fails closed
+  ---
+  duration_ms: 20.7055
+  ...
+# Subtest: mismatched category fails closed
+ok 27 - mismatched category fails closed
+  ---
+  duration_ms: 21.4402
+  ...
+# Subtest: changed Gold target history, missing month and saved payload reject without substitution
+ok 28 - changed Gold target history, missing month and saved payload reject without substitution
+  ---
+  duration_ms: 191.5346
+  ...
+# Subtest: reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+ok 29 - reader uses only named candidate/Gold reads and rejects missing, duplicate or altered candidate rows
+  ---
+  duration_ms: 90.5549
+  ...
+# Subtest: combined Financial scope never brings contracts into the research population
+ok 30 - combined Financial scope never brings contracts into the research population
+  ---
+  duration_ms: 68.4394
+  ...
+# Subtest: current-source selector chooses original reader only for the active original adapter
+ok 31 - current-source selector chooses original reader only for the active original adapter
+  ---
+  duration_ms: 179.6655
+  ...
+# Subtest: actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+ok 32 - actual route enforces auth, fixed scope, source-matched response and safe 503 on source failure
+  ---
+  duration_ms: 687.34
+  ...
+# Subtest: board reconciles retained regional finances and keeps unsupported domains unavailable
+ok 33 - board reconciles retained regional finances and keeps unsupported domains unavailable
+  ---
+  duration_ms: 18.079
+  ...
+# Subtest: board requires identical source and propagates source failures without fallback
+ok 34 - board requires identical source and propagates source failures without fallback
+  ---
+  duration_ms: 27.6659
+  ...
+# Subtest: actual decision board route authenticates, rejects filters and hides upstream detail
+ok 35 - actual decision board route authenticates, rejects filters and hides upstream detail
+  ---
+  duration_ms: 396.0154
+  ...
+# Subtest: priority SQL is read-only, version-pinned and uses only confirmed delivery labels
+ok 36 - priority SQL is read-only, version-pinned and uses only confirmed delivery labels
+  ---
+  duration_ms: 38.7523
+  ...
+# Subtest: signed offsets reconcile; missing regional/product periods remain unavailable
+ok 37 - signed offsets reconcile; missing regional/product periods remain unavailable
+  ---
+  duration_ms: 31.6751
+  ...
+# Subtest: partial, duplicate, wrong-scope, changed-source and unreconciled data fail closed
+ok 38 - partial, duplicate, wrong-scope, changed-source and unreconciled data fail closed
+  ---
+  duration_ms: 257.4774
+  ...
+# Subtest: actual board/frontend/CSV retain validated priority and reject inconsistent metadata
+ok 39 - actual board/frontend/CSV retain validated priority and reject inconsistent metadata
+  ---
+  duration_ms: 39.6178
+  ...
+# Subtest: optional product-query failure leaves domain unavailable; required source failures propagate
+ok 40 - optional product-query failure leaves domain unavailable; required source failures propagate
+  ---
+  duration_ms: 15.0923
+  ...
+# Subtest: actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+ok 41 - actual tournament reconciles 1980 points, 198 groups, lead-specific selection and unavailable recipes
+  ---
+  duration_ms: 252.8012
+  ...
+# Subtest: rejects changed dataset before returning research
+ok 42 - rejects changed dataset before returning research
+  ---
+  duration_ms: 43.9687
+  ...
+# Subtest: rejects changed version before returning research
+ok 43 - rejects changed version before returning research
+  ---
+  duration_ms: 39.1665
+  ...
+# Subtest: rejects changed receipt before returning research
+ok 44 - rejects changed receipt before returning research
+  ---
+  duration_ms: 28.7695
+  ...
+# Subtest: rejects changed approval before returning research
+ok 45 - rejects changed approval before returning research
+  ---
+  duration_ms: 29.144
+  ...
+# Subtest: rejects changed product before returning research
+ok 46 - rejects changed product before returning research
+  ---
+  duration_ms: 31.7221
+  ...
+# Subtest: rejects changed policy before returning research
+ok 47 - rejects changed policy before returning research
+  ---
+  duration_ms: 27.8897
+  ...
+# Subtest: changed monthly inputs, incomplete months, duplicate months and altered payload reject
+ok 48 - changed monthly inputs, incomplete months, duplicate months and altered payload reject
+  ---
+  duration_ms: 93.8992
+  ...
+# Subtest: reader accepts only one immutable Gold candidate and propagates unavailable sources
+ok 49 - reader accepts only one immutable Gold candidate and propagates unavailable sources
+  ---
+  duration_ms: 226.3919
+  ...
+# Subtest: actual authenticated route rejects all filters and returns safe source failure
+ok 50 - actual authenticated route rejects all filters and returns safe source failure
+  ---
+  duration_ms: 864.5359
+  ...
+# Subtest: compiled actual frontend validates gateway response and exports every stage/model/lead
+ok 51 - compiled actual frontend validates gateway response and exports every stage/model/lead
+  ---
+  duration_ms: 5657.5664
+  ...
+# Subtest: frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+ok 52 - frontend rejects score, selection, calendar, missing/duplicate cases, approval and source inconsistencies
+  ---
+  duration_ms: 2585.4294
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 51
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14086.6471
+

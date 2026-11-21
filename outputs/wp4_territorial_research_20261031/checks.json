@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "services.tests.test_territorial_forecast",
+        "services.tests.test_sales_external_tournament",
+        "services.tests.test_predictive_sales_external_metrics",
+        "services.tests.test_unit_gold_extraction",
+        "services.tests.test_unit_prospective_issue",
+        "-v"
+      ],
+      "started_at": "2026-10-31T00:36:37.949355+08:00",
+      "finished_at": "2026-10-31T00:36:55.496095+08:00",
+      "exit_code": 0,
+      "log": "python-tests.txt"
+    },
+    {
+      "command": [
+        "node",
+        "backend/node_modules/typescript/bin/tsc",
+        "-p",
+        "backend/tsconfig.scripts.json"
+      ],
+      "started_at": "2026-10-31T00:36:37.949452+08:00",
+      "finished_at": "2026-10-31T00:36:50.946762+08:00",
+      "exit_code": 0,
+      "log": "script-types.txt"
+    }
+  ],
+  "code_sha256": {
+    "backend/scripts/capture-territorial-forecast-source.ts": "170fbea1ce20aba7286d05e548c7b9a7156e2627ab97fe6dd4ff522650ac5c70",
+    "services/analytics_service/territorial_forecast.py": "412bfc785bbc6967bd716f3a99169cfa0c3d1cf594eca914ca77b767807e6fbf",
+    "services/analytics_service/jobs/run_territorial_forecast.py": "0e8c6f15a618c9533995ac066726a4e847db2431918a7e0db666413830809cd6",
+    "services/tests/test_territorial_forecast.py": "13518996e25d1956f089f3b3aa7e84024b36f8f2af9eb85461f8af3328aa89b4"
+  }
+}

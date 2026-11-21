@@ -1,0 +1,18 @@
+{
+  "recovery_and_arithmetic": "PASS",
+  "manifest_files": 69,
+  "restored_files": 62,
+  "clauses": 33,
+  "points": 12.5,
+  "maximum": 33,
+  "percentage": 37.9,
+  "historical_bound_files": 45,
+  "historical_hash_matches": 42,
+  "historical_hash_drift": [
+    "backend/src/weightedPlanning.ts",
+    "databricks_updated_2/README.md",
+    "frontend/services/api/prescriptive-planning-runtime.ts"
+  ],
+  "current_runtime_certified": false,
+  "new_tests_or_acceptance_claimed": false
+}

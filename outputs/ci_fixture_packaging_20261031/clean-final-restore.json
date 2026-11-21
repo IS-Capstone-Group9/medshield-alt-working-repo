@@ -1,0 +1,8 @@
+{
+  "status": "PASS_RETAINED_TEST_FIXTURES",
+  "files": 58,
+  "restored": 0,
+  "unchanged": 58,
+  "bytes": 59433773,
+  "purpose": "offline_regression_only"
+}

@@ -1,0 +1,1 @@
+{"status":"not_performed","action":"Remove isolated caches, dependency junctions and copied public config after stopping owned dev servers","reason":"Automatic approval review rejected the command: blocked by policy","recovery":"No alternate deletion mechanism used; retain local scratch and document it. No original service or workspace file was removed."}

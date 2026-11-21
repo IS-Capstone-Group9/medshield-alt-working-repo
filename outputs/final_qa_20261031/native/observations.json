@@ -1,0 +1,104 @@
+[
+  {
+    "name": "unavailable-Quezon",
+    "time": "2026-10-31T01:22:10.017Z",
+    "ack": false,
+    "exportDisabled": true,
+    "options": [
+      {
+        "disabled": false,
+        "selected": false,
+        "text": "All within selected cluster",
+        "value": "all"
+      },
+      {
+        "disabled": true,
+        "selected": true,
+        "text": "Quezon — unavailable in current source",
+        "value": "Quezon"
+      }
+    ],
+    "result": "",
+    "rows": 0,
+    "scope": "All · Quezon · historical net sales in ₱ · Unavailable to Unavailable. Scenario inputs are separate from the observed source values.",
+    "territory": "Quezon",
+    "viewport": {
+      "documentWidth": 803,
+      "height": 1012,
+      "scrollWidth": 803,
+      "width": 826
+    }
+  },
+  {
+    "name": "explicit-All",
+    "time": "2026-10-31T01:22:20.502Z",
+    "ack": false,
+    "exportDisabled": true,
+    "options": [
+      {
+        "disabled": false,
+        "selected": true,
+        "text": "All within selected cluster",
+        "value": "all"
+      }
+    ],
+    "result": "",
+    "rows": 5,
+    "scope": "All · all · historical net sales in ₱ · 2025-10 to 2026-09. Scenario inputs are separate from the observed source values.",
+    "territory": "all",
+    "viewport": {
+      "documentWidth": 803,
+      "height": 1012,
+      "scrollWidth": 803,
+      "width": 826
+    }
+  },
+  {
+    "name": "complete-import",
+    "time": "2026-10-31T01:22:43.921Z",
+    "ack": false,
+    "exportDisabled": true,
+    "options": [
+      {
+        "disabled": false,
+        "selected": true,
+        "text": "All within selected cluster",
+        "value": "all"
+      }
+    ],
+    "result": "Inputs changed. Calculate the scenario again to refresh allocations.",
+    "rows": 5,
+    "scope": "All · all · historical net sales in ₱ · 2025-10 to 2026-09. Scenario inputs are separate from the observed source values.",
+    "territory": "all",
+    "viewport": {
+      "documentWidth": 803,
+      "height": 1012,
+      "scrollWidth": 803,
+      "width": 826
+    }
+  },
+  {
+    "name": "weighted-cap6-solved",
+    "time": "2026-10-31T01:23:04.498Z",
+    "ack": true,
+    "exportDisabled": true,
+    "options": [
+      {
+        "disabled": false,
+        "selected": true,
+        "text": "All within selected cluster",
+        "value": "all"
+      }
+    ],
+    "result": "Enter all EOQ/ROP inputs before adding shelf-life or input references",
+    "rows": 5,
+    "scope": "All · all · historical net sales in ₱ · 2025-10 to 2026-09. Scenario inputs are separate from the observed source values.",
+    "territory": "all",
+    "viewport": {
+      "documentWidth": 803,
+      "height": 1012,
+      "scrollWidth": 803,
+      "width": 826
+    }
+  }
+]

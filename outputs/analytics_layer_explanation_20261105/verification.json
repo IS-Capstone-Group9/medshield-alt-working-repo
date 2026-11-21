@@ -1,0 +1,161 @@
+{
+  "status": "PASS_DOCUMENTATION_AND_RETAINED_EVIDENCE",
+  "checked_at": "2026-11-05T10:48:00.164506+08:00",
+  "primary_role": "Technical Writer",
+  "review_mode": "self-review",
+  "checks": 569,
+  "local_links_checked": 28,
+  "layers": 4,
+  "proposed_objectives": 5,
+  "score_rows": 551,
+  "application_files_unchanged": 426,
+  "current_browser_execution": false,
+  "new_source_queries": 0,
+  "new_model_fits": 0,
+  "accuracy_improvement_demonstrated": false,
+  "client_acceptance": "DEFERRED",
+  "manuscript_revision": "DEFERRED",
+  "references": [
+    {
+      "scope": "company_PHP",
+      "lead": 1,
+      "model": "mean_6",
+      "wape": [
+        "71.66%",
+        "58.23%",
+        "56.53%"
+      ],
+      "case_counts": [
+        19,
+        7,
+        4
+      ]
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 3,
+      "model": "mean_3",
+      "wape": [
+        "68.41%",
+        "45.46%",
+        "36.41%"
+      ],
+      "case_counts": [
+        19,
+        7,
+        4
+      ]
+    },
+    {
+      "scope": "company_PHP",
+      "lead": 6,
+      "model": "mean_6",
+      "wape": [
+        "96.55%",
+        "58.16%",
+        "56.79%"
+      ],
+      "case_counts": [
+        19,
+        7,
+        4
+      ]
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 1,
+      "model": "mean_6",
+      "wape": [
+        "22.19%",
+        "17.40%",
+        "26.14%"
+      ],
+      "case_counts": [
+        19,
+        7,
+        4
+      ]
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 3,
+      "model": "mean_6",
+      "wape": [
+        "21.43%",
+        "7.30%",
+        "58.56%"
+      ],
+      "case_counts": [
+        19,
+        7,
+        4
+      ]
+    },
+    {
+      "scope": "CALABARZON_PHP",
+      "lead": 6,
+      "model": "mean_3",
+      "wape": [
+        "20.98%",
+        "18.82%",
+        "58.51%"
+      ],
+      "case_counts": [
+        19,
+        7,
+        4
+      ]
+    }
+  ],
+  "changed_paths": [
+    "docs/MODEL_EXPLAINER.md",
+    "docs/ANALYTICS_TAB_OUTPUTS.md",
+    "docs/DOCUMENTATION_INDEX.md"
+  ],
+  "prior_qa": "Inherited 5 November execution; current application snapshot matches",
+  "source_hashes": {
+    "docs/ANALYTICS_EVIDENCE_MATRIX.md": "3b3c52dc931713e1825e7df7f212e82e3e5e070013b1aaffbd3241377a581fb8",
+    "docs/ANALYTICS_TAB_OUTPUTS.md": "324a1b83e84987f5d9026a67ca657e4ab15dbf78b799ca88467d8fae2b32e867",
+    "docs/chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md": "76afd8c79e3a6aee51c88bc7cc9f527ccd02655e3989a79bb21dd8611d7d01fa",
+    "docs/CLIENT_ACCEPTANCE_WALKTHROUGH.md": "7ef83f64d7c5ea40ef5d6efcd1ff6be4e05eafe44b3e3048548f9dfe54301762",
+    "docs/CURRENT_STATE.md": "01d99fd17f6c08a81823c7c9712dfed5d8c874c77e66556771b20e4def65817d",
+    "docs/DOCUMENTATION_INDEX.md": "105eda6d0decbe9dfcbbcbd8f619281be70fbe667c68b4a711cae5e18e254a90",
+    "docs/MODEL_EXPLAINER.md": "1393226d8e82fbf6faeeae87ad93b954595b1f6888005e02a9467656dedad5d4",
+    "docs/PREDICTIVE_OPERATIONS.md": "e2339cdf7c523a6e5a96ae040e412a0f089137e83b42c35f57b6155f489361a1",
+    "frontend/e2e/analytics-output-hub.spec.ts": "6efd7ffc7fa484ead66215f361d7fa7153559c909db7163c8f25f21e54f9bac9",
+    "frontend/hooks/use-dashboard-runtime.ts": "870b49161ea35ae512dce4168a2f923a2daf4bf460498f4782d074293010982f",
+    "frontend/services/api/analytics-output-hub.ts": "59cc64c30f19973a2f77795921ad495d6f63fa3e874ca57aa079d6b478712ebd",
+    "outputs/analytics_layer_explanation_20261105/plan.json": "4deb3d78dc2caeb6a553ea372c3479b6895e08dd397c1cf46dd5ff011366ec8a",
+    "outputs/analytics_layer_explanation_20261105/verify.py": "e4848ae59f546924c5181af952bbf5de204e8b793d133397e22b2f1f8c168694",
+    "outputs/client_model_evidence_20261102/abc/README.md": "a8566db511955f1dc5ce90deb64b40f5986ca1fa6e21e716904df14179c6b0ea",
+    "outputs/client_model_evidence_20261102/company/README.md": "0b7c7c046bb9c686ae8df2a54066316da64624fdc0f5410a10b1d934800656ad",
+    "outputs/client_model_evidence_20261102/README.md": "0567565bb3a6700b659d7e3c15b44847ce6086486de5427d4e75b00db99c7f83",
+    "outputs/client_model_evidence_20261102/unit/README.md": "edbea935e6b91bf15a67ea16ce007bf3fa2388c7a97d890c61a585ce9bf1b84e",
+    "outputs/current_integration_20261105/final/source-after.json": "62f68e374ebd20c245c1b6ceb8018657da7fc553fdbeffd19a5319ea561d9147",
+    "outputs/current_integration_20261105/final/source-area.json": "6ea864f2d24aefb399b75a817011d8ca05ce795d9e65d45756e00013aec249ab",
+    "outputs/current_integration_20261105/README.md": "8c5fba17b1cd18935c5f18458e080b1aa2149172fd75ba23069cd23f054aae81",
+    "outputs/current_integration_20261105/verification.json": "046e7d6e880a81ab543d9563d51372384263529b96d92e132e82cb5093e3979f",
+    "outputs/delivery_area_20261102/actual-response.json": "de86cedf3f030564e61979aae2fb57a442ee4eda30bcf8591689a00e1643bab1",
+    "outputs/delivery_area_20261102/independent-checks.json": "f9916663f48028afd1892a634e5a5f4b7eab061ca3d8450d9a6423b45d5ae671",
+    "outputs/live_dashboard_acceptance_20261102/README.md": "a34a8c2c042d0e73c1410f0c799bc83048e9be68e6f577aa714dcb060458b399",
+    "outputs/model_error_comparison_20261105/cases.json": "1f030f785b21416d48c21c0b74a71e0d80675696ecdc135cad637f9fdfbbea58",
+    "outputs/model_error_comparison_20261105/development-gates.json": "868948d405c4bc31dfc7b55c216fd54612f82d98ba5934101d7796283956e7ec",
+    "outputs/model_error_comparison_20261105/model-metrics.csv": "cc7922da81000c0216a6b13cb504e4a62c1257b79b2fcf0e1d9e518670de4522",
+    "outputs/model_error_comparison_20261105/README.md": "736e0be3a3538f92f70134e9540bc0ea8f5ee68b6a35c99c9e6c251099761cba",
+    "outputs/model_error_comparison_20261105/registration.json": "432476002e3ece0d28bbf3cbdd1572ec713b5b51a0f03f33936f3dcabdb5b9fb",
+    "outputs/model_error_comparison_20261105/started.json": "af8c1219121b3727ede78406dfbadeaa59384c98b12280c6729599a0a89b2499",
+    "outputs/model_error_comparison_20261105/summary.json": "b8337cb5a34c8160634ffdcaa13361cad522438a585d7a76775c0a151c571a93",
+    "outputs/model_error_comparison_20261105/tests.log": "fa38216e40f42c7e94f900588d492fe6961da1e4c31e903d063fff792a044ebd",
+    "outputs/model_error_comparison_20261105/verification.json": "aa69f80665bb4a1e52f84790f08208296e4509726a0b0e8f3f7acec835a81ea2",
+    "outputs/so2_closeout_20261102/predictions.json": "0068622e7e10471e3a64e6177fecf7fb722d6dc115646de701abf9121145475f",
+    "outputs/so2_closeout_20261102/README.md": "f702bea32682ea4b7233296dccb1bc65dbade2b3f9864ca3992137abc05e1398",
+    "outputs/so2_closeout_20261102/results.json": "778766191a15929d98c3f04adebc0c61c0cfe55ef1b710b14a916d38446b953b",
+    "outputs/so2_closeout_20261102/verification.json": "5a89aa9fdc09b8c70314ec01bd5bef337a6838deca1147a92ac6c43473860a94",
+    "outputs/so3_calendar_exposure_20261105/README.md": "0a5f2aca28e103326cfcca72f643945e706337317c3bd82b68f0d86c1d63d7cd",
+    "outputs/so3_calendar_exposure_20261105/results.json": "9f7c45e4a8dc46f3250fea307dceaa9e00d6bbbb685df58b99ce13262d067598",
+    "outputs/system_first_20261102/filters/source-reconciliation.json": "7c1ce57140bdf4674af9438e10db9b31387947b1e00b90b2c38ab514f1c2aff7",
+    "outputs/system_first_20261102/planning/casebook.json": "b7bfa04353cf31038d86af76195b603147a354ee5dcbeb650349583ec3b3c6d5",
+    "outputs/system_first_20261102/planning/README.md": "a4ffe49023de8485932dfc5a82fc0e98161c0d5c6aabb1cdef2885ab6b2d03fe",
+    "outputs/tab_analytics_and_paper_20261102/README.md": "d05eeb00d0a6f0b193af9035c7d9433534f471e6d75a3e55fd2f8d9c9e28ac7d"
+  }
+}

@@ -1,0 +1,11 @@
+# Continued FINAL QA — 31 October 2026
+Accountable QA Engineer; supporting frontend engineering and documentation performed sequentially, self-review. Reuse current previously read frontend/testing/coding/stack/security/analytics/UI/architecture and computer-use guidance. Fresh worker/execution/QA/testing and affected status reviewed. No new dependency, backend/schema/source/model/auth/role changes. Existing dirty work, chapters, originalItemizedSource test and original workspace preserved. Existing migration dev services left running; no build/commit/push/publication/deployment or CORS change. Previous scratch cleanup rejection remains respected, no deletion retry.
+
+Acceptance / ordered execution:
+1. Establish observed versus expected request lifecycle. An input/scope change or teardown must cancel owned Planning/regional requests and prevent stale result/export restoration. Optional API signal support preserves existing authentication/error contracts. No cross-panel/global abort registry.
+2. Add focused regression using actual compiled client and real loopback HTTP fetch/abort, plus production Planning events and regional installer scope/disposal. Include cancellation during authentication, after response headers, successful recovery and uncancellable stale-response suppression.
+3. Fix scoped lifetime defects, run affected renderer/lifecycle/contracts plus types/lint. Bind commands/time/source hashes and preserve initial failures.
+4. Complete settled native desktop/tablet/phone checks for available panels and details/tables/charts/download controls. Observe actual CSS geometry; screenshots do not override DOM measurements. Keep assistive-technology and inaccessible role/hosted gates explicit.
+5. Update canonical guidance, evidence and new supplied project-memory checkpoint. Never count inherited checks as new execution or infer FINAL QA completion with required gates open.
+
+Example: changing Planning assumptions while solve is pending aborts the owned HTTP operation, clears its result/export, and permits a new solve; a late stale response still cannot repopulate it. Edge: abort while awaiting auth headers prevents an HTTP send. Regional source change aborts old review without falling back to previous data.

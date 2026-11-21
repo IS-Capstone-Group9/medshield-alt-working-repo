@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SCOPED_EVIDENCE_INTEGRITY",
+  "at": "2026-10-31T10:58:58.701988+08:00",
+  "native_expected_pages": 27,
+  "extra_settled_phone_ledger": 1,
+  "final_production_hashes_match": true,
+  "protected_files_unchanged": 16,
+  "new_packet_links_resolve": true,
+  "final_qa_complete": false,
+  "final_memory_record_status": "recorded",
+  "temporary_native_tab_closed": true,
+  "final_native_state": {
+    "page": "overview",
+    "source": "ready",
+    "style_owners": 1,
+    "filled_scenario_inputs": 0,
+    "acknowledged": false,
+    "scenario_export_disabled": true
+  },
+  "service_http_status": {
+    "frontend": 200,
+    "gateway_api_health": 200
+  },
+  "health_limit": "Health does not establish analytical availability."
+}

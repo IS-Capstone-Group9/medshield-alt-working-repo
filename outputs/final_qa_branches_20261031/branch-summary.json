@@ -1,0 +1,180 @@
+{
+  "status": "PASS_SCOPED_KEYBOARD_BRANCHES",
+  "scope": "Latest loaded native visible/nested summary records for nine desktop pages and seven analytical subviews at the per-case recorded desktop dimensions; not every option/device or spoken announcement.",
+  "cases": [
+    {
+      "scope": "overview",
+      "source_record_index": 0,
+      "branch_count": 11,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "products",
+      "source_record_index": 2,
+      "branch_count": 34,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "territory",
+      "source_record_index": 16,
+      "branch_count": 5,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "forecast",
+      "source_record_index": 4,
+      "branch_count": 24,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "inventory",
+      "source_record_index": 17,
+      "branch_count": 14,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1102,
+      "height": 1012,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Sales Trend",
+      "source_record_index": 6,
+      "branch_count": 5,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Growth",
+      "source_record_index": 7,
+      "branch_count": 6,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Quantities",
+      "source_record_index": 8,
+      "branch_count": 5,
+      "expected_disabled": [
+        "Product: Unavailable"
+      ],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Seasonality",
+      "source_record_index": 9,
+      "branch_count": 5,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Disease & weather",
+      "source_record_index": 10,
+      "branch_count": 4,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Change investigation",
+      "source_record_index": 11,
+      "branch_count": 2,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "revenue / Territory baseline",
+      "source_record_index": 12,
+      "branch_count": 12,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "data",
+      "source_record_index": 13,
+      "branch_count": 1,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "sales-data",
+      "source_record_index": 18,
+      "branch_count": 1,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1102,
+      "height": 1012,
+      "document_overflow": false,
+      "pending_statuses": []
+    },
+    {
+      "scope": "weather-validation",
+      "source_record_index": 15,
+      "branch_count": 1,
+      "expected_disabled": [],
+      "failures": [],
+      "width": 1706,
+      "height": 960,
+      "document_overflow": false,
+      "pending_statuses": []
+    }
+  ],
+  "total_controls": 130,
+  "expected_disabled_controls": 1,
+  "enabled_open_close_cases": 129,
+  "analytical_tab_key_transitions": 11,
+  "planning_blank_source_bound_inputs": 90,
+  "raw_records_retained": 19,
+  "numeric_source_acceptance": false
+}

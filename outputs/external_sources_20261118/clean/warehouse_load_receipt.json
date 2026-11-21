@@ -1,0 +1,37 @@
+{
+  "loaded_at": "2026-11-18T11:16:02.977Z",
+  "tables": {
+    "workspace.medshield_warehouse.ext_rsi_v1_monthly": {
+      "rows": 2480,
+      "expected_rows": 2480,
+      "sum_column": "rain_mm",
+      "sum": 590317.68,
+      "expected_sum": 590317.68,
+      "pass": true
+    },
+    "workspace.medshield_warehouse.ext_era5_rain_monthly": {
+      "rows": 2480,
+      "expected_rows": 2480,
+      "sum_column": "rain_mm",
+      "sum": 510344.3,
+      "expected_sum": 510344.3,
+      "pass": true
+    },
+    "workspace.medshield_warehouse.ext_enso_oni_monthly": {
+      "rows": 921,
+      "expected_rows": 921,
+      "sum_column": "oni_anomaly_c",
+      "sum": 21.76,
+      "expected_sum": 21.76,
+      "pass": true
+    },
+    "workspace.medshield_warehouse.ext_psa_cpi_health_monthly": {
+      "rows": 1152,
+      "expected_rows": 1152,
+      "sum_column": "cpi_2018_100",
+      "sum": 129775.65,
+      "expected_sum": 129775.65,
+      "pass": true
+    }
+  }
+}

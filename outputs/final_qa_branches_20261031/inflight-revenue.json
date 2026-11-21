@@ -1,0 +1,158 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "How these metrics are calculated"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "About this sales view"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Compare regional totals and export data"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 3,
+      "open": true,
+      "outline": "auto",
+      "tables": 2
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "What do the June 2026 records show?"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Exact monthly values and missing periods"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Delivery labels, source and limitations"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Explore historical patterns · research detail"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 2,
+      "open": true,
+      "outline": "auto",
+      "tables": 2
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Exact fitted components and limitations"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Company and recorded-area detail"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 8,
+      "open": true,
+      "outline": "auto",
+      "tables": 5
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Monthly values and source coverage"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Exact monthly sums of daily components"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Source identity, scope and interpretation"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  }
+]

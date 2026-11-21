@@ -1,0 +1,7 @@
+{
+  "comparator": "mean_6",
+  "passed": {
+    "calendar_day_rate6": false,
+    "weekday_rate6": false
+  }
+}

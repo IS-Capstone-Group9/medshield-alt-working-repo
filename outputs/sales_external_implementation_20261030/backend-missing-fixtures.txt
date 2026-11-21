@@ -1,0 +1,148 @@
+TAP version 13
+# node:fs:442
+#     return binding.readFileUtf8(path, stringToFlags(options.flag));
+#                    ^
+# Error: ENOENT: no such file or directory, open 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\so1_regional_connection_20261027\\source.json'
+#     at readFileSync (node:fs:442:20)
+#     at assert (C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalSalesReview.test.ts:8:25)
+#     at Object.<anonymous> (C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalSalesReview.test.ts:56:2)
+#     at Module._compile (node:internal/modules/cjs/loader:1554:14)
+#     at Object.transformer (C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\node_modules\\tsx\\dist\\register-BOkp8V6j.cjs:9:3176)
+#     at Module.load (node:internal/modules/cjs/loader:1289:32)
+#     at Function._load (node:internal/modules/cjs/loader:1108:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+#     at cjsLoader (node:internal/modules/esm/translators:262:5) {
+#   errno: -4058,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: 'C:\\\\Users\\\\Adrian\\\\projects\\\\medshield-dss-migration-20261030\\\\outputs\\\\so1_regional_connection_20261027\\\\source.json'
+# }
+# Node.js v22.14.0
+# Subtest: tests\\regionalSalesReview.test.ts
+not ok 1 - tests\\regionalSalesReview.test.ts
+  ---
+  duration_ms: 1970.2986
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalSalesReview.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:fs:442
+#     return binding.readFileUtf8(path, stringToFlags(options.flag));
+#                    ^
+# Error: ENOENT: no such file or directory, open 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\so1_regional_stl_20261028\\analysis.json'
+#     at readFileSync (node:fs:442:20)
+#     at assert (C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalStlReview.test.ts:8:61)
+#     at Object.<anonymous> (C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalStlReview.test.ts:44:2)
+#     at Module._compile (node:internal/modules/cjs/loader:1554:14)
+#     at Object.transformer (C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\node_modules\\tsx\\dist\\register-BOkp8V6j.cjs:9:3176)
+#     at Module.load (node:internal/modules/cjs/loader:1289:32)
+#     at Function._load (node:internal/modules/cjs/loader:1108:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)
+#     at cjsLoader (node:internal/modules/esm/translators:262:5) {
+#   errno: -4058,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: 'C:\\\\Users\\\\Adrian\\\\projects\\\\medshield-dss-migration-20261030\\\\outputs\\\\so1_regional_stl_20261028\\\\analysis.json'
+# }
+# Node.js v22.14.0
+# Subtest: tests\\regionalStlReview.test.ts
+not ok 2 - tests\\regionalStlReview.test.ts
+  ---
+  duration_ms: 1854.0775
+  location: 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\backend\\tests\\regionalStlReview.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+    # Subtest: identity outages fail closed with a distinct 503 code after bounded retries
+    ok 1 - identity outages fail closed with a distinct 503 code after bounded retries
+      ---
+      duration_ms: 1614.3501
+      ...
+    # Subtest: two transient resets recover through actual authentication middleware
+    ok 2 - two transient resets recover through actual authentication middleware
+      ---
+      duration_ms: 767.7274
+      ...
+    # Subtest: absent: all protected routes reject before service side effects
+    ok 3 - absent: all protected routes reject before service side effects
+      ---
+      duration_ms: 104.2438
+      ...
+    # Subtest: invalid: all protected routes reject before service side effects
+    ok 4 - invalid: all protected routes reject before service side effects
+      ---
+      duration_ms: 60.9594
+      ...
+    # Subtest: unlinked: all protected routes reject before service side effects
+    ok 5 - unlinked: all protected routes reject before service side effects
+      ---
+      duration_ms: 71.9436
+      ...
+    # Subtest: inactive: all protected routes reject before service side effects
+    ok 6 - inactive: all protected routes reject before service side effects
+      ---
+      duration_ms: 53.4336
+      ...
+    # Subtest: reset: all protected routes reject before service side effects
+    ok 7 - reset: all protected routes reject before service side effects
+      ---
+      duration_ms: 44.9014
+      ...
+    # Subtest: admin: source boundaries, privileged operations, audit and disabled upload
+    ok 8 - admin: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 55.2179
+      ...
+    # Subtest: manager: source boundaries, privileged operations, audit and disabled upload
+    ok 9 - manager: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 52.192
+      ...
+    # Subtest: analyst: source boundaries, privileged operations, audit and disabled upload
+    ok 10 - analyst: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 52.489
+      ...
+    # Subtest: viewer: source boundaries, privileged operations, audit and disabled upload
+    ok 11 - viewer: source boundaries, privileged operations, audit and disabled upload
+      ---
+      duration_ms: 60.2538
+      ...
+    # Subtest: metadata admin claim cannot elevate linked viewer role
+    ok 12 - metadata admin claim cannot elevate linked viewer role
+      ---
+      duration_ms: 11.0781
+      ...
+    # Subtest: reset-exception endpoints still reject invalid and unlinked sessions
+    ok 13 - reset-exception endpoints still reject invalid and unlinked sessions
+      ---
+      duration_ms: 54.0037
+      ...
+    # Subtest: reset session can inspect itself and reach reset validation, then logout
+    ok 14 - reset session can inspect itself and reach reset validation, then logout
+      ---
+      duration_ms: 44.4094
+      ...
+    1..14
+ok 3 - selected Supabase-mode actual gateway enforces linked-role and restricted-session matrix
+  ---
+  duration_ms: 4881.0847
+  ...
+1..3
+# tests 17
+# suites 0
+# pass 15
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9359.4851

@@ -1,0 +1,24 @@
+{
+  "time": "2026-10-31T13:40:42.389288+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "hashes": {
+    "services/analytics_service/company_php_forward.py": "df0471347f3024df9e542f818764deb501c009a0aa8cf39856c02a68467ae4ab",
+    "services/tests/test_company_php_forward.py": "10bda76a756c03c8f74c7d86344e7c369e7ab38ae7ed60474a810c714ddea3d7",
+    "outputs/company_php_forward_20261031/protocol.json": "83af282e6b4d95ad9a767efd2d36a272dbe01882868c1a646285fc86349376a6",
+    "docs/chapters/MedShield_Chapters_1_3_Alignment_20261029.md": "39245f578b34a4f126ac7ca5e60c64a69e80226107a3607b4baf88732aa2e133",
+    "docs/chapters/MedShield_Chapters_1_to_5_Complete_Input_Guide_20261030.docx": "956dc8510f9f1838758ccd63293ad9c94eadbdf23584076bd96fea2099486515",
+    "docs/chapters/MedShield_Chapters_1_to_5_Complete_Input_Guide_20261030.md": "488970f7c018a0eba7ec142629b0673dcdfdd885b71c974825efe44319eae8b3",
+    "docs/chapters/MedShield_Chapters_1_to_5_Complete_Input_Guide_20261030.pdf": "5a66729defd8a6fb70d446bf702567af3eebd7a47c96bc96c35a69d44668f0d9",
+    "docs/chapters/MedShield_Chapter_4_5_Revised_20261016.md": "7a69df6829dd13aff6caf248f1d1cd493f1722baa758d3c447070d2609dfcc8c",
+    "docs/chapters/MedShield_Chapter_4_System_Implementation_Results_and_Discussion.docx": "a1723f0110cd4299e50143bfdd8650ee8889228eac93262f9230ffae923a0492",
+    "docs/chapters/MedShield_CP2_PDF_Chapter_4_5_Alignment_20261030.docx": "70d69883ff79845a091e4c816e990cd4e3e807946a89605a467e8bdfa769397d",
+    "docs/chapters/MedShield_CP2_PDF_Chapter_4_5_Alignment_20261030.md": "356b2eb457449a3481f59da344525915cf8bc785148886ebad8c60c2911657ef",
+    "docs/chapters/MedShield_CP2_PDF_Chapter_4_5_Alignment_20261030.pdf": "0040cb2a27b9a6a41fd0c9828fee8f98f4c8b7a67126b0090f0945ef7e8eb049",
+    "docs/chapters/MedShield_Figure_Evaluation_Alignment_20261029.md": "9c825775078fd3c4792de993ff2d2b23f04c988df8675a6463cd79d3db39a966",
+    "docs/chapters/MedShield_Predictive_Chapter_4_5_Research_Draft_20261010.docx": "eb92d197c4aae0df879db21f3bf2cedd40aebc05d9076cc0daf14636a2c3dcb3",
+    "docs/chapters/MedShield_Predictive_Chapter_4_5_Research_Draft_20261010.md": "1d2d0d4dbee76465c6b3bf9a8049319bad3d37a9f932319eb968e98098a38446",
+    "docs/chapters/MedShield_Predictive_Findings_Update_20261015.md": "41ee8ac2b1e54528755dac22078223d5972183e62bb816f99bd0052dee6ac502",
+    "docs/chapters/MedShield_Working_Chapters_4_and_5_20261030.docx": "052915a89e5f541ac04ba5635e5b52c13bb6fa7f892fc0d8033efd5459854839",
+    "docs/chapters/MedShield_Working_Chapters_4_and_5_20261030.pdf": "73be2e1e0e3ae50144189cea3ce4d6cf4a90c5a89a4d4921dfd0e9b37c472b39"
+  }
+}

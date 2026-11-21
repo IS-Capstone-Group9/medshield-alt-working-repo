@@ -1,0 +1,15 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "Coverage and interpretation"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  }
+]

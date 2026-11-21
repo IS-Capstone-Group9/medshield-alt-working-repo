@@ -1,0 +1,31 @@
+{
+  "status": "PASS_COMPOSE_PROFILE_FORWARDING",
+  "profiles": [
+    {
+      "profile": "example override contract",
+      "resolved": true,
+      "adapter": "original_itemized_v1",
+      "query_concurrency": 5,
+      "cors_forwarding_verified": true,
+      "supabase_auth_enabled": true,
+      "frontend_public_supabase_url_present": false,
+      "frontend_public_supabase_key_present": false
+    },
+    {
+      "profile": "configured local gateway",
+      "resolved": true,
+      "adapter": "original_itemized_v1",
+      "query_concurrency": 6,
+      "cors_forwarding_verified": true,
+      "supabase_auth_enabled": true,
+      "frontend_public_supabase_url_present": true,
+      "frontend_public_supabase_key_present": true
+    }
+  ],
+  "secret_values_retained": false,
+  "docker_image_build": "NOT_RUN_DOCKER_ENGINE_UNAVAILABLE",
+  "production_auth_readiness": "NOT_AUTHENTICATED_IN_DEPLOYMENT",
+  "approved_hosted_target": "NOT_IDENTIFIED_IN_REPOSITORY_CONTRACT",
+  "default_root_profile": "Bare compose failed missing required fact pin; explicit example and gateway env files both validate.",
+  "actual_deployment": false
+}

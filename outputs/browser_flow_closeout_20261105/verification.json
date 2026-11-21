@@ -1,0 +1,54 @@
+{
+  "status": "CLOSED_LOCAL_FOCUSED_SCOPE",
+  "checked_at": "2026-11-05T08:33:16.452433+00:00",
+  "primary_role": "QA Engineer",
+  "plan": [
+    "Confirm identity of prior passing runtime, compiled artifact, tests and admission setting",
+    "Map each of the three failures to its retained passing live case",
+    "Record scoped closure and remaining release gates"
+  ],
+  "checks": [
+    {
+      "criterion": "Product/area/forecast native exports preserve source and displayed values",
+      "result": "PASS_INHERITED_SOURCE_MATCHED"
+    },
+    {
+      "criterion": "Live model readouts preserve scope, keyboard access and responsive fit",
+      "result": "PASS_INHERITED_SOURCE_MATCHED"
+    },
+    {
+      "criterion": "Model source failures clear stale readouts and reload recovers",
+      "result": "PASS_INHERITED_SOURCE_MATCHED"
+    }
+  ],
+  "inherited_execution": "outputs/capacity_fix_20261105/recovery-live.json",
+  "inherited_browser_log": "outputs/capacity_fix_20261105/recovery-focused-browser.log",
+  "fresh_identity_checks": {
+    "backend_sources": 80,
+    "compiled_files": 80,
+    "frontend_runtime_files": 150,
+    "test_and_helper_files": 4,
+    "local_admission_slots": 6
+  },
+  "test_sha256": {
+    "frontend/e2e/system-first-live.spec.ts": "5cdfbee4bb203608e21e59fc788d423697f174b208a4cf89267960e337f6aef1",
+    "frontend/e2e/model-understanding.spec.ts": "1f7df3846e66098cda6f913f8cd47ee18674cf98848be30a9c381b582f3a4590",
+    "frontend/e2e/helpers/dashboard.ts": "aa283e6b9b2a76bb94d6ddc38e3f1820f5b34db07428a39c329cf10d4182150a",
+    "frontend/playwright.config.ts": "34b23b383c87753a7eae39245e434dc63318ce6d148e4d0cc4309094a83b4621"
+  },
+  "browser_log_sha256": "9424c4afbf419eb7fe78d2ec87cc9feab746c61d5a6a499bd0740ac15a320501",
+  "tests_rerun": false,
+  "new_runtime_changes": false,
+  "limitations": [
+    "Full 43-case release suite not rerun",
+    "Sustained multi-user load unverified",
+    "Cold catalog latency remains about 128 seconds in the retained run",
+    "No hosted deployment or actual client acceptance"
+  ],
+  "next_owner": "Backend/QA: cold-load latency, sustained load and full release suite; source/catalog owner: next numbered data-validation item",
+  "skills": [
+    ".skills/testing-standards.md",
+    "reused .skills/backend-standards.md for source-bound unavailable behavior"
+  ],
+  "review_mode": "self-review"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS_CASEBOOK_CSV_JSON_HASH_PARITY",
+  "checks": 184,
+  "case_rows": 44,
+  "checked_at": "2026-11-02T06:54:24.023909+00:00",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "dirty_tree": true,
+  "native_browser": false,
+  "live_source": false
+}

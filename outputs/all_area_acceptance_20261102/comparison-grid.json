@@ -1,0 +1,4697 @@
+[
+  {
+    "area": "QUEZON",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09",
+      "2020-10",
+      "2020-11",
+      "2020-12"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 434,
+          "net_eligible_records": 434,
+          "margin_eligible_records": 379,
+          "unreviewed_records": 0,
+          "net_sales_php": "2347727.330000",
+          "gross_profit_php": "1224879.420000",
+          "margin_revenue_basis_php": "1948382.680000"
+        },
+        "current": "1757906.180000",
+        "previous": "1990327.190000",
+        "change": "-232421.010000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 459,
+          "net_eligible_records": 458,
+          "margin_eligible_records": 458,
+          "unreviewed_records": 0,
+          "net_sales_php": "3195982.040000",
+          "gross_profit_php": "2202429.400000",
+          "margin_revenue_basis_php": "3195982.040000"
+        },
+        "current": "2820920.540000",
+        "previous": "2347727.330000",
+        "change": "473193.210000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2022,
+    "common": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "matched": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 469,
+          "net_eligible_records": 468,
+          "margin_eligible_records": 464,
+          "unreviewed_records": 0,
+          "net_sales_php": "3576406.670000",
+          "gross_profit_php": "2362089.460000",
+          "margin_revenue_basis_php": "3513858.670000"
+        },
+        "current": "3576406.670000",
+        "previous": "3195982.040000",
+        "change": "380424.630000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2023,
+    "common": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+    ],
+    "matched": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 781,
+          "net_eligible_records": 615,
+          "margin_eligible_records": 613,
+          "unreviewed_records": 0,
+          "net_sales_php": "4502323.910000",
+          "gross_profit_php": "2894270.670000",
+          "margin_revenue_basis_php": "4409003.910000"
+        },
+        "current": "4502323.910000",
+        "previous": "3576406.670000",
+        "change": "925917.240000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2024,
+    "common": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "matched": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 452,
+          "net_eligible_records": 452,
+          "margin_eligible_records": 451,
+          "unreviewed_records": 0,
+          "net_sales_php": "3189426.780000",
+          "gross_profit_php": "2146736.450000",
+          "margin_revenue_basis_php": "3185176.780000"
+        },
+        "current": "3189426.780000",
+        "previous": "4502323.910000",
+        "change": "-1312897.130000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2025,
+    "common": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "matched": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 479,
+          "net_eligible_records": 479,
+          "margin_eligible_records": 478,
+          "unreviewed_records": 0,
+          "net_sales_php": "3661084.910000",
+          "gross_profit_php": "2364937.050000",
+          "margin_revenue_basis_php": "3651884.910000"
+        },
+        "current": "3661084.910000",
+        "previous": "3189426.780000",
+        "change": "471658.130000"
+      }
+    ]
+  },
+  {
+    "area": "QUEZON",
+    "year": 2026,
+    "common": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "matched": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "areas": [
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 583,
+          "net_eligible_records": 583,
+          "margin_eligible_records": 554,
+          "unreviewed_records": 583,
+          "net_sales_php": "4176874.210000",
+          "gross_profit_php": "2179143.970000",
+          "margin_revenue_basis_php": "3569877.490000"
+        },
+        "current": "4176874.210000",
+        "previous": "2869780.210000",
+        "change": "1307094.000000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 480,
+          "net_eligible_records": 480,
+          "margin_eligible_records": 479,
+          "unreviewed_records": 0,
+          "net_sales_php": "1618050.200000",
+          "gross_profit_php": "1108770.830000",
+          "margin_revenue_basis_php": "1617000.200000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 864,
+          "net_eligible_records": 864,
+          "margin_eligible_records": 850,
+          "unreviewed_records": 0,
+          "net_sales_php": "6724546.460000",
+          "gross_profit_php": "4002746.850000",
+          "margin_revenue_basis_php": "6041184.860000"
+        },
+        "current": "956138.000000",
+        "previous": "692689.800000",
+        "change": "263448.200000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 693,
+          "net_eligible_records": 693,
+          "margin_eligible_records": 603,
+          "unreviewed_records": 0,
+          "net_sales_php": "4484381.200000",
+          "gross_profit_php": "2140801.540000",
+          "margin_revenue_basis_php": "3182178.200000"
+        },
+        "current": "3375080.200000",
+        "previous": "3692605.800000",
+        "change": "-317525.600000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09",
+      "2020-10",
+      "2020-11",
+      "2020-12"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 238,
+          "net_eligible_records": 238,
+          "margin_eligible_records": 199,
+          "unreviewed_records": 0,
+          "net_sales_php": "1340254.200000",
+          "gross_profit_php": "839735.570000",
+          "margin_revenue_basis_php": "1200160.200000"
+        },
+        "current": "1114152.200000",
+        "previous": "4254487.200000",
+        "change": "-3140335.000000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 434,
+          "net_eligible_records": 434,
+          "margin_eligible_records": 379,
+          "unreviewed_records": 0,
+          "net_sales_php": "2347727.330000",
+          "gross_profit_php": "1224879.420000",
+          "margin_revenue_basis_php": "1948382.680000"
+        },
+        "current": "1757906.180000",
+        "previous": "1990327.190000",
+        "change": "-232421.010000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 195,
+          "net_eligible_records": 194,
+          "margin_eligible_records": 194,
+          "unreviewed_records": 0,
+          "net_sales_php": "1237133.380000",
+          "gross_profit_php": "860316.780000",
+          "margin_revenue_basis_php": "1237133.380000"
+        },
+        "current": "1212898.380000",
+        "previous": "1340254.200000",
+        "change": "-127355.820000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 459,
+          "net_eligible_records": 458,
+          "margin_eligible_records": 458,
+          "unreviewed_records": 0,
+          "net_sales_php": "3195982.040000",
+          "gross_profit_php": "2202429.400000",
+          "margin_revenue_basis_php": "3195982.040000"
+        },
+        "current": "2820920.540000",
+        "previous": "2347727.330000",
+        "change": "473193.210000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2022,
+    "common": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "matched": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 414,
+          "net_eligible_records": 414,
+          "margin_eligible_records": 414,
+          "unreviewed_records": 0,
+          "net_sales_php": "2710060.760000",
+          "gross_profit_php": "1824450.260000",
+          "margin_revenue_basis_php": "2710060.760000"
+        },
+        "current": "2710060.760000",
+        "previous": "1237133.380000",
+        "change": "1472927.380000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 469,
+          "net_eligible_records": 468,
+          "margin_eligible_records": 464,
+          "unreviewed_records": 0,
+          "net_sales_php": "3576406.670000",
+          "gross_profit_php": "2362089.460000",
+          "margin_revenue_basis_php": "3513858.670000"
+        },
+        "current": "3576406.670000",
+        "previous": "3195982.040000",
+        "change": "380424.630000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2023,
+    "common": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+    ],
+    "matched": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 867,
+          "net_eligible_records": 722,
+          "margin_eligible_records": 719,
+          "unreviewed_records": 0,
+          "net_sales_php": "3321533.690000",
+          "gross_profit_php": "2176722.070000",
+          "margin_revenue_basis_php": "3314035.090000"
+        },
+        "current": "3321533.690000",
+        "previous": "2710060.760000",
+        "change": "611472.930000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 781,
+          "net_eligible_records": 615,
+          "margin_eligible_records": 613,
+          "unreviewed_records": 0,
+          "net_sales_php": "4502323.910000",
+          "gross_profit_php": "2894270.670000",
+          "margin_revenue_basis_php": "4409003.910000"
+        },
+        "current": "4502323.910000",
+        "previous": "3576406.670000",
+        "change": "925917.240000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2024,
+    "common": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "matched": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 719,
+          "net_eligible_records": 719,
+          "margin_eligible_records": 718,
+          "unreviewed_records": 0,
+          "net_sales_php": "3595134.450000",
+          "gross_profit_php": "2486663.900000",
+          "margin_revenue_basis_php": "3593964.450000"
+        },
+        "current": "3595134.450000",
+        "previous": "3321533.690000",
+        "change": "273600.760000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 452,
+          "net_eligible_records": 452,
+          "margin_eligible_records": 451,
+          "unreviewed_records": 0,
+          "net_sales_php": "3189426.780000",
+          "gross_profit_php": "2146736.450000",
+          "margin_revenue_basis_php": "3185176.780000"
+        },
+        "current": "3189426.780000",
+        "previous": "4502323.910000",
+        "change": "-1312897.130000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2025,
+    "common": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "matched": [
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-09",
+      "2025-10",
+      "2025-11",
+      "2025-12"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 624,
+          "net_eligible_records": 624,
+          "margin_eligible_records": 620,
+          "unreviewed_records": 0,
+          "net_sales_php": "3495101.910000",
+          "gross_profit_php": "2375548.130000",
+          "margin_revenue_basis_php": "3490860.910000"
+        },
+        "current": "3495101.910000",
+        "previous": "3595134.450000",
+        "change": "-100032.540000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 479,
+          "net_eligible_records": 479,
+          "margin_eligible_records": 478,
+          "unreviewed_records": 0,
+          "net_sales_php": "3661084.910000",
+          "gross_profit_php": "2364937.050000",
+          "margin_revenue_basis_php": "3651884.910000"
+        },
+        "current": "3661084.910000",
+        "previous": "3189426.780000",
+        "change": "471658.130000"
+      }
+    ]
+  },
+  {
+    "area": "BATANGAS",
+    "year": 2026,
+    "common": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "matched": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "areas": [
+      {
+        "area": "BATANGAS",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 259,
+          "net_eligible_records": 259,
+          "margin_eligible_records": 259,
+          "unreviewed_records": 259,
+          "net_sales_php": "1602265.300000",
+          "gross_profit_php": "1107183.760000",
+          "margin_revenue_basis_php": "1602265.300000"
+        },
+        "current": "1602265.300000",
+        "previous": "2784651.010000",
+        "change": "-1182385.710000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 583,
+          "net_eligible_records": 583,
+          "margin_eligible_records": 554,
+          "unreviewed_records": 583,
+          "net_sales_php": "4176874.210000",
+          "gross_profit_php": "2179143.970000",
+          "margin_revenue_basis_php": "3569877.490000"
+        },
+        "current": "4176874.210000",
+        "previous": "2869780.210000",
+        "change": "1307094.000000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 75,
+          "net_eligible_records": 75,
+          "margin_eligible_records": 75,
+          "unreviewed_records": 0,
+          "net_sales_php": "261205.000000",
+          "gross_profit_php": "160930.800000",
+          "margin_revenue_basis_php": "261205.000000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 173,
+          "net_eligible_records": 173,
+          "margin_eligible_records": 162,
+          "unreviewed_records": 0,
+          "net_sales_php": "1917105.720000",
+          "gross_profit_php": "1370553.340000",
+          "margin_revenue_basis_php": "1863803.600000"
+        },
+        "current": "325219.200000",
+        "previous": "186080.000000",
+        "change": "139139.200000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 235,
+          "net_eligible_records": 235,
+          "margin_eligible_records": 203,
+          "unreviewed_records": 0,
+          "net_sales_php": "1352668.450000",
+          "gross_profit_php": "816325.160000",
+          "margin_revenue_basis_php": "1243260.990000"
+        },
+        "current": "1135228.730000",
+        "previous": "1485138.760000",
+        "change": "-349910.030000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09",
+      "2020-10",
+      "2020-11",
+      "2020-12"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09"
+    ],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 183,
+          "net_eligible_records": 183,
+          "margin_eligible_records": 163,
+          "unreviewed_records": 0,
+          "net_sales_php": "1073694.790000",
+          "gross_profit_php": "678926.330000",
+          "margin_revenue_basis_php": "929268.320000"
+        },
+        "current": "905997.490000",
+        "previous": "1122588.410000",
+        "change": "-216590.920000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 434,
+          "net_eligible_records": 434,
+          "margin_eligible_records": 379,
+          "unreviewed_records": 0,
+          "net_sales_php": "2347727.330000",
+          "gross_profit_php": "1224879.420000",
+          "margin_revenue_basis_php": "1948382.680000"
+        },
+        "current": "1757906.180000",
+        "previous": "1990327.190000",
+        "change": "-232421.010000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 181,
+          "net_eligible_records": 181,
+          "margin_eligible_records": 181,
+          "unreviewed_records": 0,
+          "net_sales_php": "929190.850000",
+          "gross_profit_php": "663544.800000",
+          "margin_revenue_basis_php": "929190.850000"
+        },
+        "current": "884477.440000",
+        "previous": "1073694.790000",
+        "change": "-189217.350000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 459,
+          "net_eligible_records": 458,
+          "margin_eligible_records": 458,
+          "unreviewed_records": 0,
+          "net_sales_php": "3195982.040000",
+          "gross_profit_php": "2202429.400000",
+          "margin_revenue_basis_php": "3195982.040000"
+        },
+        "current": "2820920.540000",
+        "previous": "2347727.330000",
+        "change": "473193.210000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2022,
+    "common": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11"
+    ],
+    "matched": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11"
+    ],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 131,
+          "net_eligible_records": 131,
+          "margin_eligible_records": 131,
+          "unreviewed_records": 0,
+          "net_sales_php": "582050.910000",
+          "gross_profit_php": "409399.840000",
+          "margin_revenue_basis_php": "582050.910000"
+        },
+        "current": "582050.910000",
+        "previous": "893207.390000",
+        "change": "-311156.480000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 437,
+          "net_eligible_records": 436,
+          "margin_eligible_records": 432,
+          "unreviewed_records": 0,
+          "net_sales_php": "3266648.670000",
+          "gross_profit_php": "2148265.630000",
+          "margin_revenue_basis_php": "3204100.670000"
+        },
+        "current": "3266648.670000",
+        "previous": "2909730.090000",
+        "change": "356918.580000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2023,
+    "common": [
+      "2023-02"
+    ],
+    "matched": [
+      "2023-02"
+    ],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 5,
+          "net_eligible_records": 5,
+          "margin_eligible_records": 5,
+          "unreviewed_records": 0,
+          "net_sales_php": "59950.000000",
+          "gross_profit_php": "46405.000000",
+          "margin_revenue_basis_php": "59950.000000"
+        },
+        "current": "59950.000000",
+        "previous": "26796.870000",
+        "change": "33153.130000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 55,
+          "net_eligible_records": 55,
+          "margin_eligible_records": 55,
+          "unreviewed_records": 0,
+          "net_sales_php": "228037.500000",
+          "gross_profit_php": "135070.220000",
+          "margin_revenue_basis_php": "228037.500000"
+        },
+        "current": "228037.500000",
+        "previous": "378827.000000",
+        "change": "-150789.500000"
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2024,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2025,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAVITE",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2017,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2018,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2019,
+    "common": [
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 152,
+          "net_eligible_records": 135,
+          "margin_eligible_records": 117,
+          "unreviewed_records": 0,
+          "net_sales_php": "549987.370000",
+          "gross_profit_php": "282970.870000",
+          "margin_revenue_basis_php": "425014.370000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 484,
+          "net_eligible_records": 484,
+          "margin_eligible_records": 438,
+          "unreviewed_records": 0,
+          "net_sales_php": "2192315.460000",
+          "gross_profit_php": "1341939.920000",
+          "margin_revenue_basis_php": "2013168.560000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09",
+      "2020-10",
+      "2020-11",
+      "2020-12"
+    ],
+    "matched": [
+      "2020-02",
+      "2020-03",
+      "2020-04",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09"
+    ],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 66,
+          "net_eligible_records": 66,
+          "margin_eligible_records": 64,
+          "unreviewed_records": 0,
+          "net_sales_php": "615563.080000",
+          "gross_profit_php": "425569.150000",
+          "margin_revenue_basis_php": "580481.080000"
+        },
+        "current": "446729.080000",
+        "previous": "507810.370000",
+        "change": "-61081.290000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 434,
+          "net_eligible_records": 434,
+          "margin_eligible_records": 379,
+          "unreviewed_records": 0,
+          "net_sales_php": "2347727.330000",
+          "gross_profit_php": "1224879.420000",
+          "margin_revenue_basis_php": "1948382.680000"
+        },
+        "current": "1296996.390000",
+        "previous": "1737516.590000",
+        "change": "-440520.200000"
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 38,
+          "net_eligible_records": 38,
+          "margin_eligible_records": 38,
+          "unreviewed_records": 0,
+          "net_sales_php": "162234.240000",
+          "gross_profit_php": "127566.500000",
+          "margin_revenue_basis_php": "162234.240000"
+        },
+        "current": "171956.240000",
+        "previous": "615563.080000",
+        "change": "-443606.840000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 459,
+          "net_eligible_records": 458,
+          "margin_eligible_records": 458,
+          "unreviewed_records": 0,
+          "net_sales_php": "3195982.040000",
+          "gross_profit_php": "2202429.400000",
+          "margin_revenue_basis_php": "3195982.040000"
+        },
+        "current": "2820920.540000",
+        "previous": "2347727.330000",
+        "change": "473193.210000"
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2022,
+    "common": [
+      "2022-01",
+      "2022-02",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "matched": [
+      "2022-01",
+      "2022-02",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 48,
+          "net_eligible_records": 48,
+          "margin_eligible_records": 48,
+          "unreviewed_records": 0,
+          "net_sales_php": "132061.400000",
+          "gross_profit_php": "91201.350000",
+          "margin_revenue_basis_php": "132061.400000"
+        },
+        "current": "132061.400000",
+        "previous": "161100.240000",
+        "change": "-29038.840000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 437,
+          "net_eligible_records": 436,
+          "margin_eligible_records": 432,
+          "unreviewed_records": 0,
+          "net_sales_php": "3289213.170000",
+          "gross_profit_php": "2164886.750000",
+          "margin_revenue_basis_php": "3226665.170000"
+        },
+        "current": "3289213.170000",
+        "previous": "3035253.290000",
+        "change": "253959.880000"
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2023,
+    "common": [
+      "2023-01",
+      "2023-02",
+      "2023-04",
+      "2023-07",
+      "2023-08"
+    ],
+    "matched": [
+      "2023-01",
+      "2023-02",
+      "2023-04",
+      "2023-07",
+      "2023-08"
+    ],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 7,
+          "net_eligible_records": 7,
+          "margin_eligible_records": 7,
+          "unreviewed_records": 0,
+          "net_sales_php": "14890.000000",
+          "gross_profit_php": "9845.440000",
+          "margin_revenue_basis_php": "14890.000000"
+        },
+        "current": "14890.000000",
+        "previous": "39873.700000",
+        "change": "-24983.700000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 236,
+          "net_eligible_records": 234,
+          "margin_eligible_records": 234,
+          "unreviewed_records": 0,
+          "net_sales_php": "1246637.800000",
+          "gross_profit_php": "790845.860000",
+          "margin_revenue_basis_php": "1246637.800000"
+        },
+        "current": "1246637.800000",
+        "previous": "1417046.500000",
+        "change": "-170408.700000"
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2024,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2025,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LOWER CAVITE",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LOWER CAVITE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 417,
+          "net_eligible_records": 417,
+          "margin_eligible_records": 413,
+          "unreviewed_records": 0,
+          "net_sales_php": "2811392.820000",
+          "gross_profit_php": "1941862.610000",
+          "margin_revenue_basis_php": "2798592.820000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 738,
+          "net_eligible_records": 738,
+          "margin_eligible_records": 701,
+          "unreviewed_records": 0,
+          "net_sales_php": "5557064.800000",
+          "gross_profit_php": "3785340.960000",
+          "margin_revenue_basis_php": "5174796.800000"
+        },
+        "current": "1827616.400000",
+        "previous": "1756936.020000",
+        "change": "70680.380000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 681,
+          "net_eligible_records": 681,
+          "margin_eligible_records": 569,
+          "unreviewed_records": 0,
+          "net_sales_php": "4804927.000000",
+          "gross_profit_php": "2387566.780000",
+          "margin_revenue_basis_php": "3675745.000000"
+        },
+        "current": "4208233.000000",
+        "previous": "4011223.800000",
+        "change": "197009.200000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-10",
+      "2020-11"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03"
+    ],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 173,
+          "net_eligible_records": 173,
+          "margin_eligible_records": 153,
+          "unreviewed_records": 0,
+          "net_sales_php": "-406013.100000",
+          "gross_profit_php": "-247324.770000",
+          "margin_revenue_basis_php": "-317790.190000"
+        },
+        "current": "131491.000000",
+        "previous": "1076736.000000",
+        "change": "-945245.000000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 259,
+          "net_eligible_records": 259,
+          "margin_eligible_records": 224,
+          "unreviewed_records": 0,
+          "net_sales_php": "1261209.720000",
+          "gross_profit_php": "675336.470000",
+          "margin_revenue_basis_php": "1097039.430000"
+        },
+        "current": "906033.220000",
+        "previous": "692201.660000",
+        "change": "213831.560000"
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-07",
+      "2021-10",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-10"
+    ],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 42,
+          "net_eligible_records": 42,
+          "margin_eligible_records": 41,
+          "unreviewed_records": 0,
+          "net_sales_php": "1484440.000000",
+          "gross_profit_php": "567120.080000",
+          "margin_revenue_basis_php": "1479960.000000"
+        },
+        "current": "1439590.000000",
+        "previous": "-423513.100000",
+        "change": "1863103.100000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 239,
+          "net_eligible_records": 238,
+          "margin_eligible_records": 238,
+          "unreviewed_records": 0,
+          "net_sales_php": "1552858.140000",
+          "gross_profit_php": "1063960.400000",
+          "margin_revenue_basis_php": "1552858.140000"
+        },
+        "current": "983473.450000",
+        "previous": "1133471.220000",
+        "change": "-149997.770000"
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2022,
+    "common": [
+      "2022-02",
+      "2022-04",
+      "2022-06"
+    ],
+    "matched": [
+      "2022-02"
+    ],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 12,
+          "net_eligible_records": 12,
+          "margin_eligible_records": 12,
+          "unreviewed_records": 0,
+          "net_sales_php": "79213.400000",
+          "gross_profit_php": "51154.900000",
+          "margin_revenue_basis_php": "79213.400000"
+        },
+        "current": "41340.000000",
+        "previous": "36024.000000",
+        "change": "5316.000000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 128,
+          "net_eligible_records": 127,
+          "margin_eligible_records": 125,
+          "unreviewed_records": 0,
+          "net_sales_php": "1011385.720000",
+          "gross_profit_php": "687349.930000",
+          "margin_revenue_basis_php": "1009545.720000"
+        },
+        "current": "378827.000000",
+        "previous": "209395.440000",
+        "change": "169431.560000"
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2023,
+    "common": [
+      "2023-04",
+      "2023-07",
+      "2023-10"
+    ],
+    "matched": [
+      "2023-04"
+    ],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 4,
+          "net_eligible_records": 4,
+          "margin_eligible_records": 4,
+          "unreviewed_records": 0,
+          "net_sales_php": "45300.000000",
+          "gross_profit_php": "23343.000000",
+          "margin_revenue_basis_php": "45300.000000"
+        },
+        "current": "9600.000000",
+        "previous": "20961.400000",
+        "change": "-11361.400000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 136,
+          "net_eligible_records": 134,
+          "margin_eligible_records": 134,
+          "unreviewed_records": 0,
+          "net_sales_php": "916714.600000",
+          "gross_profit_php": "617044.140000",
+          "margin_revenue_basis_php": "916714.600000"
+        },
+        "current": "150434.500000",
+        "previous": "256264.500000",
+        "change": "-105830.000000"
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2024,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2025,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "LAGUNA",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "LAGUNA",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 49,
+          "net_eligible_records": 49,
+          "margin_eligible_records": 49,
+          "unreviewed_records": 0,
+          "net_sales_php": "223662.000000",
+          "gross_profit_php": "152300.450000",
+          "margin_revenue_basis_php": "223662.000000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 243,
+          "net_eligible_records": 243,
+          "margin_eligible_records": 192,
+          "unreviewed_records": 0,
+          "net_sales_php": "1190869.620000",
+          "gross_profit_php": "550287.610000",
+          "margin_revenue_basis_php": "971480.350000"
+        },
+        "current": "245129.790000",
+        "previous": "73192.000000",
+        "change": "171937.790000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 152,
+          "net_eligible_records": 152,
+          "margin_eligible_records": 133,
+          "unreviewed_records": 0,
+          "net_sales_php": "796785.990000",
+          "gross_profit_php": "415060.130000",
+          "margin_revenue_basis_php": "712296.800000"
+        },
+        "current": "603735.260000",
+        "previous": "839562.020000",
+        "change": "-235826.760000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09",
+      "2020-11",
+      "2020-12"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 169,
+          "net_eligible_records": 169,
+          "margin_eligible_records": 148,
+          "unreviewed_records": 0,
+          "net_sales_php": "834274.330000",
+          "gross_profit_php": "463573.530000",
+          "margin_revenue_basis_php": "780452.330000"
+        },
+        "current": "717314.730000",
+        "previous": "643282.950000",
+        "change": "74031.780000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 389,
+          "net_eligible_records": 389,
+          "margin_eligible_records": 340,
+          "unreviewed_records": 0,
+          "net_sales_php": "2005989.330000",
+          "gross_profit_php": "1063595.410000",
+          "margin_revenue_basis_php": "1673694.680000"
+        },
+        "current": "1643606.180000",
+        "previous": "1730514.370000",
+        "change": "-86908.190000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-03",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-03",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-11"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 104,
+          "net_eligible_records": 104,
+          "margin_eligible_records": 104,
+          "unreviewed_records": 0,
+          "net_sales_php": "1124047.650000",
+          "gross_profit_php": "623388.290000",
+          "margin_revenue_basis_php": "1124047.650000"
+        },
+        "current": "721906.650000",
+        "previous": "710129.630000",
+        "change": "11777.020000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 356,
+          "net_eligible_records": 355,
+          "margin_eligible_records": 355,
+          "unreviewed_records": 0,
+          "net_sales_php": "2435332.650000",
+          "gross_profit_php": "1683280.370000",
+          "margin_revenue_basis_php": "2435332.650000"
+        },
+        "current": "1694883.890000",
+        "previous": "1489410.180000",
+        "change": "205473.710000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2022,
+    "common": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "matched": [
+      "2022-01",
+      "2022-03",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-09",
+      "2022-10",
+      "2022-11"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 174,
+          "net_eligible_records": 174,
+          "margin_eligible_records": 165,
+          "unreviewed_records": 0,
+          "net_sales_php": "5627816.050000",
+          "gross_profit_php": "3136796.740000",
+          "margin_revenue_basis_php": "5513518.050000"
+        },
+        "current": "2959654.800000",
+        "previous": "784492.650000",
+        "change": "2175162.150000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 425,
+          "net_eligible_records": 424,
+          "margin_eligible_records": 421,
+          "unreviewed_records": 0,
+          "net_sales_php": "3276367.170000",
+          "gross_profit_php": "2162391.860000",
+          "margin_revenue_basis_php": "3214527.170000"
+        },
+        "current": "2331517.670000",
+        "previous": "2105182.150000",
+        "change": "226335.520000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2023,
+    "common": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-09",
+      "2023-12"
+    ],
+    "matched": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-09",
+      "2023-12"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 76,
+          "net_eligible_records": 76,
+          "margin_eligible_records": 76,
+          "unreviewed_records": 0,
+          "net_sales_php": "1335229.500000",
+          "gross_profit_php": "758047.000000",
+          "margin_revenue_basis_php": "1335229.500000"
+        },
+        "current": "1335229.500000",
+        "previous": "4723423.050000",
+        "change": "-3388193.550000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 627,
+          "net_eligible_records": 461,
+          "margin_eligible_records": 459,
+          "unreviewed_records": 0,
+          "net_sales_php": "3177739.560000",
+          "gross_profit_php": "2020721.010000",
+          "margin_revenue_basis_php": "3084419.560000"
+        },
+        "current": "3177739.560000",
+        "previous": "2716308.970000",
+        "change": "461430.590000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2024,
+    "common": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10"
+    ],
+    "matched": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-09"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 68,
+          "net_eligible_records": 68,
+          "margin_eligible_records": 68,
+          "unreviewed_records": 0,
+          "net_sales_php": "624719.510000",
+          "gross_profit_php": "395699.360000",
+          "margin_revenue_basis_php": "624719.510000"
+        },
+        "current": "513017.510000",
+        "previous": "1251532.500000",
+        "change": "-738514.990000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 390,
+          "net_eligible_records": 390,
+          "margin_eligible_records": 389,
+          "unreviewed_records": 0,
+          "net_sales_php": "2624826.780000",
+          "gross_profit_php": "1758443.350000",
+          "margin_revenue_basis_php": "2620576.780000"
+        },
+        "current": "2166963.780000",
+        "previous": "2819926.060000",
+        "change": "-652962.280000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2025,
+    "common": [
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-10"
+    ],
+    "matched": [
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07",
+      "2025-08",
+      "2025-10"
+    ],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 46,
+          "net_eligible_records": 46,
+          "margin_eligible_records": 46,
+          "unreviewed_records": 0,
+          "net_sales_php": "397103.000000",
+          "gross_profit_php": "234587.180000",
+          "margin_revenue_basis_php": "397103.000000"
+        },
+        "current": "397103.000000",
+        "previous": "384332.680000",
+        "change": "12770.320000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 303,
+          "net_eligible_records": 303,
+          "margin_eligible_records": 303,
+          "unreviewed_records": 0,
+          "net_sales_php": "2386207.210000",
+          "gross_profit_php": "1559148.490000",
+          "margin_revenue_basis_php": "2386207.210000"
+        },
+        "current": "2386207.210000",
+        "previous": "1870939.870000",
+        "change": "515267.340000"
+      }
+    ]
+  },
+  {
+    "area": "MARINDUQUE",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "MARINDUQUE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2017,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 70,
+          "net_eligible_records": 70,
+          "margin_eligible_records": 70,
+          "unreviewed_records": 0,
+          "net_sales_php": "155087.180000",
+          "gross_profit_php": "91806.120000",
+          "margin_revenue_basis_php": "155087.180000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 728,
+          "net_eligible_records": 728,
+          "margin_eligible_records": 716,
+          "unreviewed_records": 0,
+          "net_sales_php": "2920911.540000",
+          "gross_profit_php": "1833672.990000",
+          "margin_revenue_basis_php": "2869262.540000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07"
+    ],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 88,
+          "net_eligible_records": 88,
+          "margin_eligible_records": 82,
+          "unreviewed_records": 0,
+          "net_sales_php": "445263.240000",
+          "gross_profit_php": "284235.910000",
+          "margin_revenue_basis_php": "403016.240000"
+        },
+        "current": "383087.850000",
+        "previous": "130158.780000",
+        "change": "252929.070000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1423049.560000",
+        "previous": "1925907.520000",
+        "change": "-502857.960000"
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2020,
+    "common": [
+      "2020-07",
+      "2020-08",
+      "2020-10"
+    ],
+    "matched": [
+      "2020-07",
+      "2020-08"
+    ],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 5,
+          "net_eligible_records": 5,
+          "margin_eligible_records": 5,
+          "unreviewed_records": 0,
+          "net_sales_php": "525406.000000",
+          "gross_profit_php": "334052.530000",
+          "margin_revenue_basis_php": "525406.000000"
+        },
+        "current": "527356.000000",
+        "previous": "16381.690000",
+        "change": "510974.310000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 82,
+          "net_eligible_records": 82,
+          "margin_eligible_records": 74,
+          "unreviewed_records": 0,
+          "net_sales_php": "445511.960000",
+          "gross_profit_php": "222567.060000",
+          "margin_revenue_basis_php": "381955.000000"
+        },
+        "current": "218073.960000",
+        "previous": "536045.410000",
+        "change": "-317971.450000"
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2021,
+    "common": [
+      "2021-02",
+      "2021-04",
+      "2021-08",
+      "2021-09"
+    ],
+    "matched": [
+      "2021-08"
+    ],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 8,
+          "net_eligible_records": 8,
+          "margin_eligible_records": 8,
+          "unreviewed_records": 0,
+          "net_sales_php": "495844.570000",
+          "gross_profit_php": "332552.970000",
+          "margin_revenue_basis_php": "495844.570000"
+        },
+        "current": "487100.000000",
+        "previous": "116276.000000",
+        "change": "370824.000000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 149,
+          "net_eligible_records": 149,
+          "margin_eligible_records": 149,
+          "unreviewed_records": 0,
+          "net_sales_php": "1109984.440000",
+          "gross_profit_php": "771100.520000",
+          "margin_revenue_basis_php": "1109984.440000"
+        },
+        "current": "330150.500000",
+        "previous": "133088.000000",
+        "change": "197062.500000"
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2022,
+    "common": [
+      "2022-02"
+    ],
+    "matched": [
+      "2022-02"
+    ],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 1,
+          "net_eligible_records": 1,
+          "margin_eligible_records": 1,
+          "unreviewed_records": 0,
+          "net_sales_php": "22018.400000",
+          "gross_profit_php": "11009.200000",
+          "margin_revenue_basis_php": "22018.400000"
+        },
+        "current": "22018.400000",
+        "previous": "5710.200000",
+        "change": "16308.200000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 36,
+          "net_eligible_records": 36,
+          "margin_eligible_records": 36,
+          "unreviewed_records": 0,
+          "net_sales_php": "378827.000000",
+          "gross_profit_php": "257170.910000",
+          "margin_revenue_basis_php": "378827.000000"
+        },
+        "current": "378827.000000",
+        "previous": "209395.440000",
+        "change": "169431.560000"
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2023,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2024,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2025,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "ALBAY",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "ALBAY",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 282,
+          "net_eligible_records": 227,
+          "margin_eligible_records": 222,
+          "unreviewed_records": 0,
+          "net_sales_php": "533766.800000",
+          "gross_profit_php": "356517.250000",
+          "margin_revenue_basis_php": "526026.800000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 695,
+          "net_eligible_records": 695,
+          "margin_eligible_records": 685,
+          "unreviewed_records": 0,
+          "net_sales_php": "4536942.550000",
+          "gross_profit_php": "3021430.550000",
+          "margin_revenue_basis_php": "4491362.540000"
+        },
+        "current": "207165.400000",
+        "previous": "124806.800000",
+        "change": "82358.600000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 346,
+          "net_eligible_records": 346,
+          "margin_eligible_records": 315,
+          "unreviewed_records": 0,
+          "net_sales_php": "2165057.600000",
+          "gross_profit_php": "1499103.040000",
+          "margin_revenue_basis_php": "1999474.600000"
+        },
+        "current": "1397879.500000",
+        "previous": "1826934.660000",
+        "change": "-429055.160000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-07",
+      "2020-08",
+      "2020-10",
+      "2020-11"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-07",
+      "2020-08"
+    ],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 202,
+          "net_eligible_records": 202,
+          "margin_eligible_records": 188,
+          "unreviewed_records": 0,
+          "net_sales_php": "1074739.300000",
+          "gross_profit_php": "596508.180000",
+          "margin_revenue_basis_php": "1032582.300000"
+        },
+        "current": "586238.900000",
+        "previous": "1106503.600000",
+        "change": "-520264.700000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 304,
+          "net_eligible_records": 304,
+          "margin_eligible_records": 264,
+          "unreviewed_records": 0,
+          "net_sales_php": "1479283.680000",
+          "gross_profit_php": "781580.520000",
+          "margin_revenue_basis_php": "1272606.430000"
+        },
+        "current": "1124107.180000",
+        "previous": "1228247.070000",
+        "change": "-104139.890000"
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-11",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-07",
+      "2021-08",
+      "2021-11"
+    ],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 196,
+          "net_eligible_records": 196,
+          "margin_eligible_records": 196,
+          "unreviewed_records": 0,
+          "net_sales_php": "1451030.320000",
+          "gross_profit_php": "933381.310000",
+          "margin_revenue_basis_php": "1451030.320000"
+        },
+        "current": "1019288.320000",
+        "previous": "678049.300000",
+        "change": "341239.020000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 382,
+          "net_eligible_records": 381,
+          "margin_eligible_records": 381,
+          "unreviewed_records": 0,
+          "net_sales_php": "2649566.780000",
+          "gross_profit_php": "1818485.680000",
+          "margin_revenue_basis_php": "2649566.780000"
+        },
+        "current": "1417814.830000",
+        "previous": "1251845.680000",
+        "change": "165969.150000"
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2022,
+    "common": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-11",
+      "2022-12"
+    ],
+    "matched": [
+      "2022-01",
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-11",
+      "2022-12"
+    ],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 159,
+          "net_eligible_records": 159,
+          "margin_eligible_records": 159,
+          "unreviewed_records": 0,
+          "net_sales_php": "1490717.000000",
+          "gross_profit_php": "871587.480000",
+          "margin_revenue_basis_php": "1490717.000000"
+        },
+        "current": "1342569.000000",
+        "previous": "1451030.320000",
+        "change": "-108461.320000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 469,
+          "net_eligible_records": 468,
+          "margin_eligible_records": 464,
+          "unreviewed_records": 0,
+          "net_sales_php": "3576406.670000",
+          "gross_profit_php": "2362089.460000",
+          "margin_revenue_basis_php": "3513858.670000"
+        },
+        "current": "3026468.250000",
+        "previous": "2649566.780000",
+        "change": "376901.470000"
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2023,
+    "common": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-09"
+    ],
+    "matched": [
+      "2023-01",
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-09"
+    ],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 22,
+          "net_eligible_records": 22,
+          "margin_eligible_records": 22,
+          "unreviewed_records": 0,
+          "net_sales_php": "108507.500000",
+          "gross_profit_php": "62990.100000",
+          "margin_revenue_basis_php": "108507.500000"
+        },
+        "current": "108507.500000",
+        "previous": "794291.000000",
+        "change": "-685783.500000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 258,
+          "net_eligible_records": 256,
+          "margin_eligible_records": 256,
+          "unreviewed_records": 0,
+          "net_sales_php": "1534447.600000",
+          "gross_profit_php": "973619.250000",
+          "margin_revenue_basis_php": "1534447.600000"
+        },
+        "current": "1534447.600000",
+        "previous": "1480994.500000",
+        "change": "53453.100000"
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2024,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2025,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM NORTE",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM NORTE",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2017,
+    "common": [
+      "2017-01",
+      "2017-02",
+      "2017-03",
+      "2017-04"
+    ],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 250,
+          "net_eligible_records": 223,
+          "margin_eligible_records": 223,
+          "unreviewed_records": 0,
+          "net_sales_php": "605479.300000",
+          "gross_profit_php": "394566.580000",
+          "margin_revenue_basis_php": "605479.300000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 102,
+          "net_eligible_records": 101,
+          "margin_eligible_records": 101,
+          "unreviewed_records": 0,
+          "net_sales_php": "530214.080000",
+          "gross_profit_php": "359723.980000",
+          "margin_revenue_basis_php": "530214.080000"
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2018,
+    "common": [
+      "2018-03",
+      "2018-04",
+      "2018-05",
+      "2018-06",
+      "2018-07",
+      "2018-08",
+      "2018-09",
+      "2018-10",
+      "2018-11",
+      "2018-12"
+    ],
+    "matched": [
+      "2018-03",
+      "2018-04"
+    ],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 791,
+          "net_eligible_records": 791,
+          "margin_eligible_records": 765,
+          "unreviewed_records": 0,
+          "net_sales_php": "2367006.200000",
+          "gross_profit_php": "1396260.510000",
+          "margin_revenue_basis_php": "2325727.800000"
+        },
+        "current": "182748.000000",
+        "previous": "253427.300000",
+        "change": "-70679.300000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 911,
+          "net_eligible_records": 911,
+          "margin_eligible_records": 894,
+          "unreviewed_records": 0,
+          "net_sales_php": "3639901.760000",
+          "gross_profit_php": "2272762.120000",
+          "margin_revenue_basis_php": "3574480.790000"
+        },
+        "current": "797898.790000",
+        "previous": "198491.200000",
+        "change": "599407.590000"
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2019,
+    "common": [
+      "2019-01",
+      "2019-02",
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "matched": [
+      "2019-03",
+      "2019-04",
+      "2019-05",
+      "2019-06",
+      "2019-07",
+      "2019-08",
+      "2019-09"
+    ],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 452,
+          "net_eligible_records": 452,
+          "margin_eligible_records": 404,
+          "unreviewed_records": 0,
+          "net_sales_php": "1908707.000000",
+          "gross_profit_php": "1385407.830000",
+          "margin_revenue_basis_php": "1819070.000000"
+        },
+        "current": "1408141.000000",
+        "previous": "1304081.000000",
+        "change": "104060.000000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 581,
+          "net_eligible_records": 581,
+          "margin_eligible_records": 520,
+          "unreviewed_records": 0,
+          "net_sales_php": "2445126.060000",
+          "gross_profit_php": "1480833.290000",
+          "margin_revenue_basis_php": "2221423.080000"
+        },
+        "current": "1934947.560000",
+        "previous": "2644897.740000",
+        "change": "-709950.180000"
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2020,
+    "common": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-07",
+      "2020-08",
+      "2020-10",
+      "2020-12"
+    ],
+    "matched": [
+      "2020-01",
+      "2020-02",
+      "2020-03",
+      "2020-07",
+      "2020-08"
+    ],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 282,
+          "net_eligible_records": 282,
+          "margin_eligible_records": 237,
+          "unreviewed_records": 0,
+          "net_sales_php": "223555.400000",
+          "gross_profit_php": "140639.670000",
+          "margin_revenue_basis_php": "232500.360000"
+        },
+        "current": "226074.400000",
+        "previous": "1195744.000000",
+        "change": "-969669.600000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 303,
+          "net_eligible_records": 303,
+          "margin_eligible_records": 262,
+          "unreviewed_records": 0,
+          "net_sales_php": "1586189.830000",
+          "gross_profit_php": "858539.950000",
+          "margin_revenue_basis_php": "1366245.180000"
+        },
+        "current": "1124107.180000",
+        "previous": "1228247.070000",
+        "change": "-104139.890000"
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2021,
+    "common": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "matched": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-07",
+      "2021-08",
+      "2021-10",
+      "2021-12"
+    ],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 151,
+          "net_eligible_records": 151,
+          "margin_eligible_records": 151,
+          "unreviewed_records": 0,
+          "net_sales_php": "561266.500000",
+          "gross_profit_php": "378697.860000",
+          "margin_revenue_basis_php": "561266.500000"
+        },
+        "current": "354507.500000",
+        "previous": "223555.400000",
+        "change": "130952.100000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 459,
+          "net_eligible_records": 458,
+          "margin_eligible_records": 458,
+          "unreviewed_records": 0,
+          "net_sales_php": "3195982.040000",
+          "gross_profit_php": "2202429.400000",
+          "margin_revenue_basis_php": "3195982.040000"
+        },
+        "current": "1883008.640000",
+        "previous": "1586189.830000",
+        "change": "296818.810000"
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2022,
+    "common": [
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-12"
+    ],
+    "matched": [
+      "2022-02",
+      "2022-03",
+      "2022-04",
+      "2022-05",
+      "2022-06",
+      "2022-07",
+      "2022-08",
+      "2022-09",
+      "2022-10",
+      "2022-12"
+    ],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 187,
+          "net_eligible_records": 187,
+          "margin_eligible_records": 185,
+          "unreviewed_records": 0,
+          "net_sales_php": "881561.000000",
+          "gross_profit_php": "586386.600000",
+          "margin_revenue_basis_php": "877571.000000"
+        },
+        "current": "881561.000000",
+        "previous": "433153.500000",
+        "change": "448407.500000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 404,
+          "net_eligible_records": 403,
+          "margin_eligible_records": 400,
+          "unreviewed_records": 0,
+          "net_sales_php": "3006903.170000",
+          "gross_profit_php": "2027531.490000",
+          "margin_revenue_basis_php": "3004355.170000"
+        },
+        "current": "3006903.170000",
+        "previous": "2761574.640000",
+        "change": "245328.530000"
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2023,
+    "common": [
+      "2023-01",
+      "2023-02"
+    ],
+    "matched": [
+      "2023-02"
+    ],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 24,
+          "net_eligible_records": 24,
+          "margin_eligible_records": 24,
+          "unreviewed_records": 0,
+          "net_sales_php": "31529.000000",
+          "gross_profit_php": "19757.350000",
+          "margin_revenue_basis_php": "31529.000000"
+        },
+        "current": "-32471.000000",
+        "previous": "103192.000000",
+        "change": "-135663.000000"
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 103,
+          "net_eligible_records": 103,
+          "margin_eligible_records": 103,
+          "unreviewed_records": 0,
+          "net_sales_php": "546918.500000",
+          "gross_profit_php": "349188.390000",
+          "margin_revenue_basis_php": "546918.500000"
+        },
+        "current": "228037.500000",
+        "previous": "378827.000000",
+        "change": "-150789.500000"
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2024,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2025,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  },
+  {
+    "area": "CAM SUR",
+    "year": 2026,
+    "common": [],
+    "matched": [],
+    "areas": [
+      {
+        "area": "CAM SUR",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      },
+      {
+        "area": "QUEZON",
+        "summary": {
+          "region": "ALL",
+          "period": "selected",
+          "records": 0,
+          "net_eligible_records": 0,
+          "margin_eligible_records": 0,
+          "unreviewed_records": 0,
+          "net_sales_php": null,
+          "gross_profit_php": null,
+          "margin_revenue_basis_php": null
+        },
+        "current": null,
+        "previous": null,
+        "change": null
+      }
+    ]
+  }
+]

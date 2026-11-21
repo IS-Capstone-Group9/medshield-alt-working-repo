@@ -1,5 +1,17 @@
 # Security
 
+## Dependency remediation — 19 November 2026
+
+The [QA remediation packet](../outputs/qa_remediation_20261119_dab64545/README.md) records the compatible lockfile updates: gateway `body-parser` 1.20.8 → 1.20.9 and frontend TypeScript ESLint 8.71.2 → 8.73.0 with nested `minimatch` 11.0.9. Both full `npm audit --json` receipts report zero vulnerabilities, with no audit suppression, dependency overrides or forced major-version change. The earlier high-severity `picomatch` advisory was withdrawn upstream on 18 November; that change is not a local package security fix. The retained advisory receipt distinguishes it from the installed parser/minimatch fixes.
+
+The local gateway was reloaded through its existing dev watcher without changing source bytes; a new child process passes health and anonymous-denial probes. Isolated real-gateway tests cover gzip/deflate auth denial, invalid streams and trailing bytes without losing health. These local checks do not constitute hosted rollout, every possible vulnerability assessment, fresh signed-in Gold/real-role verification or publication approval. The dated 18 November failed audits remain historical evidence.
+
+## Fresh dependency QA — 18 November 2026
+
+The [local system QA packet](../outputs/system_qa_20261118_b3b8e8ee/README.md) supersedes older clean-audit claims for the currently installed dependency trees. Full `npm audit --json` reports one high-severity production gateway dependency (`body-parser` 1.20.8, [GHSA-27r3-jxmh-p828](https://github.com/advisories/GHSA-27r3-jxmh-p828), affected below 1.20.9), and 15 frontend development-only package entries (9 high/6 moderate; overlapping lint/glob chains). Global `express.json()` precedes authenticated routes. No exploit was sent, no package was changed, and no absence-of-all-vulnerabilities claim follows from the audit.
+
+Backend/Security owns a compatible parser update and body/error/auth regressions; Frontend/DevOps owns compatible development-tool remediation without blindly accepting forced major-version suggestions. Current local anonymous denials and isolated fixture role checks pass, but live signed-in/non-Admin/cloud acceptance was not repeated.
+
 ## Explicit Auth recovery and HTTP repair — 17 October 2026
 
 The [T08 implementation and evidence](../outputs/auth_http_remediation_20261017/README.md)

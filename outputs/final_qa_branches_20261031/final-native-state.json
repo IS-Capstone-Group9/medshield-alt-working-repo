@@ -1,0 +1,15 @@
+{
+  "acknowledged": false,
+  "at": "2026-10-31T03:49:53.979Z",
+  "comparison": "single",
+  "duplicateIds": [],
+  "exportDisabled": true,
+  "filledInputs": 0,
+  "height": 1012,
+  "page": "page-overview",
+  "period": "all",
+  "scope": "extended",
+  "source": "ready",
+  "styleOwners": 1,
+  "width": 1102
+}

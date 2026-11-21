@@ -1,0 +1,15 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "Current source evidence"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  }
+]

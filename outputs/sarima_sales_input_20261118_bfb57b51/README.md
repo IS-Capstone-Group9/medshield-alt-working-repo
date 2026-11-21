@@ -1,0 +1,15 @@
+# Populated SARIMA sales input — 18 November 2026
+
+Prepared a separate one-sheet workbook from the real, retained SARIMA comparison sales history. **SARIMA requires historical sales, not an advance-order log.** No hypothetical order amounts, dates, source receipts or availability claims were created. The existing order-log workbook, technical sign-off, frozen model results and application runtime remain unchanged.
+
+The workbook contains **117 calendar months** from January 2017 through September 2026, with **104 recorded monthly routine-PHP values** and **13 missing months** left blank. It preserves the exact stored numeric values from `outputs/sarima_comparison_20261118/payload.json`, displaying PHP to two decimals without rounding stored input. The source coverage rule treats fewer than50 eligible monthly source lines as missing. Routine excludes monthly delivery documents totaling at least₱500,000; standalone contracts are excluded. Source dates are delivery dates, not verified order-availability timestamps.
+
+“Role in previous comparison” labels the period's role in the retained test: pre-2022 history, 2022–2023 development targets and January2024–September2026 assessment targets. At each historical forecast origin, only earlier calendar rows may be used. Do not fit the full workbook and present fitted values as historical forecasts. The missing months are not zero observations. No new feature engineering, source correction, fitting, holdout or model selection took place.
+
+For exact reproduction of the registered SARIMA experiment, use the original source packet and runner, not an Excel round trip. The workbook is a readable sales-history export; its saved values are checked to₱0.000001, not claimed to reproduce binary training hashes or optimizer trajectories.
+
+Source: dataset `e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10`, fact version0, retained capture timestamp from18November2026. This is an offline convenience export of existing evidence, not a fresh warehouse extraction or a runtime data fallback. The original SARIMA comparison remains retrospective and did not beat mean_6. Order-aware SARIMAX still requires genuine archived issue-time order inputs; this workbook does not create them.
+
+Verification: `build.mjs` checks all117 calendar positions/values and missingness, recalculation and zero-versus-blank behavior. `verify.py` independently reconstructs routine monthly amounts and coverage from the original CSV cells, checks source hashes and saved XLSX rows, date typing, missingness, formulas and error cells. Both source and assessment/end views are rendered for visual review. Native Excel interaction remains unverified. No data/model/business publication approval or operational procurement authority is granted.
+
+Accountable role: Business Analyst, applying the business-analysis and analytics contracts, coding/testing/technology standards and packaged Spreadsheets authoring/style/export guidance. No delegation, service restart, shared frontend build or external messages.

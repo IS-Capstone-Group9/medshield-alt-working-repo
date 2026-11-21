@@ -1,0 +1,8 @@
+{
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "rows": 21688,
+  "total_net_php": 638015351.53,
+  "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+  "extracted_at": "2026-11-18T03:59:39.753Z"
+}

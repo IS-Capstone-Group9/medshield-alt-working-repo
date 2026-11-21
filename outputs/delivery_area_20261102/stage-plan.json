@@ -1,0 +1,9 @@
+{
+  "table": "workspace.medshield_original_gold_20261026.area_stl_b048eddb4de40a23_candidate",
+  "artifact_sha256": "b048eddb4de40a23596b8b1392f33dc86ca8b89ce9171b5c7b72fdc04f1dba1f",
+  "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+  "source_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+  "source_version": 0,
+  "forecast_approved": false,
+  "source_tables_modified": false
+}

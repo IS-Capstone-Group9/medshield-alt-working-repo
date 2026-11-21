@@ -1,0 +1,339 @@
+{
+  "rules_sha256": "0af99ceae53ff7af6976965b10ac042aeeda43435452dd4e9736376b1f1f0565",
+  "months": [
+    "2023-02",
+    "2025-08"
+  ],
+  "awards_used": 1380,
+  "bid_notices_used": 1783,
+  "months_with_large_government_delivery": 11,
+  "primary_differences_government": [
+    {
+      "lag_months": 0,
+      "n": 30,
+      "rho": 0.363191534434261,
+      "p_one_sided": 0.0230976902309769,
+      "p_holm": 0.0923907609239076
+    },
+    {
+      "lag_months": 1,
+      "n": 30,
+      "rho": -0.0869341438805412,
+      "p_one_sided": 0.6722327767223277,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 2,
+      "n": 30,
+      "rho": -0.11864879428165488,
+      "p_one_sided": 0.7477252274772522,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 3,
+      "n": 30,
+      "rho": 0.018784077651805082,
+      "p_one_sided": 0.45815418458154183,
+      "p_holm": 1.0
+    }
+  ],
+  "PASS": false,
+  "levels_government": [
+    {
+      "lag_months": 0,
+      "n": 31,
+      "rho": -0.08884790657122053,
+      "p_one_sided": 0.6775322467753224,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 1,
+      "n": 31,
+      "rho": -0.06363112672209428,
+      "p_one_sided": 0.6348365163483651,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 2,
+      "n": 31,
+      "rho": -0.0836631480975684,
+      "p_one_sided": 0.674932506749325,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 3,
+      "n": 31,
+      "rho": -0.17046349385139423,
+      "p_one_sided": 0.8298170182981702,
+      "p_holm": 1.0
+    }
+  ],
+  "differences_government_hospital": [
+    {
+      "lag_months": 0,
+      "n": 30,
+      "rho": 0.13577444186074614,
+      "p_one_sided": 0.24117588241175883,
+      "p_holm": 0.9647035296470353
+    },
+    {
+      "lag_months": 1,
+      "n": 30,
+      "rho": -0.01700013879725536,
+      "p_one_sided": 0.5304469553044695,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 2,
+      "n": 30,
+      "rho": -0.031344469475888925,
+      "p_one_sided": 0.56994300569943,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 3,
+      "n": 30,
+      "rho": 0.05344344795529262,
+      "p_one_sided": 0.39016098390160986,
+      "p_holm": 1.0
+    }
+  ],
+  "bid_signal_differences_government": [
+    {
+      "lag_months": 0,
+      "n": 40,
+      "rho": -0.15580163244516945,
+      "p_one_sided": 0.8305169483051695,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 1,
+      "n": 40,
+      "rho": 0.39614528324266485,
+      "p_one_sided": 0.0064993500649935,
+      "p_holm": 0.025997400259974
+    },
+    {
+      "lag_months": 2,
+      "n": 40,
+      "rho": -0.28603857604339816,
+      "p_one_sided": 0.9656034396560343,
+      "p_holm": 1.0
+    },
+    {
+      "lag_months": 3,
+      "n": 40,
+      "rho": 0.016769107894727523,
+      "p_one_sided": 0.46525347465253475,
+      "p_holm": 1.0
+    }
+  ],
+  "monthly": {
+    "2023-02": {
+      "awards_php": 8907699.98,
+      "bids_php": 47934953.86,
+      "medshield_large_government_php": 5889549.0
+    },
+    "2023-03": {
+      "awards_php": 25435591.970000003,
+      "bids_php": 19195563.03,
+      "medshield_large_government_php": 0.0
+    },
+    "2023-04": {
+      "awards_php": 33155445.429999996,
+      "bids_php": 234389346.71,
+      "medshield_large_government_php": 0.0
+    },
+    "2023-05": {
+      "awards_php": 219031648.58000004,
+      "bids_php": 50334675.06999999,
+      "medshield_large_government_php": 8777960.0
+    },
+    "2023-06": {
+      "awards_php": 31539018.669999998,
+      "bids_php": 35948797.95,
+      "medshield_large_government_php": 1316210.0
+    },
+    "2023-07": {
+      "awards_php": 25691318.08,
+      "bids_php": 39215279.51,
+      "medshield_large_government_php": 0.0
+    },
+    "2023-08": {
+      "awards_php": 31299681.97,
+      "bids_php": 38930787.35,
+      "medshield_large_government_php": 0.0
+    },
+    "2023-09": {
+      "awards_php": 34665255.47,
+      "bids_php": 15674760.64,
+      "medshield_large_government_php": 3596678.0
+    },
+    "2023-10": {
+      "awards_php": 11501040.629999999,
+      "bids_php": 43701331.17999999,
+      "medshield_large_government_php": 799619.0
+    },
+    "2023-11": {
+      "awards_php": 38713152.269999996,
+      "bids_php": 34774258.61,
+      "medshield_large_government_php": 0.0
+    },
+    "2023-12": {
+      "awards_php": 27268335.42,
+      "bids_php": 4138368.06,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-01": {
+      "awards_php": 7181259.0,
+      "bids_php": 2936648.75,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-02": {
+      "awards_php": 10182106.41,
+      "bids_php": 54926467.480000004,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-03": {
+      "awards_php": 23127567.29,
+      "bids_php": 45641793.8,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-04": {
+      "awards_php": 59597788.25,
+      "bids_php": 75072756.29,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-05": {
+      "awards_php": 65409948.580000006,
+      "bids_php": 26594375.379999995,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-06": {
+      "awards_php": 23616190.86,
+      "bids_php": 60109652.050000004,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-07": {
+      "awards_php": 41848736.56,
+      "bids_php": 23630577.74,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-08": {
+      "awards_php": 19316390.55,
+      "bids_php": 58938855.04,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-09": {
+      "awards_php": 51165013.730000004,
+      "bids_php": 20024924.070000004,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-10": {
+      "awards_php": 18631079.380000003,
+      "bids_php": 58486276.84,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-11": {
+      "awards_php": 40184741.599999994,
+      "bids_php": 59819648.589999996,
+      "medshield_large_government_php": 0.0
+    },
+    "2024-12": {
+      "awards_php": 48468783.92000001,
+      "bids_php": 22872551.24,
+      "medshield_large_government_php": 1790639.4
+    },
+    "2025-01": {
+      "awards_php": 0.0,
+      "bids_php": 38399469.29,
+      "medshield_large_government_php": 803889.4
+    },
+    "2025-02": {
+      "awards_php": 32081517.94,
+      "bids_php": 21875913.400000002,
+      "medshield_large_government_php": 4524152.32
+    },
+    "2025-03": {
+      "awards_php": 27340915.85,
+      "bids_php": 25301417.119999997,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-04": {
+      "awards_php": 10834816.95,
+      "bids_php": 11106401.43,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-05": {
+      "awards_php": 17115156.73,
+      "bids_php": 18849816.740000002,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-06": {
+      "awards_php": 15370487.62,
+      "bids_php": 17815926.38,
+      "medshield_large_government_php": 4456008.9
+    },
+    "2025-07": {
+      "awards_php": 11316949.8,
+      "bids_php": 9331497.36,
+      "medshield_large_government_php": 1072249.0
+    },
+    "2025-08": {
+      "awards_php": 6169536.3100000005,
+      "bids_php": 19641451.939999998,
+      "medshield_large_government_php": 1650000.0
+    },
+    "2025-09": {
+      "awards_php": 3496828.18,
+      "bids_php": 19138946.810000002,
+      "medshield_large_government_php": 3433018.7
+    },
+    "2025-10": {
+      "awards_php": 0.0,
+      "bids_php": 34756194.239999995,
+      "medshield_large_government_php": 0.0
+    },
+    "2025-11": {
+      "awards_php": 0.0,
+      "bids_php": 33510601.880000003,
+      "medshield_large_government_php": 1744183.64
+    },
+    "2025-12": {
+      "awards_php": 0.0,
+      "bids_php": 13168326.77,
+      "medshield_large_government_php": 1498155.7
+    },
+    "2026-01": {
+      "awards_php": 200000.0,
+      "bids_php": 22518368.2,
+      "medshield_large_government_php": 0.0
+    },
+    "2026-02": {
+      "awards_php": 0.0,
+      "bids_php": 32016909.0,
+      "medshield_large_government_php": 8527417.07
+    },
+    "2026-03": {
+      "awards_php": 0.0,
+      "bids_php": 30537340.55,
+      "medshield_large_government_php": 2947861.0
+    },
+    "2026-04": {
+      "awards_php": 0.0,
+      "bids_php": 10760131.1,
+      "medshield_large_government_php": 9598565.49
+    },
+    "2026-05": {
+      "awards_php": 0.0,
+      "bids_php": 17216015.23,
+      "medshield_large_government_php": 4050794.92
+    },
+    "2026-06": {
+      "awards_php": 0.0,
+      "bids_php": 25223388.360000003,
+      "medshield_large_government_php": 6820452.7
+    }
+  },
+  "forecast_input_approved": false
+}

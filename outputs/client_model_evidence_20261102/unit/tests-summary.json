@@ -1,0 +1,6 @@
+{
+  "command": "python -X utf8 -m unittest services.tests.test_unit_accuracy_evidence -v",
+  "observed_result": "9 tests pass,0.182 seconds",
+  "summary_from_actual_tool_execution": true,
+  "test_sha256": "e9d9eafaace7b578d3040297a7cc6fb4c47e82cab578de99e945e7f854d8f9f7"
+}

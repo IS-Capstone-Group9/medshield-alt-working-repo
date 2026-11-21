@@ -1,0 +1,346 @@
+
+Running 17 tests using 1 worker
+
+(node:15148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium] › e2e\dashboard-filter-placement.spec.ts:31:1 › filters belong above dashboard content and retain period and navigation behavior (8ms)
+(node:24044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [chromium] › e2e\dashboard-filter-placement.spec.ts:65:1 › overview calendar and trend retain observed values, negative sales and missing profit (5ms)
+(node:5384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 [chromium] › e2e\dashboard-filter-placement.spec.ts:95:1 › filter card fits a narrow screen including custom dates (7ms)
+(node:4040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 [chromium] › e2e\dashboard-filter-placement.spec.ts:135:1 › 36 filter combinations preserve selected dates, real totals and prior-year overlays (5ms)
+(node:24108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [chromium] › e2e\dashboard-filter-placement.spec.ts:165:1 › all recorded dates and monthly/yearly grouping remain independent of data range (5ms)
+(node:23200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [chromium] › e2e\dashboard-filter-placement.spec.ts:183:1 › custom dates honor permanent study bounds and reject invalid dates visibly (5ms)
+(node:17636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [chromium] › e2e\dashboard-filter-placement.spec.ts:206:1 › filter export, visible date summary and chart use the same six recorded months (5ms)
+(node:4052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 [chromium] › e2e\dashboard-filter-placement.spec.ts:223:1 › cross-year comparisons keep every selected month and entering Custom cannot escape study bounds (4ms)
+(node:23040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 [chromium] › e2e\dashboard-filter-placement.spec.ts:237:1 › comparison only appears where supported and empty buyers keep the company date anchor (4ms)
+(node:21772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium] › e2e\dashboard-filter-placement.spec.ts:255:1 › study cutoff stays fixed while all available years accepts future recorded years (4ms)
+(node:18148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 [chromium] › e2e\sector-overview.spec.ts:33:1 › dense monthly comparison hides repetitive markers and retains isolated observations (5ms)
+(node:17288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 [chromium] › e2e\sector-overview.spec.ts:61:1 › 2017–2025 study default, sector totals and matching margin denominator remain coherent (5ms)
+(node:20644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 [chromium] › e2e\sector-overview.spec.ts:98:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values (5ms)
+(node:10352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  14 [chromium] › e2e\sector-overview.spec.ts:111:1 › exact-date and matched annual overlays keep sector and matching margin basis (5ms)
+(node:13908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  15 [chromium] › e2e\sector-overview.spec.ts:121:1 › comparison retains sector in inspection and clears stale results on failure before same-scope retry (5ms)
+(node:12992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  16 [chromium] › e2e\sector-overview.spec.ts:178:1 › one graph follows all buyer selections and preserves the filter on measure changes (5ms)
+(node:17536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  17 [chromium] › e2e\sector-overview.spec.ts:205:1 › single graph retains date overlays, full history and responsive filter placement (7ms)
+
+
+  1) [chromium] › e2e\dashboard-filter-placement.spec.ts:31:1 › filters belong above dashboard content and retain period and navigation behavior 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-c60be-iod-and-navigation-behavior-chromium\error-context.md
+
+  2) [chromium] › e2e\dashboard-filter-placement.spec.ts:65:1 › overview calendar and trend retain observed values, negative sales and missing profit 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-79dc0-ve-sales-and-missing-profit-chromium\error-context.md
+
+  3) [chromium] › e2e\dashboard-filter-placement.spec.ts:95:1 › filter card fits a narrow screen including custom dates 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-b0762-reen-including-custom-dates-chromium\error-context.md
+
+  4) [chromium] › e2e\dashboard-filter-placement.spec.ts:135:1 › 36 filter combinations preserve selected dates, real totals and prior-year overlays 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-6563d-als-and-prior-year-overlays-chromium\error-context.md
+
+  5) [chromium] › e2e\dashboard-filter-placement.spec.ts:165:1 › all recorded dates and monthly/yearly grouping remain independent of data range 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-61dab-n-independent-of-data-range-chromium\error-context.md
+
+  6) [chromium] › e2e\dashboard-filter-placement.spec.ts:183:1 › custom dates honor permanent study bounds and reject invalid dates visibly 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-4782a-eject-invalid-dates-visibly-chromium\error-context.md
+
+  7) [chromium] › e2e\dashboard-filter-placement.spec.ts:206:1 › filter export, visible date summary and chart use the same six recorded months 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-9d429-he-same-six-recorded-months-chromium\error-context.md
+
+  8) [chromium] › e2e\dashboard-filter-placement.spec.ts:223:1 › cross-year comparisons keep every selected month and entering Custom cannot escape study bounds 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-c7edd--cannot-escape-study-bounds-chromium\error-context.md
+
+  9) [chromium] › e2e\dashboard-filter-placement.spec.ts:237:1 › comparison only appears where supported and empty buyers keep the company date anchor 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-31031-eep-the-company-date-anchor-chromium\error-context.md
+
+  10) [chromium] › e2e\dashboard-filter-placement.spec.ts:255:1 › study cutoff stays fixed while all available years accepts future recorded years 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\dashboard-filter-placement-61092-cepts-future-recorded-years-chromium\error-context.md
+
+  11) [chromium] › e2e\sector-overview.spec.ts:33:1 › dense monthly comparison hides repetitive markers and retains isolated observations 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-dense-mont-93b44-tains-isolated-observations-chromium\error-context.md
+
+  12) [chromium] › e2e\sector-overview.spec.ts:61:1 › 2017–2025 study default, sector totals and matching margin denominator remain coherent 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-2017–2025--c83b8-denominator-remain-coherent-chromium\error-context.md
+
+  13) [chromium] › e2e\sector-overview.spec.ts:98:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-missing-bu-3860a-egative-sales-remain-values-chromium\error-context.md
+
+  14) [chromium] › e2e\sector-overview.spec.ts:111:1 › exact-date and matched annual overlays keep sector and matching margin basis 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-exact-date-1fdf9-r-and-matching-margin-basis-chromium\error-context.md
+
+  15) [chromium] › e2e\sector-overview.spec.ts:121:1 › comparison retains sector in inspection and clears stale results on failure before same-scope retry 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-comparison-6ce39-ure-before-same-scope-retry-chromium\error-context.md
+
+  16) [chromium] › e2e\sector-overview.spec.ts:178:1 › one graph follows all buyer selections and preserves the filter on measure changes 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-one-graph--c02cd-e-filter-on-measure-changes-chromium\error-context.md
+
+  17) [chromium] › e2e\sector-overview.spec.ts:205:1 › single graph retains date overlays, full history and responsive filter placement 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\Adrian\AppData\Local\Packages\sandbox.{cade9c3c-612c-4879-bebf-ebe7dab8bc8d}\AC\ms-playwright\chromium_headless_shell-1234\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: ..\outputs\system_first_20261102\filters\browser\sector-overview-single-gra-ef86d-responsive-filter-placement-chromium\error-context.md
+
+  17 failed
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:31:1 › filters belong above dashboard content and retain period and navigation behavior 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:65:1 › overview calendar and trend retain observed values, negative sales and missing profit 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:95:1 › filter card fits a narrow screen including custom dates 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:135:1 › 36 filter combinations preserve selected dates, real totals and prior-year overlays 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:165:1 › all recorded dates and monthly/yearly grouping remain independent of data range 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:183:1 › custom dates honor permanent study bounds and reject invalid dates visibly 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:206:1 › filter export, visible date summary and chart use the same six recorded months 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:223:1 › cross-year comparisons keep every selected month and entering Custom cannot escape study bounds 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:237:1 › comparison only appears where supported and empty buyers keep the company date anchor 
+    [chromium] › e2e\dashboard-filter-placement.spec.ts:255:1 › study cutoff stays fixed while all available years accepts future recorded years 
+    [chromium] › e2e\sector-overview.spec.ts:33:1 › dense monthly comparison hides repetitive markers and retains isolated observations 
+    [chromium] › e2e\sector-overview.spec.ts:61:1 › 2017–2025 study default, sector totals and matching margin denominator remain coherent 
+    [chromium] › e2e\sector-overview.spec.ts:98:1 › missing buyer scope stays unavailable while observed zero and negative sales remain values 
+    [chromium] › e2e\sector-overview.spec.ts:111:1 › exact-date and matched annual overlays keep sector and matching margin basis 
+    [chromium] › e2e\sector-overview.spec.ts:121:1 › comparison retains sector in inspection and clears stale results on failure before same-scope retry 
+    [chromium] › e2e\sector-overview.spec.ts:178:1 › one graph follows all buyer selections and preserves the filter on measure changes 
+    [chromium] › e2e\sector-overview.spec.ts:205:1 › single graph retains date overlays, full history and responsive filter placement 

@@ -1,0 +1,137 @@
+{
+  "sql": "SELECT area,COUNT(*) AS records,COUNT_IF(source_unit_approved) AS approved_unit_records,\n    COUNT_IF(forecast_eligible) AS forecast_eligible_records FROM workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates VERSION AS OF 0\n    WHERE record_kind='itemized_sale' GROUP BY area ORDER BY area",
+  "rows": [
+    {
+      "area": "ADMIN",
+      "records": "4441",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "ALBAY",
+      "records": "172",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "BATANGAS",
+      "records": "5358",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "BICOL",
+      "records": "332",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "CAM NORTE",
+      "records": "1963",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "CAM SUR",
+      "records": "2163",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "CAVITE",
+      "records": "1082",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "EAST",
+      "records": "20",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "EASTERN",
+      "records": "20",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "EQUIPMENT",
+      "records": "113",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "GOVERNMENT",
+      "records": "8807",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "HOSPITAL",
+      "records": "6090",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "LAGUNA",
+      "records": "2071",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "LOSSES",
+      "records": "20",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "LOWER CAVITE",
+      "records": "314",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "MARINDUQUE",
+      "records": "1081",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "MINDORO",
+      "records": "36",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "PERSONAL",
+      "records": "44",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "PHARMA",
+      "records": "96",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "QUEZON",
+      "records": "5251",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "SUPPLIES",
+      "records": "572",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    },
+    {
+      "area": "SUPPLIES AND EQUIPMENT",
+      "records": "125",
+      "approved_unit_records": "0",
+      "forecast_eligible_records": "0"
+    }
+  ]
+}

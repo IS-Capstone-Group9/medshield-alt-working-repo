@@ -1,0 +1,266 @@
+[
+  {
+    "label": "baseline-panels",
+    "argv": [
+      "node",
+      "frontend/e2e/panel-request-lifetimes.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {
+      "QA_SOURCE_ROOT": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\before"
+    },
+    "start_utc": "2026-10-31T02:48:05.250642+00:00",
+    "end_utc": "2026-10-31T02:48:05.915186+00:00",
+    "exit": 1
+  },
+  {
+    "label": "panels",
+    "argv": [
+      "node",
+      "frontend/e2e/panel-request-lifetimes.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\panels.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:05.916160+00:00",
+    "end_utc": "2026-10-31T02:48:07.290892+00:00",
+    "exit": 0
+  },
+  {
+    "label": "ledger-weather",
+    "argv": [
+      "node",
+      "frontend/e2e/ledger-weather-lifetimes.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\ledger-weather.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:07.291957+00:00",
+    "end_utc": "2026-10-31T02:48:08.232962+00:00",
+    "exit": 0
+  },
+  {
+    "label": "dated",
+    "argv": [
+      "node",
+      "--import",
+      "./backend/node_modules/tsx/dist/loader.mjs",
+      "frontend/e2e/dated-capacity-contracts.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\dated"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:08.233902+00:00",
+    "end_utc": "2026-10-31T02:48:09.808372+00:00",
+    "exit": 0
+  },
+  {
+    "label": "tournament",
+    "argv": [
+      "node",
+      "frontend/e2e/tournament-research-contracts.cjs",
+      "outputs/wp4_tournament_ui_20261030/staging/response.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:09.809352+00:00",
+    "end_utc": "2026-10-31T02:48:25.587601+00:00",
+    "exit": 0
+  },
+  {
+    "label": "abc",
+    "argv": [
+      "node",
+      "frontend/e2e/abc-research-contracts.cjs",
+      "outputs/wp6_abc_ui_20261031/staging/response.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:25.588595+00:00",
+    "end_utc": "2026-10-31T02:48:26.259935+00:00",
+    "exit": 1
+  },
+  {
+    "label": "regional",
+    "argv": [
+      "node",
+      "frontend/e2e/regional-sales-contracts.cjs"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {
+      "REGIONAL_REVIEW_DIRECTORY": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\regional",
+      "REGIONAL_STL_TEST": "1"
+    },
+    "start_utc": "2026-10-31T02:48:26.275520+00:00",
+    "end_utc": "2026-10-31T02:48:34.269644+00:00",
+    "exit": 0
+  },
+  {
+    "label": "panels-final",
+    "argv": [
+      "node",
+      "frontend/e2e/panel-request-lifetimes.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\panels-final.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:53.693013+00:00",
+    "end_utc": "2026-10-31T02:48:55.034551+00:00",
+    "exit": 0
+  },
+  {
+    "label": "abc-final",
+    "argv": [
+      "node",
+      "frontend/e2e/abc-research-contracts.cjs",
+      "outputs/wp6_abc_ui_20261031/staging/response.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:55.035515+00:00",
+    "end_utc": "2026-10-31T02:48:55.730549+00:00",
+    "exit": 1
+  },
+  {
+    "label": "common",
+    "argv": [
+      "node",
+      "frontend/e2e/common-request-cancellation.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\common.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:55.731876+00:00",
+    "end_utc": "2026-10-31T02:48:56.892193+00:00",
+    "exit": 0
+  },
+  {
+    "label": "planning-client",
+    "argv": [
+      "node",
+      "frontend/e2e/request-cancellation-contracts.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\planning-client.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:56.893527+00:00",
+    "end_utc": "2026-10-31T02:48:57.834955+00:00",
+    "exit": 0
+  },
+  {
+    "label": "hook",
+    "argv": [
+      "node",
+      "frontend/e2e/dashboard-runtime-lifecycle.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\hook.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:57.835969+00:00",
+    "end_utc": "2026-10-31T02:48:58.940925+00:00",
+    "exit": 0
+  },
+  {
+    "label": "types",
+    "argv": [
+      "cmd",
+      "/c",
+      "npx tsc --noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "environment": {},
+    "start_utc": "2026-10-31T02:48:58.942006+00:00",
+    "end_utc": "2026-10-31T02:49:08.104759+00:00",
+    "exit": 0
+  },
+  {
+    "label": "lint",
+    "argv": [
+      "cmd",
+      "/c",
+      "npm run lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "environment": {},
+    "start_utc": "2026-10-31T02:49:08.105695+00:00",
+    "end_utc": "2026-10-31T02:49:24.041762+00:00",
+    "exit": 0
+  },
+  {
+    "label": "abc-correct-final-fixture",
+    "argv": [
+      "node",
+      "frontend/e2e/abc-research-contracts.cjs",
+      "outputs/wp6_abc_ui_20261031/stage-final/response.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:49:43.655635+00:00",
+    "end_utc": "2026-10-31T02:49:48.934594+00:00",
+    "exit": 0
+  },
+  {
+    "label": "final-ledger-weather",
+    "argv": [
+      "node",
+      "frontend/e2e/ledger-weather-lifetimes.cjs",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\final_qa_panels_20261031\\ledger-weather-final.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "environment": {},
+    "start_utc": "2026-10-31T02:51:31.739964+00:00",
+    "end_utc": "2026-10-31T02:51:32.735894+00:00",
+    "exit": 0
+  },
+  {
+    "label": "final-types",
+    "argv": [
+      "cmd",
+      "/c",
+      "npx tsc --noEmit"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "environment": {},
+    "start_utc": "2026-10-31T02:51:32.737072+00:00",
+    "end_utc": "2026-10-31T02:51:41.134179+00:00",
+    "exit": 0
+  },
+  {
+    "label": "final-lint",
+    "argv": [
+      "cmd",
+      "/c",
+      "npm run lint"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend",
+    "environment": {},
+    "start_utc": "2026-10-31T02:51:41.135175+00:00",
+    "end_utc": "2026-10-31T02:51:56.599347+00:00",
+    "exit": 0
+  },
+  {
+    "label": "installer-stl-remount-final",
+    "argv": [
+      "node",
+      "frontend/e2e/panel-request-lifetimes.cjs",
+      "outputs/final_qa_panels_20261031/panels-final.json"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "observed_receipt_at": "2026-10-31T10:58:40.150727+08:00",
+    "exit": 0,
+    "note": "Actual direct final invocation; timestamp is receipt recording, not command start."
+  },
+  {
+    "label": "actual-download-verifier",
+    "argv": [
+      "python",
+      "-X",
+      "utf8",
+      "outputs/final_qa_panels_20261031/verify_downloads.py"
+    ],
+    "cwd": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030",
+    "observed_receipt_at": "2026-10-31T10:58:40.150727+08:00",
+    "exit": 0,
+    "note": "Actual earlier direct invocation; timestamp is receipt recording, not command start."
+  }
+]

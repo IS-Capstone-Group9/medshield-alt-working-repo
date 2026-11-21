@@ -1,0 +1,11 @@
+# Analytical output / capstone gap review plan — 25 October 2026
+
+Accountable Business Analyst/root, sequential analytical and documentation self-review; no delegation. User requests detailed reasons for incomplete descriptive, diagnostic, predictive and prescriptive outputs cross-referenced to the capstone.
+
+1. Verify original paper identity and exact PDF pages/sections, then distinguish the working Chapters 4–5 revision from original requirements. Preserve the user-confirmed 2017–2025 study scope and separately label 2026 extension; do not silently amend original methods/objectives.
+2. Inventory all 17 paper analytical tasks and current dashboard outputs. For each, distinguish implemented narrower behavior, original promise, exact missing data/method/validation/acceptance, observable exit and responsible owner. Explain achieved scoped financial approval; do not repeat superseded pending sales statements.
+3. Bind findings to retained current-source receipts, code/contracts and paper claims. Reuse previous numerical/test evidence at its actual date; this review does not rerun warehouse/model/app tests or imply fresh operational acceptance.
+4. Deliver detailed Markdown crosswalk plus a readable answer with paper page/section references. Explain that earlier 80/60/40 equal-checkpoint figures were not original-requirement completion or model accuracy, and that diagnostic is assessed separately now.
+5. Check source hashes/page citations/method coverage/local links, preserve original PDFs/runtime/unrelated changes, and record the dated project-memory handoff. No manuscript rewriting, scope decision, model fit or warehouse write.
+
+Applied skills: repository business-analysis (scope/criteria), analytics frameworks (target/unit/causality/scenario/effect), testing standards (evidence vs implementation), documentation standards (dated cross-references), PDF skill (direct source extraction plus visual page verification). Reuse current earlier-session role/skill reads where unchanged. Acceptance: every M01–M17 appears; source page references verified; no unsupported approval, SKU unit, live weather, causal effect, optimality or expiry-benefit claim; exact next action for each substantive gap.

@@ -1,0 +1,139 @@
+[
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Fixed-origin research monthly values",
+      "outline": "solid",
+      "outlineWidth": "1.06667px",
+      "role": "region",
+      "rows": 9,
+      "scrollWidth": 680,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  },
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Fixed-origin research model comparison",
+      "outline": "solid",
+      "outlineWidth": "1.06667px",
+      "role": "region",
+      "rows": 21,
+      "scrollWidth": 680,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  },
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Monthly-refresh research monthly values",
+      "outline": "solid",
+      "outlineWidth": "1.06667px",
+      "role": "region",
+      "rows": 9,
+      "scrollWidth": 680,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  },
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Monthly-refresh research model comparison",
+      "outline": "solid",
+      "outlineWidth": "1.06667px",
+      "role": "region",
+      "rows": 21,
+      "scrollWidth": 680,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  },
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Unit research baseline errors",
+      "outline": "solid",
+      "role": "region",
+      "rows": 4,
+      "scrollWidth": 814,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  },
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Unit research scored-month sensitivity",
+      "outline": "solid",
+      "role": "region",
+      "rows": 4,
+      "scrollWidth": 720,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  },
+  {
+    "before": {
+      "focused": true,
+      "left": 0,
+      "name": "Unit research historical predictions",
+      "outline": "solid",
+      "role": "region",
+      "rows": 24,
+      "scrollWidth": 946,
+      "tabindex": "0",
+      "viewportHeight": 760,
+      "viewportWidth": 352,
+      "width": 278
+    },
+    "after": {
+      "focused": true,
+      "left": 53.33333206176758
+    }
+  }
+]

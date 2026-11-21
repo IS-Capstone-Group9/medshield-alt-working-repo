@@ -1,0 +1,1588 @@
+{
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "fact_version": 0,
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "mapping_sha256": "4c5f44013464395efa49c133f2d141646930f9437a23e60e8b05cf0298392df4",
+    "mapping_table": "workspace.medshield_original_gold_20261026.regional_4c5f44013464395e_candidate",
+    "current_monthly_sha256": "3c3732944ea115a3e12465bd48ee1d0322a503beb7c44e60a64e85b54cff586c",
+    "calendar_start": "2017-01",
+    "calendar_end": "2026-09",
+    "source_months": 107
+  },
+  "screens": {
+    "high_sales_level_fences_php": {
+      "2025": "459542.5000000",
+      "2026": "390719.6250000"
+    },
+    "minimum_abs_net_change_php": "50000",
+    "minimum_abs_gross_margin_change_pp": "5",
+    "minimum_paired_revenue_support_pct": "90"
+  },
+  "months": [
+    {
+      "month": "01",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "-165405.350000",
+      "yoy_pct": "-27.227079",
+      "gross_margin_change_pp": "-3.189206",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "2025 high sales level | 2026 high sales level | material net change",
+      "base_top_date": "2025-01-31",
+      "target_top_date": "2026-01-22",
+      "target_top_date_net_php": "86663.600000",
+      "target_top_date_share_pct": "19.602814",
+      "shared_exact_labels": 15,
+      "base": {
+        "records": 50,
+        "net_eligible_records": 50,
+        "margin_eligible_records": 50,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "607503.100000",
+        "gross_profit_php": "410361.980000",
+        "margin_revenue_basis_php": "607503.100000",
+        "positive_net_php": "607503.100000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "67.548952"
+      },
+      "target": {
+        "records": 57,
+        "net_eligible_records": 57,
+        "margin_eligible_records": 57,
+        "unreviewed_records": 57,
+        "negative_net_records": 0,
+        "net_sales_php": "442097.750000",
+        "gross_profit_php": "284532.990000",
+        "margin_revenue_basis_php": "442097.750000",
+        "positive_net_php": "442097.750000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "64.359746"
+      },
+      "base_top_day": {
+        "date": "2025-01-31",
+        "net_php": "242169.000000",
+        "share_pct": "39.863006",
+        "records": 8,
+        "linked_references": 3,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-01-22",
+        "net_php": "86663.600000",
+        "share_pct": "19.602814",
+        "records": 8,
+        "linked_references": 5,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "-125828.990000",
+        "basis_effect_php": "-111729.58",
+        "rate_effect_php": "-14099.41",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "KZIDINE 35MG",
+            "effect_php": "-11979.20"
+          },
+          {
+            "product_label": "HYCLENS WOUND SPRAY 2% 60ML",
+            "effect_php": "-4254.07"
+          },
+          {
+            "product_label": "SANOMAX-FA",
+            "effect_php": "-2903.76"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "01",
+          "product_label": "GLOVEDOL 6.25MG TAB",
+          "base_net_php": null,
+          "target_net_php": "44730.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "44730.000000"
+        },
+        {
+          "month": "01",
+          "product_label": "ANEROCIN 300MG CAP",
+          "base_net_php": null,
+          "target_net_php": "34250.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "34250.000000"
+        },
+        {
+          "month": "01",
+          "product_label": "HYCLENS WOUND SPRAY 2% 60ML",
+          "base_net_php": "13188.000000",
+          "target_net_php": "34944.000000",
+          "base_records": 2,
+          "target_records": 7,
+          "net_delta_php": "21756.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "01",
+          "product_label": "GITOR-40 40MG",
+          "base_net_php": "105000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-105000.000000"
+        },
+        {
+          "month": "01",
+          "product_label": "KZIDINE 35MG",
+          "base_net_php": "92550.000000",
+          "target_net_php": "33345.000000",
+          "base_records": 3,
+          "target_records": 4,
+          "net_delta_php": "-59205.000000"
+        },
+        {
+          "month": "01",
+          "product_label": "FEBULAS 40-40MG",
+          "base_net_php": "54000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-54000.000000"
+        }
+      ]
+    },
+    {
+      "month": "02",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "69883.400000",
+      "yoy_pct": "32.014165",
+      "gross_margin_change_pp": "-3.899639",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "material net change",
+      "base_top_date": "2025-02-22",
+      "target_top_date": "2026-02-04",
+      "target_top_date_net_php": "85389.000000",
+      "target_top_date_share_pct": "29.631221",
+      "shared_exact_labels": 8,
+      "base": {
+        "records": 36,
+        "net_eligible_records": 36,
+        "margin_eligible_records": 36,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "218289.000000",
+        "gross_profit_php": "143275.280000",
+        "margin_revenue_basis_php": "218289.000000",
+        "positive_net_php": "218289.000000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "65.635593"
+      },
+      "target": {
+        "records": 32,
+        "net_eligible_records": 32,
+        "margin_eligible_records": 32,
+        "unreviewed_records": 32,
+        "negative_net_records": 0,
+        "net_sales_php": "288172.400000",
+        "gross_profit_php": "177905.980000",
+        "margin_revenue_basis_php": "288172.400000",
+        "positive_net_php": "288172.400000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "61.735954"
+      },
+      "base_top_day": {
+        "date": "2025-02-22",
+        "net_php": "105741.000000",
+        "share_pct": "48.440828",
+        "records": 13,
+        "linked_references": 6,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-02-04",
+        "net_php": "85389.000000",
+        "share_pct": "29.631221",
+        "records": 5,
+        "linked_references": 4,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "34630.700000",
+        "basis_effect_php": "45868.38",
+        "rate_effect_php": "-11237.68",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "KZIDINE 35MG",
+            "effect_php": "-13536.30"
+          },
+          {
+            "product_label": "TRIDEN 160MG TAB",
+            "effect_php": "-2434.58"
+          },
+          {
+            "product_label": "OPTRYL 5MG/G (0.5%) 5G",
+            "effect_php": "-1866.50"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "02",
+          "product_label": "KZIDINE 35MG",
+          "base_net_php": "17550.000000",
+          "target_net_php": "84575.000000",
+          "base_records": 2,
+          "target_records": 5,
+          "net_delta_php": "67025.000000"
+        },
+        {
+          "month": "02",
+          "product_label": "TRIDEN 160MG TAB",
+          "base_net_php": null,
+          "target_net_php": "43200.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "43200.000000"
+        },
+        {
+          "month": "02",
+          "product_label": "EMZART-80 80MG",
+          "base_net_php": null,
+          "target_net_php": "22440.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "22440.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "02",
+          "product_label": "GOPAMINE 40MG/ML (200MG/5ML) 5ML",
+          "base_net_php": "25200.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-25200.000000"
+        },
+        {
+          "month": "02",
+          "product_label": "HISTARIL 100MG/2MG",
+          "base_net_php": "18000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-18000.000000"
+        },
+        {
+          "month": "02",
+          "product_label": "TANAFEN 450MG/35MG",
+          "base_net_php": "17000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-17000.000000"
+        }
+      ]
+    },
+    {
+      "month": "03",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "89049.190000",
+      "yoy_pct": "44.064101",
+      "gross_margin_change_pp": "-1.060268",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "material net change",
+      "base_top_date": "2025-03-29",
+      "target_top_date": "2026-03-02",
+      "target_top_date_net_php": "99576.000000",
+      "target_top_date_share_pct": "34.202184",
+      "shared_exact_labels": 11,
+      "base": {
+        "records": 43,
+        "net_eligible_records": 43,
+        "margin_eligible_records": 43,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "202090.110000",
+        "gross_profit_php": "127255.060000",
+        "margin_revenue_basis_php": "202090.110000",
+        "positive_net_php": "202090.110000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "62.969464"
+      },
+      "target": {
+        "records": 56,
+        "net_eligible_records": 56,
+        "margin_eligible_records": 56,
+        "unreviewed_records": 56,
+        "negative_net_records": 0,
+        "net_sales_php": "291139.300000",
+        "gross_profit_php": "180242.000000",
+        "margin_revenue_basis_php": "291139.300000",
+        "positive_net_php": "291139.300000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "61.909196"
+      },
+      "base_top_day": {
+        "date": "2025-03-29",
+        "net_php": "88710.710000",
+        "share_pct": "43.896611",
+        "records": 8,
+        "linked_references": 4,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-03-02",
+        "net_php": "99576.000000",
+        "share_pct": "34.202184",
+        "records": 8,
+        "linked_references": 4,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "52986.940000",
+        "basis_effect_php": "56073.80",
+        "rate_effect_php": "-3086.86",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "KZIDINE 35MG",
+            "effect_php": "-15964.42"
+          },
+          {
+            "product_label": "OPTRYL 5MG/G (0.5%) 5G",
+            "effect_php": "-2622.38"
+          },
+          {
+            "product_label": "PREHEXA",
+            "effect_php": "-1573.63"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "03",
+          "product_label": "CLOVAS 75MG TAB",
+          "base_net_php": null,
+          "target_net_php": "42300.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "42300.000000"
+        },
+        {
+          "month": "03",
+          "product_label": "KZIDINE 35MG",
+          "base_net_php": "8775.000000",
+          "target_net_php": "50865.000000",
+          "base_records": 1,
+          "target_records": 7,
+          "net_delta_php": "42090.000000"
+        },
+        {
+          "month": "03",
+          "product_label": "FEBULAS 40-40MG",
+          "base_net_php": null,
+          "target_net_php": "30600.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "30600.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "03",
+          "product_label": "CARVIDA 6.25MG",
+          "base_net_php": "26400.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-26400.000000"
+        },
+        {
+          "month": "03",
+          "product_label": "HYCLENS WOUND SPRAY 2% 60ML",
+          "base_net_php": "12700.000000",
+          "target_net_php": null,
+          "base_records": 2,
+          "target_records": 0,
+          "net_delta_php": "-12700.000000"
+        },
+        {
+          "month": "03",
+          "product_label": "EPIX 1MG/ML IV",
+          "base_net_php": "15600.000000",
+          "target_net_php": "4512.000000",
+          "base_records": 1,
+          "target_records": 1,
+          "net_delta_php": "-11088.000000"
+        }
+      ]
+    },
+    {
+      "month": "04",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "-81021.800000",
+      "yoy_pct": "-30.970156",
+      "gross_margin_change_pp": "4.198166",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "material net change",
+      "base_top_date": "2025-04-12",
+      "target_top_date": "2026-04-15",
+      "target_top_date_net_php": "54041.000000",
+      "target_top_date_share_pct": "29.924575",
+      "shared_exact_labels": 3,
+      "base": {
+        "records": 37,
+        "net_eligible_records": 37,
+        "margin_eligible_records": 37,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "261612.500000",
+        "gross_profit_php": "153846.070000",
+        "margin_revenue_basis_php": "261612.500000",
+        "positive_net_php": "261612.500000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "58.806850"
+      },
+      "target": {
+        "records": 33,
+        "net_eligible_records": 33,
+        "margin_eligible_records": 33,
+        "unreviewed_records": 33,
+        "negative_net_records": 0,
+        "net_sales_php": "180590.700000",
+        "gross_profit_php": "113781.200000",
+        "margin_revenue_basis_php": "180590.700000",
+        "positive_net_php": "180590.700000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "63.005016"
+      },
+      "base_top_day": {
+        "date": "2025-04-12",
+        "net_php": "77866.500000",
+        "share_pct": "29.764059",
+        "records": 10,
+        "linked_references": 6,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-04-15",
+        "net_php": "54041.000000",
+        "share_pct": "29.924575",
+        "records": 5,
+        "linked_references": 3,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "-40064.870000",
+        "basis_effect_php": "-47646.37",
+        "rate_effect_php": "7581.50",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "KZIDINE 35MG",
+            "effect_php": "-3747.87"
+          },
+          {
+            "product_label": "OPTRYL 5MG",
+            "effect_php": "-2852.08"
+          },
+          {
+            "product_label": "MERGOT",
+            "effect_php": "-2474.72"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "04",
+          "product_label": "EPIX 1ML",
+          "base_net_php": null,
+          "target_net_php": "22560.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "22560.000000"
+        },
+        {
+          "month": "04",
+          "product_label": "EMZART 80MG",
+          "base_net_php": null,
+          "target_net_php": "19800.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "19800.000000"
+        },
+        {
+          "month": "04",
+          "product_label": "SITIVAST 40MG",
+          "base_net_php": null,
+          "target_net_php": "15375.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "15375.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "04",
+          "product_label": "ZILTEM 25MG",
+          "base_net_php": "37500.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-37500.000000"
+        },
+        {
+          "month": "04",
+          "product_label": "ANEROCIN 300MG CAP",
+          "base_net_php": "28000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-28000.000000"
+        },
+        {
+          "month": "04",
+          "product_label": "GOPAMINE 40MG/ML (200MG/5ML) 5ML",
+          "base_net_php": "25200.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-25200.000000"
+        }
+      ]
+    },
+    {
+      "month": "05",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "-66270.650000",
+      "yoy_pct": "-21.052310",
+      "gross_margin_change_pp": "-2.708382",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "material net change",
+      "base_top_date": "2025-05-24",
+      "target_top_date": "2026-05-07",
+      "target_top_date_net_php": "71500.000000",
+      "target_top_date_share_pct": "28.770349",
+      "shared_exact_labels": 1,
+      "base": {
+        "records": 33,
+        "net_eligible_records": 33,
+        "margin_eligible_records": 33,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "314790.400000",
+        "gross_profit_php": "201968.460000",
+        "margin_revenue_basis_php": "314790.400000",
+        "positive_net_php": "314790.400000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "64.159663"
+      },
+      "target": {
+        "records": 41,
+        "net_eligible_records": 41,
+        "margin_eligible_records": 41,
+        "unreviewed_records": 41,
+        "negative_net_records": 0,
+        "net_sales_php": "248519.750000",
+        "gross_profit_php": "152718.570000",
+        "margin_revenue_basis_php": "248519.750000",
+        "positive_net_php": "248519.750000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "61.451281"
+      },
+      "base_top_day": {
+        "date": "2025-05-24",
+        "net_php": "187582.000000",
+        "share_pct": "59.589492",
+        "records": 13,
+        "linked_references": 8,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-05-07",
+        "net_php": "71500.000000",
+        "share_pct": "28.770349",
+        "records": 5,
+        "linked_references": 1,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "-49249.890000",
+        "basis_effect_php": "-42519.03",
+        "rate_effect_php": "-6730.86",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "KZIDINE",
+            "effect_php": "-5808.58"
+          },
+          {
+            "product_label": "BENERVA FORTE",
+            "effect_php": "-4436.52"
+          },
+          {
+            "product_label": "KZIDINE 35MG",
+            "effect_php": "-4102.91"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "05",
+          "product_label": "BENERVA FORTE",
+          "base_net_php": null,
+          "target_net_php": "34496.000000",
+          "base_records": 0,
+          "target_records": 2,
+          "net_delta_php": "34496.000000"
+        },
+        {
+          "month": "05",
+          "product_label": "EPIX",
+          "base_net_php": null,
+          "target_net_php": "28200.000000",
+          "base_records": 0,
+          "target_records": 2,
+          "net_delta_php": "28200.000000"
+        },
+        {
+          "month": "05",
+          "product_label": "TANAFEN",
+          "base_net_php": null,
+          "target_net_php": "21000.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "21000.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "05",
+          "product_label": "GITOR-40 40MG",
+          "base_net_php": "70000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-70000.000000"
+        },
+        {
+          "month": "05",
+          "product_label": "HYCLENS WOUND SPRAY 2% 60ML",
+          "base_net_php": "26544.000000",
+          "target_net_php": null,
+          "base_records": 6,
+          "target_records": 0,
+          "net_delta_php": "-26544.000000"
+        },
+        {
+          "month": "05",
+          "product_label": "SANOMAX-FA",
+          "base_net_php": "23800.000000",
+          "target_net_php": null,
+          "base_records": 3,
+          "target_records": 0,
+          "net_delta_php": "-23800.000000"
+        }
+      ]
+    },
+    {
+      "month": "06",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "1734590.720000",
+      "yoy_pct": "887.571941",
+      "gross_margin_change_pp": "-2.322181",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "68.549747",
+      "flags": "2026 high sales level | material net change | low paired revenue support",
+      "base_top_date": "2025-06-07",
+      "target_top_date": "2026-06-09",
+      "target_top_date_net_php": "1569460.320000",
+      "target_top_date_share_pct": "81.318272",
+      "shared_exact_labels": 0,
+      "base": {
+        "records": 26,
+        "net_eligible_records": 26,
+        "margin_eligible_records": 26,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "195431.000000",
+        "gross_profit_php": "130739.760000",
+        "margin_revenue_basis_php": "195431.000000",
+        "positive_net_php": "195431.000000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "66.898169"
+      },
+      "target": {
+        "records": 224,
+        "net_eligible_records": 224,
+        "margin_eligible_records": 195,
+        "unreviewed_records": 224,
+        "negative_net_records": 0,
+        "net_sales_php": "1930021.720000",
+        "gross_profit_php": "854356.460000",
+        "margin_revenue_basis_php": "1323025.000000",
+        "positive_net_php": "1930021.720000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "64.575988"
+      },
+      "base_top_day": {
+        "date": "2025-06-07",
+        "net_php": "152279.000000",
+        "share_pct": "77.919573",
+        "records": 17,
+        "linked_references": 11,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-06-09",
+        "net_php": "1569460.320000",
+        "share_pct": "81.318272",
+        "records": 167,
+        "linked_references": 9,
+        "margin_unsupported_records": 29,
+        "margin_unsupported_net_php": "606996.720000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "723616.700000",
+        "basis_effect_php": "754339.74",
+        "rate_effect_php": "-30723.04",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "RECORMON 5000 IU SYRINGE",
+            "effect_php": "-13369.01"
+          },
+          {
+            "product_label": "SPEEDA",
+            "effect_php": "-12141.25"
+          },
+          {
+            "product_label": "KZIDINE",
+            "effect_php": "-9673.02"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "06",
+          "product_label": "SPEEDA",
+          "base_net_php": null,
+          "target_net_php": "205000.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "205000.000000"
+        },
+        {
+          "month": "06",
+          "product_label": "RETA",
+          "base_net_php": null,
+          "target_net_php": "180030.000000",
+          "base_records": 0,
+          "target_records": 8,
+          "net_delta_php": "180030.000000"
+        },
+        {
+          "month": "06",
+          "product_label": "S-METPRIME",
+          "base_net_php": null,
+          "target_net_php": "96000.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "96000.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "06",
+          "product_label": "CARVIDA 6.25MG",
+          "base_net_php": "43824.000000",
+          "target_net_php": null,
+          "base_records": 2,
+          "target_records": 0,
+          "net_delta_php": "-43824.000000"
+        },
+        {
+          "month": "06",
+          "product_label": "EPIX 1MG/ML IV",
+          "base_net_php": "23400.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-23400.000000"
+        },
+        {
+          "month": "06",
+          "product_label": "PHYTOBAS 10MG/ML IV",
+          "base_net_php": "16600.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-16600.000000"
+        }
+      ]
+    },
+    {
+      "month": "07",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "-168329.400000",
+      "yoy_pct": "-35.532839",
+      "gross_margin_change_pp": "-15.255971",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "2025 high sales level | material net change | material margin change",
+      "base_top_date": "2025-07-19",
+      "target_top_date": "2026-07-29",
+      "target_top_date_net_php": "97684.200000",
+      "target_top_date_share_pct": "31.985690",
+      "shared_exact_labels": 1,
+      "base": {
+        "records": 40,
+        "net_eligible_records": 40,
+        "margin_eligible_records": 40,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "473729.100000",
+        "gross_profit_php": "326321.290000",
+        "margin_revenue_basis_php": "473729.100000",
+        "positive_net_php": "473729.100000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "68.883522"
+      },
+      "target": {
+        "records": 42,
+        "net_eligible_records": 42,
+        "margin_eligible_records": 42,
+        "unreviewed_records": 42,
+        "negative_net_records": 0,
+        "net_sales_php": "305399.700000",
+        "gross_profit_php": "163778.380000",
+        "margin_revenue_basis_php": "305399.700000",
+        "positive_net_php": "305399.700000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "53.627551"
+      },
+      "base_top_day": {
+        "date": "2025-07-19",
+        "net_php": "192715.900000",
+        "share_pct": "40.680613",
+        "records": 13,
+        "linked_references": 8,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-07-29",
+        "net_php": "97684.200000",
+        "share_pct": "31.985690",
+        "records": 8,
+        "linked_references": 3,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "-162542.910000",
+        "basis_effect_php": "-115951.22",
+        "rate_effect_php": "-46591.69",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "RECORMON 5000IU",
+            "effect_php": "-24041.95"
+          },
+          {
+            "product_label": "KZIDINE",
+            "effect_php": "-13163.69"
+          },
+          {
+            "product_label": "BENERVA PLUS TAB",
+            "effect_php": "-3158.35"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "07",
+          "product_label": "RECORMON 5000IU",
+          "base_net_php": null,
+          "target_net_php": "54900.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "54900.000000"
+        },
+        {
+          "month": "07",
+          "product_label": "CLOVAS",
+          "base_net_php": null,
+          "target_net_php": "42300.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "42300.000000"
+        },
+        {
+          "month": "07",
+          "product_label": "KZIDINE",
+          "base_net_php": null,
+          "target_net_php": "34825.000000",
+          "base_records": 0,
+          "target_records": 4,
+          "net_delta_php": "34825.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "07",
+          "product_label": "KZIDINE 35MG",
+          "base_net_php": "62550.000000",
+          "target_net_php": null,
+          "base_records": 3,
+          "target_records": 0,
+          "net_delta_php": "-62550.000000"
+        },
+        {
+          "month": "07",
+          "product_label": "PHYTOBAS 10MG/ML IV",
+          "base_net_php": "49800.000000",
+          "target_net_php": null,
+          "base_records": 2,
+          "target_records": 0,
+          "net_delta_php": "-49800.000000"
+        },
+        {
+          "month": "07",
+          "product_label": "CLOVAS 75MG TAB",
+          "base_net_php": "42300.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-42300.000000"
+        }
+      ]
+    },
+    {
+      "month": "08",
+      "scope": "warehouse-only comparison",
+      "net_delta_php": "-8281.200000",
+      "yoy_pct": "-2.886331",
+      "gross_margin_change_pp": "-21.399594",
+      "base_paired_revenue_support_pct": "100.000000",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "material margin change",
+      "base_top_date": "2025-08-23",
+      "target_top_date": "2026-08-12",
+      "target_top_date_net_php": "72204.000000",
+      "target_top_date_share_pct": "25.913955",
+      "shared_exact_labels": 0,
+      "base": {
+        "records": 33,
+        "net_eligible_records": 33,
+        "margin_eligible_records": 33,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "286911.000000",
+        "gross_profit_php": "190036.650000",
+        "margin_revenue_basis_php": "286911.000000",
+        "positive_net_php": "286911.000000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "66.235401"
+      },
+      "target": {
+        "records": 50,
+        "net_eligible_records": 50,
+        "margin_eligible_records": 50,
+        "unreviewed_records": 50,
+        "negative_net_records": 0,
+        "net_sales_php": "278629.800000",
+        "gross_profit_php": "124925.920000",
+        "margin_revenue_basis_php": "278629.800000",
+        "positive_net_php": "278629.800000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "44.835807"
+      },
+      "base_top_day": {
+        "date": "2025-08-23",
+        "net_php": "230745.000000",
+        "share_pct": "80.423895",
+        "records": 21,
+        "linked_references": 13,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "target_top_day": {
+        "date": "2026-08-12",
+        "net_php": "72204.000000",
+        "share_pct": "25.913955",
+        "records": 7,
+        "linked_references": 6,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "-65110.730000",
+        "basis_effect_php": "-5485.09",
+        "rate_effect_php": "-59625.64",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "RECORMON",
+            "effect_php": "-22678.13"
+          },
+          {
+            "product_label": "RECORMON 5000IU",
+            "effect_php": "-18070.51"
+          },
+          {
+            "product_label": "KZIDINE",
+            "effect_php": "-9204.32"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "08",
+          "product_label": "RECORMON",
+          "base_net_php": null,
+          "target_net_php": "54900.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "54900.000000"
+        },
+        {
+          "month": "08",
+          "product_label": "RECORMON 5000IU",
+          "base_net_php": null,
+          "target_net_php": "43920.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "43920.000000"
+        },
+        {
+          "month": "08",
+          "product_label": "HYCLENS WOUND SPRAY",
+          "base_net_php": null,
+          "target_net_php": "30604.000000",
+          "base_records": 0,
+          "target_records": 9,
+          "net_delta_php": "30604.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "08",
+          "product_label": "GITOR-40 40MG",
+          "base_net_php": "70000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-70000.000000"
+        },
+        {
+          "month": "08",
+          "product_label": "ATV PLUS 5MG/10MG",
+          "base_net_php": "40000.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-40000.000000"
+        },
+        {
+          "month": "08",
+          "product_label": "SI2NORM 50MG",
+          "base_net_php": "30240.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-30240.000000"
+        }
+      ]
+    },
+    {
+      "month": "09",
+      "scope": "confirmed September collection",
+      "net_delta_php": "-97120.910000",
+      "yoy_pct": "-31.387646",
+      "gross_margin_change_pp": "-3.592182",
+      "base_paired_revenue_support_pct": "97.026734",
+      "target_paired_revenue_support_pct": "100.000000",
+      "flags": "material net change",
+      "base_top_date": "2025-09-06",
+      "target_top_date": "2026-09-10",
+      "target_top_date_net_php": "53143.000000",
+      "target_top_date_share_pct": "25.031666",
+      "shared_exact_labels": 0,
+      "base": {
+        "records": 54,
+        "net_eligible_records": 54,
+        "margin_eligible_records": 53,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "309424.000000",
+        "gross_profit_php": "190241.080000",
+        "margin_revenue_basis_php": "300224.000000",
+        "positive_net_php": "309424.000000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "63.366380"
+      },
+      "target": {
+        "records": 48,
+        "net_eligible_records": 48,
+        "margin_eligible_records": 48,
+        "unreviewed_records": 48,
+        "negative_net_records": 0,
+        "net_sales_php": "212303.090000",
+        "gross_profit_php": "126902.470000",
+        "margin_revenue_basis_php": "212303.090000",
+        "positive_net_php": "212303.090000",
+        "negative_net_php": "0.000000",
+        "held_records": 0,
+        "gross_margin_pct": "59.774198"
+      },
+      "base_top_day": {
+        "date": "2025-09-06",
+        "net_php": "140164.400000",
+        "share_pct": "45.298490",
+        "records": 23,
+        "linked_references": 13,
+        "margin_unsupported_records": 1,
+        "margin_unsupported_net_php": "9200.000000"
+      },
+      "target_top_day": {
+        "date": "2026-09-10",
+        "net_php": "53143.000000",
+        "share_pct": "25.031666",
+        "records": 4,
+        "linked_references": 2,
+        "margin_unsupported_records": 0,
+        "margin_unsupported_net_php": "0.000000"
+      },
+      "gross_profit_bridge": {
+        "gross_profit_delta_php": "-63338.610000",
+        "basis_effect_php": "-55712.30",
+        "rate_effect_php": "-7626.31",
+        "largest_negative_target_rate_contributions": [
+          {
+            "product_label": "KZIDINE",
+            "effect_php": "-3997.30"
+          },
+          {
+            "product_label": "HYCLENS WOUND SPRAY",
+            "effect_php": "-2580.05"
+          },
+          {
+            "product_label": "CIUMADE",
+            "effect_php": "-1409.91"
+          }
+        ]
+      },
+      "top_product_increases": [
+        {
+          "month": "09",
+          "product_label": "KZIDINE",
+          "base_net_php": null,
+          "target_net_php": "44775.000000",
+          "base_records": 0,
+          "target_records": 2,
+          "net_delta_php": "44775.000000"
+        },
+        {
+          "month": "09",
+          "product_label": "HYCLENS WOUND SPRAY",
+          "base_net_php": null,
+          "target_net_php": "34272.000000",
+          "base_records": 0,
+          "target_records": 5,
+          "net_delta_php": "34272.000000"
+        },
+        {
+          "month": "09",
+          "product_label": "PHYTOBAS",
+          "base_net_php": null,
+          "target_net_php": "16600.000000",
+          "base_records": 0,
+          "target_records": 1,
+          "net_delta_php": "16600.000000"
+        }
+      ],
+      "top_product_decreases": [
+        {
+          "month": "09",
+          "product_label": "KZIDINE 35MG",
+          "base_net_php": "76050.000000",
+          "target_net_php": null,
+          "base_records": 4,
+          "target_records": 0,
+          "net_delta_php": "-76050.000000"
+        },
+        {
+          "month": "09",
+          "product_label": "PHYTOBAS 10MG/ML IV",
+          "base_net_php": "33200.000000",
+          "target_net_php": null,
+          "base_records": 2,
+          "target_records": 0,
+          "net_delta_php": "-33200.000000"
+        },
+        {
+          "month": "09",
+          "product_label": "CLOVAS 75MG TAB",
+          "base_net_php": "28200.000000",
+          "target_net_php": null,
+          "base_records": 1,
+          "target_records": 0,
+          "net_delta_php": "-28200.000000"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "groups": [
+      {
+        "year": 2025,
+        "period": "2025-01",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 50,
+        "net_eligible_records": 50,
+        "margin_eligible_records": 50,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "607503.100000",
+        "gross_profit_php": "410361.980000",
+        "margin_revenue_basis_php": "607503.100000",
+        "positive_net_php": "607503.100000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-02",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 36,
+        "net_eligible_records": 36,
+        "margin_eligible_records": 36,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "218289.000000",
+        "gross_profit_php": "143275.280000",
+        "margin_revenue_basis_php": "218289.000000",
+        "positive_net_php": "218289.000000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-03",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 43,
+        "net_eligible_records": 43,
+        "margin_eligible_records": 43,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "202090.110000",
+        "gross_profit_php": "127255.060000",
+        "margin_revenue_basis_php": "202090.110000",
+        "positive_net_php": "202090.110000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-04",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 37,
+        "net_eligible_records": 37,
+        "margin_eligible_records": 37,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "261612.500000",
+        "gross_profit_php": "153846.070000",
+        "margin_revenue_basis_php": "261612.500000",
+        "positive_net_php": "261612.500000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-05",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 33,
+        "net_eligible_records": 33,
+        "margin_eligible_records": 33,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "314790.400000",
+        "gross_profit_php": "201968.460000",
+        "margin_revenue_basis_php": "314790.400000",
+        "positive_net_php": "314790.400000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-06",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 26,
+        "net_eligible_records": 26,
+        "margin_eligible_records": 26,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "195431.000000",
+        "gross_profit_php": "130739.760000",
+        "margin_revenue_basis_php": "195431.000000",
+        "positive_net_php": "195431.000000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-07",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 40,
+        "net_eligible_records": 40,
+        "margin_eligible_records": 40,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "473729.100000",
+        "gross_profit_php": "326321.290000",
+        "margin_revenue_basis_php": "473729.100000",
+        "positive_net_php": "473729.100000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-08",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 33,
+        "net_eligible_records": 33,
+        "margin_eligible_records": 33,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "286911.000000",
+        "gross_profit_php": "190036.650000",
+        "margin_revenue_basis_php": "286911.000000",
+        "positive_net_php": "286911.000000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2025,
+        "period": "2025-09",
+        "file_sha256": "2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c",
+        "status": "ORIGINAL_SOURCE_EXPORT",
+        "records": 54,
+        "net_eligible_records": 54,
+        "margin_eligible_records": 53,
+        "unreviewed_records": 0,
+        "negative_net_records": 0,
+        "net_sales_php": "309424.000000",
+        "gross_profit_php": "190241.080000",
+        "margin_revenue_basis_php": "300224.000000",
+        "positive_net_php": "309424.000000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-01",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 57,
+        "net_eligible_records": 57,
+        "margin_eligible_records": 57,
+        "unreviewed_records": 57,
+        "negative_net_records": 0,
+        "net_sales_php": "442097.750000",
+        "gross_profit_php": "284532.990000",
+        "margin_revenue_basis_php": "442097.750000",
+        "positive_net_php": "442097.750000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-02",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 32,
+        "net_eligible_records": 32,
+        "margin_eligible_records": 32,
+        "unreviewed_records": 32,
+        "negative_net_records": 0,
+        "net_sales_php": "288172.400000",
+        "gross_profit_php": "177905.980000",
+        "margin_revenue_basis_php": "288172.400000",
+        "positive_net_php": "288172.400000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-03",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 56,
+        "net_eligible_records": 56,
+        "margin_eligible_records": 56,
+        "unreviewed_records": 56,
+        "negative_net_records": 0,
+        "net_sales_php": "291139.300000",
+        "gross_profit_php": "180242.000000",
+        "margin_revenue_basis_php": "291139.300000",
+        "positive_net_php": "291139.300000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-04",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 33,
+        "net_eligible_records": 33,
+        "margin_eligible_records": 33,
+        "unreviewed_records": 33,
+        "negative_net_records": 0,
+        "net_sales_php": "180590.700000",
+        "gross_profit_php": "113781.200000",
+        "margin_revenue_basis_php": "180590.700000",
+        "positive_net_php": "180590.700000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-05",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 41,
+        "net_eligible_records": 41,
+        "margin_eligible_records": 41,
+        "unreviewed_records": 41,
+        "negative_net_records": 0,
+        "net_sales_php": "248519.750000",
+        "gross_profit_php": "152718.570000",
+        "margin_revenue_basis_php": "248519.750000",
+        "positive_net_php": "248519.750000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-06",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 224,
+        "net_eligible_records": 224,
+        "margin_eligible_records": 195,
+        "unreviewed_records": 224,
+        "negative_net_records": 0,
+        "net_sales_php": "1930021.720000",
+        "gross_profit_php": "854356.460000",
+        "margin_revenue_basis_php": "1323025.000000",
+        "positive_net_php": "1930021.720000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-07",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 42,
+        "net_eligible_records": 42,
+        "margin_eligible_records": 42,
+        "unreviewed_records": 42,
+        "negative_net_records": 0,
+        "net_sales_php": "305399.700000",
+        "gross_profit_php": "163778.380000",
+        "margin_revenue_basis_php": "305399.700000",
+        "positive_net_php": "305399.700000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-08",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 50,
+        "net_eligible_records": 50,
+        "margin_eligible_records": 50,
+        "unreviewed_records": 50,
+        "negative_net_records": 0,
+        "net_sales_php": "278629.800000",
+        "gross_profit_php": "124925.920000",
+        "margin_revenue_basis_php": "278629.800000",
+        "positive_net_php": "278629.800000",
+        "negative_net_php": "0.000000"
+      },
+      {
+        "year": 2026,
+        "period": "2026-09",
+        "file_sha256": "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c",
+        "status": "UNREVIEWED_SOURCE_EXPORT",
+        "records": 48,
+        "net_eligible_records": 48,
+        "margin_eligible_records": 48,
+        "unreviewed_records": 48,
+        "negative_net_records": 0,
+        "net_sales_php": "212303.090000",
+        "gross_profit_php": "126902.470000",
+        "margin_revenue_basis_php": "212303.090000",
+        "positive_net_php": "212303.090000",
+        "negative_net_php": "0.000000"
+      }
+    ],
+    "earlier_2026": {
+      "records": 535,
+      "net_eligible_records": 535,
+      "margin_eligible_records": 506,
+      "unreviewed_records": 535,
+      "negative_net_records": 0,
+      "net_sales_php": "3964571.120000",
+      "gross_profit_php": "2052241.500000",
+      "margin_revenue_basis_php": "3357574.400000",
+      "positive_net_php": "3964571.120000",
+      "negative_net_php": "0.000000"
+    },
+    "september_2026": {
+      "records": 48,
+      "net_eligible_records": 48,
+      "margin_eligible_records": 48,
+      "unreviewed_records": 48,
+      "negative_net_records": 0,
+      "net_sales_php": "212303.090000",
+      "gross_profit_php": "126902.470000",
+      "margin_revenue_basis_php": "212303.090000",
+      "positive_net_php": "212303.090000",
+      "negative_net_php": "0.000000"
+    },
+    "early_and_september_file_hashes": [
+      "aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c"
+    ]
+  },
+  "capture_sha256": "35e0d040d6788f4ed4f66df81cc6a728a7a2dbbdad4672bd8fad6bad11bfe0df"
+}

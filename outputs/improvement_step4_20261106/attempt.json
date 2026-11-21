@@ -1,0 +1,9 @@
+{
+  "registration_sha256": "94a32168a6bf0dbbbbd5c7b19788246e56aa9a7ec78fab39f7869812c81c319b",
+  "started_at": "2026-11-06T14:24:10.827766+00:00",
+  "status": "completed",
+  "new_recipes": 1,
+  "candidate_cells": 4,
+  "fitted_models": 0,
+  "results_sha256": "5fdffd5beda63663bd0863a0d090d44dccee74280aacf1fba001404b18558dcb"
+}

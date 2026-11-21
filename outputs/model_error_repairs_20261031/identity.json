@@ -1,0 +1,19 @@
+{
+  "time": "2026-10-31T12:51:08.895428+08:00",
+  "head": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "new_source_and_tests": {
+    "services/analytics_service/predictive/stable_ets.py": "912a90c9c74b54c3446f2c829bb63f41ddd8fdee1ee91ec82b6d50b7d71c7eef",
+    "services/analytics_service/jobs/run_stable_ets_review.py": "2cba63a37a7de4aa7805a1221b0c60944715202427f6ebe41484bdd58a6c62c3",
+    "services/tests/test_stable_ets.py": "da48926cf6d99acdadb3faf46238d2f462464b2288ccb210a1cb1427fdbd0b3a",
+    "services/tests/test_stable_ets_review.py": "e5ed29cec27fd8286541f5eac9b242ce07562e235b4b93257030f5de920e6400"
+  },
+  "updated_docs": {
+    "docs/CURRENT_STATE.md": "5db969142513038242881380f61681b948bdf6058ca516c72856ef991efd7bd2",
+    "docs/PREDICTIVE_OPERATIONS.md": "ade0394b37de12644eb4925da3e6e8129f964881d59dc1faeba35c53bbe31b89",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "e17e631dbd8157a883e769d0b3a06e2e1b24615cd6525c8ae31bd27e4aeedf50",
+    "docs/TESTING.md": "adb8155cc66aa729282b5187bcc2b5859eb8e827bb25a08d59317dfdafb7f2c3"
+  },
+  "frozen_implementations": "Unchanged;startup map verified independently. New recipe and study have separate versions/registration;no historical/default model selection rewritten.",
+  "review_mode": "self-review",
+  "protected_unchanged": 16
+}

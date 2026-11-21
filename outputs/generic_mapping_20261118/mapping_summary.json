@@ -1,0 +1,51 @@
+{
+  "source": "outputs/sales_catalog_review_20261117/MedShield Sales Catalog Review 2017-2026.xlsx",
+  "source_sha256": "e9e2d5a407d0ffe61453df3a5513b5d2596495f1fe7cc8b67981f199eff5a69c",
+  "labels": 5717,
+  "labels_with_generic": 1989,
+  "generic_keys": 332,
+  "eligible_lines_with_generic": 25036,
+  "eligible_lines_total": 39286,
+  "top_merges": [
+    [
+      "paracetamol",
+      67
+    ],
+    [
+      "cefuroxime",
+      43
+    ],
+    [
+      "atorvastatin",
+      41
+    ],
+    [
+      "co-amoxiclav",
+      39
+    ],
+    [
+      "cefalexin",
+      36
+    ],
+    [
+      "salbutamol",
+      30
+    ],
+    [
+      "ascorbic acid",
+      30
+    ],
+    [
+      "omeprazole",
+      30
+    ],
+    [
+      "ampicillin",
+      29
+    ],
+    [
+      "amlodipine",
+      28
+    ]
+  ]
+}

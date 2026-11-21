@@ -1,0 +1,314 @@
+[
+  {
+    "before": {
+      "open": false,
+      "text": "Exact monthly values"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Compare all frozen models"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Source and limitations"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Exact monthly values"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Compare all frozen models"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Source and limitations"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "All models at this window and lead"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "All models at this window and lead"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "How consistent was the comparison?"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Compare recorded ampoules with a historical baseline"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 1,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Exact predictions and errors"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Source, unit evidence and limitations"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Compare historical models"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Backtest error and bias by forecast lead"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Monthly actuals, predictions and historical errors"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Validation methods, coverage and source"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Stored predictive research · Unpublished"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 6,
+      "open": true,
+      "outline": "auto",
+      "tables": 2
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Research source and interpretation"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Disease and weather analysis · Mapping review required"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 11,
+      "open": true,
+      "outline": "auto",
+      "tables": 4
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Interpretation and source limits"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Monthly context values and mapping status"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Source readiness and coverage"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Holdout observations and residuals"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 1
+    }
+  },
+  {
+    "before": {
+      "open": false,
+      "text": "Model specification and limits"
+    },
+    "after": {
+      "focus": true,
+      "inputs": 0,
+      "open": true,
+      "outline": "auto",
+      "tables": 0
+    }
+  }
+]

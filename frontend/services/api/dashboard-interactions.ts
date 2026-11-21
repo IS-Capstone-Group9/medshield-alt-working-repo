@@ -170,8 +170,10 @@ export async function refreshExternalRegression(): Promise<boolean> {
 let planningRequest = 0, planningSolve = 0
 let planningLoadController: AbortController | null = null
 let planningSolveController: AbortController | null = null
+let planningDecisionReceipt: { token: string; scenario_checksum: string } | null = null
 
 function cancelPlanningSolve() {
+  planningDecisionReceipt = null
   ++planningSolve
   planningSolveController?.abort()
   planningSolveController = null
@@ -210,10 +212,40 @@ async function solvePlanning() {
   planningSolveController = controller
   try {
     const body = (window as any).getPlanningRequest()
-    const result = await authenticatedJson('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal })
-    if (request === planningSolve && (window as any).setPlanningResult === apply) apply(result)
+    const result = await authenticatedJson<{ decision_receipt?: typeof planningDecisionReceipt }>('/api/sales/planning-solve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal })
+    if (request === planningSolve && (window as any).setPlanningResult === apply) {
+      apply(result)
+      const panel = document.getElementById('planDecisionPanel')
+      if (panel && !panel.hidden) planningDecisionReceipt = result.decision_receipt ?? null
+    }
   } catch (error) { if (request === planningSolve && (window as any).setPlanningResult === apply) apply(null, error instanceof Error ? error.message : 'Planning failed') }
   finally { if (planningSolveController === controller) planningSolveController = null }
+}
+
+async function recordPlanningDecision(form: HTMLFormElement) {
+  const receipt = planningDecisionReceipt
+  const panel = form.closest('details')
+  const button = form.querySelector('button')
+  const status = form.querySelector('[role="status"]')
+  if (!receipt || !panel || panel.hidden || !button || button.disabled || !status) return
+  const data = new FormData(form)
+  button.disabled = true
+  status.textContent = 'Saving decision…'
+  try {
+    const result = await authenticatedJson<{ id: string; scenario_checksum: string; decision: string }>('/api/planning/decisions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ receipt: receipt.token, decision: data.get('decision'), note: data.get('note') }),
+    })
+    if (planningDecisionReceipt !== receipt || !form.isConnected) return
+    if (!result?.id || result.scenario_checksum !== receipt.scenario_checksum || result.decision !== data.get('decision')) {
+      throw new Error('The decision receipt did not match this scenario. Try saving the same decision again.')
+    }
+    status.textContent = 'Decision recorded.'
+  } catch (error) {
+    if (planningDecisionReceipt !== receipt || !form.isConnected) return
+    status.textContent = error instanceof Error ? error.message : 'The decision could not be confirmed.'
+    button.disabled = false
+  }
 }
 
 export function installCommonInteractions(root: HTMLElement, activeListeners: any[] = []) {
@@ -221,6 +253,13 @@ export function installCommonInteractions(root: HTMLElement, activeListeners: an
     window.addEventListener(type, listener)
     activeListeners.push({ target: window, type, listener })
   }
+  const submitDecision = (event: Event) => {
+    if (!(event.target instanceof HTMLFormElement) || event.target.id !== 'planDecisionForm') return
+    event.preventDefault()
+    void recordPlanningDecision(event.target)
+  }
+  root.addEventListener('submit', submitDecision)
+  activeListeners.push({ target: root, type: 'submit', listener: submitDecision })
   const refreshRegression = () => { void refreshExternalRegression() }
   window.addEventListener('medshield:regression-change', refreshRegression)
   activeListeners.push({ target: window, type: 'medshield:regression-change', listener: refreshRegression })
@@ -300,7 +339,10 @@ export async function refreshDashboardFromGateway() {
     ;(window as any).setOverviewSectorData(sectors)
     const root = document.querySelector<HTMLElement>('.medshield-root')
     if (root) {
-      updateDashboardProvenance(root, data.dataStatus, data.yearSummary.map((row) => row.year))
+      const latestRecordedPeriod = data.monthly
+        .filter(row => !row.missing && row.revenue != null && /^\d{4}-\d{2}$/.test(row.period))
+        .map(row => row.period).sort().at(-1)
+      updateDashboardProvenance(root, data.dataStatus, data.yearSummary.map((row) => row.year), latestRecordedPeriod)
       const currency = new Intl.NumberFormat('en-PH', {
         style: 'currency',
         currency: 'PHP',
@@ -335,6 +377,15 @@ export async function refreshDashboardFromGateway() {
   } catch (error) {
     if(request!==dashboardRequestRevision||!financialSelectionIsCurrent(selection)||(window as any).applyDatasetPatch!==applyDatasetPatch) return false
     const root = document.querySelector<HTMLElement>('.medshield-root')
+    const review = root?.querySelector<HTMLElement>('#sourcePageReview')
+    if (review) {
+      review.hidden = true
+      review.querySelectorAll('dd').forEach(field => { field.textContent = '' })
+    }
+    for (const id of ['sourcePageStatus', 'sourcePageEvidence']) {
+      const field = root?.querySelector<HTMLElement>('#' + id)
+      if (field) field.textContent = 'Selected source verification is unavailable.'
+    }
     if (root?.dataset.sourceState === 'loading') root.dispatchEvent(new CustomEvent('medshield:source-error', { detail: error }))
     throw error
   } finally {

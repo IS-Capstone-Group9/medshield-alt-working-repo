@@ -1,0 +1,1755 @@
+{
+  "dataset_id": "synthetic_fixture_only",
+  "policy_version": "synthetic_fixture_only",
+  "fixture_only": true,
+  "series_id": "synthetic_ampoule",
+  "unit": "fixture ampoule",
+  "territory": "Fixture territory",
+  "unit_review_evidence": "fixture contract, not company unit approval",
+  "clinical_mapping_evidence": "fixture only, no clinical mapping claim",
+  "geography_review_evidence": "fixture only, not actual territory approval",
+  "disease": "Dengue",
+  "weather_provider": "NASA POWER",
+  "external_sources": {
+    "DOH": {
+      "dataset_id": "synthetic_DOH",
+      "policy_version": "fixture_only"
+    },
+    "NASA POWER": {
+      "dataset_id": "synthetic_NASA POWER",
+      "policy_version": "fixture_only"
+    }
+  },
+  "sales": [
+    {
+      "period": "2017-01",
+      "quantity": 132.0
+    },
+    {
+      "period": "2017-02",
+      "quantity": 110.0
+    },
+    {
+      "period": "2017-03",
+      "quantity": 226.0
+    },
+    {
+      "period": "2017-04",
+      "quantity": 125.0
+    },
+    {
+      "period": "2017-05",
+      "quantity": 99.0
+    },
+    {
+      "period": "2017-06",
+      "quantity": 120.0
+    },
+    {
+      "period": "2017-07",
+      "quantity": 99.0
+    },
+    {
+      "period": "2017-08",
+      "quantity": 121.0
+    },
+    {
+      "period": "2017-09",
+      "quantity": 153.0
+    },
+    {
+      "period": "2017-10",
+      "quantity": 250.0
+    },
+    {
+      "period": "2017-11",
+      "quantity": 311.0
+    },
+    {
+      "period": "2017-12",
+      "quantity": 93.0
+    },
+    {
+      "period": "2018-01",
+      "quantity": 108.0
+    },
+    {
+      "period": "2018-02",
+      "quantity": 114.0
+    },
+    {
+      "period": "2018-03",
+      "quantity": 128.0
+    },
+    {
+      "period": "2018-04",
+      "quantity": 113.0
+    },
+    {
+      "period": "2018-05",
+      "quantity": 223.0
+    },
+    {
+      "period": "2018-06",
+      "quantity": 122.0
+    },
+    {
+      "period": "2018-07",
+      "quantity": 160.0
+    },
+    {
+      "period": "2018-08",
+      "quantity": 166.0
+    },
+    {
+      "period": "2018-09",
+      "quantity": 111.0
+    },
+    {
+      "period": "2018-10",
+      "quantity": 116.0
+    },
+    {
+      "period": "2018-11",
+      "quantity": 117.0
+    },
+    {
+      "period": "2018-12",
+      "quantity": 122.0
+    },
+    {
+      "period": "2019-01",
+      "quantity": 159.0
+    },
+    {
+      "period": "2019-02",
+      "quantity": 151.0
+    },
+    {
+      "period": "2019-03",
+      "quantity": 110.0
+    },
+    {
+      "period": "2019-04",
+      "quantity": 142.0
+    },
+    {
+      "period": "2019-05",
+      "quantity": 190.0
+    },
+    {
+      "period": "2019-06",
+      "quantity": 106.0
+    },
+    {
+      "period": "2019-07",
+      "quantity": 122.0
+    },
+    {
+      "period": "2019-08",
+      "quantity": 135.0
+    },
+    {
+      "period": "2019-09",
+      "quantity": 182.0
+    },
+    {
+      "period": "2019-10",
+      "quantity": 113.0
+    },
+    {
+      "period": "2019-11",
+      "quantity": 178.0
+    },
+    {
+      "period": "2019-12",
+      "quantity": 115.0
+    },
+    {
+      "period": "2020-01",
+      "quantity": 110.0
+    },
+    {
+      "period": "2020-02",
+      "quantity": 96.0
+    },
+    {
+      "period": "2020-03",
+      "quantity": 113.0
+    },
+    {
+      "period": "2020-04",
+      "quantity": 140.0
+    },
+    {
+      "period": "2020-05",
+      "quantity": 108.0
+    },
+    {
+      "period": "2020-06",
+      "quantity": 107.0
+    },
+    {
+      "period": "2020-07",
+      "quantity": 92.0
+    },
+    {
+      "period": "2020-08",
+      "quantity": 111.0
+    },
+    {
+      "period": "2020-09",
+      "quantity": 121.0
+    },
+    {
+      "period": "2020-10",
+      "quantity": 153.0
+    },
+    {
+      "period": "2020-11",
+      "quantity": 139.0
+    },
+    {
+      "period": "2020-12",
+      "quantity": 196.0
+    },
+    {
+      "period": "2021-01",
+      "quantity": 111.0
+    },
+    {
+      "period": "2021-02",
+      "quantity": 116.0
+    },
+    {
+      "period": "2021-03",
+      "quantity": 133.0
+    },
+    {
+      "period": "2021-04",
+      "quantity": 166.0
+    },
+    {
+      "period": "2021-05",
+      "quantity": 137.0
+    },
+    {
+      "period": "2021-06",
+      "quantity": 151.0
+    },
+    {
+      "period": "2021-07",
+      "quantity": 100.0
+    },
+    {
+      "period": "2021-08",
+      "quantity": 93.0
+    },
+    {
+      "period": "2021-09",
+      "quantity": 217.0
+    },
+    {
+      "period": "2021-10",
+      "quantity": 168.0
+    },
+    {
+      "period": "2021-11",
+      "quantity": 218.0
+    },
+    {
+      "period": "2021-12",
+      "quantity": 142.0
+    },
+    {
+      "period": "2022-01",
+      "quantity": 194.0
+    },
+    {
+      "period": "2022-02",
+      "quantity": 107.0
+    },
+    {
+      "period": "2022-03",
+      "quantity": 450.0
+    },
+    {
+      "period": "2022-04",
+      "quantity": 131.0
+    },
+    {
+      "period": "2022-05",
+      "quantity": 114.0
+    },
+    {
+      "period": "2022-06",
+      "quantity": 119.0
+    },
+    {
+      "period": "2022-07",
+      "quantity": 132.0
+    },
+    {
+      "period": "2022-08",
+      "quantity": 121.0
+    },
+    {
+      "period": "2022-09",
+      "quantity": 450.0
+    },
+    {
+      "period": "2022-10",
+      "quantity": 131.0
+    },
+    {
+      "period": "2022-11",
+      "quantity": 112.0
+    },
+    {
+      "period": "2022-12",
+      "quantity": 211.0
+    },
+    {
+      "period": "2023-01",
+      "quantity": 159.0
+    },
+    {
+      "period": "2023-02",
+      "quantity": 116.0
+    },
+    {
+      "period": "2023-03",
+      "quantity": 132.0
+    },
+    {
+      "period": "2023-04",
+      "quantity": 149.0
+    },
+    {
+      "period": "2023-05",
+      "quantity": 138.0
+    },
+    {
+      "period": "2023-06",
+      "quantity": 117.0
+    },
+    {
+      "period": "2023-07",
+      "quantity": 109.0
+    },
+    {
+      "period": "2023-08",
+      "quantity": 151.0
+    },
+    {
+      "period": "2023-09",
+      "quantity": 151.0
+    },
+    {
+      "period": "2023-10",
+      "quantity": 134.0
+    },
+    {
+      "period": "2023-11",
+      "quantity": 107.0
+    },
+    {
+      "period": "2023-12",
+      "quantity": 132.0
+    },
+    {
+      "period": "2024-01",
+      "quantity": 151.0
+    },
+    {
+      "period": "2024-02",
+      "quantity": 107.0
+    },
+    {
+      "period": "2024-03",
+      "quantity": 100.0
+    },
+    {
+      "period": "2024-04",
+      "quantity": 116.0
+    },
+    {
+      "period": "2024-05",
+      "quantity": 138.0
+    },
+    {
+      "period": "2024-06",
+      "quantity": 120.0
+    },
+    {
+      "period": "2024-07",
+      "quantity": 124.0
+    },
+    {
+      "period": "2024-08",
+      "quantity": 107.0
+    },
+    {
+      "period": "2024-09",
+      "quantity": 169.0
+    },
+    {
+      "period": "2024-10",
+      "quantity": 113.0
+    },
+    {
+      "period": "2024-11",
+      "quantity": 176.0
+    },
+    {
+      "period": "2024-12",
+      "quantity": 138.0
+    }
+  ],
+  "external_rows": [
+    {
+      "period": "2017-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 130.34726897960275
+    },
+    {
+      "period": "2017-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 55.39025279631138
+    },
+    {
+      "period": "2017-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 196.29110590003734
+    },
+    {
+      "period": "2017-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 65.4423247272272
+    },
+    {
+      "period": "2017-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 137.7708402560562
+    },
+    {
+      "period": "2017-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 51.918623340863554
+    },
+    {
+      "period": "2017-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 35.097398872757346
+    },
+    {
+      "period": "2017-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 37.19951057210014
+    },
+    {
+      "period": "2017-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 158.14138330290174
+    },
+    {
+      "period": "2017-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 57.71256713257212
+    },
+    {
+      "period": "2017-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 156.8050295726303
+    },
+    {
+      "period": "2017-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 39.11763953661243
+    },
+    {
+      "period": "2017-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 82.54006924966893
+    },
+    {
+      "period": "2017-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 90.74219650498416
+    },
+    {
+      "period": "2017-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 179.86252033449804
+    },
+    {
+      "period": "2017-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 197.9450671502769
+    },
+    {
+      "period": "2017-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 73.78272541446773
+    },
+    {
+      "period": "2017-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 71.87372873903998
+    },
+    {
+      "period": "2017-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 20.534733898399693
+    },
+    {
+      "period": "2017-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 114.37443853388153
+    },
+    {
+      "period": "2017-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 189.44156774513073
+    },
+    {
+      "period": "2017-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 88.04667286174802
+    },
+    {
+      "period": "2017-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 155.25193490746867
+    },
+    {
+      "period": "2017-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 28.272219208417212
+    },
+    {
+      "period": "2018-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 147.97555301231262
+    },
+    {
+      "period": "2018-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 181.540977883089
+    },
+    {
+      "period": "2018-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 138.46279111999803
+    },
+    {
+      "period": "2018-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 41.34842687311296
+    },
+    {
+      "period": "2018-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 170.4213990190809
+    },
+    {
+      "period": "2018-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 148.37525953703388
+    },
+    {
+      "period": "2018-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 114.33401822736037
+    },
+    {
+      "period": "2018-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 193.66110156201003
+    },
+    {
+      "period": "2018-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 179.81098398881085
+    },
+    {
+      "period": "2018-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 68.93566713967662
+    },
+    {
+      "period": "2018-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 122.32383629460908
+    },
+    {
+      "period": "2018-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 184.66617418674375
+    },
+    {
+      "period": "2018-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 120.78174057993138
+    },
+    {
+      "period": "2018-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 191.67447597404578
+    },
+    {
+      "period": "2018-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 123.63739199966614
+    },
+    {
+      "period": "2018-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 140.38829326759665
+    },
+    {
+      "period": "2018-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 53.59233924695827
+    },
+    {
+      "period": "2018-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 151.51776588494306
+    },
+    {
+      "period": "2018-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 137.14013721773395
+    },
+    {
+      "period": "2018-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 122.0396025395884
+    },
+    {
+      "period": "2018-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 37.564934976666905
+    },
+    {
+      "period": "2018-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 99.70580761253457
+    },
+    {
+      "period": "2018-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 44.04924786266369
+    },
+    {
+      "period": "2018-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 185.53553292520527
+    },
+    {
+      "period": "2019-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 90.87707812442983
+    },
+    {
+      "period": "2019-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 141.3074339992946
+    },
+    {
+      "period": "2019-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 158.64048799335072
+    },
+    {
+      "period": "2019-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 132.82294443509528
+    },
+    {
+      "period": "2019-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 91.01914804809286
+    },
+    {
+      "period": "2019-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 50.58896289108829
+    },
+    {
+      "period": "2019-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 88.20317592190291
+    },
+    {
+      "period": "2019-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 130.30377294461596
+    },
+    {
+      "period": "2019-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 108.4356743507471
+    },
+    {
+      "period": "2019-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 166.7231866630799
+    },
+    {
+      "period": "2019-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 120.51846399510296
+    },
+    {
+      "period": "2019-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 52.86453966187554
+    },
+    {
+      "period": "2019-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 136.4909639113252
+    },
+    {
+      "period": "2019-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 159.0834493256113
+    },
+    {
+      "period": "2019-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 131.3426303886525
+    },
+    {
+      "period": "2019-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 75.22949789467802
+    },
+    {
+      "period": "2019-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 58.51303171384306
+    },
+    {
+      "period": "2019-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 178.5755744482925
+    },
+    {
+      "period": "2019-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 43.93791244926958
+    },
+    {
+      "period": "2019-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 191.99107967142496
+    },
+    {
+      "period": "2019-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 144.66790874479238
+    },
+    {
+      "period": "2019-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 114.79612624205771
+    },
+    {
+      "period": "2019-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 191.67459969938744
+    },
+    {
+      "period": "2019-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 161.0796802972945
+    },
+    {
+      "period": "2020-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 122.1648985443502
+    },
+    {
+      "period": "2020-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 167.39003403864805
+    },
+    {
+      "period": "2020-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 164.62725140596257
+    },
+    {
+      "period": "2020-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 26.622258401155648
+    },
+    {
+      "period": "2020-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 146.9403274021678
+    },
+    {
+      "period": "2020-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 48.1903544520448
+    },
+    {
+      "period": "2020-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 47.833258823933534
+    },
+    {
+      "period": "2020-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 56.638379631959786
+    },
+    {
+      "period": "2020-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 167.41439475577468
+    },
+    {
+      "period": "2020-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 182.39096517215324
+    },
+    {
+      "period": "2020-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 79.23555041920434
+    },
+    {
+      "period": "2020-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 43.48290967979729
+    },
+    {
+      "period": "2020-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 91.17654009457716
+    },
+    {
+      "period": "2020-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 166.20612375786152
+    },
+    {
+      "period": "2020-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 72.6497024503702
+    },
+    {
+      "period": "2020-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 185.0040128055826
+    },
+    {
+      "period": "2020-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 76.62914844187156
+    },
+    {
+      "period": "2020-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 144.70940252077284
+    },
+    {
+      "period": "2020-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 175.76558635072027
+    },
+    {
+      "period": "2020-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 78.01348279422338
+    },
+    {
+      "period": "2020-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 163.16379356864996
+    },
+    {
+      "period": "2020-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 59.53254143943519
+    },
+    {
+      "period": "2020-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 168.7374222847914
+    },
+    {
+      "period": "2020-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 135.11587934516535
+    },
+    {
+      "period": "2021-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 32.14467010762363
+    },
+    {
+      "period": "2021-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 98.65739082089453
+    },
+    {
+      "period": "2021-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 154.52164202586872
+    },
+    {
+      "period": "2021-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 117.27377179881091
+    },
+    {
+      "period": "2021-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 65.77500655493837
+    },
+    {
+      "period": "2021-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 76.27975842297072
+    },
+    {
+      "period": "2021-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 197.20419173512346
+    },
+    {
+      "period": "2021-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 189.92788291307548
+    },
+    {
+      "period": "2021-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 66.9882958637471
+    },
+    {
+      "period": "2021-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 145.26827636538715
+    },
+    {
+      "period": "2021-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 84.13526397640916
+    },
+    {
+      "period": "2021-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 136.36489416059004
+    },
+    {
+      "period": "2021-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 115.61192625871729
+    },
+    {
+      "period": "2021-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 31.626792256450827
+    },
+    {
+      "period": "2021-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 70.07277869819278
+    },
+    {
+      "period": "2021-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 189.16182125226416
+    },
+    {
+      "period": "2021-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 182.90028018541798
+    },
+    {
+      "period": "2021-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 115.6835724723141
+    },
+    {
+      "period": "2021-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 77.77178221525986
+    },
+    {
+      "period": "2021-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 151.93146979622074
+    },
+    {
+      "period": "2021-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 182.97909510884642
+    },
+    {
+      "period": "2021-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 195.0856732483615
+    },
+    {
+      "period": "2021-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 54.468291810549815
+    },
+    {
+      "period": "2021-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 57.908498837094335
+    },
+    {
+      "period": "2022-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 30.791404018874964
+    },
+    {
+      "period": "2022-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 98.5170661601437
+    },
+    {
+      "period": "2022-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 111.27493775441636
+    },
+    {
+      "period": "2022-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 25.93575422128224
+    },
+    {
+      "period": "2022-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 68.61186872847017
+    },
+    {
+      "period": "2022-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 135.90616436336512
+    },
+    {
+      "period": "2022-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 143.63150071028525
+    },
+    {
+      "period": "2022-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 142.7394005617034
+    },
+    {
+      "period": "2022-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 47.58555142019087
+    },
+    {
+      "period": "2022-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 38.155359688171345
+    },
+    {
+      "period": "2022-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 143.48027423094874
+    },
+    {
+      "period": "2022-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 198.44467512070733
+    },
+    {
+      "period": "2022-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 46.437229526467746
+    },
+    {
+      "period": "2022-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 47.68801279925521
+    },
+    {
+      "period": "2022-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 131.5995120536729
+    },
+    {
+      "period": "2022-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 147.4423894637544
+    },
+    {
+      "period": "2022-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 155.92541482111253
+    },
+    {
+      "period": "2022-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 67.96589810698899
+    },
+    {
+      "period": "2022-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 125.90236431958645
+    },
+    {
+      "period": "2022-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 114.88489531414164
+    },
+    {
+      "period": "2022-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 76.6029548635769
+    },
+    {
+      "period": "2022-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 22.880986971388438
+    },
+    {
+      "period": "2022-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 38.73311689921205
+    },
+    {
+      "period": "2022-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 144.6307325987584
+    },
+    {
+      "period": "2023-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 120.53213562082082
+    },
+    {
+      "period": "2023-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 129.41011673012991
+    },
+    {
+      "period": "2023-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 197.5514049600249
+    },
+    {
+      "period": "2023-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 139.40008262157798
+    },
+    {
+      "period": "2023-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 59.92676483934078
+    },
+    {
+      "period": "2023-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 115.7241675174505
+    },
+    {
+      "period": "2023-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 51.78295908822867
+    },
+    {
+      "period": "2023-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 157.49554225498125
+    },
+    {
+      "period": "2023-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 104.840721439033
+    },
+    {
+      "period": "2023-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 21.427842469940806
+    },
+    {
+      "period": "2023-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 79.42035399975003
+    },
+    {
+      "period": "2023-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 113.77741672266463
+    },
+    {
+      "period": "2023-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 82.24757388651895
+    },
+    {
+      "period": "2023-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 180.30290023867502
+    },
+    {
+      "period": "2023-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 120.6819564944108
+    },
+    {
+      "period": "2023-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 105.56237332975483
+    },
+    {
+      "period": "2023-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 148.18469494278773
+    },
+    {
+      "period": "2023-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 183.76116646384813
+    },
+    {
+      "period": "2023-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 125.028450957461
+    },
+    {
+      "period": "2023-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 194.12225547472707
+    },
+    {
+      "period": "2023-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 84.2900505520473
+    },
+    {
+      "period": "2023-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 24.691098781285387
+    },
+    {
+      "period": "2023-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 154.9305529073528
+    },
+    {
+      "period": "2023-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 51.68897394521923
+    },
+    {
+      "period": "2024-01",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 72.92432801285123
+    },
+    {
+      "period": "2024-01",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 20.87713277768056
+    },
+    {
+      "period": "2024-02",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 107.139506040891
+    },
+    {
+      "period": "2024-02",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 54.82940649091238
+    },
+    {
+      "period": "2024-03",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 180.41895179225276
+    },
+    {
+      "period": "2024-03",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 197.02235873540312
+    },
+    {
+      "period": "2024-04",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 183.86550067397823
+    },
+    {
+      "period": "2024-04",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 169.4210769126418
+    },
+    {
+      "period": "2024-05",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 103.2050957821209
+    },
+    {
+      "period": "2024-05",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 119.72070770832855
+    },
+    {
+      "period": "2024-06",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 123.02240067808782
+    },
+    {
+      "period": "2024-06",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 132.8148724578061
+    },
+    {
+      "period": "2024-07",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 63.126075914285494
+    },
+    {
+      "period": "2024-07",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 30.60941999467873
+    },
+    {
+      "period": "2024-08",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 165.0336393061799
+    },
+    {
+      "period": "2024-08",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 21.673974414186926
+    },
+    {
+      "period": "2024-09",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 158.58140429803044
+    },
+    {
+      "period": "2024-09",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 103.24159906650702
+    },
+    {
+      "period": "2024-10",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 41.532179348688835
+    },
+    {
+      "period": "2024-10",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 125.49094045033357
+    },
+    {
+      "period": "2024-11",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 197.38464235221903
+    },
+    {
+      "period": "2024-11",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 167.34261910355224
+    },
+    {
+      "period": "2024-12",
+      "provider": "DOH",
+      "signal": "Dengue",
+      "territory": "Fixture territory",
+      "value": 106.14248686757522
+    },
+    {
+      "period": "2024-12",
+      "provider": "NASA POWER",
+      "signal": "Rainfall",
+      "territory": "Fixture territory",
+      "value": 130.31217374045377
+    }
+  ]
+}

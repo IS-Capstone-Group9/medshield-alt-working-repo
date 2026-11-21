@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-10-30T14:37:21.074Z",
+  "role": "Admin",
+  "planning_cleanup": {
+    "blank": 90,
+    "controls": 90
+  },
+  "board_reload_status": "18 region/domain reviews loaded. Unavailable means the required reviewed input is absent; no substitute values were used.",
+  "board_export_after_reload": true,
+  "board_export_during_reload": false,
+  "viewport_override_reset": true,
+  "requested_and_observed_css_widths": [
+    {
+      "requested": 1440,
+      "observed": 2110
+    },
+    {
+      "requested": 390,
+      "observed": 555
+    }
+  ],
+  "exact_device_qa_complete": false,
+  "client_acceptance": false
+}

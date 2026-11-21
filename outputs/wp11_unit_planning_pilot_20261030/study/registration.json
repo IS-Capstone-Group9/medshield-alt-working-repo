@@ -1,0 +1,38 @@
+{
+  "method_version": "bupiright_six_month_planning_research_v1",
+  "registered_at": "2026-10-30T20:11:17.082899+08:00",
+  "runs": 1000,
+  "seed": 20261030,
+  "source_sha256": "17a9a717bcee77359ddcd1a43f223cfc9aeb5ddc76c02f3c62625ea1e4a7b98a",
+  "confirmation_sha256": "33412b37d29b6cd8659aae13b08045dba0f427f74be5694c722f90f51c414ded",
+  "register_sha256": "59ac070efbda8ef6f9bc5c8a1a67da31c955ee1faf973045c74cdfac00fc602d",
+  "code_sha256": {
+    "services\\analytics_service\\jobs\\run_unit_planning_pilot.py": "6f824ec1298fc3bc16fcdf24ab5f095e04929941b99f6efc91bf7477b682d4c6",
+    "services\\analytics_service\\unit_planning_pilot.py": "b079ff3bfd350b3baa2838e9657a07fe2f7fc9f4a482534ecf4e871be9a67698",
+    "services\\analytics_service\\inventory_simulation.py": "64f55581c78b524caba9c60ffb34846c5b0a1103efa33cb3deba416554831290",
+    "services\\analytics_service\\planning_research.py": "731a5b4dfaedf25c776e31ccaceaf6010c61ad609416bc69d7915ab00e51a054",
+    "services\\analytics_service\\bupiright_unit_candidate.py": "b208b0bf6f253d4a76dd6e6261b376ca596d31c9ade4a93b582af38223c1f401",
+    "services\\analytics_service\\bupiright_lineage.py": "af6ce87978f65bc98953d6d697645a0f7b39a068442a28eaadca3baa799307b6",
+    "services\\analytics_service\\planning_assumptions.py": "9b2ae0faba7984b30731b571fcb51e68ff86a3e769fbf4e732042bdbeb5ca247"
+  },
+  "training_window": [
+    "2025-04",
+    "2026-03"
+  ],
+  "evaluation_window": [
+    "2026-04",
+    "2026-09"
+  ],
+  "sensitivity_shelf_days": [
+    180,
+    365,
+    730
+  ],
+  "sensitivity_lead_days": [
+    7,
+    14,
+    30
+  ],
+  "evaluation_status": "retrospective_previously_inspected_sales_not_untouched_holdout",
+  "operational_approval": false
+}

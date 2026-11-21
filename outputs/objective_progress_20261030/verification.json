@@ -1,0 +1,14 @@
+{
+  "status": "PASS_ORIGINAL_33_CLAUSE_REASSESSMENT",
+  "checks": 491,
+  "source_hashes_verified": 45,
+  "clauses": 33,
+  "changed_clauses": [
+    "O4.04",
+    "O4.05"
+  ],
+  "aggregate_points": 12.5,
+  "maximum": 33,
+  "percentage": 37.9,
+  "acceptance_or_operational_approval_created": false
+}

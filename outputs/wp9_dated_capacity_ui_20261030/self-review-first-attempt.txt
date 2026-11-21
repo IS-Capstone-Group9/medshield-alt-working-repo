@@ -1,0 +1,12 @@
+Command from backend:
+node --import tsx ../frontend/e2e/dated-capacity-contracts.cjs ../outputs/wp9_dated_capacity_ui_20261030/reviewed
+Observed exit code: 1
+TypeError: Cannot read properties of null (reading 'purchase_capacity')
+at frontend/e2e/dated-capacity-contracts.cjs:53
+
+New self-review probe incorrectly expected selection to accept padded product
+names. The existing selector's per-product source checks require exact shortlist
+labels, while fixed review accepts trimmed product text. The frontend readback
+now respects fixed review's trimming. The harness checks fixed acceptance,
+selection rejection for padded names, then successful exact-template recovery.
+No gateway code, validation expectation or unit-compatibility rule was changed.

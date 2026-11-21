@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "classification": "unverified_scenario_assumptions",
+  "created_at": "2026-10-29T09:21:18.716Z",
+  "request": {
+    "scope": {
+      "sector": "All",
+      "territory": "all"
+    },
+    "checksum": "cf1074e2053065286b191a80413701d1e1fd8d97598b0f519ad7c0dc871f5cb6",
+    "horizon": "3",
+    "budget": "0",
+    "minimum_pct": "0",
+    "acknowledged": false,
+    "items": [
+      {
+        "product": "SPEEDA",
+        "demand": "",
+        "stock": "0",
+        "reserve": "0",
+        "pack": "4",
+        "pack_cost": "5",
+        "max_packs": "20"
+      },
+      {
+        "product": "SHARJVAX",
+        "demand": "15",
+        "stock": "6",
+        "reserve": "2",
+        "pack": "4",
+        "pack_cost": "6",
+        "max_packs": "20"
+      },
+      {
+        "product": "SEROALBUMIN",
+        "demand": "20",
+        "stock": "6",
+        "reserve": "2",
+        "pack": "4",
+        "pack_cost": "7",
+        "max_packs": "20"
+      },
+      {
+        "product": "SHARJVAX 1500IU/0.7ML",
+        "demand": "25",
+        "stock": "6",
+        "reserve": "2",
+        "pack": "4",
+        "pack_cost": "8",
+        "max_packs": "20"
+      },
+      {
+        "product": "MONOWEL 1G IV",
+        "demand": "30",
+        "stock": "6",
+        "reserve": "2",
+        "pack": "4",
+        "pack_cost": "9",
+        "max_packs": "20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "initial_prepare": "Rejected locally before warehouse access because the builder printed a hash of LF text while Windows stored CRLF bytes.",
+  "repair": "Bound the actual stored payload bytes, changed the candidate name to their hash prefix and corrected the builder's hash report. No warehouse table or forecast pointer was written by the failed prepare.",
+  "whitespace_check": "Default diff check flagged preserved CRLF line endings as trailing whitespace. Read-only rerun with cr-at-eol passes; no unrelated line-ending rewrite."
+}

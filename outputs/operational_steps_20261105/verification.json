@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-11-05T07:36:35.879151+00:00",
+  "report_integrity": "PASS",
+  "operational_readiness": "NEEDS_FIX_LIVE_CAPACITY",
+  "checks": [
+    {
+      "check": "427 initial source hashes unchanged",
+      "pass": true
+    },
+    {
+      "check": "initial execution source stable",
+      "pass": true
+    },
+    {
+      "check": "remaining execution source stable",
+      "pass": true
+    },
+    {
+      "check": "live compiled sources bound",
+      "pass": true
+    },
+    {
+      "check": "live csv-binding-regression",
+      "pass": true
+    },
+    {
+      "check": "live frontend-types",
+      "pass": true
+    },
+    {
+      "check": "live frontend-lint",
+      "pass": true
+    },
+    {
+      "check": "remaining compiled sources bound",
+      "pass": true
+    },
+    {
+      "check": "remaining csv-binding-regression",
+      "pass": true
+    },
+    {
+      "check": "remaining frontend-types",
+      "pass": true
+    },
+    {
+      "check": "remaining frontend-lint",
+      "pass": true
+    },
+    {
+      "check": "fresh production optimized build completed",
+      "pass": true
+    },
+    {
+      "check": "146 gateway tests pass",
+      "pass": true
+    },
+    {
+      "check": "11283 independent reconciliation checks",
+      "pass": true
+    },
+    {
+      "check": "core final test summary exists",
+      "pass": true
+    },
+    {
+      "check": "remaining final test summary exists",
+      "pass": true
+    },
+    {
+      "check": "original core failure retained",
+      "pass": true
+    },
+    {
+      "check": "37 remaining cases accounted",
+      "pass": true
+    },
+    {
+      "check": "107 observed months retained",
+      "pass": true
+    },
+    {
+      "check": "90 historical groups zero meet illustrative screen",
+      "pass": true
+    },
+    {
+      "check": "no fabricated client responses/acceptance",
+      "pass": true
+    },
+    {
+      "check": "no pilot execution or assumed real inputs",
+      "pass": true
+    }
+  ],
+  "browser": {
+    "core": {
+      "passed": 5,
+      "failed": 1
+    },
+    "remaining": {
+      "passed": 35,
+      "failed": 2
+    }
+  },
+  "gateway_tests_passed": 146,
+  "independent_numerical_checks": 11283,
+  "client_acceptance": "NOT_EXECUTED",
+  "pilot": "NOT_EXECUTED",
+  "new_model_fits": 0,
+  "accuracy_improvement_established": false,
+  "production_deployment": false,
+  "source_probe_evidence": "isolated-source-probe.json",
+  "next_action": "Backend/operations resolve source admission/warehouse capacity and rerun failed live checks; client/operations supply actual acceptance and compatible pilot inputs."
+}

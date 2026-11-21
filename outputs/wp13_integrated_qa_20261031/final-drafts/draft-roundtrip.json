@@ -1,0 +1,9 @@
+{
+  "status": "PASS_ISOLATED_WEIGHTED_DRAFT_ROUNDTRIP",
+  "weighted_save_load": true,
+  "legacy_load_clears_new_fields": true,
+  "blank_risk_not_zero": true,
+  "invalid_source_preserves_inputs": true,
+  "acknowledgment_cleared": true,
+  "actual_browser": false
+}

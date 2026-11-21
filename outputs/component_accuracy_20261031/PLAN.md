@@ -1,0 +1,13 @@
+# Signed-component accuracy study — 31 October 2026
+
+Accountable Data Analyst;implementation/QA/documentation sequential,self-review. Objective:test the retained-source component hypothesis for one-month recorded-PHP forecast error;no original/frozen/runtime/source/model/publication changes. FINAL QA/paper remain deferred.
+
+Before-fit specification:reconcile81 monthly positive eligible sales and negative corrections (2020-01–2026-09) exactly to the existing recorded net-sales source;validate first-of-month dates/unique keys,signs and conservation. Twelve fixed recipes:positive mean3/6/12 × negative mean3/6/12 (nine),plus positive median3/6/12 × negative mean12 (three). Combine component predictions by signed addition. Same-window mean3/6/12 are algebraic controls equal to direct net means,not independent predictive innovations. No source clipping,negative-row deletion,missing-month fill or target-month inputs. Origin-local values only;fixed recipes need no fitted coefficients.
+
+Same30 outer origins as existing22-recipe study,lead1,19 development/7audit/4inspected extension. Baselines:last_value,seasonal_naive,mean3/6. Predeclared gate:at least5% development MAE gain versus strongest complete baseline and absolute normalized bias<=5%;else retain mean6. Freeze development choice before later scoring. Report all candidates and component shares/forecast differences;no later-result-driven selection or threshold changes. Previously inspected history is not an untouched/prospective test.
+
+Acceptance:source/code/environment registration before execution;tests of exact signed sum and mean-control equality,future mutation,scale equivariance,invalid signs/gaps/duplicates and development-only selection. Independent stdlib source/component/calendar/prediction/metric/CSV and hash reconciliation. Do not infer accuracy from correct accounting or passing tests. Preserve unsupported candidates and unchanged protected artifacts.
+
+Expected example:mean(positive)+mean(negative) for the same six months equals mean(net);a window mismatch is an actual distinct recipe. Failure:positive+negative not equal retained net source rejects before forecasting. Numerical tolerance1e-7 absolute/1e-10 relative. Outputs are PHP recorded sales,not verified SKU quantities/demand or procurement advice.
+
+Guidance refreshed/reused:worker/execution/Data Analyst;analytics/database/coding/testing/stack;canonical architecture/business definitions/predictive operations,latest negative feature study and documentation guidance reused within unchanged boundaries. Working tree andCIM services inspected;manage_task unavailable;no Next build/restart. No delegation.

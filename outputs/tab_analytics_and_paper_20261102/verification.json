@@ -1,0 +1,168 @@
+{
+  "verified_at": "2026-11-02T14:32:09.327664+08:00",
+  "status": "PASS",
+  "head": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "working_tree": "Existing dirty tree plus scoped presentation/docs changes.",
+  "checks": [
+    {
+      "check": "paper source matches PDF source identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "PDF bytes match generated identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "18 readable PDF pages",
+      "passed": true,
+      "detail": 18
+    },
+    {
+      "check": "all chapter headings and proposed status retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "currency and glyph extraction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "actual source PDF pagination retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "PDF navigation resolves",
+      "passed": true,
+      "detail": {
+        "links": 57,
+        "bad_pages": []
+      }
+    },
+    {
+      "check": "local delivery links resolve",
+      "passed": true,
+      "detail": {
+        "links": 38,
+        "missing": []
+      }
+    },
+    {
+      "check": "source PDF page anchors valid",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "all earlier hook content preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "Product behavior preserved apart from stable ID",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "other earlier dirty source/document files unchanged",
+      "passed": true,
+      "detail": {
+        "checked": 73,
+        "drift": []
+      }
+    },
+    {
+      "check": "nine page definitions",
+      "passed": true,
+      "detail": [
+        "overview",
+        "revenue",
+        "products",
+        "territory",
+        "forecast",
+        "inventory",
+        "data",
+        "sales-data",
+        "weather-validation"
+      ]
+    },
+    {
+      "check": "27 final tab/viewport screenshots",
+      "passed": true,
+      "detail": 27
+    },
+    {
+      "check": "three screenshot overview sheets retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all18 PDF pages rendered and visually reviewed",
+      "passed": true,
+      "detail": "Reviewed five page contact sheets; no clipping, overlapping text, missing glyphs or broken tables observed."
+    }
+  ],
+  "actual_execution": {
+    "frontend_types": "PASS: tsc --noEmit --incremental false",
+    "focused_lint": "PASS: new module, hook and native Product creator",
+    "browser": "9 passed in32.6s; isolated actual-markup/runtime-page and native-control fixtures; application global typography",
+    "viewports": [
+      1440,
+      824,
+      390
+    ],
+    "lifecycle": "PASS: actual hook in isolated lifecycle model, including new panel disposal",
+    "paper": "18 pages rendered and visually checked;26 PDF references;32 original guide links"
+  },
+  "visual_review": {
+    "ui_screenshots": 27,
+    "pdf_pages": 18,
+    "review_mode": "root self-review; separate BI and Technical Writer source audits"
+  },
+  "files": [
+    {
+      "path": "frontend/services/api/analytics-output-hub.ts",
+      "sha256": "ca0446b4c6b25f016d14e8145d0c8fbf845b7116000fb272fb986704acb3b5ef"
+    },
+    {
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "sha256": "ae211fcebf116bf3464ad6de5990834d85fe2c510bef9d07b4589a199dd0cc84"
+    },
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "d438324378f3f45adc6a3a3dc3b1fb4508aab860c7d00ec2b453fc523be683cc"
+    },
+    {
+      "path": "frontend/e2e/analytics-output-hub.spec.ts",
+      "sha256": "6efd7ffc7fa484ead66215f361d7fa7153559c909db7163c8f25f21e54f9bac9"
+    },
+    {
+      "path": "docs/ANALYTICS_TAB_OUTPUTS.md",
+      "sha256": "77f4255cbc878917703c3227bf535b1f8e23c727fdcec9d9f841d42aef717dd7"
+    },
+    {
+      "path": "docs/DOCUMENTATION_INDEX.md",
+      "sha256": "a662ea1036c936525c6eef3f05c813ce60db32453f9862ac346c88e8264ae0a7"
+    },
+    {
+      "path": "docs/chapters/MedShield_Objective_Change_Chapter_1_to_5_Guide_20261102.md",
+      "sha256": "b412f021e026867e1faddfcbafd680ad7264301fec4033668fb5188285254ea1"
+    },
+    {
+      "path": "output/pdf/MedShield_Chapter_1_to_5_Objective_Revision_Guide_2026-11-02.pdf",
+      "sha256": "e9461277cfd5a06278d082da0926045f8d3c4b3a3b55d24bb080a44c349fa9f5"
+    },
+    {
+      "path": "outputs/tab_analytics_and_paper_20261102/build_revision_pdf.py",
+      "sha256": "cf2f3328159d9eccd0b795a52345e624de127bfbcb86e6a49b4c11a2990ce03a"
+    }
+  ],
+  "limits": [
+    "No fresh authenticated live Databricks or full release/role verification.",
+    "No analytical, model, data-source, original manuscript, objective-score or publication change.",
+    "Proposed paper revisions require actual scope review and later assembled-manuscript verification.",
+    "Initial browser/cache, fixture and unsettled-animation attempts remain in earlier output directories."
+  ]
+}

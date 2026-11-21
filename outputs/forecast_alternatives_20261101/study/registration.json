@@ -1,0 +1,88 @@
+{
+  "specification": {
+    "version": "category_bottom_up_research_v1",
+    "inputs": {
+      "outputs/wp4_forecast_tournament_20261030/source.json": "5720ef1276e29c131b2f16b01efb3f0c313e6108b55ff92b4ab540a057c61957",
+      "outputs/forecast_alternatives_20261101/source/categories-offline.json": "c7a19262375672ff42f0abb56cd6e19d84234486ac5933927d79dad8857a8c0e",
+      "outputs/wp4_new_tournament_20261030/results.json": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+    },
+    "code": {
+      "services/analytics_service/jobs/run_category_alternatives.py": "5f70b7653ed06abb8ee083ff593314795ba620a86e28e063c767f5ec7197c924",
+      "services/analytics_service/predictive/category_alternatives.py": "ae61cf491c1ce017387b8f08c91516e802f255fb2fbad49b2e9234874fe2ebc8",
+      "services/analytics_service/predictive/contracts.py": "a6ece04850ba397a84c72309043c9ab6c83c3ee7a4fc1fe4b63f1b82b8b86d3a",
+      "services/analytics_service/predictive/metrics.py": "179e66580fc5b8bd4b5898e6e013193869f96b5fe8627fb6e6ad90f2adeb6d77",
+      "services/analytics_service/jobs/run_stable_ets_review.py": "2cba63a37a7de4aa7805a1221b0c60944715202427f6ebe41484bdd58a6c62c3",
+      "services/tests/test_category_alternatives.py": "514e98edce6c68d57c5396536463a727ebd37ec54b476bf185735d3aad71d3c0",
+      "outputs/forecast_alternatives_20261101/PLAN.md": "34a676f046b195e7a980b4680e9abc3ccf778336efe2cb81be548c564b14b43c"
+    },
+    "python": "3.13.3",
+    "recipes": [
+      "category_median_6",
+      "category_median_12",
+      "category_adaptive_12"
+    ],
+    "control": "category_mean_6_control",
+    "baselines": [
+      "last_value",
+      "seasonal_naive",
+      "mean_3",
+      "mean_6"
+    ],
+    "origins": {
+      "development": [
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06"
+      ],
+      "retrospective_audit": [
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06"
+      ],
+      "inspected_extension": [
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03"
+      ]
+    },
+    "lead_months": 1,
+    "training_start": "2020-01",
+    "grouping": "Origin-local24 contiguous category months or reconciled residual;no category zero-fill",
+    "selection": "Development MAE>=5% gain vs strongest complete baseline;abs normalized bias<=5%;else retain mean6",
+    "targets": {
+      "wape_strictly_below": [
+        10,
+        5
+      ]
+    },
+    "scenario_assumptions": {
+      "variation_pct": 25,
+      "probability_coverage": null
+    },
+    "historical_vintage_verified": false,
+    "fresh_warehouse_query": false,
+    "untouched_test": false
+  },
+  "registered_at": "2026-11-01T14:22:15.503446+00:00"
+}

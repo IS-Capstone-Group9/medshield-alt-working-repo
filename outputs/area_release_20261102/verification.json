@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-02T21:30:58.692758+08:00",
+  "base_commit": "7ee2fd66cc68a1543d3b08720c86a624791cb06a",
+  "feature_files": 16,
+  "platform": "win32-x64",
+  "node": "22.14.0",
+  "npm": "10.9.2",
+  "frontend_build": "PASS",
+  "backend_build": "PASS",
+  "gateway_auth_checks": 30,
+  "offline_tests": 4,
+  "standalone_login_status": 200,
+  "standalone_static_assets": 11,
+  "artifacts": {
+    "delivery-area.patch": {
+      "bytes": 121015,
+      "sha256": "7a53ee4d0798434224c7f0811f38ee2916963e2a060aed48e88596e4324f3d74"
+    },
+    "delivery-area-review.zip": {
+      "bytes": 34314,
+      "sha256": "669bdd7bfb06e76d17217c0a3af8d432bb87c124b54820b8f41919b900272a4c"
+    },
+    "medshield-area-frontend-win32-x64.zip": {
+      "bytes": 17435049,
+      "sha256": "309498deacdfef202ee41d3697f161d76109c1aa4a762d4f86512a0f96248fbe"
+    },
+    "private-area-test-fixtures.zip": {
+      "bytes": 120678,
+      "sha256": "31cdf966245cc244b3a4936560f6d2ffe17c316d1bb3e923349191c2ab4b3f63"
+    }
+  },
+  "credentials_copied": false,
+  "patch_forward_reverse_and_hashes": "PASS",
+  "shared_dev_cache_used": false,
+  "production_deployed": false,
+  "target_authenticated_analytics": "PASS_EXISTING_COMPOSITE_LOCAL_APP_ALL_NINE",
+  "target_choice": "user_confirmed_localhost_3000",
+  "human_acceptance": false,
+  "isolated_candidate_authenticated_analytics": "NOT_VERIFIED",
+  "confirmed_local_browser_cases": 1
+}

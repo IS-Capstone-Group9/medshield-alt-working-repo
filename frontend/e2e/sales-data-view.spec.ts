@@ -34,6 +34,10 @@ test.beforeEach(async ({ page }) => {
     await readFile(path.resolve('services/api/' + name + '.ts'), 'utf8'),
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } },
   ).outputText])))
+  scripts['csv-parser'] = ts.transpileModule(await readFile(path.resolve('lib/utils/csv-parser.ts'), 'utf8'),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
+  scripts['csv-view-helpers'] = ts.transpileModule(await readFile(path.resolve('services/api/csv-view-helpers.ts'), 'utf8'),
+    { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
   await page.evaluate(({ scripts, markup, filter, release }) => {
     const app = window as any
     app.__salesViewRequests = []; app.__salesViewFailures = 0; app.__salesViewChangedRelease = false; app.__salesViewMissingTotals = false
@@ -103,14 +107,35 @@ test.beforeEach(async ({ page }) => {
       return module.exports
     }
     modules['@/lib/api'] = load('./sales.service')
+    modules['@/lib/utils/csv-parser'] = load('./csv-parser')
     load('./dashboard-enhancements').enhanceDashboardContent(document.body)
     load('./dashboard-enhancement-listeners').installDashboardEnhancements(document.body, [], null)
+    load('./csv-view-helpers').installLocalCsvPreview(document.body)
   }, { scripts, markup, filter: installDashboardFilterPanel.toString(), release })
   await page.locator('#salesDataNavItem').click()
   await expectLoaded(page)
 })
 
 test.afterEach(async ({ page }) => { expect(runtimeErrors.get(page)).toEqual([]) })
+
+test('CSV preview accepts the size boundary and keeps oversized files away from the ledger', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByText('Preview a downloaded CSV', { exact: true }).click()
+  const file = page.getByLabel('CSV file', { exact: true })
+  const size = 10 * 1024 * 1024
+  const csv = Buffer.alloc(size, 32)
+  csv.write('DATE DELIVERED,PRODUCT\n2025-01-01,Preview-only item\n')
+  await file.setInputFiles({ name: 'within-cap.csv', mimeType: 'text/csv', buffer: csv })
+  await expect(page.getByRole('region', { name: 'Local CSV preview' })).toContainText('Preview-only item')
+  const ledger = await requests(page)
+  await file.setInputFiles({ name: 'oversized.csv', mimeType: 'text/csv', buffer: Buffer.alloc(size + 1) })
+  await expect(page.locator('#uploadedDataStatus')).toContainText('10,485,761 bytes')
+  await expect(page.locator('#uploadedDataStatus')).toContainText('Keep the downloaded file')
+  await expect(page.getByRole('region', { name: 'Local CSV preview' })).toBeHidden()
+  await page.getByRole('button', { name: 'Return to sales transactions' }).click()
+  await expect(page.locator('#salesDataTableWrap')).toBeFocused()
+  expect(await requests(page)).toEqual(ledger)
+})
 
 test('search, multi-year quality filters, paging and reset keep summaries in the selected scope', async ({ page }) => {
   await expect(page.locator('#salesDataYear option')).toHaveText(['All Years', '2026', '2025', '2017'])
@@ -149,7 +174,8 @@ test('signed financial values stay readable and full ledger exposes source linea
   await expect(negative).toContainText('-120.00')
   await expect(negative).toContainText('-24.00')
   await expect(negative).toContainText('-3')
-  const revenue = negative.locator('td').filter({ hasText: /^-120\.00$/ })
+  const revenue = negative.locator('td').filter({ hasText: /-120\.00\s*Financial adjustment/ })
+  await expect(revenue).toContainText('Financial adjustment')
   expect(await revenue.evaluate(cell => getComputedStyle(cell).textAlign)).toBe('right')
   const product = page.locator('#salesDataTable tbody tr').first().locator('.sales-cell-product')
   await expect(product).toContainText('100 capsules per source pack')
@@ -171,6 +197,7 @@ test('dataset evidence is discoverable while the transaction table stays the def
   await page.locator('#salesDataEvidence > summary').click()
   await expect(page.locator('#salesDatasetSource')).toContainText('isolated_catalog.gold.sales_fact')
   await expect(page.locator('#salesPipelineNote')).toContainText('60')
+  await expect(page.locator('#salesFinancialReconciliation')).toContainText('Net sales minus acquisition cost minus recorded gross profit: ₱10.75')
   await expect(page.locator('#salesFinancialReconciliation')).toContainText('2 of 60')
   await expect(page.locator('#salesDataEvidence')).toContainText('Mixed packs are not equivalent units')
   await page.locator('#salesDataEvidence > summary').click()

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-24T20:21:31.974862+00:00",
+  "timezone": "Asia/Manila",
+  "git_head": "8d730f7023dc167dd239d2db875fa53fb83de625",
+  "working_tree": "dirty; prior changes preserved; hashes bind checked bytes",
+  "review_mode": "sequential implementer self-review",
+  "backend_tests": 13,
+  "browser_tests": 6,
+  "fresh_warehouse_and_synthetic_scenario_checks": 40,
+  "backend_types": "PASS",
+  "frontend_types": "PASS",
+  "scoped_lint": "PASS",
+  "local_links": 10,
+  "manual_authenticated_ui": "Deferred to Adrian as requested; no new authenticated browser claim",
+  "operational_inputs": "Synthetic QA controls only; no operational verification or purchase execution",
+  "source_sha256": {
+    "backend/src/planningEvidence.ts": "5e41c6ea4aefa991edd9e74a2a7ba8e547dfbe586f6b383f0daa760ac6937acb",
+    "backend/src/databricksDashboard.ts": "410c23e92545113f4e992d42f85c18aa17df51ca524fae2a9cfdf20f7b753ab8",
+    "backend/tests/planning-evidence.test.ts": "6b620192ff7a3d010d7748d98018d2fdae643ba8f54c674ebaaa62c227b93a32",
+    "backend/tests/planning-shortlist-reader.test.ts": "051c46f5201731bf4818ac7250817d667290a2d5f35a74633017cefbbdfdbea8",
+    "frontend/services/api/planning-drafts.ts": "8a8b5e8822a4b6b6941d4c68afec430e2674ca7f3a9e376f3d8a164b516e657b",
+    "frontend/e2e/planning-release-integrity.spec.ts": "4e4804473c7af4f812e113fdb6dea35026b21c59926ebac1bc76f5d910bcffd0",
+    "docs/API.md": "0981d7b382b514616a71c7be1ec8322bbe1eb9659004acbb7e7da627163ea650",
+    "docs/CURRENT_STATE.md": "223007a015ef95811937f6709e4019296500d75f51c922129c3261cb463a2463",
+    "docs/TESTING.md": "637f7f897c3fe022a93a0c87ab447b0dcfbbf73ded42022957046530ba8554ff",
+    "outputs/planning_release_integrity_20261025/PLAN.md": "979b67eb10eb72ed4523b4442e9f621e764305be4a0f0d4daff4b5ac25e6200b",
+    "outputs/planning_release_integrity_20261025/README.md": "33c806b5bbc841f0aaff15155d429c85abebcd1e6e0474493f779d32786b4f0d",
+    "outputs/planning_release_integrity_20261025/live-check.mjs": "3a2497fbc61fd994dd985fdd76e1933b8fdae8cc899eb960069cdef0cd107cd6"
+  }
+}

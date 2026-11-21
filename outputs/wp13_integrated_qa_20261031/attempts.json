@@ -1,0 +1,6 @@
+{
+  "initial_scope_harness": "Failed: omitted productChartLabel dependency caused toString TypeError. Fixed harness by compiling actual product-chart-view dependency; four cases then pass.",
+  "initial_native_wait": "Ready-selector wait expired while loading; later DOM read confirmed ready.",
+  "unavailable_scope_repair": "Final compiled pass; final native unavailable option not observed before interruption.",
+  "interruption_recovery": "Processes inspected; pending lint/type session polled completed; resumed final checks pass."
+}

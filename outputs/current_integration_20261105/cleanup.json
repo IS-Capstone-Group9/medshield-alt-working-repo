@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-05T02:37:27.224Z",
+  "owned_servers_stopped": true,
+  "verification_ports_free": true,
+  "owned_pids": [
+    17020,
+    14552
+  ],
+  "remaining_owned_pids": [],
+  "port_probes": [
+    {
+      "port": 3000,
+      "bind_and_close_pass": true
+    },
+    {
+      "port": 5000,
+      "bind_and_close_pass": true
+    }
+  ],
+  "first_observation": "A transient listening row was absent on immediate process inspection. Final TCP bind/close probes confirm both ports are reusable. No other process was stopped."
+}

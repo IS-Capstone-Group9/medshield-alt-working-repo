@@ -1,0 +1,646 @@
+{
+  "generated_at": "2026-11-02T02:03:37.838159+08:00",
+  "timezone": "Asia/Manila",
+  "output": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\output\\pdf\\MedShield_Detailed_Implementation_Plan_2026-11-02.pdf",
+  "pdf_sha256": "cda4ab47c0965e326b3be7b909c42d33972cda968079c43fdbcb46c288048a1d",
+  "base_sha256": "4c2e99c595c498e0fb72361ee66a9821a8497cca6caf75f32647b841296883d1",
+  "backlog_sha256": "1152a14cee0b4b50a45a0f7f71f617526c6194794a727e6f83e155a6d84aeffd",
+  "prior_assessment_verification": "2026-11-02T01:48:29.106584+08:00",
+  "bound_source_drift": [],
+  "reference_count": 75,
+  "link_occurrences": 110,
+  "references": [
+    {
+      "id": "E001",
+      "path": "outputs/study_feasibility_20261102/audit-data-sales.md",
+      "labels": [
+        "data/Sales audit",
+        "data audit",
+        "Data audit"
+      ],
+      "sha256": "b17b1b60acaa0a19a0d75e1433877a0e654b3c482d296ea3485d695a671ddbc7"
+    },
+    {
+      "id": "E002",
+      "path": "outputs/study_feasibility_20261102/audit-models-priority.md",
+      "labels": [
+        "prioritization/model audit",
+        "model audit",
+        "Model audit",
+        "model/prioritization audit"
+      ],
+      "sha256": "5be739e952a34a9ec95b5a0b4bd53338f4261e64e1650305d8159de0cb9c7cfb"
+    },
+    {
+      "id": "E003",
+      "path": "outputs/study_feasibility_20261102/audit-planning-dashboard.md",
+      "labels": [
+        "planning/dashboard audit",
+        "Exact eight-file command"
+      ],
+      "sha256": "204609739d7d9c4176fcefd3b908b56478c243e20467c09370b75150aebb61a1"
+    },
+    {
+      "id": "E004",
+      "path": "outputs/study_feasibility_20261102/audit-context.json",
+      "labels": [
+        "context receipt",
+        "Context",
+        "context"
+      ],
+      "sha256": "3a6be3aa5cc7f566d21f58f1d12aa6406f2ebed60c93d7d23739e2c5cdfe2823"
+    },
+    {
+      "id": "E005",
+      "path": "outputs/thesis_storyline_and_system_audit_20261101/README.md",
+      "labels": [
+        "1 November storyline narrative"
+      ],
+      "sha256": "024c802212cef8e650a1ad8c2509ee1fa966758f8446dbd825a0708ea68a3e3b"
+    },
+    {
+      "id": "E006",
+      "path": "docs/CURRENT_STATE.md",
+      "labels": [
+        "CURRENT_STATE"
+      ],
+      "sha256": "b87cae2be9949cecec07420a692d17edf71cb7d81ebd1af0ef8fac704d491ba6"
+    },
+    {
+      "id": "E007",
+      "path": "docs/IMPLEMENTATION_PLAN_SALES_EXTERNAL_DATA.md",
+      "labels": [
+        "existing WP0\u2013WP14 plan"
+      ],
+      "sha256": "6fa1797cf468a1a016a8e1c393c43a0dc496e73861007c64b7a316df0746d641"
+    },
+    {
+      "id": "E008",
+      "path": ".agents/orchestrator.md",
+      "labels": [
+        "Orchestrator"
+      ],
+      "sha256": "68d9389021b1bf8d1f79d6cee4f4f1c984604fb3371160535b8ce41da2e128f7"
+    },
+    {
+      "id": "E009",
+      "path": ".agents/worker-operating-model.md",
+      "labels": [
+        "operating model"
+      ],
+      "sha256": "b4ee4b0ae11ecdd87af662e56dc7990c9a82cde866be7114faec7702058be901"
+    },
+    {
+      "id": "E010",
+      "path": ".agents/execution-contract.md",
+      "labels": [
+        "execution contract"
+      ],
+      "sha256": "4a87d0c7037a2b00be7fab8f98186360a1bd786e0dae18344a269e28d89a5060"
+    },
+    {
+      "id": "E011",
+      "path": ".skills/product-management-frameworks.md",
+      "labels": [
+        "Product management"
+      ],
+      "sha256": "cbd8d8d9123bf0bd79e03e4408224f7bd753ce521da29785a46958380aed8481"
+    },
+    {
+      "id": "E012",
+      "path": ".skills/business-analysis-frameworks.md",
+      "labels": [
+        "Business analysis"
+      ],
+      "sha256": "dd7bd718979c5ff3ef5753acb5ed53ed66b8eefe0362d73ec236ff54709f1bbd"
+    },
+    {
+      "id": "E013",
+      "path": ".skills/architecture-patterns.md",
+      "labels": [
+        "Architecture patterns"
+      ],
+      "sha256": "280ddff9f0ecee45030732fc13875de67e668e682c42b06c8278fe4c267ecc30"
+    },
+    {
+      "id": "E014",
+      "path": ".skills/technology-stack.md",
+      "labels": [
+        "technology stack"
+      ],
+      "sha256": "6e4738a6df5378bb0235a5b07f0193b791e1e6baf88be7c39ef36a48c3b1565d"
+    },
+    {
+      "id": "E015",
+      "path": ".skills/analytics-frameworks.md",
+      "labels": [
+        "Analytics frameworks"
+      ],
+      "sha256": "75345b55b9bd8e7f6bfbaa25c07b067a8d35c43a40d2992a6eb351f8739fdbf7"
+    },
+    {
+      "id": "E016",
+      "path": ".skills/database-standards.md",
+      "labels": [
+        "database standards"
+      ],
+      "sha256": "a21ed135246d0f978d9fc99de230b03ba0203adbb6aceaf3ecd25545733c7325"
+    },
+    {
+      "id": "E017",
+      "path": ".skills/testing-standards.md",
+      "labels": [
+        "Testing standards"
+      ],
+      "sha256": "cb3cce2f7730189092a7367c72eafa31e1f8040037c394a0d8be7cd996b64a0e"
+    },
+    {
+      "id": "E018",
+      "path": ".skills/security-standards.md",
+      "labels": [
+        "Security standards"
+      ],
+      "sha256": "bc5323d9888dd38b3b3e7a1d793b4a0736f5c09ecc581ea04f422e212a2b3a6b"
+    },
+    {
+      "id": "E019",
+      "path": ".skills/documentation-standards.md",
+      "labels": [
+        "Documentation standards"
+      ],
+      "sha256": "e83168580d03e210d15740db688e25488e02e5bcad45f1e73c771283047f9178"
+    },
+    {
+      "id": "E020",
+      "path": ".skills/devops-standards.md",
+      "labels": [
+        "DevOps standards"
+      ],
+      "sha256": "2fdf7d42c780d27a96d7ffbb8b544c8435fe4b30c5397a8dd223abf6da93194b"
+    },
+    {
+      "id": "E021",
+      "path": "outputs/original_so1_20261027/input/source.json",
+      "labels": [
+        "SO1 retained extract",
+        "retained financial queries"
+      ],
+      "sha256": "fc88db16d2bd93ffd0830c773456279c06a2754a32cb0291cd9447f5a28eba83"
+    },
+    {
+      "id": "E022",
+      "path": "outputs/so1_regional_stl_20261028/source.json",
+      "labels": [
+        "regional source",
+        "regional coverage and months"
+      ],
+      "sha256": "946a0e92017e64720a36bf3845162821991dc0e2989e4a35cabe1c0e985e740e"
+    },
+    {
+      "id": "E023",
+      "path": "services/analytics_service/regional_stl.py",
+      "labels": [
+        "regional STL",
+        "regional_stl.py"
+      ],
+      "sha256": "8a7605fe0732b0a3e07ed90ac2a6bd16de842a2e7bff08521293cb169de25e6d"
+    },
+    {
+      "id": "E024",
+      "path": "services/analytics_service/abc_evaluation.py",
+      "labels": [
+        "ABC evaluation",
+        "abc_evaluation.py"
+      ],
+      "sha256": "08fd0d3539b8da5d1e1b13e5cbb481f68bf32aa2a1d374e6cde66aba019bee20"
+    },
+    {
+      "id": "E025",
+      "path": "outputs/wp6_abc_classifier_evaluation_20261030/inherited/results.json",
+      "labels": [
+        "retained results",
+        "retained evaluation"
+      ],
+      "sha256": "5a15e28827fbabe7c825fe48ff59cb85e88f9d1bee2f6197c562b26f621ae39b"
+    },
+    {
+      "id": "E026",
+      "path": "backend/src/areaPriorityReview.ts",
+      "labels": [
+        "area review"
+      ],
+      "sha256": "32140f1db736f7e77448db8889081640e00e2c7fc8ff846d7564d08dc525439b"
+    },
+    {
+      "id": "E027",
+      "path": "outputs/wp4_new_tournament_20261030/results.json",
+      "labels": [
+        "tournament results",
+        "tournament source_identity",
+        "22-recipe company tournament"
+      ],
+      "sha256": "6f48c17c1e581864a42b5e34acc0747eff008fc7e8b87155e8bab0562d92055d"
+    },
+    {
+      "id": "E028",
+      "path": "services/analytics_service/predictive/models.py",
+      "labels": [
+        "forecast models",
+        "models library"
+      ],
+      "sha256": "2b2b6495e3ff54b7613800fded65832efc46fc1018ad2fe09f678baf857c4ac9"
+    },
+    {
+      "id": "E029",
+      "path": "outputs/bupiright_research_connection_20261027/artifact.json",
+      "labels": [
+        "packaged unit pilot",
+        "packaged BUPIRIGHT pilot"
+      ],
+      "sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4"
+    },
+    {
+      "id": "E030",
+      "path": "backend/src/inventoryPolicyScenario.ts",
+      "labels": [
+        "policy formulas",
+        "inventoryPolicyScenario.ts:6\u201341"
+      ],
+      "sha256": "f5d3e8ed59d44bec9708b4e559ecb4c3aba5b9ac177545ce93e83d8b138342f3"
+    },
+    {
+      "id": "E031",
+      "path": "backend/src/weightedPlanning.ts",
+      "labels": [
+        "weighted solver",
+        "weightedPlanning.ts:4\u201396"
+      ],
+      "sha256": "59da2f545fb2066390bafdb2f905b7657a8be55dd2dabf15f6a6b58c1ca0b579"
+    },
+    {
+      "id": "E032",
+      "path": "backend/src/datedPlanReview.ts",
+      "labels": [
+        "dated review",
+        "datedPlanReview.ts:10\u201392"
+      ],
+      "sha256": "d1e4795f3e4e3f4465afe4224c25f2fd775f40b61c821bf3689a2c8a94738b61"
+    },
+    {
+      "id": "E033",
+      "path": "outputs/wp11_unit_planning_pilot_20261030/README.md",
+      "labels": [
+        "planning pilot",
+        "unit planning pilot"
+      ],
+      "sha256": "64515139851510f5ecd49673562dc0367ca1cfe9fc772d8ebf63436738ccdf2b"
+    },
+    {
+      "id": "E034",
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "labels": [
+        "runtime installation",
+        "use-dashboard-runtime.ts:154"
+      ],
+      "sha256": "22d527db21509309bf4efdc4bcba12b89278178ddfc5783ddc6f9af209ae3144"
+    },
+    {
+      "id": "E035",
+      "path": "frontend/services/api/dashboard-filter-panel.ts",
+      "labels": [
+        "old study label:37",
+        "dashboard-filter-panel.ts:37",
+        "filter panel"
+      ],
+      "sha256": "def9c721293376417bb0c7180beccf4686a593a3d7556e48bdfcedb0c0b269ac"
+    },
+    {
+      "id": "E036",
+      "path": "frontend/e2e/descriptive-export-scope.cjs",
+      "labels": [
+        "export-window oracle:10",
+        "descriptive-export-scope.cjs:10"
+      ],
+      "sha256": "b6a63eac7c17a37ffd3e7125ffad4aa4541eb6548e22ba088bad1e32b2d4cbc8"
+    },
+    {
+      "id": "E037",
+      "path": "outputs/so1_so2_data_gaps_20261029/FINDINGS.md",
+      "labels": [
+        "data-gap findings"
+      ],
+      "sha256": "25aae2614b5b36e0a955c2ad50819155ce207a31a18764bf5179bb309e5c55b6"
+    },
+    {
+      "id": "E038",
+      "path": "databricks_updated_2/README.md",
+      "labels": [
+        "the current Databricks workspace"
+      ],
+      "sha256": "917560c429f19fada87abb188a6662a9637764d12fa0ef148b524f5d7786ffbc"
+    },
+    {
+      "id": "E039",
+      "path": "docs/BUSINESS_DEFINITIONS.md",
+      "labels": [
+        "business-definition scope:3\u201322",
+        "business definitions"
+      ],
+      "sha256": "47a2cf0af16110c3c6389c3b54a803d6e90207634e62d3258e5fc5366b10626b"
+    },
+    {
+      "id": "E040",
+      "path": "outputs/wp1_regional_stl_20261030/T1.2_calendar_coverage_matrix.csv",
+      "labels": [
+        "calendar coverage table"
+      ],
+      "sha256": "cf0166a467c358b5d5962056a496ce6296670cb4ac8acea08099d4e57289ae5f"
+    },
+    {
+      "id": "E041",
+      "path": "outputs/wp1_regional_stl_20261030/T1.3_stl_strength_and_peaks.csv",
+      "labels": [
+        "STL strength table"
+      ],
+      "sha256": "bd74c598fd975637852612b6aa93c0fd35870897c1d4fb0c351b7fbea0dbd1ee"
+    },
+    {
+      "id": "E042",
+      "path": "outputs/pricelist_model_readiness_20261101/README.md",
+      "labels": [
+        "price-list assessment"
+      ],
+      "sha256": "6c5d55a9200bcb2bb9b249d9a67dc25e8d4c98286d24175a92e7b7e8a1c22153"
+    },
+    {
+      "id": "E043",
+      "path": "docs/SYSTEM_COMPLETION_PLAN.md",
+      "labels": [
+        "operating constraint"
+      ],
+      "sha256": "e54ea036043dbda07740acc641d73a09057f5cb86ccd50875e2c0148ca16e62d"
+    },
+    {
+      "id": "E044",
+      "path": "services/analytics_service/external_regression.py",
+      "labels": [
+        "External regression code"
+      ],
+      "sha256": "846420d70999b124ef07471393a7bed46d2d60dc1c8ea31cd63857082d580217"
+    },
+    {
+      "id": "E045",
+      "path": "outputs/wp5_external_dii_rsi_ablation_20261030/README.md",
+      "labels": [
+        "DII/RSI ablation packet"
+      ],
+      "sha256": "ea95ef45cb7ce156b711f538497a28973c4212aacae5b184b247bb4779dd1544"
+    },
+    {
+      "id": "E046",
+      "path": "outputs/surge_signal_investigation_20261101/README.md",
+      "labels": [
+        "surge investigation"
+      ],
+      "sha256": "dc47a7bfc50ce40d9fd35a19db1a8bda1704fb4ff1a0c09c6afd8c879562b8d0"
+    },
+    {
+      "id": "E047",
+      "path": "backend/src/so1Financial.ts",
+      "labels": [
+        "so1Financial.ts"
+      ],
+      "sha256": "71600c94e92369e3dd7244b3badf18f348a484e483462556970bea016ba824ce"
+    },
+    {
+      "id": "E048",
+      "path": "backend/src/so1Diagnostics.ts",
+      "labels": [
+        "so1Diagnostics.ts"
+      ],
+      "sha256": "9590823def05c291a9a23aa28f451e22e98da84d77efd6cad554786124de1631"
+    },
+    {
+      "id": "E049",
+      "path": "backend/src/regionalSalesReview.ts",
+      "labels": [
+        "regionalSalesReview.ts"
+      ],
+      "sha256": "2c66cb72b0163f8db14d9f23007718fad4e75d6c21719bd5b7c0de1a35a0c7d8"
+    },
+    {
+      "id": "E050",
+      "path": "backend/src/originalStl.ts",
+      "labels": [
+        "originalStl.ts"
+      ],
+      "sha256": "e6377727675b528953a3224b555de53adc9a25b0248008f059b0aa1ef19aa317"
+    },
+    {
+      "id": "E051",
+      "path": "backend/src/regionalStlReview.ts",
+      "labels": [
+        "regionalStlReview.ts"
+      ],
+      "sha256": "97145f1c7496ec4fb552dcaefd9cbf0145a02d179fa51187d6a5588253481747"
+    },
+    {
+      "id": "E052",
+      "path": "docs/DECISIONS.md",
+      "labels": [
+        "financial-scope decision"
+      ],
+      "sha256": "d7b0c5d228cd6d1ed11a1af58b56864f21a4e364e799e9b92e7e3fa4c606d18f"
+    },
+    {
+      "id": "E053",
+      "path": "backend/src/descriptiveMetrics.ts",
+      "labels": [
+        "descriptiveMetrics.ts:1\u20139"
+      ],
+      "sha256": "d9c73e8d3dc7c416147321f34e35bbd8cd277817f635046667126e98ea070fe3"
+    },
+    {
+      "id": "E054",
+      "path": "services/analytics_service/abc_protocol.py",
+      "labels": [
+        "abc_protocol.py"
+      ],
+      "sha256": "99cfdcbc331ba0d22febd4de266b8ad4be3dc0e10a1d8958ff1b73a5cc6dc73f"
+    },
+    {
+      "id": "E055",
+      "path": "outputs/wp6_abc_classifier_evaluation_20261030/T6.1_abc_classifier_per_class_metrics.csv",
+      "labels": [
+        "per-class results"
+      ],
+      "sha256": "7b7e55ab23e98e7b792b701187331979e0675c87dbaefb101e14bf8b4426021c"
+    },
+    {
+      "id": "E056",
+      "path": "outputs/model_accuracy_status_20261101/README.md",
+      "labels": [
+        "model-quality summary",
+        "current model status"
+      ],
+      "sha256": "8cf39fb83b6dac8c1da6e47a4108c0ec9689e7f6463463dfb03c27ba9dcc7232"
+    },
+    {
+      "id": "E057",
+      "path": "backend/src/abcResearch.ts",
+      "labels": [
+        "gateway reader"
+      ],
+      "sha256": "097095f0694feb6306717b9d9d719745b51685a9cd3569c7852e38f28e5d98ba"
+    },
+    {
+      "id": "E058",
+      "path": "frontend/services/api/abc-research-panel.ts",
+      "labels": [
+        "Product panel"
+      ],
+      "sha256": "c32e48ddd80ec88389a4bb6c93caa9a46bc6c08884821e3c6f3a1b7fea23db9d"
+    },
+    {
+      "id": "E059",
+      "path": "services/analytics_service/sales_external_tournament.py",
+      "labels": [
+        "sales_external_tournament.py"
+      ],
+      "sha256": "4a3e252613d2c08c7f198ed0831496430fb20e7b70907e4a120d02145505002a"
+    },
+    {
+      "id": "E060",
+      "path": "frontend/services/api/tournament-research.ts",
+      "labels": [
+        "Forecast tournament panel"
+      ],
+      "sha256": "16ae5a81c1c51dc583c6bdeedb4a6ba1edf00130decdcb302f6a6fa08ce33b19"
+    },
+    {
+      "id": "E061",
+      "path": "frontend/services/api/regional-forecast-research.ts",
+      "labels": [
+        "regional research panel"
+      ],
+      "sha256": "619ae608d968f11c766e86b12d01444bbad710b42edcedb4cc3901355de39455"
+    },
+    {
+      "id": "E062",
+      "path": "backend/src/planningScenario.ts",
+      "labels": [
+        "planningScenario.ts:62\u201392"
+      ],
+      "sha256": "d5a76fb5321aa0015b53ebdbc117e2141e5034c3c1d1bc6c3bb6fcf179de0a9f"
+    },
+    {
+      "id": "E063",
+      "path": "backend/src/datedPlanSelection.ts",
+      "labels": [
+        "datedPlanSelection.ts:4\u201369"
+      ],
+      "sha256": "1918581df2b0f4c368b923e42f257bbc44e4631253c5e1aacc611289eb723633"
+    },
+    {
+      "id": "E064",
+      "path": "frontend/services/api/prescriptive-planning-runtime.ts",
+      "labels": [
+        "planning runtime"
+      ],
+      "sha256": "60804a693dde9360db434a39c0040e44976b39f563057ddedf3fa69376181854"
+    },
+    {
+      "id": "E065",
+      "path": "outputs/weighted_allocation_20261029/README.md",
+      "labels": [
+        "weighted enumeration"
+      ],
+      "sha256": "b03ebe7b9fa2c79b7d90769d7a3d22cc34c5402f41b97abeab8100f3646bee64"
+    },
+    {
+      "id": "E066",
+      "path": "outputs/wp8_unit_policy_sensitivity_20261030/README.md",
+      "labels": [
+        "policy sensitivity"
+      ],
+      "sha256": "a91b78153e3469b37534d8e699cf96968f78c367f4d14f75d36286182253d593"
+    },
+    {
+      "id": "E067",
+      "path": "outputs/wp9_capacity_budget_frontier_20261030/README.md",
+      "labels": [
+        "capacity/solver comparison"
+      ],
+      "sha256": "da2fb3abddb33510ccbb4dbabff55cfd156e72d9831b2297349b8cd04447cd96"
+    },
+    {
+      "id": "E068",
+      "path": "backend/tests/inventoryPolicyScenario.test.ts",
+      "labels": [
+        "focused policy test"
+      ],
+      "sha256": "a19cdd33b2c862a6077f3406ba8b76dd5bfc799fe754f61cfe0de671b3092d45"
+    },
+    {
+      "id": "E069",
+      "path": "frontend/services/api/dashboard-engine.ts",
+      "labels": [
+        "dashboard-engine.ts"
+      ],
+      "sha256": "0b6d6bdc825797c3cc41d986bd7d46874c40b788d1d6a93f607d6bdcc271b145"
+    },
+    {
+      "id": "E070",
+      "path": "frontend/services/api/dashboard-enhancements.ts",
+      "labels": [
+        "dashboard-enhancements.ts:102",
+        "dashboard-enhancements"
+      ],
+      "sha256": "26b193cd32a543a9884e1e82ae09ed15e1d93a67704c6fd29812e2a486dd3472"
+    },
+    {
+      "id": "E071",
+      "path": "frontend/services/api/descriptive-period-runtime.ts",
+      "labels": [
+        "descriptive-period-runtime.ts:244\u2013246",
+        "period runtime"
+      ],
+      "sha256": "6401c57aeb79d3e155c740ebb1e0bd95b1d798cd0d222c7b31ed8bfdb1a4e3de"
+    },
+    {
+      "id": "E072",
+      "path": "docs/API.md",
+      "labels": [
+        "API.md"
+      ],
+      "sha256": "4f71c2ae0b32768904f53ab7d36ededd12c1320cd136432d06662906c2a0ba7b"
+    },
+    {
+      "id": "E073",
+      "path": "outputs/study_feasibility_20261102/verification.json",
+      "labels": [
+        "verification receipt",
+        "verification"
+      ],
+      "sha256": "5b27553ce8705efcca00168da1742c52592ed4ee8aa398c8ca597beaed0acd73"
+    },
+    {
+      "id": "E074",
+      "path": "outputs/study_feasibility_20261102/verification-initial.json",
+      "labels": [
+        "the initial receipt"
+      ],
+      "sha256": "f56dba1e2838b32d92f5cc4b407ede372b1c37c2050c45f69e669e09af474833"
+    },
+    {
+      "id": "E075",
+      "path": "frontend/services/api/overview-sector-runtime.ts",
+      "labels": [
+        "sector scope label"
+      ],
+      "sha256": "28f78743f6b8a8d28245f5d68893cd4d7d11ca73f6dfbba614fdc808e5bab69d"
+    }
+  ],
+  "application_tests_rerun_for_pdf": false,
+  "runtime_dependencies": "reportlab 5.1.0; embedded Segoe UI; Poppler for subsequent rendering"
+}

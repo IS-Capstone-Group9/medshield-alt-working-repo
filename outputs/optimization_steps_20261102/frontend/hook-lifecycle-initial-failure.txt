@@ -1,0 +1,6 @@
+Existing isolated hook harness failure (runtime hook unchanged;hub installer stubbed):
+TypeError: regionalSummary.append is not a function
+at evalmachine.<anonymous>:151:29
+AssertionError: actual unavailable, expected ready
+at frontend/e2e/dashboard-runtime-lifecycle.cjs:71:14
+Root owns the focused harness correction; this record is not a passing lifecycle receipt.

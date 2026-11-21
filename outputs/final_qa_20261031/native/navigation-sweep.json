@@ -1,0 +1,1059 @@
+[
+  {
+    "size": "desktop",
+    "page": "Overview",
+    "active": "page-overview",
+    "charts": [
+      {
+        "height": 380,
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "width": 1033
+      },
+      {
+        "height": 248,
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "width": 475
+      },
+      {
+        "height": 248,
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "width": 475
+      },
+      {
+        "height": 318,
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "width": 1065
+      }
+    ],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Recorded sales overview",
+    "height": 900,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 11
+      },
+      {
+        "label": null,
+        "rows": 5
+      },
+      {
+        "label": "Calendar-month average sales and observed sample counts",
+        "rows": 13
+      },
+      {
+        "label": "Observed and unavailable month counts with selected-period denominators",
+        "rows": 11
+      },
+      {
+        "label": "Observed monthly net sales calendar",
+        "rows": 11
+      },
+      {
+        "label": "Selected sector trend values and coverage",
+        "rows": 11
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Sales Diagnostics",
+    "active": "page-revenue",
+    "charts": [
+      {
+        "height": 358,
+        "label": null,
+        "width": 1065
+      }
+    ],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Sales Diagnostics",
+    "height": 900,
+    "loadingStatuses": [
+      "Loading product-level quantities…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Product Prioritization",
+    "active": "page-products",
+    "charts": [],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Product Prioritization",
+    "height": 900,
+    "loadingStatuses": [
+      "Product financial evidence is loading or unavailable.",
+      "Product data is loading or unavailable.",
+      "Loading source-matched ABC research…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 2
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Area Prioritization",
+    "active": "page-territory",
+    "charts": [],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Area Prioritization",
+    "height": 900,
+    "loadingStatuses": [
+      "Loading confirmed area source…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Forecast Modeling",
+    "active": "page-forecast",
+    "charts": [
+      {
+        "height": 358,
+        "label": "Observed actuals, historical backtests and available future predictions",
+        "width": 1065
+      }
+    ],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Forecast Modeling",
+    "height": 900,
+    "loadingStatuses": [
+      "Loading current-source research…",
+      "Loading current-source research…",
+      "Loading source-matched tournament research…",
+      "Loading source-matched regional PHP research…",
+      "Loading source-matched unit research…",
+      "Loading source-backed forecast evidence…",
+      "Loading stored research evidence from Databricks Gold…",
+      "Loading matched sales and external evidence…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": "Baseline errors by method",
+        "rows": 0
+      },
+      {
+        "label": "Paired errors and scored-month sensitivity",
+        "rows": 0
+      },
+      {
+        "label": "Historical predictions and errors",
+        "rows": 0
+      },
+      {
+        "label": "Models compared on common evaluation keys",
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": "Research models on common historical cases",
+        "rows": 0
+      },
+      {
+        "label": "Origin keyed research evidence",
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Prescriptive Planning",
+    "active": "page-inventory",
+    "charts": [
+      {
+        "height": 258,
+        "label": "Historical shortlisted product shares of positive-product net sales",
+        "width": 1065
+      }
+    ],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Prescriptive Planning",
+    "height": 900,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": "Product evidence and required scenario inputs",
+        "rows": 1
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Data Source",
+    "active": "page-data",
+    "charts": [],
+    "clientWidth": 1440,
+    "documentScrollWidth": 1440,
+    "focusVisible": true,
+    "heading": "Databricks Source",
+    "height": 900,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "View Sales Data",
+    "active": "page-sales-data",
+    "charts": [],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "View Sales Data",
+    "height": 900,
+    "loadingStatuses": [
+      "Loading selected transaction evidence…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": "Filtered sales transactions",
+        "rows": 1
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "desktop",
+    "page": "Weather API Validation",
+    "active": "page-weather-validation",
+    "charts": [],
+    "clientWidth": 1417,
+    "documentScrollWidth": 1417,
+    "focusVisible": true,
+    "heading": "Weather API Validation",
+    "height": 900,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 1440
+  },
+  {
+    "size": "tablet",
+    "page": "Overview",
+    "active": "page-overview",
+    "charts": [
+      {
+        "height": 280,
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "width": 618
+      },
+      {
+        "height": 248,
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "width": 612
+      },
+      {
+        "height": 248,
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "width": 612
+      },
+      {
+        "height": 318,
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "width": 650
+      }
+    ],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Recorded sales overview",
+    "height": 1024,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 11
+      },
+      {
+        "label": null,
+        "rows": 5
+      },
+      {
+        "label": "Calendar-month average sales and observed sample counts",
+        "rows": 13
+      },
+      {
+        "label": "Observed and unavailable month counts with selected-period denominators",
+        "rows": 11
+      },
+      {
+        "label": "Observed monthly net sales calendar",
+        "rows": 11
+      },
+      {
+        "label": "Selected sector trend values and coverage",
+        "rows": 11
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Sales Diagnostics",
+    "active": "page-revenue",
+    "charts": [
+      {
+        "height": 288,
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "width": 650
+      },
+      {
+        "height": 278,
+        "label": "Net sales change between adjacent observed full calendar months",
+        "width": 650
+      }
+    ],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Sales Diagnostics",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading product-level quantities…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 118
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Product Prioritization",
+    "active": "page-products",
+    "charts": [],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Product Prioritization",
+    "height": 1024,
+    "loadingStatuses": [
+      "Product financial evidence is loading or unavailable.",
+      "Product data is loading or unavailable.",
+      "Loading source-matched ABC research…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 2
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Area Prioritization",
+    "active": "page-territory",
+    "charts": [],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Area Prioritization",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading confirmed area source…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Forecast Modeling",
+    "active": "page-forecast",
+    "charts": [
+      {
+        "height": 288,
+        "label": "Observed actuals, historical backtests and available future predictions",
+        "width": 650
+      }
+    ],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Forecast Modeling",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading current-source research…",
+      "Loading current-source research…",
+      "Loading source-matched tournament research…",
+      "Loading source-matched regional PHP research…",
+      "Loading source-matched unit research…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": "Baseline errors by method",
+        "rows": 0
+      },
+      {
+        "label": "Paired errors and scored-month sensitivity",
+        "rows": 0
+      },
+      {
+        "label": "Historical predictions and errors",
+        "rows": 0
+      },
+      {
+        "label": "Models compared on common evaluation keys",
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": "Research models on common historical cases",
+        "rows": 0
+      },
+      {
+        "label": "Origin keyed research evidence",
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Prescriptive Planning",
+    "active": "page-inventory",
+    "charts": [
+      {
+        "height": 233,
+        "label": "Historical shortlisted product shares of positive-product net sales",
+        "width": 650
+      }
+    ],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Prescriptive Planning",
+    "height": 1024,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": "Product evidence and required scenario inputs",
+        "rows": 1
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Data Source",
+    "active": "page-data",
+    "charts": [],
+    "clientWidth": 769,
+    "documentScrollWidth": 769,
+    "focusVisible": true,
+    "heading": "Databricks Source",
+    "height": 1024,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "View Sales Data",
+    "active": "page-sales-data",
+    "charts": [],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "View Sales Data",
+    "height": 1024,
+    "loadingStatuses": [
+      "Loading selected transaction evidence…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": "Filtered sales transactions",
+        "rows": 1
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "tablet",
+    "page": "Weather API Validation",
+    "active": "page-weather-validation",
+    "charts": [],
+    "clientWidth": 746,
+    "documentScrollWidth": 746,
+    "focusVisible": true,
+    "heading": "Weather API Validation",
+    "height": 1024,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 769
+  },
+  {
+    "size": "phone",
+    "page": "Overview",
+    "active": "page-overview",
+    "charts": [
+      {
+        "height": 280,
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "width": 288
+      },
+      {
+        "height": 228,
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "width": 281
+      },
+      {
+        "height": 228,
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "width": 281
+      },
+      {
+        "height": 258,
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "width": 312
+      }
+    ],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Recorded sales overview",
+    "height": 845,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 11
+      },
+      {
+        "label": null,
+        "rows": 5
+      },
+      {
+        "label": "Calendar-month average sales and observed sample counts",
+        "rows": 13
+      },
+      {
+        "label": "Observed and unavailable month counts with selected-period denominators",
+        "rows": 11
+      },
+      {
+        "label": "Observed monthly net sales calendar",
+        "rows": 11
+      },
+      {
+        "label": "Selected sector trend values and coverage",
+        "rows": 11
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Sales Diagnostics",
+    "active": "page-revenue",
+    "charts": [
+      {
+        "height": 258,
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "width": 312
+      },
+      {
+        "height": 248,
+        "label": "Net sales change between adjacent observed full calendar months",
+        "width": 312
+      }
+    ],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Sales Diagnostics",
+    "height": 845,
+    "loadingStatuses": [
+      "Loading product-level quantities…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 118
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Product Prioritization",
+    "active": "page-products",
+    "charts": [],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Product Prioritization",
+    "height": 845,
+    "loadingStatuses": [
+      "Product financial evidence is loading or unavailable.",
+      "Product data is loading or unavailable.",
+      "Loading source-matched ABC research…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 2
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Area Prioritization",
+    "active": "page-territory",
+    "charts": [],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Area Prioritization",
+    "height": 845,
+    "loadingStatuses": [
+      "Loading confirmed area source…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…",
+      "Loading buyer-sector analysis…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Forecast Modeling",
+    "active": "page-forecast",
+    "charts": [
+      {
+        "height": 258,
+        "label": "Observed actuals, historical backtests and available future predictions",
+        "width": 312
+      },
+      {
+        "height": 213,
+        "label": "Recorded net sales; values in monthly context table",
+        "width": 305
+      },
+      {
+        "height": 213,
+        "label": "Reported Dengue cases · 1 month earlier; values in monthly context table",
+        "width": 305
+      }
+    ],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Forecast Modeling",
+    "height": 845,
+    "loadingStatuses": [
+      "Loading current-source research…",
+      "Loading current-source research…",
+      "Loading source-matched tournament research…",
+      "Loading source-matched regional PHP research…",
+      "Loading source-matched unit research…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": "Baseline errors by method",
+        "rows": 0
+      },
+      {
+        "label": "Paired errors and scored-month sensitivity",
+        "rows": 0
+      },
+      {
+        "label": "Historical predictions and errors",
+        "rows": 0
+      },
+      {
+        "label": "Models compared on common evaluation keys",
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": "Research models on common historical cases",
+        "rows": 0
+      },
+      {
+        "label": "Origin keyed research evidence",
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 109
+      },
+      {
+        "label": null,
+        "rows": 0
+      },
+      {
+        "label": null,
+        "rows": 6
+      },
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Prescriptive Planning",
+    "active": "page-inventory",
+    "charts": [
+      {
+        "height": 213,
+        "label": "Historical shortlisted product shares of positive-product net sales",
+        "width": 312
+      }
+    ],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Prescriptive Planning",
+    "height": 845,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": "Product evidence and required scenario inputs",
+        "rows": 1
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Data Source",
+    "active": "page-data",
+    "charts": [],
+    "clientWidth": 391,
+    "documentScrollWidth": 391,
+    "focusVisible": true,
+    "heading": "Databricks Source",
+    "height": 845,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "View Sales Data",
+    "active": "page-sales-data",
+    "charts": [],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "View Sales Data",
+    "height": 845,
+    "loadingStatuses": [
+      "Loading selected transaction evidence…"
+    ],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": "Filtered sales transactions",
+        "rows": 1
+      }
+    ],
+    "width": 391
+  },
+  {
+    "size": "phone",
+    "page": "Weather API Validation",
+    "active": "page-weather-validation",
+    "charts": [],
+    "clientWidth": 368,
+    "documentScrollWidth": 368,
+    "focusVisible": true,
+    "heading": "Weather API Validation",
+    "height": 845,
+    "loadingStatuses": [],
+    "outline": "rgb(244, 190, 71) solid 1.18519px",
+    "tables": [
+      {
+        "label": null,
+        "rows": 0
+      }
+    ],
+    "width": 391
+  }
+]

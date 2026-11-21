@@ -1,0 +1,3339 @@
+{
+  "schema_version": "historical_model_closeout_v1",
+  "status": "exploratory_historical_review",
+  "forecast_approved": false,
+  "activation_allowed": false,
+  "procurement_approved": false,
+  "new_models_fitted": 0,
+  "source": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "gold_controls": [
+      {
+        "period": "2017-01",
+        "eligible": 512,
+        "net_php": "2288688.880000"
+      },
+      {
+        "period": "2017-02",
+        "eligible": 454,
+        "net_php": "2478761.200000"
+      },
+      {
+        "period": "2017-03",
+        "eligible": 557,
+        "net_php": "2697198.470000"
+      },
+      {
+        "period": "2017-04",
+        "eligible": 352,
+        "net_php": "2655938.800000"
+      },
+      {
+        "period": "2017-09",
+        "eligible": 1,
+        "net_php": "480.000000"
+      },
+      {
+        "period": "2017-11",
+        "eligible": 9,
+        "net_php": "86200.000000"
+      },
+      {
+        "period": "2017-12",
+        "eligible": 1,
+        "net_php": "3900.000000"
+      },
+      {
+        "period": "2018-03",
+        "eligible": 416,
+        "net_php": "3457920.700000"
+      },
+      {
+        "period": "2018-04",
+        "eligible": 682,
+        "net_php": "6403396.280000"
+      },
+      {
+        "period": "2018-05",
+        "eligible": 634,
+        "net_php": "4591195.170000"
+      },
+      {
+        "period": "2018-06",
+        "eligible": 515,
+        "net_php": "4599086.640000"
+      },
+      {
+        "period": "2018-07",
+        "eligible": 587,
+        "net_php": "5034975.380000"
+      },
+      {
+        "period": "2018-08",
+        "eligible": 585,
+        "net_php": "4085611.820000"
+      },
+      {
+        "period": "2018-09",
+        "eligible": 684,
+        "net_php": "4066997.220000"
+      },
+      {
+        "period": "2018-10",
+        "eligible": 807,
+        "net_php": "7274326.830000"
+      },
+      {
+        "period": "2018-11",
+        "eligible": 845,
+        "net_php": "7571263.890000"
+      },
+      {
+        "period": "2018-12",
+        "eligible": 424,
+        "net_php": "4534917.340000"
+      },
+      {
+        "period": "2019-01",
+        "eligible": 737,
+        "net_php": "4459965.470000"
+      },
+      {
+        "period": "2019-02",
+        "eligible": 482,
+        "net_php": "5473644.670000"
+      },
+      {
+        "period": "2019-03",
+        "eligible": 521,
+        "net_php": "6995759.140000"
+      },
+      {
+        "period": "2019-04",
+        "eligible": 789,
+        "net_php": "9438917.290000"
+      },
+      {
+        "period": "2019-05",
+        "eligible": 643,
+        "net_php": "9568922.120000"
+      },
+      {
+        "period": "2019-06",
+        "eligible": 539,
+        "net_php": "6948030.480000"
+      },
+      {
+        "period": "2019-07",
+        "eligible": 639,
+        "net_php": "8694463.130000"
+      },
+      {
+        "period": "2019-08",
+        "eligible": 510,
+        "net_php": "5568251.580000"
+      },
+      {
+        "period": "2019-09",
+        "eligible": 541,
+        "net_php": "5394350.610000"
+      },
+      {
+        "period": "2020-01",
+        "eligible": 611,
+        "net_php": "7514695.050000"
+      },
+      {
+        "period": "2020-02",
+        "eligible": 458,
+        "net_php": "4691903.000000"
+      },
+      {
+        "period": "2020-03",
+        "eligible": 464,
+        "net_php": "6637589.080000"
+      },
+      {
+        "period": "2020-04",
+        "eligible": 207,
+        "net_php": "1525751.320000"
+      },
+      {
+        "period": "2020-05",
+        "eligible": 418,
+        "net_php": "10486809.300000"
+      },
+      {
+        "period": "2020-06",
+        "eligible": 330,
+        "net_php": "4471548.750000"
+      },
+      {
+        "period": "2020-07",
+        "eligible": 170,
+        "net_php": "1553987.810000"
+      },
+      {
+        "period": "2020-08",
+        "eligible": 267,
+        "net_php": "2983110.790000"
+      },
+      {
+        "period": "2020-09",
+        "eligible": 174,
+        "net_php": "2102633.270000"
+      },
+      {
+        "period": "2020-10",
+        "eligible": 421,
+        "net_php": "2469548.120000"
+      },
+      {
+        "period": "2020-11",
+        "eligible": 252,
+        "net_php": "4870933.120000"
+      },
+      {
+        "period": "2020-12",
+        "eligible": 196,
+        "net_php": "3771013.020000"
+      },
+      {
+        "period": "2021-01",
+        "eligible": 258,
+        "net_php": "5364380.250000"
+      },
+      {
+        "period": "2021-02",
+        "eligible": 209,
+        "net_php": "3682482.140000"
+      },
+      {
+        "period": "2021-03",
+        "eligible": 206,
+        "net_php": "2318360.720000"
+      },
+      {
+        "period": "2021-04",
+        "eligible": 258,
+        "net_php": "4928899.800000"
+      },
+      {
+        "period": "2021-05",
+        "eligible": 183,
+        "net_php": "2012916.830000"
+      },
+      {
+        "period": "2021-06",
+        "eligible": 252,
+        "net_php": "5225498.200000"
+      },
+      {
+        "period": "2021-07",
+        "eligible": 345,
+        "net_php": "9573660.330000"
+      },
+      {
+        "period": "2021-08",
+        "eligible": 305,
+        "net_php": "10533739.530000"
+      },
+      {
+        "period": "2021-09",
+        "eligible": 286,
+        "net_php": "8287059.600000"
+      },
+      {
+        "period": "2021-10",
+        "eligible": 381,
+        "net_php": "15279603.640000"
+      },
+      {
+        "period": "2021-11",
+        "eligible": 503,
+        "net_php": "6713804.040000"
+      },
+      {
+        "period": "2021-12",
+        "eligible": 215,
+        "net_php": "3939801.180000"
+      },
+      {
+        "period": "2022-01",
+        "eligible": 371,
+        "net_php": "5270833.750000"
+      },
+      {
+        "period": "2022-02",
+        "eligible": 452,
+        "net_php": "10568697.090000"
+      },
+      {
+        "period": "2022-03",
+        "eligible": 298,
+        "net_php": "5791537.630000"
+      },
+      {
+        "period": "2022-04",
+        "eligible": 313,
+        "net_php": "5638889.710000"
+      },
+      {
+        "period": "2022-05",
+        "eligible": 324,
+        "net_php": "3871579.020000"
+      },
+      {
+        "period": "2022-06",
+        "eligible": 489,
+        "net_php": "10350221.030000"
+      },
+      {
+        "period": "2022-07",
+        "eligible": 295,
+        "net_php": "3049922.430000"
+      },
+      {
+        "period": "2022-08",
+        "eligible": 194,
+        "net_php": "2138525.120000"
+      },
+      {
+        "period": "2022-09",
+        "eligible": 417,
+        "net_php": "6498970.540000"
+      },
+      {
+        "period": "2022-10",
+        "eligible": 295,
+        "net_php": "2788157.480000"
+      },
+      {
+        "period": "2022-11",
+        "eligible": 300,
+        "net_php": "3642191.630000"
+      },
+      {
+        "period": "2022-12",
+        "eligible": 222,
+        "net_php": "3625464.610000"
+      },
+      {
+        "period": "2023-01",
+        "eligible": 423,
+        "net_php": "7844551.200000"
+      },
+      {
+        "period": "2023-02",
+        "eligible": 753,
+        "net_php": "13794078.180000"
+      },
+      {
+        "period": "2023-03",
+        "eligible": 357,
+        "net_php": "2344746.440000"
+      },
+      {
+        "period": "2023-04",
+        "eligible": 213,
+        "net_php": "1559602.950000"
+      },
+      {
+        "period": "2023-05",
+        "eligible": 624,
+        "net_php": "14537368.300000"
+      },
+      {
+        "period": "2023-06",
+        "eligible": 793,
+        "net_php": "6910935.230000"
+      },
+      {
+        "period": "2023-07",
+        "eligible": 278,
+        "net_php": "2337078.500000"
+      },
+      {
+        "period": "2023-08",
+        "eligible": 348,
+        "net_php": "2588026.900000"
+      },
+      {
+        "period": "2023-09",
+        "eligible": 235,
+        "net_php": "5029660.600000"
+      },
+      {
+        "period": "2023-10",
+        "eligible": 243,
+        "net_php": "2411760.400000"
+      },
+      {
+        "period": "2023-11",
+        "eligible": 245,
+        "net_php": "1975407.650000"
+      },
+      {
+        "period": "2023-12",
+        "eligible": 153,
+        "net_php": "895750.500000"
+      },
+      {
+        "period": "2024-01",
+        "eligible": 271,
+        "net_php": "2124201.870000"
+      },
+      {
+        "period": "2024-02",
+        "eligible": 167,
+        "net_php": "1079764.410000"
+      },
+      {
+        "period": "2024-03",
+        "eligible": 371,
+        "net_php": "2060009.790000"
+      },
+      {
+        "period": "2024-04",
+        "eligible": 179,
+        "net_php": "1929517.020000"
+      },
+      {
+        "period": "2024-05",
+        "eligible": 232,
+        "net_php": "1848212.320000"
+      },
+      {
+        "period": "2024-06",
+        "eligible": 234,
+        "net_php": "6172208.160000"
+      },
+      {
+        "period": "2024-07",
+        "eligible": 247,
+        "net_php": "2519509.110000"
+      },
+      {
+        "period": "2024-08",
+        "eligible": 248,
+        "net_php": "2735618.080000"
+      },
+      {
+        "period": "2024-09",
+        "eligible": 196,
+        "net_php": "1935311.570000"
+      },
+      {
+        "period": "2024-10",
+        "eligible": 228,
+        "net_php": "1405131.230000"
+      },
+      {
+        "period": "2024-11",
+        "eligible": 159,
+        "net_php": "1088480.000000"
+      },
+      {
+        "period": "2024-12",
+        "eligible": 175,
+        "net_php": "3570738.160000"
+      },
+      {
+        "period": "2025-01",
+        "eligible": 215,
+        "net_php": "2737512.180000"
+      },
+      {
+        "period": "2025-02",
+        "eligible": 329,
+        "net_php": "8895702.320000"
+      },
+      {
+        "period": "2025-03",
+        "eligible": 231,
+        "net_php": "1982968.500000"
+      },
+      {
+        "period": "2025-04",
+        "eligible": 186,
+        "net_php": "4439483.870000"
+      },
+      {
+        "period": "2025-05",
+        "eligible": 186,
+        "net_php": "7999318.650000"
+      },
+      {
+        "period": "2025-06",
+        "eligible": 473,
+        "net_php": "12502958.230000"
+      },
+      {
+        "period": "2025-07",
+        "eligible": 216,
+        "net_php": "3400386.810000"
+      },
+      {
+        "period": "2025-08",
+        "eligible": 209,
+        "net_php": "6359262.810000"
+      },
+      {
+        "period": "2025-09",
+        "eligible": 477,
+        "net_php": "16182279.770000"
+      },
+      {
+        "period": "2025-10",
+        "eligible": 289,
+        "net_php": "7489003.910000"
+      },
+      {
+        "period": "2025-11",
+        "eligible": 314,
+        "net_php": "6207648.450000"
+      },
+      {
+        "period": "2025-12",
+        "eligible": 662,
+        "net_php": "10373872.750000"
+      },
+      {
+        "period": "2026-01",
+        "eligible": 167,
+        "net_php": "2580952.710000"
+      },
+      {
+        "period": "2026-02",
+        "eligible": 414,
+        "net_php": "17872095.250000"
+      },
+      {
+        "period": "2026-03",
+        "eligible": 293,
+        "net_php": "8597855.260000"
+      },
+      {
+        "period": "2026-04",
+        "eligible": 354,
+        "net_php": "19158821.440000"
+      },
+      {
+        "period": "2026-05",
+        "eligible": 252,
+        "net_php": "9815789.610000"
+      },
+      {
+        "period": "2026-06",
+        "eligible": 443,
+        "net_php": "15028453.900000"
+      },
+      {
+        "period": "2026-07",
+        "eligible": 403,
+        "net_php": "24686328.780000"
+      },
+      {
+        "period": "2026-08",
+        "eligible": 377,
+        "net_php": "16404726.910000"
+      },
+      {
+        "period": "2026-09",
+        "eligible": 619,
+        "net_php": "26054378.810000"
+      }
+    ],
+    "controls_artifact": "outputs/forecast_accuracy_study_20261107/live_monthly.json",
+    "latest_month": "2026-09",
+    "external_scope": "Historical provider/mapping vintages from source studies; not freshly revalidated live external joins."
+  },
+  "sources": [
+    {
+      "path": "outputs/all_models_20261118/payload.json",
+      "sha256": "da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d"
+    },
+    {
+      "path": "outputs/routine_error_diagnosis_20261118/results.json",
+      "sha256": "2a3b3610ad47f153052a9621540749a064ad64cf9a0874037ab4d6e7a285409e"
+    },
+    {
+      "path": "outputs/sales_only_improvement_20261118_2f24b69e/results.json",
+      "sha256": "94335fd76abed8dfd75e50b5880a114f5958c5f1e2c63baf4b8a64b4ffec0188"
+    },
+    {
+      "path": "outputs/sarima_comparison_20261118/payload.json",
+      "sha256": "42eccc649caea3cbcc0a1d4583aa8725bdd172e8755febdcd0842061fbb2839f"
+    },
+    {
+      "path": "outputs/sarimax_challenger_20261118/results.json",
+      "sha256": "dd1816eca155de4df25235da3ca2a12a26f71cec1b7b17192b4487636df16af7"
+    },
+    {
+      "path": "outputs/seasonal_naive_comparison_20261118/live-evidence.json",
+      "sha256": "13435bafa5f450c006ceb1e023c8d2a67b93766a4b30fe7620a3ad10f32867d9"
+    },
+    {
+      "path": "outputs/theta_challenger_20261118/results.json",
+      "sha256": "6b7127365eeec7ded7261193ea46747f5adf2cf20eea76c42103bc692e6b875e"
+    }
+  ],
+  "scope": {
+    "target": "Company routine itemized net sales (PHP)",
+    "start": "2024-01",
+    "end": "2026-09",
+    "cases": 33,
+    "lead_months": 1,
+    "definition": "Eligible monthly delivery documents below ₱500,000; standalone contracts excluded; months below 50 eligible source lines remain missing."
+  },
+  "availability": {
+    "october_2026": "unavailable_user_report",
+    "reported_date": "2026-11-19",
+    "new_accepted_months": 0
+  },
+  "overall_development_choice": "recent_weighted_6",
+  "methods": [
+    {
+      "id": "mean_6",
+      "name": "Six-month mean (mean_6)",
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680977,
+      "mae_php": 1214393.293030303,
+      "development_wape_pct": 46.83368771499704,
+      "selection": "Retained reference",
+      "role": "reference",
+      "source_path": "outputs/sales_only_improvement_20261118_2f24b69e/results.json",
+      "guard": null,
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 1806897.925
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.4866666666,
+          "prediction": 1771418.4866666666
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 1520041.405
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666665,
+          "prediction": 1624545.9366666665
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 1677441.8733333333
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1656242.6516666666
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1826837.2616666667
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 1892721.8016666668
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 2049737.4133333333
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2028954.3766666667
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480.0,
+          "reference": 1941556.745,
+          "prediction": 1941556.745
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 1814934.6916666667
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 1791731.4583333333
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550.0,
+          "reference": 1694083.7366666666,
+          "prediction": 1694083.7366666666
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2085699.0566666666
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2093641.8783333332
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2200558.235
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2513114.6766666668
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333333,
+          "prediction": 2834457.4683333333
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2900209.973333333
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2641944.4216666664
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 3805394.783333333
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 4041962.2066666665
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 4076053.233333333
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 4684351.823333333
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 4614027.64
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666666,
+          "prediction": 4955080.111666666
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 4188140.44
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4419465.696666666
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 4608090.176666667
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4389055.051666667
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 5657206.203333333
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333333,
+          "prediction": 6284618.173333333
+        }
+      ]
+    },
+    {
+      "id": "recent_weighted_6",
+      "name": "Recent-weighted mean",
+      "wape_pct": 32.544559523929514,
+      "bias_pct": -16.837663721093723,
+      "mae_php": 1209611.202756133,
+      "development_wape_pct": 45.06692954870552,
+      "selection": "Chosen within family using 2022–2023 development WAPE",
+      "role": "research_only",
+      "source_path": "outputs/sales_only_improvement_20261118_2f24b69e/results.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          -136465.67913383822,
+          104939.52546176051
+        ],
+        "half_absolute_error_differences_php": [
+          798585.7897619042,
+          -956394.7688095211
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false,
+        "monthly_wins": 17
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 1595818.4261904762
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.4866666666,
+          "prediction": 1686476.696190476
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 1488861.2457142856
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666665,
+          "prediction": 1643137.927142857
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 1730272.5223809523
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1779064.0785714285
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1854228.5095238094
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 2052134.751904762
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 2089030.8314285714
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2056337.7333333332
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480.0,
+          "reference": 1941556.745,
+          "prediction": 1878102.5485714283
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 1634366.3357142855
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 1624413.2123809524
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550.0,
+          "reference": 1694083.7366666666,
+          "prediction": 1664953.59
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2429943.950952381
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2400592.3633333333
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2387160.218095238
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2605234.6223809524
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333333,
+          "prediction": 2946674.8604761907
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2802012.100952381
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2779654.02
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 4585861.51952381
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 4488901.2700000005
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 4239302.0138095245
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 5176985.9614285715
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 4383226.214761905
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666666,
+          "prediction": 4455867.323333333
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 4286425.188571428
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4476666.62
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 4442565.475238095
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4852750.0819047615
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 6317334.244285714
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333333,
+          "prediction": 7167487.711904761
+        }
+      ]
+    },
+    {
+      "id": "ses_0.2",
+      "name": "Exponential smoothing",
+      "wape_pct": 32.79706744968176,
+      "bias_pct": -20.078317835365276,
+      "mae_php": 1218996.3786578085,
+      "development_wape_pct": 46.017719719846355,
+      "selection": "Chosen within family using 2022–2023 development WAPE",
+      "role": "research_only",
+      "source_path": "outputs/sales_only_improvement_20261118_2f24b69e/results.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          -43479.62840866067,
+          49445.62719753808
+        ],
+        "half_absolute_error_differences_php": [
+          -413156.5047687702,
+          565058.330476454
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false,
+        "monthly_wins": 16
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 2321596.7080508694
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.4866666666,
+          "prediction": 2282117.7404406955
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 2041647.0743525566
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666665,
+          "prediction": 2045319.6174820454
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 2022159.0979856364
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1987369.7423885092
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1973759.4259108074
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 2082909.362728646
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 2070699.106182917
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2043621.5989463336
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480.0,
+          "reference": 1941556.745,
+          "prediction": 1915923.525157067
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 1750434.8201256536
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 1756367.608100523
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550.0,
+          "reference": 1694083.7366666666,
+          "prediction": 1791818.6424804186
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2307764.913984335
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2242805.6311874683
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2203570.3789499747
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2355620.0331599796
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333333,
+          "prediction": 2626127.128527984
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2566529.264822387
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2617614.74985791
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 3886825.9338863282
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 3802667.529109063
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 3675806.985287251
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 4412234.998229802
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 3911026.5405838415
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666666,
+          "prediction": 4102475.5364670735
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 4154386.957173659
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4294306.655738927
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 4295467.662591143
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4645121.390072914
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 5619117.036058331
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333333,
+          "prediction": 6221842.296846665
+        }
+      ]
+    },
+    {
+      "id": "bias_mean6_6",
+      "name": "Residual-corrected mean",
+      "wape_pct": 35.855584345754764,
+      "bias_pct": -13.987382333630903,
+      "mae_php": 1332674.866104798,
+      "development_wape_pct": 46.508241403843236,
+      "selection": "Chosen within family using 2022–2023 development WAPE",
+      "role": "research_only",
+      "source_path": "outputs/sales_only_improvement_20261118_2f24b69e/results.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          -79479.41223348057,
+          258023.05342550506
+        ],
+        "half_absolute_error_differences_php": [
+          3090360.995138889,
+          812930.9163194452
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false,
+        "monthly_wins": 11
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 989941.3864583333
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.4866666666,
+          "prediction": 1045591.6841666665
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 936397.201875
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666665,
+          "prediction": 1046833.7470833332
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 1320564.2819444444
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1499576.8577777778
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1977576.4769444445
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 2106022.334166667
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 2399836.3383333334
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2269987.5969444443
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480.0,
+          "reference": 1941556.745,
+          "prediction": 2027790.9269444444
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 1730527.6749999998
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 1657672.535
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550.0,
+          "reference": 1694083.7366666666,
+          "prediction": 1468228.058888889
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2284565.043055556
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2294457.0791666666
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2497508.5422222223
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 3054120.8477083333
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333333,
+          "prediction": 3412731.0841666665
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 3474496.6870833333
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2845941.961944444
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 4542774.366041667
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 4822277.261875
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 4899699.222083333
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 5624202.984791666
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 5536402.539722222
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666666,
+          "prediction": 5904708.178333333
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 4013469.2469444443
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4412328.8175
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 4726660.529166667
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4199917.455277778
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 6785435.887222222
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333333,
+          "prediction": 7689580.458958332
+        }
+      ]
+    },
+    {
+      "id": "local_ridge_100",
+      "name": "Local-scale Ridge (alpha 100)",
+      "wape_pct": 31.794224074244706,
+      "bias_pct": -15.15617710892247,
+      "mae_php": 1181722.8497090912,
+      "development_wape_pct": 54.162700189969264,
+      "selection": "Chosen within family using 2022–2023 development WAPE",
+      "role": "research_only",
+      "source_path": "outputs/sales_only_improvement_20261118_2f24b69e/results.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          -202460.95957911972,
+          102325.98170546466
+        ],
+        "half_absolute_error_differences_php": [
+          42068.01688181353,
+          -1120192.6464817952
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false,
+        "monthly_wins": 19
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 1742918.6343511087
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.4866666666,
+          "prediction": 1820503.0246453283
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 1436946.5007160194
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666665,
+          "prediction": 1717202.6002236868
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 1741491.9763385977
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1763691.3069243825
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1884732.207024687
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 1993357.5308295884
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 2010291.692618871
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 1965399.9848644729
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480.0,
+          "reference": 1941556.745,
+          "prediction": 1767107.8970841838
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 1606879.3503628138
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 1652509.8471613594
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550.0,
+          "reference": 1694083.7366666666,
+          "prediction": 1622596.5017743243
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2308871.862749675
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2067421.088959184
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2181905.1649127547
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2522185.7473359164
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333333,
+          "prediction": 2903844.464580506
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2855145.5532070417
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2717756.2033463186
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 4707230.192114942
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 4456563.556206864
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 4430676.279450031
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 5335315.587938019
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 4747317.084704545
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666666,
+          "prediction": 5115331.002122487
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 4313639.5507425815
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4781695.715434209
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 4864863.414760587
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4818952.89236856
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 6597750.503995841
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333333,
+          "prediction": 7612158.064802063
+        }
+      ]
+    },
+    {
+      "id": "sarima",
+      "name": "SARIMA (safer specification)",
+      "wape_pct": 38.33529218368396,
+      "bias_pct": -14.734616911953472,
+      "mae_php": 1424840.267148738,
+      "development_wape_pct": 53.24324539608781,
+      "selection": "Earlier fixed benchmark; separate retained specification",
+      "role": "research_only",
+      "source_path": "outputs/sarima_comparison_20261118/payload.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          32396.678785650765,
+          482632.51049049996
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 2826002.4022427225
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.4100000001,
+          "reference": 1771418.486666667,
+          "prediction": 3346059.318370778
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 400808.6695055323
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666668,
+          "prediction": 793439.4650250274
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.3199999998,
+          "reference": 1677441.8733333333,
+          "prediction": 2662093.6959959464
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.1600000001,
+          "reference": 1656242.6516666666,
+          "prediction": 2171324.647089937
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.1100000003,
+          "reference": 1826837.2616666667,
+          "prediction": 1390795.6952299965
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.0799999998,
+          "reference": 1892721.801666667,
+          "prediction": 1825256.2121113967
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 1917232.1234953045
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2378001.9413594436
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480.0,
+          "reference": 1941556.745,
+          "prediction": 1970745.3387710839
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 470232.4204249443
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.7800000003,
+          "reference": 1791731.4583333333,
+          "prediction": 2253252.5010216925
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550.0,
+          "reference": 1694083.7366666666,
+          "prediction": 1988235.9511733733
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2245045.7246313198
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 1826800.949058642
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2978963.282438186
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2846002.290496017
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333337,
+          "prediction": 2660844.2237271904
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.6899999995,
+          "reference": 2900209.973333333,
+          "prediction": 2449969.8371194946
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.670000004,
+          "reference": 2641944.4216666664,
+          "prediction": 2585855.0096855704
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.7833333337,
+          "prediction": 5105981.6579188965
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666675,
+          "prediction": 4255252.411211416
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333334,
+          "prediction": 3227280.4144874765
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333334,
+          "prediction": 5800801.448467451
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.640000001,
+          "prediction": 5114665.289236857
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666667,
+          "prediction": 3748379.778145685
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.449999999,
+          "reference": 4188140.44,
+          "prediction": 3660662.4197389483
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 5087170.157334895
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 5014789.956471734
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.620000001,
+          "reference": 4389055.051666667,
+          "prediction": 4572741.935100193
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 6185212.956820432
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.120000001,
+          "reference": 6284618.173333335,
+          "prediction": 8821412.859819695
+        }
+      ]
+    },
+    {
+      "id": "theta",
+      "name": "Nonseasonal Theta",
+      "wape_pct": 33.37517450783713,
+      "bias_pct": -16.717377317417384,
+      "mae_php": 1240483.3732328296,
+      "development_wape_pct": 48.625306470715,
+      "selection": "Earlier fixed benchmark; separate retained specification",
+      "role": "research_only",
+      "source_path": "outputs/theta_challenger_20261118/results.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          -155134.2973098596,
+          185914.8034554467
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 1634324.68984342
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.486666667,
+          "prediction": 1827783.9937616829
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 1531091.3122262831
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666668,
+          "prediction": 1730456.0081777603
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 1799804.7840291504
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1810490.2738918606
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1843582.6525983221
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 2094245.3864024587
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 2057448.3445950286
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2001085.381513836
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480,
+          "reference": 1941556.745,
+          "prediction": 1762458.9952617798
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 1490753.623854647
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 1589761.1024618123
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550,
+          "reference": 1694083.7366666666,
+          "prediction": 1708660.6282244343
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2718809.4819017164
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2417153.685927762
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2267497.519189282
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2516750.851964975
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333337,
+          "prediction": 2958576.7502792096
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2710113.6591864093
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2742972.8275882634
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 5106035.253129262
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 4390715.723632851
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 3957337.7931088153
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 5124539.9566850355
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 4035480.9617926464
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666667,
+          "prediction": 4294667.464637956
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 4316377.328114472
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4485849.629558517
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 4429794.531292494
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4938879.73702232
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 6486610.067463078
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333335,
+          "prediction": 7369269.729297359
+        }
+      ]
+    },
+    {
+      "id": "sarimax",
+      "name": "SARIMAX (calendar weekdays)",
+      "wape_pct": 37.64668344735228,
+      "bias_pct": -14.084655519764903,
+      "mae_php": 1399246.1631274472,
+      "development_wape_pct": 51.5560636599167,
+      "selection": "Earlier fixed benchmark; separate retained specification",
+      "role": "research_only",
+      "source_path": "outputs/sarimax_challenger_20261118/results.json",
+      "guard": {
+        "passes": false,
+        "paired_difference_90_pct_interval_php": [
+          -182332.81138976454,
+          383075.1884897187
+        ],
+        "bias_guard": false,
+        "paired_guard": false,
+        "both_halves_guard": false
+      },
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 3281818.0236244216
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.486666667,
+          "prediction": 3492080.0272918204
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": -72378.08482021348
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666668,
+          "prediction": 1169833.0097940853
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 2819944.841827028
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 1750710.105053479
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 1665490.0777255397
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 1722668.6177300434
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 1854348.4428957673
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 2658512.8731007366
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480,
+          "reference": 1941556.745,
+          "prediction": 1746345.1341124307
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 470072.181250317
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 2430627.699354926
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550,
+          "reference": 1694083.7366666666,
+          "prediction": 1897924.3179445856
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2017570.4977863708
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 2045309.3578299547
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 2926173.4755344964
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 2818938.925855569
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333337,
+          "prediction": 2854757.283903296
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2192539.06894929
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 2756994.8536965717
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 5385709.144580793
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 3840939.844855202
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 3538737.469446854
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 5680613.200451498
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 5080340.7169807805
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666667,
+          "prediction": 3802195.5125739696
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 3821507.8870982737
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 4660106.705600073
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 5371641.751063595
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 4782869.635843181
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 5797359.522981672
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333335,
+          "prediction": 9116213.821816588
+        }
+      ]
+    },
+    {
+      "id": "seasonal_naive",
+      "name": "Seasonal naive",
+      "wape_pct": 57.44941813729345,
+      "bias_pct": -24.9548197753981,
+      "mae_php": 2135271.172424243,
+      "development_wape_pct": 51.164932635121595,
+      "selection": "Earlier fixed benchmark; separate retained specification",
+      "role": "research_only",
+      "source_path": "outputs/seasonal_naive_comparison_20261118/live-evidence.json",
+      "guard": null,
+      "points": [
+        {
+          "period": "2024-01",
+          "origin_period": "2023-12",
+          "actual": 2124201.87,
+          "reference": 1806897.925,
+          "prediction": 6498429.2
+        },
+        {
+          "period": "2024-02",
+          "origin_period": "2024-01",
+          "actual": 1079764.41,
+          "reference": 1771418.486666667,
+          "prediction": 7904529.18
+        },
+        {
+          "period": "2024-03",
+          "origin_period": "2024-02",
+          "actual": 2060009.79,
+          "reference": 1520041.405,
+          "prediction": 2344746.44
+        },
+        {
+          "period": "2024-04",
+          "origin_period": "2024-03",
+          "actual": 1929517.02,
+          "reference": 1624545.9366666668,
+          "prediction": 1559602.95
+        },
+        {
+          "period": "2024-05",
+          "origin_period": "2024-04",
+          "actual": 1848212.32,
+          "reference": 1677441.8733333333,
+          "prediction": 5148225.3
+        },
+        {
+          "period": "2024-06",
+          "origin_period": "2024-05",
+          "actual": 1919318.16,
+          "reference": 1656242.6516666666,
+          "prediction": 4916993.23
+        },
+        {
+          "period": "2024-07",
+          "origin_period": "2024-06",
+          "actual": 2519509.11,
+          "reference": 1826837.2616666667,
+          "prediction": 2337078.5
+        },
+        {
+          "period": "2024-08",
+          "origin_period": "2024-07",
+          "actual": 2021858.08,
+          "reference": 1892721.8016666668,
+          "prediction": 2588026.9
+        },
+        {
+          "period": "2024-09",
+          "origin_period": "2024-08",
+          "actual": 1935311.57,
+          "reference": 2049737.4133333333,
+          "prediction": 1432982.6
+        },
+        {
+          "period": "2024-10",
+          "origin_period": "2024-09",
+          "actual": 1405131.23,
+          "reference": 2028954.3766666667,
+          "prediction": 1612141.4
+        },
+        {
+          "period": "2024-11",
+          "origin_period": "2024-10",
+          "actual": 1088480,
+          "reference": 1941556.745,
+          "prediction": 1975407.65
+        },
+        {
+          "period": "2024-12",
+          "origin_period": "2024-11",
+          "actual": 1780098.76,
+          "reference": 1814934.6916666667,
+          "prediction": 895750.5
+        },
+        {
+          "period": "2025-01",
+          "origin_period": "2024-12",
+          "actual": 1933622.78,
+          "reference": 1791731.4583333333,
+          "prediction": 2124201.87
+        },
+        {
+          "period": "2025-02",
+          "origin_period": "2025-01",
+          "actual": 4371550,
+          "reference": 1694083.7366666666,
+          "prediction": 1079764.41
+        },
+        {
+          "period": "2025-03",
+          "origin_period": "2025-02",
+          "actual": 1982968.5,
+          "reference": 2085699.0566666666,
+          "prediction": 2060009.79
+        },
+        {
+          "period": "2025-04",
+          "origin_period": "2025-03",
+          "actual": 2046629.37,
+          "reference": 2093641.8783333332,
+          "prediction": 1929517.02
+        },
+        {
+          "period": "2025-05",
+          "origin_period": "2025-04",
+          "actual": 2963818.65,
+          "reference": 2200558.235,
+          "prediction": 1848212.32
+        },
+        {
+          "period": "2025-06",
+          "origin_period": "2025-05",
+          "actual": 3708155.51,
+          "reference": 2513114.6766666668,
+          "prediction": 1919318.16
+        },
+        {
+          "period": "2025-07",
+          "origin_period": "2025-06",
+          "actual": 2328137.81,
+          "reference": 2834457.4683333337,
+          "prediction": 2519509.11
+        },
+        {
+          "period": "2025-08",
+          "origin_period": "2025-07",
+          "actual": 2821956.69,
+          "reference": 2900209.973333333,
+          "prediction": 2021858.08
+        },
+        {
+          "period": "2025-09",
+          "origin_period": "2025-08",
+          "actual": 8963670.67,
+          "reference": 2641944.4216666664,
+          "prediction": 1935311.57
+        },
+        {
+          "period": "2025-10",
+          "origin_period": "2025-09",
+          "actual": 3466033.91,
+          "reference": 3805394.783333333,
+          "prediction": 1405131.23
+        },
+        {
+          "period": "2025-11",
+          "origin_period": "2025-10",
+          "actual": 3168364.81,
+          "reference": 4041962.2066666665,
+          "prediction": 1088480
+        },
+        {
+          "period": "2025-12",
+          "origin_period": "2025-11",
+          "actual": 7357947.05,
+          "reference": 4076053.233333333,
+          "prediction": 1780098.76
+        },
+        {
+          "period": "2026-01",
+          "origin_period": "2025-12",
+          "actual": 1906192.71,
+          "reference": 4684351.823333333,
+          "prediction": 1933622.78
+        },
+        {
+          "period": "2026-02",
+          "origin_period": "2026-01",
+          "actual": 4868271.52,
+          "reference": 4614027.64,
+          "prediction": 4371550
+        },
+        {
+          "period": "2026-03",
+          "origin_period": "2026-02",
+          "actual": 4362032.64,
+          "reference": 4955080.111666667,
+          "prediction": 1982968.5
+        },
+        {
+          "period": "2026-04",
+          "origin_period": "2026-03",
+          "actual": 4853985.45,
+          "reference": 4188140.44,
+          "prediction": 2046629.37
+        },
+        {
+          "period": "2026-05",
+          "origin_period": "2026-04",
+          "actual": 4300111.69,
+          "reference": 4419465.696666666,
+          "prediction": 2963818.65
+        },
+        {
+          "period": "2026-06",
+          "origin_period": "2026-05",
+          "actual": 6043736.3,
+          "reference": 4608090.176666667,
+          "prediction": 3708155.51
+        },
+        {
+          "period": "2026-07",
+          "origin_period": "2026-06",
+          "actual": 9515099.62,
+          "reference": 4389055.051666667,
+          "prediction": 2328137.81
+        },
+        {
+          "period": "2026-08",
+          "origin_period": "2026-07",
+          "actual": 8632743.34,
+          "reference": 5657206.203333333,
+          "prediction": 2821956.69
+        },
+        {
+          "period": "2026-09",
+          "origin_period": "2026-08",
+          "actual": 11347453.12,
+          "reference": 6284618.173333335,
+          "prediction": 8963670.67
+        }
+      ]
+    }
+  ],
+  "adaptation_grid": [
+    {
+      "id": "mean_6",
+      "family": "Reference",
+      "family_selected": true,
+      "development_wape_pct": 46.83368771499704,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680977,
+      "mae_php": 1214393.293030303,
+      "rmse_php": 2024049.397594401
+    },
+    {
+      "id": "recent_weighted_6",
+      "family": "Recent-weighted mean",
+      "family_selected": true,
+      "development_wape_pct": 45.06692954870552,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 32.544559523929514,
+      "bias_pct": -16.837663721093723,
+      "mae_php": 1209611.202756133,
+      "rmse_php": 1920378.2435266292
+    },
+    {
+      "id": "ses_0.2",
+      "family": "Exponential smoothing",
+      "family_selected": true,
+      "development_wape_pct": 46.017719719846355,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 32.79706744968176,
+      "bias_pct": -20.078317835365276,
+      "mae_php": 1218996.3786578085,
+      "rmse_php": 2034762.3180338037
+    },
+    {
+      "id": "ses_0.5",
+      "family": "Exponential smoothing",
+      "family_selected": false,
+      "development_wape_pct": 46.571583677542364,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 34.05871689348129,
+      "bias_pct": -13.46360018379565,
+      "mae_php": 1265889.1719079008,
+      "rmse_php": 1911022.3560494874
+    },
+    {
+      "id": "ses_0.8",
+      "family": "Exponential smoothing",
+      "family_selected": false,
+      "development_wape_pct": 48.142504623824095,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 36.956013507036644,
+      "bias_pct": -9.897510996743796,
+      "mae_php": 1373575.4485922444,
+      "rmse_php": 2067524.0238057638
+    },
+    {
+      "id": "bias_mean6_6",
+      "family": "Residual-corrected mean",
+      "family_selected": true,
+      "development_wape_pct": 46.508241403843236,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 35.855584345754764,
+      "bias_pct": -13.987382333630903,
+      "mae_php": 1332674.866104798,
+      "rmse_php": 1972155.5884653893
+    },
+    {
+      "id": "bias_mean6_12",
+      "family": "Residual-corrected mean",
+      "family_selected": false,
+      "development_wape_pct": 47.84534536946084,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 34.624062904944346,
+      "bias_pct": -15.397534056847084,
+      "mae_php": 1286901.8658543772,
+      "rmse_php": 1900509.5988131063
+    },
+    {
+      "id": "local_ridge_1",
+      "family": "Local-scale Ridge",
+      "family_selected": false,
+      "development_wape_pct": 56.580854932597966,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 33.14676958242661,
+      "bias_pct": -12.261251646553651,
+      "mae_php": 1231994.0539554216,
+      "rmse_php": 1877894.25291853
+    },
+    {
+      "id": "local_ridge_10",
+      "family": "Local-scale Ridge",
+      "family_selected": false,
+      "development_wape_pct": 55.54427646962762,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 32.60014213758699,
+      "bias_pct": -12.905482271248527,
+      "mae_php": 1211677.0888256344,
+      "rmse_php": 1872106.1497616137
+    },
+    {
+      "id": "local_ridge_100",
+      "family": "Local-scale Ridge",
+      "family_selected": true,
+      "development_wape_pct": 54.162700189969264,
+      "n": 33,
+      "expected": 33,
+      "complete": true,
+      "wape_pct": 31.794224074244706,
+      "bias_pct": -15.15617710892247,
+      "mae_php": 1181722.8497090912,
+      "rmse_php": 1888177.4577263882
+    }
+  ],
+  "diagnosis": {
+    "reference_wape_pct": 32.673221544603535,
+    "reference_bias_pct": -20.026822266680977,
+    "top_five_absolute_error_share_pct": 56.81359659390348,
+    "misses": [
+      {
+        "period": "2025-09",
+        "actual_php": 8963670.67,
+        "reference_php": 2641944.421666667,
+        "underforecast_php": 6321726.248333333,
+        "share_of_absolute_error_pct": 15.774746383248251,
+        "buyer_contributions": [
+          {
+            "label": "HOSPITAL",
+            "contribution_php": 4354470.95
+          },
+          {
+            "label": "GOVERNMENT",
+            "contribution_php": 1949140.3366666667
+          },
+          {
+            "label": "ADMIN",
+            "contribution_php": 37571.165
+          },
+          {
+            "label": "QUEZON",
+            "contribution_php": 20329.981666666667
+          },
+          {
+            "label": "BATANGAS",
+            "contribution_php": -2313.0183333333334
+          },
+          {
+            "label": "MARINDUQUE",
+            "contribution_php": -37473.166666666664
+          }
+        ],
+        "product_contributions": [
+          {
+            "label": "ANTITET 1500IU/0.7ML",
+            "contribution_php": 1329166.6666666667
+          },
+          {
+            "label": "VOLUMETRIC SOLUTION INFUSION SET 150ML (POLYVOL)",
+            "contribution_php": 1221140.6
+          },
+          {
+            "label": "OPREX 40MG IV",
+            "contribution_php": 624846.1333333333
+          },
+          {
+            "label": "DISPOSABLE DIAPER ADULT XL (HEXACARE)",
+            "contribution_php": 365669.6666666667
+          },
+          {
+            "label": "CLINDATEC 150MG/ML (300MG/2ML) 2ML",
+            "contribution_php": 261960.0
+          },
+          {
+            "label": "Other product labels (net)",
+            "contribution_php": 2518943.181666666
+          }
+        ],
+        "leading_day": "13",
+        "leading_day_share_pct": 69.60359421593967,
+        "routine_lines": 407,
+        "unreviewed_lines": 0
+      },
+      {
+        "period": "2026-07",
+        "actual_php": 9515099.62,
+        "reference_php": 4389055.051666667,
+        "underforecast_php": 5126044.568333333,
+        "share_of_absolute_error_pct": 12.791134863836307,
+        "buyer_contributions": [
+          {
+            "label": "GOVERNMENT",
+            "contribution_php": 3693724.6433333335
+          },
+          {
+            "label": "HOSPITAL",
+            "contribution_php": 1683201.9866666666
+          },
+          {
+            "label": "ADMIN",
+            "contribution_php": 34115.425
+          },
+          {
+            "label": "BATANGAS",
+            "contribution_php": -26973.583333333332
+          },
+          {
+            "label": "QUEZON",
+            "contribution_php": -258023.90333333332
+          }
+        ],
+        "product_contributions": [
+          {
+            "label": "SHARJVAX",
+            "contribution_php": 1321625.0
+          },
+          {
+            "label": "SPEEDA",
+            "contribution_php": 912500.0
+          },
+          {
+            "label": "EFXONE",
+            "contribution_php": 405600.0
+          },
+          {
+            "label": "RELAXSAPH",
+            "contribution_php": 324053.3333333333
+          },
+          {
+            "label": "DALAMYCIN",
+            "contribution_php": 281342.0
+          },
+          {
+            "label": "Other product labels (net)",
+            "contribution_php": 1880924.2349999999
+          }
+        ],
+        "leading_day": "30",
+        "leading_day_share_pct": 15.133998145150265,
+        "routine_lines": 330,
+        "unreviewed_lines": 330
+      },
+      {
+        "period": "2026-09",
+        "actual_php": 11347453.12,
+        "reference_php": 6284618.173333333,
+        "underforecast_php": 5062834.946666666,
+        "share_of_absolute_error_pct": 12.63340646630634,
+        "buyer_contributions": [
+          {
+            "label": "GOVERNMENT",
+            "contribution_php": 3884531.955
+          },
+          {
+            "label": "HOSPITAL",
+            "contribution_php": 1606716.5233333334
+          },
+          {
+            "label": "BATANGAS",
+            "contribution_php": -9729.616666666667
+          },
+          {
+            "label": "ADMIN",
+            "contribution_php": -91936.84333333334
+          },
+          {
+            "label": "QUEZON",
+            "contribution_php": -326747.07166666666
+          }
+        ],
+        "product_contributions": [
+          {
+            "label": "OMERECID",
+            "contribution_php": 757200.0
+          },
+          {
+            "label": "ZINACARE",
+            "contribution_php": 539342.0
+          },
+          {
+            "label": "SHARJVAX",
+            "contribution_php": 419708.3333333333
+          },
+          {
+            "label": "ECG MACHINE",
+            "contribution_php": 247000.0
+          },
+          {
+            "label": "TARPAULIN",
+            "contribution_php": 234577.0
+          },
+          {
+            "label": "Other product labels (net)",
+            "contribution_php": 2865007.613333333
+          }
+        ],
+        "leading_day": "2",
+        "leading_day_share_pct": 16.098868359986668,
+        "routine_lines": 502,
+        "unreviewed_lines": 502
+      },
+      {
+        "period": "2025-12",
+        "actual_php": 7357947.05,
+        "reference_php": 4076053.2333333334,
+        "underforecast_php": 3281893.816666667,
+        "share_of_absolute_error_pct": 8.189383814004328,
+        "buyer_contributions": [
+          {
+            "label": "GOVERNMENT",
+            "contribution_php": 2893688.236666667
+          },
+          {
+            "label": "HOSPITAL",
+            "contribution_php": 566246.4516666667
+          },
+          {
+            "label": "ADMIN",
+            "contribution_php": 22906.33
+          },
+          {
+            "label": "MARINDUQUE",
+            "contribution_php": -35642.333333333336
+          },
+          {
+            "label": "BATANGAS",
+            "contribution_php": -68345.60166666667
+          },
+          {
+            "label": "QUEZON",
+            "contribution_php": -96959.26666666666
+          }
+        ],
+        "product_contributions": [
+          {
+            "label": "EPOGEN 4000IU/0.4ML",
+            "contribution_php": 1126902.75
+          },
+          {
+            "label": "MORNEM 500MG",
+            "contribution_php": 198800.0
+          },
+          {
+            "label": "RELAXSAPH 500MCG+2.5MG/2.5ML",
+            "contribution_php": 185131.83333333334
+          },
+          {
+            "label": "GIOZOLE 40MG W/ DILUENT",
+            "contribution_php": 145398.53333333333
+          },
+          {
+            "label": "DANOXIME 750MG W/ DILUENT",
+            "contribution_php": 140800.0
+          },
+          {
+            "label": "Other product labels (net)",
+            "contribution_php": 1484860.7000000002
+          }
+        ],
+        "leading_day": "31",
+        "leading_day_share_pct": 41.1646024280645,
+        "routine_lines": 637,
+        "unreviewed_lines": 16
+      },
+      {
+        "period": "2026-08",
+        "actual_php": 8632743.34,
+        "reference_php": 5657206.203333333,
+        "underforecast_php": 2975537.1366666667,
+        "share_of_absolute_error_pct": 7.424925066508256,
+        "buyer_contributions": [
+          {
+            "label": "GOVERNMENT",
+            "contribution_php": 2208296.225
+          },
+          {
+            "label": "HOSPITAL",
+            "contribution_php": 1107709.7483333333
+          },
+          {
+            "label": "BATANGAS",
+            "contribution_php": -30062.75
+          },
+          {
+            "label": "ADMIN",
+            "contribution_php": -48395.291666666664
+          },
+          {
+            "label": "QUEZON",
+            "contribution_php": -262010.795
+          }
+        ],
+        "product_contributions": [
+          {
+            "label": "SPEEDA",
+            "contribution_php": 1779166.6666666667
+          },
+          {
+            "label": "SHARJVAX",
+            "contribution_php": 401250.0
+          },
+          {
+            "label": "STERIFEED BOTTLE 100ML",
+            "contribution_php": 301500.0
+          },
+          {
+            "label": "MEAL",
+            "contribution_php": 244300.0
+          },
+          {
+            "label": "PHILVAN",
+            "contribution_php": 239875.0
+          },
+          {
+            "label": "Other product labels (net)",
+            "contribution_php": 9445.46999999974
+          }
+        ],
+        "leading_day": "12",
+        "leading_day_share_pct": 32.2617259694877,
+        "routine_lines": 316,
+        "unreviewed_lines": 316
+      }
+    ],
+    "source_path": "outputs/routine_error_diagnosis_20261118/results.json"
+  },
+  "limitations": [
+    "All 33 assessment outcomes were previously inspected. These comparisons are exploratory, not untouched confirmation.",
+    "Weighted averaging was the overall development choice. Lower assessment WAPE does not select Ridge as the overall winner.",
+    "Ridge fails paired-error, absolute-bias and both-halves guards. Mean_6 remains the reference.",
+    "Historical source-entry vintages are unverified. User confirms genuine sales, correct months and consistent coverage in general; this is not an independent source audit.",
+    "Routine is a document-size rule, not proof of regular demand. Buyer/product contributions describe accounting differences, not causes or forecast-time knowledge.",
+    "October 2026 sales are unavailable per Adrian. Missing observations are not zero; no new-month validation or approval is supplied.",
+    "The old SARIMA and fresh SARIMAX no-X control differ slightly through optimizer sensitivity. Retain their distinct specifications.",
+    "Disease and weather remain planning context; PHP sales are not verified medicine quantities or procurement instructions."
+  ]
+}

@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant U as Analyst
+  participant G as Gateway
+  participant S as Supabase audit
+  participant V as Private volume
+  participant J as Upload Job
+  participant P as Promote Job (operator)
+  U->>G: POST /api/sales/ingestions (CSV)
+  G->>S: audit intent
+  S-->>G: committed (else submission blocked)
+  G->>V: source.csv, manifest.json, run.json
+  G->>J: run-now with idempotency token
+  J->>J: Bronze, Silver, Gold, report.json last
+  U->>G: check status
+  G->>V: read stage receipts and report
+  G-->>U: READY_FOR_APPROVAL or NEEDS_REVIEW, candidate_only true
+  P->>P: mode=plan (read-only, plan hash)
+  Note over P: Operator approves the exact plan hash
+  P->>P: mode=apply (base release + hash + acknowledgements)
+  P-->>P: release tables, pointer last

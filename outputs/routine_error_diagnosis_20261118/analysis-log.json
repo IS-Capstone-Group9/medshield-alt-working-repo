@@ -1,0 +1,377 @@
+{
+  "wape_pct": "32.67322154460353365937468334",
+  "top_five_error_share_pct": "56.81359659390348133818898594",
+  "findings": [
+    {
+      "period": "2025-09",
+      "prior_periods": [
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08"
+      ],
+      "actual_php": "8963670.670000",
+      "prediction_php": "2641944.421666666666666666667",
+      "underforecast_php": "6321726.248333333333333333333",
+      "absolute_error_php": "6321726.248333333333333333333",
+      "share_of_all_absolute_error_pct": "15.77474638324825172847268126",
+      "routine_lines": 407,
+      "reference_mean_routine_lines": "212",
+      "mean_net_per_routine_line_php": "22023.76085995085995085995086",
+      "reference_mean_net_per_line_php": "12462.00198899371069182389937",
+      "count_effect_php": "3362361.877772095637661675398",
+      "mean_line_value_effect_php": "2959364.370561237695671657936",
+      "first_in_six_month_window_label_php": "2439620.360000",
+      "first_in_six_month_window_family_php": "2360873.260000",
+      "unmapped_labels": [],
+      "top_day_share_of_routine_pct": "69.60359421593966258468083589",
+      "routine_document_summary": {
+        "period": "2025-09",
+        "large": "0",
+        "documents": "127",
+        "maximum_document_php": "491901.600000",
+        "net_php": "8963670.670000",
+        "median_document_php": "15875.000000"
+      },
+      "null_reference_lines": 0,
+      "reference_mean_routine_documents": "82.5",
+      "mean_routine_document_php": "70580.08401574803149606299213",
+      "reference_mean_routine_document_php": "32023.56874747474747474747475",
+      "null_reference_routine_php": "0",
+      "excluded_large_php": "7218609.100000",
+      "unreviewed_routine_lines": 0,
+      "unreviewed_routine_line_pct": "0",
+      "source_file_count": 1,
+      "source_statuses": [
+        "ORIGINAL_SOURCE_EXPORT"
+      ],
+      "top_buyers": [
+        [
+          "HOSPITAL",
+          "4354470.950000"
+        ],
+        [
+          "GOVERNMENT",
+          "1949140.336666666666666666667"
+        ],
+        [
+          "ADMIN",
+          "37571.165000"
+        ]
+      ],
+      "top_families": [
+        [
+          "ANTITET",
+          "1329166.666666666666666666667"
+        ],
+        [
+          "VOLUMETRIC INFUSION SET",
+          "1221140.600000"
+        ],
+        [
+          "OPREX",
+          "624846.1333333333333333333333"
+        ]
+      ]
+    },
+    {
+      "period": "2026-07",
+      "prior_periods": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ],
+      "actual_php": "9515099.620000",
+      "prediction_php": "4389055.051666666666666666667",
+      "underforecast_php": "5126044.568333333333333333333",
+      "absolute_error_php": "5126044.568333333333333333333",
+      "share_of_all_absolute_error_pct": "12.79113486383630639954457481",
+      "routine_lines": 330,
+      "reference_mean_routine_lines": "257.3333333333333333333333333",
+      "mean_net_per_routine_line_php": "28833.63521212121212121212121",
+      "reference_mean_net_per_line_php": "17055.91341321243523316062177",
+      "count_effect_php": "1667320.266720455853875542996",
+      "mean_line_value_effect_php": "3458724.301612877479457790336",
+      "first_in_six_month_window_label_php": "3405803.270000",
+      "first_in_six_month_window_family_php": "3193954.990000",
+      "unmapped_labels": [],
+      "top_day_share_of_routine_pct": "15.13399814515026590967000301",
+      "routine_document_summary": {
+        "period": "2026-07",
+        "large": "0",
+        "documents": "114",
+        "maximum_document_php": "492500.000000",
+        "net_php": "9515099.620000",
+        "median_document_php": "15580.000000"
+      },
+      "null_reference_lines": 0,
+      "reference_mean_routine_documents": "92.5",
+      "mean_routine_document_php": "83465.78614035087719298245614",
+      "reference_mean_routine_document_php": "47449.24380180180180180180180",
+      "null_reference_routine_php": "0",
+      "excluded_large_php": "15171229.160000",
+      "unreviewed_routine_lines": 330,
+      "unreviewed_routine_line_pct": "100",
+      "source_file_count": 1,
+      "source_statuses": [
+        "UNREVIEWED_SOURCE_EXPORT"
+      ],
+      "top_buyers": [
+        [
+          "GOVERNMENT",
+          "3693724.643333333333333333333"
+        ],
+        [
+          "HOSPITAL",
+          "1683201.986666666666666666667"
+        ],
+        [
+          "ADMIN",
+          "34115.425000"
+        ]
+      ],
+      "top_families": [
+        [
+          "SHARJVAX",
+          "1161208.333333333333333333333"
+        ],
+        [
+          "SPEEDA",
+          "912500.000000"
+        ],
+        [
+          "EFXONE",
+          "405600.000000"
+        ]
+      ]
+    },
+    {
+      "period": "2026-09",
+      "prior_periods": [
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08"
+      ],
+      "actual_php": "11347453.120000",
+      "prediction_php": "6284618.173333333333333333333",
+      "underforecast_php": "5062834.946666666666666666667",
+      "absolute_error_php": "5062834.946666666666666666667",
+      "share_of_all_absolute_error_pct": "12.63340646630634043620482024",
+      "routine_lines": 502,
+      "reference_mean_routine_lines": "292.5",
+      "mean_net_per_routine_line_php": "22604.48828685258964143426295",
+      "reference_mean_net_per_line_php": "21485.87409686609686609686610",
+      "count_effect_php": "4618465.459694532411663885768",
+      "mean_line_value_effect_php": "444369.4869721342550027808986",
+      "first_in_six_month_window_label_php": "5783139.070000",
+      "first_in_six_month_window_family_php": "4945639.650000",
+      "unmapped_labels": [],
+      "top_day_share_of_routine_pct": "16.09886835998666809209078275",
+      "routine_document_summary": {
+        "period": "2026-09",
+        "large": "0",
+        "documents": "156",
+        "maximum_document_php": "492138.000000",
+        "net_php": "11347453.120000",
+        "median_document_php": "23600.000000"
+      },
+      "null_reference_lines": 0,
+      "reference_mean_routine_documents": "102",
+      "mean_routine_document_php": "72740.08410256410256410256410",
+      "reference_mean_routine_document_php": "61613.90366013071895424836601",
+      "null_reference_routine_php": "0",
+      "excluded_large_php": "14706925.690000",
+      "unreviewed_routine_lines": 502,
+      "unreviewed_routine_line_pct": "100",
+      "source_file_count": 1,
+      "source_statuses": [
+        "UNREVIEWED_SOURCE_EXPORT"
+      ],
+      "top_buyers": [
+        [
+          "GOVERNMENT",
+          "3884531.955000"
+        ],
+        [
+          "HOSPITAL",
+          "1606716.523333333333333333333"
+        ],
+        [
+          "BATANGAS",
+          "-9729.6166666666666666666667"
+        ]
+      ],
+      "top_families": [
+        [
+          "OMERECID",
+          "757200.000000"
+        ],
+        [
+          "ZINACARE",
+          "503188.6666666666666666666667"
+        ],
+        [
+          "SHARJVAX",
+          "373875.000000"
+        ]
+      ]
+    },
+    {
+      "period": "2025-12",
+      "prior_periods": [
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11"
+      ],
+      "actual_php": "7357947.050000",
+      "prediction_php": "4076053.233333333333333333333",
+      "underforecast_php": "3281893.816666666666666666667",
+      "absolute_error_php": "3281893.816666666666666666667",
+      "share_of_all_absolute_error_pct": "8.189383814004327370654260331",
+      "routine_lines": 637,
+      "reference_mean_routine_lines": "274.3333333333333333333333333",
+      "mean_net_per_routine_line_php": "11550.93728414442700156985871",
+      "reference_mean_net_per_line_php": "14858.03122721749696233292831",
+      "count_effect_php": "4788826.290060295545454372046",
+      "mean_line_value_effect_php": "-1506932.473393628878787705381",
+      "first_in_six_month_window_label_php": "3771352.250000",
+      "first_in_six_month_window_family_php": "3593015.300000",
+      "unmapped_labels": [],
+      "top_day_share_of_routine_pct": "41.16460242806449660438912781",
+      "routine_document_summary": {
+        "period": "2025-12",
+        "large": "0",
+        "documents": "91",
+        "maximum_document_php": "492679.500000",
+        "net_php": "7357947.050000",
+        "median_document_php": "18450.000000"
+      },
+      "null_reference_lines": 0,
+      "reference_mean_routine_documents": "93.66666666666666666666666667",
+      "mean_routine_document_php": "80856.56098901098901098901099",
+      "reference_mean_routine_document_php": "43516.58256227758007117437722",
+      "null_reference_routine_php": "0",
+      "excluded_large_php": "3015925.700000",
+      "unreviewed_routine_lines": 16,
+      "unreviewed_routine_line_pct": "2.511773940345368916797488226",
+      "source_file_count": 2,
+      "source_statuses": [
+        "ORIGINAL_SOURCE_EXPORT",
+        "UNREVIEWED_SOURCE_EXPORT"
+      ],
+      "top_buyers": [
+        [
+          "GOVERNMENT",
+          "2893688.236666666666666666667"
+        ],
+        [
+          "HOSPITAL",
+          "566246.451666666666666666667"
+        ],
+        [
+          "ADMIN",
+          "22906.330000"
+        ]
+      ],
+      "top_families": [
+        [
+          "EPOGEN",
+          "1126902.750000"
+        ],
+        [
+          "MORNEM",
+          "198800.000000"
+        ],
+        [
+          "RELAXSAPH",
+          "185131.8333333333333333333333"
+        ]
+      ]
+    },
+    {
+      "period": "2026-08",
+      "prior_periods": [
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07"
+      ],
+      "actual_php": "8632743.340000",
+      "prediction_php": "5657206.203333333333333333333",
+      "underforecast_php": "2975537.136666666666666666667",
+      "absolute_error_php": "2975537.136666666666666666667",
+      "share_of_all_absolute_error_pct": "7.424925066508255403312649267",
+      "routine_lines": 316,
+      "reference_mean_routine_lines": "284.8333333333333333333333333",
+      "mean_net_per_routine_line_php": "27318.80803797468354430379747",
+      "reference_mean_net_per_line_php": "19861.46121708601521357519017",
+      "count_effect_php": "735225.8625580292223102808915",
+      "mean_line_value_effect_php": "2240311.274108637444356385776",
+      "first_in_six_month_window_label_php": "3350437.910000",
+      "first_in_six_month_window_family_php": "2970448.950000",
+      "unmapped_labels": [],
+      "top_day_share_of_routine_pct": "32.26172596948770169275066158",
+      "routine_document_summary": {
+        "period": "2026-08",
+        "large": "0",
+        "documents": "122",
+        "maximum_document_php": "480000.000000",
+        "net_php": "8632743.340000",
+        "median_document_php": "13350.000000"
+      },
+      "null_reference_lines": 0,
+      "reference_mean_routine_documents": "95.66666666666666666666666667",
+      "mean_routine_document_php": "70760.19131147540983606557377",
+      "reference_mean_routine_document_php": "59134.55961672473867595818815",
+      "null_reference_routine_php": "0",
+      "excluded_large_php": "7771983.570000",
+      "unreviewed_routine_lines": 316,
+      "unreviewed_routine_line_pct": "100",
+      "source_file_count": 1,
+      "source_statuses": [
+        "UNREVIEWED_SOURCE_EXPORT"
+      ],
+      "top_buyers": [
+        [
+          "GOVERNMENT",
+          "2208296.225000"
+        ],
+        [
+          "HOSPITAL",
+          "1107709.748333333333333333333"
+        ],
+        [
+          "BATANGAS",
+          "-30062.750000"
+        ]
+      ],
+      "top_families": [
+        [
+          "SPEEDA",
+          "1779166.666666666666666666667"
+        ],
+        [
+          "STERIFEED",
+          "437300.000000"
+        ],
+        [
+          "MEAL",
+          "244300.000000"
+        ]
+      ]
+    }
+  ]
+}

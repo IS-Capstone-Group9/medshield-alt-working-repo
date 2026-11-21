@@ -50,13 +50,33 @@ Two further pre-registered tests (`outputs/weather_prediction_tests_20261117`) g
   day were unchanged (median ratio 1.03; 12 of 25 lower; one-sided Wilcoxon p = 0.43). **Failed.** This did not confirm
   the exploratory observation in 4.11.3.
 
-## 4.11.5 Discussion
+## 4.11.5 Rain and temperature come before disease
+
+The tests above asked whether weather and disease move sales. Two further pre-registered tests asked whether weather moves
+disease, using the seven territories whose DOH mapping was approved (decision 020) and DII computed per 100,000 people.
+
+- **Rainfall** (`outputs/rain_disease_test_20261118`). Within each territory and year, the NASA POWER rainfall severity
+  index (RSI, 2021–2025) was followed by higher leptospirosis one month later (ρ +0.46) and two months later (+0.24), and
+  by higher dengue one month later (+0.25); all Holm-adjusted p ≤ 0.001. The link held for rain that was unusual for the
+  time of year (leptospirosis +0.26, dengue +0.20 at one month), so RSI adds information beyond the seasonal calendar, and
+  it was stronger with observed PAGASA station rainfall (2018–2024, four territories: leptospirosis +0.47, dengue +0.37).
+- **Temperature and humidity** (`outputs/climate_disease_test_20261118`). Mean temperature was followed by higher dengue
+  two months later (ρ +0.41, and +0.44 after removing the rainfall-linked part); humidity added nothing beyond rainfall.
+  This design did not remove the month-of-year pattern, so part of the temperature result may reflect the hot season
+  preceding the dengue season.
+
+These results agree with Philippine studies of the same lag (Matsushita et al., 2018; Sumi et al., 2016; Iguchi et al.,
+2018). Together with 4.11.3, they give a clear chain: rainfall precedes disease, but disease did not precede MedShield's
+sales. Rainfall therefore serves as a one-to-two-month early warning for disease-related planning in a territory, not as a
+forecast input.
+
+## 4.11.6 Discussion
 
 Weather and disease were tested as drivers of demand, of forecast uncertainty and of delivery disruption. None was
 supported. The most likely explanation is the buyer mix: about 28% of sales are programme and hospital products, and
 large tender orders follow budget and procurement cycles rather than current case counts. The system keeps these data
-where they are defensible: an observed risk calendar, a "this month" risk indicator, and a planner-chosen buffer
-scenario (4.13.3).
+where they are defensible: an observed risk calendar, a "this month" risk indicator, a planner-chosen buffer
+scenario (4.13.3), and, after 4.11.5, rainfall as a short-lead early warning of disease in a territory.
 
 # 4.12 Prediction targets that work (SO3)
 

@@ -1,0 +1,13 @@
+{
+  "first_check": "Frozen verifier stopped at assertion247: exact binary-float equality across old CSV aggregates and fresh Gold decimal aggregates.",
+  "frozen_verifier_preserved": true,
+  "frozen_verifier_sha256": "46cd631aa397f743698ac53dbff7b12b40cc03581b2067180ef5c45318c9cde4",
+  "current_experiment_verifier_sha256": "e5830afda5510d6d66245c95016f7134e700ce3d07d8c68f62bd2510e7ee096d",
+  "corrections": [
+    "Use the protocol-declared PHP0.01 tolerance for prior source-value reconciliation; retain exact periods/missingness.",
+    "Keep current stored-parameter forecast reconstruction at PHP0.01, scores1e-8 and guard rules unchanged.",
+    "Record old versus fresh no-X forecast numerical drift explicitly; do not label it a cent-identical reproduction.",
+    "Match constant-history scale fallback to the predeclared max-absolute-value-or1 rule; current histories are nonconstant."
+  ],
+  "no_candidate_refits_or_setting_changes": true
+}

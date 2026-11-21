@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "planning": {
+    "rows": 5,
+    "expected_total_units": 50,
+    "observed_total_units": 50,
+    "expected_spend_php": "25.00",
+    "observed_spend_php": "25",
+    "assumptions": "explicit synthetic QA inputs only; independently hand-solvable 5 x 10 x 0.50; no operational facts or optimality claim"
+  },
+  "regional": {
+    "byte_identical_to": "outputs\\final_qa_continuation_20261031\\native\\regional-recovered.csv",
+    "sha256": "ca35acdea7010cf049d847635d384751af2b8d537f6f882b593d6001a38ab2cb"
+  },
+  "files": {
+    "planning-actual.csv": "39708d560777f9af5fbfe2cab6713b2de095a5773796308f83b89771924600d6",
+    "regional-actual.csv": "ca35acdea7010cf049d847635d384751af2b8d537f6f882b593d6001a38ab2cb"
+  }
+}

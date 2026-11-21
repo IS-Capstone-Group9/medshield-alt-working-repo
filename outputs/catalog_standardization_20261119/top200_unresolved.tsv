@@ -1,0 +1,201 @@
+rank	label	net_php	family	status	family_generic	note
+1	TROYNOXA-60 60MG/0.6ML	2887032	TROYNOXA	medicine_generic_unresolved		Product document or registration is needed.
+2	ENOXAGET-40 40MG/0.4ML	2658599	ENOXAGET	medicine_generic_unresolved	Enoxaparin sodium	Product document or registration is needed.
+3	CARDOWIN 1MG	2022414	CARDOWIN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Nicardipine hyd
+4	SORBIFER 310MG	1582000	SORBIFER	medicine_generic_unresolved		Product document or registration is needed.
+5	CEFZIME 750MG	1572612	CEFZIME	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+6	ALCOHOL ETHYL 70% - ALCORADE	1405500	ALCOHOL ETHYL	category_and_generic_unresolved		Product document or registration is needed.
+7	HEPA B 10MCG/0.5ML MULTIDOSE, PEDIATRIC	1399400	HEPA B	medicine_generic_unresolved		Product document or registration is needed.
+8	LUPINSULIN 30:70	1266543	LUPINSULIN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Insulin Human (
+9	DOCOR 250MG VIAL	1262940	DOCOR	medicine_generic_unresolved		Product document or registration is needed.
+10	TRIZEF 100MG	1238000	TRIZEF	brand_strength_or_form_unresolved	Cefpodoxime (as Proxetil) | Cefpodoxime Proxetil	A brand hit exists for a different recorded strength or form.
+11	EPOGEN 4000IU/0.4ML	1126903	EPOGEN	brand_strength_or_form_unresolved	Epoetin Alfa	A brand hit exists for a different recorded strength or form.
+12	CEPROTRON 500MG	1126222	CEPROTRON	medicine_generic_unresolved		Product document or registration is needed.
+13	ID IM	1120000	ID IM	category_and_generic_unresolved		Product document or registration is needed.
+14	ENHAMOX 500MG/125MG	1104781	ENHAMOX	brand_strength_or_form_unresolved	Co-Amoxiclav	A brand hit exists for a different recorded strength or form.
+15	SAPHLECOX 200MG	1091102	SAPHLECOX	medicine_generic_unresolved	Celecoxib	Product document or registration is needed.
+16	EXECORE 500MG TAB	965325	EXECORE	ingredient_formulation_conflict	Cefuroxime	Ingredient base is shared. The matched sources disagree on the stated 
+17	APROCARE 150MG	956582	APROCARE	medicine_generic_unresolved		Product document or registration is needed.
+18	DEXAMAX 4MG	942217	DEXAMAX	ingredient_formulation_conflict	Dexamethasone	Ingredient base is shared. The matched sources disagree on the stated 
+19	LOSAAR 100MG	929581	LOSAAR	medicine_generic_unresolved	Losartan Potassium	Product document or registration is needed.
+20	FLUARIX TETRA SH2021	899625	FLUARIX TETRA SH	medicine_generic_unresolved		Product document or registration is needed.
+21	SALRESP	896401	SALRESP	medicine_generic_unresolved		Product document or registration is needed.
+22	CLINTOP	876330	CLINTOP	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Clindamycin Hyd
+23	CORSIN-300 150MG/ML (300MG/2ML) 2ML	856393	CORSIN	ingredient_formulation_conflict	Clindamycin | Clindamycin (as Hydrochloride)	Ingredient base is shared. The matched sources disagree on the stated 
+24	HYPHEN 50MG	844410	HYPHEN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Diphenhydramine
+25	ANGEL-50 50MG	806044	ANGEL	medicine_generic_unresolved		Product document or registration is needed.
+26	GENVAC-PEPIA	785458	GENVAC PEPIA	medicine_generic_unresolved		Product document or registration is needed.
+27	CORBAL 250MG	776991	CORBAL	brand_strength_or_form_unresolved	Hydrocortisone (as sodium succinate)	A brand hit exists for a different recorded strength or form.
+28	XYNETRIX CHEWABLE TABLET	744783	XYNETRIX CHEWABLE	category_and_generic_unresolved		Product document or registration is needed.
+29	CLAVIC 500MG/125MG	726759	CLAVIC	brand_strength_or_form_unresolved	Co-Amoxiclav	A brand hit exists for a different recorded strength or form.
+30	CEFZIME 750MG IM/IV	718595	CEFZIME	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+31	PROMEP 40MG	712103	PROMEP	medicine_generic_unresolved		Product document or registration is needed.
+32	AMBIDOL 50MG/ML (100MG/2ML) 2ML	671430	AMBIDOL	brand_strength_or_form_unresolved	Tramadol Hydrochloride	A brand hit exists for a different recorded strength or form.
+33	VESSEL COMPARATOR	659710	VESSEL COMPARATOR	category_and_generic_unresolved		Product document or registration is needed.
+34	EMLOR PLUS 5MG/50MG	621819	EMLOR PLUS	medicine_generic_unresolved		Product document or registration is needed.
+35	OSCIVIT	567040	OSCIVIT	category_and_generic_unresolved		Product document or registration is needed.
+36	EPOKINE 10,000IU/1ML	566500	EPOKINE	brand_strength_or_form_unresolved	Epoetin Alfa (Recombinant Human Erythropoietin)	A brand hit exists for a different recorded strength or form.
+37	OPTRYL EYE OINTMENT 0.5% 5G	563116	OPTRYL EYE	medicine_generic_unresolved		Product document or registration is needed.
+38	ANTI-TETANUS 1500IU	550000	ANTI TETANUS	medicine_generic_unresolved		Product document or registration is needed.
+39	AMBIDOL 50MG/ML (100MG/2ML)	543183	AMBIDOL	brand_strength_or_form_unresolved	Tramadol Hydrochloride	A brand hit exists for a different recorded strength or form.
+40	AGLOTAC 25MG/ML (50MG/2ML)	541835	AGLOTAC	medicine_generic_unresolved		Product document or registration is needed.
+41	LOMOH-60	521125	LOMOH	ingredient_candidates_conflict	Enoxaparin Sodium | Enoxaparin sodium	Multiple ingredient descriptions need identity review: Enoxaparin sodi
+42	CIUMADE	505495	CIUMADE	category_and_generic_unresolved		Product document or registration is needed.
+43	CIUMADE TAB	500683	CIUMADE	category_and_generic_unresolved		Product document or registration is needed.
+44	NUTRIBOARD WITHOUT BAG	499900	NUTRIBOARD WITHOUT BAG	category_and_generic_unresolved		Product document or registration is needed.
+45	SII-TO-VAC 0.5ML	498250	SII TO VAC	category_and_generic_unresolved		Product document or registration is needed.
+46	HYPHEN 50MG AMP	485280	HYPHEN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Diphenhydramine
+47	BACTIV 625MG	480758	BACTIV	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+48	FLEXIMA APDL BOX SET	468000	FLEXIMA APDL SET	category_and_generic_unresolved		Product document or registration is needed.
+49	BAG	439530	BAG	category_and_generic_unresolved		Product document or registration is needed.
+50	XYNETIN 1500MG/200IU	427173	XYNETIN	category_and_generic_unresolved		Product document or registration is needed.
+51	VITACORE 100MG	418103	VITACORE	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Vitamins B1 + B
+52	BUDESON 250MCG/ML (500MCG/2ML)	416940	BUDESON	medicine_generic_unresolved		Product document or registration is needed.
+53	HYPRO 10MG/20ML	411115	HYPRO	brand_strength_or_form_unresolved	Propofol	A brand hit exists for a different recorded strength or form.
+54	MULTI GROW OB PLUS	403430	MULTI GROW OB PLUS	category_and_generic_unresolved		Product document or registration is needed.
+55	MULTI GROW 120ML	401023	MULTI GROW	category_and_generic_unresolved		Product document or registration is needed.
+56	CLINDACARE 150MG/ML (300MG/2ML) 2ML	392940	CLINDACARE	ingredient_formulation_conflict	Clindamycin	Ingredient base is shared. The matched sources disagree on the stated 
+57	HAIXONNE 1G POWDER	391620	HAIXONNE	medicine_generic_unresolved		Product document or registration is needed.
+58	SAPHCLOPO	385056	SAPHCLOPO	category_and_generic_unresolved		Product document or registration is needed.
+59	ENERGEL SOFTGEL	385047	ENERGEL SOFTGEL	category_and_generic_unresolved		Product document or registration is needed.
+60	ALCOHOL - VELVETCARE ISOPROPYL 70%	384000	ALCOHOL VELVETCARE ISOPROPYL	category_and_generic_unresolved		Product document or registration is needed.
+61	GENTAM 40MG	376863	GENTAM	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Gentamicin (as 
+62	OPTRYL 5MG/G (0.5%) 5G	374903	OPTRYL	brand_strength_or_form_unresolved	Erythromycin	A brand hit exists for a different recorded strength or form.
+63	BCG VACCINE 500MG/ML+1ML DILUENT IN AMPULE	373986	BCG VACCINE	medicine_generic_unresolved		Product document or registration is needed.
+64	HYLAZINE 20MG	368710	HYLAZINE	category_and_generic_unresolved		Product document or registration is needed.
+65	3 IN 1	368256	3 IN 1	category_and_generic_unresolved		Product document or registration is needed.
+66	ROCIN 150	367350	ROCIN	medicine_generic_unresolved		Product document or registration is needed.
+67	J CHEMIE	366878	J CHEMIE	category_and_generic_unresolved		Product document or registration is needed.
+68	SPASBACINE	353900	SPASBACINE	medicine_generic_unresolved		Product document or registration is needed.
+69	CIPRODIN 500MG	351800	CIPRODIN	medicine_generic_unresolved		Product document or registration is needed.
+70	FERROLITAB	347400	FERROLITAB	category_and_generic_unresolved		Product document or registration is needed.
+71	AMTRIX WITH DILUENT 1G	347295	AMTRIX WITH DILUENT	medicine_generic_unresolved		Product document or registration is needed.
+72	VAXPRO	343122	VAXPRO	medicine_generic_unresolved		Product document or registration is needed.
+73	ATRIUM 10MG/2.5ML	333500	ATRIUM	medicine_generic_unresolved		Product document or registration is needed.
+74	OMEFREE	326500	OMEFREE	medicine_generic_unresolved		Product document or registration is needed.
+75	OMRAZ 40MG	319605	OMRAZ	medicine_generic_unresolved		Product document or registration is needed.
+76	TUXADO ENOXAPARIN SODIUM INJECTION USP 60MG	314727	TUXADO ENOXAPARIN SODIUM USP	medicine_generic_unresolved		Product document or registration is needed.
+77	VITASTRONG SOFTGEL	307733	VITASTRONG SOFTGEL	category_and_generic_unresolved		Product document or registration is needed.
+78	CARVIDA 6.25MG	295416	CARVIDA	medicine_generic_unresolved		Product document or registration is needed.
+79	ENHAMOX 250MG/62.5MG/5ML 60ML	288416	ENHAMOX	brand_strength_or_form_unresolved	Co-Amoxiclav	A brand hit exists for a different recorded strength or form.
+80	GREEN CROSS ALCOHOL 500ML	288026	GREEN CROSS ALCOHOL	category_and_generic_unresolved		Product document or registration is needed.
+81	SAPHORMIN 500MG	285332	SAPHORMIN	medicine_generic_unresolved		Product document or registration is needed.
+82	AIDEX 5LITRES	282380	AIDEX	category_and_generic_unresolved		Product document or registration is needed.
+83	ZACZIN 20MG/ML	278855	ZACZIN	medicine_generic_unresolved		Product document or registration is needed.
+84	ENDOPROST 125MCG/ML	278485	ENDOPROST	brand_strength_or_form_unresolved	Carboprost (as tromethamine)	A brand hit exists for a different recorded strength or form.
+85	MULTI GROW 30ML DROPS	274864	MULTI GROW	category_and_generic_unresolved		Product document or registration is needed.
+86	JVAX	273000	JVAX	medicine_generic_unresolved		Product document or registration is needed.
+87	IRCRON	271308	IRCRON	category_and_generic_unresolved		Product document or registration is needed.
+88	RANIREX 25MG/ML	268400	RANIREX	medicine_generic_unresolved		Product document or registration is needed.
+89	NERVAMIN PLUS 500MG/50MG/100MG/100MCG	268024	NERVAMIN PLUS	medicine_generic_unresolved		Product document or registration is needed.
+90	DEXAMAK 4MG/ML (8MG/2ML)	265970	DEXAMAK	ingredient_formulation_conflict	Dexamethasone	Ingredient base is shared. The matched sources disagree on the stated 
+91	CLINDASAPH 600 150MG/ML (600MG/4ML) 4ML	263384	CLINDASAPH	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+92	EROXIME 750MG	260230	EROXIME	ingredient_candidates_conflict	Cefuroxime (as axetil) | Cefuroxime (as sodium)	Multiple ingredient descriptions need identity review: Cefuroxime (as 
+93	BIOGIC 250MG SUS	259357	BIOGIC	brand_strength_or_form_unresolved	Paracetamol	A brand hit exists for a different recorded strength or form.
+94	HYOSAPH 20MG/ML	253812	HYOSAPH	brand_strength_or_form_unresolved	Hyoscine N-Butylbromide	A brand hit exists for a different recorded strength or form.
+95	NICARDSAPH 1MG/ML 10ML AMP	250840	NICARDSAPH	category_and_generic_unresolved		Product document or registration is needed.
+96	FUSIFRED 20MG/G (2% W/W) 10G	250000	FUSIFRED	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+97	CAPS	249630	CAPS	category_and_generic_unresolved		Product document or registration is needed.
+98	SAPHIXIME 200MG	249039	SAPHIXIME	medicine_generic_unresolved	Cefixime (as trihydrate)	Product document or registration is needed.
+99	BICOTEX	235404	BICOTEX	category_and_generic_unresolved		Product document or registration is needed.
+100	FENTIN 10MG/ML	234440	FENTIN	brand_strength_or_form_unresolved	Phenytoin Sodium	A brand hit exists for a different recorded strength or form.
+101	CARDOWIN 1MG/ML 10ML	233123	CARDOWIN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Nicardipine hyd
+102	UNIDOL 50MG/ML	227765	UNIDOL	medicine_generic_unresolved		Product document or registration is needed.
+103	AGYNAPIN 1MG/ML	226552	AGYNAPIN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Nicardipine Hyd
+104	HIVENT 1MG/2.5ML	226005	HIVENT	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+105	KOVENT	220320	KOVENT	category_and_generic_unresolved		Product document or registration is needed.
+106	JAGAPLEX	220041	JAGAPLEX	ingredient_candidates_conflict	Multivitamins + Minerals	Multiple ingredient descriptions need identity review: Multivitamins |
+107	CO-AMOXICARE 500MG/125MG TAB	219956	CO AMOXICARE	category_and_generic_unresolved		Product document or registration is needed.
+108	MECLOP 5MG\ML	217883	MECLOP	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Metoclopramide 
+109	DOPNAX 40MG	217060	DOPNAX	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Dopamine Hydroc
+110	AXIMEED 200MG	215864	AXIMEED	medicine_generic_unresolved		Product document or registration is needed.
+111	TRIZINE SYR	209814	TRIZINE SYR	medicine_generic_unresolved		Product document or registration is needed.
+112	HYCLENS SKIN CLEANSER 4G/100ML 60ML	206032	HYCLENS SKIN CLEANSER	brand_strength_or_form_unresolved	Chlorhexidine Digluconate | Chlorhexidine Diguconate | Chlorhexidine digluconate	A brand hit exists for a different recorded strength or form.
+113	ANIFER 190MG	195457	ANIFER	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+114	VONWELT TRANEXAMIC ACID	194426	VONWELT TRANEXAMIC ACID	medicine_generic_unresolved		Product document or registration is needed.
+115	ASTYMIN 120ML	193000	ASTYMIN	category_and_generic_unresolved		Product document or registration is needed.
+116	PRO-FERR FOLIC ACID 5MG TABLET 100S	192000	PRO FERR FOLIC ACID	category_and_generic_unresolved		Product document or registration is needed.
+117	BRODIX 2.5/2.5ML NEB	186714	BRODIX	brand_strength_or_form_unresolved	Salbutamol (as sulfate)	A brand hit exists for a different recorded strength or form.
+118	XITHROM 150MG	186600	XITHROM	medicine_generic_unresolved		Product document or registration is needed.
+119	FEXIL 500MG	185000	FEXIL	medicine_generic_unresolved		Product document or registration is needed.
+120	RETA	180030	RETA	medicine_generic_unresolved		Product document or registration is needed.
+121	LOMOH 60	177182	LOMOH	ingredient_candidates_conflict	Enoxaparin Sodium | Enoxaparin sodium	Multiple ingredient descriptions need identity review: Enoxaparin sodi
+122	TOBRAMYZIN 3MG/ML (0.3% W/V) 5ML	175000	TOBRAMYZIN	category_and_generic_unresolved		Product document or registration is needed.
+123	COZEC	170580	COZEC	category_and_generic_unresolved		Product document or registration is needed.
+124	MICROSCOT 20MG 5G	170455	MICROSCOT	brand_strength_or_form_unresolved	Mupirocin	A brand hit exists for a different recorded strength or form.
+125	PRESTIGE ALCOHOL	170390	PRESTIGE ALCOHOL	category_and_generic_unresolved		Product document or registration is needed.
+126	DRYING MACHINE	169400	DRYING MACHINE	category_and_generic_unresolved		Product document or registration is needed.
+127	LUPINSULIN R	168626	LUPINSULIN R	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Insulin Human (
+128	GLYCINORM 80MG TAB	167957	GLYCINORM	medicine_generic_unresolved	Gliclazide	Product document or registration is needed.
+129	NURAMINE FORTE 100MG/100MG/1MG SOL FOR I.V	166770	NURAMINE FORTE	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+130	MARINE 3/4	165000	MARINE	category_and_generic_unresolved		Product document or registration is needed.
+131	ALCOHOL ISOPROPHYL 70% - ALCORADE	164432	ALCOHOL ISOPROPHYL	category_and_generic_unresolved		Product document or registration is needed.
+132	AMINOSTERIL	162808	AMINOSTERIL	medicine_generic_unresolved	Amino Acids	Product document or registration is needed.
+133	CLINDACARE	161542	CLINDACARE	ingredient_formulation_conflict	Clindamycin	Ingredient base is shared. The matched sources disagree on the stated 
+134	NICARSAPH 1MG/ML 10ML	159432	NICARSAPH	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Nicardipine Hyd
+135	MIROCID 5G	158400	MIROCID	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+136	AXALAV 500MG/125MG (625MG)	158054	AXALAV	brand_strength_or_form_unresolved	Co-Amoxiclav	A brand hit exists for a different recorded strength or form.
+137	EXECORE	156495	EXECORE	ingredient_formulation_conflict	Cefuroxime	Ingredient base is shared. The matched sources disagree on the stated 
+138	EUROXIME 250MG/5ML	156358	EUROXIME	brand_strength_or_form_unresolved	Cefuroxime (as axetil)	A brand hit exists for a different recorded strength or form.
+139	CIFROX 500MG	156355	CIFROX	medicine_generic_unresolved		Product document or registration is needed.
+140	SCILLIN M30	153063	SCILLIN M	category_and_generic_unresolved		Product document or registration is needed.
+141	XELIC 400MG	152286	XELIC	medicine_generic_unresolved		Product document or registration is needed.
+142	BIFFERON	151240	BIFFERON	category_and_generic_unresolved		Product document or registration is needed.
+143	AMB	150595	AMB	category_and_generic_unresolved		Product document or registration is needed.
+144	DEXAMAX 4MG/ML (8MG/2ML) 2ML	148198	DEXAMAX	brand_strength_or_form_unresolved	Dexamethasone	A brand hit exists for a different recorded strength or form.
+145	HYCLENS OB WASH 1% 100ML	146795	HYCLENS OB WASH	medicine_generic_unresolved	Chlorhexidine Digluconate	Product document or registration is needed.
+146	CEFTRIABBAS 1G	146400	CEFTRIABBAS	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Ceftriaxone (as
+147	SAHAR	145875	SAHAR	category_and_generic_unresolved		Product document or registration is needed.
+148	MUPORS 20MG/G (2%) 5G	145775	MUPORS	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+149	LIPIVASC	144796	LIPIVASC	category_and_generic_unresolved		Product document or registration is needed.
+150	ALCOHOL 70% ISOPROPYL 500ML	142250	ALCOHOL	category_and_generic_unresolved		Product document or registration is needed.
+151	SANIX 200MG	141801	SANIX	medicine_generic_unresolved		Product document or registration is needed.
+152	PRANELLA	140530	PRANELLA	category_and_generic_unresolved		Product document or registration is needed.
+153	STERILE WATER 10ML PARENTERAL	140360	WATER	medicine_generic_unresolved		Product document or registration is needed.
+154	FLUCYSTEINE 200MG	138896	FLUCYSTEINE	medicine_generic_unresolved	Acetylcysteine	Product document or registration is needed.
+155	ISOPROPHYL ALCOHOL 70% GALLON (DR.J)	138840	ISOPROPHYL ALCOHOL	category_and_generic_unresolved		Product document or registration is needed.
+156	KURT 10MG/G (1% W/W) 15G	138500	KURT	medicine_generic_unresolved		Product document or registration is needed.
+157	DIACYSTEINE 600MG	133814	DIACYSTEINE	medicine_generic_unresolved	Acetylcysteine	Product document or registration is needed.
+158	FLUCYSTEINE 200MG 30'S	133279	FLUCYSTEINE	medicine_generic_unresolved	Acetylcysteine	Product document or registration is needed.
+159	CEEPRAZOL 20MG	131699	CEEPRAZOL	medicine_generic_unresolved		Product document or registration is needed.
+160	HYCLENS GARGLE (60ML)	131535	HYCLENS GARGLE	medicine_generic_unresolved	Chlorhexidine Digluconate	Product document or registration is needed.
+161	BUFEN 200MG/ML	130907	BUFEN	brand_strength_or_form_unresolved	Ibuprofen	A brand hit exists for a different recorded strength or form.
+162	ULCIN 25MG/ML	129360	ULCIN	medicine_generic_unresolved		Product document or registration is needed.
+163	PINS	128115	PINS	category_and_generic_unresolved		Product document or registration is needed.
+164	ONZET 2MG	126100	ONZET	ingredient_formulation_conflict	Ondansetron	Ingredient base is shared. The matched sources disagree on the stated 
+165	LEIVICLOX 250MG SUS	125777	LEIVICLOX	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+166	RANITEIN 25MG/ML	125000	RANITEIN	brand_strength_or_form_unresolved	Ranitidine (As Hydrochloride)	A brand hit exists for a different recorded strength or form.
+167	GENTAM	122245	GENTAM	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Gentamicin (as 
+168	OFPLEMED FORTE 600MG	121509	OFPLEMED FORTE	medicine_generic_unresolved		Product document or registration is needed.
+169	EVENING PRIMEROSE OIL 1000MG	120230	EVENING PRIMEROSE OIL	category_and_generic_unresolved		Product document or registration is needed.
+170	CANDIVA EAR DROPS 15ML	120000	CANDIVA EAR	medicine_generic_unresolved		Product document or registration is needed.
+171	TAZACIN	119650	TAZACIN	ingredient_candidates_conflict	Piperacillin (as sodium) + Tazobactam (as sodium)	Multiple ingredient descriptions need identity review: Piperacillin (a
+172	DULAX 3.35MG	119627	DULAX	medicine_generic_unresolved		Product document or registration is needed.
+173	PARASAPH 500MG	118553	PARASAPH	medicine_generic_unresolved		Product document or registration is needed.
+174	OXAN 500MG	116235	OXAN	ingredient_candidates_conflict		Multiple ingredient descriptions need identity review: Oxacillin Sodiu
+175	AZECLO 100MG	112415	AZECLO	medicine_generic_unresolved		Product document or registration is needed.
+176	XYNETIN 1500MG	111426	XYNETIN	category_and_generic_unresolved		Product document or registration is needed.
+177	CORSIN-600 150MG/ML (600MG/4ML)	111200	CORSIN	ingredient_formulation_conflict	Clindamycin | Clindamycin (as Hydrochloride)	Ingredient base is shared. The matched sources disagree on the stated 
+178	ZITHROBBAS 50MG	110625	ZITHROBBAS	brand_strength_or_form_unresolved	Azithromycin (as Dihydrate)	A brand hit exists for a different recorded strength or form.
+179	JAGAPLEX SYR 120ML	110399	JAGAPLEX SYR	category_and_generic_unresolved		Product document or registration is needed.
+180	IROMAX 20MG/ML (100MG/5ML) 5ML	109863	IROMAX	brand_strength_or_form_unresolved		A brand hit exists for a different recorded strength or form.
+181	PORBACT 500MG/250MG	109128	PORBACT	medicine_generic_unresolved		Product document or registration is needed.
+182	GIAN ZINC 120ML SYR	108696	GIAN ZINC	category_and_generic_unresolved		Product document or registration is needed.
+183	OMEBLOC 20MG	108198	OMEBLOC	brand_strength_or_form_unresolved	Omeprazole	A brand hit exists for a different recorded strength or form.
+184	DIAPER LARGE - ADULT	108055	DIAPER	category_and_generic_unresolved		Product document or registration is needed.
+185	OMEKHRIZ	106930	OMEKHRIZ	category_and_generic_unresolved		Product document or registration is needed.
+186	ASICLAV 625MG	106859	ASICLAV	medicine_generic_unresolved		Product document or registration is needed.
+187	XOPRAZOLE	106128	XOPRAZOLE	medicine_generic_unresolved		Product document or registration is needed.
+188	AMLOPURE 10MG	105138	AMLOPURE	medicine_generic_unresolved		Product document or registration is needed.
+189	GIAN ZINC 120ML	104825	GIAN ZINC	category_and_generic_unresolved		Product document or registration is needed.
+190	VONWELT CEFALEXIN 500MG	104264	VONWELT CEFALEXIN	medicine_generic_unresolved		Product document or registration is needed.
+191	CALCI-MAX 600- 1500MG/200IU	103893	CALCI MAX	category_and_generic_unresolved		Product document or registration is needed.
+192	BIPHASIC ISOPHANE HUMAN INSULIN 70/30	102727	BIPHASIC ISOPHANE HUMAN INSULIN	medicine_generic_unresolved		Product document or registration is needed.
+193	AMSUNEX 500MG/250MG	102536	AMSUNEX	category_and_generic_unresolved		Product document or registration is needed.
+194	VITAKIDS 120ML	102453	VITAKIDS	category_and_generic_unresolved		Product document or registration is needed.
+195	AMPICELO 500MG	102425	AMPICELO	medicine_generic_unresolved		Product document or registration is needed.
+196	UNIDOL 500MG/ML	102000	UNIDOL	medicine_generic_unresolved		Product document or registration is needed.
+197	SURITRAM	101928	SURITRAM	medicine_generic_unresolved		Product document or registration is needed.
+198	HYCLENS GARGLE 0.12% 120ML	101890	HYCLENS GARGLE	medicine_generic_unresolved	Chlorhexidine Digluconate	Product document or registration is needed.
+199	NERVITA100	101800	NERVITA	ingredient_candidates_conflict	Thiamine Mononitrate (Vitamin B1) + Pyridoxine Hydrochloride (Vitamin B6) + Cyan	Multiple ingredient descriptions need identity review: B12 + B6 + Thia
+200	EUROMED MAGNESIUM SULFATE 250MG/ML (25%) 20ML	100310	EUROMED MAGNESIUM SULFATE	medicine_generic_unresolved		Product document or registration is needed.

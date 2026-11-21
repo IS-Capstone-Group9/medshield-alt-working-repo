@@ -1,0 +1,7 @@
+check,result,reading
+Months 2017-01..2026-09 present,107 of 117,"Missing: 2017-05, 2017-06, 2017-07, 2017-08, 2017-10, 2018-01, 2018-02, 2019-10, 2019-11, 2019-12"
+Months missing from 2020-01 on,0,Forecast window starts 2020-01 because it is complete
+Duplicate period × product × large-order cells,0,Each cell should appear once
+Cells with negative net (returns),1.2%,Kept: returns are real transactions
+Cells without recorded quantity,0.02%,Units are not used for peso forecasts
+Itemized share of stated sales 2020–2026,83.4 / 99.6 / 99.7 / 83.1 / 48.5 / 47.7 / 98.5%,From the 6 November workbook reconciliation (docs/CURRENT_STATE.md); contract and no-product rows lack product detail

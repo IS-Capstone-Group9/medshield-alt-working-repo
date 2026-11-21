@@ -1,0 +1,1 @@
+{"status":"PASS_PLANNING_RESEARCH_BOUNDARY","products":5,"blank_inputs":90,"forecast_fields_ignored":true,"replacement_clears":true,"source_failure_clears":true}

@@ -1,0 +1,102 @@
+{
+  "checked_at_utc": "2026-10-31T16:26:23.313Z",
+  "origin": "http://localhost:3000",
+  "review_mode": "agent self-review using existing Admin browser session",
+  "navigation": [
+    {
+      "requested": "overview",
+      "active": [
+        "page-overview"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "revenue",
+      "active": [
+        "page-revenue"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "products",
+      "active": [
+        "page-products"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "territory",
+      "active": [
+        "page-territory"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "forecast",
+      "active": [
+        "page-forecast"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "inventory",
+      "active": [
+        "page-inventory"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "data",
+      "active": [
+        "page-data"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "sales-data",
+      "active": [
+        "page-sales-data"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    },
+    {
+      "requested": "weather-validation",
+      "active": [
+        "page-weather-validation"
+      ],
+      "denialVisible": false,
+      "roleIsAdmin": true,
+      "sourceState": "ready"
+    }
+  ],
+  "admin_financial_scope_options": [
+    "Exclude Contracts",
+    "Contracts Only",
+    "Include Contracts — unreconciled"
+  ],
+  "admin_proxy_refresh_control_enabled": true,
+  "provider_refresh_executed": false,
+  "provider_selection_restored": "PAGASA",
+  "data_source_direct_upload_unavailable": true,
+  "limits": [
+    "First Weather click timed out; fresh AX observation and retry verified destination.",
+    "Navigation entry is not every panel/filter/export workflow.",
+    "Only the existing Admin identity was used; no other real roles or expired session were exercised."
+  ]
+}

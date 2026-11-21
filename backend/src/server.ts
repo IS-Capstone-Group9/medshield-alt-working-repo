@@ -27,15 +27,28 @@ import { readDescriptiveExtensions } from './descriptiveExtensions'
 import { readMarginDrivers } from './marginDrivers'
 import { readCatalogReview, readAreaProducts } from './descriptiveCatalog'
 import { readDiseaseSales } from './diseaseSales'
+import { readEarlyWarning } from './earlyWarning'
+import { readAreaClassification } from './areaClassification'
+import { readDecomposition } from './decompositionInsights'
+import { readQuarterlyRange } from './quarterlyRange'
+import { readActiveIngredientDemand } from './activeIngredientDemand'
+import { readIngredientSegments } from './ingredientSegments'
+import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
+import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
 import { modelRegister } from './modelRegister'
+import { readSarimaComparison } from './sarimaComparison'
+import { readSeasonalNaiveComparison } from './seasonalNaiveComparison'
+import { readFullModelReview } from './fullModelReview'
+import { readHistoricalModelReview } from './historicalModelReview'
 import { parseSurvey, summarizeSurveys, susScore, SurveyInputError, SURVEY_ACTION, SUS_ITEMS, USEFULNESS_ITEMS, ROLES } from './acceptanceSurvey'
 import { readRegionalStl } from './regionalStlReview'
 import { readRegionalDecisionBoard } from './regionalDecisionBoard'
 import { reviewDatabricksDatedPlan } from './datedPlanGateway'
+import { createPlanningReceipt, parsePlanningDecision, planningDecisionListPath, planningReviewerRoles, PlanningDecisionInputError } from './planningDecisions'
 import path from 'node:path'
 import { existsSync } from 'node:fs'
 import { config as loadDotenv } from 'dotenv'
@@ -81,6 +94,13 @@ import {
   WeatherRefreshInputError,
 } from './nasaPowerWeather'
 import { refreshWeatherProvider } from './weatherProviders'
+import {
+  fetchGoogleCurrentConditions,
+  fetchGoogleForecastDays,
+  fetchGooglePublicAlerts,
+  getGoogleOperationalWeather,
+  GoogleWeatherError,
+} from './googleWeather'
 import { createSession, revokeSessionToken, SessionUser, verifySessionToken } from './sessionAuth'
 import { loadSnapshot } from './snapshot'
 import { filterMonthlyYear, parseMonthlyYear } from './monthlyQuery'
@@ -748,7 +768,7 @@ app.get('/api/sales/territory-signals', requireAuth, async (req: Request, res: R
 
 app.get('/api/sales/sales-streams', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SALES_STREAM_SCOPE',error:'The base and large-order split has fixed itemized scope and threshold.'})
-  try { return res.json(await readSalesStreams()) }
+  try { return res.json(await cachedRead('sales-streams', () => readSalesStreams())) }
   catch { return res.status(503).json({code:'SALES_STREAMS_UNAVAILABLE',error:'Base and large-order split is unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
@@ -760,7 +780,7 @@ app.get('/api/sales/family-abc-xyz', requireAuth, async (req: Request, res: Resp
 
 app.get('/api/sales/diagnostic-breakdowns', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DIAGNOSTIC_BREAKDOWN_SCOPE',error:'Diagnostic breakdowns use the fixed registered rules, itemized scope and family mapping.'})
-  try { return res.json(await readDiagnosticBreakdowns()) }
+  try { return res.json(await cachedRead('diagnostic-breakdowns', () => readDiagnosticBreakdowns())) }
   catch { return res.status(503).json({code:'DIAGNOSTIC_BREAKDOWNS_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
@@ -794,6 +814,48 @@ app.get('/api/sales/disease-sales', requireAuth, async (req: Request, res: Respo
   catch { return res.status(503).json({code:'DISEASE_SALES_UNAVAILABLE',error:'Disease view or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
+app.get('/api/external/early-warning', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_EARLY_WARNING_SCOPE',error:'The early warning has fixed territories, mapping and rule.'})
+  try { return res.json(await readEarlyWarning()) }
+  catch { return res.status(503).json({code:'EARLY_WARNING_UNAVAILABLE',error:'Rainfall, DOH cases or population unavailable. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/area-classification', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_AREA_CLASSIFICATION_SCOPE',error:'The area classification has fixed itemized scope (decision 021).'})
+  try { return res.json(await readAreaClassification()) }
+  catch { return res.status(503).json({code:'AREA_CLASSIFICATION_UNAVAILABLE',error:'Area classification or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/quarterly-range', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_QUARTERLY_RANGE_SCOPE',error:'The quarterly range uses the registered method and windows.'})
+  try { return res.json(await cachedRead('quarterly-range', () => readQuarterlyRange())) }
+  catch { return res.status(503).json({code:'QUARTERLY_RANGE_UNAVAILABLE',error:'Gold sales unavailable or the quarterly range did not reproduce the registered test. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DECOMPOSITION_SCOPE',error:'The decomposition has fixed year pairs and rules.'})
+  try { return res.json(await cachedRead('decomposition', () => readDecomposition())) }
+  catch { return res.status(503).json({code:'DECOMPOSITION_UNAVAILABLE',error:'Decomposition evidence or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/active-ingredients', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_ACTIVE_INGREDIENT_SCOPE',error:'Demand by active ingredient has a fixed itemized scope (decision 022).'})
+  try { return res.json(await readActiveIngredientDemand()) }
+  catch { return res.status(503).json({code:'ACTIVE_INGREDIENT_UNAVAILABLE',error:'Catalog v2 or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/ingredient-segments', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_INGREDIENT_SEGMENT_SCOPE',error:'Ingredient segments have fixed pre-registered windows and rules.'})
+  try { return res.json(await cachedRead('ingredient-segments', () => readIngredientSegments())) }
+  catch { return res.status(503).json({code:'INGREDIENT_SEGMENTS_UNAVAILABLE',error:'Ingredient segments, catalog v2 or warehouse sales unavailable or did not reconcile. No substitute classes were used.'}) }
+})
+
+app.get('/api/forecast/month-end-estimate', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_MONTH_END_SCOPE',error:'The day-20 estimate has a fixed registered method and scope.'})
+  try { return res.json(await readMonthEndEstimate(() => cachedRead('month-end-estimate-rows', () => readMonthEndRows()))) }
+  catch { return res.status(503).json({code:'MONTH_END_ESTIMATE_UNAVAILABLE',error:'Gold sales unavailable, incomplete, or the registered day-20 result did not reproduce. No substitute values were used.'}) }
+})
+
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DEMAND_PROFILE_SCOPE',error:'The demand profile has fixed rules, windows and mappings.'})
   try { return res.json(await readDemandProfile()) }
@@ -802,15 +864,43 @@ app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Resp
 
 app.get('/api/sales/readiness', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_READINESS_SCOPE',error:'The day-20 estimate and government readiness range have fixed rules.'})
-  try { return res.json(await readReadiness()) }
+  try { return res.json(await cachedRead('readiness', () => readReadiness())) }
   catch { return res.status(503).json({code:'READINESS_UNAVAILABLE',error:'Gold sales unavailable or inconsistent. No substitute estimate or range was used.'}) }
 })
 
 app.get('/api/models/register', requireAuth, (_req: Request, res: Response) => res.json(modelRegister()))
 
+app.get('/api/sales/sarima-comparison', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SARIMA_SCOPE', error: 'SARIMA research uses a fixed routine-sales target and historical windows.'})
+  try { return res.json(await readSarimaComparison()) }
+  catch { return res.status(503).json({code: 'SARIMA_COMPARISON_UNAVAILABLE', error: 'SARIMA evidence or Gold sales unavailable or inconsistent. No substitute predictions were used.'}) }
+})
+
+app.get('/api/sales/seasonal-naive-comparison', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_SEASONAL_NAIVE_SCOPE', error: 'Seasonal-naive comparison uses fixed historical routine-sales windows.'})
+  try { return res.json(await readSeasonalNaiveComparison()) }
+  catch { return res.status(503).json({code: 'SEASONAL_NAIVE_COMPARISON_UNAVAILABLE', error: 'Gold sales unavailable or inconsistent. No substitute seasonal predictions were used.'}) }
+})
+
+app.get('/api/sales/research-outcomes', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_RESEARCH_OUTCOMES_SCOPE', error: 'Research outcomes use the original fixed study windows and metrics.'})
+  try { return res.json(await cachedRead('full-model-review', () => readFullModelReview())) }
+  catch { return res.status(503).json({code: 'RESEARCH_OUTCOMES_UNAVAILABLE', error: 'Historical study evidence or Gold controls unavailable or inconsistent. No substitute results were used.'}) }
+})
+
+app.get('/api/sales/historical-model-review', requireAuth, async (req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'no-store')
+  if (Object.keys(req.query).length) return res.status(400).json({code: 'INVALID_HISTORICAL_REVIEW_SCOPE', error: 'Historical review uses fixed routine-sales targets through September 2026.'})
+  try { return res.json(await readHistoricalModelReview()) }
+  catch { return res.status(503).json({code: 'HISTORICAL_REVIEW_UNAVAILABLE', error: 'Historical evidence or Gold controls unavailable or inconsistent. No substitute results were used.'}) }
+})
+
 app.get('/api/sales/surge-preparedness', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SURGE_PREPAREDNESS_SCOPE',error:'The surge calendar, alert results and uplift options are fixed.'})
-  try { return res.json(await readSurgePreparedness()) }
+  try { return res.json(await cachedRead('surge-preparedness', () => readSurgePreparedness())) }
   catch { return res.status(503).json({code:'SURGE_PREPAREDNESS_UNAVAILABLE',error:'Surge calendar, mappings or Gold sales unavailable or inconsistent. No substitute calendar or values were used.'}) }
 })
 
@@ -819,7 +909,7 @@ app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res:
   const leadDays = raw === undefined ? POLICY.defaultLeadDays : Number(raw)
   if (keys.some(k => k !== 'lead_days') || typeof (raw ?? '14') !== 'string' || !(POLICY.leadDays as readonly number[]).includes(leadDays))
     return res.status(400).json({code:'INVALID_PRESCRIPTIVE_POLICY_SCOPE',error:'Choose a supplier lead time of 7, 14 or 30 days. Other settings are fixed.'})
-  try { return res.json(await readPrescriptivePolicy(leadDays)) }
+  try { return res.json(await cachedRead(`prescriptive-policy:${leadDays}`, () => readPrescriptivePolicy(leadDays))) }
   catch { return res.status(503).json({code:'PRESCRIPTIVE_POLICY_UNAVAILABLE',error:'Family mapping or Gold sales unavailable or inconsistent. No substitute stock levels were used.'}) }
 })
 
@@ -927,10 +1017,67 @@ app.get('/api/sales/planning-shortlist', requireAuth, async (req: Request, res: 
   } catch (error) { return databricksDashboardFailure(res, error) }
 })
 
-app.post('/api/sales/planning-solve', requireAuth, async (req: Request, res: Response) => {
+function planningDecisionSecret() {
+  return process.env.PLANNING_DECISION_SECRET?.trim() || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || ''
+}
+
+app.post('/api/sales/planning-solve', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
   try {
-    return res.json(await solveDatabricksPlanningScenario(req.body ?? {}))
+    const result = await solveDatabricksPlanningScenario(req.body ?? {})
+    const secret = planningDecisionSecret()
+    if (req.authSource !== 'supabase' || !req.user || !planningReviewerRoles.includes(req.user.role.toLowerCase()) ||
+        secret.length < 32 || !('source_release' in result) || !result.source_release) return res.json(result)
+    const receipt = createPlanningReceipt(req.user.account_id, req.body.checksum, result.source_release, result, req.body, secret)
+    return res.set('Cache-Control', 'no-store').json({ ...result, decision_receipt: receipt })
   } catch (error) { return databricksDashboardFailure(res, error) }
+})
+
+app.post('/api/planning/decisions', requireAuth, requireRole(planningReviewerRoles), async (req: AuthenticatedRequest, res: Response) => {
+  res.set('Cache-Control', 'no-store')
+  const secret = planningDecisionSecret()
+  if (req.authSource !== 'supabase' || !req.user || secret.length < 32) {
+    return res.status(503).json({ code: 'PLANNING_DECISIONS_UNAVAILABLE', error: 'The planning decision log is unavailable.' })
+  }
+  try {
+    const input = parsePlanningDecision(req.body, req.user.account_id, secret)
+    const response = await supabaseDbFetch('/rpc/record_planning_decision', {
+      method: 'POST',
+      body: JSON.stringify({
+        p_id: input.id, p_actor_id: input.actor_id, p_username: req.user.username, p_role: req.user.role.toLowerCase(),
+        p_scenario_checksum: input.scenario_checksum, p_shortlist_checksum: input.shortlist_checksum,
+        p_release_id: input.release_id, p_decision: input.decision, p_note: input.note,
+      }),
+    })
+    if (response.status === 409) {
+      return res.status(409).json({ code: 'PLANNING_DECISION_EXISTS', error: 'A decision already exists for this calculation.' })
+    }
+    if (!response.ok) throw new Error('Planning decision persistence unavailable')
+    const saved: unknown = await response.json()
+    const record = Array.isArray(saved) ? saved[0] : saved
+    if (!record || record.id !== input.id || record.scenario_checksum !== input.scenario_checksum ||
+        record.decision !== input.decision || typeof record.created_at !== 'string') throw new Error('Invalid decision receipt')
+    return res.status(200).json({ id: record.id, scenario_checksum: record.scenario_checksum, decision: record.decision, created_at: record.created_at })
+  } catch (error) {
+    if (error instanceof PlanningDecisionInputError) return res.status(400).json({ code: 'INVALID_PLANNING_DECISION', error: error.message })
+    return res.status(503).json({ code: 'PLANNING_DECISIONS_UNAVAILABLE', error: 'The planning decision could not be confirmed. Retry the same decision.' })
+  }
+})
+
+app.get('/api/planning/decisions', requireAuth, requireRole(planningReviewerRoles), async (req: AuthenticatedRequest, res: Response) => {
+  res.set('Cache-Control', 'no-store')
+  if (req.authSource !== 'supabase' || !req.user) {
+    return res.status(503).json({ code: 'PLANNING_DECISIONS_UNAVAILABLE', error: 'The planning decision log is unavailable.' })
+  }
+  if (Object.keys(req.query).length) return res.status(400).json({ code: 'INVALID_PLANNING_DECISION_FILTER', error: 'The decision log does not accept query filters.' })
+  try {
+    const response = await supabaseDbFetch(planningDecisionListPath(req.user.role.toLowerCase(), req.user.account_id), { method: 'GET' })
+    if (!response.ok) throw new Error('Planning decision list unavailable')
+    const decisions: unknown = await response.json()
+    if (!Array.isArray(decisions) || decisions.length > 50) throw new Error('Invalid planning decision list')
+    return res.json({ decisions })
+  } catch {
+    return res.status(503).json({ code: 'PLANNING_DECISIONS_UNAVAILABLE', error: 'The planning decision log is unavailable.' })
+  }
 })
 app.post('/api/sales/planning-dated-review', requireAuth, async (req:Request,res:Response)=>{
   try{return res.json(await reviewDatabricksDatedPlan(req.body??{}))}
@@ -1042,6 +1189,55 @@ app.post(
     }
   },
 )
+
+app.get('/api/weather/google/operational', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const area = typeof req.query.area === 'string' ? req.query.area : 'Quezon'
+    return res.json(await getGoogleOperationalWeather(area))
+  } catch (error) {
+    if (error instanceof GoogleWeatherError) {
+      return res.status(error.status).json({ error: error.message, code: error.code })
+    }
+    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+  }
+})
+
+app.get('/api/weather/google/current', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const area = typeof req.query.area === 'string' ? req.query.area : 'Quezon'
+    return res.json(await fetchGoogleCurrentConditions(area))
+  } catch (error) {
+    if (error instanceof GoogleWeatherError) {
+      return res.status(error.status).json({ error: error.message, code: error.code })
+    }
+    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+  }
+})
+
+app.get('/api/weather/google/forecast', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const area = typeof req.query.area === 'string' ? req.query.area : 'Quezon'
+    const days = typeof req.query.days === 'string' ? Number(req.query.days) : 10
+    return res.json(await fetchGoogleForecastDays(area, Number.isFinite(days) ? days : 10))
+  } catch (error) {
+    if (error instanceof GoogleWeatherError) {
+      return res.status(error.status).json({ error: error.message, code: error.code })
+    }
+    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+  }
+})
+
+app.get('/api/weather/google/alerts', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const area = typeof req.query.area === 'string' ? req.query.area : 'Quezon'
+    return res.json(await fetchGooglePublicAlerts(area))
+  } catch (error) {
+    if (error instanceof GoogleWeatherError) {
+      return res.status(error.status).json({ error: error.message, code: error.code })
+    }
+    return res.status(500).json({ error: error instanceof Error ? error.message : 'Unknown Google Weather error' })
+  }
+})
 
 app.options('/api/auth/login', (_req: Request, res: Response) => res.json({}))
 app.options('/api/auth/me', (_req: Request, res: Response) => res.json({}))

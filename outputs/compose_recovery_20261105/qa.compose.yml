@@ -1,0 +1,17 @@
+services:
+  backend:
+    image: sha256:bec00feef237638c7c778e85222267711d0b0a7c64a8e7981925b7d2b298fd9e
+    pull_policy: never
+    ports: !override
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - qa_audit:/app/data
+  frontend:
+    image: sha256:1d07046792e3baeb1da0349ce4e75d4fff5881879682ed8cece94e0258161787
+    pull_policy: never
+    ports: !override
+      - "127.0.0.1:3000:3000"
+    environment:
+      HOSTNAME: 0.0.0.0
+volumes:
+  qa_audit: {}

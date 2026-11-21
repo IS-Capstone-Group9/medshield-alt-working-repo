@@ -1,0 +1,7 @@
+{
+  "selected_model": "mean_6",
+  "best_development_baseline": "mean_6",
+  "stage": "development",
+  "test_used": false,
+  "publication_approved": false
+}

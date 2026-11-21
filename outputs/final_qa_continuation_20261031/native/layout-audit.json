@@ -1,0 +1,922 @@
+[
+  {
+    "size": "tablet",
+    "charts": [
+      {
+        "height": 280,
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "role": "img",
+        "width": 696
+      },
+      {
+        "height": 248,
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "role": "img",
+        "width": 682
+      },
+      {
+        "height": 248,
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "role": "img",
+        "width": 682
+      },
+      {
+        "height": 318,
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "role": "img",
+        "width": 728
+      }
+    ],
+    "details": [],
+    "page": "page-overview",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 23,
+        "id": "",
+        "label": "Observed monthly net sales calendar",
+        "rows": 11,
+        "scrollWidth": 708,
+        "width": 708
+      }
+    ],
+    "time": "2026-10-31T02:01:47.231Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 833,
+      "height": 1137,
+      "scrollWidth": 833,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [
+      {
+        "height": 318,
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "role": "img",
+        "width": 728
+      },
+      {
+        "height": 278,
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "role": "img",
+        "width": 728
+      }
+    ],
+    "details": [],
+    "page": "page-revenue",
+    "statuses": [],
+    "tables": [],
+    "time": "2026-10-31T02:01:52.994Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 833,
+      "height": 1137,
+      "scrollWidth": 833,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [
+      {
+        "height": 492,
+        "id": "productBarChart",
+        "label": "Top 10 product names: positive amounts and negative adjustments. Exact values follow the chart.",
+        "role": "img",
+        "width": 728
+      },
+      {
+        "height": 248,
+        "id": "productAbcShareChart",
+        "label": "ABC positive-sales share compared with source-label share. Exact class values are available in the following details.",
+        "role": "img",
+        "width": 728
+      }
+    ],
+    "details": [],
+    "page": "page-products",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Showing 15 of 5604 review rows; export includes all 5604. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales."
+      },
+      {
+        "role": "status",
+        "text": "5623 product names · ₱639,638,051 positive amounts · before cohort filtering."
+      },
+      {
+        "role": "status",
+        "text": "Showing 1–20 of 5623 selected names. Export includes all 5623 selected names."
+      },
+      {
+        "role": "status",
+        "text": "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 6,
+        "id": "productCommercialReviewTable",
+        "label": "Product financial review with matching support and comparison evidence.",
+        "rows": 16,
+        "scrollWidth": 850,
+        "width": 850
+      },
+      {
+        "headers": 6,
+        "id": "productTable",
+        "label": "Selected product names ranked by positive sales. Search and paging affect only this table.",
+        "rows": 21,
+        "scrollWidth": 708,
+        "width": 708
+      },
+      {
+        "headers": 4,
+        "id": "",
+        "label": "",
+        "rows": 4,
+        "scrollWidth": 731,
+        "width": 731
+      },
+      {
+        "headers": 6,
+        "id": "",
+        "label": "",
+        "rows": 4,
+        "scrollWidth": 731,
+        "width": 731
+      }
+    ],
+    "time": "2026-10-31T02:01:58.226Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 833,
+      "height": 1137,
+      "scrollWidth": 833,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [],
+    "details": [],
+    "page": "page-territory",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "2026 · All confirmed regions · Source through 2026-09. Observed financial review; no forecast approval."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 5,
+        "id": "areaReviewTable",
+        "label": "",
+        "rows": 10,
+        "scrollWidth": 735,
+        "width": 735
+      }
+    ],
+    "time": "2026-10-31T02:02:01.425Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 833,
+      "height": 1137,
+      "scrollWidth": 833,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [
+      {
+        "height": 290,
+        "id": "currentResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "role": "img",
+        "width": 731
+      },
+      {
+        "height": 290,
+        "id": "rollingResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "role": "img",
+        "width": 731
+      },
+      {
+        "height": 280,
+        "id": "",
+        "label": "Recorded PHP sales and retrospective predictions; exact values in table",
+        "role": null,
+        "width": 731
+      },
+      {
+        "height": 280,
+        "id": "",
+        "label": "Recorded PHP sales and retrospective predictions; exact values in table",
+        "role": null,
+        "width": 731
+      },
+      {
+        "height": 318,
+        "id": "forecastChart",
+        "label": "Last observed value · monthly ₱ net sales · All · All products · ₱ net sales · observed values, historical backtest and available future evidence",
+        "role": "img",
+        "width": 728
+      }
+    ],
+    "details": [],
+    "page": "page-forecast",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved."
+      },
+      {
+        "role": "status",
+        "text": "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved."
+      },
+      {
+        "role": "status",
+        "text": "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+      },
+      {
+        "role": "status",
+        "text": "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+      },
+      {
+        "role": "status",
+        "text": "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval."
+      },
+      {
+        "role": "status",
+        "text": "Forecast evidence unavailable. No example forecasts substituted."
+      },
+      {
+        "role": "status",
+        "text": ""
+      }
+    ],
+    "tables": [
+      {
+        "headers": 7,
+        "id": "",
+        "label": "",
+        "rows": 5,
+        "scrollWidth": 731,
+        "width": 731
+      },
+      {
+        "headers": 10,
+        "id": "",
+        "label": "",
+        "rows": 5,
+        "scrollWidth": 1100,
+        "width": 1100
+      },
+      {
+        "headers": 6,
+        "id": "unitResearchMetrics",
+        "label": "Baseline errors by method",
+        "rows": 5,
+        "scrollWidth": 814,
+        "width": 814
+      }
+    ],
+    "time": "2026-10-31T02:02:18.274Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 833,
+      "height": 1137,
+      "scrollWidth": 833,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [
+      {
+        "height": 288,
+        "id": "planParetoChart",
+        "label": "Historical shortlisted product shares of positive-product net sales",
+        "role": "img",
+        "width": 728
+      },
+      {
+        "height": 288,
+        "id": "planFulfillmentChart",
+        "label": "Scenario fulfilled and unmet demand percentages per product",
+        "role": "img",
+        "width": 728
+      }
+    ],
+    "details": [],
+    "page": "page-inventory",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Source-ranked shortlist · scenario inputs required"
+      },
+      {
+        "role": "status",
+        "text": "Draft loaded. Review every assumption and acknowledge it before recalculating."
+      },
+      {
+        "role": "status",
+        "text": "Scenario allocation calculated · 1-month horizon · scenario evidence for review."
+      },
+      {
+        "role": "status",
+        "text": "Assumed purchase cap: 6 synthetic QA units · purchased: 6 · remaining: 0. Existing stock is excluded; physical storage is not verified."
+      },
+      {
+        "role": "status",
+        "text": "Optimal for the entered weighted fulfillment objective. Weighted fulfillment 30%; certified upper bound 30%; absolute gap 0 percentage points. 86 / 25000 search nodes. Scores are entered assumptions; no secondary cost optimum or procurement approval."
+      },
+      {
+        "role": "status",
+        "text": "Review screens: 0 purchase lots exceed gross entered demand before expiry; 0 products need lead-time stock/inbound review; 5 have no shelf-life screen. Screens do not constrain allocation or verify expiry safety. Expand Lead-time and expiry checks for details."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 9,
+        "id": "planInputs",
+        "label": "Product evidence and required scenario inputs",
+        "rows": 6,
+        "scrollWidth": 1284,
+        "width": 1284
+      },
+      {
+        "headers": 9,
+        "id": "planResults",
+        "label": "Calculated scenario allocation",
+        "rows": 6,
+        "scrollWidth": 880,
+        "width": 880
+      }
+    ],
+    "time": "2026-10-31T02:02:20.448Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 833,
+      "height": 1137,
+      "scrollWidth": 833,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [],
+    "details": [],
+    "page": "page-data",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Exclude Contracts · 2017–2026 · Approval pending"
+      }
+    ],
+    "tables": [],
+    "time": "2026-10-31T02:02:22.902Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 855,
+      "height": 1137,
+      "scrollWidth": 855,
+      "width": 855
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [],
+    "details": [],
+    "page": "page-weather-validation",
+    "statuses": [],
+    "tables": [
+      {
+        "headers": 0,
+        "id": "weatherEffectTable",
+        "label": "",
+        "rows": 0,
+        "scrollWidth": 751,
+        "width": 751
+      }
+    ],
+    "time": "2026-10-31T02:02:49.890Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 855,
+      "height": 1137,
+      "scrollWidth": 855,
+      "width": 855
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [
+      {
+        "height": 280,
+        "id": "overviewBaselineChart",
+        "label": "All: Sales and gross profit (₱) over All Time · 2017–2026 YTD · Yearly. Exact values and coverage in the following table.",
+        "role": "img",
+        "width": 288
+      },
+      {
+        "height": 228,
+        "id": "overviewMonthAverageChart",
+        "label": "Average observed net sales by calendar month; values and sample counts in the table below",
+        "role": "img",
+        "width": 281
+      },
+      {
+        "height": 228,
+        "id": "overviewCoverageChart",
+        "label": "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below",
+        "role": "img",
+        "width": 281
+      },
+      {
+        "height": 258,
+        "id": "overviewMarginChart",
+        "label": "Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below",
+        "role": "img",
+        "width": 312
+      }
+    ],
+    "details": [],
+    "page": "page-overview",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "All · selected detail; table includes All sectors · 2026-01-01 – 2026-09-30 vs 2025-01-01 – 2025-09-30 · 9/9 matched recorded months. Candidate; mapping review pending."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 23,
+        "id": "",
+        "label": "Observed monthly net sales calendar",
+        "rows": 11,
+        "scrollWidth": 480,
+        "width": 480
+      }
+    ],
+    "time": "2026-10-31T02:03:31.726Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [
+      {
+        "height": 258,
+        "id": "revenueDetailChart",
+        "label": "Line chart showing detailed monthly net sales revenue and gross profit movement.",
+        "role": "img",
+        "width": 312
+      },
+      {
+        "height": 248,
+        "id": "salesMovementChart",
+        "label": "Net sales change between adjacent observed full calendar months",
+        "role": "img",
+        "width": 312
+      }
+    ],
+    "details": [],
+    "page": "page-revenue",
+    "statuses": [],
+    "tables": [],
+    "time": "2026-10-31T02:03:35.249Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [
+      {
+        "height": 532,
+        "id": "productBarChart",
+        "label": "Top 10 product names: positive amounts and negative adjustments. Exact values follow the chart.",
+        "role": "img",
+        "width": 312
+      },
+      {
+        "height": 248,
+        "id": "productAbcShareChart",
+        "label": "ABC positive-sales share compared with source-label share. Exact class values are available in the following details.",
+        "role": "img",
+        "width": 312
+      }
+    ],
+    "details": [],
+    "page": "page-products",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Showing 15 of 5604 review rows; export includes all 5604. Choose a date range of at most 366 days for matching prior-year comparison. Missing product observations remain unavailable; they are not zero sales."
+      },
+      {
+        "role": "status",
+        "text": "5623 product names · ₱639,638,051 positive amounts · before cohort filtering."
+      },
+      {
+        "role": "status",
+        "text": "Showing 1–20 of 5623 selected names. Export includes all 5623 selected names."
+      },
+      {
+        "role": "status",
+        "text": "140 evaluated labels · 100.00% of this stage/model population. Research only; model publication is pending."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 6,
+        "id": "productCommercialReviewTable",
+        "label": "Product financial review with matching support and comparison evidence.",
+        "rows": 16,
+        "scrollWidth": 850,
+        "width": 850
+      },
+      {
+        "headers": 6,
+        "id": "productTable",
+        "label": "Selected product names ranked by positive sales. Search and paging affect only this table.",
+        "rows": 21,
+        "scrollWidth": 292,
+        "width": 292
+      },
+      {
+        "headers": 4,
+        "id": "",
+        "label": "",
+        "rows": 4,
+        "scrollWidth": 680,
+        "width": 680
+      },
+      {
+        "headers": 6,
+        "id": "",
+        "label": "",
+        "rows": 4,
+        "scrollWidth": 680,
+        "width": 680
+      }
+    ],
+    "time": "2026-10-31T02:03:42.540Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [],
+    "details": [],
+    "page": "page-territory",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "2026 · All confirmed regions · Source through 2026-09. Observed financial review; no forecast approval."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 5,
+        "id": "areaReviewTable",
+        "label": "",
+        "rows": 10,
+        "scrollWidth": 708,
+        "width": 708
+      }
+    ],
+    "time": "2026-10-31T02:03:47.625Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [
+      {
+        "height": 240,
+        "id": "currentResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "role": "img",
+        "width": 314
+      },
+      {
+        "height": 240,
+        "id": "rollingResearchChart",
+        "label": "Current-source actual and candidate net sales in pesos",
+        "role": "img",
+        "width": 314
+      },
+      {
+        "height": 240,
+        "id": "",
+        "label": "Recorded PHP sales and retrospective predictions; exact values in table",
+        "role": null,
+        "width": 314
+      },
+      {
+        "height": 240,
+        "id": "",
+        "label": "Recorded PHP sales and retrospective predictions; exact values in table",
+        "role": null,
+        "width": 314
+      },
+      {
+        "height": 258,
+        "id": "forecastChart",
+        "label": "Last observed value · monthly ₱ net sales · All · All products · ₱ net sales · observed values, historical backtest and available future evidence",
+        "role": "img",
+        "width": 312
+      }
+    ],
+    "details": [],
+    "page": "page-forecast",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved."
+      },
+      {
+        "role": "status",
+        "text": "Jan–Sep 2026 retrospective extension · Evaluated research; publication is not approved."
+      },
+      {
+        "role": "status",
+        "text": "4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+      },
+      {
+        "role": "status",
+        "text": "CALABARZON · 81/81 eligible months · 842 unreviewed source records in registered window · 4/4 predictions available · 1 month(s) ahead · Inspected extension origins: Dec 2025–Mar 2026. Publication and operational approval are pending."
+      },
+      {
+        "role": "status",
+        "text": "Conditional retrospective review · 6 observed target months per method · Small evaluation; no operational approval."
+      },
+      {
+        "role": "status",
+        "text": "Forecast evidence unavailable. No example forecasts substituted."
+      },
+      {
+        "role": "status",
+        "text": ""
+      }
+    ],
+    "tables": [
+      {
+        "headers": 7,
+        "id": "",
+        "label": "",
+        "rows": 5,
+        "scrollWidth": 680,
+        "width": 680
+      },
+      {
+        "headers": 10,
+        "id": "",
+        "label": "",
+        "rows": 5,
+        "scrollWidth": 1100,
+        "width": 1100
+      },
+      {
+        "headers": 6,
+        "id": "unitResearchMetrics",
+        "label": "Baseline errors by method",
+        "rows": 5,
+        "scrollWidth": 814,
+        "width": 814
+      }
+    ],
+    "time": "2026-10-31T02:04:37.703Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [
+      {
+        "height": 288,
+        "id": "planParetoChart",
+        "label": "Historical shortlisted product shares of positive-product net sales",
+        "role": "img",
+        "width": 312
+      },
+      {
+        "height": 288,
+        "id": "planFulfillmentChart",
+        "label": "Scenario fulfilled and unmet demand percentages per product",
+        "role": "img",
+        "width": 312
+      }
+    ],
+    "details": [],
+    "page": "page-inventory",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Source-ranked shortlist · scenario inputs required"
+      },
+      {
+        "role": "status",
+        "text": "Draft loaded. Review every assumption and acknowledge it before recalculating."
+      },
+      {
+        "role": "status",
+        "text": "Scenario allocation calculated · 1-month horizon · scenario evidence for review."
+      },
+      {
+        "role": "status",
+        "text": "Assumed purchase cap: 6 synthetic QA units · purchased: 6 · remaining: 0. Existing stock is excluded; physical storage is not verified."
+      },
+      {
+        "role": "status",
+        "text": "Optimal for the entered weighted fulfillment objective. Weighted fulfillment 30%; certified upper bound 30%; absolute gap 0 percentage points. 86 / 25000 search nodes. Scores are entered assumptions; no secondary cost optimum or procurement approval."
+      },
+      {
+        "role": "status",
+        "text": "Review screens: 0 purchase lots exceed gross entered demand before expiry; 0 products need lead-time stock/inbound review; 5 have no shelf-life screen. Screens do not constrain allocation or verify expiry safety. Expand Lead-time and expiry checks for details."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 9,
+        "id": "planInputs",
+        "label": "Product evidence and required scenario inputs",
+        "rows": 6,
+        "scrollWidth": 1284,
+        "width": 1284
+      },
+      {
+        "headers": 9,
+        "id": "planResults",
+        "label": "Calculated scenario allocation",
+        "rows": 6,
+        "scrollWidth": 880,
+        "width": 880
+      }
+    ],
+    "time": "2026-10-31T02:04:39.684Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [],
+    "details": [],
+    "page": "page-data",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Exclude Contracts · 2017–2026 · Approval pending"
+      }
+    ],
+    "tables": [],
+    "time": "2026-10-31T02:04:41.573Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 391,
+      "height": 845,
+      "scrollWidth": 391,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [],
+    "details": [],
+    "page": "page-weather-validation",
+    "statuses": [],
+    "tables": [
+      {
+        "headers": 0,
+        "id": "weatherEffectTable",
+        "label": "",
+        "rows": 0,
+        "scrollWidth": 680,
+        "width": 680
+      }
+    ],
+    "time": "2026-10-31T02:05:17.041Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "phone",
+    "charts": [],
+    "details": [],
+    "page": "page-sales-data",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only."
+      },
+      {
+        "role": "status",
+        "text": "Showing 1–25 of 40,171 recorded entries."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 9,
+        "id": "salesDataTable",
+        "label": "Filtered sales transactions",
+        "rows": 26,
+        "scrollWidth": 925,
+        "width": 925
+      }
+    ],
+    "time": "2026-10-31T02:07:42.452Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 368,
+      "height": 845,
+      "scrollWidth": 368,
+      "width": 391
+    }
+  },
+  {
+    "size": "tablet",
+    "charts": [],
+    "details": [],
+    "page": "page-sales-data",
+    "statuses": [
+      {
+        "role": "status",
+        "text": "Applies to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only."
+      },
+      {
+        "role": "status",
+        "text": "Showing 1–25 of 40,171 recorded entries."
+      }
+    ],
+    "tables": [
+      {
+        "headers": 9,
+        "id": "salesDataTable",
+        "label": "Filtered sales transactions",
+        "rows": 26,
+        "scrollWidth": 925,
+        "width": 925
+      }
+    ],
+    "time": "2026-10-31T02:08:35.787Z",
+    "unnamedControls": [],
+    "viewport": {
+      "clientWidth": 746,
+      "height": 1024,
+      "scrollWidth": 746,
+      "width": 769
+    }
+  }
+]

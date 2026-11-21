@@ -1,0 +1,1 @@
+{"status": "PASS_INDEPENDENT_GOLD_PRODUCT_PRIORITY_AND_BOARD", "checks": 2947, "aggregate_groups": 1329, "source": "fresh_read_only_Gold_capture", "publication_approved": false, "company_unit_or_clinical_priority": false}

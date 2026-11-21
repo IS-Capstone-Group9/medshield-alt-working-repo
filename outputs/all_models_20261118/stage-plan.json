@@ -1,0 +1,10 @@
+{
+  "binding": {
+    "table": "workspace.medshield_warehouse.reference_model_review_da1f3ab0ab0190bd_candidate",
+    "sha256": "da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d"
+  },
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "fact_version": 0,
+  "methods": 36,
+  "activation_allowed": false
+}

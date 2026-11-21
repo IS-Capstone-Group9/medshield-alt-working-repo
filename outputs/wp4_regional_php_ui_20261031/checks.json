@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-10-31T01:40:04.619682+08:00",
+  "base_revision": "11d05eb7ad001cbc0a4849bc99dae99b30034110",
+  "dirty_file_sha256": {
+    "backend/src/regionalForecastResearch.ts": "f49b6c1047795ad289eaadc8db9185dd9f67f457526a4856cb4bf46358c0ac6b",
+    "backend/scripts/stage-regional-forecast-research.ts": "e55b9e398b7213afe6ac1c9219204150c13478c4474f1639a1ee21e54562245c",
+    "backend/tests/regionalForecastResearch.test.ts": "a7867c1b43a63d46aa05c6b7d6f3f95024eed7531386a655139c50c13441ea47",
+    "backend/src/server.ts": "86cd61c3b5dff1cabdb161d3a9c26f6b2091eda289f7b23bb3c62b244acd32bb",
+    "frontend/services/api/regional-forecast-research.ts": "8a70260a2b73134fe6de780df975e5412cad786a97ecc4aadd06a628f6608617",
+    "frontend/services/api/tournament-research.ts": "d953934e762a7ae36df4b041faccb207fdda9570fc2e1dab1e341ef797cfb833",
+    "frontend/hooks/use-dashboard-runtime.ts": "f40c988bca0583f2721bf6c85957636e34dc4d79e53f75d78e16ed03479e0d74",
+    "frontend/e2e/regional-forecast-contracts.cjs": "3db53abe010a4a243e61528bb43a1ef6183e8f875be005148a341a09279f4ec8",
+    "docs/API.md": "1d7c028a62773b2bb283048cb637d6f473d5b1613f88d7d0e2ddc9410cf71282",
+    "docs/DATABASE.md": "3b17b0fa10733276e76e04fe899ea25745d354ed10de0baa55daa06bfd12b08b",
+    "docs/CURRENT_STATE.md": "06fef996cbac08c12fc578bbc3813ceed648a292c0b0ed6a79e5b53f6bc69ead",
+    "docs/SALES_EXTERNAL_IMPLEMENTATION_STATUS.md": "019543b5a3e9b4c5ee820dbe9464283c3cccd27c911f6c3ea0eab2cf46a4f62b",
+    "docs/TESTING.md": "570427c8b71fb2f28064886c890f5cbd8cbbb95882d844aa2a4952ed88661b5e",
+    "docs/OBJECTIVE_EVIDENCE_REGISTER.md": "e38030209eab4bf0c11d224888e59866cb346fd86ff584f2d663697f4f5e7d59"
+  },
+  "commands": [
+    {
+      "cwd": "backend",
+      "command": "npx tsx --test tests/regionalForecastResearch.test.ts tests/tournamentResearch.test.ts tests/regionalSalesReview.test.ts tests/regionalDecisionBoard.test.ts tests/datedCapacity.test.ts",
+      "result": "35 passed, 0 failed, 0 skipped"
+    },
+    {
+      "cwd": "backend",
+      "command": "npx tsc --noEmit -p tsconfig.json; npx tsc -p tsconfig.scripts.json",
+      "result": "passed"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npx tsc --noEmit; npm run lint",
+      "result": "passed"
+    },
+    {
+      "cwd": "repository",
+      "command": "node frontend/e2e/regional-forecast-contracts.cjs outputs/wp4_regional_php_ui_20261031/response.json outputs/wp4_regional_php_ui_20261031/compiled-final",
+      "result": "198 views and 1980 exported points passed; final CSS-only refinement checked natively"
+    },
+    {
+      "cwd": "repository",
+      "command": "python -X utf8 outputs/wp4_regional_php_ui_20261031/verify.py",
+      "result": "75311 assertions passed"
+    }
+  ],
+  "review": "self-review; numerical recomputation is separate code, not a separate reviewer",
+  "publication_approved": false,
+  "deployment_performed": false,
+  "next_owner": "QA for broader all-role/recovery/controlled rollback; client/researcher/adviser for acceptance"
+}

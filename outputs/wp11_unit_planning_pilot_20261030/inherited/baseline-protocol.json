@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_BEFORE_BASELINE_CALCULATION",
+  "registered_at": "2026-10-27T08:01:46.304306+00:00",
+  "candidate_sha256": "0f5c5d18d0c7078ce729a2dba9b1919744d950420949f6586561c3b1205b6936",
+  "target": "signed_recorded_fulfilled_ampoules",
+  "scope": "two_user_confirmed_labels_HOSPITAL_channel",
+  "window_start": "2025-04",
+  "window_end": "2026-09",
+  "minimum_training_months": 12,
+  "actual_calendar_leads": [
+    1,
+    3
+  ],
+  "methods": [
+    "last_value",
+    "mean_3",
+    "mean_6",
+    "seasonal_naive_12"
+  ],
+  "origin_policy": "every_available_origin_after_12_observed_contiguous_months_with_observed_target",
+  "missing_policy": "no_imputation",
+  "metrics": [
+    "MAE_ampoules",
+    "RMSE_ampoules",
+    "WAPE_percent",
+    "mean_signed_error_ampoules"
+  ],
+  "bias_sign": "prediction_minus_actual",
+  "selection_policy": "report_all_no_method_selection_or_activation",
+  "evidence_design": "retrospective_rolling_baseline_comparison_not_untouched_holdout",
+  "issue_time_limitation": "source_revision_availability_not_reconstructed_at_historical_origins",
+  "future_predictions_generated": false,
+  "operational_release_approved": false
+}

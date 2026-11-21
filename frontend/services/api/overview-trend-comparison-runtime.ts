@@ -10,7 +10,7 @@ function installOverviewTrendComparison(card) {
   card.id = 'overviewTrendComparison';
   const controls = document.createElement('label');
   controls.className = 'descriptive-measure-control';
-  controls.innerHTML = 'Show <select id="overviewTrendMeasureSelect"><option value="both">Sales and gross profit</option><option value="sales">Net sales</option><option value="profit">Gross profit</option></select>';
+  controls.innerHTML = 'Show <select id="overviewTrendMeasureSelect"><option value="both">Sales + profit</option><option value="sales">Net sales</option><option value="profit">Gross profit</option></select>';
   card.querySelector('.chart-header').append(controls);
   controls.querySelector('select').addEventListener('change', event => {
     overviewTrendMeasure = event.target.value;
@@ -24,8 +24,20 @@ function installOverviewTrendComparison(card) {
     + '<details class="overview-trend-values"><summary>Values and coverage</summary><p id="overviewTrendReading" class="analytical-finding"></p><div class="overview-trend-table-scroll" role="region" tabindex="0" aria-label="Selected sector trend values"><table id="overviewSelectedTrendValues" class="product-table"></table></div></details></article>';
   const selected = panels.querySelector('#overviewSelectedPanel');
   const buyerControl = document.getElementById('overviewBuyerSectorControl');
-  buyerControl.classList.add('descriptive-measure-control');
-  card.querySelector('.chart-header').append(buyerControl);
+  const filterControls = document.getElementById('dashboardFilterControls');
+  if (filterControls) {
+    const field = document.createElement('div'); field.className = 'dashboard-filter-field overview-buyer-filter';
+    const buyerSelect = buyerControl.querySelector('select');
+    const buyerLabel = document.createElement('label'); buyerLabel.htmlFor = buyerSelect.id; buyerLabel.textContent = 'Buyer sector';
+    buyerSelect.classList.add('topbar-select');
+    buyerControl.replaceChildren(buyerLabel, buyerSelect); buyerControl.removeAttribute('class');
+    field.append(buyerControl); filterControls.prepend(field);
+  } else {
+    buyerControl.classList.add('descriptive-measure-control');
+    card.querySelector('.chart-header').append(buyerControl);
+  }
+  const takeaway = document.createElement('p'); takeaway.id = 'overviewTrendTakeaway'; takeaway.className = 'overview-trend-takeaway'; takeaway.setAttribute('aria-live', 'polite');
+  card.querySelector('.chart-header').after(takeaway);
   selected.querySelector('#overviewSelectedEmpty').before(document.getElementById('overviewBaselineChart').closest('.chart-wrap'));
   selected.querySelector('#overviewSelectedEmpty').after(selected.querySelector('#overviewSelectedCoverage'));
   selected.querySelector('.overview-trend-actions').append(document.getElementById('overviewTrendExport'));
@@ -33,12 +45,35 @@ function installOverviewTrendComparison(card) {
   const help = document.createElement('details'); help.className = 'chart-method';
   const helpTitle = document.createElement('summary'); helpTitle.textContent = 'How to read this graph';
   help.append(helpTitle, cue);
+  const primary = document.createElement('div');
+  primary.id = 'overviewPrimaryPanels';
+  const ranking = document.createElement('aside');
+  ranking.id = 'overviewSalesRanking';
+  ranking.setAttribute('aria-labelledby', 'overviewRankingTitle');
+  ranking.innerHTML = '<h3 id="overviewRankingTitle"></h3><p class="overview-ranking-scope"></p><ol role="list"></ol>'
+    + '<p class="overview-ranking-empty" hidden>No recorded values for this selection.</p>';
+  primary.append(panels, ranking);
+  const footer = document.createElement('div'); footer.className = 'overview-chart-footer';
+  const footerActions = document.createElement('div'); footerActions.className = 'overview-chart-footer-actions';
+  footerActions.append(selected.querySelector('.overview-trend-values'), help, selected.querySelector('.overview-trend-actions'));
+  footer.append(selected.querySelector('#overviewSelectedCoverage'), footerActions);
   const notes = card.querySelector('[data-overview-trend-notes]');
-  if (notes) notes.before(panels, help); else card.append(panels, help);
+  if (notes) notes.before(primary, footer); else card.append(primary, footer);
   const style = document.createElement('style');
   style.textContent = [
-    '#overviewTrendComparison{min-width:0}',
-    '#overviewTrendPanels,#overviewTrendPanels .overview-trend-panel{display:contents}',
+    '#overviewTrendComparison{min-width:0;container-type:inline-size}',
+    '#overviewPrimaryPanels{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,.36fr);gap:var(--space-5,20px);align-items:start;margin-top:var(--space-4,16px)}',
+    '#overviewTrendPanels{min-width:0}',
+    '#overviewSalesRanking{min-width:0;border-inline-start:1px solid var(--border);padding-inline-start:var(--space-5,20px)}',
+    '#overviewSalesRanking h3{margin:0;color:var(--text-primary);font-size:15px;font-weight:650}',
+    '#overviewSalesRanking p{margin:var(--space-1,4px) 0 0;color:var(--text-secondary);font-size:13px;line-height:1.5}',
+    '#overviewSalesRanking ol{margin:var(--space-2,8px) 0 0;padding:0;list-style:none;counter-reset:overview-rank}',
+    '#overviewSalesRanking li{counter-increment:overview-rank;display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;align-items:baseline;gap:var(--space-2,8px);min-height:40px;padding:var(--space-2,8px) 0;font-size:13px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}',
+    '#overviewSalesRanking li:last-child{border-bottom:0}',
+    '#overviewSalesRanking li::before{content:counter(overview-rank);color:var(--text-secondary);font-variant-numeric:tabular-nums}',
+    '#overviewSalesRanking strong{font-variant-numeric:tabular-nums;white-space:nowrap}',
+    '#overviewSalesRanking [hidden]{display:none}',
+    '@container(max-width:680px){#overviewPrimaryPanels{grid-template-columns:minmax(0,1fr)}#overviewSalesRanking{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--border);padding-block-start:var(--space-4,16px)}}',
     '#overviewTrendPanels .overview-trend-panel-header{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}',
     '#overviewTrendComparison>.chart-header{margin-bottom:var(--space-1,4px)}',
     '#overviewSelectedCoverage{margin:var(--space-1,4px) 0 0}',
@@ -63,17 +98,56 @@ function installOverviewTrendComparison(card) {
     '#overviewTrendPanels [hidden]{display:none!important}',
     '#overviewTrendPanels :focus-visible{outline:2px solid #D97706;outline-offset:2px}',
     '#overviewTrendReadCue{font-size:12px;line-height:1.6;margin-top:12px}',
+    '@container(max-width:540px){',
+    '#overviewPrimaryPanels{margin-top:var(--space-2,8px)}',
+    '#overviewTrendComparison>.chart-header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2,8px) var(--space-3,12px)}',
+    '#overviewTrendComparison>.chart-header>:first-child{grid-column:1/-1}',
+    '#overviewTrendComparison>.chart-header>.chart-badge{display:none}',
+    '#overviewTrendComparison>.chart-header .chart-title{display:block}',
+    '#overviewTrendComparison>.chart-header .descriptive-measure-control{display:grid;min-width:0;gap:var(--space-1,4px)}',
+    '#overviewTrendComparison>.chart-header .descriptive-measure-control select{width:100%;min-width:0}',
+    '}',
     '@media(max-width:1000px){#overviewTrendPanels{grid-template-columns:minmax(0,1fr)}',
     '#overviewTrendPanels .analytical-finding{min-height:0}',
     '#overviewTrendPanels .chart-subtitle{min-height:0}',
     '}',
     '@media(max-width:540px){',
     '#overviewTrendPanels .chart-wrap{height:260px!important}',
-    '#overviewTrendComparison>.chart-header{gap:12px}',
     '#overviewTrendPanels .overview-trend-empty{min-height:260px}',
     '}'
   ].join('\n');
   card.append(style);
+}
+
+const overviewRankingCurrency = new Intl.NumberFormat('en-PH', {
+  style: 'currency', currency: 'PHP', notation: 'compact', maximumFractionDigits: 1
+});
+
+function renderOverviewSalesRanking(rows) {
+  const profit = overviewTrendMeasure === 'profit';
+  const metric = profit ? 'income' : 'revenue';
+  const ranking = document.getElementById('overviewSalesRanking');
+  const list = ranking.querySelector('ol');
+  const recorded = rows.filter(row => row.evidence === 'actual' && row[metric] != null && Number.isFinite(Number(row[metric])));
+  recorded.sort((a, b) => Number(b[metric]) - Number(a[metric]) || a.period.localeCompare(b.period));
+  ranking.querySelector('h3').textContent = profit ? 'Highest gross profit' : 'Highest net sales';
+  ranking.querySelector('.overview-ranking-scope').textContent = comparisonMode === 'yoy' && descriptiveUsesYearlyGrain()
+    ? 'Recorded periods · matched months' : 'Recorded periods in this chart';
+  const items = recorded.slice(0, 5).map(row => {
+    const item = document.createElement('li');
+    const label = document.createElement('span');
+    const months = profit ? row.profit_observed_months : row.observed_months;
+    label.textContent = descriptivePointLabel(row.period, overviewBuyerSector)
+      + (months != null && months < 12 ? ' · ' + months + ' mo.' : '');
+    const amount = document.createElement('strong');
+    amount.textContent = overviewRankingCurrency.format(row[metric]);
+    amount.title = diagnosticCurrency(row[metric]);
+    item.append(label, amount);
+    return item;
+  });
+  list.replaceChildren(...items);
+  list.hidden = !items.length;
+  ranking.querySelector('.overview-ranking-empty').hidden = !!items.length;
 }
 
 function overviewTrendDescription(rows, sector) {
@@ -91,6 +165,28 @@ function overviewTrendDescription(rows, sector) {
     : overviewTrendMeasure === 'profit' ? describe('income', 'gross profit') : describe('revenue', 'sales');
 }
 
+// Short takeaway from the displayed rows: latest recorded total and whether it is the highest shown.
+function overviewTrendTakeaway(rows, sector) {
+  const profit = overviewTrendMeasure === 'profit';
+  const metric = profit ? 'income' : 'revenue';
+  const name = profit ? 'gross profit' : 'net sales';
+  const recorded = rows.filter(row => row.evidence === 'actual' && row[metric] != null && Number.isFinite(Number(row[metric])));
+  if (!recorded.length) return 'No recorded ' + name + ' in this selection.';
+  const who = sector === 'All' ? 'Recorded' : sector;
+  const last = recorded[recorded.length - 1];
+  const top = recorded.reduce((best, row) => Number(row[metric]) > Number(best[metric]) ? row : best, recorded[0]);
+  const lastMonth = dashboardMonthlyRows().filter(row => String(row.period).startsWith(String(last.period)) && !row.missing && row.revenue != null).map(row => String(row.period)).sort().at(-1) || '';
+  const partial = /^\d{4}$/.test(last.period) && (profit ? last.profit_observed_months : last.observed_months) < 12;
+  const when = partial && lastMonth.startsWith(last.period)
+    ? 'through ' + new Date(Date.UTC(Number(lastMonth.slice(0, 4)), Number(lastMonth.slice(5, 7)) - 1, 1)).toLocaleString('en-PH', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    : 'in ' + descriptivePointLabel(last.period, sector);
+  const amount = overviewRankingCurrency.format(last[metric]);
+  if (recorded.length === 1) return who + ' ' + name + ' were ' + amount + ' ' + when + '.';
+  return top === last
+    ? who + ' ' + name + ' reached ' + amount + ' ' + when + ', the highest total shown.'
+    : who + ' ' + name + ' were ' + amount + ' ' + when + '; the highest shown was ' + overviewRankingCurrency.format(top[metric]) + ' in ' + descriptivePointLabel(top.period, sector) + '.';
+}
+
 function renderOverviewTrendComparison(chart, card) {
   installOverviewTrendComparison(card);
   const daily = descriptiveUsesDailyGrain();
@@ -98,11 +194,23 @@ function renderOverviewTrendComparison(chart, card) {
   const control = document.getElementById('overviewTrendMeasureSelect'); control.value = overviewTrendMeasure; control.disabled = daily;
   const selectedRows = getDescriptiveDisplayRows();
   const selectedPrior = getDescriptivePriorDisplayRows();
-  const labels = selectedRows.map(row => /^\d{4}$/.test(row.period) ? row.period : descriptivePointLabel(row.period));
+  renderOverviewSalesRanking(selectedRows);
+  const currentYear = descriptivePhtDate().slice(0, 4);
+  const labels = selectedRows.map(row => {
+    if (!/^\d{4}$/.test(row.period)) return descriptivePointLabel(row.period);
+    const months = row.observed_months;
+    return months != null && months < 12 ? row.period + (row.period === currentYear || row === selectedRows.at(-1) ? ' YTD' : ' · ' + months + ' mo.') : row.period;
+  });
   // Missing-record estimates: chart-only dashed bridges, linear between the recorded months on both
   // sides of a gap. Never added to rows, tables, exports, coverage counts or totals. A gap without a
   // recorded month on both sides stays a gap rather than being extrapolated.
   chart.data.datasets = chart.data.datasets.filter(dataset => !dataset.missingRecordEstimate);
+  // Blue net sales, amber gross profit (set before the dashed gap estimates copy their colour).
+  for (const dataset of chart.data.datasets) {
+    const name = String(dataset.label || '');
+    if (/^Net Sales Revenue/.test(name)) { dataset.borderColor = '#1F5FA8'; dataset.backgroundColor = '#1F5FA8'; }
+    if (/^Gross Profit/.test(name)) { dataset.borderColor = '#B7791F'; dataset.backgroundColor = '#B7791F'; }
+  }
   if (!daily && !descriptiveUsesYearlyGrain()) {
     for (const base of chart.data.datasets.slice()) {
       if (!/^(Net Sales Revenue|Gross Profit)/.test(String(base.label || ''))) continue;
@@ -156,18 +264,24 @@ function renderOverviewTrendComparison(chart, card) {
       };
       dataset.pointHoverRadius = 5;
       dataset.pointHitRadius = 10;
-      dataset.borderWidth = 2;
+      dataset.borderWidth = 2.5;
+      // A partial year (YTD or fewer than 12 recorded months) gets a hollow marker.
+      dataset.pointBackgroundColor = context => /YTD|mo\./.test(String(labels[context.dataIndex])) ? '#FFFFFF' : dataset.borderColor;
+      dataset.pointBorderColor = dataset.borderColor; dataset.pointBorderWidth = 2;
     });
     current.options.scales.y = diagnosticAxis(visibleValues, axisTitle, 'left', true);
     current.options.scales.y.grid = { drawTicks: false };
     current.options.scales.y.border = { display: false };
-    current.options.scales.x.ticks = { ...current.options.scales.x.ticks, autoSkip: true, autoSkipPadding: 20, maxTicksLimit: 5, maxRotation: 0, minRotation: 0 };
+    // Thin the axis evenly but always keep the last (often partial-year) label.
+    const tickStep = Math.max(1, Math.ceil(labels.length / (current.canvas.clientWidth < 480 ? 4 : 5)));
+    current.options.scales.x.ticks = { ...current.options.scales.x.ticks, autoSkip: false, maxTicksLimit: 5, maxRotation: 0, minRotation: 0,
+      callback: (value, index) => index === labels.length - 1 || (index % tickStep === 0 && labels.length - 1 - index >= tickStep / 2) ? labels[index] : null };
     current.options.scales.x.grid = { display: false };
     current.options.scales.x.border = { display: false };
     current.options.plugins.legend.display = current.data.datasets.filter((_, i) => current.isDatasetVisible(i)).length > 1;
     current.options.plugins.legend.labels.usePointStyle = true;
     current.options.plugins.legend.labels.pointStyle = 'line';
-    current.options.plugins.legend.labels.padding = 18;
+    current.options.plugins.legend.labels.padding = 10;
     current.options.plugins.legend.labels.filter = item => current.isDatasetVisible(item.datasetIndex);
     current.options.plugins.legend.onClick = () => {};
     current.update('none');
@@ -203,11 +317,15 @@ function renderOverviewTrendComparison(chart, card) {
   }
   const title = card.querySelector('.chart-title');
   const text = Array.from(title.childNodes).find(node => node.nodeType === 3);
-  if (text) text.textContent = 'Sales performance ';
+  const grain = daily ? 'Daily' : descriptiveUsesYearlyGrain() ? 'Yearly' : 'Monthly';
+  const measureName = overviewTrendMeasure === 'profit' ? 'gross profit' : overviewTrendMeasure === 'sales' ? 'net sales' : 'net sales and gross profit';
+  if (text) text.textContent = grain + ' ' + measureName + ' ';
   const subtitle = card.querySelector('.chart-subtitle');
-  if (subtitle) subtitle.textContent = descriptivePeriodLabel();
+  if (subtitle) subtitle.textContent = 'Recorded periods' + (selectedRows.some(row => (row.observed_months != null && row.observed_months < 12) || (row.profit_observed_months != null && row.profit_observed_months < 12)) ? ' · Coverage varies by year' : '');
   document.getElementById('overviewSelectedTitle').textContent = overviewBuyerSector === 'All' ? 'All sectors' : overviewBuyerSector;
   document.getElementById('overviewTrendExport').textContent = 'Export CSV';
+  if (typeof overviewAdoptExport === 'function') overviewAdoptExport();
+  document.getElementById('overviewTrendTakeaway').textContent = overviewTrendTakeaway(selectedRows, overviewBuyerSector);
   document.getElementById('overviewTrendReadCue').textContent = (daily ? 'Daily detail shows sales only. ' : '')
     + 'Blue: net sales. Amber: gross profit before operating expenses. The peso scale includes signed adjustments. Totals use the client-provided records. Recorded sales/profit month counts and matched Y/Y populations are shown in the values table. Months without records have no recorded value. Endpoint changes do not establish continuous growth or a cause.';
 }

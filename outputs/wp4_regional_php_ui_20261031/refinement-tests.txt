@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: immutable byte pin rejects missing, malformed, changed and oversized artifacts without fallback
+ok 1 - immutable byte pin rejects missing, malformed, changed and oversized artifacts without fallback
+  ---
+  duration_ms: 319.4425
+  ...
+# Subtest: reader rejects missing/duplicate/conflicting candidates and source/provider outages
+ok 2 - reader rejects missing/duplicate/conflicting candidates and source/provider outages
+  ---
+  duration_ms: 4.0701
+  ...
+# Subtest: actual route enforces auth/fixed scope and sanitized source failure
+ok 3 - actual route enforces auth/fixed scope and sanitized source failure
+  ---
+  duration_ms: 473.6275
+  ...
+# Subtest: actual retained regional artifact reconciles all cases and eligible/missing histories
+ok 4 - actual retained regional artifact reconciles all cases and eligible/missing histories
+  ---
+  duration_ms: 229.4788
+  ...
+# Subtest: reconciliation rejects altered actuals, calendars, source quality, scores, selection and missing history
+ok 5 - reconciliation rejects altered actuals, calendars, source quality, scores, selection and missing history
+  ---
+  duration_ms: 564.952
+  ...
+# Subtest: compiled frontend validates all 198 score views and rejects unsafe responses/exports
+ok 6 - compiled frontend validates all 198 score views and rejects unsafe responses/exports
+  ---
+  duration_ms: 6186.9061
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10190.9742

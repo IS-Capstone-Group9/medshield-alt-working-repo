@@ -1,0 +1,13 @@
+{
+  "primary_role": "Orchestrator",
+  "steps": {
+    "1": "Fresh isolated production build and live affected/full flows",
+    "2": "Read-only source completeness/identity/coverage review",
+    "3": "Historical error diagnostics and feasible controlled research, retain fixed gates",
+    "4": "Evidence explanations verified in live panel",
+    "5": "Prepare client-understanding record, actual responses pending",
+    "6": "Prepare bounded human-reviewed pilot, real inputs/outcomes pending"
+  },
+  "acceptance": "Each step has concrete artifacts, actual tests or explicit missing evidence and owner; no invented accuracy, approval or business result",
+  "new_model_activation": false
+}

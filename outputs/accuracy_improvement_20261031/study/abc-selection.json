@@ -1,0 +1,9 @@
+{
+  "selected_model": "prior_abc",
+  "baseline": "prior_abc",
+  "stage": "development_validation",
+  "test_used": false,
+  "validation_macro_f1": 0.5367371420002999,
+  "baseline_macro_f1": 0.5367371420002999,
+  "publication_approved": false
+}

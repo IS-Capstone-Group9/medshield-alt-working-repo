@@ -230,3 +230,93 @@ times, minimum orders, or holding and ordering costs (product verification form 
   review: 4,504 labels unresolved, 0 confirmed; the same label sold at ₱1,600–₱9,365 per recorded quantity within one
   year). This becomes a Chapter 5 recommendation, not further project work.
 - The client walkthrough focuses on the demo and the usability survey.
+
+## 020. DOH territory mapping approved; DII usable as planning context
+
+**Decision (18 November 2026, Adrian):** the DOH province-to-sales-territory mapping is approved for seven territories:
+Batangas, Cavite, Laguna and Quezon (Region IV-A CALABARZON), Camarines Norte and Camarines Sur (Region V Bicol) and
+Marinduque (MIMAROPA; both region spellings "MIMAROPA REGION" and "REGION IV-B (MIMAROPA)" merged). Only rows whose
+region matches the territory's region count, so two DOH entry errors are excluded (Batangas filed under Region I,
+November 2025; Quezon filed under Region V, February 2025). Albay and Oriental/Occidental Mindoro are not mapped yet.
+DII (DOH cases per 100,000, PSA population as in decision 012) may be shown for these territories.
+
+**Consequence:** DII is computed from DOH Silver with this mapping (the warehouse release rows keep their recorded
+status and are not rewritten). Under decision 017, DII and RSI are planning context only, never sales forecast inputs.
+
+## 021. GOVERNMENT and HOSPITAL sales are Quezon Province; area labels classified
+
+**Decision (18 November 2026, Adrian, from a client interview):** all sales labelled GOVERNMENT and HOSPITAL, in every
+year from 2017 to 2026, were delivered in Quezon Province (including Lucena City; not Quezon City). The client list supports
+this: the government accounts are Quezon's district and municipal hospitals, the IPHO and LGU Pagbilao, and the hospital
+accounts are in Lucena and Candelaria. The 22 itemized area labels are classified by province, region and buyer type in
+`workspace.medshield_warehouse.reference_area_classification_v1`, served with pinned Gold v0 rows by
+`vw_itemized_area_classified_v1` (`databricks_updated_2/medshield_project/area_classification_20261118.sql`). Labels whose
+place was not stated (ADMIN, EQUIPMENT, SUPPLIES, SUPPLIES AND EQUIPMENT, PHARMA, EAST, EASTERN, LOSSES, PERSONAL) stay
+unresolved; MINDORO and BICOL are region-only. Contract summaries (no area) stay unresolved.
+
+**Consequence:** a province is known for 93.6% of eligible itemized net sales (was 18.1% with confirmed territory labels);
+Quezon holds 98.1% of 2026 sales. Gold area labels already standardized the raw spellings (verified against original
+Bronze lines: capitalisation was the only variation). The earlier disease/weather-to-sales tests used only the 18.1%, so a
+fresh pre-registered test on Quezon sales is legitimate new evidence; decision 017 stands until such a test passes.
+
+## 022. Meanings of the business-line and route area labels; catalog v2
+
+**Decision (19 November 2026, Adrian):** the remaining area labels are classified by meaning in
+`reference_area_classification_v2` / `vw_itemized_area_classified_v2`
+(`databricks_updated_2/medshield_project/area_classification_v2_20261119.sql`). ADMIN = office / house accounts;
+EQUIPMENT = PPE and infection-control line (2018–2023); SUPPLIES and SUPPLIES AND EQUIPMENT = medical supplies and equipment
+line; PHARMA = hospital pharmacy channel; EAST and EASTERN = eastern Quezon route (province Quezon). The business lines keep
+no province (`meaning_confirmed_place_unstated`). v1 is unchanged; the area card reads v2.
+
+The catalog is standardized in a new workbook (`MedShield Sales Catalog Review 2017-2026 v2.xlsx`; original untouched) and in
+`reference_generic_v2` / `vw_itemized_generic_v2`: INN, salt, strength, form, WHO ATC (2024), an evidence tier per label
+(registry, family sibling, label text, known brand, inferred from label, non-drug, unresolved), and a billed unit
+**estimated from price, not verified** (per piece / per pack of N / changed over time / undetermined, with confidence).
+Researched rows are user-reviewed candidates, not client-confirmed.
+
+**Consequence:** eligible net sales with a generic rose from 65.1% to 74.0%; 60.4% has an ATC class. The top 200 unresolved
+medicine labels (80% of unresolved medicine value) were researched; 45 stay unresolved because no public record was found.
+Units per generic remain unfit for forecasting until billed units are confirmed by the client.
+
+## 023. Price-based billing-unit estimates adopted as working estimates
+
+**Decision (20 November 2026, Adrian):** the client is unavailable to confirm box sizes, so the price-based billing-unit
+estimates (`billed_unit_v2.py`, standard product labels in `product_unit_breakdown.py`) are adopted as the working unit
+basis for analysis. Status per product in `reference_generic_v2.unit_status`: approved for analysis (132 standard
+products after 156 label merges, 12.3% of value, strength check passed); working estimate (strength check not passed, or a single period);
+undetermined periods carry no pieces. Units remain estimates: they are shown as estimated, never as confirmed, and are
+not procurement quantities.
+
+**Consequence:** unit views may use estimated pieces for 60.4% of value. Peso planning remains primary because unit
+forecasts err by 67–135%. A client box-size confirmation would replace the estimate for that product.
+
+## 024. Ingredient demand segments as candidate planning attributes
+
+**Decision (20 November 2026, Adrian authorized applying the recommendation):** the pre-registered ingredient segment
+study (`outputs/ingredient_segments_20261120`, rules SHA `769d5506aff8…`) is loaded into the warehouse
+(`reference_ingredient_segment_v1`, `reference_ingredient_segment_checks_v1`) and shown on Products. Each active ingredient
+(catalog v2, medicines) carries its ABC value class, Syntetos–Boylan routine demand pattern and large-order lead for
+Oct 2024–Sep 2026, and a fixed planning reading: large orders lead → plan for readiness; smooth → forecast usable;
+erratic → larger buffer; intermittent/lumpy → order on demand and review; fewer than two routine months → not classified.
+
+**Why:** the pattern held between periods (79.1% of value; labels 58.6%), unlike earlier label- or group-level classes.
+Which ingredients are A did not hold (55.7%), so ABC is shown for the current window only and must be refreshed per period.
+
+**Consequence:** readings are candidate suggestions for planning review, not stock rules, forecasts (decision 017 and
+mean_6 unchanged) or purchase instructions. The gateway fails closed unless the table's W2 total equals the live
+warehouse total for the same scope. Fixing the catalog v2 loader (apostrophe labels such as `30'S` had been loaded without
+the apostrophe and did not join) raised eligible net with a generic from 74.0% to 74.7% and with an ATC class from 60.4%
+to 61.0%; figures quoted before 20 November 14:26 use the older values.
+
+## 025. Price-based box sizes accepted for the ten largest unconfirmed products
+
+**Decision (21 November 2026, Adrian):** the price-based billing units (`billed_unit_v2.py`; box of N vs single piece per
+label and period) are accepted as the analysis values for the ten largest standard products not approved by the strength
+check: rabies vaccine 2.5IU/0.5ML, cefuroxime 750 mg, ceftriaxone 1 g, omeprazole 40 mg, carboprost 250 mcg/mL,
+bupivacaine 5 mg/mL, cefoxitin 1 g, tetanus antitoxin, human albumin 20% and co-amoxiclav 500/125 mg. Status in
+`reference_generic_v2.unit_status`: "accepted by Adrian (decision 025; not client-verified)". Public prices could check only
+rabies vaccine (direction supported: single vials 2026, multi-vial box 2024–2025; size not fixed); for the others PhilGEPS
+lists lots, not items (`outputs/philgeps_20261120/box_size_findings.md`).
+
+**Consequence:** unit views treat these products like the strength-approved ones. Peso forecasts (mean_6, quarterly range,
+readiness) do not use units and are unchanged. A client confirmation replaces the accepted value for that product.

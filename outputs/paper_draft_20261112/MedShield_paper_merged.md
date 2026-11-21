@@ -143,6 +143,34 @@ difference wholly below zero, absolute bias of 5% or less, and the improvement p
 period. Because all months had been inspected by earlier studies, results are retrospective; the exploratory search in
 Section 4.7 selected methods at each forecast date using only errors known at that date.
 
+The work followed the CRISP-DM lifecycle declared in Chapter 3, with SEMMA's five steps inside the Modeling phase (Table
+4.1). SEMMA's Sample step here is the fixed split into development months (2022–2023), on which every setting was chosen,
+and test months (2024-01 to 2026-09), on which each method was scored once; all rows were used rather than a random
+sample. Checking that split showed the two periods are not alike: routine sales had similar average levels (₱3.5M and
+₱3.7M a month) but fell about 37% a year in development and rose about 86% a year in test, with higher volatility (CV 0.52
+against 0.71) and a larger large-order share (33% against 52%). Settings chosen on the falling period were scored on the
+rising one, which explains why development choices repeatedly failed to carry over. The Explore step also found weak and
+unstable seasonality (STL seasonal strength 0.39 for 2020–2023 and 0.11 for 2020–2026; the month-of-year pattern
+correlated negatively between most consecutive years). The full phase-by-phase analysis is in
+`outputs/crisp_semma_analysis_20261121/report.md`. The lifecycle was iterative. Evaluation sent the work back to data preparation when large orders were found to
+cause most of the monthly swings (Section 4.4), and back to data understanding when the test years turned out to span a
+change in what was recorded (Section 4.3.1).
+
+**Table 4.1. Where each CRISP-DM phase and SEMMA step appears in this study**
+
+| Phase / step | What was done | Sections | Dashboard page |
+|---|---|---|---|
+| Business understanding | Objectives SO1–SO5; SO4 stock-policy decision brief | 1.x, 4.11 | Overview, Prescriptive Planning |
+| Data understanding | Workbook reconciliation, coverage by year, demand profile, unusual months, data audit | 4.2, 4.5 | Data Source, View Sales Data |
+| Data preparation | Bronze/Silver/Gold layers, product catalog (generic names, ATC groups), routine vs large-order split | 3.x, 4.4 | Data Source, Product Prioritization |
+| Modeling: Sample | Development months 2022–2023; test months 2024-01 to 2026-09; origin-local forecasts | 4.1 | Forecast Modeling |
+| Modeling: Explore | Descriptive and diagnostic analysis by buyer, product, area and ingredient | 4.2, 4.9, 4.10 | Overview, Sales Diagnostic, Product and Area Prioritization |
+| Modeling: Modify | Large-order split, log, price index, outlier cap, working days, Box-Cox, seasonal adjustment, quantity × price, drug-group reconciliation | 4.3.1, 4.4 | Forecast Modeling |
+| Modeling: Model | 23 model families at five scales; stock-policy replays | 4.3, 4.7, 4.11 | Forecast Modeling, Prescriptive Planning |
+| Modeling: Assess | Pre-registered win rule; separately written recomputation | 4.1, 4.8 | Forecast Modeling |
+| Evaluation | mean_6 kept; day-20 estimate and quarterly range passed; ingredient planning by demand pattern | 4.6, 4.8, 4.10 | Forecast Modeling, Product Prioritization |
+| Deployment | Gateway and dashboard cards that fail closed and recompute passed results on read | 4.10 | All pages |
+
 ## 4.2 Sales structure (SO1)
 
 Eight descriptive views were computed directly from the itemized records, January 2017 to September 2026 (2026 covers
@@ -182,17 +210,10 @@ At category level the fall looks like a rate drop. At family level, the finest g
 families shrank or stopped (SPEEDA 9.2% → 2.6% of eligible sales, EVAPROST 6.4% → 1.0%, EUROXONE 2.9% → 0.0%, LACTAMOX
 3.2% → 0.1%), and newer families carry lower margins. A few same-family margins also fell sharply (SPEEDA 86% → 33%,
 ZINACARE 92% → 48%), which points to price or cost changes the records cannot separate. Cost coverage limits this result:
-65.9% of 2019 sales had usable cost data against 90.3% in 2025, so if the 2019 rows without cost had lower margins, the
-true decline is smaller.
-
-**Timing of the decline.** Splitting each consecutive pair of years by channel label shows the fall came in two steps
-rather than gradually (`/api/sales/margin-drivers`; same exact identity). In 2023 margin fell 11.3 points (67.4% →
-56.1%), almost all of it a rate effect (−15.0 pts): Government margin dropped from 75% to 55% while its share of
-margin-eligible sales rose from 47% to 69%. Margin held at 56.6% in 2024. In 2025 it fell a further 7.2 points to 49.4%,
-this time mostly mix (−6.7 pts): sales moved away from the Batangas and Quezon territories, whose margins stayed near
-65–69% throughout, toward Government and Hospital. January–September 2026 is 50.1%. Read with the family breakdown, the
-evidence points to institutional business (lower tender prices and a changing product range) rather than weaker selling
-in the territories.
+65.9% of 2019 sales had usable cost data against 90.3% in 2025. Imputing the missing costs from the same standard
+product's cost ratio in the nearest year with recorded cost (else the same generic, else the category; rules fixed
+before the results were viewed) raises 2019 margin from 70.7% to 71.8% and leaves 2025 at 48.8%, so the decline is about
+23 points rather than smaller; imputed costs are labelled and kept separate from recorded costs.
 
 **Sales change.** Each year's change was split into large orders (documents of ₱500,000 or more) and routine sales from
 continuing, new and lost families, comparing only months recorded in both years:
@@ -202,6 +223,24 @@ continuing, new and lost families, comparing only months recorded in both years:
 | 2023→2024 (12) | −₱33.8M | −₱16.3M | −₱5.2M | +₱5.5M | −₱17.9M |
 | 2024→2025 (12) | +₱60.1M | +₱36.7M | +₱7.3M | +₱21.1M | −₱5.1M |
 | 2025→2026 (Jan–Sep) | +₱75.7M | +₱51.0M | +₱0.7M | +₱36.2M | −₱12.2M |
+
+Converting sales to pieces (estimated units under decision 023, with undetermined periods imputed from the same
+product's price per piece in the nearest year) splits continuing products' change into volume and price. The price
+effect was small in every year (−₱2.0M to +₱4.1M; −₱1.8M to +₱4.2M without imputation), so changes came from volume and
+from new and lost products, not from price increases: 2024→2025 volume +₱40.0M, 2025→2026 (January–September) new
+products +₱37.6M and volume +₱21.4M. Pieces cover 74.1% of value (45.1% estimated, 29.0% imputed). Products whose price
+per piece jumps more than 1.5 times between two years are reported separately as unit-inconsistent (at most ₱4.5M a year;
+rule added after a billing-unit error was found and disclosed).
+
+Applied by product and buyer (`outputs/decomposition_20261120/`; rules fixed before viewing): at standard-product level
+the 2019→2025 margin fall splits about evenly into mix (−12.3 points) and rate (−11.7 points). The largest rate drags are
+tender antibiotics and vaccines whose own margins fell (cefoxitin 1 g −3.7 points, cefuroxime 750 mg −1.5, rabies vaccine
+−1.3, ceftriaxone 1 g −1.2); the largest mix drag is the growth of low-margin cefuroxime and enoxaparin. The mix/rate
+split depends on the grouping (family level gave mostly mix), so only the total is robust. By buyer, 2024→2025 growth came
+from Hospital volume (+₱17.6M) and new Government products (+₱18.2M); 2025→2026 (January–September) from Government
+volume (+₱18.2M) and new products in both channels (+₱24.9M Government, +₱21.9M Hospital), while Hospital volume of
+continuing products was flat (+₱0.9M). Rabies vaccine alone added ₱15.3M of volume in 2026. Labels without a stated
+strength or form were first merged into their product where exactly one match existed (156 merges).
 
 Recent growth came from large orders and new families. Continuing routine families grew by only ₱0.7M in
 January–September 2026. Across 2019–2026, new families add ₱5–36M a year and lost families remove ₱5–18M.
@@ -237,20 +276,6 @@ label variants not merged by the candidate family mapping, which would make prod
 Together with Sections 4.2.1 and 4.4.1, this shows that growth depends on a steady inflow of new products and large
 orders rather than on a stable, growing product range.
 
-### 4.2.4 Catalog, area mix and data limits
-
-Three further descriptive views were built as candidate Databricks views on the same pinned records
-(`outputs/descriptive_databricks_20261117/`; each reconciles to the itemized total of ₱638.0M for 2017–September 2026).
-**Catalog:** the records hold 5,623 distinct product labels; 1,133 first appear in 2026, and about 580 carry a candidate
-therapeutic category. One product often appears under several labels (for example `SPEEDA` and `SPEEDA 2.5IU/0.5ML`),
-so label counts overstate the true range until the product master is approved. **Area mix:** in 2026 Government buying
-is led by SPEEDA (22% of the area's sales) and SHARJVAX, and Hospital by SEROALBUMIN (15%); several of the largest
-Hospital items carry low margins, such as CEFOXITIN at 25%. **Data limits:** the DOCTOR column added in the 2026 workbook
-is blank on 3,324 of 3,338 eligible lines, so prescriber analysis is not possible; four of the filled cells hold product
-names, suggesting column-shifted source rows. Monthly DOH cases in the territory and sales of the matching therapeutic
-categories moved together only weakly in 2021–2025 (correlation −0.13 to 0.30, unadjusted), consistent with
-Section 4.6.1. The dashboard presents these views summary first, with tables on request.
-
 ## 4.3 Baseline: simple averages are hard to beat
 
 Across a tournament of fifteen methods (simple averages, seasonal naive, ETS, SARIMA, Ridge regression and gradient
@@ -259,6 +284,139 @@ boosting), no method met the pre-registered rule against the six-month mean (mea
 (77–85%), consistent with the short series. On the wider rolling study (57 months, one month ahead), mean_6 scored 49.7%
 WAPE with −10.8% bias. Accuracy is much higher in the CALABARZON regional series (24.9–31.7% WAPE), where sales are less
 dominated by single large orders.
+
+### 4.3.1 Later confirmatory tests on the 2024–2026 holdout
+
+Six further methods were pre-registered against mean_6 on the same 33 one-month-ahead targets (January 2024 to
+September 2026), where mean_6 scores 41.8% WAPE on total sales and 32.7% on routine sales (large documents removed),
+with biases of −24.2% and −20.0%. Each followed the standard rule in Section 4.1.
+
+| Method | Target | WAPE | Bias | Result |
+|---|---|---|---|---|
+| Prophet | Total / routine | 65.6% / 52.6% | −31.8% / −22.0% | Failed |
+| Prophet with Quezon rainfall, dengue, leptospirosis and ENSO (lag 1) | Total / routine | 63.6% / 53.7% | −39.5% / −29.9% | Failed |
+| Bottom-up: sum of family expected sales from the top-family model | Routine | 34.6% | −28.6% | Failed |
+| Growth-adjusted mean_6 (year-on-year ratio, clipped 0.80–1.25, power 3.5/12) | Routine | 32.7% | −17.9% | Failed |
+| Same, full yearly ratio (reported only) | Routine | 35.1% | −11.4% | Not eligible |
+| Units per generic, renamed labels merged (seven generics) | Units | mean_6 82.8%; no model passed | — | Failed |
+
+Adding external signals made Prophet worse, and the growth correction reduced the under-forecast without reducing error:
+months with large institutional orders, not a steady lag behind growth, explain the bias (single months were missed by
+−71% in September 2025 and +146% in January 2026). Missing months are not a factor: months with fewer than 50 eligible
+lines occur only in 2017 (eight), 2018 (two) and 2019 (three), so every holdout target and every mean_6 window is fully
+observed.
+
+One forecast output passed. A quarterly forecast (three times the six-month mean) with an 80% range taken from the 10th
+and 90th percentiles of earlier quarterly errors contained the actual value in 8 of 11 test quarters (72.7%) for both
+total and routine sales, inside the pre-registered 70–90% band, with quarterly routine WAPE of 32.0%. The range is wide
+(mean width 91% of the routine forecast), which states the uncertainty honestly. Quarterly ranges are therefore used for
+budgeting, and mean_6 stays the monthly reference.
+
+A further pre-registered test asked how much history the forecast should use (`outputs/forecast_history_window_20261120/`).
+Averages from a fixed start year (2017 to 2023) recorded 49–54% routine WAPE on the holdout against 32.7% for mean_6;
+rolling windows of 3, 6 and 9 months scored 32.5–33.0% and longer ones 35.8–55.5%; Holt-Winters trained from 2020 to 2023
+scored 40.6–47.1%. Selected on 2022–2023, the average from 2020 looked best (43.8%) but failed on 2024–2026 (51.3%):
+long history helped before growth began and hurt after. Short windows are therefore the right design, and mean_6 stays.
+For the quarterly range, calibrating on all quarters since 2017 gave the same 8-of-11 coverage as later start years with
+the narrowest range, so the registered setting is kept.
+
+The remaining model families were then tested in one pre-registered study (`outputs/forecast_untested_models_20261120/`):
+pooled LightGBM across 299 ingredient series, an N-BEATS-style network and a DeepAR-style LSTM trained on all recorded
+months since 2017 (windows spanning unrecorded months skipped), the pre-trained Chronos-Bolt and TimesFM 2.5 models,
+hierarchical WLS reconciliation and an ensemble. None beat mean_6 on routine sales (32.7%): TimesFM 36.5%, Chronos 38.1%,
+ensemble 38.1%, DeepAR-style LSTM 39.1%, hierarchical 53.5%, pooled LightGBM 56.5% and N-BEATS-style 63.3%. The candidate
+selected on 2022–2023 (hierarchical, 43.4%) failed on 2024–2026. The pooled and bottom-up models under-forecast by about
+half (bias −50% to −56%) because they forecast each existing ingredient and cannot anticipate products that did not yet
+exist, which supplied much of the 2025–2026 growth. Monthly 80% ranges passed: conformal around mean_6 covered 81.8%
+(routine) and 84.8% (total) of test months, Chronos and the LSTM 75.8% (routine), all wide. Every sales-history model
+family has now been tested; none replaces mean_6.
+
+Public procurement records were then tested as an advance signal for large orders. PhilGEPS open-data exports for
+2024–2025 (eight quarterly files, about 3.4 million line items nationally) yielded 1,513 Quezon medicine and
+medical-supply line items in 1,090 awards (`outputs/philgeps_20261120/`; buyers coded, supplier names dropped). A
+pre-registered test compared the monthly value of Quezon medicine awards with MedShield's large government deliveries,
+February 2024 to August 2025, at leads of zero to three months, on month-to-month changes. No lead was supported (largest
+ρ +0.31 at the same month, Holm-adjusted p = 0.41; one- to three-month leads ρ −0.26 to +0.22). MedShield's government
+sales in the window equalled about 4.8% of the value awarded (₱25.2M against ₱521.6M), and large government deliveries
+occurred in only 7 of the 19 months, so the province's total awards mostly reflect other suppliers' contracts. Aggregate
+public awards therefore do not time MedShield's large orders; the supplier's own dated order log remains the input that
+could. The test had low power (18 paired months).
+
+An extension with the same rules added 2023 (2026 exports leave award fields empty), giving 30 paired months
+(February 2023 to August 2025; 2,512 line items from 15 quarterly files). It also failed: the only notable link was within
+the same month (ρ +0.36, Holm-adjusted p = 0.09), which gives no advance warning. Among the reported-only analyses, bid
+notices published in a month moved with MedShield's large government deliveries one month later (ρ +0.40, Holm-adjusted
+p = 0.026 across four lags; about 0.10 allowing for all sixteen reported tests), with an opposite-signed neighbouring lag
+that can arise from differencing. This is recorded as a candidate signal to confirm on future months, not a finding.
+
+Three further pre-registered tests asked whether the public data improves forecasting, analytics or prescriptive
+outputs (retrospective, on months already examined). Adding last month's bid-notice value to mean_6 did not improve the
+one-month total-sales forecast (45.9% against 45.4% WAPE, January 2025 to July 2026) or large government deliveries (62.5%
+against 63.0%; bias worse), so the candidate bid signal does not translate into a better forecast. The public procurement
+calendar did not match MedShield's government sales calendar month by month (ρ +0.01, p = 0.48): both put about 15% of
+the year in November–December, but public awards nearly stop in January (0.7%) while MedShield's government sales do not
+(6.7%), consistent with deliveries against earlier contracts. As an opportunity list, ingredients bought by Quezon
+agencies in 2023–2024 but not sold by MedShield then were not more likely to be sold by MedShield in 2025–2026 (9 of 18,
+50%, against 38 of 83, 46%; Fisher p = 0.47). PhilGEPS therefore informs market context (size, buyers, a roughly 5% share)
+but improves none of the tested outputs.
+
+A second pre-registered test asked what a forecast made at the end of 2025, when only data through 2025 was available,
+would have achieved for January–September 2026. Sales grew sharply in 2026 (routine ₱55.8M in nine months; the 2025
+total was 25% above 2024), and every method under-forecast. On routine sales mean_6 recorded 37.0% WAPE with −24.5% bias;
+the growth-adjusted mean 36.3% (−19.4%), the 12-month mean 46.0% and seasonal naive 44.4%. On total sales mean_6
+recorded 54.7% with −46.5% bias, because large orders grew faster still. No candidate met the rule. The quarterly 80%
+range held two of the three 2026 quarters. A plan made from 2025 history alone would have under-budgeted 2026 by about a
+quarter for routine sales and by nearly half including large orders.
+
+A third pre-registered round (21 November 2026) tried approaches not used before, on the same 33 routine targets. A
+global XGBoost model was trained across all medicine ingredients (about 14,000 ingredient-months, retrained yearly on
+past data only) and its forecasts were summed. A second method used a pattern-specific forecast per ingredient (mean_6
+for smooth and erratic demand, SBA for intermittent and lumpy, none for rare). The third was an equal-weight ensemble of
+mean_6, Theta and the two. All three failed against mean_6 (32.7%): the ensemble scored 35.7% (bias −27.2%), the
+pattern method 38.9% (−31.1%) and the global model 46.2% (−40.8%). The global model was, however, more accurate for
+individual ingredients (85.2% WAPE against 94.1% for each ingredient's own six-month mean). It was trained to minimize
+absolute error, which predicts each ingredient's median. For irregular demand the median sits below the average, so the
+summed forecast fell short of the company total.
+
+A fourth pre-registered round tested preprocessing for four models (mean_6, Theta, Ridge and the global model). The
+options were a log transform, adjustment by the PSA medicines price index, outlier capping and working-day adjustment.
+Each model's option was chosen on the 2022–2023 development months and tested once. No choice passed: inflation-adjusted
+Theta scored 33.5%, log Ridge 39.6% and the global model 92.5%, against 32.7% for mean_6. A log transform gave the
+lowest test errors (mean_6 30.7%, Theta 30.3%) but was worse on the development months. It shifts every forecast upward
+(bias +13.6% to +21.5% in development, −20.0% to −14.0% in test), which helps while sales grow and hurts while they fall.
+It is a bias shift, not better forecasting. Working-day and price adjustments changed little, and capping made the
+under-forecast worse.
+
+A last pre-registered benchmark ran 23 model families at five scales of the same data: company routine sales by
+quarter, company total and routine sales by month, the 13 WHO ATC drug groups and the 50 largest ingredients. The
+families were naive and seasonal naive, moving means and medians, exponential smoothing, Theta, ARIMA and SARIMA,
+Croston-type methods, Prophet, Ridge, a combination, and random forest, gradient boosting, XGBoost and LightGBM, both per
+series and pooled across series. No challenger passed at any scale (Table 4.3c). Simple methods ranked first at every
+scale. Machine-learning models ranked in the lower half everywhere, and Prophet in the bottom four. Accuracy fell quickly
+at finer scales: mean_6 recorded 32.7% for company routine sales, 53.9% per drug group and 86.2% per ingredient. Only
+one challenger, the six-month median per ingredient, had significantly lower absolute error (80.2%), and it failed
+because it under-forecast by 40.7%: it predicts a typical month and ignores spikes, which would leave spiky ingredients
+short. Quarterly aggregation did not remove the problem (32.0% for the two-quarter mean, bias −24%), because the error
+is a level shift as sales grew rather than noise that averages out. A further pre-registered round tried a Box-Cox
+transform, seasonal adjustment (STL), forecasting quantity times price, and forecasting by drug group and adding up. None
+passed (33.4%, 49.0%, 32.7% and 33.8% against 32.7%), and seasonal adjustment was significantly worse. Settings that were
+best on 2022–2023 were among the worst on 2024–2026 and the reverse, because the test window spans a change in what was
+recorded: the itemized rows held 48.5% and 47.7% of the client's stated sales in 2024 and 2025, against 98.5% in 2026
+(Section 4.5; limitation 4). These rounds close the search among sales-only
+methods: the remaining error comes from large orders and growth, which only advance order information can address,
+and ingredient-level planning has to rely on demand patterns and stock buffers (Section 4.11.5) rather than point
+forecasts.
+
+**Table 4.3c. Multi-scale benchmark, test WAPE (bias), 33 months 2024-01 to 2026-09 (11 quarters at the quarterly scale).**
+No challenger met the win rule.
+
+| Scale | Series | Reference | Best challenger | Best machine learning | Prophet |
+|---|---|---|---|---|---|
+| Company routine, quarterly | 1 | Two-quarter mean 32.0% (−24.0%) | Naive 28.8% (−20.4%) | — | 54.6% |
+| Company total, monthly | 1 | mean_6 41.8% (−24.2%) | Six-month median 41.7% (−31.3%) | Random forest 50.1% | 66.2% |
+| Company routine, monthly | 1 | mean_6 32.7% (−20.0%) | Damped Holt 32.3% (−16.8%) | Random forest 34.7% | 55.4% |
+| ATC drug groups, monthly | 13 | mean_6 53.9% (−13.2%) | 12-month mean 52.5% (−17.8%) | Pooled XGBoost 60.9% | 73.1% |
+| Top 50 ingredients, monthly | 50 | mean_6 86.2% (−13.5%) | Six-month median 80.2% (−40.7%) | Pooled XGBoost 101.0% | 128.8% |
 
 ## 4.4 The source of error: large institutional orders
 
@@ -320,6 +478,33 @@ although TSB still did not beat mean_6.
 The 2025 family ABC–XYZ classification shows why total sales resist forecasting: 91 high-value families with erratic
 monthly sales carry 72.8% of net sales, while only 8 steady high-value families (3.4%) suit automatic reorder rules.
 
+Two client confirmations later improved coverage. Government and Hospital sales were confirmed as Quezon Province for
+every year (decision 021), and the business-line and route labels were given their meanings (decision 022). The share of
+eligible net sales with a known province rose from 18.1% to 93.6%; Quezon holds 98.1% of 2026 sales. The product catalog
+was then standardized to international non-proprietary names (INN), strength, dosage form and WHO ATC class. The 200
+unresolved medicine labels covering 80% of unresolved medicine value were researched from label text, brand families and
+public sources; 45 could not be identified. The share of eligible net sales with a standardized generic rose from 65.1%
+to 74.7%, and 61.0% has an ATC class. The generic names were verified on 20 November 2026; 933 labels remain without a
+generic. The billed unit (piece or pack) is estimated from price, not verified. Brand labels with and without a written
+strength (for example SPEEDA and SPEEDA 2.5IU/0.5ML, the same rabies vaccine) are priced about five times apart in some
+years, consistent with a box of five vials billed as one unit; the estimator therefore takes a missing strength from its
+brand family and allows packs of five. Checked against the one confirmed case (BUPIRIGHT, one ampoule per box), packs of
+two were rejected because ordinary price changes mimic them. A unit is determined for 60.4% of sales value; 174 brand
+families appear billed both per piece and per pack. One-month-ahead estimates of pieces for the top 20 ingredients in
+2026 erred by 67–135%, far above peso forecasts.
+
+Each real item was then given one standard label (generic, strength and form), merging 2,282 recorded labels into 781
+standard products (after 156 merges of labels without a stated strength or form), and the billing-unit estimate was checked by a rule fixed before the results were viewed: a correct
+estimate should give one steady price per piece across a product's labels and years. Conversion reduced the median price
+spread within products from 5.35 times (per recorded unit) to 1.20 times (per estimated piece), supporting the method
+overall. A product was approved for analysis only with at least two comparable periods, a price-per-piece spread of 1.5
+or less, at least 80% of its value with a determined unit and no low-confidence pack without a matching pack on the
+label. 132 products (12.3% of value) met all four; 253 (72.3%) remain estimates and 396 (15.4%) had a single period and
+could not be tested. Rabies vaccine, the largest product, has a steady price per piece (spread 1.20) but low-confidence
+box-of-five periods, so it is not approved. Approval is an analytical decision, not client confirmation, and units are
+not procurement quantities. These changes regroup sales but leave company totals unchanged, and
+every earlier forecast result reproduced exactly.
+
 ## 4.6 The largest accuracy gain: day-level data
 
 Delivery dates allow an estimate of the current month before it closes. A blend of month-to-date sales, scaled by the
@@ -328,6 +513,13 @@ usual share delivered by that day, and the six-month mean, with the blend weight
 WAPE and −24.2% bias for the forecast available before the month (a 31% reduction). It met the pre-registered rule. The
 day-15 estimate was similarly accurate (27.8%) but missed the bias limit (−5.4%); its single registered retry worsened
 bias to −9.6%, and it was retired.
+
+The day-20 estimate is now shown on the dashboard's Forecast page. Each time the page loads it, the gateway recomputes
+the 33-month result from the warehouse and refuses to show the card if the result does not reproduce. Over the latest
+12 months (October 2025 to September 2026) it recorded 30.3% WAPE with +3.5% bias, against 37.0% and −22.4% for the
+six-month mean. Single months ranged from −58.8% to +57.2%, because one large order delivered just before or just after
+day 20 moves the estimate. The warehouse holds sales through September 2026, so the card currently shows those past
+months. September 2026 is the last month available, so the card is a replay, not a live estimate.
 
 ### 4.6.1 Disease and therapeutic categories
 
@@ -383,7 +575,8 @@ Gains over mean_6 were modest:
 | Budgeting (bias focus) | Growth-adjusted 6-month mean | 51.2% | +0.4% | 49.4% (−11.9% bias) |
 
 ETS, Theta, trend extrapolation and automatic method selection added little or increased bias. These figures are
-exploratory; the blend and the growth-adjusted mean are queued for confirmation on new months.
+exploratory. The growth-adjusted mean was later tested confirmatorily on routine sales and failed (Section 4.3.1); the
+blend remains queued for confirmation on new months.
 
 ## 4.8 Model selection
 
@@ -435,7 +628,257 @@ with disease cases, steady categories carry 2.3% of recent sales, and half of sa
 orders. Planning for this distributor is mainly a question of readiness for large orders, with reorder rules applying
 to a small routine base.
 
-> **Sections not yet merged:** `four_branch_framework.md`, `o4_prescriptive_section.md` (parallel workstream, not yet committed). Rebuild after they are committed, or run with `--with-untracked`.
+## 4.10 The four branches of analytics
+
+This section groups the results by analytics branch: descriptive (what happened), diagnostic (why), predictive (what
+will happen) and prescriptive (what to do). Each method is reported with its test outcome. Results marked
+*exploratory* come from a reliability check run on 12 November 2026 on the same 81 months
+(`outputs/branch_model_check_20261112`). Its pass rules were fixed before the first run, but every month had already been
+inspected, so these results are not registered evidence.
+
+### Summary
+
+| Branch | Method | Outcome | Used as |
+|---|---|---|---|
+| Descriptive | Family ABC–XYZ | Passed (A-X value kept 82% vs 60% for random groupings) | Product classes (candidate) |
+| Descriptive | Pareto concentration | Share steady; family ranking not steady (exploratory) | Context only |
+| Descriptive | Syntetos–Boylan demand classes | Failed stability rule (exploratory) | Context only |
+| Diagnostic | Routine vs large-order decomposition | Document size explains 77% of variation in log monthly sales | Main error explanation |
+| Diagnostic | Level-shift detection | Shift significant, timing unstable (exploratory) | Context only |
+| Diagnostic | Disease and rainfall signals | No association after trend removal | Negative result |
+| Predictive | Six-month mean (mean_6) | Not beaten by any challenger | Reference forecast |
+| Predictive | Day-20 mid-month estimate | Passed (28.8% vs 41.8% WAPE) | Current-month estimate |
+| Predictive | Large-order frequency | Passed narrowly (Brier 5.8–9.5% better) | Readiness signal |
+| Predictive | Theta method | Did not beat mean_6 (exploratory) | Retired challenger |
+| Predictive | Conformal 80% intervals | Near miss, 72–79% coverage (exploratory) | Candidate for re-test |
+| Prescriptive | Safety stock at 95% | Passed (96.2% achieved) | Stock-buffer method check |
+| Prescriptive | Order-up-to level at 90–95% service | Calibrated at high targets only (exploratory) | Stock-level recommendation candidate |
+| Prescriptive | Segment stock policy vs single policy (with expiry) | Failed service rule (68.5% vs 87.0% fill); 61% less stock, less expiry | Single policy kept; expiry exposure 1.4–18.6% by shelf life |
+| Prescriptive | Routine-stock policy and XGBoost 95% buffer vs single policy | Both failed (76.1% served; XGBoost calibrated but +19% stock, 14.8% expired) | Stock–service–expiry trade-off table |
+
+### 4.10.1 Descriptive
+
+**Concentration.** In every year from 2020 to 2025, the top 20% of product families with sales carried 79.6–84.5% of
+net sales. Which families made up that top group changed a great deal. The rank correlation of family sales from one
+year to the next averaged 0.36, against a stability rule of 0.70. Part of this churn reflects the fine grain of the
+family mapping (about 3,000 families in the window), where many small families appear and disappear. The paper may
+claim that sales are concentrated, not that the same families lead each year. The ABC–XYZ result in Section 4.4 is the
+stable view of the product range, because its pass rule measures value retained rather than exact rank order.
+
+**Demand patterns.** Classified by the Syntetos–Boylan scheme over 2023–2025, the 112 families with enough sales in both
+periods were 15 smooth, 10 erratic, 34 intermittent and 53 lumpy. Only 50% kept their class from 2020–2022 (rule: 60%),
+so the classes describe the product range but cannot assign forecasting methods. The dominance of lumpy and
+intermittent demand is consistent with the failure of every challenger in Section 4.2.
+
+**Seasonality.** Seasonal naive forecasting scored 68.6% WAPE against 49.7% for mean_6, so month-of-year patterns are
+too weak to forecast from.
+
+### 4.10.2 Diagnostic
+
+**Large orders.** As shown in Section 4.3, document size rather than document count explains most of the month-to-month
+variation, and removing documents of ₱500,000 or more lowers forecast error from 49.7% to 36.7–38.4% WAPE.
+
+**Level shift.** Monthly sales rose roughly threefold over the window (geometric mean about ₱3.8M per month before the
+detected shift and ₱10.4M after). A single-split test on log monthly sales found the shift highly significant (no
+permutation in 2,000 matched it). The location of the split was not stable, however. With all data it fell in May 2025.
+With data only to September 2025 it fell in July 2023. Growth therefore came in more than one step, and the paper should
+not name a single break date.
+
+**External signals.** As noted in Limitation 5, disease incidence and rainfall severity showed no
+significant association with monthly sales once the shared multi-year trend was removed.
+
+### 4.10.3 Predictive
+
+The reference forecast, the day-20 estimate and large-order frequency are reported in Sections 4.2–4.5. Two further
+methods were checked.
+
+**Theta method.** The Theta method won the M3 forecasting competition and often does well on short series. It did not
+meet the win rule against mean_6 at any lead:
+
+| Series and lead | Theta WAPE | mean_6 WAPE | Theta bias |
+|---|---|---|---|
+| Total, 1 month | 52.1% | 49.7% | −6.8% |
+| Total, 3 months | 52.6% | 52.6% | −10.3% |
+| Total, 6 months | 64.1% | 61.9% | −14.1% |
+| Routine, 1 month | 39.6% | 38.4% | −5.6% |
+| Routine, 3 months | 39.0% | 40.3% | −6.4% |
+| Routine, 6 months | 48.4% | 45.8% | −5.6% |
+
+**Conformal prediction intervals.** An 80% interval around mean_6, with a half-width taken from the 80th percentile of
+the last 24 known errors, covered 72–74% of months for total sales and 74–79% for routine sales (rule: 75–85% at every
+lead). This is closer to target than the existing ranges (69–71%) but still a failure under the rule. The routine version
+is a candidate for one registered re-test on new months.
+
+### 4.10.4 Prescriptive
+
+**Safety stock.** Per-family safety stock at a 95% service level achieved 96.2% service (Section 4.7), with buffers
+averaging about 2.3 times the forecast.
+
+**Order-up-to levels.** The prescriptive question is how much stock to hold so that demand over the next one or three
+months is covered with a chosen probability. For each high-value (A-class) family of the prior year, the stock level was
+set to mean_6 times the lead time plus a quantile of the family's last 24 known lead-time errors. The rule required the
+achieved service to fall within 5 points of the target:
+
+| Target service | Achieved, 1-month lead time | Achieved, 3-month lead time |
+|---|---|---|
+| 50% | 59.9% | 62.8% |
+| 80% | 88.6% | 89.5% |
+| 90% | 93.9% | 94.9% |
+| 95% | 96.2% | 96.1% |
+
+The levels are calibrated at the 90% and 95% targets, which are the ones relevant for medicine distribution. At lower
+targets they deliver more service than requested and so would hold more stock than intended. Results cover 7,008
+(1-month) and 6,784 (3-month) family-months.
+
+Three conditions limit how this result can be used. First, pesos stand in for units, so the levels are stock values,
+not purchase quantities. Second, the service target is a policy choice. The classical newsvendor model would derive it
+from the cost of running out against the cost of holding stock, and those costs have not been supplied. Third, budget
+allocation across areas by linear programming and economic order quantities were not tested, because both require
+holding, ordering and stockout costs. These inputs have been requested from the client.
+
+The order-up-to levels are a recommendation candidate. They do not authorize procurement.
+
+---
+
+*Addition to Chapter 5 (Limitations):*
+
+8. **Prescriptive outputs are not cost-optimized.** Stock levels are calibrated to chosen service targets, not to
+   MedShield's holding, ordering and stockout costs, which were not available. Budget allocation and order-quantity
+   models were therefore not evaluated.
+
+## 4.11 Objective 4: Data-driven prescriptive planning
+
+### 4.11.1 Design
+
+The Prescriptive Planning module originally computed economic order quantities (EOQ) and reorder points from values
+entered by the user, including demand and safety stock. To make the prescription evidence-based, its inputs were
+connected to the models that passed their tests in Objectives 2 and 3. For each high-value (A-class) product family of
+the prior year:
+
+- expected monthly demand is the six-month mean, the reference forecast that no challenger beat;
+- the service target follows the family's ABC–XYZ class: 95% for steady (X) and variable (Y) families and 90% for
+  erratic (Z) families, a stated policy choice;
+- safety stock is the 95th or 90th percentile of the family's last 24 known forecast errors over the protection period;
+- the order-up-to level is S = (1 + L/30) × demand + safety stock, under monthly review with supplier lead time L;
+- order frequency follows the EOQ in pesos at cost.
+
+Supplier lead time, holding cost and ordering cost were not available from the company. They were set to the researcher
+assumptions in the assumptions register (lead time 7, 14 or 30 days; holding cost 15%, 25% or 35% a year; ordering cost
+₱500, ₱1,500 or ₱5,000), and results are reported across these ranges.
+
+The policy was backtested on 6,896 family-months (December 2021 to July 2026), using only data known at each review
+date. Pass rules were fixed before the analysis. Because the months had been inspected by earlier studies, the results
+are exploratory.
+
+### 4.11.2 Results
+
+**Calibration.** At a 14-day lead time the policy achieved 94.4% cycle service against a pooled target of 91.1%. It
+achieved 93.0% for families with a 95% target and 94.8% for families with a 90% target, and 94.2–94.6% across lead times
+of 7 to 30 days. All results fell within the 5-point tolerance, so the test passed.
+
+**Value over a rule of thumb.** A uniform "keep k months of stock" rule needed about six months of stock (5.9–6.6) to
+reach the same service. The differentiated policy held 34.1% less stock overall and 34–39% less in each half of the
+period. The pre-set rule nonetheless failed: in the first half, the uniform rule could not reach the policy's service
+within the six-month search limit. A widened search, added after the first run, confirmed the saving. The result
+therefore favours the policy but requires confirmation on new months.
+
+**Where stock cannot help.** Peso fill rates were 97.2% for steady families and 90.5% for variable families but only
+64.1% for erratic families. For erratic families the buffer covered most months but not the large institutional orders
+that dominate their sales (Section 4.4). For these families the prescribed response is readiness for large orders,
+supported by the large-order frequency signal and advance notice from buyers, rather than larger buffers.
+
+**Sensitivity.** Total stock rose 22% when the lead time increased from 7 to 14 days and 68% when it increased to 30 days.
+The order-frequency recommendation held in at least six of nine cost combinations for only 55% of families, against a
+70% requirement. Order frequency therefore cannot be prescribed until actual holding and ordering costs are supplied.
+
+### 4.11.3 Current prescription
+
+As of September 2026, at a 14-day lead time, the policy covers 65 A-class families (7 steady, 13 variable, 45 erratic)
+with expected demand of ₱6.35 million a month. It recommends safety stock of ₱7.84 million and order-up-to levels
+totalling ₱17.15 million at sales value, about ₱7.03 million at cost, or about 2.7 months of demand. One family accounts
+for half of this demand.
+
+The Prescriptive Planning module computes these levels live from the pinned Gold data, with a lead-time selector and a
+CSV export, so planners can see how the recommendation changes with the lead time. The saving over the uniform rule
+was 40% at a 7-day lead time and 27% at 30 days. The policy is registered for one confirmatory test once twelve new
+months are available.
+
+### 4.11.4 Scenario planning from entered assumptions
+
+The family-level policy above uses only tested sales evidence. Product-level purchase scenarios need facts the sales
+data do not hold (stock on hand, pack size, unit cost, expiry dates), so the module keeps a second task, *Build a
+scenario*, where the planner enters them. Three methods run on those entries:
+
+- **EOQ and reorder point.** The classical EOQ, √(2 × annual demand × order cost ÷ annual unit holding cost), is
+  rounded to the cheaper adjacent whole-pack lot. The reorder point is the ceiling of lead-time demand plus the entered
+  safety reserve, and it is compared with the entered position (usable stock + inbound − backorders).
+- **Weighted integer-pack allocation.** A shared budget is allocated in whole packs and exact cents across the
+  shortlisted products, maximizing priority-weighted demand coverage. The shortlist checksum binds the dataset, source,
+  scope and window, and the solver rejects a request built on a stale shortlist.
+- **Dated supply feasibility.** Entered supply lots, demand and expiry dates are simulated first-expiry-first-out,
+  reporting unmet quantity and projected expiry. Optimality is claimed only within the declared domain (one slot per
+  product, 0–20 packs).
+
+Thirteen backend cases verify the allocation's arithmetic and stale-request rejection. A signed-in browser run on
+labelled synthetic inputs returned a proved optimum (3, 3, 3, 1 and 0 packs; ₱10 of a ₱10 budget; 84.44% weighted
+fulfillment). It correctly rejected an infeasible 100%-fulfillment request, which needed at least ₱15, and it cleared
+results whenever an input changed. These checks show the methods compute correctly. They are not evidence of savings,
+because every input is an assumption.
+
+These are recommendations for review in pesos at the family level. They are not purchase quantities, because stock on
+hand and verified pack units were unavailable, and they do not authorize procurement.
+
+### 4.11.5 Segment policy, expiry exposure and billing units
+
+A pre-registered replay (21 November 2026) tested whether stocking by the ingredient planning readings of Section
+4.10.1 beats the single policy. It covered 246 medicine ingredients, January 2022 to September 2026, with monthly
+review, a 14-day lead time, first-expiry-first-out issue, expiry, and lost sales when stock ran out. The segment policy
+stocked routine demand only and supplied large orders to order. It kept a 95% safety stock for smooth and erratic
+ingredients, none for intermittent and lumpy ones, and no stock for rarely sold ones. At a 12-month shelf life it held
+61% less stock (₱5.0M against ₱12.6M) and expired less (4.1% against 7.8% of stock received). It **failed** the
+service rule: routine fill fell from 87.0% to 68.5%, against a limit of 2 points. A post-hoc split places most of the
+loss in intermittent and lumpy ingredients (52% fill against 85%), where the safety stock had been removed. The single
+policy therefore remains the reference. A hybrid that keeps that safety stock needs its own pre-registered test.
+
+The same replay gives the first calculated expiry exposure. With 6, 12, 18, 24 and 36 months of shelf life on receipt,
+the single policy would have expired 18.6%, 7.8%, 4.7%, 2.7% and 1.4% of the stock it received (about ₱3.6M a year
+at sales value at 12 months). Only 47% of large-order value could have been served from its stock. This supports
+planning for large orders through a financial readiness reserve rather than standing stock.
+
+With the billing units adopted in decisions 023 and 025, 58.3% of the September 2026 prescription value can be stated in
+pieces or boxes on an approved or accepted basis. Examples are about 1,406 vials of rabies vaccine and 3,296 vials of
+ceftriaxone 1 g. These are working conversions through each ingredient's dominant product, not purchase quantities.
+One conversion (co-amoxiclav 500/125 mg, ₱886 per piece) is implausible and is flagged for review. All results are
+simulations on recorded sales under assumed lead time and shelf life, since no stock or lot records exist.
+
+A second pre-registered replay, designed after the first failed and therefore exploratory, tested two further
+challengers on the same months. A routine-stock policy kept a buffer for every ingredient but bought large orders to
+order. It served 76.1% of routine demand with 47% less stock, and failed the service rule. Stock held for large orders
+had also protected routine service while sales grew in 2025–2026. An XGBoost model predicting each ingredient's 95%
+demand level (trained across all ingredients and retrained each year on past data only) was well calibrated (94.4%
+coverage) and served 88.3% of routine demand. It needed ₱14.9M of stock and expired 14.8% of stock received, so it failed
+its stock and expiry rules. Across the five policies tested, more service always cost more stock and more expiry:
+
+| Policy (12-month shelf life) | Routine demand served | Average stock | Expired |
+|---|---|---|---|
+| Segment readings | 68.5% | ₱5.0M | 4.1% |
+| Routine stock only | 76.1% | ₱6.7M | 7.4% |
+| Two months of cover | 80.8% | ₱8.1M | 5.1% |
+| **Single policy (reference)** | **87.0%** | **₱12.6M** | **7.8%** |
+| XGBoost 95% buffer | 88.3% | ₱14.9M | 14.8% |
+
+No challenger beat the single policy on all three, so it remains the reference. The table gives the planner the
+trade-off to choose from; it does not choose for them. A reserve of cash or supplier credit set to the 90th percentile
+of the previous 24 months' large-order totals would have covered 78.4% of months.
+
+---
+
+*Addition to Chapter 5 (Limitations), replacing Limitation 8 in Section 4.8:*
+
+8. **Prescriptive outputs rest on assumed costs and lead times.** Stock levels are derived from tested forecasts and
+   error distributions, but supplier lead time, holding cost and ordering cost are researcher assumptions. Order
+   frequency was not robust to these assumptions, and lead time changed the recommended stock by up to 68%. Purchase
+   quantities require stock-on-hand records and verified pack units.
 
 # Chapter 5. Limitations
 
@@ -444,17 +887,44 @@ to a small routine base.
    sales after September 2026 were available, so prospective accuracy is unmeasured.
 2. **Accuracy target not reached.** No forecast reached the 10–15% error target. The ceiling is structural: erratic
    institutional orders dominate revenue, and the client could not share its order and tender pipeline because it is
-   commercially sensitive.
+   commercially sensitive. Six later methods, including Prophet with external signals and a growth correction, also
+   failed (Section 4.3.1). Quarterly ranges are the one passed forecast output.
 3. **Pesos, not medicine units.** Recorded quantities exist but their pack and unit meaning is unverified; unit forecasts
-   were 18% less accurate than peso forecasts. Results are not purchase quantities.
-4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded, and only 18.1% of net sales
-   carries a confirmed delivery territory, which limits regional and disease-signal analysis.
-5. **External signals.** Disease incidence (DII) and rainfall severity (RSI) showed no significant association with
-   detrended monthly sales; DOH territory mappings remain pending approval.
-6. **Family mapping not expert-validated.** The mapping passed a statistical null test and an AI-assisted review, but
-   confirmation by the client's catalog owner and generic-name linkage remain outstanding.
-7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
-   current batch upload process does not provide.
+   were 18% less accurate than peso forecasts. Billed units in the standardized catalog are estimated from price and
+   await client confirmation. Results are not purchase quantities.
+4. **Incomplete coverage.** Contract sales (₱118.3M) are additional sales, confirmed by the client on 21 November 2026, but
+   are covered by a non-disclosure agreement, so they are excluded from all analysis. Itemized coverage is therefore
+   permanently about half of stated sales in 2024–2025. A province is known for
+   93.6% of eligible itemized sales after decisions 021–022. The office, PPE, supplies and pharmacy lines keep no stated
+   place; a product-mix estimate (office accounts closest to Batangas, the others to Quezon) rests on weak evidence and
+   is not used in province results. The sales records carry no award or tender date, so large orders can be listed by
+   delivery month, buyer type and value only.
+5. **External signals.** Rainfall and temperature precede disease (Section 4.11.5), but disease does not move sales:
+   the territory-matched Quezon test (80% of sales, 100 months) found no supported link (largest ρ +0.10 after Holm
+   correction, all p ≥ 0.73). Disease and weather therefore inform planning, not forecasts (decision 017).
+6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
+   AI-assisted review, and 74.7% of sales now carries a standardized generic name, verified on 20 November 2026; 933
+   labels have no identified generic.
+7. **No data after September 2026.** September 2026 is the last month the client can provide, so no method can be tested
+   on unseen months and the day-20 estimate can only be shown as a replay of past months, not used live.
+
+## Recommended planning decisions
+
+The evidence supports five decisions for an institutional distributor of this kind, none of which authorizes procurement:
+
+1. **Monthly baseline.** Use the six-month mean as the monthly reference and treat it as a floor: it ran 20–25% below
+   actual sales during growth (Section 4.3.1).
+2. **Budgets as ranges.** Present quarterly budgets as the 80% range, the one forecast output that passed, and finance to
+   its upper end.
+3. **Readiness for large orders.** Size working capital, supplier credit and delivery capacity to the large-order range
+   (Sections 4.4.1–4.4.2) rather than forecasting the orders or pre-stocking specific products.
+4. **Pesos before units.** Plan in pesos; unit estimates are price-based and far less accurate. Apply reorder rules only to
+   the small steady base and order the rest on demand (Section 4.9).
+5. **Weather and disease as early warning.** Use rainfall and disease alerts for readiness, not order quantities
+   (decision 017).
+
+The single change that would most improve planning is dated advance information on large orders (order or award date,
+buyer type, value and delivery months, with coded buyers). Every test locates the remaining error there.
 
 None of the results authorizes procurement or replaces business judgment.
 

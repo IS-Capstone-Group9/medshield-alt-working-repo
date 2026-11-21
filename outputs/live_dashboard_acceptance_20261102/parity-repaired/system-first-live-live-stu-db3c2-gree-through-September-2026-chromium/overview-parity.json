@@ -1,0 +1,14 @@
+{
+  "source": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "version": 0,
+  "scope": "2017-01-01/2026-09-30",
+  "calendar_slots": 117,
+  "observed": 107,
+  "total_net": 638015351.53,
+  "api_chart_table_csv": true,
+  "download": {
+    "filename": "medshield-trend-All.csv",
+    "bytes": 94440,
+    "sha256": "58b741c085ad83d3384e65baac440986ee14f4001819e9e756ec5ad11484577c"
+  }
+}

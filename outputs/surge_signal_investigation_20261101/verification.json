@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "independent_checks": 22623,
+  "tolerance_php": ".000001",
+  "scope": "Code/input hashes;separate exported arithmetic;product/channel/joint cross-reconciliation;daily/count controls against frozen source",
+  "limitation": "Does not independently reparse raw source or attest warehouse/custody;not a causal or prospective check"
+}

@@ -52,12 +52,13 @@ test('authenticated live benchmark is truthful while publication remains unavail
     await writeFile(path.join(evidenceDirectory, 'live-readiness-diagnostic.json'), JSON.stringify(diagnostic, null, 2))
     throw error
   }
-  await page.evaluate(() => (window as any).showPage('forecast'))
+  // Open Forecast the way a user does; the nav click starts the page's data loaders.
+  await page.locator('[data-dashboard-page="forecast"]').click()
   await page.getByRole('group', {name:'Buyer scope'}).getByRole('checkbox', {name:'All', exact:true}).check()
   await expect(page.locator('#forecastStatus')).toContainText('unpublished', { timeout: 60000 })
   await expect(page.locator('#forecastSource')).toContainText('unverified')
   await expect(page.locator('#forecastBenchmarkTable tbody tr')).toHaveCount(4)
   await expect(page.locator('#forecastBenchmarkTable')).not.toContainText('Prophet')
-  await expect(page.locator('#forecastWindow')).toContainText('2025-12')
+  await expect(page.locator('#forecastWindow')).toContainText('last actual 2026-09') // sales data ends September 2026 (no Oct–Dec exports)
   await page.screenshot({ path: path.join(evidenceDirectory, 'live-forecast.png'), fullPage: true })
 })

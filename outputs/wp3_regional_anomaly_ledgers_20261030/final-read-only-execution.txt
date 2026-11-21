@@ -1,0 +1,8 @@
+READ_ONLY_PHASE: validate_current_regional_source
+READ_ONLY_PHASE: current_source_validated
+READ_ONLY_PHASE: received_2020-01
+READ_ONLY_PHASE: received_2020-10
+READ_ONLY_PHASE: received_2021-10
+READ_ONLY_PHASE: received_2023-05
+READ_ONLY_PHASE: received_2026-06
+{"status":"PASS_READ_ONLY_GOLD_REGIONAL_ANOMALY_LEDGERS","months":5,"records":863,"warehouse_writes":0}

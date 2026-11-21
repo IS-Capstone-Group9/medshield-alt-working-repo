@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-11-05T07:15:47.089Z",
+  "runs": [
+    {
+      "name": "product-diagnosis",
+      "exit_code": 0,
+      "elapsed_ms": 107351,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "outputs/operational_steps_20261105/source-probe.cjs"
+      ]
+    }
+  ],
+  "status": "DIAGNOSIS_CAPTURED",
+  "finished_at": "2026-11-05T07:17:40.392Z"
+}

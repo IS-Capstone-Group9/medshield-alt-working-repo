@@ -20,16 +20,17 @@ for (const width of [390, 1440]) {
       const guide = page.locator(`#${id} > [data-analytics-reading]`)
       await expect(guide).toBeVisible()
       await expect(guide.locator('h2')).not.toBeEmpty()
-      for (const label of ['Evidence type:', 'Use this page to:', 'Limit:', 'Where to check:']) {
+      for (const label of ['Evidence type:', 'Use this page to:', 'Where to check:']) {
         await expect(guide).toContainText(label)
       }
+      await expect(guide.locator('.analytics-reading-guide__limit strong')).not.toHaveText('Limit:')
       const box = await guide.boundingBox()
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
     }
-    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Past error shows how forecasts did on months already checked')
+    await expect(page.locator('[data-analytics-reading="forecast"]')).toContainText('Past accuracy does not guarantee future accuracy')
     await expect(page.locator('[data-analytics-reading="inventory"]')).toContainText('not an approved purchase')
-    await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('not verified disease risk')
+    await expect(page.locator('[data-analytics-reading="territory"]')).toContainText('do not measure disease risk')
     await expect(page.locator('#externalRegressionDetails > summary')).toBeAttached()
     await expect(page.locator('#externalRegressionDetails > [data-analytics-reading="external"]')).toContainText('reviewed joins and issue-time data vintages')
     await page.evaluate(() => {
@@ -67,6 +68,10 @@ test.beforeEach(async ({ page }) => {
   }, { script, markup, installer: installDashboardFilterPanel.toString(), sourcePage:markup.DATABRICKS_SOURCE_PAGE, readingInstaller: installAnalyticsReadingGuide.toString() })
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
   await page.evaluate(script => new Function(script)(), getExecutableDashboardScript())
+  // The Overview keeps filters behind one Filters button; open it so the shared controls can be exercised.
+  const filters = page.locator('#overviewFiltersButton')
+  await filters.waitFor({ state: 'attached', timeout: 10000 })
+  if (await filters.getAttribute('aria-expanded') === 'false') await filters.click()
 })
 
 test('filters belong above dashboard content and retain period and navigation behavior', async ({ page },testInfo) => {
@@ -81,8 +86,9 @@ test('filters belong above dashboard content and retain period and navigation be
   })
   await expect(page.locator('.topbar select')).toHaveCount(0)
   await expect(page.locator('.content > #filterBar')).toBeVisible()
-  // The topbar shows the page title, so this heading is for assistive technology and precedes the filters in reading order.
-  await expect(page.locator('.content > #overviewWelcomeHeading + #filterBar')).toHaveCount(1)
+  // The Overview header (title, active scope, Filters button) precedes the filters in reading order.
+  await expect(page.locator('.content > #overviewPageHeader + #filterBar')).toHaveCount(1)
+  await expect(page.locator('#overviewPageHeader #overviewWelcomeHeading')).toHaveCount(1)
   await expect(page.getByRole('region', { name: 'Analysis filters' })).toBeVisible()
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await expect(page.locator('#customDateStart')).toBeVisible()
@@ -118,7 +124,6 @@ test('overview calendar and trend retain observed values, negative sales and mis
     app.buildCharts()
     app.buildCharts()
   })
-  await page.locator('#overviewSalesDetails > summary').click()
   await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-01: ₱100 observed net sales"]')).toBeVisible()
   await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
   await expect(page.locator('#overviewCalendarMethod')).toContainText('All Time')
@@ -126,15 +131,16 @@ test('overview calendar and trend retain observed values, negative sales and mis
   await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-02: ₱0 observed net sales"]')).toBeVisible()
   await page.locator('#overviewSalesCalendar button[aria-label^="2025-03:"]').click()
   await expect(page.locator('#overviewCalendarValue')).toContainText('-₱20')
-  await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-05: No observation in selected scope"]')).toBeVisible()
+  await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-05: Outside the selected period"]')).toBeVisible()
   const values = await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('overviewBaselineChart')).data.datasets.map((d:any)=>d.data.filter((value:number|null)=>value!==null)))
   expect(values).toEqual([[100,0,-20,50],[20,0,-5]])
   expect(errors).toEqual([])
-  await page.locator('#overviewAnalyticalViews').screenshot({ path: testInfo.outputPath('overview-analytics.png') })
+  await page.locator('#overviewCalendarCard').screenshot({ path: testInfo.outputPath('overview-analytics.png') })
 })
 
 test('filter card fits a narrow screen including custom dates', async ({ page },testInfo) => {
   await page.setViewportSize({ width: 375, height: 900 })
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toHaveAttribute('aria-expanded', 'true')
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await page.evaluate(() => {
     const app = window as any
@@ -214,7 +220,7 @@ test('all recorded dates and monthly/yearly grouping remain independent of data 
       const chart=await page.evaluate(()=>{const c=(window as any).Chart.getChart(document.getElementById('overviewBaselineChart'));return {labels:c.data.labels,total:c.data.datasets[0].data.reduce((a:number,b:number|null)=>a+(b??0),0)}})
       expect(chart.total).toBe(5610)
       expect(chart.labels).toHaveLength(grain==='monthly'?33:3)
-      await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('33/33')
+      await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('33 of 33')
       await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
       await expect(page.locator('#descriptivePeriodSelect option[value="all"]')).not.toContainText('Yearly')
     }

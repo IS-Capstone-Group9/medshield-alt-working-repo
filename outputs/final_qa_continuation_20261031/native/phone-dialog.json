@@ -1,0 +1,18 @@
+{
+  "focused": "Got it",
+  "height": 327.9259338378906,
+  "labelledby": "dashboardHelpTitle",
+  "modal": "true",
+  "viewport": {
+    "height": 845,
+    "width": 391
+  },
+  "width": 331.72222900390625,
+  "x": 18.425926208496097,
+  "y": 258.5555725097656,
+  "tabContained": true,
+  "escapeClosed": true,
+  "focusReturned": false,
+  "focusReturnedToMenu": true,
+  "focusExpectation": "Escape also closes the mobile drawer; focus returns to its available menu toggle rather than the inert help opener."
+}

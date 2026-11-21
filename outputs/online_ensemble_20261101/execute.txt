@@ -1,0 +1,1 @@
+{"points": 210, "selection": {"selected_model": "mean_6", "best_development_baseline": "mean_6", "candidate_passes_guard": false, "below10_with_guard": false, "below5_with_guard": false, "stage": "development", "audit_used": false, "publication_approved": false}, "failed": 0}

@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-11-05T10:10:31.865Z",
+  "reads": [
+    {
+      "label": "regional",
+      "route": "regional-php-research",
+      "status": 200,
+      "elapsed_ms": 9592
+    },
+    {
+      "label": "abc",
+      "route": "abc-research",
+      "status": 200,
+      "elapsed_ms": 12760
+    },
+    {
+      "label": "unit",
+      "route": "unit-baseline-research",
+      "status": 200,
+      "elapsed_ms": 6708
+    }
+  ],
+  "status": "PASS_FRESH_DATA_MODEL_CAPTURE",
+  "stop_exit": 0,
+  "remove_exit": 0,
+  "finished_at": "2026-11-05T10:11:13.891Z"
+}

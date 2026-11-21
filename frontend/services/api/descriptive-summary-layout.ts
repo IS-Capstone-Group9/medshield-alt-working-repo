@@ -7,8 +7,7 @@
  */
 const PAGES = ['#page-overview', '#page-revenue', '#page-products', '#page-territory', '#page-weather-validation', '#page-forecast']
 const CARDS = '[data-runtime-panel], #confirmedAreaReview'
-// Owned elsewhere (the page summary card copies these lines) or long by nature: always detail.
-const ALWAYS_DETAIL = '#areaReviewAllocation, #areaReviewTakeaway, section[aria-labelledby="areaReviewActionsHeading"]'
+const ALWAYS_DETAIL = 'section[aria-labelledby="areaReviewActionsHeading"]'
 // Area Prioritization's own compact disclosures stay where they are (their toggles are used directly).
 const KEEP_IN_PLACE = '#confirmedAreaReview > details'
 const TABLE_REGION = '.table-responsive-wrap, [class$="-scroll"], [class*="-scroll "], .area-review-scroll'
@@ -51,7 +50,7 @@ const STYLE = `.summary-layout-details{margin:var(--space-3,12px) 0 0;border-top
 
 export function installDescriptiveSummaryLayout(root: HTMLElement) {
   const style = document.createElement('style'); style.textContent = STYLE; root.append(style)
-  // The page summary card answers the page's question, so it leads the page (as on Overview); later renders insert above it.
+  // Keep Help and exports reachable if a late Products render adds a new result.
   const leadSummary = () => { const page = root.querySelector('#page-products'), hub = page?.querySelector(':scope > .analytics-output-hub')
     if (page && hub && page.firstElementChild !== hub) page.prepend(hub) }
   const scan = () => { PAGES.forEach(sel => root.querySelectorAll<HTMLElement>(`${sel} ${CARDS}`).forEach(applySummaryLayout)); leadSummary() }

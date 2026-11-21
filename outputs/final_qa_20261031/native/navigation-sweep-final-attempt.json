@@ -1,0 +1,158 @@
+{
+  "status": "interrupted",
+  "reason": "CDP evaluation timeout after viewport change; tablet first route did not activate. Not counted as final navigation acceptance.",
+  "observations": [
+    {
+      "size": "desktop",
+      "page": "Overview",
+      "active": "page-overview",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Overview",
+      "heading": "Recorded sales overview",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Sales Diagnostics",
+      "active": "page-revenue",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Sales Diagnostics",
+      "heading": "Sales Diagnostics",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [
+        "Loading product-level quantities…"
+      ],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Product Prioritization",
+      "active": "page-products",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Product Prioritization",
+      "heading": "Product Prioritization",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [
+        "Product financial evidence is loading or unavailable.",
+        "Product data is loading or unavailable.",
+        "Loading source-matched ABC research…"
+      ],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Area Prioritization",
+      "active": "page-territory",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Area Prioritization",
+      "heading": "Area Prioritization",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [
+        "Loading confirmed area source…",
+        "Loading buyer-sector analysis…",
+        "Loading buyer-sector analysis…",
+        "Loading buyer-sector analysis…"
+      ],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Forecast Modeling",
+      "active": "page-forecast",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Forecast Modeling",
+      "heading": "Forecast Modeling",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [
+        "Loading current-source research…",
+        "Loading current-source research…",
+        "Loading source-matched tournament research…",
+        "Loading source-matched regional PHP research…",
+        "Loading source-matched unit research…",
+        "Loading source-backed forecast evidence…",
+        "Loading stored research evidence from Databricks Gold…",
+        "Loading matched sales and external evidence…"
+      ],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Prescriptive Planning",
+      "active": "page-inventory",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Prescriptive Planning",
+      "heading": "Prescriptive Planning",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Data Source",
+      "active": "page-data",
+      "clientWidth": 1440,
+      "documentScrollWidth": 1440,
+      "focus": "Data Source",
+      "heading": "Databricks Source",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "View Sales Data",
+      "active": "page-sales-data",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "View Sales Data",
+      "heading": "View Sales Data",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [
+        "Loading selected transaction evidence…"
+      ],
+      "width": 1440
+    },
+    {
+      "size": "desktop",
+      "page": "Weather API Validation",
+      "active": "page-weather-validation",
+      "clientWidth": 1419,
+      "documentScrollWidth": 1419,
+      "focus": "Weather API Validation",
+      "heading": "Weather API Validation",
+      "height": 900,
+      "inert": null,
+      "loadingStatuses": [],
+      "width": 1440
+    },
+    {
+      "size": "tablet",
+      "page": "Overview",
+      "active": "page-weather-validation",
+      "clientWidth": 749,
+      "documentScrollWidth": 749,
+      "focus": null,
+      "heading": "Weather API Validation",
+      "height": 1024,
+      "inert": "",
+      "loadingStatuses": [],
+      "width": 770
+    }
+  ]
+}

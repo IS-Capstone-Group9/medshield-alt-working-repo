@@ -1,0 +1,698 @@
+{
+  "audit_label": "post_inspection_retrospective_exploration_not_untouched_holdout",
+  "cases": [
+    {
+      "lead_months": 1,
+      "origin_period": "2023-02",
+      "stage": "development",
+      "target_period": "2023-03"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2022-12",
+      "stage": "development",
+      "target_period": "2023-03"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-03",
+      "stage": "development",
+      "target_period": "2023-04"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-01",
+      "stage": "development",
+      "target_period": "2023-04"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-04",
+      "stage": "development",
+      "target_period": "2023-05"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-02",
+      "stage": "development",
+      "target_period": "2023-05"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-05",
+      "stage": "development",
+      "target_period": "2023-06"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-03",
+      "stage": "development",
+      "target_period": "2023-06"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-06",
+      "stage": "development",
+      "target_period": "2023-07"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-04",
+      "stage": "development",
+      "target_period": "2023-07"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-07",
+      "stage": "development",
+      "target_period": "2023-08"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-05",
+      "stage": "development",
+      "target_period": "2023-08"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-08",
+      "stage": "development",
+      "target_period": "2023-09"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-06",
+      "stage": "development",
+      "target_period": "2023-09"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-09",
+      "stage": "development",
+      "target_period": "2023-10"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-07",
+      "stage": "development",
+      "target_period": "2023-10"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-10",
+      "stage": "development",
+      "target_period": "2023-11"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-08",
+      "stage": "development",
+      "target_period": "2023-11"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-11",
+      "stage": "development",
+      "target_period": "2023-12"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-09",
+      "stage": "development",
+      "target_period": "2023-12"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2023-12",
+      "stage": "development",
+      "target_period": "2024-01"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-10",
+      "stage": "development",
+      "target_period": "2024-01"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-01",
+      "stage": "development",
+      "target_period": "2024-02"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-11",
+      "stage": "development",
+      "target_period": "2024-02"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-02",
+      "stage": "development",
+      "target_period": "2024-03"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2023-12",
+      "stage": "development",
+      "target_period": "2024-03"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-03",
+      "stage": "development",
+      "target_period": "2024-04"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-01",
+      "stage": "development",
+      "target_period": "2024-04"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-04",
+      "stage": "development",
+      "target_period": "2024-05"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-02",
+      "stage": "development",
+      "target_period": "2024-05"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-05",
+      "stage": "development",
+      "target_period": "2024-06"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-03",
+      "stage": "development",
+      "target_period": "2024-06"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-06",
+      "stage": "development",
+      "target_period": "2024-07"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-04",
+      "stage": "development",
+      "target_period": "2024-07"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-07",
+      "stage": "development",
+      "target_period": "2024-08"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-05",
+      "stage": "development",
+      "target_period": "2024-08"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-08",
+      "stage": "development",
+      "target_period": "2024-09"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-06",
+      "stage": "development",
+      "target_period": "2024-09"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-09",
+      "stage": "development",
+      "target_period": "2024-10"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-07",
+      "stage": "development",
+      "target_period": "2024-10"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2024-12",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-01"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-10",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-01"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-01",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-02"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-11",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-02"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-02",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-03"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2024-12",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-03"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-03",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-04"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-01",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-04"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-04",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-05"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-02",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-05"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-05",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-06"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-03",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-06"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-06",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-07"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-04",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-07"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-07",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-08"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-05",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-08"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-08",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-09"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-06",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-09"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-09",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-10"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-07",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-10"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-10",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-11"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-08",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-11"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-11",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-12"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-09",
+      "stage": "retrospective_audit_2025",
+      "target_period": "2025-12"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2025-12",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-01"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-10",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-01"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-01",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-02"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-11",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-02"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-02",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-03"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2025-12",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-03"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-03",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-04"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2026-01",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-04"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-04",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-05"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2026-02",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-05"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-05",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-06"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2026-03",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-06"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-06",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-07"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2026-04",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-07"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-07",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-08"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2026-05",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-08"
+    },
+    {
+      "lead_months": 1,
+      "origin_period": "2026-08",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-09"
+    },
+    {
+      "lead_months": 3,
+      "origin_period": "2026-06",
+      "stage": "retrospective_extension_2026",
+      "target_period": "2026-09"
+    }
+  ],
+  "configurations": [
+    {
+      "model_id": "last_value"
+    },
+    {
+      "model_id": "seasonal_naive"
+    },
+    {
+      "model_id": "mean_3",
+      "window": 3
+    },
+    {
+      "model_id": "mean_6",
+      "window": 6
+    },
+    {
+      "damped": false,
+      "family": "ets",
+      "model_id": "ets_none"
+    },
+    {
+      "damped": true,
+      "family": "ets",
+      "model_id": "ets_damped"
+    },
+    {
+      "changepoint_prior_scale": 0.01,
+      "family": "prophet",
+      "model_id": "prophet_cp0.01_sp0.1",
+      "seasonality_prior_scale": 0.1
+    },
+    {
+      "changepoint_prior_scale": 0.01,
+      "family": "prophet",
+      "model_id": "prophet_cp0.01_sp1.0",
+      "seasonality_prior_scale": 1.0
+    },
+    {
+      "changepoint_prior_scale": 0.01,
+      "family": "prophet",
+      "model_id": "prophet_cp0.01_sp10.0",
+      "seasonality_prior_scale": 10.0
+    },
+    {
+      "changepoint_prior_scale": 0.05,
+      "family": "prophet",
+      "model_id": "prophet_cp0.05_sp0.1",
+      "seasonality_prior_scale": 0.1
+    },
+    {
+      "changepoint_prior_scale": 0.05,
+      "family": "prophet",
+      "model_id": "prophet_cp0.05_sp1.0",
+      "seasonality_prior_scale": 1.0
+    },
+    {
+      "changepoint_prior_scale": 0.05,
+      "family": "prophet",
+      "model_id": "prophet_cp0.05_sp10.0",
+      "seasonality_prior_scale": 10.0
+    },
+    {
+      "changepoint_prior_scale": 0.1,
+      "family": "prophet",
+      "model_id": "prophet_cp0.1_sp0.1",
+      "seasonality_prior_scale": 0.1
+    },
+    {
+      "changepoint_prior_scale": 0.1,
+      "family": "prophet",
+      "model_id": "prophet_cp0.1_sp1.0",
+      "seasonality_prior_scale": 1.0
+    },
+    {
+      "changepoint_prior_scale": 0.1,
+      "family": "prophet",
+      "model_id": "prophet_cp0.1_sp10.0",
+      "seasonality_prior_scale": 10.0
+    },
+    {
+      "family": "sarima",
+      "maxiter": 200,
+      "model_id": "sarima_ar_seasonal",
+      "order": [
+        1,
+        0,
+        0
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        12
+      ],
+      "trend": "c"
+    },
+    {
+      "family": "sarima",
+      "maxiter": 200,
+      "model_id": "sarima_airline",
+      "order": [
+        0,
+        1,
+        1
+      ],
+      "seasonal_order": [
+        0,
+        1,
+        1,
+        12
+      ],
+      "trend": "n"
+    },
+    {
+      "alpha": 1,
+      "family": "ridge",
+      "minimum_examples": 12,
+      "model_id": "ridge_direct_a1",
+      "strategy": "direct"
+    },
+    {
+      "alpha": 10,
+      "family": "ridge",
+      "minimum_examples": 12,
+      "model_id": "ridge_direct_a10",
+      "strategy": "direct"
+    },
+    {
+      "alpha": 1,
+      "family": "ridge",
+      "minimum_examples": 12,
+      "model_id": "ridge_recursive_a1",
+      "strategy": "recursive"
+    },
+    {
+      "alpha": 10,
+      "family": "ridge",
+      "minimum_examples": 12,
+      "model_id": "ridge_recursive_a10",
+      "strategy": "recursive"
+    }
+  ],
+  "diagnostic_input_sha256": "a5129b09e756352a4d3780374d619d99e8fb85541e41e12e5587b82d8e684f12",
+  "existing_adapter_code_hashes": {
+    "contracts.py": "a6ece04850ba397a84c72309043c9ab6c83c3ee7a4fc1fe4b63f1b82b8b86d3a",
+    "engine.py": "cdc5a39363c69f500897e849f2c37ab42c401ed789b6890e6abab808cbbee4c8",
+    "metrics.py": "55275efa563c694acd6ac518532acdc4f2c294765e94fd024d24a5c75ceb7115",
+    "models.py": "2b2b6495e3ff54b7613800fded65832efc46fc1018ad2fe09f678baf857c4ac9",
+    "original_research.py": "fdc0e6dada1a51bf4dce48200c13b6a3fd294fc27b1e675ac8b30c40097dc131"
+  },
+  "financial_release_approved": false,
+  "future_acceptance": "Requires genuinely later source observations and a frozen prospective decision, not these inspected audits.",
+  "horizons": [
+    1,
+    3
+  ],
+  "leakage_policy": "Only months <= origin reach models; learned preprocessing is origin-local; no full-history STL/external features.",
+  "minimum_contiguous_training_months": 36,
+  "missing_policy": "No filling; reject noncontiguous origin training or absent targets.",
+  "models_fitted": 0,
+  "operational_publication_approved": false,
+  "primary_horizon": 1,
+  "refresh_policy": "expanding_history_refit_each_origin_month",
+  "schema_version": "original_itemized_rolling_refresh_exploration_v1",
+  "seed": 20260927,
+  "selection": {
+    "baseline": "Best development lead-1 WAPE among four benchmarks, complete at both leads.",
+    "challenger": "At least 5% relative lead-1 WAPE gain; absolute normalized bias <=10%; lead-1 MAE/RMSE <=1.1x benchmark; lead-3 WAPE/MAE <=1.1x benchmark.",
+    "development_actual_cutoff": "2024-10",
+    "fallback": "Retain benchmark as research reference if no challenger qualifies.",
+    "frozen_before_audits": true,
+    "no_pooled_horizon_ranking": true
+  },
+  "source_identity": {
+    "batch_id": "original_fd95b9e3abab028c8e41",
+    "complete_company_sales": false,
+    "contracts_excluded": true,
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "delta_version": 0,
+    "financial_release_approved": false,
+    "forecast_approval": false,
+    "live_serving_changed": false,
+    "note": "Original itemized sales \u2014 contract amounts excluded; not complete company sales. Technical candidate; financial publication, units and forecasts retain separate review.",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+    "scope": "original_itemized_sales_contracts_excluded",
+    "source_keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "source_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "unit_approval": false
+  },
+  "source_sha256": "9cb44b4b031f172844f616c55b37df9ebb9851df1c6a5060370e8b2842956da0",
+  "status": "PREPARED_NOT_EXECUTED",
+  "target": {
+    "buyers": "all",
+    "grain": "month",
+    "name": "net_sales",
+    "scope": "original_itemized_sales_contracts_excluded_not_complete_company",
+    "unit": "PHP"
+  },
+  "training_start": "2020-01",
+  "uncertainty": "Unavailable pending sufficient lead-specific out-of-fold evidence; no unsupported intervals."
+}

@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-11-02T15:02:37.925941+08:00",
+  "commands": [
+    {
+      "cwd": "backend",
+      "command": "node --import tsx --test tests/financialScope.test.ts tests/historical-comparison.test.ts tests/areaPriorityReview.test.ts tests/descriptive-metrics.test.ts tests/descriptive-null-contract.test.ts",
+      "initial": {
+        "pass": 15,
+        "fail": 2,
+        "reason": "sandbox localhost fetch"
+      },
+      "recovered": {
+        "exit_code": 0,
+        "pass": 17,
+        "fail": 0
+      },
+      "log": "integration/backend-contracts.log"
+    },
+    {
+      "cwd": "frontend",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/analytics-output-hub.spec.ts e2e/overview-analytics-sections.spec.ts --workers=1 --output=../outputs/system_first_20261102/integration/browser-retry",
+      "initial": {
+        "fail": 17,
+        "reason": "sandbox browser executable missing before launch"
+      },
+      "recovered": {
+        "exit_code": 0,
+        "pass": 17,
+        "fail": 0
+      },
+      "log": "integration/browser-retry.log"
+    },
+    {
+      "cwd": "frontend",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit_code": 0,
+      "log": "integration/frontend-types-final.log"
+    },
+    {
+      "cwd": "backend",
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit_code": 0,
+      "log": "integration/backend-types.log"
+    },
+    {
+      "cwd": "frontend",
+      "command": "npm run lint",
+      "exit_code": 0,
+      "log": "integration/frontend-lint.log"
+    },
+    {
+      "cwd": "root",
+      "command": "node frontend/e2e/dashboard-navigation-contracts.cjs",
+      "exit_code": 0,
+      "log": "integration/navigation.log"
+    },
+    {
+      "cwd": "root",
+      "command": "node frontend/e2e/dashboard-runtime-lifecycle.cjs",
+      "exit_code": 0,
+      "log": "integration/lifecycle.log"
+    },
+    {
+      "cwd": "root",
+      "command": "git -c core.whitespace=cr-at-eol diff --check",
+      "exit_code": 0,
+      "result": "Only informational line-ending warnings, no whitespace errors."
+    },
+    {
+      "cwd": "root",
+      "command": "node --import ./backend/node_modules/tsx/dist/loader.mjs outputs/system_first_20261102/integration/live-source-probe.cjs",
+      "exit_code": 1,
+      "result": "NOT_VERIFIED source_contract_or_provider_failure",
+      "log": "integration/live-source-status.json"
+    }
+  ],
+  "scope": "No shared services, build or remote write; browser and HTTP tests isolated; source probe read-only."
+}

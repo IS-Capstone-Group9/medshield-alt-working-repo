@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-05T07:17:39.719Z",
+  "records": [
+    {
+      "route": "sectors",
+      "status": 503,
+      "elapsed_ms": 32357,
+      "timing": "app;dur=32343.743, warehouse;dur=64039.225, queue;dur=112201.258, statements;desc=\"8\", cachehit;desc=\"0\", cachemiss;desc=\"24\", shared;desc=\"0\"",
+      "code": "DATABRICKS_SOURCE_UNAVAILABLE",
+      "error": "Databricks request timed out waiting for capacity."
+    },
+    {
+      "route": "abc-research",
+      "status": 200,
+      "elapsed_ms": 72914,
+      "timing": "app;dur=72867.489, warehouse;dur=74246.712, queue;dur=26973.284, statements;desc=\"8\", cachehit;desc=\"0\", cachemiss;desc=\"0\", shared;desc=\"0\"",
+      "rows": 40
+    }
+  ]
+}

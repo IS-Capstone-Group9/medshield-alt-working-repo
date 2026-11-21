@@ -1,0 +1,70 @@
+{
+  "status": "PASS_ISOLATED_CODE_ROLLBACK_REAPPLY",
+  "checked_at": "2026-10-30T17:51:15.138Z",
+  "observations": [
+    {
+      "phase": "baseline",
+      "actor": "admin",
+      "existing_route_status": 503,
+      "regional_route_status": 404,
+      "server_sha256": "ccba144a867e61ce1f3635c4ca747c2425f3b48a72df17a8b1e0881cb7d47751"
+    },
+    {
+      "phase": "baseline",
+      "actor": "viewer",
+      "existing_route_status": 503,
+      "regional_route_status": 404,
+      "server_sha256": "ccba144a867e61ce1f3635c4ca747c2425f3b48a72df17a8b1e0881cb7d47751"
+    },
+    {
+      "phase": "upgrade",
+      "actor": "admin",
+      "existing_route_status": 503,
+      "regional_route_status": 503,
+      "server_sha256": "86cd61c3b5dff1cabdb161d3a9c26f6b2091eda289f7b23bb3c62b244acd32bb"
+    },
+    {
+      "phase": "upgrade",
+      "actor": "viewer",
+      "existing_route_status": 503,
+      "regional_route_status": 503,
+      "server_sha256": "86cd61c3b5dff1cabdb161d3a9c26f6b2091eda289f7b23bb3c62b244acd32bb"
+    },
+    {
+      "phase": "rollback",
+      "actor": "admin",
+      "existing_route_status": 503,
+      "regional_route_status": 404,
+      "server_sha256": "ccba144a867e61ce1f3635c4ca747c2425f3b48a72df17a8b1e0881cb7d47751"
+    },
+    {
+      "phase": "rollback",
+      "actor": "viewer",
+      "existing_route_status": 503,
+      "regional_route_status": 404,
+      "server_sha256": "ccba144a867e61ce1f3635c4ca747c2425f3b48a72df17a8b1e0881cb7d47751"
+    },
+    {
+      "phase": "reapply",
+      "actor": "admin",
+      "existing_route_status": 503,
+      "regional_route_status": 503,
+      "server_sha256": "86cd61c3b5dff1cabdb161d3a9c26f6b2091eda289f7b23bb3c62b244acd32bb"
+    },
+    {
+      "phase": "reapply",
+      "actor": "viewer",
+      "existing_route_status": 503,
+      "regional_route_status": 503,
+      "server_sha256": "86cd61c3b5dff1cabdb161d3a9c26f6b2091eda289f7b23bb3c62b244acd32bb"
+    }
+  ],
+  "baseline_sha256": "ccba144a867e61ce1f3635c4ca747c2425f3b48a72df17a8b1e0881cb7d47751",
+  "current_sha256": "86cd61c3b5dff1cabdb161d3a9c26f6b2091eda289f7b23bb3c62b244acd32bb",
+  "real_external_writes": 0,
+  "scope": "Actual gateway code route rollback in secret-free scratch copy; source, Gold candidates and running user services unchanged",
+  "limits": [
+    "Not a hosted deployment, data/model-pointer rollback or live identity acceptance",
+    "Native frontend rollback is not inferred from backend route rehearsal"
+  ]
+}
