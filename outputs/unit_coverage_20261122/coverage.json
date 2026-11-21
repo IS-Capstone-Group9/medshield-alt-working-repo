@@ -1,0 +1,47 @@
+{
+ "total_itemized_php": 638015351.53,
+ "non_drug": {
+  "value_php": 161617680.69,
+  "share_of_total_pct": 25.3
+ },
+ "drug": {
+  "value_php": 476397670.84,
+  "determined_pct_of_drug": 60.5,
+  "label_years": 4395
+ },
+ "undetermined_by_reason_pct_of_drug": {
+  "no_estimate_row": -0.1,
+  "no_strength": 3.4,
+  "ambiguous_ratio": 36.2
+ },
+ "undetermined_by_reason_label_years": {
+  "no_estimate_row": 60,
+  "no_strength": 193,
+  "ambiguous_ratio": 1780
+ },
+ "top50_generics": {
+  "value_php": 371515343.3,
+  "determined_pct": 58.9
+ },
+ "a_class_labels_80pct_value": {
+  "value_php": 381397422.94,
+  "determined_pct": 61.4,
+  "labels": 308
+ },
+ "by_year_determined_pct_of_drug": {
+  "2017": 51.7,
+  "2018": 58.9,
+  "2019": 57.1,
+  "2020": 47.6,
+  "2021": 50.1,
+  "2022": 48.3,
+  "2023": 59.8,
+  "2024": 64.6,
+  "2025": 58.6,
+  "2026": 78.6
+ },
+ "recoverable_candidates_pct_of_drug": {
+  "ambiguous_within_25pct_of_pack": 4.7,
+  "undetermined_label_years_with_a_determined_year_same_label": 16.8
+ }
+}
