@@ -340,6 +340,17 @@ recorded 54.7% with −46.5% bias, because large orders grew faster still. No ca
 range held two of the three 2026 quarters. A plan made from 2025 history alone would have under-budgeted 2026 by about a
 quarter for routine sales and by nearly half including large orders.
 
+A third pre-registered round (21 November 2026) tried approaches not used before, on the same 33 routine targets. A
+global XGBoost model was trained across all medicine ingredients (about 14,000 ingredient-months, retrained yearly on
+past data only) and its forecasts were summed. A second method used a pattern-specific forecast per ingredient (mean_6
+for smooth and erratic demand, SBA for intermittent and lumpy, none for rare). The third was an equal-weight ensemble of
+mean_6, Theta and the two. All three failed against mean_6 (32.7%): the ensemble scored 35.7% (bias −27.2%), the
+pattern method 38.9% (−31.1%) and the global model 46.2% (−40.8%). The global model was, however, more accurate for
+individual ingredients (85.2% WAPE against 94.1% for each ingredient's own six-month mean). It was trained to minimize
+absolute error, which predicts each ingredient's median. For irregular demand the median sits below the average, so the
+summed forecast fell short of the company total. This round closes the search among sales-only methods: the remaining
+error comes from large orders and growth, which only advance order information can address.
+
 ## 4.4 The source of error: large institutional orders
 
 A decomposition of monthly variance showed that document size, not document count, explains 77% of the variation in

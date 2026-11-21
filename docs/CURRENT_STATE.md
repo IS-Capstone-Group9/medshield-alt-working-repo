@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Accuracy round 3 — 21 November 2026
+
+Pre-registered [round](../outputs/accuracy_round3_20261121/README.md) (`17fcac6`) of approaches not tried before, on the same 33 routine-PHP lead-1 months: an equal-weight ensemble 35.7%, method per ingredient pattern 38.9% and a global XGBoost model across ingredients 46.2% WAPE, against mean_6 at 32.7%. All failed the Bonferroni-adjusted win rule. The global model was more accurate per ingredient (85.2% vs 94.1%), but its median objective under-forecast the summed total (bias −40.8%). The reference and ingredient baseline reproduce from separate code. mean_6 stays the reference; paper §4.3.1 is updated. The search among sales-only methods is closed; only advance order data can address large orders and growth.
+
 ## SO4 second test: routine-stock policy and XGBoost buffer — 21 November 2026
 
 Sequential pre-registered [replay](../outputs/so4_hybrid_xgb_20261121/README.md) (`6897be1`, exploratory; designed after the first SO4 test failed). At a 12-month shelf life: the routine-stock policy (buffer for every ingredient, large orders bought to order) served 76.1% of routine demand vs 87.0% for the single policy and **failed** the service rule (stock −47%). An XGBoost 95% quantile buffer (XGBoost 3.4.1, retrained each December on past data) served 88.3%, was calibrated (94.4% coverage) and **failed** on stock (₱14.93M, +19% vs single) and expiry (14.8%). The single policy reproduced the first test exactly; a separately written calculation, including its own stock targets, matches HYBRID to four decimals. The single policy stays the reference; paper §4.11.5 now gives a five-policy stock–service–expiry trade-off table. A 90th-percentile large-order cash reserve covered 78.4% of months (descriptive). The decision brief is updated; Adrian's decision is still unrecorded.

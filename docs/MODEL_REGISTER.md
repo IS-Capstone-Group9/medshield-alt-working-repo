@@ -1,5 +1,13 @@
 # Model register
 
+## Accuracy round 3 — 21 November 2026
+
+Pre-registered (`17fcac6`), company routine PHP, lead 1, 33 test months 2024-01–2026-09; mean_6 32.7% WAPE. Equal-weight
+ensemble (mean_6, Theta, global, pattern) 35.7% (bias −27.2%), method per ingredient pattern (mean_6/SBA/none) 38.9%
+(−31.1%), global XGBoost across ingredients summed 46.2% (−40.8%): all failed. Secondary: the global model's ingredient-level
+WAPE was 85.2% vs 94.1% for per-ingredient mean_6 (median objective; medians do not sum to totals).
+[Evidence](../outputs/accuracy_round3_20261121/README.md).
+
 ## SO4 stock-policy challengers — 21 November 2026
 
 Two pre-registered replays (246 medicine ingredients, Jan 2022–Sep 2026, 14-day lead time, first-expiry-first-out,
