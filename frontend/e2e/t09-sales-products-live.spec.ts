@@ -129,6 +129,7 @@ test('live Product Prioritization category/cohort/table filters and CSV keep ful
   expect(cohortRows[0]['Share of positive amounts (%)']).toBe(fullRows[0]['Share of positive amounts (%)'])
   await expect(page.locator('#productPriorityScope')).toContainText('CEO approval pending')
   // Search changes the table, not the complete cohort and its export.
+  await page.locator('#productLookupDetails > summary').press('Enter')
   await page.locator('#productTableSearch').fill('NO_SUCH_PRODUCT_T09')
   await expect(page.locator('#productTable')).toContainText(/No .*match/i)
   const afterSearch = csvRecords(await downloadRows())

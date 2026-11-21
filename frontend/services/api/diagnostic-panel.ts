@@ -118,7 +118,17 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     coverage.className = 'chart-subtitle'
     const finding = paragraph(describeChange(data.totals)); finding.id = 'diagnosticFinding'
     results.append(coverage, finding)
+    const rows = [...data.contributions[dimension]].sort((a,b) => Math.abs(b.delta ?? 0) - Math.abs(a.delta ?? 0) || a.key.localeCompare(b.key))
+    const chartRows = rows.filter(row => row.delta != null).slice(0, 12)
     if (data.totals.delta !== null) {
+      const added = rows.find(row => row.delta !== null && row.delta > 0)
+      const offset = rows.find(row => row.delta !== null && row.delta < 0)
+      const groupFinding = paragraph([
+        added && `${added.label} had the biggest increase (${money(added.delta)})`,
+        offset && `${offset.label} had the biggest decrease (${money(Math.abs(offset.delta!))})`,
+      ].filter(Boolean).join(', and ') + (added || offset ? '.' : chartRows.length ? 'No groups changed.' : 'No group changes are available.'))
+      groupFinding.id = 'diagnosticGroupFinding'
+      results.append(groupFinding)
       const metrics = document.createElement('div'); metrics.className = 'diagnostic-metrics'
       for (const [label, value] of [['Net sales last year', data.totals.prior], ['Net sales for selected dates', data.totals.current]] as const) {
         const card = document.createElement('div'); card.textContent = label
@@ -151,18 +161,7 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     for (const key of dimensions) { const option = document.createElement('option'); option.value = key; option.textContent = dimensionLabels[key]; option.selected = key === dimension; picker.append(option) }
     picker.onchange = () => { dimension = picker.value as DiagnosticDimension; page = 1; render(); find('diagnosticDimension').focus() }
     label.append(picker); controls.append(label)
-    const rows = [...data.contributions[dimension]].sort((a,b) => Math.abs(b.delta ?? 0) - Math.abs(a.delta ?? 0) || a.key.localeCompare(b.key))
-    const chartRows = rows.filter(row => row.delta != null).slice(0, 12)
-    if (data.totals.delta !== null) {
-      const added = rows.find(row => row.delta !== null && row.delta > 0)
-      const offset = rows.find(row => row.delta !== null && row.delta < 0)
-      const groupFinding = paragraph([
-        added && `${added.label} had the biggest increase (${money(added.delta)})`,
-        offset && `${offset.label} had the biggest decrease (${money(Math.abs(offset.delta!))})`,
-      ].filter(Boolean).join(', and ') + (added || offset ? '.' : chartRows.length ? 'No groups changed.' : 'No group changes are available.'))
-      groupFinding.id = 'diagnosticGroupFinding'
-      results.append(controls, groupFinding)
-    }
+    if (data.totals.delta !== null) results.append(controls)
     if (chartRows.length && data.totals.delta !== null) {
       const chartWrap = document.createElement('div'); chartWrap.className = 'diagnostic-chart'
       chartWrap.style.height = `${Math.min(310, Math.max(145, chartRows.length * 27 + 55))}px`

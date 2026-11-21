@@ -33,11 +33,22 @@ async function reveal(page: Page, id: string) {
 }
 
 test('Products shows top products by area and a searchable catalog review', async ({ page }) => {
+  const optionalReads: string[] = []
+  page.on('request', request => {
+    const pathname = new URL(request.url()).pathname
+    if (request.method() === 'GET' && ['/api/sales/area-products', '/api/sales/catalog-review'].includes(pathname)) optionalReads.push(pathname)
+  })
   await mountDashboardHarness(page, { '/api/sales/area-products': areaProducts, '/api/sales/catalog-review': catalog })
   await openProducts(page)
+  await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
+  // The redesigned page shows these cards in its Sales Review and Breakdowns sections, so they load with the page.
+  await expect(page.locator('#caAreaProducts')).toBeVisible()
+  await expect(page.locator('#caCatalog')).toBeVisible()
   for (const id of ['caAreaProducts', 'caCatalog']) await reveal(page, id)
   await expect(page.locator('#caYear')).toHaveValue('2026')
-  await expect(page.locator('#caAreaSummary')).toHaveText('Government: ₱900 in 2026 (90% of sales). Top product: SYNTHETIC G1 (10%).')
+  // Government is labelled as a buyer group; the compact card opens its chart from one action.
+  await expect(page.locator('#caAreaSummary')).toHaveText('Government (buyer group): ₱900 in 2026 (90% of sales). Top product: SYNTHETIC G1 (10%).')
+  await page.getByRole('button', { name: 'View products by area' }).click()
   await expect(page.locator('#caAreaChart')).toBeVisible()
   await expect(page.locator('#caAreaTable')).toBeHidden()
   await page.locator('#caAreaProductsDetails > summary').click()
@@ -46,6 +57,7 @@ test('Products shows top products by area and a searchable catalog review', asyn
   await page.locator('#caArea').selectOption('QUEZON')
   await expect(page.locator('#caAreaTable tbody tr')).toHaveCount(1)
   await expect(page.locator('#caLabels')).toHaveText('60')
+  expect(optionalReads).toEqual(['/api/sales/area-products', '/api/sales/catalog-review'])
   await expect(page.locator('#caMapped')).toHaveText('5 (25% of sales)')
   // The catalog card shows numbers only; the full list is a download, not a second on-screen table.
   await expect(page.locator('#caCatalogTable')).toHaveCount(0)
@@ -65,6 +77,8 @@ test('catalog and area panels show an unavailable state with no values and fit a
   await openProducts(page)
   for (const id of ['caAreaProducts', 'caCatalog']) await reveal(page, id)
   await expect(page.locator('#caAreaStatus')).toContainText('unavailable')
+  await expect(page.locator('#caAreaChart')).toBeHidden()
+  await expect(page.locator('#caAreaControls')).toBeHidden()
   await expect(page.locator('#caCatalogStatus')).toContainText('unavailable')
   await expect(page.locator('#caLabels')).toHaveText('–')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)

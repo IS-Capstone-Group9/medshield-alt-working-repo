@@ -61,7 +61,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect.poll(() => salesDeepDive.evaluate((section) => section.parentElement?.id)).toBe('page-revenue');
 
     // 2.1 Sales Diagnostics
-    await page.locator('.nav-item', { hasText: 'Sales Diagnostics' }).click();
+    await page.locator('.nav-item', { hasText: 'Sales Analysis' }).click();
     await expect(page.locator('#topbar-title')).toHaveText('Sales Diagnostics');
     await expectOnlyPageActive(page, 'page-revenue');
     await expect(salesDeepDive).toBeVisible();
@@ -74,11 +74,12 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expectChartRendered(page, 'marginChart');
 
     // 2.2 Product Prioritization
-    await page.locator('.nav-item', { hasText: 'Product Prioritization' }).click();
+    await page.locator('.nav-item', { hasText: 'Product Sales' }).click();
     await expect(page.locator('#topbar-title')).toHaveText('Product Prioritization');
     await expectOnlyPageActive(page, 'page-products');
     await expect(salesDeepDive).not.toBeVisible();
     await expect(page.locator('#productBarChart')).toBeVisible();
+    await page.locator('#productLookupDetails > summary').press('Enter');
     await expect(page.locator('#productTable')).toBeVisible();
     await expectChartRendered(page, 'productBarChart');
     const quadrantChart = page.locator('#productBubbleChart');
@@ -89,7 +90,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect(quadrantCard).not.toContainText('Bubble size represents units sold');
 
     // 2.3 Area Prioritization
-    await page.locator('.nav-item', { hasText: 'Area Prioritization' }).click();
+    await page.locator('.nav-item', { hasText: 'Sales by Area' }).click();
     await expect(page.locator('#topbar-title')).toHaveText('Area Prioritization');
     await expectOnlyPageActive(page, 'page-territory');
     await expect(salesDeepDive).not.toBeVisible();
@@ -99,7 +100,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect(page.locator('#sectorStatus')).toContainText('regional groups ranked');
 
     // 2.4 Forecast Modeling
-    await page.locator('.nav-item', { hasText: 'Forecast Modeling' }).click();
+    await page.locator('.nav-item', { hasText: 'Sales Forecasts' }).click();
     await expect(page.locator('#topbar-title')).toHaveText('Forecast Modeling');
     await expectOnlyPageActive(page, 'page-forecast');
     await expect(salesDeepDive).not.toBeVisible();
@@ -108,7 +109,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expectChartRendered(page, 'forecastChart');
 
     // 2.5 Prescriptive Planning
-    await page.locator('.nav-item', { hasText: 'Prescriptive Planning' }).click();
+    await page.locator('.nav-item', { hasText: 'Inventory Planning' }).click();
     await expect(page.locator('#topbar-title')).toHaveText('Prescriptive Planning');
     await expectOnlyPageActive(page, 'page-inventory');
     await expect(salesDeepDive).not.toBeVisible();
@@ -119,7 +120,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect(page.locator('#planExport')).toBeDisabled();
 
     // 2.6 Data Upload
-    await page.locator('.nav-item', { hasText: 'Data Upload' }).click();
+    await page.locator('.nav-item', { hasText: 'Data Sources' }).click();
     await expect(page.locator('#topbar-title')).toHaveText(/Data Upload|Databricks Source/);
     await expectOnlyPageActive(page, 'page-data');
     await expect(salesDeepDive).not.toBeVisible();
@@ -133,7 +134,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
   });
 
   test('2b. Area priority weights stay complementary and update selected-period ranking', async ({ page }) => {
-    await page.locator('.nav-item', { hasText: 'Area Prioritization' }).click();
+    await page.locator('.nav-item', { hasText: 'Sales by Area' }).click();
     await expectOnlyPageActive(page, 'page-territory');
     await expect(page.locator('#sectorStatus')).toContainText('regional groups ranked', { timeout: 20000 });
     await page.locator('#mcdaWeightSalesValue').evaluate((element) => {
@@ -234,7 +235,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
       return chart?.data?.labels?.length ?? 0
     })).toBe(20)
 
-    await page.locator('.nav-item', { hasText: 'Area Prioritization' }).click()
+    await page.locator('.nav-item', { hasText: 'Sales by Area' }).click()
     await expectOnlyPageActive(page, 'page-territory')
     await expect(page.locator('#sectorStatus')).toContainText('regional groups ranked', { timeout: 30000 })
     await page.evaluate(() => (window as any).setDescriptivePeriod('6'));
@@ -249,13 +250,13 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
   test('3b. Extended data pages open and unsupported dark mode is absent', async ({ page }) => {
     const salesDeepDive = page.locator('[data-sales-diagnostics-deep-dive]');
 
-    await page.locator('.nav-item', { hasText: 'View Sales Data' }).click();
+    await page.locator('.nav-item', { hasText: 'Sales Records' }).click();
     await expect(page.locator('#topbar-title')).toHaveText('View Sales Data');
     await expectOnlyPageActive(page, 'page-sales-data');
     await expect(page.locator('#salesDataTable')).toBeVisible();
     await expect(salesDeepDive).not.toBeVisible();
 
-    await page.locator('.nav-item', { hasText: 'Weather API Validation' }).click();
+    await page.locator('.nav-item', { hasText: 'Weather Data Checks' }).click();
     await expectOnlyPageActive(page, 'page-weather-validation');
     await expect(page.locator('#topbar-title')).toHaveText('Weather API Validation');
     await expect(page.locator('#weatherEffectTable')).toBeVisible();
@@ -270,7 +271,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
   });
 
   test('4. Forecast horizon updates actual chart and CSV download', async ({ page }) => {
-    await page.locator('.nav-item', { hasText: 'Forecast Modeling' }).click();
+    await page.locator('.nav-item', { hasText: 'Sales Forecasts' }).click();
     await expectChartRendered(page, 'forecastChart');
     await page.selectOption('#forecastHorizon', '3');
     const currentMonth = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit' }).format(new Date());

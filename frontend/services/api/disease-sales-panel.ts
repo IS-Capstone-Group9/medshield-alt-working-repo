@@ -8,7 +8,6 @@ type DiseaseSales = {source: {regions: string}; window: {correlationFrom: number
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const peso = (v: number | null) => v === null || !Number.isFinite(v) ? 'No sales record' : '₱' + Math.round(v).toLocaleString('en-PH')
 const cat = (s: string) => s.replace(/_/g, ' ').toLowerCase()
-const strength = (r: number | null) => r === null ? 'cannot be measured' : Math.abs(r) < 0.3 ? 'weak' : Math.abs(r) < 0.5 ? 'moderate' : 'strong'
 const STYLE = `.ds-panel{min-width:0}.ds-panel .ds-controls{display:flex;flex-wrap:wrap;gap:var(--space-3,12px);align-items:center;margin:var(--space-2,8px) 0}.ds-panel select{min-height:32px}
   .ds-panel .ds-scroll{overflow:auto;max-width:100%;max-height:360px;margin:var(--space-3,12px) 0}.ds-panel th,.ds-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}
   .ds-panel .ds-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
@@ -19,26 +18,27 @@ export function installDiseaseSalesPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-weather-validation')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card ds-panel'; panel.id = 'dsDiseaseSales'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Do disease outbreaks move sales?</h2>
+  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Disease cases and related sales</h2>
     <p id="dsStatus" role="status">Open this page to load disease and sales context.</p>
+    <div id="dsResult" hidden>
     <p id="dsFinding" class="analytical-finding" data-summary-keep></p>
     <div class="ds-controls" data-summary-keep><label for="dsGroup">Disease</label><select id="dsGroup"></select></div>
     <dl class="ds-metrics"><div><dt>Cases peak</dt><dd id="dsPeakCases">–</dd></div><div><dt>Related sales peak</dt><dd id="dsPeakSales">–</dd></div>
-      <div><dt>Move together?</dt><dd id="dsLink">–</dd></div></dl>
+      <div><dt>Monthly correlation (r)</dt><dd id="dsLink">–</dd></div></dl>
     <div style="position:relative;height:300px"><canvas id="dsChart" role="img" aria-label="Monthly disease cases and matching product sales"></canvas></div>
+    <details class="summary-layout-details" id="dsDiseaseSalesDetails"><summary>Monthly values and matching notes</summary>
     <div class="ds-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly cases and sales"><table id="dsTable" class="product-table"></table></div>
-    <p class="chart-subtitle" id="dsNote"></p>`
+    <p class="chart-subtitle" id="dsNote"></p></details></div>`
   page.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController(); let disposed = false, data: DiseaseSales | null = null, chart: Chart | null = null
 
   const render = () => {
     const g = data?.groups.find(x => x.disease_group === q<HTMLSelectElement>('dsGroup').value); if (!g || !data) return
-    const w = data.window, month = (m: number | null) => m === null ? '–' : MONTHS[m - 1]
+    const month = (m: number | null) => m == null ? 'Unavailable' : MONTHS[m - 1] ?? 'Unavailable'
     q('dsPeakCases').textContent = month(g.peak_case_month); q('dsPeakSales').textContent = month(g.peak_sales_month)
-    q('dsLink').textContent = strength(g.correlation) === 'weak' ? 'No' : strength(g.correlation) === 'moderate' ? 'Somewhat' : strength(g.correlation) === 'strong' ? 'Yes' : '–'
-    q('dsFinding').textContent = `${g.disease_group} peaks in ${month(g.peak_case_month)}; related sales peak in ${month(g.peak_sales_month)}. `
-      + (strength(g.correlation) === 'weak' ? 'They do not move together.' : `They move together ${strength(g.correlation) === 'moderate' ? 'somewhat' : 'closely'}.`)
+    q('dsLink').textContent = g.correlation != null && Number.isFinite(g.correlation) ? g.correlation.toFixed(2) : 'Unavailable'
+    q('dsFinding').textContent = `${data.window.correlationFrom}–${data.window.correlationTo} · ${g.months_compared} paired months · Seasonal preparedness context.`
     chart?.destroy()
     chart = new Chart(q<HTMLCanvasElement>('dsChart'), {type: 'line', data: {labels: g.months.map(m => m.period), datasets: [
       {label: 'Cases', data: g.months.map(m => m.cases), borderColor: '#B45309', backgroundColor: '#B45309', yAxisID: 'cases', pointRadius: 0, borderWidth: 2},
@@ -56,12 +56,19 @@ export function installDiseaseSalesPanel(root: HTMLElement) {
     const el = q('dsStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
     el.dataset.loading = 'true'; el.textContent = 'Loading from Gold…'
     getJson<DiseaseSales>('/api/sales/disease-sales', {signal: controller.signal}).then(d => {
-      if (disposed) return; data = d
+      if (disposed) return
+      if (!d.groups.length) throw new Error('No disease and sales groups')
+      data = d
       const sel = q<HTMLSelectElement>('dsGroup'); sel.replaceChildren(...d.groups.map(g => new Option(g.disease_group, g.disease_group)))
       if (d.groups.some(g => g.disease_group === 'Dengue')) sel.value = 'Dengue'
+      q('dsResult').hidden = false
       render(); q('dsNote').textContent = `${d.notes.reading} ${d.notes.mapping}`
-      el.textContent = 'Live data · DOH cases in CALABARZON, MIMAROPA and Bicol'; el.dataset.loaded = 'true'
-    }).catch(() => { if (!disposed && !controller.signal.aborted) el.textContent = 'Disease and sales context unavailable. Reopen the page to retry; no substitute values were used.' })
+      el.textContent = 'DOH cases in CALABARZON, MIMAROPA and Bicol'; el.dataset.loaded = 'true'
+    }).catch(() => {
+      if (disposed || controller.signal.aborted) return
+      q('dsResult').hidden = true
+      el.textContent = 'Disease and sales context unavailable. Reopen the page to retry.'
+    })
       .finally(() => { delete el.dataset.loading })
   }
   const activate = (event: Event) => {

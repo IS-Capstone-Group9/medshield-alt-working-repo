@@ -26,7 +26,7 @@ async function main(){
  const financial={financialScopeSelection:()=>({scope:'exclude_contracts',revision:0}),financialSelectionIsCurrent:()=>true}
  function compile(name,deps){const out={};vm.runInNewContext(transpile(name),{exports:out,Error,require:deps,AbortController,URLSearchParams,fetch,Headers,console});return out}
  const sales=compile('sales.service',n=>n==='./api-client'?api:financial),weather=compile('weather.service',n=>n==='./api-client'?api:{})
- const weatherProvider={value:'PAGASA'},renders=[],status={textContent:''},table={replaceChildren(){}},rootNode={isConnected:true,querySelector:s=>s==='#weatherEffectStatus'?status:s==='#weatherEffectTable'?table:s==='#weatherProvider'?weatherProvider:null}
+ const weatherProvider={value:'PAGASA'},renders=[],status={textContent:''},table={replaceChildren(){},querySelector(){return null}},rootNode={isConnected:true,querySelector:s=>s==='#weatherEffectStatus'?status:s==='#weatherEffectTable'?table:s==='#weatherProvider'?weatherProvider:null}
  const providerHelpers=compile('weather-provider-helpers',()=>({}))
  const interactions=compile('dashboard-interactions',n=>n==='./api-client'?api:n==='@/lib/api'?{...sales,...weather}:n==='./sales.service'?sales:n==='./financial-scope'?financial:n==='./weather-provider-helpers'?providerHelpers:new Proxy({},{get:(_,method)=>method==='renderWeatherEffects'?(_r,data)=>renders.push(['weather',data]):method==='renderSalesPage'?(_r,data)=>renders.push(['ledger',data]):()=>{}}))
  const finish=(i,body,status=200)=>{responses[i].writeHead(status,{'Content-Type':'application/json'});responses[i].end(JSON.stringify(body))}

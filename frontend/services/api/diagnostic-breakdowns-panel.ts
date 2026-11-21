@@ -179,7 +179,8 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
   }
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    const nav = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    const target = event.target as HTMLElement
+    const nav = target.closest?.('[data-sales-output-tab="growth"]') ? 'revenue' : target.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
     if (nav === 'revenue' || nav === 'products' || nav === 'forecast') pageLoad(nav)
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)

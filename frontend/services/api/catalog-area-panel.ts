@@ -11,13 +11,15 @@ type Catalog = {source: {dataset_id: string; fact_version: number; total_php: nu
 const peso = (v: number | null | undefined) => v === null || v === undefined || !Number.isFinite(v) ? '–' : '₱' + Math.round(v).toLocaleString('en-PH')
 const pct = (v: number | null | undefined, d = 0) => v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d) + '%'
 const title = (s: string | null) => s ? s.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase()) : '–'
+// Government is a buyer group, not a place: say so wherever an area name is shown.
+const areaName = (s: string | null) => s && /government/i.test(s) ? 'Government (buyer group)' : title(s)
 const ACTIVITY: Record<string, string> = {ACTIVE_2026: 'Sold before and in 2026', NEW_IN_2026: 'New in 2026', LAST_SOLD_2025: 'Last sold 2025', NOT_SOLD_SINCE_2024_OR_EARLIER: 'Not sold since 2024 or earlier'}
 const mPeso = (v: number) => Math.abs(v) >= 1e6 ? '₱' + (v / 1e6).toFixed(1) + 'M' : peso(v)
 const STYLE = `.ca-panel{min-width:0}.ca-panel .ca-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-3);margin:var(--space-3) 0}
   .ca-panel dt{font-size:12px;color:var(--text-secondary)}.ca-panel dd{margin:var(--space-1) 0;font-size:20px;font-weight:600}
   .ca-panel .ca-scroll{overflow:auto;max-width:100%;margin:var(--space-3) 0}.ca-panel th,.ca-panel td{padding:var(--space-2) var(--space-3);font-size:12px;white-space:nowrap}
   .ca-panel td:first-child,.ca-panel th:first-child{white-space:normal;overflow-wrap:anywhere;min-width:140px}.ca-panel p{margin:var(--space-2) 0;line-height:1.5}
-  .ca-panel .ca-controls{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin:var(--space-2) 0}.ca-panel select,.ca-panel input{min-height:32px;max-width:100%}`
+  .ca-panel .ca-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin:var(--space-2) 0}.ca-panel select,.ca-panel input{min-height:32px;max-width:100%}`
 
 function table(el: HTMLTableElement, head: [string, boolean][], rows: (string | number)[][]) {
   el.replaceChildren()
@@ -42,8 +44,8 @@ export function installCatalogAreaPanels(root: HTMLElement) {
   const area = section('caAreaProducts', 'Top products in each area', `
     <p id="caAreaStatus" role="status">Open Products to load products by area.</p>
     <p id="caAreaSummary" class="analytical-finding" data-summary-keep></p>
-    <div class="ca-controls" data-summary-keep><label for="caYear">Year</label><select id="caYear"></select><label for="caArea">Area</label><select id="caArea"></select></div>
-    <div style="position:relative;height:300px"><canvas id="caAreaChart" role="img" aria-label="Top products in the selected area by sales"></canvas></div>
+    <div id="caAreaControls" class="ca-controls" data-summary-keep hidden><label for="caYear">Year</label><select id="caYear"></select><label for="caArea">Area</label><select id="caArea"></select></div>
+    <div id="caAreaPlot" style="position:relative;height:300px" hidden><canvas id="caAreaChart" role="img" aria-label="Top products in the selected area by sales"></canvas></div>
     ${scroll('caAreaTable', 'Top products in the selected area and year')}
     <p class="chart-subtitle" id="caAreaNote"></p>`)
   const catalog = section('caCatalog', 'Product catalog, 2017–2026', `
@@ -52,25 +54,37 @@ export function installCatalogAreaPanels(root: HTMLElement) {
       <div><dt>Not sold since 2024</dt><dd id="caLapsed">–</dd></div><div><dt>Grouped</dt><dd id="caMapped">–</dd></div></dl>
     <div class="ca-controls" data-summary-keep><button type="button" id="caDownload" class="btn btn-secondary" disabled>Download full list (CSV)</button></div>
     <p class="chart-subtitle" id="caCatalogNote"></p>`)
-  products.append(area, catalog)
+  const productDetails = (panel: HTMLElement, label: string) => {
+    const details = document.createElement('details')
+    details.id = panel.id + 'Context'
+    details.className = 'dashboard-supporting-evidence'
+    const summary = document.createElement('summary')
+    summary.textContent = label
+    details.append(summary, panel)
+    products.append(details)
+    return details
+  }
+  const areaDetails = productDetails(area, 'Products by area')
+  const catalogDetails = productDetails(catalog, 'Product catalog and download')
   const q = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!
   const controller = new AbortController(); let chart: Chart | null = null, disposed = false, areaData: AreaProducts | null = null, cat: Catalog | null = null
 
   const renderArea = () => {
     if (!areaData) return
     const y = areaData.years.find(v => v.year === Number(q<HTMLSelectElement>('caYear').value)), areaSel = q<HTMLSelectElement>('caArea')
-    const keep = areaSel.value; areaSel.replaceChildren(...(y?.areas ?? []).map(a => new Option(`${title(a.area)} (${pct(a.share_pct)})`, a.area)))
+    const keep = areaSel.value; areaSel.replaceChildren(...(y?.areas ?? []).map(a => new Option(`${areaName(a.area)} (${pct(a.share_pct)})`, a.area)))
     if (y?.areas.some(a => a.area === keep)) areaSel.value = keep
     const a = y?.areas.find(v => v.area === areaSel.value)
     const lead = a?.products[0], top3 = (a?.products ?? []).slice(0, 3).reduce((n, p) => n + (p.share_pct ?? 0), 0)
-    q('caAreaSummary').textContent = a ? `${title(a.area)}: ${mPeso(a.net_php)} in ${y!.year} (${pct(a.share_pct)} of sales).${lead ? ` Top product: ${lead.product} (${pct(lead.share_pct)}).` : ''}` : 'No area has 1% or more of sales this year.'
+    q('caAreaSummary').textContent = a ? `${areaName(a.area)}: ${mPeso(a.net_php)} in ${y!.year} (${pct(a.share_pct)} of sales).${lead ? ` Top product: ${lead.product} (${pct(lead.share_pct)}).` : ''}` : 'No area has 1% or more of sales this year.'
     chart?.destroy()
     const ps = a?.products ?? []
-    chart = new Chart(q<HTMLCanvasElement>('caAreaChart'), {type: 'bar', data: {labels: ps.map(p => p.product.length > 28 ? p.product.slice(0, 26) + '…' : p.product),
+    q('caAreaPlot').hidden = ps.length === 0
+    chart = ps.length ? new Chart(q<HTMLCanvasElement>('caAreaChart'), {type: 'bar', data: {labels: ps.map(p => p.product.length > 28 ? p.product.slice(0, 26) + '…' : p.product),
       datasets: [{label: 'Sales', data: ps.map(p => p.net_php), backgroundColor: '#1E3A5F'}]},
       options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false},
         tooltip: {callbacks: {title: items => ps[items[0].dataIndex].product, label: c => `${peso(Number(c.raw))} · ${pct(ps[c.dataIndex].share_pct, 1)} of area · margin ${pct(ps[c.dataIndex].margin_pct)}`}}},
-        scales: {x: {ticks: {callback: v => peso(Number(v))}}}}})
+        scales: {x: {ticks: {callback: v => peso(Number(v))}}}}}) : null
     table(q<HTMLTableElement>('caAreaTable'), [['Product (source label)', false], ['Rank', true], ['Sales', true], ['Share of area', true], ['Margin', true], ['Product group', false]],
       (a?.products ?? []).map(p => [p.product, p.rank, peso(p.net_php), pct(p.share_pct, 1), pct(p.margin_pct), title(p.therapeutic_category === 'NOT_CLASSIFIED' ? null : p.therapeutic_category)]))
   }
@@ -86,6 +100,7 @@ export function installCatalogAreaPanels(root: HTMLElement) {
   }
   const renderAreaData = (d: AreaProducts) => {
     areaData = d; const sel = q<HTMLSelectElement>('caYear'); sel.replaceChildren(...[...d.years].reverse().map(y => new Option(String(y.year), String(y.year))))
+    q('caAreaControls').hidden = d.years.length === 0
     renderArea(); q('caAreaNote').textContent = d.notes.areas
     q('caAreaStatus').textContent = 'Live data · top 10 products per area'
   }
@@ -100,18 +115,14 @@ export function installCatalogAreaPanels(root: HTMLElement) {
     const el = q(statusId); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
     el.dataset.loading = 'true'; el.textContent = 'Loading from Gold…'
     getJson<T>(url, {signal: controller.signal}).then(d => { if (disposed) return; render(d); el.dataset.loaded = 'true' })
-      .catch(() => { if (!disposed && !controller.signal.aborted) el.textContent = `${label} unavailable. Reopen the page to retry; no substitute values were used.` })
+      .catch(() => { if (!disposed && !controller.signal.aborted) el.textContent = `${label} unavailable. Close and reopen this section to retry.` })
       .finally(() => { delete el.dataset.loading })
   }
   const loadArea = loader<AreaProducts>('caAreaStatus', '/api/sales/area-products', renderAreaData, 'Products by area')
   const loadCatalog = loader<Catalog>('caCatalogStatus', '/api/sales/catalog-review', renderCatalogData, 'Catalog review')
   q('caYear').addEventListener('change', renderArea); q('caArea').addEventListener('change', renderArea)
   q('caDownload').addEventListener('click', downloadCatalog)
-  const activate = (event: Event) => {
-    if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'products') { loadArea(); loadCatalog() }
-  }
-  root.addEventListener('click', activate); root.addEventListener('keydown', activate)
-  if (products.classList.contains('active')) { loadArea(); loadCatalog() }
-  return () => { disposed = true; controller.abort(); chart?.destroy(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); area.remove(); catalog.remove() }
+  areaDetails.addEventListener('toggle', () => { if (areaDetails.open) loadArea() })
+  catalogDetails.addEventListener('toggle', () => { if (catalogDetails.open) loadCatalog() })
+  return () => { disposed = true; controller.abort(); chart?.destroy(); areaDetails.remove(); catalogDetails.remove() }
 }

@@ -1,5 +1,6 @@
 import Chart from 'chart.js/auto'
 import {getJson} from './api-client'
+import {disclosure} from './page-layout'
 
 type Range = {low: number; high: number} | null
 type Reading = {reading: string; label: string; ingredients: number; value_share_pct: number; past_forecast_error_pct: Range; top_ingredients: string[]}
@@ -32,19 +33,21 @@ export function installIngredientSegmentPanel(root: HTMLElement) {
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card seg-panel'; panel.id = 'ingredientSegments'; panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">How to plan each active ingredient</h2>
-    <p id="segStatus" role="status">Open Products to load ingredient demand segments.</p>
+    <p id="segStatus" role="status"></p>
     <p id="segFinding" class="analytical-finding"></p>
     <dl class="seg-metrics">
       <div><dt>Led by large orders: plan for readiness</dt><dd id="segReadiness">–</dd></div>
       <div><dt>Forecast worth using (smooth demand)</dt><dd id="segForecast">–</dd></div>
       <div><dt>Demand pattern held between periods</dt><dd id="segPattern">–</dd></div>
       <div><dt>Top-value list held between periods</dt><dd id="segAbc">–</dd></div></dl>
-    <div style="position:relative;height:220px"><canvas id="segChart" role="img" aria-label="Share of current medicine sales by planning reading"></canvas></div>
+    <div id="segPlot" style="position:relative;height:220px" hidden><canvas id="segChart" role="img" aria-label="Share of current medicine sales by planning reading"></canvas></div>
     <div class="seg-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Planning readings"><table id="segReadings" class="product-table"></table></div>
     <h3 id="segIngTitle">Largest ingredients</h3>
     <div class="seg-scroll table-responsive-wrap" tabindex="0" role="region" aria-labelledby="segIngTitle"><table id="segIngredients" class="product-table"></table></div>
     <p class="chart-subtitle" id="segNote"></p>`
-  page.append(panel)
+  const details = disclosure('Ingredient planning research', panel)
+  details.id = 'productIngredientResearchDetails'
+  page.append(details)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController(); let disposed = false, chart: Chart | null = null
 
@@ -65,10 +68,11 @@ export function installIngredientSegmentPanel(root: HTMLElement) {
     q('segAbc').innerHTML = ''; q('segAbc').append(pct(abc.ingredient), Object.assign(document.createElement('small'), {textContent: `of top-value sales · check ${abc.outcome === 'pass' ? 'passed' : 'failed'}, so it is refreshed each period`}))
     q('segFinding').textContent = `In ${cur}, ${pct(ready?.value_share_pct)} of medicine sales came from ingredients led by large orders, where a monthly forecast does not help; plan for readiness instead. A point forecast is worth using for only ${pct(fc?.value_share_pct, 1)} of sales.`
     chart?.destroy()
-    chart = new Chart(q<HTMLCanvasElement>('segChart'), {type: 'bar', data: {labels: d.readings.map(r => SHORT[r.reading] ?? r.reading),
+    q('segPlot').hidden = d.readings.length === 0
+    chart = d.readings.length ? new Chart(q<HTMLCanvasElement>('segChart'), {type: 'bar', data: {labels: d.readings.map(r => SHORT[r.reading] ?? r.reading),
       datasets: [{label: `Share of sales ${cur}`, data: d.readings.map(r => r.value_share_pct), backgroundColor: d.readings.map(r => COLOR[r.reading] ?? '#C9CED6')}]},
       options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false},
-        tooltip: {callbacks: {label: c => `${Number(c.raw).toFixed(1)}% of sales`}}}, scales: {x: {min: 0, ticks: {callback: v => v + '%'}}}}})
+        tooltip: {callbacks: {label: c => `${Number(c.raw).toFixed(1)}% of sales`}}}, scales: {x: {min: 0, ticks: {callback: v => v + '%'}}}}}) : null
     table(q<HTMLTableElement>('segReadings'), ['Planning reading', 'What it means', 'Past forecast error', 'Ingredients', 'Share of sales', 'Largest'], 3,
       d.readings.map(r => [badge(r.reading), r.label, errText(r.past_forecast_error_pct), String(r.ingredients), pct(r.value_share_pct, 1), r.top_ingredients.slice(0, 3).map(cap).join(', ') || '–']))
     q('segIngTitle').textContent = `Largest ${d.ingredients.length} ingredients, ${cur}`
@@ -81,14 +85,9 @@ export function installIngredientSegmentPanel(root: HTMLElement) {
     const el = q('segStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
     el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
     getJson<Segments>('/api/sales/ingredient-segments', {signal: controller.signal}).then(d => { if (disposed) return; render(d); el.dataset.loaded = 'true' })
-      .catch(() => { if (!disposed && !controller.signal.aborted) el.textContent = 'Ingredient demand segments unavailable. Reopen the page to retry; no substitute values were used.' })
+      .catch(() => { if (!disposed && !controller.signal.aborted) el.textContent = 'Ingredient demand segments unavailable. Reopen this section to retry.' })
       .finally(() => { delete el.dataset.loading })
   }
-  const activate = (event: Event) => {
-    if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'products') load()
-  }
-  root.addEventListener('click', activate); root.addEventListener('keydown', activate)
-  if (page.classList.contains('active')) load()
-  return () => { disposed = true; controller.abort(); chart?.destroy(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
+  details.addEventListener('toggle', () => { if (details.open && !disposed) load() })
+  return () => { disposed = true; controller.abort(); chart?.destroy(); details.remove() }
 }

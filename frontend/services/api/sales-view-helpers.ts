@@ -28,14 +28,14 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
   const cards =
     mode === 'sum'
       ? [
-          ['Units Sold (Source Units)', number(summary.sums.quantity)],
-          ['Net Sales Revenue (₱)', money(summary.sums.net_cost)],
+          ['Recorded Qty (source units)', number(summary.sums.quantity)],
+          ['Net sales (₱)', money(summary.sums.net_cost)],
           ['Gross Profit (₱)', money(summary.sums.net_income)],
           ['Acquisition Cost (₱)', money(summary.sums.total_trade_price)],
         ]
       : mode === 'average'
         ? [
-            ['Avg Units Sold per Row (Source)', number(summary.averages.quantity)],
+            ['Average recorded Qty per row', number(summary.averages.quantity)],
             ['Avg Selling Price (₱)', money(summary.averages.unit_cost)],
             ['Avg Gross Profit per Row (₱)', money(summary.averages.net_income)],
             ['Gross Margin % (Weighted)', percent(margin)],
@@ -48,10 +48,10 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
               ['DR Numbers', number(summary.counts.unique_dr_numbers)],
             ]
           : [
-              ['Net Sales Revenue (₱)', money(summary.sums.net_cost)],
+              ['Net sales (₱)', money(summary.sums.net_cost)],
               ['Gross Profit (₱)', money(summary.sums.net_income)],
               ['Gross Margin % (Weighted)', percent(margin)],
-              ['Top Area', summary.top.area || '-'],
+              ['Top area or channel label', summary.top.area || 'Unavailable'],
             ]
 
   grid.replaceChildren()
@@ -72,7 +72,7 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
   if (reconciliation) {
     const check = summary.financial_reconciliation
     reconciliation.textContent = check
-      ? `Workbook gross profit minus (net sales − acquisition cost): ₱${money(check.delta)}. ${check.mismatched_rows} of ${check.checked_rows} accepted rows differ by more than ₱0.01. Source values are retained for review.`
+      ? `Net sales minus acquisition cost minus recorded gross profit: ${check.delta == null ? 'Unavailable' : '₱' + money(check.delta)}. ${check.mismatched_rows} of ${check.checked_rows} accepted rows differ by more than ₱0.01. Source values are retained for review.`
       : 'Financial reconciliation is unavailable from this data service.'
   }
   const reconciliationStatus = root.querySelector<HTMLElement>('#salesReconciliationStatus')

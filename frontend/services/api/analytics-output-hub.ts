@@ -1,19 +1,22 @@
 type Control = { label: string; selector: string }
 // includeCollapsed: the panel keeps this reading in a closed method note, so the header is where it shows.
-type Reading = { label: string; selectors: string[]; includeCollapsed?: boolean }
+// headline: selectors for a large figure shown above the reading (Overview only).
+type Reading = { label: string; selectors: string[]; includeCollapsed?: boolean; headline?: string[] }
 type TabPresentation = {
-  page: string; name: string; evidence: string; question: string; scope: string
+  page: string; name: string; evidence: string; question: string; scope: string; footnote?: string
   readings: Reading[]; outputs: Control[]; sections: Control[]; interpretation: string
 }
 
 export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
   {
     page: 'overview', name: 'Overview', evidence: 'Recorded sales',
-    question: 'How are sales doing?',
+    question: 'Recorded sales summary',
+    footnote: 'Months without records are unknown. Peso figures show sales value.',
     scope: 'Sales summaries follow the selected period. Forecast research and planning assumptions keep their own scope.',
     readings: [
-      { label: 'Sales so far', selectors: ['#overview-descriptive-output', '#overviewTrendReading'] },
-      { label: 'Biggest change', selectors: ['#overview-diagnostic-output'] },
+      // The Overview cards sit in a closed disclosure, so collapsed readouts still count here.
+      { label: 'Sales so far', includeCollapsed: true, headline: ['#overview-descriptive-result'], selectors: ['#overview-descriptive-output', '#overviewTrendReading'] },
+      { label: 'Largest month-to-month change', includeCollapsed: true, headline: ['#overview-diagnostic-result'], selectors: ['#overview-diagnostic-output'] },
     ],
     outputs: [{ label: 'Trend CSV', selector: '#overviewTrendExport' }],
     sections: [
@@ -203,6 +206,28 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
   '.analytics-output-hub__help-content { display: grid; gap: var(--space-3, 12px); margin-top: var(--space-3, 12px); overflow-wrap: anywhere; }',
   '.analytics-output-hub__glossary { display: grid; gap: var(--space-2, 8px); }',
   '.analytics-output-hub__glossary h3 { margin: 0; }',
+  '.analytics-output-hub.analytics-output-hub--compact { padding: var(--space-2, 8px) var(--space-4, 16px); }',
+  '.analytics-output-hub--compact .analytics-output-hub__heading { align-items: flex-end; justify-content: flex-end; }',
+  '.analytics-output-hub--compact .analytics-output-hub__heading > :first-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }',
+  '.analytics-output-hub--compact .analytics-output-hub__menu-panel { left: auto; right: 0; }',
+  '.analytics-output-hub--compact > .analytics-output-hub__help { margin: var(--space-2, 8px) 0 0; padding: 0; border: 0; }',
+  '.analytics-output-hub--compact .analytics-reading-guide__limit { flex-basis: 100%; font-weight: 400; }',
+  '.analytics-output-hub--overview { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4, 16px); border-radius: 16px; padding: var(--space-4, 16px) var(--space-6, 24px); }',
+  '.analytics-output-hub--overview > .analytics-output-hub__heading, .analytics-output-hub--overview > .analytics-output-hub__readings { grid-column: 1 / -1; }',
+  '.analytics-output-hub--overview h2 { font-size: 28px; font-weight: 700; color: #0f2a3f; }',
+  '.analytics-output-hub--overview .analytics-output-hub__evidence { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }',
+  '.analytics-output-hub--overview .analytics-output-hub__menu > summary { min-width: 220px; justify-content: center; border-color: #1570a6; color: #1570a6; font-size: 15px; font-weight: 500; }',
+  '.analytics-output-hub--overview .analytics-output-hub__readings { gap: 0; margin: var(--space-2, 8px) 0 var(--space-3, 12px); }',
+  '.analytics-output-hub--overview .analytics-output-hub__reading { border-left: 0; padding: 0 var(--space-6, 24px) 0 0; }',
+  '.analytics-output-hub--overview .analytics-output-hub__reading + .analytics-output-hub__reading { border-left: 1px solid var(--border); padding: 0 0 0 var(--space-6, 24px); }',
+  '.analytics-output-hub--overview dt { font-size: 16px; font-weight: 500; color: #1570a6; margin: 0; }',
+  '.analytics-output-hub__headline { display: block; font-size: 30px; line-height: 1.2; font-weight: 800; color: #0f2a3f; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }',
+  '.analytics-output-hub__note { display: block; margin-top: var(--space-1, 4px); font-size: 15px; color: var(--text-secondary); }',
+  '.analytics-output-hub__footnote { margin: 0; padding-top: var(--space-3, 12px); border-top: 1px solid var(--border); font-size: 13px; color: var(--text-secondary); }',
+  '.analytics-output-hub--overview > .analytics-output-hub__help { margin-top: 0; text-align: right; }',
+  '.analytics-output-hub--overview > .analytics-output-hub__help > summary { color: #1570a6; }',
+  '.analytics-output-hub--overview > .analytics-output-hub__help[open] { grid-column: 1 / -1; text-align: left; border-top: 0; }',
+  '@media (max-width: 700px) { .analytics-output-hub--overview { padding: var(--space-4, 16px); } .analytics-output-hub--overview .analytics-output-hub__reading, .analytics-output-hub--overview .analytics-output-hub__reading + .analytics-output-hub__reading { padding: 0; border-left: 0; } .analytics-output-hub--overview .analytics-output-hub__reading + .analytics-output-hub__reading { margin-top: var(--space-3, 12px); padding-top: var(--space-3, 12px); border-top: 1px solid var(--border); } .analytics-output-hub--overview .analytics-output-hub__menu > summary { min-width: 0; width: 100%; } .analytics-output-hub--overview .analytics-output-hub__more, .analytics-output-hub--overview .analytics-output-hub__menu { width: 100%; } .analytics-output-hub__headline { font-size: 26px; } }',
   '@media (max-width: 700px) { .analytics-output-hub { padding: var(--space-4, 16px); } .analytics-output-hub h2 { font-size: 18px; } .analytics-output-hub__heading { flex-direction: column; gap: var(--space-2, 8px); } .analytics-output-hub__more { justify-content: flex-start; flex: 1 1 auto; } .analytics-output-hub__menu-panel { left: 0; right: auto; } .analytics-output-hub__readings { grid-template-columns: 1fr; gap: var(--space-3, 12px); } .analytics-output-hub button { min-height: 44px; } }',
 ].join('\n')
 
@@ -244,8 +269,11 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
   for (const definition of TAB_ANALYTICS_PRESENTATION) {
     const page = root.querySelector<HTMLElement>('#page-' + definition.page)
     if (!page) continue
+    const compact = definition.page !== 'overview'
     const hub = document.createElement('section')
     hub.className = 'analytics-output-hub'
+    hub.classList.toggle('analytics-output-hub--compact', compact)
+    hub.classList.toggle('analytics-output-hub--overview', definition.page === 'overview')
     hub.dataset.analyticsTab = definition.page
     const title = document.createElement('h2')
     title.id = 'analyticsOutputTitle-' + definition.page
@@ -269,7 +297,14 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       value.setAttribute('aria-live', 'polite')
       item.append(label, value)
       readings.append(item)
-      return { reading, value }
+      const headline = reading.headline ? document.createElement('strong') : null
+      const note = reading.headline ? document.createElement('span') : null
+      if (headline && note) {
+        headline.className = 'analytics-output-hub__headline'
+        note.className = 'analytics-output-hub__note'
+        value.append(headline, note)
+      }
+      return { reading, value, headline, note }
     })
     const menu = document.createElement('details')
     menu.className = 'analytics-output-hub__menu'
@@ -355,25 +390,44 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
     more.append(menu)
     heading.append(headingText, more)
     hub.append(heading)
-    // Task workspaces present each result once, inside the selected task.
-    if (!['inventory', 'forecast'].includes(definition.page)) hub.append(readings)
+    // Keep summary readouts available without repeating the owning page's result on load.
+    if (!['inventory', 'forecast'].includes(definition.page)) {
+      (compact ? detailsPanel : hub).append(readings)
+    }
+    if (definition.footnote) {
+      const footnote = document.createElement('p')
+      footnote.className = 'analytics-output-hub__footnote'
+      footnote.textContent = definition.footnote
+      hub.append(footnote)
+    }
     hub.append(details)
-    page.prepend(hub)
+    if (definition.page === 'overview') page.append(hub)
+    else page.prepend(hub)
     // The diagnostic shortcut is a page action, so it belongs with the other page actions.
     const shortcut = page.querySelector<HTMLButtonElement>(':scope > [data-diagnostic-shortcut]')
     if (shortcut) actions.append(shortcut)
 
     const collect = () => fields.map(({ reading }) => {
-      const target = reading.selectors.map(selector => page.querySelector<HTMLElement>(selector)).find(reading.includeCollapsed ? visible : displayed)
-      return { label: reading.label, text: target?.textContent?.replace(/\s+/g, ' ').trim() ?? '' }
+      const pick = (selectors: string[]) => selectors.map(selector => page.querySelector<HTMLElement>(selector)).find(reading.includeCollapsed ? visible : displayed)
+      const read = (element: HTMLElement | undefined) => element?.textContent?.replace(/\s+/g, ' ').trim() ?? ''
+      const detail = read(pick(reading.selectors))
+      // A headline alone is not a readout: it needs its coverage or month-pair note.
+      const head = reading.headline && detail ? read(pick(reading.headline)) : ''
+      return { label: reading.label, head, detail, text: [head, detail].filter(Boolean).join(' · ') }
     })
     const refresh = () => {
       if (!hub.isConnected || disposed) return
       const ready = sourceReady()
       const current = ready ? collect() : []
       const loading = (!ready && root.dataset.sourceState !== 'unavailable') || current.some(item => /^Loading\b/i.test(item.text))
-      fields.forEach(({ value }, index) => setText(value, current[index]?.text
-        || (ready ? 'No current readout in this panel yet. Use the controls below.' : loading ? 'Loading (can take up to a minute)' : 'Source unavailable. Reload to retry.')))
+      fields.forEach(({ value, headline, note }, index) => {
+        const fallback = ready ? 'No current readout in this panel yet. Use the controls below.' : loading ? 'Loading (can take up to a minute)' : 'Source unavailable. Reload to retry.'
+        if (headline && note) {
+          setText(headline, current[index]?.head ?? '')
+          headline.hidden = !current[index]?.head
+          setText(note, current[index]?.detail || fallback)
+        } else setText(value, current[index]?.text || fallback)
+      })
       hub.setAttribute('aria-busy', String(loading))
       setDisabled(summaryButton, !ready || loading || !current.some(item => item.text))
       summaryButton.title = summaryButton.disabled ? (loading ? 'Export disabled while source evidence loads.' : 'Export disabled: no displayed evidence.') : 'Download the displayed findings and their limitations.'
@@ -428,7 +482,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
         timezone: 'Asia/Manila',
         evidence_type: definition.evidence,
         scope_note: definition.scope,
-        displayed_readouts: current.filter(item => item.text),
+        displayed_readouts: current.filter(item => item.text).map(({ label, text }) => ({ label, text })),
         interpretation: definition.interpretation,
         provenance_note: note.textContent,
         source_identity: null,

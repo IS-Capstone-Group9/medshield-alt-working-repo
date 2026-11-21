@@ -205,6 +205,7 @@ test('all dimensions retain signed offsets, nested filters and back navigation w
   await expect(page.locator('#diagnosticFinding')).toContainText('50.00%')
   await expect(page.locator('#diagnosticGroupFinding')).toContainText('Quezon had the biggest increase')
   await expect(page.locator('#diagnosticGroupFinding')).toContainText('Batangas had the biggest decrease')
+  await expect(page.locator('#diagnosticFinding + #diagnosticGroupFinding + .diagnostic-metrics')).toBeVisible()
   await expect(page.locator('#diagnosticContributionTable')).toBeHidden()
   const details = page.locator('#diagnosticDetails')
   await details.locator('summary').first().click()
@@ -248,6 +249,7 @@ test('canonical product inspection uses reporting identity and retains category 
     app.showPage('products'); app.buildCharts()
   })
   await page.selectOption('#productCategorySelect', 'Medical')
+  await page.locator('#productLookupDetails > summary').press('Enter')
   // The deferred navigation render can replace an evidence panel opened before
   // layout has settled. Retry the complete user action against fresh locators.
   await expect(async () => {

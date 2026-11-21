@@ -23,34 +23,59 @@ async function openRevenue(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="revenue"]').click()
 }
-async function reveal(page: Page) {
-  const context = page.locator('#mdMarginDriversContext')
-  if (await context.count() && await context.getAttribute('open') === null) await context.locator('> summary').press('Enter')
+async function openGrowth(page: Page) {
+  await expect(page.locator('#mdMarginDrivers')).toBeHidden()
+  await page.getByRole('tab', { name: 'Growth', exact: true }).click()
   await expect(page.locator('#mdMarginDrivers')).toBeVisible()
 }
 
 test('Sales Diagnostics explains margin change by buyer and product type', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/sales/margin-drivers': drivers })
-  await openRevenue(page); await reveal(page)
+  await openRevenue(page); await openGrowth(page)
   await expect(page.locator('#mdRange')).toHaveText('60% → 45%')
   await expect(page.locator('#mdDrop')).toHaveText('-15 pts (2025)')
   await expect(page.locator('#mdCause')).toHaveText('Government margins fell')
   await expect(page.locator('#mdFinding')).toHaveText('Margin fell from 60% to 45%. Biggest drops: 2025 (Government margins fell).')
   await expect(page.locator('#mdChart')).toBeVisible()
+  const chart = await page.locator('#mdChart').evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    return {
+      labels: chart.data.labels,
+      series: chart.data.datasets.map((dataset: { label: string; backgroundColor: string }) => [dataset.label, dataset.backgroundColor]),
+      axes: [chart.options.scales.x.title.text, chart.options.scales.y.title.text],
+      partial: chart.config.plugins.some((plugin: { id: string }) => plugin.id === 'salesPartialYear'),
+    }
+  })
+  expect(chart).toEqual({
+    labels: ['2025 YTD'],
+    series: [['Buyer mix', '#21827D'], ['Within-buyer margin', '#263F7C']],
+    axes: ['Year', 'Margin change (pts)'],
+    partial: true,
+  })
   await expect(page.locator('#mdSegments')).toBeHidden()  // tables sit in the closed Details disclosure
-  await page.locator('#mdMarginDriversDetails > summary').click()
+  await page.getByText('View detail tables', { exact: true }).press('Enter')
   await expect(page.locator('#mdSegments tbody tr')).toHaveCount(3)
   await expect(page.locator('#mdSegments tbody tr').last()).toContainText('−15.0 pts')
   await page.locator('#mdDim').selectOption('by_category')
   await expect(page.locator('#mdSegments tbody tr').first()).toContainText('Medical supply')
-  await expect(page.locator('#mdStatus')).toContainText('2025: 9 months')
+  await expect(page.locator('#mdStatus')).toHaveText('Itemized sales with usable recorded costs · 2024–2025 (2025: 9 months)')
+  await page.getByText('View detail tables', { exact: true }).press('Enter')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(() => page.locator('#mdChart').evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    const bounds = canvas.getBoundingClientRect()
+    return bounds.right <= innerWidth && chart.chartArea.width > 100 && chart.chartArea.height > 100
+      && chart.legend.legendHitBoxes.length === 2
+      && chart.legend.legendHitBoxes.every((item: { left: number; width: number }) => item.left >= 0 && item.left + item.width <= chart.width)
+  })).toBe(true)
 })
 
 test('margin drivers show an unavailable state with no values when the gateway fails, and fit a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await mountDashboardHarness(page, {})
-  await openRevenue(page); await reveal(page)
+  await openRevenue(page); await openGrowth(page)
   await expect(page.locator('#mdStatus')).toContainText('unavailable')
   await expect(page.locator('#mdRange')).toHaveText('–')
+  await expect(page.locator('#mdChart')).toBeHidden()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })

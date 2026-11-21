@@ -75,7 +75,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     @media(max-width:650px){#stockPolicy .policy-cards,#stockPolicy .policy-hero .policy-cards{grid-template-columns:1fr}#stockPolicy .bar-row{grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto}}</style>
     <h2 class="chart-title">Stock value estimate (₱)</h2>
     <p>Candidate for review · not a purchase order. Suggested stock levels for high-value product families, in pesos, not packs.</p>
-    <details><summary>How these levels are set</summary><p>Expected demand is the six-month average (the forecast no other model beat). Safety stock covers the family's own past forecast misses: 95% of months for steady and variable families, 90% for erratic ones. The supplier lead time is an assumption until the company confirms it.</p></details>
+    <details><summary>How these levels are set</summary><p>The sales-value reference uses a six-month average. Safety stock uses past forecast misses with 95% targets for steady and variable families and 90% for erratic families. Supplier lead time is an assumption.</p></details>
     <div class="policy-controls">
       <label>Supplier lead time (assumption)<select id="stockPolicyLead"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select></label>
       <button type="button" class="btn btn-secondary" id="stockPolicyExport" disabled>Export CSV</button>
@@ -90,7 +90,7 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
         <div id="stockPolicyFamilyBars" role="list" aria-label="Estimated stock value by product family"></div>
         <div class="legend"><span><i class="bar-safety"></i>Safety stock</span><span><i class="bar-cycle"></i>Demand cover</span><span><b class="cls cls-X">X</b>steady</span><span><b class="cls cls-Y">Y</b>variable</span><span><b class="cls cls-Z">Z</b>erratic</span></div>
       </figure>
-      <figure><figcaption>Share of demand value covered, past months<small>Bar is the result; black line is the service target. Erratic families fall short because large institutional orders are too big to stock against.</small></figcaption>
+      <figure><figcaption>Sales-value coverage in past tests<small>Bars show measured backtest coverage. Lines show the targets.</small></figcaption>
         <div id="stockPolicyClassBars" role="list" aria-label="Share of demand value covered by steadiness class"></div>
       </figure>
     </div>
@@ -157,19 +157,20 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     const counts = ['X', 'Y', 'Z'].map(x => `${value.families.filter(f => f.xyz_class === x).length} ${CLASS_NAME[x]}`).join(' · ')
     const cover = t.monthly_demand_php > 0 ? t.order_up_to_php / t.monthly_demand_php : null
     const hero = el('Hero')
-    hero.replaceChildren(node('span', '', 'Stock to hold (order up to), at sales value'), node('strong', '', peso(t.order_up_to_php)),
-      node('small', '', cover === null ? 'Months of cover unavailable.' : `About ${cover.toFixed(1)} months of expected demand, at a ${value.lead_days}-day lead time (assumption).`))
+    hero.replaceChildren(node('span', '', 'Target stock at sales value'), node('strong', '', peso(t.order_up_to_php)),
+      node('small', '', cover === null ? 'Months of cover unavailable.' : `About ${cover.toFixed(1)} months at the sales reference · assumed lead time ${value.lead_days} days.`))
     if (typeof t.order_up_to_cost_php === 'number') {
-      hero.append(node('small', 'policy-cost-summary', `Estimated acquisition cost: ${peso(t.order_up_to_cost_php)} at recorded trade price (TP); safety stock ${peso(t.safety_stock_cost_php ?? 0)} at TP.`))
+      const safetyCost = typeof t.safety_stock_cost_php === 'number' ? peso(t.safety_stock_cost_php) : 'Unavailable'
+      hero.append(node('small', 'policy-cost-summary', `Estimated acquisition cost: ${peso(t.order_up_to_cost_php)} at recorded trade price. Safety stock at trade price: ${safetyCost}.`))
     }
-    if (t.order_up_to_cost_php === null) hero.append(node('small', '', 'Acquisition-cost total unavailable: some families lack matching Gold cost evidence.'))
+    if (t.order_up_to_cost_php == null) hero.append(node('small', '', 'Estimated acquisition cost unavailable.'))
     const coverage = value.mapping_coverage
     if (coverage?.unmapped_products.length) hero.append(node('small', '', `${coverage.unmapped_products.length} sales product names (${peso(coverage.unmapped_net_php)} across the history) await family mapping. They remain in sales totals and are outside these stock estimates.`))
     if (coverage?.limited_history_families.length) hero.append(node('small', '', `${coverage.limited_history_families.length} mapped families need more history before stock estimates can be calculated.`))
     if (b.uniform_rule) hero.append(node('small', 'policy-saving', `${pct(b.uniform_rule.stock_saving)} less stock than a single "keep ${b.uniform_rule.months_of_cover.toFixed(1)} months" rule at the same coverage (exploratory).`))
     const cards = el('Cards')
-    cards.replaceChildren(...([['Families', String(t.families), counts], ['Expected monthly demand', peso(t.monthly_demand_php), 'Six-month average'],
-      ['Safety stock', peso(t.safety_stock_php), 'Covers past forecast misses']] as const).map(([label, val, note]) => {
+    cards.replaceChildren(...([['Families', String(t.families), counts], ['Monthly sales reference', peso(t.monthly_demand_php), 'Six-month average'],
+      ['Safety stock at sales value', peso(t.safety_stock_php), 'Based on past forecast misses']] as const).map(([label, val, note]) => {
       const card = node('div', 'policy-card'); card.append(node('span', '', label), node('strong', '', val), node('small', '', note)); return card
     }))
     cards.hidden = false; el('HeroRow').hidden = false

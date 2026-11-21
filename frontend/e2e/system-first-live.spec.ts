@@ -268,6 +268,7 @@ test('live partial-year comparison uses January through September in both years'
 test('live Overview forecast refresh loads separate source-backed evidence',async({page},info)=>{
   test.setTimeout(150000)
   await signInToReadyDashboard(page)
+  await page.locator('#overviewAnalyticsDetails > summary').click()
   await page.getByRole('button',{name:'Forecast evidence chart',exact:true}).click()
   await page.getByRole('button',{name:'Refresh forecast chart',exact:true}).click()
   await expect(page.locator('#overview-predictive-output')).not.toContainText('Forecast evidence unavailable here',{timeout:90000})

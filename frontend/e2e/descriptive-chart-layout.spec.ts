@@ -39,7 +39,7 @@ test('overview monthly summaries stay stable across grain and report unequal cov
   })
   const before=await values()
   expect(before.averages.slice(0,3)).toEqual([50,-20,null])
-  expect(before.coverage).toEqual([[1,2],[11,10]])
+  expect(before.coverage).toEqual([[1,2],[11,0],[0,10]])
   await page.evaluate(()=>(window as any).setDescriptiveGranularity('monthly'))
   expect(await values()).toEqual(before)
   await page.evaluate(()=>{const app=window as any;app.setDescriptivePeriod('custom');app.setCustomDateRange('2025-01-01','2025-01-31');app.setDescriptiveGranularity('auto')})

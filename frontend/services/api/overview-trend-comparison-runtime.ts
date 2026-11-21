@@ -205,6 +205,12 @@ function renderOverviewTrendComparison(chart, card) {
   // sides of a gap. Never added to rows, tables, exports, coverage counts or totals. A gap without a
   // recorded month on both sides stays a gap rather than being extrapolated.
   chart.data.datasets = chart.data.datasets.filter(dataset => !dataset.missingRecordEstimate);
+  // Blue net sales, amber gross profit (set before the dashed gap estimates copy their colour).
+  for (const dataset of chart.data.datasets) {
+    const name = String(dataset.label || '');
+    if (/^Net Sales Revenue/.test(name)) { dataset.borderColor = '#1F5FA8'; dataset.backgroundColor = '#1F5FA8'; }
+    if (/^Gross Profit/.test(name)) { dataset.borderColor = '#B7791F'; dataset.backgroundColor = '#B7791F'; }
+  }
   if (!daily && !descriptiveUsesYearlyGrain()) {
     for (const base of chart.data.datasets.slice()) {
       if (!/^(Net Sales Revenue|Gross Profit)/.test(String(base.label || ''))) continue;
@@ -258,7 +264,10 @@ function renderOverviewTrendComparison(chart, card) {
       };
       dataset.pointHoverRadius = 5;
       dataset.pointHitRadius = 10;
-      dataset.borderWidth = 2;
+      dataset.borderWidth = 2.5;
+      // A partial year (YTD or fewer than 12 recorded months) gets a hollow marker.
+      dataset.pointBackgroundColor = context => /YTD|mo\./.test(String(labels[context.dataIndex])) ? '#FFFFFF' : dataset.borderColor;
+      dataset.pointBorderColor = dataset.borderColor; dataset.pointBorderWidth = 2;
     });
     current.options.scales.y = diagnosticAxis(visibleValues, axisTitle, 'left', true);
     current.options.scales.y.grid = { drawTicks: false };
@@ -308,11 +317,14 @@ function renderOverviewTrendComparison(chart, card) {
   }
   const title = card.querySelector('.chart-title');
   const text = Array.from(title.childNodes).find(node => node.nodeType === 3);
-  if (text) text.textContent = 'Sales performance ';
+  const grain = daily ? 'Daily' : descriptiveUsesYearlyGrain() ? 'Yearly' : 'Monthly';
+  const measureName = overviewTrendMeasure === 'profit' ? 'gross profit' : overviewTrendMeasure === 'sales' ? 'net sales' : 'net sales and gross profit';
+  if (text) text.textContent = grain + ' ' + measureName + ' ';
   const subtitle = card.querySelector('.chart-subtitle');
-  if (subtitle) subtitle.textContent = descriptivePeriodLabel();
+  if (subtitle) subtitle.textContent = 'Recorded periods' + (selectedRows.some(row => (row.observed_months != null && row.observed_months < 12) || (row.profit_observed_months != null && row.profit_observed_months < 12)) ? ' · Coverage varies by year' : '');
   document.getElementById('overviewSelectedTitle').textContent = overviewBuyerSector === 'All' ? 'All sectors' : overviewBuyerSector;
   document.getElementById('overviewTrendExport').textContent = 'Export CSV';
+  if (typeof overviewAdoptExport === 'function') overviewAdoptExport();
   document.getElementById('overviewTrendTakeaway').textContent = overviewTrendTakeaway(selectedRows, overviewBuyerSector);
   document.getElementById('overviewTrendReadCue').textContent = (daily ? 'Daily detail shows sales only. ' : '')
     + 'Blue: net sales. Amber: gross profit before operating expenses. The peso scale includes signed adjustments. Totals use the client-provided records. Recorded sales/profit month counts and matched Y/Y populations are shown in the values table. Months without records have no recorded value. Endpoint changes do not establish continuous growth or a cause.';

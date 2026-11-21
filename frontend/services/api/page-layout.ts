@@ -1,4 +1,4 @@
-function disclosure(label: string, content?: Element, group?: string) {
+export function disclosure(label: string, content?: Element, group?: string) {
   const details = document.createElement('details')
   details.className = 'dashboard-supporting-evidence'
   if (group) details.setAttribute('name', group)
@@ -78,6 +78,16 @@ export function installDashboardPageLayout(root: HTMLElement) {
     wrappers.push(card)
   }
 
+  const sales = root.querySelector('#page-revenue')
+  const breakdowns = sales?.querySelectorAll(':scope > :is(#dxDiagnostics, #dpStructure)')
+  if (sales && breakdowns?.length) {
+    const group = disclosure('Sales and order breakdowns')
+    group.id = 'salesBreakdownDetails'
+    group.append(...breakdowns)
+    sales.append(group)
+    wrappers.push(group)
+  }
+
   const area = root.querySelector('#page-territory')
   const areaDetails = area?.querySelectorAll(':scope > details:not([data-analytics-reading])')
   if (area && areaDetails?.length) {
@@ -95,6 +105,16 @@ export function installDashboardPageLayout(root: HTMLElement) {
     const page = abc.parentElement
     group.append(abc)
     page?.append(group)
+    wrappers.push(group)
+  }
+
+  const products = root.querySelector('#page-products')
+  const patterns = products?.querySelectorAll(':scope > :is(#familyAbc, #dxSurvival, #dpProfile)')
+  if (products && patterns?.length) {
+    const group = disclosure('Product families and sales patterns')
+    group.id = 'productPatternsDetails'
+    group.append(...patterns)
+    products.append(group)
     wrappers.push(group)
   }
 

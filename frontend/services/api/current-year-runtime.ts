@@ -66,14 +66,20 @@ function diagnosticMarginRows() {
   });
   const result = descriptiveAxisPeriods().map(period => {
     const row = totals.get(period);
-    return {year:descriptivePointLabel(period),revenue:row?.complete?row.revenue:null,income:row?.complete?row.income:null};
+    return {period,year:salesGrowthPointLabel(period),revenue:row?.complete?row.revenue:null,income:row?.complete?row.income:null};
   });
   const available = result.map(row => ({ ...row, rate: grossMarginPercent(row.income, row.revenue) })).filter(row => row.rate != null);
   const caption = document.getElementById('marginChart')?.closest('.chart-card')?.querySelector('.chart-subtitle');
   if (caption) caption.textContent = (descriptiveUsesYearlyGrain()?'Yearly':descriptiveUsesDailyGrain()?'Daily':'Monthly')+' · Gross profit ÷ eligible net sales · '+available.length+'/'+result.length+' periods available.';
   const snapshot=document.getElementById('salesMarginSnapshot');
   const latest=available[available.length-1];
-  if(snapshot)snapshot.textContent=latest?latest.year+' · '+latest.rate.toFixed(1)+'%':'No interpretable margin';
+  if (snapshot) {
+    const end = latest && salesGrowthYearToDateEnd(latest.period);
+    snapshot.toggleAttribute('data-partial-year', Boolean(end));
+    snapshot.textContent = latest
+      ? latest.rate.toFixed(1)+'% · '+latest.year+(end ? ' · through '+salesGrowthMonthLabel(end) : '')
+      : 'No interpretable margin';
+  }
   return result;
 }
 `

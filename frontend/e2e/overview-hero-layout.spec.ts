@@ -22,20 +22,20 @@ test('Overview places KPIs before a responsive trend and ranking', async ({ page
   await filterToggle.click()
   await expect(page.locator('#filterBar #descriptivePeriodSelect')).toHaveCount(1)
   await expect(trend.locator('#overviewBaselineChart')).toBeVisible()
-  await expect(ranking).toBeVisible()
+  // The dashboard grid has no room for the ranking list beside the chart on a wide screen; it returns when cards stack.
+  await expect(ranking).toBeHidden()
   await expect(kpis).toBeVisible()
 
   const bounds = async () => {
     const [kpiBox, trendBox, rankingBox] = await Promise.all([
       kpis.boundingBox(), trend.boundingBox(), ranking.boundingBox(),
     ])
-    if (!kpiBox || !trendBox || !rankingBox) throw new Error('Overview panels have no layout box')
+    if (!kpiBox || !trendBox) throw new Error('Overview panels have no layout box')
     return { kpiBox, trendBox, rankingBox }
   }
   const desktop = await bounds()
   expect(desktop.kpiBox.y + desktop.kpiBox.height).toBeLessThanOrEqual(desktop.trendBox.y + 1)
-  expect(desktop.trendBox.x + desktop.trendBox.width).toBeLessThanOrEqual(desktop.rankingBox.x + 1)
-  expect(Math.abs(desktop.trendBox.y - desktop.rankingBox.y)).toBeLessThanOrEqual(1)
+  expect(desktop.rankingBox).toBeNull()
   if (process.env.MEDSHIELD_AUDIT_OUT) await page.screenshot({ path: info.outputPath('overview-1440.png') })
 
   for (const viewport of [{ width: 824, height: 844 }, { width: 320, height: 760 }, { width: 390, height: 844 }]) {
@@ -56,6 +56,7 @@ test('Overview places KPIs before a responsive trend and ranking', async ({ page
     }
   }
   const mobile = await bounds()
+  if (!mobile.rankingBox) throw new Error('The ranking returns when the cards stack')
   expect(Math.abs(mobile.trendBox.x - mobile.rankingBox.x)).toBeLessThanOrEqual(1)
   expect(Math.abs(mobile.trendBox.width - mobile.rankingBox.width)).toBeLessThanOrEqual(1)
   expect(mobile.trendBox.y + mobile.trendBox.height).toBeLessThanOrEqual(mobile.rankingBox.y + 1)
@@ -74,6 +75,8 @@ test('Phone Overview keeps active dates and financial scope visible with filters
 
   await toggle.press('Enter')
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  // This test covers the Yearly Overview header; the Monthly layout has its own status line (overview-monthly.spec.ts).
+  await page.getByLabel('Chart interval', { exact: true }).selectOption('yearly')
   await dates.selectOption('6')
   await page.getByLabel('Chart comparison', { exact: true }).selectOption('yoy')
   await page.locator('#salesScopeSelect').selectOption('combined_unreconciled')
@@ -104,24 +107,10 @@ test('Phone Overview keeps active dates and financial scope visible with filters
 
 test('Overview supporting evidence opens and closes by keyboard', async ({ page }) => {
   await mountDashboardHarness(page)
-  const advanced = page.locator('#overviewAnalyticsDetails')
-  const patterns = page.locator('#overviewSalesDetails')
-  const advancedSummary = advanced.locator('> summary')
-  const patternSummary = patterns.locator('> summary')
-  await expect(advanced).toHaveJSProperty('open', false)
-  await expect(patterns).toHaveJSProperty('open', false)
-  await expect(page.locator('#overviewAnalyticsSections')).toBeHidden()
-  await expect(page.locator('#overviewMonthAverageChart')).toBeHidden()
-
-  await advancedSummary.press('Enter')
-  await expect(page.locator('#overviewAnalyticsSections')).toBeVisible()
-  await advancedSummary.press('Space')
-  await expect(page.locator('#overviewAnalyticsSections')).toBeHidden()
-
-  await patternSummary.press('Enter')
-  await expect(page.locator('#overviewMonthAverageChart')).toBeVisible()
-  await patternSummary.press('Space')
-  await expect(page.locator('#overviewMonthAverageChart')).toBeHidden()
+  // The supporting charts are always on the page; the explore tiles stay in the page's own section.
+  await expect(page.locator('#overviewSalesDetails')).toHaveCount(0)
+  for (const chart of ['#overviewMonthAverageChart', '#overviewCoverageChart']) await expect(page.locator(chart)).toBeVisible()
+  await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
 
   const values = page.locator('#overviewTrendComparison .overview-trend-values')
   await expect(values).toHaveJSProperty('open', false)

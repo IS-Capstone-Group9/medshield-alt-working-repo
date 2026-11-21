@@ -26,6 +26,9 @@ import { installActiveIngredientPanel } from '@/services/api/active-ingredient-p
 import { installDecompositionPanel } from '@/services/api/decomposition-panel'
 import { installIngredientSegmentPanel } from '@/services/api/ingredient-segment-panel'
 import { installMonthEndEstimatePanel } from '@/services/api/month-end-estimate-panel'
+import { installSalesGrowthLayout } from '@/services/api/sales-growth-layout'
+import { installOverviewCompactCards } from '@/services/api/overview-compact-cards'
+import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
@@ -47,6 +50,7 @@ import { installDiagnosticPanel } from '@/services/api/diagnostic-panel'
 import { installSalesOutputSections } from '@/services/api/sales-output-sections'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import Chart from 'chart.js/auto'
+import { chartAxisStandard } from '@/services/api/chart-axis-standard'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '@/lib/medshieldReference'
 import {
   DASHBOARD_GLOBAL_HANDLERS,
@@ -63,8 +67,10 @@ import {
 import { hydrateSidebarAccountCard } from '@/lib/sidebar-account-card'
 import type { User } from '@/lib/auth-tokens'
 import { ApiRequestError, authenticatedJson } from '@/services/api/api-client'
+import { installProductPageLayout } from '@/services/api/product-page-layout'
 import { installOverviewSectorComparison } from '@/services/api/overview-sector-comparison'
 import { installAnalyticsOutputHub } from '@/services/api/analytics-output-hub'
+import { installOverviewFlatLayout } from '@/services/api/overview-flat-layout'
 
 export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | null) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -169,6 +175,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     Chart.defaults.set('scale.ticks', { padding: 8, font: { size: 12 } })
     Chart.defaults.set('scale.grid', { color: '#e3ecf2' })
     Chart.defaults.set('plugins.legend', { position: 'top', align: 'end' })
+    if (!Chart.registry.plugins.get('medshieldAxisStandard')) Chart.register(chartAxisStandard)
 
     root.innerHTML = MEDSHIELD_MARKUP
     enhanceDashboardContent(root)
@@ -223,7 +230,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
@@ -249,7 +256,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
-        disposeAnalyticsOutputs = installAnalyticsOutputHub(root)
+        { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
 
         let sourceReady = false
         const markSourceReady = () => {

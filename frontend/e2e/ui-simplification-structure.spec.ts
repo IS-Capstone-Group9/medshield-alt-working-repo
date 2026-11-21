@@ -13,6 +13,8 @@ test('each page keeps evidence and actions visible with duplicate readings in He
     await page.locator(`[data-dashboard-page="${id}"]`).click()
     const active = page.locator(`#page-${id}`)
     await expect(active).toHaveClass(/active/)
+    // Products keeps its outputs menu in the shared page header (Filters + Exports); Help is not repeated there.
+    if (id === 'products') { await expect(page.locator('#productPageHeader .analytics-output-hub__menu > summary')).toHaveText('Exports'); continue }
     await expect(active.locator('> .analytics-output-hub')).toBeVisible()
     const guide = active.locator('> .analytics-output-hub > [data-analytics-reading]')
     await expect(guide).toBeVisible()
@@ -108,11 +110,8 @@ test('the first screen leads with results and page actions stay in one menu', as
   await expect(page.locator('#overviewPublicationStrip')).toContainText('Scenarios only')
 
   const hub = overview.locator('> .analytics-output-hub')
-  await expect(hub.getByRole('button', { name: 'Investigate recorded sales for selected dates' })).toHaveCount(0)
-  await hub.locator('.analytics-output-hub__menu > summary').click()
-  await expect(hub.getByRole('button', { name: 'Investigate recorded sales for selected dates' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(hub.locator('.analytics-output-hub__menu')).not.toHaveAttribute('open', '')
+  // The Overview has no drop-down menus; page actions are reached from the page itself.
+  await expect(hub.locator('.analytics-output-hub__menu')).toBeHidden()
 
   await expect(hub.locator('.analytics-output-hub__help > summary')).toHaveCount(1)
   await hub.getByText('Help', { exact: true }).click()
@@ -132,10 +131,11 @@ test('the first screen leads with results and page actions stay in one menu', as
   await page.locator('[data-dashboard-page="territory"]').click()
   await expect(page.locator('#filterBar')).toBeHidden()
   await page.locator('[data-dashboard-page="products"]').click()
-  await expect(page.locator('#filterBar')).toBeVisible()
+  // Products starts with the filter panel closed behind its header Filters button.
+  await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
   await expect(page.locator('#productFinding')).toBeVisible()
-  await expect(page.locator('#page-products > .analytics-output-hub dd').first()).not.toContainText('No current readout')
+  await expect(page.locator('#productPageHeader .analytics-output-hub dd').first()).not.toContainText('No current readout')
   await expect(page.locator('#productConcentrationDetails #productBubbleChart')).toHaveCount(1)
   await expect(page.locator('#page-products > .chart-grid-2:has(#productBubbleChart)')).toHaveCount(0)
 })
@@ -168,7 +168,7 @@ test('the product table reaches its last row through paging', async ({ page }) =
   await mountDashboardHarness(page)
   await page.locator('[data-dashboard-page="products"]').click()
   await expect(page.locator('#productTable')).toBeHidden()
-  const menu = page.locator('#page-products .analytics-output-hub__menu')
+  const menu = page.locator('#productPageHeader .analytics-output-hub__menu')
   await menu.locator('> summary').click()
   await menu.getByRole('button', { name: 'Read the product table' }).click()
   await expect(page.locator('#productTable')).toBeVisible()
@@ -188,7 +188,8 @@ test('Overview chart controls keep their names and keep focus through a change',
   await page.locator('#overviewFiltersButton').click()
   await expect(page.locator('#overviewTrendComparison label label')).toHaveCount(0)
   await expect(page.getByRole('combobox', { name: 'Buyer sector', exact: true })).toHaveCount(1)
-  await expect(page.locator('#overviewTrendMeasureSelect')).toHaveAccessibleName(/^Show\b(?!.*Buyer sector)/)
+  // The measure select is removed from the Overview (chart shows sales + profit).
+  await expect(page.locator('#overviewTrendMeasureSelect')).toBeHidden()
   const sector = page.locator('#overviewBuyerSector')
   await sector.focus()
   await page.evaluate(() => { (document.getElementById('overviewTrendComparison') as any).dataset.sameCard = 'yes' })
@@ -197,5 +198,5 @@ test('Overview chart controls keep their names and keep focus through a change',
   await expect(sector).toBeFocused()
   await expect(page.locator('#overviewTrendComparison')).toHaveAttribute('data-same-card', 'yes')
   await expect(page.locator('#overviewTrendComparison > footer#overviewPublicationStrip')).toBeVisible()
-  await expect(page.locator('#overviewTrendComparison + #overviewAnalyticsDetails')).toHaveJSProperty('open', false)
+  await expect(page.locator('#overviewTrendComparison + #overviewAnalyticsDetails')).toHaveJSProperty('open', true)
 })

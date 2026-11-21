@@ -50,6 +50,33 @@ export const DESCRIPTIVE_CHART_STYLE = String.raw`
 #page-products .product-catalog-evidence dl { margin-top: 8px; max-height: 240px; overflow: auto; }
 #page-products .product-catalog-evidence dt { font-weight: 600; }
 #page-products .product-catalog-evidence dd { margin: 0 0 6px; }
+.product-ranking-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2, 8px) var(--space-3, 12px); margin-top: var(--space-2, 8px); }
+.product-ranking-controls label { display: grid; gap: var(--space-1, 4px); min-width: 0; }
+.product-ranking-controls > details { flex-basis: 100%; }
+#productAbcDonutVisual[hidden], #productAbcShareValues[hidden], #productConcentrationComparison[hidden] { display: none; }
+.product-share-visual {
+  display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 20rem); align-items: center; justify-content: center;
+  gap: var(--space-5, 20px); margin: var(--space-4, 16px) 0;
+}
+.product-share-donut { position: relative; width: 100%; max-width: 13rem; aspect-ratio: 1; justify-self: center; }
+.product-share-donut > canvas { position: absolute; inset: 0; }
+.product-share-total {
+  position: absolute; inset: 20%; display: grid; align-content: center; justify-items: center;
+  color: var(--text-secondary); font-size: 12px; text-align: center; pointer-events: none;
+}
+.product-share-total strong { color: var(--text-primary); font-size: 20px; font-variant-numeric: tabular-nums; }
+#productSalesGroupKey { list-style: none; margin: 0; padding: 0; }
+#productSalesGroupKey li {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2, 8px);
+  min-height: 36px; border-bottom: 1px solid var(--border); font-size: 13px; overflow-wrap: anywhere;
+}
+#productSalesGroupKey li:last-child { border-bottom: 0; }
+#productSalesGroupKey strong { font-variant-numeric: tabular-nums; }
+.product-share-swatch { width: 12px; height: 12px; border-radius: 3px; }
+#productConcentrationComparison > summary { cursor: pointer; }
+@media (max-width: 600px) {
+  .product-share-visual { grid-template-columns: minmax(0, 1fr); gap: var(--space-3, 12px); }
+}
 .sales-output-nav { display: flex; flex-wrap: wrap; gap: var(--space-1, 4px); margin-bottom: var(--space-2, 8px); padding: var(--space-1, 4px); border: 1px solid #dce4ec; border-radius: 8px; background: white; }
 .sales-output-nav button { flex: 1 1 120px; border: 1px solid transparent; background: transparent; padding: var(--space-2, 8px) var(--space-3, 12px); border-radius: 5px; font: inherit; font-size: 12px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
 .sales-output-nav button[aria-selected="true"] { background: #1e3a5f; color: white; }
@@ -74,6 +101,14 @@ export const DESCRIPTIVE_CHART_STYLE = String.raw`
 }
 @media (max-width: 600px) {
   #page-overview .overview-decision-kpis { grid-template-columns: minmax(0, 1fr); }
+  #page-revenue .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #page-revenue .kpi-card { min-height: 0; justify-content: flex-start; overflow-wrap: anywhere; }
+  #page-revenue .kpi-card-header { margin-bottom: var(--space-1, 4px); }
+  #page-revenue .kpi-value { font-size: var(--text-card-title, 16px) !important; word-break: normal !important; }
+  #page-revenue [data-sales-metric-period] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #page-revenue .sales-output-nav { flex-wrap: nowrap !important; overflow-x: auto; scroll-padding-inline: var(--space-1, 4px); }
+  #page-revenue .sales-output-nav button { flex: 0 0 auto; white-space: nowrap; min-height: 40px; }
+  #salesOutputPanel-trend .chart-header > :first-child { flex-basis: 140px; }
   .analytical-output-summary { padding: 14px; }
   #salesMovementCard .descriptive-movement-wrap { height: 250px !important; }
   #descriptiveStlPanel .stl-trend-wrap { height: 270px !important; }

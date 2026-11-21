@@ -124,7 +124,6 @@ test('overview calendar and trend retain observed values, negative sales and mis
     app.buildCharts()
     app.buildCharts()
   })
-  await page.locator('#overviewSalesDetails > summary').click()
   await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-01: ₱100 observed net sales"]')).toBeVisible()
   await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
   await expect(page.locator('#overviewCalendarMethod')).toContainText('All Time')
@@ -132,11 +131,11 @@ test('overview calendar and trend retain observed values, negative sales and mis
   await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-02: ₱0 observed net sales"]')).toBeVisible()
   await page.locator('#overviewSalesCalendar button[aria-label^="2025-03:"]').click()
   await expect(page.locator('#overviewCalendarValue')).toContainText('-₱20')
-  await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-05: No observation in selected scope"]')).toBeVisible()
+  await expect(page.locator('#overviewSalesCalendar button[aria-label="2025-05: Outside the selected period"]')).toBeVisible()
   const values = await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('overviewBaselineChart')).data.datasets.map((d:any)=>d.data.filter((value:number|null)=>value!==null)))
   expect(values).toEqual([[100,0,-20,50],[20,0,-5]])
   expect(errors).toEqual([])
-  await page.locator('#overviewAnalyticalViews').screenshot({ path: testInfo.outputPath('overview-analytics.png') })
+  await page.locator('#overviewCalendarCard').screenshot({ path: testInfo.outputPath('overview-analytics.png') })
 })
 
 test('filter card fits a narrow screen including custom dates', async ({ page },testInfo) => {

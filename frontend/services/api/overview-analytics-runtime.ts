@@ -406,6 +406,12 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
   const coverageDetail = document.createElement('span'); coverageDetail.className = 'overview-kpi-detail';
   coverageDetail.textContent = (elapsed ? (elapsed-count) + (elapsed-count === 1 ? ' month' : ' months') + ' without sales records · ' : '') + (latestRecorded ? 'latest ' + latestRecorded + ' · ' : '') + 'completeness not confirmed';
   coverageNote.append(coverageBasis, coverageDetail);
+  if (elapsed) {
+    const meter = document.createElement('span'); meter.className = 'overview-kpi-meter'; meter.setAttribute('role', 'img');
+    meter.setAttribute('aria-label', count + ' of ' + elapsed + ' elapsed months recorded');
+    const fill = document.createElement('span'); fill.style.width = (count / elapsed * 100).toFixed(1) + '%'; meter.append(fill);
+    coverageNote.prepend(meter);
+  }
   const priorSource = descriptivePeriod === 'custom'
     ? descriptiveCustomMonthlyRows(shiftIsoYear(customDateStart,-1), shiftIsoYear(customDateEnd,-1)) : dashboardMonthlyRows();
   // A current-month snapshot may be partial; do not compare it to last year's full month.
@@ -427,7 +433,12 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
     basis = document.createElement('p'); basis.id = 'overviewMatchedGrowthBasis'; basis.className = 'overview-kpi-basis';
     growthValue.after(basis);
   }
-  basis.replaceChildren(descriptivePeriod === 'all' ? 'vs. the same recorded months last year' : 'vs. the same dates one year earlier');
+  const matchedFirst = growth.matchedMonths[0], matchedLast = growth.matchedMonths.at(-1);
+  const monthShort = period => new Date(Date.UTC(Number(period.slice(0, 4)), Number(period.slice(5, 7)) - 1, 1)).toLocaleString('en-PH', { month: 'short', timeZone: 'UTC' });
+  const sameYearSpan = matchedFirst && matchedFirst.slice(0, 4) === matchedLast.slice(0, 4);
+  const spanText = year => matchedFirst.slice(5) === matchedLast.slice(5) ? monthShort(matchedFirst) + ' ' + year : monthShort(matchedFirst) + '–' + monthShort(matchedLast) + ' ' + year;
+  basis.replaceChildren(sameYearSpan ? spanText(matchedLast.slice(0, 4)) + ' vs ' + spanText(String(Number(matchedLast.slice(0, 4)) - 1))
+    : descriptivePeriod === 'all' ? 'vs. the same recorded months last year' : 'vs. the same dates one year earlier');
   if (growth.available) { const matchedCount = document.createElement('span'); matchedCount.className = 'overview-kpi-matched'; matchedCount.textContent = ' · ' + growth.count + ' of ' + growth.available + ' months matched'; basis.append(matchedCount); }
   let comparisonMonths = document.getElementById('overviewComparisonMonths');
   if (!comparisonMonths) {
@@ -444,6 +455,15 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
   const [includedText, excludedText] = comparisonMonths.querySelectorAll('p:not(#overviewMatchedGrowthNote)');
   includedText.textContent = 'Matched months: ' + (growth.matchedMonths.join(', ') || 'None');
   excludedText.textContent = 'Excluded months: ' + (excluded.join(', ') || 'None');
+}
+
+// The page's own Export CSV button (same element, id and handler) lives in the header beside Filters.
+function overviewAdoptExport() {
+  const exportButton = document.getElementById('overviewTrendExport');
+  const actions = document.querySelector('#overviewPageHeader .overview-page-actions');
+  if (!exportButton || !actions || exportButton.parentElement === actions) return;
+  exportButton.classList.add('overview-export-button');
+  actions.insertBefore(exportButton, document.getElementById('overviewFiltersButton'));
 }
 
 // One Filters button for the shared filter panel; the active scope stays visible while it is closed.
@@ -466,7 +486,7 @@ function renderOverviewHeader(summary, selectedMonths) {
     button.setAttribute('aria-controls', 'filterBar'); button.setAttribute('aria-expanded', 'false');
     button.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M1.5 2.5h13l-5 6v4.5l-3 1.5v-6z" fill="currentColor"/></svg><span>Filters</span>';
     const approval = document.createElement('p'); approval.id = 'overviewApprovalStatus'; approval.className = 'overview-approval-status';
-    actions.append(button, approval);
+    actions.append(approval, button);
     header.append(heading, actions);
     filters.before(header);
     filters.dataset.overviewCollapsed = 'true';
@@ -494,9 +514,37 @@ function renderOverviewHeader(summary, selectedMonths) {
   const scope = document.getElementById('overviewScopeSummary');
   scope.replaceChildren(...parts.flatMap((part, index) => { const span = document.createElement('span'); span.textContent = part; return index ? [' · ', span] : [span]; }));
   const approved = document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved';
+  overviewAdoptExport();
   const approval = document.getElementById('overviewApprovalStatus');
   approval.dataset.state = approved ? 'approved' : 'pending';
   approval.textContent = approved ? 'Sales approved' : 'Approval pending';
+}
+
+// Publishes the figures the Monthly Overview needs, from the same rows, prior-year rows and coverage the page already uses.
+// A separate module draws the Monthly layout from this event; any other interval publishes { active: false }.
+function overviewPublishMonthly(summary) {
+  let detail = { active: false };
+  if (dashboardPageIsActive('overview') && !descriptiveUsesYearlyGrain() && !descriptiveUsesDailyGrain()) {
+    const rows = getDescriptiveDisplayRows(), prior = getDescriptivePriorDisplayRows();
+    const recorded = row => Boolean(row) && !row.missing && row.evidence !== 'estimate' && row.evidence !== 'unavailable' && row.revenue != null && Number.isFinite(Number(row.revenue));
+    const num = value => value != null && Number.isFinite(Number(value)) ? Number(value) : null;
+    const openMonth = descriptivePhtDate().slice(0, 7);
+    detail = {
+      active: true,
+      periodMode: descriptivePeriod,
+      sector: typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector,
+      approved: document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved',
+      coverage: { recorded: summary.coverage.reduce((sum, row) => sum + row.observed, 0), elapsed: summary.coverage.reduce((sum, row) => sum + row.total, 0) },
+      months: rows.map((row, index) => {
+        const before = prior[index], ok = recorded(row), beforeOk = recorded(before);
+        return { period: String(row.period), recorded: ok, open: String(row.period) >= openMonth,
+          net: ok ? num(row.revenue) : null, profit: ok ? num(row.income) : null, basis: ok ? num(row.margin_revenue_basis) : null,
+          priorPeriod: String(before?.period || ''), priorNet: beforeOk ? num(before.revenue) : null,
+          priorProfit: beforeOk ? num(before.income) : null, priorBasis: beforeOk ? num(before.margin_revenue_basis) : null };
+      }),
+    };
+  }
+  window.dispatchEvent(new CustomEvent('medshield:overview-monthly', { detail }));
 }
 
 function renderOverviewAnalytics() {
@@ -509,18 +557,11 @@ function renderOverviewAnalytics() {
     section.className = 'overview-analytical-views';
     section.setAttribute('aria-label', 'Observed sales patterns and coverage');
     section.innerHTML = '<section id="overviewPatternDetails" class="chart-card" aria-labelledby="overviewPatternTitle"><h2 id="overviewPatternTitle" class="chart-title">Monthly averages and coverage</h2><div class="overview-descriptive-grid">'
-      + '<section class="chart-card" aria-labelledby="overviewMonthAverageTitle"><div class="chart-header"><div><h2 class="chart-title" id="overviewMonthAverageTitle">Average sales by calendar month</h2><p class="chart-subtitle" id="overviewMonthAverageNote"></p></div></div><div class="chart-wrap overview-summary-chart"><canvas id="overviewMonthAverageChart" role="img" aria-label="Average observed net sales by calendar month; values and sample counts in the table below"></canvas></div><p id="overviewMonthAverageEmpty" class="overview-empty-note" role="status" hidden></p><details class="overview-chart-notes"><summary>Method and observed month counts</summary><p>Each bar is the mean of observed year-month net-sales totals in the selected period. Sample counts may differ. Zero and negative sales are retained; missing months and gap estimates are excluded. Partial-month totals can affect comparisons. This describes sales activity and does not establish recurring seasonality or disease effects. Display grain and Y/Y matching do not change this selected-scope summary.</p><div class="overview-summary-table"><table id="overviewMonthAverageTable" class="product-table" aria-label="Calendar-month average sales and observed sample counts"></table></div></details></section>'
-      + '<section class="chart-card" aria-labelledby="overviewCoverageTitle"><div class="chart-header"><div><h2 class="chart-title" id="overviewCoverageTitle">Observed months by year</h2><p class="chart-subtitle" id="overviewCoverageNote"></p></div></div><div class="chart-wrap overview-summary-chart"><canvas id="overviewCoverageChart" role="img" aria-label="Observed and unavailable months by year within the selected elapsed period; exact counts in the table below"></canvas></div><p id="overviewCoverageEmpty" class="overview-empty-note" role="status" hidden></p><details class="overview-chart-notes"><summary>Coverage denominator and values</summary><p>Each denominator counts calendar months intersecting the selected period through the current Philippine month. Future months are excluded. A month is observed when it has a finite source net-sales total, including zero or negative sales. Current and boundary months may be partial. These counts do not prove complete reporting within a month. Display grain and Y/Y matching do not change this selected-scope summary.</p><div class="overview-summary-table"><table id="overviewCoverageTable" class="product-table" aria-label="Observed and unavailable month counts with selected-period denominators"></table></div></details></section></div></section>'
-      + '<div class="chart-card"><div class="chart-header"><div><h2 class="chart-title">Monthly sales calendar</h2><p class="chart-subtitle" id="overviewCalendarNote"></p></div></div><div id="overviewSalesCalendar"></div><p class="overview-calendar-key"><span>Blue: sales</span><span>Red: negative sales</span><span>White: zero</span><span>Gray: unavailable</span></p><details class="overview-chart-notes"><summary>How to read this calendar</summary><p>Monthly net sales use the same color scale across the selection. Darker cells show larger absolute amounts. Select a month for its value. Estimates are excluded. Gray cells have no observation in the selected scope. Partial months and coverage differences can affect comparisons; this is not a seasonality index. Display grain and Y/Y matching do not change this selected-scope calendar.</p><p id="overviewCalendarMethod"></p></details></div>'
-      + '<section id="overviewProfitExplore" class="chart-card overview-profit-explore"><div class="chart-header"><div><h2 class="chart-title">How did gross margin change over time?</h2><p class="chart-subtitle" id="overviewProfitNote"></p></div></div><div class="chart-wrap"><canvas id="overviewMarginChart" role="img" aria-label="Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below"></canvas></div><details class="chart-method"><summary>Margin calculation, values and coverage</summary><p id="overviewProfitMethod" class="overview-chart-notes"></p><div class="overview-summary-table" tabindex="0" role="region" aria-label="Scrollable trend values"><table id="overviewTrendValues" class="product-table" aria-label="Selected sector trend values and coverage"></table></div></details></section>';
-    const details = document.createElement('details');
-    details.id = 'overviewSalesDetails';
-    details.className = 'dashboard-supporting-evidence';
-    details.setAttribute('name', 'overview-sales-evidence');
-    const label = document.createElement('summary');
-    label.textContent = 'More sales patterns and coverage';
-    details.append(label, section);
-    page.append(details);
+      + '<section class="chart-card" id="overviewMonthAverageCard" aria-labelledby="overviewMonthAverageTitle"><div class="chart-header"><div><h2 class="chart-title" id="overviewMonthAverageTitle">Average net sales by month</h2><p class="chart-subtitle" id="overviewMonthAverageNote"></p></div></div><div class="chart-wrap overview-summary-chart"><canvas id="overviewMonthAverageChart" role="img" aria-label="Average observed net sales by calendar month; values and sample counts in the table below"></canvas></div><p id="overviewMonthAverageEmpty" class="overview-empty-note" role="status" hidden></p><details class="overview-chart-notes"><summary>Method and observed month counts</summary><p>Each bar is the mean of observed year-month net-sales totals in the selected period. Sample counts may differ. Zero and negative sales are retained; missing months and gap estimates are excluded. Partial-month totals can affect comparisons. This describes sales activity and does not establish recurring seasonality or disease effects. Display grain and Y/Y matching do not change this selected-scope summary.</p><div class="overview-summary-table"><table id="overviewMonthAverageTable" class="product-table" aria-label="Calendar-month average sales and observed sample counts"></table></div></details></section>'
+      + '<section class="chart-card" id="overviewCoverageCard" aria-labelledby="overviewCoverageTitle"><div class="chart-header"><div><h2 class="chart-title" id="overviewCoverageTitle">Sales record coverage by year</h2><p class="chart-subtitle" id="overviewCoverageNote"></p></div></div><div class="chart-wrap overview-summary-chart"><canvas id="overviewCoverageChart" role="img" aria-label="Observed and unavailable months by year within the selected elapsed period; exact counts in the table below"></canvas></div><p id="overviewCoverageEmpty" class="overview-empty-note" role="status" hidden></p><details class="overview-chart-notes"><summary>Coverage denominator and values</summary><p>Each denominator counts calendar months intersecting the selected period through the current Philippine month. Future months are excluded. A month is observed when it has a finite source net-sales total, including zero or negative sales. Current and boundary months may be partial. These counts do not prove complete reporting within a month. Display grain and Y/Y matching do not change this selected-scope summary.</p><div class="overview-summary-table"><table id="overviewCoverageTable" class="product-table" aria-label="Observed and unavailable month counts with selected-period denominators"></table></div></details></section></div></section>'
+      + '<div class="chart-card" id="overviewCalendarCard"><div class="chart-header"><div><h2 class="chart-title">Monthly sales calendar</h2><p class="chart-subtitle" id="overviewCalendarNote"></p></div></div><div id="overviewSalesCalendar"></div><p class="overview-calendar-key"><span><i data-kind="low"></i>Low &gt;₱0 and &lt;₱5M</span><span><i data-kind="mid"></i>Mid ₱5M–&lt;₱10M</span><span><i data-kind="high"></i>High ≥₱10M</span><span><i data-kind="zero">0</i>Zero</span><span><i data-kind="negative">−</i>Negative</span><span><i data-kind="missing">–</i>Missing</span><span><i data-kind="outside"></i>Outside period</span></p><p class="overview-calendar-note">Colour bands show sales amounts, not performance targets. Missing months have no recorded value.</p><details class="overview-chart-notes"><summary>How to read this calendar</summary><p>Monthly net sales use the same color scale across the selection. Darker cells show larger absolute amounts. Select a month for its value. Estimates are excluded. Gray cells have no observation in the selected scope. Partial months and coverage differences can affect comparisons; this is not a seasonality index. Display grain and Y/Y matching do not change this selected-scope calendar.</p><p id="overviewCalendarMethod"></p></details></div>'
+      + '<section id="overviewProfitExplore" class="chart-card overview-profit-explore"><div class="chart-header"><div><h2 class="chart-title">Gross margin over time</h2><p class="chart-subtitle" id="overviewProfitNote"></p></div></div><div class="chart-wrap"><canvas id="overviewMarginChart" role="img" aria-label="Chronological gross-margin percentage; exact sector, period, financial basis and coverage in the table below"></canvas></div><p id="overviewMarginLatest" class="overview-margin-latest"></p><details class="chart-method"><summary>Margin calculation, values and coverage</summary><p id="overviewProfitMethod" class="overview-chart-notes"></p><div class="overview-summary-table" tabindex="0" role="region" aria-label="Scrollable trend values"><table id="overviewTrendValues" class="product-table" aria-label="Selected sector trend values and coverage"></table></div></details></section>';
+    page.append(section);
   }
   const monthlySource = descriptivePeriod === 'custom' ? descriptiveCustomMonthlyRows(customDateStart, customDateEnd) : dashboardMonthlyRows();
   const source = monthlySource.filter(row => descriptivePeriodIncludes(row.period)
@@ -534,6 +575,7 @@ function renderOverviewAnalytics() {
   renderOverviewDecisionSummary(page, summary, source, selectedMonths);
   renderOverviewHeader(summary, selectedMonths);
   renderOverviewAnalyticsSections(page, summary);
+  overviewPublishMonthly(summary);
   const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
   const analyticsDetails = document.getElementById('overviewAnalyticsDetails');
   const publicationStrip = document.getElementById('overviewPublicationStrip');
@@ -546,6 +588,10 @@ function renderOverviewAnalytics() {
   const max = Math.max(0, ...Array.from(months.values()).map(value => Math.abs(value)));
   const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const compactMoney = value => new Intl.NumberFormat('en-PH', {style:'currency',currency:'PHP',notation:'compact',maximumFractionDigits:1}).format(value);
+  const NAVY = '#0F2A44', GRID = '#E2E8F0', BAR = '#6C97CF', BAR_PEAK = '#1F4E8C', RECORDED = '#23805B', MISSING = '#DDE3EC';
+  const hatchPattern = (() => { const tile = document.createElement('canvas'); tile.width = tile.height = 8; const g = tile.getContext('2d'); if (!g) return '#F4F7FB';
+    g.fillStyle = '#F4F7FB'; g.fillRect(0, 0, 8, 8); g.strokeStyle = '#B8C4D6'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.stroke(); return g.createPattern(tile, 'repeat') || '#F4F7FB'; })();
+  const legendItem = (text, fill, stroke) => ({ text, fillStyle: fill, strokeStyle: stroke || fill, lineWidth: 1, pointStyle: 'rect', fontColor: NAVY });
   const drawSummary = (id, hasValues, configuration, emptyId, message) => {
     const canvas = document.getElementById(id);
     const wrap = canvas.closest('.chart-wrap');
@@ -554,58 +600,76 @@ function renderOverviewAnalytics() {
     if (hasValues) createChart(id, configuration);
     else { const chart = Chart.getChart(canvas); if (chart) chart.destroy(); }
   };
-  document.getElementById('overviewMonthAverageNote').textContent = months.size + ' observed months · estimates excluded';
+  document.getElementById('overviewMonthAverageNote').textContent = months.size + ' recorded months · Estimates excluded';
+  const averageValues = summary.averages.map(row => row.revenue);
+  const peakAverage = averageValues.reduce((best, value, index) => value != null && (best < 0 || value > averageValues[best]) ? index : best, -1);
   drawSummary('overviewMonthAverageChart', months.size > 0, {
-    type:'bar', data:{labels:names,datasets:[{label:'Average observed net sales (₱)',data:summary.averages.map(row=>row.revenue),backgroundColor:summary.averages.map(row=>row.revenue < 0 ? '#C0392B' : '#1E3A5F'),borderRadius:3}]},
+    type:'bar', data:{labels:names,datasets:[{label:'Average net sales (₱)',data:averageValues,backgroundColor:summary.averages.map((row,index)=>row.revenue == null ? BAR : row.revenue < 0 ? '#C0392B' : index === peakAverage ? BAR_PEAK : BAR),borderRadius:3}]},
     options: {
       responsive:true, maintainAspectRatio:false, animation:false,
-      plugins: {legend:{display:false},tooltip:{callbacks:{
+      plugins: {legend:{display:true,position:'bottom',align:'start',onClick:()=>{},labels:{color:NAVY,usePointStyle:true,pointStyle:'rect',boxWidth:10,boxHeight:10,padding:12,font:{size:12},
+        generateLabels:() => [legendItem('Average net sales', BAR), ...(peakAverage >= 0 ? [legendItem('Highest average · ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][peakAverage], BAR_PEAK)] : [])]}},
+        tooltip:{callbacks:{
         label:context=>context.raw == null ? 'No observed month' : 'Average: '+formatCurrency(context.raw),
         afterLabel:context=>summary.averages[context.dataIndex].count+' observed year-months'
       }}},
-      scales: {x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:compactMoney},title:{display:true,text:'Average net sales (₱)'}}}
+      scales: {x:{grid:{display:false},ticks:{color:NAVY,maxRotation:0,minRotation:0,autoSkip:false,font:{size:11}}},y:{beginAtZero:true,grid:{color:GRID},ticks:{callback:compactMoney,color:NAVY,maxTicksLimit:5},title:{display:true,text:'Net sales (₱)',color:NAVY}}}
     }
   }, 'overviewMonthAverageEmpty', 'No observed net sales in this selection. Missing months are excluded from averages.');
   document.getElementById('overviewMonthAverageTable').innerHTML = '<thead><tr><th scope="col">Calendar month</th><th scope="col">Mean net sales</th><th scope="col">Observed months</th></tr></thead><tbody>'+summary.averages.map((row,index)=>'<tr><th scope="row">'+names[index]+'</th><td>'+(row.revenue == null ? 'Unavailable' : formatCurrency(row.revenue))+'</td><td>'+row.count+'</td></tr>').join('')+'</tbody>';
   const selectedMonthCount = summary.coverage.reduce((sum,row)=>sum+row.total,0);
   const observedMonthCount = summary.coverage.reduce((sum,row)=>sum+row.observed,0);
-  document.getElementById('overviewCoverageNote').textContent = observedMonthCount+'/'+selectedMonthCount+' selected elapsed months observed';
+  document.getElementById('overviewCoverageNote').textContent = observedMonthCount+' of '+selectedMonthCount+' elapsed months recorded';
+  const recordedLabels = { id: 'overviewRecordedCounts', afterDatasetsDraw(chart) {
+    const meta = chart.getDatasetMeta(0), ctx = chart.ctx; if (!meta || chart.getDatasetMeta(0).hidden) return;
+    ctx.save(); ctx.fillStyle = '#FFFFFF'; ctx.font = '700 11px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    meta.data.forEach((bar, index) => { const value = chart.data.datasets[0].data[index]; if (value > 0 && Math.abs(bar.base - bar.y) >= 13) ctx.fillText(String(value), bar.x, (bar.y + bar.base) / 2); });
+    ctx.restore(); } };
   drawSummary('overviewCoverageChart', selectedMonthCount > 0, {
-    type:'bar', data:{labels:summary.coverage.map(row=>row.year+(row.year===descriptivePhtDate().slice(0,4)?' YTD':row.total<12?' · selected months':'')),datasets:[{label:'Observed',data:summary.coverage.map(row=>row.observed),backgroundColor:'#1E3A5F',borderRadius:2},{label:'Unavailable',data:summary.coverage.map(row=>row.unavailable),backgroundColor:'#CBD5E1',borderRadius:2}]},
+    type:'bar', plugins:[recordedLabels], data:{labels:summary.coverage.map(row=>row.year+(row.year===descriptivePhtDate().slice(0,4)?' YTD':row.total<12?' · selected months':'')),datasets:[{label:'Recorded',data:summary.coverage.map(row=>row.observed),backgroundColor:RECORDED,borderRadius:2},{label:'Missing',data:summary.coverage.map(row=>row.unavailable),backgroundColor:MISSING,borderRadius:2},{label:'Outside period',data:summary.coverage.map(row=>Math.max(0, 12 - row.total)),backgroundColor:hatchPattern,borderColor:'#B8C4D6',borderWidth:1,borderRadius:2}]},
     options: {
       responsive:true, maintainAspectRatio:false, animation:false,
-      plugins: {legend:{labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{afterLabel:context=>{
-        const row=summary.coverage[context.dataIndex];return row.observed+'/'+row.total+' selected elapsed months observed';
+      plugins: {legend:{display:true,position:'bottom',align:'start',onClick:()=>{},labels:{color:NAVY,usePointStyle:true,pointStyle:'rect',boxWidth:10,boxHeight:10,padding:12,font:{size:12}}},tooltip:{callbacks:{afterLabel:context=>{
+        const row=summary.coverage[context.dataIndex];return row.observed+' of '+row.total+' elapsed months recorded';
       }}}},
-      scales: {x:{stacked:true,grid:{display:false},ticks:{maxRotation:0}},y:{stacked:true,beginAtZero:true,max:12,ticks:{stepSize:3},title:{display:true,text:'Selected calendar months'}}}
+      scales: {x:{stacked:true,grid:{display:false},ticks:{maxRotation:0,minRotation:0,autoSkip:false,color:NAVY,font:{size:10},callback:function(value){const label=String(this.getLabelForValue(value)); const m=/^20(\d{2}) YTD$/.exec(label); return m?[m[1],'YTD']:label}}},y:{stacked:true,beginAtZero:true,max:12,grid:{color:GRID},ticks:{stepSize:3,color:NAVY},title:{display:true,text:'Months',color:NAVY}}}
     }
   }, 'overviewCoverageEmpty', 'No elapsed calendar months fall within this selection. Future months are excluded.');
   document.getElementById('overviewCoverageTable').innerHTML = '<thead><tr><th scope="col">Year</th><th scope="col">Observed</th><th scope="col">Unavailable</th><th scope="col">Selected elapsed months</th></tr></thead><tbody>'+summary.coverage.map(row=>'<tr><th scope="row">'+row.year+'</th><td>'+row.observed+'</td><td>'+row.unavailable+'</td><td>'+row.total+'</td></tr>').join('')+'</tbody>';
   const table = document.createElement('table');
-  table.style.cssText = 'width:100%;min-width:480px;border-collapse:separate;border-spacing:3px;font-size:11px';
-  table.setAttribute('aria-label', 'Observed monthly net sales calendar');
+  table.className = 'overview-heatmap';
+  table.setAttribute('aria-label', 'Monthly net sales calendar. Colour bands show sales amounts, not performance targets.');
   const header = table.createTHead().insertRow();
   ['Year', ...names].forEach(name => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = name; header.append(th); });
   const body = table.createTBody();
+  const BAND_MID = 5000000, BAND_HIGH = 10000000;
+  let peakPeriod = null;
+  months.forEach((value, period) => { if (peakPeriod === null || value > months.get(peakPeriod)) peakPeriod = period; });
+  const detail = document.createElement('p'); detail.id = 'overviewCalendarValue'; detail.className = 'overview-heatmap-tip';
+  detail.setAttribute('aria-live', 'polite'); detail.textContent = months.size ? 'Hover or focus a month to see its exact value or status.' : 'Try a period with observed sales.';
   years.forEach(year => {
     const tr = body.insertRow();
-    const th = document.createElement('th'); th.scope = 'row'; th.textContent = year; tr.append(th);
+    const th = document.createElement('th'); th.scope = 'row'; th.textContent = descriptivePointLabel(year); tr.append(th);
     names.forEach((name, index) => {
       const period = year + '-' + String(index + 1).padStart(2, '0');
       const value = months.get(period);
+      const outside = !descriptivePeriodIncludes(period) || descriptiveIsFuturePeriod(period);
       const cell = tr.insertCell();
       const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = value == null ? '–' : value === 0 ? '0' : '';
-      const caption = period + ': ' + (value == null ? 'No observation in selected scope' : formatCurrency(value) + ' observed net sales');
-      button.title = caption; button.setAttribute('aria-label', caption);
-      button.style.cssText = 'width:100%;min-height:30px;border:1px solid #d5dfe9;border-radius:4px;cursor:help;color:#1a2b3c';
-      button.style.background = value == null ? '#e2e8f0' : value === 0 ? '#ffffff'
-        : value < 0 ? 'rgba(192,57,43,' + (0.12 + 0.65 * Math.abs(value) / max) + ')'
-        : 'rgba(14,165,233,' + (0.12 + 0.65 * value / max) + ')';
+      button.type = 'button'; button.className = 'overview-heatmap-cell';
+      const caption = period + ': ' + (outside ? 'Outside the selected period' : value == null ? 'No observation in selected scope' : formatCurrency(value) + ' observed net sales');
+      const kind = outside ? 'outside' : value == null ? 'missing' : value < 0 ? 'negative' : value === 0 ? 'zero' : value >= BAND_HIGH ? 'high' : value >= BAND_MID ? 'mid' : 'low';
+      button.dataset.kind = kind;
+      button.textContent = kind === 'zero' ? '0' : kind === 'negative' ? '−' : kind === 'missing' ? '–' : '';
+      const peak = period === peakPeriod && !outside && value != null;
+      if (peak) button.dataset.peak = 'true';
+      button.title = caption + (peak ? ' · highest recorded month' : '');
+      button.setAttribute('aria-label', caption);
+      const show = () => { detail.textContent = caption + (peak ? ' · highest recorded month' : ''); };
+      button.addEventListener('mouseenter', show); button.addEventListener('focus', show);
       button.onclick = () => {
-        document.getElementById('overviewCalendarValue').textContent = caption;
-        if (value != null) openDiagnosticDrilldown({ period, label: period });
+        show();
+        if (value != null && !outside) openDiagnosticDrilldown({ period, label: period });
       };
       cell.append(button);
     });
@@ -613,8 +677,7 @@ function renderOverviewAnalytics() {
   calendar.append(table);
   table.style.display = months.size ? '' : 'none';
   section.querySelector('.overview-calendar-key').style.display = months.size ? '' : 'none';
-  const detail = document.createElement('p'); detail.id = 'overviewCalendarValue'; detail.className = 'chart-subtitle';
-  detail.setAttribute('aria-live', 'polite'); detail.textContent = months.size ? 'Select a month to inspect its observed net sales.' : 'Try a period with observed sales.'; calendar.append(detail);
+  calendar.append(detail);
   const highest = [...months.entries()].sort((a,b) => b[1] - a[1])[0];
   document.getElementById('overviewCalendarNote').textContent = highest
     ? 'Highest observed month: ' + highest[0] + ' · ' + formatCurrency(highest[1])
@@ -627,10 +690,32 @@ function renderOverviewAnalytics() {
   const sector = typeof overviewBuyerSector==='undefined'?'All':overviewBuyerSector;
   document.getElementById('overviewProfitNote').textContent = sector+' · '+descriptivePeriodLabel()+' · '+count+'/'+values.length+' periods have an interpretable margin';
   document.getElementById('overviewProfitMethod').textContent = 'Gross profit ÷ net sales from the same margin-eligible records × 100, before operating expenses. Missing or nonpositive denominators stay unavailable. Signed adjustments are retained. Recorded-month coverage and selected dates remain visible; this does not explain a business cause.';
+  const marginLabels = values.map(row=>descriptivePointLabel(row.period));
+  const marginPartial = marginLabels.map(label=>/YTD/.test(String(label)));
+  const RISE = '#23805B', FALL = '#C2413A';
   createChart('overviewMarginChart', {
-    type:'line', data:{labels:values.map(row=>descriptivePointLabel(row.period)),datasets:[{label:'Gross margin (%)',data:rates,borderColor:'#1E3A5F',pointRadius:3,tension:0,spanGaps:false,fill:false}]},
-    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:context=>context.raw==null?'Unavailable':Number(context.raw).toFixed(2)+'%'}}},scales:{y:{title:{display:true,text:'Gross margin (%)'},ticks:{callback:value=>value+'%'}}}}
+    type:'line', data:{labels:marginLabels,datasets:[{label:'Gross margin (%)',data:rates,borderColor:NAVY,borderWidth:2.5,pointRadius:4.5,pointHoverRadius:6,pointBorderWidth:2,pointBorderColor:NAVY,
+      pointBackgroundColor:context=>marginPartial[context.dataIndex]?'#FFFFFF':NAVY,tension:0,spanGaps:false,fill:false,
+      segment:{borderColor:context=>context.p1.parsed.y>=context.p0.parsed.y?RISE:FALL}}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{tooltip:{callbacks:{label:context=>context.raw==null?'Unavailable':Number(context.raw).toFixed(2)+'%'}},
+      legend:{display:true,position:'top',align:'start',onClick:()=>{},labels:{color:NAVY,usePointStyle:true,pointStyle:'line',boxWidth:22,padding:12,font:{size:12},
+        generateLabels:()=>[{text:'Increase',strokeStyle:RISE,fillStyle:RISE,lineWidth:3,pointStyle:'line',fontColor:NAVY},{text:'Decrease',strokeStyle:FALL,fillStyle:FALL,lineWidth:3,pointStyle:'line',fontColor:NAVY}]}}},
+      scales:{x:{grid:{display:false},ticks:{color:NAVY,maxRotation:0,minRotation:0,autoSkip:false,font:{size:11},callback:function(value){return String(this.getLabelForValue(value)).replace(/^20(\d{2}) YTD$/, '$1 YTD')}}},y:{grid:{color:GRID},title:{display:true,text:'Gross margin (%)',color:NAVY},ticks:{color:NAVY,maxTicksLimit:6,callback:value=>Number(Number(value).toFixed(1)).toLocaleString('en-PH')+'%'}}}}
   });
+  const latestMargin = (() => { for (let i = rates.length - 1; i >= 0; i--) if (rates[i] != null) return i; return -1; })();
+  const marginLatest = document.getElementById('overviewMarginLatest');
+  if (marginLatest) {
+    marginLatest.replaceChildren();
+    if (latestMargin >= 0) {
+      const strong = document.createElement('strong'); strong.textContent = String(marginLabels[latestMargin]) + ' ≈' + Number(rates[latestMargin]).toFixed(0) + '%';
+      const partialYear = marginPartial[latestMargin], yearKey = String(values[latestMargin].period).slice(0, 4);
+      const recorded = [...months.keys()].filter(period => period.startsWith(yearKey + '-')).sort();
+      const note = document.createElement('span');
+      note.textContent = partialYear && recorded.length ? 'Partial year · ' + names[Number(recorded[0].slice(5, 7)) - 1] + '–' + names[Number(recorded.at(-1).slice(5, 7)) - 1] + ' ' + yearKey : '';
+      if (partialYear) { const marker = document.createElement('i'); marker.className = 'overview-margin-hollow'; marker.setAttribute('aria-hidden', 'true'); marginLatest.append(marker); }
+      marginLatest.append(note, strong);
+    }
+  }
   const marginTable=document.getElementById('overviewTrendValues'); marginTable.replaceChildren();
   const marginHeader=marginTable.createTHead().insertRow();
   ['Period','Sector','Net sales','Gross profit','Margin revenue basis','Gross margin','Coverage/status'].forEach(value=>{const th=document.createElement('th');th.scope='col';th.textContent=value;marginHeader.append(th);});

@@ -172,8 +172,6 @@ test('continuous years, shared peso scale, peso movement, baseline change and ex
   await expect(page.locator('#salesGrowthTable')).not.toBeVisible()
   await page.locator('#salesGrowthDetails > summary').click()
   await expect(page.locator('#salesGrowthTable')).toBeVisible()
-  await expect(page.locator('#marginChart')).not.toBeVisible()
-  await page.locator('#salesMarginDetails > summary').click()
   await expect(page.locator('#marginChart')).toBeVisible()
   await page.getByRole('button', { name: 'Export Growth CSV' }).click()
   const download = await downloadPromise
@@ -269,8 +267,7 @@ test('annual YoY compares overlapping observed months instead of unequal yearly 
   expect(growth.datasets[0].data).toEqual([null, 100])
   await page.getByRole('tab',{name:'Growth',exact:true}).click()
   expect((await chartData(page, 'growthChart')).datasets[0].data).toEqual([null, 100])
-  expect(growth.labels).toContain('2025')
-  expect(growth.labels.some((label:string)=>label.includes('Partial'))).toBe(false)
+  expect(growth.labels).toEqual(['2024', '2025 YTD'])
   await expect(page.locator('#salesGrowthTable')).toContainText('1/12 months matched')
   await expect(page.locator('#salesGrowthSummary')).toContainText('Annual comparisons include only months observed in both years')
 })

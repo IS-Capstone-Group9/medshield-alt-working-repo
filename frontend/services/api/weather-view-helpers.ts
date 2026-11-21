@@ -44,7 +44,7 @@ export function renderWeatherEffects(root: HTMLElement, result: WeatherEffects) 
     : 'no period loaded'
   const summary = result.summary?.[0] ?? {}
   const periods = String(metadata.rows_returned ?? summary.periods ?? result.rows.length)
-  const salesMatches = String(metadata.sales_matched_rows ?? summary.sales_matched_periods ?? 0)
+  const salesMatches = summary.sales_matched_periods
   const correlation = summary.rainfall_revenue_correlation == null
     ? 'association needs more matched months'
     : `association ${String(summary.rainfall_revenue_correlation)}`
@@ -60,10 +60,10 @@ export function renderWeatherEffects(root: HTMLElement, result: WeatherEffects) 
   const compact = [true, true, true, true, ...measurements.map(measure => result.rows.some(item => {
     const value = measure(item)
     return typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))
-  })), false, false, false, false]
+  })), false, false, false]
   const headers = isDaily
-    ? ['Date', 'Area', 'Provider', 'Rainfall', 'Rainy Day', 'Temp', 'Humidity', 'Wind', 'Severity Proxy', 'Alert', 'Daily Sales Net CP', 'Planning Uplift']
-    : ['Period', 'Area', 'Provider', 'Rainfall', 'Rainy Days', 'Avg Temp', 'Avg Humidity', 'Max Reported Wind', 'Severity Proxy', 'Alert', 'Monthly Sales Net CP', 'Planning Uplift']
+    ? ['Date', 'Area', 'Provider', 'Rainfall', 'Rainy day', 'Temperature', 'Humidity', 'Wind', 'Rainfall severity proxy', 'Internal weather flag', 'Matched net sales (₱)']
+    : ['Month', 'Area', 'Provider', 'Rainfall', 'Rainy days', 'Average temperature', 'Average humidity', 'Max reported wind', 'Rainfall severity proxy', 'Internal weather flag', 'Matched net sales (₱)']
   
   const head = table.createTHead()
   const headerRow = head.insertRow()
@@ -81,7 +81,7 @@ export function renderWeatherEffects(root: HTMLElement, result: WeatherEffects) 
     const cell = row.insertCell()
     cell.colSpan = headers.length
     cell.className = 'uploaded-data-empty'
-    cell.textContent = 'No weather validation data matched. Verify territory name matches database.'
+    cell.textContent = 'No weather records match the selected provider, area and year.'
   } else {
     for (const item of result.rows) {
       const temperature = isDaily ? item.temperature_c : item.avg_temperature_c
@@ -97,9 +97,8 @@ export function renderWeatherEffects(root: HTMLElement, result: WeatherEffects) 
         humidity == null ? 'Unavailable' : `${Number(humidity).toFixed(1)}%`,
         wind == null ? 'Unavailable' : `${Number(wind).toFixed(1)} km/h`,
         item.rainfall_severity_proxy == null ? 'Unavailable' : Number(item.rainfall_severity_proxy).toFixed(3),
-        item.weather_alert_level,
-        formatSalesValue(item.sales_revenue, 'money'),
-        item.planning_demand_uplift_pct == null ? 'Unavailable' : `${Number(item.planning_demand_uplift_pct).toFixed(1)}%`,
+        item.weather_alert_level === 'unavailable' ? 'Unavailable' : item.weather_alert_level,
+        item.sales_revenue == null ? 'Unavailable' : formatSalesValue(item.sales_revenue, 'money'),
       ]
       const row = body.insertRow()
       for (const value of values) {
@@ -109,15 +108,20 @@ export function renderWeatherEffects(root: HTMLElement, result: WeatherEffects) 
   }
 
   status.textContent = result.rows.length
-    ? `${weatherProviderLabel(provider)} | ${sourceLabel} | ${grain === 'daily' ? 'Daily rows' : 'Monthly aggregate'} | ${period} · ${metadata.candidate_only === false ? 'Approval not established' : 'Candidate'}`
+    ? `${weatherProviderLabel(provider)} · ${sourceLabel} · ${period} · ${metadata.candidate_only === false ? 'Approval not established' : 'Candidate'}`
     : metadata.status === 'not_refreshed'
       ? `No ${weatherProviderLabel(provider)} candidate data has been refreshed into ${sourceLabel} for this selection.`
       : `No ${weatherProviderLabel(provider)} rows match the selected territory and year in ${sourceLabel}.`
   
   if (countLabel) {
-    countLabel.textContent = `${periods} weather records · ${salesMatches} sales matches`
+    countLabel.textContent = `${periods} ${isDaily ? 'daily' : 'monthly'} weather ${periods === '1' ? 'record' : 'records'}`
+      + (provider === 'nasa_power' && salesMatches != null
+        ? ` · ${salesMatches} paired rainfall and sales ${String(salesMatches) === '1' ? 'record' : 'records'}` : '')
   }
   const evidence = root.querySelector<HTMLElement>('#weatherEffectEvidence')
-  if (evidence) evidence.textContent = `Rainfall-revenue ${correlation}. ${metadata.interpretation ?? ''}`
+  if (evidence) evidence.textContent = [
+    provider === 'nasa_power' ? `Rainfall and sales ${correlation}.` : '',
+    metadata.interpretation,
+  ].filter(Boolean).join(' ')
   applyWeatherColumns(root)
 }

@@ -227,7 +227,7 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
   await page.locator('[data-dashboard-page="inventory"]').click()
   await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
 
-  await expect(page.locator('#stockPolicyHero .policy-cost-summary')).toContainText('₱429 at recorded trade price (TP)')
+  await expect(page.locator('#stockPolicyHero .policy-cost-summary')).toContainText('₱429 at recorded trade price')
   await page.locator('#stockPolicyFamilyDetails > summary').click()
   await expect(page.locator('#stockPolicyTable thead')).toContainText('Est. stock cost (TP)')
   await expect(page.locator('#stockPolicyTable thead')).toContainText('Pack / unit reference')

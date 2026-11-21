@@ -268,8 +268,9 @@ function syncDescriptiveFilterControls() {
   if (end) { end.min = descriptivePeriod === 'custom' && customDateStart > bounds.start ? customDateStart : bounds.start; end.max = bounds.end; }
   const periodSelect = document.getElementById('descriptivePeriodSelect');
   if (periodSelect) periodSelect.value = descriptivePeriod;
+  const supportsComparison = dashboardPageIsActive('overview') || dashboardPageIsActive('revenue');
   const comparison = document.getElementById('descriptiveComparisonSelect')?.closest('.dashboard-filter-field');
-  if (comparison) comparison.hidden = !dashboardPageIsActive('overview') && !dashboardPageIsActive('revenue');
+  if (comparison) comparison.hidden = !supportsComparison;
   const granularity = document.getElementById('chartGranularitySelect');
   if (granularity) {
     const resolved = descriptiveUsesDailyGrain() ? 'Daily' : descriptiveUsesYearlyGrain() ? 'Yearly' : 'Monthly';
@@ -282,6 +283,7 @@ function syncDescriptiveFilterControls() {
     const format = date => { const parts = Object.fromEntries(new Intl.DateTimeFormat('en-PH',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).formatToParts(new Date(date+'T00:00:00Z')).map(p=>[p.type,p.value])); return parts.day+' '+parts.month+' '+parts.year; };
     summary.textContent = selected ? format(selected.start_date) + ' – ' + format(selected.end_date)
       + ' · ' + (descriptiveUsesDailyGrain() ? 'Daily' : descriptiveUsesYearlyGrain() ? 'Yearly' : 'Monthly')
+      + (supportsComparison && comparisonMode === 'yoy' ? ' · Year-over-year' : '')
       + (latest ? ' · Latest recorded month: ' + latest.slice(0,7) : ' · No recorded sales in this data range') : 'No recorded dates available.';
   }
 }

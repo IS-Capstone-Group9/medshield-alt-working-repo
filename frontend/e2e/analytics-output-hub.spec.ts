@@ -152,7 +152,8 @@ test('glossary explains key terms and pending panel exports remain disabled', as
   await expect(hub.getByRole('button', { name: 'Download displayed summary' })).toBeDisabled()
 })
 
-test('a finding inside a closed section is not reported as displayed, but its export still works', async ({ page }) => {
+// The Overview summary is where its collapsed card readouts are displayed, so they are mirrored there.
+test('an Overview finding inside a closed section is mirrored in the summary, and its export still works', async ({ page }) => {
   await setup(page)
   await page.evaluate(() => {
     document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready'
@@ -161,7 +162,7 @@ test('a finding inside a closed section is not reported as displayed, but its ex
     closed.append(document.querySelector('#overview-descriptive-output')!, document.querySelector('#overviewTrendExport')!)
   })
   const hub = page.locator('[data-analytics-tab="overview"]')
-  await expect(hub.locator('dd').first()).toContainText('No current readout')
+  await expect(hub.locator('dd').first()).toContainText('₱0')
   await hub.locator('.analytics-output-hub__menu > summary').click()
   await hub.locator('[data-analytics-native-output="#overviewTrendExport"]').click()
   await expect(hub.locator('.analytics-output-hub__menu > summary')).toBeFocused()

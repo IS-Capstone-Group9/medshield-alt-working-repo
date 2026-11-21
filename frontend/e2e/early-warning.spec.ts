@@ -12,28 +12,57 @@ async function openArea(page: Page) {
   await page.locator('[data-dashboard-page="territory"]').first().click()
 }
 
-test('Area Prioritization flags heavy rain and says which disease usually follows', async ({ page }) => {
+test('Area Prioritization shows rainfall thresholds and reported cases in their own periods', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/external/early-warning': payload(true) })
   await openArea(page)
-  await expect(page.locator('#ewFinding')).toHaveText('Heavy rain in Oct 2026 in Quezon: leptospirosis and dengue usually rise there in Nov 2026. Check stock for those areas.')
+  await expect(page.locator('#ewStatus')).toHaveText('NASA POWER rainfall · Oct 2026 · DOH reported cases · Sep 2026')
+  await expect(page.locator('#ewFinding')).toHaveText('Rainfall indicator: 1 at or above threshold · 2 below · 0 unavailable. Seasonal planning context.')
   await expect(page.locator('#ewFlagged')).toHaveText('1 of 3')
   await expect(page.locator('#ewDengue')).toHaveText('1 of 3')
   await expect(page.locator('#ewTerritory')).toHaveValue('Quezon')
-  await expect(page.locator('#ewEnso')).toHaveText('Strong El Niño (+2.5)')
-  await expect(page.locator('#ewEnsoNote')).toContainText('usually brings below-normal rainfall')
+  await expect(page.locator('#ewWarning')).not.toContainText(/is expected|usually rise|check stock/i)
   await expect(page.locator('#ewChart')).toBeVisible()
   await expect(page.locator('#ewTable')).toBeHidden()
   await page.locator('#ewWarningDetails > summary').click()
+  await expect(page.locator('#ewEnsoNote')).toHaveText('Strong El Niño (+2.5) · NOAA Oceanic Niño Index · ASO 2026')
   await expect(page.locator('#ewTable tbody tr')).toHaveCount(3)
+  await expect(page.locator('#ewTable tbody tr').nth(1)).toContainText('At or above threshold')
   await expect(page.locator('#ewTable tbody tr').nth(2)).toContainText('Below normal')
 })
 
-test('with usual rain it says no rise is expected; unavailable source shows no values and fits a phone', async ({ page }) => {
+test('below-threshold readings remain observed and the controls fit a phone', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/external/early-warning': payload(false) })
   await openArea(page)
-  await expect(page.locator('#ewFinding')).toContainText('within the usual range in all 3 territories')
+  await expect(page.locator('#ewFinding')).toContainText('0 at or above threshold · 3 below · 0 unavailable')
+  await expect(page.locator('#ewFlagged')).toHaveText('0 of 3')
   await page.setViewportSize({ width: 390, height: 844 })
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+})
+
+test('rain exactly at threshold counts and unknown or older readings stay unavailable', async ({ page }) => {
+  const current = territory('Quezon', false, 1.5)
+  await mountDashboardHarness(page, {
+    '/api/external/early-warning': {
+      ...payload(false), territories: [
+        { ...current, rsi: 0.8 },
+        { ...territory('Batangas', false, 0), rsi: 0 },
+        { ...territory('Cavite', false, 1), rsi: null },
+        { ...territory('Laguna', false, 1), rsi_threshold: null },
+        { ...territory('Marinduque', true, 1), rain_month: '2026-09', disease: { ...current.disease, Dengue: { ...current.disease.Dengue, month: '2026-08' } } },
+      ],
+    },
+  })
+  await openArea(page)
+  await expect(page.locator('#ewFinding')).toContainText('1 at or above threshold · 1 below · 3 unavailable')
+  await expect(page.locator('#ewFlagged')).toHaveText('1 of 2')
+  await expect(page.locator('#ewDengue')).toHaveText('1 of 4')
+  await page.locator('#ewWarningDetails > summary').click()
+  const table = page.locator('#ewTable')
+  await expect(table.getByRole('row', { name: /Batangas/ }).getByRole('cell')).toHaveText(['Batangas', '0.00', '0.80', 'Below threshold', '0.0', '10.0', 'Below normal', '0.1', '0.1', 'Near normal'])
+  for (const name of ['Cavite', 'Laguna', 'Marinduque']) {
+    await expect(table.getByRole('row', { name: new RegExp(name) }).getByRole('cell').nth(3)).toHaveText('Unavailable')
+  }
+  await expect(table.getByRole('row', { name: /Marinduque/ }).getByRole('cell').nth(4)).toHaveText('–')
 })
 
 test('a failed source shows the unavailable state with no values', async ({ page }) => {
@@ -41,4 +70,6 @@ test('a failed source shows the unavailable state with no values', async ({ page
   await openArea(page)
   await expect(page.locator('#ewStatus')).toContainText('unavailable')
   await expect(page.locator('#ewFlagged')).toHaveText('–')
+  await expect(page.locator('#ewChart')).toBeHidden()
+  await expect(page.locator('#ewTerritory')).toBeDisabled()
 })

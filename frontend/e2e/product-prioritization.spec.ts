@@ -1,8 +1,16 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import path from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
 import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+
+function readSalesDonut(page: Page) {
+  return page.locator('#productAbcDonutChart').evaluate(canvas => {
+    const charts = (window as typeof window & { Chart: typeof import('chart.js').Chart }).Chart
+    const chart = charts.getChart(canvas as HTMLCanvasElement)
+    return chart ? { type: 'type' in chart.config ? chart.config.type : null, values: chart.data.datasets[0].data } : null
+  })
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route('http://medshield.test/**', route => route.fulfill({ contentType: 'text/html', body: '<html><body></body></html>' }))
@@ -26,17 +34,19 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('observed revenue ranks and full-population ABC replace unsupported clinical claims', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
   await expect(page.locator('#productPriorityScope')).toContainText('Recorded net sales: ₱100')
   const classes = await page.locator('#productTable').evaluate(table => {
     const column = [...table.querySelectorAll('thead th')].findIndex(header => header.textContent === 'Sales group (ABC)')
     return [...table.querySelectorAll('tbody tr')].map(row => row.querySelectorAll('td')[column].textContent)
   })
   expect(classes).toEqual(['A · Largest contributors', 'A · Largest contributors', 'B · Next contributors', 'B · Next contributors', 'C · Remaining contributors'])
-  await expect(page.locator('#productFinding')).toHaveText('2 of 5 products make up 80.0% of sales before returns.')
-  await expect(page.locator('#productSalesGroupKey')).toContainText('A · Largest contributors: 80.0% of positive amounts · 2 names (40.0% of all names)')
+  await expect(page.locator('#productFinding')).toHaveText('Product 0 leads with ₱60 in sales before adjustments.')
   await expect(page.locator('#productTable thead th')).toHaveText(['Rank','Product name from sales records','Net sales (₱)','Share of positive amounts (%)','Sales group (ABC)','Details'])
   await expect(page.locator('#productAbcShareChart')).not.toBeVisible()
-  await expect(page.locator('#productAnalyticalLayout + .chart-card:has(#productTable) + #productCommercialDetails')).toHaveCount(1)
+  // The ABC donut now sits beside the top-10 ranking.
+  await expect(page.locator('#productAbcDonutChart')).toBeVisible()
+  await expect(page.locator('#productAnalyticalLayout + #productLookupDetails:has(#productTable) + #productCommercialDetails')).toHaveCount(1)
   await expect(page.locator('#productCommercialReview')).toBeHidden()
   const commercial = page.locator('#productCommercialDetails > summary')
   await commercial.press('Enter')
@@ -46,6 +56,21 @@ test('observed revenue ranks and full-population ABC replace unsupported clinica
   await expect(page.locator('#paretoCurveChart')).not.toBeVisible()
   const summary = page.locator('#productConcentrationDetails > summary')
   await summary.focus(); await page.keyboard.press('Enter')
+  await expect(page.locator('#productAbcDonutChart')).toBeVisible()
+  expect(await readSalesDonut(page)).toEqual({ type: 'doughnut', values: [80, 15, 5] })
+  const legend = page.locator('#productSalesGroupKey')
+  await expect(legend).toBeVisible()
+  await expect(legend.locator('li')).toHaveText([/A · Largest contributors.*80\.0%/, /B · Next contributors.*15\.0%/, /C · Remaining contributors.*5\.0%/])
+  await page.locator('#productAbcShareCard').screenshot({ path: testInfo.outputPath('product-donut-1440.png') })
+  const exactShares = page.locator('#productAbcShareValues > summary')
+  await exactShares.press('Enter')
+  await expect(page.locator('#productAbcShareValues')).toHaveAttribute('open', '')
+  await expect(page.locator('#productAbcShareValues')).toContainText('₱80.00')
+  await exactShares.press('Enter')
+  await expect(page.locator('#productAbcShareChart')).toBeHidden()
+  await expect(page.locator('#abcChart')).toBeHidden()
+  await expect(page.locator('#paretoCurveChart')).toBeHidden()
+  await page.locator('#productConcentrationComparison > summary').press('Enter')
   await expect(page.locator('#productAbcShareChart')).toBeVisible()
   await expect(page.locator('#abcChart')).toBeVisible()
   await expect(page.locator('#paretoCurveChart')).toBeVisible()
@@ -81,12 +106,28 @@ test('corrected product CSV binds the active subset rather than only its predece
 })
 
 test('cohort preserves denominator; empty years do not fall back to historical products', async ({ page }) => {
+  await page.locator('#productConcentrationDetails > summary').press('Enter')
+  const originalDonut = { type: 'doughnut', values: [80, 15, 5] }
+  expect(await readSalesDonut(page)).toEqual(originalDonut)
   await page.selectOption('#productCohortSelect', '20')
   await expect(page.locator('#productTable tbody tr')).toHaveCount(1)
   const cumulative = await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('paretoCurveChart')).data.datasets[0].data)
   expect(cumulative).toEqual([60])
+  expect(await readSalesDonut(page)).toEqual(originalDonut)
   await page.evaluate(() => (window as any).setCustomDateRange('2024-01-01', '2024-12-31'))
   await expect(page.locator('#productTable')).toContainText('No observed product sales')
+  await expect(page.locator('#productAbcDonutChart')).toBeHidden()
+  expect(await readSalesDonut(page)).toBeNull()
+  await expect(page.locator('#productSalesGroupKey')).toBeHidden()
+  await page.evaluate(() => (window as any).setCustomDateRange('2025-01-01', '2025-12-31'))
+  expect(await readSalesDonut(page)).toEqual(originalDonut)
+  await page.evaluate(() => (window as any).setSalesSectorsData({
+    rows: [{ product: 'Unreconciled sale', period: '2025-02', revenue: 100, positive_sales: 90, returns_value: 0 }],
+    source: { excluded: {} },
+  }))
+  await expect(page.locator('#productAbcShareStatus')).toContainText(/unavailable.+reconcil/i)
+  await expect(page.locator('#productAbcDonutChart')).toBeHidden()
+  expect(await readSalesDonut(page)).toBeNull()
 })
 
 test('returns remain separate in positive-sales ABC; monthly aggregates cannot become partial-month sales', async ({ page }) => {
@@ -96,8 +137,12 @@ test('returns remain separate in positive-sales ABC; monthly aggregates cannot b
   ], source: { excluded: {} } }))
   await expect(page.locator('#productPriorityScope')).toContainText('Recorded net sales: ₱90')
   await expect(page.locator('#productSalesReadCue')).toContainText('plus signed negative adjustments')
+  await page.locator('#productConcentrationDetails > summary').press('Enter')
+  await expect(page.locator('#productAbcDonutChart')).toBeHidden()
+  await expect(page.locator('#productAbcShareStatus')).toContainText(/all positive sales/i)
   const datasets = await page.evaluate(() => (window as any).Chart.getChart(document.getElementById('productBarChart')).data.datasets.map((dataset: any) => dataset.data))
   expect(datasets).toEqual([[100,0],[0,-10]])
+  await page.locator('#productLookupDetails > summary').press('Enter')
   await page.locator('#productTable tbody tr').last().locator('summary').click()
   await expect(page.locator('#productTable tbody')).toContainText('Negative adjustments')
   await expect(page.locator('#productTable tbody')).toContainText('Unclassified')
@@ -118,10 +163,15 @@ test('source labels render as text and export uses selected scope', async ({ pag
 })
 
 test('a cutoff-crossing name stays in its starting group and CSV retains original codes', async ({ page }) => {
-  await page.evaluate(() => (window as any).setSalesSectorsData({rows:[96,4,0].map((revenue,index) => ({product:'Crossing '+index,period:'2025-02',revenue,positive_sales:revenue,returns_value:0})),source:{excluded:{}}}))
+  await page.evaluate(() => (window as any).setSalesSectorsData({rows:[96.01,3.99,0].map((revenue,index) => ({product:'Crossing '+index,period:'2025-02',revenue,positive_sales:revenue,returns_value:0})),source:{excluded:{}}}))
   const groups = await page.locator('#productTable tbody tr').evaluateAll(rows => rows.map(row => row.querySelectorAll('td')[4].textContent))
   expect(groups).toEqual(['A · Largest contributors','C · Remaining contributors','Unclassified · Not grouped'])
-  await expect(page.locator('#productSalesGroupKey')).toContainText('A · Largest contributors: 96.0%')
+  await page.locator('#productConcentrationDetails > summary').press('Enter')
+  expect(await readSalesDonut(page)).toEqual({ type: 'doughnut', values: [96.01, 3.99] })
+  await expect(page.locator('#productSalesGroupKey li')).toHaveCount(2)
+  await page.locator('#productAbcShareValues > summary').press('Enter')
+  await expect(page.locator('#productAbcShareValues')).toContainText('₱96.01')
+  await expect(page.locator('#productAbcShareValues')).toContainText(/Unclassified.*₱0\.00/)
   const download = page.waitForEvent('download'); await page.getByRole('button',{name:'Export selected rows'}).click()
   const csv = await readFile((await (await download).path())!,'utf8')
   const rows = csv.trim().split(/\r?\n/).map(line => [...line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map(match => match[1].replace(/""/g,'"')))
@@ -137,6 +187,7 @@ test('table search and paging preserve charts and complete-cohort export; scope 
   // Navigation schedules its own chart paint; snapshot after the first visible export interaction.
   const initial = await chartState()
   await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
+  await page.locator('#productLookupDetails > summary').press('Enter')
   await page.getByRole('button',{name:'Next product page'}).focus();await page.keyboard.press('Enter')
   await expect(page.locator('#productTableStatus')).toContainText('Showing 11–20 of 25')
   await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
@@ -163,6 +214,7 @@ test('table search and paging preserve charts and complete-cohort export; scope 
 
 test('product controls and expanded row evidence fit a mobile viewport', async ({ page }, testInfo) => {
   await page.evaluate(() => document.body.classList.add('medshield-root'))
+  await page.locator('#productLookupDetails > summary').press('Enter')
   const search = page.getByRole('searchbox', { name: 'Search product names' })
   await expect(search).toHaveCSS('padding', '4px 12px')
   await expect(search).toHaveCSS('border-top-style', 'solid')
@@ -188,6 +240,20 @@ test('product controls and expanded row evidence fit a mobile viewport', async (
   await testInfo.attach('product-table-bounds',{body:JSON.stringify(tableBounds),contentType:'application/json'})
   await expect.poll(() => page.locator('#productTable tbody tr').first().locator('td').first().evaluate(cell => cell.getBoundingClientRect().left>=cell.closest('[data-product-scroll]')!.getBoundingClientRect().left),{message:JSON.stringify(tableBounds)}).toBe(true)
   await page.locator('#productConcentrationDetails > summary').click()
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 850 })
+    await expect(page.locator('#productAbcDonutChart')).toBeVisible()
+    await expect(page.locator('#productSalesGroupKey')).toBeVisible()
+    await expect.poll(() => page.locator('#productAbcDonutChart').evaluate(canvas => {
+      const box = canvas.getBoundingClientRect()
+      const parent = canvas.parentElement!.getBoundingClientRect()
+      return box.width > 100 && box.height > 100 && box.width <= parent.width + 1 && box.height <= parent.height + 1
+    })).toBe(true)
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.locator('#productAbcShareCard').screenshot({ path: testInfo.outputPath('product-donut-' + width + '.png') })
+  }
+  await page.setViewportSize({ width: 375, height: 850 })
+  await page.locator('#productConcentrationComparison > summary').press('Enter')
   await expect.poll(() => page.evaluate(() => ['productBarChart','productAbcShareChart'].every(id => { const chart=(window as any).Chart.getChart(document.getElementById(id));return chart.chartArea.width>65&&chart.chartArea.height>80 }))).toBe(true)
   await expect.poll(() => page.evaluate(() => ['productBarChart','productAbcShareChart'].every(id => {const canvas=document.getElementById(id)!,parent=canvas.parentElement!;return canvas.getBoundingClientRect().width<=parent.getBoundingClientRect().width+1}))).toBe(true)
   await page.screenshot({path:testInfo.outputPath('product-mobile.png'),fullPage:true})

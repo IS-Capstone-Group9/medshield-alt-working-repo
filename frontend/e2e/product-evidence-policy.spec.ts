@@ -25,7 +25,7 @@ for (const width of [390, 1440]) test(`product references preserve coverage gaps
   await mountDashboardHarness(page, {'/api/sales/prescriptive-policy': policy})
   if (width < 768) await page.getByRole('button', {name: 'Open navigation', exact: true}).click()
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await expect(page.locator('#stockPolicyHero')).toContainText('Acquisition-cost total unavailable')
+  await expect(page.locator('#stockPolicyHero')).toContainText('Estimated acquisition cost unavailable')
   await expect(page.locator('#stockPolicyHero')).toContainText('1 sales product names (₱150 across the history)')
   await expect(page.locator('#stockPolicyHero')).toContainText('1 mapped families need more history')
   await page.locator('#stockPolicyFamilyDetails > summary').click()

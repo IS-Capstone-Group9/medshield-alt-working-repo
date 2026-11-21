@@ -25,7 +25,7 @@ test('navigation stays named, keyboard usable and synchronized with the drawer',
   await expect(page.locator('body')).toHaveClass(/nav-collapsed/)
   await expect(page.locator('.nav-toggle')).toHaveAttribute('aria-expanded', 'false')
   for (const name of names) await expect(page.locator('.nav').getByRole('button', { name, exact: true })).toHaveAttribute('title', name)
-  const source = page.locator('.nav').getByRole('button', { name: 'Data Source', exact: true })
+  const source = page.locator('.nav').getByRole('button', { name: 'Data Sources', exact: true })
   await source.focus(); await source.press('Enter')
   await expect(page.locator('#page-data')).toHaveClass(/active/)
   await expect(page.locator('#page-data input[type=file]')).toHaveCount(0)
@@ -100,10 +100,14 @@ test('desktop and mobile summaries keep warnings while reducing default text', a
       if (name === 'products') {
         await expect(page.locator('#productFinding')).not.toContainText('loading or unavailable', { timeout: 90000 })
         await expect.poll(() => page.locator('#productTable tbody tr').count(), { timeout: 90000 }).toBeGreaterThan(1)
-        await expect.poll(() => page.locator('#productBarChart').evaluate(canvas => {
-          const chart = (window as any).Chart?.getChart(canvas)
-          return !!chart && chart.width > 0 && chart.data.datasets.some((d: any) => d.data.length > 0)
-        }), { timeout: 30000 }).toBe(true)
+        if (width <= 560) {
+          await expect(page.locator('#productRankingList li').first()).toBeVisible()
+        } else {
+          await expect.poll(() => page.locator('#productBarChart').evaluate(canvas => {
+            const chart = (window as any).Chart?.getChart(canvas)
+            return !!chart && chart.width > 0 && chart.data.datasets.some((d: any) => d.data.length > 0)
+          }), { timeout: 30000 }).toBe(true)
+        }
       }
       if (name === 'forecast') await expect(page.locator('#kpiForecastMae')).not.toHaveText('Unavailable', { timeout: 90000 })
       if (name === 'inventory') await expect(page.locator('#planSourceStatus')).not.toContainText('Loading', { timeout: 90000 })

@@ -32,9 +32,11 @@ test('new models read through gateway, refresh explicitly and clear stale rows o
     const api = { getWeatherEffects: async (query: any) => {
       calls.push({ kind: 'read', ...query })
       if (fail) throw new Error('Databricks unavailable')
-      return { metadata: { provider: query.provider, system_of_record: 'databricks', rows_returned: 1 }, summary: [],
+      const paired = query.provider === 'nasa_power'
+      return { metadata: { provider: query.provider, system_of_record: 'databricks', rows_returned: 1, sales_matched_rows: 1 },
+        summary: [{ periods: 1, sales_matched_periods: paired ? 1 : 0 }],
         rows: [{ period: '2024-01', area: 'Quezon', provider: query.provider, rainfall_mm: 0, rainy_days: 0, avg_temperature_c: null, avg_relative_humidity_pct: null,
-          max_wind_speed_kph: null, rainfall_severity_proxy: null, weather_alert_level: 'unavailable', sales_revenue: null, planning_demand_uplift_pct: null }] }
+          max_wind_speed_kph: null, rainfall_severity_proxy: null, weather_alert_level: 'unavailable', sales_revenue: paired ? 0 : null, planning_demand_uplift_pct: null }] }
     }, refreshWeatherData: async (input: any) => { calls.push({ kind: 'refresh', ...input }); return {} } }
     const modules = {
       '@/lib/api': api,
@@ -64,19 +66,27 @@ test('new models read through gateway, refresh explicitly and clear stale rows o
     const fullColumns = visibleColumns()
     columns.value = 'compact'; view.applyWeatherColumns(root)
     await interactions.refreshSelectedWeatherData(root)
+    const counts = []
+    for (const value of ['PAGASA', 'nasa_power']) {
+      provider.value = value
+      await interactions.loadWeatherEffectView(root)
+      counts.push(root.querySelector('#weatherEffectCount')!.textContent)
+    }
     fail = true
     provider.value = 'nasa_power'
     await interactions.loadWeatherEffectView(root)
-    return { calls, displays, cells, compactColumns, fullColumns, years, failedRowCount: root.querySelectorAll('#weatherEffectTable tbody tr').length,
+    return { calls, counts, displays, cells, compactColumns, fullColumns, years, failedRowCount: root.querySelectorAll('#weatherEffectTable tbody tr').length,
       failureStatus: root.querySelector('#weatherEffectStatus')!.textContent, count: root.querySelector('#weatherEffectCount')!.textContent }
   }, scripts)
-  expect(result.displays[0]).toContain('Open-Meteo ERA5 | Databricks Gold')
+  expect(result.displays[0]).toContain('Open-Meteo ERA5 · Databricks Gold')
   expect(result.displays[1]).toContain('Open-Meteo ERA5-Seamless')
   expect(result.displays[2]).toContain('Open-Meteo ECMWF IFS')
   expect(result.cells).toContain('0.0 mm')
   expect(result.cells).toContain('Unavailable')
-  expect(result.compactColumns).toEqual(['Period', 'Area', 'Provider', 'Rainfall', 'Rainy Days'])
-  expect(result.fullColumns).toHaveLength(12)
+  expect(result.compactColumns).toEqual(['Month', 'Area', 'Provider', 'Rainfall', 'Rainy days'])
+  expect(result.fullColumns).toHaveLength(11)
+  expect(result.fullColumns).toContain('Matched net sales (₱)')
+  expect(result.counts).toEqual(['1 monthly weather record', '1 monthly weather record · 1 paired rainfall and sales record'])
   expect(result.calls.find(call => call.kind === 'refresh')).toEqual({ kind: 'refresh', start: '2024-01-01', end: '2024-12-31', areas: ['Quezon'], provider: 'open_meteo_ifs' })
   expect(result.years).toContain('2026')
   expect(result.failedRowCount).toBe(0)
@@ -100,13 +110,13 @@ test('compact weather columns follow available daily measurements and preserve z
     module.exports.renderWeatherEffects(root, { ...data, rows: [] })
     return { visible, first, second, emptySpan: root.querySelector<HTMLTableCellElement>('tbody td')!.colSpan }
   }, script)
-  expect(result.visible).toEqual(['Date', 'Area', 'Provider', 'Rainfall', 'Rainy Day', 'Temp', 'Wind'])
+  expect(result.visible).toEqual(['Date', 'Area', 'Provider', 'Rainfall', 'Rainy day', 'Temperature', 'Wind'])
   expect(result.first).toEqual(['2024-01-01', 'Quezon', 'nasa_power', '0.0 mm', 'No', '0.0 C', '0.0 km/h'])
   expect(result.second).toContain('Unavailable')
   expect(result.emptySpan).toBe(4)
 })
 
-test('weather controls fit desktop and mobile with existing styles', async ({ page }) => {
+test('weather controls fit desktop and mobile with existing styles', async ({ page }, info) => {
   const overrides = await readFile('app/overrides.css', 'utf8')
   // Production places pages in a bounded flex content container; display:contents
   // on the root alone does not provide that container in an isolated fixture.
@@ -119,6 +129,6 @@ test('weather controls fit desktop and mobile with existing styles', async ({ pa
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
     }
-    await page.screenshot({ path: `../outputs/weather_reliability_20261008/weather-controls-${width}.png`, fullPage: true })
+    await page.screenshot({ path: info.outputPath(`weather-controls-${width}.png`), fullPage: true })
   }
 })

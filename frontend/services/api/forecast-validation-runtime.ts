@@ -355,7 +355,9 @@ function renderForecastValidationContent(error) {
   el('forecastPlotScope').textContent = futureCount || future.some(supported)
     ? 'Chart: available actuals and predictions through ' + (plotLabels.at(-1) || 'Unavailable') + '. ' + (joinsActual ? 'Forecast line starts at the last adjacent observed actual. ' : '') + 'Missing months stay blank; full requested months remain in the evidence table and CSV.'
     : 'Historical chart only' + (plotLabels.length ? ' · through ' + plotLabels.at(-1) : '') + '. Requested future predictions are unavailable; full requested months remain in the evidence table and CSV.';
-  el('forecastTakeaway').textContent = name + ': ' + (finite(m.wape) ? 'past forecasts missed actual sales by ' + fmt(m.wape) + '% overall (' + (m.n ?? 0) + ' months checked)' : 'past accuracy unavailable') + '. ' + (futureCount ? futureCount + ' of ' + future.length + ' coming months have an estimate.' : 'No estimates are available for the coming months.');
+  el('forecastTakeaway').textContent = name + ': ' + (finite(m.wape) && finite(m.n)
+    ? 'historical WAPE ' + fmt(m.wape) + '% across ' + m.n + ' scored months.'
+    : 'historical WAPE unavailable.') + ' ' + (futureCount ? futureCount + ' of ' + future.length + ' requested months have an estimate.' : 'No estimates are available for the requested months.');
   el('forecastChart').setAttribute('aria-label', name + ' · monthly ' + data.scope.unit + ' · ' + scope + (futureCount || future.some(supported) ? ' · observed values, historical backtest and available future evidence' : ' · historical actuals and backtest only; requested future predictions unavailable'));
   el('forecastChart').setAttribute('aria-describedby', 'forecastPlotScope forecastBandNote');
   el('kpiForecastMae').textContent = fmtTarget(m.mae);

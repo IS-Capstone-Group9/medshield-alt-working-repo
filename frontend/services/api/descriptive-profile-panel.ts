@@ -123,7 +123,8 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
   const loadProfile = loader<Profile>('dpProfileStatus', '/api/sales/demand-profile', renderProfile, 'Demand profile')
   const activate = (event: Event) => {
     if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
-    const nav = (event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
+    const target = event.target as HTMLElement
+    const nav = target.closest?.('[data-sales-output-tab="growth"]') ? 'revenue' : target.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page')
     if (nav === 'revenue') loadStructure(); else if (nav === 'products') loadProfile()
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)

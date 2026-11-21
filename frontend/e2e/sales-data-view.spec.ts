@@ -197,6 +197,7 @@ test('dataset evidence is discoverable while the transaction table stays the def
   await page.locator('#salesDataEvidence > summary').click()
   await expect(page.locator('#salesDatasetSource')).toContainText('isolated_catalog.gold.sales_fact')
   await expect(page.locator('#salesPipelineNote')).toContainText('60')
+  await expect(page.locator('#salesFinancialReconciliation')).toContainText('Net sales minus acquisition cost minus recorded gross profit: ₱10.75')
   await expect(page.locator('#salesFinancialReconciliation')).toContainText('2 of 60')
   await expect(page.locator('#salesDataEvidence')).toContainText('Mixed packs are not equivalent units')
   await page.locator('#salesDataEvidence > summary').click()
