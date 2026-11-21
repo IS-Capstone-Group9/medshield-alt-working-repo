@@ -369,7 +369,12 @@ at finer scales: mean_6 recorded 32.7% for company routine sales, 53.9% per drug
 one challenger, the six-month median per ingredient, had significantly lower absolute error (80.2%), and it failed
 because it under-forecast by 40.7%: it predicts a typical month and ignores spikes, which would leave spiky ingredients
 short. Quarterly aggregation did not remove the problem (32.0% for the two-quarter mean, bias −24%), because the error
-is a level shift as sales grew rather than noise that averages out. These rounds close the search among sales-only
+is a level shift as sales grew rather than noise that averages out. A further pre-registered round tried a Box-Cox
+transform, seasonal adjustment (STL), forecasting quantity times price, and forecasting by drug group and adding up. None
+passed (33.4%, 49.0%, 32.7% and 33.8% against 32.7%), and seasonal adjustment was significantly worse. Settings that were
+best on 2022–2023 were among the worst on 2024–2026 and the reverse, because the test window spans a change in what was
+recorded: the itemized rows held 48.5% and 47.7% of the client's stated sales in 2024 and 2025, against 98.5% in 2026
+(Section 4.5; limitation 4). These rounds close the search among sales-only
 methods: the remaining error comes from large orders and growth, which only advance order information can address,
 and ingredient-level planning has to rely on demand patterns and stock buffers (Section 4.11.5) rather than point
 forecasts.

@@ -1,5 +1,12 @@
 # Model register
 
+## Transformation round 2 — 21 November 2026
+
+Pre-registered (`241aa6a`), company routine PHP, lead 1, 33 test months, settings chosen on 2022–2023. Box-Cox (λ 0.25,
+mean_6) 33.4%, STL seasonal adjustment 49.0% (significantly worse), quantity × price 32.7% (selected setting identical to
+mean_6; design flaw disclosed), hierarchy by ATC group (SES bottom-up) 33.8%: all failed vs mean_6 32.7%.
+[Evidence](../outputs/transformation_round2_20261121/README.md).
+
 ## Multi-scale benchmark — 21 November 2026
 
 Pre-registered (`7484a43`); 23 model families at five scales (company routine quarterly, company total and routine
