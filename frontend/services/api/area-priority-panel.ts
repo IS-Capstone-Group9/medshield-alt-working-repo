@@ -4,6 +4,7 @@ import {areaPriorityView,areaPriorityCsv,areaRecommendation,validAreaPriority,ty
 import {REGION_NAMES} from './regional-sales-model'
 
 const money=(value:string|null)=>value===null?'Unavailable':'₱'+Number(value).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})
+const shortMoney=(value:string|null)=>value===null?'Unavailable':Math.abs(Number(value))>=1e6?'₱'+(Number(value)/1e6).toFixed(2)+'M':Math.abs(Number(value))>=1e3?'₱'+(Number(value)/1e3).toFixed(1)+'K':money(value)
 const percent=(value:number|null)=>value===null?'Unavailable':value.toFixed(2)+'%'
 export function installAreaPriorityPanel(root:HTMLElement){
   const host=root.querySelector<HTMLElement>('#page-territory')
@@ -26,11 +27,11 @@ export function installAreaPriorityPanel(root:HTMLElement){
     <p>Original itemized sales · Contracts excluded · All buyers and products. Only confirmed delivery labels are ranked.</p>
     <p id="areaReviewStatus" role="status">Open Area Prioritization to load confirmed delivery evidence.</p>
     <div class="area-review-controls"><label>Year<select id="areaReviewYear" disabled></select></label><label>Region<select id="areaReviewRegion" disabled><option value="ALL">All confirmed regions</option><option value="CALABARZON">CALABARZON</option><option value="MIMAROPA">MIMAROPA</option><option value="BICOL">Bicol</option></select></label><button id="areaReviewReload" type="button" class="btn btn-secondary">Reload source</button><button id="areaReviewExport" type="button" class="btn btn-secondary" disabled>Export area findings</button></div>
-    <dl class="area-review-metrics"><div><dt>All recorded itemized net · selected year</dt><dd id="areaReviewCompany">Unavailable</dd></div><div><dt>Confirmed regional net · selected year</dt><dd id="areaReviewConfirmed">Unavailable</dd></div><div><dt>Confirmed share of recorded net</dt><dd id="areaReviewShare">Unavailable</dd></div></dl>
-    <p id="areaReviewAllocation"></p><p id="areaReviewTakeaway" class="analytical-finding"></p>
-    <div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Confirmed delivery area ranking"><table id="areaReviewTable" class="product-table"></table></div>
+    <dl class="area-review-metrics"><div><dt>Recorded sales · selected year</dt><dd id="areaReviewCompany">Unavailable</dd></div><div><dt>Sales linked to a confirmed area</dt><dd id="areaReviewConfirmed">Unavailable</dd></div><div><dt>Sales with no confirmed area</dt><dd id="areaReviewUnassigned">Unavailable</dd></div><div><dt>Share linked to an area</dt><dd id="areaReviewShare">Unavailable</dd></div></dl>
+    <p id="areaReviewCoverage" class="area-coverage-note" data-summary-keep></p><p id="areaReviewAllocation"></p><p id="areaReviewTakeaway" class="analytical-finding"></p>
+    <figure id="areaReviewRanking" class="area-ranking" data-summary-keep aria-label="Confirmed area sales ranking"><figcaption>Recorded sales by confirmed delivery area</figcaption><ol id="areaReviewBars"></ol><p id="areaReviewRankNote"></p></figure><div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Confirmed delivery area ranking"><table id="areaReviewTable" class="product-table"></table></div>
     <section aria-labelledby="areaReviewActionsHeading"><h3 id="areaReviewActionsHeading">Recommended next actions</h3><p>Sales follow-ups for up to three areas with positive net sales. Benefits are unmeasured.</p><div id="areaReviewActions" class="area-review-actions"></div></section>
-    <details id="areaReviewSignalsDetails"><summary id="areaReviewSignalsHeading">Rainfall severity by area (proxy)</summary><p>Estimated from NASA POWER data (RSI). Use as background only: it is not measured rainfall, demand or a forecast input.</p><details><summary>About this measure</summary><p>RSI is the NASA POWER rainfall severity proxy approved on 10 November 2026. Disease intensity (DII) is withheld until its DOH territory mapping is approved.</p></details><p id="areaReviewSignalStatus" role="status">Loads with the area source.</p><div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Rainfall severity by delivery area"><table id="areaReviewSignals" class="product-table"></table></div></details>
+    <details id="areaReviewSignalsDetails"><summary id="areaReviewSignalsHeading">Estimated rainfall by area</summary><p>Estimated from NASA POWER data (RSI). Use as background only: it is not measured rainfall, demand or a forecast input.</p><details><summary>About this measure</summary><p>RSI is the NASA POWER rainfall severity proxy approved on 10 November 2026. Disease intensity (DII) is withheld until its DOH territory mapping is approved.</p></details><p id="areaReviewSignalStatus" role="status">Loads with the area source.</p><div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Rainfall severity by delivery area"><table id="areaReviewSignals" class="product-table"></table></div></details>
     <details><summary>Matching-month growth and cost support</summary><p>Each area compares its own matching observed months. Different month sets cannot be combined into a company growth figure or a like-for-like regional ranking. Missing records are not zero demand. Gross profit is before operating expenses and uses its matching supported revenue.</p><div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Matching-month growth and cost support"><table id="areaReviewChanges" class="product-table"></table></div></details>
     <details><summary>Unallocated labels and evidence limits</summary><p>Allocation cards cover all labels in the selected year, independently of the region ranking filter. Signed shares may exceed 100% with offsetting returns.</p><p>These amounts remain outside the confirmed-area ranks. A channel or label resembling a region does not establish delivery geography.</p><div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Unallocated delivery labels"><table id="areaReviewUnallocated" class="product-table"></table></div><p id="areaReviewSource"></p><p>Observed ABC uses each area's positive selected-period signed net total, sorted descending with label ties in alphabetical order. The row crossing 80% stays A; the row crossing 95% stays B. Negative and zero totals remain visible but are not assigned A/B/C. Returns are retained in signed net; this concentration basis is not positive transaction sales. ABC is descriptive, not the XGBoost research classifier. Reporting completeness, client identities, stocking availability and business causes are unknown. No clinical, procurement or forecast approval follows.</p></details>`
   const guide = host.querySelector(':scope > [data-analytics-reading]')
@@ -59,15 +60,41 @@ export function installAreaPriorityPanel(root:HTMLElement){
       })
     }
   }
-  const clear=()=>{data=null;year.disabled=true;region.disabled=true;download.disabled=true;for(const id of ['Company','Confirmed','Share'])el(id).textContent='Unavailable';for(const id of ['Allocation','Takeaway','Table','Changes','Unallocated','Source','Actions'])el(id).replaceChildren()}
+  const clear=()=>{data=null;year.disabled=true;region.disabled=true;download.disabled=true;for(const id of ['Company','Confirmed','Unassigned','Share']){el(id).textContent='Unavailable';el(id).title='Unavailable';el(id).setAttribute('aria-label','Unavailable')}for(const id of ['Coverage','Bars','RankNote','Allocation','Takeaway','Table','Changes','Unallocated','Source','Actions'])el(id).replaceChildren()}
   const render=()=>{
     if(!data)return
-    const view=areaPriorityView(data,year.value,region.value),positive=view.rows.filter(row=>row.abc==='A'),positiveRows=view.rows.filter(row=>['A','B','C'].includes(row.abc))
-    const share=positive.reduce((sum,row)=>sum+(row.share_pct??0),0)
-    el('Status').textContent=`${year.value==='all'?'Full recorded history':year.value} · ${region.value==='ALL'?'All confirmed regions':REGION_NAMES[region.value]} · Source through ${data.regional.source.calendar_end}. Observed financial review; no forecast approval.`
-    el('Company').textContent=money(view.company.net_sales_php);el('Confirmed').textContent=money(view.confirmed.net_sales_php);el('Share').textContent=percent(view.confirmed_share_pct)
-    el('Allocation').textContent=`Sales with no confirmed area: ${money(view.unallocated.net_sales_php)}. ${view.confirmed.records.toLocaleString()} of ${view.company.records.toLocaleString()} records have a confirmed area (${percent(view.company.records ? 100 * view.confirmed.records / view.company.records : null)}). Unallocated records stay in company totals.`
-    el('Takeaway').textContent=positiveRows.length?`${positive.length} of ${positiveRows.length} areas with sales make up ${percent(share)} of confirmed area sales. Start with these; this is not a stock or budget instruction.`:'No confirmed area has sales in this selection. Missing values are not zero; try another year or check sales with no area.'
+    const view=areaPriorityView(data,year.value,region.value),positiveRows=view.rows.filter(row=>['A','B','C'].includes(row.abc))
+    el('Status').textContent=`${year.value==='all'?'Full recorded history':year.value} · ${region.value==='ALL'?'All confirmed regions':REGION_NAMES[region.value]} · Source through ${data.regional.source.calendar_end}. Recorded sales only; no forecast or purchase recommendation.`
+    for (const [id,amount] of [['Company',view.company.net_sales_php],['Confirmed',view.confirmed.net_sales_php],['Unassigned',view.unallocated.net_sales_php]] as const) {
+      el(id).textContent=shortMoney(amount); el(id).title=money(amount); el(id).setAttribute('aria-label',money(amount))
+    }
+    el('Share').textContent=percent(view.confirmed_share_pct)
+    el('Coverage').textContent = view.confirmed_share_pct === null
+      ? 'Area coverage is unavailable. No share is assumed.'
+      : `${percent(view.confirmed_share_pct)} of recorded sales has a confirmed delivery area. Only confirmed-area sales are ranked.`
+    el('Allocation').textContent = `${view.confirmed.records.toLocaleString()} of ${view.company.records.toLocaleString()} sales records have a confirmed area. These year totals cover all regions; the chart follows the Region filter. Unassigned sales remain in company totals.`
+    const bars=el('Bars'); bars.replaceChildren()
+    const ranked=view.rows.filter(row=>row.net_sales_php!==null)
+    const shown=ranked.slice(0,10), amounts=shown.map(row=>Number(row.net_sales_php))
+    const low=Math.min(0,...amounts), high=Math.max(0,...amounts), range=high-low || 1, zero=100*(0-low)/range
+    for (const row of shown) {
+      const amount=Number(row.net_sales_php), end=100*(amount-low)/range
+      const item=document.createElement('li'), name=document.createElement('span'), value=document.createElement('strong')
+      name.className='area-rank-name'; name.textContent=row.area
+      value.className='area-rank-value'; value.textContent=money(row.net_sales_php)
+      const track=document.createElement('span'), bar=document.createElement('i')
+      track.className='area-rank-track'; track.setAttribute('aria-hidden','true'); track.style.setProperty('--area-zero',zero+'%')
+      bar.style.left=Math.min(zero,end)+'%'; bar.style.width=Math.abs(end-zero)+'%'; bar.className=amount<0?'negative':''
+      track.append(bar); item.append(name,track,value); bars.append(item)
+    }
+    el('RankNote').textContent=ranked.length
+      ? `${shown.length} of ${ranked.length} areas with recorded amounts shown. ${low<0?'Negative amounts include returns and adjustments. ':''}Amounts in the cards are rounded; exact amounts and missing areas are in Details. Sales rankings are not stock or budget instructions.`
+      : 'No recorded sales amounts for confirmed areas in this selection. Missing records are not zero demand.'
+    const first=positiveRows[0], tied=first?positiveRows.filter(row=>row.net_sales_php===first.net_sales_php):[]
+    el('Takeaway').textContent=first ? tied.length>1
+      ? `${tied.length} confirmed areas tie for the highest recorded sales (${money(first.net_sales_php)} each).`
+      : `${first.area} has the highest recorded sales among confirmed areas: ${money(first.net_sales_php)}.`
+      : 'No confirmed area has positive recorded sales in this selection. Review missing records, returns and adjustments before setting targets.'
     table(el<HTMLTableElement>('Table'),['Delivery label','Region','Recorded net sales','Positive-area share','Observed ABC'],view.rows.map(row=>[row.area,REGION_NAMES[row.region],money(row.net_sales_php),percent(row.share_pct),row.abc]),[2,3])
     const actions=el('Actions');actions.replaceChildren()
     const leading=view.rows.filter(row=>row.net_sales_php!==null&&Number(row.net_sales_php)>0).slice(0,3)

@@ -26,11 +26,11 @@ export function installEarlyWarningPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-territory')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card ew-panel'; panel.id = 'ewWarning'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Rain and disease indicators</h2>
+  panel.innerHTML = `<style>${STYLE}</style><p class="area-section-label" data-summary-keep>Planning context</p><h2 class="chart-title">Rain and disease indicators</h2><p class="area-coverage-note" data-summary-keep>These indicators help plan seasonal reviews. They do not measure medicine demand or drive sales forecasts.</p>
     <p id="ewStatus" role="status">Open Area Prioritization to load the indicators.</p>
     <p id="ewFinding" class="analytical-finding"></p>
-    <dl class="ew-metrics"><div><dt>Rain reached threshold</dt><dd id="ewFlagged">–</dd></div>
-      <div><dt>Dengue above normal</dt><dd id="ewDengue">–</dd></div><div><dt>Leptospirosis above normal</dt><dd id="ewLepto">–</dd></div></dl>
+    <dl class="ew-metrics"><div><dt>Areas with unusually high rain</dt><dd id="ewFlagged">–</dd></div>
+      <div><dt>Areas with dengue above normal</dt><dd id="ewDengue">–</dd></div><div><dt>Areas with leptospirosis above normal</dt><dd id="ewLepto">–</dd></div></dl>
     <div class="ew-controls" data-summary-keep><label for="ewTerritory">Territory</label><select id="ewTerritory" disabled></select></div>
     <div id="ewPlot" style="position:relative;height:280px" hidden><canvas id="ewChart" role="img" aria-label="NASA POWER rainfall indicator and reported disease cases per 100,000 people"></canvas></div>
     <div class="ew-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Rain and disease by territory"><table id="ewTable" class="product-table"></table></div>

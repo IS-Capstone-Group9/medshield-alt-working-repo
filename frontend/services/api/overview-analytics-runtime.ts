@@ -139,6 +139,7 @@ function renderOverviewPredictiveSummary() {
   const loading = typeof forecastValidationState !== 'undefined' && forecastValidationState === 'loading';
   output.setAttribute('aria-busy', String(loading));
   const tileResult = document.getElementById('overview-predictive-result');
+  if (tileResult) ['outlookValue','outlookPeriod','outlookUnit','outlookStatus','outlookScope'].forEach(key => delete tileResult.dataset[key]);
   const status = document.getElementById('forecastStatus').textContent;
   let errorNote = '';
   if (loaded) {
@@ -169,6 +170,13 @@ function renderOverviewPredictiveSummary() {
     const approved = loaded.status === 'published' && loaded.publication_status === 'approved' && loaded.run_id && loaded.release_id;
     const estimates = approved ? [] : result?.candidate_estimates || [];
     const first = (estimates.length ? estimates : result?.forecast || []).find(point => typeof point.prediction === 'number' && Number.isFinite(point.prediction));
+    if (first && tileResult) {
+      tileResult.dataset.outlookValue = String(first.prediction);
+      tileResult.dataset.outlookPeriod = String(first.period);
+      tileResult.dataset.outlookUnit = loaded.scope.unit;
+      tileResult.dataset.outlookStatus = estimates.length ? 'Unpublished baseline estimate' : approved ? 'Published prediction' : 'Unapproved prediction';
+      tileResult.dataset.outlookScope = loaded.scope.sector || 'selected forecast';
+    }
     if (first) limit.textContent += ' First available ' + (estimates.length ? 'unpublished baseline estimate' : approved ? 'published prediction' : 'unapproved prediction')
       + ': ' + first.period + ' · ' + first.prediction.toLocaleString('en-PH', { maximumFractionDigits: 2 }) + ' ' + loaded.scope.unit + '.';
   }
@@ -521,16 +529,23 @@ function renderOverviewHeader(summary, selectedMonths) {
 }
 
 // Publishes the figures the Monthly Overview needs, from the same rows, prior-year rows and coverage the page already uses.
-// A separate module draws the Monthly layout from this event; any other interval publishes { active: false }.
-function overviewPublishMonthly(summary) {
+// The shared layout draws monthly columns or the existing annual aggregation as a line; daily detail stays separate.
+function overviewPublishMonthly(summary, selectedMonths) {
   let detail = { active: false };
-  if (dashboardPageIsActive('overview') && !descriptiveUsesYearlyGrain() && !descriptiveUsesDailyGrain()) {
-    const rows = getDescriptiveDisplayRows(), prior = getDescriptivePriorDisplayRows();
+  if (dashboardPageIsActive('overview') && !descriptiveUsesDailyGrain()) {
+    const yearly = descriptiveUsesYearlyGrain();
+    const source = new Map(getDescriptiveSourceRows().map(row => [String(row.period), row]));
+    const rows = yearly ? selectedMonths.map(period => source.get(period) || {period, missing:true}) : getDescriptiveDisplayRows();
+    const prior = yearly ? selectedMonths.map(period => source.get(String(Number(period.slice(0,4))-1)+period.slice(4))) : getDescriptivePriorDisplayRows();
     const recorded = row => Boolean(row) && !row.missing && row.evidence !== 'estimate' && row.evidence !== 'unavailable' && row.revenue != null && Number.isFinite(Number(row.revenue));
     const num = value => value != null && Number.isFinite(Number(value)) ? Number(value) : null;
     const openMonth = descriptivePhtDate().slice(0, 7);
     detail = {
       active: true,
+      interval: yearly ? 'yearly' : 'monthly',
+      years: yearly ? getDescriptiveDisplayRows().map(row => ({period:String(row.period), recorded:recorded(row), open:false,
+        net:num(row.revenue), profit:num(row.income), basis:num(row.margin_revenue_basis), observedMonths:row.observed_months,
+        priorPeriod:'', priorNet:null, priorProfit:null, priorBasis:null})) : undefined,
       periodMode: descriptivePeriod,
       sector: typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector,
       approved: document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved',
@@ -575,7 +590,7 @@ function renderOverviewAnalytics() {
   renderOverviewDecisionSummary(page, summary, source, selectedMonths);
   renderOverviewHeader(summary, selectedMonths);
   renderOverviewAnalyticsSections(page, summary);
-  overviewPublishMonthly(summary);
+  overviewPublishMonthly(summary, selectedMonths);
   const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
   const analyticsDetails = document.getElementById('overviewAnalyticsDetails');
   const publicationStrip = document.getElementById('overviewPublicationStrip');

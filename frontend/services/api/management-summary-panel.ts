@@ -176,7 +176,7 @@ export function installManagementSummaryPanel(root: HTMLElement, now = () => new
     el('Grid').hidden = false; el('Status').hidden = true; (el('Print') as HTMLButtonElement).disabled = false
   }
   el('Print').addEventListener('click', () => window.print())
-  const off = onPageOpen(root, host, "overview", () => void load())
+  const off = onPageOpen(root, host, 'overview', () => void load())
   return () => {
     disposed = true
     controller?.abort()

@@ -1,5 +1,53 @@
 # MedShield Current State
 
+## Frontend review branch validation — 22 November 2026
+
+The Overview and Area Prioritization presentation changes are packaged for focused review against `medshield/update_frontend_01` on `medshield/update_frontend_03`. Fresh verification: all 34 Chromium cases across the Overview grid/Monthly, Area classification/readability, early-warning and newer-analysis-panel suites passed with synthetic fixtures. Frontend TypeScript, full ESLint, production build and staged whitespace checks passed. The frontend dev server was stopped before the build to avoid sharing `.next`, then restarted on port 3000. Environment files and the pre-existing local lockfile edit are excluded.
+
+This supersedes the earlier production-build-unverified notes for these presentation changes only. Live authenticated analytical acceptance and publication approval remain separate. Planning brief dates and the Area page/menu names are unchanged. `main` was 89 commits behind the starting frontend revision and would include roughly 8,400 files in a direct comparison; integration into `main` remains a team decision rather than an automatic merge of this focused review.
+
+## Area Prioritization readability — 21 November 2026
+
+Implemented approved review items 2–7 while retaining the Area Prioritization heading and Sales by Area menu label (item 1 excluded). The confirmed-area panel now leads with a visible horizontal signed-net ranking, compact year-total cards and an explicit explanation of confirmed coverage. All-region coverage totals remain independent of the selected ranking region. Province classification follows as a separate view with its interpreted-label basis and all-years denominator stated; the buyer-type percentage and technical mapping identity remain in Details.
+
+The area page uses the Overview typography and equal gutters/insets (24px outer / 20px cards; 16px phone), a compact introductory strip and plain evidence labels. Weather/disease information is labelled planning context and explicitly does not measure medicine demand or drive forecasts. The separate exploratory weighting model is at the bottom in a closed Advanced ranking settings disclosure, with simpler factor labels and unchanged 60/40 defaults/behavior. No analytical source, mapping, ranking formula, publication status or page name was changed.
+
+Verification: 10/10 classification/readability Chromium checks plus 6/6 existing area export/reload and early-warning checks passed with synthetic fixtures. Checks include visible/filterable ranking, exact amounts retained in titles/Details/export, negative/zero bars, clearing stale values on failure, advanced settings below planning context, unchanged names and phone fit. TypeScript, targeted ESLint and git diff --check passed. Desktop/phone screenshots inspected. No live warehouse validation or production build was run; presentation checks do not grant analytical publication approval.
+
+## Overview readability follow-up — 21 November 2026
+
+Implemented approved review items 1, 2, 3, 4 and 6: short annual axis ticks (coverage retained in tooltip/value labels), anchored measure controls across intervals, reduced duplicate header text, a Sales outlook headline with the first available source estimate plus period/status/forecast scope, and a flat Sales history group without extra outer card framing. Missing forecast evidence clears the headline instead of retaining a stale amount. History and Planning brief remain fully visible.
+
+Item 5, Planning brief dates, is explicitly deferred by the user. The Planning brief implementation is byte-identical before and after this follow-up. No estimate dates, model choices or source settings were changed. The forecast summary mirrors the existing Forecast scope and does not claim to follow Overview filters.
+
+Verification: 15/15 focused Overview Chromium tests passed, including annual sums/margin, short ticks at 966px, aligned measure controls, estimate amount/period/candidate status and removal on source failure. TypeScript and targeted ESLint passed; git diff --check passed. Browser evidence uses synthetic fixtures, not new live analytical approval.
+
+## Overview sections visible immediately — 21 November 2026
+
+Following the user's clarification, selecting Yearly or Monthly shows Sales history and Planning brief automatically. History is a static section and the brief loads on page entry; neither has an expand/collapse control or a duplicate shortcut button. Both stay visible when switching intervals. This supersedes the earlier click-to-open behavior; chart measure and data-filter controls remain available.
+
+Verification: 13/13 focused Chromium tests passed with synthetic data, including both intervals, visible history/brief with no expand controls, single history instances and phone fit. TypeScript and targeted ESLint passed. No production build was run while the dev server was active. Live authenticated visual verification is not established by these fixtures.
+
+## Overview filters without dropdowns — 21 November 2026
+
+Yearly and Monthly now use direct button choices in the Filters panel instead of visible native selects. The existing select elements remain hidden state adapters, preserving filter handlers and available options; other pages retain their original controls. The header keeps Yearly/Monthly buttons, scope, Export and Filters. KPI labels, values and supporting notes share a restrained type scale with aligned rows and responsive measure controls. History and Planning brief are always visible when either interval is selected.
+
+Verification: all 13 focused Chromium Overview tests passed, followed by 3 focused phone/filter checks after final mobile alignment adjustments. Tests confirm no visible selects in the Overview header or open filter panel, button state/filter updates, both intervals and responsive fit. TypeScript and targeted ESLint passed. Browser evidence uses synthetic fixtures; signed-in live visual review remains unverified.
+
+## Shared Yearly and Monthly Overview — 21 November 2026
+
+Yearly now uses the same full-width Overview shell as Monthly, with the existing annual aggregation drawn as a line and one selected measure (net sales, gross profit or gross margin). Monthly retains columns and its optional prior-year line. The KPI/filter positions are shared. Missing observations remain gaps, annual margin uses the existing financial basis, and the current partial year is labelled YTD.
+
+Sales history and Planning brief are static sections shown immediately in either interval. Planning data loads when Overview opens. Their expand controls and shortcut buttons have been removed. The old repeated summary cards are hidden; history charts remain single DOM instances. Keyboard focus keeps its chart tooltip while the point remains focused; unchanged payload events no longer recreate the chart. Default automatic/all-history selection remains Yearly.
+
+Verification: the focused Overview grid and Monthly Chromium suites pass 12/12 with synthetic data at desktop and phone widths, including annual totals/margin, missing years, YTD, interval switching, disclosure controls, filters and keyboard access. Desktop and phone screenshots were inspected. This establishes presentation/fixture behavior; authenticated live rendering and production build are unverified. No warehouse or authentication configuration changed.
+
+## Overview typography and spacing — 21 November 2026
+
+The Overview uses Inter consistently, a restrained heading/value scale, equal 24px outer gutters and 20px card gutters/insets (16px on phones). Highlights have consistent internal spacing and aligned actions; coverage meters stay in normal flow; Planning brief headings and nested padding follow the same scale. Existing icons and analytical calculations are preserved. The desktop grid check now verifies equal gaps and insets instead of requiring every chart to fit within a single screen.
+
+Verification: `node node_modules/@playwright/test/cli.js test e2e/overview-dashboard-grid.spec.ts e2e/overview-monthly.spec.ts --workers=1` passed 12/12 using synthetic browser fixtures, including desktop/phone layout, filters, exports, calendar states and Monthly keyboard access. One earlier combined run lost Monthly chart focus; three isolated reruns and the final combined run passed. Live authenticated rendering and a production build were not checked; `next dev` remains running. This is presentation verification, not analytical publication approval.
+
 ## Client data limits confirmed — 21 November 2026
 
 Adrian confirmed: (1) the 352 contract lines (₱118.3M) are additional sales but are under a non-disclosure agreement, so they stay excluded from all analysis and the 2024–2025 itemized coverage gap (about half of stated sales) is permanent; (2) September 2026 is the last month obtainable. Consequences: no forward test on unseen months is possible; the day-20 card remains a replay of past months; the mid-month and post-September requests are withdrawn. Only the question of where the 651 no-product lines' products are recorded stays open. Paper limitations 4 and 7, §4.6 and the register row are updated.
