@@ -34,7 +34,6 @@ import { readQuarterlyRange } from './quarterlyRange'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readIngredientSegments } from './ingredientSegments'
 import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
-import { readMethodology } from './methodology'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
@@ -849,11 +848,6 @@ app.get('/api/sales/ingredient-segments', requireAuth, async (req: Request, res:
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_INGREDIENT_SEGMENT_SCOPE',error:'Ingredient segments have fixed pre-registered windows and rules.'})
   try { return res.json(await cachedRead('ingredient-segments', () => readIngredientSegments())) }
   catch { return res.status(503).json({code:'INGREDIENT_SEGMENTS_UNAVAILABLE',error:'Ingredient segments, catalog v2 or warehouse sales unavailable or did not reconcile. No substitute classes were used.'}) }
-})
-
-app.get('/api/methodology', requireAuth, (req: Request, res: Response) => {
-  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_METHODOLOGY_SCOPE',error:'The methodology registry has a fixed scope.'})
-  return res.json(readMethodology())
 })
 
 app.get('/api/forecast/month-end-estimate', requireAuth, async (req: Request, res: Response) => {

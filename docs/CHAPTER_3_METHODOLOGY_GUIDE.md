@@ -60,8 +60,7 @@ The observed sales analysis uses original recorded sales from 2017 through Septe
 
 ## CRISP-DM Application
 
-Updated 21 November 2026 to match what was actually done. The system publishes the same mapping on the Data Source page
-(`GET /api/methodology`, registry in `backend/src/methodology.ts`, which cites the evidence for each entry).
+Updated 21 November 2026 to match what was actually done.
 
 | CRISP-DM phase | MedShield application | Evidence |
 |---|---|---|

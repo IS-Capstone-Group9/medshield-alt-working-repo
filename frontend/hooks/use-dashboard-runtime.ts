@@ -26,7 +26,6 @@ import { installActiveIngredientPanel } from '@/services/api/active-ingredient-p
 import { installDecompositionPanel } from '@/services/api/decomposition-panel'
 import { installIngredientSegmentPanel } from '@/services/api/ingredient-segment-panel'
 import { installMonthEndEstimatePanel } from '@/services/api/month-end-estimate-panel'
-import { installMethodologyPanel } from '@/services/api/methodology-panel'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
@@ -224,7 +223,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installMethodologyPanel(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root)]
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         disposeStockPolicy = installPrescriptivePolicyPanel(root)

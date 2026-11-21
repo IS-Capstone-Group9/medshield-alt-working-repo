@@ -148,8 +148,7 @@ The work followed the CRISP-DM lifecycle declared in Chapter 3, with SEMMA's fiv
 and test months (2024-01 to 2026-09), on which each method was scored once; all rows were used rather than a random
 sample. The lifecycle was iterative. Evaluation sent the work back to data preparation when large orders were found to
 cause most of the monthly swings (Section 4.4), and back to data understanding when the test years turned out to span a
-change in what was recorded (Section 4.3.1). The same mapping is published in the system: the Data Source page lists each
-phase and step, its status, the dashboard page that shows it and the evidence behind it (`GET /api/methodology`).
+change in what was recorded (Section 4.3.1).
 
 **Table 4.1. Where each CRISP-DM phase and SEMMA step appears in this study**
 
