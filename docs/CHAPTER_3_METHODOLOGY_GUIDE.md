@@ -60,24 +60,30 @@ The observed sales analysis uses original recorded sales from 2017 through Septe
 
 ## CRISP-DM Application
 
-| CRISP-DM phase | MedShield application | Expected evidence |
+Updated 21 November 2026 to match what was actually done. The system publishes the same mapping on the Data Source page
+(`GET /api/methodology`, registry in `backend/src/methodology.ts`, which cites the evidence for each entry).
+
+| CRISP-DM phase | MedShield application | Evidence |
 |---|---|---|
-| Business Understanding | Define the decision problem: demand planning, product prioritization, territory analysis, and inventory planning support. | Approved business definitions, Chapter 1 scope, system objectives. |
-| Data Understanding | Review sales, DOH, PAGASA, and weather API data coverage, quality, and limitations. | Data profile, 2025 completeness review, source period table. |
-| Data Preparation | Preserve original rows/lineage; assess fields and eligibility, retain reviewed categories and scoped confirmed mappings, keep contract summaries separate, and prepare external signal files with pending join status. | Versioned Bronze/Silver/Gold receipts, source dispositions, product/category/mapping evidence and external source contracts; no invented contract itemization. |
-| Modeling | Run descriptive analytics; compare company monthly net-sales benchmarks, ETS, Prophet and the separately registered exploratory SARIMA/ridge suite; retain lagged external regression and allocation scenarios as separate scopes. | Model outputs, metrics, charts, run metadata and approval status. |
-| Evaluation | Check reconciliation and compare MAE, RMSE, WAPE and bias on identical observed origin/target pairs. No champion is automatically published. | QA checklist, evaluation table, limitations section. |
-| Deployment | Publish validated outputs through the API/dashboard and document the workflow. | Dashboard screenshots, API examples, Chapter 4 evidence. |
+| Business Understanding | Objectives SO1–SO5 across the four branches of analytics; the SO4 stock-policy decision brief for the owner. | `outputs/analytics_improvement_plan_20261120/PLAN.md`, `outputs/so4_segment_policy_20261121/decision_brief_2026_09.md` |
+| Data Understanding | Workbook reconciliation; itemized coverage by year (about half of stated sales in 2024–2025); demand profile, unusual months and data audit. | `docs/CURRENT_STATE.md`, `outputs/demand_profile_20261115/`, `outputs/transformation_round2_20261121/` |
+| Data Preparation | Bronze/Silver/Gold layers with pinned Gold; product catalog with generic names and ATC groups; routine sales separated from large-order documents (₱500k+). No invented contract itemization. | `databricks_updated_2/README.md`, `outputs/catalog_standardization_20261119/`, `outputs/large_order_profile_20261115/` |
+| Modeling | SEMMA, below. | |
+| Evaluation | Pre-registered win rule against mean_6 (WAPE, bias, bootstrap interval, both halves); results recomputed by separately written code. mean_6 kept; the day-20 estimate and the quarterly range passed. | `docs/MODEL_REGISTER.md`, `docs/DECISIONS.md` |
+| Deployment | Express gateway over Databricks; dashboard cards fail closed and recompute passed results on read. | `docs/API.md`, `docs/ARCHITECTURE.md` |
+
+The lifecycle was iterative: evaluation sent the work back to data preparation (large orders split out) and to data
+understanding (the test years span a change in recording coverage, now a client question).
 
 ## SEMMA Application
 
-| SEMMA phase | MedShield application | Expected evidence |
+| SEMMA step | MedShield application | Evidence |
 |---|---|---|
-| Sample | Select usable historical sales, DOH, PAGASA, and weather API records. | Data source table and coverage notes. |
-| Explore | Profile missing dates, rejected rows, product aliases, territory values, and trend patterns. | Data readiness profile and exploratory charts. |
-| Modify | Clean, transform, map, aggregate, and engineer features. | Analytical marts, mapping files, feature tables. |
-| Model | Apply provenance-aware source quantity profiles and Pareto shortlisting; compare sales-only revenue models; keep paired external regression and integer-pack scenarios separate from accepted SKU-demand forecasts. | Model output tables, candidate evidence and dashboard charts. |
-| Assess | Compare paired development and retrospective-audit errors and data coverage; validate assumptions and record publication gates before approving any model. | Forecast metrics, model comparison, limitations. |
+| Sample | All rows are used; "sample" is the fixed split into development months (2022–2023), where settings are chosen, and test months (2024-01–2026-09), where each method is scored once from data known before each month. | `outputs/multiscale_benchmark_20261121/PREREGISTRATION.md` |
+| Explore | Descriptive and diagnostic analysis by buyer, product, area and ingredient. | `outputs/diagnostic_breakdowns_20261115/`, `outputs/ingredient_segments_20261120/` |
+| Modify | Large-order split; log, price index, outlier capping, working days, Box-Cox, seasonal adjustment, quantity × price, drug-group reconciliation. | `outputs/preprocessing_round_20261121/`, `outputs/transformation_round2_20261121/` |
+| Model | 23 model families (simple averages to ARIMA, Prophet, random forest, XGBoost, LightGBM) at five scales; stock-policy replays. | `outputs/multiscale_benchmark_20261121/`, `outputs/so4_hybrid_xgb_20261121/` |
+| Assess | Pre-registered rules hashed before results; WAPE and bias; block-bootstrap interval; development–test rank checks. | `docs/MODEL_REGISTER.md` |
 
 ## RRL Notes
 

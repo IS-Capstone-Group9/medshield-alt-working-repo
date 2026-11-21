@@ -143,6 +143,29 @@ difference wholly below zero, absolute bias of 5% or less, and the improvement p
 period. Because all months had been inspected by earlier studies, results are retrospective; the exploratory search in
 Section 4.7 selected methods at each forecast date using only errors known at that date.
 
+The work followed the CRISP-DM lifecycle declared in Chapter 3, with SEMMA's five steps inside the Modeling phase (Table
+4.1). SEMMA's Sample step here is the fixed split into development months (2022–2023), on which every setting was chosen,
+and test months (2024-01 to 2026-09), on which each method was scored once; all rows were used rather than a random
+sample. The lifecycle was iterative. Evaluation sent the work back to data preparation when large orders were found to
+cause most of the monthly swings (Section 4.4), and back to data understanding when the test years turned out to span a
+change in what was recorded (Section 4.3.1). The same mapping is published in the system: the Data Source page lists each
+phase and step, its status, the dashboard page that shows it and the evidence behind it (`GET /api/methodology`).
+
+**Table 4.1. Where each CRISP-DM phase and SEMMA step appears in this study**
+
+| Phase / step | What was done | Sections | Dashboard page |
+|---|---|---|---|
+| Business understanding | Objectives SO1–SO5; SO4 stock-policy decision brief | 1.x, 4.11 | Overview, Prescriptive Planning |
+| Data understanding | Workbook reconciliation, coverage by year, demand profile, unusual months, data audit | 4.2, 4.5 | Data Source, View Sales Data |
+| Data preparation | Bronze/Silver/Gold layers, product catalog (generic names, ATC groups), routine vs large-order split | 3.x, 4.4 | Data Source, Product Prioritization |
+| Modeling: Sample | Development months 2022–2023; test months 2024-01 to 2026-09; origin-local forecasts | 4.1 | Forecast Modeling |
+| Modeling: Explore | Descriptive and diagnostic analysis by buyer, product, area and ingredient | 4.2, 4.9, 4.10 | Overview, Sales Diagnostic, Product and Area Prioritization |
+| Modeling: Modify | Large-order split, log, price index, outlier cap, working days, Box-Cox, seasonal adjustment, quantity × price, drug-group reconciliation | 4.3.1, 4.4 | Forecast Modeling |
+| Modeling: Model | 23 model families at five scales; stock-policy replays | 4.3, 4.7, 4.11 | Forecast Modeling, Prescriptive Planning |
+| Modeling: Assess | Pre-registered win rule; separately written recomputation | 4.1, 4.8 | Forecast Modeling |
+| Evaluation | mean_6 kept; day-20 estimate and quarterly range passed; ingredient planning by demand pattern | 4.6, 4.8, 4.10 | Forecast Modeling, Product Prioritization |
+| Deployment | Gateway and dashboard cards that fail closed and recompute passed results on read | 4.10 | All pages |
+
 ## 4.2 Sales structure (SO1)
 
 Eight descriptive views were computed directly from the itemized records, January 2017 to September 2026 (2026 covers

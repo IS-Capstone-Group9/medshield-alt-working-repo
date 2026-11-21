@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## CRISP-DM + SEMMA in the system and paper — 21 November 2026
+
+The methodology declared in Chapter 3 (3.1.2) is now explicit in the system. `GET /api/methodology` (`backend/src/methodology.ts`) maps each CRISP-DM phase, with SEMMA inside Modeling, to what was done, its dashboard page, cited evidence and status; the Data Source page renders it as a phase strip with page links and the loops where the analysis went back a phase (`frontend/services/api/methodology-panel.ts`). Paper §4.1 has a mapping paragraph and Table 4.1; `docs/CHAPTER_3_METHODOLOGY_GUIDE.md` now describes what was actually done. Checks: 4 registry tests (including that every cited file exists), gateway suite 745/745, 3 Playwright cases (including 390 px), lint and types clean.
+
 ## Transformation round 2 — 21 November 2026
 
 Pre-registered [round](../outputs/transformation_round2_20261121/README.md) (`241aa6a`) of transformations not tried before: Box-Cox, STL seasonal adjustment, quantity × price and hierarchical reconciliation over 13 ATC groups. None passed (33.4%, 49.0%, 32.7%, 33.8% vs mean_6 32.7%); seasonal adjustment was significantly worse. The selected quantity × price setting was algebraically identical to mean_6, a design flaw disclosed in the README. Its data audit found no negative routine months and 1.7% return rows; routine sales fell 45% in 2024 and rose 108% in 2025, which the 6 November reconciliation attributes largely to recording (itemized rows held 48.5% / 47.7% of stated sales in 2024 / 2025 vs 98.5% in 2026). The data issue is coverage, not scale; client request A2 covers it. Separate code reproduces three cells. Paper §4.3.1 updated.
