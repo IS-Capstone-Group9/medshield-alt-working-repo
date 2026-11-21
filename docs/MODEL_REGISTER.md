@@ -1,5 +1,15 @@
 # Model register
 
+## SO4 stock-policy challengers — 21 November 2026
+
+Two pre-registered replays (246 medicine ingredients, Jan 2022–Sep 2026, 14-day lead time, first-expiry-first-out,
+lost sales; shelf life 12 months shown). The single policy (6-month mean plus error buffer, all demand) stays the reference:
+87.0% routine served, ₱12.58M average stock, 7.8% expired. Segment policy (decision 024 readings): 68.5% / ₱4.96M / 4.1%,
+failed service. Routine-stock policy (large orders to order): 76.1% / ₱6.69M / 7.4%, failed service. XGBoost 95% quantile
+buffer (XGBoost 3.4.1, retrained yearly): 88.3% / ₱14.93M / 14.8%, calibrated (94.4% coverage) but failed stock and
+expiry. Two months of cover (descriptive): 80.8% / ₱8.14M / 5.1%. [First test](../outputs/so4_segment_policy_20261121/README.md),
+[second test](../outputs/so4_hybrid_xgb_20261121/README.md).
+
 ## Historical synthesis and October constraint — 19 November 2026
 
 [Final historical comparison](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md) combines four family-selected adaptations, mean_6 and earlier SARIMA/Theta/calendar-SARIMAX/seasonal-naive comparisons in a separate Gold-backed Research panel. Same33 routine-PHP targets; existing36-entry register and original predictions remain intact. Ridge31.7942% versus mean_632.6732% fails full guards; overall development choice remains weighted averaging. No promotion or prospective confirmation. October2026 sales are unavailable per Adrian; later-month acceptance remains unmet with current inputs. Five diagnosed misses and signed contributions remain descriptive, without outcome-based exclusion or causal claims.

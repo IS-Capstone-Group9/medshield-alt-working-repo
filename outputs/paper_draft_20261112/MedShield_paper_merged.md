@@ -569,6 +569,7 @@ inspected, so these results are not registered evidence.
 | Prescriptive | Safety stock at 95% | Passed (96.2% achieved) | Stock-buffer method check |
 | Prescriptive | Order-up-to level at 90–95% service | Calibrated at high targets only (exploratory) | Stock-level recommendation candidate |
 | Prescriptive | Segment stock policy vs single policy (with expiry) | Failed service rule (68.5% vs 87.0% fill); 61% less stock, less expiry | Single policy kept; expiry exposure 1.4–18.6% by shelf life |
+| Prescriptive | Routine-stock policy and XGBoost 95% buffer vs single policy | Both failed (76.1% served; XGBoost calibrated but +19% stock, 14.8% expired) | Stock–service–expiry trade-off table |
 
 ### 4.10.1 Descriptive
 
@@ -764,6 +765,26 @@ pieces or boxes on an approved or accepted basis. Examples are about 1,406 vials
 ceftriaxone 1 g. These are working conversions through each ingredient's dominant product, not purchase quantities.
 One conversion (co-amoxiclav 500/125 mg, ₱886 per piece) is implausible and is flagged for review. All results are
 simulations on recorded sales under assumed lead time and shelf life, since no stock or lot records exist.
+
+A second pre-registered replay, designed after the first failed and therefore exploratory, tested two further
+challengers on the same months. A routine-stock policy kept a buffer for every ingredient but bought large orders to
+order. It served 76.1% of routine demand with 47% less stock, and failed the service rule. Stock held for large orders
+had also protected routine service while sales grew in 2025–2026. An XGBoost model predicting each ingredient's 95%
+demand level (trained across all ingredients and retrained each year on past data only) was well calibrated (94.4%
+coverage) and served 88.3% of routine demand. It needed ₱14.9M of stock and expired 14.8% of stock received, so it failed
+its stock and expiry rules. Across the five policies tested, more service always cost more stock and more expiry:
+
+| Policy (12-month shelf life) | Routine demand served | Average stock | Expired |
+|---|---|---|---|
+| Segment readings | 68.5% | ₱5.0M | 4.1% |
+| Routine stock only | 76.1% | ₱6.7M | 7.4% |
+| Two months of cover | 80.8% | ₱8.1M | 5.1% |
+| **Single policy (reference)** | **87.0%** | **₱12.6M** | **7.8%** |
+| XGBoost 95% buffer | 88.3% | ₱14.9M | 14.8% |
+
+No challenger beat the single policy on all three, so it remains the reference. The table gives the planner the
+trade-off to choose from; it does not choose for them. A reserve of cash or supplier credit set to the 90th percentile
+of the previous 24 months' large-order totals would have covered 78.4% of months.
 
 ---
 
