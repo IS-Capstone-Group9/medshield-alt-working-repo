@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## SO4 third test: occurrence × size stock target — 22 November 2026
+
+Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
+
 ## No-product lines excluded; client requests closed — 22 November 2026
 
 [Decision 029](DECISIONS.md#029-no-product-lines-excluded-permanently-units-stay-a-limitation-so4-stays-in-pesos): the 651 no-product lines (₱32.3M) are excluded permanently and request 1c is withdrawn, so no client request remains open. Units stay a limitation (approved estimates, 60.5% of drug value; non-drug separate) and SO4 stays in pesos. Noted, not fixed: two Overview Playwright tests fail (`overview-hero-layout.spec.ts` evidence toggle at line 104 and period ranking at line 128), most likely since the flat Overview redesign (`eee4281`).

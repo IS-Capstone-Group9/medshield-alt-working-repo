@@ -1,5 +1,12 @@
 # Model register
 
+## SO4 third test: occurrence × size — 22 November 2026
+
+Pre-registered (`96c4af3`), 246 medicine ingredients, replay 2022–2026, rule H vs the single policy. OCC (XGBoost
+sell-next-month probability × recent selling-month sizes, 95%/90% point) served 88.5% vs 87.0% but held +56% stock with
+17.8% vs 7.8% expired: failed on stock and expiry. Classifier calibrated (Brier 0.122 vs 0.130 baseline).
+[Evidence](../outputs/so4_occurrence_size_20261122/README.md).
+
 ## Accuracy round 4 and model jobs — 22 November 2026
 
 Pre-registered (`f8f796f`), company routine PHP, lead 1, 33 test months; mean_6 32.7%. Smeared log mean_6 31.2% (bias
