@@ -1,5 +1,13 @@
 # Current Databricks workspace — databricks_updated_2
 
+## Contracts excluded — 21 November 2026 (decision 026)
+
+`original_layers.py` drops the 352 contract lines before Gold, and the three original-source notebooks are regenerated.
+Gold builds no `_contract_candidates` table, and the receipt records only `contract_rows_excluded`. Existing remote
+contract tables (pinned batch `_contract_candidates`, `release_*_gold_contracts_v0`) stay as frozen history. Do not
+drop them, read them or copy them into new releases. Re-running the notebooks is not required: the pinned itemized
+batch the dashboard reads is unchanged.
+
 ## Descriptive candidate objects — applied 17 November 2026
 
 `medshield_project/descriptive_20261117.sql` created the isolated schema `workspace.medshield_descriptive_20261117`

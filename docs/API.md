@@ -845,7 +845,18 @@ retain unapproved forecast/financial publication and retrospective limitations.
 Full-segment components are not issue-time forecasting features. See
 [actual readback, route and export checks](../outputs/original_stl_connection_20261027/README.md).
 
+## Contracts excluded — 21 November 2026 (decision 026)
+
+The only financial scope is itemized. `financial_scope` may be omitted or set to
+`itemized`. `contracts` and `combined_unreconciled` return
+`410 {code:'CONTRACTS_EXCLUDED'}` before any analytical read; any other value
+returns 400 `FINANCIAL_SCOPE_UNAVAILABLE`. `release.financial_scope` reports
+`contracts_excluded: true`, `contracts_policy: 'excluded_nda_decision_026'` and
+the itemized source table only. `/api/sales/contract-review` is removed.
+
 ## Unified financial scope — 27 October 2026
+
+> **Superseded by decision 026 (21 November 2026):** contracts are excluded at every layer. Only `financial_scope=itemized` is accepted; `contracts` and `combined_unreconciled` return 410 `CONTRACTS_EXCLUDED`. Kept as history.
 
 `GET /api/financial/dashboard?financial_scope=itemized|contracts|combined_unreconciled`
 returns `{snapshot,sectors}` together, including financial monthly/yearly/history
@@ -901,6 +912,8 @@ never use the older release or local figures as fallback.
 [Actual activation, checks and rollback](../outputs/original_dashboard_20261026/README.md).
 
 ## Sales scope and separate contract review — 26 October 2026
+
+> **Removed by decision 026 (21 November 2026):** `/api/sales/contract-review`, its export and the `/contract-review` page no longer exist. Kept as history.
 
 The main dashboard defaults to **Itemized sales — contracts excluded**. Its Sales
 scope control opens a separate `/contract-review` page for contract summaries;

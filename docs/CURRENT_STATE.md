@@ -1,5 +1,16 @@
 # MedShield Current State
 
+## Contracts excluded at every layer — 21 November 2026
+
+[Decision 026](DECISIONS.md#026-contracts-excluded-at-every-layer) supersedes decision 009's scope switch. Databricks Gold
+drops contract lines (the receipt keeps only a count), the gateway accepts only `financial_scope=itemized` (contract
+scopes return 410 `CONTRACTS_EXCLUDED`), and `/api/sales/contract-review` is removed. The dashboard scope dropdown and
+the `/contract-review` page are replaced by a fixed "Itemized sales — contracts excluded" label. Existing remote
+contract tables are kept but never read (option a). Dashboard totals are unchanged. Checks: gateway suite 712/713 (the
+remaining test, the role matrix, timed out under parallel load and passes 21/21 serially); Databricks suite 310 run, 0
+failed, 9 retired-scope tests skipped; lint clean. Playwright: affected specs pass except two Overview hero tests (evidence
+toggle and period ranking) that do not touch scope and were not checked against HEAD.
+
 ## Client data limits confirmed — 21 November 2026
 
 Adrian confirmed: (1) the 352 contract lines (₱118.3M) are additional sales but are under a non-disclosure agreement, so they stay excluded from all analysis and the 2024–2025 itemized coverage gap (about half of stated sales) is permanent; (2) September 2026 is the last month obtainable. Consequences: no forward test on unseen months is possible; the day-20 card remains a replay of past months; the mid-month and post-September requests are withdrawn. Only the question of where the 651 no-product lines' products are recorded stays open. Paper limitations 4 and 7, §4.6 and the register row are updated.

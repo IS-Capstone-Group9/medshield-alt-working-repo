@@ -106,7 +106,7 @@ def read_package(folder=PACKAGE_DIRECTORY):
     validate_inputs(master, receipt, contract)
     return (master, receipt, contract)
 
-PIPELINE_CODE_SHA256 = '17c7c0c474aeab41271936874d5560b2ecc07fbd702a6d3b330b6706a6a07372'
+PIPELINE_CODE_SHA256 = '268b93f3f897d90db6976ca65ac2053ba6f9efef8cef6d0bc7057defc772576e'
 
 RECONCILED_SOURCE_HASHES = {'medshield_data_2017.csv': ['15edfe33e5365e047d57556eb8a2dc9581b89b1f59f98449b983f0483f2b9c77', '9756376c5559a2b4539c3311a0416ec17eab7d3e36a9043920d0a70e1e16db67'], 'medshield_data_2018.csv': ['d7a1b8ad107e176e642aab540e464eab05b19dc116131b712c33e29fb355b200'], 'medshield_data_2019.csv': ['3afc789aa0ad798da14cbe87153049eb7f7d7ca15df944a8e27b25f97d419fc8'], 'medshield_data_2020.csv': ['98c83e6a440298e145b8bbfc2463791f393f0946f26a11c6b0472752d30ce733'], 'medshield_data_2021.csv': ['c1cc109b73a0b073a051cd2fbdd7df2e0c2c8ea52a98be8b8c443b0388d12477', 'd40850359d18a9251425a843f2507ad289da9393e4b6bc1c0ecfee35c30366d3'], 'medshield_data_2022.csv': ['1f28cacdcdc537065828cf809f8d0ae4bb55891a1317fe6c306d2b4b5b2caf74'], 'medshield_data_2023.csv': ['83e4509c84e0c2b6c379071593e589b5207842fd469430fe317e5e9a70368cea'], 'medshield_data_2024.csv': ['c38245983b918c0e44eecfccb3b63be00e8de9c848048dd007d1c086c714831f'], 'medshield_data_2025.csv': ['2738afaf114d9480928e37b6c2b53dc0cac9ba2f10dc74a98b2549e3345d235c'], 'medshield_data_2026.csv': ['2e5f1b6b10f2e9e439e3ed2599bdad4409cf46dd5a6a9d7ae68d640d70e10693', 'aa60c619e24db03449d026c4dbc9e6c2ee40176267a6f697d4548cc66599706c']}
 
@@ -680,7 +680,6 @@ def pipeline_tables(dataset_id):
                 assessed=LAYER_SCHEMAS['silver'] + '.' + prefix + '_assessed_rows',
                 silver_receipt=LAYER_SCHEMAS['silver'] + '.' + prefix + '_receipt',
                 itemized=LAYER_SCHEMAS['gold'] + '.' + prefix + '_itemized_candidates',
-                contracts=LAYER_SCHEMAS['gold'] + '.' + prefix + '_contract_candidates',
                 financial=LAYER_SCHEMAS['gold'] + '.' + prefix + '_financial_candidates',
                 gold_receipt=LAYER_SCHEMAS['gold'] + '.' + prefix + '_receipt')
 
@@ -759,7 +758,7 @@ def restore_assessed(row):
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC ## 7. Build separate Gold candidate populations
+# MAGIC ## 7. Build the itemized Gold population (contracts dropped, decision 026)
 
 # COMMAND ----------
 
@@ -768,17 +767,20 @@ def gold_candidates(assessed, receipt, source_files):
     require(len(decisions) == len(receipt['decisions']), 'Duplicate accepted labels')
     provenance = {row['source_workbook']: row['source_data_status'] for row in source_files}
     is_contract = silver_namespace()['is_contract_parent_label']
-    itemized, contracts, financial = [], [], []
+    # Decision 026: contract lines are NDA extra sales with no analytical use. They are counted, then dropped
+    # before Gold; no contract amount, product, area or table is published.
+    itemized, financial, contracts_excluded = [], [], 0
     for source in assessed:
         if not source['is_analysis_candidate']:
             continue
-        contract = is_contract(source.get('product'))
+        if is_contract(source.get('product')):
+            contracts_excluded += 1
+            continue
         label = ' '.join((source['product'] or '').split()).upper()
-        decision = None if contract else decisions.get(label)
-        require(contract or decision is not None, 'Original itemized label lacks accepted category evidence')
-        if decision is not None:
-            require(decision['category_status'] == 'approved', 'Category decision is not accepted')
-            require(decision['product_key'] == hashlib.sha256(label.encode()).hexdigest(), 'Accepted product key mismatch')
+        decision = decisions.get(label)
+        require(decision is not None, 'Original itemized label lacks accepted category evidence')
+        require(decision['category_status'] == 'approved', 'Category decision is not accepted')
+        require(decision['product_key'] == hashlib.sha256(label.encode()).hexdigest(), 'Accepted product key mismatch')
         rules = source['quality_rule_codes']
         eligible = source['net_sales'] is not None and 'NET_VALUE_FORMULA_MISMATCH' not in rules
         cost_eligible = source['total_acquisition_cost'] is not None and 'TRANSFER_VALUE_FORMULA_MISMATCH' not in rules
@@ -787,15 +789,15 @@ def gold_candidates(assessed, receipt, source_files):
                    source_file_sha256=source['source_file_sha256'], source_row_number=source['source_row_number'],
                    data_source_year=source['data_source_year'], date_delivered=source['date_delivered'],
                    source_data_status=provenance[source['source_workbook']],
-                   record_kind='contract_summary' if contract else 'itemized_sale',
-                   product_key=None if contract else decision['product_key'],
-                   normalized_product=None if contract else label,
-                   area=None if contract else source['area'], dr_number=None if contract else source['dr_number'],
-                   product_category=None if contract else decision['product_category'],
-                   category_status='not_applicable_contract' if contract else 'approved',
-                   category_evidence=None if contract else decision['evidence_source'],
-                   recorded_quantity=None if contract else source['quantity'], physical_quantity=None,
-                   quantity_unit=None, contract_product_breakdown='unavailable' if contract else 'itemized_source_label',
+                   record_kind='itemized_sale',
+                   product_key=decision['product_key'],
+                   normalized_product=label,
+                   area=source['area'], dr_number=source['dr_number'],
+                   product_category=decision['product_category'],
+                   category_status='approved',
+                   category_evidence=decision['evidence_source'],
+                   recorded_quantity=source['quantity'], physical_quantity=None,
+                   quantity_unit=None, contract_product_breakdown='itemized_source_label',
                    gross_sales=source['gross_sales'], discount_amount=source['discount_amount'],
                    net_sales=source['net_sales'], acquisition_cost=source['total_acquisition_cost'],
                    gross_margin_amount=source['gross_margin_amount'],
@@ -807,17 +809,16 @@ def gold_candidates(assessed, receipt, source_files):
                    forecast_eligible=False,
                    source_unit_approved=False, financial_release_approved=False,
                    publication_status='CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE')
-        (contracts if contract else itemized).append(row)
+        itemized.append(row)
         financial.append(dict(row))
-    require(len(itemized) + len(contracts) == len(financial), 'Gold candidate partition failed')
+    require(len(itemized) == len(financial), 'Gold candidate partition failed')
+    require(all(row['record_kind'] == 'itemized_sale' for row in financial), 'A contract line reached Gold')
     require(len({row['source_record_id'] for row in financial}) == len(financial), 'Gold duplicated source observations')
     expected = sum((row['net_sales'] for row in assessed if row['is_analysis_candidate'] and
-                    row['net_sales'] is not None and 'NET_VALUE_FORMULA_MISMATCH' not in row['quality_rule_codes']), Decimal(0))
+                    not is_contract(row.get('product')) and row['net_sales'] is not None and 'NET_VALUE_FORMULA_MISMATCH' not in row['quality_rule_codes']), Decimal(0))
     actual = sum((row['net_sales'] for row in financial if row['is_net_sales_technically_eligible']), Decimal(0))
     require(expected == actual, 'Gold technical financial conservation failed')
-    require(all(row['physical_quantity'] is None and row['recorded_quantity'] is None for row in contracts),
-            'Contract quantity was invented')
-    return dict(itemized=itemized, contracts=contracts, financial=financial)
+    return dict(itemized=itemized, financial=financial, contracts_excluded=contracts_excluded)
 
 
 # COMMAND ----------
@@ -956,11 +957,11 @@ def run_original_layer(spark_session, layer, source_directory=SOURCE_DIRECTORY):
         require(len(assessed) == len(raw), 'Silver original physical lines lost')
         result = gold_candidates(assessed, acceptance, files)
         basic.update(accepted_master_sha256=accepted_contract['product_master_sha256'],
-                     itemized=aggregate_controls(result['itemized']), contracts=aggregate_controls(result['contracts']),
+                     itemized=aggregate_controls(result['itemized']),
                      financial=aggregate_controls(result['financial']),
-                     contract_product_breakdown='unavailable', contract_physical_quantity=None,
+                     contracts_policy='excluded_nda_decision_026', contract_rows_excluded=result['contracts_excluded'],
                      business_financial_release_approved=False)
-        for name in ['itemized', 'contracts', 'financial']:
+        for name in ['itemized', 'financial']:
             writes += create_or_verify(spark_session, tables[name], gold_frame(spark_session, result[name]))
         writes += create_or_verify(spark_session, tables['gold_receipt'], evidence_frame(spark_session, dataset, [basic], 'record_id'))
     output = dict(basic)

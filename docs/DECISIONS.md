@@ -58,6 +58,8 @@ activate categories or publish contract-inclusive finance. See the
 
 ## 009. Unify financial scope while preserving evidence grain
 
+> **Superseded by [decision 026](#026-contracts-excluded-at-every-layer) (21 November 2026).** The Contracts Only and Include Contracts scopes are removed; itemized is the only scope.
+
 **Decision (27 October 2026, Adrian authorized implementation):** The main financial
 dashboard offers Exclude Contracts by default, Contracts Only and Include Contracts
 — unreconciled. Use validated immutable Gold partitions and an explicit per-request
@@ -320,3 +322,26 @@ lists lots, not items (`outputs/philgeps_20261120/box_size_findings.md`).
 
 **Consequence:** unit views treat these products like the strength-approved ones. Peso forecasts (mean_6, quarterly range,
 readiness) do not use units and are unchanged. A client confirmation replaces the accepted value for that product.
+
+## 026. Contracts excluded at every layer
+
+**Decision (21 November 2026, Adrian):** the 352 contract lines (₱118.3M) are NDA extra sales with no analytical
+output, so they are removed from MedShield entirely, not only from analysis. This supersedes decision 009's scope
+switch. Adrian chose option (a) for the remote tables: keep the existing contract tables, but nothing reads or rebuilds them.
+
+- **Databricks:** `gold_candidates` in `databricks_updated_2/medshield_project/original_layers.py` counts contract lines and
+  drops them before Gold. Gold publishes only the itemized and financial (= itemized) tables; the receipt records
+  `contracts_policy = excluded_nda_decision_026` and `contract_rows_excluded` (a count, no amounts). The three
+  original-source notebooks are regenerated, so a new run gets a new batch ID and never overwrites the pinned batch.
+- **Existing remote tables (option a):** `original_fd95b9e3abab028c8e41_contract_candidates` and
+  `release_<id>_gold_contracts_v0` stay in the workspace as frozen history. They are not dropped, read or rebuilt.
+  Warehouse copy verification checks the itemized copy only.
+- **Gateway:** `financial_scope` accepts only `itemized`; `contracts` and `combined_unreconciled` return
+  410 `CONTRACTS_EXCLUDED`. `/api/sales/contract-review` and its export are removed.
+- **Frontend:** the scope dropdown and `/contract-review` page are removed; a fixed label reads
+  "Itemized sales — contracts excluded".
+
+**Consequence:** dashboard totals are unchanged, because itemized was already the default. Totals are itemized sales,
+not complete company revenue, and the 2024–2025 coverage gap is permanent. The pinned itemized Gold batch, its
+hash bindings and the dated evidence packets in `outputs/` are unchanged. The contract-vs-itemized financial scope
+review (`financial_scope_review.py`) is retired, and its tests are skipped with a stated reason.

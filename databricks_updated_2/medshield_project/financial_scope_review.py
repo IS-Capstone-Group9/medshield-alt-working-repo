@@ -1,4 +1,5 @@
-"""Read-only financial checks. Candidate document groups never establish overlap clearance."""
+"""Retired by decision 026 (contracts excluded at every layer); historical evidence only.
+Read-only financial checks. Candidate document groups never establish overlap clearance."""
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal

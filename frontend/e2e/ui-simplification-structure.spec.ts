@@ -140,27 +140,15 @@ test('the first screen leads with results and page actions stay in one menu', as
   await expect(page.locator('#page-products > .chart-grid-2:has(#productBubbleChart)')).toHaveCount(0)
 })
 
-test('selected financial scope limits stay on screen with the filters collapsed to one row', async ({ page }) => {
+test('contracts are excluded with no scope choice; the fixed label stays visible with filters collapsed', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
-  const description = page.locator('#salesScopeDescription')
-  await expect(description).toBeHidden()
-  await page.locator('#overviewFiltersButton').click()
-  await page.selectOption('#salesScopeSelect', 'contracts')
-  await expect(description).toBeVisible({ timeout: 15000 })
-  await expect(description).toContainText('Financial release pending')
-  await expect(description).toContainText('contract detail is unavailable')
-  await page.selectOption('#salesScopeSelect', 'combined_unreconciled')
-  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
-  await expect(description).toContainText('this is not confirmed company sales', { timeout: 15000 })
-  // With the panel closed, the header still names the active contract scope.
-  await page.locator('#overviewFiltersButton').click()
-  await expect(page.locator('#overviewScopeSummary')).not.toContainText('Contracts excluded')
-  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
-  await page.locator('#overviewFiltersButton').click()
-  await page.selectOption('#salesScopeSelect', 'itemized')
-  await expect(description).toContainText('Itemized financial candidates', { timeout: 15000 })
-  await expect(description).toBeVisible()
+  await expect(page.locator('#salesScopeSelect')).toHaveCount(0)
+  await expect(page.locator('#salesScopeContextWarning')).toHaveCount(0)
+  await expect(page.locator('#salesScopeContext')).toContainText('Itemized sales — contracts excluded')
+  await expect(page.locator('#overviewScopeSummary')).toContainText('Contracts excluded')
+  await expect(page.locator('body')).not.toContainText('Contracts Only')
+  await expect(page.locator('body')).not.toContainText('Include Contracts')
 })
 
 test('the product table reaches its last row through paging', async ({ page }) => {

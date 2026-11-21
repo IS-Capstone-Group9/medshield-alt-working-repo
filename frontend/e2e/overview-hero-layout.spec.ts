@@ -16,10 +16,9 @@ test('Overview places KPIs before a responsive trend and ranking', async ({ page
   await expect(filterToggle).toBeVisible()
   await expect(filterToggle).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('#overviewScopeSummary')).toContainText('Contracts excluded')
-  await expect(page.locator('#filterBar #salesScopeSelect')).toHaveCount(1)
-  await filterToggle.click()
-  await expect(page.locator('#filterBar #salesScopeSelect')).toBeVisible()
-  await filterToggle.click()
+  // Decision 026: no contract scope control; the fixed label stays visible outside the panel.
+  await expect(page.locator('#salesScopeSelect')).toHaveCount(0)
+  await expect(page.locator('#salesScopeContext')).toContainText('Itemized sales — contracts excluded')
   await expect(page.locator('#filterBar #descriptivePeriodSelect')).toHaveCount(1)
   await expect(trend.locator('#overviewBaselineChart')).toBeVisible()
   // The dashboard grid has no room for the ranking list beside the chart on a wide screen; it returns when cards stack.
@@ -71,7 +70,7 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   const scope = page.locator('#salesScopeContext')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await expect(dates).toBeHidden()
-  await expect(scope.getByText('Financial scope: Exclude Contracts')).toBeVisible()
+  await expect(scope.getByText('Itemized sales — contracts excluded')).toBeVisible()
 
   await toggle.press('Enter')
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
@@ -79,8 +78,6 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   await page.getByLabel('Chart interval', { exact: true }).selectOption('yearly')
   await dates.selectOption('6')
   await page.getByLabel('Chart comparison', { exact: true }).selectOption('yoy')
-  await page.locator('#salesScopeSelect').selectOption('combined_unreconciled')
-  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
 
   await toggle.press('Space')
   await expect(toggle).toBeFocused()
@@ -88,8 +85,7 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   await expect(dates).toBeHidden()
   await expect(page.locator('#overviewScopeSummary')).toContainText('Year-over-year')
   await expect(page.locator('#overviewScopeSummary')).toBeVisible()
-  await expect(scope.getByText('Financial scope: Include Contracts — unreconciled')).toBeVisible()
-  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
+  await expect(scope.getByText('Itemized sales — contracts excluded')).toBeVisible()
 
   const showPage = (name: string) => page.evaluate(name => {
     (window as unknown as { showPage(name: string): void }).showPage(name)

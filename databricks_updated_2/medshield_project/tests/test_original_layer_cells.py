@@ -35,10 +35,14 @@ class NotebookCellTests(unittest.TestCase):
             self.assertIn("if 'spark' in globals():", cells[-1])
 
     def test_logic_preserved_except_regenerated_code_provenance(self):
+        # Decision 026 intentionally changed Gold logic (contract lines dropped), so the 26 October
+        # snapshot in outputs/original_layers_20261026/cell_layout_before is historical evidence only.
+        # The guard now checks that no notebook can create or read a contract table.
         for path in (PROJECT / 'original_source_20261026').glob('*.py'):
-            previous = ROOT / 'outputs/original_layers_20261026/cell_layout_before' / path.name
-            self.assertEqual(normalized(previous.read_text(encoding='utf-8')),
-                             normalized(path.read_text(encoding='utf-8')))
+            self.assertTrue((ROOT / 'outputs/original_layers_20261026/cell_layout_before' / path.name).exists())
+            source = path.read_text(encoding='utf-8')
+            self.assertNotIn('_contract_candidates', source)
+            self.assertIn('excluded_nda_decision_026', source)
 
     def test_generator_matches_refreshed_files(self):
         spec = importlib.util.spec_from_file_location('cell_renderer', PROJECT / 'render_original_layers.py')

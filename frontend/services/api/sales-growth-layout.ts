@@ -55,8 +55,7 @@ export function installSalesGrowthLayout(root: HTMLElement) {
 
   const updateHeader = () => {
     if (!header) return
-    const scope = content.querySelector<HTMLSelectElement>('#salesScopeSelect')
-    const scopeLabel = scope?.selectedOptions[0]?.textContent?.trim() || 'Financial scope unavailable'
+    const scopeLabel = content.querySelector('#salesScopeContext .financial-scope-badge')?.textContent?.trim() || 'Itemized sales — contracts excluded'
     const period = (content.querySelector('#dashboardFilterSummary')?.textContent || '').split(' · ')[0].trim()
     const approved = root.querySelector<HTMLElement>('.medshield-root')?.dataset.financialPublication === 'approved'
       || root.dataset.financialPublication === 'approved'

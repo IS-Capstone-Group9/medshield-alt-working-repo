@@ -33,7 +33,7 @@ def notebook_cells(source, layer):
         ('\ndef stable_json(', '4. Evidence encoding and batch identity'),
         ('\ndef original_bundle(', '5. Read exact original source files'),
         ('\ndef assess_bundle(', '6. Assess and restore Silver evidence'),
-        ('\ndef gold_candidates(', '7. Build separate Gold candidate populations'),
+        ('\ndef gold_candidates(', '7. Build the itemized Gold population (contracts dropped, decision 026)'),
         ('\ndef aggregate_controls(', '8. Financial controls and immutable table guards'),
         ('\ndef evidence_frame(', '9. Evidence and typed Gold schemas'),
         ('\ndef run_original_layer(', '10. Layer orchestration and exact readback'),
