@@ -519,7 +519,7 @@ the 33-month result from the warehouse and refuses to show the card if the resul
 12 months (October 2025 to September 2026) it recorded 30.3% WAPE with +3.5% bias, against 37.0% and −22.4% for the
 six-month mean. Single months ranged from −58.8% to +57.2%, because one large order delivered just before or just after
 day 20 moves the estimate. The warehouse holds sales through September 2026, so the card currently shows those past
-months and waits for current-month sales.
+months. September 2026 is the last month available, so the card is a replay, not a live estimate.
 
 ### 4.6.1 Disease and therapeutic categories
 
@@ -892,7 +892,9 @@ of the previous 24 months' large-order totals would have covered 78.4% of months
 3. **Pesos, not medicine units.** Recorded quantities exist but their pack and unit meaning is unverified; unit forecasts
    were 18% less accurate than peso forecasts. Billed units in the standardized catalog are estimated from price and
    await client confirmation. Results are not purchase quantities.
-4. **Incomplete coverage.** Contract sales (₱118.3M) lack product detail and are excluded. A province is known for
+4. **Incomplete coverage.** Contract sales (₱118.3M) are additional sales, confirmed by the client on 21 November 2026, but
+   are covered by a non-disclosure agreement, so they are excluded from all analysis. Itemized coverage is therefore
+   permanently about half of stated sales in 2024–2025. A province is known for
    93.6% of eligible itemized sales after decisions 021–022. The office, PPE, supplies and pharmacy lines keep no stated
    place; a product-mix estimate (office accounts closest to Batangas, the others to Quezon) rests on weak evidence and
    is not used in province results. The sales records carry no award or tender date, so large orders can be listed by
@@ -903,8 +905,8 @@ of the previous 24 months' large-order totals would have covered 78.4% of months
 6. **Family and generic mapping not expert-validated.** The family mapping passed a statistical null test and an
    AI-assisted review, and 74.7% of sales now carries a standardized generic name, verified on 20 November 2026; 933
    labels have no identified generic.
-7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
-   current batch upload process does not provide. The dashboard card exists but can only show past months until it does.
+7. **No data after September 2026.** September 2026 is the last month the client can provide, so no method can be tested
+   on unseen months and the day-20 estimate can only be shown as a replay of past months, not used live.
 
 ## Recommended planning decisions
 

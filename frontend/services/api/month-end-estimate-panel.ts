@@ -48,13 +48,13 @@ export function installMonthEndEstimatePanel(root: HTMLElement) {
     q('meNowLabel').textContent = `This month (${monthName(cur.month, true)})`
     if (cur.state === 'estimate' && cur.estimate) metric('meNow', mPeso(cur.estimate.estimate_php), `sold by the ${day}th ${mPeso(cur.estimate.month_to_date_php)} · six-month average ${mPeso(cur.estimate.mean6_php)}`)
     else if (cur.state === 'before_day') metric('meNow', `From ${day} ${monthName(cur.month).split(' ')[0]}`, `the estimate needs sales delivered through day ${day}`)
-    else metric('meNow', 'Waiting for sales data', `latest sales in the warehouse: ${monthName(d.source.latest_month, true)}`)
+    else metric('meNow', 'No sales data for this month', `sales are available through ${monthName(d.source.latest_month, true)}`)
     metric('meEval', pct(ev.estimate.wape_pct), `six-month average ${pct(ev.mean6.wape_pct)} · bias ${signed(ev.estimate.bias_pct)} vs ${signed(ev.mean6.bias_pct)}`)
     if (rs) metric('meRecent', pct(rs.estimate.wape_pct), `six-month average ${pct(rs.mean6.wape_pct)} · single months ${signed(Math.min(...d.recent.map(r => r.estimate_error_pct)))} to ${signed(Math.max(...d.recent.map(r => r.estimate_error_pct)))}`)
     else metric('meRecent', '–', 'no closed months')
     const gain = 100 * (1 - ev.estimate.wape_pct / ev.mean6.wape_pct)
     q('meFinding').textContent = `By the ${day}th, sales delivered so far estimate the month's total with ${pct(ev.estimate.wape_pct)} error, against ${pct(ev.mean6.wape_pct)} for the six-month average made before the month began (${gain.toFixed(0)}% lower).`
-      + (cur.state === 'waiting' ? ` It cannot run for ${monthName(cur.month, true)} yet: the warehouse holds sales through ${monthName(d.source.latest_month, true)}.` : '')
+      + (cur.state === 'waiting' ? ` Sales are available through ${monthName(d.source.latest_month, true)}, so it is shown for past months only.` : '')
     chart?.destroy()
     chart = new Chart(q<HTMLCanvasElement>('meChart'), {data: {labels: d.recent.map(r => monthName(r.month)), datasets: [
       {type: 'bar', label: 'Actual sales', data: d.recent.map(r => r.actual_php / 1e6), backgroundColor: ACTUAL, borderRadius: 4, order: 3},

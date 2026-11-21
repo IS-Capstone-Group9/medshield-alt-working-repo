@@ -167,15 +167,15 @@ assess = write('4e_semma_assess', ['study', 'question', 'passed', 'evidence'], [
 # ---------------------------------------------------------------- Phase 5: evaluation (answers) and loops
 answers = [
     ('Q1', f"Routine sales are {pct(100 * tot_r / tot_w)} of 2020–2026 net; the top 20% of products carry {explore[4][1]} of recent routine sales.", 'Answered'),
-    ('Q2', 'Large delivery documents drive the monthly swings; the 2024 dip and much of the 2026 jump are recording effects (itemized coverage).', 'Answered; coverage question open with client (A2)'),
-    ('Q3', 'No sales-only model beats the six-month average at any scale; the day-20 estimate and the quarterly range passed.', 'Answered; live day-20 needs mid-month sales'),
+    ('Q2', 'Large delivery documents drive the monthly swings; the 2024 dip and much of the 2026 jump are recording effects (itemized coverage).', 'Answered; contract lines are extra sales under NDA, so the gap is permanent'),
+    ('Q3', 'No sales-only model beats the six-month average at any scale; the day-20 estimate and the quarterly range passed.', 'Answered; September 2026 is the last month available, so day-20 is a replay'),
     ('Q4', 'Plan ingredients by demand pattern with buffers; the single stock policy stays; the owner chooses among the brief\'s options.', 'Waiting for the owner\'s decision'),
     ('Q5', 'Gateway cards fail closed and recompute passed results on read.', 'In use'),
 ]
 loops = [
     ('Evaluation → Data preparation', 'Document size explains most monthly swings, so routine sales and large orders were separated.', 'outputs/large_order_profile_20261115/README.md'),
     ('SEMMA Assess → SEMMA Sample', f"Settings chosen on development lost on test; the partitions differ (routine mean {peso(dev[4])} vs {peso(test[4])} a month, large-order share {pct(dev[6])} vs {pct(test[6])}).", 'phases/4a_semma_sample_partition.csv'),
-    ('Evaluation → Data understanding', 'The test years span a change in itemized coverage (about half of stated sales in 2024–2025), so the data question went to the client.', 'outputs/client_data_request_20261112/REQUEST.md'),
+    ('Evaluation → Data understanding', 'The test years span a change in itemized coverage (about half of stated sales in 2024–2025), so the data question went to the client: the contract lines are extra sales under NDA and stay excluded.', 'outputs/client_data_request_20261112/REQUEST.md'),
     ('Evaluation → Business understanding', 'The segment stock policy failed its service rule, so the SO4 options went to the owner as a decision brief.', 'outputs/so4_segment_policy_20261121/decision_brief_2026_09.md'),
 ]
 

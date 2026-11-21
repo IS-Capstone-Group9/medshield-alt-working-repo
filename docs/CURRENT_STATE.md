@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Client data limits confirmed — 21 November 2026
+
+Adrian confirmed: (1) the 352 contract lines (₱118.3M) are additional sales but are under a non-disclosure agreement, so they stay excluded from all analysis and the 2024–2025 itemized coverage gap (about half of stated sales) is permanent; (2) September 2026 is the last month obtainable. Consequences: no forward test on unseen months is possible; the day-20 card remains a replay of past months; the mid-month and post-September requests are withdrawn. Only the question of where the 651 no-product lines' products are recorded stays open. Paper limitations 4 and 7, §4.6 and the register row are updated.
+
 ## Analysis by CRISP-DM and SEMMA — 21 November 2026
 
 [`outputs/crisp_semma_analysis_20261121/run.py`](../outputs/crisp_semma_analysis_20261121/report.md) runs the analysis through the Chapter 3 methodology on pinned Gold v0 and catalog v2: business questions Q1–Q5, data understanding by year and quality checks, a data-preparation lineage (₱638.0M → 2020+ ₱513.6M → routine ₱284.5M / large ₱229.1M → medicines with generic and ATC), SEMMA Sample and Explore computed fresh, and Modify / Model / Assess read from the pre-registered studies with rules hashes checked. New finding from the Sample step: development and test have similar levels but opposite trends (−36.9% vs +86.2% a year), CV 0.52 vs 0.71 and large-order share 33.4% vs 52.3%, which explains why development-chosen settings fail on test. Explore: seasonal strength 0.39 (2020–2023) and 0.11 (2020–2026). Separate pandas code reproduces the partition, concentration and lineage figures. The dashboard methodology card added earlier today was removed at Adrian's request (`9de8cb8`). Paper §4.1 updated.

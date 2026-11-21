@@ -1,3 +1,7 @@
+> **Status, 21 November 2026 (internal note, not for sending):** Adrian confirmed the contract lines are additional sales
+> under a non-disclosure agreement, so they cannot be used (requests 1a–1b answered). September 2026 is the last month
+> available (requests 2 and 3 withdrawn). Only **1c** (where the 651 no-product lines' products are recorded) remains open.
+
 # Follow-up: three requests that would improve the sales estimates
 
 Thank you again for the sales files. Since our 12 November questions, we have tested many more forecasting methods on your

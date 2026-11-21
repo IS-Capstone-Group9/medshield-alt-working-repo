@@ -22,8 +22,8 @@ async function openForecast(page: Page) {
 test('Forecast shows the day-20 estimate waiting for current-month sales', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/forecast/month-end-estimate': payload('waiting') })
   await openForecast(page)
-  await expect(page.locator('#meFinding')).toHaveText("By the 20th, sales delivered so far estimate the month's total with 28.8% error, against 41.8% for the six-month average made before the month began (31% lower). It cannot run for February 2026 yet: the warehouse holds sales through December 2025.")
-  await expect(page.locator('#meNow')).toContainText('Waiting for sales data')
+  await expect(page.locator('#meFinding')).toHaveText("By the 20th, sales delivered so far estimate the month's total with 28.8% error, against 41.8% for the six-month average made before the month began (31% lower). Sales are available through December 2025, so it is shown for past months only.")
+  await expect(page.locator('#meNow')).toContainText('No sales data for this month')
   await expect(page.locator('#meNowLabel')).toHaveText('This month (February 2026)')
   await expect(page.locator('#meEval')).toContainText('six-month average 41.8%')
   await expect(page.locator('#meRecent')).toContainText('30.3%')
@@ -38,7 +38,7 @@ test('Forecast shows a live estimate from day 20 and a before-day message earlie
   await openForecast(page)
   await expect(page.locator('#meNow')).toContainText('₱13.9M')
   await expect(page.locator('#meNow')).toContainText('sold by the 20th ₱8.0M')
-  await expect(page.locator('#meFinding')).not.toContainText('cannot run')
+  await expect(page.locator('#meFinding')).not.toContainText('past months only')
 })
 
 test('month-end estimate shows an unavailable state with no values and fits a phone', async ({ page }) => {
