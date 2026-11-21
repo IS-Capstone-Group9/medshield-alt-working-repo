@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Billing-unit estimates approved — 22 November 2026
+
+[Decision 028](DECISIONS.md#028-all-price-based-billing-unit-estimates-approved-for-analysis) approves every remaining price-based billing-unit estimate for analysis (1,813 catalog labels, previously working estimates). Every label with a determined unit is now approved (about 60.4% of value). Undetermined labels carry no pieces. Units remain estimates, not client-confirmed and not procurement quantities. Only `unit_status` changed in `catalog_standardized_v2.csv`. The warehouse reference table is unchanged until `load_warehouse.ts` runs.
+
 ## Accuracy round 4 and model jobs — 22 November 2026
 
 Pre-registered [round 4](../outputs/bias_correction_round4_20261122/README.md) (`f8f796f`) tested bias corrections for the two near-misses on the 33 routine-PHP lead-1 months. Smeared log mean_6 scored 31.2% (bias −16.9%), ratio-corrected global XGBoost 30.1% (−15.2%) and Tweedie global XGBoost 45.3% (+2.1%), against mean_6 at 32.7%. All failed, so mean_6 stays the reference (decision 017). Separate pandas code reproduces REF and LOG_SM to four decimals. [Decision 027](DECISIONS.md#027-models-move-to-decision-support-jobs-mean_6-stays-the-forecast-reference) gives each model a decision-support job (range baseline, current-month estimate, sell-next-month classification and watchlist, readiness, description, ABC–XYZ, buffers) instead of next-month forecasting.

@@ -369,3 +369,19 @@ All failed the win rule, so under decision 017 mean_6 stays the reference.
 ABC–XYZ). No new forecast is promoted. The stock-preparation watchlist and safety stock stay offline until their own
 gates (live review, verified units) pass. The search among sales-only forecasting methods remains closed. Only new
 information, such as advance orders or restored 2024–2025 coverage, can reopen it.
+
+## 028. All price-based billing-unit estimates approved for analysis
+
+**Decision (22 November 2026, Adrian):** every remaining price-based billing-unit estimate (catalog v2,
+`billed_unit_v2.py`) is approved for analysis, extending decisions 023 and 025. In `catalog_standardized_v2.csv`, 1,813
+labels move from "working estimate" (1,264 where the strength check did not pass, 549 with a single period) to "approved
+for analysis by Adrian 2026-11-22 (decision 028; price-based estimate; not client-verified)". With the 398
+strength-check approvals and 71 decision-025 labels, every label with a determined billing unit is now approved, about
+60.4% of value. The 3,435 labels with no determined unit stay blank and carry no pieces. `finalize_catalog.py units`
+applies the rule, so refreshes keep it.
+
+**Consequence:** unit views, ingredient-level stock work and the safety-stock method (96.2% service) can use estimated
+pieces without the "working estimate" restriction. Units stay labelled as estimates, not client-confirmed, and are not
+procurement quantities. Peso planning remains primary, and unit forecasts still err by 67–135%. A client box-size
+confirmation replaces the estimate for that product. The warehouse `reference_generic_v2` table changes only after
+`load_warehouse.ts` is run.
