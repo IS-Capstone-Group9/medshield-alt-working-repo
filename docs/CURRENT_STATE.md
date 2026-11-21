@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Accuracy round 4 and model jobs — 22 November 2026
+
+Pre-registered [round 4](../outputs/bias_correction_round4_20261122/README.md) (`f8f796f`) tested bias corrections for the two near-misses on the 33 routine-PHP lead-1 months. Smeared log mean_6 scored 31.2% (bias −16.9%), ratio-corrected global XGBoost 30.1% (−15.2%) and Tweedie global XGBoost 45.3% (+2.1%), against mean_6 at 32.7%. All failed, so mean_6 stays the reference (decision 017). Separate pandas code reproduces REF and LOG_SM to four decimals. [Decision 027](DECISIONS.md#027-models-move-to-decision-support-jobs-mean_6-stays-the-forecast-reference) gives each model a decision-support job (range baseline, current-month estimate, sell-next-month classification and watchlist, readiness, description, ABC–XYZ, buffers) instead of next-month forecasting.
+
 ## Contracts excluded at every layer — 21 November 2026
 
 [Decision 026](DECISIONS.md#026-contracts-excluded-at-every-layer) supersedes decision 009's scope switch. Databricks Gold

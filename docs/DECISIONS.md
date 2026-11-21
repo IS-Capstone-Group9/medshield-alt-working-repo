@@ -345,3 +345,27 @@ switch. Adrian chose option (a) for the remote tables: keep the existing contrac
 not complete company revenue, and the 2024–2025 coverage gap is permanent. The pinned itemized Gold batch, its
 hash bindings and the dated evidence packets in `outputs/` are unchanged. The contract-vs-itemized financial scope
 review (`financial_scope_review.py`) is retired, and its tests are skipped with a stated reason.
+
+## 027. Models move to decision-support jobs; mean_6 stays the forecast reference
+
+**Decision (22 November 2026, Adrian):** each tested model is assigned the job it does well, instead of competing as a
+next-month sales forecast. Accuracy round 4 ([evidence](../outputs/bias_correction_round4_20261122/README.md),
+pre-registered `f8f796f`) tested the two remaining corrections. Log mean_6 with smearing reached 31.2% (bias −16.9%),
+global XGBoost with a ratio correction 30.1% (−15.2%) and with a Tweedie objective 45.3% (+2.1%), against mean_6 at 32.7%.
+All failed the win rule, so under decision 017 mean_6 stays the reference.
+
+| Model | Job (decision 027) | Status of that job |
+|---|---|---|
+| mean_6 / quarterly 80% range | Planning baseline, shown as a range | Reference (decision 017); range passed (72.7% coverage) |
+| Day-20 estimate | Current-month estimate (where this month will close) | Passed; Forecast page |
+| XGBoost / gradient boosting | Classification: will a family sell next month; stock-preparation watchlist | P5 passed (AUC 0.87); watchlist offline candidate |
+| Large-order chance and ranges | Readiness (cash and stock), never added to the forecast | Narrow passes; Forecast page |
+| SARIMA / STL / Prophet / seasonal naive | Description: seasonality, unusual months, risk calendar | Comparison outputs only |
+| ABC–XYZ, demand classes | Which products get careful planning vs a simple rule | Family ABC–XYZ passed (decision 015) |
+| Safety stock at 95% | Buffer sizing once billing units are verified | Method passed (96.2%); needs units |
+| Log mean_6, global XGBoost variants, Theta, Ridge, ensembles | Retired as company forecasts; kept as comparison evidence | Failed rounds 1–4 |
+
+**Consequence:** the dashboard already shows the jobs above (range headline, day-20 card, readiness, risk calendar,
+ABC–XYZ). No new forecast is promoted. The stock-preparation watchlist and safety stock stay offline until their own
+gates (live review, verified units) pass. The search among sales-only forecasting methods remains closed. Only new
+information, such as advance orders or restored 2024–2025 coverage, can reopen it.
