@@ -138,18 +138,28 @@ function renderOverviewPredictiveSummary() {
   const loaded = typeof forecastValidationData !== 'undefined' && forecastValidationData;
   const loading = typeof forecastValidationState !== 'undefined' && forecastValidationState === 'loading';
   output.setAttribute('aria-busy', String(loading));
-  output.textContent = loaded ? document.getElementById('forecastTakeaway').textContent
-    : document.getElementById('forecastStatus').textContent;
+  const tileResult = document.getElementById('overview-predictive-result');
+  const status = document.getElementById('forecastStatus').textContent;
+  let errorNote = '';
   if (loaded) {
-    const result = loaded.views[document.getElementById('forecastHorizon').value]?.models?.[document.getElementById('forecastModel').value];
+    const modelSelect = document.getElementById('forecastModel');
+    const result = loaded.views[document.getElementById('forecastHorizon').value]?.models?.[modelSelect.value];
+    const points = (result?.candidate_estimates?.length ? result.candidate_estimates : result?.forecast) || [];
+    const estimated = points.filter(point => typeof point.prediction === 'number' && Number.isFinite(point.prediction)).length;
     const metrics = result?.metrics;
-    if (Number.isFinite(metrics?.wape)) output.textContent = 'Past forecasts missed by ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1})
-      + '% of the observed total (' + (metrics.n ?? 0) + ' scored observations checked). Historical WAPE; future accuracy is not established.';
+    if (tileResult) tileResult.textContent = points.length ? estimated + ' of ' + points.length + ' months estimated' : 'No estimates';
+    const modelName = modelSelect.selectedOptions?.[0]?.textContent?.trim() || modelSelect.value;
+    output.textContent = modelName + ' · ' + (Number.isFinite(metrics?.wape) ? 'Historical error ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1}) + '%' : 'Historical error unavailable');
+    if (Number.isFinite(metrics?.wape)) errorNote = 'Past forecasts missed by ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1})
+      + '% of the observed total (' + (metrics.n ?? 0) + ' scored observations checked). Historical WAPE; future accuracy is not established. ';
+  } else {
+    if (tileResult) tileResult.textContent = loading ? 'Loading estimates' : 'Estimates unavailable';
+    output.textContent = status;
   }
-  if (empty) empty.textContent = loading ? 'Loading (can take up to a minute)' : loaded ? 'No numerical evidence for this chart.' : output.textContent;
+  if (empty) empty.textContent = loading ? 'Loading (can take up to a minute)' : loaded ? 'No numerical evidence for this chart.' : status;
   const labels = hasPlot ? Chart.getChart(forecastCanvas).data.labels : [];
   const range = labels?.length ? 'Preview: ' + labels[0] + ' – ' + labels.at(-1) + ' (' + labels.length + ' calendar months). ' : '';
-  limit.textContent = range + 'Overview filters do not change the Forecast Modeling scope. The preview shows up to 18 months. ' + (loaded
+  limit.textContent = errorNote + range + 'Overview filters do not change the Forecast Modeling scope. The preview shows up to 18 months. ' + (loaded
     ? document.getElementById('forecastStatus').textContent
     : 'No approved published forecast is established by this overview. Research and baseline estimates require separate model acceptance.');
   if (loaded) {
@@ -171,10 +181,10 @@ function renderOverviewAnalyticsSections(page, summary) {
     sections.id = 'overviewAnalyticsSections';
     sections.className = 'overview-analytics-grid';
     for (const [key, title, question, chartLabel, action] of [
-      ['descriptive', 'Descriptive', 'What happened?', 'Monthly net sales', 'Explore current metrics and trends'],
-      ['diagnostic', 'Diagnostic', 'What changed, and what needs investigation?', 'Monthly sales change', 'Investigate recorded change'],
-      ['predictive', 'Predictive', 'What could happen next?', 'Forecast evidence chart', 'Review forecasts'],
-      ['prescriptive', 'Prescriptive', 'What should we review or do next?', 'Sales-record coverage', 'Review planning assumptions']
+      ['descriptive', 'Recorded sales', 'What happened?', 'View monthly sales', 'Explore current metrics and trends'],
+      ['diagnostic', 'Largest monthly change', 'What changed, and what needs investigation?', 'View sales changes', 'Investigate recorded change'],
+      ['predictive', 'Sales outlook', 'What could happen next?', 'View forecast evidence', 'Review forecasts'],
+      ['prescriptive', 'Before planning', 'What should we review or do next?', 'Review sales coverage', 'Review planning assumptions']
     ]) {
       const card = document.createElement('section');
       card.className = 'chart-card overview-analytics-card';
@@ -187,6 +197,7 @@ function renderOverviewAnalyticsSections(page, summary) {
       detail.setAttribute('aria-labelledby', triggerId);
 
       card.innerHTML = '<h2 id="overview-' + key + '-title">' + title + '</h2>'
+        + '<p class="overview-tile-result" id="overview-' + key + '-result"></p>'
         + '<p class="overview-analytics-output" id="overview-' + key + '-output"></p>'
         + '<button type="button" class="overview-analytics-toggle" id="' + triggerId + '" aria-expanded="false" aria-controls="' + detail.id + '">' + chartLabel + '</button>';
       detail.innerHTML = '<p class="overview-analytics-question">' + question + '</p>'
@@ -239,17 +250,27 @@ function renderOverviewAnalyticsSections(page, summary) {
       // Keep the panel next in keyboard order. The grid places it after the card's visual row.
       sections.append(card, detail);
     }
-    page.querySelector('.overview-decision-kpis').after(sections);
+    const details = document.createElement('details');
+    details.id = 'overviewAnalyticsDetails';
+    details.className = 'dashboard-supporting-evidence';
+    const label = document.createElement('summary');
+    label.textContent = 'Explore sales, forecasts and planning';
+    details.append(label, sections);
+    page.querySelector('.overview-decision-kpis').after(details);
     if (typeof renderForecastValidation === 'function') renderForecastValidation();
   }
   const output = key => document.getElementById('overview-' + key + '-output');
+  const result = key => document.getElementById('overview-' + key + '-result');
   const limit = key => document.getElementById('overview-' + key + '-limit');
+  const monthName = period => new Date(Date.UTC(Number(period.slice(0, 4)), Number(period.slice(5, 7)) - 1, 1)).toLocaleString('en-PH', { month: 'short', timeZone: 'UTC' });
+  const monthSpan = (from, to) => from.slice(0, 4) === to.slice(0, 4) ? monthName(from) + ' to ' + monthName(to) + ' ' + to.slice(0, 4) : monthName(from) + ' ' + from.slice(0, 4) + ' to ' + monthName(to) + ' ' + to.slice(0, 4);
   const observed = summary.months.length;
   const total = summary.coverage.reduce((sum, row) => sum + row.total, 0);
   const missing = total - observed;
   const scope = (typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector) + ' · ' + descriptivePeriodLabel();
+  result('descriptive').textContent = observed ? document.getElementById('kpiOverviewTotalRevenue').textContent : 'Unavailable';
   output('descriptive').textContent = observed
-    ? document.getElementById('kpiOverviewTotalRevenue').textContent + ' recorded net sales · ' + observed + '/' + total + ' months observed.'
+    ? observed + ' of ' + total + ' months recorded'
     : 'Recorded metrics unavailable for this selection.';
   limit('descriptive').textContent = scope + '. Trends, gross margin and coverage below use the selected financial scope; estimates are excluded.';
 
@@ -286,17 +307,21 @@ function renderOverviewAnalyticsSections(page, summary) {
   coverageBar.setAttribute('aria-valuetext', observed + ' of ' + total + ' months observed');
   coverageBar.hidden = !total;
   document.getElementById('overview-prescriptive-chart').setAttribute('aria-description', 'Data-readiness review only; not an inventory allocation or procurement recommendation.');
+  result('diagnostic').textContent = largest ? (largest.change > 0 ? '+' : '') + formatCurrency(largest.change) : 'No comparison';
   output('diagnostic').textContent = largest
-    ? 'Largest adjacent-month sales change: ' + largest.from.period + ' → ' + largest.to.period + ' · ' + (largest.change > 0 ? '+' : '') + formatCurrency(largest.change) + '.'
+    ? monthSpan(largest.from.period, largest.to.period)
     : 'No adjacent closed-month observations to compare in this selection.';
+  output('diagnostic').title = largest ? 'Adjacent closed months ' + largest.from.period + ' → ' + largest.to.period : '';
   limit('diagnostic').textContent = scope + '. This localizes a recorded change, not its business cause. Investigate itemized product and area contributions; contract amounts cannot establish itemized drivers. Partial boundary months can affect comparisons.';
 
   renderOverviewPredictiveSummary();
 
+  result('prescriptive').textContent = !observed ? 'No recorded sales'
+    : missing > 0 ? missing + (missing === 1 ? ' month' : ' months') + ' without records' : 'All selected months recorded';
   output('prescriptive').textContent = !observed
-    ? 'Restore source evidence or select a period with recorded sales before planning.'
-    : missing > 0 ? 'Review ' + missing + (missing === 1 ? ' month' : ' months') + ' without sales records before interpreting trends or setting a planning scenario.'
-    : 'Review the largest recorded changes and validate stock, supplier, lead-time and expiry inputs before comparing planning scenarios.';
+    ? 'Restore source evidence or select a period with recorded sales'
+    : missing > 0 ? 'Check coverage before planning'
+    : 'Validate stock, supplier, lead-time and expiry inputs before planning';
   limit('prescriptive').textContent = 'Review guidance based on selected coverage, not an optimized order. Prescriptive Planning has its own scope and entered assumptions. Scenarios do not authorize procurement or execute purchases.';
 }
 
@@ -308,6 +333,7 @@ function installOverviewDecisionLayout(page) {
   grid.replaceChildren(revenueCard);
   revenueCard.querySelector('.kpi-sub')?.remove();
   revenueCard.querySelector('.kpi-tag')?.remove();
+  revenueCard.querySelector('.kpi-icon-badge')?.remove();
   grid.classList.add('overview-decision-kpis');
   revenueCard.querySelector('.kpi-label').textContent = 'Net sales';
   for (const [id, title, note] of [
@@ -371,9 +397,15 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
     : 'Complete profit values are required for all observed sales periods.';
   const elapsed = summary.coverage.reduce((sum,row) => sum + row.total,0);
   const count = summary.coverage.reduce((sum,row) => sum + row.observed,0);
-  document.getElementById('kpiOverviewObservationCoverage').textContent = elapsed ? count + '/' + elapsed : 'Unavailable';
+  document.getElementById('kpiOverviewObservationCoverage').textContent = elapsed ? count + ' of ' + elapsed : 'Unavailable';
   const latestRecorded = summary.months.at(-1)?.period;
-  document.getElementById('overviewObservationCoverageNote').textContent = (elapsed ? (count / elapsed * 100).toFixed(1) + '% of selected months · ' + (elapsed-count) + (elapsed-count === 1 ? ' month' : ' months') + ' without sales records. ' : 'No elapsed months in this selection. ') + (latestRecorded ? 'Latest recorded month: ' + latestRecorded + '. ' : '') + 'Source completeness requires separate confirmation.';
+  const coverageNote = document.getElementById('overviewObservationCoverageNote');
+  coverageNote.replaceChildren();
+  const coverageBasis = document.createElement('span'); coverageBasis.className = 'overview-kpi-basis';
+  coverageBasis.textContent = elapsed ? 'months with sales records' : 'No elapsed months in this selection';
+  const coverageDetail = document.createElement('span'); coverageDetail.className = 'overview-kpi-detail';
+  coverageDetail.textContent = (elapsed ? (elapsed-count) + (elapsed-count === 1 ? ' month' : ' months') + ' without sales records · ' : '') + (latestRecorded ? 'latest ' + latestRecorded + ' · ' : '') + 'completeness not confirmed';
+  coverageNote.append(coverageBasis, coverageDetail);
   const priorSource = descriptivePeriod === 'custom'
     ? descriptiveCustomMonthlyRows(shiftIsoYear(customDateStart,-1), shiftIsoYear(customDateEnd,-1)) : dashboardMonthlyRows();
   // A current-month snapshot may be partial; do not compare it to last year's full month.
@@ -390,20 +422,81 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
   const comparisonScope = descriptivePeriod === 'all' ? (latestYear ? latestYear + ' vs ' + (Number(latestYear)-1) + ' · ' : '') : 'Selected dates vs one year earlier · ';
   growthNote.textContent = comparisonScope + growth.count + '/' + growth.available + ' observed month pairs matched · ' + (growth.count ? formatCurrency(growth.previous) + ' → ' + formatCurrency(growth.current) + ' (' + (growth.current-growth.previous > 0 ? '+' : '') + formatCurrency(growth.current-growth.previous) + ')' : 'No prior-year matches')
       + (growth.count && growth.previous <= 0 ? '. Percentage requires positive prior sales.' : '') + '. Open current month and estimates excluded.' + (descriptivePeriod === 'custom' ? ' Boundary months use selected dates only.' : '');
+  let basis = document.getElementById('overviewMatchedGrowthBasis');
+  if (!basis) {
+    basis = document.createElement('p'); basis.id = 'overviewMatchedGrowthBasis'; basis.className = 'overview-kpi-basis';
+    growthValue.after(basis);
+  }
+  basis.replaceChildren(descriptivePeriod === 'all' ? 'vs. the same recorded months last year' : 'vs. the same dates one year earlier');
+  if (growth.available) { const matchedCount = document.createElement('span'); matchedCount.className = 'overview-kpi-matched'; matchedCount.textContent = ' · ' + growth.count + ' of ' + growth.available + ' months matched'; basis.append(matchedCount); }
   let comparisonMonths = document.getElementById('overviewComparisonMonths');
   if (!comparisonMonths) {
     comparisonMonths = document.createElement('details');
     comparisonMonths.id = 'overviewComparisonMonths';
     const title = document.createElement('summary');
-    title.textContent = 'Months in this comparison';
+    title.textContent = 'Month pairs';
     comparisonMonths.append(title, document.createElement('p'), document.createElement('p'));
-    growthNote.after(comparisonMonths);
+    basis.after(comparisonMonths);
   }
+  if (growthNote.parentElement !== comparisonMonths) { growthNote.classList.add('overview-kpi-detail'); comparisonMonths.querySelector('summary').after(growthNote); }
   const matched = new Set(growth.matchedMonths);
   const excluded = selectedMonths.filter(period => (!latestYear || descriptivePeriod !== 'all' || period.startsWith(latestYear + '-')) && !matched.has(period));
-  const [includedText, excludedText] = comparisonMonths.querySelectorAll('p');
+  const [includedText, excludedText] = comparisonMonths.querySelectorAll('p:not(#overviewMatchedGrowthNote)');
   includedText.textContent = 'Matched months: ' + (growth.matchedMonths.join(', ') || 'None');
   excludedText.textContent = 'Excluded months: ' + (excluded.join(', ') || 'None');
+}
+
+// One Filters button for the shared filter panel; the active scope stays visible while it is closed.
+function renderOverviewHeader(summary, selectedMonths) {
+  const filters = document.getElementById('filterBar');
+  if (!filters?.parentElement) return;
+  let header = document.getElementById('overviewPageHeader');
+  if (!header) {
+    header = document.createElement('header');
+    header.id = 'overviewPageHeader';
+    header.className = 'overview-page-header';
+    let title = document.getElementById('overviewWelcomeHeading');
+    if (!title) { title = document.createElement('h1'); title.id = 'overviewWelcomeHeading'; title.textContent = 'Recorded sales overview'; }
+    title.classList.remove('overview-welcome'); title.classList.add('overview-page-title');
+    const scope = document.createElement('p'); scope.id = 'overviewScopeSummary'; scope.className = 'overview-scope-summary';
+    scope.setAttribute('aria-live', 'polite'); scope.setAttribute('aria-label', 'Active filters');
+    const heading = document.createElement('div'); heading.className = 'overview-page-heading'; heading.append(title, scope);
+    const actions = document.createElement('div'); actions.className = 'overview-page-actions';
+    const button = document.createElement('button'); button.type = 'button'; button.id = 'overviewFiltersButton'; button.className = 'overview-filters-button';
+    button.setAttribute('aria-controls', 'filterBar'); button.setAttribute('aria-expanded', 'false');
+    button.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path d="M1.5 2.5h13l-5 6v4.5l-3 1.5v-6z" fill="currentColor"/></svg><span>Filters</span>';
+    const approval = document.createElement('p'); approval.id = 'overviewApprovalStatus'; approval.className = 'overview-approval-status';
+    actions.append(button, approval);
+    header.append(heading, actions);
+    filters.before(header);
+    filters.dataset.overviewCollapsed = 'true';
+    const setOpen = open => { button.setAttribute('aria-expanded', String(open)); filters.dataset.overviewCollapsed = String(!open); };
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open) [...filters.querySelectorAll('select, input, button')].find(control => !control.disabled && control.getClientRects().length)?.focus();
+    });
+    filters.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !dashboardPageIsActive('overview') || button.getAttribute('aria-expanded') !== 'true') return;
+      setOpen(false); button.focus();
+    });
+  }
+  const sector = typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector;
+  const finance = DATA.release?.financial_scope;
+  const contracts = !finance ? 'Contract scope unavailable' : finance.unreconciled ? finance.label
+    : finance.id === 'contracts' ? 'Contracts only' : finance.id === 'itemized' ? 'Contracts excluded' : finance.label;
+  const monthLabel = period => new Date(Date.UTC(Number(period.slice(0, 4)), Number(period.slice(5, 7)) - 1, 1)).toLocaleString('en-PH', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const latest = summary.months.at(-1)?.period;
+  const first = selectedMonths[0], last = latest && selectedMonths.length && latest < selectedMonths.at(-1) ? latest : selectedMonths.at(-1);
+  const dates = descriptivePeriod === 'custom' || !first || !last ? descriptivePeriodLabel() : monthLabel(first) + '–' + monthLabel(last);
+  const parts = [sector === 'All' ? 'All buyers' : sector + ' buyers', contracts, dates];
+  if (typeof comparisonMode !== 'undefined' && comparisonMode === 'yoy') parts.push('Year-over-year');
+  const scope = document.getElementById('overviewScopeSummary');
+  scope.replaceChildren(...parts.flatMap((part, index) => { const span = document.createElement('span'); span.textContent = part; return index ? [' · ', span] : [span]; }));
+  const approved = document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved';
+  const approval = document.getElementById('overviewApprovalStatus');
+  approval.dataset.state = approved ? 'approved' : 'pending';
+  approval.textContent = approved ? 'Sales approved' : 'Approval pending';
 }
 
 function renderOverviewAnalytics() {
@@ -439,13 +532,14 @@ function renderOverviewAnalytics() {
     .filter(period => descriptivePeriodIncludes(period) && !descriptiveIsFuturePeriod(period));
   const summary = overviewDescriptiveSummary(source, selectedMonths);
   renderOverviewDecisionSummary(page, summary, source, selectedMonths);
+  renderOverviewHeader(summary, selectedMonths);
   renderOverviewAnalyticsSections(page, summary);
   const trendCard = document.getElementById('overviewBaselineChart')?.closest('.chart-card');
-  const analyticsSections = document.getElementById('overviewAnalyticsSections');
+  const analyticsDetails = document.getElementById('overviewAnalyticsDetails');
   const publicationStrip = document.getElementById('overviewPublicationStrip');
   if (trendCard && publicationStrip && publicationStrip.parentElement !== trendCard) trendCard.append(publicationStrip);
   // Moving a card that is already in place would detach it and drop focus from its controls.
-  if (trendCard && analyticsSections && analyticsSections.previousElementSibling !== trendCard) analyticsSections.before(trendCard);
+  if (trendCard && analyticsDetails && analyticsDetails.previousElementSibling !== trendCard) analyticsDetails.before(trendCard);
   const months = new Map(summary.months.map(row => [row.period, row.revenue]));
   const calendar = document.getElementById('overviewSalesCalendar');
   calendar.replaceChildren();
@@ -602,7 +696,11 @@ export const OVERVIEW_ANALYTICS_STYLE = `
   #overviewAnalyticalViews .overview-descriptive-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 540px) {
-  #page-overview.active { gap: 20px; }
+  #page-overview .overview-decision-kpis .kpi-card {
+    min-height: 0; justify-content: flex-start; gap: var(--space-1, 4px);
+    --compact-card-inline-padding: var(--space-3, 12px);
+  }
+  #page-overview .overview-decision-kpis .kpi-card-header { margin-bottom: 0; }
   #page-overview .overview-analytics-card { padding: 16px; }
   #overviewAnalyticalViews .overview-summary-chart { height: 230px !important; }
   #overviewProfitExplore .chart-wrap { height: 260px !important; }

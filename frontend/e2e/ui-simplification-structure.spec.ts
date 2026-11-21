@@ -5,7 +5,7 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 /** Synthetic fixture: checks page structure only. Real amounts and heights belong to the live audit. */
 const shots = process.env.MEDSHIELD_AUDIT_OUT ? path.resolve(process.env.MEDSHIELD_AUDIT_OUT) : ''
 
-test('every page leads with its header, evidence tags and limit', async ({ page }) => {
+test('each page keeps evidence and actions visible with duplicate readings in Help', async ({ page }) => {
   test.setTimeout(120000)
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
@@ -19,6 +19,9 @@ test('every page leads with its header, evidence tags and limit', async ({ page 
     await expect(guide).not.toHaveAttribute('open', '')
     await expect(guide.locator('.analytics-reading-guide__limit')).toBeVisible()
     await expect(guide.locator('.analytics-evidence-tag').first()).toBeVisible()
+    if (id !== 'overview') {
+      await expect(active.locator('.analytics-output-hub__readings:visible')).toHaveCount(0)
+    }
     if (shots) await page.screenshot({ path: path.join(shots, `${id}-fixture.png`), fullPage: true, animations: 'disabled' })
   }
 })
@@ -37,6 +40,8 @@ test('Forecast starts with validation and opens historical evidence from the exp
   await expect(forecast.locator('#forecastOutlook #salesStreamsContext #salesStreams')).toHaveCount(1)
   await expect(forecast.locator('#forecastResearchPanel #forecastResearchDetails')).toHaveCount(1)
   await expect(forecast.locator('#forecastStatus')).toBeVisible()
+  await expect(forecast.locator('#qrStatus')).toContainText('Quarterly range unavailable')
+  await expect(forecast.locator('#qrChart')).toBeHidden()
   await expect(research.locator('.chart-card')).toHaveCount(9)
   await expect(research.locator('.sarima-research')).toHaveCount(1)
   await expect(research.locator('.seasonal-research')).toHaveCount(1)
@@ -70,12 +75,34 @@ test('Forecast starts with validation and opens historical evidence from the exp
   }
 })
 
+test('Forecast shows the candidate range and keeps exact quarterly values on request', async ({ page }) => {
+  const series = {
+    covered: 1, monthly_reference_php: 2_000_000,
+    test_quarters: [{ quarter: '2026Q2', actual: 5_012_345.67, forecast: 6_000_000, low: 4_000_000, high: 8_000_000, covered: true }],
+    next: { quarter: '2026Q3', low_php: 4_000_000, high_php: 9_000_000, point_php: 6_000_000 },
+  }
+  await mountDashboardHarness(page, {
+    '/api/sales/quarterly-range': { latest_period: '2026-06', routine: series, total: series, notes: { method: 'Fixture method.', evidence: '', limits: '' } },
+  })
+  await page.locator('[data-dashboard-page="forecast"]').click()
+  const panel = page.locator('#qrRange')
+  await expect(panel.locator('#qrStatus')).toHaveText('Candidate 80% range · Recorded sales through 2026-06')
+  await expect(panel.locator('#qrTotalLabel')).toHaveText('All sales, Jul–Sep 2026')
+  await expect(panel.locator('#qrTotal')).toContainText('₱4.0M–₱9.0M')
+  await expect(panel.locator('#qrChart')).toBeVisible()
+  await expect(panel.locator('#qrTable')).toBeHidden()
+  await panel.getByText('Quarterly values and method').press('Enter')
+  await expect(panel.locator('#qrTable tbody tr')).toHaveCount(2)
+  await expect(panel.locator('#qrTable tbody tr').first()).toContainText('₱5,012,345.67')
+})
+
 test('the first screen leads with results and page actions stay in one menu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
   const overview = page.locator('#page-overview')
   await expect(overview.locator('.kpi-grid').first()).toBeInViewport()
-  await expect(page.locator('.overview-welcome')).toHaveCSS('position', 'absolute')
+  await expect(page.locator('#overviewWelcomeHeading')).toBeVisible()
+  await expect(page.locator('#overviewScopeSummary')).not.toBeEmpty()
   await expect(page.locator('#overviewPublicationStrip')).toBeVisible()
   await expect(page.locator('#overviewPublicationStrip')).toContainText('Unpublished')
   await expect(page.locator('#overviewPublicationStrip')).toContainText('Scenarios only')
@@ -107,7 +134,8 @@ test('the first screen leads with results and page actions stay in one menu', as
   await page.locator('[data-dashboard-page="products"]').click()
   await expect(page.locator('#filterBar')).toBeVisible()
   await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
-  await expect(page.locator('#page-products > .analytics-output-hub dd').nth(1)).not.toContainText('No current readout')
+  await expect(page.locator('#productFinding')).toBeVisible()
+  await expect(page.locator('#page-products > .analytics-output-hub dd').first()).not.toContainText('No current readout')
   await expect(page.locator('#productConcentrationDetails #productBubbleChart')).toHaveCount(1)
   await expect(page.locator('#page-products > .chart-grid-2:has(#productBubbleChart)')).toHaveCount(0)
 })
@@ -117,6 +145,7 @@ test('selected financial scope limits stay on screen with the filters collapsed 
   await mountDashboardHarness(page)
   const description = page.locator('#salesScopeDescription')
   await expect(description).toBeHidden()
+  await page.locator('#overviewFiltersButton').click()
   await page.selectOption('#salesScopeSelect', 'contracts')
   await expect(description).toBeVisible({ timeout: 15000 })
   await expect(description).toContainText('Financial release pending')
@@ -124,6 +153,11 @@ test('selected financial scope limits stay on screen with the filters collapsed 
   await page.selectOption('#salesScopeSelect', 'combined_unreconciled')
   await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
   await expect(description).toContainText('this is not confirmed company sales', { timeout: 15000 })
+  // With the panel closed, the header still names the active contract scope.
+  await page.locator('#overviewFiltersButton').click()
+  await expect(page.locator('#overviewScopeSummary')).not.toContainText('Contracts excluded')
+  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
+  await page.locator('#overviewFiltersButton').click()
   await page.selectOption('#salesScopeSelect', 'itemized')
   await expect(description).toContainText('Itemized financial candidates', { timeout: 15000 })
   await expect(description).toBeVisible()
@@ -133,6 +167,11 @@ test('the product table reaches its last row through paging', async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
   await page.locator('[data-dashboard-page="products"]').click()
+  await expect(page.locator('#productTable')).toBeHidden()
+  const menu = page.locator('#page-products .analytics-output-hub__menu')
+  await menu.locator('> summary').click()
+  await menu.getByRole('button', { name: 'Read the product table' }).click()
+  await expect(page.locator('#productTable')).toBeVisible()
   await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
   const next = page.locator('#productTableNext')
   for (const shown of ['11–20', '21–30', '31–32']) {
@@ -146,6 +185,7 @@ test('the product table reaches its last row through paging', async ({ page }) =
 test('Overview chart controls keep their names and keep focus through a change', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
+  await page.locator('#overviewFiltersButton').click()
   await expect(page.locator('#overviewTrendComparison label label')).toHaveCount(0)
   await expect(page.getByRole('combobox', { name: 'Buyer sector', exact: true })).toHaveCount(1)
   await expect(page.locator('#overviewTrendMeasureSelect')).toHaveAccessibleName(/^Show\b(?!.*Buyer sector)/)
@@ -157,5 +197,5 @@ test('Overview chart controls keep their names and keep focus through a change',
   await expect(sector).toBeFocused()
   await expect(page.locator('#overviewTrendComparison')).toHaveAttribute('data-same-card', 'yes')
   await expect(page.locator('#overviewTrendComparison > footer#overviewPublicationStrip')).toBeVisible()
-  await expect(page.locator('#overviewTrendComparison + #overviewAnalyticsSections')).toHaveCount(1)
+  await expect(page.locator('#overviewTrendComparison + #overviewAnalyticsDetails')).toHaveJSProperty('open', false)
 })

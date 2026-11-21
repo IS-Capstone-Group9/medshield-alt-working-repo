@@ -14,6 +14,21 @@ export function installDashboardFilterPanel(root: HTMLElement) {
     filters.prepend(heading)
   }
 
+  const controls = filters.querySelector<HTMLElement>('.comparison-selector')
+  if (controls && !filters.querySelector('#dashboardFilterToggle')) {
+    controls.id = 'dashboardFilterControls'
+    const toggle = document.createElement('button')
+    toggle.type = 'button'
+    toggle.id = 'dashboardFilterToggle'
+    toggle.textContent = 'Filters'
+    toggle.setAttribute('aria-controls', controls.id)
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') === 'false'))
+    })
+    controls.before(toggle)
+  }
+
   const labels: Record<string, string> = {
     analysisScopeSelect: 'Data range',
     descriptivePeriodSelect: 'Date range',
@@ -70,7 +85,7 @@ export function installDashboardFilterPanel(root: HTMLElement) {
     welcome.className = 'overview-welcome'
     welcome.textContent = 'Recorded sales overview'
   }
-  content.prepend(welcome)
+  if (!welcome.closest('#overviewPageHeader')) content.prepend(welcome)
 }
 
 export const DASHBOARD_FILTER_PANEL_STYLE = `
@@ -83,6 +98,7 @@ export const DASHBOARD_FILTER_PANEL_STYLE = `
   border-radius: var(--radius-md); box-shadow: var(--shadow-xs);
 }
 .content:has(#page-territory.active) > #filterBar { display: none !important; }
+#dashboardFilterToggle { display: none; }
 .dashboard-filter-panel h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 #filterBar.dashboard-filter-panel .comparison-selector {
   display: flex; flex-wrap: wrap; align-items: flex-end;
@@ -132,6 +148,23 @@ export const DASHBOARD_FILTER_PANEL_STYLE = `
   #filterBar.dashboard-filter-panel { padding: var(--space-3, 12px); }
   .dashboard-filter-field { flex-basis: calc(50% - 6px); }
   #filterBar.dashboard-filter-panel .topbar-select { font-size: 12px; padding: 7px 5px; }
+  .content:has(> :is(#page-overview, #page-revenue, #page-products).active) #dashboardFilterToggle {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-3, 12px);
+    min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--text-primary);
+    text-align: left; cursor: pointer;
+  }
+  #dashboardFilterToggle::after {
+    content: ''; width: 7px; height: 7px; margin: 0 3px 4px 0;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+  }
+  #dashboardFilterToggle[aria-expanded="true"]::after { margin-bottom: 0; transform: rotate(225deg); }
+  #dashboardFilterToggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .content:has(> :is(#page-overview, #page-revenue, #page-products).active) #dashboardFilterToggle[aria-expanded="false"] + #dashboardFilterControls {
+    display: none;
+  }
+  .content:has(> :is(#page-overview, #page-revenue).active):has(#dashboardFilterToggle[aria-expanded="false"]) > .financial-scope-context {
+    display: flex;
+  }
 }
 .source-ingestion-steps { padding-left: 22px; margin: 16px 0; line-height: 1.8; }
 .data-freshness-bar > details { min-width: 0; }

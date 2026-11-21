@@ -68,6 +68,10 @@ test.beforeEach(async ({ page }) => {
   }, { script, markup, installer: installDashboardFilterPanel.toString(), sourcePage:markup.DATABRICKS_SOURCE_PAGE, readingInstaller: installAnalyticsReadingGuide.toString() })
   await page.addScriptTag({ path: path.resolve('node_modules/chart.js/dist/chart.umd.js') })
   await page.evaluate(script => new Function(script)(), getExecutableDashboardScript())
+  // The Overview keeps filters behind one Filters button; open it so the shared controls can be exercised.
+  const filters = page.locator('#overviewFiltersButton')
+  await filters.waitFor({ state: 'attached', timeout: 10000 })
+  if (await filters.getAttribute('aria-expanded') === 'false') await filters.click()
 })
 
 test('filters belong above dashboard content and retain period and navigation behavior', async ({ page },testInfo) => {
@@ -82,8 +86,9 @@ test('filters belong above dashboard content and retain period and navigation be
   })
   await expect(page.locator('.topbar select')).toHaveCount(0)
   await expect(page.locator('.content > #filterBar')).toBeVisible()
-  // The topbar shows the page title, so this heading is for assistive technology and precedes the filters in reading order.
-  await expect(page.locator('.content > #overviewWelcomeHeading + #filterBar')).toHaveCount(1)
+  // The Overview header (title, active scope, Filters button) precedes the filters in reading order.
+  await expect(page.locator('.content > #overviewPageHeader + #filterBar')).toHaveCount(1)
+  await expect(page.locator('#overviewPageHeader #overviewWelcomeHeading')).toHaveCount(1)
   await expect(page.getByRole('region', { name: 'Analysis filters' })).toBeVisible()
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await expect(page.locator('#customDateStart')).toBeVisible()
@@ -136,6 +141,7 @@ test('overview calendar and trend retain observed values, negative sales and mis
 
 test('filter card fits a narrow screen including custom dates', async ({ page },testInfo) => {
   await page.setViewportSize({ width: 375, height: 900 })
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toHaveAttribute('aria-expanded', 'true')
   await page.getByLabel('Date range', { exact: true }).selectOption('custom')
   await page.evaluate(() => {
     const app = window as any
@@ -215,7 +221,7 @@ test('all recorded dates and monthly/yearly grouping remain independent of data 
       const chart=await page.evaluate(()=>{const c=(window as any).Chart.getChart(document.getElementById('overviewBaselineChart'));return {labels:c.data.labels,total:c.data.datasets[0].data.reduce((a:number,b:number|null)=>a+(b??0),0)}})
       expect(chart.total).toBe(5610)
       expect(chart.labels).toHaveLength(grain==='monthly'?33:3)
-      await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('33/33')
+      await expect(page.locator('#kpiOverviewObservationCoverage')).toHaveText('33 of 33')
       await expect(page.locator('#descriptivePeriodSelect')).toHaveValue('all')
       await expect(page.locator('#descriptivePeriodSelect option[value="all"]')).not.toContainText('Yearly')
     }

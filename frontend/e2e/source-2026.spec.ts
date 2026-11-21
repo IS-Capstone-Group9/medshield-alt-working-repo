@@ -29,7 +29,7 @@ test('recorded-data scope includes 2026 while original study and review status s
     const chart=(window as any).Chart.getChart('overviewBaselineChart')
     return {labels:chart.data.labels,values:chart.data.datasets[0].data}
   })
-  expect(values.labels).toContain('2026')
+  expect(values.labels).toContain('2026 YTD')
   expect(values.values.at(-1)).toBe(500)
   await page.setViewportSize({width:390,height:844})
   await expect(page.locator('#overviewStudyPeriod')).not.toBeVisible()
