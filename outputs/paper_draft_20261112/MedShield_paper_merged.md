@@ -568,6 +568,7 @@ inspected, so these results are not registered evidence.
 | Predictive | Conformal 80% intervals | Near miss, 72–79% coverage (exploratory) | Candidate for re-test |
 | Prescriptive | Safety stock at 95% | Passed (96.2% achieved) | Stock-buffer method check |
 | Prescriptive | Order-up-to level at 90–95% service | Calibrated at high targets only (exploratory) | Stock-level recommendation candidate |
+| Prescriptive | Segment stock policy vs single policy (with expiry) | Failed service rule (68.5% vs 87.0% fill); 61% less stock, less expiry | Single policy kept; expiry exposure 1.4–18.6% by shelf life |
 
 ### 4.10.1 Descriptive
 
@@ -740,6 +741,29 @@ because every input is an assumption.
 
 These are recommendations for review in pesos at the family level. They are not purchase quantities, because stock on
 hand and verified pack units were unavailable, and they do not authorize procurement.
+
+### 4.11.5 Segment policy, expiry exposure and billing units
+
+A pre-registered replay (21 November 2026) tested whether stocking by the ingredient planning readings of Section
+4.10.1 beats the single policy. It covered 246 medicine ingredients, January 2022 to September 2026, with monthly
+review, a 14-day lead time, first-expiry-first-out issue, expiry, and lost sales when stock ran out. The segment policy
+stocked routine demand only and supplied large orders to order. It kept a 95% safety stock for smooth and erratic
+ingredients, none for intermittent and lumpy ones, and no stock for rarely sold ones. At a 12-month shelf life it held
+61% less stock (₱5.0M against ₱12.6M) and expired less (4.1% against 7.8% of stock received). It **failed** the
+service rule: routine fill fell from 87.0% to 68.5%, against a limit of 2 points. A post-hoc split places most of the
+loss in intermittent and lumpy ingredients (52% fill against 85%), where the safety stock had been removed. The single
+policy therefore remains the reference. A hybrid that keeps that safety stock needs its own pre-registered test.
+
+The same replay gives the first calculated expiry exposure. With 6, 12, 18, 24 and 36 months of shelf life on receipt,
+the single policy would have expired 18.6%, 7.8%, 4.7%, 2.7% and 1.4% of the stock it received (about ₱3.6M a year
+at sales value at 12 months). Only 47% of large-order value could have been served from its stock. This supports
+planning for large orders through a financial readiness reserve rather than standing stock.
+
+With the billing units adopted in decisions 023 and 025, 58.3% of the September 2026 prescription value can be stated in
+pieces or boxes on an approved or accepted basis. Examples are about 1,406 vials of rabies vaccine and 3,296 vials of
+ceftriaxone 1 g. These are working conversions through each ingredient's dominant product, not purchase quantities.
+One conversion (co-amoxiclav 500/125 mg, ₱886 per piece) is implausible and is flagged for review. All results are
+simulations on recorded sales under assumed lead time and shelf life, since no stock or lot records exist.
 
 ---
 

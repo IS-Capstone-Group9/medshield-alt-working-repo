@@ -213,5 +213,7 @@ if __name__ == '__main__':
                     'value_share_by_tier_pct': {k: 100 * v / total_S for k, v in conv.items()}}
     res['segment_mix_2026_09'] = dict(res['segment_mix_2026_09'])
     res['forecast_approved'] = False; res['stock_rule_activated'] = False
-    (HERE / 'results.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
-    print(json.dumps({'checks': res['checks'], 'SL12': res['by_shelf_life'][12], 'packs': res['packs']}, indent=1))
+    # Serialization fix after the first execution stopped here (numpy bool); rules and calculations unchanged.
+    plain = lambda o: o.item() if hasattr(o, 'item') else str(o)
+    (HERE / 'results.json').write_text(json.dumps(res, indent=1, default=plain), encoding='utf-8')
+    print(json.dumps({'checks': res['checks'], 'SL12': res['by_shelf_life'][12], 'packs': res['packs']}, indent=1, default=plain))
