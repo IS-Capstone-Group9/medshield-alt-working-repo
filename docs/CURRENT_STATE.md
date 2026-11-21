@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Multi-scale benchmark — 21 November 2026
+
+Pre-registered [benchmark](../outputs/multiscale_benchmark_20261121/README.md) (`7484a43`) of 23 model families (naive to Prophet, per-series and pooled random forest, gradient boosting, XGBoost and LightGBM) at five scales, from the company quarterly total to the 50 largest ingredients. No challenger passed at any scale; simple methods ranked first everywhere, machine learning in the lower half. mean_6 accuracy falls from 32.7% (company routine) to 53.9% (drug group) and 86.2% (ingredient). The ingredient six-month median cut absolute error significantly (80.2%) but under-forecast by 40.7% and failed. Separate code reproduces seven cells to four decimals. mean_6 stays the reference; paper §4.3.1 has a new paragraph and Table 4.3c.
+
 ## Preprocessing and scale round — 21 November 2026
 
 Pre-registered [round](../outputs/preprocessing_round_20261121/README.md) (`72bc664`): log, PSA medicines price index, outlier capping and working-day preprocessing for mean_6, Theta, Ridge and the global XGBoost model, selected on 2022–2023 development months and tested once on the 33 routine months. All selected challengers failed (Theta inflation-adjusted 33.5%, Ridge log 39.6%, global squared-error 92.5% with +58% bias, against mean_6 32.7%). A log transform gives the lowest test errors (30.7% / 30.3%) but is worse in development; it shifts bias upward by about 6–9 points (helps in growth, hurts in decline). Separate code reproduces the key cells. mean_6 stays the reference; paper §4.3.1 is updated.

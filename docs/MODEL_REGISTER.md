@@ -1,5 +1,13 @@
 # Model register
 
+## Multi-scale benchmark — 21 November 2026
+
+Pre-registered (`7484a43`); 23 model families at five scales (company routine quarterly, company total and routine
+monthly, 13 ATC groups, top 50 ingredients), lead 1, 33 test months. No challenger passed at any scale. References: MEAN2
+32.0% (Q), mean_6 41.8% (LT), 32.7% (LR), 53.9% (M), 86.2% (S). Machine learning (per-series and pooled RF, HGB, XGBoost,
+LightGBM) ranked in the lower half everywhere; Prophet in the bottom four. Ingredient MEDIAN6 80.2% had a significant
+error reduction but −40.7% bias (fail). [Evidence](../outputs/multiscale_benchmark_20261121/README.md).
+
 ## Preprocessing and scale round — 21 November 2026
 
 Pre-registered (`72bc664`); log, price-index, outlier-cap and working-day preprocessing for mean_6, Theta, Ridge and the

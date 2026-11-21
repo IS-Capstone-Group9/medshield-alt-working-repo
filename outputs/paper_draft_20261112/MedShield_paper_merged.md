@@ -350,15 +350,40 @@ individual ingredients (85.2% WAPE against 94.1% for each ingredient's own six-m
 absolute error, which predicts each ingredient's median. For irregular demand the median sits below the average, so the
 summed forecast fell short of the company total.
 
-A final pre-registered round tested preprocessing for four models (mean_6, Theta, Ridge and the global model). The
+A fourth pre-registered round tested preprocessing for four models (mean_6, Theta, Ridge and the global model). The
 options were a log transform, adjustment by the PSA medicines price index, outlier capping and working-day adjustment.
 Each model's option was chosen on the 2022–2023 development months and tested once. No choice passed: inflation-adjusted
 Theta scored 33.5%, log Ridge 39.6% and the global model 92.5%, against 32.7% for mean_6. A log transform gave the
 lowest test errors (mean_6 30.7%, Theta 30.3%) but was worse on the development months. It shifts every forecast upward
 (bias +13.6% to +21.5% in development, −20.0% to −14.0% in test), which helps while sales grow and hurts while they fall.
 It is a bias shift, not better forecasting. Working-day and price adjustments changed little, and capping made the
-under-forecast worse. This round closes the search among sales-only methods: the remaining error comes from large
-orders and growth, which only advance order information can address.
+under-forecast worse.
+
+A last pre-registered benchmark ran 23 model families at five scales of the same data: company routine sales by
+quarter, company total and routine sales by month, the 13 WHO ATC drug groups and the 50 largest ingredients. The
+families were naive and seasonal naive, moving means and medians, exponential smoothing, Theta, ARIMA and SARIMA,
+Croston-type methods, Prophet, Ridge, a combination, and random forest, gradient boosting, XGBoost and LightGBM, both per
+series and pooled across series. No challenger passed at any scale (Table 4.3c). Simple methods ranked first at every
+scale. Machine-learning models ranked in the lower half everywhere, and Prophet in the bottom four. Accuracy fell quickly
+at finer scales: mean_6 recorded 32.7% for company routine sales, 53.9% per drug group and 86.2% per ingredient. Only
+one challenger, the six-month median per ingredient, had significantly lower absolute error (80.2%), and it failed
+because it under-forecast by 40.7%: it predicts a typical month and ignores spikes, which would leave spiky ingredients
+short. Quarterly aggregation did not remove the problem (32.0% for the two-quarter mean, bias −24%), because the error
+is a level shift as sales grew rather than noise that averages out. These rounds close the search among sales-only
+methods: the remaining error comes from large orders and growth, which only advance order information can address,
+and ingredient-level planning has to rely on demand patterns and stock buffers (Section 4.11.5) rather than point
+forecasts.
+
+**Table 4.3c. Multi-scale benchmark, test WAPE (bias), 33 months 2024-01 to 2026-09 (11 quarters at the quarterly scale).**
+No challenger met the win rule.
+
+| Scale | Series | Reference | Best challenger | Best machine learning | Prophet |
+|---|---|---|---|---|---|
+| Company routine, quarterly | 1 | Two-quarter mean 32.0% (−24.0%) | Naive 28.8% (−20.4%) | — | 54.6% |
+| Company total, monthly | 1 | mean_6 41.8% (−24.2%) | Six-month median 41.7% (−31.3%) | Random forest 50.1% | 66.2% |
+| Company routine, monthly | 1 | mean_6 32.7% (−20.0%) | Damped Holt 32.3% (−16.8%) | Random forest 34.7% | 55.4% |
+| ATC drug groups, monthly | 13 | mean_6 53.9% (−13.2%) | 12-month mean 52.5% (−17.8%) | Pooled XGBoost 60.9% | 73.1% |
+| Top 50 ingredients, monthly | 50 | mean_6 86.2% (−13.5%) | Six-month median 80.2% (−40.7%) | Pooled XGBoost 101.0% | 128.8% |
 
 ## 4.4 The source of error: large institutional orders
 
