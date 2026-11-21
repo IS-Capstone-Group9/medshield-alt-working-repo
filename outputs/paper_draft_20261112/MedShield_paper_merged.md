@@ -348,8 +348,17 @@ mean_6, Theta and the two. All three failed against mean_6 (32.7%): the ensemble
 pattern method 38.9% (−31.1%) and the global model 46.2% (−40.8%). The global model was, however, more accurate for
 individual ingredients (85.2% WAPE against 94.1% for each ingredient's own six-month mean). It was trained to minimize
 absolute error, which predicts each ingredient's median. For irregular demand the median sits below the average, so the
-summed forecast fell short of the company total. This round closes the search among sales-only methods: the remaining
-error comes from large orders and growth, which only advance order information can address.
+summed forecast fell short of the company total.
+
+A final pre-registered round tested preprocessing for four models (mean_6, Theta, Ridge and the global model). The
+options were a log transform, adjustment by the PSA medicines price index, outlier capping and working-day adjustment.
+Each model's option was chosen on the 2022–2023 development months and tested once. No choice passed: inflation-adjusted
+Theta scored 33.5%, log Ridge 39.6% and the global model 92.5%, against 32.7% for mean_6. A log transform gave the
+lowest test errors (mean_6 30.7%, Theta 30.3%) but was worse on the development months. It shifts every forecast upward
+(bias +13.6% to +21.5% in development, −20.0% to −14.0% in test), which helps while sales grow and hurts while they fall.
+It is a bias shift, not better forecasting. Working-day and price adjustments changed little, and capping made the
+under-forecast worse. This round closes the search among sales-only methods: the remaining error comes from large
+orders and growth, which only advance order information can address.
 
 ## 4.4 The source of error: large institutional orders
 

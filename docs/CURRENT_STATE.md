@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Preprocessing and scale round — 21 November 2026
+
+Pre-registered [round](../outputs/preprocessing_round_20261121/README.md) (`72bc664`): log, PSA medicines price index, outlier capping and working-day preprocessing for mean_6, Theta, Ridge and the global XGBoost model, selected on 2022–2023 development months and tested once on the 33 routine months. All selected challengers failed (Theta inflation-adjusted 33.5%, Ridge log 39.6%, global squared-error 92.5% with +58% bias, against mean_6 32.7%). A log transform gives the lowest test errors (30.7% / 30.3%) but is worse in development; it shifts bias upward by about 6–9 points (helps in growth, hurts in decline). Separate code reproduces the key cells. mean_6 stays the reference; paper §4.3.1 is updated.
+
 ## Accuracy round 3 — 21 November 2026
 
 Pre-registered [round](../outputs/accuracy_round3_20261121/README.md) (`17fcac6`) of approaches not tried before, on the same 33 routine-PHP lead-1 months: an equal-weight ensemble 35.7%, method per ingredient pattern 38.9% and a global XGBoost model across ingredients 46.2% WAPE, against mean_6 at 32.7%. All failed the Bonferroni-adjusted win rule. The global model was more accurate per ingredient (85.2% vs 94.1%), but its median objective under-forecast the summed total (bias −40.8%). The reference and ingredient baseline reproduce from separate code. mean_6 stays the reference; paper §4.3.1 is updated. The search among sales-only methods is closed; only advance order data can address large orders and growth.

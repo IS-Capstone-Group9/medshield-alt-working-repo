@@ -1,5 +1,12 @@
 # Model register
 
+## Preprocessing and scale round — 21 November 2026
+
+Pre-registered (`72bc664`); log, price-index, outlier-cap and working-day preprocessing for mean_6, Theta, Ridge and the
+global model, selected on 2022–2023, tested on the 33 routine months. Selected: Theta inflation-adjusted 33.5%, Ridge log
+39.6%, global XGBoost (squared error) 92.5% (bias +58%); all failed vs mean_6 32.7%. Log has the lowest test errors (mean_6
+30.7%, Theta 30.3%) but is worse in development; it is an upward bias shift. [Evidence](../outputs/preprocessing_round_20261121/README.md).
+
 ## Accuracy round 3 — 21 November 2026
 
 Pre-registered (`17fcac6`), company routine PHP, lead 1, 33 test months 2024-01–2026-09; mean_6 32.7% WAPE. Equal-weight
