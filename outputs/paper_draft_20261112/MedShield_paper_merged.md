@@ -481,6 +481,13 @@ WAPE and −24.2% bias for the forecast available before the month (a 31% reduct
 day-15 estimate was similarly accurate (27.8%) but missed the bias limit (−5.4%); its single registered retry worsened
 bias to −9.6%, and it was retired.
 
+The day-20 estimate is now shown on the dashboard's Forecast page. Each time the page loads it, the gateway recomputes
+the 33-month result from the warehouse and refuses to show the card if the result does not reproduce. Over the latest
+12 months (October 2025 to September 2026) it recorded 30.3% WAPE with +3.5% bias, against 37.0% and −22.4% for the
+six-month mean. Single months ranged from −58.8% to +57.2%, because one large order delivered just before or just after
+day 20 moves the estimate. The warehouse holds sales through September 2026, so the card currently shows those past
+months and waits for current-month sales.
+
 ### 4.6.1 Disease and therapeutic categories
 
 Earlier tests of the disease link used brands and product families. To give the hypothesis its strongest fair test,
@@ -864,7 +871,7 @@ of the previous 24 months' large-order totals would have covered 78.4% of months
    AI-assisted review, and 74.7% of sales now carries a standardized generic name, verified on 20 November 2026; 933
    labels have no identified generic.
 7. **Operational dependency.** The day-20 estimate requires sales to be entered within days of delivery, which the
-   current batch upload process does not provide.
+   current batch upload process does not provide. The dashboard card exists but can only show past months until it does.
 
 ## Recommended planning decisions
 

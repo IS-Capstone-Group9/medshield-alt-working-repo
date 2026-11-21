@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Day-20 month-end estimate on the Forecast page — 21 November 2026
+
+The day-20 estimate that passed in [accuracy round 2](../outputs/accuracy_round2_20261111/README.md) is now a Forecast card (`frontend/services/api/month-end-estimate-panel.ts`) served by `GET /api/forecast/month-end-estimate` (`backend/src/monthEndEstimate.ts`). The gateway recomputes the 33-month evaluation from pinned Gold v0 on every read and fails closed unless it reproduces 28.75% vs 41.80% WAPE; it did on live data. Pinned Gold ends at 2026-09, so the card shows a waiting state for the current month plus 12 replayed months (30.3% vs 37.0% for mean_6; single months −58.8% to +57.2%). A live estimate appears only when current-month sales through day 20 reach the warehouse, which needs timely entry and a serving source beyond pinned Gold v0. Checks: 7 unit tests, full gateway suite 741/741, 4 Playwright cases (including 390 px), lint and types clean. Retrospective candidate; `forecast_approved` is false.
+
 ## Multi-scale benchmark — 21 November 2026
 
 Pre-registered [benchmark](../outputs/multiscale_benchmark_20261121/README.md) (`7484a43`) of 23 model families (naive to Prophet, per-series and pooled random forest, gradient boosting, XGBoost and LightGBM) at five scales, from the company quarterly total to the 50 largest ingredients. No challenger passed at any scale; simple methods ranked first everywhere, machine learning in the lower half. mean_6 accuracy falls from 32.7% (company routine) to 53.9% (drug group) and 86.2% (ingredient). The ingredient six-month median cut absolute error significantly (80.2%) but under-forecast by 40.7% and failed. Separate code reproduces seven cells to four decimals. mean_6 stays the reference; paper §4.3.1 has a new paragraph and Table 4.3c.

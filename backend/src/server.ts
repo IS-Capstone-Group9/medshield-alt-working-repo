@@ -33,6 +33,7 @@ import { readDecomposition } from './decompositionInsights'
 import { readQuarterlyRange } from './quarterlyRange'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readIngredientSegments } from './ingredientSegments'
+import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
@@ -847,6 +848,12 @@ app.get('/api/sales/ingredient-segments', requireAuth, async (req: Request, res:
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_INGREDIENT_SEGMENT_SCOPE',error:'Ingredient segments have fixed pre-registered windows and rules.'})
   try { return res.json(await cachedRead('ingredient-segments', () => readIngredientSegments())) }
   catch { return res.status(503).json({code:'INGREDIENT_SEGMENTS_UNAVAILABLE',error:'Ingredient segments, catalog v2 or warehouse sales unavailable or did not reconcile. No substitute classes were used.'}) }
+})
+
+app.get('/api/forecast/month-end-estimate', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_MONTH_END_SCOPE',error:'The day-20 estimate has a fixed registered method and scope.'})
+  try { return res.json(await readMonthEndEstimate(() => cachedRead('month-end-estimate-rows', () => readMonthEndRows()))) }
+  catch { return res.status(503).json({code:'MONTH_END_ESTIMATE_UNAVAILABLE',error:'Gold sales unavailable, incomplete, or the registered day-20 result did not reproduce. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/demand-profile', requireAuth, async (req: Request, res: Response) => {
