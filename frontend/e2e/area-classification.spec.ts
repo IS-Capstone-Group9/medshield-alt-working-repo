@@ -11,6 +11,7 @@ const payload = { source: { total_php: 300_000_000, view: 'fixture.vw_itemized_a
 async function openArea(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="territory"]').first().click()
+  await page.getByRole('tab', {name: 'Sales history', exact: true}).click()
 }
 
 test('Area Prioritization shows recorded net sales by province and the mapping version', async ({ page }) => {

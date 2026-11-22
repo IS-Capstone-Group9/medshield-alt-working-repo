@@ -25,32 +25,40 @@ const STYLE = `.ew-panel .ew-metrics{display:grid;grid-template-columns:repeat(a
 export function installEarlyWarningPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-territory')
   if (!page) return () => {}
-  const panel = document.createElement('section'); panel.className = 'chart-card ew-panel'; panel.id = 'ewWarning'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><p class="area-section-label" data-summary-keep>Planning context</p><h2 class="chart-title">Rain and disease indicators</h2><p class="area-coverage-note" data-summary-keep>These indicators help plan seasonal reviews. They do not measure medicine demand or drive sales forecasts.</p>
+  const panel = document.createElement('section'); panel.className = 'chart-card ew-panel'; panel.id = 'ewWarning'; panel.setAttribute('data-runtime-panel', ''); panel.dataset.summaryLayout = 'done'
+  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Rain and disease indicators</h2><p class="area-coverage-note" data-summary-keep>Helps with seasonal planning; does not predict sales.</p>
     <p id="ewStatus" role="status">Open Area Prioritization to load the indicators.</p>
-    <p id="ewFinding" class="analytical-finding"></p>
-    <dl class="ew-metrics"><div><dt>Areas with unusually high rain</dt><dd id="ewFlagged">–</dd></div>
-      <div><dt>Areas with dengue above normal</dt><dd id="ewDengue">–</dd></div><div><dt>Areas with leptospirosis above normal</dt><dd id="ewLepto">–</dd></div></dl>
-    <div class="ew-controls" data-summary-keep><label for="ewTerritory">Territory</label><select id="ewTerritory" disabled></select></div>
-    <div id="ewPlot" style="position:relative;height:280px" hidden><canvas id="ewChart" role="img" aria-label="NASA POWER rainfall indicator and reported disease cases per 100,000 people"></canvas></div>
+    <dl class="ew-metrics"><div><dt>Unusually high rain</dt><dd id="ewFlagged">–</dd><small id="ewRainPeriod"></small></div>
+      <div><dt>Dengue above normal</dt><dd id="ewDengue">–</dd><small class="ew-disease-period"></small></div><div><dt>Leptospirosis above normal</dt><dd id="ewLepto">–</dd><small class="ew-disease-period"></small></div></dl>
+    <p>Counts cover areas with usable comparisons.</p>
+    <div class="ew-controls" data-summary-keep><label for="ewTerritory">Area</label><select id="ewTerritory" disabled></select></div>
+    <div id="ewPlot" class="ew-charts" hidden>
+      <figure><figcaption>Rainfall indicator</figcaption><p>NASA POWER estimate · 0–1 scale</p><div class="ew-chart"><canvas id="ewRainChart" role="img" aria-label="NASA POWER rainfall indicator, zero to one scale"></canvas></div></figure>
+      <figure><figcaption>Reported disease cases</figcaption><p>Cases per 100,000 people</p><div class="ew-chart"><canvas id="ewChart" role="img" aria-label="Dengue and leptospirosis cases per 100,000 people on a shared scale"></canvas></div></figure>
+      <p>Missing readings remain gaps.</p>
+    </div>
+    <details id="ewWarningDetails" class="summary-layout-details"><summary>Details</summary>
+    <p id="ewFinding"></p>
     <div class="ew-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Rain and disease by territory"><table id="ewTable" class="product-table"></table></div>
     <p id="ewEnsoNote" class="chart-subtitle" hidden><span id="ewEnso"></span><span id="ewEnsoPeriod"></span></p>
-    <p class="chart-subtitle">The NASA POWER rainfall indicator uses the 75th percentile for the same calendar month in earlier years since 2018. DOH cases are reported per 100,000 people and compared with the historical median for the same month. Counts above normal use territories with a usable comparison. Historical associations inform seasonal planning.</p>`
+    <p class="chart-subtitle">The NASA POWER rainfall indicator uses the 75th percentile for the same calendar month in earlier years since 2018. DOH cases are reported per 100,000 people and compared with the historical median for the same month. Counts above normal use territories with a usable comparison. Historical associations inform seasonal planning.</p></details>`
   page.append(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
-  const controller = new AbortController(); let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null
+  const controller = new AbortController(); let disposed = false, data: EarlyWarning | null = null, chart: Chart | null = null, rainChart: Chart | null = null
 
   const renderChart = () => {
     const t = data?.territories.find(x => x.territory === q<HTMLSelectElement>('ewTerritory').value); if (!t) return
-    chart?.destroy()
-    chart = new Chart(q<HTMLCanvasElement>('ewChart'), {type: 'bar', data: {labels: t.series.map(p => monthLabel(p.month)), datasets: [
-      {type: 'bar', label: 'NASA POWER rainfall indicator', data: t.series.map(p => p.rsi), backgroundColor: 'rgba(30,58,95,0.35)', yAxisID: 'rain', order: 2},
-      {type: 'line', label: 'Leptospirosis per 100,000', data: t.series.map(p => p.leptospirosis_dii), borderColor: '#B45309', backgroundColor: '#B45309', yAxisID: 'lepto', pointRadius: 2, order: 1},
-      {type: 'line', label: 'Dengue per 100,000', data: t.series.map(p => p.dengue_dii), borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', yAxisID: 'dengue', pointRadius: 2, order: 0}]},
+    chart?.destroy(); rainChart?.destroy()
+    const labels = t.series.map(p => monthLabel(p.month))
+    rainChart = new Chart(q<HTMLCanvasElement>('ewRainChart'), {type: 'bar', data: {labels, datasets: [
+      {label: 'Rainfall indicator', data: t.series.map(p => p.rsi), backgroundColor: 'rgba(30,58,95,0.4)'}]},
+      options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {display: false}},
+        scales: {x: {ticks: {maxTicksLimit: 6}}, y: {min: 0, max: 1}}}})
+    chart = new Chart(q<HTMLCanvasElement>('ewChart'), {type: 'line', data: {labels, datasets: [
+      {label: 'Dengue', data: t.series.map(p => p.dengue_dii), borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', pointRadius: 2, spanGaps: false},
+      {label: 'Leptospirosis', data: t.series.map(p => p.leptospirosis_dii), borderColor: '#B45309', backgroundColor: '#B45309', pointRadius: 2, spanGaps: false}]},
       options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false}, plugins: {legend: {position: 'bottom'}},
-        scales: {x: {ticks: {maxTicksLimit: 8}}, rain: {position: 'left', min: 0, max: 1, title: {display: true, text: 'Rain severity'}},
-          dengue: {position: 'right', min: 0, title: {display: true, text: 'Dengue'}, grid: {drawOnChartArea: false}},
-          lepto: {display: false, min: 0}}}})
+        scales: {x: {ticks: {maxTicksLimit: 6}}, y: {min: 0, title: {display: true, text: 'Cases per 100,000'}}}}})
   }
   const render = (d: EarlyWarning) => {
     if (!d.territories.length) throw new Error('No territory indicators')
@@ -64,6 +72,8 @@ export function installEarlyWarningPanel(root: HTMLElement) {
       const ratios = d.territories.map(t => diseaseRatio(t.disease[disease], d.latest_disease_month)).filter(isReading)
       return ratios.length ? `${ratios.filter(ratio => ratio >= 1.25).length} of ${ratios.length}` : '–'
     }
+    q('ewRainPeriod').textContent = monthLabel(d.latest_rain_month)
+    panel.querySelectorAll('.ew-disease-period').forEach(el => { el.textContent = monthLabel(d.latest_disease_month) })
     q('ewFlagged').textContent = compared ? `${flagged.length} of ${compared}` : '–'
     q('ewDengue').textContent = countAbove('Dengue')
     q('ewLepto').textContent = countAbove('Leptospirosis')
@@ -113,5 +123,5 @@ export function installEarlyWarningPanel(root: HTMLElement) {
   }
   root.addEventListener('click', activate); root.addEventListener('keydown', activate)
   if (page.classList.contains('active')) load()
-  return () => { disposed = true; controller.abort(); chart?.destroy(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
+  return () => { disposed = true; controller.abort(); chart?.destroy(); rainChart?.destroy(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
 }

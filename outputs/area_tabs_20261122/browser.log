@@ -1,0 +1,37 @@
+
+Running 24 tests using 2 workers
+
+(node:36912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [chromium] ΓÇ║ e2e\area-classification.spec.ts:17:1 ΓÇ║ Area Prioritization shows recorded net sales by province and the mapping version (2.3s)
+  ok  1 [chromium] ΓÇ║ e2e\area-classification.spec.ts:33:1 ΓÇ║ a newer mapping and lower signed share render from the response (3.1s)
+  ok  3 [chromium] ΓÇ║ e2e\area-classification.spec.ts:49:1 ΓÇ║ a zero net total does not turn an unavailable province share into zero percent (1.8s)
+  ok  4 [chromium] ΓÇ║ e2e\area-classification.spec.ts:60:1 ΓÇ║ delivery areas show an unavailable state with no values and fit a phone (2.0s)
+  ok  5 [chromium] ΓÇ║ e2e\area-readability.spec.ts:15:1 ΓÇ║ names are unchanged and the ranking is visible before details (1.9s)
+  ok  6 [chromium] ΓÇ║ e2e\area-readability.spec.ts:34:1 ΓÇ║ ranking follows the selected region and keeps exact amounts available (1.6s)
+  ok  8 [chromium] ΓÇ║ e2e\area-readability.spec.ts:64:1 ΓÇ║ source failure clears the visible ranking without substitute amounts (1.8s)
+  ok  7 [chromium] ΓÇ║ e2e\area-readability.spec.ts:47:1 ΓÇ║ advanced weights start closed and remain separate from confirmed sales (2.6s)
+  ok 10 [chromium] ΓÇ║ e2e\area-readability.spec.ts:84:1 ΓÇ║ signed bars preserve negative sales and real zero without changing totals (1.5s)
+  ok  9 [chromium] ΓÇ║ e2e\area-readability.spec.ts:74:1 ΓÇ║ phone uses balanced insets and has no page overflow (2.0s)
+  ok 11 [chromium] ΓÇ║ e2e\area-readability.spec.ts:103:1 ΓÇ║ tabs support keyboard navigation and retain the summary selection (1.9s)
+  ok 12 [chromium] ΓÇ║ e2e\area-readability.spec.ts:126:1 ΓÇ║ each tab fits desktop and phone without page overflow (3.3s)
+  ok 13 [chromium] ΓÇ║ e2e\early-warning.spec.ts:16:1 ΓÇ║ Area Prioritization shows rainfall thresholds and reported cases in their own periods (2.6s)
+  ok 14 [chromium] ΓÇ║ e2e\early-warning.spec.ts:34:1 ΓÇ║ below-threshold readings remain observed and the controls fit a phone (1.7s)
+  ok 16 [chromium] ΓÇ║ e2e\early-warning.spec.ts:69:1 ΓÇ║ a failed source shows the unavailable state with no values (1.6s)
+  ok 15 [chromium] ΓÇ║ e2e\early-warning.spec.ts:43:1 ΓÇ║ rain exactly at threshold counts and unknown or older readings stay unavailable (2.7s)
+  ok 17 [chromium] ΓÇ║ e2e\early-warning.spec.ts:78:1 ΓÇ║ separate charts retain zero and missing readings on one disease scale (1.8s)
+  ok 18 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:49:1 ΓÇ║ Forecast supporting tables start closed and keep readouts when opened by keyboard on mobile (1.9s)
+  ok 20 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:112:1 ΓÇ║ a pending lead-time change clears old stock values and export before failure and recovery (1.6s)
+  ok 19 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:79:1 ΓÇ║ Planning pages family rows while exporting the complete cohort from closed details (2.6s)
+  ok 21 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:137:1 ΓÇ║ Area keeps ranking and native export available with RSI closed and fits its open proxy detail on mobile (2.2s)
+(node:17068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 22 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:164:1 ΓÇ║ Area reload clears stale source and RSI rows, reports failures, and recovers independently (4.1s)
+(node:13232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 23 [chromium] ΓÇ║ e2e\t09-area-export.spec.ts:17:1 ΓÇ║ area raw ranking export follows computed scope/weights and clears on empty/unavailable (3.5s)
+  ok 24 [chromium] ΓÇ║ e2e\t09-area-export.spec.ts:76:1 ΓÇ║ reference CSV honors empty/filtered scope and labels draft provenance separately (1.4s)
+
+  24 passed (29.1s)

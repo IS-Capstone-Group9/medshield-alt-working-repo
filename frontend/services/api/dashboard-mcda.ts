@@ -44,7 +44,7 @@ function replaceLegacyPanel(root: HTMLElement): HTMLElement | null {
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:18px;">
         <div>
           <div style="display:flex; justify-content:space-between; gap:12px; font-size:11px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">
-            <label for="mcdaWeightSalesValue">Importance of sales amount</label>
+            <label for="mcdaWeightSalesValue">Sales amount</label>
             <output id="mcdaWeightSalesValueLabel" for="mcdaWeightSalesValue" style="color:var(--accent);">60%</output>
           </div>
           <input data-mcda-supported-weight type="range" id="mcdaWeightSalesValue" min="0" max="100" value="60" aria-describedby="mcdaSalesHelp mcdaWeightRule" style="width:100%; accent-color:var(--accent);" />
@@ -52,7 +52,7 @@ function replaceLegacyPanel(root: HTMLElement): HTMLElement | null {
         </div>
         <div>
           <div style="display:flex; justify-content:space-between; gap:12px; font-size:11px; font-weight:700; color:var(--text-primary); margin-bottom:4px;">
-            <label for="mcdaWeightCoverage">Importance of recorded activity</label>
+            <label for="mcdaWeightCoverage">Sales activity</label>
             <output id="mcdaWeightCoverageLabel" for="mcdaWeightCoverage" style="color:var(--emerald);">40%</output>
           </div>
           <input data-mcda-supported-weight type="range" id="mcdaWeightCoverage" min="0" max="100" value="40" aria-describedby="mcdaCoverageHelp mcdaWeightRule" style="width:100%; accent-color:var(--emerald);" />
@@ -73,7 +73,7 @@ function replaceLegacyPanel(root: HTMLElement): HTMLElement | null {
   }
   advanced.id = 'areaAdvancedSettings'; advanced.open = false
   const heading = advanced.querySelector(':scope > summary')
-  if (heading) heading.textContent = 'Advanced ranking settings'
+  if (heading) heading.textContent = 'Advanced ranking settings · Optional'
   return panel
 }
 

@@ -10,6 +10,7 @@ const payload = (flagQuezon: boolean) => ({ latest_rain_month: '2026-10', latest
 async function openArea(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="territory"]').first().click()
+  await page.getByRole('tab', {name: 'Seasonal context', exact: true}).click()
 }
 
 test('Area Prioritization shows rainfall thresholds and reported cases in their own periods', async ({ page }) => {
@@ -72,4 +73,22 @@ test('a failed source shows the unavailable state with no values', async ({ page
   await expect(page.locator('#ewFlagged')).toHaveText('–')
   await expect(page.locator('#ewChart')).toBeHidden()
   await expect(page.locator('#ewTerritory')).toBeDisabled()
+})
+
+test('separate charts retain zero and missing readings on one disease scale',async({page})=>{
+  const selected=territory('Batangas',false,1)
+  const points=selected.series.map((p,i)=>({...p,rsi:i===0?null:i===1?0:p.rsi,dengue_dii:i===0?null:i===1?0:p.dengue_dii}))
+  await mountDashboardHarness(page,{'/api/external/early-warning':{...payload(false),territories:[{...selected,series:points}]}})
+  await openArea(page)
+  await expect(page.locator('#ewRainChart')).toBeVisible()
+  await expect(page.locator('#ewChart')).toBeVisible()
+  await expect(page.locator('#ewRainPeriod')).toHaveText('Oct 2026')
+  await expect(page.locator('.ew-disease-period')).toHaveText(['Sep 2026','Sep 2026'])
+  const charts=await page.evaluate(()=>{
+    const api=(window as any).Chart
+    const disease=api.getChart(document.getElementById('ewChart'))
+    const rain=api.getChart(document.getElementById('ewRainChart'))
+    return {scales:Object.keys(disease.scales),names:disease.data.datasets.map((d:any)=>d.label),gaps:disease.data.datasets[0].data.slice(0,2),spanGaps:disease.data.datasets[0].spanGaps,rain:rain.data.datasets[0].data.slice(0,2),rainMax:rain.scales.y.max}
+  })
+  expect(charts).toEqual({scales:['x','y'],names:['Dengue','Leptospirosis'],gaps:[null,0],spanGaps:false,rain:[null,0],rainMax:1})
 })
