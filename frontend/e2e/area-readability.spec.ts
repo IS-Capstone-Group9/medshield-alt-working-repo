@@ -20,10 +20,13 @@ test('names are unchanged and the ranking is visible before details',async({page
   await expect(page.locator('#areaReviewTable')).toBeHidden()
   const bar=page.locator('#areaReviewBars li').first()
   await expect(bar).toContainText('BATANGAS') // alphabetical ties in the latest synthetic year
-  const ranking=(await page.locator('#confirmedAreaReview').boundingBox())!, classification=(await page.locator('#acWhere').boundingBox())!
-  expect(ranking.y).toBeLessThan(classification.y)
-  await expect(page.locator('#areaReviewCoverage')).toContainText('Only confirmed-area sales are ranked')
-  await expect(page.locator('#acCoverageContext')).toContainText('different meanings')
+  await expect(page.locator('#acWhere')).toBeHidden()
+  await expect(page.locator('#ewWarning')).toBeHidden()
+  await expect(page.locator('#areaReviewCoverage')).toContainText('Rankings cover those sales only')
+  await page.getByRole('tab',{name:'Sales history',exact:true}).click()
+  await expect(page.locator('#acCoverageContext')).toContainText('interpreted labels')
+  await expect(page.locator('#confirmedAreaReview')).toBeHidden()
+  await page.getByRole('tab',{name:'Sales summary',exact:true}).click()
   await expect(page.locator('#acBuyerMetric')).toBeHidden()
   await page.screenshot({path:test.info().outputPath('area-desktop.png'),fullPage:true})
 })
@@ -46,8 +49,8 @@ test('advanced weights start closed and remain separate from confirmed sales',as
   const advanced=page.locator('#areaAdvancedSettings')
   await expect(advanced).not.toHaveAttribute('open','')
   await expect(page.locator('#mcdaWeightSalesValue')).toBeHidden()
-  const context=(await page.locator('#ewWarning').boundingBox())!, settings=(await advanced.boundingBox())!
-  expect(settings.y).toBeGreaterThanOrEqual(context.y+context.height)
+  await expect(page.locator('#areaPanel-summary #areaAdvancedSettings')).toBeVisible()
+  await expect(page.locator('#ewWarning')).toBeHidden()
   const before=await page.locator('#areaReviewBars').textContent()
   await advanced.locator(':scope > summary').click()
   await expect(page.locator('#mcdaWeightSalesValue')).toBeVisible()
@@ -95,4 +98,58 @@ test('signed bars preserve negative sales and real zero without changing totals'
   const zero=page.locator('#areaReviewBars li').filter({hasText:'RIZAL'})
   await expect(zero).toContainText('₱0.00')
   expect(await zero.locator('i').evaluate(el=>(el as HTMLElement).style.width)).toBe('0%')
+})
+
+test('tabs support keyboard navigation and retain the summary selection',async({page})=>{
+  await open(page)
+  await page.selectOption('#areaReviewRegion','BICOL')
+  const amount=await page.locator('#areaReviewCompany').textContent()
+  const summary=page.getByRole('tab',{name:'Sales summary',exact:true})
+  await summary.focus();await page.keyboard.press('ArrowRight')
+  await expect(page.getByRole('tab',{name:'Sales history',exact:true})).toBeFocused()
+  await expect(page.locator('#acWhere')).toBeVisible()
+  await expect(page.locator('#areaPanel-summary')).toBeHidden()
+  await expect(page.locator('#acTable')).toBeHidden()
+  await page.keyboard.press('End')
+  await expect(page.getByRole('tab',{name:'Seasonal context',exact:true})).toBeFocused()
+  await expect(page.locator('#ewWarning')).toBeVisible()
+  await expect(page.locator('#areaPanel-history')).toBeHidden()
+  await page.keyboard.press('Home')
+  await expect(summary).toBeFocused()
+  await expect(page.locator('#areaReviewRegion')).toHaveValue('BICOL')
+  await expect(page.locator('#areaReviewCompany')).toHaveText(amount!)
+  await expect(page.locator('#areaReviewBars li')).toHaveCount(2)
+  await expect(page.locator('#confirmedAreaReviewDetails')).not.toHaveAttribute('open','')
+  await expect(page.locator('#areaReviewActions')).toBeVisible()
+})
+
+test('each tab fits desktop and phone without page overflow',async({page})=>{
+  await open(page)
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:1000})
+    for(const [name,id] of [['Sales summary','summary'],['Sales history','history'],['Seasonal context','seasonal']]){
+      await page.getByRole('tab',{name,exact:true}).click()
+      await expect(page.locator('#areaPanel-'+id)).toBeVisible()
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1)
+      await page.screenshot({path:test.info().outputPath(`area-${id}-${width}.png`),fullPage:true})
+    }
+  }
+})
+
+test('tabs and two-area summary sections have visible compact boundaries',async({page})=>{
+  await open(page)
+  await page.selectOption('#areaReviewRegion','BICOL')
+  const tabs=page.getByRole('tablist',{name:'Area Prioritization views'})
+  const borders=await tabs.getByRole('tab').evaluateAll(nodes=>nodes.map(node=>{
+    const style=getComputedStyle(node)
+    return {width:parseFloat(style.borderTopWidth),style:style.borderTopStyle,background:style.backgroundColor}
+  }))
+  expect(borders.every(border=>border.width>=1&&border.style==='solid')).toBe(true)
+  expect(borders[0].background).not.toBe(borders[1].background)
+  const ranking=page.locator('.area-summary-grid > section').first()
+  const inset=await ranking.evaluate(node=>parseFloat(getComputedStyle(node).borderBottomWidth))
+  expect(inset).toBeGreaterThanOrEqual(1)
+  const box=(await ranking.boundingBox())!, note=(await page.locator('#areaReviewRankNote').boundingBox())!
+  expect(box.y+box.height-(note.y+note.height)).toBeLessThanOrEqual(24)
+  await page.screenshot({path:test.info().outputPath('area-two-areas-bounded.png'),fullPage:true})
 })

@@ -148,6 +148,7 @@ test('Area keeps ranking and native export available with RSI closed and fits it
   const ranking = await page.locator('#areaReviewTable').textContent() ?? ''
   expect(await download(page, '#areaReviewExport')).toContain('"QUEZON"')
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('#confirmedAreaReviewDetails > summary').press('Enter')
   await detail.locator('> summary').press('Enter')
   await expect(detail).toContainText('not measured rainfall, demand or a forecast input')
   await expect(page.locator('#areaReviewSignalStatus')).toContainText('DII withheld')
@@ -165,6 +166,7 @@ test('Area reload clears stale source and RSI rows, reports failures, and recove
   await openPage(page, 'territory')
   await expect(page.locator('#areaReviewExport')).toBeEnabled()
   await page.selectOption('#areaReviewYear', 'all')
+  await page.locator('#confirmedAreaReviewDetails > summary').click()
   await page.locator('#areaReviewSignalsDetails > summary').click()
   await expect(page.locator('#areaReviewSignals tbody tr')).toHaveCount(1)
   let release!: () => void

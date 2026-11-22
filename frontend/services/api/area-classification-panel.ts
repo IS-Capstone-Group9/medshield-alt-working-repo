@@ -23,12 +23,12 @@ export function installAreaClassificationPanel(root: HTMLElement) {
   const panel = document.createElement('section'); panel.className = 'chart-card ac-panel'; panel.id = 'acWhere'; panel.setAttribute('data-runtime-panel', '')
   panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Share of sales by province</h2>
     <p id="acStatus" role="status">Open Area Prioritization to load delivery areas.</p>
-    <div id="acResult" hidden><p id="acCoverageContext" class="area-coverage-note" data-summary-keep>Province classification includes interpreted labels. The confirmed-area ranking uses stricter delivery confirmations and its own year filter; these percentages have different meanings.</p>
+    <div id="acResult" hidden><p id="acCoverageContext" class="area-coverage-note" data-summary-keep>Province assignments include interpreted labels. They differ from confirmed delivery areas.</p>
     <p id="acFinding" class="analytical-finding"></p>
     <dl class="ac-metrics"><div><dt id="acQuezonLabel">Quezon</dt><dd id="acQuezon">–</dd></div><div id="acBuyerMetric"><dt id="acGovHospLabel">Government and hospital</dt><dd id="acGovHosp">–</dd></div>
-      <div><dt>Sales assigned a province · all years</dt><dd id="acKnown">–</dd></div><div><dt>Sales with unknown province · all years</dt><dd id="acUnresolved">–</dd></div></dl>
+      <div><dt>Province assigned</dt><dd id="acKnown">–</dd><small class="ac-period"></small></div><div><dt>Province unknown</dt><dd id="acUnresolved">–</dd><small class="ac-period"></small></div></dl>
     <div id="acPlot" style="position:relative;height:260px" hidden><canvas id="acChart" role="img" aria-label="Share of recorded net sales by delivery province and year"></canvas></div>
-    <details class="summary-layout-details" id="acWhereDetails"><summary>Exact amounts and mapping notes</summary>
+    <details class="summary-layout-details" id="acWhereDetails"><summary>Details</summary>
     <div class="ac-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Sales by year and delivery area"><table id="acTable" class="product-table"></table></div>
     <div class="ac-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Sales by buyer type, all years"><table id="acBuyers" class="product-table"></table></div>
     <p class="chart-subtitle" id="acNote"></p></details></div>`
@@ -47,6 +47,7 @@ export function installAreaClassificationPanel(root: HTMLElement) {
     const version = d.source.view?.match(/_v\d+$/)?.[0].slice(1)
     const identity = [version && `Area mapping ${version}`, d.source.decision && `Decision ${d.source.decision}`].filter(Boolean).join(' · ')
     q('acQuezonLabel').textContent = `Quezon, ${last.year}`
+    panel.querySelectorAll('.ac-period').forEach(el => { el.textContent = `All years · ${period}` })
     q('acGovHospLabel').textContent = `Government and hospital, ${last.year}`
     q('acQuezon').textContent = pct(last.quezon_pct)
     q('acGovHosp').textContent = pct(last.government_hospital_pct)

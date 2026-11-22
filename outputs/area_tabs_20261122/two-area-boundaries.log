@@ -1,0 +1,32 @@
+
+Running 1 test using 1 worker
+
+(node:22544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] ΓÇ║ e2e\area-readability.spec.ts:139:1 ΓÇ║ tabs and two-area summary sections have visible compact boundaries (1.8s)
+
+
+  1) [chromium] ΓÇ║ e2e\area-readability.spec.ts:139:1 ΓÇ║ tabs and two-area summary sections have visible compact boundaries
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 24
+    Received:    25.0421142578125
+
+      151 |   expect(inset).toBeGreaterThanOrEqual(1)
+      152 |   const box=(await ranking.boundingBox())!, note=(await page.locator('#areaReviewRankNote').boundingBox())!
+    > 153 |   expect(box.y+box.height-(note.y+note.height)).toBeLessThanOrEqual(24)
+          |                                                 ^
+      154 |   await page.screenshot({path:test.info().outputPath('area-two-areas-bounded.png'),fullPage:true})
+      155 | })
+      156 |
+        at D:\Medshield_Main\frontend\e2e\area-readability.spec.ts:153:49
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    ..\outputs\area_tabs_20261122\two-area-boundaries\area-readability-tabs-and--949bb--visible-compact-boundaries-chromium\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: ..\outputs\area_tabs_20261122\two-area-boundaries\area-readability-tabs-and--949bb--visible-compact-boundaries-chromium\error-context.md
+
+  1 failed
+    [chromium] ΓÇ║ e2e\area-readability.spec.ts:139:1 ΓÇ║ tabs and two-area summary sections have visible compact boundaries
