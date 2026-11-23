@@ -45,6 +45,7 @@ import { installAcceptanceSurveyPanel } from '@/services/api/acceptance-survey-p
 import { installManagementSummaryPanel } from '@/services/api/management-summary-panel'
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installPlanningWorkspace } from '@/services/api/planning-workspace'
+import { installPlanningSummaryPanel } from '@/services/api/planning-summary-panel'
 import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -123,6 +124,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeAreaWorkspace = () => {}
     let disposePageLayout: () => void = () => {}
     let disposePlanningWorkspace = () => {}
+    let disposePlanningSummary = () => {}
     let disposeForecastWorkspace = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
@@ -258,6 +260,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeCsvPreview = installLocalCsvPreview(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
         disposePlanningWorkspace = installPlanningWorkspace(root)
+        disposePlanningSummary = installPlanningSummaryPanel(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
         { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
         disposeAreaWorkspace = installAreaWorkspace(root)
@@ -314,6 +317,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeBreakdowns()
       disposeDescriptiveProfile()
       disposePlanningWorkspace()
+      disposePlanningSummary()
       disposeForecastWorkspace()
       disposeStockPolicy()
       disposeSurgePrep()
