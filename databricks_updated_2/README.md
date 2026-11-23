@@ -2,7 +2,7 @@
 
 ## Contracts excluded — 21 November 2026 (decision 026)
 
-`original_layers.py` drops the 352 contract lines before Gold, and the three original-source notebooks are regenerated.
+`original_layers.py` drops the 352 contract lines before Gold. The decision-026 notebooks are generated into `medshield_project/original_source_20261122/`; the `original_source_20261026/` notebooks stay byte-identical because frozen studies pin their SHA-256.
 Gold builds no `_contract_candidates` table, and the receipt records only `contract_rows_excluded`. Existing remote
 contract tables (pinned batch `_contract_candidates`, `release_*_gold_contracts_v0`) stay as frozen history. Do not
 drop them, read them or copy them into new releases. Re-running the notebooks is not required: the pinned itemized

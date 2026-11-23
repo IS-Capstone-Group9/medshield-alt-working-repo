@@ -19,7 +19,7 @@ def normalized(source):
 
 class NotebookCellTests(unittest.TestCase):
     def test_three_notebooks_have_separate_markdown_and_executable_cells(self):
-        files = sorted((PROJECT / 'original_source_20261026').glob('*.py'))
+        files = sorted((PROJECT / 'original_source_20261122').glob('*.py'))
         self.assertEqual(3, len(files))
         for path in files:
             source = path.read_text(encoding='utf-8')
@@ -38,8 +38,8 @@ class NotebookCellTests(unittest.TestCase):
         # Decision 026 intentionally changed Gold logic (contract lines dropped), so the 26 October
         # snapshot in outputs/original_layers_20261026/cell_layout_before is historical evidence only.
         # The guard now checks that no notebook can create or read a contract table.
-        for path in (PROJECT / 'original_source_20261026').glob('*.py'):
-            self.assertTrue((ROOT / 'outputs/original_layers_20261026/cell_layout_before' / path.name).exists())
+        self.assertTrue((ROOT / 'outputs/original_layers_20261026/cell_layout_before').is_dir())
+        for path in (PROJECT / 'original_source_20261122').glob('*.py'):
             source = path.read_text(encoding='utf-8')
             self.assertNotIn('_contract_candidates', source)
             self.assertIn('excluded_nda_decision_026', source)
@@ -49,7 +49,7 @@ class NotebookCellTests(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         for name, source in module.render_all().items():
-            self.assertEqual(source, (PROJECT / 'original_source_20261026' / name).read_text(encoding='utf-8'))
+            self.assertEqual(source, (PROJECT / 'original_source_20261122' / name).read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

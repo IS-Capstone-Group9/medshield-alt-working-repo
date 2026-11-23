@@ -331,8 +331,9 @@ switch. Adrian chose option (a) for the remote tables: keep the existing contrac
 
 - **Databricks:** `gold_candidates` in `databricks_updated_2/medshield_project/original_layers.py` counts contract lines and
   drops them before Gold. Gold publishes only the itemized and financial (= itemized) tables; the receipt records
-  `contracts_policy = excluded_nda_decision_026` and `contract_rows_excluded` (a count, no amounts). The three
-  original-source notebooks are regenerated, so a new run gets a new batch ID and never overwrites the pinned batch.
+  `contracts_policy = excluded_nda_decision_026` and `contract_rows_excluded` (a count, no amounts). The decision-026
+  notebooks are generated into `original_source_20261122/`, so a new run gets a new batch ID and never overwrites the
+  pinned batch. The `original_source_20261026/` notebooks stay byte-identical because frozen studies pin their SHA-256.
 - **Existing remote tables (option a):** `original_fd95b9e3abab028c8e41_contract_candidates` and
   `release_<id>_gold_contracts_v0` stay in the workspace as frozen history. They are not dropped, read or rebuilt.
   Warehouse copy verification checks the itemized copy only.

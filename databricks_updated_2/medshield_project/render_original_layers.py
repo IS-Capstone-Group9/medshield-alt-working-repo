@@ -7,10 +7,12 @@ import json
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent
-LAYER_NAMES = {'bronze': '01_original_sales_bronze_20261026.py',
-               'silver': '02_original_sales_silver_20261026.py',
-               'gold': '03_original_sales_gold_20261026.py'}
-TARGET = PROJECT / 'original_source_20261026'
+# Decision 026 notebooks (contracts dropped before Gold). The 20261026 notebooks stay byte-identical because frozen
+# studies pin their SHA-256; they are historical and are not regenerated.
+LAYER_NAMES = {'bronze': '01_original_sales_bronze_20261122.py',
+               'silver': '02_original_sales_silver_20261122.py',
+               'gold': '03_original_sales_gold_20261122.py'}
+TARGET = PROJECT / 'original_source_20261122'
 
 
 def notebook_cells(source, layer):
