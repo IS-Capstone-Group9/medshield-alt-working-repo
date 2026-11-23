@@ -1,0 +1,77 @@
+import {getJson} from './api-client'
+import {monthLabel} from './panel-kit'
+
+type Point = {period: string; actual: number; forecast: number; low: number; high: number; covered: boolean}
+type Series = {test: Point[]; backtest: {wape_pct: number; bias_pct: number; coverage_pct: number; covered: number; scored: number}
+  next: {period: string; forecast: number; low: number; high: number}}
+type ReceiptForecast = {latest_period: string; month: Series; quarter: Series; notes: {method: string; evidence: string; limits: string}}
+
+const QUARTER_MONTHS = ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec']
+const quarterName = (q: string) => `${QUARTER_MONTHS[Number(q.slice(5)) - 1]} ${q.slice(0, 4)}`
+const n0 = (v: number) => Math.round(v).toLocaleString('en-PH')
+const STYLE = `.rf-panel .rf-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
+  .rf-panel dt{font-size:12px;color:var(--text-secondary)}.rf-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}.rf-panel dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary)}
+  .rf-panel .rf-scroll{overflow:auto;max-width:100%}.rf-panel th,.rf-panel td{padding:var(--space-2,8px) var(--space-3,12px);font-size:12px;white-space:nowrap}`
+
+/** Forecast page: routine delivery receipts next month and next quarter with 80% ranges (decision 031). */
+export function installReceiptForecastPanel(root: HTMLElement) {
+  const page = root.querySelector<HTMLElement>('#page-forecast')
+  if (!page) return () => {}
+  const panel = document.createElement('section'); panel.className = 'rf-panel'; panel.id = 'rfReceipts'; panel.setAttribute('data-runtime-panel', '')
+  panel.innerHTML = `<style>${STYLE}</style><div class="chart-card">
+    <div class="forecast-heading"><h2 class="chart-title">Order activity outlook</h2><span id="rfCandidate" class="forecast-candidate" hidden>Planning figure</span></div>
+    <p class="chart-subtitle">Routine delivery receipts, for workload, staffing and delivery planning</p>
+    <p id="rfStatus" role="status">Open Forecast to load the receipt forecast.</p>
+    <dl id="rfMetrics" class="rf-metrics forecast-metrics" hidden>
+      <div><dt id="rfMonthLabel">Next month</dt><dd id="rfMonth">–</dd></div>
+      <div><dt id="rfQuarterLabel">Next quarter</dt><dd id="rfQuarter">–</dd></div>
+      <div><dt>Past error</dt><dd id="rfError">–</dd></div></dl>
+    <details class="chart-method" id="rfDetails" hidden><summary>Monthly values &amp; method</summary>
+    <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly receipt forecast, range and actual receipts"><table id="rfTable" class="product-table"></table></div>
+    <p class="chart-subtitle" id="rfNote"></p></details></div>`
+  const anchor = page.querySelector('#qrRange')
+  if (anchor) anchor.after(panel); else page.prepend(panel)
+  const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
+  const controller = new AbortController(); let disposed = false
+  const small = (text: string) => Object.assign(document.createElement('small'), {textContent: text})
+
+  const render = (d: ReceiptForecast) => {
+    const m = d.month, qt = d.quarter
+    q('rfMonthLabel').textContent = `Next month · ${monthLabel(m.next.period)}`
+    q('rfQuarterLabel').textContent = `Next quarter · ${quarterName(qt.next.period)}`
+    q('rfMonth').replaceChildren(`${n0(m.next.low)}–${n0(m.next.high)} receipts`, small(`Estimate ${m.next.forecast.toFixed(1)} · 80% range`))
+    q('rfQuarter').replaceChildren(`${n0(qt.next.low)}–${n0(qt.next.high)} receipts`, small(`Estimate ${qt.next.forecast.toFixed(1)} · 80% range`))
+    q('rfError').replaceChildren(`${m.backtest.wape_pct.toFixed(1)}% · ${qt.backtest.wape_pct.toFixed(1)}%`,
+      small(`Monthly · quarterly; range held ${m.backtest.covered} of ${m.backtest.scored} months`))
+    const tb = q<HTMLTableElement>('rfTable'); tb.replaceChildren()
+    const h = tb.createTHead().insertRow()
+    ;['Month', 'Forecast', '80% range', 'Actual'].forEach((l, i) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = l; th.classList.toggle('num', i > 0); h.append(th) })
+    const body = tb.createTBody()
+    for (const p of m.test) { const row = body.insertRow()
+      ;[monthLabel(p.period), p.forecast.toFixed(1), `${n0(p.low)}–${n0(p.high)}`, `${n0(p.actual)}${p.covered ? '' : ' (outside)'}`]
+        .forEach((v, i) => { const td = row.insertCell(); td.textContent = v; td.classList.toggle('num', i > 0) }) }
+    const nx = body.insertRow(); [`${monthLabel(m.next.period)} (next)`, m.next.forecast.toFixed(1), `${n0(m.next.low)}–${n0(m.next.high)}`, 'Unavailable']
+      .forEach((v, i) => { const td = nx.insertCell(); td.textContent = v; td.classList.toggle('num', i > 0) })
+    q('rfNote').textContent = `${d.notes.method} ${d.notes.evidence} ${d.notes.limits}`
+    q('rfMetrics').hidden = false; q('rfDetails').hidden = false; q('rfCandidate').hidden = false
+    q('rfStatus').textContent = `Recorded sales through ${monthLabel(d.latest_period)}`
+  }
+  const load = () => {
+    const el = q('rfStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
+    el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
+    getJson<ReceiptForecast>('/api/sales/receipt-forecast', {signal: controller.signal}).then(d => { if (disposed) return; render(d); el.dataset.loaded = 'true' })
+      .catch(() => {
+        if (disposed || controller.signal.aborted) return
+        q('rfMetrics').hidden = true; q('rfDetails').hidden = true
+        el.textContent = 'Receipt forecast unavailable. Reopen Forecast to retry.'
+      })
+      .finally(() => { delete el.dataset.loading })
+  }
+  const activate = (event: Event) => {
+    if (event.type === 'keydown' && !['Enter', ' '].includes((event as KeyboardEvent).key)) return
+    if ((event.target as HTMLElement)?.closest?.('[data-dashboard-page]')?.getAttribute('data-dashboard-page') === 'forecast') load()
+  }
+  root.addEventListener('click', activate); root.addEventListener('keydown', activate)
+  if (page.classList.contains('active')) load()
+  return () => { disposed = true; controller.abort(); root.removeEventListener('click', activate); root.removeEventListener('keydown', activate); panel.remove() }
+}

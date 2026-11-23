@@ -30,6 +30,7 @@ import { readEarlyWarning } from './earlyWarning'
 import { readAreaClassification } from './areaClassification'
 import { readDecomposition } from './decompositionInsights'
 import { readQuarterlyRange } from './quarterlyRange'
+import { readReceiptForecast } from './receiptForecast'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readIngredientSegments } from './ingredientSegments'
 import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
@@ -828,6 +829,12 @@ app.get('/api/sales/quarterly-range', requireAuth, async (req: Request, res: Res
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_QUARTERLY_RANGE_SCOPE',error:'The quarterly range uses the registered method and windows.'})
   try { return res.json(await cachedRead('quarterly-range', () => readQuarterlyRange())) }
   catch { return res.status(503).json({code:'QUARTERLY_RANGE_UNAVAILABLE',error:'Gold sales unavailable or the quarterly range did not reproduce the registered test. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/receipt-forecast', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RECEIPT_FORECAST_SCOPE',error:'The receipt forecast uses the registered method and windows.'})
+  try { return res.json(await cachedRead('receipt-forecast', () => readReceiptForecast())) }
+  catch { return res.status(503).json({code:'RECEIPT_FORECAST_UNAVAILABLE',error:'The routine activity view is unavailable or did not reproduce the registered test. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Response) => {
