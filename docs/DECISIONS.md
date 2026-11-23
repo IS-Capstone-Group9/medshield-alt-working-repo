@@ -482,9 +482,8 @@ MedShield's sales: every sales-linked test failed (decision 017; latest, the sea
 ## 034. Adviser approved objectives SO1–SO5
 
 **Decision (23 November 2026, adviser; recorded by Adrian):** the adviser approved SO1–SO5, closing the approval left
-pending in decision 018. The approved wording is taken to be the latest revision (23 November 2026) in
-[ANALYTICS_EVIDENCE_MATRIX.md](ANALYTICS_EVIDENCE_MATRIX.md); correct this entry if the adviser approved the 17 November
-chapters draft instead.
+pending in decision 018. Adrian confirmed the approved wording is the latest revision (23 November 2026) in
+[ANALYTICS_EVIDENCE_MATRIX.md](ANALYTICS_EVIDENCE_MATRIX.md).
 
 **Consequence:** SO1–SO5 are the approved scope for Chapter 4 and the defense, reported in
 [OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md). The Disease & Weather Medicine Outlook (decision 033)
