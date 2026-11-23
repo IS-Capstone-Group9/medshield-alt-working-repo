@@ -23,6 +23,8 @@ type Breakdowns = {
     chance: {next_month_pct: number; usable: boolean; holdout: {brier: number; mean_predicted_pct: number; observed_pct: number}}
     range: {development_coverage_pct: number; holdout_coverage_pct: number; misses_above: number; next_month_low_php: number; next_month_high_php: number}
     tradeoff: {options: Option[]; selected_usable: boolean}}
+  government_range?: {development_coverage_pct: number | null; test_coverage_pct: number | null; usable: boolean; months_with_large_last24: number
+    next_month: string; next_month_low_php: number; next_month_high_php: number}
   day20: {evaluation: {estimate: {cases: number; wape_pct: number; bias_pct: number}; reference: {wape_pct: number; bias_pct: number}}
     recent: {period: string; month_to_day20_php: number; estimate_php: number; reference_mean6_php: number; actual_php: number}[]}
 }
@@ -103,8 +105,10 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     <dl class="dx-metrics"><div><dt>Chance of a large order next month (a floor)</dt><dd id="dxChance">Unavailable</dd></div>
       <div><dt>Typical month with large orders</dt><dd id="dxTypical">Unavailable</dd></div>
       <div><dt>Next month's range, 10th–90th percentile (a floor)</dt><dd id="dxRange">Unavailable</dd></div>
-      <div><dt>Day-20 estimate error vs 6-month mean</dt><dd id="dxDay20">Unavailable</dd></div></dl>
+      <div><dt>Day-20 estimate error vs 6-month mean</dt><dd id="dxDay20">Unavailable</dd></div>
+      <div><dt>Government large orders next month, 10th–90th percentile</dt><dd id="dxGovRange">Unavailable</dd></div></dl>
     <p id="dxReadinessNote"></p>
+    <p id="dxGovRangeNote"></p>
     <details><summary>Large orders by year</summary>${scroll('dxLargeYears', 'Large orders by year')}</details>
     <h3>How much to be ready for: choose a risk level</h3>
     <p>Each row is a rule based on past months, checked on January 2024 onward. Higher coverage leaves more unused on average. No rule is recommended: the rule picked in advance covered 69.7% of months, just under its 70% bar.</p>
@@ -164,6 +168,11 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     q('dxTypical')!.textContent = peso(L.size.month_p50)
     q('dxRange')!.textContent = `${peso(L.range.next_month_low_php)} – ${peso(L.range.next_month_high_php)}`
     q('dxDay20')!.textContent = `${pct(day.estimate.wape_pct)} vs ${pct(day.reference.wape_pct)}`
+    const g = d.government_range
+    if (g) {
+      q('dxGovRange')!.textContent = g.next_month_low_php > 0 ? `${peso(g.next_month_low_php)} – ${peso(g.next_month_high_php)}` : `Up to ${peso(g.next_month_high_php)}`
+      q('dxGovRangeNote')!.textContent = `Government amount range (historical readiness candidate): in past months it held the actual Government large-order total ${pct(g.development_coverage_pct, 1)} of the time in 2021–2023 and ${pct(g.test_coverage_pct, 1)} in 2024–2026 (70–90% required).${g.next_month_low_php > 0 ? '' : ` The low end is ₱0 because ${24 - g.months_with_large_last24} of the last 24 months had no Government large order.`} It sizes cash and supplier credit if an order comes; it does not say when. Area labels are channels, not verified buyers.`
+    }
     q('dxReadinessNote')!.textContent = `Both history-based estimates passed their checks narrowly and run low as large orders grow (chance: predicted ${pct(L.chance.holdout.mean_predicted_pct, 0)} vs ${pct(L.chance.holdout.observed_pct, 0)} observed; range: ${L.range.misses_above} misses, all above). One order is typically ${peso(L.size.p50)}; 1 in 10 is above ${peso(L.size.p90)}. Calendar month does not help: the registered test gave p = ${L.calendar_timing_registered.p_value}.`
     table(q('dxLargeYears') as HTMLTableElement, [['Year', false], ['Months with a large order', true], ['Large orders', true], ['Value', true], ['Share of sales', true]],
       L.by_year.map(y => [String(y.year), `${y.months_with_large} of ${y.months_recorded}`, String(y.documents), peso(y.large_php), pct(y.share_pct, 0)]))

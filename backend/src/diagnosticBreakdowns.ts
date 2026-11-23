@@ -30,13 +30,15 @@ const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b), n = 
 /** Python round(): half to even, so quantile indices match the offline scripts. */
 const pyRound = (x: number) => { const f = Math.floor(x), d = x - f; return d > .5 ? f + 1 : d < .5 ? f : f % 2 === 0 ? f : f + 1 }
 const quantile = (xs: number[], p: number) => { const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.max(0, pyRound(p * (s.length - 1))))] }
+/** Linear-interpolation quantile, as in the P1 offline script. */
+const linearQuantile = (xs: number[], p: number) => { const s = [...xs].sort((a, b) => a - b), pos = p * (s.length - 1), lo = Math.floor(pos), hi = Math.min(lo + 1, s.length - 1); return s[lo] + (s[hi] - s[lo]) * (pos - lo) }
 const cents = (v: number) => Math.round(v * 100)
 const monthIndex = (p: string) => Number(p.slice(0, 4)) * 12 + Number(p.slice(5, 7)) - 1
 const periodOf = (i: number) => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`
 
 export function breakdownSql(release: DescriptiveRelease) {
   const fact = originalItemizedFactSql(release, 'itemized')
-  const base = `SELECT DATE_FORMAT(month_start,'yyyy-MM') AS period, DAY(date_delivered) AS dom, dr_number, normalized_product, net_sales,
+  const base = `SELECT DATE_FORMAT(month_start,'yyyy-MM') AS period, DAY(date_delivered) AS dom, dr_number, normalized_product, net_sales, COALESCE(normalized_area,'UNLABELLED') AS area,
       CASE WHEN is_gross_margin_eligible AND gross_margin_amount IS NOT NULL THEN net_sales END AS gm_net,
       CASE WHEN is_gross_margin_eligible AND gross_margin_amount IS NOT NULL THEN gross_margin_amount END AS gm
     FROM ${fact} WHERE is_net_sales_eligible`
@@ -47,7 +49,12 @@ export function breakdownSql(release: DescriptiveRelease) {
       SELECT f.period, f.normalized_product, CASE WHEN d.net >= ${LARGE_DOCUMENT_PHP} THEN '1' ELSE '0' END AS large,
         CAST(SUM(f.net_sales) AS STRING) AS net_php, CAST(SUM(f.gm_net) AS STRING) AS gm_net_php, CAST(SUM(f.gm) AS STRING) AS gm_php
       FROM f LEFT JOIN d ON f.period = d.period AND f.dr_number = d.dr_number GROUP BY 1, 2, 3`,
-    largeDocuments: `WITH f AS (${base}), d AS (${docs}) SELECT period, CAST(net AS STRING) AS net_php FROM d WHERE net >= ${LARGE_DOCUMENT_PHP} ORDER BY period, net`,
+    // Each large document carries the area holding most of its value (P1 segment rule, outputs/new_prediction_targets_20261117).
+    largeDocuments: `WITH f AS (${base}), d AS (${docs}),
+      da AS (SELECT period, dr_number, area, SUM(net_sales) AS net FROM f WHERE dr_number IS NOT NULL GROUP BY 1, 2, 3),
+      top AS (SELECT period, dr_number, MAX_BY(area, net) AS area FROM da GROUP BY 1, 2)
+      SELECT d.period, CAST(d.net AS STRING) AS net_php, top.area FROM d JOIN top ON d.period = top.period AND d.dr_number = top.dr_number
+      WHERE d.net >= ${LARGE_DOCUMENT_PHP} ORDER BY d.period, d.net`,
     days: `WITH f AS (${base}) SELECT period, CAST(SUM(CASE WHEN dom <= ${BREAKDOWN_RULES.day20.day} THEN net_sales ELSE 0 END) AS STRING) AS mtd_php,
       CAST(SUM(net_sales) AS STRING) AS total_php FROM f GROUP BY period ORDER BY period`,
   }
@@ -262,6 +269,26 @@ export function largeOrderReadiness(cells: Cell[], documents: Row[]) {
       note: 'The pre-registered selection failed its holdout narrowly; the user chooses a risk level. No default reserve is claimed.'}}
 }
 
+// ---------- Government large-order amount range (P1 size rule; the only segment whose range passed)
+export const GOVERNMENT_RANGE_RULES = {segment: 'GOVERNMENT', window: 24, low: .1, high: .9, devStart: '2021-01', devEnd: '2023-12', testStart: '2024-01', band: [70, 90],
+  registered: {development_pct: 77.8, test_pct: 78.8, evidence: 'outputs/new_prediction_targets_20261117'}} as const
+export function governmentAmountRange(months: string[], documents: Row[]) {
+  const R = GOVERNMENT_RANGE_RULES, G = new Map(months.map(p => [p, 0]))
+  for (const d of documents) if (String(d.area ?? '').trim().toUpperCase() === R.segment) { const p = String(d.period); G.set(p, (G.get(p) ?? 0) + num(d.net_php)) }
+  const all = [...months].sort(), last = all.at(-1)!
+  const span = (a: number, b: number) => Array.from({length: b - a + 1}, (_, k) => G.get(periodOf(a + k)) ?? 0)
+  const evalRows = all.filter(p => p >= R.devStart).map(p => { const i = monthIndex(p), hist = span(i - R.window, i - 1)
+    return {period: p, lo: linearQuantile(hist, R.low), hi: linearQuantile(hist, R.high), actual: G.get(p)!} })
+  const cov = (rs: typeof evalRows) => rs.length ? 100 * rs.filter(x => x.lo <= x.actual && x.actual <= x.hi).length / rs.length : null
+  const dev = cov(evalRows.filter(x => x.period <= R.devEnd)), test = cov(evalRows.filter(x => x.period >= R.testStart))
+  const next = span(monthIndex(last) - R.window + 1, monthIndex(last))
+  return {segment: R.segment, window_months: R.window, development_coverage_pct: dev, test_coverage_pct: test,
+    usable: dev !== null && test !== null && dev >= R.band[0] && dev <= R.band[1] && test >= R.band[0] && test <= R.band[1],
+    months_with_large_last24: next.filter(v => v > 0).length, next_month: periodOf(monthIndex(last) + 1),
+    next_month_low_php: linearQuantile(next, R.low), next_month_high_php: linearQuantile(next, R.high), registered: R.registered,
+    note: 'Historical readiness candidate for the amount if a Government large order comes. Not a timing forecast; the chance model failed. Area labels are channels, not verified buyers.'}
+}
+
 // ---------- day-20 current-month estimate
 export function day20Estimate(rows: Row[]) {
   const all = rows.map(r => ({period: String(r.period), mtd: num(r.mtd_php), total: num(r.total_php)}))
@@ -298,7 +325,7 @@ export function buildDiagnosticBreakdowns(release: DescriptiveRelease, mapping: 
     margin: {coverage, headline: decomposeMargin(cells, y0, y1), year_on_year: years.slice(1).map((y, i) => { const d = decomposeMargin(cells, years[i], y, 0)
       return {from: d.from, to: d.to, change_pts: d.change_pts, mix_pts: d.mix_pts, rate_pts: d.rate_pts} })},
     bridge: salesBridge(cells), unusual: unusualMonths(cells), survival: productSurvival(cells),
-    large_orders: largeOrderReadiness(cells, documentRows), day20: day20Estimate(dayRows),
+    large_orders: largeOrderReadiness(cells, documentRows), government_range: governmentAmountRange([...byMonth.keys()], documentRows), day20: day20Estimate(dayRows),
     interpretation: 'retrospective_descriptions_validated_offline', forecast_approved: false, procurement_approved: false,
     rules_sha256: createHash('sha256').update(JSON.stringify(BREAKDOWN_RULES)).digest('hex')}
 }
