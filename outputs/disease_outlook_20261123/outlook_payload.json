@@ -1,0 +1,329 @@
+{
+ "month": "2026-10",
+ "label": "Expected medicine need in the territory — not a MedShield sales forecast",
+ "evidence": "proxy/scenario; protocol source-checked, not clinically reviewed; authorizes no purchase",
+ "stage1_sha256": "2adbeec0440654f9c32bff61031b356299b06cf60cf5c5db48905aa53e51bdf9",
+ "protocol_sha256": "cb47062178a9fe2ea5e2a0c3a1d9b9b87ac2957eb64185b424939becce4d416e",
+ "cases": [
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-BATANGAS",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 110.0,
+   "cases_mid": 266.4,
+   "cases_high": 453.0,
+   "cases_per_100k_mid": 8.77
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAMARINES-NORTE",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 21.0,
+   "cases_mid": 51.8,
+   "cases_high": 89.0,
+   "cases_per_100k_mid": 8.73
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAMARINES-SUR",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 48.0,
+   "cases_mid": 117.8,
+   "cases_high": 201.0,
+   "cases_per_100k_mid": 5.72
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAVITE",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 69.0,
+   "cases_mid": 167.3,
+   "cases_high": 285.0,
+   "cases_per_100k_mid": 3.57
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-LAGUNA",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 126.0,
+   "cases_mid": 304.0,
+   "cases_high": 517.0,
+   "cases_per_100k_mid": 7.91
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-MARINDUQUE",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 3.0,
+   "cases_mid": 8.5,
+   "cases_high": 16.0,
+   "cases_per_100k_mid": 3.84
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-QUEZON",
+   "disease": "Dengue",
+   "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+   "cases_low": 116.0,
+   "cases_mid": 278.5,
+   "cases_high": 474.0,
+   "cases_per_100k_mid": 12.24
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-BATANGAS",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 2.9,
+   "cases_high": 12.0,
+   "cases_per_100k_mid": 0.09
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAMARINES-NORTE",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 1.2,
+   "cases_high": 3.0,
+   "cases_per_100k_mid": 0.21
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAMARINES-SUR",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 3.0,
+   "cases_mid": 13.6,
+   "cases_high": 23.0,
+   "cases_per_100k_mid": 0.66
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAVITE",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 9.9,
+   "cases_high": 27.0,
+   "cases_per_100k_mid": 0.21
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-LAGUNA",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 1.0,
+   "cases_mid": 12.0,
+   "cases_high": 47.0,
+   "cases_per_100k_mid": 0.31
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-MARINDUQUE",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 2.4,
+   "cases_high": 11.0,
+   "cases_per_100k_mid": 1.08
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-QUEZON",
+   "disease": "Leptospirosis",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 4.1,
+   "cases_high": 14.0,
+   "cases_per_100k_mid": 0.18
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-BATANGAS",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 1.0,
+   "cases_mid": 14.1,
+   "cases_high": 28.0,
+   "cases_per_100k_mid": 0.47
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAMARINES-NORTE",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 5.6,
+   "cases_high": 14.0,
+   "cases_per_100k_mid": 0.95
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAMARINES-SUR",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 1.0,
+   "cases_mid": 6.2,
+   "cases_high": 15.0,
+   "cases_per_100k_mid": 0.3
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-CAVITE",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 2.0,
+   "cases_mid": 18.6,
+   "cases_high": 63.0,
+   "cases_per_100k_mid": 0.4
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-LAGUNA",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 1.0,
+   "cases_mid": 30.2,
+   "cases_high": 68.0,
+   "cases_per_100k_mid": 0.79
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-MARINDUQUE",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 0.2,
+   "cases_high": 1.0,
+   "cases_per_100k_mid": 0.11
+  },
+  {
+   "month": "2026-10",
+   "province": "PH-PROVINCE-QUEZON",
+   "disease": "Typhoid",
+   "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+   "cases_low": 0.0,
+   "cases_mid": 11.5,
+   "cases_high": 26.0,
+   "cases_per_100k_mid": 0.51
+  }
+ ],
+ "territory_need": [
+  {
+   "disease": "Dengue",
+   "generic": "oral rehydration salts",
+   "product": "ORS sachet",
+   "unit": "sachet",
+   "units_low": 196,
+   "units_mid": 2149,
+   "units_high": 10175
+  },
+  {
+   "disease": "Dengue",
+   "generic": "paracetamol",
+   "product": "paracetamol 500 mg tablet",
+   "unit": "tablet",
+   "units_low": 4734,
+   "units_mid": 17196,
+   "units_high": 48840
+  },
+  {
+   "disease": "Dengue",
+   "generic": "sodium chloride",
+   "product": "isotonic crystalloid 0.9% NaCl (or lactated Ringer's) 1 L",
+   "unit": "litre bag",
+   "units_low": 493,
+   "units_mid": 3344,
+   "units_high": 14652
+  },
+  {
+   "disease": "Leptospirosis",
+   "generic": "benzylpenicillin",
+   "product": "penicillin G 1.5 MU vial",
+   "unit": "vial",
+   "units_low": 33,
+   "units_mid": 635,
+   "units_high": 2685
+  },
+  {
+   "disease": "Leptospirosis",
+   "generic": "ceftriaxone",
+   "product": "ceftriaxone 1 g vial",
+   "unit": "vial",
+   "units_low": 1,
+   "units_mid": 65,
+   "units_high": 334
+  },
+  {
+   "disease": "Leptospirosis",
+   "generic": "doxycycline",
+   "product": "doxycycline 100 mg capsule",
+   "unit": "capsule",
+   "units_low": 5,
+   "units_mid": 161,
+   "units_high": 767
+  },
+  {
+   "disease": "Leptospirosis",
+   "generic": "paracetamol",
+   "product": "paracetamol 500 mg tablet",
+   "unit": "tablet",
+   "units_low": 33,
+   "units_mid": 626,
+   "units_high": 3288
+  },
+  {
+   "disease": "Typhoid",
+   "generic": "azithromycin",
+   "product": "azithromycin 500 mg tablet",
+   "unit": "tablet",
+   "units_low": 10,
+   "units_mid": 273,
+   "units_high": 1805
+  },
+  {
+   "disease": "Typhoid",
+   "generic": "cefixime",
+   "product": "cefixime 200 mg capsule",
+   "unit": "capsule",
+   "units_low": 4,
+   "units_mid": 260,
+   "units_high": 1505
+  },
+  {
+   "disease": "Typhoid",
+   "generic": "ceftriaxone",
+   "product": "ceftriaxone 1 g vial",
+   "unit": "vial",
+   "units_low": 29,
+   "units_mid": 1062,
+   "units_high": 4515
+  },
+  {
+   "disease": "Typhoid",
+   "generic": "ciprofloxacin",
+   "product": "ciprofloxacin 500 mg tablet",
+   "unit": "tablet",
+   "units_low": 0,
+   "units_mid": 87,
+   "units_high": 601
+  },
+  {
+   "disease": "Typhoid",
+   "generic": "paracetamol",
+   "product": "paracetamol 500 mg tablet",
+   "unit": "tablet",
+   "units_low": 49,
+   "units_mid": 1248,
+   "units_high": 5160
+  }
+ ]
+}

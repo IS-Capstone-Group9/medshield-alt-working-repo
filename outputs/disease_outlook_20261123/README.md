@@ -40,3 +40,24 @@ Caveats: matching is by generic name only, not strength or form (sodium chloride
 5. Decide whether to add rabies post-exposure (vaccine, RIG) and diarrhoeal disease (ORS, zinc) in v1.
 
 Proxy/scenario evidence. Never a MedShield sales forecast. Authorizes no purchase.
+
+## Step 3: outlook for October 2026 (built 23 November 2026)
+
+[build_outlook.py](build_outlook.py) (tests: `python -m unittest outputs/disease_outlook_20261123/test_build_outlook.py`, 4/4 pass)
+writes `outlook_cases.csv`, `outlook_need.csv` (province × medicine), `outlook_need_territory.csv` and `outlook_payload.json`.
+No new model search: dengue uses the Stage 1 no-weather model refit to September 2026; leptospirosis and typhoid use the
+October typical-season scenario (min / mean / max of earlier Octobers).
+
+| Disease (7 provinces) | Basis | Expected reported cases, Oct 2026 (low / mid / high) |
+|---|---|---|
+| Dengue | case forecast, no weather | 493 / 1,194 / 2,035 |
+| Leptospirosis | risk-calendar scenario | 4 / 46 / 137 |
+| Typhoid | risk-calendar scenario | 5 / 86 / 215 |
+
+Mid territory need, for example: paracetamol 500 mg ≈ 19,000 tablets (all three diseases), isotonic fluids ≈ 3,300 litres,
+ORS ≈ 2,100 sachets, ceftriaxone 1 g ≈ 1,100 vials, penicillin G ≈ 640 vials. **Low–high ranges are very wide** (e.g.
+paracetamol for dengue 4,700–48,800 tablets) because low and high bounds of cases, share treated and units per case are
+multiplied together; mid is the planning figure, the range shows how uncertain it is.
+
+Limits: reported cases only (true burden is higher); protocol not clinically reviewed; covers 7 provinces with DOH data;
+need is for the whole territory, not MedShield's share. Never a sales forecast; authorizes no purchase.

@@ -1,0 +1,13 @@
+disease,generic,product,unit,units_low,units_mid,units_high
+Dengue,oral rehydration salts,ORS sachet,sachet,196,2149,10175
+Dengue,paracetamol,paracetamol 500 mg tablet,tablet,4734,17196,48840
+Dengue,sodium chloride,isotonic crystalloid 0.9% NaCl (or lactated Ringer's) 1 L,litre bag,493,3344,14652
+Leptospirosis,benzylpenicillin,penicillin G 1.5 MU vial,vial,33,635,2685
+Leptospirosis,ceftriaxone,ceftriaxone 1 g vial,vial,1,65,334
+Leptospirosis,doxycycline,doxycycline 100 mg capsule,capsule,5,161,767
+Leptospirosis,paracetamol,paracetamol 500 mg tablet,tablet,33,626,3288
+Typhoid,azithromycin,azithromycin 500 mg tablet,tablet,10,273,1805
+Typhoid,cefixime,cefixime 200 mg capsule,capsule,4,260,1505
+Typhoid,ceftriaxone,ceftriaxone 1 g vial,vial,29,1062,4515
+Typhoid,ciprofloxacin,ciprofloxacin 500 mg tablet,tablet,0,87,601
+Typhoid,paracetamol,paracetamol 500 mg tablet,tablet,49,1248,5160
