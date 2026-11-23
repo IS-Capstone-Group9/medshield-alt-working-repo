@@ -1,0 +1,108 @@
+{
+ "rules_sha256": "de3f9b0e787c7e0aa1d64f3c8a98525886eae8228489f2db03a163be3795b64a",
+ "self_check": {
+  "passed": true,
+  "months": 81
+ },
+ "years": [
+  {
+   "year": 2020,
+   "months": 12,
+   "pesos": 53079522.63,
+   "receipts": 1384,
+   "pesos_per_receipt": 38352.26,
+   "lines_per_receipt": 2.87,
+   "large_orders": 27,
+   "large_share_pct": 39.1,
+   "products": 769,
+   "no_receipt_share_pct": 0.0
+  },
+  {
+   "year": 2021,
+   "months": 12,
+   "pesos": 77860206.26,
+   "receipts": 1315,
+   "pesos_per_receipt": 59209.28,
+   "lines_per_receipt": 2.59,
+   "large_orders": 34,
+   "large_share_pct": 41.0,
+   "products": 673,
+   "no_receipt_share_pct": 0.0
+  },
+  {
+   "year": 2022,
+   "months": 12,
+   "pesos": 63234990.04,
+   "receipts": 1596,
+   "pesos_per_receipt": 39620.92,
+   "lines_per_receipt": 2.49,
+   "large_orders": 23,
+   "large_share_pct": 29.8,
+   "products": 838,
+   "no_receipt_share_pct": 0.0
+  },
+  {
+   "year": 2023,
+   "months": 12,
+   "pesos": 62228966.85,
+   "receipts": 1326,
+   "pesos_per_receipt": 46929.84,
+   "lines_per_receipt": 3.52,
+   "large_orders": 19,
+   "large_share_pct": 37.0,
+   "products": 1730,
+   "no_receipt_share_pct": 0.0
+  },
+  {
+   "year": 2024,
+   "months": 12,
+   "pesos": 28468701.72,
+   "receipts": 1059,
+   "pesos_per_receipt": 26882.63,
+   "lines_per_receipt": 2.56,
+   "large_orders": 5,
+   "large_share_pct": 23.7,
+   "products": 595,
+   "no_receipt_share_pct": 0.0
+  },
+  {
+   "year": 2025,
+   "months": 12,
+   "pesos": 88570398.25,
+   "receipts": 1155,
+   "pesos_per_receipt": 76684.33,
+   "lines_per_receipt": 3.28,
+   "large_orders": 49,
+   "large_share_pct": 49.1,
+   "products": 924,
+   "no_receipt_share_pct": 0.0
+  },
+  {
+   "year": 2026,
+   "months": 9,
+   "pesos": 140199402.67,
+   "receipts": 1021,
+   "pesos_per_receipt": 137315.77,
+   "lines_per_receipt": 3.25,
+   "large_orders": 74,
+   "large_share_pct": 60.2,
+   "products": 1314,
+   "no_receipt_share_pct": 0.0
+  }
+ ],
+ "monthly_cv": {
+  "pesos": 0.839,
+  "receipts": 0.271,
+  "pesos_per_receipt": 0.767
+ },
+ "statements": {
+  "S1_receipts_steadier": true,
+  "S2_order_value_doubled": true,
+  "S3_receipts_flat": true,
+  "S4_large_orders_record": true
+ },
+ "s3_detail": {
+  "receipts_2026_annualized": 1361.3,
+  "mean_2020_2023": 1405.2
+ }
+}

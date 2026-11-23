@@ -23,6 +23,8 @@ type Breakdowns = {
     chance: {next_month_pct: number; usable: boolean; holdout: {brier: number; mean_predicted_pct: number; observed_pct: number}}
     range: {development_coverage_pct: number; holdout_coverage_pct: number; misses_above: number; next_month_low_php: number; next_month_high_php: number}
     tradeoff: {options: Option[]; selected_usable: boolean}}
+  activity?: {year: number; months: number; pesos_php: number; receipts: number; pesos_per_receipt_php: number | null; lines_per_receipt: number | null
+    large_orders: number; large_share_pct: number | null; products: number}[] | null
   government_range?: {development_coverage_pct: number | null; test_coverage_pct: number | null; usable: boolean; months_with_large_last24: number
     next_month: string; next_month_low_php: number; next_month_high_php: number}
   day20: {evaluation: {estimate: {cases: number; wape_pct: number; bias_pct: number}; reference: {wape_pct: number; bias_pct: number}}
@@ -74,6 +76,10 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
       <div><dt>From big orders</dt><dd id="dxFromLarge">Unavailable</dd></div>
       <div><dt>From new products</dt><dd id="dxFromNew">Unavailable</dd></div>
       <div><dt>Unusual months</dt><dd id="dxUnusualCount">Unavailable</dd></div></dl>
+    <h4>More orders, or bigger orders?</h4>
+    <p id="dxActivityFinding" class="analytical-finding"></p>
+    ${scroll('dxActivity', 'Orders and order size by year')}
+    <p class="chart-subtitle">Receipts count delivery documents, not customers. 2024–2025 records are partly itemized; the latest year may be partial. Product counts are recorded labels with aliases unmerged.</p>
     <details><summary>Margin by product family</summary>
       <p>The margin story is in "Why margin fell"; this splits the same fall by product family.</p>
       <dl class="dx-metrics"><div><dt>Margin, then → now</dt><dd id="dxMargin">Unavailable</dd></div>
@@ -145,6 +151,16 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     if (recent) { q('dxGrowth')!.textContent = `${mPeso(recent.change_php)} (${recent.from}→${recent.to})`; q('dxFromLarge')!.textContent = mPeso(recent.large_orders_php); q('dxFromNew')!.textContent = mPeso(recent.new_families_php) }
     q('dxDiagnosticsFinding')!.textContent = recent ? `Sales ${recent.change_php >= 0 ? 'grew' : 'fell'} ${'₱' + (Math.abs(recent.change_php) / 1e6).toFixed(1) + 'M'} from ${recent.from} to ${recent.to}${recent.change_php > 0 && bigNew > 0.5 * recent.change_php ? ', mostly from big orders and new products' : ''}.` : ''
       + (high.length ? ` Most sales spikes came from big orders (${byLarge} of ${high.length}).` : '')
+    const act = d.activity ?? []
+    if (act.length) {
+      table(q('dxActivity') as HTMLTableElement, [['Year', false], ['Sales', true], ['Receipts', true], ['Sales per receipt', true], ['Items per receipt', true], ['Large orders', true], ['Large-order share', true], ['Products sold', true]],
+        act.map(a => [a.months < 12 ? `${a.year} (${a.months} mo)` : String(a.year), peso(a.pesos_php), a.receipts.toLocaleString(), peso(a.pesos_per_receipt_php),
+          a.lines_per_receipt === null ? 'Unavailable' : a.lines_per_receipt.toFixed(1), a.large_orders.toLocaleString(), pct(a.large_share_pct, 1), a.products.toLocaleString()]))
+      const first = act[0], last = act.at(-1)!
+      q('dxActivityFinding')!.textContent = first.pesos_per_receipt_php && last.pesos_per_receipt_php
+        ? `Sales per receipt went from ${peso(first.pesos_per_receipt_php)} in ${first.year} to ${peso(last.pesos_per_receipt_php)} in ${last.year}, while receipts stayed between ${Math.min(...act.map(a => a.receipts)).toLocaleString()} and ${Math.max(...act.map(a => a.receipts)).toLocaleString()} a year. Growth came from bigger orders, not more orders, which is why receipts forecast well and pesos do not.`
+        : ''
+    }
     q('dxDiagnosticsStatus')!.textContent = stamp(d)
   }
   const renderSurvival = (d: Breakdowns) => {

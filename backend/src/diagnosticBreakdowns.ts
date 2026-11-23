@@ -55,6 +55,12 @@ export function breakdownSql(release: DescriptiveRelease) {
       top AS (SELECT period, dr_number, MAX_BY(area, net) AS area FROM da GROUP BY 1, 2)
       SELECT d.period, CAST(d.net AS STRING) AS net_php, top.area FROM d JOIN top ON d.period = top.period AND d.dr_number = top.dr_number
       WHERE d.net >= ${LARGE_DOCUMENT_PHP} ORDER BY d.period, d.net`,
+    // Yearly activity vs value (outputs/activity_value_20261123): receipts, order size, items per order, product labels.
+    activity: `WITH f AS (${base}) SELECT SUBSTR(period, 1, 4) AS year, CAST(COUNT(DISTINCT period) AS STRING) AS months,
+      CAST(SUM(net_sales) AS STRING) AS pesos, CAST(COUNT(DISTINCT dr_number) AS STRING) AS receipts,
+      CAST(SUM(CASE WHEN dr_number IS NOT NULL THEN net_sales ELSE 0 END) AS STRING) AS receipt_net,
+      CAST(SUM(CASE WHEN dr_number IS NOT NULL THEN 1 ELSE 0 END) AS STRING) AS receipt_lines,
+      CAST(COUNT(DISTINCT normalized_product) AS STRING) AS products FROM f GROUP BY 1 ORDER BY 1`,
     days: `WITH f AS (${base}) SELECT period, CAST(SUM(CASE WHEN dom <= ${BREAKDOWN_RULES.day20.day} THEN net_sales ELSE 0 END) AS STRING) AS mtd_php,
       CAST(SUM(net_sales) AS STRING) AS total_php FROM f GROUP BY period ORDER BY period`,
   }
@@ -289,6 +295,19 @@ export function governmentAmountRange(months: string[], documents: Row[]) {
     note: 'Historical readiness candidate for the amount if a Government large order comes. Not a timing forecast; the chance model failed. Area labels are channels, not verified buyers.'}
 }
 
+// ---------- activity vs value by year (registered descriptive study; from 2020 as registered)
+export function activityByYear(rows: Row[], documents: Row[], byMonth: Map<string, number>) {
+  return rows.filter(r => String(r.year) >= '2020').map(r => {
+    const year = String(r.year), pesos = num(r.pesos), receipts = num(r.receipts)
+    const fromMonths = [...byMonth].filter(([p]) => p.startsWith(year)).reduce((n, [, v]) => n + v, 0)
+    if (cents(fromMonths) !== cents(pesos)) throw new Error('Activity rows do not reconcile')
+    const large = documents.filter(d => String(d.period).startsWith(year)).map(d => num(d.net_php))
+    return {year: Number(year), months: num(r.months), pesos_php: pesos, receipts, pesos_per_receipt_php: receipts ? num(r.receipt_net) / receipts : null,
+      lines_per_receipt: receipts ? num(r.receipt_lines) / receipts : null, large_orders: large.length,
+      large_share_pct: pesos ? 100 * large.reduce((a, b) => a + b, 0) / pesos : null, products: num(r.products)}
+  })
+}
+
 // ---------- day-20 current-month estimate
 export function day20Estimate(rows: Row[]) {
   const all = rows.map(r => ({period: String(r.period), mtd: num(r.mtd_php), total: num(r.total_php)}))
@@ -310,7 +329,7 @@ export function day20Estimate(rows: Row[]) {
     recent: cases.slice(-12), caveat: 'Delivery date stands in for the date sales become known; needs sales entered within days of delivery.'}
 }
 
-export function buildDiagnosticBreakdowns(release: DescriptiveRelease, mapping: ReturnType<typeof parseFamilyMapping>, cellRows: Row[], documentRows: Row[], dayRows: Row[]) {
+export function buildDiagnosticBreakdowns(release: DescriptiveRelease, mapping: ReturnType<typeof parseFamilyMapping>, cellRows: Row[], documentRows: Row[], dayRows: Row[], activityRows: Row[] = []) {
   const cells = parseCells(cellRows, mapping.families)
   const byMonth = new Map<string, number>(); for (const c of cells) byMonth.set(c.period, (byMonth.get(c.period) ?? 0) + c.net)
   for (const r of dayRows) if (cents(byMonth.get(String(r.period)) ?? NaN) !== cents(num(r.total_php))) throw new Error('Diagnostic queries do not reconcile')
@@ -324,6 +343,7 @@ export function buildDiagnosticBreakdowns(release: DescriptiveRelease, mapping: 
       family_mapping_sha256: FAMILY_BINDING.mappingSha256, total_php: [...byMonth.values()].reduce((a, b) => a + b, 0)},
     margin: {coverage, headline: decomposeMargin(cells, y0, y1), year_on_year: years.slice(1).map((y, i) => { const d = decomposeMargin(cells, years[i], y, 0)
       return {from: d.from, to: d.to, change_pts: d.change_pts, mix_pts: d.mix_pts, rate_pts: d.rate_pts} })},
+    activity: activityRows.length ? activityByYear(activityRows, documentRows, byMonth) : null,
     bridge: salesBridge(cells), unusual: unusualMonths(cells), survival: productSurvival(cells),
     large_orders: largeOrderReadiness(cells, documentRows), government_range: governmentAmountRange([...byMonth.keys()], documentRows), day20: day20Estimate(dayRows),
     interpretation: 'retrospective_descriptions_validated_offline', forecast_approved: false, procurement_approved: false,
@@ -332,11 +352,12 @@ export function buildDiagnosticBreakdowns(release: DescriptiveRelease, mapping: 
 
 export async function readDiagnosticBreakdowns(execute = executeDatabricksStatement) {
   const release = await readOriginalItemizedRelease(execute), sql = breakdownSql(release)
-  const [saved, history, cells, documents, days] = await Promise.all([
+  const [saved, history, cells, documents, days, activity] = await Promise.all([
     execute(`SELECT mapping_sha256, payload_json FROM ${FAMILY_BINDING.table}`, {rowLimit: 2}),
     execute(`DESCRIBE HISTORY ${FAMILY_BINDING.table} LIMIT 1`, {rowLimit: 1}),
     execute(sql.cells, {rowLimit: 50000}), execute(sql.largeDocuments, {rowLimit: 5000}), execute(sql.days, {rowLimit: 500}),
+    execute(sql.activity, {rowLimit: 50}),
   ])
   if (history.rows[0]?.version !== '0' || saved.rows.length !== 1 || saved.rows[0].mapping_sha256 !== FAMILY_BINDING.mappingSha256) throw new Error('Family mapping table changed or missing')
-  return buildDiagnosticBreakdowns(release, parseFamilyMapping(String(saved.rows[0].payload_json)), cells.rows, documents.rows, days.rows)
+  return buildDiagnosticBreakdowns(release, parseFamilyMapping(String(saved.rows[0].payload_json)), cells.rows, documents.rows, days.rows, activity.rows)
 }
