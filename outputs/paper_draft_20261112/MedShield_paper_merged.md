@@ -132,7 +132,7 @@ rules.
 ## 4.1 Data and evaluation design
 
 The analysis uses MedShield's original itemized sales records from January 2017 to September 2026 (39,286 eligible
-lines; ₱638,015,351.53 net), excluding contract summaries, which carry no product breakdown. Forecast experiments use the
+lines; ₱638,015,351.53 net), excluding NDA contract lines and lines without a product (decisions 026 and 029). Forecast experiments use the
 contiguous window January 2020 to September 2026 (81 months). Accuracy is reported as the weighted absolute percentage
 error (WAPE), the total absolute miss divided by total actual sales, together with normalized bias (negative values mean
 under-forecasting).
@@ -596,7 +596,7 @@ serve it with provenance. Models were eliminated by these rules, never by choosi
 Of 52 models and methods assessed, 30 are reliable, defensible and meaningful in the role they are used for, and 20 of
 these are part of the integrated system or its evaluation; the other 10 are validated offline and await dashboard panels. The selected model per job is: financial summaries and
 matched-period year-over-year (SO1); STL as a seasonality diagnostic (SO1); Pareto/ABC and family ABC–XYZ (SO2); the
-six-month mean as the monthly forecast, the day-20 estimate for the current month, and large-order frequency for readiness
+six-month mean as the monthly forecast, routine delivery receipts as the activity forecast (decision 031), the day-20 estimate for the current month, and large-order frequency for readiness
 (SO3); per-family safety stock and the EOQ, reorder-point, allocation and FEFO scenarios (SO4); and the integrated
 dashboard (SO5).
 
@@ -900,6 +900,7 @@ it supports, rather than asking every model to forecast sales (decision 027):
 
 | Model | Decision it supports | Evidence |
 |---|---|---|
+| Six-month mean on routine delivery receipts (monthly), two-quarter mean (quarterly) | Workload, staffing and delivery scheduling | 14.0% / 10.0% error, range coverage 81.8% (decision 031) |
 | Six-month mean and quarterly 80% range | Planning baseline and budgets, shown as a range | Reference; range coverage 72.7% (passed) |
 | Day-20 estimate | Where the current month will close, for mid-month checks | 28.8% vs 41.8% error (passed) |
 | XGBoost classifier | Which product families will sell next month; stock-preparation watchlist | AUC 0.87, Brier 0.142 vs 0.244 (passed) |
@@ -972,10 +973,13 @@ forecasts or purchase quantities.
 1. **Retrospective evidence only.** Every evaluated month had been inspected by earlier work. Pre-registration and
    no-hindsight selection limit, but cannot remove, this bias. A forward test was implemented and registered, but no
    sales after September 2026 were available, so prospective accuracy is unmeasured.
-2. **Accuracy target not reached.** No forecast reached the 10–15% error target. The ceiling is structural: erratic
+2. **Accuracy target reached for activity, not for sales value.** No peso forecast reached the 10–15% error target.
+   Routine delivery receipts are forecast within it (14.0% monthly, 10.0% quarterly; decision 031), but receipts measure
+   order activity, not value. The peso ceiling is structural: erratic
    institutional orders dominate revenue, and the client could not share its order and tender pipeline because it is
    commercially sensitive. Six later methods, including Prophet with external signals and a growth correction, also
-   failed (Section 4.3.1). Quarterly ranges are the one passed forecast output.
+   failed (Section 4.3.1), and no model of 23 families beat the simple average on receipts either. Quarterly peso
+   ranges are the one passed peso forecast output.
 3. **Pesos, not medicine units.** Recorded quantities exist but their pack and unit meaning is unverified; unit forecasts
    were 18% less accurate than peso forecasts. Billing units are estimated from price and were approved for analysis
    (decision 028), but they are not client-confirmed. They cover 60.5% of drug value, mostly because brand price spread
@@ -1022,6 +1026,52 @@ buyer type, value and delivery months, with coded buyers). Every test locates th
 unit-of-measure master (pieces per billed unit for each product), which would let stock rules move from pesos to pieces.
 
 None of the results authorizes procurement or replaces business judgment.
+
+# Chapter 5 supplement. Conclusions and abstract (draft, 23 November 2026)
+
+## 5.1 Conclusions
+
+The study set out to give an institutional pharmaceutical distributor in Southern Luzon a decision-support system for
+sales and inventory planning under seasonal disease surges. On 2017–2026 recorded sales, it reached five conclusions.
+
+1. **Sales structure (SO1).** MedShield moved from many small orders to fewer, larger institutional ones. The median
+   delivery document rose from ₱3,150 (2017) to ₱15,260 (2026), and documents of ₱500,000 or more grew from none to 60%
+   of 2026 sales. Medicine margin fell from 73.4% (2019) to 51.5% (2025). This shift, not seasonality, shapes every
+   later result.
+2. **Product priorities (SO2).** Family ABC–XYZ classes passed a null test (A-X value kept 82% against 60% for random
+   groupings) and are used to decide which products get careful planning and which a simple rule. A six-month activity
+   rule lists the medicine families most likely to sell next month (94.1% of top-ten picks sold).
+3. **Forecasting (SO3).** What to forecast mattered far more than which model to use. Across about 25 model families,
+   from moving averages to Prophet, gradient boosting and global machine-learning models, and with disease, weather,
+   price, calendar and public-procurement inputs, no method beat the six-month mean on pesos (32.7% error on routine
+   sales). Peso error comes from order size: value per receipt nearly tripled in 2024–2026 while the number of receipts
+   rose 19%. The number of routine delivery receipts is forecast with 14.0% monthly and 10.0% quarterly error and almost
+   no bias, the lowest error in the study and within the original 10–15% target, although for order activity rather
+   than sales value. Every model's error roughly halved when
+   moved from pesos to receipts, yet none beat the simple averages there either. MedShield therefore forecasts order
+   activity, plans pesos as an 80% quarterly range (72.7% coverage), and treats large orders as readiness (decision 031).
+4. **Stock policy (SO4).** No stock policy beat the single 95% policy on service, stock and expiry together. The
+   objective is met as a decision tool: each extra point of service above the single policy cost about ₱1.8M–₱4.7M of
+   average stock in the replays, so the planner chooses the service level that fits cash and shelf-life limits.
+5. **Decision support (SO5).** The dashboard reads only governed warehouse data through a gateway that fails closed,
+   shows each figure with its test status, and keeps forecasts, scenarios and approvals distinct.
+
+Disease and weather data did not improve any forecast. Rainfall and temperature precede disease, but disease did not move
+MedShield's sales, so these data inform the risk calendar and readiness rather than order quantities (decision 017).
+
+## Abstract (draft)
+
+Pharmaceutical distributors that serve hospitals and government buyers face demand driven by a few large institutional
+orders as well as by seasonal disease. This study built MedShield, a decision-support system for a Southern Luzon
+distributor, from 2017–2026 recorded sales, DOH disease surveillance, PAGASA and NASA POWER weather data and PhilGEPS
+procurement records, following CRISP-DM. Every confirmatory test was pre-registered and scored once on January 2024 to
+September 2026. No forecasting method, including Prophet, ARIMA, gradient boosting and global machine-learning models,
+with or without external factors, beat a six-month moving average on monthly sales value (32.7% weighted absolute
+percentage error). The error came from order size, not order count: forecasting the number of routine delivery receipts
+reduced the error to 14.0% monthly and 10.0% quarterly. The system therefore forecasts order activity, presents peso
+budgets as an 80% range, treats large orders as cash and delivery readiness, and lets planners choose a stock service
+level from its cost in stock held and expired. Disease and weather data informed a risk calendar but did not improve
+forecasts. For institutional distributors, choosing the forecast target matters more than model complexity.
 
 # References (Chapter 2 supplement)
 

@@ -36,8 +36,9 @@ pending = []
 for name, old, new in (('four_branch_framework.md', '4.8', '4.10'), ('o4_prescriptive_section.md', '4.9', '4.11')):
     if (D / name).exists() and (tracked(name) or '--with-untracked' in sys.argv): parts.append(renumber(read(name), old, new))
     elif (D / name).exists(): pending.append(name)
+parts.append(read('results_jobs_and_procedure.md'))  # 4.12-4.13 follow the renumbered 4.10-4.11
 if pending: parts.append('> **Sections not yet merged:** ' + ', '.join(f'`{p}`' for p in pending) + ' (parallel workstream, not yet committed). Rebuild after they are committed, or run with `--with-untracked`.\n')
-parts += [section(res, '# Chapter 5. Limitations'),
+parts += [section(res, '# Chapter 5. Limitations'), read('conclusions.md'),
           '# References (Chapter 2 supplement)\n', section(ch2, '## References', '## Sections 2.5.5 and 2.5.6').split('\n', 1)[1].strip() + '\n',
           '# Appendix A. Model and formula cross-reference\n', read('model_cross_reference.md').split('\n', 1)[1].strip() + '\n',
           '# Appendix B. Source verification notes\n', section(ch2, '## Sections 2.5.5 and 2.5.6')]

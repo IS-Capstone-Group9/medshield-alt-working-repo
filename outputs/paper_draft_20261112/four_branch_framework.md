@@ -23,6 +23,8 @@ inspected, so these results are not registered evidence.
 | Predictive | Conformal 80% intervals | Near miss, 72–79% coverage (exploratory) | Candidate for re-test |
 | Prescriptive | Safety stock at 95% | Passed (96.2% achieved) | Stock-buffer method check |
 | Prescriptive | Order-up-to level at 90–95% service | Calibrated at high targets only (exploratory) | Stock-level recommendation candidate |
+| Prescriptive | Segment stock policy vs single policy (with expiry) | Failed service rule (68.5% vs 87.0% fill); 61% less stock, less expiry | Single policy kept; expiry exposure 1.4–18.6% by shelf life |
+| Prescriptive | Routine-stock policy and XGBoost 95% buffer vs single policy | Both failed (76.1% served; XGBoost calibrated but +19% stock, 14.8% expired) | Stock–service–expiry trade-off table |
 
 ## 4.8.1 Descriptive
 
