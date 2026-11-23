@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Forecasting pipeline and Q4 2026 planning figures — 23 November 2026
+
+[`outputs/forecast_pipeline_20261123`](../outputs/forecast_pipeline_20261123/README.md) applies only rules that already passed, with no new model search. It reproduces the registered quarterly-range backtest before writing (routine 72.7% / 32.0%, total 72.7% / 35.8%). Figures from data through September 2026: October routine ₱7.45M (mean_6); Q4 routine ₱22.35M, 80% range ₱15.64M–₱38.69M; Q4 all sales ₱55.57M (₱26.65M–₱119.23M); large-order chance 66.7% a month, reserve ₱13.91M; October watchlist of 20 medicine families. Every figure carries its backtest bias (about −20% to −31%). No external factors, because all were tested without gain. Planning figures only; not approved forecasts. A byte-exact pre-028 catalog copy (`catalog_standardized_v2_pre028.csv`) lets five 21–22 November studies that pin the old catalog hash be rerun.
+
 ## Decision-grain study — 23 November 2026
 
 Pre-registered [study](../outputs/decision_grain_20261123/README.md) (`1f21449`) of the error at the grain of each planning decision (routine sales, test 2024Q1–2026Q3). Reference errors: company rolling 3-month total 27.8% (the lowest recorded for a company-level figure), company quarter 32.0%, company month 32.7%, region × quarter 33.8%, buyer type × quarter 42.1%, ingredient × quarter 78.2%. All four challengers selected on 2022–2023 failed. Bias stays about −20% at every grain: choosing the grain lowers random error but not the 2024–2026 level shift. Separate pandas code reproduces two key figures to four decimals.

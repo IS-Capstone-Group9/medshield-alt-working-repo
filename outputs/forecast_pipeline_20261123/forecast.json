@@ -1,0 +1,198 @@
+{
+ "generated_from": "pinned Gold v0 via approved sales view (decision 030), data through 2026-09",
+ "forecast_approved": false,
+ "1_preprocess": {
+  "months": 81,
+  "routine_php_2020_on": 284517337.68,
+  "large_php_2020_on": 229124850.74,
+  "large_share_pct": 44.6
+ },
+ "2_routine": {
+  "next_month": {
+   "month": "2026-10",
+   "forecast_php": 7448854.92,
+   "method": "mean_6",
+   "backtest_2024_2026": {
+    "wape_pct": 32.6732,
+    "bias_pct": -20.0268
+   }
+  },
+  "next_quarter": {
+   "quarter": "2026Q4",
+   "months": "2026-10..2026-12",
+   "forecast": 22346564.76,
+   "low": 15637011.36,
+   "high": 38693680.62,
+   "ratio_errors": 25,
+   "method": "3 x mean_6"
+  },
+  "backtest_quarter_2024Q1_2026Q3": {
+   "quarters": 11,
+   "coverage_pct": 72.7,
+   "wape_pct": 31.9637,
+   "bias_pct": -23.9959
+  }
+ },
+ "3_total_including_large": {
+  "next_quarter": {
+   "quarter": "2026Q4",
+   "months": "2026-10..2026-12",
+   "forecast": 55574249.73,
+   "low": 26650952.05,
+   "high": 119231485.56,
+   "ratio_errors": 25
+  },
+  "backtest_quarter_2024Q1_2026Q3": {
+   "quarters": 11,
+   "coverage_pct": 72.7,
+   "wape_pct": 35.8359,
+   "bias_pct": -30.6667
+  }
+ },
+ "4_large_orders": {
+  "chance_next_month_pct": 66.7,
+  "size_range_if_any_php": [
+   202428.0,
+   13914532.31
+  ],
+  "government_range_php": [
+   0.0,
+   6629989.74
+  ],
+  "cash_credit_reserve_p90_php": 13914532.31,
+  "months_with_large_order_last24": 21
+ },
+ "5_watchlist_2026_10": {
+  "rule": "P5 six-month activity, medicine families, top 20",
+  "eligible_families": 49,
+  "families": [
+   {
+    "rank": 1,
+    "family": "SPEEDA",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 1973333.33
+   },
+   {
+    "rank": 2,
+    "family": "SHARJVAX",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 1996333.33
+   },
+   {
+    "rank": 3,
+    "family": "BUPIRIGHT",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 112429.33
+   },
+   {
+    "rank": 4,
+    "family": "FERGLOBIN",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 3810.01
+   },
+   {
+    "rank": 5,
+    "family": "ENHAMOX",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 62973.53
+   },
+   {
+    "rank": 6,
+    "family": "AMBIDOL",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 81800.0
+   },
+   {
+    "rank": 7,
+    "family": "EPIX",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 107708.33
+   },
+   {
+    "rank": 8,
+    "family": "KZIDINE",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 35216.67
+   },
+   {
+    "rank": 9,
+    "family": "EMZART",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 34441.33
+   },
+   {
+    "rank": 10,
+    "family": "LAZICARE",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 61083.33
+   },
+   {
+    "rank": 11,
+    "family": "BENERVA PLUS",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 33826.0
+   },
+   {
+    "rank": 12,
+    "family": "PHYTOBAS",
+    "months_sold_of_last_6": 6,
+    "last_3_month_avg_php": 25020.0
+   },
+   {
+    "rank": 13,
+    "family": "RELAXSAPH",
+    "months_sold_of_last_6": 5,
+    "last_3_month_avg_php": 252093.33
+   },
+   {
+    "rank": 14,
+    "family": "ABHAY TOX",
+    "months_sold_of_last_6": 5,
+    "last_3_month_avg_php": 137150.27
+   },
+   {
+    "rank": 15,
+    "family": "CARDIMICA",
+    "months_sold_of_last_6": 5,
+    "last_3_month_avg_php": 131690.5
+   },
+   {
+    "rank": 16,
+    "family": "ANTIZOAL",
+    "months_sold_of_last_6": 5,
+    "last_3_month_avg_php": 179215.57
+   },
+   {
+    "rank": 17,
+    "family": "CORPILYN",
+    "months_sold_of_last_6": 5,
+    "last_3_month_avg_php": 31043.87
+   },
+   {
+    "rank": 18,
+    "family": "ZINACARE",
+    "months_sold_of_last_6": 4,
+    "last_3_month_avg_php": 446000.67
+   },
+   {
+    "rank": 19,
+    "family": "LOMOH",
+    "months_sold_of_last_6": 4,
+    "last_3_month_avg_php": 334773.32
+   },
+   {
+    "rank": 20,
+    "family": "OMCARE",
+    "months_sold_of_last_6": 4,
+    "last_3_month_avg_php": 64240.0
+   }
+  ],
+  "note": "Ranks likelihood of selling next month, not quantities. last_3_month_avg_php is recent level, not a forecast."
+ },
+ "6_bias": {
+  "routine_month_mean6_bias_pct": -20.0268,
+  "routine_quarter_bias_pct": -23.9959,
+  "total_quarter_bias_pct": -30.6667,
+  "reading": "Trailing averages ran low during 2024-2026 growth. If growth continues, actuals are more likely above the point forecast than below; the 80% range already reflects past errors."
+ }
+}
