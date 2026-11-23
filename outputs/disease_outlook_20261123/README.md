@@ -1,7 +1,16 @@
-# Disease & Weather Medicine Outlook — Step 2 protocol map v0 (DRAFT FOR CLINICAL REVIEW, 23 November 2026)
+# Disease & Weather Medicine Outlook — Step 2 protocol map v0.1 (SOURCE-CHECKED, NOT CLINICALLY REVIEWED, 23 November 2026)
 
-Decision 033. Built by [build_protocol_map.py](build_protocol_map.py) → [protocol_map_v0.csv](protocol_map_v0.csv)
-(SHA-256 `9ed6e69b706e…`). **Not clinically verified.** Shares and units are analyst-drafted (AI-assisted) assumption ranges
+Decision 033. Built by [build_protocol_map.py](build_protocol_map.py) → [protocol_map_v0_1.csv](protocol_map_v0_1.csv)
+(SHA-256 `cb47062178a9…`; v0 kept for history). **No clinical reviewer is available**, so each dose was checked against web
+copies of the cited guidelines instead; the `verification` column says CONFIRMED, PARTLY, NOT CONFIRMED or ASSUMPTION.
+
+**v0 → v0.1 corrections:** typhoid ceftriaxone 2–3 g once daily × 14 days = 28–42 one-gram vials (v0 had 14–28, from PSMID
+2017); leptospirosis penicillin G 1.5 MU every 6–8 h (21–28 vials) and its share raised, since it is the 2010 CPG first-line
+drug; leptospirosis ceftriaxone lowered (not in the 2010 CPG main table); dengue citation updated to WHO 2025 arboviral
+guidelines, which replace the 2012 handbook; typhoid source is the PSMID 2017 adult typhoid CPG. Durations for
+leptospirosis and fluid/ORS amounts remain assumptions.
+
+The remaining text below describes v0's design and still applies. Shares and units are analyst-drafted (AI-assisted) assumption ranges
 from the cited guidelines (decision 019); the reviewer must confirm each citation's edition and section, and the numbers.
 
 ## How it is used
