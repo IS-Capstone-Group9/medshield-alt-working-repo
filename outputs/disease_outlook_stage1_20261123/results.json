@@ -1,0 +1,299 @@
+{
+ "rules_sha256": "38f78f2f05e4af0e6c544dcb891b2203396f04a6f64119b4ef6034b4f1d84c41",
+ "inputs_sha256": {
+  "rsi.csv": "3ca9e443138e0bcfe660e51e9dd7fcfcd50f5a13e7a1485ec7bd5ea75db23384",
+  "doh_cases.csv": "589825384b2a63998c25c27d87dbe8db62132bcb4b0aa2e5da179d91aa8f260c",
+  "population.csv": "793ffed3475dd370d5f2a89eebce4f13be832dfc9bc2b7bbd9e5bd1f03d5529b"
+ },
+ "target_window": "2024-01..2025-12",
+ "results": [
+  {
+   "disease": "Dengue",
+   "horizon": 1,
+   "role": "PRIMARY",
+   "wape": {
+    "W": 0.2752,
+    "N": 0.286,
+    "B1": 0.7188,
+    "B2": 0.4721
+   },
+   "wape_by_year": {
+    "2024": {
+     "W": 0.2966,
+     "N": 0.3141,
+     "B1": 0.6472,
+     "B2": 0.5122
+    },
+    "2025": {
+     "W": 0.2527,
+     "N": 0.2564,
+     "B1": 0.7945,
+     "B2": 0.4297
+    }
+   },
+   "sign_test": {
+    "W_better": 88,
+    "N_better": 80,
+    "p": 0.2946
+   },
+   "coverage80": {
+    "W": 0.833,
+    "N": 0.857
+   },
+   "wape_by_province": {
+    "PH-PROVINCE-BATANGAS": 0.274,
+    "PH-PROVINCE-CAMARINES-NORTE": 0.41,
+    "PH-PROVINCE-CAMARINES-SUR": 0.358,
+    "PH-PROVINCE-CAVITE": 0.288,
+    "PH-PROVINCE-LAGUNA": 0.253,
+    "PH-PROVINCE-MARINDUQUE": 0.468,
+    "PH-PROVINCE-QUEZON": 0.239
+   },
+   "a": true,
+   "b": true,
+   "c": false,
+   "verdict": "CASE_FORECAST_WITHOUT_WEATHER_SKILL",
+   "actual_cases": 72000
+  },
+  {
+   "disease": "Dengue",
+   "horizon": 2,
+   "role": "SECONDARY",
+   "wape": {
+    "W": 0.4815,
+    "N": 0.4762,
+    "B1": 0.7188,
+    "B2": 0.4721
+   },
+   "wape_by_year": {
+    "2024": {
+     "W": 0.4897,
+     "N": 0.5146,
+     "B1": 0.6472,
+     "B2": 0.5122
+    },
+    "2025": {
+     "W": 0.4727,
+     "N": 0.4356,
+     "B1": 0.7945,
+     "B2": 0.4297
+    }
+   },
+   "sign_test": {
+    "W_better": 85,
+    "N_better": 83,
+    "p": 0.4693
+   },
+   "coverage80": {
+    "W": 0.81,
+    "N": 0.839
+   },
+   "wape_by_province": {
+    "PH-PROVINCE-BATANGAS": 0.501,
+    "PH-PROVINCE-CAMARINES-NORTE": 0.571,
+    "PH-PROVINCE-CAMARINES-SUR": 0.49,
+    "PH-PROVINCE-CAVITE": 0.509,
+    "PH-PROVINCE-LAGUNA": 0.464,
+    "PH-PROVINCE-MARINDUQUE": 0.73,
+    "PH-PROVINCE-QUEZON": 0.389
+   },
+   "a": false,
+   "b": false,
+   "c": false,
+   "verdict": "REPORTED_FAIL",
+   "actual_cases": 72000
+  },
+  {
+   "disease": "Leptospirosis",
+   "horizon": 1,
+   "role": "PRIMARY",
+   "wape": {
+    "W": 0.6716,
+    "N": 0.6633,
+    "B1": 0.7303,
+    "B2": 0.7142
+   },
+   "wape_by_year": {
+    "2024": {
+     "W": 0.5557,
+     "N": 0.4875,
+     "B1": 0.7244,
+     "B2": 0.6642
+    },
+    "2025": {
+     "W": 0.7596,
+     "N": 0.7966,
+     "B1": 0.7349,
+     "B2": 0.7522
+    }
+   },
+   "sign_test": {
+    "W_better": 83,
+    "N_better": 85,
+    "p": 0.5915
+   },
+   "coverage80": {
+    "W": 0.821,
+    "N": 0.81
+   },
+   "wape_by_province": {
+    "PH-PROVINCE-BATANGAS": 0.742,
+    "PH-PROVINCE-CAMARINES-NORTE": 0.688,
+    "PH-PROVINCE-CAMARINES-SUR": 0.617,
+    "PH-PROVINCE-CAVITE": 0.694,
+    "PH-PROVINCE-LAGUNA": 0.617,
+    "PH-PROVINCE-MARINDUQUE": 0.792,
+    "PH-PROVINCE-QUEZON": 0.657
+   },
+   "a": true,
+   "b": false,
+   "c": false,
+   "verdict": "FAIL",
+   "actual_cases": 1539
+  },
+  {
+   "disease": "Leptospirosis",
+   "horizon": 2,
+   "role": "SECONDARY",
+   "wape": {
+    "W": 0.7912,
+    "N": 0.7894,
+    "B1": 0.7303,
+    "B2": 0.7142
+   },
+   "wape_by_year": {
+    "2024": {
+     "W": 0.6269,
+     "N": 0.6112,
+     "B1": 0.7244,
+     "B2": 0.6642
+    },
+    "2025": {
+     "W": 0.9158,
+     "N": 0.9247,
+     "B1": 0.7349,
+     "B2": 0.7522
+    }
+   },
+   "sign_test": {
+    "W_better": 76,
+    "N_better": 92,
+    "p": 0.9052
+   },
+   "coverage80": {
+    "W": 0.744,
+    "N": 0.768
+   },
+   "wape_by_province": {
+    "PH-PROVINCE-BATANGAS": 0.758,
+    "PH-PROVINCE-CAMARINES-NORTE": 0.799,
+    "PH-PROVINCE-CAMARINES-SUR": 0.659,
+    "PH-PROVINCE-CAVITE": 0.925,
+    "PH-PROVINCE-LAGUNA": 0.72,
+    "PH-PROVINCE-MARINDUQUE": 0.886,
+    "PH-PROVINCE-QUEZON": 0.578
+   },
+   "a": false,
+   "b": false,
+   "c": false,
+   "verdict": "REPORTED_FAIL",
+   "actual_cases": 1539
+  },
+  {
+   "disease": "Typhoid Fever",
+   "horizon": 1,
+   "role": "SECONDARY",
+   "wape": {
+    "W": 0.4844,
+    "N": 0.4701,
+    "B1": 1.0874,
+    "B2": 0.7776
+   },
+   "wape_by_year": {
+    "2024": {
+     "W": 0.4301,
+     "N": 0.4074,
+     "B1": 1.042,
+     "B2": 0.5966
+    },
+    "2025": {
+     "W": 0.5594,
+     "N": 0.5567,
+     "B1": 1.1502,
+     "B2": 1.0275
+    }
+   },
+   "sign_test": {
+    "W_better": 81,
+    "N_better": 87,
+    "p": 0.7054
+   },
+   "coverage80": {
+    "W": 0.905,
+    "N": 0.905
+   },
+   "wape_by_province": {
+    "PH-PROVINCE-BATANGAS": 0.379,
+    "PH-PROVINCE-CAMARINES-NORTE": 0.66,
+    "PH-PROVINCE-CAMARINES-SUR": 0.359,
+    "PH-PROVINCE-CAVITE": 0.381,
+    "PH-PROVINCE-LAGUNA": 0.567,
+    "PH-PROVINCE-MARINDUQUE": 0.937,
+    "PH-PROVINCE-QUEZON": 0.536
+   },
+   "a": true,
+   "b": true,
+   "c": false,
+   "verdict": "REPORTED_CASE_FORECAST_WITHOUT_WEATHER_SKILL",
+   "actual_cases": 1521
+  },
+  {
+   "disease": "Typhoid Fever",
+   "horizon": 2,
+   "role": "SECONDARY",
+   "wape": {
+    "W": 0.6305,
+    "N": 0.5928,
+    "B1": 1.0874,
+    "B2": 0.7776
+   },
+   "wape_by_year": {
+    "2024": {
+     "W": 0.596,
+     "N": 0.5241,
+     "B1": 1.042,
+     "B2": 0.5966
+    },
+    "2025": {
+     "W": 0.6781,
+     "N": 0.6875,
+     "B1": 1.1502,
+     "B2": 1.0275
+    }
+   },
+   "sign_test": {
+    "W_better": 84,
+    "N_better": 84,
+    "p": 0.5307
+   },
+   "coverage80": {
+    "W": 0.845,
+    "N": 0.857
+   },
+   "wape_by_province": {
+    "PH-PROVINCE-BATANGAS": 0.499,
+    "PH-PROVINCE-CAMARINES-NORTE": 0.756,
+    "PH-PROVINCE-CAMARINES-SUR": 0.392,
+    "PH-PROVINCE-CAVITE": 0.526,
+    "PH-PROVINCE-LAGUNA": 0.888,
+    "PH-PROVINCE-MARINDUQUE": 0.968,
+    "PH-PROVINCE-QUEZON": 0.557
+   },
+   "a": true,
+   "b": true,
+   "c": false,
+   "verdict": "REPORTED_CASE_FORECAST_WITHOUT_WEATHER_SKILL",
+   "actual_cases": 1521
+  }
+ ]
+}
