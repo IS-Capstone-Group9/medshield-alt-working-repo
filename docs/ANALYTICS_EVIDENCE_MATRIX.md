@@ -61,11 +61,7 @@ Historical receipts retain their original source identities and tested scope.
 
 ## SO1 — Recorded sales analysis
 
-Proposed objective. To analyze MedShield’s recorded sales performance from
-2017 to September 2026 using financial summaries, matched-period year-over-year
-comparisons, and STL decomposition where sufficient historical data are
-available, to identify sales trends, seasonal patterns, and differences across
-supported delivery areas through the Sales Diagnostic module.
+Proposed objective (revised 23 November 2026, pending adviser approval). To describe MedShield's recorded sales from 2017 to September 2026 by period, delivery area and season, separating routine sales from large orders and order count from order size, through the Sales Diagnostic module.
 
 Primary layers are descriptive and diagnostic.
 
@@ -79,11 +75,7 @@ Primary layers are descriptive and diagnostic.
 
 ## SO2 — Product and area commercial review
 
-Proposed objective. To identify products and delivery areas that warrant
-commercial review using recorded sales, revenue contribution, matched-period
-growth, Pareto analysis, and descriptive ABC classification, supported by a
-comparative evaluation of baseline and XGBoost ABC classifiers through the
-Product and Area Prioritization modules.
+Proposed objective (revised 23 November 2026, pending adviser approval). To identify products and delivery areas that warrant commercial review, and to test whether an XGBoost classifier outperforms simple baselines, through the Product and Area Prioritization modules.
 
 Primary layers are descriptive and predictive, with diagnostic comparisons.
 
@@ -97,11 +89,7 @@ Primary layers are descriptive and predictive, with diagnostic comparisons.
 
 ## SO3 — Forecast evaluation
 
-Proposed objective. To evaluate the forecasting performance of baseline and
-selected statistical and machine-learning models on supported sales series and
-a documented product-unit pilot using time-ordered historical evaluation, error
-metrics, and external variables where valid data are available, and to present
-the results and limitations through the Forecast Modeling module.
+Proposed objective (revised 23 November 2026, pending adviser approval). To evaluate whether statistical and machine-learning forecasts outperform a six-month moving average on held-out months for sales and delivery activity, reporting forecast error and ranges, and to use disease and weather data for seasonal preparedness only, through the Forecast Modeling module.
 
 Primary layer is predictive. Reported error and bias also support diagnosis.
 
@@ -115,11 +103,7 @@ Primary layer is predictive. Reported error and bias also support diagnosis.
 
 ## SO4 — Procurement planning scenarios
 
-Proposed objective. To develop and evaluate procurement planning scenarios
-using explicitly entered inventory, demand, cost, lead-time, and expiry
-assumptions through EOQ, ROP, weighted integer-pack allocation, and dated
-supply-feasibility checks, to compare budget use, demand coverage, and potential
-expiry exposure through the Prescriptive Planning module.
+Proposed objective (revised 23 November 2026, pending adviser approval). To compare procurement scenarios on budget use, demand coverage and expiry exposure from entered assumptions, and to provide history-based readiness ranges for large orders, through the Prescriptive Planning module.
 
 Primary layer is prescriptive.
 
@@ -133,11 +117,7 @@ Primary layer is prescriptive.
 
 ## SO5 — Integrated decision-support dashboard
 
-Proposed objective. To integrate sales diagnostics, product prioritization,
-area prioritization, forecast evaluation, and prescriptive planning into a
-decision-support dashboard that provides filters, source provenance,
-data-availability notices, exportable results, and evidence-based review
-recommendations to support MedShield’s sales and inventory planning.
+Proposed objective (revised 23 November 2026, pending adviser approval). To integrate these analyses into a decision-support dashboard with filters, source provenance, data-availability notices, exports and evidence-based review recommendations to support MedShield's sales and inventory planning.
 
 All four analytics layers use this delivery boundary.
 

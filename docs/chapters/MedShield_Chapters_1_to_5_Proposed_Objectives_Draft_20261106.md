@@ -23,12 +23,12 @@ MedShield maintains historical sales records that can support review of financia
 ### 1.3.1 General Objective
 To develop and evaluate a decision-support dashboard for MedShield that integrates recorded-sales diagnostics, product and delivery-area prioritization, historical forecast-performance evaluation, and explicitly assumed procurement planning scenarios to support evidence-based sales and inventory-planning review.
 
-### 1.3.2 Specific Objectives (proposed)
-1. **SO1.** To analyze MedShield's recorded sales performance from 2017 to September 2026 using financial summaries, matched-period year-over-year comparisons, and STL decomposition where sufficient historical data are available, to identify sales trends, seasonal patterns, and differences across supported delivery areas through the Sales Diagnostic module.
-2. **SO2.** To identify products and delivery areas that warrant commercial review using recorded sales, revenue contribution, matched-period growth, Pareto analysis, and descriptive ABC classification, supported by a comparative evaluation of baseline and XGBoost ABC classifiers through the Product and Area Prioritization modules.
-3. **SO3.** To evaluate the forecasting performance of baseline and selected statistical and machine-learning models on supported sales series and a documented product-unit pilot using time-ordered historical evaluation, error metrics, and external variables where valid data are available; to use disease and weather data to inform seasonal preparedness; and to present the results and limitations through the Forecast Modeling and Prescriptive Planning modules.
-4. **SO4.** To develop and evaluate procurement planning scenarios using explicitly entered inventory, demand, cost, lead-time, and expiry assumptions through EOQ, ROP, weighted integer-pack allocation, and dated supply-feasibility checks, to compare budget use, demand coverage, and potential expiry exposure through the Prescriptive Planning module.
-5. **SO5.** To integrate sales diagnostics, product prioritization, area prioritization, forecast evaluation, and prescriptive planning into a decision-support dashboard that provides filters, source provenance, data-availability notices, exportable results, and evidence-based review recommendations to support MedShield's sales and inventory planning.
+### 1.3.2 Specific Objectives (proposed; revised 23 November 2026, pending adviser approval)
+1. **SO1.** To describe MedShield's recorded sales from 2017 to September 2026 by period, delivery area and season, separating routine sales from large orders and order count from order size, through the Sales Diagnostic module.
+2. **SO2.** To identify products and delivery areas that warrant commercial review, and to test whether an XGBoost classifier outperforms simple baselines, through the Product and Area Prioritization modules.
+3. **SO3.** To evaluate whether statistical and machine-learning forecasts outperform a six-month moving average on held-out months for sales and delivery activity, reporting forecast error and ranges, and to use disease and weather data for seasonal preparedness only, through the Forecast Modeling module.
+4. **SO4.** To compare procurement scenarios on budget use, demand coverage and expiry exposure from entered assumptions, and to provide history-based readiness ranges for large orders, through the Prescriptive Planning module.
+5. **SO5.** To integrate these analyses into a decision-support dashboard with filters, source provenance, data-availability notices, exports and evidence-based review recommendations to support MedShield's sales and inventory planning.
 
 **Table 1.1. Change from the original objectives.**
 

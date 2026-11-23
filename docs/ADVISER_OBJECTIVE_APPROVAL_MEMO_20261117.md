@@ -29,6 +29,20 @@ allowed:
 The revised objectives keep the four analytics layers (descriptive, diagnostic, predictive, prescriptive) and the
 integrated dashboard. They change targets the data cannot support into evaluations it can.
 
+## Revision, 23 November 2026 (supersedes the wording below; approval still pending)
+
+The objectives were shortened to one action and outcome each, with methods moved to the methodology chapter. They now
+name what the later studies answered: routine sales vs large orders (SO1), XGBoost against baselines for more than ABC
+classes (SO2), delivery activity and forecast ranges (SO3), and history-based readiness ranges (SO4).
+
+1. **SO1.** To describe MedShield's recorded sales from 2017 to September 2026 by period, delivery area and season, separating routine sales from large orders and order count from order size, through the Sales Diagnostic module.
+2. **SO2.** To identify products and delivery areas that warrant commercial review, and to test whether an XGBoost classifier outperforms simple baselines, through the Product and Area Prioritization modules.
+3. **SO3.** To evaluate whether statistical and machine-learning forecasts outperform a six-month moving average on held-out months for sales and delivery activity, reporting forecast error and ranges, and to use disease and weather data for seasonal preparedness only, through the Forecast Modeling module.
+4. **SO4.** To compare procurement scenarios on budget use, demand coverage and expiry exposure from entered assumptions, and to provide history-based readiness ranges for large orders, through the Prescriptive Planning module.
+5. **SO5.** To integrate these analyses into a decision-support dashboard with filters, source provenance, data-availability notices, exports and evidence-based review recommendations to support MedShield's sales and inventory planning.
+
+The 17 November wording is kept below for the record.
+
 ## Revised specific objectives
 
 1. **SO1.** To analyze MedShield's recorded sales performance from 2017 to September 2026 using financial summaries,
