@@ -2,8 +2,8 @@
 
 This table is for Chapter 4. Objective wording comes from the
 [proposed-objectives draft](chapters/MedShield_Chapters_1_to_5_Proposed_Objectives_Draft_20261106.md), locked by the
-researcher on 17 November 2026 (decision 018). Adviser approval is **pending**
-([approval memo](ADVISER_OBJECTIVE_APPROVAL_MEMO_20261117.md)). Original-objective clause scores (12.5/33) are unchanged by this table. The status values
+researcher on 17 November 2026 (decision 018) and **approved by the adviser on 23 November 2026** (decision 034;
+[approval memo](ADVISER_OBJECTIVE_APPROVAL_MEMO_20261117.md)). Original-objective clause scores (12.5/33) are unchanged by this table. The status values
 are:
 
 - **Met**: the method was implemented and evaluated, and the result is reported against its rule.
@@ -77,7 +77,7 @@ recorded quantity (SPEEDA), which shows inconsistent units. This is a limitation
 
 ## Remaining gaps to close before the defense
 
-1. **Adviser approval** of SO1–SO5 wording (amendment memo).
+1. ~~Adviser approval of SO1–SO5 wording~~: approved 23 November 2026 (decision 034).
 2. **Client walkthrough and survey responses** (SO5 acceptance).
 3. ~~Client operating inputs~~: confirmed unavailable (decision 019). SO4 uses recorded costs plus cited assumption ranges; units stay in pesos.
 4. **Hosted staging deployment** and one actual screen-reader check.

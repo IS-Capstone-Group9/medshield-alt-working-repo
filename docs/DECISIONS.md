@@ -478,3 +478,14 @@ MedShield's sales: every sales-linked test failed (decision 017; latest, the sea
 - **Wording:** "expected medicine need in the territory", "disease-informed outlook". Never "sales forecast" or
   "predicted sales". Authorizes no purchase. Decision 017 is unchanged: weather and disease remain outside sales forecasts.
 - Fits SO3 (decision 018). Adviser to be informed.
+
+## 034. Adviser approved objectives SO1–SO5
+
+**Decision (23 November 2026, adviser; recorded by Adrian):** the adviser approved SO1–SO5, closing the approval left
+pending in decision 018. The approved wording is taken to be the latest revision (23 November 2026) in
+[ANALYTICS_EVIDENCE_MATRIX.md](ANALYTICS_EVIDENCE_MATRIX.md); correct this entry if the adviser approved the 17 November
+chapters draft instead.
+
+**Consequence:** SO1–SO5 are the approved scope for Chapter 4 and the defense, reported in
+[OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md). The Disease & Weather Medicine Outlook (decision 033)
+reports under SO3. Original-objective clause scores (12.5/33) remain the historical record of the original objectives.
