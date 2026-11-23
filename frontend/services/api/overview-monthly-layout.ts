@@ -304,7 +304,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     const months = data.months ?? [], first = months[0]?.period, last = months.at(-1)?.period
     const s = $('#ovmFilterSummary'); if (s) s.textContent = `${first && last ? span(first, last) : 'Selected period'} · ${yearly() ? 'Yearly' : 'Monthly'} · ${data.sector === 'All' || !data.sector ? 'All sectors' : data.sector}`
     const status = $('#ovmStatus')
-    if (status) status.innerHTML = `<span>${text('#overviewScopeSummary').includes('Contracts only') ? 'Contracts only' : 'Contracts excluded'}</span><span class="ovm-chip ${data.approved ? 'ok' : ''}">${data.approved ? 'Sales approved' : 'Candidate data · Approval pending'}</span>`
+    if (status) status.innerHTML = `<span class="ovm-chip ${data.approved ? 'ok' : ''}">${data.approved ? 'Sales approved' : 'Candidate data · Approval pending'}</span>`
   }
   const ensureHeader = () => {
     const header = $('#overviewPageHeader'); if (!header) return false

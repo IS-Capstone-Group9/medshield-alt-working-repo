@@ -72,7 +72,7 @@ export function installCurrentResearchPanel(root:HTMLElement,options:{rolling?:b
     if(!stagesFor(data).includes(stage.value as Stage))stage.value=stagesFor(data)[0]
     const itemized=data.scope.contracts_excluded===true
     el('currentResearchTitle').textContent=rolling?'Monthly-refresh forecast research · Unpublished':itemized?'Itemized sales forecast research · Unpublished':'Current-source financial research · Unpublished'
-    el('currentResearchNotice').textContent=rolling?'Monthly refits · '+lead.value+' month(s) ahead · Contracts excluded · All buyers. Independent of Analysis filters. Substantial errors and underprediction remain; no operational activation.':itemized?'Contracts excluded · All buyers · Independent of Analysis filters. Errors are substantial; this reference is not approved for operational forecasting. No future projections were generated.':'Research only. Publication and operational activation are not approved.'
+    el('currentResearchNotice').textContent=rolling?'Monthly refits · '+lead.value+' month(s) ahead · All buyers. Independent of Analysis filters. Substantial errors and underprediction remain; no operational activation.':itemized?'Contracts excluded · All buyers · Independent of Analysis filters. Errors are substantial; this reference is not approved for operational forecasting. No future projections were generated.':'Research only. Publication and operational activation are not approved.'
     if(stage.value==='future')model.value=data.selection.model_id
     model.disabled=stage.value==='future'
     const rows=visible(),future=stage.value==='future',score=!future?data.comparisons.find(c=>c.model_id===model.value)![stage.value as Exclude<Stage,'future'>]:null

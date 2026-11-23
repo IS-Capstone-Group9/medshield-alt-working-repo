@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Sales approved; contract wording removed; sales views — 23 November 2026
+
+[Decision 030](DECISIONS.md#030-recorded-sales-approved-as-the-dashboards-sales-data-contract-wording-removed): pinned Gold v0 (40,171 lines, Jan 2017–Sep 2026, ₱638,015,351.53) is approved as the dashboard's sales data through a gateway record bound to its dataset and receipt. The live dashboard shows "Sales approved" and the scope line "All buyers · Jan 2017–Sep 2026", with no "contracts excluded" text (checked signed in). Databricks views `sales_v1`, `sales_area_v1` and `sales_generic_v1` match their sources exactly. Checks: backend approval and scope tests 15/15; frontend typecheck and lint clean; affected Playwright specs: the wording checks pass; 13 Overview, Products and UI-structure failures come from `main`'s newer Overview and Products changes (for example the heading is now "Sales overview"), not from this change.
+
 ## Area Prioritization tabs and simpler wording - 22 November 2026
 
 Readability follow-up: tabs use a white strip with a navy selected state and blue keyboard focus; the coverage notice is pale blue. The summary header shares a row with filters on wide screens. Ranking and follow-ups have bordered sections at matching heights, with ranking bars distributed through the available space; Details is a separate bounded row. Phone/desktop state, exports and two-area boundaries are covered. Historical compact-layout evidence remains in the [follow-up turn record](../outputs/area_tabs_20261122/compact-boundaries-turn.md).

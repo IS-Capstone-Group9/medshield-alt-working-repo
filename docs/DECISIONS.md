@@ -402,3 +402,23 @@ confirmation replaces the estimate for that product. The warehouse `reference_ge
 **Consequence:** no figure changes, because these lines were already withheld. Government sales in 2023–2025 itemized views
 are slightly understated and add to the 2024–2025 coverage gap; this is a paper limitation. A unit-of-measure master
 remains a Chapter 5 recommendation.
+
+## 030. Recorded sales approved as the dashboard's sales data; contract wording removed
+
+**Decision (23 November 2026, Adrian):** pinned Gold v0 is approved as the sales data shown on the dashboard: 40,171
+recorded sales lines, January 2017 to September 2026, eligible net ₱638,015,351.53, dataset `e87cae21…`, receipt
+`d69414d3…`. NDA contract lines (decision 026) and lines without a product (decision 029) are excluded at source.
+
+- The approval is a separate record (`backend/src/salesApproval.ts`) that the gateway attaches only when the pinned
+  dataset and receipt match. The Gold rows keep their recorded approval flags, because they are hash-bound evidence.
+- It covers recorded sales only. Forecasts, stock rules, billing units and geographic or product mappings keep their own
+  status.
+- Because contracts no longer exist in the system, "Contracts excluded" and "Itemized sales" wording is removed from the
+  dashboard. One scope note stays in Help ("Sales scope"), in CSV provenance columns and in the paper's limitations.
+- Databricks: clearly named views `medshield_warehouse.sales_v1`, `sales_area_v1` and `sales_generic_v1` point at the
+  pinned objects ([receipt](../outputs/sales_views_20261123/receipt.json): each matches its source at 40,171 rows and
+  ₱638,015,351.53; the pinned table's history is unchanged). Physical table names are not changed.
+
+**Consequence:** the Overview, Sales Diagnostics, Products and Data Source pages show "Sales approved" instead of
+"Candidate data · Approval pending". Most analysis uses 2020–2026 (2017–2019 are the earlier files). Approval does not
+change any number.

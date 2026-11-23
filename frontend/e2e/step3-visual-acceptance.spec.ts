@@ -3,21 +3,18 @@ import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { signInToReadyDashboard } from './helpers/dashboard'
 
-test('Fixed sales-scope label fits without overflow at every viewport (decision 026: no scope selector)', async ({ page }, info) => {
+test('No scope selector or contract badge, and no page overflow at every viewport (decisions 026 and 030)', async ({ page }, info) => {
   test.setTimeout(150000)
   await signInToReadyDashboard(page)
   const records: unknown[] = []
   await expect(page.locator('#salesScopeSelect')).toHaveCount(0)
   for (const width of [1440, 824, 390, 320]) {
     await page.setViewportSize({ width, height: 900 })
-    const badge = page.locator('#salesScopeContext .financial-scope-badge')
-    await expect(badge).toHaveText('Itemized sales — contracts excluded')
-    const geometry = await badge.evaluate(node => ({ width: innerWidth, badge: node.getBoundingClientRect().toJSON(),
-      lineHeight: parseFloat(getComputedStyle(node).lineHeight) || 20, documentWidth: document.documentElement.scrollWidth }))
+    await expect(page.locator('#salesScopeContext .financial-scope-badge')).toHaveCount(0)
+    const geometry = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }))
     records.push(geometry)
     await writeFile(info.outputPath('geometry.json'), JSON.stringify(records, null, 2))
     await page.screenshot({ path: info.outputPath(`overview-${width}.png`) })
-    expect.soft(geometry.badge.height, `label fits at ${width}px`).toBeLessThanOrEqual(2 * geometry.lineHeight + 8)
     expect.soft(geometry.documentWidth).toBeLessThanOrEqual(width + 1)
   }
 })

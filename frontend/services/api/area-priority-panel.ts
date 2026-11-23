@@ -33,7 +33,7 @@ export function installAreaPriorityPanel(root:HTMLElement){
     <figure id="areaReviewRanking" class="area-ranking" data-summary-keep aria-label="Confirmed area sales ranking"><figcaption class="sr-only">Recorded sales by confirmed delivery area</figcaption><ol id="areaReviewBars"></ol><p id="areaReviewRankNote"></p></figure></section>
     <section aria-labelledby="areaReviewActionsHeading"><h3 id="areaReviewActionsHeading">Suggested follow-ups</h3><div id="areaReviewActions" class="area-review-actions"></div><p class="area-action-note">Sales review only. Check stock before any purchase commitment.</p></section></div>
     <details id="confirmedAreaReviewDetails" class="summary-layout-details"><summary>Details</summary>
-    <p>Original itemized sales · Contracts excluded · All buyers and products. Only confirmed delivery labels are ranked.</p>
+    <p>Recorded sales · All buyers and products. Only confirmed delivery labels are ranked.</p>
     <p id="areaReviewSourceStatus"></p><p id="areaReviewAllocation"></p>
     <p>Share linked to a confirmed area: <span id="areaReviewShare">Unavailable</span></p>
     <div class="area-review-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Confirmed delivery area ranking"><table id="areaReviewTable" class="product-table"></table></div>

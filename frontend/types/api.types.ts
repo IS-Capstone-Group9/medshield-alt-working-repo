@@ -74,7 +74,7 @@ export type ModelEvaluation = {
 export type DashboardDataStatus = {
   release?: { dataset_id: string; fact_delta_version: number; policy_version: string; publication_status: string
     financial_scope?: {id:string;label:string;contracts_excluded:boolean;unreconciled:boolean;note:string;source_tables:string[];delta_version:number}
-    original_itemized?: {batch_id:string;dataset_id:string;source_table:string;delta_version:number;receipt_sha256:string;source_keys_sha256:string;note:string;scope:string;contracts_excluded:boolean;complete_company_sales:boolean;financial_release_approved:boolean;unit_approval:boolean;forecast_approval:boolean}
+    original_itemized?: {batch_id:string;dataset_id:string;source_table:string;delta_version:number;receipt_sha256:string;source_keys_sha256:string;note:string;scope:string;contracts_excluded:boolean;complete_company_sales:boolean;financial_release_approved:boolean;unit_approval:boolean;forecast_approval:boolean;sales_approval?:{decision:string;approved_by:string;approved_on:string;dataset_id:string;receipt_sha256:string;covers:string;excludes:string}}
     analytical_integrity?: { policy: string; scope: 'itemized_product_sales'; id: string; removed_rows: number; kept_rows: number; source_rows: number }
     financial_publication?: { status: 'approved'; scope: string; publication_id: string; manifest_sha256: string; serving_table: string; decision_date: string }
   }

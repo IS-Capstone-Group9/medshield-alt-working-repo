@@ -177,15 +177,19 @@ export function updateDashboardProvenance(
   const scope=status.release?.financial_scope
   const original=status.release?.original_itemized
   root.dataset.analyticalScope = scope?.id && scope.id!=='itemized' ? scope.id : original || truth ? 'itemized_product_sales' : 'legacy'
-  const financialApproved = !original && status.source === 'databricks' && status.mode === 'live' && financial?.status === 'approved'
+  const legacyApproved = !original && status.source === 'databricks' && status.mode === 'live' && financial?.status === 'approved'
     && financial.scope === 'descriptive_company_financial_history_and_source_label_commercial_reporting'
+  // Decision 030: the gateway attaches the sales approval only for the pinned dataset and receipt.
+  const salesApproval = original?.sales_approval?.decision === '030' && original.sales_approval.dataset_id === status.release?.dataset_id ? original.sales_approval : undefined
+  const financialApproved = legacyApproved || !!salesApproval
   const review = root.querySelector<HTMLElement>('#sourcePageReview')
   if (review) {
     const values = {
       sourceLatestPeriod: latestRecordedPeriod ?? 'Unavailable',
       sourceTechnicalReview: original?.receipt_sha256 ? 'Pinned itemized source reconciled to its receipt' : 'No reconciliation receipt shown for this source',
       sourceCompleteness: original?.complete_company_sales === true ? 'Complete company sales recorded in source evidence' : 'Source-owner completeness unverified',
-      sourcePublicationReview: financialApproved || original?.financial_release_approved === true
+      sourcePublicationReview: salesApproval ? `Sales approved (decision ${salesApproval.decision}, ${salesApproval.approved_on})`
+        : financialApproved || original?.financial_release_approved === true
         ? 'Approved for the stated financial scope'
         : status.release ? 'Approval not established for this release' : 'Unavailable',
     }
@@ -197,9 +201,9 @@ export function updateDashboardProvenance(
   }
   root.dataset.financialPublication = financialApproved ? 'approved' : 'candidate'
   const financialLabel = root.querySelector<HTMLElement>('[data-financial-status]')
-  if (financialLabel) financialLabel.textContent = original ? 'Financial scope · '+(scope?.label??'Itemized sales — contracts excluded') : truth ? 'Sales · Original itemized records' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'
+  if (financialLabel) financialLabel.textContent = salesApproval ? 'Sales · Approved' : original ? 'Sales · Candidate' : truth ? 'Sales · Original itemized records' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'
   const publicationLimits = root.querySelector<HTMLElement>('[data-publication-limits]')
-  if (publicationLimits) publicationLimits.textContent = original ? (scope?.note??'Original Gold itemized financial candidates; contracts excluded.')+' Financial publication, units, mappings and models retain independent review. Product and area analyses remain itemized-only.' : truth
+  if (publicationLimits) publicationLimits.textContent = original ? (scope?.note??'Recorded sales.')+(salesApproval ? ' Sales approved (decision 030); forecasts, stock rules, units and mappings keep their own review status.' : ' Financial publication, units, mappings and models retain independent review.') : truth
     ? 'Itemized product sales only. Contracts without product details and unmatched replacement rows are excluded. These are not complete company totals. Earlier stored research remains unavailable until correction-bound results are published. Current monthly STL uses this corrected population. Product units and planning inputs retain their separate review requirements.'
     : (financialApproved
     ? 'Descriptive financial reporting is approved. Product identity and derived mappings retain their separate review status. '
@@ -224,7 +228,7 @@ export function updateDashboardProvenance(
 
     statusBar.replaceChildren()
     const summary = document.createElement('div')
-    summary.textContent = `${original ? (scope?.label??'Original Gold itemized sales') : truth ? 'Itemized sales · Original-source correction' : financialApproved ? 'Financial scope approved' : 'Candidate data'} · ${years.length ? `${years[years.length - 1]}–${years[0]}` : 'Years unavailable'}${truth || financialApproved ? '' : ' · Approval pending'}`
+    summary.textContent = `${salesApproval ? 'Sales approved' : original ? 'Candidate data' : truth ? 'Itemized sales · Original-source correction' : financialApproved ? 'Financial scope approved' : 'Candidate data'} · ${years.length ? `${years[years.length - 1]}–${years[0]}` : 'Years unavailable'}${truth || financialApproved ? '' : ' · Approval pending'}`
     summary.title = summary.textContent.includes('Approval pending') ? 'Approval pending: the required reviewer has not recorded acceptance; technical checks do not grant approval.' : 'Review source details for coverage and publication limits.'
     const details = document.createElement('div')
     details.textContent = `Loaded: ${loadedLabel} PHT${truth ? ` · ${truth.removed_rows.toLocaleString()} unmatched replacement rows excluded` : ''}`
@@ -239,8 +243,10 @@ export function updateDashboardProvenance(
     if (status.release) {
       const label = document.createElement('p'); label.textContent = truth
         ? `Original-source correction ${truth.id} · ${truth.kept_rows.toLocaleString()} retained itemized records · Correction approval remains separate from the predecessor financial release`
+        : salesApproval
+        ? `Sales approved · decision ${salesApproval.decision} · ${salesApproval.approved_on} · Source fact version ${status.release.fact_delta_version}`
         : financialApproved
-        ? `Approved financial release ${financial.publication_id} · Source fact version ${status.release.fact_delta_version} · Decision ${financial.decision_date}`
+        ? `Approved financial release ${financial?.publication_id} · Source fact version ${status.release.fact_delta_version} · Decision ${financial?.decision_date}`
         : `Candidate dataset · Fact version ${status.release.fact_delta_version} · Release approval pending`
       const identity = document.createElement('p'); identity.textContent = `Dataset: ${status.release.dataset_id}. Policy: ${status.release.policy_version}. Databricks is the analytical source; product identities and derived mappings retain their review status.`
       sourceDetails.append(label, identity)

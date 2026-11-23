@@ -22,13 +22,13 @@ export function parseFinancialScope(value:unknown):FinancialScope {
 export function authorizeFinancialScope(value:unknown,_role?:unknown):FinancialScope { return parseFinancialScope(value) }
 export function financialScopeMetadata(_scope=currentFinancialScope()) {
   const itemized=ITEMIZED_PREVIEW_BINDING.itemizedTable
-  return {id:'itemized' as const, label:'Itemized sales — contracts excluded',
+  return {id:'itemized' as const, label:'Sales',
     contracts_excluded:true, contracts_policy:'excluded_nda_decision_026', unreconciled:false,
     additivity:'not_applicable', complete_company_sales:false, financial_release_approved:false,
     product_analysis_scope:'itemized', area_analysis_scope:'itemized', diagnostic_analysis_scope:'itemized', model_scope:'itemized',
     record_count_semantics:'recorded_entries_not_unique_economic_transactions', dimension_policy:'itemized_only',
     source_tables:[itemized], delta_version:0,
-    note:'Itemized sales only. Contract lines are NDA extra sales and are excluded from all analysis (decision 026); not complete company sales.'}
+    note:'Recorded sales. NDA contract lines and lines without a product are excluded (decisions 026 and 029).'}
 }
 export function scopedFinancialRelease(release:DescriptiveRelease) {
   const metadata=financialScopeMetadata()

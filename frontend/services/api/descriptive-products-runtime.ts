@@ -202,7 +202,7 @@ function renderProductPrioritizationTimeline() {
   note.textContent = !hasSource ? 'Product data is loading or unavailable. No observed sales total can be reported yet.' : descriptivePeriodLabel() + ' · Candidate source labels; medicine identities and pack conversions require review. '
     + productCategory + ' category; services remain in financial totals. Unresolved identity: ' + result.unresolvedCount + ' groups, ' + formatCurrency(result.unresolvedRevenue) + '. ' + 'Recorded net sales: ' + formatCurrency(result.revenue) + ' across ' + result.products.length + ' names. '
     + result.estimatedRows + ' gap-estimated rows excluded. '
-    + (salesSectorsData?.source?.release?.original_itemized ? 'Original itemized source; contracts excluded. ' : 'Historical contract/product allocations may still be present in this candidate source. ')
+    + (salesSectorsData?.source?.release?.original_itemized ? '' : 'Historical contract/product allocations may still be present in this candidate source. ')
     + (unboundedRows ? unboundedRows + ' monthly rows cannot be assigned to the exact requested dates and are excluded; select whole months. ' : '')
     + (result.unavailableRows ? result.unavailableRows + ' rows have unavailable revenue. ' : '')
     + 'ABC policy candidate — CEO approval pending. Positive eligible sales basis: ' + formatCurrency(result.contributionTotal) + '. Negative adjustments remain in net sales; they do not establish physical stock returns. '

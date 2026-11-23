@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-11-23T04:06:51.027Z",
+  "views": [
+    {
+      "view": "workspace.medshield_warehouse.sales_v1",
+      "source": "`workspace`.`medshield_original_gold_20261026`.`original_fd95b9e3abab028c8e41_itemized_candidates` VERSION AS OF 0",
+      "rows": 40171,
+      "eligible_net": "638015351.530000",
+      "matches_source": true
+    },
+    {
+      "view": "workspace.medshield_warehouse.sales_area_v1",
+      "source": "workspace.medshield_warehouse.vw_itemized_area_classified_v2",
+      "rows": 40171,
+      "eligible_net": "638015351.530000",
+      "matches_source": true
+    },
+    {
+      "view": "workspace.medshield_warehouse.sales_generic_v1",
+      "source": "workspace.medshield_warehouse.vw_itemized_generic_v2",
+      "rows": 40171,
+      "eligible_net": "638015351.530000",
+      "matches_source": true
+    }
+  ],
+  "pinned_table_version_before": "3",
+  "pinned_table_version_after": "3",
+  "pass": true
+}

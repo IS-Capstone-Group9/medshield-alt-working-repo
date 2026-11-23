@@ -29,7 +29,7 @@ test('navigation stays named, keyboard usable and synchronized with the drawer',
   await source.focus(); await source.press('Enter')
   await expect(page.locator('#page-data')).toHaveClass(/active/)
   await expect(page.locator('#page-data input[type=file]')).toHaveCount(0)
-  await expect(page.locator('#sourcePageStatus')).toContainText('Approval pending')
+  await expect(page.locator('#sourcePageStatus')).toContainText('Sales approved')
   await expect(page.locator('#page-data')).toContainText('Direct dashboard uploads are unavailable')
   await expect.poll(() => page.locator('.medshield-root').evaluate(root => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)

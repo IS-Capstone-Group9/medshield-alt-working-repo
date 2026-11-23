@@ -15,10 +15,10 @@ test('Overview places KPIs before a responsive trend and ranking', async ({ page
   const filterToggle = page.getByRole('button', { name: 'Filters', exact: true })
   await expect(filterToggle).toBeVisible()
   await expect(filterToggle).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.locator('#overviewScopeSummary')).toContainText('Contracts excluded')
+  await expect(page.locator('#overviewScopeSummary')).not.toContainText('ontracts')
   // Decision 026: no contract scope control; the fixed label stays visible outside the panel.
   await expect(page.locator('#salesScopeSelect')).toHaveCount(0)
-  await expect(page.locator('#salesScopeContext')).toContainText('Itemized sales — contracts excluded')
+  await expect(page.locator('#salesScopeContext')).not.toContainText('ontracts')
   await expect(page.locator('#filterBar #descriptivePeriodSelect')).toHaveCount(1)
   await expect(trend.locator('#overviewBaselineChart')).toBeVisible()
   // The dashboard grid has no room for the ranking list beside the chart on a wide screen; it returns when cards stack.
@@ -70,7 +70,7 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   const scope = page.locator('#salesScopeContext')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await expect(dates).toBeHidden()
-  await expect(scope.getByText('Itemized sales — contracts excluded')).toBeVisible()
+  await expect(scope).not.toContainText('Itemized')
 
   await toggle.press('Enter')
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
@@ -85,7 +85,7 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   await expect(dates).toBeHidden()
   await expect(page.locator('#overviewScopeSummary')).toContainText('Year-over-year')
   await expect(page.locator('#overviewScopeSummary')).toBeVisible()
-  await expect(scope.getByText('Itemized sales — contracts excluded')).toBeVisible()
+  await expect(scope).not.toContainText('Itemized')
 
   const showPage = (name: string) => page.evaluate(name => {
     (window as unknown as { showPage(name: string): void }).showPage(name)

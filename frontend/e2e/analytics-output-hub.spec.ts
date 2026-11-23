@@ -143,7 +143,7 @@ test('glossary explains key terms and pending panel exports remain disabled', as
   await page.keyboard.press('Escape')
   await hub.getByText('Help', {exact: true}).click()
   await expect(hub.locator('#analyticsGlossary-forecast')).toBeVisible()
-  for (const term of ['Contracts excluded:', 'WAPE:', 'Bias:', 'Approval pending:', 'Last observed value:']) {
+  for (const term of ['Sales scope:', 'WAPE:', 'Bias:', 'Approval pending:', 'Last observed value:']) {
     await expect(hub.getByText(term, {exact: true})).toBeVisible()
   }
   await page.evaluate(() => { document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'unavailable' })

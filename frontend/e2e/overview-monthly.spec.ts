@@ -30,7 +30,7 @@ const chartData = (page: Page) => page.evaluate(() => {
 test('Monthly layout: title, one status line, headline strip and distinct KPI arithmetic', async ({ page }) => {
   await open(page, 1440)
   await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Sales overview')
-  await expect(page.locator('#ovmStatus')).toContainText('Contracts excluded')
+  await expect(page.locator('#ovmStatus')).not.toContainText('ontracts')
   await expect(page.locator('#ovmStatus .ovm-chip')).toHaveText('Candidate data · Approval pending')
   await expect(page.locator('#ovmKpis .ovm-kpilabel')).toHaveText(['Net sales', 'Sales growth', 'Latest gross margin', 'Sales records'])
   const values = await page.locator('#ovmKpis .ovm-kpivalue').allTextContents()

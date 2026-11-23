@@ -212,7 +212,7 @@ export function installDashboardEnhancements(
       const applied = await refreshDashboardFromGateway()
       if(applied === false || !financialSelectionIsCurrent(selection)) return
       pages.forEach(page=>{page.style.visibility='';page.removeAttribute('aria-busy')})
-      updateSalesScopeStatus(root,'Itemized sales only. Contract lines are excluded from all totals and analyses (NDA). Date/year filters apply to financial totals.')
+      updateSalesScopeStatus(root,'Date and year filters apply to the totals.')
       salesState.page=1
       await refreshSalesView()
     } catch(error) {

@@ -55,7 +55,7 @@ export function installSalesGrowthLayout(root: HTMLElement) {
 
   const updateHeader = () => {
     if (!header) return
-    const scopeLabel = content.querySelector('#salesScopeContext .financial-scope-badge')?.textContent?.trim() || 'Itemized sales — contracts excluded'
+    const scopeLabel = ''
     const period = (content.querySelector('#dashboardFilterSummary')?.textContent || '').split(' · ')[0].trim()
     const approved = root.querySelector<HTMLElement>('.medshield-root')?.dataset.financialPublication === 'approved'
       || root.dataset.financialPublication === 'approved'

@@ -511,13 +511,11 @@ function renderOverviewHeader(summary, selectedMonths) {
   }
   const sector = typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector;
   const finance = DATA.release?.financial_scope;
-  const contracts = !finance ? 'Contract scope unavailable' : finance.unreconciled ? finance.label
-    : finance.id === 'itemized' ? 'Contracts excluded' : finance.label;
   const monthLabel = period => new Date(Date.UTC(Number(period.slice(0, 4)), Number(period.slice(5, 7)) - 1, 1)).toLocaleString('en-PH', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const latest = summary.months.at(-1)?.period;
   const first = selectedMonths[0], last = latest && selectedMonths.length && latest < selectedMonths.at(-1) ? latest : selectedMonths.at(-1);
   const dates = descriptivePeriod === 'custom' || !first || !last ? descriptivePeriodLabel() : monthLabel(first) + '–' + monthLabel(last);
-  const parts = [sector === 'All' ? 'All buyers' : sector + ' buyers', contracts, dates];
+  const parts = [sector === 'All' ? 'All buyers' : sector + ' buyers', dates];
   if (typeof comparisonMode !== 'undefined' && comparisonMode === 'yoy') parts.push('Year-over-year');
   const scope = document.getElementById('overviewScopeSummary');
   scope.replaceChildren(...parts.flatMap((part, index) => { const span = document.createElement('span'); span.textContent = part; return index ? [' · ', span] : [span]; }));

@@ -3,6 +3,7 @@ import type {DescriptiveRelease} from './descriptiveSource'
 import {readItemizedPreviewSource} from './itemizedPreview'
 import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
 import type {FinancialScope} from './financialScope'
+import {salesApprovalFor} from './salesApproval'
 import {decimalMicros} from './itemizedPreview'
 import {currentRequestSignal, recordRequestMetric, withoutRequestCancellation} from './requestContext'
 
@@ -51,7 +52,7 @@ function ensureWarehouseCopy(releaseId:string,execute:typeof executeDatabricksSt
 }
 
 export const ORIGINAL_ITEMIZED_ADAPTER='original_itemized_v1'
-export type OriginalItemizedSource=Omit<Awaited<ReturnType<typeof readItemizedPreviewSource>>,'note'|'live_serving_changed'> & {note:string;application_connection:'main_dashboard_candidate'}
+export type OriginalItemizedSource=Omit<Awaited<ReturnType<typeof readItemizedPreviewSource>>,'note'|'live_serving_changed'> & {note:string;application_connection:'main_dashboard_candidate';sales_approval?:ReturnType<typeof salesApprovalFor>}
 
 /** A typed Gold adapter is a source-bound candidate connection, never finance/SKU approval. */
 async function validateOriginalItemizedRelease(execute: typeof executeDatabricksStatement): Promise<DescriptiveRelease> {
@@ -63,7 +64,7 @@ async function validateOriginalItemizedRelease(execute: typeof executeDatabricks
     area_mapping_sha256:null,product_master_sha256:ITEMIZED_PREVIEW_BINDING.expectedGoldReceipt.accepted_master_sha256,
     publication_status:'CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE',source_table:source.source_table,
     source_audit_table:ITEMIZED_PREVIEW_BINDING.receiptTable,
-    original_itemized:{...identity,application_connection:'main_dashboard_candidate',note:'Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance.'}}
+    original_itemized:{...identity,sales_approval:salesApprovalFor(identity),application_connection:'main_dashboard_candidate',note:'Original Gold itemized sales. Contracts excluded; not complete company sales. Technical candidate; financial release, physical units, geographic mappings and models retain independent acceptance.'}}
 }
 
 let originalReleaseInFlight: Promise<DescriptiveRelease> | undefined

@@ -135,7 +135,7 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
     .regional-decision-board .board-bulletin{padding:10px;border-left:3px solid #b7791f;background:#fffaeb;color:#734a13}
     @media(max-width:600px){.regional-decision-board{padding:14px}.regional-decision-board .board-controls button{width:100%}}
   </style><h2 class="chart-title">Regional decision board</h2>
-  <p>Three confirmed delivery regions · Recorded itemized sales · Contracts excluded · All buyers. Analysis filters do not apply here.</p>
+  <p>Three confirmed delivery regions · Recorded sales · All buyers. Analysis filters do not apply here.</p>
   <p>Product sales priorities rank positive signed net sales over matched regional months. Names remain separate source labels; this is not clinical urgency or stock need. Missing product periods remain unavailable, not zero demand.</p>
   <p class="board-bulletin"><strong>Official live bulletin unavailable.</strong> No verified official alert feed is connected. Historical observations and provider proxies do not supply an official warning.</p>
   <div class="board-controls"><button type="button" class="btn btn-secondary" data-board-load>Load regional decision board</button>

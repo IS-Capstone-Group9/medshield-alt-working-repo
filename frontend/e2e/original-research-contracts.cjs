@@ -57,7 +57,7 @@ async function main(){
   assert.equal(exportsModel.validCurrentResearch(original),true)
   const dispose=install();await settle()
   assert.match(el('currentResearchTitle').textContent,/Itemized sales forecast research/)
-  assert.match(el('currentResearchNotice').textContent,/Contracts excluded/)
+  assert.match(el('currentResearchNotice').textContent,/All buyers/)
   assert.match(el('currentResearchNotice').textContent,/Errors are substantial/)
   assert.deepEqual(el('currentResearchStage').children.map(node=>node.value),['retrospective_extension_2026','retrospective_audit'])
   assert.equal(el('currentResearchModel').children.length,21)

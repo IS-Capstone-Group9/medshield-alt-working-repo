@@ -21,7 +21,7 @@ const chartInfo = (page: Page, id: string) => page.evaluate(chartId => {
 
 test('Growth shows the header, all three charts and both breakdowns on entry in the required order', async ({ page }) => {
   await openGrowth(page, 1440)
-  await expect(page.locator('#salesGrowthScope')).toContainText('contracts excluded')
+  await expect(page.locator('#salesGrowthScope')).not.toContainText('ontracts')
   await expect(page.locator('#salesGrowthApproval')).toHaveText('Approval pending')
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#salesGrossMargin').locator('..')).toContainText('Selected period')

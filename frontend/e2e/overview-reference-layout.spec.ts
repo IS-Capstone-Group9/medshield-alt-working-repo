@@ -30,7 +30,7 @@ async function overview(page: Page, width: number) {
 test('header keeps the active scope visible and one Filters button opens and closes the panel by keyboard', async ({ page }) => {
   await overview(page, 1440)
   await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Recorded sales overview')
-  await expect(page.locator('#overviewScopeSummary')).toHaveText('All buyers · Contracts excluded · Jan 2017–Sep 2026')
+  await expect(page.locator('#overviewScopeSummary')).toHaveText('All buyers · Jan 2017–Sep 2026')
   await expect(page.locator('#overviewApprovalStatus')).toHaveText('Approval pending')
   const button = page.locator('#overviewFiltersButton')
   await expect(button).toHaveAttribute('aria-expanded', 'false')

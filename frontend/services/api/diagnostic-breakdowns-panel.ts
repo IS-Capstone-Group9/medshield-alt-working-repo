@@ -52,7 +52,7 @@ function section(id: string, title: string, html: string) {
   return panel
 }
 const scroll = (id: string, label: string) => `<div class="dx-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="${label}"><table id="${id}" class="product-table"></table></div>`
-const LIMIT = '<p class="chart-subtitle"><strong>Scope:</strong> past records only, contracts excluded. These describe what happened; they are not forecasts and do not authorize purchases.</p>'
+const LIMIT = '<p class="chart-subtitle"><strong>Scope:</strong> past records only. These describe what happened; they are not forecasts and do not authorize purchases.</p>'
 
 /**
  * Validated offline breakdowns (15 Nov 2026) served live from Gold through /api/sales/diagnostic-breakdowns:
