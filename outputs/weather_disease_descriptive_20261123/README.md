@@ -16,8 +16,8 @@ Run from repo root: `python -X utf8 outputs/weather_disease_descriptive_20261123
 
 ## Product groups (mapping v0.1, H/M confidence; everything else → Others)
 Fever/pain = analgesic-antipyretic · Respiratory, cough & cold = respiratory (ATC is held per category, so cough/cold cannot
-be split from R03) · Antibiotics = antibacterial · Diarrhoea-related = antiprotozoal (metronidazole only; **no ORS/zinc in the
-catalogue**) · Vaccines & sera · PPE · Others (72.3% of routine sales).
+be split from R03) · Antibiotics = antibacterial · Diarrhoea-related = antiprotozoal (metronidazole only; ORS and zinc were sold but fall outside the top-200 families
+the mapping covers, so they sit in Others — correction 23 Nov, see ../disease_outlook_20261123/README.md) · Vaccines & sera · PPE · Others (72.3% of routine sales).
 
 ## What the charts show (descriptive)
 - **Rainy vs dry, within the same year (2020–2026, 7 years):** fever/pain 1.00×, respiratory 0.74× (rainy higher in 2 of 7
