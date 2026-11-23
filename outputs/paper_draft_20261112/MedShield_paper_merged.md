@@ -880,9 +880,17 @@ expiry rules. Across the six policies tested, more service always cost more stoc
 | XGBoost 95% buffer | 88.3% | ₱14.9M | 14.8% |
 | Will it sell × how much | 88.5% | ₱19.7M | 17.8% |
 
-No challenger beat the single policy on all three, so it remains the reference. The table gives the planner the
-trade-off to choose from; it does not choose for them. A reserve of cash or supplier credit set to the 90th percentile
-of the previous 24 months' large-order totals would have covered 78.4% of months.
+No challenger beat the single policy on all three, so it remains the reference. A reserve of cash or supplier credit
+set to the 90th percentile of the previous 24 months' large-order totals would have covered 78.4% of months.
+
+**How Objective 4 is met.** The three replays show that this question has no single best answer on recorded data. Each
+policy buys service with stock and expiry, and the six rows trace one trade-off curve: from 68.5% of routine demand
+served at ₱5.0M of average stock to 88.5% at ₱19.7M. The objective is therefore met as a decision tool rather than as
+a winning rule. The system states the cost of each service level in pesos of stock held and pesos expired, so the
+planner chooses the point that fits the company's cash and shelf-life limits. Each extra point of service above the
+single policy cost about ₱1.8M–₱4.7M of average stock in these replays. The same table answers the opposite question:
+accepting 80.8% service with two months of cover would have released about ₱4.4M of stock. All figures are retrospective
+simulations under assumed lead time and shelf life (decision 019), in pesos, and are not purchase quantities.
 
 ## 4.12 What each model is used for
 
@@ -945,7 +953,7 @@ evidence only.
 
 ## Recommended planning decisions
 
-The evidence supports five decisions for an institutional distributor of this kind, none of which authorizes procurement:
+The evidence supports six decisions for an institutional distributor of this kind, none of which authorizes procurement:
 
 1. **Monthly baseline.** Use the six-month mean as the monthly reference and treat it as a floor: it ran 20–25% below
    actual sales during growth (Section 4.3.1).
@@ -957,6 +965,8 @@ The evidence supports five decisions for an institutional distributor of this ki
    the small steady base and order the rest on demand (Section 4.9).
 5. **Weather and disease as early warning.** Use rainfall and disease alerts for readiness, not order quantities
    (decision 017).
+6. **Choose the stock service level deliberately.** Use the Section 4.11.5 table to pick a target service level from the
+   stock and expiry it costs; the single policy (87.0% at ₱12.6M) is the reference point, not a required choice.
 
 The single change that would most improve planning is dated advance information on large orders (order or award date,
 buyer type, value and delivery months, with coded buyers). Every test locates the remaining error there. A second is a
