@@ -1,0 +1,8 @@
+product_group,label,rainy_median_php,dry_median_php,years,years_rainy_higher,median_within_year_ratio,share_of_routine_pct
+FEVER_PAIN,Fever / pain,54918,50660,7,4,1.004,1.8
+RESPIRATORY_COUGH_COLD,"Respiratory, cough & cold",23226,34238,7,2,0.743,1.4
+ANTIBIOTIC,Antibiotics,408412,449804,7,2,0.821,14.1
+DIARRHEA_RELATED,Diarrhoea-related (metronidazole),30000,26700,7,4,1.333,1.2
+VACCINE,Vaccines & sera,39125,21000,7,5,2.458,7.0
+PPE,PPE,1430,1350,7,4,1.066,2.1
+OTHER,Others,2086385,1929999,7,5,1.087,72.3

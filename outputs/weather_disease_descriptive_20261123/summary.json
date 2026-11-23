@@ -1,0 +1,126 @@
+{
+ "recorded_sales_months": 81,
+ "rainy_vs_dry": [
+  {
+   "product_group": "FEVER_PAIN",
+   "label": "Fever / pain",
+   "rainy_median_php": 54918,
+   "dry_median_php": 50660,
+   "years": 7,
+   "years_rainy_higher": 4,
+   "median_within_year_ratio": 1.004,
+   "share_of_routine_pct": 1.8
+  },
+  {
+   "product_group": "RESPIRATORY_COUGH_COLD",
+   "label": "Respiratory, cough & cold",
+   "rainy_median_php": 23226,
+   "dry_median_php": 34238,
+   "years": 7,
+   "years_rainy_higher": 2,
+   "median_within_year_ratio": 0.743,
+   "share_of_routine_pct": 1.4
+  },
+  {
+   "product_group": "ANTIBIOTIC",
+   "label": "Antibiotics",
+   "rainy_median_php": 408412,
+   "dry_median_php": 449804,
+   "years": 7,
+   "years_rainy_higher": 2,
+   "median_within_year_ratio": 0.821,
+   "share_of_routine_pct": 14.1
+  },
+  {
+   "product_group": "DIARRHEA_RELATED",
+   "label": "Diarrhoea-related (metronidazole)",
+   "rainy_median_php": 30000,
+   "dry_median_php": 26700,
+   "years": 7,
+   "years_rainy_higher": 4,
+   "median_within_year_ratio": 1.333,
+   "share_of_routine_pct": 1.2
+  },
+  {
+   "product_group": "VACCINE",
+   "label": "Vaccines & sera",
+   "rainy_median_php": 39125,
+   "dry_median_php": 21000,
+   "years": 7,
+   "years_rainy_higher": 5,
+   "median_within_year_ratio": 2.458,
+   "share_of_routine_pct": 7.0
+  },
+  {
+   "product_group": "PPE",
+   "label": "PPE",
+   "rainy_median_php": 1430,
+   "dry_median_php": 1350,
+   "years": 7,
+   "years_rainy_higher": 4,
+   "median_within_year_ratio": 1.066,
+   "share_of_routine_pct": 2.1
+  },
+  {
+   "product_group": "OTHER",
+   "label": "Others",
+   "rainy_median_php": 2086385,
+   "dry_median_php": 1929999,
+   "years": 7,
+   "years_rainy_higher": 5,
+   "median_within_year_ratio": 1.087,
+   "share_of_routine_pct": 72.3
+  }
+ ],
+ "heatmap_peak_month": {
+  "Fever / pain": 2,
+  "Respiratory, cough & cold": 7,
+  "Antibiotics": 9,
+  "Diarrhoea-related (metronidazole)": 3,
+  "Vaccines & sera": 8,
+  "PPE": 2,
+  "Others": 9
+ },
+ "strongest_abs_correlations": [
+  [
+   "Antibiotics",
+   "rain_mm_lag2",
+   -0.294
+  ],
+  [
+   "Others",
+   "rain_mm_lag1",
+   0.292
+  ],
+  [
+   "Fever / pain",
+   "rain_mm",
+   0.275
+  ],
+  [
+   "Fever / pain",
+   "rain_mm_lag2",
+   -0.268
+  ],
+  [
+   "Antibiotics",
+   "rain_mm_lag1",
+   0.257
+  ],
+  [
+   "Respiratory, cough & cold",
+   "rain_mm_lag1",
+   0.225
+  ],
+  [
+   "Vaccines & sera",
+   "cases_lepto_lag1",
+   -0.2
+  ],
+  [
+   "PPE",
+   "rain_mm",
+   0.2
+  ]
+ ]
+}
