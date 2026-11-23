@@ -12,7 +12,10 @@ test('all 36 register entries map exactly to source-bound review with original s
   assert.equal(value.methods.length, 36)
   assert.equal(value.new_model_specifications, 0)
   assert.equal(value.activation_allowed, false)
-  for (const m of modelRegister().models) {
+  // The 18 Nov review covers 36 methods; register entries added after it carry no research_method_id and are not part of it.
+  const mapped = modelRegister().models.filter(m => m.research_method_id !== undefined)
+  assert.equal(new Set(mapped.map(m => m.research_method_id)).size, 36)
+  for (const m of mapped) {
     const review = value.methods.find(x => x.id === m.research_method_id)!
     assert.equal(review.name, m.name)
     assert.equal(review.status, m.status + '_historical_test')
