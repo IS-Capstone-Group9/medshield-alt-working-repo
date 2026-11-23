@@ -49,9 +49,10 @@ We don't claim they will. All forecast results are labelled retrospective. A for
 registered, but no sales after September 2026 have arrived. Five candidates are queued to be tested once 12 new months exist.
 
 **"Did you use the weather and disease data?"**
-Yes. Rainfall severity is shown as territory context. Disease and rainfall showed no link to monthly peso sales. A
-targeted test against units of disease-linked medicines wasn't feasible: medicines are recorded by brand, and most of those
-sales go to Government and Hospital buyers with no delivery location. We report that as a limitation with a clear fix.
+Yes, in two ways. First, we tested whether they drive MedShield's sales: they don't (every pre-registered test failed,
+including Quezon, which carries 80% of sales). Second, rain does come before dengue and leptospirosis about a month later,
+so we use them for preparedness: a July–November risk calendar, a rain early warning, and the Medicine Outlook, which
+estimates how much treatment the territory will need. Never as a sales forecast (decisions 017 and 033).
 
 **"How do you know the product-family grouping is right?"**
 Two checks. A random-grouping test: the families scored 82% against 60% for random groups of the same sizes. And a review
@@ -101,6 +102,41 @@ medicine sales go through drugstores. MedShield is in the other channel: it sell
 that buy in batches and under programmes, which is the likely reason. Only 4.6% of its sales are chronic-disease
 medicines.
 
+### Medicine Outlook (SO3 preparedness)
+
+**"If disease doesn't drive sales, why build a disease-based feature?"**
+Because MedShield still has to be ready when illness rises. The outlook answers a different question: not "what will we
+sell?" but "how much treatment will the territory need next month?". That is the standard morbidity method used in
+public-health quantification (MSH, UNDP): expected cases × share treated × dose per course.
+
+**"Does weather predict disease, then?"**
+Rain comes before disease: leptospirosis ρ +0.46 and dengue ρ +0.25 one month later, confirmed on station rainfall. But
+it did not make the dengue forecast more accurate (27.5% with rain, 28.6% without; p = 0.29). So rain is an early warning,
+not a forecast input. The same result appears in Mexico, Sierra Leone and Thailand: weather adds little at one to two
+months, and helps more at three to six months, which we list as future work.
+
+**"How accurate is the disease forecast?"**
+For dengue, 27.5% error against 47.2% for the best simple rule, in both 2024 and 2025, and the 80% range held 83% of
+actual months. Leptospirosis failed (too few cases), so it uses the typical-month calendar. All rules were fixed before the
+single run.
+
+**"How do you know the doses are right? Did a doctor check them?"**
+No clinician reviewed them, and we say so on the panel. Each dose was checked against the Philippine guidelines (PSMID/DOH
+leptospirosis 2010, PSMID typhoid 2017) and WHO 2025. That check found and fixed one error: typhoid ceftriaxone is 2–3 g
+daily for 14 days. Each row shows whether its dose was confirmed, partly confirmed or assumed.
+
+**"Why are the ranges so wide?"**
+Three uncertain numbers are multiplied: cases, share treated and dose. We plan on the expected figure and show the range so
+nobody mistakes it for a precise number.
+
+**"Is this outlook MedShield's sales?"**
+No. It is need across seven provinces, all suppliers combined. MedShield has sold all ten medicines before, so the outlook
+shows where demand may exist, but it never authorizes a purchase.
+
+**"What is new here?"**
+Philippine studies forecast cases but stop there; quantification guides plan national annual procurement. We found no study
+that turns provincial disease forecasts into monthly medicine quantities matched to a distributor's catalogue.
+
 **"So how should MedShield plan each product group?"**
 We profiled each group over the last 24 months. Half of sales are in groups driven by large orders, like antibacterials
 and vaccines, where the answer is readiness, not a forecast. Only 2.3% are in steady groups that suit a simple reorder
@@ -123,6 +159,9 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 - "The model recommends buying..." Nothing in the system authorizes procurement.
 - "Seasonal naive is one of our models." Say it is a benchmark.
 - "Disease drives our sales." The data doesn't show that.
+- "Weather-driven forecast" or "the outlook predicts our sales." Say "disease-informed outlook of territory need".
+- "Rain improves the forecast." It precedes disease but added no forecast skill.
+- "Clinically validated doses." Say "checked against published guidelines, not clinically reviewed".
 - "We improved accuracy by 42%." The correct figure is 31% (41.8% to 28.8% on the same months).
 
 ## Numbers to have ready
@@ -143,6 +182,10 @@ monthly sales to run the queued forward tests. Each one unlocks a specific retir
 | Readiness reserve | Selected rule (p90, last 12 months) 69.7% coverage vs 70% bar: failed; trade-off table only |
 | Unusual months | 16 of 101 flagged; 11 of 15 high months mainly large orders; Dec 2017 data gap |
 | Category disease test | 9 DOH diseases × categories, 64 tests: 0 supported after Holm; best COVID-19 → enoxaparin ρ 0.34; 0 of 18 categories seasonal |
+| Rain → disease | Leptospirosis ρ +0.46, dengue +0.25 one month later (Holm p < 0.001); passed |
+| Seasonal timing test | Infection medicines Apr–Jun 1.16× (p 0.44), Jul–Oct 0.99× (p 0.54): both failed |
+| Dengue case forecast | 27.5% WAPE vs 47.2% best simple rule (2024–2025); with vs without rain 27.5% vs 28.6%, p 0.29 |
+| Medicine Outlook, Oct 2026 | Dengue 1,194 cases (493–2,035); paracetamol ≈19,000 tablets, IV fluids ≈3,300 L, ceftriaxone ≈1,100 vials |
 | Market channel | Philippines 2016: 87.2% of medicine sales via drugstores, 12.8% via hospitals (Reyes & Tabuga, 2020). MedShield: programme and hospital products 28.4%, infection 21.3%, chronic 4.6% (mapping v0.1) |
 | Demand profile | Recent sales by class: large-order groups 50.0%, uneven 39.2%, erratic 8.5%, steady 2.3%; 7 of 13 groups kept class (rule 60%): description only |
 | Product survival | 1,526 new families: 23% sell in year 2, 16% in year 3, 53% one month only; 3-in-6 rule 52% vs 19% |
