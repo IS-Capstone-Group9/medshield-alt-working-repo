@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Count-target study: delivery receipts 14.0% vs pesos 32.7% — 23 November 2026
+
+Pre-registered [study](../outputs/count_target_20261123/README.md) (`131db9a`). Same six-month mean on the same 33 test months: routine delivery receipts per month 14.0% WAPE (bias −3.7%), routine lines 27.1%, routine pesos 32.7% (−20.0%). The receipts hypothesis is supported (97.5% interval of the difference −27.3 to −8.6 points, lower in both halves); lines are not significant. From 2024 to 2026, receipts rose 19% while value per receipt nearly tripled (₱20.6k → ₱57.3k): peso error comes from order size. Separate pandas code reproduces all three errors.
+
 ## Forecasting pipeline and Q4 2026 planning figures — 23 November 2026
 
 [`outputs/forecast_pipeline_20261123`](../outputs/forecast_pipeline_20261123/README.md) applies only rules that already passed, with no new model search. It reproduces the registered quarterly-range backtest before writing (routine 72.7% / 32.0%, total 72.7% / 35.8%). Figures from data through September 2026: October routine ₱7.45M (mean_6); Q4 routine ₱22.35M, 80% range ₱15.64M–₱38.69M; Q4 all sales ₱55.57M (₱26.65M–₱119.23M); large-order chance 66.7% a month, reserve ₱13.91M; October watchlist of 20 medicine families. Every figure carries its backtest bias (about −20% to −31%). No external factors, because all were tested without gain. Planning figures only; not approved forecasts. A byte-exact pre-028 catalog copy (`catalog_standardized_v2_pre028.csv`) lets five 21–22 November studies that pin the old catalog hash be rerun.

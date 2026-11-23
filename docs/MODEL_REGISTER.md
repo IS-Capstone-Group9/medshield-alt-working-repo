@@ -1,5 +1,11 @@
 # Model register
 
+## Count-target study — 23 November 2026
+
+Pre-registered (`131db9a`), routine, lead 1, 33 test months, six-month mean on each target: delivery receipts 14.0% WAPE
+(bias −3.7%; supported as more predictable than pesos), lines 27.1% (not significant), pesos 32.7% (−20.0%). Value per
+receipt drives peso error. [Evidence](../outputs/count_target_20261123/README.md).
+
 ## Decision-grain study — 23 November 2026
 
 Pre-registered (`1f21449`), routine sales, test 2024Q1–2026Q3. Reference errors by grain: rolling 3-month 27.8%, company

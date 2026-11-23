@@ -1,0 +1,465 @@
+{
+ "rules_sha256": "57187143c842e1a514b74e7f47a1d73fa14dd8851e93adb8a6a3662bab04a58b",
+ "targets": {
+  "LINES": {
+   "methods": {
+    "mean_3": {
+     "development": {
+      "wape_pct": 34.45395786116008,
+      "bias_pct": 2.9421640224964305
+     },
+     "test": {
+      "wape_pct": 28.316763798423036,
+      "bias_pct": -4.898487791871406
+     }
+    },
+    "mean_6": {
+     "development": {
+      "wape_pct": 36.03416435826408,
+      "bias_pct": 3.9305800386132774
+     },
+     "test": {
+      "wape_pct": 27.052146421361368,
+      "bias_pct": -5.702205462232888
+     }
+    },
+    "mean_12": {
+     "development": {
+      "wape_pct": 33.07206413162093,
+      "bias_pct": -2.0303450012591306
+     },
+     "test": {
+      "wape_pct": 27.10928274863825,
+      "bias_pct": -1.6417171370890962
+     }
+    },
+    "naive": {
+     "development": {
+      "wape_pct": 38.90707630319819,
+      "bias_pct": 0.7806597834298665
+     },
+     "test": {
+      "wape_pct": 37.104330933607585,
+      "bias_pct": -3.9881156439264083
+     }
+    },
+    "ses": {
+     "development": {
+      "wape_pct": 34.44121928511992,
+      "bias_pct": 1.9557619830602309
+     },
+     "test": {
+      "wape_pct": 26.61515371283806,
+      "bias_pct": -4.3469214182641105
+     }
+    }
+   },
+   "selected": "mean_12",
+   "secondary_check": {
+    "interval_95": [
+     -15.651515151515145,
+     13.5429292929293
+    ],
+    "interval_below_0": false,
+    "bias_pct": -1.6417171370890962,
+    "bias_within_5": 1.0,
+    "both_halves": false,
+    "PASS": false
+   },
+   "test_cv": 0.38537537454932685
+  },
+  "RECEIPTS": {
+   "methods": {
+    "mean_3": {
+     "development": {
+      "wape_pct": 18.51851851851852,
+      "bias_pct": 1.3888888888888893
+     },
+     "test": {
+      "wape_pct": 15.51335693595108,
+      "bias_pct": -3.6047634373994213
+     }
+    },
+    "mean_6": {
+     "development": {
+      "wape_pct": 19.427083333333332,
+      "bias_pct": 2.5636574074074083
+     },
+     "test": {
+      "wape_pct": 14.01673640167364,
+      "bias_pct": -3.674498444372922
+     }
+    },
+    "mean_12": {
+     "development": {
+      "wape_pct": 19.375,
+      "bias_pct": 1.7129629629629628
+     },
+     "test": {
+      "wape_pct": 13.826306190322924,
+      "bias_pct": -1.7406930586846905
+     }
+    },
+    "naive": {
+     "development": {
+      "wape_pct": 20.65972222222222,
+      "bias_pct": 0.4513888888888889
+     },
+     "test": {
+      "wape_pct": 17.41229481815256,
+      "bias_pct": -2.7357579658834887
+     }
+    },
+    "ses": {
+     "development": {
+      "wape_pct": 17.888586024093012,
+      "bias_pct": 1.6646479421634692
+     },
+     "test": {
+      "wape_pct": 14.282963774477343,
+      "bias_pct": -3.113805667463779
+     }
+    }
+   },
+   "selected": "ses",
+   "secondary_check": {
+    "interval_95": [
+     -0.8191991773584713,
+     1.281076922851935
+    ],
+    "interval_below_0": false,
+    "bias_pct": -3.113805667463779,
+    "bias_within_5": 1.0,
+    "both_halves": false,
+    "PASS": false
+   },
+   "test_cv": 0.19481440651153367
+  },
+  "PESOS": {
+   "methods": {
+    "mean_3": {
+     "development": {
+      "wape_pct": 47.1132556732858,
+      "bias_pct": 7.496594365634844
+     },
+     "test": {
+      "wape_pct": 32.54463812101066,
+      "bias_pct": -14.287557600313312
+     }
+    },
+    "mean_6": {
+     "development": {
+      "wape_pct": 46.83368771499704,
+      "bias_pct": 13.616805841457094
+     },
+     "test": {
+      "wape_pct": 32.67322154460353,
+      "bias_pct": -20.026822266680977
+     }
+    },
+    "mean_12": {
+     "development": {
+      "wape_pct": 46.86586439060972,
+      "bias_pct": 14.617651123684116
+     },
+     "test": {
+      "wape_pct": 35.758063413390616,
+      "bias_pct": -23.75819526152098
+     }
+    },
+    "naive": {
+     "development": {
+      "wape_pct": 49.00900221273041,
+      "bias_pct": 3.6414599463203388
+     },
+     "test": {
+      "wape_pct": 40.55516342061366,
+      "bias_pct": -8.521296992659714
+     }
+    },
+    "ses": {
+     "development": {
+      "wape_pct": 45.937722146357665,
+      "bias_pct": 10.429072702791
+     },
+     "test": {
+      "wape_pct": 32.48942413238948,
+      "bias_pct": -17.447715063455632
+     }
+    }
+   },
+   "selected": "ses",
+   "secondary_check": {
+    "interval_95": [
+     -117315.3670912749,
+     131789.766475565
+    ],
+    "interval_below_0": false,
+    "bias_pct": -17.447715063455632,
+    "bias_within_5": 0.0,
+    "both_halves": false,
+    "PASS": false
+   },
+   "test_cv": 0.7065320711359769
+  }
+ },
+ "hypotheses": {
+  "H_LINES": {
+   "count_wape_pct": 27.052146421361368,
+   "pesos_wape_pct": 32.67322154460353,
+   "difference_interval_97_5": [
+    -13.722688792262414,
+    4.747865723432891
+   ],
+   "interval_below_0": 0.0,
+   "lower_in_both_halves": true,
+   "SUPPORTED": false
+  },
+  "H_RECEIPTS": {
+   "count_wape_pct": 14.01673640167364,
+   "pesos_wape_pct": 32.67322154460353,
+   "difference_interval_97_5": [
+    -27.245106103144238,
+    -8.593795916797939
+   ],
+   "interval_below_0": 1.0,
+   "lower_in_both_halves": true,
+   "SUPPORTED": true
+  }
+ },
+ "identity_note": "mean routine receipt value = routine pesos / routine receipts; reported per test month",
+ "test_months": [
+  {
+   "month": "2024-01",
+   "lines": 271.0,
+   "receipts": 107.0,
+   "pesos": 2124201.87,
+   "php_per_receipt": 19852.353925233645
+  },
+  {
+   "month": "2024-02",
+   "lines": 167.0,
+   "receipts": 69.0,
+   "pesos": 1079764.41,
+   "php_per_receipt": 15648.75956521739
+  },
+  {
+   "month": "2024-03",
+   "lines": 371.0,
+   "receipts": 103.0,
+   "pesos": 2060009.79,
+   "php_per_receipt": 20000.095048543688
+  },
+  {
+   "month": "2024-04",
+   "lines": 179.0,
+   "receipts": 84.0,
+   "pesos": 1929517.02,
+   "php_per_receipt": 22970.440714285716
+  },
+  {
+   "month": "2024-05",
+   "lines": 232.0,
+   "receipts": 81.0,
+   "pesos": 1848212.32,
+   "php_per_receipt": 22817.436049382715
+  },
+  {
+   "month": "2024-06",
+   "lines": 219.0,
+   "receipts": 91.0,
+   "pesos": 1919318.16,
+   "php_per_receipt": 21091.40835164835
+  },
+  {
+   "month": "2024-07",
+   "lines": 247.0,
+   "receipts": 109.0,
+   "pesos": 2519509.11,
+   "php_per_receipt": 23114.762477064218
+  },
+  {
+   "month": "2024-08",
+   "lines": 247.0,
+   "receipts": 91.0,
+   "pesos": 2021858.08,
+   "php_per_receipt": 22218.22065934066
+  },
+  {
+   "month": "2024-09",
+   "lines": 196.0,
+   "receipts": 91.0,
+   "pesos": 1935311.57,
+   "php_per_receipt": 21267.160109890112
+  },
+  {
+   "month": "2024-10",
+   "lines": 228.0,
+   "receipts": 97.0,
+   "pesos": 1405131.23,
+   "php_per_receipt": 14485.888969072164
+  },
+  {
+   "month": "2024-11",
+   "lines": 159.0,
+   "receipts": 63.0,
+   "pesos": 1088480.0,
+   "php_per_receipt": 17277.460317460318
+  },
+  {
+   "month": "2024-12",
+   "lines": 165.0,
+   "receipts": 68.0,
+   "pesos": 1780098.76,
+   "php_per_receipt": 26177.92294117647
+  },
+  {
+   "month": "2025-01",
+   "lines": 207.0,
+   "receipts": 97.0,
+   "pesos": 1933622.78,
+   "php_per_receipt": 19934.255463917525
+  },
+  {
+   "month": "2025-02",
+   "lines": 313.0,
+   "receipts": 106.0,
+   "pesos": 4371550.0,
+   "php_per_receipt": 41241.03773584906
+  },
+  {
+   "month": "2025-03",
+   "lines": 231.0,
+   "receipts": 89.0,
+   "pesos": 1982968.5,
+   "php_per_receipt": 22280.544943820223
+  },
+  {
+   "month": "2025-04",
+   "lines": 172.0,
+   "receipts": 90.0,
+   "pesos": 2046629.37,
+   "php_per_receipt": 22740.326333333334
+  },
+  {
+   "month": "2025-05",
+   "lines": 172.0,
+   "receipts": 71.0,
+   "pesos": 2963818.65,
+   "php_per_receipt": 41743.924647887325
+  },
+  {
+   "month": "2025-06",
+   "lines": 320.0,
+   "receipts": 81.0,
+   "pesos": 3708155.51,
+   "php_per_receipt": 45779.69765432098
+  },
+  {
+   "month": "2025-07",
+   "lines": 201.0,
+   "receipts": 82.0,
+   "pesos": 2328137.81,
+   "php_per_receipt": 28391.924512195124
+  },
+  {
+   "month": "2025-08",
+   "lines": 176.0,
+   "receipts": 82.0,
+   "pesos": 2821956.69,
+   "php_per_receipt": 34414.10597560975
+  },
+  {
+   "month": "2025-09",
+   "lines": 407.0,
+   "receipts": 127.0,
+   "pesos": 8963670.67,
+   "php_per_receipt": 70580.08401574803
+  },
+  {
+   "month": "2025-10",
+   "lines": 260.0,
+   "receipts": 106.0,
+   "pesos": 3466033.91,
+   "php_per_receipt": 32698.43311320755
+  },
+  {
+   "month": "2025-11",
+   "lines": 282.0,
+   "receipts": 84.0,
+   "pesos": 3168364.81,
+   "php_per_receipt": 37718.628690476195
+  },
+  {
+   "month": "2025-12",
+   "lines": 637.0,
+   "receipts": 91.0,
+   "pesos": 7357947.05,
+   "php_per_receipt": 80856.56098901099
+  },
+  {
+   "month": "2026-01",
+   "lines": 165.0,
+   "receipts": 95.0,
+   "pesos": 1906192.71,
+   "php_per_receipt": 20065.186421052633
+  },
+  {
+   "month": "2026-02",
+   "lines": 270.0,
+   "receipts": 84.0,
+   "pesos": 4868271.52,
+   "php_per_receipt": 57955.61333333333
+  },
+  {
+   "month": "2026-03",
+   "lines": 269.0,
+   "receipts": 111.0,
+   "pesos": 4362032.64,
+   "php_per_receipt": 39297.59135135135
+  },
+  {
+   "month": "2026-04",
+   "lines": 266.0,
+   "receipts": 88.0,
+   "pesos": 4853985.45,
+   "php_per_receipt": 55158.92556818182
+  },
+  {
+   "month": "2026-05",
+   "lines": 206.0,
+   "receipts": 85.0,
+   "pesos": 4300111.69,
+   "php_per_receipt": 50589.54929411765
+  },
+  {
+   "month": "2026-06",
+   "lines": 368.0,
+   "receipts": 92.0,
+   "pesos": 6043736.3,
+   "php_per_receipt": 65692.78586956521
+  },
+  {
+   "month": "2026-07",
+   "lines": 330.0,
+   "receipts": 114.0,
+   "pesos": 9515099.62,
+   "php_per_receipt": 83465.78614035087
+  },
+  {
+   "month": "2026-08",
+   "lines": 316.0,
+   "receipts": 122.0,
+   "pesos": 8632743.34,
+   "php_per_receipt": 70760.19131147541
+  },
+  {
+   "month": "2026-09",
+   "lines": 502.0,
+   "receipts": 156.0,
+   "pesos": 11347453.12,
+   "php_per_receipt": 72740.0841025641
+  }
+ ],
+ "forecast_approved": false
+}
