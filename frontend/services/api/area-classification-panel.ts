@@ -21,19 +21,20 @@ export function installAreaClassificationPanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-territory')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card ac-panel'; panel.id = 'acWhere'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Net sales by delivery province</h2>
+  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Share of sales by province</h2>
     <p id="acStatus" role="status">Open Area Prioritization to load delivery areas.</p>
-    <div id="acResult" hidden>
+    <div id="acResult" hidden><p id="acCoverageContext" class="area-coverage-note" data-summary-keep>Province assignments include interpreted labels. They differ from confirmed delivery areas.</p>
     <p id="acFinding" class="analytical-finding"></p>
-    <dl class="ac-metrics"><div><dt id="acQuezonLabel">Quezon</dt><dd id="acQuezon">–</dd></div><div><dt id="acGovHospLabel">Government and hospital</dt><dd id="acGovHosp">–</dd></div>
-      <div><dt>Province known, all years</dt><dd id="acKnown">–</dd></div><div><dt>Province unknown, all years</dt><dd id="acUnresolved">–</dd></div></dl>
+    <dl class="ac-metrics"><div><dt id="acQuezonLabel">Quezon</dt><dd id="acQuezon">–</dd></div><div id="acBuyerMetric"><dt id="acGovHospLabel">Government and hospital</dt><dd id="acGovHosp">–</dd></div>
+      <div><dt>Province assigned</dt><dd id="acKnown">–</dd><small class="ac-period"></small></div><div><dt>Province unknown</dt><dd id="acUnresolved">–</dd><small class="ac-period"></small></div></dl>
     <div id="acPlot" style="position:relative;height:260px" hidden><canvas id="acChart" role="img" aria-label="Share of recorded net sales by delivery province and year"></canvas></div>
-    <details class="summary-layout-details" id="acWhereDetails"><summary>Exact amounts and mapping notes</summary>
+    <details class="summary-layout-details" id="acWhereDetails"><summary>Details</summary>
     <div class="ac-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Sales by year and delivery area"><table id="acTable" class="product-table"></table></div>
     <div class="ac-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Sales by buyer type, all years"><table id="acBuyers" class="product-table"></table></div>
     <p class="chart-subtitle" id="acNote"></p></details></div>`
   const lead = page.querySelector(':scope > .analytics-output-hub')
   if (lead) lead.after(panel); else page.prepend(panel)
+  panel.querySelector('#acWhereDetails')?.append(panel.querySelector('#acBuyerMetric')!)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController(); let disposed = false, chart: Chart | null = null
 
@@ -46,6 +47,7 @@ export function installAreaClassificationPanel(root: HTMLElement) {
     const version = d.source.view?.match(/_v\d+$/)?.[0].slice(1)
     const identity = [version && `Area mapping ${version}`, d.source.decision && `Decision ${d.source.decision}`].filter(Boolean).join(' · ')
     q('acQuezonLabel').textContent = `Quezon, ${last.year}`
+    panel.querySelectorAll('.ac-period').forEach(el => { el.textContent = `All years · ${period}` })
     q('acGovHospLabel').textContent = `Government and hospital, ${last.year}`
     q('acQuezon').textContent = pct(last.quezon_pct)
     q('acGovHosp').textContent = pct(last.government_hospital_pct)
@@ -73,8 +75,8 @@ export function installAreaClassificationPanel(root: HTMLElement) {
     const h2 = tb2.createTHead().insertRow(); for (const [i, label] of [`Buyer type, ${period}`, 'Net sales', 'Share'].entries()) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; th.classList.toggle('num', i > 0); h2.append(th) }
     const b2 = tb2.createTBody(); for (const [k, v] of Object.entries(buyers).sort((a, c) => c[1] - a[1])) { const r = b2.insertRow(); [BUYERS[k] ?? k, peso.format(v), pct(100 * v / d.source.total_php)]
       .forEach((x, i) => { const td = r.insertCell(); td.textContent = x; td.classList.toggle('num', i > 0) }) }
-    q('acNote').textContent = `${d.notes.basis} ${d.notes.scope} Province unknown includes region-only records. Signed adjustments can put shares outside 0%–100%. Latest year reflects available records.`
-    q('acStatus').textContent = `Recorded itemized sales · ${period}${identity ? ` · ${identity}` : ''}`
+    q('acNote').textContent = `${identity}. ${d.notes.basis} ${d.notes.scope} Province unknown includes region-only records. Signed adjustments can put shares outside 0%–100%. Latest year reflects available records.`
+    q('acStatus').textContent = `Recorded sales · ${period}`
     q('acResult').hidden = false
     chart?.resize()
   }

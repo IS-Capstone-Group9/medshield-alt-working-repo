@@ -30,7 +30,7 @@ const chartData = (page: Page) => page.evaluate(() => {
 test('Monthly layout: title, one status line, headline strip and distinct KPI arithmetic', async ({ page }) => {
   await open(page, 1440)
   await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Sales overview')
-  await expect(page.locator('#ovmStatus')).toContainText('Recorded sales · Contracts excluded')
+  await expect(page.locator('#ovmStatus')).toContainText('Contracts excluded')
   await expect(page.locator('#ovmStatus .ovm-chip')).toHaveText('Candidate data · Approval pending')
   await expect(page.locator('#ovmKpis .ovm-kpilabel')).toHaveText(['Net sales', 'Sales growth', 'Latest gross margin', 'Sales records'])
   const values = await page.locator('#ovmKpis .ovm-kpivalue').allTextContents()
@@ -47,23 +47,24 @@ test('Monthly layout: title, one status line, headline strip and distinct KPI ar
 test('filters sit beside the title with Monthly selected; Yearly returns the existing Overview', async ({ page }) => {
   await open(page, 1440)
   const title = (await page.locator('#overviewPageHeader h1').boundingBox())!
-  for (const id of ['#descriptivePeriodSelect', '#overviewBuyerSector', '#ovmInterval']) {
+  for (const id of ['#ovmInterval']) {
     const box = (await page.locator(id).boundingBox())!
     expect(box.y).toBeLessThan(title.y + title.height + 40) // same header block as the title
   }
   await expect(page.locator('#ovmInterval button[data-g="monthly"]')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('#ovmInterval button[data-g="yearly"]')).toHaveAttribute('aria-pressed', 'false')
   await page.locator('#ovmInterval button[data-g="yearly"]').click()
-  await expect(page.locator('#overviewMonthly')).toHaveCount(0)
-  await expect(page.locator('#page-overview')).not.toHaveAttribute('data-overview-interval', /.*/)
-  await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Recorded sales overview')
-  await expect(page.locator('.overview-decision-kpis')).toBeVisible()
-  await expect(page.locator('#overviewTrendComparison')).toBeVisible()
+  await expect(page.locator('#ovmChartTitle')).toHaveText('Yearly performance')
+  await expect(page.locator('#page-overview')).toHaveAttribute('data-overview-interval', 'yearly')
+  await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Sales overview')
+  await expect(page.locator('.overview-decision-kpis')).toBeHidden()
+  await expect(page.locator('#overviewTrendComparison')).toBeHidden()
   await expect(page.locator('#ovmInterval button[data-g="yearly"]')).toHaveAttribute('aria-pressed', 'true')
   await page.locator('#ovmInterval button[data-g="monthly"]').click()
   await expect(page.locator('#overviewMonthly')).toBeVisible()
   // the date-range and buyer-sector filters are the existing controls: changing them re-renders the Monthly view
-  await page.selectOption('#descriptivePeriodSelect', '6')
+  await page.locator('#overviewFiltersButton').click()
+  await page.locator('#choices-descriptivePeriodSelect button[data-value="6"]').click()
   await expect(page.locator('#ovmKpis .ovm-kpictx').first()).toHaveText('Apr–Sep 2026')
 })
 
@@ -120,11 +121,9 @@ test('supporting rows, sector panel and history open the existing views', async 
   await expect(page.locator('.ovm-sector-more > summary')).toHaveText('View sector details')
   await expect(page.locator('#overviewContributionExport')).toBeAttached()
   await expect(page.locator('#ovmRowOutlook')).toContainText('Estimates unavailable')
-  await expect(page.locator('#ovmRowOutlook')).toContainText('Forecast evidence'); await expect(page.locator('#ovmRowBrief')).toContainText('Planning')
-  await expect(page.locator('#ovmHistory')).toHaveJSProperty('open', false)
-  await expect(page.locator('#overviewSalesCalendar')).toBeHidden()
-  await page.locator('#ovmRowHistory').focus(); await page.keyboard.press('Enter')
-  await expect(page.locator('#ovmHistory')).toHaveJSProperty('open', true)
+  await expect(page.locator('#ovmRowOutlook')).toContainText('Forecast evidence')
+  await expect(page.locator('#ovmHistory')).toHaveJSProperty('tagName', 'SECTION')
+  await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
   for (const id of ['#overviewMonthAverageChart', '#overviewCoverageChart', '#overviewSalesCalendar']) await expect(page.locator(id)).toBeVisible()
   await page.locator('#ovmRowOutlook').click()
   await expect(page.locator('#page-forecast')).toHaveClass(/active/)
@@ -161,14 +160,15 @@ test('phone: Filters control with the active scope visible, title, KPIs and a ta
   await expect(page.locator('#ovmFilterSummary')).toHaveText('Oct 2025–Sep 2026 · Monthly · All sectors')
   await expect(page.locator('#descriptivePeriodSelect')).toBeHidden() // lives in the Filters panel on phones
   await page.locator('#overviewFiltersButton').click()
-  await expect(page.locator('#descriptivePeriodSelect')).toBeVisible(); await expect(page.locator('#overviewBuyerSector')).toBeVisible()
+  await expect(page.locator('#choices-descriptivePeriodSelect')).toBeVisible(); await expect(page.locator('#choices-overviewBuyerSector')).toBeVisible()
+  await expect(page.locator('#filterBar select:visible')).toHaveCount(0)
   await page.locator('#overviewFiltersButton').click()
   const kpiBoxes = await page.locator('#ovmKpis .ovm-kpi').evaluateAll(cards => cards.map(card => { const r = card.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)] }))
   expect(kpiBoxes[0][1]).toBe(kpiBoxes[1][1]); expect(kpiBoxes[2][1]).toBe(kpiBoxes[3][1]); expect(kpiBoxes[2][1]).toBeGreaterThan(kpiBoxes[0][1])
   expect((await page.locator('#ovmChartWrap').boundingBox())!.height).toBeGreaterThanOrEqual(320)
   const ticks = (await chartData(page)).ticks.filter(Boolean)
   expect(ticks.length).toBeLessThanOrEqual(6); expect(ticks[0]).toEqual(['Oct', '2025']) // sparse, horizontal, year at the first and January labels
-  await expect(page.locator('#ovmRowHistory')).toBeVisible()
+  await expect(page.locator('#ovmHistory')).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
   await page.screenshot({ path: test.info().outputPath('overview-monthly-390.png'), fullPage: true })
   await page.setViewportSize({ width: 320, height: 800 })

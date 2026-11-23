@@ -1,15 +1,12 @@
 import Chart from 'chart.js/auto'
 
-/**
- * Monthly Overview. While the effective interval is Monthly the existing Overview script publishes the page's own rows,
- * prior-year rows and coverage as `medshield:overview-monthly`; this module draws the Monthly layout from that event
- * (headline strip, one-measure chart, sector panel, supporting rows) and moves the existing sector section, history charts and
- * date/sector filters into it. Other intervals publish `{active:false}` and everything is put back. It calculates no new
- * source figures: totals, growth and margin are plain sums and ratios of the published recorded months.
+/** Shared Overview shell: monthly columns or the existing annual aggregation as a line.
+ * The event name and DOM IDs are retained for the dashboard runtime. Daily detail falls
+ * back to the original view. Supporting history and planning content stay visible in both intervals.
  */
-type Month = { period: string; recorded: boolean; open: boolean; net: number | null; profit: number | null; basis: number | null
+type Month = { period: string; recorded: boolean; open: boolean; observedMonths?: number; net: number | null; profit: number | null; basis: number | null
   priorPeriod: string; priorNet: number | null; priorProfit: number | null; priorBasis: number | null }
-type Payload = { active: boolean; months?: Month[]; coverage?: { recorded: number; elapsed: number }; sector?: string; approved?: boolean; periodMode?: string }
+type Payload = { active: boolean; interval?: 'monthly' | 'yearly'; years?: Month[]; months?: Month[]; coverage?: { recorded: number; elapsed: number }; sector?: string; approved?: boolean; periodMode?: string }
 type Measure = 'net' | 'profit' | 'margin'
 
 const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -42,6 +39,11 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   if (!page) return () => {}
   let box: HTMLElement | null = null, chart: Chart | null = null, measure: Measure = 'net', data: Payload = { active: false }, narrowQuery: MediaQueryList | null = null
   let highlight = -1, hitIndex = 0, frame = 0
+  const yearly = () => data.interval === 'yearly'
+  const plotRows = () => yearly() ? data.years ?? [] : data.months ?? []
+  const pointLabel = (m: Month) => !yearly() ? monthYear(m.period) : m.period +
+    ((m.observedMonths ?? 0) < 12 ? (Number(m.period) === new Date().getFullYear() ? ' YTD' : ` · ${m.observedMonths ?? 0}/12 months`) : '')
+  const axisYear = (m: Month) => m.period + (pointLabel(m).endsWith('YTD') ? ' YTD' : '')
   const moved: Array<() => void> = []
   const mirror = new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; refreshMirrors() }) })
   const move = (node: Element | null, target: Element, where: 'append' | 'prepend' = 'append') => {
@@ -68,34 +70,17 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
       </section>
       <div class="ovm-lower" id="ovmLower">
         <div class="ovm-stack" id="ovmStack">
-          <button type="button" class="ovm-row" id="ovmRowHistory" aria-controls="ovmHistory" aria-expanded="false"><span><strong>Sales history</strong><small>Monthly averages · sales calendar · record coverage</small></span><i aria-hidden="true">›</i></button>
-          <button type="button" class="ovm-row" id="ovmRowOutlook"><span><strong>Sales outlook</strong><small class="ovm-status" id="ovmOutlook">Estimates unavailable</small><em>Forecast evidence</em></span><i aria-hidden="true">›</i></button>
-          <button type="button" class="ovm-row" id="ovmRowBrief"><span><strong>Planning brief</strong><small class="ovm-status" id="ovmBrief">Open to load the brief</small><em>Planning · disease and weather context</em></span><i aria-hidden="true">›</i></button>
+          <button type="button" class="ovm-row" id="ovmRowOutlook"><span><strong>Sales outlook</strong><small class="ovm-status" id="ovmOutlook">Estimates unavailable</small><em id="ovmOutlookContext">Forecast evidence · open for details</em></span><i aria-hidden="true">›</i></button>
         </div>
       </div>
-      <details class="ovm-history" id="ovmHistory"><summary>Sales history</summary><div class="ovm-historybody" id="ovmHistoryBody"></div></details>`
+      <section class="ovm-history" id="ovmHistory" aria-labelledby="ovmHistoryTitle"><h2 id="ovmHistoryTitle">Sales history</h2><div class="ovm-historybody" id="ovmHistoryBody"></div></section>`
     $('#ovmMeasure', el)!.addEventListener('click', event => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-m]'); if (!button) return
       measure = button.dataset.m as Measure; renderChart()
     })
-    $('#ovmRowHistory', el)!.addEventListener('click', () => openDetails('#ovmHistory'))
     $('#ovmRowOutlook', el)!.addEventListener('click', () => root.querySelector<HTMLElement>('[data-dashboard-page="forecast"]')?.click())
-    $('#ovmRowBrief', el)!.addEventListener('click', () => {
-      // The brief is a page section (older builds wrapped it in a disclosure); show it and move focus there.
-      const target = document.getElementById('mgmtSummaryDisclosure') ?? document.getElementById('mgmtSummary'); if (!target) return
-      target.classList.add('ovm-open')
-      if (target instanceof HTMLDetailsElement) target.open = true
-      target.scrollIntoView({ block: 'start', behavior: 'smooth' }); target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true })
-    })
-    $('#ovmHistory', el)!.addEventListener('toggle', () => $('#ovmRowHistory', el)!.setAttribute('aria-expanded', String(($('#ovmHistory', el) as HTMLDetailsElement).open)))
     return el
   }
-  const openDetails = (selector: string) => {
-    const d = document.querySelector<HTMLDetailsElement>(selector); if (!d) return
-    d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' })
-    const s = d.querySelector<HTMLElement>(':scope > summary'); if (s) { s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: true }) }
-  }
-
   /* ---------- headline strip ---------- */
   const renderKpis = () => {
     const months = data.months ?? [], rec = months.filter(m => m.recorded && m.net != null)
@@ -130,7 +115,12 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   const narrow = () => (box?.clientWidth ?? 1000) < 560
   const renderChart = () => {
     if (!box) return
-    const months = data.months ?? [], values = months.map(m => current(m, measure)), priors = months.map(m => before(m, measure))
+    const months = plotRows(), values = months.map(m => current(m, measure)), priors = months.map(m => before(m, measure))
+    $('#ovmChartTitle', box)!.textContent = yearly() ? 'Yearly performance' : 'Monthly performance'
+    $('#ovmValues summary', box)!.textContent = yearly() ? 'View yearly values' : 'View monthly values'
+    $('.ovm-hint', box)!.textContent = `Hover, or focus a ${yearly() ? 'year' : 'month'} and use the arrow keys, for its exact value. Missing records stay blank; real zeros sit on the zero line.`
+    $('#ovmUnavailable', box)!.textContent = `${yearly() ? 'Yearly' : 'Monthly'} performance is unavailable for this selection.`
+    $('#ovmChart', box)!.setAttribute('aria-label', `${yearly() ? 'Yearly line' : 'Monthly column'} performance chart; exact values in the table below`)
     const any = values.some(v => v != null)
     $('#ovmUnavailable', box)!.hidden = any; $('#ovmChartWrap', box)!.hidden = !any
     $('#ovmLegend', box)!.hidden = !any
@@ -140,7 +130,8 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     const partial = Boolean(recordedLast) && Number(recordedLast!.period.slice(5, 7)) < 12 && recordedLast!.period.slice(0, 4) === latestYear
     const unit = Math.max(...values.map(v => Math.abs(v ?? 0))) >= 1e6 || measure === 'margin' ? '₱ millions' : '₱ thousands'
     $('#ovmChartSub', box)!.textContent = `${MEASURES[measure].label} (${measure === 'margin' ? '%' : unit}) · recorded months only${partial ? ` · ${latestYear} is a partial year, ${monthName(first!)}–${monthName(recordedLast!.period)} recorded` : ''}`
-    const showPrior = months.length <= 24 && priors.some(v => v != null)
+    if (yearly()) $('#ovmChartSub', box)!.textContent = `${MEASURES[measure].label} · recorded months only · partial years are labelled; missing records are not zero`
+    const showPrior = !yearly() && months.length <= 24 && priors.some(v => v != null)
     const curLabel = measure === 'margin' ? 'margin' : MEASURES[measure].label.toLowerCase()
     $('#ovmLegend', box)!.innerHTML = `<span><i class="ovm-sw-col"></i><span class="ovm-lg-cur"></span></span>` + (showPrior ? `<span><i class="ovm-sw-line"></i><span class="ovm-lg-prior"></span></span>` : '')
     const years = [...new Set(months.map(m => m.period.slice(0, 4)))]
@@ -151,6 +142,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     values.forEach((v, i) => { if (v != null && (idx < 0 || measure === 'margin' || v > (values[idx] ?? -Infinity))) idx = i })
     highlight = idx
     const long = months.length > 24, labelFor = (i: number) => {
+      if (yearly()) return axisYear(months[i])
       const p = months[i]?.period ?? ''
       if (long) return p.slice(5) === '01' ? p.slice(0, 4) : ''
       // phones: every third month, plus the last one unless it would sit next to a shown label
@@ -160,11 +152,13 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     const scale = Math.max(...values.map(v => Math.abs(v ?? 0)), ...priors.map(v => Math.abs(v ?? 0)), 1)
     const divisor = measure === 'margin' ? 1 : scale >= 1e6 ? 1e6 : 1e3, tickSuffix = measure === 'margin' ? '%' : scale >= 1e6 ? 'M' : 'K'
     const datasets: any[] = [{ type: 'bar', label: 'Current', data: values, backgroundColor: values.map((_, i) => i === idx ? BLUE_DARK : BLUE), borderRadius: 3, maxBarThickness: long ? 8 : 56, categoryPercentage: long ? 0.9 : 0.62, barPercentage: 1, order: 3 }]
+    if (yearly()) datasets[0] = {type:'line', label:'Current', data:values, borderColor:BLUE, backgroundColor:BLUE,
+      borderWidth:3, pointRadius:4, pointHoverRadius:6, tension:0, spanGaps:false, fill:false}
     if (showPrior) {
       datasets.push({ type: 'line', label: 'halo', data: priors, borderColor: '#fff', borderWidth: 6, pointRadius: 0, tension: 0, spanGaps: false, order: 2 })
       datasets.push({ type: 'line', label: 'Prior year', data: priors, borderColor: SLATE, borderWidth: 2.25, borderDash: [7, 5], pointBackgroundColor: '#fff', pointBorderColor: SLATE, pointBorderWidth: 2, pointRadius: narrow() ? 3.5 : 4.5, tension: 0, spanGaps: false, order: 1 })
     }
-    const labels = months.map(m => `${monthName(m.period)} ${m.period.slice(0, 4)}`)
+    const labels = months.map(pointLabel)
     const peakPlugin = { id: 'ovmPeak', afterDatasetsDraw: (c: Chart) => {
       if (highlight < 0) return
       const bar = c.getDatasetMeta(0).data[highlight]; if (!bar) return
@@ -182,7 +176,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
       plugins: { legend: { display: false },
         tooltip: { filter: (item: any) => item.dataset.label !== 'halo', callbacks: {
           title: (items: any[]) => items.length ? labels[items[0].dataIndex] : '',
-          label: (item: any) => item.dataset.label === 'Current' ? `${labels[item.dataIndex].slice(-4)}: ${fmt(values[item.dataIndex], measure, 2)}` : `${(months[item.dataIndex].priorPeriod || '').slice(0, 4) || 'Prior year'}: ${fmt(priors[item.dataIndex], measure, 2)}`,
+          label: (item: any) => item.dataset.label === 'Current' ? `${MEASURES[measure].label}: ${fmt(values[item.dataIndex], measure, 2)}` : `${(months[item.dataIndex].priorPeriod || '').slice(0, 4) || 'Prior year'}: ${fmt(priors[item.dataIndex], measure, 2)}`,
           afterBody: (items: any[]) => months[items[0]?.dataIndex]?.open ? ['Open month: not yet complete'] : [] } } },
       scales: {
         x: { grid: { display: false }, border: { display: true, color: '#334155', width: 1.5 }, title: { display: true, text: long ? 'Year (every month plotted; labels sit at January)' : 'Month', color: NAVY, font: { size: narrow() ? 13 : 14, weight: 700 } },
@@ -192,26 +186,28 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
           ticks: { color: '#334155', maxTicksLimit: narrow() ? 5 : 6, font: { size: narrow() ? 12 : 14 }, callback: (v: number | string) => measure === 'margin' ? `${Number(v)}%` : Number(v) === 0 ? '₱0' : `₱${Number((Number(v) / divisor).toFixed(1))}${tickSuffix}` } },
       },
     }
+    if (yearly()) options.scales.x.title.text = 'Year · partial years contain recorded months only'
+    if (yearly()) { options.scales.x.ticks.autoSkip = true; options.scales.x.ticks.maxTicksLimit = narrow() ? 5 : 12 }
     chart?.destroy()
     chart = new Chart($('#ovmChart', box) as HTMLCanvasElement, { type: 'bar', data: { labels, datasets }, options, plugins: [peakPlugin, layoutPlugin] })
     renderTable(values, priors, unit)
     buildHits(values, priors)
   }
   const renderTable = (values: Array<number | null>, priors: Array<number | null>, unit: string) => {
-    const months = data.months ?? [], hasPrior = priors.some(v => v != null)
+    const months = plotRows(), hasPrior = priors.some(v => v != null)
     const rows = months.map((m, i) => {
       const v = values[i], p = priors[i]
       const change = v != null && p != null ? (measure === 'margin' ? `${v - p >= 0 ? '+' : '−'}${Math.abs(v - p).toFixed(1)} pts` : p !== 0 ? `${v - p >= 0 ? '+' : '−'}${Math.abs((v - p) / Math.abs(p) * 100).toFixed(1)}%` : '–') : '–'
       const shown = (x: number | null) => x == null ? 'No record' : measure === 'margin' ? `${x.toFixed(2)}%` : exact(x)
-      return `<tr><th scope="row">${monthYear(m.period)}${m.open ? ' <small>(open month)</small>' : ''}</th><td>${shown(v)}</td>${hasPrior ? `<td>${shown(p)}</td><td class="${v != null && p != null ? (v - p >= 0 ? 'up' : 'down') : ''}">${change}</td>` : ''}</tr>`
+      return `<tr><th scope="row">${pointLabel(m)}${m.open ? ' <small>(open month)</small>' : ''}</th><td>${shown(v)}</td>${hasPrior ? `<td>${shown(p)}</td><td class="${v != null && p != null ? (v - p >= 0 ? 'up' : 'down') : ''}">${change}</td>` : ''}</tr>`
     }).join('')
-    $('#ovmTable', box!)!.innerHTML = `<thead><tr><th scope="col">Month</th><th scope="col">${MEASURES[measure].label}</th>${hasPrior ? '<th scope="col">Same month last year</th><th scope="col">Change</th>' : ''}</tr></thead><tbody>${rows}</tbody><caption class="ovm-cap">${MEASURES[measure].label}, ${measure === 'margin' ? '%' : unit}. Months without records read “No record”.</caption>`
+    $('#ovmTable', box!)!.innerHTML = `<thead><tr><th scope="col">${yearly() ? 'Year' : 'Month'}</th><th scope="col">${MEASURES[measure].label}</th>${hasPrior ? '<th scope="col">Same month last year</th><th scope="col">Change</th>' : ''}</tr></thead><tbody>${rows}</tbody><caption class="ovm-cap">${MEASURES[measure].label}, ${measure === 'margin' ? '%' : unit}. ${yearly() ? 'Years' : 'Months'} without records read “No record”.</caption>`
   }
   /* keyboard- and hover-reachable month layer over the plot */
   const buildHits = (values: Array<number | null>, priors: Array<number | null>) => {
-    const layer = $('#ovmHits', box!)!, months = data.months ?? []
+    const layer = $('#ovmHits', box!)!, months = plotRows()
     layer.replaceChildren(...months.map((m, i) => {
-      const b = h('button', { type: 'button', class: 'ovm-hit', tabindex: i === hitIndex ? '0' : '-1', 'aria-label': `${monthYear(m.period)}: ${fmt(values[i], measure, 2)}${priors[i] != null || m.priorPeriod ? `; ${m.priorPeriod ? monthYear(m.priorPeriod) : 'prior year'}: ${fmt(priors[i], measure, 2)}` : ''}${m.open ? '. Open month, not yet complete' : ''}` })
+      const b = h('button', { type: 'button', class: 'ovm-hit', tabindex: i === hitIndex ? '0' : '-1', 'aria-label': `${pointLabel(m)}: ${fmt(values[i], measure, 2)}${priors[i] != null || m.priorPeriod ? `; ${m.priorPeriod ? monthYear(m.priorPeriod) : 'prior year'}: ${fmt(priors[i], measure, 2)}` : ''}${m.open ? '. Open month, not yet complete' : ''}` })
       b.addEventListener('focus', () => { hitIndex = i; showTooltip(i) })
       b.addEventListener('mouseenter', () => showTooltip(i))
       b.addEventListener('blur', () => clearTooltip())
@@ -227,7 +223,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   }
   const layoutHits = (c: Chart) => {
     const layer = $('#ovmHits', box!); if (!layer || !c.chartArea) return
-    const months = data.months ?? [], x = c.scales.x, area = c.chartArea
+    const months = plotRows(), x = c.scales.x, area = c.chartArea
     const bandWidth = months.length > 1 ? Math.abs(x.getPixelForValue(1) - x.getPixelForValue(0)) : area.right - area.left
     ;(layer.children as HTMLCollectionOf<HTMLElement>).length === months.length && Array.from(layer.children).forEach((node, i) => {
       const e = node as HTMLElement, cx = x.getPixelForValue(i)
@@ -239,14 +235,18 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     const active = chart.data.datasets.map((d, di) => ({ d, di })).filter(({ d }) => d.label !== 'halo').map(({ di }) => ({ datasetIndex: di, index: i }))
     chart.setActiveElements(active); chart.tooltip?.setActiveElements(active, { x: 0, y: 0 }); chart.update('none')
   }
-  const clearTooltip = () => { if (!chart) return; chart.setActiveElements([]); chart.tooltip?.setActiveElements([], { x: 0, y: 0 }); chart.update('none') }
+  const clearTooltip = () => { if (!chart || $('#ovmHits', box!)?.contains(document.activeElement)) return; chart.setActiveElements([]); chart.tooltip?.setActiveElements([], { x: 0, y: 0 }); chart.update('none') }
 
   /* ---------- mirrors of existing sections ---------- */
   const text = (selector: string) => document.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim() || ''
   const refreshMirrors = () => {
     if (!box || !data.active) return
     const set = (id: string, v: string) => { const e = $(id, box!); if (e && e.textContent !== v) e.textContent = v }
-    set('#ovmOutlook', text('#overview-predictive-result') || 'Estimates unavailable')
+    const outlook = document.getElementById('overview-predictive-result')?.dataset
+    const value = Number(outlook?.outlookValue)
+    const hasEstimate = outlook?.outlookValue != null && Number.isFinite(value) && outlook.outlookPeriod
+    set('#ovmOutlook', hasEstimate ? (/₱|PHP/i.test(outlook?.outlookUnit || '') ? peso(value, 2) : `${value.toLocaleString('en-PH')} ${outlook?.outlookUnit || ''}`) : text('#overview-predictive-result') || 'Estimates unavailable')
+    set('#ovmOutlookContext', hasEstimate ? `${outlook?.outlookPeriod} · ${outlook?.outlookStatus} · Forecast scope: ${outlook?.outlookScope || 'selected forecast'}` : 'Forecast evidence · open for details')
     set('#ovmBrief', text('#mgmtSummarySeason h3') || 'Open to load the brief')
     const total = text('#overviewContributionVisual .contribution-total strong')
     const slot = $('#ovmSectorTotal'); if (slot && slot.textContent !== total) { slot.textContent = total; slot.hidden = !total }
@@ -254,33 +254,57 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   }
 
   /* ---------- header: title, status line and filters ---------- */
-  let titleBackup = '', filtersHome: Array<() => void> = []
+  let titleBackup = '', topbarBackup = '', filtersHome: Array<() => void> = []
+  // Keep the existing selects as state adapters, with visible button choices instead of dropdowns.
+  const syncFilterButtons = () => {
+    for (const select of root.querySelectorAll<HTMLSelectElement>('#filterBar select')) {
+      if (!select.id || select.id === 'chartGranularitySelect') continue
+      let choices = document.getElementById('choices-' + select.id)
+      if (!choices) {
+        const label = Array.from(select.labels?.[0]?.childNodes ?? []).filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()
+        choices = h('div', {id: 'choices-' + select.id, class:'overview-filter-choices', role:'group', 'aria-label':label || select.getAttribute('aria-label') || 'Filter options'})
+        ;(select.closest('label') ?? select).after(choices)
+        choices.addEventListener('click', event => {
+          const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-value]')
+          if (!button || button.disabled) return
+          select.value = button.dataset.value!
+          select.dispatchEvent(new Event('change', {bubbles:true}))
+          syncFilterButtons()
+        })
+      }
+      const options = Array.from(select.options)
+      const signature = JSON.stringify(options.map(o => [o.value, o.label, o.disabled]))
+      if (choices.dataset.options !== signature) {
+        choices.replaceChildren(...options.map(option => {
+          const button = h('button', {type:'button', 'data-value':option.value}) as HTMLButtonElement
+          button.textContent = option.label
+          return button
+        }))
+        choices.dataset.options = signature
+      }
+      for (const button of choices.querySelectorAll<HTMLButtonElement>('button')) {
+        button.setAttribute('aria-pressed', String(button.dataset.value === select.value))
+        button.disabled = select.disabled || Boolean(options.find(o => o.value === button.dataset.value)?.disabled)
+      }
+    }
+  }
   const placeFilters = () => {
     filtersHome.forEach(undo => undo()); filtersHome = []
     const actions = $('#overviewPageHeader .overview-page-actions'), seg = $('#ovmInterval')
     if (!actions || !seg) return
-    const date = document.getElementById('descriptivePeriodSelect')?.closest<HTMLElement>('.dashboard-filter-field')
-    const sector = document.getElementById('overviewBuyerSector')?.closest<HTMLElement>('.dashboard-filter-field')
-    const wide = !narrowQuery?.matches
     const group = $('#ovmFilterGroup')!
-    group.replaceChildren()
-    group.hidden = !wide
-    const take = (node: HTMLElement | null | undefined) => {
-      if (!node || !wide) return
-      const parent = node.parentElement, next = node.nextSibling; group.append(node)
-      filtersHome.push(() => { if (parent && node.isConnected) parent.insertBefore(node, next && next.parentNode === parent ? next : null) })
-    }
-    take(date); group.append(seg); take(sector)
-    if (!wide) actions.prepend(seg)
+    if (seg.parentElement !== group) group.append(seg)
+    group.hidden = false
     const summary = $('#ovmFilterSummary')
-    if (summary) summary.hidden = wide
+    if (summary) summary.hidden = false
+    syncFilterButtons()
     updateSummary()
   }
   const updateSummary = () => {
     const months = data.months ?? [], first = months[0]?.period, last = months.at(-1)?.period
-    const s = $('#ovmFilterSummary'); if (s) s.textContent = `${first && last ? span(first, last) : 'Selected period'} · Monthly · ${data.sector === 'All' || !data.sector ? 'All sectors' : data.sector}`
+    const s = $('#ovmFilterSummary'); if (s) s.textContent = `${first && last ? span(first, last) : 'Selected period'} · ${yearly() ? 'Yearly' : 'Monthly'} · ${data.sector === 'All' || !data.sector ? 'All sectors' : data.sector}`
     const status = $('#ovmStatus')
-    if (status) status.innerHTML = `<span>Recorded sales · ${text('#overviewScopeSummary').includes('Contracts only') ? 'Contracts only' : 'Contracts excluded'}</span><span class="ovm-chip ${data.approved ? 'ok' : ''}">${data.approved ? 'Sales approved' : 'Candidate data · Approval pending'}</span>`
+    if (status) status.innerHTML = `<span>${text('#overviewScopeSummary').includes('Contracts only') ? 'Contracts only' : 'Contracts excluded'}</span><span class="ovm-chip ${data.approved ? 'ok' : ''}">${data.approved ? 'Sales approved' : 'Candidate data · Approval pending'}</span>`
   }
   const ensureHeader = () => {
     const header = $('#overviewPageHeader'); if (!header) return false
@@ -311,7 +335,13 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   const activate = () => {
     if (!box) { box = build(); narrowQuery = window.matchMedia('(max-width: 700px)'); narrowQuery.addEventListener('change', () => data.active && (placeFilters(), renderChart())) }
     if (!box.isConnected) page.prepend(box)
-    page.dataset.overviewInterval = 'monthly'
+    const interval = yearly() ? 'yearly' : 'monthly'
+    if (page.dataset.overviewInterval !== interval) {
+      hitIndex = 0
+    }
+    page.dataset.overviewInterval = interval
+    const topbar = root.querySelector<HTMLElement>('#topbar-title')
+    if (topbar && topbar.textContent !== 'Overview') { topbarBackup ||= topbar.textContent || ''; topbar.textContent = 'Overview' }
     const title = document.getElementById('overviewWelcomeHeading'); if (title && title.textContent !== 'Sales overview') { titleBackup ||= title.textContent || ''; title.textContent = 'Sales overview' }
     if (ensureHeader()) placeFilters()
     // existing sector section and history charts live inside the Monthly layout while it is active
@@ -334,7 +364,7 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     const history = document.getElementById('overviewAnalyticalViews')
     if (history) move(history, $('#ovmHistoryBody', box)!)
     mirror.observe(page, { childList: true, characterData: true, subtree: true })
-    markInterval('monthly')
+    markInterval(interval)
     renderKpis(); renderChart(); updateSummary(); refreshMirrors()
   }
   const deactivate = () => {
@@ -345,6 +375,8 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
     while (moved.length) moved.pop()!()
     filtersHome.forEach(undo => undo()); filtersHome = []
     const title = document.getElementById('overviewWelcomeHeading'); if (title && titleBackup) { title.textContent = titleBackup }
+    const topbar = root.querySelector<HTMLElement>('#topbar-title')
+    if (topbar?.textContent === 'Overview' && topbarBackup) topbar.textContent = topbarBackup
     const group = $('#ovmFilterGroup'), seg = $('#ovmInterval'), actions = $('#overviewPageHeader .overview-page-actions')
     if (group && seg) { actions?.prepend(group); group.append(seg); group.hidden = false }
     const summary = $('#ovmFilterSummary'); if (summary) summary.hidden = true
@@ -359,11 +391,12 @@ export function installOverviewMonthlyLayout(root: HTMLElement) {
   }
   const onData = (event: Event) => {
     const next = (event as CustomEvent<Payload>).detail
+    if (next.active && data.active && JSON.stringify(next) === JSON.stringify(data)) { refreshMirrors(); return }
     const was = data.active; data = next
     if (next.active) { activate(); return }
     if (was) deactivate()
     if (ensureHeader()) markInterval(effectiveInterval())
   }
   window.addEventListener('medshield:overview-monthly', onData)
-  return () => { window.removeEventListener('medshield:overview-monthly', onData); mirror.disconnect(); cancelAnimationFrame(frame); chart?.destroy(); data = { active: false }; deactivate(); $('#ovmFilterGroup')?.remove(); $('#ovmStatus')?.remove(); $('#ovmFilterSummary')?.remove() }
+  return () => { window.removeEventListener('medshield:overview-monthly', onData); mirror.disconnect(); cancelAnimationFrame(frame); chart?.destroy(); data = { active: false }; deactivate(); $('#ovmFilterGroup')?.remove(); $('#ovmStatus')?.remove(); $('#ovmFilterSummary')?.remove(); root.querySelectorAll('.overview-filter-choices').forEach(el => el.remove()) }
 }

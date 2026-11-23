@@ -11,12 +11,13 @@ const payload = { source: { total_php: 300_000_000, view: 'fixture.vw_itemized_a
 async function openArea(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="territory"]').first().click()
+  await page.getByRole('tab', {name: 'Sales history', exact: true}).click()
 }
 
 test('Area Prioritization shows recorded net sales by province and the mapping version', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/sales/area-classification': payload })
   await openArea(page)
-  await expect(page.locator('#acStatus')).toHaveText('Recorded itemized sales · 2024–2026 · Area mapping v2 · Decision 022')
+  await expect(page.locator('#acStatus')).toHaveText('Recorded sales · 2024–2026')
   await expect(page.locator('#acFinding')).toHaveText('Quezon accounted for 98.0% of recorded net sales in 2026.')
   await expect(page.locator('#acKnown')).toHaveText('96.3%')
   await expect(page.locator('#acChart')).toBeVisible()
@@ -38,7 +39,7 @@ test('a newer mapping and lower signed share render from the response', async ({
     },
   })
   await openArea(page)
-  await expect(page.locator('#acStatus')).toContainText('Area mapping v3 · Decision 023')
+  await expect(page.locator('#acWhereDetails')).toContainText('Area mapping v3 · Decision 023')
   await expect(page.locator('#acFinding')).toHaveText('Quezon accounted for 72.0% of recorded net sales in 2026.')
   await page.locator('#acWhereDetails > summary').click()
   await expect(page.locator('#acTable tbody tr').first().getByRole('cell')).toHaveText(['2024', '₱100,000,000.00', '122.0%', '-17.0%', '-5.0%'])

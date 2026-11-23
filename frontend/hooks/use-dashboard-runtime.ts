@@ -11,6 +11,7 @@ import { installRegionalSalesPanel } from '@/services/api/regional-sales-panel'
 import { installDeliveryAreaPanel } from '@/services/api/delivery-area-panel'
 import { installRegionalDecisionBoard } from '@/services/api/regional-decision-board'
 import { installAreaPriorityPanel } from '@/services/api/area-priority-panel'
+import { installAreaWorkspace } from '@/services/api/area-workspace'
 import { installSalesStreamsPanel } from '@/services/api/sales-streams-panel'
 import { installFamilyAbcPanel } from '@/services/api/family-abc-panel'
 import { installDiagnosticBreakdownsPanels } from '@/services/api/diagnostic-breakdowns-panel'
@@ -118,6 +119,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposeDiagnostics = () => {}
     let disposeOverviewComparison = () => {}
     let disposeAnalyticsOutputs = () => {}
+    let disposeAreaWorkspace = () => {}
     let disposePageLayout: () => void = () => {}
     let disposePlanningWorkspace = () => {}
     let disposeForecastWorkspace = () => {}
@@ -257,6 +259,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
         { const disposeHub = installAnalyticsOutputHub(root), disposeFlat = installOverviewFlatLayout(root), disposeProducts = installProductPageLayout(root); disposeAnalyticsOutputs = () => { disposeProducts(); disposeFlat(); disposeHub() } }
+        disposeAreaWorkspace = installAreaWorkspace(root)
 
         let sourceReady = false
         const markSourceReady = () => {
@@ -298,6 +301,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
 
     return () => {
       disposed = true
+      disposeAreaWorkspace()
       resetDashboardDeferredLoads()
       disposeStl()
       disposeSo1()

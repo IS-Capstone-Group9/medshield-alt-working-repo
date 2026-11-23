@@ -1,0 +1,22 @@
+
+Running 13 tests using 2 workers
+
+(node:49732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] ΓÇ║ e2e\area-readability.spec.ts:34:1 ΓÇ║ ranking follows the selected region and keeps exact amounts available (1.8s)
+  ok  2 [chromium] ΓÇ║ e2e\area-readability.spec.ts:15:1 ΓÇ║ names are unchanged and the ranking is visible before details (2.2s)
+  ok  4 [chromium] ΓÇ║ e2e\area-readability.spec.ts:64:1 ΓÇ║ source failure clears the visible ranking without substitute amounts (1.6s)
+  ok  3 [chromium] ΓÇ║ e2e\area-readability.spec.ts:47:1 ΓÇ║ advanced weights start closed and remain separate from confirmed sales (2.3s)
+  ok  6 [chromium] ΓÇ║ e2e\area-readability.spec.ts:84:1 ΓÇ║ signed bars preserve negative sales and real zero without changing totals (1.4s)
+  ok  5 [chromium] ΓÇ║ e2e\area-readability.spec.ts:74:1 ΓÇ║ phone uses balanced insets and has no page overflow (1.7s)
+  ok  7 [chromium] ΓÇ║ e2e\area-readability.spec.ts:103:1 ΓÇ║ tabs support keyboard navigation and retain the summary selection (1.5s)
+  ok  8 [chromium] ΓÇ║ e2e\area-readability.spec.ts:126:1 ΓÇ║ each tab fits desktop and phone without page overflow (3.1s)
+  ok  9 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:49:1 ΓÇ║ Forecast supporting tables start closed and keep readouts when opened by keyboard on mobile (1.8s)
+  ok 11 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:112:1 ΓÇ║ a pending lead-time change clears old stock values and export before failure and recovery (1.6s)
+  ok 12 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:137:1 ΓÇ║ Area keeps ranking and native export available with RSI closed and fits its open proxy detail on mobile (1.9s)
+  ok 10 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:79:1 ΓÇ║ Planning pages family rows while exporting the complete cohort from closed details (3.9s)
+  ok 13 [chromium] ΓÇ║ e2e\newer-analysis-panels.spec.ts:164:1 ΓÇ║ Area reload clears stale source and RSI rows, reports failures, and recovers independently (3.8s)
+
+  13 passed (17.0s)
