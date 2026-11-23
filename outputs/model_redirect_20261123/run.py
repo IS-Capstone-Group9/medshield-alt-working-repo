@@ -13,7 +13,10 @@ development 2022Q1..2023Q4, test 2024Q1..2026Q3 (11).
 Targets: R_M routine delivery receipts per month; L_M routine lines per month; P_M routine pesos per month;
 R_Q routine delivery receipts per quarter (sum of the quarter's months). References: MEAN6 monthly, MEAN2 quarterly.
 Self-check before reporting: P_M must reproduce the benchmark's stored LR test WAPE for all 23 models (to 1e-6 points);
-otherwise the run stops.
+otherwise the run stops. P_M is built exactly as the benchmark built LR (routine net summed from
+../forecast_second_chance_20261118/cells.csv in file order). The first execution (rules 091bcda9) used the pesos column of
+monthly_counts.csv, which differs by at most 4e-9 PHP from summation order alone; that moved the optimized models (SES,
+HOLT_DAMPED, HW_DAMPED, COMBO, RF) by up to 0.28 points, failed the self-check and stopped before scoring any new target.
 Redirect table: for each model, test WAPE on each monthly target and its ratio to the reference on that target; the
 model's best use = the target with the lowest ratio (ties to the lower WAPE). A model "earns" a target only if it passes
 the win rule there; otherwise the reference is used for that target.
@@ -48,7 +51,11 @@ if __name__ == '__main__':
         sys.exit('results.json exists; one execution only')
     rows = {r['period']: r for r in csv.DictReader(open(O / 'count_target_20261123' / 'monthly_counts.csv', encoding='utf-8'))}
     col = lambda c: np.array([float(rows[m][c]) for m in M])
-    R, L, P = col('routine_receipts'), col('routine_lines'), col('routine_php')
+    R, L = col('routine_receipts'), col('routine_lines')
+    acc = {m: 0.0 for m in M}
+    for x in csv.DictReader(open(O / 'forecast_second_chance_20261118' / 'cells.csv', encoding='utf-8')):
+        if x['large'] == '0' and x['period'] in acc: acc[x['period']] += float(x['net_php'])
+    P = np.array([acc[m] for m in M])
     RQ = np.array([sum(R[IX[m]] for m in M if f"{m[:4]}Q{(int(m[5:]) - 1) // 3 + 1}" == q) for q in QL])
     monthly = ms.MONTHLY_STAT + ms.SERIES_ML
     res = {'rules_sha256': RULES_SHA, 'targets': {}}

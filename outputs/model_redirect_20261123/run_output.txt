@@ -1,0 +1,163 @@
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+Importing plotly failed. Interactive plots will not work.
+Yearly seasonality is enabled with less than 730 days (approximately 2 years) of history. The model may be under-identified, and the trend/seasonality decomposition can be unstable and dependent on the Prophet/Stan version. Consider disabling yearly seasonality or providing more history.
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1065: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+  res = self._optimize_parameters(res, use_brute, method, minimize_kwargs)
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1065: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+  res = self._optimize_parameters(res, use_brute, method, minimize_kwargs)
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1065: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+  res = self._optimize_parameters(res, use_brute, method, minimize_kwargs)
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\holtwinters\model.py:1065: ConvergenceWarning: Optimization failed to converge. Check mle_retvals.
+  res = self._optimize_parameters(res, use_brute, method, minimize_kwargs)
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+C:\Users\Adrian\projects\medshield-dss-migration-20261030\.venv-predictive\Lib\site-packages\statsmodels\tsa\statespace\mlemodel.py:679: EstimationWarning: Non-invertible starting seasonal moving average Using zeros as starting parameters.
+  start_params = self.start_params
+Self-check failed: pesos differ from the benchmark by 0.28425673866317425

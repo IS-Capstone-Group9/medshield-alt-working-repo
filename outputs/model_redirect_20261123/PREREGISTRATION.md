@@ -2,7 +2,13 @@
 
 Rules are the docstring of [run.py](run.py). SHA-256, recorded before the first execution:
 
-`091bcda997ac41489a30bcd8d022add76458074f41b90a7e165bf81e28b5d578`
+`073aa1e04109b12c1f4c49012f53d77bc826764a2ab9854eb43a0b7f2c12d032` (second freeze)
+
+**First execution (rules `091bcda9…`, commit `ae7b69e`) stopped at its self-check**
+before scoring any new target. Its pesos input came from `monthly_counts.csv`, which differs from the benchmark's input
+by at most 4e-9 PHP (summation order). That moved the optimized models (SES, HOLT_DAMPED, HW_DAMPED, COMBO, RF) by up to
+0.28 WAPE points. Rebuilding pesos exactly as the benchmark did reproduces all 23 stored results (difference 0). That is
+the only change in this second freeze. No receipts, lines or quarterly result was viewed.
 
 All 23 model families of the multi-scale benchmark (imported unchanged, same settings and win rule) on four routine
 targets: receipts per month, lines per month and pesos per month (all 23 models), and receipts per quarter (12 models).
