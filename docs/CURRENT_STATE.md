@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Receipt forecast adopted for activity planning (decision 031) — 23 November 2026
+
+[Model redirect](../outputs/model_redirect_20261123/README.md): 23 model families on receipts, lines and pesos; none beat the simple averages on any target. [Receipt forecast](../outputs/receipt_forecast_20261123/README.md): October 2026 109.5 routine delivery receipts (80% range 83–140), Q4 2026 328.5 (278–378); backtest 14.0% / 10.0% error, ranges covered 81.8%. The receipts × value-per-receipt peso range failed (36.4% coverage); the registered quarterly peso range stays. View `workspace.medshield_warehouse.sales_routine_activity_v1` created and verified (107 months match). Paper §4.13 step 2b and recommendation 1 added. Not yet shown on the dashboard.
+
 ## Count-target study: delivery receipts 14.0% vs pesos 32.7% — 23 November 2026
 
 Pre-registered [study](../outputs/count_target_20261123/README.md) (`131db9a`). Same six-month mean on the same 33 test months: routine delivery receipts per month 14.0% WAPE (bias −3.7%), routine lines 27.1%, routine pesos 32.7% (−20.0%). The receipts hypothesis is supported (97.5% interval of the difference −27.3 to −8.6 points, lower in both halves); lines are not significant. From 2024 to 2026, receipts rose 19% while value per receipt nearly tripled (₱20.6k → ₱57.3k): peso error comes from order size. Separate pandas code reproduces all three errors.

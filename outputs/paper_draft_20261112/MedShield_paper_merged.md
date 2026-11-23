@@ -927,6 +927,13 @@ The procedure therefore has six steps, each reusing a rule that passed its own t
    inflation, calendar and public procurement (PhilGEPS) data were all tested and none improved accuracy.
 2. **Forecast routine sales at the decision grain.** Use the six-month mean for the month and three times it for the
    quarter or rolling three months.
+   **2b. Forecast order activity.** Forecast the number of routine delivery receipts with the six-month mean (monthly)
+   and the mean of the last two quarters (quarterly). This is the most accurate target in the study: 14.0% monthly and
+   10.0% quarterly error, with almost no bias (−3.7%). All 23 model families were re-run on receipts, lines and pesos,
+   and none beat these averages on any target (model redirect study, 23 November 2026). Every model's error roughly
+   halved when moved from pesos to receipts, so the choice of target mattered far more than the choice of model.
+   Multiplying the receipt forecast by a recent value-per-receipt range was also tested as a peso range, but it covered
+   only 36.4% of quarters because value per receipt kept rising, so the peso range in step 3 stays.
 3. **Give a range.** The 80% range comes from the method's own past quarterly errors (72.7% coverage on 2024–2026).
 4. **Treat large orders as readiness.** Report the monthly chance of a large order, its size range and a cash or credit
    reserve, rather than an amount to forecast.
@@ -940,6 +947,8 @@ Before writing any figure, it reproduced the registered quarterly backtest exact
 | Planning figure | Value | 80% range | Past error (bias) |
 |---|---|---|---|
 | October 2026 routine sales | ₱7.45M | — | 32.7% (−20.0%) |
+| October 2026 routine delivery receipts | 109.5 | 83–140 | 14.0% (−3.7%) |
+| Q4 2026 routine delivery receipts | 328.5 | 278–378 | 10.0% (−3.7%) |
 | Q4 2026 routine sales | ₱22.35M | ₱15.64M–₱38.69M | 32.0% (−24.0%) |
 | Q4 2026 all sales, including large orders | ₱55.57M | ₱26.65M–₱119.23M | 35.8% (−30.7%) |
 | Monthly chance of a large order | 66.7% | — | Long-run share (passed) |
@@ -991,19 +1000,21 @@ forecasts or purchase quantities.
 
 ## Recommended planning decisions
 
-The evidence supports six decisions for an institutional distributor of this kind, none of which authorizes procurement:
+The evidence supports seven decisions for an institutional distributor of this kind, none of which authorizes procurement:
 
-1. **Monthly baseline.** Use the six-month mean as the monthly reference and treat it as a floor: it ran 20–25% below
+1. **Forecast order activity, plan pesos as a range.** Use the routine delivery-receipt forecast (14.0% monthly, 10.0%
+   quarterly error) for workload, staffing and delivery scheduling (decision 031).
+2. **Monthly baseline.** Use the six-month mean as the monthly reference and treat it as a floor: it ran 20–25% below
    actual sales during growth (Section 4.3.1).
-2. **Budgets as ranges.** Present quarterly budgets as the 80% range, the one forecast output that passed, and finance to
+3. **Budgets as ranges.** Present quarterly budgets as the 80% range, the one forecast output that passed, and finance to
    its upper end.
-3. **Readiness for large orders.** Size working capital, supplier credit and delivery capacity to the large-order range
+4. **Readiness for large orders.** Size working capital, supplier credit and delivery capacity to the large-order range
    (Sections 4.4.1–4.4.2) rather than forecasting the orders or pre-stocking specific products.
-4. **Pesos before units.** Plan in pesos; unit estimates are price-based and far less accurate. Apply reorder rules only to
+5. **Pesos before units.** Plan in pesos; unit estimates are price-based and far less accurate. Apply reorder rules only to
    the small steady base and order the rest on demand (Section 4.9).
-5. **Weather and disease as early warning.** Use rainfall and disease alerts for readiness, not order quantities
+6. **Weather and disease as early warning.** Use rainfall and disease alerts for readiness, not order quantities
    (decision 017).
-6. **Choose the stock service level deliberately.** Use the Section 4.11.5 table to pick a target service level from the
+7. **Choose the stock service level deliberately.** Use the Section 4.11.5 table to pick a target service level from the
    stock and expiry it costs; the single policy (87.0% at ₱12.6M) is the reference point, not a required choice.
 
 The single change that would most improve planning is dated advance information on large orders (order or award date,

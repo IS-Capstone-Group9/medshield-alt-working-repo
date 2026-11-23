@@ -422,3 +422,21 @@ recorded sales lines, January 2017 to September 2026, eligible net ₱638,015,35
 **Consequence:** the Overview, Sales Diagnostics, Products and Data Source pages show "Sales approved" instead of
 "Candidate data · Approval pending". Most analysis uses 2020–2026 (2017–2019 are the earlier files). Approval does not
 change any number.
+
+## 031. Routine delivery receipts are the recommended activity forecast; pesos stay a range
+
+**Decision (23 November 2026, Adrian):** MedShield forecasts routine order activity (delivery receipts) and plans pesos
+as a range.
+
+- **Receipts:** next month = six-month mean (14.0% error, bias −3.7%, 80% range covered 81.8% of 2024–2026 months);
+  next quarter = mean of the last two quarters (10.0%, coverage 81.8%). October 2026: 109.5 (83–140); Q4 2026: 328.5
+  (278–378) ([study](../outputs/receipt_forecast_20261123/README.md)). Use: workload, staffing, order processing and
+  delivery scheduling.
+- **No complex model:** all 23 model families were re-run on receipts, lines and pesos; none passed the win rule on
+  any target ([model redirect](../outputs/model_redirect_20261123/README.md)). Decision 017's references stay.
+- **Pesos:** the registered quarterly range (3 × mean_6, 72.7% coverage) stays. The receipts × value-per-receipt range
+  was tested and not adopted (36.4% coverage), because value per receipt kept rising.
+- Planning figures only; not approved forecasts or purchase quantities.
+
+**Consequence:** the forecasting procedure (paper §4.13) gains step 2b (receipts) and the paper's main forecasting
+finding becomes: choosing the target (receipts) lowers error from about 33% to 14%, while complex models add nothing.

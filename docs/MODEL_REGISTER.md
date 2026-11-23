@@ -1,5 +1,14 @@
 # Model register
 
+## Receipt forecast (decision 031) and model redirect — 23 November 2026
+
+Model redirect (pre-registered, second freeze `dfb0b87`): all 23 benchmark model families on routine receipts, lines and
+pesos (monthly) and receipts (quarterly). None passed the win rule on any target; every model's error roughly halved on
+receipts. [Evidence](../outputs/model_redirect_20261123/README.md). Receipt forecast (pre-registered, sha `272081b0`):
+October 2026 109.5 receipts (83–140; 14.0%, coverage 81.8%), Q4 2026 328.5 (278–378; 10.0%, coverage 81.8%). Receipts ×
+value-per-receipt peso range not adopted (coverage 36.4%). Databricks view `sales_routine_activity_v1` matches the input in
+all 107 months. [Evidence](../outputs/receipt_forecast_20261123/README.md).
+
 ## Count-target study — 23 November 2026
 
 Pre-registered (`131db9a`), routine, lead 1, 33 test months, six-month mean on each target: delivery receipts 14.0% WAPE
