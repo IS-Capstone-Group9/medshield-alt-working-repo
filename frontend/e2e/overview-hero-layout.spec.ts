@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { fixtureDashboard, mountDashboardHarness } from './helpers/dashboard-harness'
 
-test('Overview places KPIs before a responsive trend and ranking', async ({ page }, info) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('Overview places KPIs before a responsive trend and ranking', async ({ page }, info) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await mountDashboardHarness(page)
@@ -62,7 +63,8 @@ test('Overview places KPIs before a responsive trend and ranking', async ({ page
   if (process.env.MEDSHIELD_AUDIT_OUT) await page.screenshot({ path: info.outputPath('overview-390.png') })
 })
 
-test('Phone Overview keeps active dates and financial scope visible with filters closed', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('Phone Overview keeps active dates and financial scope visible with filters closed', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await mountDashboardHarness(page)
   const toggle = page.getByRole('button', { name: 'Filters', exact: true })

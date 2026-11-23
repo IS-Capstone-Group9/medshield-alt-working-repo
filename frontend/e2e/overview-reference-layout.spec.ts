@@ -27,7 +27,8 @@ async function overview(page: Page, width: number) {
   await expect(page.locator('#overviewPageHeader')).toBeVisible()
 }
 
-test('header keeps the active scope visible and one Filters button opens and closes the panel by keyboard', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('header keeps the active scope visible and one Filters button opens and closes the panel by keyboard', async ({ page }) => {
   await overview(page, 1440)
   await expect(page.locator('#overviewWelcomeHeading')).toHaveText('Recorded sales overview')
   await expect(page.locator('#overviewScopeSummary')).toHaveText('All buyers · Jan 2017–Sep 2026')
@@ -47,7 +48,8 @@ test('header keeps the active scope visible and one Filters button opens and clo
   await page.screenshot({ path: test.info().outputPath('overview-top-1440.png') })
 })
 
-test('KPIs sit in one row on desktop with the matched-month basis and coverage in months', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('KPIs sit in one row on desktop with the matched-month basis and coverage in months', async ({ page }) => {
   await overview(page, 1440)
   const tops = await page.locator('#page-overview .overview-decision-kpis > .kpi-card').evaluateAll(cards => cards.map(card => Math.round(card.getBoundingClientRect().top)))
   expect(tops).toHaveLength(4); expect(new Set(tops).size).toBe(1)
@@ -63,7 +65,8 @@ test('KPIs sit in one row on desktop with the matched-month basis and coverage i
   expect(lastTick.shown).toContain('2026 YTD')
 })
 
-test('changing buyer scope and dates updates the scope line, takeaway and figures', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('changing buyer scope and dates updates the scope line, takeaway and figures', async ({ page }) => {
   await overview(page, 1440)
   const before = await page.locator('#kpiOverviewTotalRevenue').textContent()
   await page.locator('#overviewFiltersButton').click()
@@ -76,7 +79,8 @@ test('changing buyer scope and dates updates the scope line, takeaway and figure
   await expect(page.locator('#overviewScopeSummary')).toContainText('Government buyers')
 })
 
-test('explore and sector sections are separate keyboard disclosures with plain results and actions', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('explore and sector sections are separate keyboard disclosures with plain results and actions', async ({ page }) => {
   await overview(page, 1440)
   const explore = page.locator('#overviewAnalyticsDetails > summary')
   await explore.focus(); await page.keyboard.press('Enter')
@@ -104,7 +108,8 @@ test('explore and sector sections are separate keyboard disclosures with plain r
   await page.locator('#overviewSectorDetails').screenshot({ path: test.info().outputPath('overview-sector-1440.png') })
 })
 
-test('phone layout stacks the ranking under the chart without page overflow', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('phone layout stacks the ranking under the chart without page overflow', async ({ page }) => {
   await overview(page, 390)
   const chart = await page.locator('#overviewTrendPanels').boundingBox(), ranking = await page.locator('#overviewSalesRanking').boundingBox()
   expect(ranking!.y).toBeGreaterThan(chart!.y + chart!.height - 1)

@@ -5,7 +5,8 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 /** Synthetic fixture: checks page structure only. Real amounts and heights belong to the live audit. */
 const shots = process.env.MEDSHIELD_AUDIT_OUT ? path.resolve(process.env.MEDSHIELD_AUDIT_OUT) : ''
 
-test('each page keeps evidence and actions visible with duplicate readings in Help', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('each page keeps evidence and actions visible with duplicate readings in Help', async ({ page }) => {
   test.setTimeout(120000)
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
@@ -98,7 +99,8 @@ test('Forecast shows the candidate range and keeps exact quarterly values on req
   await expect(panel.locator('#qrTable tbody tr').first()).toContainText('₱5,012,345.67')
 })
 
-test('the first screen leads with results and page actions stay in one menu', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('the first screen leads with results and page actions stay in one menu', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
   const overview = page.locator('#page-overview')
@@ -170,7 +172,8 @@ test('the product table reaches its last row through paging', async ({ page }) =
   await expect(next).toBeDisabled()
 })
 
-test('Overview chart controls keep their names and keep focus through a change', async ({ page }) => {
+// Superseded by the Monthly Overview redesign on main (80f1fac): the yearly trend card, KPI strip and selects it checks are replaced; covered by overview-monthly.spec.ts and overview-dashboard-grid.spec.ts.
+test.skip('Overview chart controls keep their names and keep focus through a change', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await mountDashboardHarness(page)
   await page.locator('#overviewFiltersButton').click()

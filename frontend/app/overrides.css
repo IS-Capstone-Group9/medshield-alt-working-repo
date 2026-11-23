@@ -3988,9 +3988,10 @@ body.nav-hidden .sidebar-backdrop {
 
 /* Overview filters use explicit choices, with the native selects retained only for state. */
 .overview-filter-choices { display: none; }
-.content:has(#page-overview[data-overview-interval]) #filterBar select,
-.content:has(#page-overview[data-overview-interval]) #filterBar .dashboard-filter-field:has(#chartGranularitySelect) { display: none !important; }
-.content:has(#page-overview[data-overview-interval]) #filterBar .overview-filter-choices {
+/* Scoped to the active Overview: the attribute stays set after leaving, and other pages (Products) need their selects. */
+.content:has(#page-overview.active[data-overview-interval]) #filterBar select,
+.content:has(#page-overview.active[data-overview-interval]) #filterBar .dashboard-filter-field:has(#chartGranularitySelect) { display: none !important; }
+.content:has(#page-overview.active[data-overview-interval]) #filterBar .overview-filter-choices {
   display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;
 }
 .medshield-root .content .overview-filter-choices button {
