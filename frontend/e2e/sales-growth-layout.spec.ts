@@ -21,7 +21,7 @@ const chartInfo = (page: Page, id: string) => page.evaluate(chartId => {
 
 test('Growth shows the header, all three charts and both breakdowns on entry in the required order', async ({ page }) => {
   await openGrowth(page, 1440)
-  await expect(page.locator('#salesGrowthScope')).toContainText('Exclude Contracts')
+  await expect(page.locator('#salesGrowthScope')).toContainText('contracts excluded')
   await expect(page.locator('#salesGrowthApproval')).toHaveText('Approval pending')
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#salesGrossMargin').locator('..')).toContainText('Selected period')
@@ -118,7 +118,7 @@ test('every Sales Diagnostics tab has the compact header; Growth sections stay G
   const filters = page.locator('#salesGrowthFilters')
   await filters.focus(); await page.keyboard.press('Enter')
   await expect(page.locator('#filterBar')).toBeVisible()
-  await expect(page.locator('#salesScopeSelect')).toBeVisible()
+  await expect(page.locator('#salesScopeSelect')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(page.locator('#filterBar')).toBeHidden(); await expect(filters).toBeFocused()
   await page.evaluate(() => (window as any).showPage('overview'))

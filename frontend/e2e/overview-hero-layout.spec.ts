@@ -16,10 +16,9 @@ test('Overview places KPIs before a responsive trend and ranking', async ({ page
   await expect(filterToggle).toBeVisible()
   await expect(filterToggle).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('#overviewScopeSummary')).toContainText('Contracts excluded')
-  await expect(page.locator('#filterBar #salesScopeSelect')).toHaveCount(1)
-  await filterToggle.click()
-  await expect(page.locator('#filterBar #salesScopeSelect')).toBeVisible()
-  await filterToggle.click()
+  // Decision 026: no contract scope control; the fixed label stays visible outside the panel.
+  await expect(page.locator('#salesScopeSelect')).toHaveCount(0)
+  await expect(page.locator('#salesScopeContext')).toContainText('Itemized sales — contracts excluded')
   await expect(page.locator('#filterBar #descriptivePeriodSelect')).toHaveCount(1)
   await expect(trend.locator('#overviewBaselineChart')).toBeVisible()
   // The dashboard grid has no room for the ranking list beside the chart on a wide screen; it returns when cards stack.
@@ -71,7 +70,7 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   const scope = page.locator('#salesScopeContext')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await expect(dates).toBeHidden()
-  await expect(scope.getByText('Financial scope: Exclude Contracts')).toBeVisible()
+  await expect(scope.getByText('Itemized sales — contracts excluded')).toBeVisible()
 
   await toggle.press('Enter')
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
@@ -79,8 +78,6 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   await page.getByLabel('Chart interval', { exact: true }).selectOption('yearly')
   await dates.selectOption('6')
   await page.getByLabel('Chart comparison', { exact: true }).selectOption('yoy')
-  await page.locator('#salesScopeSelect').selectOption('combined_unreconciled')
-  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
 
   await toggle.press('Space')
   await expect(toggle).toBeFocused()
@@ -88,8 +85,7 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   await expect(dates).toBeHidden()
   await expect(page.locator('#overviewScopeSummary')).toContainText('Year-over-year')
   await expect(page.locator('#overviewScopeSummary')).toBeVisible()
-  await expect(scope.getByText('Financial scope: Include Contracts — unreconciled')).toBeVisible()
-  await expect(page.locator('#salesScopeContextWarning')).toBeVisible()
+  await expect(scope.getByText('Itemized sales — contracts excluded')).toBeVisible()
 
   const showPage = (name: string) => page.evaluate(name => {
     (window as unknown as { showPage(name: string): void }).showPage(name)
@@ -105,18 +101,16 @@ test('Phone Overview keeps active dates and financial scope visible with filters
   await expect(dates).toBeHidden()
 })
 
-test('Overview supporting evidence opens and closes by keyboard', async ({ page }) => {
+test('Overview supporting evidence stays on the page without drop-downs', async ({ page }) => {
   await mountDashboardHarness(page)
   // The supporting charts are always on the page; the explore tiles stay in the page's own section.
   await expect(page.locator('#overviewSalesDetails')).toHaveCount(0)
   for (const chart of ['#overviewMonthAverageChart', '#overviewCoverageChart']) await expect(page.locator(chart)).toBeVisible()
   await expect(page.locator('#overviewSalesCalendar')).toBeVisible()
-
-  const values = page.locator('#overviewTrendComparison .overview-trend-values')
-  await expect(values).toHaveJSProperty('open', false)
-  await values.locator('> summary').press('Enter')
-  await expect(page.locator('#overviewSelectedTrendValues tbody tr').first()).toBeVisible()
-  await expect(page.locator('#overviewTrendExport')).toBeEnabled()
+  // Flat Overview (eee4281): value-table disclosures and the measure select are hidden by design; the values stay exportable.
+  await expect(page.locator('#overviewTrendComparison .overview-trend-values')).toBeHidden()
+  await expect(page.locator('#overviewTrendMeasureSelect')).toBeHidden()
+  await expect(page.locator('#overviewSelectedTrendValues tbody tr')).not.toHaveCount(0)
 })
 
 const observations = [
@@ -129,7 +123,10 @@ const observations = [
   { period: '2025-08', revenue: 0, income: 500 },
 ]
 
-test('Overview ranks recorded periods for the selected measure and excludes gaps', async ({ page }) => {
+test('Monthly grain switches to the Monthly Overview and hides the yearly ranking', async ({ page }) => {
+  // Since the Monthly Overview (eee4281), monthly grain replaces the yearly trend card and its ranking; the monthly
+  // values, peak and gap handling are covered by overview-monthly.spec.ts.
+  await page.setViewportSize({ width: 390, height: 844 })
   await mountDashboardHarness(page)
   const daily = observations.map(row => ({ ...row, sector: 'All', date: `${row.period}-15` }))
   await page.evaluate(({ daily, source }) => {
@@ -137,31 +134,14 @@ test('Overview ranks recorded periods for the selected measure and excludes gaps
       setOverviewSectorData(data: unknown): void
       setDescriptivePeriod(period: string, focus?: boolean): void
       setDescriptiveGranularity(grain: string): void
+      setCustomDateRange(start: string, end: string): void
     }
     dashboard.setOverviewSectorData({ daily, source, observations: { start: '2025-01-01', end: '2025-08-31' } })
     dashboard.setDescriptivePeriod('custom', false)
     dashboard.setDescriptiveGranularity('monthly')
+    dashboard.setCustomDateRange('2025-01-01', '2025-08-31')
   }, { daily, source: fixtureDashboard().sectors.source })
-  const selectDates = (start: string, end: string) => page.evaluate(([start, end]) => {
-    const dashboard = window as unknown as { setCustomDateRange(start: string, end: string): void }
-    dashboard.setCustomDateRange(start, end)
-  }, [start, end])
-
-  const measure = page.locator('#overviewTrendMeasureSelect')
-  const ranking = page.locator('#overviewSalesRanking')
-  const entries = ranking.getByRole('listitem')
-  await selectDates('2025-01-01', '2025-08-31')
-  await measure.selectOption('both')
-  await expect(entries).toHaveText([/Jun.*₱500/, /Apr.*₱400/, /May.*₱300/, /Feb.*₱200/, /Jan.*₱100/])
-
-  await measure.selectOption('profit')
-  await expect(entries).toHaveText([/Aug.*₱500/, /Jan.*₱300/, /Jun.*₱250/, /Apr.*₱100/, /Feb.*₱50/])
-  await expect(ranking).not.toContainText(/Mar(?:ch)? 2025/)
-
-  await selectDates('2025-07-01', '2025-08-31')
-  await measure.selectOption('sales')
-  await expect(entries).toHaveText([/Aug.*₱0/, /Jul.*[-−]₱10/])
-  await selectDates('2025-03-01', '2025-03-31')
-  await expect(entries).toHaveCount(0)
-  await expect(ranking).toContainText(/no recorded|unavailable/i)
+  await expect(page.locator('#overviewTrendComparison')).toBeHidden()
+  await expect(page.locator('#overviewSalesRanking')).toBeHidden()
+  await expect(page.locator('#overviewMonthly')).toBeVisible()
 })

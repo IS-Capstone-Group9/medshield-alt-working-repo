@@ -1,5 +1,30 @@
 # Model register
 
+## SO4 third test: occurrence × size — 22 November 2026
+
+Pre-registered (`96c4af3`), 246 medicine ingredients, replay 2022–2026, rule H vs the single policy. OCC (XGBoost
+sell-next-month probability × recent selling-month sizes, 95%/90% point) served 88.5% vs 87.0% but held +56% stock with
+17.8% vs 7.8% expired: failed on stock and expiry. Classifier calibrated (Brier 0.122 vs 0.130 baseline).
+[Evidence](../outputs/so4_occurrence_size_20261122/README.md).
+
+## Accuracy round 4 and model jobs — 22 November 2026
+
+Pre-registered (`f8f796f`), company routine PHP, lead 1, 33 test months; mean_6 32.7%. Smeared log mean_6 31.2% (bias
+−16.9%), ratio-corrected global XGBoost 30.1% (−15.2%), Tweedie global XGBoost 45.3% (+2.1%): all failed the interval,
+bias and both-halves checks. Separate pandas code reproduces REF and LOG_SM to four decimals.
+[Evidence](../outputs/bias_correction_round4_20261122/README.md). Model jobs from decision 027:
+
+| Model | Job (decision 027) | Status of that job |
+|---|---|---|
+| mean_6 / quarterly 80% range | Planning baseline, shown as a range | Reference (decision 017); range passed (72.7% coverage) |
+| Day-20 estimate | Current-month estimate (where this month will close) | Passed; Forecast page |
+| XGBoost / gradient boosting | Classification: will a family sell next month; stock-preparation watchlist | P5 passed (AUC 0.87); watchlist offline candidate |
+| Large-order chance and ranges | Readiness (cash and stock), never added to the forecast | Narrow passes; Forecast page |
+| SARIMA / STL / Prophet / seasonal naive | Description: seasonality, unusual months, risk calendar | Comparison outputs only |
+| ABC–XYZ, demand classes | Which products get careful planning vs a simple rule | Family ABC–XYZ passed (decision 015) |
+| Safety stock at 95% | Buffer sizing once billing units are verified | Method passed (96.2%); needs units |
+| Log mean_6, global XGBoost variants, Theta, Ridge, ensembles | Retired as company forecasts; kept as comparison evidence | Failed rounds 1–4 |
+
 ## Transformation round 2 — 21 November 2026
 
 Pre-registered (`241aa6a`), company routine PHP, lead 1, 33 test months, settings chosen on 2022–2023. Box-Cox (λ 0.25,

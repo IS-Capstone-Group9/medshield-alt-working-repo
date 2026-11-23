@@ -382,8 +382,8 @@ function renderOverviewDecisionSummary(page, summary, source, selectedMonths) {
   if(finance) {
     page.querySelector('[data-financial-status]').textContent='Financial scope · '+finance.label;
     page.querySelector('[data-publication-limits]').textContent=finance.note+' Product, area, diagnostic and model analyses retain their itemized population and independent acceptance requirements.';
-    page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent=finance.unreconciled?'Recorded net amount — unreconciled':finance.id==='contracts'?'Recorded contract net amount':'Itemized net sales';
-    page.querySelector('#kpiOverviewGrossProfit').closest('.kpi-card').querySelector('.kpi-label').textContent=finance.unreconciled?'Supported gross profit — unreconciled':finance.id==='contracts'?'Supported contract gross profit':'Gross profit';
+    page.querySelector('#kpiOverviewTotalRevenue').closest('.kpi-card').querySelector('.kpi-label').textContent='Itemized net sales';
+    page.querySelector('#kpiOverviewGrossProfit').closest('.kpi-card').querySelector('.kpi-label').textContent='Gross profit';
   }
   const observed = getDescriptiveMonthlyRows().filter(row => !descriptiveIsFuturePeriod(row.period) && row.revenue != null && Number.isFinite(Number(row.revenue)));
   const independentProfit = typeof overviewSectorData !== 'undefined' && overviewSectorData;
@@ -512,7 +512,7 @@ function renderOverviewHeader(summary, selectedMonths) {
   const sector = typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector;
   const finance = DATA.release?.financial_scope;
   const contracts = !finance ? 'Contract scope unavailable' : finance.unreconciled ? finance.label
-    : finance.id === 'contracts' ? 'Contracts only' : finance.id === 'itemized' ? 'Contracts excluded' : finance.label;
+    : finance.id === 'itemized' ? 'Contracts excluded' : finance.label;
   const monthLabel = period => new Date(Date.UTC(Number(period.slice(0, 4)), Number(period.slice(5, 7)) - 1, 1)).toLocaleString('en-PH', { month: 'short', year: 'numeric', timeZone: 'UTC' });
   const latest = summary.months.at(-1)?.period;
   const first = selectedMonths[0], last = latest && selectedMonths.length && latest < selectedMonths.at(-1) ? latest : selectedMonths.at(-1);

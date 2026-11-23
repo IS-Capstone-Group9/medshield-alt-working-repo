@@ -197,7 +197,7 @@ export function updateDashboardProvenance(
   }
   root.dataset.financialPublication = financialApproved ? 'approved' : 'candidate'
   const financialLabel = root.querySelector<HTMLElement>('[data-financial-status]')
-  if (financialLabel) financialLabel.textContent = original ? 'Financial scope · '+(scope?.label??'Exclude Contracts') : truth ? 'Sales · Original itemized records' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'
+  if (financialLabel) financialLabel.textContent = original ? 'Financial scope · '+(scope?.label??'Itemized sales — contracts excluded') : truth ? 'Sales · Original itemized records' : financialApproved ? 'Sales · Financial scope approved' : 'Sales · Candidate'
   const publicationLimits = root.querySelector<HTMLElement>('[data-publication-limits]')
   if (publicationLimits) publicationLimits.textContent = original ? (scope?.note??'Original Gold itemized financial candidates; contracts excluded.')+' Financial publication, units, mappings and models retain independent review. Product and area analyses remain itemized-only.' : truth
     ? 'Itemized product sales only. Contracts without product details and unmatched replacement rows are excluded. These are not complete company totals. Earlier stored research remains unavailable until correction-bound results are published. Current monthly STL uses this corrected population. Product units and planning inputs retain their separate review requirements.'

@@ -58,6 +58,8 @@ activate categories or publish contract-inclusive finance. See the
 
 ## 009. Unify financial scope while preserving evidence grain
 
+> **Superseded by [decision 026](#026-contracts-excluded-at-every-layer) (21 November 2026).** The Contracts Only and Include Contracts scopes are removed; itemized is the only scope.
+
 **Decision (27 October 2026, Adrian authorized implementation):** The main financial
 dashboard offers Exclude Contracts by default, Contracts Only and Include Contracts
 — unreconciled. Use validated immutable Gold partitions and an explicit per-request
@@ -320,3 +322,83 @@ lists lots, not items (`outputs/philgeps_20261120/box_size_findings.md`).
 
 **Consequence:** unit views treat these products like the strength-approved ones. Peso forecasts (mean_6, quarterly range,
 readiness) do not use units and are unchanged. A client confirmation replaces the accepted value for that product.
+
+## 026. Contracts excluded at every layer
+
+**Decision (21 November 2026, Adrian):** the 352 contract lines (₱118.3M) are NDA extra sales with no analytical
+output, so they are removed from MedShield entirely, not only from analysis. This supersedes decision 009's scope
+switch. Adrian chose option (a) for the remote tables: keep the existing contract tables, but nothing reads or rebuilds them.
+
+- **Databricks:** `gold_candidates` in `databricks_updated_2/medshield_project/original_layers.py` counts contract lines and
+  drops them before Gold. Gold publishes only the itemized and financial (= itemized) tables; the receipt records
+  `contracts_policy = excluded_nda_decision_026` and `contract_rows_excluded` (a count, no amounts). The decision-026
+  notebooks are generated into `original_source_20261122/`, so a new run gets a new batch ID and never overwrites the
+  pinned batch. The `original_source_20261026/` notebooks stay byte-identical because frozen studies pin their SHA-256.
+- **Existing remote tables (option a):** `original_fd95b9e3abab028c8e41_contract_candidates` and
+  `release_<id>_gold_contracts_v0` stay in the workspace as frozen history. They are not dropped, read or rebuilt.
+  Warehouse copy verification checks the itemized copy only.
+- **Gateway:** `financial_scope` accepts only `itemized`; `contracts` and `combined_unreconciled` return
+  410 `CONTRACTS_EXCLUDED`. `/api/sales/contract-review` and its export are removed.
+- **Frontend:** the scope dropdown and `/contract-review` page are removed; a fixed label reads
+  "Itemized sales — contracts excluded".
+
+**Consequence:** dashboard totals are unchanged, because itemized was already the default. Totals are itemized sales,
+not complete company revenue, and the 2024–2025 coverage gap is permanent. The pinned itemized Gold batch, its
+hash bindings and the dated evidence packets in `outputs/` are unchanged. The contract-vs-itemized financial scope
+review (`financial_scope_review.py`) is retired, and its tests are skipped with a stated reason.
+
+## 027. Models move to decision-support jobs; mean_6 stays the forecast reference
+
+**Decision (22 November 2026, Adrian):** each tested model is assigned the job it does well, instead of competing as a
+next-month sales forecast. Accuracy round 4 ([evidence](../outputs/bias_correction_round4_20261122/README.md),
+pre-registered `f8f796f`) tested the two remaining corrections. Log mean_6 with smearing reached 31.2% (bias −16.9%),
+global XGBoost with a ratio correction 30.1% (−15.2%) and with a Tweedie objective 45.3% (+2.1%), against mean_6 at 32.7%.
+All failed the win rule, so under decision 017 mean_6 stays the reference.
+
+| Model | Job (decision 027) | Status of that job |
+|---|---|---|
+| mean_6 / quarterly 80% range | Planning baseline, shown as a range | Reference (decision 017); range passed (72.7% coverage) |
+| Day-20 estimate | Current-month estimate (where this month will close) | Passed; Forecast page |
+| XGBoost / gradient boosting | Classification: will a family sell next month; stock-preparation watchlist | P5 passed (AUC 0.87); watchlist offline candidate |
+| Large-order chance and ranges | Readiness (cash and stock), never added to the forecast | Narrow passes; Forecast page |
+| SARIMA / STL / Prophet / seasonal naive | Description: seasonality, unusual months, risk calendar | Comparison outputs only |
+| ABC–XYZ, demand classes | Which products get careful planning vs a simple rule | Family ABC–XYZ passed (decision 015) |
+| Safety stock at 95% | Buffer sizing once billing units are verified | Method passed (96.2%); needs units |
+| Log mean_6, global XGBoost variants, Theta, Ridge, ensembles | Retired as company forecasts; kept as comparison evidence | Failed rounds 1–4 |
+
+**Consequence:** the dashboard already shows the jobs above (range headline, day-20 card, readiness, risk calendar,
+ABC–XYZ). No new forecast is promoted. The stock-preparation watchlist and safety stock stay offline until their own
+gates (live review, verified units) pass. The search among sales-only forecasting methods remains closed. Only new
+information, such as advance orders or restored 2024–2025 coverage, can reopen it.
+
+## 028. All price-based billing-unit estimates approved for analysis
+
+**Decision (22 November 2026, Adrian):** every remaining price-based billing-unit estimate (catalog v2,
+`billed_unit_v2.py`) is approved for analysis, extending decisions 023 and 025. In `catalog_standardized_v2.csv`, 1,813
+labels move from "working estimate" (1,264 where the strength check did not pass, 549 with a single period) to "approved
+for analysis by Adrian 2026-11-22 (decision 028; price-based estimate; not client-verified)". With the 398
+strength-check approvals and 71 decision-025 labels, every label with a determined billing unit is now approved, about
+60.4% of value. The 3,435 labels with no determined unit stay blank and carry no pieces. `finalize_catalog.py units`
+applies the rule, so refreshes keep it.
+
+**Consequence:** unit views, ingredient-level stock work and the safety-stock method (96.2% service) can use estimated
+pieces without the "working estimate" restriction. Units stay labelled as estimates, not client-confirmed, and are not
+procurement quantities. Peso planning remains primary, and unit forecasts still err by 67–135%. A client box-size
+confirmation replaces the estimate for that product. The warehouse `reference_generic_v2` table changes only after
+`load_warehouse.ts` is run.
+
+## 029. No-product lines excluded permanently; units stay a limitation; SO4 stays in pesos
+
+**Decision (22 November 2026, Adrian):**
+- The 651 sales lines with no product name (₱32.3M, mostly Government, 2023–2025 files) are excluded permanently from
+  itemized analysis, like contracts but for a different reason: no product, so no product-level use. They stay counted in
+  the reconciliation to stated totals. Client request 1c is withdrawn, which closes the client request list.
+- Billing units remain a stated limitation. They are approved price-based estimates (decision 028) covering 60.5% of
+  drug value ([coverage](../outputs/unit_coverage_20261122/README.md)); non-drug items (25.3% of itemized value) are
+  separate. The improved unit rule and per-piece safety stock are not pursued.
+- SO4 stays in pesos as written (decision 019). The warehouse catalog reload for decision 028 waits for the next catalog
+  refresh; the gateway does not read `unit_status`.
+
+**Consequence:** no figure changes, because these lines were already withheld. Government sales in 2023–2025 itemized views
+are slightly understated and add to the 2024–2025 coverage gap; this is a paper limitation. A unit-of-measure master
+remains a Chapter 5 recommendation.

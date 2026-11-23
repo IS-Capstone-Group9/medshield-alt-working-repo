@@ -9,7 +9,7 @@ import * as markup from '../services/api/dashboard-markup'
 // Isolated boundary fixtures exercise production renderers/listeners. They never
 // replace the application's Databricks source or require a running local server.
 const release = { dataset_id: 'sales-view-isolated-fixture', fact_delta_version: 17, policy_version: 'fixture-policy', financial_scope: { id: 'itemized' } }
-const sources = ['dashboard-enhancements', 'sales.service', 'sales-view-helpers', 'sales-page-helpers', 'dashboard-interactions', 'dashboard-enhancement-listeners', 'weather-provider-helpers', 'dashboard-loading', 'financial-scope', 'sales-scope-control', 'source-recheck', 'dashboard-help', 'analytics-reading-guide']
+const sources = ['dashboard-enhancements', 'sales.service', 'sales-view-helpers', 'sales-page-helpers', 'dashboard-interactions', 'dashboard-enhancement-listeners', 'dashboard-navigation', 'weather-provider-helpers', 'dashboard-loading', 'financial-scope', 'sales-scope-control', 'source-recheck', 'dashboard-help', 'analytics-reading-guide']
 const runtimeErrors = new WeakMap<Page, string[]>()
 
 async function requests(page: Page, endpoint = '/api/sales/transactions') {

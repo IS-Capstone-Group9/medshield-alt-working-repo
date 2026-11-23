@@ -234,7 +234,7 @@ export const ANALYTICS_OUTPUT_HUB_STYLE = [
 const installations = new WeakMap<HTMLElement, () => void>()
 
 const ANALYTICS_GLOSSARY = [
-  ['Exclude Contracts', 'Shows itemized sales; contracts without product detail are excluded, so this is not complete company revenue.'],
+  ['Contracts excluded', 'Itemized sales only. Contract lines are NDA extra sales and are excluded from every total and analysis, so this is not complete company revenue.'],
   ['WAPE', 'Total absolute prediction error divided by total absolute actual sales, expressed as a percentage; lower is better.'],
   ['Bias', 'Mean prediction minus actual in target units: positive means overforecast, negative means underforecast.'],
   ['Approval pending', 'The required reviewer has not recorded acceptance; technical checks alone do not grant approval.'],

@@ -19,7 +19,7 @@ def normalized(source):
 
 class NotebookCellTests(unittest.TestCase):
     def test_three_notebooks_have_separate_markdown_and_executable_cells(self):
-        files = sorted((PROJECT / 'original_source_20261026').glob('*.py'))
+        files = sorted((PROJECT / 'original_source_20261122').glob('*.py'))
         self.assertEqual(3, len(files))
         for path in files:
             source = path.read_text(encoding='utf-8')
@@ -35,17 +35,21 @@ class NotebookCellTests(unittest.TestCase):
             self.assertIn("if 'spark' in globals():", cells[-1])
 
     def test_logic_preserved_except_regenerated_code_provenance(self):
-        for path in (PROJECT / 'original_source_20261026').glob('*.py'):
-            previous = ROOT / 'outputs/original_layers_20261026/cell_layout_before' / path.name
-            self.assertEqual(normalized(previous.read_text(encoding='utf-8')),
-                             normalized(path.read_text(encoding='utf-8')))
+        # Decision 026 intentionally changed Gold logic (contract lines dropped), so the 26 October
+        # snapshot in outputs/original_layers_20261026/cell_layout_before is historical evidence only.
+        # The guard now checks that no notebook can create or read a contract table.
+        self.assertTrue((ROOT / 'outputs/original_layers_20261026/cell_layout_before').is_dir())
+        for path in (PROJECT / 'original_source_20261122').glob('*.py'):
+            source = path.read_text(encoding='utf-8')
+            self.assertNotIn('_contract_candidates', source)
+            self.assertIn('excluded_nda_decision_026', source)
 
     def test_generator_matches_refreshed_files(self):
         spec = importlib.util.spec_from_file_location('cell_renderer', PROJECT / 'render_original_layers.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         for name, source in module.render_all().items():
-            self.assertEqual(source, (PROJECT / 'original_source_20261026' / name).read_text(encoding='utf-8'))
+            self.assertEqual(source, (PROJECT / 'original_source_20261122' / name).read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

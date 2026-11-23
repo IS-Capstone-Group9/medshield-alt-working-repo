@@ -7,10 +7,12 @@ import json
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent
-LAYER_NAMES = {'bronze': '01_original_sales_bronze_20261026.py',
-               'silver': '02_original_sales_silver_20261026.py',
-               'gold': '03_original_sales_gold_20261026.py'}
-TARGET = PROJECT / 'original_source_20261026'
+# Decision 026 notebooks (contracts dropped before Gold). The 20261026 notebooks stay byte-identical because frozen
+# studies pin their SHA-256; they are historical and are not regenerated.
+LAYER_NAMES = {'bronze': '01_original_sales_bronze_20261122.py',
+               'silver': '02_original_sales_silver_20261122.py',
+               'gold': '03_original_sales_gold_20261122.py'}
+TARGET = PROJECT / 'original_source_20261122'
 
 
 def notebook_cells(source, layer):
@@ -33,7 +35,7 @@ def notebook_cells(source, layer):
         ('\ndef stable_json(', '4. Evidence encoding and batch identity'),
         ('\ndef original_bundle(', '5. Read exact original source files'),
         ('\ndef assess_bundle(', '6. Assess and restore Silver evidence'),
-        ('\ndef gold_candidates(', '7. Build separate Gold candidate populations'),
+        ('\ndef gold_candidates(', '7. Build the itemized Gold population (contracts dropped, decision 026)'),
         ('\ndef aggregate_controls(', '8. Financial controls and immutable table guards'),
         ('\ndef evidence_frame(', '9. Evidence and typed Gold schemas'),
         ('\ndef run_original_layer(', '10. Layer orchestration and exact readback'),

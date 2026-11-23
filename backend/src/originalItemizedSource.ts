@@ -2,34 +2,9 @@ import {executeDatabricksStatement} from './databricks'
 import type {DescriptiveRelease} from './descriptiveSource'
 import {readItemizedPreviewSource} from './itemizedPreview'
 import {ITEMIZED_PREVIEW_BINDING} from './itemizedPreviewBinding'
-import {currentFinancialScope, type FinancialScope} from './financialScope'
-import {readContractReviewSource} from './contractReview'
+import type {FinancialScope} from './financialScope'
 import {decimalMicros} from './itemizedPreview'
 import {currentRequestSignal, recordRequestMetric, withoutRequestCancellation} from './requestContext'
-
-let contractValidation:Promise<unknown>|undefined
-export async function validateFinancialScope(scope=currentFinancialScope()) {
-  if(scope==='itemized') return
-  contractValidation ??= withoutRequestCancellation(()=>validateCombinedFinancialSource()).catch(error=>{contractValidation=undefined;throw error})
-  await contractValidation
-}
-
-/** Distinct ingestion keys and conservation prove the relation, not economic additivity. */
-export async function validateCombinedFinancialSource(execute=executeDatabricksStatement) {
-  const {quoted}=await readContractReviewSource(execute)
-  const itemized=ITEMIZED_PREVIEW_BINDING.itemizedTable.split('.').map(part=>'`'+part+'`').join('.')
-  const rows=(await execute(`SELECT COUNT(*) AS records, COUNT(DISTINCT source_record_id) AS unique_records,
-    COUNT(CASE WHEN is_net_sales_technically_eligible THEN 1 END) AS eligible_records,
-    CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS eligible_net
-    FROM (SELECT * FROM ${itemized} VERSION AS OF 0 UNION ALL SELECT * FROM ${quoted} VERSION AS OF 0)`,{rowLimit:1})).rows
-  const control=ITEMIZED_PREVIEW_BINDING.expectedGoldReceipt.financial
-  const row=rows[0]
-  if(rows.length!==1||row.records!==String(control.records)||row.unique_records!==row.records
-    ||row.eligible_records!==String(control.technically_eligible_records)
-    ||decimalMicros(row.eligible_net??'')!==decimalMicros(control.technically_eligible_net_php))
-    throw new Error('Combined original Gold relation failed source-key or financial conservation controls')
-  return {records:row.records,eligible_records:row.eligible_records,eligible_net:row.eligible_net,additivity:'unverified'}
-}
 
 /** Where the itemized fact rows are read from. 'warehouse' reads exact copies stored with a warehouse release (decision 014). */
 export function itemizedFactSource(env=process.env):{mode:'gold'}|{mode:'warehouse';releaseId:string}{
@@ -42,7 +17,8 @@ export function itemizedFactSource(env=process.env):{mode:'gold'}|{mode:'warehou
 
 export function warehouseCopyTables(releaseId:string){
   const prefix=`workspace.medshield_warehouse.release_${releaseId}_gold_`
-  return {itemized:prefix+'itemized_v0',contracts:prefix+'contracts_v0'}
+  // Decision 026: release contract copies are frozen history and never read.
+  return {itemized:prefix+'itemized_v0'}
 }
 
 const quote=(name:string)=>name.split('.').map(part=>'`'+part+'`').join('.')
@@ -51,7 +27,7 @@ let copyVerification:{key:string;check:Promise<void>}|undefined
 /** The copies must equal pinned Gold row for row (count, keys, eligible net, row-hash sum); otherwise fail closed, never fall back. */
 export async function verifyWarehouseCopy(releaseId:string,execute=executeDatabricksStatement){
   const gold=quote(ITEMIZED_PREVIEW_BINDING.itemizedTable)
-  const pairs=[[gold,warehouseCopyTables(releaseId).itemized],[gold.replace('_itemized_candidates`','_contract_candidates`'),warehouseCopyTables(releaseId).contracts]]
+  const pairs=[[gold,warehouseCopyTables(releaseId).itemized]]
   const profile=(table:string,version:string)=>`SELECT COUNT(*) AS n, COUNT(DISTINCT source_record_id) AS ids,
     CAST(SUM(CASE WHEN is_net_sales_technically_eligible THEN net_sales END) AS STRING) AS net,
     CAST(SUM(CAST(XXHASH64(*) AS DECIMAL(38,0))) AS STRING) AS h FROM ${table}${version}`
@@ -111,15 +87,13 @@ export function readOriginalItemizedRelease(execute = executeDatabricksStatement
 }
 
 /** Only supported aliases/derived dates are projected. Missing identity/unit/geo facts stay null. */
-export function originalItemizedFactSql(release:DescriptiveRelease,scope:FinancialScope='itemized'){
+export function originalItemizedFactSql(release:DescriptiveRelease,_scope:FinancialScope='itemized'){
   if(!release.original_itemized||release.source_table!==ITEMIZED_PREVIEW_BINDING.itemizedTable||release.fact_delta_version!==0)
     throw new Error('Original itemized adapter requires the checked source binding')
   const factSource=itemizedFactSource()
   const copies=factSource.mode==='warehouse'?warehouseCopyTables(factSource.releaseId):undefined
   const table=copies?quote(copies.itemized):quote(release.source_table)
-  const contractTable=copies?quote(copies.contracts):table.replace('_itemized_candidates`','_contract_candidates`')
-  const from=scope==='itemized'?`${table} VERSION AS OF 0`:scope==='contracts'?`${contractTable} VERSION AS OF 0`:
-    `(SELECT * FROM ${table} VERSION AS OF 0 UNION ALL SELECT * FROM ${contractTable} VERSION AS OF 0)`
+  const from=`${table} VERSION AS OF 0`
   return `(SELECT f.*,
     YEAR(f.date_delivered) AS calendar_year, CAST(DATE_TRUNC('MONTH',f.date_delivered) AS DATE) AS month_start,
     f.area AS normalized_area, CAST(NULL AS STRING) AS area_raw, f.normalized_product AS product_raw,

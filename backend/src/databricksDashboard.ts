@@ -4,7 +4,7 @@ import { readAnalyticalTruth, truthTable } from './analyticalTruth'
 import { readTruthStl } from './truthStl'
 import {readOriginalStl} from './originalStl'
 import {currentFinancialScope, financialScopeMetadata, scopedFinancialRelease, withFinancialScope, FinancialScopeError} from './financialScope'
-import {originalItemizedFactSql,validateFinancialScope} from './originalItemizedSource'
+import {originalItemizedFactSql} from './originalItemizedSource'
 import { planningHistoryClause, PlanningScenarioInputError, solvePlanningScenario } from './planningScenario'
 import { planningEvidenceChecksum, PLANNING_EVIDENCE_VERSION } from './planningEvidence'
 import { catalogProjection } from './catalogContract'
@@ -199,15 +199,13 @@ async function query(statement: string, rowLimit = 1000, parameters?: Diagnostic
   if (statement.includes(FACT)) {
     const release = await descriptiveRelease()
     if(release.original_itemized) {
-      await validateFinancialScope()
-      const kind=currentFinancialScope()==='itemized'?"record_kind = 'itemized_sale'":currentFinancialScope()==='contracts'?"record_kind = 'contract_summary'":"record_kind IN ('itemized_sale','contract_summary')"
-      statement=statement.replaceAll(OBSERVED_FACT,kind)
-    } else if(currentFinancialScope()!=='itemized') throw new FinancialScopeError('Financial scopes require the original Gold source adapter.',503)
+      statement=statement.replaceAll(OBSERVED_FACT,"record_kind = 'itemized_sale'")
+    }
     const [catalog, schema, table] = release.source_table!.split('.')
     if (catalog !== 'workspace') throw new Error('Invalid descriptive catalog')
     const approval = release.financial_publication
     if (approval && approval.population_sha256 !== financialHash(OBSERVED_FACT)) throw new DatabricksSourceUnavailableError('Approved financial reporting population differs from gateway policy')
-    statement = statement.replaceAll(FACT, release.original_itemized ? originalItemizedFactSql(release,currentFinancialScope()) : release.analytical_integrity
+    statement = statement.replaceAll(FACT, release.original_itemized ? originalItemizedFactSql(release) : release.analytical_integrity
       ? `${truthTable(release.analytical_integrity.serving_table)} VERSION AS OF 0`
       : approval
       ? `${financialTableSql(approval.serving_table)} VERSION AS OF ${approval.serving_version}`
@@ -229,7 +227,7 @@ function databricksSource(rows: unknown, extra: Record<string, unknown> = {}) {
   return {
     file: activeRelease?.original_itemized ? financialScopeMetadata().source_tables.join('; ') : activeRelease?.source_table ?? SOURCE_NAME,
     view: activeRelease?.original_itemized ? financialScopeMetadata().source_tables.join('; ') : activeRelease?.analytical_integrity?.serving_table ?? activeRelease?.financial_publication?.serving_table ?? activeRelease?.source_table ?? SOURCE_NAME,
-    analytical_scope: currentFinancialScope()!=='itemized' ? currentFinancialScope() : activeRelease?.original_itemized || activeRelease?.analytical_integrity ? 'itemized_product_sales' : 'legacy_source_label_reporting',
+    analytical_scope: activeRelease?.original_itemized || activeRelease?.analytical_integrity ? 'itemized_product_sales' : 'legacy_source_label_reporting',
     scope_note: activeRelease?.original_itemized ? financialScopeMetadata().note : activeRelease?.analytical_integrity ? 'Itemized product sales only. Contract details and unmatched product replacements are excluded; these are not complete company totals.' : undefined,
     checksum: checksum(rows),
     generated_at: new Date().toISOString(),
@@ -530,8 +528,6 @@ type SalesDetailInput = {year?: string; search?: string; qualityStatus?: string}
 
 /** Keep ledger totals and its pages under identical validated scope predicates. */
 async function salesDetailFilters(input: SalesDetailInput) {
-  if(currentFinancialScope()!=='itemized' && [input.search,input.productId,input.area,input.sector,input.region,input.territory,input.category].some(value=>value && value!=='all' && value!=='All'))
-    throw new FinancialScopeError('Contract product, buyer and area details are unavailable. Clear dimension/search filters or choose Exclude Contracts. Date, year and quality filters remain supported.')
   const filters = salesWhere(input)
   const scopeFilters = parseDiagnosticFilters(input)
   const dates = input.startDate !== undefined || input.endDate !== undefined ? parseDiagnosticScope(input) : null

@@ -407,6 +407,14 @@ methods: the remaining error comes from large orders and growth, which only adva
 and ingredient-level planning has to rely on demand patterns and stock buffers (Section 4.11.5) rather than point
 forecasts.
 
+A final pre-registered round (22 November 2026) tested bias corrections for the two near-misses, because both had good
+shape but a known bias. Log mean_6 with a smearing correction for the back-transform scored 31.2% (bias −16.9%). The
+global XGBoost model with an out-of-sample ratio correction scored 30.1% (−15.2%), the lowest test error recorded, and
+with a Tweedie objective 45.3% (+2.1%). All three failed against mean_6 (32.7%). The corrections removed part of the bias,
+but not the level shift: the same smearing that helped in the 2024–2026 growth over-forecast by 20.6% in the falling
+2022–2023 development months, and the ratio correction gained only in 2025–2026. mean_6 therefore stays the reference
+(decision 017), and each model is assigned the job it does well instead (Section 4.12).
+
 **Table 4.3c. Multi-scale benchmark, test WAPE (bias), 33 months 2024-01 to 2026-09 (11 quarters at the quarterly scale).**
 No challenger met the win rule.
 
@@ -857,7 +865,11 @@ order. It served 76.1% of routine demand with 47% less stock, and failed the ser
 had also protected routine service while sales grew in 2025–2026. An XGBoost model predicting each ingredient's 95%
 demand level (trained across all ingredients and retrained each year on past data only) was well calibrated (94.4%
 coverage) and served 88.3% of routine demand. It needed ₱14.9M of stock and expired 14.8% of stock received, so it failed
-its stock and expiry rules. Across the five policies tested, more service always cost more stock and more expiry:
+its stock and expiry rules. A third replay (22 November 2026, also exploratory) set each ingredient's stock from two
+forecasts that predict better than amounts: the chance that it sells next month (an XGBoost classifier, calibrated at
+32.4% predicted against 30.5% observed) and the size of its recent selling months. It served the most routine demand
+(88.5%), but needed 56% more stock than the single policy and expired 17.8% of stock received, so it failed its stock and
+expiry rules. Across the six policies tested, more service always cost more stock and more expiry:
 
 | Policy (12-month shelf life) | Routine demand served | Average stock | Expired |
 |---|---|---|---|
@@ -866,10 +878,30 @@ its stock and expiry rules. Across the five policies tested, more service always
 | Two months of cover | 80.8% | ₱8.1M | 5.1% |
 | **Single policy (reference)** | **87.0%** | **₱12.6M** | **7.8%** |
 | XGBoost 95% buffer | 88.3% | ₱14.9M | 14.8% |
+| Will it sell × how much | 88.5% | ₱19.7M | 17.8% |
 
 No challenger beat the single policy on all three, so it remains the reference. The table gives the planner the
 trade-off to choose from; it does not choose for them. A reserve of cash or supplier credit set to the 90th percentile
 of the previous 24 months' large-order totals would have covered 78.4% of months.
+
+## 4.12 What each model is used for
+
+After four forecasting rounds and three stock replays, no model beat the six-month mean on next-month sales, and no stock
+policy beat the single policy on service, stock and expiry together. The system therefore gives each model the decision
+it supports, rather than asking every model to forecast sales (decision 027):
+
+| Model | Decision it supports | Evidence |
+|---|---|---|
+| Six-month mean and quarterly 80% range | Planning baseline and budgets, shown as a range | Reference; range coverage 72.7% (passed) |
+| Day-20 estimate | Where the current month will close, for mid-month checks | 28.8% vs 41.8% error (passed) |
+| XGBoost classifier | Which product families will sell next month; stock-preparation watchlist | AUC 0.87, Brier 0.142 vs 0.244 (passed) |
+| Large-order chance and ranges | Cash, credit and delivery readiness for tenders | Narrow passes; Government range 77.8–78.8% coverage |
+| SARIMA, STL, Prophet, seasonal naive | Seasonality, unusual months and the risk calendar | Description only (decision 017) |
+| ABC–XYZ and demand classes | Which products get careful planning and which a simple rule | Family ABC–XYZ passed (decision 015) |
+| Safety stock at 95% | Buffer sizing, in pesos | 96.2% service in testing |
+
+The failed forecasting variants (log mean_6, the global models, Theta, Ridge and the ensembles) are kept as comparison
+evidence only.
 
 ---
 
@@ -890,11 +922,14 @@ of the previous 24 months' large-order totals would have covered 78.4% of months
    commercially sensitive. Six later methods, including Prophet with external signals and a growth correction, also
    failed (Section 4.3.1). Quarterly ranges are the one passed forecast output.
 3. **Pesos, not medicine units.** Recorded quantities exist but their pack and unit meaning is unverified; unit forecasts
-   were 18% less accurate than peso forecasts. Billed units in the standardized catalog are estimated from price and
-   await client confirmation. Results are not purchase quantities.
+   were 18% less accurate than peso forecasts. Billing units are estimated from price and were approved for analysis
+   (decision 028), but they are not client-confirmed. They cover 60.5% of drug value, mostly because brand price spread
+   makes the price ratio ambiguous; non-drug items (25.3% of itemized value) have no unit basis and are reported
+   separately. Stock planning therefore stays in pesos (decision 019), and results are not purchase quantities.
 4. **Incomplete coverage.** Contract sales (₱118.3M) are additional sales, confirmed by the client on 21 November 2026, but
-   are covered by a non-disclosure agreement, so they are excluded from all analysis. Itemized coverage is therefore
-   permanently about half of stated sales in 2024–2025. A province is known for
+   are covered by a non-disclosure agreement, so they are excluded at every layer, including the data warehouse and the
+   dashboard (decision 026). A further 651 lines (₱32.3M, mostly Government, 2023–2025) carry no product name and are
+   also excluded (decision 029). Itemized coverage is therefore permanently about half of stated sales in 2024–2025. A province is known for
    93.6% of eligible itemized sales after decisions 021–022. The office, PPE, supplies and pharmacy lines keep no stated
    place; a product-mix estimate (office accounts closest to Batangas, the others to Quezon) rests on weak evidence and
    is not used in province results. The sales records carry no award or tender date, so large orders can be listed by
@@ -924,7 +959,8 @@ The evidence supports five decisions for an institutional distributor of this ki
    (decision 017).
 
 The single change that would most improve planning is dated advance information on large orders (order or award date,
-buyer type, value and delivery months, with coded buyers). Every test locates the remaining error there.
+buyer type, value and delivery months, with coded buyers). Every test locates the remaining error there. A second is a
+unit-of-measure master (pieces per billed unit for each product), which would let stock rules move from pesos to pieces.
 
 None of the results authorizes procurement or replaces business judgment.
 

@@ -1,0 +1,2034 @@
+label,year,generic,value,kind,reason,ratio,confidence
+ANTITET 1500IU/0.7ML,2025,tetanus antitoxin refined,3749892.5,drug_undetermined,ambiguous_ratio,1.578,low
+CEFOXITIN,2026,cefoxitin,3073000.0,drug_undetermined,no_strength,2.26,low
+HAIXONE WITH DILUENT 1G,2025,ceftriaxone,2739945.8,drug_undetermined,ambiguous_ratio,0.488,low
+ENOXAGET-40 40MG/0.4ML,2025,enoxaparin,2646204.4,drug_undetermined,ambiguous_ratio,2.0,low
+BUPIRIGHT AMPULE,2022,bupivacaine,2240696.02,drug_undetermined,ambiguous_ratio,1.755,low
+EVAPROST 250MCG/ML,2019,carboprost,2237000.0,drug_undetermined,ambiguous_ratio,1.544,low
+ZINACARE 750MG W/ DILUENT,2025,cefuroxime,2098720.0,drug_undetermined,ambiguous_ratio,0.755,low
+EUROXONE 1G,2021,ceftriaxone,2052760.0,drug_undetermined,ambiguous_ratio,3.686,low
+DANOXIME 750MG,2020,cefuroxime,1836250.0,drug_undetermined,ambiguous_ratio,3.584,low
+ZINACARE,2026,cefuroxime,1794520.0,drug_undetermined,ambiguous_ratio,0.747,low
+EUROXONE 1G,2018,ceftriaxone,1788778.0,drug_undetermined,ambiguous_ratio,2.868,low
+EVAPROST 250MCG/ML,2021,carboprost,1774500.0,drug_undetermined,ambiguous_ratio,1.36,low
+BUPIRIGHT AMPULE,2021,bupivacaine,1769353.22,drug_undetermined,ambiguous_ratio,1.755,low
+ENDOPROST 250MCG/ML,2025,carboprost,1698300.0,drug_undetermined,ambiguous_ratio,0.402,low
+SITIXON 1G,2020,ceftriaxone,1573470.0,drug_undetermined,ambiguous_ratio,2.744,low
+SITIXON 1G,2022,ceftriaxone,1462064.0,drug_undetermined,ambiguous_ratio,3.599,low
+ZINACARE 750MG W/ DILUENT,2026,cefuroxime,1454350.0,drug_undetermined,ambiguous_ratio,0.747,low
+EVAPROST 250MCG/ML,2020,carboprost,1430180.0,drug_undetermined,ambiguous_ratio,1.457,low
+HYCLENS SKIN CLEANSER (60ML),2022,chlorhexidine,1414632.0,drug_undetermined,ambiguous_ratio,2.482,low
+ALCOHOL ETHYL 70% - ALCORADE,2021,ethanol,1401000.0,drug_undetermined,ambiguous_ratio,1.779,low
+"HEPA B 10MCG/0.5ML MULTIDOSE, PEDIATRIC",2025,hepatitis b vaccine,1399400.0,drug_undetermined,ambiguous_ratio,432.983,low
+HAIXONE,2026,ceftriaxone,1282710.0,drug_undetermined,ambiguous_ratio,0.484,low
+EVAPROST 250MCG/ML,2018,carboprost,1253920.0,drug_undetermined,ambiguous_ratio,1.326,low
+ZINACARE 750MG W/O DILUENT,2019,cefuroxime,1230000.0,drug_undetermined,ambiguous_ratio,3.583,low
+EUROXONE 1G,2022,ceftriaxone,1223436.0,drug_undetermined,ambiguous_ratio,3.664,low
+EUROXONE 1G,2019,ceftriaxone,1203650.0,drug_undetermined,ambiguous_ratio,2.905,low
+EVAPROST 125MCG/ML,2018,carboprost,1194320.0,drug_undetermined,ambiguous_ratio,3.629,low
+SITIXON 1G,2021,ceftriaxone,1144324.78,drug_undetermined,ambiguous_ratio,3.622,low
+GYNE-TOCIN 10IU/ML,2019,oxytocin,1077750.0,drug_undetermined,ambiguous_ratio,1.922,low
+LACTAMOX 500MG/125MG,2024,co-amoxiclav,1065254.7999999998,drug_undetermined,ambiguous_ratio,3.036,low
+OPREX 40MG IV,2025,omeprazole,1055546.0,drug_undetermined,ambiguous_ratio,6.179,low
+MONOWEL 1G,2022,cefoxitin,1042650.0,drug_undetermined,ambiguous_ratio,1.276,low
+CEFUSAPH,2021,cefuroxime,1022698.5,drug_undetermined,no_strength,3.03,low
+LACTAMOX 500MG/125MG TAB,2019,co-amoxiclav,1018293.6,drug_undetermined,ambiguous_ratio,2.985,low
+GYNE-TOCIN 10IU/ML,2020,oxytocin,909260.0,drug_undetermined,ambiguous_ratio,2.384,low
+LACTAMOX 500MG/125MG TAB,2018,co-amoxiclav,905919.32,drug_undetermined,ambiguous_ratio,2.791,low
+EUROXONE,2017,ceftriaxone,895800.0,drug_undetermined,ambiguous_ratio,3.375,low
+CORBAL 100MG,2020,hydrocortisone,887903.0,drug_undetermined,ambiguous_ratio,2.937,low
+GYNE-TOCIN 10IU/ML,2021,oxytocin,884992.0,drug_undetermined,ambiguous_ratio,2.446,low
+AMPICARE 500MG/250MG,2020,ampicillin + sulbactam,858700.0,drug_undetermined,ambiguous_ratio,82.172,low
+HYTRIX,2026,hydrocortisone,854898.8,drug_undetermined,ambiguous_ratio,0.1,low
+EXECORE 500MG TAB,2025,cefuroxime,844755.0,drug_undetermined,ambiguous_ratio,0.611,low
+LACTAMOX 500MG/125MG,2018,co-amoxiclav,836259.32,drug_undetermined,ambiguous_ratio,2.683,low
+SPASBASCINE,2020,hyoscine-,819700.0,drug_undetermined,ambiguous_ratio,2.177,low
+NEVUZAL,2026,salbutamol,815080.0,drug_undetermined,no_strength,0.309,low
+ZEFTACARE 1G IV,2025,ceftazidime,806215.5,drug_undetermined,ambiguous_ratio,0.631,low
+MONOWEL 1G,2019,cefoxitin,799046.0,drug_undetermined,ambiguous_ratio,1.256,low
+OMERECID,2026,omeprazole,781080.0,drug_undetermined,no_strength,1.638,low
+HYCLENS SKIN CLEANSER (60ML),2021,chlorhexidine,766080.0,drug_undetermined,ambiguous_ratio,2.482,low
+LACTAMOX 500MG/125MG TAB,2022,co-amoxiclav,759341.0,drug_undetermined,ambiguous_ratio,3.104,low
+EVAPROST 125MCG/ML,2021,carboprost,742680.0,drug_undetermined,ambiguous_ratio,3.523,low
+GAVIXONE 1G WITH DILUENT,2019,ceftriaxone,739100.0,drug_undetermined,ambiguous_ratio,3.711,low
+CORSIN-300 150MG/ML (300MG/2ML) 2ML,2025,clindamycin,734032.7999999999,drug_undetermined,ambiguous_ratio,1.287,low
+ANTIZOAL 5MG/ML,2022,metronidazole,713308.0,drug_undetermined,ambiguous_ratio,3.194,low
+MERAZOL 40MG,2019,omeprazole,708840.0,drug_undetermined,ambiguous_ratio,36.716,low
+BUPIRIGHT AMPULE,2023,bupivacaine,701187.5,drug_undetermined,ambiguous_ratio,1.44,low
+NOVASARTAN 50MG,2023,losartan,700000.0,drug_undetermined,ambiguous_ratio,3.188,low
+ANTIZOAL 5MG/ML,2021,metronidazole,678744.0,drug_undetermined,ambiguous_ratio,3.457,low
+ANTIZOAL 5MG/ML,2023,metronidazole,668370.0,drug_undetermined,ambiguous_ratio,2.383,low
+CUROXIM 750MG WITH DILUENT,2025,cefuroxime,650760.0,drug_undetermined,ambiguous_ratio,0.747,low
+DOPABAS 40MG/ML,2023,dopamine,630882.0,drug_undetermined,ambiguous_ratio,3.327,low
+LACTAMOX 500MG/125MG TAB,2020,co-amoxiclav,615143.3300000001,drug_undetermined,ambiguous_ratio,2.909,low
+MONOWEL 1G,2020,cefoxitin,603902.88,drug_undetermined,ambiguous_ratio,1.276,low
+DANOXIME 750MG,2022,cefuroxime,602975.0,drug_undetermined,ambiguous_ratio,3.554,low
+BLESOFOXITIN,2026,cefoxitin,598102.5,drug_undetermined,ambiguous_ratio,0.359,low
+EVAPROST 125MCG/ML,2020,carboprost,595880.0,drug_undetermined,ambiguous_ratio,3.264,low
+MERAZOL-40 40MG,2025,omeprazole,585596.0,drug_undetermined,ambiguous_ratio,6.164,low
+OMCARE 40MG,2018,omeprazole,585061.52,drug_undetermined,ambiguous_ratio,37.413,low
+EUROXONE 1G,2020,ceftriaxone,583690.95,drug_undetermined,ambiguous_ratio,3.755,low
+SPASBASCINE,2021,hyoscine-,574670.0,drug_undetermined,ambiguous_ratio,2.115,low
+ZINACARE 750MG WITH DILUENT,2023,cefuroxime,568740.0,drug_undetermined,ambiguous_ratio,1.307,low
+ANTIZOAL 5MG/ML,2018,metronidazole,558710.0,drug_undetermined,ambiguous_ratio,3.366,low
+CEFZOX 1G VIAL W/ DILUENT,2019,ceftriaxone,543840.0,drug_undetermined,ambiguous_ratio,3.494,low
+SHARJVAX 1500 I.U. / 0.7ML,2021,tetanus antitoxin,540200.0,drug_undetermined,ambiguous_ratio,0.793,low
+XANEM,2026,meropenem,540000.0,drug_undetermined,no_strength,1.563,low
+ERGON 125MCG,2018,methylergometrine,534200.0,drug_undetermined,ambiguous_ratio,12.916,low
+SALBUSAPH,2026,salbutamol,527520.0,drug_undetermined,ambiguous_ratio,0.062,low
+LACTAMOX 500MG/125MG,2023,co-amoxiclav,524356.2,drug_undetermined,ambiguous_ratio,3.087,low
+LOMOH-60,2026,enoxaparin,521125.0,drug_undetermined,no_strength,1.682,low
+MAXIFER 20MG/ML,2023,iron sucrose,518490.0,drug_undetermined,ambiguous_ratio,8.263,low
+CORPILYN 500MG,2025,ampicillin,514721.49999999994,drug_undetermined,ambiguous_ratio,0.391,low
+NORFINE,2026,norepinephrine,504605.2,drug_undetermined,no_strength,1.973,low
+DANOXIME 750MG,2019,cefuroxime,500000.0,drug_undetermined,ambiguous_ratio,3.787,low
+CLAVIC 500MG/125MG,2018,co-amoxiclav,497160.52,drug_undetermined,ambiguous_ratio,1.983,low
+DOLO-JAGA 500MG/50MG/100MG/100MCG,2024,paracetamol vitamin b1 vitamin b6 vitamin b12,492000.0,drug_undetermined,ambiguous_ratio,12.32,low
+MONOWEL 1G,2018,cefoxitin,486098.0,drug_undetermined,ambiguous_ratio,1.26,low
+SPASBASCINE,2019,hyoscine-,479700.0,drug_undetermined,ambiguous_ratio,2.184,low
+BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML,2024,bupivacaine,474814.0,drug_undetermined,ambiguous_ratio,1.69,low
+DEXAMAX 4MG,2021,dexamethasone,470110.6,drug_undetermined,ambiguous_ratio,1.308,low
+DALAMYCIN 150 MG,2021,clindamycin,464820.9,drug_undetermined,ambiguous_ratio,3.099,low
+AMBIDOL,2026,tramadol,460350.0,drug_undetermined,ambiguous_ratio,0.731,low
+LOSAAR 100MG,2020,losartan,444301.0,drug_undetermined,ambiguous_ratio,2.264,low
+PHYTOMEN 10MG/ML,2021,phytomenadione,441115.0,drug_undetermined,ambiguous_ratio,16.469,low
+HYCLENS 0.12% GARGLE 60ML,2020,chlorhexidine,440588.47000000003,drug_undetermined,ambiguous_ratio,1.542,low
+EVAPROST 125MCG/ML,2022,carboprost,437840.0,drug_undetermined,ambiguous_ratio,3.068,low
+LACTAMOX 500MG/125MG TAB,2021,co-amoxiclav,436209.29000000004,drug_undetermined,ambiguous_ratio,2.748,low
+ANTIZOAL 5MG/ML (500MG/100ML) 100ML,2024,metronidazole,433180.0,drug_undetermined,ambiguous_ratio,2.993,low
+DALINC 150MG/ML (600MG/4ML) 4ML,2025,clindamycin,430992.0,drug_undetermined,ambiguous_ratio,6.855,low
+ZINACARE 750MG WITH DILUENT,2022,cefuroxime,426625.0,drug_undetermined,ambiguous_ratio,3.41,low
+ATOVAS 20MG,2022,atorvastatin,422574.0,drug_undetermined,ambiguous_ratio,3.047,low
+MERAZOL 40MG,2023,omeprazole,420560.0,drug_undetermined,ambiguous_ratio,82.353,low
+PHYTOMEN 10MG/ML,2019,phytomenadione,414637.0,drug_undetermined,ambiguous_ratio,14.94,low
+RANICLAV 625MG,2021,co-amoxiclav,414054.2,drug_undetermined,ambiguous_ratio,1.879,low
+EVAPROST 125MCG/ML,2019,carboprost,413800.0,drug_undetermined,ambiguous_ratio,3.461,low
+GYNE-TOCIN 10IU/ML,2022,oxytocin,413100.0,drug_undetermined,ambiguous_ratio,2.044,low
+GITOR-40 40MG,2025,atorvastatin,413000.0,drug_undetermined,ambiguous_ratio,7.778,low
+EPIX BY 10'S,2022,epinephrine,409750.0,drug_undetermined,no_strength,2.521,low
+EPIX,2026,epinephrine,408697.0,drug_undetermined,no_strength,0.173,low
+OLXARIN 4000IU/0.4ML 40MG/0.4ML,2022,enoxaparin,402879.0,drug_undetermined,ambiguous_ratio,1.776,low
+ANTIZOAL 5MG/ML,2019,metronidazole,401935.0,drug_undetermined,ambiguous_ratio,3.321,low
+BENERVA PLUS 500MG/50MG/100MG/100MCG,2025,paracetamol vitamin b1 vitamin b6 vitamin b12,393406.0,drug_undetermined,ambiguous_ratio,2.681,low
+EVAPROST 125MCG/0.5ML,2023,carboprost,393130.0,drug_undetermined,ambiguous_ratio,1.732,low
+AZCORE 500MG,2022,azithromycin,392309.08,drug_undetermined,ambiguous_ratio,62.13,low
+SHARJVAX,2019,tetanus antitoxin,386100.0,drug_undetermined,no_strength,3.534,low
+ALCOHOL - VELVETCARE ISOPROPYL 70%,2021,isopropyl alcohol,384000.0,drug_undetermined,ambiguous_ratio,7.298,low
+LOSAAR 100MG,2021,losartan,383400.0,drug_undetermined,ambiguous_ratio,2.646,low
+PHYTOBAS 10MG/ML IV,2025,phytomenadione,374568.75,drug_undetermined,ambiguous_ratio,15.197,low
+GYNE-TOCIN 10IU/ML,2023,oxytocin,374071.0,drug_undetermined,ambiguous_ratio,1.297,low
+SYVIR 200MG,2021,favipiravir philippine product unverified,370000.0,drug_undetermined,ambiguous_ratio,2.387,low
+K-LYTE 600MG TABLET,2025,potassium chloride,369750.0,drug_undetermined,ambiguous_ratio,34.738,low
+SPASBASCINE,2018,hyoscine-,367450.0,drug_undetermined,ambiguous_ratio,2.217,low
+ZINACARE 750MG WITH DILUENT,2019,cefuroxime,366800.0,drug_undetermined,ambiguous_ratio,2.503,low
+ISOREY,2026,isosorbide dinitrate,365454.0,drug_undetermined,no_strength,282.64,low
+PHYTOMEN 10MG/ML,2020,phytomenadione,354888.0,drug_undetermined,ambiguous_ratio,15.829,low
+TRIZEF 200MG TAB,2024,cefpodoxime,353831.25,drug_undetermined,ambiguous_ratio,1.37,low
+EVAPROST 125MCG/0.5ML,2024,carboprost,353672.9,drug_undetermined,ambiguous_ratio,1.862,low
+ENOCEE 500MG,2021,ascorbic acid,351735.33,drug_undetermined,ambiguous_ratio,2.469,low
+MUCOLIFAR 500MG,2022,ciprofloxacin,351550.0,drug_undetermined,ambiguous_ratio,7.036,low
+AMTRIX WITH DILUENT 1G,2025,ceftriaxone,347295.0,drug_undetermined,ambiguous_ratio,0.484,low
+ANTIZOAL 5MG/ML,2020,metronidazole,344015.0,drug_undetermined,ambiguous_ratio,3.418,low
+DINOSED,2026,budesonide,342390.0,drug_undetermined,ambiguous_ratio,0.035,low
+CORBAL 100MG,2019,hydrocortisone,342075.0,drug_undetermined,ambiguous_ratio,3.373,low
+SAPHLECOX 200MG,2021,celecoxib,333277.32,drug_undetermined,ambiguous_ratio,6.753,low
+LODIPEX - 10MG,2021,amlodipine,332769.0,drug_undetermined,ambiguous_ratio,2.73,low
+OPREX,2026,omeprazole,332695.14,drug_undetermined,ambiguous_ratio,0.657,low
+AGLOTAC 25MG/ML (50MG/2ML),2020,ranitidine,332350.0,drug_undetermined,ambiguous_ratio,1.449,low
+PHIZOLIN 1G,2023,cefazolin,325900.0,drug_undetermined,ambiguous_ratio,3.862,low
+ATOVAS 20MG,2018,atorvastatin,324657.39,drug_undetermined,ambiguous_ratio,2.938,low
+OMEFREE,2023,omeprazole,324000.0,drug_undetermined,no_strength,3.539,low
+AMBIDOL 50MG/ML (100MG/2ML) 2ML,2026,tramadol,322800.0,drug_undetermined,ambiguous_ratio,0.733,low
+CIPRODIN 500MG,2022,ciprofloxacin,319800.0,drug_undetermined,ambiguous_ratio,3.2,low
+GLOVEDOL 6.25MG,2022,carvedilol,315833.98,drug_undetermined,ambiguous_ratio,3.637,low
+TUXADO ENOXAPARIN SODIUM INJECTION USP 60MG,2022,enoxaparin,314727.0,drug_undetermined,ambiguous_ratio,1.912,low
+ZINACARE 750MG W/O DILUENT,2020,cefuroxime,313340.0,drug_undetermined,ambiguous_ratio,3.761,low
+SHARJVAX,2018,tetanus antitoxin,312000.0,drug_undetermined,no_strength,2.884,low
+LACTAMOX 500MG/125MG TAB,2023,co-amoxiclav,311103.2,drug_undetermined,ambiguous_ratio,3.047,low
+TRAXAN 100MG,2021,tranexamic acid,310975.0,drug_undetermined,ambiguous_ratio,1.539,low
+FERN-D 120'S,2021,cholecalciferol,308976.0,drug_undetermined,no_strength,3.014,low
+ATOVAS 20MG,2021,atorvastatin,304500.0,drug_undetermined,ambiguous_ratio,3.068,low
+AMBILIN 500,2022,ampicillin,303000.0,drug_undetermined,ambiguous_ratio,14.292,low
+RANICLAV 625MG,2022,co-amoxiclav,299907.58999999997,drug_undetermined,ambiguous_ratio,1.456,low
+SAPHLECOX 200MG,2022,celecoxib,299667.68000000005,drug_undetermined,ambiguous_ratio,3.841,low
+NAXCIL-600 600MG,2022,acetylcysteine,292610.8,drug_undetermined,ambiguous_ratio,1.491,low
+EPIX BY 10'S,2020,epinephrine,290355.0,drug_undetermined,no_strength,3.62,low
+CATAMED 75MCG TAB,2020,clonidine,290104.0,drug_undetermined,ambiguous_ratio,6.844,low
+PHYTOMEN 10MG/ML,2022,phytomenadione,286452.0,drug_undetermined,ambiguous_ratio,16.623,low
+CEPROTRON 500MG,2021,ciprofloxacin,280625.0,drug_undetermined,ambiguous_ratio,3.578,low
+RESPOSAL-1,2021,salbutamol,274973.4,drug_undetermined,no_strength,12.587,low
+CELEKOP 200MG CAP,2025,celecoxib,274785.0,drug_undetermined,ambiguous_ratio,2.276,low
+CLOVAS 75MG,2022,clopidogrel,274233.33,drug_undetermined,ambiguous_ratio,1.306,low
+DOLO-JAGA 500MG/50MG/100MG/100MCG,2023,paracetamol vitamin b1 vitamin b6 vitamin b12,272900.0,drug_undetermined,ambiguous_ratio,12.087,low
+ATOVAS 20MG,2019,atorvastatin,271801.73,drug_undetermined,ambiguous_ratio,3.039,low
+ENHAMOX 500MG/125MG,2026,co-amoxiclav,270924.0,drug_undetermined,ambiguous_ratio,0.212,low
+CATAMED 75MCG TAB,2022,clonidine,268652.85,drug_undetermined,ambiguous_ratio,6.866,low
+ZEGECEF 250MG/5ML SUS,2019,cefuroxime,267070.02,drug_undetermined,ambiguous_ratio,1.492,low
+CEPROTRON 500MG,2018,ciprofloxacin,266604.8,drug_undetermined,ambiguous_ratio,3.172,low
+CLINDASAPH 600 150MG/ML (600MG/4ML) 4ML,2025,clindamycin,263384.0,drug_undetermined,ambiguous_ratio,13.71,low
+CORBAL 100MG,2022,hydrocortisone,261300.0,drug_undetermined,ambiguous_ratio,3.131,low
+CEFZOX 1G VIAL W/ DILUENT,2021,ceftriaxone,259714.2,drug_undetermined,ambiguous_ratio,3.394,low
+RESPOSAL-1,2020,salbutamol,256350.0,drug_undetermined,no_strength,12.568,low
+SORBIFER 310MG,2019,ascorbic acid + ferrous sulfate,252000.0,drug_undetermined,ambiguous_ratio,0.714,low
+NICARDSAPH 1MG/ML 10ML AMP,2023,nicardipine,250840.0,drug_undetermined,ambiguous_ratio,2.331,low
+EROXIME 500MG,2020,cefuroxime,248930.0,drug_undetermined,ambiguous_ratio,2.072,low
+EUROGYL 5MG/ML (500MG/100ML),2019,metronidazole,248160.0,drug_undetermined,ambiguous_ratio,3.535,low
+ANTIZOAL 5MG/ML (500MG/100ML) 100ML,2023,metronidazole,247760.0,drug_undetermined,ambiguous_ratio,1.9,low
+SHARJVAX 1500IU,2019,tetanus antitoxin,247000.0,drug_undetermined,ambiguous_ratio,2.807,low
+BLESOFOXITIN 1G IV,2025,cefoxitin,245070.0,drug_undetermined,ambiguous_ratio,0.341,low
+ZELEX 200MG CAP,2025,celecoxib,240100.0,drug_undetermined,ambiguous_ratio,7.527,low
+HYDROCORTISONE,2026,hydrocortisone,240000.0,drug_undetermined,no_strength,1.598,low
+SPASBASCINE,2022,hyoscine-,236395.0,drug_undetermined,ambiguous_ratio,1.729,low
+ATOVAS 20MG,2020,atorvastatin,235672.26,drug_undetermined,ambiguous_ratio,3.034,low
+ZEGECEF 250MG/5ML SUS,2018,cefuroxime,228920.0,drug_undetermined,ambiguous_ratio,1.756,low
+MUROPHAR,2021,mupirocin,228089.0,drug_undetermined,no_strength,2.599,low
+CEPROTRON 500MG,2020,ciprofloxacin,224955.0,drug_undetermined,ambiguous_ratio,3.521,low
+ENOX 6000 ANTI-XA IU/0.6ML (KULANIMA HAZIR ENJEKTOR) STERIL - ENOKSAPARIN SODIUM,2022,enoxaparin,223600.0,drug_undetermined,ambiguous_ratio,2.059,low
+LACTAMOX 250MG/62.5MG/5ML,2019,co-amoxiclav,223414.1,drug_undetermined,ambiguous_ratio,1.571,low
+BUDESON 250MCG/ML (500MCG/2ML),2018,budesonide,223090.0,drug_undetermined,ambiguous_ratio,1.453,low
+SAPHORMIN 500MG,2020,metformin,221212.5,drug_undetermined,ambiguous_ratio,1.577,low
+EVAPROST 125MCG/ML,2023,carboprost,221048.0,drug_undetermined,ambiguous_ratio,2.645,low
+CORBAL 100MG,2021,hydrocortisone,219360.0,drug_undetermined,ambiguous_ratio,3.279,low
+ENHAMOX,2026,co-amoxiclav,218429.4,drug_undetermined,no_strength,0.509,low
+BUPIRIGHT,2018,bupivacaine,218170.0,drug_undetermined,ambiguous_ratio,3.321,low
+OPTRYL 5MG/G (0.5%) 5G,2026,erythromycin,216408.0,drug_undetermined,ambiguous_ratio,2.863,low
+COMXICLA 625MG TAB,2021,co-amoxiclav,215863.59,drug_undetermined,ambiguous_ratio,2.798,low
+ANTITET 1500IU,2023,tetanus antitoxin refined,215640.0,drug_undetermined,ambiguous_ratio,7.882,low
+TRIZEF 200MG TAB,2025,cefpodoxime,215625.0,drug_undetermined,ambiguous_ratio,1.416,low
+CELEKOP,2026,celecoxib,214831.0,drug_undetermined,ambiguous_ratio,0.01,low
+CIXTOR-Z 500MG,2024,ascorbic acid + zinc,211680.0,drug_undetermined,ambiguous_ratio,2.182,low
+CEFEXIL 500MG,2018,cefalexin,211298.4,drug_undetermined,ambiguous_ratio,1.761,low
+CETHERGO 200MCG/ML,2023,methylergometrine,211115.0,drug_undetermined,ambiguous_ratio,59.906,low
+ZELEX 200MG CAP,2024,celecoxib,210650.0,drug_undetermined,ambiguous_ratio,7.264,low
+LANTIDIN 50MG,2018,phenytoin,209362.8,drug_undetermined,ambiguous_ratio,7.754,low
+MICROSCOT 20MG,2020,mupirocin,208233.72999999998,drug_undetermined,ambiguous_ratio,2.191,low
+ZINACARE 750MG W/O DILUENT,2022,cefuroxime,208000.0,drug_undetermined,ambiguous_ratio,1.821,low
+REVITAPLEX TAB,2023,multivitamins,206500.0,drug_undetermined,no_strength,7.208,low
+PHYTOBAS,2026,phytomenadione,206160.0,drug_undetermined,ambiguous_ratio,1.789,low
+HYCLENS SKIN CLEANSER 60ML,2020,chlorhexidine,201600.0,drug_undetermined,ambiguous_ratio,2.482,low
+POPICIN,2019,oxytocin,201465.0,drug_undetermined,no_strength,3.056,low
+HYCLENS SKIN CLEANSER 4G/100ML 60ML,2023,chlorhexidine,201240.0,drug_undetermined,ambiguous_ratio,1.75,low
+CEPROTRON 500MG,2019,ciprofloxacin,201012.36,drug_undetermined,ambiguous_ratio,3.074,low
+CEFZOX 1G VIAL W/ DILUENT,2020,ceftriaxone,200300.0,drug_undetermined,ambiguous_ratio,7.184,low
+RAXIDINE 25MG/ML 2ML,2024,ranitidine,199240.0,drug_undetermined,ambiguous_ratio,1.594,low
+POVIDONE IODINE 10% 120ML (ZETADONE),2024,povidone iodine,196800.0,drug_undetermined,ambiguous_ratio,0.228,low
+LIFERZIN 500MG,2019,ampicillin,196500.0,drug_undetermined,ambiguous_ratio,77.241,low
+NATRASOL 100MG,2020,natrasol,194650.0,drug_undetermined,ambiguous_ratio,1.853,low
+BACTIV 625MG,2018,co-amoxiclav,194447.39,drug_undetermined,ambiguous_ratio,1.581,low
+ANTIZOAL,2017,metronidazole,194250.0,drug_undetermined,ambiguous_ratio,3.828,low
+RESPI-SAPH 250MCG/ML (500MCG/2ML) 2ML,2024,budesonide,194240.3,drug_undetermined,ambiguous_ratio,1.451,low
+ANTITET 1500IU,2020,tetanus antitoxin refined,193860.0,drug_undetermined,ambiguous_ratio,7.693,low
+ZEGECEF 250MG/5ML,2018,cefuroxime,192120.0,drug_undetermined,ambiguous_ratio,1.75,low
+ZINACARE 750MG WITH DILUENT,2018,cefuroxime,192036.0,drug_undetermined,ambiguous_ratio,1.931,low
+PRO-FERR FOLIC ACID 5MG TABLET 100S,2026,folic acid,192000.0,drug_undetermined,ambiguous_ratio,2.783,low
+PHYTOCARE,2026,phytomenadione,190000.0,drug_undetermined,ambiguous_ratio,0.792,low
+RAPICLAV 625MG,2021,co-amoxiclav,189978.0,drug_undetermined,ambiguous_ratio,3.461,low
+SITIXON 1G,2019,ceftriaxone,189120.0,drug_undetermined,ambiguous_ratio,1.841,low
+BETZINE 16MG TAB,2025,betahistine,187637.0,drug_undetermined,ambiguous_ratio,1.586,low
+CLOVAS 75MG TAB,2025,clopidogrel,187248.0,drug_undetermined,ambiguous_ratio,1.395,low
+AMADOL,2026,paracetamol,187200.5,drug_undetermined,no_strength,2.193,low
+KLOPIDO,2017,clopidogrel,186228.0,drug_undetermined,ambiguous_ratio,0.145,low
+RAXIDINE,2023,ranitidine,185260.0,drug_undetermined,ambiguous_ratio,1.65,low
+EUROXIME 500MG,2017,cefuroxime,183860.0,drug_undetermined,ambiguous_ratio,6.024,low
+CEFOLAN 1G,2019,cefotaxime,183600.0,drug_undetermined,ambiguous_ratio,3.169,low
+MUPIDERM,2022,mupirocin,181588.3,drug_undetermined,no_strength,1.918,low
+CAPSUGEN FORTE,2018,cyanocobalamin + pyridoxine + thiamine,180601.62,drug_undetermined,no_strength,13.561,low
+CLOPEGEN 75MG,2023,clopidogrel,178250.0,drug_undetermined,ambiguous_ratio,2.87,low
+PHYTOMEN 10MG/ML,2023,phytomenadione,178099.0,drug_undetermined,ambiguous_ratio,16.594,low
+LOMOH 60,2026,enoxaparin,177182.5,drug_undetermined,no_strength,1.682,low
+MEDRIZINE 5MG/5ML SYRUP,2020,cetirizine,177088.0,drug_undetermined,ambiguous_ratio,6.839,low
+ACIPRO 2MG,2022,ciprofloxacin,176919.0,drug_undetermined,ambiguous_ratio,7.529,low
+ACIPRO 2MG,2021,ciprofloxacin,175710.0,drug_undetermined,ambiguous_ratio,7.822,low
+TOBRAMYZIN 3MG/ML (0.3% W/V) 5ML,2025,tobramycin,175000.0,drug_undetermined,ambiguous_ratio,1.842,low
+DOLO-JAGA 500MG/50MG/100MG/100MCG,2025,paracetamol vitamin b1 vitamin b6 vitamin b12,174850.0,drug_undetermined,ambiguous_ratio,12.907,low
+ISORANE 100% V/V 100ML,2018,isoflurane,174647.91999999998,drug_undetermined,ambiguous_ratio,0.751,low
+EPIX 1MG/ML IV,2025,epinephrine,173737.5,drug_undetermined,ambiguous_ratio,6.685,low
+CLOPINOVA,2023,clopidogrel,173490.0,drug_undetermined,ambiguous_ratio,1.547,low
+ZELEX 200MG,2022,celecoxib,171820.0,drug_undetermined,ambiguous_ratio,7.074,low
+ZINACARE 750MG W/O DILUENT,2023,cefuroxime,170950.0,drug_undetermined,ambiguous_ratio,1.432,low
+ZURENIX 500MG,2019,cefuroxime,170905.0,drug_undetermined,ambiguous_ratio,2.09,low
+SITIXON 1G,2018,ceftriaxone,170820.0,drug_undetermined,ambiguous_ratio,2.397,low
+DALAMYCIN 600MG/4ML,2018,clindamycin,170000.0,drug_undetermined,ambiguous_ratio,6.442,low
+DALAMYCIN 150MG,2018,clindamycin,170000.0,drug_undetermined,ambiguous_ratio,2.519,low
+MUCOLIFAR 500MG TAB,2024,ciprofloxacin,169110.0,drug_undetermined,ambiguous_ratio,7.358,low
+ATOVAS 20MG,2017,atorvastatin,169050.4,drug_undetermined,ambiguous_ratio,2.963,low
+ZELEX 200MG,2017,celecoxib,168870.0,drug_undetermined,ambiguous_ratio,6.751,low
+NUPIRA,2026,norepinephrine,167603.0,drug_undetermined,ambiguous_ratio,0.112,low
+OMCARE 40MG,2019,omeprazole,167508.0,drug_undetermined,ambiguous_ratio,42.025,low
+PHYTOBAS 10MG/ML IV,2026,phytomenadione,164904.0,drug_undetermined,ambiguous_ratio,1.918,low
+TRIVASC 35MG MR,2019,trimetazidine,164856.36,drug_undetermined,ambiguous_ratio,1.377,low
+CLOXANE 500MG CAP,2019,cloxacillin,163942.5,drug_undetermined,ambiguous_ratio,1.292,low
+BUDESON 250MCG/ML (500MCG/2ML),2019,budesonide,162215.0,drug_undetermined,ambiguous_ratio,1.749,low
+EROXIME 750MG,2023,cefuroxime,160730.0,drug_undetermined,ambiguous_ratio,38.642,low
+AZICARE 500MG TAB,2020,azithromycin,160374.29,drug_undetermined,ambiguous_ratio,39.658,low
+DANOXIME 750MG,2023,cefuroxime,158705.0,drug_undetermined,ambiguous_ratio,2.811,low
+CORPILYN 1G,2025,ampicillin,155675.5,drug_undetermined,ambiguous_ratio,0.236,low
+KETOROBAS 30MG,2019,ketorolac,154750.0,drug_undetermined,ambiguous_ratio,1.91,low
+DIFLOSID 75MG/3ML,2020,diclofenac,154500.0,drug_undetermined,ambiguous_ratio,2.268,low
+ZELEX 200MG,2019,celecoxib,153614.07,drug_undetermined,ambiguous_ratio,6.129,low
+TAZACIN 4G/500MG IV,2025,piperacillin + tazobactam,153050.0,drug_undetermined,ambiguous_ratio,2.278,low
+EUROXONE 1G IV,2023,ceftriaxone,152000.0,drug_undetermined,ambiguous_ratio,3.625,low
+ARTAL-H 50MG/12.5MG,2020,hydrochlorothiazide + losartan,151742.25,drug_undetermined,ambiguous_ratio,3.97,low
+LYCORTIS 100MG,2023,hydrocortisone,150000.0,drug_undetermined,ambiguous_ratio,2.029,low
+AFENAX 100MG,2020,aceclofenac,149800.0,drug_undetermined,ambiguous_ratio,0.731,low
+ACTEINSAPH-600 600MG,2023,acetylcysteine,149525.0,drug_undetermined,ambiguous_ratio,2.559,low
+RANZOLE,2026,omeprazole,147735.0,drug_undetermined,ambiguous_ratio,0.101,low
+GITOR-40 40MG,2024,atorvastatin,146000.0,drug_undetermined,ambiguous_ratio,8.111,low
+SAPHLECOX 200MG,2019,celecoxib,144840.28,drug_undetermined,ambiguous_ratio,6.501,low
+EUROXONE 1G IV,2024,ceftriaxone,144260.0,drug_undetermined,ambiguous_ratio,2.928,low
+PHYTOCARE 10MG/ML,2026,phytomenadione,144020.0,drug_undetermined,ambiguous_ratio,0.792,low
+ABHAY-TOX 40IU/0.5ML IM,2025,tetanus toxoid,143220.0,drug_undetermined,ambiguous_ratio,8.243,low
+CORTIREX 100MG,2019,hydrocortisone,142800.0,drug_undetermined,ambiguous_ratio,3.496,low
+OMEPRAZOLE 40MG VIAL W/ DILUENT (ZOLFREE),2023,omeprazole,142800.0,drug_undetermined,ambiguous_ratio,1.702,low
+SANDINE,2019,norepinephrine,141800.0,drug_undetermined,no_strength,42.074,low
+CLOVAS 75MG TAB,2024,clopidogrel,141540.0,drug_undetermined,ambiguous_ratio,1.385,low
+VELON 6.25MG,2023,carvedilol,141008.0,drug_undetermined,ambiguous_ratio,3.591,low
+DANOXIME 750MG W/ DILUENT,2025,cefuroxime,140800.0,drug_undetermined,ambiguous_ratio,1.333,low
+GITOR-40 40MG,2023,atorvastatin,140600.0,drug_undetermined,ambiguous_ratio,8.444,low
+MUCOLIFAR 500MG TAB,2025,ciprofloxacin,140350.0,drug_undetermined,ambiguous_ratio,2.036,low
+OMEPRAZOLE,2026,omeprazole,140010.0,drug_undetermined,ambiguous_ratio,0.292,low
+ISOPROPHYL ALCOHOL 70% GALLON (DR.J),2025,isopropyl alcohol,138840.0,drug_undetermined,ambiguous_ratio,6.667,low
+CORTIREX,2023,hydrocortisone,137500.0,drug_undetermined,ambiguous_ratio,2.603,low
+JAGA 300MG/100MG/100MCG,2017,multivitamins,136911.18,drug_undetermined,ambiguous_ratio,0.583,low
+SITIXON 1G 10ML,2023,ceftriaxone,135400.0,drug_undetermined,ambiguous_ratio,0.615,low
+CLAVIC 500MG/125MG,2019,co-amoxiclav,135353.0,drug_undetermined,ambiguous_ratio,3.067,low
+LIFERZIN 250MG,2022,ampicillin,134540.0,drug_undetermined,ambiguous_ratio,13.915,low
+MULTI GROW OB PLUS,2020,multivitamins,134480.5,drug_undetermined,no_strength,11.933,low
+EUROXONE 1G,2023,ceftriaxone,134400.0,drug_undetermined,ambiguous_ratio,3.664,low
+ANTIZOAL 5MG/ML (500MG/100ML) 100ML,2026,metronidazole,133335.0,drug_undetermined,ambiguous_ratio,1.336,low
+ANEROCIN 300MG,2018,clindamyn,132257.0,drug_undetermined,ambiguous_ratio,0.784,low
+OPTRYL 5MG/G (0.5%) 5G,2025,erythromycin,131425.0,drug_undetermined,ambiguous_ratio,3.045,low
+CEFTRIABBAS 1G,2024,ceftriaxone,131000.0,drug_undetermined,ambiguous_ratio,8.222,low
+PHIZOLIN,2026,cefazolin,130815.2,drug_undetermined,ambiguous_ratio,0.247,low
+CEFUSAPH,2020,cefuroxime,130498.25,drug_undetermined,no_strength,1.906,low
+AMCETAM 150MG/2ML,2022,paracetamol,130383.0,drug_undetermined,ambiguous_ratio,3.26,low
+MIROCID 5G,2020,mupirocin,130000.0,drug_undetermined,ambiguous_ratio,2.413,low
+MULTI GROW OB PLUS,2019,multivitamins,129612.5,drug_undetermined,no_strength,12.567,low
+FINAPROS 5MG,2023,finasteride,129500.0,drug_undetermined,ambiguous_ratio,3.237,low
+ULCIN 25MG/ML,2019,ranitidine,129360.0,drug_undetermined,ambiguous_ratio,0.722,low
+ROSVA 20-20MG,2025,rosuvastatin,128539.2,drug_undetermined,ambiguous_ratio,2.259,low
+OMCARE 40MG,2017,omeprazole,128440.0,drug_undetermined,ambiguous_ratio,6.34,low
+IRBEQ 150 150MG,2023,irbesartan,128250.0,drug_undetermined,ambiguous_ratio,2.857,low
+DIPHENPORS 50MG/ML 1ML,2025,diphenhydramine .,128054.5,drug_undetermined,ambiguous_ratio,8.07,low
+AZICARE 500MG TAB,2019,azithromycin,127410.0,drug_undetermined,ambiguous_ratio,68.554,low
+DUOTRAM 325MG,2018,paracetamol + tramadol,127252.42,drug_undetermined,ambiguous_ratio,3.497,low
+AMBIDOL 50MG/ML (100MG/2ML),2022,tramadol,126405.9,drug_undetermined,ambiguous_ratio,11.509,low
+CIPULOX 2MG/ML,2022,ciprofloxacin,125776.0,drug_undetermined,ambiguous_ratio,1.601,low
+CEFUSAPH,2019,cefuroxime,125397.0,drug_undetermined,no_strength,2.365,low
+MICROSCOT 20MG/G,2019,mupirocin,124707.0,drug_undetermined,ambiguous_ratio,2.031,low
+AZICARE 500MG TAB,2021,azithromycin,123675.0,drug_undetermined,ambiguous_ratio,64.322,low
+RAPICLAV 625MG,2019,co-amoxiclav,123448.0,drug_undetermined,ambiguous_ratio,3.63,low
+FLACOXTO 200MG,2020,celecoxib,122790.0,drug_undetermined,ambiguous_ratio,6.775,low
+GENTAM,2026,gentamicin,122245.0,drug_undetermined,ambiguous_ratio,0.442,low
+AFENAX 100MG,2019,aceclofenac,122130.0,drug_undetermined,ambiguous_ratio,0.581,low
+DIFLOSID 75MG/3ML,2019,diclofenac,121986.0,drug_undetermined,ambiguous_ratio,2.388,low
+ALLECUR 10MG,2022,cetirizine,121827.5,drug_undetermined,ambiguous_ratio,7.042,low
+CLOXANE 500MG CAP,2021,cloxacillin,121815.0,drug_undetermined,ambiguous_ratio,2.079,low
+EPIX 1MG/ML IV,2023,epinephrine,121620.0,drug_undetermined,ambiguous_ratio,6.258,low
+ANTITET 1500IU,2021,tetanus antitoxin refined,121611.68,drug_undetermined,ambiguous_ratio,6.114,low
+DOPAMET 250MG TAB,2019,methyldopa,120435.0,drug_undetermined,ambiguous_ratio,0.752,low
+DEXAMAK 4MG/ML (8MG/2ML),2022,dexamethasone,120161.0,drug_undetermined,ambiguous_ratio,3.549,low
+RAXIDINE,2026,ranitidine,119775.0,drug_undetermined,ambiguous_ratio,0.281,low
+HIVENT PLUS 500MCG+2.5MG/2.5ML,2024,ipratropium + salbutamol,119279.0,drug_undetermined,ambiguous_ratio,35.901,low
+EMICOX,2026,celecoxib,117807.0,drug_undetermined,ambiguous_ratio,0.01,low
+SYDOGREL 75MG,2020,clopidogrel,117580.0,drug_undetermined,ambiguous_ratio,2.348,low
+MERGOT 125MCG,2025,methylergometrine,117574.0,drug_undetermined,ambiguous_ratio,6.379,low
+SUPMAC 500MG,2018,azithromycin,117435.0,drug_undetermined,ambiguous_ratio,7.118,low
+BACTIV 625MG,2019,co-amoxiclav,117409.4,drug_undetermined,ambiguous_ratio,1.639,low
+FLUCYSTEINE 200MG 30'S,2025,acetylcysteine,117078.96,drug_undetermined,ambiguous_ratio,2.162,low
+TRIVASC 35MG MR,2017,trimetazidine,116902.5,drug_undetermined,ambiguous_ratio,0.052,low
+BRODIX 2.5/2.5ML NEB,2020,salbutamol,115395.60999999999,drug_undetermined,ambiguous_ratio,14.647,low
+K-LYTE,2026,potassium chloride,115386.5,drug_undetermined,ambiguous_ratio,1.451,low
+RAXIDINE 25MG/ML 2ML,2023,ranitidine,115120.0,drug_undetermined,ambiguous_ratio,1.298,low
+GOPAMINE 40MG/ML (200MG/5ML) 5ML,2025,dopamine,114752.5,drug_undetermined,ambiguous_ratio,0.769,low
+PHILCLOX 500MG,2020,cloxacillin,114360.29000000001,drug_undetermined,ambiguous_ratio,2.056,low
+DIFLOSID 75MG/3ML,2021,diclofenac,112940.0,drug_undetermined,ambiguous_ratio,2.327,low
+SOLVOMOX,2022,salbutamol,112500.0,drug_undetermined,no_strength,12.41,low
+TRIZEF 200MG TAB,2023,cefpodoxime,112450.0,drug_undetermined,ambiguous_ratio,1.415,low
+COPIDE 75MG,2023,clopidogrel,112260.0,drug_undetermined,ambiguous_ratio,2.491,low
+JAGAPLEX TAB,2019,minerals + multivitamins,111690.4,drug_undetermined,ambiguous_ratio,7.172,low
+COMOX 625MG,2022,co-amoxiclav,111260.0,drug_undetermined,ambiguous_ratio,7.916,low
+DOPABAS 40MG/ML (200MG/5ML) 5ML,2024,dopamine,110755.0,drug_undetermined,ambiguous_ratio,2.24,low
+AMBILIN 500,2023,ampicillin,109990.0,drug_undetermined,ambiguous_ratio,7.035,low
+OMCID,2026,omeprazole,109880.0,drug_undetermined,no_strength,1.623,low
+APCEE 100MG/5ML,2020,ascorbic acid,109765.0,drug_undetermined,ambiguous_ratio,6.433,low
+MEDRIZINE 2.5MG/ML DROPS,2021,cetirizine,109120.0,drug_undetermined,ambiguous_ratio,6.726,low
+BENERVA PLUS 500MG/50MG/100MG/100MCG,2026,paracetamol vitamin b1 vitamin b6 vitamin b12,108450.0,drug_undetermined,ambiguous_ratio,0.217,low
+SPASBASCINE,2026,hyoscine-,108100.0,drug_undetermined,ambiguous_ratio,0.074,low
+CLOXANE,2026,cloxacillin,108040.0,drug_undetermined,ambiguous_ratio,0.012,low
+LIFERZIN 250MG,2020,ampicillin,107892.0,drug_undetermined,ambiguous_ratio,16.99,low
+DEXAMAX 4MG/ML (8MG/2ML) 2ML,2024,dexamethasone,107588.0,drug_undetermined,ambiguous_ratio,3.711,low
+SYLVITE 2MEQ/ML,2019,potassium chloride,106910.0,drug_undetermined,ambiguous_ratio,14.357,low
+IMATET,2020,tetanus toxoid adsorbed,106465.0,drug_undetermined,ambiguous_ratio,0.474,low
+SAPHLECOX 200MG,2023,celecoxib,106240.0,drug_undetermined,ambiguous_ratio,2.402,low
+EVAPROST,2026,carboprost,105771.0,drug_undetermined,no_strength,1.73,low
+LACTAMOX 500MG/125MG,2025,co-amoxiclav,105542.6,drug_undetermined,ambiguous_ratio,2.983,low
+VONWELT CEFALEXIN 500MG,2019,cefalexin,105164.0,drug_undetermined,ambiguous_ratio,1.301,low
+RANIREX 25MG/ML,2020,ranitidine,104820.0,drug_undetermined,ambiguous_ratio,1.511,low
+QUIFLOX 500MG,2017,levofloxacin,104319.4,drug_undetermined,ambiguous_ratio,3.731,low
+AMLOPURE 10MG,2020,amlodipine,103563.0,drug_undetermined,ambiguous_ratio,3.481,low
+PHYTOBAS 10MG/ML,2023,phytomenadione,103200.0,drug_undetermined,ambiguous_ratio,12.647,low
+DIACYSTEINE 600MG,2022,acetylcysteine,102894.5,drug_undetermined,ambiguous_ratio,1.676,low
+SQCEF 250MG/5ML,2025,cefuroxime,102722.72,drug_undetermined,ambiguous_ratio,0.669,low
+AMBIMOX 500MG,2020,amoxicillin,102603.0,drug_undetermined,ambiguous_ratio,2.663,low
+EVAPROST 125,2017,carboprost,102296.0,drug_undetermined,no_strength,3.299,low
+NERVITA100,2026,cyanocobalamin + pyridoxine + thiamine,101800.0,drug_undetermined,ambiguous_ratio,3.616,low
+RESPINAL 500MG,2019,cefalexin,101079.68,drug_undetermined,ambiguous_ratio,1.622,low
+ENCLOXIL 500MG,2021,cloxacillin,100820.02,drug_undetermined,ambiguous_ratio,3.209,low
+CIXTOR-Z 500MG,2021,ascorbic acid + zinc,100799.0,drug_undetermined,ambiguous_ratio,0.796,low
+CLOVAS 75MG TAB,2026,clopidogrel,100110.0,drug_undetermined,ambiguous_ratio,1.408,low
+ACIFOX 1G,2024,cefoxitin,100000.0,drug_undetermined,ambiguous_ratio,2.354,low
+RANICLAV 625MG,2020,co-amoxiclav,99595.5,drug_undetermined,ambiguous_ratio,1.719,low
+MONILIASOL 125MG/5ML,2019,metronidazole,99523.61,drug_undetermined,ambiguous_ratio,2.958,low
+AZIMIN 500MG,2021,azithromycin,99120.0,drug_undetermined,ambiguous_ratio,8.297,low
+ZELEX 200MG,2018,celecoxib,99054.08,drug_undetermined,ambiguous_ratio,6.249,low
+HYDROGEN PEROXIDE 3% 10VOL 120ML (GREATSTAR),2025,hydrogen peroxide,98590.0,drug_undetermined,ambiguous_ratio,2.477,low
+KETOROBAS 30MG,2023,ketorolac,98440.0,drug_undetermined,ambiguous_ratio,1.533,low
+CETHERGO 200MCG/ML IV,2024,methylergometrine,98290.0,drug_undetermined,ambiguous_ratio,70.977,low
+KETOPANE,2023,ketorolac,97684.0,drug_undetermined,ambiguous_ratio,1.32,low
+COMXICLA 625MG,2020,co-amoxiclav,97610.0,drug_undetermined,ambiguous_ratio,2.244,low
+ENCLOXIL 500MG,2024,cloxacillin,97500.20000000001,drug_undetermined,ambiguous_ratio,3.281,low
+FOLACID 5MG,2022,folic acid,97304.9,drug_undetermined,ambiguous_ratio,2.198,low
+EZYMUC 600MG,2025,acetylcysteine,97200.0,drug_undetermined,ambiguous_ratio,0.71,low
+ZINACARE 750MG WITH DILUENT,2025,cefuroxime,96628.0,drug_undetermined,ambiguous_ratio,0.747,low
+HEMOSTAP 500MG,2022,tranexamic acid,96545.0,drug_undetermined,ambiguous_ratio,2.007,low
+UNISOL-M,2025,minerals + multivitamins,95715.0,drug_undetermined,no_strength,1.964,low
+CORTIREX,2022,hydrocortisone,95665.0,drug_undetermined,ambiguous_ratio,1.264,low
+CORSTAPH 500MG,2019,cloxacillin,95136.0,drug_undetermined,ambiguous_ratio,3.156,low
+SPEEDA 2.5IU/0.5ML,2023,rabies vaccine,95000.0,drug_undetermined,ambiguous_ratio,3.399,low
+EXECORE 500MG TAB,2024,cefuroxime,94980.0,drug_undetermined,ambiguous_ratio,1.542,low
+ALCOHOL ISOPROPHYL 70% - ALCORADE,2022,isopropyl alcohol,94432.5,drug_undetermined,ambiguous_ratio,6.382,low
+BETZINE 8MG,2021,betahistine,94300.0,drug_undetermined,ambiguous_ratio,3.349,low
+CLAVIC 500MG/125MG,2020,co-amoxiclav,94245.0,drug_undetermined,ambiguous_ratio,3.214,low
+HEMOSTAP 500MG,2021,tranexamic acid,93882.0,drug_undetermined,ambiguous_ratio,1.694,low
+CLOVAS 75MG TAB,2023,clopidogrel,93720.0,drug_undetermined,ambiguous_ratio,1.356,low
+AMBIDOL 50MG/ML (100MG/2ML),2019,tramadol,93600.0,drug_undetermined,ambiguous_ratio,1.941,low
+ARTAL-H 50MG/12.5MG,2022,hydrochlorothiazide + losartan,93561.73,drug_undetermined,ambiguous_ratio,3.536,low
+FOLACID 5MG CAP,2025,folic acid,93388.2,drug_undetermined,ambiguous_ratio,2.061,low
+EUROXIME 250MG/5ML,2018,cefuroxime,93220.0,drug_undetermined,ambiguous_ratio,1.601,low
+ZELEX 200MG CAP,2026,celecoxib,92680.0,drug_undetermined,ambiguous_ratio,7.52,low
+SQCEF,2026,cefuroxime,92654.0,drug_undetermined,no_strength,0.716,low
+DEXAMAX 4MG,2022,dexamethasone,91904.0,drug_undetermined,ambiguous_ratio,0.727,low
+GLYCINORM 80MG TAB,2023,gliclazide,91840.0,drug_undetermined,ambiguous_ratio,2.798,low
+RANIREX 25MG/ML,2021,ranitidine,91800.0,drug_undetermined,ambiguous_ratio,1.621,low
+MEGYXAN 500MG CAP,2019,mefenamic acid,91696.0,drug_undetermined,ambiguous_ratio,8.042,low
+HYDROCORTIBAS,2026,hydrocortisone,91546.0,drug_undetermined,ambiguous_ratio,0.1,low
+FENTIN 50MG/ML 2ML,2025,phenytoin,91409.0,drug_undetermined,ambiguous_ratio,2.688,low
+SYLVITE 2MEQ/ML,2020,potassium chloride,91165.0,drug_undetermined,ambiguous_ratio,14.074,low
+CATAMED 75MCG TAB,2021,clonidine,91053.25,drug_undetermined,ambiguous_ratio,6.13,low
+GENTAM 40MG,2019,gentamicin,90644.75,drug_undetermined,ambiguous_ratio,1.663,low
+ZINAXIME 500MG,2017,cefuroxime,90000.0,drug_undetermined,ambiguous_ratio,0.478,low
+SELCEE 500MG TABLET,2023,ascorbic acid,90000.0,drug_undetermined,ambiguous_ratio,7.544,low
+JAGAPLEX TAB,2018,minerals + multivitamins,89662.5,drug_undetermined,ambiguous_ratio,6.887,low
+CAPXIBB-400 400MG,2021,celecoxib,89600.0,drug_undetermined,ambiguous_ratio,1.475,low
+EVAPROST 125MG,2026,carboprost,89600.0,drug_undetermined,ambiguous_ratio,2.155,low
+AMBIDOL 50MG/ML (100MG/2ML),2023,tramadol,89170.0,drug_undetermined,ambiguous_ratio,15.269,low
+AXALAV 625MG,2020,co-amoxiclav,89000.0,drug_undetermined,ambiguous_ratio,2.659,low
+OMEBLOC 20MG,2020,omeprazole,88283.5,drug_undetermined,ambiguous_ratio,8.125,low
+ENCLOXIL 500MG CAP,2025,cloxacillin,87750.18000000002,drug_undetermined,ambiguous_ratio,3.281,low
+CORBAL 100MG,2018,hydrocortisone,87500.0,drug_undetermined,ambiguous_ratio,3.5,low
+MUCORIGHT 600MG,2025,acetylcysteine,87342.5,drug_undetermined,ambiguous_ratio,1.74,low
+CLOXANE 500MG CAP,2022,cloxacillin,87178.98,drug_undetermined,ambiguous_ratio,2.257,low
+ALLECUR 10MG,2021,cetirizine,86650.5,drug_undetermined,ambiguous_ratio,7.913,low
+GLOVEDOL,2026,carvedilol,86646.0,drug_undetermined,ambiguous_ratio,0.026,low
+CLOVAS 75MG,2023,clopidogrel,85050.0,drug_undetermined,ambiguous_ratio,1.306,low
+VAZI2R,2026,atorvastatin,84974.0,drug_undetermined,no_strength,3.555,low
+DOPAN 200MG/5ML,2021,dopamine,84949.0,drug_undetermined,ambiguous_ratio,3.804,low
+HEMOTRAN 500MG,2017,tranexamic acid,84948.0,drug_undetermined,ambiguous_ratio,1.846,low
+RANITEIN 25MG/ML,2022,ranitidine,84900.0,drug_undetermined,ambiguous_ratio,2.249,low
+HYCLENS OB WASH 1% 100ML,2025,chlorhexidine,84894.5,drug_undetermined,ambiguous_ratio,0.763,low
+SALBUSAPH 1MG/ML (2.5MG/2.5ML),2025,salbutamol,84110.0,drug_undetermined,ambiguous_ratio,3.064,low
+JAGAPLEX,2018,minerals + multivitamins,83737.5,drug_undetermined,ambiguous_ratio,6.844,low
+SITIXON 1G 10ML,2024,ceftriaxone,83000.0,drug_undetermined,ambiguous_ratio,1.414,low
+HYDROCORTIBAS 100MG,2023,hydrocortisone,82800.0,drug_undetermined,ambiguous_ratio,2.613,low
+XOPRAZOLE PLUS 40MG,2025,omeprazole,82088.0,drug_undetermined,ambiguous_ratio,7.962,low
+SITIXON 1G 10ML,2025,ceftriaxone,81910.0,drug_undetermined,ambiguous_ratio,1.275,low
+KETOPANE,2022,ketorolac,81601.05,drug_undetermined,ambiguous_ratio,2.886,low
+FENTIN 10MG/ML,2020,phenytoin,81520.0,drug_undetermined,ambiguous_ratio,3.394,low
+CYFROX 500MG,2020,ciprofloxacin,81389.8,drug_undetermined,ambiguous_ratio,3.074,low
+GENTAM 40MG,2020,gentamicin,80842.5,drug_undetermined,ambiguous_ratio,1.725,low
+CLOMEP 75MG TAB,2019,clopidogrel,80643.0,drug_undetermined,ambiguous_ratio,1.872,low
+CLAVIC 250MG/62.5MG/5ML,2019,co-amoxiclav,80576.03,drug_undetermined,ambiguous_ratio,1.86,low
+AMBIMOX 500MG CAP,2025,amoxicillin,80437.5,drug_undetermined,ambiguous_ratio,2.691,low
+TOSYLAM 750MG TAB,2021,sultamicillin,80307.5,drug_undetermined,ambiguous_ratio,1.301,low
+DIFLOSID 75MG/3ML,2018,diclofenac,80270.0,drug_undetermined,ambiguous_ratio,2.014,low
+DOLO-JAGA 500MG/50MG/100MG/100MCG,2017,paracetamol vitamin b1 vitamin b6 vitamin b12,80118.4,drug_undetermined,ambiguous_ratio,2.546,low
+NERVESAPH,2021,cyanocobalamin + pyridoxine + thiamine,79749.68,drug_undetermined,ambiguous_ratio,1.297,low
+CEPROTRON 500MG,2017,ciprofloxacin,79175.0,drug_undetermined,ambiguous_ratio,0.537,low
+DALAMYCIN 150 MG,2019,clindamycin,79000.0,drug_undetermined,ambiguous_ratio,2.926,low
+ZEFTACARE 1G,2020,ceftazidime,79000.0,drug_undetermined,ambiguous_ratio,3.796,low
+VICEPHRIN 250MG/5ML,2019,cefalexin,78885.0,drug_undetermined,ambiguous_ratio,2.413,low
+CORSTAPH 500MG,2020,cloxacillin,78672.0,drug_undetermined,ambiguous_ratio,2.647,low
+FOCID 5MG,2018,folic acid,78462.53,drug_undetermined,ambiguous_ratio,2.321,low
+ACIFOX 1G,2025,cefoxitin,78028.0,drug_undetermined,ambiguous_ratio,2.984,low
+BETZINE 8MG,2023,betahistine,77955.0,drug_undetermined,ambiguous_ratio,2.315,low
+MAYOR 20,2026,atorvastatin,77900.0,drug_undetermined,ambiguous_ratio,0.017,low
+TRIOPHIL 35MG,2023,trimetazidime,77660.0,drug_undetermined,ambiguous_ratio,3.637,low
+EROXENE 5MG/G (0.5% W/W),2025,erythromycin,77500.0,drug_undetermined,ambiguous_ratio,1.778,low
+KETOROBAS 30MG,2022,ketorolac,77478.78,drug_undetermined,ambiguous_ratio,2.05,low
+GLYCEMET,2023,metformin,77430.0,drug_undetermined,ambiguous_ratio,2.544,low
+ENCLOXIL 500MG,2018,cloxacillin,77290.0,drug_undetermined,ambiguous_ratio,3.57,low
+GENTAM 40MG,2022,gentamicin,77064.19,drug_undetermined,ambiguous_ratio,1.428,low
+LACTAMOX 125MG/31.25MG/5ML,2019,co-amoxiclav,77016.0,drug_undetermined,ambiguous_ratio,1.53,low
+ASICLAV 625MG,2022,co-amoxiclav,76931.49,drug_undetermined,ambiguous_ratio,1.584,low
+MOHSIDEX 4MG/ML (8MG/2ML) 2ML,2025,dexamethasone,76913.0,drug_undetermined,ambiguous_ratio,6.571,low
+FENTIN 50MG/ML 2ML,2024,phenytoin,76176.5,drug_undetermined,ambiguous_ratio,3.773,low
+AZCORE 500MG,2021,azithromycin,76156.25,drug_undetermined,ambiguous_ratio,13.472,low
+EZYMUC,2026,acetylcysteine,75600.0,drug_undetermined,ambiguous_ratio,0.074,low
+MUCOLIFAR 500MG,2023,ciprofloxacin,75250.0,drug_undetermined,ambiguous_ratio,7.172,low
+RUCEF,2023,cefuroxime,75200.0,drug_undetermined,ambiguous_ratio,13.429,low
+SAPHLECOX 400,2023,celecoxib,74660.0,drug_undetermined,ambiguous_ratio,6.982,low
+ANIN 50,2021,losartan,74500.0,drug_undetermined,no_strength,1.997,low
+CLOVAS,2026,clopidogrel,74448.0,drug_undetermined,ambiguous_ratio,1.376,low
+FOLACID 5MG,2021,folic acid,74121.03,drug_undetermined,ambiguous_ratio,2.066,low
+TOSYLAM 750MG TAB,2023,sultamicillin,73850.0,drug_undetermined,ambiguous_ratio,1.263,low
+HAEMOREX 500MG CAP,2024,tranexamic acid,73797.5,drug_undetermined,ambiguous_ratio,1.426,low
+TROPIN 1MG/ML IM/IV/SC,2026,atropine,73587.5,drug_undetermined,ambiguous_ratio,0.396,low
+SOLUNATE 84MG/ML (8.4%),2021,sodium bicarbonate,73580.0,drug_undetermined,ambiguous_ratio,40.429,low
+OB-DILAN 10MG,2017,isoxsuprine,73485.0,drug_undetermined,ambiguous_ratio,0.72,low
+BACTIV 625MG,2021,co-amoxiclav,73380.65,drug_undetermined,ambiguous_ratio,1.581,low
+LIFERZIN 250MG,2021,ampicillin,73000.0,drug_undetermined,ambiguous_ratio,13.893,low
+PREVENA,2020,folic acid,72840.0,drug_undetermined,no_strength,3.831,low
+EXEL 500MG CAP,2023,cefalexin,72640.0,drug_undetermined,ambiguous_ratio,0.481,low
+ROVASU20,2023,rosuvastatin,72501.0,drug_undetermined,ambiguous_ratio,1.564,low
+NYSECOD,2026,butamirate,72317.4,drug_undetermined,ambiguous_ratio,0.05,low
+PHYTOMEN 10MG/ML,2018,phytomenadione,72300.0,drug_undetermined,ambiguous_ratio,15.855,low
+FLUCYSTEINE 600,2026,acetylcysteine,71875.0,drug_undetermined,no_strength,159.722,low
+FOLACID 5MG,2020,folic acid,71600.32,drug_undetermined,ambiguous_ratio,1.875,low
+JAGAPLEX,2017,minerals + multivitamins,71328.9,drug_undetermined,ambiguous_ratio,3.727,low
+ATREX 1MG/ML IV,2024,atropine,71285.0,drug_undetermined,ambiguous_ratio,1.822,low
+CORSIN 300MG/2ML,2020,clindamycin,70537.5,drug_undetermined,ambiguous_ratio,2.375,low
+ALCOHOL ISOPROPHYL 70% - ALCORADE,2023,isopropyl alcohol,70000.0,drug_undetermined,ambiguous_ratio,6.386,low
+PRIMENOFAST 200MG,2023,fenofibrate,70000.0,drug_undetermined,ambiguous_ratio,1.568,low
+PHILCLOX 500MG,2021,cloxacillin,69981.0,drug_undetermined,ambiguous_ratio,1.886,low
+FORMET 500MG,2021,metformin,69516.0,drug_undetermined,ambiguous_ratio,2.472,low
+MONILIASOL 125MG/5ML,2018,metronidazole,69236.5,drug_undetermined,ambiguous_ratio,2.27,low
+LEPIXA 100MG/ML (500MG/5ML),2023,levetiracetam,68062.5,drug_undetermined,ambiguous_ratio,2.025,low
+EPIX BY 10'S,2019,epinephrine,67265.0,drug_undetermined,no_strength,1.339,low
+ORALIME 100MG,2021,cefixime,66960.0,drug_undetermined,ambiguous_ratio,2.601,low
+PHYTOBAS 10MG/ML,2022,phytomenadione,65540.0,drug_undetermined,ambiguous_ratio,13.654,low
+FLUCYSTEINE,2026,acetylcysteine,65520.0,drug_undetermined,no_strength,0.7,low
+DIFLOSID 25MG/ML 3ML,2023,diclofenac,65282.6,drug_undetermined,ambiguous_ratio,6.397,low
+MUROPHAR,2020,mupirocin,65000.0,drug_undetermined,no_strength,2.638,low
+FUROSEMIDE,2026,furosemide,65000.0,drug_undetermined,no_strength,7.696,low
+MULTI GROW OB PLUS,2018,multivitamins,64970.0,drug_undetermined,no_strength,11.73,low
+BRODIX 2.5/2.5ML NEB,2019,salbutamol,64843.9,drug_undetermined,ambiguous_ratio,13.135,low
+BENERVA PLUS TAB,2021,paracetamol vitamin b1 vitamin b6 vitamin b12,64645.40000000001,drug_undetermined,ambiguous_ratio,8.33,low
+CLIN-GEN 300MG,2021,clindamycin,64628.75,drug_undetermined,ambiguous_ratio,2.447,low
+DOPACARE 250MG,2017,methyldopa,64580.0,drug_undetermined,ambiguous_ratio,0.085,low
+BISACODEN 10MG,2025,bisacodyl,64312.5,drug_undetermined,ambiguous_ratio,59.384,low
+JAGAPLEX TAB,2020,minerals + multivitamins,64085.0,drug_undetermined,ambiguous_ratio,7.428,low
+COMOX 625MG,2019,co-amoxiclav,63387.5,drug_undetermined,ambiguous_ratio,7.892,low
+LEIVICLOX 250MG SUS,2019,cloxacillin,63352.979999999996,drug_undetermined,ambiguous_ratio,2.497,low
+PORFEVER 150MG/ML (300MG/2ML) 2ML,2025,paracetamol,63340.0,drug_undetermined,ambiguous_ratio,7.546,low
+DUVAGEN 10MG,2025,isoxsuprine,63150.01000000001,drug_undetermined,ambiguous_ratio,1.594,low
+AMPICELO 500MG,2019,ampicillin,63125.0,drug_undetermined,ambiguous_ratio,1.435,low
+MUCOLIFAR 500MG,2024,ciprofloxacin,63000.0,drug_undetermined,ambiguous_ratio,7.005,low
+DINOSED 250MCG/ML (500MCG/2ML),2025,budesonide,63000.0,drug_undetermined,ambiguous_ratio,1.294,low
+GOCYN,2026,oxytocin,63000.0,drug_undetermined,no_strength,0.206,low
+NOVACEE 100MG,2019,ascorbic acid,62972.0,drug_undetermined,ambiguous_ratio,2.151,low
+CEEPRAZOL 20MG,2018,omeprazole,62849.979999999996,drug_undetermined,ambiguous_ratio,6.613,low
+VICEPHRIN 250MG/5ML,2018,cefalexin,62820.0,drug_undetermined,ambiguous_ratio,2.296,low
+ZELEX 200MG CAP,2023,celecoxib,62500.0,drug_undetermined,ambiguous_ratio,6.897,low
+TRAXAN 100MG,2022,tranexamic acid,62450.0,drug_undetermined,ambiguous_ratio,1.473,low
+CORPILYN 500MG,2024,ampicillin,62308.0,drug_undetermined,ambiguous_ratio,1.58,low
+ZEGECEF 250MG/5ML,2017,cefuroxime,62024.0,drug_undetermined,ambiguous_ratio,1.538,low
+VICOLAX 100MG/2MG TAB,2019,guaifenesin + salbutamol,61392.0,drug_undetermined,ambiguous_ratio,6.342,low
+CARESEF 750MG WITH DILUENT,2025,cefuroxime,61132.0,drug_undetermined,ambiguous_ratio,0.747,low
+CINNABLOC 25MG,2022,cinnarizine,61070.0,drug_undetermined,ambiguous_ratio,2.02,low
+HYCORT 250MG VIAL,2023,hydrocortisone,61000.0,drug_undetermined,ambiguous_ratio,0.753,low
+RANITEIN 150MG,2022,ranitidine,60785.91,drug_undetermined,ambiguous_ratio,3.952,low
+LIFERZIN 250MG,2023,ampicillin,60750.0,drug_undetermined,ambiguous_ratio,15.015,low
+TOSYLAM 750MG,2024,sultamicillin,60425.0,drug_undetermined,ambiguous_ratio,1.431,low
+HAEMOREX 500MG,2022,tranexamic acid,60351.0,drug_undetermined,ambiguous_ratio,1.99,low
+CEFUROX 250MG/5ML 50ML,2025,cefuroxime,60339.12,drug_undetermined,ambiguous_ratio,0.66,low
+NYSECOD 50MG,2025,butamirate,60000.0,drug_undetermined,ambiguous_ratio,3.624,low
+ERZIN 500MG TAB,2025,erythromycin,59950.0,drug_undetermined,ambiguous_ratio,13.625,low
+KLARITHIX 500MG TAB,2019,clarithromycin,59744.0,drug_undetermined,ambiguous_ratio,6.196,low
+ENOCEE 500MG,2022,ascorbic acid,59410.0,drug_undetermined,ambiguous_ratio,3.055,low
+ZURENIX 500MG TAB,2019,cefuroxime,59400.0,drug_undetermined,ambiguous_ratio,2.121,low
+ELCILIN,2023,ampicillin,59395.0,drug_undetermined,no_strength,12.228,low
+EMZART 80,2023,telmisartan,59334.0,drug_undetermined,no_strength,1.499,low
+SOLVAPRINE 10MG TAB,2023,isoxsuprine,58940.0,drug_undetermined,ambiguous_ratio,1.451,low
+LEIVICLOX 250MG SUS,2018,cloxacillin,58727.55,drug_undetermined,ambiguous_ratio,1.952,low
+AMICARE 125MG/ML (250MG/2ML),2019,amikacin,58533.0,drug_undetermined,ambiguous_ratio,3.495,low
+RESPINAL 500MG,2020,cefalexin,58500.0,drug_undetermined,ambiguous_ratio,1.54,low
+ANESTIN 20MG/ML,2023,lidocaine,58410.0,drug_undetermined,ambiguous_ratio,8.288,low
+DOPABAS,2026,dopamine,58400.0,drug_undetermined,ambiguous_ratio,0.226,low
+ZYOM 40MG,2023,omeprazole,58200.0,drug_undetermined,ambiguous_ratio,3.237,low
+CEPROTRON 500MG,2022,ciprofloxacin,58100.0,drug_undetermined,ambiguous_ratio,3.751,low
+AZCORE 500MG TAB,2024,azithromycin,57930.0,drug_undetermined,ambiguous_ratio,75.322,low
+OFPLEMED 300MG TABLET,2020,vitex negundo l.,57617.5,drug_undetermined,ambiguous_ratio,3.554,low
+FLACOXTO 200MG,2021,celecoxib,56975.0,drug_undetermined,ambiguous_ratio,6.287,low
+AMICARE 125MG/ML (250MG/2ML),2018,amikacin,56616.0,drug_undetermined,ambiguous_ratio,3.36,low
+FOLACID 5MG,2019,folic acid,56512.6,drug_undetermined,ambiguous_ratio,1.82,low
+INHIBITA 40MG,2021,omeprazole,56266.6,drug_undetermined,ambiguous_ratio,13.605,low
+KOXIB 200MG CAP,2025,celecoxib,56000.0,drug_undetermined,ambiguous_ratio,7.724,low
+EMICOX 400,2026,celecoxib,56000.0,drug_undetermined,ambiguous_ratio,7.724,low
+HYLAZINE 20MG,2020,hydralazine,55585.0,drug_undetermined,ambiguous_ratio,14.942,low
+FOLACID 5MG CAP,2024,folic acid,55570.24,drug_undetermined,ambiguous_ratio,1.997,low
+KETOROBAS 30MG,2018,ketorolac,55400.0,drug_undetermined,ambiguous_ratio,1.649,low
+ROSVA 10-10MG,2025,rosuvastatin,55155.0,drug_undetermined,ambiguous_ratio,2.263,low
+BUPIRIGHT 5MG/ML 0.5% IN 8% 4ML,2026,bupivacaine,54759.0,drug_undetermined,ambiguous_ratio,1.35,low
+ERZOL 5MG/ML (500MG/100ML) 100ML,2025,metronidazole,54580.0,drug_undetermined,ambiguous_ratio,0.729,low
+ACLAV 1.2G,2018,co-amoxiclav,54396.0,drug_undetermined,ambiguous_ratio,13.736,low
+ATORSAPH - 10MG,2021,atorvastatin,54280.0,drug_undetermined,ambiguous_ratio,2.395,low
+HEMOBAS 100MG/ML (500MG/5ML) 5ML,2024,tranexamic acid,53990.0,drug_undetermined,ambiguous_ratio,14.545,low
+GENTAM 40MG,2021,gentamicin,53731.5,drug_undetermined,ambiguous_ratio,1.719,low
+DEHYDROSOL 250ML,2020,oral rehydration salts,53689.0,drug_undetermined,ambiguous_ratio,6.77,low
+HEMOBAS 500MG/5ML,2020,tranexamic acid,53530.0,drug_undetermined,ambiguous_ratio,1.808,low
+MUPIDERM,2021,mupirocin,53496.0,drug_undetermined,no_strength,2.638,low
+BACTIV 625MG,2020,co-amoxiclav,53184.6,drug_undetermined,ambiguous_ratio,1.292,low
+RAHMACIN 500MG,2023,clarithromycin,52870.0,drug_undetermined,ambiguous_ratio,3.894,low
+NICARSAPH 1MG/ML 10ML,2024,nicardipine,52850.0,drug_undetermined,ambiguous_ratio,3.667,low
+AMPI-1,2019,ampicillin,52724.0,drug_undetermined,ambiguous_ratio,2.37,low
+PROMETIN,2020,metoprolol,52626.0,drug_undetermined,no_strength,3.453,low
+PLAZIMIDE 5MG/ML (10MG/2ML),2024,metoclopramide,52500.0,drug_undetermined,ambiguous_ratio,11.884,low
+CYFROX 500MG,2022,ciprofloxacin,52132.5,drug_undetermined,ambiguous_ratio,1.526,low
+BIOGIC 100MG DROPS,2020,paracetamol,52040.2,drug_undetermined,ambiguous_ratio,1.711,low
+CORBAL 250MG,2018,hydrocortisone,52000.0,drug_undetermined,ambiguous_ratio,1.606,low
+ROSEMIDE 10MG/ML (20MG/2ML) 2ML,2024,furosemide,51980.0,drug_undetermined,ambiguous_ratio,6.749,low
+SAPHLOPID 75MG,2022,clopidogrel,51825.0,drug_undetermined,ambiguous_ratio,1.262,low
+HYTRIX 100MG,2024,hydrocortisone,51813.0,drug_undetermined,ambiguous_ratio,3.003,low
+MYREVIT 100MG 60ML SYRU[,2019,multivitamins,51700.0,drug_undetermined,ambiguous_ratio,1.551,low
+INHIBITA 40MG,2019,omeprazole,51662.5,drug_undetermined,ambiguous_ratio,7.748,low
+AMCETAM 150MG/2ML,2019,paracetamol,51599.7,drug_undetermined,ambiguous_ratio,1.326,low
+ALLECUR 10MG,2023,cetirizine,51582.0,drug_undetermined,ambiguous_ratio,3.156,low
+SPLENDAMET 500MG,2018,metformin,51557.97,drug_undetermined,ambiguous_ratio,2.731,low
+GIOCILLIN 1G,2023,ampicillin,51360.0,drug_undetermined,ambiguous_ratio,7.788,low
+FENTIN,2026,phenytoin,51312.5,drug_undetermined,no_strength,2.468,low
+HISTARIL 100MG/2MG,2017,guaifenesin salbutamol,51108.0,drug_undetermined,ambiguous_ratio,0.21,low
+BENERVA PLUS TAB,2026,paracetamol vitamin b1 vitamin b6 vitamin b12,50978.0,drug_undetermined,ambiguous_ratio,0.353,low
+EXEL 500MG CAP,2019,cefalexin,50930.0,drug_undetermined,ambiguous_ratio,0.376,low
+TROVIPRI,2026,atorvastatin,50775.0,drug_undetermined,no_strength,11.736,low
+LOZAK 100MG TAB,2019,losartan,50494.0,drug_undetermined,ambiguous_ratio,2.187,low
+CLINDAGOLD 300MG,2021,clindamycin,50375.0,drug_undetermined,ambiguous_ratio,2.67,low
+ERGON 125MCG TAB,2024,methylergometrine,50180.0,drug_undetermined,ambiguous_ratio,13.424,low
+AMINOSOL 25MG/ML,2022,aminophylline,50178.5,drug_undetermined,ambiguous_ratio,2.629,low
+POVIDONE IODINE 10% - MEDICROSS,2021,povidone iodine,49850.0,drug_undetermined,ambiguous_ratio,3.741,low
+PORFEVER 150MG/ML (300MG/2ML) 2ML,2024,paracetamol,49793.75,drug_undetermined,ambiguous_ratio,7.349,low
+ATREX 1MG/ML,2021,atropine,49735.399999999994,drug_undetermined,ambiguous_ratio,1.43,low
+CORSTAPH 500MG,2017,cloxacillin,49155.0,drug_undetermined,ambiguous_ratio,0.073,low
+LIFERZIN 250MG IV,2024,ampicillin,49150.0,drug_undetermined,ambiguous_ratio,37.415,low
+KETERO,2018,ketorolac,49000.0,drug_undetermined,ambiguous_ratio,1.317,low
+DIXIN 250MCG/ML 2ML,2025,digoxin,48908.5,drug_undetermined,ambiguous_ratio,2.316,low
+AXMEL 500MG,2021,amoxicillin,48730.0,drug_undetermined,ambiguous_ratio,3.035,low
+CELEKOP 200MG,2023,celecoxib,48700.0,drug_undetermined,ambiguous_ratio,1.493,low
+SPEEDA,2021,rabies vaccine,48598.97,drug_undetermined,ambiguous_ratio,3.003,low
+METACORT 4MG/ML (8MG/2ML) 2ML,2025,dexamethasone,48595.0,drug_undetermined,ambiguous_ratio,1.686,low
+ERYZIN 3.5G,2018,erythromycin,48400.0,drug_undetermined,ambiguous_ratio,2.211,low
+BIOGIC 100MG DROPS,2021,paracetamol,48160.0,drug_undetermined,ambiguous_ratio,3.352,low
+DUPHASTON,2023,dydrogesterone,47500.0,drug_undetermined,ambiguous_ratio,3.965,low
+EUROXIME 250MG/5ML,2019,cefuroxime,47497.54,drug_undetermined,ambiguous_ratio,1.71,low
+DEXTAR-S 4MG/ML 2ML,2025,dexamethasone,47243.0,drug_undetermined,ambiguous_ratio,2.018,low
+NITROFIX SR 30MG,2023,isosorbide,47190.0,drug_undetermined,ambiguous_ratio,1.777,low
+TRIZEF 200MG TAB,2026,cefpodoxime,46875.0,drug_undetermined,ambiguous_ratio,1.416,low
+SAPHLOPID 75MG,2020,clopidogrel,46784.71,drug_undetermined,ambiguous_ratio,2.123,low
+LODIPEX - 10MG,2022,amlodipine,46776.0,drug_undetermined,ambiguous_ratio,1.911,low
+DOPATHYL 250MG,2019,methyldopa,46668.0,drug_undetermined,ambiguous_ratio,2.239,low
+GLYCINORM 80MG TAB,2019,gliclazide,46222.5,drug_undetermined,ambiguous_ratio,1.734,low
+HYTRIX 100MG,2023,hydrocortisone,46200.0,drug_undetermined,ambiguous_ratio,1.988,low
+CORSIN-600 150MG/ML (600MG/4ML) 4ML,2024,clindamycin,46005.0,drug_undetermined,ambiguous_ratio,3.512,low
+CORBIMAX 500MG,2025,ascorbic acid,46000.0,drug_undetermined,ambiguous_ratio,1.928,low
+ENOCEE 500MG TAB,2023,ascorbic acid,45900.0,drug_undetermined,ambiguous_ratio,7.544,low
+REGIVIT 120ML,2021,multivitamins,45734.4,drug_undetermined,ambiguous_ratio,0.714,low
+ATREX 1MG/ML IV,2025,atropine,45710.0,drug_undetermined,ambiguous_ratio,1.752,low
+FLUCYSTEINE-600 600MG 6G,2025,acetylcysteine,45360.0,drug_undetermined,ambiguous_ratio,0.71,low
+HYPRO 10MG/20ML,2020,propofol,45275.0,drug_undetermined,ambiguous_ratio,1.632,low
+MONILIASOL 125MG/5ML,2020,metronidazole,44716.0,drug_undetermined,ambiguous_ratio,3.418,low
+ARTAL-H 50MG/12.5MG TAB,2024,hydrochlorothiazide + losartan,44700.0,drug_undetermined,ambiguous_ratio,7.095,low
+NICARSAPH 1MG/ML 10ML,2023,nicardipine,44610.0,drug_undetermined,ambiguous_ratio,1.857,low
+ENCLOXIL 500MG,2017,cloxacillin,44550.0,drug_undetermined,ambiguous_ratio,0.527,low
+LAZICARE 10MG,2022,furosemide,44498.8,drug_undetermined,ambiguous_ratio,2.004,low
+RESPINAL 500MG,2021,cefalexin,44100.0,drug_undetermined,ambiguous_ratio,1.562,low
+KALIGEN 750MG,2024,potassium chloride,44000.0,drug_undetermined,ambiguous_ratio,3.271,low
+ZUDEM 50MG/5ML,2018,cefpodoxime,43696.0,drug_undetermined,ambiguous_ratio,1.419,low
+ERGOMET 200 MCG/ML,2021,methylergometrine,43690.0,drug_undetermined,ambiguous_ratio,13.07,low
+DUVAGEN 10MG,2026,isoxsuprine,43649.97,drug_undetermined,ambiguous_ratio,2.097,low
+JAGAPLEX TAB,2022,minerals + multivitamins,43471.5,drug_undetermined,ambiguous_ratio,6.298,low
+EXEL 500MG CAP,2021,cefalexin,43413.0,drug_undetermined,ambiguous_ratio,1.311,low
+POVIDONE 10% SOLUTION ANTISEPTIC (BETASOL ),2023,povidone-iodine,43140.0,drug_undetermined,ambiguous_ratio,1.58,low
+IMATET,2021,tetanus toxoid adsorbed,43000.0,drug_undetermined,ambiguous_ratio,1.478,low
+FERRICORE 325MG,2021,iron,43000.0,drug_undetermined,ambiguous_ratio,2.047,low
+FOCID 5MG,2017,folic acid,42965.0,drug_undetermined,ambiguous_ratio,0.39,low
+DOPAMET 250MG TAB,2018,methyldopa,42944.0,drug_undetermined,ambiguous_ratio,0.79,low
+BECOME PLEX,2020,cyanocobalamin + pyridoxine + thiamine,42720.0,drug_undetermined,no_strength,7.257,low
+ZAFEX 250MG/5ML,2018,cefuroxime,42700.0,drug_undetermined,ambiguous_ratio,7.332,low
+ZELEX 200MG,2023,celecoxib,42500.0,drug_undetermined,ambiguous_ratio,6.897,low
+GYNE-TOCIN 10IU/ML IV,2024,oxytocin,42480.3,drug_undetermined,ambiguous_ratio,1.287,low
+BACTIV 625MG,2022,co-amoxiclav,42336.0,drug_undetermined,ambiguous_ratio,1.581,low
+POVIDONE IODINE 10% 1GAL,2019,povidone iodine,42228.0,drug_undetermined,ambiguous_ratio,3.664,low
+PARASAPH 500MG,2021,paracetamol,42150.6,drug_undetermined,ambiguous_ratio,3.252,low
+EXEL 250MG/5ML SUS,2019,cefalexin,42148.5,drug_undetermined,ambiguous_ratio,0.659,low
+CORTIREX 100MG,2018,hydrocortisone,42000.0,drug_undetermined,ambiguous_ratio,3.408,low
+VESTFLO-20 20MG,2021,rosuvastatin,42000.0,drug_undetermined,ambiguous_ratio,2.288,low
+LEPIXA 100MG/ML (500MG/5ML),2025,levetiracetam,42000.0,drug_undetermined,ambiguous_ratio,1.875,low
+DEXASAN 4MG/ML 2ML,2025,dexamethasone,42000.0,drug_undetermined,ambiguous_ratio,1.372,low
+LUCAZT 10MG,2020,montelukast,41950.0,drug_undetermined,ambiguous_ratio,40.847,low
+MAYOR 40MG,2021,atorvastatin,41882.0,drug_undetermined,ambiguous_ratio,3.878,low
+GYNE-TOCIN 10IU/ML IV,2023,oxytocin,41684.0,drug_undetermined,ambiguous_ratio,0.767,low
+RANICLAV 625MG TAB,2024,co-amoxiclav,41336.32,drug_undetermined,ambiguous_ratio,1.561,low
+NITROFIX SR 30MG,2022,isosorbide,41280.0,drug_undetermined,ambiguous_ratio,2.384,low
+DUOGESIC 325MG/37.5MG TAB,2025,paracetamol + tramadol,41014.41,drug_undetermined,ambiguous_ratio,1.257,low
+DEXAMAX 4MG/ML (8MG/2ML) 2ML,2023,dexamethasone,40610.0,drug_undetermined,ambiguous_ratio,3.956,low
+POVIDONE IODINE 10% 60ML (JCHIEME),2023,povidone iodine,40600.0,drug_undetermined,ambiguous_ratio,1.61,low
+K-LYTE 600MG - DELTE,2019,potassium chloride,40587.5,drug_undetermined,ambiguous_ratio,61.434,low
+CEFEXIL 250MG/5ML,2018,cefalexin,40570.0,drug_undetermined,ambiguous_ratio,2.524,low
+LYCORTIS 100MG IV,2023,hydrocortisone,40500.0,drug_undetermined,ambiguous_ratio,2.018,low
+MOXYLOR 250/5ML,2020,amoxicillin,40420.0,drug_undetermined,ambiguous_ratio,2.599,low
+TROVIPRI 80MG,2025,atorvastatin,40327.5,drug_undetermined,ambiguous_ratio,0.685,low
+ARTAL-H 50MG/12.5MG,2023,hydrochlorothiazide + losartan,40320.0,drug_undetermined,ambiguous_ratio,2.286,low
+DOTHIX 100MG,2025,doxycycline,40300.0,drug_undetermined,ambiguous_ratio,1.259,low
+JAGAPLEX TAB,2023,minerals + multivitamins,40150.0,drug_undetermined,ambiguous_ratio,8.257,low
+AMPI-1,2023,ampicillin,40110.0,drug_undetermined,ambiguous_ratio,3.623,low
+ARTAL-H 50MG/12.5MG,2021,hydrochlorothiazide + losartan,40084.0,drug_undetermined,ambiguous_ratio,2.982,low
+ETHYL ALCOHOL 70% GALLON (ALCORADE),2023,ethyl alcohol,40000.0,drug_undetermined,ambiguous_ratio,2.667,low
+FOLACID 5MG CAP,2026,folic acid,39980.149999999994,drug_undetermined,ambiguous_ratio,1.998,low
+BROADMETZ 500MG,2020,amoxicillin,39963.5,drug_undetermined,ambiguous_ratio,11.871,low
+CENDALEX 250MG/5ML SUS,2022,cefalexin,39758.0,drug_undetermined,ambiguous_ratio,2.628,low
+DEXAMAX 4MG,2023,dexamethasone,39708.0,drug_undetermined,ambiguous_ratio,1.288,low
+HYCORT-250,2026,hydrocortisone,39600.0,drug_undetermined,ambiguous_ratio,0.074,low
+LODIPEX 10MG,2020,amlodipine,39550.0,drug_undetermined,ambiguous_ratio,6.755,low
+NEUROBE,2026,cyanocobalamin + pyridoxine + thiamine,39550.0,drug_undetermined,no_strength,0.328,low
+VICEPHRIN 250MG/5ML,2017,cefalexin,39483.8,drug_undetermined,ambiguous_ratio,1.952,low
+PLAZIMIDE,2026,metoclopramide,39260.0,drug_undetermined,ambiguous_ratio,1.473,low
+B-LACT,2022,lactulose,39200.0,drug_undetermined,ambiguous_ratio,1.282,low
+LACTAMOX 500MG/125MG TAB,2024,co-amoxiclav,39200.0,drug_undetermined,ambiguous_ratio,2.769,low
+ZEFALEX 500MG,2022,cefalexin,39000.0,drug_undetermined,ambiguous_ratio,1.335,low
+EROXIME,2026,cefuroxime,39000.0,drug_undetermined,no_strength,1.437,low
+ACETYLNOVA 200MG 30'S,2025,acetylcysteine,38966.4,drug_undetermined,ambiguous_ratio,2.287,low
+ZEBET 80MG,2020,gliclazide,38725.0,drug_undetermined,ambiguous_ratio,3.055,low
+FLUCYSTEINE 200MG,2023,acetylcysteine,38675.0,drug_undetermined,ambiguous_ratio,2.181,low
+DUOTRAM 325MG/37.5MG,2022,paracetamol + tramadol,38520.0,drug_undetermined,ambiguous_ratio,1.317,low
+CIXTOR-Z MAX 500MG/10MG/1000IU,2024,ascorbic acid + vitamin d3 + zinc,38510.0,drug_undetermined,ambiguous_ratio,2.092,low
+PHILSTAT 20MG,2020,simvastatin,38416.0,drug_undetermined,ambiguous_ratio,6.693,low
+AMLOTHIX 5MG,2020,amlodipine,38322.5,drug_undetermined,ambiguous_ratio,14.265,low
+CO-AMOXISAPH 125 MG/31.25MG PER 5ML,2021,co-amoxiclav,38034.0,drug_undetermined,ambiguous_ratio,1.283,low
+CINNABLOC 25MG,2021,cinnarizine,37940.0,drug_undetermined,ambiguous_ratio,2.431,low
+HYCORT 250MG VIAL,2025,hydrocortisone,37735.0,drug_undetermined,ambiguous_ratio,0.777,low
+CETHERGO 200MCG/ML IV,2023,methylergometrine,37665.0,drug_undetermined,ambiguous_ratio,80.485,low
+CEEPRAZOL 20MG,2019,omeprazole,37649.08,drug_undetermined,ambiguous_ratio,6.695,low
+TRIZEF 200MG,2022,cefpodoxime,37500.0,drug_undetermined,ambiguous_ratio,1.416,low
+LEXI B FORTE 300MG/100MG/100MCG,2018,cyanocobalamin + pyridoxine + thiamine,37365.5,drug_undetermined,ambiguous_ratio,1.836,low
+BUFEN 200MG/ML,2019,ibuprofen,37343.8,drug_undetermined,ambiguous_ratio,0.448,low
+C-ZETT 600MG,2018,acetylcysteine,37235.0,drug_undetermined,ambiguous_ratio,2.472,low
+DIACEF 250MG/5ML,2025,cefalexin,37217.5,drug_undetermined,ambiguous_ratio,2.064,low
+LACTAMOX 125MG/31.25MG/5ML,2022,co-amoxiclav,36960.0,drug_undetermined,ambiguous_ratio,1.677,low
+ENOCEE 500MG,2020,ascorbic acid,36900.0,drug_undetermined,ambiguous_ratio,7.03,low
+HAV C 500MG,2019,ascorbic acid,36871.0,drug_undetermined,ambiguous_ratio,1.277,low
+ZINLUM,2019,zinc,36749.84,drug_undetermined,no_strength,1.62,low
+DUVAGEN,2026,isoxsuprine,36651.4,drug_undetermined,ambiguous_ratio,2.274,low
+MIASYN 500MG/250MG,2026,ampicillin + sulbactam,36620.0,drug_undetermined,ambiguous_ratio,0.666,low
+CINNABLOC 25MG,2018,cinnarizine,36554.0,drug_undetermined,ambiguous_ratio,2.41,low
+DIFLOSID 75MG/3ML,2023,diclofenac,36370.0,drug_undetermined,ambiguous_ratio,1.339,low
+EPICARE 1MG/ML IV,2025,epinephrine,36337.5,drug_undetermined,ambiguous_ratio,3.68,low
+PARASAPH 500MG,2019,paracetamol,36324.0,drug_undetermined,ambiguous_ratio,1.754,low
+UNAZEUS 500MG/250MG,2024,ampicillin,36130.0,drug_undetermined,ambiguous_ratio,7.047,low
+MUCOLIFAR,2026,ciprofloxacin,36050.0,drug_undetermined,ambiguous_ratio,0.143,low
+KETORAN 30MG/ML,2021,ketorolac,36000.0,drug_undetermined,ambiguous_ratio,2.886,low
+METMIC 500MG,2017,mefenamic acid,35700.0,drug_undetermined,ambiguous_ratio,6.48,low
+TROVIPRI 40MG,2025,atorvastatin,35685.0,drug_undetermined,ambiguous_ratio,1.322,low
+AMLOTHIX 5MG,2021,amlodipine,35611.2,drug_undetermined,ambiguous_ratio,6.279,low
+HYCLENS OB WASH 1% 100ML,2026,chlorhexidine,35592.399999999994,drug_undetermined,ambiguous_ratio,0.794,low
+ZELEX,2026,celecoxib,35560.0,drug_undetermined,ambiguous_ratio,7.546,low
+SAPHENYTOIN 50MG/ML 2ML,2025,phenytoin,35425.0,drug_undetermined,ambiguous_ratio,1.667,low
+SAPHENYTOIN,2026,phenytoin,35425.0,drug_undetermined,ambiguous_ratio,0.333,low
+CEFEXIL 250MG/5ML,2019,cefalexin,35408.0,drug_undetermined,ambiguous_ratio,2.523,low
+GENTACARE 40MG,2021,gentamicin,35406.0,drug_undetermined,ambiguous_ratio,2.206,low
+CORSTAPH 500MG,2018,cloxacillin,35400.0,drug_undetermined,ambiguous_ratio,3.335,low
+NICTRAM,2017,tramadol,35300.0,drug_undetermined,ambiguous_ratio,1.267,low
+EXEL 500MG,2023,cefalexin,35150.0,drug_undetermined,ambiguous_ratio,0.469,low
+AMOLTEX 2MG/5ML,2025,salbutamol,35081.0,drug_undetermined,ambiguous_ratio,2.486,low
+ACTEINSAPH-600 600MG,2024,acetylcysteine,35066.0,drug_undetermined,ambiguous_ratio,2.649,low
+ATORSAPH 20MG TAB,2022,atorvastatin,34935.0,drug_undetermined,ambiguous_ratio,0.607,low
+FERGLOBIN FA 60MG/400MCG,2018,folic acid + iron,34799.0,drug_undetermined,ambiguous_ratio,6.063,low
+RELAXSAPH 500MCG+2.5MG/2.5ML,2024,ipratropium + salbutamol,34620.0,drug_undetermined,ambiguous_ratio,41.214,low
+BP LOW 250MG TAB,2019,methyldopa,34605.0,drug_undetermined,ambiguous_ratio,1.937,low
+FENORIX 200MG,2025,fenofibrate,34592.5,drug_undetermined,ambiguous_ratio,1.588,low
+GIRAN-16 16MG,2021,candesartan,34492.5,drug_undetermined,ambiguous_ratio,3.087,low
+ASCORSAPH-ZEE 500MG/10MG,2025,ascorbic acid + zinc,34400.0,drug_undetermined,ambiguous_ratio,2.301,low
+AZITAS 200MG/5ML,2023,azithromycin,34350.0,drug_undetermined,ambiguous_ratio,3.409,low
+CO-AMOXISAPH 125 MG/31.25MG PER 5ML,2023,co-amoxiclav,34275.0,drug_undetermined,ambiguous_ratio,3.608,low
+COMOX 625MG,2020,co-amoxiclav,34080.0,drug_undetermined,ambiguous_ratio,6.365,low
+SUSTACHLOR 125MG/5ML,2022,chloramphenicol,34010.0,drug_undetermined,ambiguous_ratio,2.156,low
+MIASYN,2022,ampicillin + sulbactam,33930.0,drug_undetermined,ambiguous_ratio,7.711,low
+BUDEXA,2023,budesonide,33920.0,drug_undetermined,ambiguous_ratio,1.659,low
+HEMOBAS 500MG/5ML,2019,tranexamic acid,33650.0,drug_undetermined,ambiguous_ratio,0.392,low
+TRANCE 500MG,2018,tranexamic acid,33600.0,drug_undetermined,ambiguous_ratio,0.545,low
+BENERVA PLUS 500MG/50MG/100MG/100MCG,2023,paracetamol vitamin b1 vitamin b6 vitamin b12,33600.0,drug_undetermined,ambiguous_ratio,7.937,low
+AMOLTEX 2MG/5ML SYR,2019,salbutamol,33542.850000000006,drug_undetermined,ambiguous_ratio,1.29,low
+SAPHZINE 10MG,2021,cetirizine,33480.0,drug_undetermined,ambiguous_ratio,12.23,low
+FERGLOBIN FA 60MG/400MCG,2019,folic acid + iron,33405.6,drug_undetermined,ambiguous_ratio,6.955,low
+HEMOBAS 500MG/5ML,2022,tranexamic acid,33325.0,drug_undetermined,ambiguous_ratio,1.258,low
+JAGAPLEX,2024,minerals + multivitamins,33195.0,drug_undetermined,ambiguous_ratio,6.317,low
+ZELEX 200MG,2026,celecoxib,33040.0,drug_undetermined,ambiguous_ratio,7.595,low
+HEMOXIN 500MG,2026,tranexamic acid,33000.0,drug_undetermined,ambiguous_ratio,1.435,low
+FENTIN 50MG/ML 2ML,2023,phenytoin,32825.0,drug_undetermined,ambiguous_ratio,3.861,low
+VICEPHRIN 250MG/5ML,2020,cefalexin,32640.0,drug_undetermined,ambiguous_ratio,2.326,low
+SORBANCE,2026,isosorbide dinitrate,32587.5,drug_undetermined,no_strength,1512.181,low
+PENCHLOR 1MG/800MCG,2018,chlorpheniramine + phenylephrine,32558.0,drug_undetermined,ambiguous_ratio,1.661,low
+CORPILYN 1G,2026,ampicillin,32538.0,drug_undetermined,ambiguous_ratio,0.233,low
+ANEROCIN 300MG,2017,clindamyn,32486.0,drug_undetermined,ambiguous_ratio,0.12,low
+FENADEF,2017,ceftriaxone,32450.0,drug_undetermined,no_strength,12.076,low
+MECID 500MG,2023,mefenamic acid,32360.0,drug_undetermined,ambiguous_ratio,1.804,low
+JAGAPLEX OB,2020,folic acid + iron + multivitamins,32130.0,drug_undetermined,no_strength,1.661,low
+CLOXANE 500MG CAP,2020,cloxacillin,32050.71,drug_undetermined,ambiguous_ratio,1.959,low
+CIPRODIN 500MG,2020,ciprofloxacin,32000.0,drug_undetermined,ambiguous_ratio,3.202,low
+CIPROSAN 500MG,2021,ciprofloxacin,32000.0,drug_undetermined,ambiguous_ratio,3.202,low
+METREX 10MG,2019,metoclopramide,31875.0,drug_undetermined,ambiguous_ratio,2.652,low
+JAGAPLEX,2023,minerals + multivitamins,31780.0,drug_undetermined,ambiguous_ratio,7.504,low
+MILGESIC 250MG/5ML SUS,2019,paracetamol,31680.0,drug_undetermined,ambiguous_ratio,3.678,low
+OPIGESIC 125MG,2023,paracetamol,31650.0,drug_undetermined,ambiguous_ratio,39.074,low
+SAPHLOR-100,2022,losartan,31600.0,drug_undetermined,no_strength,2.647,low
+XANGINART 35MG,2025,trimetazidine,31500.0,drug_undetermined,ambiguous_ratio,0.249,low
+FERGLOBIN 250MG,2017,dried ferrous,31425.0,drug_undetermined,ambiguous_ratio,0.055,low
+ISOLYTE,2026,isosorbide,31304.0,drug_undetermined,ambiguous_ratio,0.01,low
+MULTI GROW OB PLUS,2021,multivitamins,31280.0,drug_undetermined,no_strength,12.131,low
+BIOGIC 250MG SUS,2019,paracetamol,31228.0,drug_undetermined,ambiguous_ratio,1.42,low
+FERGLOBIN FA 60MG/400MCG,2021,folic acid + iron,31217.0,drug_undetermined,ambiguous_ratio,7.689,low
+DANOXIME 750MG,2018,cefuroxime,31200.0,drug_undetermined,ambiguous_ratio,2.363,low
+NEUROBE TAB,2020,cyanocobalamin + pyridoxine + thiamine,31200.0,drug_undetermined,no_strength,121.151,low
+RAXIDINE 25MG/ML 2ML,2026,ranitidine,31200.0,drug_undetermined,ambiguous_ratio,0.276,low
+KETROM 30MG/ML,2019,ketorolac,31180.0,drug_undetermined,ambiguous_ratio,1.271,low
+CATAMED 75MCG TAB,2023,clonidine,31180.0,drug_undetermined,ambiguous_ratio,3.912,low
+CUREL,2026,colchicine,31012.5,drug_undetermined,ambiguous_ratio,0.015,low
+KIDIMEED C PLUS 60ML,2025,ascorbic acid + zinc,30990.0,drug_undetermined,ambiguous_ratio,3.003,low
+MULTIVITA,2020,multivitamins,30625.0,drug_undetermined,no_strength,2.997,low
+ACTEINSAPH-600MG,2023,acetylcysteine,30500.0,drug_undetermined,ambiguous_ratio,2.673,low
+MEDRIZINE 2.5MG/ML DROPS,2023,cetirizine,30492.0,drug_undetermined,ambiguous_ratio,1.658,low
+TOSYLAM 750MG,2017,sultamicillin,30450.0,drug_undetermined,ambiguous_ratio,0.67,low
+APREZAL 20MG/ML AMP,2023,hydralazine,30300.0,drug_undetermined,ambiguous_ratio,2.442,low
+ATORSAPH 20MG TAB,2023,atorvastatin,30270.0,drug_undetermined,ambiguous_ratio,2.382,low
+CINNABLOC 25MG TAB,2024,cinnarizine,30260.0,drug_undetermined,ambiguous_ratio,3.166,low
+BETASOL 10% SOLUTION ANTISEPTIC,2021,povidone-iodine,30190.0,drug_undetermined,ambiguous_ratio,1.759,low
+APULDON 10MG,2022,domperidone,30095.0,drug_undetermined,ambiguous_ratio,3.353,low
+DOPACARE 250MG,2018,methyldopa,30030.0,drug_undetermined,ambiguous_ratio,1.834,low
+ASICLAV 625MG,2021,co-amoxiclav,29927.7,drug_undetermined,ambiguous_ratio,1.692,low
+PHILCLOX 500MG,2018,cloxacillin,29920.0,drug_undetermined,ambiguous_ratio,2.349,low
+VAZI2R 80MG,2025,atorvastatin,29887.0,drug_undetermined,ambiguous_ratio,0.679,low
+CINNABLOC 25MG,2019,cinnarizine,29843.5,drug_undetermined,ambiguous_ratio,2.332,low
+PHILCLOX 500MG,2019,cloxacillin,29808.0,drug_undetermined,ambiguous_ratio,1.713,low
+FLUIMUCIL 100MG,2023,acetylcysteine,29700.0,drug_undetermined,ambiguous_ratio,2.2,low
+COFMED 50MG TAB,2019,butamirate,29660.0,drug_undetermined,ambiguous_ratio,2.047,low
+AFENAX,2026,aceclofenac,29655.0,drug_undetermined,ambiguous_ratio,0.146,low
+CLAXIC 500MG/125MG,2018,co-amoxiclav,29423.0,drug_undetermined,ambiguous_ratio,2.239,low
+SITIXON 1G 10ML,2026,ceftriaxone,29400.0,drug_undetermined,ambiguous_ratio,1.275,low
+LODIPEX - 5MG,2022,amlodipine,29350.0,drug_undetermined,ambiguous_ratio,15.945,low
+ALLERCHEM 5MG/5ML,2025,cetirizine,29254.0,drug_undetermined,ambiguous_ratio,3.588,low
+ENCLOXIL 500MG CAP,2026,cloxacillin,29250.06,drug_undetermined,ambiguous_ratio,3.281,low
+FOLACID,2026,folic acid,29250.059999999998,drug_undetermined,ambiguous_ratio,1.987,low
+DEHYDROSOL 250ML,2022,oral rehydration salts,29237.05,drug_undetermined,ambiguous_ratio,6.261,low
+ASTHAVERT-250,2026,fluticasone + salmeterol,29145.0,drug_undetermined,ambiguous_ratio,1.95,low
+DEHYDROSOL 250ML,2023,oral rehydration salts,29110.0,drug_undetermined,ambiguous_ratio,6.542,low
+AZITHROM,2023,azithromycin,29100.0,drug_undetermined,ambiguous_ratio,227.246,low
+MEDRIZINE 5MG/5ML SYRUP,2023,cetirizine,29050.0,drug_undetermined,ambiguous_ratio,2.69,low
+CINNABLOC 25MG,2020,cinnarizine,28955.9,drug_undetermined,ambiguous_ratio,2.278,low
+PARASAPH 500MG,2020,paracetamol,28918.5,drug_undetermined,ambiguous_ratio,2.75,low
+STERILLIUM,2021,isopropanol + mecetronium ethylsulfate + n-propanol,28800.0,drug_undetermined,no_strength,1.636,low
+CENDALEX 250MG/5ML,2018,cefalexin,28755.0,drug_undetermined,ambiguous_ratio,1.972,low
+AXMEL 500MG,2022,amoxicillin,28745.5,drug_undetermined,ambiguous_ratio,1.763,low
+CEEPRAZOL 20MG,2017,omeprazole,28710.0,drug_undetermined,ambiguous_ratio,0.564,low
+AMINOSOL 25MG/ML,2021,aminophylline,28555.100000000002,drug_undetermined,ambiguous_ratio,11.938,low
+EXEL 100MG,2020,cefalexin,28426.0,drug_undetermined,ambiguous_ratio,35.529,low
+ROSVA 20-20MG,2024,rosuvastatin,28392.0,drug_undetermined,ambiguous_ratio,2.38,low
+SAPHLOPID 75MG,2021,clopidogrel,28300.42,drug_undetermined,ambiguous_ratio,1.766,low
+CLINDAGOLD 300MG,2020,clindamycin,28160.0,drug_undetermined,ambiguous_ratio,2.073,low
+APCEE 100MG/5ML 120ML,2021,ascorbic acid,28150.0,drug_undetermined,ambiguous_ratio,2.917,low
+TRIZEF 200MG,2026,cefpodoxime,28125.0,drug_undetermined,ambiguous_ratio,1.416,low
+DUPHASTON,2022,dydrogesterone,28000.0,drug_undetermined,ambiguous_ratio,6.51,low
+COMOX 625MG,2024,co-amoxiclav,28000.0,drug_undetermined,ambiguous_ratio,8.367,low
+MUCOLIFAR 500MG,2025,ciprofloxacin,28000.0,drug_undetermined,ambiguous_ratio,7.005,low
+CLIN-GEN 300MG CAP,2025,clindamycin,27898.75,drug_undetermined,ambiguous_ratio,0.739,low
+MULTI GROW 30ML DROPS,2021,multivitamins,27895.0,drug_undetermined,ambiguous_ratio,0.613,low
+FLUCYSTEINE 200MG,2022,acetylcysteine,27720.43,drug_undetermined,ambiguous_ratio,2.036,low
+FROSI,2026,furosemide,27700.0,drug_undetermined,no_strength,7.696,low
+FLORVAST 40MG,2022,atorvastatin,27698.8,drug_undetermined,ambiguous_ratio,3.42,low
+MULTI GROW OB PLUS,2022,multivitamins,27687.5,drug_undetermined,no_strength,15.974,low
+AMADOL 150MG/ML 2ML,2023,paracetamol,27639.2,drug_undetermined,ambiguous_ratio,14.245,low
+KETROM 30MG/ML,2020,ketorolac,27601.199999999997,drug_undetermined,ambiguous_ratio,1.566,low
+EMZART 80,2026,telmisartan,27492.0,drug_undetermined,no_strength,1.748,low
+EROXENE,2026,erythromycin,27399.9,drug_undetermined,ambiguous_ratio,2.857,low
+MYREFEN 500MG,2023,mefenamic acid,27295.0,drug_undetermined,ambiguous_ratio,2.367,low
+AGLOTAC 25MG/ML (50MG/2ML),2018,ranitidine,27150.0,drug_undetermined,ambiguous_ratio,1.555,low
+PHILCLOX 500MG,2022,cloxacillin,27010.3,drug_undetermined,ambiguous_ratio,2.447,low
+SYLVITE 2MEQ/ML 20ML,2024,potassium chloride,26900.0,drug_undetermined,ambiguous_ratio,8.381,low
+DUOGESIC 325MG/37.5MG TAB,2024,paracetamol + tramadol,26871.510000000002,drug_undetermined,ambiguous_ratio,1.257,low
+ACURIUM 10MG/ML,2019,atracurium,26800.0,drug_undetermined,ambiguous_ratio,2.271,low
+CLAXIC 250MG/62.5MG/5ML,2018,co-amoxiclav,26733.39,drug_undetermined,ambiguous_ratio,0.715,low
+AMCETAM 150MG/ML 2ML,2026,paracetamol,26727.0,drug_undetermined,ambiguous_ratio,1.88,low
+HEMOTRAN 500MG,2018,tranexamic acid,26700.0,drug_undetermined,ambiguous_ratio,1.702,low
+EUROXONE 1G IV,2025,ceftriaxone,26700.0,drug_undetermined,ambiguous_ratio,1.82,low
+SYLVITE 2MEQ/ML,2021,potassium chloride,26680.0,drug_undetermined,ambiguous_ratio,14.331,low
+MEFECOD 50MG,2018,butamirate,26600.0,drug_undetermined,ambiguous_ratio,12.358,low
+JAGAPLEX TAB,2021,minerals + multivitamins,26592.0,drug_undetermined,ambiguous_ratio,6.52,low
+SAPHLOPID 75MG,2023,clopidogrel,26520.0,drug_undetermined,ambiguous_ratio,0.72,low
+AMBIVIT K,2023,phytomenadione,26440.0,drug_undetermined,no_strength,13.128,low
+ZEFTACARE 1G,2021,ceftazidime,26400.0,drug_undetermined,ambiguous_ratio,3.33,low
+MYREFEN 500MG CAP,2025,mefenamic acid,26340.0,drug_undetermined,ambiguous_ratio,3.427,low
+OPTRYL 5MG/G (0.5%) 5G,2024,erythromycin,26315.0,drug_undetermined,ambiguous_ratio,3.177,low
+IBUFEN 400MG TAB,2020,ibuprofen,26115.0,drug_undetermined,ambiguous_ratio,2.031,low
+RABAPHEN 50MG/ML,2021,diphenhydramine,26100.0,drug_undetermined,ambiguous_ratio,14.5,low
+AUROHEX 4MG,2020,montelukast,26077.0,drug_undetermined,ambiguous_ratio,1.707,low
+CENDALEX 250MG/5ML,2019,cefalexin,26031.6,drug_undetermined,ambiguous_ratio,2.037,low
+MONPHEVIN 500 MG,2019,erythromycin,25940.0,drug_undetermined,ambiguous_ratio,3.685,low
+ZYTACT 200MG/5ML,2025,azithromycin,25771.25,drug_undetermined,ambiguous_ratio,1.764,low
+ZEGECEF 250MG/5ML SUS,2020,cefuroxime,25670.0,drug_undetermined,ambiguous_ratio,1.614,low
+KALIUSAPHRIDE 600MG,2024,potassium chloride,25659.0,drug_undetermined,ambiguous_ratio,36.794,low
+AEROVENT 1MG/ML,2021,salbutamol,25625.0,drug_undetermined,ambiguous_ratio,0.335,low
+PROMETIN,2021,metoprolol,25601.2,drug_undetermined,no_strength,2.177,low
+AMCETAM 150MG/2ML,2021,paracetamol,25575.8,drug_undetermined,ambiguous_ratio,2.051,low
+SPLENDAMET,2017,metformin,25540.0,drug_undetermined,ambiguous_ratio,0.241,low
+SITIXON,2017,ceftriaxone,25500.0,drug_undetermined,ambiguous_ratio,2.433,low
+DUOTRAM 325MG/37.5MG,2021,paracetamol + tramadol,25500.0,drug_undetermined,ambiguous_ratio,1.333,low
+INTRAPLEM 500MG,2021,carbocisteine,25480.0,drug_undetermined,ambiguous_ratio,1.606,low
+DOMPY,2022,domperidone,25316.0,drug_undetermined,ambiguous_ratio,1.512,low
+HISTAZYN 50MG,2022,diphenhydramine,25305.0,drug_undetermined,ambiguous_ratio,1.651,low
+MONILIASOL 125MG/5ML,2017,metronidazole,25278.0,drug_undetermined,ambiguous_ratio,2.869,low
+SANDINE,2021,norepinephrine,25200.0,drug_undetermined,no_strength,42.371,low
+BENERVA PLUS TAB,2023,paracetamol vitamin b1 vitamin b6 vitamin b12,25200.0,drug_undetermined,ambiguous_ratio,8.118,low
+FENTIN 50MG/ML,2023,phenytoin,25200.0,drug_undetermined,ambiguous_ratio,3.952,low
+DOPABAS 40MG/ML (200MG/5ML) 5ML,2023,dopamine,25200.0,drug_undetermined,ambiguous_ratio,2.0,low
+SHARJVAX 1500IU/0.7ML,2024,tetanus antitoxin,25200.0,drug_undetermined,ambiguous_ratio,7.636,low
+CLOPIDA 75MG,2019,clopidogrel,25123.99,drug_undetermined,ambiguous_ratio,1.447,low
+RESPINAL 500MG,2018,cefalexin,25100.0,drug_undetermined,ambiguous_ratio,1.516,low
+ULTREINAC 200MG,2020,acetylcysteine,25071.26,drug_undetermined,ambiguous_ratio,1.885,low
+DOBUMEAN 12.5MG,2020,dobutamine,25050.0,drug_undetermined,ambiguous_ratio,1.539,low
+CORVI PLUS 1MG/50MG,2017,guaifenesin + salbutamol,25039.6,drug_undetermined,ambiguous_ratio,1.375,low
+"NYSAPH 100,000 IU SUS",2021,nystatin,25000.0,drug_undetermined,ambiguous_ratio,2.745,low
+GLYCEMET,2022,metformin,25000.0,drug_undetermined,ambiguous_ratio,2.596,low
+MUCORIGHT,2026,acetylcysteine,24950.0,drug_undetermined,ambiguous_ratio,2.186,low
+MYREVIT-C 500MG,2023,ascorbic acid,24830.0,drug_undetermined,ambiguous_ratio,3.412,low
+AMCETAM,2026,paracetamol,24775.0,drug_undetermined,no_strength,1.494,low
+ERGON 125MCG TAB,2023,methylergometrine,24770.0,drug_undetermined,ambiguous_ratio,15.742,low
+AMPI-1,2022,ampicillin,24650.0,drug_undetermined,ambiguous_ratio,3.667,low
+BUDERITE 250MCG,2022,budesonide,24650.0,drug_undetermined,ambiguous_ratio,1.88,low
+SILVEDEX 10MG,2020,silver sulfadiazine,24630.0,drug_undetermined,ambiguous_ratio,2.487,low
+LEXI B FORTE 300MG/100MG/100UG,2017,cyanocobalamin + pyridoxine + thiamine,24590.0,drug_undetermined,ambiguous_ratio,1.88,low
+POVIDONE IODINE 10% - MEDICROSS,2023,povidone iodine,24550.0,drug_undetermined,ambiguous_ratio,3.246,low
+CORPILYN 500MG,2026,ampicillin,24550.0,drug_undetermined,ambiguous_ratio,0.463,low
+AMPICILLIN,2026,ampicillin,24550.0,drug_undetermined,ambiguous_ratio,0.194,low
+AZICARE,2019,azithromycin,24534.0,drug_undetermined,ambiguous_ratio,73.332,low
+MUCOLIFAR 500MG TAB,2026,ciprofloxacin,24500.0,drug_undetermined,ambiguous_ratio,0.161,low
+DULXATIVE 10MG,2025,bisacodyl,24265.0,drug_undetermined,ambiguous_ratio,11.88,low
+INHIBITA 40MG,2018,omeprazole,24240.0,drug_undetermined,ambiguous_ratio,11.895,low
+AMPI-1,2020,ampicillin,24207.75,drug_undetermined,ambiguous_ratio,3.025,low
+AMLOTHIN 10MG TAB,2025,amlodipine,24168.75,drug_undetermined,ambiguous_ratio,2.187,low
+ZETIFEN 250MG/5ML SYR,2019,paracetamol,24093.4,drug_undetermined,ambiguous_ratio,3.063,low
+LODIPEX 10MG,2019,amlodipine,24050.0,drug_undetermined,ambiguous_ratio,3.824,low
+DOBUTS,2019,dobutamine,24000.0,drug_undetermined,no_strength,1.76,low
+EUROGYL 5MG/ML (500MG/100ML),2020,metronidazole,24000.0,drug_undetermined,ambiguous_ratio,3.607,low
+BLESOFOXITIN 1G IV,2024,cefoxitin,24000.0,drug_undetermined,ambiguous_ratio,0.734,low
+DROXISUR 250,2026,hydrocortisone,24000.0,drug_undetermined,no_strength,1.598,low
+ZINLUM 10MG/ML SYRUP 15ML (ORAL DROPS),2023,zinc,23989.0,drug_undetermined,ambiguous_ratio,0.679,low
+BUDESON 250MCG/ML (500MCG/2ML),2020,budesonide,23935.010000000002,drug_undetermined,ambiguous_ratio,3.207,low
+SAPHORMIN 500MG,2023,metformin,23860.0,drug_undetermined,ambiguous_ratio,1.769,low
+INTRAPLEM 500MG,2018,carbocisteine,23804.0,drug_undetermined,ambiguous_ratio,1.558,low
+MULTI GROW 120ML,2023,multivitamins,23647.5,drug_undetermined,ambiguous_ratio,1.29,low
+ZYMAX,2017,azithromycin,23647.12,drug_undetermined,ambiguous_ratio,3.843,low
+FORMET,2026,metformin,23600.0,drug_undetermined,ambiguous_ratio,2.784,low
+TERMAGEN 250MG/5ML,2019,paracetamol,23595.3,drug_undetermined,ambiguous_ratio,2.778,low
+DALAMYCIN 150 MG,2022,clindamycin,23515.0,drug_undetermined,ambiguous_ratio,3.135,low
+KOVENT SF 25MCG/250MCG MDI,2024,fluticasone + salmeterol,23500.0,drug_undetermined,ambiguous_ratio,1.886,low
+CLONIN 75MCG,2018,clonidine,23430.0,drug_undetermined,ambiguous_ratio,1.406,low
+BUFEN 200MG/5ML,2025,ibuprofen,23354.6,drug_undetermined,ambiguous_ratio,1.256,low
+HARBIPEN 1M,2018,benzylpenicillin,23320.0,drug_undetermined,no_strength,15.172,low
+AZITHROM,2022,azithromycin,23303.0,drug_undetermined,ambiguous_ratio,3.86,low
+RESPOSAL-1,2022,salbutamol,23216.0,drug_undetermined,no_strength,12.554,low
+SAPHLOR-100,2023,losartan,23200.0,drug_undetermined,no_strength,3.109,low
+AUROHEX 5MG,2020,montelukast,23000.0,drug_undetermined,ambiguous_ratio,2.474,low
+CLAVIC 250MG/62.5MG/5ML,2017,co-amoxiclav,22940.0,drug_undetermined,ambiguous_ratio,0.782,low
+AMINOSOL 25MG/ML (250MG/10ML) 10ML,2024,aminophylline,22896.2,drug_undetermined,ambiguous_ratio,12.95,low
+CLODIN 75MCG,2025,clonidine,22852.5,drug_undetermined,ambiguous_ratio,1.855,low
+GIRAN-8 8MG,2021,candesartan,22840.0,drug_undetermined,ambiguous_ratio,2.095,low
+LOZAK,2018,losartan,22800.0,drug_undetermined,ambiguous_ratio,2.319,low
+LOZAK 100MG TAB,2018,losartan,22800.0,drug_undetermined,ambiguous_ratio,2.319,low
+DIXIN 250MCG,2019,digoxin,22788.0,drug_undetermined,ambiguous_ratio,2.483,low
+DINEMIC-SR,2019,trimetazidine,22620.0,drug_undetermined,no_strength,2.703,low
+LOSAAR 50,2026,losartan,22530.0,drug_undetermined,ambiguous_ratio,0.003,low
+ACRESIL - 300 300MG,2021,clindamycin,22500.0,drug_undetermined,ambiguous_ratio,1.988,low
+BERCEF 250MG/5ML SUS,2023,cefaclor,22500.0,drug_undetermined,ambiguous_ratio,0.699,low
+ATORSAPH-80MG NELPA,2023,atorvastatin,22500.0,drug_undetermined,ambiguous_ratio,2.865,low
+LORAREX 10MG TAB,2019,loratadine,22375.0,drug_undetermined,ambiguous_ratio,7.823,low
+RAHMACIN 250MG,2022,clarithromycin,22375.0,drug_undetermined,ambiguous_ratio,2.71,low
+ROZATIN-20 20MG,2025,rosuvastatin,22350.0,drug_undetermined,ambiguous_ratio,16.235,low
+DIACYSTEINE 600MG,2021,acetylcysteine,22000.0,drug_undetermined,ambiguous_ratio,1.819,low
+EDIXIN 500MG,2025,cefalexin,22000.0,drug_undetermined,ambiguous_ratio,0.452,low
+APTRADOL 50MG,2021,tramadol,21925.0,drug_undetermined,ambiguous_ratio,2.741,low
+MAXIFER,2026,iron sucrose,21669.6,drug_undetermined,ambiguous_ratio,1.45,low
+CETICIT 10MG,2022,cetirizine,21652.0,drug_undetermined,ambiguous_ratio,3.955,low
+BUTADIL 2MG/5ML,2018,salbutamol,21474.0,drug_undetermined,ambiguous_ratio,1.892,low
+PARA500,2023,paracetamol,21457.0,drug_undetermined,no_strength,15.702,low
+LEVOSAPH 500MG,2023,levofloxacin,21400.0,drug_undetermined,ambiguous_ratio,2.373,low
+MEDRIZINE 2.5MG/ML,2019,cetirizine,21290.0,drug_undetermined,ambiguous_ratio,2.883,low
+NITROFIX SR 30MG,2020,isosorbide,21275.0,drug_undetermined,ambiguous_ratio,2.949,low
+SAPHORMIN 500MG,2022,metformin,21250.0,drug_undetermined,ambiguous_ratio,2.206,low
+BETZINE 16MG,2021,betahistine,21169.0,drug_undetermined,ambiguous_ratio,2.476,low
+LYCORTIS,2026,hydrocortisone,21126.0,drug_undetermined,ambiguous_ratio,0.1,low
+CLOPINOVA 75MG,2025,clopidogrel,21100.0,drug_undetermined,ambiguous_ratio,0.145,low
+HAV C 500MG,2020,ascorbic acid,20972.5,drug_undetermined,ambiguous_ratio,1.85,low
+MULTILEM 120ML,2020,multivitamins,20887.5,drug_undetermined,ambiguous_ratio,1.334,low
+ZUDEM 200MG,2020,cefpodoxime,20800.0,drug_undetermined,ambiguous_ratio,0.785,low
+K-LYTE 600MG - DELTE,2018,potassium chloride,20792.5,drug_undetermined,ambiguous_ratio,40.464,low
+K-LYTE 600MG,2018,potassium chloride,20792.5,drug_undetermined,ambiguous_ratio,40.464,low
+ANEROCIN 150MG,2018,clindamycin,20786.0,drug_undetermined,ambiguous_ratio,2.31,low
+MERGOT,2026,methylergometrine,20760.0,drug_undetermined,ambiguous_ratio,0.448,low
+FLOXA 200,2019,ofloxacin,20700.0,drug_undetermined,ambiguous_ratio,2.919,low
+HEMOXIN,2026,tranexamic acid,20567.5,drug_undetermined,ambiguous_ratio,1.405,low
+ENCLOXIL 500MG,2020,cloxacillin,20550.0,drug_undetermined,ambiguous_ratio,3.724,low
+SPIROPHIL,2026,spironolactone,20400.0,drug_undetermined,ambiguous_ratio,0.72,low
+VOXOLL 15MG/5ML SYR,2021,ambroxol,20381.0,drug_undetermined,ambiguous_ratio,2.315,low
+KETOROBAS 30MG,2021,ketorolac,20300.0,drug_undetermined,ambiguous_ratio,1.99,low
+CLOXAKID 250MG,2017,cloxacillin,20220.0,drug_undetermined,ambiguous_ratio,2.087,low
+ELECTAB,2026,potassium chloride,20160.0,drug_undetermined,ambiguous_ratio,0.549,low
+PHYTOBAS 10MG/ML,2021,phytomenadione,20150.0,drug_undetermined,ambiguous_ratio,13.542,low
+CENDALEX 100MG/ML DROPS,2020,cefalexin,20069.0,drug_undetermined,ambiguous_ratio,0.733,low
+SUSTACHLOR 125MG/5ML,2020,chloramphenicol,20037.0,drug_undetermined,ambiguous_ratio,1.716,low
+FLAGEX 500MG,2023,metronidazole,20007.0,drug_undetermined,ambiguous_ratio,2.235,low
+SUSTACHLOR 125MG/5ML,2021,chloramphenicol,19984.37,drug_undetermined,ambiguous_ratio,1.676,low
+DALAMYCIN 150 MG,2023,clindamycin,19800.0,drug_undetermined,ambiguous_ratio,1.32,low
+ENOCEE 500MG,2023,ascorbic acid,19775.0,drug_undetermined,ambiguous_ratio,2.046,low
+ELCILIN 250MG,2024,ampicillin,19660.0,drug_undetermined,ambiguous_ratio,37.415,low
+RANZOLE 40MG,2022,omeprazole,19658.75,drug_undetermined,ambiguous_ratio,40.998,low
+BIOGIC 100MG DROPS,2022,paracetamol,19612.5,drug_undetermined,ambiguous_ratio,1.551,low
+EMICOX 200MG,2024,celecoxib,19600.0,drug_undetermined,ambiguous_ratio,7.724,low
+NOREPHIMED 1MG/ML (4MG/4ML),2023,norepinephrine,19550.0,drug_undetermined,ambiguous_ratio,1.591,low
+ENCLOXIL 500MG,2025,cloxacillin,19500.04,drug_undetermined,ambiguous_ratio,3.281,low
+ENCLOXIL 500MG,2026,cloxacillin,19500.04,drug_undetermined,ambiguous_ratio,3.281,low
+PHILVASC 10MG,2020,amlodipine,19500.0,drug_undetermined,ambiguous_ratio,3.824,low
+RAXIDINE,2022,ranitidine,19500.0,drug_undetermined,ambiguous_ratio,2.755,low
+BICARBISAPH 84MG/ML 20ML,2024,sodium bicarbonate,19500.0,drug_undetermined,ambiguous_ratio,69.643,low
+MYMET 500MG TAB,2019,metformin,19490.0,drug_undetermined,ambiguous_ratio,1.606,low
+BETASOL 7.5MG/ML POVIDONE IODINE,2022,povidone-iodine,19428.0,drug_undetermined,ambiguous_ratio,1.472,low
+ERGOMET 200 MCG/ML,2023,methylergometrine,19305.0,drug_undetermined,ambiguous_ratio,11.89,low
+BIO TT 40IU,2022,tetanus toxoid,19197.0,drug_undetermined,ambiguous_ratio,1.862,low
+CIXTOR-Z MAX 500MG/10MG/1000IU,2023,ascorbic acid + vitamin d3 + zinc,19150.0,drug_undetermined,ambiguous_ratio,2.175,low
+COM-FEMIC 500MG CAP,2024,ferrous sulfate,19080.0,drug_undetermined,ambiguous_ratio,1.871,low
+SAPHORMIN 500MG,2019,metformin,19010.0,drug_undetermined,ambiguous_ratio,1.974,low
+ULTREINAC 200MG,2021,acetylcysteine,19000.0,drug_undetermined,ambiguous_ratio,2.0,low
+TRIZEF 200MG,2023,cefpodoxime,19000.0,drug_undetermined,ambiguous_ratio,1.435,low
+DOPAN 200MG/5ML,2022,dopamine,18999.82,drug_undetermined,ambiguous_ratio,3.723,low
+VITAKIDS 120ML,2020,multivitamins,18986.9,drug_undetermined,ambiguous_ratio,1.386,low
+GENTACARE 80MG/2ML (40MG/ML) 2ML,2024,gentamicin,18750.0,drug_undetermined,ambiguous_ratio,2.641,low
+EUROXIME 250MG/5ML,2017,cefuroxime,18720.0,drug_undetermined,ambiguous_ratio,1.741,low
+NEUROBE 100MG AMP,2022,cyanocobalamin + pyridoxine + thiamine,18700.0,drug_undetermined,ambiguous_ratio,7.792,low
+AMOLTEX 2MG/5ML,2024,salbutamol,18642.0,drug_undetermined,ambiguous_ratio,2.33,low
+PARA 125MG,2019,paracetamol,18600.0,drug_undetermined,ambiguous_ratio,2.296,low
+AMBIMOX 500MG,2021,amoxicillin,18500.0,drug_undetermined,ambiguous_ratio,2.996,low
+FOLACID 5MG,2023,folic acid,18491.0,drug_undetermined,ambiguous_ratio,2.233,low
+REVITAPLEX TAB,2020,multivitamins,18480.0,drug_undetermined,no_strength,3.698,low
+NOVAMOL 100MG,2021,paracetamol,18452.0,drug_undetermined,ambiguous_ratio,1.354,low
+NITROFIX SR 30MG,2019,isosorbide,18400.0,drug_undetermined,ambiguous_ratio,2.452,low
+CINNABLOC 75MG,2019,cinnarizine,18352.0,drug_undetermined,ambiguous_ratio,1.487,low
+BACTICARE 500MG/250MG,2026,ampicillin + sulbactam,18310.0,drug_undetermined,ambiguous_ratio,0.666,low
+AZIMIN 500MG,2022,azithromycin,18281.25,drug_undetermined,ambiguous_ratio,7.314,low
+RANIREX 25MG/ML,2018,ranitidine,18250.0,drug_undetermined,ambiguous_ratio,1.547,low
+AVARIX 20,2026,atorvastatin,18200.0,drug_undetermined,no_strength,0.721,low
+INHIBITA,2026,omeprazole,18090.0,drug_undetermined,ambiguous_ratio,0.101,low
+OFPLEMED 300MG/5ML SYR,2023,vitex negundo l.,18000.0,drug_undetermined,ambiguous_ratio,1.765,low
+OFPLEMED 300MG/5ML 120ML,2025,vitex negundo l.,18000.0,drug_undetermined,ambiguous_ratio,1.765,low
+AGORAM 50MG,2022,tramadol,17994.6,drug_undetermined,ambiguous_ratio,3.25,low
+ZEFTACARE 1G,2022,ceftazidime,17950.0,drug_undetermined,ambiguous_ratio,2.588,low
+AMECIRON 60MG,2023,folic acid + iron,17920.0,drug_undetermined,ambiguous_ratio,0.64,low
+HYCLENS GARGLE 120ML,2020,chlorhexidine,17907.100000000002,drug_undetermined,ambiguous_ratio,0.786,low
+FOLACID 5MG CAP,2023,folic acid,17775.0,drug_undetermined,ambiguous_ratio,2.415,low
+REAX DROPS,2020,cetirizine,17696.0,drug_undetermined,ambiguous_ratio,1.632,low
+ALFOXIN 1G,2017,cefoxitin,17600.0,drug_undetermined,ambiguous_ratio,1.346,low
+QUIX,2017,cefixime,17600.0,drug_undetermined,ambiguous_ratio,0.406,low
+CARVEMAX,2026,carvedilol,17575.0,drug_undetermined,no_strength,6.277,low
+CLOXASAPH - 250,2022,cloxacillin,17502.2,drug_undetermined,no_strength,1.556,low
+ASCOPHIL 500MG,2019,ascorbic acid,17500.0,drug_undetermined,ambiguous_ratio,2.934,low
+FERRICORE 325MG,2022,iron,17500.0,drug_undetermined,ambiguous_ratio,1.759,low
+SAPHCEEVIT-100,2022,ascorbic acid + zinc,17500.0,drug_undetermined,no_strength,0.357,low
+AMOLTEX 2MG/5ML,2017,salbutamol,17475.0,drug_undetermined,ambiguous_ratio,1.524,low
+ACCEDOME 1MG/ML 60ML,2025,domperidone,17430.0,drug_undetermined,ambiguous_ratio,1.779,low
+DOPAMAX 40MG/ML (200MG/5ML),2018,dopamine,17400.0,drug_undetermined,ambiguous_ratio,2.762,low
+DIFLOSID 75MG/3ML,2022,diclofenac,17250.0,drug_undetermined,ambiguous_ratio,0.257,low
+PHILCLOX 500MG,2023,cloxacillin,17211.0,drug_undetermined,ambiguous_ratio,1.398,low
+AGLOTAC 25MG/ML (50MG/2ML),2021,ranitidine,17200.0,drug_undetermined,ambiguous_ratio,1.519,low
+BETASOL 10% SOLUTION ANTISEPTIC,2022,povidone-iodine,17100.0,drug_undetermined,ambiguous_ratio,1.566,low
+FLUCYSTEINE 200MG,2019,acetylcysteine,17080.0,drug_undetermined,ambiguous_ratio,1.498,low
+VERTISAPH-16,2023,betahistine,17012.0,drug_undetermined,ambiguous_ratio,2.385,low
+VERTISAPH-24,2023,betahistine,17000.0,drug_undetermined,ambiguous_ratio,0.596,low
+INTRAPLEM 500MG,2019,carbocisteine,16976.0,drug_undetermined,ambiguous_ratio,1.521,low
+ACETYPHIL-600 600MG,2025,acetylcysteine,16970.0,drug_undetermined,ambiguous_ratio,0.729,low
+BUTADIL 2MG/5ML,2019,salbutamol,16820.0,drug_undetermined,ambiguous_ratio,1.976,low
+JOHNVASC 5MG,2021,amlodipine,16648.0,drug_undetermined,ambiguous_ratio,16.732,low
+FLAGEX 500MG,2019,metronidazole,16600.0,drug_undetermined,ambiguous_ratio,3.338,low
+MAYOR 40MG,2023,atorvastatin,16590.0,drug_undetermined,ambiguous_ratio,1.94,low
+AMINOSOL 25MG/ML,2019,aminophylline,16557.3,drug_undetermined,ambiguous_ratio,12.247,low
+AMINOSOL 25MG/ML (250MG/10ML) 10ML,2023,aminophylline,16287.5,drug_undetermined,ambiguous_ratio,12.529,low
+FOLACID 5MG,2024,folic acid,16250.150000000001,drug_undetermined,ambiguous_ratio,2.019,low
+FORMET-500 500MG,2025,metformin,16250.0,drug_undetermined,ambiguous_ratio,2.109,low
+FLUCYSTEINE 200MG 30'S,2024,acetylcysteine,16200.0,drug_undetermined,ambiguous_ratio,2.558,low
+CEFUSAPH 125MG SUSP 60ML,2023,cefuroxime,16197.12,drug_undetermined,ambiguous_ratio,0.479,low
+SILVEDEX 10MG,2021,silver sulfadiazine,16185.0,drug_undetermined,ambiguous_ratio,2.623,low
+RABAPHEN 50MG/ML IV,2024,diphenhydramine,16149.6,drug_undetermined,ambiguous_ratio,7.916,low
+CIPROFED 500MG,2021,ciprofloxacin,16000.0,drug_undetermined,ambiguous_ratio,3.202,low
+DIASTATIN 40MG,2019,simvastatin,15830.0,drug_undetermined,ambiguous_ratio,2.74,low
+VERTISAPH-16,2022,betahistine,15779.0,drug_undetermined,ambiguous_ratio,1.845,low
+CEPROTRON 500MG,2024,ciprofloxacin,15750.0,drug_undetermined,ambiguous_ratio,3.503,low
+AZITHROM 500MG,2024,azithromycin,15750.0,drug_undetermined,ambiguous_ratio,8.191,low
+AMO-5 5MG,2024,amlodipine,15750.0,drug_undetermined,ambiguous_ratio,6.332,low
+DEHYDROSOL 250ML,2021,oral rehydration salts,15743.15,drug_undetermined,ambiguous_ratio,7.007,low
+MUPIROW 20MG/G (2%) 5G,2024,mupirocin,15705.0,drug_undetermined,ambiguous_ratio,1.281,low
+RABAPHEN 50MG/ML,2022,diphenhydramine,15660.0,drug_undetermined,ambiguous_ratio,7.676,low
+FUROXIDE 10MG/2ML,2018,furosemide,15600.0,drug_undetermined,ambiguous_ratio,0.686,low
+POVIDONE IODINE 10% - MEDICROSS,2020,povidone iodine,15600.0,drug_undetermined,ambiguous_ratio,3.332,low
+ERYTHROMYCIN 200MG/5ML (GENERIC) SUP,2019,erythromycin,15472.0,drug_undetermined,ambiguous_ratio,1.506,low
+AMOLTEX 2MG/5ML SYR,2018,salbutamol,15421.0,drug_undetermined,ambiguous_ratio,1.779,low
+SITIVAST 40MG,2026,atorvastatin,15375.0,drug_undetermined,ambiguous_ratio,2.278,low
+APULDON 10MG,2021,domperidone,15344.7,drug_undetermined,ambiguous_ratio,3.017,low
+CYFROX 500MG,2021,ciprofloxacin,15325.0,drug_undetermined,ambiguous_ratio,2.788,low
+KATHREX 800/160MG,2020,cotrimoxazole,15310.0,drug_undetermined,ambiguous_ratio,1.801,low
+ENCLOXIL 500MG,2022,cloxacillin,15305.0,drug_undetermined,ambiguous_ratio,3.369,low
+BIOGIC 100MG DROPS,2019,paracetamol,15231.0,drug_undetermined,ambiguous_ratio,1.655,low
+XOPRAZOLE PLUS,2026,omeprazole,15202.3,drug_undetermined,ambiguous_ratio,0.179,low
+DOPABAS 40MG/ML,2020,dopamine,15177.5,drug_undetermined,ambiguous_ratio,2.008,low
+FORMET 500MG,2022,metformin,15177.5,drug_undetermined,ambiguous_ratio,2.189,low
+JAGAPLEX OB,2017,folic acid + iron + multivitamins,15045.0,drug_undetermined,no_strength,1.873,low
+AMOLTEX 2MG/5ML,2018,salbutamol,15023.5,drug_undetermined,ambiguous_ratio,1.781,low
+DANOXIME 750MG,2021,cefuroxime,15000.0,drug_undetermined,ambiguous_ratio,3.787,low
+CORSTAPH 500MG,2021,cloxacillin,15000.0,drug_undetermined,ambiguous_ratio,2.524,low
+CLINDAGOLD 300MG,2022,clindamycin,15000.0,drug_undetermined,ambiguous_ratio,1.988,low
+SPLENDAMET 500MG,2019,metformin,14962.97,drug_undetermined,ambiguous_ratio,2.678,low
+RANIREX 25MG/ML,2022,ranitidine,14960.0,drug_undetermined,ambiguous_ratio,1.585,low
+DOPAMAINE 250MG,2021,methyldopa,14950.0,drug_undetermined,ambiguous_ratio,2.008,low
+CITCOLE,2026,citicoline,14933.28,drug_undetermined,no_strength,3.426,low
+HISTAMED 1MG/ML,2019,cetirizine,14880.0,drug_undetermined,ambiguous_ratio,2.905,low
+EXEL 250MG/5ML,2023,cefalexin,14880.0,drug_undetermined,ambiguous_ratio,0.612,low
+SYLVITE 2MEQ/ML,2018,potassium chloride,14854.2,drug_undetermined,ambiguous_ratio,12.178,low
+ATREX 1MG/ML,2023,atropine,14755.0,drug_undetermined,ambiguous_ratio,1.97,low
+VOXOLL 15MG/5ML SYR,2020,ambroxol,14565.6,drug_undetermined,ambiguous_ratio,1.274,low
+OPREX 40MG,2023,omeprazole,14500.0,drug_undetermined,ambiguous_ratio,8.342,low
+MAXIFER 20MG/ML,2026,iron sucrose,14446.4,drug_undetermined,ambiguous_ratio,7.252,low
+BERCEF 250MG/5ML SUS,2021,cefaclor,14428.0,drug_undetermined,ambiguous_ratio,0.35,low
+VITAIR,2017,montelukast,14400.0,drug_undetermined,ambiguous_ratio,1.823,low
+ALLUPREX 100MG,2021,allopurinol,14400.0,drug_undetermined,ambiguous_ratio,3.75,low
+RUCEF,2022,cefuroxime,14400.0,drug_undetermined,ambiguous_ratio,6.429,low
+POVIDONE IODINE 10% - SOLUTION,2022,povidone iodine,14400.0,drug_undetermined,ambiguous_ratio,3.332,low
+ZETIFEN 125MG/5ML SYR,2019,paracetamol,14350.5,drug_undetermined,ambiguous_ratio,3.796,low
+FOLACID 5MG,2026,folic acid,14300.09,drug_undetermined,ambiguous_ratio,2.006,low
+RANITEIN 150MG,2021,ranitidine,14300.0,drug_undetermined,ambiguous_ratio,3.862,low
+MOXYLOR 100MG/ML,2025,amoxicillin,14280.0,drug_undetermined,ambiguous_ratio,7.556,low
+SPIRODEN 50MG TAB,2023,spironolactone,14160.0,drug_undetermined,ambiguous_ratio,1.573,low
+RANZOLE - 20,2021,omeprazole,14092.0,drug_undetermined,ambiguous_ratio,39.184,low
+B-LACT,2018,lactulose,14080.0,drug_undetermined,ambiguous_ratio,1.78,low
+ASMAIR 1MG/50MG/5ML,2025,guaifenesin + salbutamol,14031.25,drug_undetermined,ambiguous_ratio,1.58,low
+CARESEF 750MG WITH DILUENT,2024,cefuroxime,14000.0,drug_undetermined,ambiguous_ratio,2.12,low
+OFPLEMED 300MG/5ML SYR,2025,vitex negundo l.,14000.0,drug_undetermined,ambiguous_ratio,2.059,low
+HYOPAN 10MG,2024,hyoscine-,13900.0,drug_undetermined,ambiguous_ratio,149.748,low
+CATAMED,2026,clonidine,13900.0,drug_undetermined,ambiguous_ratio,0.019,low
+ZEBET 80MG,2021,gliclazide,13859.0,drug_undetermined,ambiguous_ratio,2.665,low
+CAPSUGEN FORTE,2019,cyanocobalamin + pyridoxine + thiamine,13842.230000000001,drug_undetermined,no_strength,13.935,low
+DIUFED,2026,furosemide,13806.0,drug_undetermined,ambiguous_ratio,0.318,low
+XURIC,2026,febuxostat,13800.0,drug_undetermined,ambiguous_ratio,2.026,low
+AMBOXIL 500MG,2020,oxacillin,13740.0,drug_undetermined,ambiguous_ratio,1.275,low
+CINNABLOC 25MG TAB,2023,cinnarizine,13711.0,drug_undetermined,ambiguous_ratio,2.184,low
+BROADMETZ 500MG,2017,amoxicillin,13660.0,drug_undetermined,ambiguous_ratio,0.109,low
+DOPACARE,2026,methyldopa,13650.0,drug_undetermined,ambiguous_ratio,2.619,low
+ROSVA 10-10MG,2026,rosuvastatin,13618.0,drug_undetermined,ambiguous_ratio,2.205,low
+FLOXA-400,2018,ofloxacin,13600.0,drug_undetermined,ambiguous_ratio,1.726,low
+GLYCINORM 80MG TAB,2020,gliclazide,13598.0,drug_undetermined,ambiguous_ratio,2.989,low
+CLARITHROMED,2026,clarithromycin,13541.65,drug_undetermined,ambiguous_ratio,11.775,low
+HYCORT 250MG,2023,hydrocortisone,13540.0,drug_undetermined,ambiguous_ratio,0.76,low
+NATRASOL 50MG,2022,natrasol,13500.0,drug_undetermined,ambiguous_ratio,1.984,low
+BETZINE 8MG,2022,betahistine,13490.0,drug_undetermined,ambiguous_ratio,2.204,low
+RANZOLE 40MG,2021,omeprazole,13485.0,drug_undetermined,ambiguous_ratio,74.993,low
+LACTAMOX 250MG/62.5MG/5ML,2021,co-amoxiclav,13475.0,drug_undetermined,ambiguous_ratio,1.753,low
+TRANEXT 500MG,2019,tranexamic acid,13440.0,drug_undetermined,ambiguous_ratio,1.428,low
+GLYCINORM 80MG TAB,2021,gliclazide,13422.0,drug_undetermined,ambiguous_ratio,2.753,low
+STAL-LACT,2023,lactulose,13328.0,drug_undetermined,no_strength,1.965,low
+SCHEEPRIL 5MG TAB,2025,enalapril,13320.0,drug_undetermined,ambiguous_ratio,1.959,low
+ZETIFEN 250MG/5ML SYR,2018,paracetamol,13276.9,drug_undetermined,ambiguous_ratio,2.723,low
+BIOGIC 500MG,2019,paracetamol,13275.0,drug_undetermined,ambiguous_ratio,1.413,low
+CINNABLOC 25MG,2023,cinnarizine,13188.67,drug_undetermined,ambiguous_ratio,2.347,low
+NERVESAPH,2022,cyanocobalamin + pyridoxine + thiamine,13164.0,drug_undetermined,ambiguous_ratio,3.118,low
+ACURIUM 10MG/ML,2018,atracurium,13120.0,drug_undetermined,ambiguous_ratio,2.78,low
+XTRACEE PLUS,2020,ascorbic acid + zinc,13000.0,drug_undetermined,no_strength,1.326,low
+PHYTOBAS 10MG/ML,2020,phytomenadione,13000.0,drug_undetermined,ambiguous_ratio,13.542,low
+CETYSL-200 200MG,2025,acetylcysteine,12960.0,drug_undetermined,ambiguous_ratio,2.047,low
+RYTHMA 50MG/ML,2023,amiodarone,12908.02,drug_undetermined,ambiguous_ratio,7.276,low
+ATORSAPH 20MG TAB,2020,atorvastatin,12850.0,drug_undetermined,ambiguous_ratio,3.35,low
+TACHYBAN 3MG,2022,adenosine,12813.96,drug_undetermined,ambiguous_ratio,1.825,low
+RAPID-C PLUS,2021,ascorbic acid + zinc,12795.0,drug_undetermined,no_strength,0.791,low
+MIROCID 5G,2022,mupirocin,12750.0,drug_undetermined,ambiguous_ratio,2.619,low
+JAGAPLEX OB,2023,folic acid + iron + multivitamins,12750.0,drug_undetermined,no_strength,3.175,low
+MYREVIT - SYRUP VITAMINS,2021,multivitamins,12724.0,drug_undetermined,no_strength,1.332,low
+RETACLAV-R,2026,co-amoxiclav,12690.0,drug_undetermined,no_strength,2.433,low
+IRBEQ 150 150MG,2025,irbesartan,12680.0,drug_undetermined,ambiguous_ratio,0.614,low
+SULBAXEN,2026,ampicillin + sulbactam,12676.0,drug_undetermined,no_strength,1.731,low
+SEPTIN 1G,2019,streptomycin,12675.0,drug_undetermined,ambiguous_ratio,1.886,low
+TERMAGEN 250MG/5ML,2018,paracetamol,12656.5,drug_undetermined,ambiguous_ratio,2.364,low
+INTRAPLEM 100MG/5ML,2017,carbocisteine,12628.0,drug_undetermined,ambiguous_ratio,1.287,low
+CEFEXIL 500MG,2017,cefalexin,12600.0,drug_undetermined,ambiguous_ratio,1.848,low
+OMEPHIL-20,2022,omeprazole,12570.0,drug_undetermined,ambiguous_ratio,7.906,low
+TELSITAN-40 40MG,2024,telmisartan,12513.26,drug_undetermined,ambiguous_ratio,2.096,low
+CIPROSAN 500MG,2019,ciprofloxacin,12500.0,drug_undetermined,ambiguous_ratio,0.5,low
+JOSILVITE,2019,calcium + multivitamins,12445.0,drug_undetermined,no_strength,1.508,low
+ENOXAGET-40 40MG/0.4ML,2024,enoxaparin,12394.4,drug_undetermined,ambiguous_ratio,2.0,low
+HYPERSTOP 25MG,2021,captopril,12340.0,drug_undetermined,ambiguous_ratio,6.02,low
+DIXIN 250MCG/ML 2ML,2023,digoxin,12300.0,drug_undetermined,ambiguous_ratio,3.106,low
+MAYOR 80,2026,atorvastatin,12265.0,drug_undetermined,ambiguous_ratio,0.008,low
+AXMEL 500MG,2020,amoxicillin,12250.0,drug_undetermined,ambiguous_ratio,1.417,low
+SAPHRIDONE10MG TAB,2019,domperidone,12200.0,drug_undetermined,ambiguous_ratio,2.548,low
+MULTILEM 120ML,2019,multivitamins,12096.0,drug_undetermined,ambiguous_ratio,0.472,low
+AMICARE 125MG/ML (250MG/2ML),2020,amikacin,12010.0,drug_undetermined,ambiguous_ratio,6.405,low
+POVIDONE IODINE 10% - MEDICROSS,2019,povidone iodine,12000.0,drug_undetermined,ambiguous_ratio,3.332,low
+ASMAIR,2022,guaifenesin + salbutamol,12000.0,drug_undetermined,ambiguous_ratio,1.351,low
+ENOCEE 500MG TAB,2025,ascorbic acid,12000.0,drug_undetermined,ambiguous_ratio,0.671,low
+VAROLOX 250MG/5ML 60ML,2025,amoxicillin,12000.0,drug_undetermined,ambiguous_ratio,1.274,low
+MONPHEVIN 200MG/5ML,2025,erythromycin,11996.25,drug_undetermined,ambiguous_ratio,2.94,low
+KARVIDOL 6.25MG TAB,2025,carvedilol,11970.0,drug_undetermined,ambiguous_ratio,3.333,low
+VITAFER OB,2018,folic acid + iron + multivitamins,11930.0,drug_undetermined,no_strength,1.556,low
+CLOXASAPH - 250,2021,cloxacillin,11901.5,drug_undetermined,no_strength,1.556,low
+ALGICAP 500MG,2017,mefenamic acid,11864.0,drug_undetermined,ambiguous_ratio,3.43,low
+ALLUPREX 100MG,2022,allopurinol,11840.0,drug_undetermined,ambiguous_ratio,2.467,low
+FLUCYSTEINE 600MG,2019,acetylcysteine,11814.0,drug_undetermined,ambiguous_ratio,2.465,low
+CIXTOR-Z MAX 500MG/10MG/1000IU,2025,ascorbic acid + vitamin d3 + zinc,11729.9,drug_undetermined,ambiguous_ratio,1.832,low
+CATAMED 75MCG,2025,clonidine,11700.0,drug_undetermined,ambiguous_ratio,2.691,low
+PRESARTAN-50 50MG TAB,2022,losartan,11610.0,drug_undetermined,ambiguous_ratio,0.529,low
+KATHREX 800/160MG,2021,cotrimoxazole,11575.0,drug_undetermined,ambiguous_ratio,2.27,low
+GOPAMINE,2026,dopamine,11520.0,drug_undetermined,ambiguous_ratio,3.048,low
+PROPHALAN,2017,dextromethorphan hydrobromide + paracetamol + phenylephrine,11500.0,drug_undetermined,no_strength,1.406,low
+CINNABLOC 75MG CAP,2023,cinnarizine,11488.0,drug_undetermined,ambiguous_ratio,1.745,low
+HAV-C 500MG TAB,2025,ascorbic acid,11462.5,drug_undetermined,ambiguous_ratio,1.922,low
+NOVACEE 100MG/5ML SYRUP,2025,ascorbic acid,11400.0,drug_undetermined,ambiguous_ratio,0.738,low
+NUPIRA 1MG/ML (4MG/4ML),2025,norepinephrine,11400.0,drug_undetermined,ambiguous_ratio,3.247,low
+AMLOTHIX 5MG,2025,amlodipine,11400.0,drug_undetermined,ambiguous_ratio,7.638,low
+ENHAMOX 312.5,2026,co-amoxiclav,11400.0,drug_undetermined,no_strength,2.55,low
+TAZACIN 4G/500MG IV,2026,piperacillin + tazobactam,11375.0,drug_undetermined,ambiguous_ratio,2.167,low
+APCEE 100/5ML 60ML,2021,ascorbic acid,11356.5,drug_undetermined,ambiguous_ratio,1.837,low
+CENDALEX 250MG/5ML SUS,2020,cefalexin,11340.0,drug_undetermined,ambiguous_ratio,2.009,low
+CLAVIC 125MG/31.25MG/5ML,2019,co-amoxiclav,11300.0,drug_undetermined,ambiguous_ratio,1.749,low
+CENDALEX,2026,cefalexin,11170.0,drug_undetermined,no_strength,6.709,low
+ROYALENATE 84MG/ML (8.4%) 20ML,2025,sodium bicarbonate,11041.0,drug_undetermined,ambiguous_ratio,0.657,low
+VITAFER OB,2019,folic acid + iron + multivitamins,11035.5,drug_undetermined,no_strength,1.778,low
+SAPHARIN,2026,hydralazine,11021.6,drug_undetermined,ambiguous_ratio,0.178,low
+EPOGEN,2017,epoetin alfa,11000.0,drug_undetermined,no_strength,3.457,low
+NITROFIX SR 30MG TAB,2024,isosorbide,10965.0,drug_undetermined,ambiguous_ratio,1.9,low
+FUROXIDE 10MG/ML (20MG/2ML) 2ML,2023,furosemide,10960.0,drug_undetermined,ambiguous_ratio,2.171,low
+METOCLOSIL,2026,metoclopramide,10910.0,drug_undetermined,ambiguous_ratio,0.741,low
+HYOSAPH 20MG/ML SOLUTION FOR INJECTION,2023,hyoscine,10800.0,drug_undetermined,ambiguous_ratio,15.882,low
+SORBANCE -5 5MG,2025,isosorbide dinitrate,10775.0,drug_undetermined,ambiguous_ratio,1.345,low
+MEFECOD 50MG,2020,butamirate,10742.0,drug_undetermined,ambiguous_ratio,6.488,low
+FENOCARE 200MG,2023,fenofibrate,10740.0,drug_undetermined,ambiguous_ratio,2.004,low
+CATAMED 75MCG TAB,2019,clonidine,10693.75,drug_undetermined,ambiguous_ratio,3.69,low
+ALTOCLAV 250MG/62.5MG/5ML,2017,co-amoxiclav,10660.0,drug_undetermined,ambiguous_ratio,0.61,low
+RENOKET,2017,essential amino acids + ketoanalogues,10650.0,drug_undetermined,ambiguous_ratio,0.761,low
+ZELEX 200MG CAPS,2026,celecoxib,10640.0,drug_undetermined,ambiguous_ratio,7.338,low
+ENCLOXIL 500MG,2019,cloxacillin,10620.0,drug_undetermined,ambiguous_ratio,2.085,low
+NOVACEE 100MG/5ML 60ML,2025,ascorbic acid,10595.6,drug_undetermined,ambiguous_ratio,1.415,low
+RESPINAL 500MG,2022,cefalexin,10590.0,drug_undetermined,ambiguous_ratio,1.554,low
+SCHEEPRIN 80MG,2023,aspirin,10580.0,drug_undetermined,ambiguous_ratio,1.959,low
+INTRAPLEM 500MG,2017,carbocisteine,10570.0,drug_undetermined,ambiguous_ratio,1.635,low
+HYTRIX 100MG VIAL,2026,hydrocortisone,10563.0,drug_undetermined,ambiguous_ratio,0.1,low
+MULTILEM 60ML,2021,multivitamins,10527.5,drug_undetermined,ambiguous_ratio,1.356,low
+AMOLTEX 2MG TAB,2020,salbutamol,10510.0,drug_undetermined,ambiguous_ratio,0.369,low
+NYSECOD 50MG,2023,butamirate,10500.0,drug_undetermined,ambiguous_ratio,3.624,low
+TELMISARTAN 40MG,2024,telmisartan,10500.0,drug_undetermined,ambiguous_ratio,2.111,low
+AMINOSOL,2026,aminophylline,10471.0,drug_undetermined,ambiguous_ratio,1.259,low
+SYLVITE 2MEQ/ML 20ML,2025,potassium chloride,10470.0,drug_undetermined,ambiguous_ratio,6.273,low
+ARTAL,2018,losartan,10380.0,drug_undetermined,no_strength,2.576,low
+ATREX 1MG/ML IV,2023,atropine,10360.0,drug_undetermined,ambiguous_ratio,1.65,low
+CENDALEX 250MG/5ML,2023,cefalexin,10281.6,drug_undetermined,ambiguous_ratio,1.366,low
+MEDRIZINE 5MG/5ML,2023,cetirizine,10212.0,drug_undetermined,ambiguous_ratio,1.91,low
+DIXIN 250MCG TAB,2022,digoxin,10100.0,drug_undetermined,ambiguous_ratio,2.133,low
+CINNABLOC 25MG,2017,cinnarizine,10050.0,drug_undetermined,ambiguous_ratio,2.453,low
+ZINACARE,2017,cefuroxime,10000.0,drug_undetermined,ambiguous_ratio,3.029,low
+MAYOR 40,2026,atorvastatin,10000.0,drug_undetermined,ambiguous_ratio,0.004,low
+FORMET-500 500MG,2024,metformin,9998.0,drug_undetermined,ambiguous_ratio,1.483,low
+EPIBBAS,2018,epinephrine,9950.0,drug_undetermined,ambiguous_ratio,1.399,low
+FLUCYSTEINE 600MG,2024,acetylcysteine,9944.970000000001,drug_undetermined,ambiguous_ratio,2.723,low
+INFACARE 5MG CAP,2019,folic acid,9940.0,drug_undetermined,ambiguous_ratio,2.161,low
+DOLSAPH 325MG/37.5MG,2024,paracetamol + tramadol,9900.03,drug_undetermined,ambiguous_ratio,1.257,low
+SOBINATE 84MG/ML (8.4%) 20ML,2025,sodium bicarbonate,9880.0,drug_undetermined,ambiguous_ratio,1.357,low
+ZINACARE 750MG W/O DILUENT,2018,cefuroxime,9800.0,drug_undetermined,ambiguous_ratio,2.474,low
+ATORSAPH-20 20MG,2023,atorvastatin,9780.0,drug_undetermined,ambiguous_ratio,1.943,low
+DOPAMET 250MG,2023,methyldopa,9695.0,drug_undetermined,ambiguous_ratio,0.487,low
+BROADMETZ 100MG/ML DROPS,2021,amoxicillin,9659.2,drug_undetermined,ambiguous_ratio,6.739,low
+AC-LYTE 200MG,2020,acetylcysteine,9653.7,drug_undetermined,ambiguous_ratio,2.989,low
+HYCLENS GARGLE,2026,chlorhexidine,9639.2,drug_undetermined,no_strength,1.724,low
+IMATIM,2017,dobutamine,9600.0,drug_undetermined,no_strength,1.76,low
+TOSYLAM 750MG,2026,sultamicillin,9600.0,drug_undetermined,ambiguous_ratio,1.478,low
+ENDOPROST 250MCG/ML,2026,carboprost,9600.0,drug_undetermined,ambiguous_ratio,0.16,low
+SCHEEPRIL 5MG TAB,2024,enalapril,9590.0,drug_undetermined,ambiguous_ratio,3.385,low
+TRANCE 500MG,2019,tranexamic acid,9580.0,drug_undetermined,ambiguous_ratio,0.509,low
+RANVAST 40MG,2024,atorvastatin,9575.0,drug_undetermined,ambiguous_ratio,3.04,low
+GLOVEDOL 6.25MG,2018,carvedilol,9570.0,drug_undetermined,ambiguous_ratio,3.505,low
+FINOX 500MG,2024,mefenamic acid,9550.0,drug_undetermined,ambiguous_ratio,7.454,low
+EROXIME 500MG,2021,cefuroxime,9500.0,drug_undetermined,ambiguous_ratio,2.423,low
+REGIVIT 60ML,2021,multivitamins,9500.0,drug_undetermined,ambiguous_ratio,1.407,low
+LACTAMOX 125MG/31.25MG/5ML,2023,co-amoxiclav,9500.0,drug_undetermined,ambiguous_ratio,2.0,low
+PARASAPH 500MG,2022,paracetamol,9478.0,drug_undetermined,ambiguous_ratio,2.944,low
+BIOGIC 250MG SUS,2023,paracetamol,9470.0,drug_undetermined,ambiguous_ratio,1.686,low
+BROXIL-M 15MG/5ML SYR,2022,ambroxol,9450.0,drug_undetermined,ambiguous_ratio,1.598,low
+OMEPHIL-20,2023,omeprazole,9440.0,drug_undetermined,ambiguous_ratio,1.37,low
+EURIVIT 120ML,2020,minerals + multivitamins,9438.0,drug_undetermined,ambiguous_ratio,0.249,low
+CORSIN 300MG/2ML,2021,clindamycin,9400.0,drug_undetermined,ambiguous_ratio,2.374,low
+FLUIFORT-M 100MG/5ML,2019,carbocisteine,9391.06,drug_undetermined,ambiguous_ratio,0.769,low
+ZETIFEN 250MG/5ML,2018,paracetamol,9384.5,drug_undetermined,ambiguous_ratio,2.728,low
+JAGAPLEX OB,2019,folic acid + iron + multivitamins,9341.5,drug_undetermined,no_strength,1.828,low
+BICARGEN,2026,sodium bicarbonate,9321.0,drug_undetermined,ambiguous_ratio,1.411,low
+EMACIF 100MG/5ML,2025,cefixime,9309.22,drug_undetermined,ambiguous_ratio,1.316,low
+HISTARIL 100MG/2MG,2023,guaifenesin salbutamol,9300.0,drug_undetermined,ambiguous_ratio,0.733,low
+PHILSTAT 20MG,2018,simvastatin,9260.0,drug_undetermined,ambiguous_ratio,2.281,low
+SUSTACHLOR 500MG,2021,chloramphenicol,9250.0,drug_undetermined,ambiguous_ratio,2.394,low
+SODAMPEN 250MG VIAL,2020,ampicillin,9240.0,drug_undetermined,ambiguous_ratio,15.986,low
+MONPHEVIN 200MG,2019,erythromycin,9187.5,drug_undetermined,ambiguous_ratio,1.256,low
+SUSTACHLOR 500MG,2018,chloramphenicol,9180.0,drug_undetermined,ambiguous_ratio,1.98,low
+HYCLENS OB WASH ANTISEPTIC,2025,chlorhexidine,9150.0,drug_undetermined,ambiguous_ratio,0.571,low
+RESPINAL 250MG/5ML,2019,cefalexin,9120.0,drug_undetermined,ambiguous_ratio,2.424,low
+MYMET 500MG TAB,2024,metformin,9101.0,drug_undetermined,ambiguous_ratio,1.277,low
+ROSEMIDE 10MG/ML (20MG/2ML),2024,furosemide,9100.0,drug_undetermined,ambiguous_ratio,7.089,low
+VITCEE 100MG,2021,ascorbic acid,9050.0,drug_undetermined,ambiguous_ratio,1.924,low
+MAYOR 40MG,2022,atorvastatin,9018.0,drug_undetermined,ambiguous_ratio,2.863,low
+TRAMAN 50MG/ML,2018,tramadol,9000.0,drug_undetermined,ambiguous_ratio,13.998,low
+DOPATHYL 250MG,2018,methyldopa,9000.0,drug_undetermined,ambiguous_ratio,1.343,low
+EUROMET,2018,metronidazole,9000.0,drug_undetermined,no_strength,2.4,low
+MEGYXAN 500MG CAP,2023,mefenamic acid,9000.0,drug_undetermined,ambiguous_ratio,3.513,low
+ZYLTAN,2026,losartan,9000.0,drug_undetermined,ambiguous_ratio,0.004,low
+DICYCLOVERINE 10MG/5ML SYR GENERIC/LUMAR,2019,dicycloverine,8888.75,drug_undetermined,ambiguous_ratio,2.741,low
+INFAMIX 50MG/5ML,2019,mefenamic acid,8800.0,drug_undetermined,ambiguous_ratio,6.986,low
+TROVIPRI 20MG,2025,atorvastatin,8785.0,drug_undetermined,ambiguous_ratio,1.593,low
+BETZINE 16MG,2022,betahistine,8720.65,drug_undetermined,ambiguous_ratio,2.04,low
+DOPAN 40MG/ML (200MG/5ML) 5ML,2024,dopamine,8700.0,drug_undetermined,ambiguous_ratio,2.302,low
+GIRAN 16MG - NOT THIS,2021,candesartan,8640.0,drug_undetermined,ambiguous_ratio,1.624,low
+NATRAVOX 228.5MG/5ML,2023,co-amoxiclav,8600.0,drug_undetermined,ambiguous_ratio,2.696,low
+CALCIGARD 5MG,2019,nifedipine,8588.0,drug_undetermined,ambiguous_ratio,1.778,low
+ADUSCINE 20MG/ML,2020,hyoscine-,8550.0,drug_undetermined,ambiguous_ratio,2.414,low
+AC-LYTE 200MG,2021,acetylcysteine,8550.0,drug_undetermined,ambiguous_ratio,3.0,low
+CALCIGARD-10,2026,nifedipine,8545.4,drug_undetermined,no_strength,68.915,low
+ZEBET 80MG,2022,gliclazide,8509.2,drug_undetermined,ambiguous_ratio,2.909,low
+ZOLNEVAR 40MG,2022,omeprazole,8500.0,drug_undetermined,ambiguous_ratio,2.836,low
+BRICALIN 500MCG/ML AMP,2025,terbutaline,8500.0,drug_undetermined,ambiguous_ratio,6.257,low
+ACETYPHIL-600 600MG,2024,acetylcysteine,8415.0,drug_undetermined,ambiguous_ratio,1.366,low
+NOREPHIMED 1MG/ML,2021,norepinephrine,8400.0,drug_undetermined,ambiguous_ratio,0.797,low
+COMOX 500MG/125MG,2024,co-amoxiclav,8400.0,drug_undetermined,ambiguous_ratio,2.769,low
+ATORSAPH 10MG,2019,atorvastatin,8380.0,drug_undetermined,ambiguous_ratio,1.807,low
+TERMAGEN 250MG,2018,paracetamol,8361.5,drug_undetermined,ambiguous_ratio,2.912,low
+ALLECUR 5MG/5ML,2023,cetirizine,8348.0,drug_undetermined,ambiguous_ratio,1.61,low
+CLAXIC 125MG/31.25MG/5ML,2018,co-amoxiclav,8332.0,drug_undetermined,ambiguous_ratio,1.415,low
+ZELEX 200,2026,celecoxib,8260.0,drug_undetermined,ambiguous_ratio,7.595,low
+ZEFTACARE 1G IV,2024,ceftazidime,8220.0,drug_undetermined,ambiguous_ratio,2.765,low
+ZINCAVIT 55MG/ML,2019,zinc,8184.25,drug_undetermined,ambiguous_ratio,0.779,low
+NITROFIX SR 30MG,2018,isosorbide,8180.0,drug_undetermined,ambiguous_ratio,1.575,low
+GENTACARE 80MG/2ML (40MG/ML) 2ML,2023,gentamicin,8140.0,drug_undetermined,ambiguous_ratio,2.037,low
+FERGLOBIN FA 60MG/400MCG,2017,folic acid + iron,8123.0,drug_undetermined,no_estimate_row,,
+DIACYSTEINE 600- 600MG,2026,acetylcysteine,8085.0,drug_undetermined,ambiguous_ratio,1.687,low
+TERMAGEN 500MG,2018,paracetamol,8078.0,drug_undetermined,ambiguous_ratio,3.202,low
+PREDNIMED 20MG,2017,prednisone,8025.0,drug_undetermined,ambiguous_ratio,3.788,low
+CYCLOXID,2018,tranexamic acid,8000.0,drug_undetermined,no_strength,6.897,low
+AMBILIN 500,2021,ampicillin,8000.0,drug_undetermined,ambiguous_ratio,1.509,low
+ATORSAPH-80 80MG,2023,atorvastatin,8000.0,drug_undetermined,ambiguous_ratio,2.546,low
+STERILE WATER FOR INJECTION (AMB),2024,calcium gluconate,8000.0,drug_undetermined,no_strength,1.86,low
+LAZICARE 10'S,2026,furosemide,8000.0,drug_undetermined,no_strength,7.696,low
+SAPHORBIDE-30 30MG,2025,isosorbide,7995.0,drug_undetermined,ambiguous_ratio,1.385,low
+FUKOLAC 30MG/ML IV,2024,ketorolac,7925.0,drug_undetermined,ambiguous_ratio,1.271,low
+TRANMED,2018,tranexamic acid,7920.0,drug_undetermined,no_strength,6.897,low
+MYREMOL 100MG DROPS,2020,paracetamol,7920.0,drug_undetermined,ambiguous_ratio,1.566,low
+CLARITROL 500MG TAB,2025,clarithromycin,7852.5,drug_undetermined,ambiguous_ratio,1.842,low
+MECID 500MG,2022,mefenamic acid,7845.0,drug_undetermined,ambiguous_ratio,6.124,low
+SCHEEPRIN 80MG,2019,aspirin,7800.0,drug_undetermined,ambiguous_ratio,2.407,low
+ATREX 1MG/ML,2024,atropine,7800.0,drug_undetermined,ambiguous_ratio,1.614,low
+SAPHLOPID 75MG,2019,clopidogrel,7757.5,drug_undetermined,ambiguous_ratio,1.549,low
+ALERZEE,2026,cetirizine,7740.0,drug_undetermined,no_strength,2.142,low
+VITCEE 100MG,2022,ascorbic acid,7726.0,drug_undetermined,ambiguous_ratio,1.437,low
+BUDESON 250MCG/ML (500MCG/2ML),2021,budesonide,7700.0,drug_undetermined,ambiguous_ratio,2.636,low
+FORMET 500MG,2023,metformin,7700.0,drug_undetermined,ambiguous_ratio,3.997,low
+MERGOT 125MCG,2023,methylergometrine,7700.0,drug_undetermined,ambiguous_ratio,13.702,low
+EUROMET,2019,metronidazole,7650.0,drug_undetermined,no_strength,2.4,low
+POVIDONE IODINE 10% 1G (JCHIEME),2025,povidone iodine,7650.0,drug_undetermined,ambiguous_ratio,3.54,low
+ASCOPHIL 500MG,2020,ascorbic acid,7645.0,drug_undetermined,ambiguous_ratio,2.136,low
+VERTEX 25MG,2022,cinnarizine,7625.0,drug_undetermined,ambiguous_ratio,1.396,low
+HYCORT,2026,hydrocortisone,7600.0,drug_undetermined,ambiguous_ratio,2.347,low
+ENHAMOX 312.MG,2026,co-amoxiclav,7600.0,drug_undetermined,no_strength,2.55,low
+EUROGYL 5MG/ML (500MG/100ML),2018,metronidazole,7590.0,drug_undetermined,ambiguous_ratio,3.564,low
+ALCOHOL SWAB/PAD (PARTNERS),2024,sodium chloride,7585.0,drug_undetermined,no_strength,1.686,low
+FEDSTATIN,2026,atorvastatin,7580.0,drug_undetermined,no_strength,136.662,low
+AMLOTHIN 5MG,2025,amlodipine,7530.0,drug_undetermined,ambiguous_ratio,3.027,low
+CALMSAPH 200MG/100MG - ANTACID,2023,aluminum hydroxide + magnesium hydroxide,7505.0,drug_undetermined,ambiguous_ratio,2.953,low
+RESPINAL 500MG,2017,cefalexin,7500.0,drug_undetermined,ambiguous_ratio,1.54,low
+VENTREX-G,2026,guaifenesin + salbutamol,7500.0,drug_undetermined,no_strength,155.888,low
+MUROPHAR,2022,mupirocin,7470.0,drug_undetermined,no_strength,2.628,low
+RANVAST 20MG,2024,atorvastatin,7460.0,drug_undetermined,ambiguous_ratio,2.829,low
+OMEBLOC 20MG,2023,omeprazole,7440.0,drug_undetermined,ambiguous_ratio,1.872,low
+ZETIFEN 100MG/ML DROPS,2020,paracetamol,7436.0,drug_undetermined,ambiguous_ratio,1.496,low
+ZETIFEN 250MG/5ML SYR,2020,paracetamol,7378.0,drug_undetermined,ambiguous_ratio,3.916,low
+EMICOX 200,2026,celecoxib,7340.0,drug_undetermined,ambiguous_ratio,0.01,low
+AMBICAL 500MG,2023,calcium,7320.0,drug_undetermined,ambiguous_ratio,3.66,low
+ANTICOF SR 50MG,2021,butamirate,7250.0,drug_undetermined,ambiguous_ratio,1.752,low
+ACTEINSAPH-200MG,2023,acetylcysteine,7250.0,drug_undetermined,ambiguous_ratio,0.763,low
+HYOSAPH 10MG TAB,2021,hyoscine,7196.0,drug_undetermined,ambiguous_ratio,35.615,low
+SOBINATE 84MG/ML (8.4%) 20ML,2024,sodium bicarbonate,7160.0,drug_undetermined,ambiguous_ratio,1.279,low
+EXECORE 500MG TAB,2026,cefuroxime,7140.0,drug_undetermined,ambiguous_ratio,8.5,low
+LUCAZT,2017,montelukast,7000.0,drug_undetermined,ambiguous_ratio,0.177,low
+MUCOLIFAR 500MG,2026,ciprofloxacin,7000.0,drug_undetermined,ambiguous_ratio,7.005,low
+HYCLENS GARGLE 120ML,2026,chlorhexidine,6993.6,drug_undetermined,ambiguous_ratio,1.268,low
+INHIBITA 40MG CAP,2024,omeprazole,6985.0,drug_undetermined,ambiguous_ratio,16.648,low
+ERCEFLORA 5ML,2019,bacillus clausii,6972.0,drug_undetermined,ambiguous_ratio,2.767,low
+DOPAMET 250MG,2018,methyldopa,6944.0,drug_undetermined,ambiguous_ratio,0.406,low
+PYRAMIN 250MG SUS,2020,pyrazinamide,6940.0,drug_undetermined,ambiguous_ratio,0.725,low
+ZETIFEN 125MG/5ML,2018,paracetamol,6915.75,drug_undetermined,ambiguous_ratio,3.718,low
+CLIN-GEN 300MG,2020,clindamycin,6900.0,drug_undetermined,ambiguous_ratio,0.457,low
+MOXYLOR 100MG/ML,2022,amoxicillin,6893.85,drug_undetermined,ambiguous_ratio,3.588,low
+BURNSIL 10MG,2023,silver sulfadiazine,6800.0,drug_undetermined,ambiguous_ratio,1.785,low
+GOUTSAPH 500MCG,2023,colchicine,6795.0,drug_undetermined,ambiguous_ratio,2.184,low
+DIACEF 100MG,2022,cefalexin,6770.0,drug_undetermined,ambiguous_ratio,2.039,low
+CENDALEX 250MG/5ML,2024,cefalexin,6750.0,drug_undetermined,ambiguous_ratio,1.794,low
+HYFER-125 125MG/5ML,2025,paracetamol,6750.0,drug_undetermined,ambiguous_ratio,2.25,low
+GLYCINORM-80 80MG,2025,gliclazide,6738.75,drug_undetermined,ambiguous_ratio,1.382,low
+NOVACEE 100MG/5ML SYRUP,2022,ascorbic acid,6725.0,drug_undetermined,ambiguous_ratio,2.953,low
+VAZI2R 20MG,2023,atorvastatin,6720.0,drug_undetermined,ambiguous_ratio,2.002,low
+DIXIN 250MCG TAB,2023,digoxin,6704.0,drug_undetermined,ambiguous_ratio,3.19,low
+CARDIZAR 50MG,2021,losartan,6650.0,drug_undetermined,ambiguous_ratio,1.594,low
+CENDALEX 250MG/5ML,2017,cefalexin,6600.0,drug_undetermined,ambiguous_ratio,1.913,low
+LODIPEX 10MG,2017,amlodipine,6600.0,drug_undetermined,ambiguous_ratio,0.065,low
+AC-LYTE 200MG,2019,acetylcysteine,6600.0,drug_undetermined,ambiguous_ratio,3.474,low
+DIXIN 250MCG,2021,digoxin,6600.0,drug_undetermined,ambiguous_ratio,2.027,low
+LIFERZIN 250MG IV,2023,ampicillin,6600.0,drug_undetermined,ambiguous_ratio,8.374,low
+SOLVASC 5MG,2018,amlodipine,6582.0,drug_undetermined,ambiguous_ratio,16.538,low
+FORMET 500MG,2019,metformin,6522.3,drug_undetermined,ambiguous_ratio,1.333,low
+CAPSUGEN FORTE,2017,cyanocobalamin + pyridoxine + thiamine,6520.0,drug_undetermined,no_strength,12.659,low
+DOBUMEAN 12.5MG,2021,dobutamine,6500.0,drug_undetermined,ambiguous_ratio,1.398,low
+FORMET-500 500MG,2026,metformin,6500.0,drug_undetermined,ambiguous_ratio,2.596,low
+BRODIX 2.5/2.5ML NEB,2021,salbutamol,6474.0,drug_undetermined,ambiguous_ratio,13.082,low
+APTRADOL 50MG,2022,tramadol,6469.4,drug_undetermined,ambiguous_ratio,2.629,low
+CEFILIM,2017,cefixime,6400.0,drug_undetermined,no_strength,2.28,low
+AMPI-1,2018,ampicillin,6400.0,drug_undetermined,ambiguous_ratio,6.308,low
+BIOLAC 3.33G/5ML SYR,2019,lactulose,6400.0,drug_undetermined,ambiguous_ratio,2.642,low
+CLOXANE 500MG,2024,cloxacillin,6300.0,drug_undetermined,ambiguous_ratio,2.968,low
+EPOKINE 4000IU/0.4ML,2024,epoetin alfa,6300.0,drug_undetermined,ambiguous_ratio,2.13,low
+ANTIZOAL 5MG/ML,2025,metronidazole,6300.0,drug_undetermined,ambiguous_ratio,2.705,low
+ZYLTAN 50,2026,losartan,6300.0,drug_undetermined,ambiguous_ratio,0.004,low
+ZETIFEN 250MG/5ML,2017,paracetamol,6296.0,drug_undetermined,ambiguous_ratio,2.665,low
+ALLUJEN 100MG TAB,2021,allopurinol,6293.0,drug_undetermined,ambiguous_ratio,3.746,low
+ALLUJEN 100MG TAB,2020,allopurinol,6289.95,drug_undetermined,ambiguous_ratio,3.173,low
+MEDIZOLE 500MG,2025,metronidazole,6280.0,drug_undetermined,ambiguous_ratio,1.768,low
+SORBANCE 5MG,2020,isosorbide dinitrate,6276.0,drug_undetermined,ambiguous_ratio,3.548,low
+MEDRIZINE 5MG/5ML SYRUP,2022,cetirizine,6264.0,drug_undetermined,ambiguous_ratio,3.222,low
+TACHYBAN 3MG/ML 2ML,2023,adenosine,6257.5,drug_undetermined,ambiguous_ratio,2.568,low
+BETZINE 8MG TAB,2024,betahistine,6240.0,drug_undetermined,ambiguous_ratio,1.699,low
+TROVIPRI 80MG,2026,atorvastatin,6210.0,drug_undetermined,ambiguous_ratio,1.581,low
+HYPRO,2017,propofol,6200.0,drug_undetermined,ambiguous_ratio,1.341,low
+TRIOPHIL 35MG TAB,2024,trimetazidime,6200.0,drug_undetermined,ambiguous_ratio,2.303,low
+OMEPHIL,2018,omeprazole,6168.0,drug_undetermined,ambiguous_ratio,7.758,low
+FLAGEX 500MG TAB,2023,metronidazole,6050.0,drug_undetermined,ambiguous_ratio,2.839,low
+ZURENIX 500MG,2020,cefuroxime,6030.0,drug_undetermined,ambiguous_ratio,1.538,low
+ANEROCIN 150MG,2019,clindamycin,6000.0,drug_undetermined,ambiguous_ratio,2.0,low
+CINNARIGO 25MG,2019,cinnarizine,6000.0,drug_undetermined,ambiguous_ratio,1.538,low
+CALCIGARD 10MG,2019,nifedipine,6000.0,drug_undetermined,ambiguous_ratio,1.623,low
+FLUIMUCIL 100MG,2019,acetylcysteine,6000.0,drug_undetermined,ambiguous_ratio,2.222,low
+GORIZINE 25MG,2020,cinnarizine,6000.0,drug_undetermined,ambiguous_ratio,1.538,low
+EUROZINE 20MG,2021,hyoscine-,6000.0,drug_undetermined,ambiguous_ratio,2.115,low
+FLOXA 200MG,2022,ofloxacin,6000.0,drug_undetermined,ambiguous_ratio,3.808,low
+TRIZEF 50MG/5ML GFS 60ML,2024,cefpodoxime,6000.0,drug_undetermined,ambiguous_ratio,1.445,low
+ASTAT 20,2026,atorvastatin,6000.0,drug_undetermined,ambiguous_ratio,0.008,low
+SANTON 50MG,2020,phenytoin,5990.0,drug_undetermined,ambiguous_ratio,3.328,low
+MEDICHLOR 500MG,2022,chloramphenicol,5985.0,drug_undetermined,ambiguous_ratio,1.549,low
+TERMAGEN 500MG,2023,paracetamol,5980.0,drug_undetermined,ambiguous_ratio,2.37,low
+COFMED 7.5MG/5ML SYUP,2020,butamirate,5950.0,drug_undetermined,ambiguous_ratio,2.833,low
+HYOSCINE 10MG,2017,hyoscine,5940.0,drug_undetermined,ambiguous_ratio,0.441,low
+"BIOPHEN 1,000,000 IU 10ML",2024,benzylpenicillin,5920.0,drug_undetermined,ambiguous_ratio,3.116,low
+ZEFIR,2026,cefixime,5916.65,drug_undetermined,no_strength,8.432,low
+AMOLTEX 2MG/5ML SYR,2020,salbutamol,5880.0,drug_undetermined,ambiguous_ratio,1.776,low
+ALLUJEN 100MG TAB,2019,allopurinol,5872.5,drug_undetermined,ambiguous_ratio,0.437,low
+SQCEF 250MG/5ML,2024,cefuroxime,5865.0,drug_undetermined,ambiguous_ratio,1.455,low
+HYOPAN,2023,hyoscine-,5820.0,drug_undetermined,ambiguous_ratio,125.4,low
+CENDALEX 250MG/5ML SUS,2023,cefalexin,5800.2,drug_undetermined,ambiguous_ratio,1.451,low
+TRIMEX,2019,trimetazidine,5800.0,drug_undetermined,no_strength,2.079,low
+HIVENT EM 1MG/ML 2.5ML,2024,salbutamol,5740.5,drug_undetermined,ambiguous_ratio,2.551,low
+BIOGIC 500MG,2020,paracetamol,5625.38,drug_undetermined,ambiguous_ratio,2.811,low
+DULXATIVE 10MG,2024,bisacodyl,5625.0,drug_undetermined,ambiguous_ratio,11.842,low
+VICOLAX 100MG/2MG TAB,2020,guaifenesin + salbutamol,5600.0,drug_undetermined,ambiguous_ratio,7.0,low
+CARDIZAR 50MG TAB,2025,losartan,5556.0,drug_undetermined,ambiguous_ratio,1.581,low
+HYCLENS SKIN CLEANSER,2026,chlorhexidine,5450.0,drug_undetermined,no_strength,41.923,low
+B-LACT,2019,lactulose,5440.0,drug_undetermined,ambiguous_ratio,1.78,low
+GOUTSAPH 500MCG,2022,colchicine,5434.74,drug_undetermined,ambiguous_ratio,2.475,low
+VOXOLL 15MG/5ML SYR,2022,ambroxol,5430.0,drug_undetermined,ambiguous_ratio,1.502,low
+NATRASOL 50MG,2021,natrasol,5400.0,drug_undetermined,ambiguous_ratio,2.646,low
+CARVETOP 25 MG,2022,carvedilol,5400.0,drug_undetermined,ambiguous_ratio,2.323,low
+AMPITREX,2023,ampicillin,5400.0,drug_undetermined,no_strength,2.157,low
+FUKOLAC 30MG/ML,2023,ketorolac,5400.0,drug_undetermined,ambiguous_ratio,1.299,low
+ARTAZIDE 50MG/12.5MG TAB,2024,hydrochlorothiazide + losartan,5400.0,drug_undetermined,ambiguous_ratio,0.536,low
+ELICLOR 250,2026,cefaclor,5400.0,drug_undetermined,no_strength,3.673,low
+ACCEBACT,2026,mupirocin,5400.0,drug_undetermined,no_strength,1.899,low
+DIACYSTEINE 600MG,2024,acetylcysteine,5390.0,drug_undetermined,ambiguous_ratio,1.687,low
+MYMET 500MG,2023,metformin,5380.0,drug_undetermined,ambiguous_ratio,0.755,low
+FENOCARE 200MG CAP,2023,fenofibrate,5370.0,drug_undetermined,ambiguous_ratio,2.004,low
+LEPIXA 500-500MG,2023,levetiracetam,5265.0,drug_undetermined,ambiguous_ratio,6.771,low
+APCEE100MG/ML 15ML,2022,ascorbic acid,5256.0,drug_undetermined,ambiguous_ratio,2.704,low
+VICEPHRIN 250MG/5ML,2021,cefalexin,5170.0,drug_undetermined,ambiguous_ratio,2.198,low
+PROMETIN,2019,metoprolol,5169.0,drug_undetermined,no_strength,1.862,low
+AERO-VENT 1MG/ML (2.5MG/2.5ML),2024,salbutamol,5137.5,drug_undetermined,ambiguous_ratio,1.269,low
+LODIPEX 5MG,2017,amlodipine,5100.0,drug_undetermined,ambiguous_ratio,0.171,low
+FLOXA 200,2018,ofloxacin,5100.0,drug_undetermined,ambiguous_ratio,3.237,low
+MOXYLOR 100MG/ML,2023,amoxicillin,5090.0,drug_undetermined,ambiguous_ratio,3.802,low
+VERTISAPH-16 16MG,2023,betahistine,5050.0,drug_undetermined,ambiguous_ratio,1.417,low
+CALCIGARD 5MG,2020,nifedipine,5010.0,drug_undetermined,ambiguous_ratio,2.087,low
+FLAGEX 500MG,2020,metronidazole,5002.5,drug_undetermined,ambiguous_ratio,3.521,low
+IBUPROFEN 100MG/5ML SUSP (IBUSAPH),2023,ibuprofen,5000.0,drug_undetermined,ambiguous_ratio,2.017,low
+EUROMED MAGNESIUM SULFATE 250MG/ML (25%) 20ML,2026,magnesium sulfate,5000.0,drug_undetermined,ambiguous_ratio,1.429,low
+FENOCARE 200MG CAP,2025,fenofibrate,4940.0,drug_undetermined,ambiguous_ratio,1.317,low
+CLIN-GEN 300MG CAP,2024,clindamycin,4915.0,drug_undetermined,ambiguous_ratio,1.303,low
+BROADMETZ 100MG/ML DROPS,2022,amoxicillin,4848.0,drug_undetermined,ambiguous_ratio,6.413,low
+TELMIBET 80MG,2024,telmisartan,4840.0,drug_undetermined,ambiguous_ratio,0.579,low
+SAPHLOR PLUS-62.5 50MG/12.5MG,2024,hydrochlorothiazide + losartan,4820.0,drug_undetermined,ambiguous_ratio,1.639,low
+MAZINE 10MG/G 20G,2023,silver sulfadiazine,4808.0,drug_undetermined,ambiguous_ratio,1.43,low
+ULCEGARD,2017,pantoprazole,4800.0,drug_undetermined,no_strength,2.494,low
+PIMAX,2018,tamsulosin,4800.0,drug_undetermined,no_strength,1.727,low
+MONPHEVIN 200MG,2021,erythromycin,4800.0,drug_undetermined,ambiguous_ratio,2.735,low
+TERMAGEN 500MG TAB,2024,paracetamol,4800.0,drug_undetermined,ambiguous_ratio,3.448,low
+AMLOTHIX 10MG TAB,2025,amlodipine,4800.0,drug_undetermined,ambiguous_ratio,2.824,low
+CEFUROXIME 500MG EXECORE,2026,cefuroxime,4760.0,drug_undetermined,ambiguous_ratio,8.5,low
+UNILAC,2026,lactulose,4750.0,drug_undetermined,no_strength,1.961,low
+MYRENTYL 10MG,2019,dicycloverine,4725.5,drug_undetermined,ambiguous_ratio,6.256,low
+ALLECUR P 2.5MG/ML,2023,cetirizine,4700.0,drug_undetermined,ambiguous_ratio,2.648,low
+TEGUTECT 2% CHG DIGLUCONATE W/70% ALCOHOL 1GL,2019,chlorhexidine + ethyl alcohol,4690.0,drug_undetermined,ambiguous_ratio,15.482,low
+CEFOPTI,2017,cefuroxime,4680.0,drug_undetermined,ambiguous_ratio,2.363,low
+BROXIL-M 15MG/5ML,2019,ambroxol,4652.97,drug_undetermined,ambiguous_ratio,0.796,low
+OFPLEMED 300MG TABLET,2019,vitex negundo l.,4645.0,drug_undetermined,ambiguous_ratio,3.658,low
+DICYRINE,2026,dicycloverine,4625.0,drug_undetermined,ambiguous_ratio,13.128,low
+CALCIUM CARBONATE,2018,calcium carbonate,4590.0,drug_undetermined,no_strength,229.5,low
+DIALOX 250MG/5ML,2022,cloxacillin,4550.65,drug_undetermined,ambiguous_ratio,1.778,low
+SCHEEPRIN 80MG,2022,aspirin,4546.0,drug_undetermined,ambiguous_ratio,1.365,low
+HAVC 500MG,2017,ascorbic acid,4500.0,drug_undetermined,ambiguous_ratio,0.07,low
+TRANEXSAPH 500MG,2024,tranexamic acid,4500.0,drug_undetermined,ambiguous_ratio,1.435,low
+FENOCARE 200MG,2024,fenofibrate,4500.0,drug_undetermined,ambiguous_ratio,1.68,low
+AFFORVIT,2019,multivitamins,4425.0,drug_undetermined,no_strength,7.723,low
+HYCLENS 0.12% GARGLE 120ML,2018,chlorhexidine,4420.58,drug_undetermined,ambiguous_ratio,0.767,low
+AMOLTEX 2MG/5ML,2023,salbutamol,4385.0,drug_undetermined,ambiguous_ratio,2.225,low
+ASCORSAPH-ZEE,2023,ascorbic acid + zinc,4380.0,drug_undetermined,ambiguous_ratio,1.465,low
+MULTILEM 100MG-DROPS,2022,multivitamins,4365.0,drug_undetermined,ambiguous_ratio,2.281,low
+CYFROX 500MG,2018,ciprofloxacin,4280.0,drug_undetermined,ambiguous_ratio,1.713,low
+ZETIFEN 125MG/5ML SYR,2021,paracetamol,4272.0,drug_undetermined,ambiguous_ratio,2.811,low
+HISTAMED 10MG,2019,cetirizine,4250.0,drug_undetermined,ambiguous_ratio,7.763,low
+AZITHROM 500MG,2025,azithromycin,4250.0,drug_undetermined,ambiguous_ratio,1.326,low
+MULTILEM 60ML,2023,multivitamins,4240.0,drug_undetermined,ambiguous_ratio,0.785,low
+KARVIDOL,2026,carvedilol,4230.12,drug_undetermined,no_strength,1.679,low
+TERMAGEN 100MG/ML,2020,paracetamol,4227.0,drug_undetermined,ambiguous_ratio,1.375,low
+ERGON,2017,methylergometrine,4200.0,drug_undetermined,ambiguous_ratio,0.053,low
+FLOXA 200MG,2020,ofloxacin,4200.0,drug_undetermined,ambiguous_ratio,2.666,low
+SPASMOCIN 20MG/1ML AMP,2020,hyoscine butylbromide,4200.0,drug_undetermined,ambiguous_ratio,2.124,low
+AGLIC MR- 30MG,2021,gliclazide,4200.0,drug_undetermined,ambiguous_ratio,6.635,low
+JAGAPLEX OB,2022,folic acid + iron + multivitamins,4200.0,drug_undetermined,no_strength,2.876,low
+DIANAPRIL-5 5MG,2023,enalapril,4200.0,drug_undetermined,ambiguous_ratio,3.706,low
+FLUCYSTEINE 200MG,2021,acetylcysteine,4180.0,drug_undetermined,ambiguous_ratio,1.833,low
+ALGESIC FORTE 325MG+400MG,2017,ibuprofen + paracetamol,4125.0,drug_undetermined,ambiguous_ratio,1.471,low
+BROXIL-M 15MG/5ML SYR,2021,ambroxol,4095.0,drug_undetermined,ambiguous_ratio,1.598,low
+ZETIFEN 500MG,2018,paracetamol,4080.0,drug_undetermined,ambiguous_ratio,2.931,low
+PHILPARA 500MG,2025,paracetamol,4050.0,drug_undetermined,ambiguous_ratio,1.33,low
+UNISOL - M,2023,minerals + multivitamins,4041.0,drug_undetermined,no_strength,1.631,low
+DOMPY 1ML/ML,2024,domperidone,4032.0,drug_undetermined,ambiguous_ratio,1.746,low
+AUROHEX 4MG,2021,montelukast,4030.0,drug_undetermined,ambiguous_ratio,2.11,low
+PUROXEL 20MG,2017,omeprazole,4020.0,drug_undetermined,ambiguous_ratio,3.034,low
+CLAXIC 250MG/62.5MG/5ML,2019,co-amoxiclav,4000.0,drug_undetermined,ambiguous_ratio,0.573,low
+ZYROVA,2019,rosuvastatin,4000.0,drug_undetermined,no_strength,3.704,low
+ALLUPREX 100MG,2023,allopurinol,4000.0,drug_undetermined,ambiguous_ratio,1.667,low
+HAEMOREX 500MG CAP,2023,tranexamic acid,4000.0,drug_undetermined,ambiguous_ratio,0.765,low
+APTRADOL 50MG CAP,2024,tramadol,4000.0,drug_undetermined,ambiguous_ratio,1.3,low
+BUTAMOL 2MG/5ML,2025,salbutamol,3980.0,drug_undetermined,ambiguous_ratio,0.505,low
+QUIFLOX 500MG,2018,levofloxacin,3915.0,drug_undetermined,ambiguous_ratio,3.726,low
+DIANAPRIL,2017,enalapril,3900.0,drug_undetermined,ambiguous_ratio,0.041,low
+CLAXIC 500MG/125MG,2019,co-amoxiclav,3900.0,drug_undetermined,ambiguous_ratio,3.857,low
+ALLECUR 10MG,2019,cetirizine,3854.48,drug_undetermined,ambiguous_ratio,2.514,low
+ZIONEL 100MG,2017,metoprolol,3850.0,drug_undetermined,ambiguous_ratio,2.196,low
+CLINDAGOLD,2026,clindamycin,3850.0,drug_undetermined,no_strength,7.438,low
+AMBITOCYN,2018,oxytocin,3846.0,drug_undetermined,no_strength,2.834,low
+ERYZIN,2017,erythromycin,3750.0,drug_undetermined,ambiguous_ratio,1.884,low
+MICROSCOT 20MG,2021,mupirocin,3750.0,drug_undetermined,ambiguous_ratio,2.259,low
+DIFLOSID 25MG/ML 3ML,2026,diclofenac,3750.0,drug_undetermined,ambiguous_ratio,0.577,low
+OXYTOCIN,2026,oxytocin,3750.0,drug_undetermined,no_strength,3.869,low
+VISTREP 125MG/5ML,2019,amoxicillin,3744.0,drug_undetermined,ambiguous_ratio,1.272,low
+PARAGESIC 125MG,2025,paracetamol,3740.0,drug_undetermined,ambiguous_ratio,14.429,low
+VOVENIL 25MG/ML 3ML,2025,diclofenac,3700.0,drug_undetermined,ambiguous_ratio,1.423,low
+LEIVICLOX 250MG SUS,2020,cloxacillin,3696.0,drug_undetermined,ambiguous_ratio,1.812,low
+COUXIN,2026,ambroxol,3660.0,drug_undetermined,ambiguous_ratio,0.159,low
+AXMAXOLV,2026,salbutamol,3650.0,drug_undetermined,no_strength,2.013,low
+VISTREP 500MG,2017,amoxicillin,3600.0,drug_undetermined,ambiguous_ratio,3.644,low
+CORSIN-600 150MG/ML (600MG/4ML) 4ML,2023,clindamycin,3600.0,drug_undetermined,ambiguous_ratio,2.061,low
+DOPABAS 40MG/ML (200MG/5ML) 5ML,2025,dopamine,3592.5,drug_undetermined,ambiguous_ratio,1.426,low
+DIACYSTEINE 600MG,2023,acetylcysteine,3530.0,drug_undetermined,ambiguous_ratio,1.289,low
+ZOSART-62.5 50MG/12.5MG,2025,hydrochlorothiazide + losartan,3520.0,drug_undetermined,ambiguous_ratio,0.419,low
+GLOVEDOL 6.25MG,2024,carvedilol,3500.0,drug_undetermined,ambiguous_ratio,3.333,low
+VERCAY,2026,betahistine,3486.0,drug_undetermined,no_strength,1.683,low
+DOPAN,2018,dopamine,3480.0,drug_undetermined,no_strength,3.506,low
+NERVITA,2026,cyanocobalamin + pyridoxine + thiamine,3465.0,drug_undetermined,ambiguous_ratio,0.703,low
+ZETIFEN 500MG,2020,paracetamol,3456.0,drug_undetermined,ambiguous_ratio,3.31,low
+GLIFRED MR30-30MG,2025,gliclazide,3424.0,drug_undetermined,ambiguous_ratio,3.381,low
+TOGESIC 30MG,2020,ketorolac,3400.0,drug_undetermined,ambiguous_ratio,0.283,low
+ADUSCINE,2026,hyoscine-,3400.0,drug_undetermined,ambiguous_ratio,0.096,low
+BROADMETZ 125MG/5ML,2018,amoxicillin,3396.0,drug_undetermined,ambiguous_ratio,2.452,low
+SCHEEPRIN 80MG,2020,aspirin,3394.0,drug_undetermined,ambiguous_ratio,3.428,low
+EPICARE 1MG/ML IV,2024,epinephrine,3330.0,drug_undetermined,ambiguous_ratio,3.513,low
+AMINOSOL 25MG/ML,2026,aminophylline,3325.0,drug_undetermined,ambiguous_ratio,1.279,low
+BERCEF 50MG/ML DROPS,2022,cefaclor,3304.0,drug_undetermined,ambiguous_ratio,0.727,low
+ZYROVA,2018,rosuvastatin,3300.0,drug_undetermined,no_strength,2.037,low
+CLOPIFAR 75MG,2018,clopidogrel,3300.0,drug_undetermined,ambiguous_ratio,3.295,low
+CONTRACID 150MG,2021,ranitidine,3300.0,drug_undetermined,ambiguous_ratio,2.673,low
+EXEL 500MG,2024,cefalexin,3285.0,drug_undetermined,ambiguous_ratio,0.675,low
+OFPLEMED 300MG TABLET,2023,vitex negundo l.,3279.0,drug_undetermined,ambiguous_ratio,3.052,low
+TOVIT 60ML SYR,2025,multivitamins,3270.0,drug_undetermined,ambiguous_ratio,0.734,low
+ZETIFEN 125MG/5ML,2017,paracetamol,3268.0,drug_undetermined,ambiguous_ratio,3.477,low
+FREDTOR 10MG,2025,atorvastatin,3250.0,drug_undetermined,ambiguous_ratio,3.785,low
+KODOXY,2026,doxycycline,3230.0,drug_undetermined,ambiguous_ratio,0.016,low
+OMEPHIL-20 20MG,2024,omeprazole,3205.0,drug_undetermined,ambiguous_ratio,2.419,low
+FUROSE,2017,furosemide,3200.0,drug_undetermined,no_strength,615.669,low
+LERIF,2017,cetirizine,3200.0,drug_undetermined,ambiguous_ratio,2.254,low
+LILAC,2017,lactulose,3200.0,drug_undetermined,no_strength,2.642,low
+GLOBANTIN,2017,co-amoxiclav,3200.0,drug_undetermined,no_strength,2.148,low
+NITROFIX SR 30MG,2021,isosorbide,3200.0,drug_undetermined,ambiguous_ratio,2.772,low
+MYCLOSIL 5MG/5ML,2022,metoclopramide,3200.0,drug_undetermined,ambiguous_ratio,1.429,low
+SAPHVAS - 20,2023,simvastatin,3190.0,drug_undetermined,no_strength,1.797,low
+TERMAGEN 500MG,2017,paracetamol,3188.0,drug_undetermined,ambiguous_ratio,0.036,low
+RAPICLAV 625MG,2018,co-amoxiclav,3184.14,drug_undetermined,ambiguous_ratio,1.359,low
+EUROMET,2022,metronidazole,3150.0,drug_undetermined,no_strength,1.68,low
+FLAGEX 500MG TAB,2024,metronidazole,3135.0,drug_undetermined,ambiguous_ratio,1.576,low
+ROZTIN-20 20MG,2024,rosuvastatin,3100.0,drug_undetermined,ambiguous_ratio,1.351,low
+SORBANCE -5 5MG,2024,isosorbide dinitrate,3080.4,drug_undetermined,ambiguous_ratio,8.01,low
+SIMVASYN 40MG,2024,simvastatin,3078.0,drug_undetermined,ambiguous_ratio,1.776,low
+NOVAFLOCIN,2026,ciprofloxacin,3070.0,drug_undetermined,no_strength,16.767,low
+SAPHLOR-50 50MG,2024,losartan,3055.0,drug_undetermined,ambiguous_ratio,1.391,low
+HISTAMED 1MG/ML ORAL SOLUTION,2022,cetirizine,3050.0,drug_undetermined,ambiguous_ratio,1.453,low
+LACTAMOX 125MG/31.25MG/5ML,2020,co-amoxiclav,3045.0,drug_undetermined,ambiguous_ratio,0.697,low
+EXEL,2026,cefalexin,3042.5,drug_undetermined,no_strength,1.649,low
+SALBUMIN INHALER,2020,salbutamol,3030.0,drug_undetermined,no_strength,3.343,low
+COCINE 125MG/ML (250MG/2ML),2024,amikacin,3010.0,drug_undetermined,ambiguous_ratio,6.02,low
+ATOVAS 80MG,2018,atorvastatin,3000.0,drug_undetermined,ambiguous_ratio,0.764,low
+EMECIN 25MG,2019,cinnarizine,3000.0,drug_undetermined,ambiguous_ratio,1.538,low
+GIRAN 16MG,2020,candesartan,3000.0,drug_undetermined,ambiguous_ratio,1.693,low
+OFPLEMED 300MG TABLET,2021,vitex negundo l.,3000.0,drug_undetermined,ambiguous_ratio,6.143,low
+CENDALEX 250MG/5ML SUS,2021,cefalexin,3000.0,drug_undetermined,ambiguous_ratio,1.594,low
+ZEBET 80MG,2023,gliclazide,3000.0,drug_undetermined,ambiguous_ratio,1.846,low
+ANIN PLUS,2026,hydrochlorothiazide + losartan,3000.0,drug_undetermined,ambiguous_ratio,1.429,low
+DIANAPRIL-5 5MG,2024,enalapril,2995.0,drug_undetermined,ambiguous_ratio,3.171,low
+APULDON 10MG,2020,domperidone,2991.0,drug_undetermined,ambiguous_ratio,3.332,low
+SAPHIXIME 400 MG,2022,cefixime,2950.0,drug_undetermined,ambiguous_ratio,3.26,low
+BUFENOL 100MG/5ML,2018,ibuprofen,2945.0,drug_undetermined,ambiguous_ratio,1.856,low
+AMOLTEX 2MG/5ML,2026,salbutamol,2940.0,drug_undetermined,ambiguous_ratio,2.487,low
+CENDALEX 100,2026,cefalexin,2925.0,drug_undetermined,no_strength,3.25,low
+KLARITHIX,2017,clarithromycin,2880.0,drug_undetermined,ambiguous_ratio,0.158,low
+METRONIDAZOLE 125MG/5ML,2017,metronidazole,2880.0,drug_undetermined,ambiguous_ratio,2.397,low
+CLONIN,2017,clonidine,2880.0,drug_undetermined,no_strength,2.524,low
+DIANAPRIL-5,2023,enalapril,2880.0,drug_undetermined,ambiguous_ratio,3.812,low
+ROZTIN-20 20MG,2023,rosuvastatin,2880.0,drug_undetermined,ambiguous_ratio,0.628,low
+CORBIPLEX,2026,cyanocobalamin + pyridoxine + thiamine,2880.0,drug_undetermined,no_strength,0.272,low
+BUFENOL 200MG/5ML,2017,ibuprofen,2876.0,drug_undetermined,ambiguous_ratio,0.753,low
+GLYCINORM 80MG TAB,2022,gliclazide,2874.8,drug_undetermined,ambiguous_ratio,2.747,low
+MICROSCOT,2017,mupirocin,2850.0,drug_undetermined,no_strength,3.007,low
+SYLVITE,2017,potassium chloride,2850.0,drug_undetermined,ambiguous_ratio,1.48,low
+BACTROFAR 20MG,2018,mupirocin,2850.0,drug_undetermined,ambiguous_ratio,2.576,low
+CORT 20MG,2018,prednisone,2850.0,drug_undetermined,ambiguous_ratio,82.609,low
+TERMAGEN 500MG TAB,2023,paracetamol,2850.0,drug_undetermined,ambiguous_ratio,3.276,low
+MYMET 500MG,2022,metformin,2832.5,drug_undetermined,ambiguous_ratio,1.337,low
+HISTAMED 1MG/ML,2020,cetirizine,2820.0,drug_undetermined,ambiguous_ratio,1.866,low
+AZISAPH 500 MG,2022,azithromycin,2812.5,drug_undetermined,ambiguous_ratio,7.314,low
+NAXCIL-600 600MG,2023,acetylcysteine,2800.0,drug_undetermined,ambiguous_ratio,0.061,low
+CLODIN 150MCG,2025,clonidine,2800.0,drug_undetermined,ambiguous_ratio,3.055,low
+FLUCYSTEINE 200,2026,acetylcysteine,2800.0,drug_undetermined,no_strength,77.778,low
+ZETIFEN 250MG/5ML SYR,2021,paracetamol,2780.0,drug_undetermined,ambiguous_ratio,2.905,low
+EUROMED MAGNESIUM SULFATE 250MG/ML (25%) 20ML,2023,magnesium sulfate,2750.0,drug_undetermined,ambiguous_ratio,0.786,low
+CARDIZAR 50MG TAB,2026,losartan,2736.0,drug_undetermined,ambiguous_ratio,1.557,low
+DOPALINK 250MG,2018,methyldopa,2730.0,drug_undetermined,ambiguous_ratio,1.834,low
+FEZILIC,2019,ferrous 500 mg + folic acid 1 mg + zinc 41.17 mg,2720.0,drug_undetermined,no_strength,2.159,low
+BP LOW 250MG TAB,2020,methyldopa,2705.0,drug_undetermined,ambiguous_ratio,1.817,low
+STEEROMETZ 5MG,2017,prednisone,2700.0,drug_undetermined,ambiguous_ratio,3.177,low
+NITROFIX SR 30MG TAB,2023,isosorbide,2700.0,drug_undetermined,ambiguous_ratio,1.559,low
+DIACYSTEINE,2026,acetylcysteine,2695.0,drug_undetermined,ambiguous_ratio,1.687,low
+PARA100 100MG/ML,2023,paracetamol,2692.8,drug_undetermined,ambiguous_ratio,0.286,low
+AXMEL 250MG/ML SUSP,2022,amoxicillin,2640.0,drug_undetermined,ambiguous_ratio,3.362,low
+ZETIFEN 100MG,2017,paracetamol,2610.0,drug_undetermined,ambiguous_ratio,1.651,low
+ENERKIDS PLUS,2023,multivitamins,2601.0,drug_undetermined,no_strength,0.534,low
+FEBUNAZ 40MG,2018,febuxostat,2600.0,drug_undetermined,ambiguous_ratio,7.634,low
+ALLUJEN 300MG,2019,allopurinol,2588.0,drug_undetermined,ambiguous_ratio,1.662,low
+LEPIXA 500-500MG,2025,levetiracetam,2587.5,drug_undetermined,ambiguous_ratio,6.655,low
+MECID 500MG CAP,2024,mefenamic acid,2585.0,drug_undetermined,ambiguous_ratio,2.883,low
+BUTADIL 2MG/5ML,2020,salbutamol,2550.0,drug_undetermined,ambiguous_ratio,2.157,low
+PROMETIN,2022,metoprolol,2550.0,drug_undetermined,no_strength,2.602,low
+MYOMIDE,2026,hyoscine-,2520.0,drug_undetermined,ambiguous_ratio,2.372,low
+MYMET 500MG,2021,metformin,2505.0,drug_undetermined,ambiguous_ratio,2.601,low
+PHILCLOX,2017,cloxacillin,2500.0,drug_undetermined,ambiguous_ratio,0.012,low
+GLUCRON 80MG MR,2018,gliclazide,2500.0,drug_undetermined,ambiguous_ratio,1.538,low
+TRANEXT 500MG,2018,tranexamic acid,2500.0,drug_undetermined,ambiguous_ratio,0.797,low
+MYCONIL,2019,nystatin,2500.0,drug_undetermined,ambiguous_ratio,1.812,low
+LEVOCIN 500MG,2019,levofloxacin,2500.0,drug_undetermined,ambiguous_ratio,2.772,low
+HEMOVIT 325MG,2021,ferrous sulfate,2500.0,drug_undetermined,ambiguous_ratio,1.667,low
+OMEFREE,2022,omeprazole,2500.0,drug_undetermined,no_strength,6.827,low
+MULTILEM,2026,multivitamins,2500.0,drug_undetermined,no_strength,0.654,low
+DIUCARE 25MG,2019,hydrochlorothiazide,2444.0,drug_undetermined,ambiguous_ratio,2.437,low
+AMBIMOX 500MG CAP,2024,amoxicillin,2432.0,drug_undetermined,ambiguous_ratio,1.641,low
+CLINDAGOLD 300MG,2019,clindamycin,2400.0,drug_undetermined,ambiguous_ratio,3.18,low
+HYDROGEN PEROXIDE 3% 10VOL (AGUAPER),2024,hydrogen peroxide,2400.0,drug_undetermined,ambiguous_ratio,2.513,low
+RIBER 500MG,2025,paracetamol,2400.0,drug_undetermined,ambiguous_ratio,3.448,low
+EDIXIN 250MG/5ML,2025,cefalexin,2400.0,drug_undetermined,ambiguous_ratio,0.612,low
+VENTACT 1MG/ML (2.5MG/2.5ML),2026,salbutamol,2400.0,drug_undetermined,ambiguous_ratio,2.667,low
+DEXASAN,2026,dexamethasone,2400.0,drug_undetermined,ambiguous_ratio,0.666,low
+SCHEEPRIN 80MG,2018,aspirin,2390.0,drug_undetermined,ambiguous_ratio,1.702,low
+MECID 500MG CAP,2023,mefenamic acid,2380.0,drug_undetermined,ambiguous_ratio,1.689,low
+EXECORE 500MG,2026,cefuroxime,2380.0,drug_undetermined,ambiguous_ratio,8.5,low
+CEFUROXIME,2026,cefuroxime,2380.0,drug_undetermined,ambiguous_ratio,8.5,low
+INFACARE,2026,folic acid,2360.0,drug_undetermined,ambiguous_ratio,2.052,low
+TERMAGEN 500MG TAB,2025,paracetamol,2350.0,drug_undetermined,ambiguous_ratio,3.376,low
+AMLOVIN 10MG,2019,amlodipine,2340.0,drug_undetermined,ambiguous_ratio,7.245,low
+FINOX 500MG,2025,mefenamic acid,2340.0,drug_undetermined,ambiguous_ratio,6.088,low
+PORFEVER 150MG/ML,2023,paracetamol,2335.2,drug_undetermined,ambiguous_ratio,7.909,low
+TERMAGEN 100MG/ML DROPS,2017,paracetamol,2330.4,drug_undetermined,ambiguous_ratio,0.742,low
+ROVASU-20 20MG,2023,rosuvastatin,2318.4,drug_undetermined,ambiguous_ratio,1.263,low
+RESPINAL 250MG/5ML,2020,cefalexin,2280.0,drug_undetermined,ambiguous_ratio,2.424,low
+LIDOPHIL 20MG/ML (2% W/V),2024,lidocaine,2280.0,drug_undetermined,ambiguous_ratio,1.844,low
+ALLECUR 5MG,2021,cetirizine,2250.0,drug_undetermined,ambiguous_ratio,1.55,low
+PHILSTAT 10MG,2018,simvastatin,2240.0,drug_undetermined,ambiguous_ratio,6.866,low
+FEROLEM 150MG,2022,iron,2240.0,drug_undetermined,ambiguous_ratio,1.395,low
+ERGOMET 200MCG/ML,2025,methylergometrine,2218.3,drug_undetermined,ambiguous_ratio,6.636,low
+NAHALGESIC 500MG,2019,paracetamol,2200.0,drug_undetermined,ambiguous_ratio,1.264,low
+AMIPHIL,2026,aminophylline,2196.8,drug_undetermined,ambiguous_ratio,0.528,low
+AGORAM 50MG CAP,2025,tramadol,2192.5,drug_undetermined,ambiguous_ratio,0.713,low
+AMIODEX 50MG/ML (150MG/3ML),2025,amiodarone,2171.25,drug_undetermined,ambiguous_ratio,8.151,low
+FOCID 5MG,2019,folic acid,2147.5,drug_undetermined,ambiguous_ratio,1.556,low
+SCHEEPRIN 80MG,2021,aspirin,2144.0,drug_undetermined,ambiguous_ratio,2.978,low
+FLORVAST 80 - 80MG,2023,atorvastatin,2121.0,drug_undetermined,ambiguous_ratio,2.7,low
+EMECIN 25MG,2020,cinnarizine,2102.1,drug_undetermined,ambiguous_ratio,1.539,low
+VERTEX 25MG,2020,cinnarizine,2100.0,drug_undetermined,ambiguous_ratio,1.538,low
+DULCOLAX,2022,bisacodyl,2100.0,drug_undetermined,no_strength,1.944,low
+CALCIGARD-10,2023,nifedipine,2100.0,drug_undetermined,no_strength,67.742,low
+PROVIT CEE 100MG/5ML,2018,ascorbic acid,2054.96,drug_undetermined,ambiguous_ratio,3.131,low
+ANESTIN 20MG/ML,2022,lidocaine,2020.0,drug_undetermined,ambiguous_ratio,2.971,low
+GOUTSAPH 500MCG,2021,colchicine,2000.0,drug_undetermined,ambiguous_ratio,2.186,low
+AGORAM 50MG,2021,tramadol,2000.0,drug_undetermined,ambiguous_ratio,3.251,low
+CLOPINOVA 75MG,2023,clopidogrel,2000.0,drug_undetermined,ambiguous_ratio,0.399,low
+SPIRODEN 50MG TAB,2025,spironolactone,1999.0,drug_undetermined,ambiguous_ratio,2.221,low
+CALCIUM CARBONATE,2019,calcium carbonate,1995.0,drug_undetermined,no_strength,266.0,low
+PHILVASC 5MG,2019,amlodipine,1980.0,drug_undetermined,ambiguous_ratio,6.633,low
+DIASTATIN 40MG,2020,simvastatin,1963.5,drug_undetermined,ambiguous_ratio,1.699,low
+UNAZEUS 500MG/250MG,2023,ampicillin,1960.0,drug_undetermined,ambiguous_ratio,1.912,low
+DICYCLOVERINE 10MG/5ML SYR GENERIC/LUMAR,2020,dicycloverine,1950.0,drug_undetermined,ambiguous_ratio,2.766,low
+HYCLENS GARGLE (60ML),2025,chlorhexidine,1950.0,drug_undetermined,ambiguous_ratio,1.729,low
+MOXYLOR 250MG/5ML,2023,amoxicillin,1910.0,drug_undetermined,ambiguous_ratio,0.327,low
+MICOR 40MG,2020,telmisartan,1900.0,drug_undetermined,ambiguous_ratio,3.82,low
+AMLOTHIX 5MG,2023,amlodipine,1900.0,drug_undetermined,ambiguous_ratio,7.638,low
+GENTACARE 40MG,2022,gentamicin,1890.0,drug_undetermined,ambiguous_ratio,1.366,low
+FLAGEX 500MG,2021,metronidazole,1887.0,drug_undetermined,ambiguous_ratio,3.321,low
+FERGLOBIN FA 60MG/400MCG CAP,2023,folic acid + iron,1875.0,drug_undetermined,ambiguous_ratio,13.393,low
+ATORSAPH 10MG,2020,atorvastatin,1840.0,drug_undetermined,no_estimate_row,,
+INHIBITA 40MG,2023,omeprazole,1840.0,drug_undetermined,ambiguous_ratio,15.349,low
+TERMAGEN 250MG/5ML,2017,paracetamol,1836.0,drug_undetermined,ambiguous_ratio,2.558,low
+VISTREP 125MG/5ML,2018,amoxicillin,1801.2,drug_undetermined,ambiguous_ratio,1.951,low
+HAEMOREX 500MG,2021,tranexamic acid,1801.0,drug_undetermined,ambiguous_ratio,1.722,low
+INOXIN 250MCG,2018,digoxin,1800.0,drug_undetermined,ambiguous_ratio,3.041,low
+HISTAMED 10MG,2020,cetirizine,1800.0,drug_undetermined,ambiguous_ratio,16.438,low
+EUROGYL 5MG/ML (500MG/100ML),2021,metronidazole,1800.0,drug_undetermined,ambiguous_ratio,3.607,low
+ISOPROPYL ALCOHOL 70% NO LABEL,2023,isopropyl alcohol,1800.0,drug_undetermined,ambiguous_ratio,1.642,low
+BRICALIN 500MCG/ML AMP,2024,terbutaline,1800.0,drug_undetermined,ambiguous_ratio,7.287,low
+POVIDONE IODINE 7.5% 1G (JCHIEME),2023,povidone iodine,1750.0,drug_undetermined,ambiguous_ratio,1.437,low
+OFPLEMED 300MG TABLET,2022,vitex negundo l.,1745.0,drug_undetermined,ambiguous_ratio,3.573,low
+GIRAN-16 16MG,2023,candesartan,1740.0,drug_undetermined,ambiguous_ratio,1.635,low
+STEEROMETZ 5MG,2019,prednisone,1731.75,drug_undetermined,ambiguous_ratio,1.747,low
+AGLIC MR 30MG,2024,gliclazide,1712.0,drug_undetermined,ambiguous_ratio,3.381,low
+OMCARE 40MG,2020,omeprazole,1710.0,drug_undetermined,ambiguous_ratio,13.585,low
+BIOXAL 2MG,2021,salbutamol,1703.0,drug_undetermined,ambiguous_ratio,2.296,low
+MYREFEN 500MG CAP,2024,mefenamic acid,1676.0,drug_undetermined,ambiguous_ratio,2.616,low
+MILGESIC FORTE 500MG TAB,2023,paracetamol,1640.0,drug_undetermined,ambiguous_ratio,1.257,low
+MOXYLOR 250MG/5ML,2025,amoxicillin,1620.0,drug_undetermined,ambiguous_ratio,0.573,low
+AMLOTHIX 5MG,2022,amlodipine,1606.5,drug_undetermined,ambiguous_ratio,1.899,low
+SUSTACHLOR 500MG,2019,chloramphenicol,1600.0,drug_undetermined,ambiguous_ratio,2.07,low
+STERILE WATER FOR INJECTION (EUROMED),2024,calcium gluconate,1600.0,drug_undetermined,no_strength,1.86,low
+VOXOLL,2026,ambroxol,1600.0,drug_undetermined,no_strength,13.289,low
+ISORDIL 5MG TABLET,2025,isosorbide dinitrate,1598.5,drug_undetermined,ambiguous_ratio,8.314,low
+KETORAN 30MG/ML,2022,ketorolac,1590.0,drug_undetermined,ambiguous_ratio,3.824,low
+TURBOLAX 2MG/5ML,2018,salbutamol,1587.0,drug_undetermined,ambiguous_ratio,1.751,low
+HYCLENS 0.12% GARGLE,2018,chlorhexidine,1560.6,drug_undetermined,ambiguous_ratio,0.767,low
+BIOGIC 125MG SUS,2023,paracetamol,1560.0,drug_undetermined,ambiguous_ratio,1.444,low
+DIALOX,2026,cloxacillin,1550.0,drug_undetermined,no_strength,1.722,low
+FLUIFORT-M 250MG SUS,2021,carbocisteine,1540.0,drug_undetermined,ambiguous_ratio,3.259,low
+BROXIL-M 15MG/5ML,2017,ambroxol,1536.0,drug_undetermined,ambiguous_ratio,1.948,low
+BIOGIC 125MG / 5ML,2022,paracetamol,1534.0,drug_undetermined,ambiguous_ratio,0.783,low
+PARASAPH 500MG,2023,paracetamol,1520.0,drug_undetermined,ambiguous_ratio,0.582,low
+BROADMETZ 125MG/5ML,2019,amoxicillin,1518.0,drug_undetermined,ambiguous_ratio,2.923,low
+UNIDOL 50MG/ML,2020,tramadol,1515.0,drug_undetermined,no_estimate_row,,
+ISOPROPYL ALCOHOL 70% NO LABEL,2020,isopropyl alcohol,1500.0,drug_undetermined,ambiguous_ratio,1.368,low
+AMECIRON TABLET,2020,folic acid + iron,1500.0,drug_undetermined,ambiguous_ratio,2.679,low
+APCEE 500MG,2021,ascorbic acid,1500.0,drug_undetermined,ambiguous_ratio,1.796,low
+ACRESIL - 300 300MG,2023,clindamycin,1500.0,drug_undetermined,ambiguous_ratio,0.663,low
+SAPHZINE 10MG,2019,cetirizine,1477.5,drug_undetermined,ambiguous_ratio,2.249,low
+SAPHLOR-50 50MG,2025,losartan,1470.0,drug_undetermined,ambiguous_ratio,2.231,low
+RANZOLE - 20,2022,omeprazole,1467.36,drug_undetermined,ambiguous_ratio,8.16,low
+BIOGESIC 500MG,2023,paracetamol,1450.0,drug_undetermined,ambiguous_ratio,0.208,low
+AXMEL 250MG/ML SUSP,2020,amoxicillin,1445.0,drug_undetermined,ambiguous_ratio,2.923,low
+ALLECUR 10MG TAB,2024,cetirizine,1445.0,drug_undetermined,ambiguous_ratio,1.466,low
+CORT 20MG,2019,prednisone,1430.0,drug_undetermined,ambiguous_ratio,69.082,low
+VENTOMAX 2MG/5ML 60ML SYRUP,2025,salbutamol,1420.0,drug_undetermined,ambiguous_ratio,0.507,low
+VITCEE,2026,ascorbic acid,1410.0,drug_undetermined,ambiguous_ratio,0.734,low
+BUSCOPAN 10MG,2019,hyoscine,1400.0,drug_undetermined,ambiguous_ratio,1.559,low
+IBUFEN 400MG TAB,2023,ibuprofen,1400.0,drug_undetermined,ambiguous_ratio,1.615,low
+GLYCEMET,2026,metformin,1400.0,drug_undetermined,ambiguous_ratio,0.727,low
+AMIODAL 50MG/ML (150MG/3ML),2025,amiodarone,1375.0,drug_undetermined,ambiguous_ratio,2.581,low
+C-ZETT 600MG,2019,acetylcysteine,1365.0,drug_undetermined,ambiguous_ratio,1.495,low
+MUCOMED 25MG,2018,diphenhydramine,1350.0,drug_undetermined,ambiguous_ratio,75.0,low
+THIAXTAN 50MG/12.5MG,2019,hydrochlorothiazide + losartan,1350.0,drug_undetermined,ambiguous_ratio,1.607,low
+KETORIGHT 30MG/ML,2025,ketorolac,1350.0,drug_undetermined,ambiguous_ratio,0.649,low
+REMEF,2026,mefenamic acid,1350.0,drug_undetermined,ambiguous_ratio,0.351,low
+DEHYDROSOL 250ML,2018,oral rehydration salts,1330.0,drug_undetermined,ambiguous_ratio,1.313,low
+METRONIDAZOLE 500MG,2017,metronidazole,1320.0,drug_undetermined,ambiguous_ratio,0.015,low
+RANITEIN 150MG,2020,ranitidine,1320.0,drug_undetermined,ambiguous_ratio,2.673,low
+DEXAT 500MCG,2023,dexamethasone,1300.0,drug_undetermined,ambiguous_ratio,1.585,low
+CALCIGARD,2026,nifedipine,1281.81,drug_undetermined,no_strength,68.915,low
+REGIVASC 10MG,2023,amlodipine,1280.0,drug_undetermined,ambiguous_ratio,0.753,low
+TEMPAID 500MG,2022,paracetamol,1260.0,drug_undetermined,ambiguous_ratio,1.448,low
+DEHYDROSOL,2017,oral rehydration salts,1250.0,drug_undetermined,ambiguous_ratio,0.227,low
+MIROCID 5G,2021,mupirocin,1250.0,drug_undetermined,ambiguous_ratio,2.413,low
+SAPHRIDONE 10MG,2023,domperidone,1250.0,drug_undetermined,ambiguous_ratio,0.418,low
+GOUTSAPH 500MCG TAB,2024,colchicine,1240.0,drug_undetermined,ambiguous_ratio,2.259,low
+REGIVASC 5MG TAB,2024,amlodipine,1230.0,drug_undetermined,ambiguous_ratio,3.532,low
+REGIVASC 10MG TAB,2024,amlodipine,1225.0,drug_undetermined,ambiguous_ratio,1.441,low
+BIOPRIL 25MG,2019,captopril,1200.0,drug_undetermined,ambiguous_ratio,7.317,low
+VISTREP 100MG/ML,2020,amoxicillin,1200.0,drug_undetermined,ambiguous_ratio,6.349,low
+METO 10MG,2022,metoclopramide,1200.0,drug_undetermined,ambiguous_ratio,3.245,low
+RIBER 500 MG TABLET,2023,paracetamol,1200.0,drug_undetermined,ambiguous_ratio,1.379,low
+MUCOMED 25MG TAB,2023,diphenhydramine,1200.0,drug_undetermined,ambiguous_ratio,60.0,low
+CARDIZAR 50MG TAB,2024,losartan,1197.0,drug_undetermined,ambiguous_ratio,1.817,low
+AMLOPURE 10MG,2018,amlodipine,1170.0,drug_undetermined,ambiguous_ratio,2.294,low
+C-ZETT 600MG,2023,acetylcysteine,1152.0,drug_undetermined,ambiguous_ratio,1.262,low
+MYREVIT-C 500MG TAB,2025,ascorbic acid,1150.0,drug_undetermined,ambiguous_ratio,1.928,low
+PROLOL 50MG TAB,2024,metoprolol,1145.0,drug_undetermined,ambiguous_ratio,77.891,low
+RESPINAL 250MG/5ML,2021,cefalexin,1140.0,drug_undetermined,ambiguous_ratio,2.424,low
+MUPIROCIN,2026,mupirocin,1120.0,drug_undetermined,no_strength,1.477,low
+AMINOSOL 25MG/ML (250MG/10ML) 10ML,2026,aminophylline,1098.4,drug_undetermined,ambiguous_ratio,0.528,low
+VISTREP 250MG/5ML,2017,amoxicillin,1080.0,drug_undetermined,ambiguous_ratio,1.91,low
+ULTREINAC 600MG,2021,acetylcysteine,1080.0,drug_undetermined,ambiguous_ratio,1.577,low
+RAMTREX,2023,dexamethasone + tobramycin,1077.5,drug_undetermined,no_strength,0.743,low
+PREDNISAPH 5MG TAB,2019,prednisone,1060.0,drug_undetermined,ambiguous_ratio,1.497,low
+DOPAN 200MG/5ML,2023,dopamine,1050.0,drug_undetermined,ambiguous_ratio,1.646,low
+FUSEDEX 40MG TAB,2025,furosemide,1047.75,drug_undetermined,ambiguous_ratio,240.862,low
+MYREVIT-C 500MG TAB,2024,ascorbic acid,1045.0,drug_undetermined,ambiguous_ratio,1.752,low
+BIOGESIC 500MG,2022,paracetamol,1040.0,drug_undetermined,ambiguous_ratio,0.046,low
+FLAGEX,2026,metronidazole,1037.5,drug_undetermined,ambiguous_ratio,1.461,low
+ROZATIN-10 10MG,2024,rosuvastatin,1032.5,drug_undetermined,ambiguous_ratio,3.177,low
+KETOPANE 30MG/ML,2023,ketorolac,1032.0,drug_undetermined,ambiguous_ratio,0.62,low
+ACCEDOME 1MG/ML,2021,domperidone,1029.0,drug_undetermined,ambiguous_ratio,2.45,low
+FUROSEMIDE 20MG TAB GENERIC/DRUGMAKERS,2019,furosemide,1024.0,drug_undetermined,ambiguous_ratio,465.455,low
+RESPINAL 250MG/5ML,2017,cefalexin,1020.0,drug_undetermined,ambiguous_ratio,2.168,low
+ENERZINC,2018,zinc,1020.0,drug_undetermined,no_strength,1.828,low
+ENERZINC DROPS,2018,zinc,1020.0,drug_undetermined,no_strength,1.828,low
+NERVITA 100MG/5MG/50MCG,2019,cyanocobalamin + pyridoxine + thiamine,1000.0,drug_undetermined,ambiguous_ratio,7.105,low
+SALMOGEN 500MG,2021,chloramphenicol,1000.0,drug_undetermined,ambiguous_ratio,0.647,low
+EXEL 100MG,2023,cefalexin,1000.0,drug_undetermined,ambiguous_ratio,12.499,low
+CENDALEX 125MG/5ML SUS,2022,cefalexin,980.0,drug_undetermined,ambiguous_ratio,0.456,low
+MOTIREX 2MG,2020,loperamide,975.0,drug_undetermined,ambiguous_ratio,15.726,low
+EXEL 100MG,2019,cefalexin,952.3,drug_undetermined,ambiguous_ratio,1.984,low
+DERPSON,2017,prednisone,950.0,drug_undetermined,ambiguous_ratio,0.013,low
+NITROFIX SR 30MG TAB,2025,isosorbide,925.0,drug_undetermined,ambiguous_ratio,1.603,low
+COUXIN 30MG,2019,ambroxol,900.0,drug_undetermined,ambiguous_ratio,0.114,low
+BIOGIC 125MG,2019,paracetamol,900.0,drug_undetermined,ambiguous_ratio,0.556,low
+MUCOSOLVAN 30MG,2019,ambroxol,900.0,drug_undetermined,ambiguous_ratio,0.046,low
+PHILPRIN,2026,aspirin,900.0,drug_undetermined,ambiguous_ratio,2.0,low
+"AMPICILLIN (AS SODIUM SALT) 1G VIAL (IM, IV)",2026,ampicillin,887.4,drug_undetermined,ambiguous_ratio,0.233,low
+SCHEEPRIN,2017,aspirin,880.0,drug_undetermined,ambiguous_ratio,0.024,low
+ZEBET 80MG,2025,gliclazide,880.0,drug_undetermined,ambiguous_ratio,1.354,low
+CALMSAPH 200MG/100MG,2019,aluminum hydroxide + magnesium hydroxide,820.34,drug_undetermined,ambiguous_ratio,3.221,low
+MUCOMED,2026,diphenhydramine,812.5,drug_undetermined,ambiguous_ratio,81.25,low
+URISOL 100MG TAB,2024,allopurinol,810.0,drug_undetermined,ambiguous_ratio,0.675,low
+MULTIVITA,2026,multivitamins,806.0,drug_undetermined,no_strength,1.407,low
+VEXIL 2MG,2019,loperamide,800.0,drug_undetermined,ambiguous_ratio,0.645,low
+CONTRACID 150MG,2020,ranitidine,800.0,drug_undetermined,ambiguous_ratio,0.032,low
+TEMPRA FORTE,2023,paracetamol,800.0,drug_undetermined,no_strength,0.506,low
+FEDEMOL,2026,paracetamol,800.0,drug_undetermined,ambiguous_ratio,1.337,low
+MOXYLOR 100MG/ML 10ML,2025,amoxicillin,797.0,drug_undetermined,ambiguous_ratio,1.488,low
+BROADMETZ 125MG/5ML,2017,amoxicillin,790.0,drug_undetermined,ambiguous_ratio,2.738,low
+HYDROGEN PEROXIDE (RHEA),2026,hydrogen peroxide,788.72,drug_undetermined,ambiguous_ratio,2.477,low
+ROSEMIDE 10MG/ML (20MG/2ML) 2ML,2023,furosemide,780.0,drug_undetermined,ambiguous_ratio,1.519,low
+FINOX,2026,mefenamic acid,780.0,drug_undetermined,ambiguous_ratio,0.061,low
+MEDALEM SYRUP,2022,aluminum hydroxide + magnesium hydroxide,770.0,drug_undetermined,no_strength,1.453,low
+MILGESIC FORTE 500MG TAB,2024,paracetamol,770.0,drug_undetermined,ambiguous_ratio,1.264,low
+ALBROXOL 30MG,2017,ambroxol,768.0,drug_undetermined,ambiguous_ratio,0.195,low
+CLOPEGEN 75MG,2025,clopidogrel,765.0,drug_undetermined,ambiguous_ratio,0.764,low
+LERIF 2.5MG/ML,2019,cetirizine,760.0,drug_undetermined,ambiguous_ratio,0.535,low
+MEFENAMIC ACID 500MG - RITEMED,2019,mefenamic acid,760.0,drug_undetermined,ambiguous_ratio,0.148,low
+MEFENAMIC ACID 500MG - RITEMED,2020,mefenamic acid,760.0,drug_undetermined,ambiguous_ratio,0.148,low
+OPTRYL 5MG/G (0.5%) 5G,2023,erythromycin,755.1,drug_undetermined,ambiguous_ratio,0.222,low
+CLOPIDA 75MG,2018,clopidogrel,750.0,drug_undetermined,ambiguous_ratio,2.246,low
+INFACARE 5MG CAP,2025,folic acid,750.0,drug_undetermined,ambiguous_ratio,0.652,low
+FUSEDEX 20MG TAB,2025,furosemide,747.75,drug_undetermined,ambiguous_ratio,226.591,low
+LODIPEX 5MG TAB,2018,amlodipine,743.5,drug_undetermined,ambiguous_ratio,7.472,low
+GABAPENTIN,2026,gabapentin,735.0,drug_undetermined,no_strength,67.742,low
+FLUCYSTEINE 600MG,2020,acetylcysteine,720.0,drug_undetermined,ambiguous_ratio,0.789,low
+CARVIDOL 6.25MG,2022,carvedilol,720.0,drug_undetermined,ambiguous_ratio,2.286,low
+SYSTOCOR 5MG,2023,prednisone,720.0,drug_undetermined,ambiguous_ratio,1.271,low
+HYPERSTOP,2023,captopril,720.0,drug_undetermined,ambiguous_ratio,1.463,low
+DIALOX 250MG/5ML,2020,cloxacillin,700.0,drug_undetermined,ambiguous_ratio,1.778,low
+BROADMETZ 100MG/ML,2020,amoxicillin,688.7,drug_undetermined,ambiguous_ratio,3.832,low
+HARBIPEN 5M,2017,benzylpenicillin,688.0,drug_undetermined,no_strength,2.372,low
+HYCLENS SKIN CLEANSER,2019,chlorhexidine,680.4,drug_undetermined,no_strength,1.745,low
+CEFALEXIN 500MG,2019,cefalexin,680.0,drug_undetermined,ambiguous_ratio,0.07,low
+DOLSAPH 325MG/37.5MG TAB,2023,paracetamol + tramadol,680.0,drug_undetermined,ambiguous_ratio,0.302,low
+KATHREX,2026,cotrimoxazole,680.0,drug_undetermined,no_strength,1.657,low
+TELSITAN-40 40MG,2025,telmisartan,675.0,drug_undetermined,ambiguous_ratio,1.357,low
+CONTRACID 150MG,2022,ranitidine,659.0,drug_undetermined,ambiguous_ratio,2.669,low
+PROLOL 50MG TAB,2023,metoprolol,650.0,drug_undetermined,ambiguous_ratio,61.905,low
+DIACIEL 10MG,2023,dicycloverine,645.0,drug_undetermined,ambiguous_ratio,0.458,low
+OBYDOSE,2018,iron + multivitamins,630.0,drug_undetermined,no_strength,62.004,low
+HYPERSTOP 25MG TAB,2025,captopril,630.0,drug_undetermined,ambiguous_ratio,0.768,low
+SUCROL-500 500MG,2025,metformin,625.0,drug_undetermined,ambiguous_ratio,0.649,low
+BROXIL-M 15MG/5ML,2024,ambroxol,620.0,drug_undetermined,ambiguous_ratio,1.887,low
+MYREVIT-B,2019,cyanocobalamin + pyridoxine + thiamine,615.0,drug_undetermined,no_strength,1.672,low
+MILGESIC FORTE 500MG,2023,paracetamol,610.0,drug_undetermined,ambiguous_ratio,1.402,low
+DIUCARE 25MG,2020,hydrochlorothiazide,606.0,drug_undetermined,ambiguous_ratio,1.813,low
+COLCHICINE 500MCG,2018,colchicine,600.0,drug_undetermined,ambiguous_ratio,1.639,low
+SAPHLOR PLUS-62.5 50MG/12.5MG,2023,hydrochlorothiazide + losartan,600.0,drug_undetermined,ambiguous_ratio,0.714,low
+GLUCRON 80MG MR,2019,gliclazide,594.0,drug_undetermined,ambiguous_ratio,0.457,low
+RAPCENATE,2026,calcium carbonate,594.0,drug_undetermined,no_strength,79.2,low
+KODOXY 100MG,2025,doxycycline,590.0,drug_undetermined,ambiguous_ratio,1.475,low
+LOSARTAN,2026,losartan,588.0,drug_undetermined,no_strength,1.97,low
+ATORSAPH - 10MG,2023,atorvastatin,580.0,drug_undetermined,ambiguous_ratio,3.378,low
+AMBIMOX 500MG,2019,amoxicillin,562.5,drug_undetermined,ambiguous_ratio,0.759,low
+MONPHEVIN 500 MG,2021,erythromycin,560.0,drug_undetermined,ambiguous_ratio,6.364,low
+AMLOTEC 5MG,2019,amlodipine,558.0,drug_undetermined,ambiguous_ratio,0.66,low
+OFPLEMED 300MG/5ML,2024,vitex negundo l.,555.0,drug_undetermined,ambiguous_ratio,1.632,low
+RANICLAV 625MG,2024,co-amoxiclav,552.0,drug_undetermined,ambiguous_ratio,0.412,low
+VELON,2026,carvedilol,532.0,drug_undetermined,ambiguous_ratio,0.025,low
+VITAIR 10MG,2019,montelukast,526.5,drug_undetermined,ambiguous_ratio,6.665,low
+DIUCARE 25MG,2018,hydrochlorothiazide,508.5,drug_undetermined,ambiguous_ratio,2.535,low
+CALCIGARD 10MG,2021,nifedipine,501.0,drug_undetermined,ambiguous_ratio,1.355,low
+PARA250 250MG/5ML,2024,paracetamol,500.5,drug_undetermined,ambiguous_ratio,0.761,low
+FLUIFORT-M 100MG/5ML,2018,carbocisteine,496.3,drug_undetermined,ambiguous_ratio,0.524,low
+FENOGEN 200MG,2022,fenofibrate,495.0,drug_undetermined,ambiguous_ratio,0.554,low
+FEROLEM 75MG,2020,iron,490.0,drug_undetermined,ambiguous_ratio,1.255,low
+FEROLEM 150MG,2021,iron,490.0,drug_undetermined,ambiguous_ratio,1.831,low
+ENERZINC DROPS,2020,zinc,480.0,drug_undetermined,no_strength,1.72,low
+DIACEF 100MG/ML,2023,cefalexin,480.0,drug_undetermined,ambiguous_ratio,0.238,low
+RIBER 500 MG TABLET,2021,paracetamol,478.8,drug_undetermined,ambiguous_ratio,2.752,low
+BROADMETZ 125MG/5ML SUS,2021,amoxicillin,474.0,drug_undetermined,ambiguous_ratio,2.738,low
+AMBICAL 500MG TAB,2024,calcium,470.0,drug_undetermined,ambiguous_ratio,2.35,low
+ACRESIL 150MG,2023,clindamycin,450.0,drug_undetermined,ambiguous_ratio,0.3,low
+ACIFOX,2019,cefoxitin,447.0,drug_undetermined,ambiguous_ratio,6.838,low
+BROXIL-M 15MG/5ML,2020,ambroxol,432.0,drug_undetermined,ambiguous_ratio,0.548,low
+CLONIN 75MCG,2019,clonidine,430.5,drug_undetermined,ambiguous_ratio,0.594,low
+SORBANCE -5 5MG,2023,isosorbide dinitrate,420.0,drug_undetermined,ambiguous_ratio,0.655,low
+EDECAR 10MG/ML 2ML,2023,furosemide,420.0,drug_undetermined,ambiguous_ratio,1.636,low
+OMEBLOC-20 20MG,2019,omeprazole,419.92,drug_undetermined,ambiguous_ratio,0.528,low
+TURBOLAX 2MG/5ML,2017,salbutamol,414.0,drug_undetermined,ambiguous_ratio,1.751,low
+DOLSAPH 325MG/37.5MG,2019,paracetamol + tramadol,412.5,drug_undetermined,ambiguous_ratio,0.367,low
+GENTACARE 3MG/ML EYE DROPS,2023,gentamicin,408.0,drug_undetermined,ambiguous_ratio,2.147,low
+AMLOPURE 10MG,2019,amlodipine,405.0,drug_undetermined,ambiguous_ratio,0.794,low
+MIXCLAV 250MG,2022,co-amoxiclav,390.0,drug_undetermined,ambiguous_ratio,0.454,low
+EUROZINE 20MG/ML,2019,hyoscine-,384.0,drug_undetermined,ambiguous_ratio,2.71,low
+ANALMIN 250MG,2019,mefenamic acid,382.5,drug_undetermined,ambiguous_ratio,6.711,low
+MYREVIT-B,2018,cyanocobalamin + pyridoxine + thiamine,369.0,drug_undetermined,no_strength,1.672,low
+PROVIT CEE 100MG/5ML,2019,ascorbic acid,367.2,drug_undetermined,ambiguous_ratio,1.585,low
+MYREFEN 500MG CAP,2023,mefenamic acid,352.0,drug_undetermined,ambiguous_ratio,1.374,low
+HYOSWELL 100MG,2023,hyoscine,350.0,drug_undetermined,ambiguous_ratio,129.63,low
+ZYLTAN 50MG,2026,losartan,348.6,drug_undetermined,ambiguous_ratio,1.587,low
+SPAMOX,2026,amoxicillin,337.5,drug_undetermined,no_strength,3.835,low
+BETTER C 500MG,2025,ascorbic acid,325.0,drug_undetermined,ambiguous_ratio,0.545,low
+FED-CEE 500MG,2025,ascorbic acid,325.0,drug_undetermined,ambiguous_ratio,0.545,low
+CLOPIDOGREL,2026,clopidogrel,320.0,drug_undetermined,no_strength,15.873,low
+MULTILEM,2018,multivitamins,315.0,drug_undetermined,no_strength,0.275,low
+MULTILEM CAP,2018,multivitamins,315.0,drug_undetermined,no_strength,0.275,low
+VERTEX 25MG,2021,cinnarizine,300.0,drug_undetermined,ambiguous_ratio,1.538,low
+MYCLOSIL 10MG,2025,metoclopramide,295.0,drug_undetermined,ambiguous_ratio,0.798,low
+MOXYLOR 125MG/5ML,2019,amoxicillin,294.0,drug_undetermined,ambiguous_ratio,0.728,low
+SITIVAST-40,2026,atorvastatin,283.5,drug_undetermined,ambiguous_ratio,0.63,low
+SORBANCE-10 10MG,2023,isosorbide dinitrate,280.0,drug_undetermined,ambiguous_ratio,2.258,low
+BIOGESIC 500MG,2019,paracetamol,275.0,drug_undetermined,ambiguous_ratio,0.126,low
+BIOGESIC 500MG,2020,paracetamol,275.0,drug_undetermined,ambiguous_ratio,0.126,low
+MUCOMED 25MG,2023,diphenhydramine,272.0,drug_undetermined,ambiguous_ratio,68.0,low
+DIUCARE 25MG TAB,2024,hydrochlorothiazide,264.3,drug_undetermined,ambiguous_ratio,3.953,low
+ZITHROBBAS,2019,azithromycin,260.0,drug_undetermined,ambiguous_ratio,0.693,low
+ANALMIN 500MG,2019,mefenamic acid,256.0,drug_undetermined,ambiguous_ratio,0.1,low
+DERPSON 5MG,2021,prednisone,250.0,drug_undetermined,ambiguous_ratio,1.765,low
+PRESONE 10MG,2022,prednisone,250.0,drug_undetermined,ambiguous_ratio,13.025,low
+HARVIMIDE 2MG,2019,loperamide,231.0,drug_undetermined,ambiguous_ratio,3.726,low
+SHELOGEL 200MG/100MG,2025,aluminum hydroxide + magnesium hydroxide,230.0,drug_undetermined,ambiguous_ratio,2.059,low
+AMLOVIN 10MG,2018,amlodipine,225.0,drug_undetermined,ambiguous_ratio,1.324,low
+PROLOL 100MG,2019,metoprolol,225.0,drug_undetermined,ambiguous_ratio,12.857,low
+VEXIL 2MG,2020,loperamide,225.0,drug_undetermined,ambiguous_ratio,7.258,low
+OB-DILAN 10MG,2019,isoxsuprine,220.0,drug_undetermined,ambiguous_ratio,0.328,low
+HYPERSTOP 25MG,2023,captopril,220.0,drug_undetermined,ambiguous_ratio,1.341,low
+FLOXA 200MG,2021,ofloxacin,215.63,drug_undetermined,ambiguous_ratio,0.274,low
+TOVIT 60ML,2025,multivitamins,211.3,drug_undetermined,ambiguous_ratio,0.313,low
+ASCORB,2017,ascorbic acid,210.0,drug_undetermined,no_strength,0.778,low
+DATAB 2MG CAP,2025,loperamide,210.0,drug_undetermined,ambiguous_ratio,1.355,low
+MEDIZOLE,2026,metronidazole,206.0,drug_undetermined,ambiguous_ratio,0.029,low
+SCHEEPRIN-80 80MG,2018,aspirin,200.0,drug_undetermined,ambiguous_ratio,2.222,low
+AMBIVIT K,2022,phytomenadione,200.0,drug_undetermined,no_strength,2.632,low
+VEXIL 2MG,2023,loperamide,190.0,drug_undetermined,ambiguous_ratio,12.258,low
+MOXYLOR 100MG/ML 10ML,2024,amoxicillin,190.0,drug_undetermined,ambiguous_ratio,2.413,low
+CAPTOBES 25MG TAB,2025,captopril,189.0,drug_undetermined,ambiguous_ratio,0.768,low
+XYPHEN 10MG,2019,chlorpheniramine,180.0,drug_undetermined,ambiguous_ratio,2.25,low
+SALMOGEN 125MG/5ML,2021,chloramphenicol,180.0,drug_undetermined,ambiguous_ratio,0.502,low
+DERPSON 5MG,2023,prednisone,180.0,drug_undetermined,ambiguous_ratio,1.271,low
+VELON 6.25MG,2024,carvedilol,175.0,drug_undetermined,ambiguous_ratio,1.667,low
+AMBIMOX 500MG,2022,amoxicillin,170.0,drug_undetermined,ambiguous_ratio,0.688,low
+DARYL 125MG/5ML,2022,metronidazole,168.0,drug_undetermined,ambiguous_ratio,0.719,low
+AMBIMOX 500MG,2018,amoxicillin,165.0,drug_undetermined,ambiguous_ratio,0.668,low
+PARASAPH 500MG,2018,paracetamol,162.0,drug_undetermined,ambiguous_ratio,0.621,low
+BYERRHEA 2MG,2019,loperamide,162.0,drug_undetermined,ambiguous_ratio,2.613,low
+ALLECUR 10MG TAB,2023,cetirizine,140.0,drug_undetermined,ambiguous_ratio,0.639,low
+LORAREX 10MG,2022,loratadine,135.0,drug_undetermined,ambiguous_ratio,0.614,low
+AMOLTEX 2MG,2018,salbutamol,127.5,drug_undetermined,ambiguous_ratio,1.375,low
+RIBER,2026,paracetamol,108.0,drug_undetermined,ambiguous_ratio,0.012,low
+ZETIFEN 125MG/5ML SYR,2022,paracetamol,105.0,drug_undetermined,ambiguous_ratio,2.625,low
+FUROSE 10MG/ML,2021,furosemide,100.0,drug_undetermined,ambiguous_ratio,11.685,low
+DICYRINE 10MG,2023,dicycloverine,96.0,drug_undetermined,ambiguous_ratio,1.362,low
+TEMPRA FORTE,2019,paracetamol,90.0,drug_undetermined,no_strength,0.38,low
+ASCORSAPH-ZEE,2022,ascorbic acid + zinc,80.0,drug_undetermined,ambiguous_ratio,0.535,low
+JOHNVASC 5MG,2020,amlodipine,39.0,drug_undetermined,ambiguous_ratio,0.733,low
+LODIPEX 5MG TAB,2019,amlodipine,37.5,drug_undetermined,ambiguous_ratio,0.754,low
+ALGICAP 500MG CAP,2020,mefenamic acid,35.0,drug_undetermined,ambiguous_ratio,2.732,low
+NICTRAM 50MG/ML,2019,tramadol,34.5,drug_undetermined,ambiguous_ratio,1.288,low
+ZYMAX 500MG,2019,azithromycin,27.0,drug_undetermined,ambiguous_ratio,2.128,low
+ORNEXIN 325MG/10MG/5MG,2020,dextromethophan hydrobromide + paracetamol + phenylephrine,0.0,drug_undetermined,no_estimate_row,,
+LAXAVIS 5MG TAB,2025,bisacodyl,0.0,drug_undetermined,no_estimate_row,,
+JOHNVASC 5MG,2022,amlodipine,-58.8,drug_undetermined,no_estimate_row,,
+AMCETAM 150MG/2ML,2020,paracetamol,-60.0,drug_undetermined,no_estimate_row,,
+DOXAIR 400MG,2019,doxofylline,-84.0,drug_undetermined,no_estimate_row,,
+PYRAZUER 500MG,2020,pyrazinamide,-107.0,drug_undetermined,no_estimate_row,,
+FORTIPLEX,2020,vitamin b-complex,-115.5,drug_undetermined,no_estimate_row,,
+CEVIT 500MG,2020,ascorbic acid,-117.0,drug_undetermined,no_estimate_row,,
+NAHALGESIC 500MG,2020,paracetamol,-132.0,drug_undetermined,no_estimate_row,,
+RAPICLAV 625MG,2020,co-amoxiclav,-151.04,drug_undetermined,no_estimate_row,,
+PROPHALAN,2020,dextromethorphan hydrobromide + paracetamol + phenylephrine,-170.0,drug_undetermined,no_estimate_row,,
+XELOR 125MG/5ML SUS,2020,cefaclor,-175.0,drug_undetermined,no_estimate_row,,
+SAPHZINE 10MG,2020,cetirizine,-248.25,drug_undetermined,no_estimate_row,,
+BRISOFER 250MG,2020,iron,-375.0,drug_undetermined,no_estimate_row,,
+ACLAV 1.2G,2020,co-amoxiclav,-420.0,drug_undetermined,no_estimate_row,,
+PRELAX 5MG,2020,bisacodyl,-480.0,drug_undetermined,no_estimate_row,,
+AMPICELO 500MG,2020,ampicillin,-520.0,drug_undetermined,no_estimate_row,,
+RABAPHEN 50MG/ML,2023,diphenhydramine,-600.0,drug_undetermined,no_estimate_row,,
+COUXIN 30MG,2020,ambroxol,-602.5,drug_undetermined,no_estimate_row,,
+FLUIFORT-M 100MG/5ML,2020,carbocisteine,-736.0,drug_undetermined,no_estimate_row,,
+RENIMAX 200MG/ML,2020,mannitol,-800.0,drug_undetermined,no_estimate_row,,
+KARVIDOL 25MG,2020,carvedilol,-900.0,drug_undetermined,no_estimate_row,,
+VONWELT CEFALEXIN 500MG,2020,cefalexin,-900.0,drug_undetermined,no_estimate_row,,
+BIOPHEN 1M,2020,benzylpenicillin,-924.55,drug_undetermined,no_estimate_row,,
+ABDOPEN,2020,domperidone,-1000.0,drug_undetermined,no_estimate_row,,
+INTRAPLEM 100MG/5ML,2022,carbocisteine,-1100.0,drug_undetermined,no_estimate_row,,
+BIOPRIL 25MG,2020,captopril,-1140.0,drug_undetermined,no_estimate_row,,
+LOZAK 100MG TAB,2020,losartan,-1156.0,drug_undetermined,no_estimate_row,,
+CAPSUGEN FORTE,2020,cyanocobalamin + pyridoxine + thiamine,-1200.0,drug_undetermined,no_estimate_row,,
+BROADMETZ 125MG/5ML,2020,amoxicillin,-1410.0,drug_undetermined,no_estimate_row,,
+KLARITHIX 500MG TAB,2020,clarithromycin,-1428.0,drug_undetermined,no_estimate_row,,
+CEFZIME 750MG,2020,cefuroxime,-1500.0,drug_undetermined,no_estimate_row,,
+CEEPRAZOL 20MG,2020,omeprazole,-1560.0,drug_undetermined,no_estimate_row,,
+EUROMET,2020,metronidazole,-1687.5,drug_undetermined,no_estimate_row,,
+LANTIDIN 50MG,2020,phenytoin,-1800.0,drug_undetermined,no_estimate_row,,
+ZETIFEN 125MG/5ML SYR,2020,paracetamol,-1806.0,drug_undetermined,no_estimate_row,,
+AZECLO 100MG,2019,aceclofenac,-1900.0,drug_undetermined,no_estimate_row,,
+MIASYN,2023,ampicillin + sulbactam,-2250.0,drug_undetermined,no_estimate_row,,
+PRIMENOFAST 200MG,2020,fenofibrate,-2352.0,drug_undetermined,no_estimate_row,,
+LEVOCIN 500MG,2020,levofloxacin,-2500.0,drug_undetermined,no_estimate_row,,
+HISTAMED 1MG/ML ORAL SOLUTION,2021,cetirizine,-2560.0,drug_undetermined,no_estimate_row,,
+EUROXIME 250MG/5ML,2020,cefuroxime,-3080.0,drug_undetermined,no_estimate_row,,
+EPIBBAS,2020,epinephrine,-3160.0,drug_undetermined,no_estimate_row,,
+BERCEF 50MG/ML DROPS,2021,cefaclor,-3375.0,drug_undetermined,no_estimate_row,,
+SPASMOSON 10MG,2020,hyoscine n butyl,-4080.0,drug_undetermined,no_estimate_row,,
+GENTACARE 40MG,2023,gentamicin,-4440.0,drug_undetermined,no_estimate_row,,
+MONILIASOL 125MG/5ML,2021,metronidazole,-4710.5,drug_undetermined,no_estimate_row,,
+CLOMEP 75MG TAB,2020,clopidogrel,-5973.0,drug_undetermined,no_estimate_row,,
+FLUIMUCIL 100MG,2020,acetylcysteine,-6000.0,drug_undetermined,no_estimate_row,,
+EUROMYCIN 150MG/ML,2023,clindamycin,-7600.0,drug_undetermined,no_estimate_row,,
+GAVIXONE 1G WITH DILUENT,2020,ceftriaxone,-9000.0,drug_undetermined,no_estimate_row,,
+DIXIN 250MCG,2020,digoxin,-11401.0,drug_undetermined,no_estimate_row,,
+CEFOLAN 1G,2020,cefotaxime,-13200.0,drug_undetermined,no_estimate_row,,
+NERVAPLEX 500MG,2020,paracetamol + vitamin b1 + vitamin b12 + vitamin b6,-29459.0,drug_undetermined,no_estimate_row,,
+RUCEF 500MG,2024,cefuroxime,-35800.0,drug_undetermined,no_estimate_row,,
+ACIPRO 2MG,2020,ciprofloxacin,-38240.0,drug_undetermined,no_estimate_row,,
+ONZET 2MG,2020,ondansetron,-189000.0,drug_undetermined,no_estimate_row,,

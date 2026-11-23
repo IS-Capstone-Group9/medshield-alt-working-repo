@@ -9,7 +9,7 @@ import * as markup from '../services/api/dashboard-markup'
 
 const release = { dataset_id: 'diagnostic-fixture', fact_delta_version: 17, policy_version: 'fixture-policy' }
 const ledgerRelease = { ...release, publication_status: 'candidate', financial_scope: { id: 'itemized' } }
-const sources = ['dashboard-enhancements', 'diagnostics.service', 'diagnostic-panel', 'sales.service', 'sales-view-helpers', 'sales-page-helpers', 'dashboard-interactions', 'dashboard-enhancement-listeners', 'stl-panel', 'stl-view-model', 'weather-provider-helpers', 'analytical-scope-csv', 'dashboard-loading', 'financial-scope', 'sales-scope-control', 'source-recheck', 'dashboard-help', 'analytics-reading-guide']
+const sources = ['dashboard-enhancements', 'diagnostics.service', 'diagnostic-panel', 'sales.service', 'sales-view-helpers', 'sales-page-helpers', 'dashboard-interactions', 'dashboard-enhancement-listeners', 'dashboard-navigation', 'stl-panel', 'stl-view-model', 'weather-provider-helpers', 'analytical-scope-csv', 'dashboard-loading', 'financial-scope', 'sales-scope-control', 'source-recheck', 'dashboard-help', 'analytics-reading-guide']
 const runtimeErrors = new WeakMap<Page, string[]>()
 
 async function scopeRequests(page: Page, endpoint = '/api/sales/diagnostics') {

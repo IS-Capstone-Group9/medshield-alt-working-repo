@@ -1,4 +1,5 @@
-export type FinancialScope = 'itemized' | 'contracts' | 'combined_unreconciled'
+/** Decision 026: contracts are excluded; itemized is the only scope. */
+export type FinancialScope = 'itemized'
 let selected:FinancialScope='itemized'
 let revision=0
 export function financialScopeSelection() {return {scope:selected,revision}}

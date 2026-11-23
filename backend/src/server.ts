@@ -5,7 +5,6 @@ import {authorizeFinancialScope, withFinancialScope, FinancialScopeError} from '
 import { catalogProducts, parseCatalogCategory, CatalogInputError } from './catalogContract'
 import { invalidScalarQueryKey } from './monthlyQuery'
 import { itemizedPreviewRouter } from './itemizedPreviewRoutes'
-import { contractReviewRouter } from './contractReviewRoutes'
 import { SalesDiagnosticInputError } from './salesDiagnostics'
 import { readSo1Diagnostics, So1InputError } from './so1Diagnostics'
 import { readPredictiveRelease, PredictiveInputError } from './predictiveRelease'
@@ -584,7 +583,7 @@ app.get('/api/financial/dashboard', requireAuth, async (req:Request,res:Response
     })
     return res.json(result)
   } catch(error) {
-    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
+    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:error.status===410?error.code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
     return databricksDashboardFailure(res,error)
   }
 })
@@ -703,14 +702,13 @@ app.use('/api/sales/ingestions', salesIngestionRouter(requireAuth, requireRole([
   ip_address: '', user_agent: '', created_at: new Date().toISOString(),
 })))
 app.use('/api/sales/itemized-preview', itemizedPreviewRouter(requireAuth, requireRole(['analyst'])))
-app.use('/api/sales/contract-review', contractReviewRouter(requireAuth, requireRole(['analyst'])))
 
 app.get('/api/sales/status', requireAuth, async (req: Request, res: Response) => {
   try {
     const scope=authorizeFinancialScope(req.query.financial_scope,(req as AuthenticatedRequest).user?.role)
     return res.json(await withFinancialScope(scope,()=>getDatabricksSalesStatus()))
   } catch (error) {
-    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:"FINANCIAL_SCOPE_UNAVAILABLE",error:error.message})
+    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:error.status===410?error.code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
     return databricksDashboardFailure(res, error)
   }
 })
@@ -1111,7 +1109,7 @@ app.get('/api/sales/transactions', requireAuth, async (req: Request, res: Respon
       qualityStatus: typeof req.query.quality_status === 'string' ? req.query.quality_status : undefined,
     })))
   } catch (error) {
-    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:"FINANCIAL_SCOPE_UNAVAILABLE",error:error.message})
+    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:error.status===410?error.code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
     return databricksDashboardFailure(res, error)
   }
 })
@@ -1126,7 +1124,7 @@ app.get('/api/sales/summary', requireAuth, async (req: Request, res: Response) =
       qualityStatus: typeof req.query.quality_status === 'string' ? req.query.quality_status : undefined,
     })))
   } catch (error) {
-    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:"FINANCIAL_SCOPE_UNAVAILABLE",error:error.message})
+    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:error.status===410?error.code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
     return databricksDashboardFailure(res, error)
   }
 })
@@ -1143,7 +1141,7 @@ app.get('/api/sales/financial-export', requireAuth, async (req:Request,res:Respo
     return res.set('Cache-Control','no-store').set('Content-Type','text/csv; charset=utf-8')
       .set('Content-Disposition',`attachment; filename="${file.filename}"`).send(file.csv)
   } catch(error) {
-    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
+    if(error instanceof FinancialScopeError) return res.status(error.status).json({code:error.status===410?error.code:'FINANCIAL_SCOPE_UNAVAILABLE',error:error.message})
     return databricksDashboardFailure(res,error)
   }
 })

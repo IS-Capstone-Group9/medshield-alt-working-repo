@@ -212,10 +212,7 @@ export function installDashboardEnhancements(
       const applied = await refreshDashboardFromGateway()
       if(applied === false || !financialSelectionIsCurrent(selection)) return
       pages.forEach(page=>{page.style.visibility='';page.removeAttribute('aria-busy')})
-      updateSalesScopeStatus(root,(selection.scope==='combined_unreconciled'
-        ?'Unreconciled arithmetic sum of itemized and contract entries. Overlap and additivity are unverified; this is not confirmed company sales. '
-        :selection.scope==='contracts'?'Recorded contract financial summaries only. Financial release pending. ':'Itemized financial candidates. Contracts excluded. ')
-        +'Date/year filters apply to financial totals. Product, area, quantity, diagnostic and model analyses remain itemized-only; contract detail is unavailable.')
+      updateSalesScopeStatus(root,'Itemized sales only. Contract lines are excluded from all totals and analyses (NDA). Date/year filters apply to financial totals.')
       salesState.page=1
       await refreshSalesView()
     } catch(error) {

@@ -259,6 +259,8 @@ warehouse tables and approval flags were not changed by the reader connection.
 
 ## Unified financial reporting relation — 27 October 2026
 
+> **Decision 026 (21 November 2026):** the gateway reads only the itemized partition. Gold no longer builds a contract table. The existing remote contract tables are frozen history and are never read.
+
 The [financial scope adapter](../outputs/unified_sales_scope_20261027/README.md)
 reads existing typed original Gold itemized and contract partitions at Delta0.
 Combined review is a validated logical UNION ALL with count/unique-key/eligible-net

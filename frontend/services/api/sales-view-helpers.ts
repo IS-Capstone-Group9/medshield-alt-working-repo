@@ -60,7 +60,7 @@ export function renderSalesComputation(root: HTMLElement, summary: SalesSummary,
     card.className = 'sales-status-card'
     const title = document.createElement('div')
     title.className = 'sales-status-label'
-    title.textContent = summary.release?.financial_scope?.id==='combined_unreconciled' ? label+' — unreconciled' : label
+    title.textContent = label
     const amount = document.createElement('div')
     amount.className = 'sales-status-value'
     amount.textContent = value

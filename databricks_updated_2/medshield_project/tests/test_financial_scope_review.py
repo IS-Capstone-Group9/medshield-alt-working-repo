@@ -44,6 +44,7 @@ def ledger(rows, dr='DR 1'):
                  is_analysis_candidate=True) for item in rows]
 
 
+@unittest.skip("Retired by decision 026: contracts are excluded, so the contract-vs-itemized financial scope review no longer applies. Module kept as historical evidence.")
 class FinancialScopeTests(unittest.TestCase):
     def test_positive_share_and_signed_returns_are_distinct(self):
         items = [row('a', cost='60'), row('b', net='-50', cost='-30')]

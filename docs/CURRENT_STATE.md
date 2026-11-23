@@ -8,55 +8,36 @@ Implemented the user's accepted three-tab direction: Sales summary, Sales histor
 
 Fresh verification: 24/24 Chromium fixture cases, frontend TypeScript and focused ESLint passed; desktop/phone screenshots inspected. Missing/zero chart readings, source failure/recovery, native exports and unchanged 60/40 weighting behavior are covered. The production build compiled, passed its type phase and generated pages, then failed standalone packaging with Windows EPERM creating a Next Babel plugin directory. Full production packaging and signed-in live analytical acceptance remain unverified. No analytical source, calculation, mapping, model or publication approval changed. [Evidence and commands](../outputs/area_tabs_20261122/README.md).
 
-Publication preparation - 22 November 2026: a fresh combined run passed 40/40 Chromium fixture checks across Area readability/classification, early warning, newer analysis panels, area exports and both Overview suites. Frontend TypeScript, full ESLint and whitespace checks passed. Active Next dev was preserved; required GitHub CI must validate production packaging before merge. Product Sales / Product Prioritization remains unchanged pending the team leader's decision; mockup previews are not shipped.
+## Final verification — 22 November 2026
 
-## Frontend review branch validation — 22 November 2026
+After decisions 026–029, round 4 and the SO4 third test: gateway 733/733 (typecheck clean); Databricks current suite 310 run, 0 failed, 9 retired-scope tests skipped; historical Databricks suite 171/171; services 650 tests with the same 19 environment errors as earlier (missing `flask` and `pulp`, frozen-environment and existing-output guards); frontend lint clean; production build passed. Playwright, full run with e2e credentials and without `tournament-opening` (its capture file is absent): 372 passed, 77 failed, 10 skipped. The isolated-module harness error is fixed (`d1875aa`), and the scope-selector geometry test now checks the fixed label (`012b3c9`, passes). Remaining failures: 14 missing fixture files, 3 Python imports (`flask`), and about 59 assertions or timeouts, mostly live specs (navigation redesign, system-first, T09, step 3 accessibility, QA remediation), not compared with a pre-session baseline. Catalog v2 with decision-028 unit statuses is loaded in the warehouse (`ab485be`; 5,717 rows, view 40,171 rows, ₱638,015,351.53, pass). The two Overview tests noted earlier now pass (`0588672`).
 
-The Overview and Area Prioritization presentation changes are packaged for focused review against `medshield/update_frontend_01` on `medshield/update_frontend_03`. Fresh verification: all 34 Chromium cases across the Overview grid/Monthly, Area classification/readability, early-warning and newer-analysis-panel suites passed with synthetic fixtures. Frontend TypeScript, full ESLint, production build and staged whitespace checks passed. The frontend dev server was stopped before the build to avoid sharing `.next`, then restarted on port 3000. Environment files and the pre-existing local lockfile edit are excluded.
+## SO4 third test: occurrence × size stock target — 22 November 2026
 
-This supersedes the earlier production-build-unverified notes for these presentation changes only. Live authenticated analytical acceptance and publication approval remain separate. Planning brief dates and the Area page/menu names are unchanged. `main` was 89 commits behind the starting frontend revision and would include roughly 8,400 files in a direct comparison; integration into `main` remains a team decision rather than an automatic merge of this focused review.
+Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c4af3`, exploratory; third SO4 test on the same months). OCC sets each ingredient's stock from an XGBoost sell-next-month probability and its recent selling-month sizes. At a 12-month shelf life it served 88.5% of routine demand vs 87.0% for the single policy, but held ₱19.68M (+56%) with 17.8% expired (vs 7.8%), so it **failed** on stock and expiry. Expiry was higher at every shelf life. The classifier was calibrated (32.4% predicted vs 30.5% observed; Brier 0.122 vs 0.130). The single policy reproduces both earlier tests exactly and stays the reference; OCC becomes the highest-service, highest-stock row in the SO4 trade-off table.
 
-## Area Prioritization readability — 21 November 2026
+## No-product lines excluded; client requests closed — 22 November 2026
 
-Implemented approved review items 2–7 while retaining the Area Prioritization heading and Sales by Area menu label (item 1 excluded). The confirmed-area panel now leads with a visible horizontal signed-net ranking, compact year-total cards and an explicit explanation of confirmed coverage. All-region coverage totals remain independent of the selected ranking region. Province classification follows as a separate view with its interpreted-label basis and all-years denominator stated; the buyer-type percentage and technical mapping identity remain in Details.
+[Decision 029](DECISIONS.md#029-no-product-lines-excluded-permanently-units-stay-a-limitation-so4-stays-in-pesos): the 651 no-product lines (₱32.3M) are excluded permanently and request 1c is withdrawn, so no client request remains open. Units stay a limitation (approved estimates, 60.5% of drug value; non-drug separate) and SO4 stays in pesos. Noted, not fixed: two Overview Playwright tests fail (`overview-hero-layout.spec.ts` evidence toggle at line 104 and period ranking at line 128), most likely since the flat Overview redesign (`eee4281`).
 
-The area page uses the Overview typography and equal gutters/insets (24px outer / 20px cards; 16px phone), a compact introductory strip and plain evidence labels. Weather/disease information is labelled planning context and explicitly does not measure medicine demand or drive forecasts. The separate exploratory weighting model is at the bottom in a closed Advanced ranking settings disclosure, with simpler factor labels and unchanged 60/40 defaults/behavior. No analytical source, mapping, ranking formula, publication status or page name was changed.
+## Billing-unit estimates approved — 22 November 2026
 
-Verification: 10/10 classification/readability Chromium checks plus 6/6 existing area export/reload and early-warning checks passed with synthetic fixtures. Checks include visible/filterable ranking, exact amounts retained in titles/Details/export, negative/zero bars, clearing stale values on failure, advanced settings below planning context, unchanged names and phone fit. TypeScript, targeted ESLint and git diff --check passed. Desktop/phone screenshots inspected. No live warehouse validation or production build was run; presentation checks do not grant analytical publication approval.
+[Decision 028](DECISIONS.md#028-all-price-based-billing-unit-estimates-approved-for-analysis) approves every remaining price-based billing-unit estimate for analysis (1,813 catalog labels, previously working estimates). Every label with a determined unit is now approved (about 60.4% of value). Undetermined labels carry no pieces. Units remain estimates, not client-confirmed and not procurement quantities. Only `unit_status` changed in `catalog_standardized_v2.csv`. The warehouse reference table is unchanged until `load_warehouse.ts` runs.
 
-## Overview readability follow-up — 21 November 2026
+## Accuracy round 4 and model jobs — 22 November 2026
 
-Implemented approved review items 1, 2, 3, 4 and 6: short annual axis ticks (coverage retained in tooltip/value labels), anchored measure controls across intervals, reduced duplicate header text, a Sales outlook headline with the first available source estimate plus period/status/forecast scope, and a flat Sales history group without extra outer card framing. Missing forecast evidence clears the headline instead of retaining a stale amount. History and Planning brief remain fully visible.
+Pre-registered [round 4](../outputs/bias_correction_round4_20261122/README.md) (`f8f796f`) tested bias corrections for the two near-misses on the 33 routine-PHP lead-1 months. Smeared log mean_6 scored 31.2% (bias −16.9%), ratio-corrected global XGBoost 30.1% (−15.2%) and Tweedie global XGBoost 45.3% (+2.1%), against mean_6 at 32.7%. All failed, so mean_6 stays the reference (decision 017). Separate pandas code reproduces REF and LOG_SM to four decimals. [Decision 027](DECISIONS.md#027-models-move-to-decision-support-jobs-mean_6-stays-the-forecast-reference) gives each model a decision-support job (range baseline, current-month estimate, sell-next-month classification and watchlist, readiness, description, ABC–XYZ, buffers) instead of next-month forecasting.
 
-Item 5, Planning brief dates, is explicitly deferred by the user. The Planning brief implementation is byte-identical before and after this follow-up. No estimate dates, model choices or source settings were changed. The forecast summary mirrors the existing Forecast scope and does not claim to follow Overview filters.
+## Contracts excluded at every layer — 21 November 2026
 
-Verification: 15/15 focused Overview Chromium tests passed, including annual sums/margin, short ticks at 966px, aligned measure controls, estimate amount/period/candidate status and removal on source failure. TypeScript and targeted ESLint passed; git diff --check passed. Browser evidence uses synthetic fixtures, not new live analytical approval.
-
-## Overview sections visible immediately — 21 November 2026
-
-Following the user's clarification, selecting Yearly or Monthly shows Sales history and Planning brief automatically. History is a static section and the brief loads on page entry; neither has an expand/collapse control or a duplicate shortcut button. Both stay visible when switching intervals. This supersedes the earlier click-to-open behavior; chart measure and data-filter controls remain available.
-
-Verification: 13/13 focused Chromium tests passed with synthetic data, including both intervals, visible history/brief with no expand controls, single history instances and phone fit. TypeScript and targeted ESLint passed. No production build was run while the dev server was active. Live authenticated visual verification is not established by these fixtures.
-
-## Overview filters without dropdowns — 21 November 2026
-
-Yearly and Monthly now use direct button choices in the Filters panel instead of visible native selects. The existing select elements remain hidden state adapters, preserving filter handlers and available options; other pages retain their original controls. The header keeps Yearly/Monthly buttons, scope, Export and Filters. KPI labels, values and supporting notes share a restrained type scale with aligned rows and responsive measure controls. History and Planning brief are always visible when either interval is selected.
-
-Verification: all 13 focused Chromium Overview tests passed, followed by 3 focused phone/filter checks after final mobile alignment adjustments. Tests confirm no visible selects in the Overview header or open filter panel, button state/filter updates, both intervals and responsive fit. TypeScript and targeted ESLint passed. Browser evidence uses synthetic fixtures; signed-in live visual review remains unverified.
-
-## Shared Yearly and Monthly Overview — 21 November 2026
-
-Yearly now uses the same full-width Overview shell as Monthly, with the existing annual aggregation drawn as a line and one selected measure (net sales, gross profit or gross margin). Monthly retains columns and its optional prior-year line. The KPI/filter positions are shared. Missing observations remain gaps, annual margin uses the existing financial basis, and the current partial year is labelled YTD.
-
-Sales history and Planning brief are static sections shown immediately in either interval. Planning data loads when Overview opens. Their expand controls and shortcut buttons have been removed. The old repeated summary cards are hidden; history charts remain single DOM instances. Keyboard focus keeps its chart tooltip while the point remains focused; unchanged payload events no longer recreate the chart. Default automatic/all-history selection remains Yearly.
-
-Verification: the focused Overview grid and Monthly Chromium suites pass 12/12 with synthetic data at desktop and phone widths, including annual totals/margin, missing years, YTD, interval switching, disclosure controls, filters and keyboard access. Desktop and phone screenshots were inspected. This establishes presentation/fixture behavior; authenticated live rendering and production build are unverified. No warehouse or authentication configuration changed.
-
-## Overview typography and spacing — 21 November 2026
-
-The Overview uses Inter consistently, a restrained heading/value scale, equal 24px outer gutters and 20px card gutters/insets (16px on phones). Highlights have consistent internal spacing and aligned actions; coverage meters stay in normal flow; Planning brief headings and nested padding follow the same scale. Existing icons and analytical calculations are preserved. The desktop grid check now verifies equal gaps and insets instead of requiring every chart to fit within a single screen.
-
-Verification: `node node_modules/@playwright/test/cli.js test e2e/overview-dashboard-grid.spec.ts e2e/overview-monthly.spec.ts --workers=1` passed 12/12 using synthetic browser fixtures, including desktop/phone layout, filters, exports, calendar states and Monthly keyboard access. One earlier combined run lost Monthly chart focus; three isolated reruns and the final combined run passed. Live authenticated rendering and a production build were not checked; `next dev` remains running. This is presentation verification, not analytical publication approval.
+[Decision 026](DECISIONS.md#026-contracts-excluded-at-every-layer) supersedes decision 009's scope switch. Databricks Gold
+drops contract lines (the receipt keeps only a count), the gateway accepts only `financial_scope=itemized` (contract
+scopes return 410 `CONTRACTS_EXCLUDED`), and `/api/sales/contract-review` is removed. The dashboard scope dropdown and
+the `/contract-review` page are replaced by a fixed "Itemized sales — contracts excluded" label. Existing remote
+contract tables are kept but never read (option a). Dashboard totals are unchanged. Checks: gateway suite 712/713 (the
+remaining test, the role matrix, timed out under parallel load and passes 21/21 serially); Databricks suite 310 run, 0
+failed, 9 retired-scope tests skipped; lint clean. Playwright: affected specs pass except two Overview hero tests (evidence
+toggle and period ranking) that do not touch scope and were not checked against HEAD.
 
 ## Client data limits confirmed — 21 November 2026
 

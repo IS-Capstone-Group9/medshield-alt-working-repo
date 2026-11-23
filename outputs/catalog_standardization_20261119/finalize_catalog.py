@@ -12,7 +12,8 @@ Stage 'names' (20 Nov 2026): merge duplicate INN spellings in catalog_standardiz
 set status: generic present -> verified by Adrian; tier unresolved -> unresolved; otherwise non-drug.
 Stage 'units' (20-21 Nov 2026): add standard_product_label (product_unit_breakdown.csv), billed unit fields from the v2
 estimate (changed over time when a label has more than one determined class, else the latest year's class), and
-unit_status from the strength check (decision 023 wording), with the decision-025 acceptance for ten named products.
+unit_status from the strength check (decision 023 wording), with the decision-025 acceptance for ten named products and the decision-028 approval of all remaining
+working estimates (22 Nov 2026).
 """
 import sys
 from pathlib import Path
@@ -33,6 +34,7 @@ DECISION_025 = ['rabies vaccine | 2.5IU/0.5ML | injection', 'cefuroxime | 750MG 
                 'bupivacaine | 5MG/ML | injection', 'human albumin | 20% | injection', 'tetanus antitoxin | strength not stated | injection',
                 'co-amoxiclav | 500MG/125MG | tablet']
 ACCEPTED = 'accepted by Adrian 2026-11-21 (decision 025; price-based box sizes; not client-verified)'
+APPROVED_028 = 'approved for analysis by Adrian 2026-11-22 (decision 028; price-based estimate; not client-verified)'
 
 
 def names():
@@ -62,6 +64,8 @@ def units():
     s = pd.read_csv(H / 'unit_strength_check.csv', keep_default_na=False).set_index('standard_product_label')['unit_status']
     c['unit_status'] = c.standard_product_label.map(s).map(STRENGTH_STATUS).fillna('')
     c.loc[c.standard_product_label.isin(DECISION_025), 'unit_status'] = ACCEPTED
+    # Decision 028: every remaining price-based working estimate is approved for analysis; undetermined stays blank.
+    c.loc[c.unit_status.str.startswith('working estimate'), 'unit_status'] = APPROVED_028
     c.to_csv(CAT, index=False)
     print('units:', c.unit_status.value_counts().to_dict())
 

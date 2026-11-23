@@ -1,0 +1,265 @@
+{
+ "rules_sha256": "0012ef4c298e2d97e407d0b65512c1aba8b91af6f6fe845f668994900f534f8c",
+ "xgboost_version": "3.4.1",
+ "ingredients": 246,
+ "by_shelf_life": {
+  "6": {
+   "SINGLE": {
+    "all": {
+     "routine_fill_pct": 85.15425973857936,
+     "avg_stock_php": 10177854.859534215,
+     "expired_share_pct": 18.608341622098337,
+     "expired_php_per_year": 9657264.140386922,
+     "large_from_stock_pct": 45.38365462379315
+    },
+    "first_half": {
+     "routine_fill_pct": 87.96819879830954,
+     "avg_stock_php": 9339887.822123546,
+     "expired_share_pct": 29.88148308866203,
+     "expired_php_per_year": 10657186.966351992,
+     "large_from_stock_pct": 33.28624696016641
+    },
+    "second_half": {
+     "routine_fill_pct": 83.3950295898095,
+     "avg_stock_php": 10983592.395506015,
+     "expired_share_pct": 12.881556757365102,
+     "expired_php_per_year": 8695799.884651283,
+     "large_from_stock_pct": 47.82744468920504
+    }
+   },
+   "OCC": {
+    "all": {
+     "routine_fill_pct": 87.70232477577694,
+     "avg_stock_php": 17039365.745546795,
+     "expired_share_pct": 34.33488890608403,
+     "expired_php_per_year": 22262971.64378197,
+     "large_from_stock_pct": 43.35146776928135
+    },
+    "first_half": {
+     "routine_fill_pct": 93.07667553213112,
+     "avg_stock_php": 16645211.46811098,
+     "expired_share_pct": 40.76619511724438,
+     "expired_php_per_year": 20949996.642560326,
+     "large_from_stock_pct": 39.0281096656169
+    },
+    "second_half": {
+     "routine_fill_pct": 84.34236577170785,
+     "avg_stock_php": 17418360.243081544,
+     "expired_share_pct": 30.2486999450155,
+     "expired_php_per_year": 23525447.60649503,
+     "large_from_stock_pct": 44.224826746405064
+    }
+   }
+  },
+  "12": {
+   "SINGLE": {
+    "all": {
+     "routine_fill_pct": 87.03454402349186,
+     "avg_stock_php": 12582966.140732389,
+     "expired_share_pct": 7.7688995781109185,
+     "expired_php_per_year": 3617648.767409147,
+     "large_from_stock_pct": 46.62730771738609
+    },
+    "first_half": {
+     "routine_fill_pct": 90.85475576951362,
+     "avg_stock_php": 12181331.478460502,
+     "expired_share_pct": 14.34471532679611,
+     "expired_php_per_year": 4240986.679184001,
+     "large_from_stock_pct": 36.41893289873606
+    },
+    "second_half": {
+     "routine_fill_pct": 84.64620812295163,
+     "avg_stock_php": 12969153.315994082,
+     "expired_share_pct": 4.797563817353204,
+     "expired_php_per_year": 3018285.390702565,
+     "large_from_stock_pct": 48.68949539093423
+    }
+   },
+   "OCC": {
+    "all": {
+     "routine_fill_pct": 88.48101802583741,
+     "avg_stock_php": 19682836.30084295,
+     "expired_share_pct": 17.757952622560243,
+     "expired_php_per_year": 9235899.526093481,
+     "large_from_stock_pct": 44.37174109989079
+    },
+    "first_half": {
+     "routine_fill_pct": 93.4861487485243,
+     "avg_stock_php": 19060479.933764093,
+     "expired_share_pct": 20.478520009761798,
+     "expired_php_per_year": 7933768.526696482,
+     "large_from_stock_pct": 40.17027361196135
+    },
+    "second_half": {
+     "routine_fill_pct": 85.35188954118247,
+     "avg_stock_php": 20281255.884573027,
+     "expired_share_pct": 16.193188336631884,
+     "expired_php_per_year": 10487948.563975187,
+     "large_from_stock_pct": 45.220477026846815
+    }
+   }
+  },
+  "18": {
+   "SINGLE": {
+    "all": {
+     "routine_fill_pct": 87.28069883994947,
+     "avg_stock_php": 13773593.469045606,
+     "expired_share_pct": 4.646183093042074,
+     "expired_php_per_year": 2106616.1040653596,
+     "large_from_stock_pct": 47.272813063810915
+    },
+    "first_half": {
+     "routine_fill_pct": 90.9036001788927,
+     "avg_stock_php": 13779049.72185651,
+     "expired_share_pct": 3.2872080810337816,
+     "expired_php_per_year": 906237.782826667,
+     "large_from_stock_pct": 37.80408282767246
+    },
+    "second_half": {
+     "routine_fill_pct": 85.0157182820199,
+     "avg_stock_php": 13768347.072112473,
+     "expired_share_pct": 5.223220297558025,
+     "expired_php_per_year": 3260826.028333334,
+     "large_from_stock_pct": 49.18558557892704
+    }
+   },
+   "OCC": {
+    "all": {
+     "routine_fill_pct": 88.59705234964632,
+     "avg_stock_php": 22892071.898668233,
+     "expired_share_pct": 10.643857920361873,
+     "expired_php_per_year": 5273827.997689365,
+     "large_from_stock_pct": 46.588504436007604
+    },
+    "first_half": {
+     "routine_fill_pct": 93.6983927388406,
+     "avg_stock_php": 22531031.26369321,
+     "expired_share_pct": 2.562518779006898,
+     "expired_php_per_year": 896675.3785192415,
+     "large_from_stock_pct": 41.760022266906994
+    },
+    "second_half": {
+     "routine_fill_pct": 85.40777510471969,
+     "avg_stock_php": 23239226.355375953,
+     "expired_share_pct": 14.922846293232533,
+     "expired_php_per_year": 9482628.593045244,
+     "large_from_stock_pct": 47.56390322258773
+    }
+   }
+  },
+  "24": {
+   "SINGLE": {
+    "all": {
+     "routine_fill_pct": 87.53236500000386,
+     "avg_stock_php": 14646183.802244542,
+     "expired_share_pct": 2.703375752920389,
+     "expired_php_per_year": 1206555.6733803924,
+     "large_from_stock_pct": 47.81513827077816
+    },
+    "first_half": {
+     "routine_fill_pct": 91.1007741355472,
+     "avg_stock_php": 14637162.6602547,
+     "expired_share_pct": 0.25068876964447234,
+     "expired_php_per_year": 67871.95274666668,
+     "large_from_stock_pct": 37.82077249608964
+    },
+    "second_half": {
+     "routine_fill_pct": 85.30145210489822,
+     "avg_stock_php": 14654857.977235097,
+     "expired_share_pct": 3.7413686072359837,
+     "expired_php_per_year": 2301443.866297436,
+     "large_from_stock_pct": 49.8340941057305
+    }
+   },
+   "OCC": {
+    "all": {
+     "routine_fill_pct": 88.78656640526886,
+     "avg_stock_php": 22693225.493392132,
+     "expired_share_pct": 4.718302719802659,
+     "expired_php_per_year": 2168383.5080057494,
+     "large_from_stock_pct": 44.82135582062362
+    },
+    "first_half": {
+     "routine_fill_pct": 93.72377621320956,
+     "avg_stock_php": 22330911.579875708,
+     "expired_share_pct": 0.723232897934577,
+     "expired_php_per_year": 228088.69311359496,
+     "large_from_stock_pct": 41.78609586878024
+    },
+    "second_half": {
+     "routine_fill_pct": 85.69990100116303,
+     "avg_stock_php": 23041604.256389108,
+     "expired_share_pct": 6.7434546540386675,
+     "expired_php_per_year": 4034051.599248204,
+     "large_from_stock_pct": 45.43450686277291
+    }
+   }
+  },
+  "36": {
+   "SINGLE": {
+    "all": {
+     "routine_fill_pct": 88.25070218103308,
+     "avg_stock_php": 16533669.711011041,
+     "expired_share_pct": 1.4052262677216583,
+     "expired_php_per_year": 624028.4153411763,
+     "large_from_stock_pct": 49.01825835763274
+    },
+    "first_half": {
+     "routine_fill_pct": 91.14513834533771,
+     "avg_stock_php": 15859973.73958802,
+     "expired_share_pct": 0.0,
+     "expired_php_per_year": 0.0,
+     "large_from_stock_pct": 37.82077249608964
+    },
+    "second_half": {
+     "routine_fill_pct": 86.44114651694467,
+     "avg_stock_php": 17181454.29891797,
+     "expired_share_pct": 2.0019260077831187,
+     "expired_php_per_year": 1224055.737784615,
+     "large_from_stock_pct": 51.28025575963031
+    }
+   },
+   "OCC": {
+    "all": {
+     "routine_fill_pct": 89.5166241817738,
+     "avg_stock_php": 26198062.269898385,
+     "expired_share_pct": 1.633470951478587,
+     "expired_php_per_year": 739504.860203708,
+     "large_from_stock_pct": 47.00733532738457
+    },
+    "first_half": {
+     "routine_fill_pct": 93.818724483862,
+     "avg_stock_php": 26178111.998070348,
+     "expired_share_pct": 0.0,
+     "expired_php_per_year": 0.0,
+     "large_from_stock_pct": 41.788877020052674
+    },
+    "second_half": {
+     "routine_fill_pct": 86.82701918542716,
+     "avg_stock_php": 26217245.223580066,
+     "expired_share_pct": 2.450174344738968,
+     "expired_php_per_year": 1450567.2257841965,
+     "large_from_stock_pct": 48.06151295971882
+    }
+   }
+  }
+ },
+ "checks": {
+  "H_occ_vs_single": {
+   "fill": true,
+   "stock": false,
+   "expiry_12": false,
+   "expiry_4_of_5": false,
+   "PASS": false
+  }
+ },
+ "classifier": {
+  "cases": 12546,
+  "brier": 0.12175372569413032,
+  "brier_history_share": 0.1301293571135056,
+  "mean_p": 0.3239313119400248,
+  "observed_share": 0.30479834210106804
+ },
+ "forecast_approved": false,
+ "stock_rule_activated": false
+}

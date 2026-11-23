@@ -23,7 +23,7 @@ def load(path, name):
     return module
 
 
-module = load(PROJECT / 'original_source_20261026/01_original_sales_bronze_20261026.py', 'original_layer_test')
+module = load(PROJECT / 'original_source_20261122/01_original_sales_bronze_20261122.py', 'original_layer_test')
 
 
 class OriginalLayerTests(unittest.TestCase):
@@ -44,9 +44,9 @@ class OriginalLayerTests(unittest.TestCase):
             self.assertEqual(entry['source_file_sha256'], hashlib.sha256(restored).hexdigest())
 
     def test_full_original_partitions_and_signed_financial_controls(self):
+        # Decision 026: the 352 contract lines are dropped before Gold; financial equals itemized.
         expected = {'itemized': (40171, 39286, '638015351.53'),
-                    'contracts': (352, 352, '118330249.95'),
-                    'financial': (40523, 39638, '756345601.48')}
+                    'financial': (40171, 39286, '638015351.53')}
         for name, (records, eligible, amount) in expected.items():
             control = module.aggregate_controls(self.gold[name])
             self.assertEqual(records, control['records'])
@@ -54,15 +54,13 @@ class OriginalLayerTests(unittest.TestCase):
             self.assertEqual(Decimal(amount), Decimal(control['technically_eligible_net_php']))
         self.assertEqual(Decimal('92952'), Decimal(module.aggregate_controls(self.gold['itemized'])['technically_eligible_net_php']) - Decimal('637922399.53'))
 
-    def test_gold_keeps_missing_quantity_and_contract_details_unknown(self):
-        for row in self.gold['contracts']:
-            self.assertIsNone(row['recorded_quantity'])
-            self.assertIsNone(row['physical_quantity'])
-            self.assertIsNone(row['normalized_product'])
-            self.assertIsNone(row['area'])
-            self.assertIsNone(row['dr_number'])
-            self.assertEqual('unavailable', row['contract_product_breakdown'])
+    def test_contract_lines_never_reach_gold(self):
+        self.assertEqual(352, self.gold['contracts_excluded'])
+        self.assertNotIn('contracts', self.gold)
+        self.assertNotIn('contracts', module.pipeline_tables(self.bundle['dataset_id']))
         for row in self.gold['financial']:
+            self.assertEqual('itemized_sale', row['record_kind'])
+            self.assertIsNotNone(row['normalized_product'])
             self.assertFalse(row['forecast_eligible'])
             self.assertFalse(row['source_unit_approved'])
             self.assertFalse(row['financial_release_approved'])
@@ -79,7 +77,9 @@ class OriginalLayerTests(unittest.TestCase):
             module.gold_candidates(self.assessed, changed, self.bundle['files'])
 
     def test_no_record_deduplication_or_financial_value_changes_in_gold(self):
-        candidates = {row['source_record_id']: row for row in self.assessed if row['is_analysis_candidate']}
+        is_contract = module.silver_namespace()['is_contract_parent_label']
+        candidates = {row['source_record_id']: row for row in self.assessed
+                      if row['is_analysis_candidate'] and not is_contract(row.get('product'))}
         self.assertEqual(set(candidates), {row['source_record_id'] for row in self.gold['financial']})
         for row in self.gold['financial']:
             original = candidates[row['source_record_id']]
@@ -106,7 +106,8 @@ class OriginalLayerTests(unittest.TestCase):
             restored.append(module.restore_assessed(module.decode_evidence(envelope)))
         self.assertEqual(module.content_digest(self.assessed), module.content_digest(restored))
         after = module.gold_candidates(restored, self.acceptance, self.bundle['files'])
-        for name in self.gold:
+        self.assertEqual(self.gold['contracts_excluded'], after['contracts_excluded'])
+        for name in ['itemized', 'financial']:
             self.assertEqual(module.content_digest(self.gold[name]), module.content_digest(after[name]))
 
     def test_adjusted_csv_is_rejected_and_future_year_is_supported(self):
@@ -134,7 +135,7 @@ class OriginalLayerTests(unittest.TestCase):
         a = module.pipeline_tables(self.bundle['dataset_id'])
         b = module.pipeline_tables('a' * 64)
         self.assertNotEqual(a['batch_id'], b['batch_id'])
-        for name in ['source_files', 'raw_lines', 'assessed', 'itemized', 'contracts', 'financial']:
+        for name in ['source_files', 'raw_lines', 'assessed', 'itemized', 'financial']:
             self.assertNotEqual(a[name], b[name])
             self.assertEqual(a[name], module.checked_table_name(a[name]))
         with self.assertRaisesRegex(ValueError, 'outside isolated'):
@@ -166,7 +167,7 @@ class OriginalLayerTests(unittest.TestCase):
     def test_all_three_generated_notebooks_match_and_have_only_v2_create(self):
         renderer = load(PROJECT / 'render_original_layers.py', 'original_layer_renderer')
         for name, source in renderer.render_all().items():
-            self.assertEqual(source, (PROJECT / 'original_source_20261026' / name).read_text(encoding='utf-8'))
+            self.assertEqual(source, (PROJECT / 'original_source_20261122' / name).read_text(encoding='utf-8'))
             tree = ast.parse(source)
             self.assertFalse(any(isinstance(node, ast.Name) and node.id == '__file__' for node in ast.walk(tree)))
             self.assertIn("frame.writeTo(table).using('delta').create()", source)

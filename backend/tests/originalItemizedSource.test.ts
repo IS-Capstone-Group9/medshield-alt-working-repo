@@ -171,9 +171,10 @@ test('warehouse mode reads the release copies with the same projection', () => {
   process.env = {...env, DATABRICKS_ITEMIZED_SOURCE:'warehouse', DATABRICKS_WAREHOUSE_RELEASE_ID:'5df98130b9ec13ef'}
   try {
     const release = {original_itemized:{}, source_table:'workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates', fact_delta_version:0} as any
-    const sql = originalItemizedFactSql(release, 'combined_unreconciled')
-    const {itemized, contracts} = warehouseCopyTables('5df98130b9ec13ef')
-    assert.ok(sql.includes('`' + itemized.split('.').join('`.`') + '`') && sql.includes('`' + contracts.split('.').join('`.`') + '`'))
+    const sql = originalItemizedFactSql(release)
+    const copies = warehouseCopyTables('5df98130b9ec13ef')
+    assert.ok(sql.includes('`' + copies.itemized.split('.').join('`.`') + '`'))
+    assert.ok(!('contracts' in copies) && !sql.includes('contracts_v0') && !sql.includes('_contract_candidates'))
     assert.ok(!sql.includes('original_gold_20261026'))
   } finally { process.env = env }
 })
