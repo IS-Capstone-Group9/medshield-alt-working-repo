@@ -1,5 +1,12 @@
 # Model register
 
+## Decision-grain study — 23 November 2026
+
+Pre-registered (`1f21449`), routine sales, test 2024Q1–2026Q3. Reference errors by grain: rolling 3-month 27.8%, company
+quarter 32.0%, company month 32.7%, region × quarter 33.8%, buyer × quarter 42.1%, ingredient × quarter 78.2%. Challengers
+(region and buyer last-quarter, rolling 12-month mean, ingredient top-down split) all failed; bias about −20% at every grain.
+[Evidence](../outputs/decision_grain_20261123/README.md).
+
 ## SO4 third test: occurrence × size — 22 November 2026
 
 Pre-registered (`96c4af3`), 246 medicine ingredients, replay 2022–2026, rule H vs the single policy. OCC (XGBoost

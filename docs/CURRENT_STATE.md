@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Decision-grain study — 23 November 2026
+
+Pre-registered [study](../outputs/decision_grain_20261123/README.md) (`1f21449`) of the error at the grain of each planning decision (routine sales, test 2024Q1–2026Q3). Reference errors: company rolling 3-month total 27.8% (the lowest recorded for a company-level figure), company quarter 32.0%, company month 32.7%, region × quarter 33.8%, buyer type × quarter 42.1%, ingredient × quarter 78.2%. All four challengers selected on 2022–2023 failed. Bias stays about −20% at every grain: choosing the grain lowers random error but not the 2024–2026 level shift. Separate pandas code reproduces two key figures to four decimals.
+
 ## Sales approved; contract wording removed; sales views — 23 November 2026
 
 [Decision 030](DECISIONS.md#030-recorded-sales-approved-as-the-dashboards-sales-data-contract-wording-removed): pinned Gold v0 (40,171 lines, Jan 2017–Sep 2026, ₱638,015,351.53) is approved as the dashboard's sales data through a gateway record bound to its dataset and receipt. The live dashboard shows "Sales approved" and the scope line "All buyers · Jan 2017–Sep 2026", with no "contracts excluded" text (checked signed in). Databricks views `sales_v1`, `sales_area_v1` and `sales_generic_v1` match their sources exactly. Checks: backend approval and scope tests 15/15; frontend typecheck and lint clean; affected Playwright specs: the wording checks pass; 13 Overview, Products and UI-structure failures come from `main`'s newer Overview and Products changes (for example the heading is now "Sales overview"), not from this change.
