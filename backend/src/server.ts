@@ -37,6 +37,7 @@ import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
 import { readDemandProfile } from './demandProfile'
 import { readPrescriptivePolicy, POLICY } from './prescriptivePolicy'
 import { readSurgePreparedness } from './surgePreparedness'
+import { readDiseaseMedicineOutlook } from './diseaseMedicineOutlook'
 import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
 import { modelRegister } from './modelRegister'
@@ -907,6 +908,12 @@ app.get('/api/sales/surge-preparedness', requireAuth, async (req: Request, res: 
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SURGE_PREPAREDNESS_SCOPE',error:'The surge calendar, alert results and uplift options are fixed.'})
   try { return res.json(await cachedRead('surge-preparedness', () => readSurgePreparedness())) }
   catch { return res.status(503).json({code:'SURGE_PREPAREDNESS_UNAVAILABLE',error:'Surge calendar, mappings or Gold sales unavailable or inconsistent. No substitute calendar or values were used.'}) }
+})
+
+app.get('/api/planning/disease-medicine-outlook', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_MEDICINE_OUTLOOK_SCOPE',error:'The outlook month, provinces and medicines are fixed.'})
+  try { return res.json(await cachedRead('disease-medicine-outlook', () => readDiseaseMedicineOutlook())) }
+  catch { return res.status(503).json({code:'DISEASE_MEDICINE_OUTLOOK_UNAVAILABLE',error:'Medicine outlook table unavailable or inconsistent. No substitute cases or medicine needs were used.'}) }
 })
 
 app.get('/api/sales/prescriptive-policy', requireAuth, async (req: Request, res: Response) => {
