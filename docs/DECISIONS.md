@@ -440,3 +440,22 @@ as a range.
 
 **Consequence:** the forecasting procedure (paper §4.13) gains step 2b (receipts) and the paper's main forecasting
 finding becomes: choosing the target (receipts) lowers error from about 33% to 14%, while complex models add nothing.
+
+## 032. Headline forecast under 10%: quarterly delivery receipts; reporting rules
+
+**Decision (23 November 2026, Adrian):** the headline forecast is next quarter's routine delivery receipts, the mean of
+the last two quarters: 9.99% WAPE on 2024Q1–2026Q3 (shown as 10.0% when rounded), 80% range coverage 81.8%
+([model redirect](../outputs/model_redirect_20261123/README.md), [receipt forecast](../outputs/receipt_forecast_20261123/README.md)).
+It is the only target under 10% and is chosen because it was the pre-registered reference and no challenger passed the
+win rule, not because it scored lowest.
+
+- **Best observed is not the winner:** ARIMA(1,1,1) scored 8.73% on the same quarters but failed the win rule. It is
+  reported as the best observed result; mean_2 stays.
+- **Pesos are planned as ranges:** the quarterly 80% range, the Government large-order amount range and the 90%
+  planning amount ([pipeline and planning study](../outputs/pipeline_value_planning_20261123/README.md)). Peso point
+  forecasts stay mean_6 references (49.7% total, 32.7% routine). Under 10% on pesos is out of reach with this data:
+  even perfect knowledge of large orders gives 20.7%.
+- **Reporting rules:** error is reported as WAPE on the registered target, horizon and test window. Cumulative or
+  year-to-date error, dropping months, or picking a model after seeing test scores are not used to report accuracy.
+- Retrospective evidence; no purchase is authorized and decision 017 is unchanged.
+
