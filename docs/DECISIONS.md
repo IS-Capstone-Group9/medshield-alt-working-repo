@@ -459,3 +459,22 @@ win rule, not because it scored lowest.
   year-to-date error, dropping months, or picking a model after seeing test scores are not used to report accuracy.
 - Retrospective evidence; no purchase is authorized and decision 017 is unchanged.
 
+
+## 033. Disease & Weather Medicine Outlook targets territory medicine need, not MedShield sales
+
+**Decision (23 November 2026, Adrian):** a new planning feature, the *Disease & Weather Medicine Outlook*, estimates
+expected disease cases and the medicine need they imply in MedShield's territory. Its target is **territory need**, not
+MedShield's sales: every sales-linked test failed (decision 017; latest, the seasonal timing test
+[preseason_procurement_test_20261123](../outputs/preseason_procurement_test_20261123/README.md): Apr–Jun 1.16×, Jul–Oct
+0.99×, both fail), while rain → disease passed ([rain_disease_test_20261118](../outputs/rain_disease_test_20261118/README.md)).
+
+- **Chain:** weather (rain, rain severity index, temperature, ENSO) → expected reported cases per province, 1–2 months
+  ahead → cases per 100,000 (PSA population) → treatment courses from cited DOH protocols × share treated (cited
+  assumption ranges per decision 019, shown low–mid–high) → matched to the catalogue as "carried" or "not carried".
+- **First diseases:** dengue, leptospirosis and typhoid (monthly DOH data 2017–2026). Others are added later.
+- **Only the case forecast is a model**, and it must be pre-registered and beat "same month last year" and "calendar-month
+  mean" on held-out months. If it fails, the outlook uses the existing risk calendar and says so. The medicine-need
+  figures are labelled proxy/scenario and are never validated against, or presented as, MedShield sales.
+- **Wording:** "expected medicine need in the territory", "disease-informed outlook". Never "sales forecast" or
+  "predicted sales". Authorizes no purchase. Decision 017 is unchanged: weather and disease remain outside sales forecasts.
+- Fits SO3 (decision 018). Adviser to be informed.
