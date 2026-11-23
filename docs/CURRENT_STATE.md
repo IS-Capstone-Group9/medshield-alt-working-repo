@@ -1,5 +1,11 @@
 # MedShield Current State
 
+## Failed-test workarounds, pipeline value and planning amount — 23 November 2026
+
+- The 14 failed register rows now name their replacement ("Instead: …"). Products › "Do new products last?" adds year-2 survival by months sold in the first 6 (P3 workaround). Forecast › "Getting ready for large orders" adds the Government large-order amount range (P1 size rule; offline parity 77.8% / 78.8%, served live from `normalized_area`).
+- [Pipeline value and planning amount](../outputs/pipeline_value_planning_20261123/README.md) (pre-registered `e216e79`, retrospective, one run): a perfect large-order pipeline would cut lead-1 WAPE from 49.7% to 20.7%; timing alone gives 45.7%. Cost-based planning amounts: only the 90% level is calibrated (87.9%) and lowers pinball loss; lower levels fail. mean_6 stays the reference.
+- Register adds XGBoost watchlist (P5, kept), the 90% planning amount (kept, scenario), global XGBoost forecast (benchmark, lost) and the perfect-pipeline bound (benchmark).
+
 ## Receipt forecast adopted for activity planning (decision 031) — 23 November 2026
 
 [Model redirect](../outputs/model_redirect_20261123/README.md): 23 model families on receipts, lines and pesos; none beat the simple averages on any target. [Receipt forecast](../outputs/receipt_forecast_20261123/README.md): October 2026 109.5 routine delivery receipts (80% range 83–140), Q4 2026 328.5 (278–378); backtest 14.0% / 10.0% error, ranges covered 81.8%. The receipts × value-per-receipt peso range failed (36.4% coverage); the registered quarterly peso range stays. View `workspace.medshield_warehouse.sales_routine_activity_v1` created and verified (107 months match). Paper §4.13 step 2b and recommendation 1 added. Not yet shown on the dashboard.

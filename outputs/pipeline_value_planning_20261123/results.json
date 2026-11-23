@@ -1,0 +1,127 @@
+{
+ "rules_sha256": "237b8720ddb7016afcf8e8c4abede30b7c902d6dd6ad7ffab397ea0db8a6916a",
+ "self_check": {
+  "passed": true,
+  "reference": {
+   "cases": 57,
+   "wape": 49.67,
+   "bias": -10.76
+  }
+ },
+ "A": {
+  "A1_perfect_pipeline": {
+   "cases": 57,
+   "wape": 20.7,
+   "bias": -3.44,
+   "error_removed_pct": 58.3,
+   "by_half": [
+    {
+     "cases": 28,
+     "wape": 30.91,
+     "bias": 8.23,
+     "reference": {
+      "cases": 28,
+      "wape": 63.9,
+      "bias": 17.27
+     }
+    },
+    {
+     "cases": 29,
+     "wape": 15.29,
+     "bias": -9.64,
+     "reference": {
+      "cases": 29,
+      "wape": 42.13,
+      "bias": -25.64
+     }
+    }
+   ]
+  },
+  "A2_timing_only": {
+   "cases": 57,
+   "wape": 45.73,
+   "bias": -22.62,
+   "error_removed_pct": 7.9,
+   "by_half": [
+    {
+     "cases": 28,
+     "wape": 43.48,
+     "bias": 2.9,
+     "reference": {
+      "cases": 28,
+      "wape": 63.9,
+      "bias": 17.27
+     }
+    },
+    {
+     "cases": 29,
+     "wape": 46.93,
+     "bias": -36.16,
+     "reference": {
+      "cases": 29,
+      "wape": 42.13,
+      "bias": -25.64
+     }
+    }
+   ]
+  }
+ },
+ "B": {
+  "1:1": {
+   "tau": 0.5,
+   "coverage_pct": 27.3,
+   "calibrated": false,
+   "pinball_amount": 1780490,
+   "pinball_plain_mean6": 1629343,
+   "helps_both_halves": false,
+   "mean_amount_php": 4906946,
+   "mean_plain_mean6_php": 5908893,
+   "next_month_2026_10_php": 16939757
+  },
+  "1.5:1": {
+   "tau": 0.6,
+   "coverage_pct": 36.4,
+   "calibrated": false,
+   "pinball_amount": 1840816,
+   "pinball_plain_mean6": 1817965,
+   "helps_both_halves": false,
+   "mean_amount_php": 5751339,
+   "mean_plain_mean6_php": 5908893,
+   "next_month_2026_10_php": 19352154
+  },
+  "2:1": {
+   "tau": 0.667,
+   "coverage_pct": 39.4,
+   "calibrated": false,
+   "pinball_amount": 1847992,
+   "pinball_plain_mean6": 1943712,
+   "helps_both_halves": false,
+   "mean_amount_php": 6393000,
+   "mean_plain_mean6_php": 5908893,
+   "next_month_2026_10_php": 22394277
+  },
+  "4:1": {
+   "tau": 0.8,
+   "coverage_pct": 69.7,
+   "calibrated": false,
+   "pinball_amount": 1615156,
+   "pinball_plain_mean6": 2195207,
+   "helps_both_halves": true,
+   "mean_amount_php": 8569001,
+   "mean_plain_mean6_php": 5908893,
+   "next_month_2026_10_php": 32415911
+  },
+  "9:1": {
+   "tau": 0.9,
+   "coverage_pct": 87.9,
+   "calibrated": true,
+   "pinball_amount": 961060,
+   "pinball_plain_mean6": 2383829,
+   "helps_both_halves": true,
+   "mean_amount_php": 14113265,
+   "mean_plain_mean6_php": 5908893,
+   "next_month_2026_10_php": 42991739
+  }
+ },
+ "B_next_month_mean6_php": 18524750
+}
