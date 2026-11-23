@@ -1,5 +1,12 @@
 # MedShield Current State
 
+## Weather/disease follow-up and Medicine Outlook (decisions 033, 034) — 23 November 2026
+
+- **Seasonal timing test** ([results](../outputs/preseason_procurement_test_20261123/README.md), pre-registered `6d49b80`, one run): infection-medicine sales Apr–Jun 1.16× (Holm p 0.44; vs chronic control Holm 0.066) and Jul–Oct 0.99× (p 0.54) of the rest of the year; both FAIL, 0 of 14 secondary. Decision 017 stands.
+- **Exploratory charts** ([descriptive](../outputs/weather_disease_descriptive_20261123/README.md)): no rainy-season lift in infection medicines (antibiotics 0.82×, respiratory 0.74× within year); large orders drive monthly swings; vaccines & sera Jun–Sep is a lead only. Merged monthly dataset with `_lag1`/`_lag2` columns.
+- **Decision 033:** new Disease & Weather Medicine Outlook targets territory medicine need, never MedShield sales. **Stage 1** ([results](../outputs/disease_outlook_stage1_20261123/README.md), pre-registered `c02f371`): dengue 1-month case forecast 27.5% WAPE vs 47.2% best simple rule (both years), but rain adds no skill (sign test p 0.29) → CASE_FORECAST_WITHOUT_WEATHER_SKILL; leptospirosis FAIL; typhoid secondary. **Step 2** protocol map v0 ([draft](../outputs/disease_outlook_20261123/README.md)): 12 regimens, all 10 generics found in catalogue v2 (ORS and zinc were sold); no clinical reviewer available.
+- **Decision 034:** adviser approved SO1–SO5. RRL for the outlook: [30 sources](../outputs/paper_draft_20261112/rrl_medicine_outlook_20261123.md), to verify before citing.
+
 ## Failed-test workarounds, pipeline value and planning amount — 23 November 2026
 
 - The 14 failed register rows now name their replacement ("Instead: …"). Products › "Do new products last?" adds year-2 survival by months sold in the first 6 (P3 workaround). Forecast › "Getting ready for large orders" adds the Government large-order amount range (P1 size rule; offline parity 77.8% / 78.8%, served live from `normalized_area`).

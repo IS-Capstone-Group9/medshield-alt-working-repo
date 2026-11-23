@@ -1,5 +1,13 @@
 # Model register
 
+## Disease & Weather Medicine Outlook Stage 1 and seasonal timing test — 23 November 2026
+
+| Model | Job | Result against its rule | Evidence |
+|---|---|---|---|
+| Dengue case forecast (NB GLM: recent cases, calendar month, population; rain severity index tested) | Outlook Stage 1 (decision 033): reported dengue cases 1 month ahead, 7 provinces; never a sales input | 27.5% WAPE vs 47.2% best simple rule, both years; rain adds no skill (p 0.29) → used **without** weather claims; 80% coverage 83% | [Stage 1](../outputs/disease_outlook_stage1_20261123/README.md) |
+| Leptospirosis case forecast | Outlook Stage 1 | FAIL (2025 worse than calendar mean); outlook uses risk calendar | same |
+| Pre-season / in-season timing (infection medicines) | Test of seasonal buying | Apr–Jun 1.16×, Jul–Oct 0.99×; both FAIL | [timing test](../outputs/preseason_procurement_test_20261123/README.md) |
+
 ## Receipt forecast (decision 031) and model redirect — 23 November 2026
 
 Model redirect (pre-registered, second freeze `dfb0b87`): all 23 benchmark model families on routine receipts, lines and
