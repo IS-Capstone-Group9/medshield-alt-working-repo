@@ -34,6 +34,7 @@ import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-la
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
+import { installDiseaseMedicineOutlookPanel } from '@/services/api/disease-medicine-outlook-panel'
 import { installLocalCsvPreview } from '@/services/api/csv-view-helpers'
 import { installReadinessPanel } from '@/services/api/readiness-panel'
 import { installModelRegisterPanel } from '@/services/api/model-register-panel'
@@ -239,7 +240,10 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         disposeStockPolicy = installPrescriptivePolicyPanel(root)
-        disposeSurgePrep = installSurgePreparednessPanel(root)
+        {
+          const disposeSurge = installSurgePreparednessPanel(root), disposeOutlook = installDiseaseMedicineOutlookPanel(root)
+          disposeSurgePrep = () => { disposeOutlook(); disposeSurge() }
+        }
         {
           const disposers = [installReadinessPanel(root), installModelRegisterPanel(root), installSarimaComparisonPanel(root), installSeasonalNaivePanel(root), installResearchOutcomesPanel(root), installHistoricalModelPanel(root), installAcceptanceSurveyPanel(root), installManagementSummaryPanel(root)]
           disposeCapstonePanels = () => disposers.forEach(dispose => dispose())
