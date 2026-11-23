@@ -15,7 +15,8 @@ type Breakdowns = {
   bridge: Bridge[]
   unusual: {months_scored: number; total: Unusual[]; routine: Unusual[]}
   survival: {by_cohort: (Survival & {cohort: number})[]; all: Survival
-    early_repeat_signal: {consistent: boolean; yes: Survival; no: Survival}; large_order_start: {yes: Survival; no: Survival}}
+    early_repeat_signal: {consistent: boolean; yes: Survival; no: Survival}; large_order_start: {yes: Survival; no: Survival}
+    by_early_months?: {months: number; families: number; survival_y2_pct: number | null}[]}
   large_orders: {by_year: {year: number; months_recorded: number; months_with_large: number; documents: number; large_php: number; share_pct: number}[]
     size: {p50: number; p90: number; max: number; month_p10: number; month_p50: number; month_p90: number}
     calendar_timing_registered: {p_value: number}
@@ -93,6 +94,8 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
       <div><dt>Year 2, if sold early and often</dt><dd id="dxSurvSignal">Unavailable</dd></div></dl>
     <p id="dxSurvivalNote"></p>
     ${scroll('dxCohorts', 'Survival by year of introduction')}
+    <p>Recorded history: share of new families still selling in year 2, by how many of their first 6 months had sales. Use it to decide which new products to watch, not as a prediction for one product (the survival model did not pass its test).</p>
+    ${scroll('dxEarlyMonths', 'Year-2 survival by months sold in the first 6')}
     <p class="chart-subtitle"><strong>Mapping evidence:</strong> product families come from candidate mapping v1.1; unmerged label variants make products look newer and shorter-lived, especially in 2023. The 3-in-6 signal is a guide, not a forecast.</p>`)
   const ready = section('dxReadiness', 'Getting ready for large orders', `
     <p>Large orders cannot be predicted from past sales. This shows how often they come and how big they are, so cash, supplier credit and delivery capacity can be ready.</p>
@@ -149,6 +152,9 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     table(q('dxCohorts') as HTMLTableElement, [['First sold in', false], ['New families', true], ['Still selling, year 2', true], ['Still selling, year 3', true], ['Year-2 sales vs year 1', true], ['One month only', true]],
       s.by_cohort.map(c => [String(c.cohort), c.families.toLocaleString(), c.year2_known ? pct(c.survival_y2_pct) : 'Not yet known', c.survival_y3_pct === null ? 'Not yet known' : pct(c.survival_y3_pct),
         c.value_retention_y2_pct === null ? 'Not yet known' : pct(c.value_retention_y2_pct, 0), c.one_month_pct === null ? 'Not yet known' : pct(c.one_month_pct)]))
+    const em = (s.by_early_months ?? []).filter(r => r.families > 0)
+    table(q('dxEarlyMonths') as HTMLTableElement, [['Months with sales (of first 6)', false], ['New families', true], ['Still selling, year 2', true]],
+      em.map(r => [String(r.months), r.families.toLocaleString(), r.families < 20 ? `${pct(r.survival_y2_pct)} (few products)` : pct(r.survival_y2_pct)]))
     q('dxSurvivalFinding')!.textContent = `Most new products don't last: only ${pct(s.all.survival_y2_pct, 0)} still sell in their second year.`
     q('dxSurvivalStatus')!.textContent = stamp(d)
   }

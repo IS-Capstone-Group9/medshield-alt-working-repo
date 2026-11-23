@@ -177,7 +177,7 @@ export function productSurvival(cells: Cell[]) {
     const y1 = win(0, 12); let y1Large = 0; for (let k = first; k < first + 12; k++) y1Large += largeByFam.get(family)?.get(k) ?? 0
     let monthsY1 = 0, early = 0; for (let k = first; k < first + 12; k++) if ((s.get(k) ?? 0) > 0) { monthsY1++; if (k < first + 6) early++ }
     return [{cohort: Math.floor(first / 12), y1, y2: win(12, 24), y3: win(24, 36), alive2: active(12, 24), alive3: active(24, 36),
-      y2Known: first + 23 <= end, y3Known: first + 35 <= end, monthsY1, early: early >= 3, largeStart: y1 > 0 && y1Large / y1 > .5}]
+      y2Known: first + 23 <= end, y3Known: first + 35 <= end, monthsY1, early6: early, early: early >= 3, largeStart: y1 > 0 && y1Large / y1 > .5}]
   })
   type F = typeof fams[number]
   const summary = (g: F[]) => {
@@ -202,7 +202,10 @@ export function productSurvival(cells: Cell[]) {
       yes: summary(fams.filter(f => f[key])), no: summary(fams.filter(f => !f[key]))}
   }
   return {by_cohort: cohorts.map(c => ({cohort: c, ...summary(fams.filter(f => f.cohort === c))})), all: summary(fams),
-    early_repeat_signal: split('early'), large_order_start: split('largeStart')}
+    early_repeat_signal: split('early'), large_order_start: split('largeStart'),
+    // Observed year-2 survival by months sold in the first 6 (description kept after P3 failed; not a per-product prediction).
+    by_early_months: [1, 2, 3, 4, 5, 6].map(m => { const g = fams.filter(f => f.y2Known && f.early6 === m)
+      return {months: m, families: g.length, survival_y2_pct: g.length ? 100 * g.filter(f => f.alive2).length / g.length : null} })}
 }
 
 // ---------- large orders and readiness
