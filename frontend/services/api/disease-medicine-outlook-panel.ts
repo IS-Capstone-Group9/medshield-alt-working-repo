@@ -18,6 +18,30 @@ export const basisText = (basis: string) => basis.startsWith('CASE_FORECAST')
   : 'Typical for this month in past years (no reliable forecast)'
 const checkText = (v: string) => v.startsWith('CONFIRMED') ? 'Dose checked' : v.startsWith('PARTLY') ? 'Partly checked' : v.startsWith('NOT') ? 'Not confirmed' : 'Assumption'
 
+/** Medicine groups by purpose, in display order. */
+export const MEDICINE_GROUPS = [
+  {id: 'fever', name: 'Fever relief', for: 'Dengue, leptospirosis and typhoid'},
+  {id: 'rehydration', name: 'Rehydration for dengue', for: 'Dengue patients at home (oral) and in hospital (IV)'},
+  {id: 'typhoid', name: 'Antibiotics for typhoid', for: 'Typhoid after floods contaminate water'},
+  {id: 'lepto', name: 'Antibiotics for leptospirosis', for: 'Leptospirosis after floodwater exposure'},
+] as const
+export function groupOf(n: Pick<NeedRow, 'disease' | 'generic'>) {
+  if (n.generic === 'paracetamol') return 'fever'
+  if (n.disease === 'Dengue') return 'rehydration'
+  return n.disease === 'Typhoid' ? 'typhoid' : 'lepto'
+}
+/** Pure: products grouped by purpose; the same product used for several diseases in one group is summed. */
+export function groupNeed(rows: NeedRow[]) {
+  return MEDICINE_GROUPS.map(g => {
+    const items = new Map<string, NeedRow & {diseases: string[]}>()
+    for (const n of rows.filter(r => groupOf(r) === g.id)) {
+      const t = items.get(n.product) ?? {...n, units_low: 0, units_mid: 0, units_high: 0, diseases: []}
+      t.units_low += n.units_low; t.units_mid += n.units_mid; t.units_high += n.units_high; t.diseases.push(n.disease); items.set(n.product, t)
+    }
+    return {...g, items: [...items.values()].sort((a, b) => b.units_mid - a.units_mid)}
+  }).filter(g => g.items.length)
+}
+
 /** Disease & Weather Medicine Outlook (decision 033): expected cases and territory medicine need, never a sales forecast. */
 export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
   const host = root.querySelector<HTMLElement>('#surgePrep')
@@ -37,6 +61,9 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     #medicineOutlook table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
     #medicineOutlook th,#medicineOutlook td{padding:var(--space-2);border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
     #medicineOutlook th.n,#medicineOutlook td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #medicineOutlook .mo-group-row th{background:var(--accent-light);font-weight:650}
+    #medicineOutlook .mo-group-row small{display:block;font-weight:400;color:var(--text-secondary)}
+    #medicineOutlook th.mo-product{font-weight:400;padding-left:var(--space-4)}
     #medicineOutlook caption{text-align:left;font-weight:650;padding-bottom:var(--space-2)}
   </style>
   <div class="planning-heading"><h2 class="chart-title" id="medicineOutlookTitle">Medicine outlook</h2><span class="planning-label planning-label--review">Territory need · not a sales forecast</span></div>
@@ -58,10 +85,11 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     el('Title').textContent = `Medicine outlook · ${month}`
     el('Cards').innerHTML = v.diseases.map(d => `<div class="mo-card"><span>${esc(d.disease)}</span><strong>${num(d.cases_mid)} cases</strong>`
       + `<small>Range ${num(d.cases_low)}–${num(d.cases_high)}</small><small>${esc(basisText(d.basis))}</small></div>`).join('')
-    el('Need').innerHTML = `<caption>Medicine need in the territory, ${esc(month)}</caption><thead><tr><th scope="col">Medicine</th><th scope="col">For</th>`
-      + `<th scope="col" class="n">Expected need</th><th scope="col" class="n">Range</th><th scope="col">Sold by MedShield before</th><th scope="col">Dose source</th></tr></thead><tbody>`
-      + v.territory_need.map(n => `<tr><th scope="row">${esc(n.product)}</th><td>${esc(n.disease)}</td><td class="n">${num(n.units_mid)} ${esc(n.unit)}s</td>`
-        + `<td class="n">${num(n.units_low)}–${num(n.units_high)}</td><td>${n.catalogue_status === 'CARRIED' ? 'Yes' : 'No'}</td><td>${checkText(n.protocol_verification)}</td></tr>`).join('') + '</tbody>'
+    el('Need').innerHTML = `<caption>Medicine need in the territory by purpose, ${esc(month)}</caption><thead><tr><th scope="col">Medicine group and product</th>`
+      + `<th scope="col" class="n">Expected need</th><th scope="col" class="n">Range</th><th scope="col">Sold by MedShield before</th><th scope="col">Dose source</th></tr></thead>`
+      + groupNeed(v.territory_need).map(g => `<tbody class="mo-group" data-group="${g.id}"><tr class="mo-group-row"><th scope="rowgroup" colspan="5">${esc(g.name)}<small>${esc(g.for)}</small></th></tr>`
+        + g.items.map(n => `<tr><th scope="row" class="mo-product">${esc(n.product)}</th><td class="n">${num(n.units_mid)} ${esc(n.unit)}s</td>`
+          + `<td class="n">${num(n.units_low)}–${num(n.units_high)}</td><td>${n.catalogue_status === 'CARRIED' ? 'Yes' : 'No'}</td><td>${checkText(n.protocol_verification)}</td></tr>`).join('') + '</tbody>').join('')
     el('Provinces').innerHTML = `<caption>Expected cases by province, ${esc(month)}</caption><thead><tr><th scope="col">Province</th><th scope="col">Disease</th>`
       + `<th scope="col" class="n">Cases</th><th scope="col" class="n">Range</th><th scope="col" class="n">Per 100,000 people</th></tr></thead><tbody>`
       + v.provinces.map(p => `<tr><th scope="row">${esc(provinceName(p.province))}</th><td>${esc(p.disease)}</td><td class="n">${num(p.cases_mid)}</td>`
