@@ -57,7 +57,8 @@ test('Products shows top products by area and catalog activity with a full-list 
   await page.locator('#caArea').selectOption('QUEZON')
   await expect(page.locator('#caAreaTable tbody tr')).toHaveCount(1)
   await expect(page.locator('#caLabels')).toHaveText('60')
-  expect(optionalReads).toEqual(['/api/sales/area-products', '/api/sales/catalog-review'])
+  // Both reads are independent; their order is not part of the gateway contract.
+  expect([...optionalReads].sort()).toEqual(['/api/sales/area-products', '/api/sales/catalog-review'])
   await expect(page.locator('#caMapped')).toHaveText('5 (25% of sales)')
   await expect(page.locator('#caCatalogActivity')).toBeVisible()
   await expect(page.locator('#caCatalogActivityBars > li')).toHaveCount(4)

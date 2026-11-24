@@ -1,0 +1,124 @@
+{
+  "initial_browser": [
+    {
+      "chunk_id": "d287e8",
+      "wall_time_seconds": 10.0024021,
+      "session_id": 57700,
+      "original_token_count": 156,
+      "output": "\nRunning 7 tests using 1 worker\n\n(node:48524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n\n[1/7] [chromium] › e2e\\nicolai-frontend-integration.spec.ts:5:1 › Product keeps our three tabs and plain labels while omitting an empty adjustment series\n[2/7] [chromium] › e2e\\research-outcomes.spec.ts:21:1 › all ten methods show matched results, exact evidence and both source-bearing CSVs\n[3/7] [chromium] › e2e\\research-outcomes.spec.ts:53:1 › each study result opens its original test with keyboard focus\n"
+    },
+    {
+      "chunk_id": "e52d70",
+      "wall_time_seconds": 0.0000093,
+      "exit_code": 1,
+      "original_token_count": 754,
+      "output": "[4/7] [chromium] › e2e\\research-outcomes.spec.ts:65:1 › eleven retired tests are absent from the register and remain accessible in Research\n[5/7] [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile\n  1) [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile \n\n    Error: expect(locator).toBeFocused() failed\n\n    Locator:  locator('[data-abc-research] h2').first()\n    Expected: focused\n    Received: inactive\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toBeFocused\" with timeout 5000ms\n      - waiting for locator('[data-abc-research] h2').first()\n        13 × locator resolved to <h2 tabindex=\"-1\" class=\"chart-title\">ABC classifier · Retrospective research</h2>\n           - unexpected value \"inactive\"\n\n\n      128 |     await row.locator('[data-open-model-workaround]').press('Enter')\n      129 |     await expect(page.locator(`#page-${destination}`)).toHaveClass(/\\bactive\\b/)\n    > 130 |     await expect(page.locator(`${target} h2`).first()).toBeFocused()\n          |                                                        ^\n      131 |     if (id === 'split_total') await expect(page.locator('#salesStreamsContext')).toHaveAttribute('open', '')\n      132 |     if (id === 'surge_alerts') await expect(page.getByRole('tab', {name: 'Stock estimates'})).toHaveAttribute('aria-selected', 'true')\n      133 |     if (id === 'abc_classifiers') {\n        at D:\\Medshield_Main\\frontend\\e2e\\research-outcomes.spec.ts:130:56\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    ..\\outputs\\nicolai_frontend_merge_20261124\\initial-browser\\research-outcomes-study-re-ecb35-eir-related-views-on-mobile-chromium\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: ..\\outputs\\nicolai_frontend_merge_20261124\\initial-browser\\research-outcomes-study-re-ecb35-eir-related-views-on-mobile-chromium\\error-context.md\n\n\n\n(node:2032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n[6/7] [chromium] › e2e\\research-outcomes.spec.ts:172:1 › source failure clears stale study values and exports, then retry restores selection\n[7/7] [chromium] › e2e\\research-outcomes.spec.ts:188:1 › contract/export reject activation, malformed series and unknown methods\n  1 failed\n    [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile \n  6 passed (30.0s)\n"
+    }
+  ],
+  "navigation_attempts": [
+    {
+      "chunk_id": "4d07c4",
+      "wall_time_seconds": 10.0132644,
+      "session_id": 47026,
+      "original_token_count": 111,
+      "output": "\nRunning 2 tests using 1 worker\n\n(node:9288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n\n[1/2] [chromium] › e2e\\capstone-panels.spec.ts:32:1 › readiness and model list sit in their Forecast tasks\n[2/2] [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile\n"
+    },
+    {
+      "chunk_id": "ccdad9",
+      "wall_time_seconds": 0.00001,
+      "exit_code": 1,
+      "original_token_count": 571,
+      "output": "  1) [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile \n\n    Error: expect(locator).toBeFocused() failed\n\n    Locator:  locator('#monthEndEstimate h2').first()\n    Expected: focused\n    Received: inactive\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toBeFocused\" with timeout 5000ms\n      - waiting for locator('#monthEndEstimate h2').first()\n        14 × locator resolved to <h2 tabindex=\"-1\" class=\"chart-title\">This month's sales, estimated on the 20th</h2>\n           - unexpected value \"inactive\"\n\n\n      151 |     await page.locator('#outcomesWorkaround button').press('Enter')\n      152 |     await expect(page.locator(`#page-${destination}`)).toHaveClass(/\\bactive\\b/)\n    > 153 |     await expect(page.locator(`${target} h2`).first()).toBeFocused()\n          |                                                        ^\n      154 |     if (destination === 'forecast') await expect(page.getByRole('tab', {name: 'Outlook'})).toHaveAttribute('aria-selected', 'true')\n      155 |     if (id === 'signals') await expect(page.getByRole('tab', {name: 'Seasonal context'})).toHaveAttribute('aria-selected', 'true')\n      156 |   }\n        at D:\\Medshield_Main\\frontend\\e2e\\research-outcomes.spec.ts:153:56\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    ..\\outputs\\nicolai_frontend_merge_20261124\\navigation-retry\\research-outcomes-study-re-ecb35-eir-related-views-on-mobile-chromium\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: ..\\outputs\\nicolai_frontend_merge_20261124\\navigation-retry\\research-outcomes-study-re-ecb35-eir-related-views-on-mobile-chromium\\error-context.md\n\n\n  1 failed\n    [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile \n  1 passed (14.6s)\n"
+    },
+    {
+      "chunk_id": "d7a07d",
+      "wall_time_seconds": 9.9556367,
+      "exit_code": 1,
+      "original_token_count": 650,
+      "output": "\nRunning 1 test using 1 worker\n\n\n(node:27748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n[1/1] [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile\n  1) [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile \n\n    Error: expect(locator).toBeFocused() failed\n\n    Locator:  locator('#surgePrep h2').first()\n    Expected: focused\n    Received: inactive\n    Timeout:  5000ms\n\n    Call log:\n      - Expect \"toBeFocused\" with timeout 5000ms\n      - waiting for locator('#surgePrep h2').first()\n        14 × locator resolved to <h2 tabindex=\"-1\" class=\"chart-title\" id=\"surgePrepTitle\">Outbreak and typhoon season</h2>\n           - unexpected value \"inactive\"\n\n\n      128 |     await row.locator('[data-open-model-workaround]').press('Enter')\n      129 |     await expect(page.locator(`#page-${destination}`)).toHaveClass(/\\bactive\\b/)\n    > 130 |     await expect(page.locator(`${target} h2`).first()).toBeFocused()\n          |                                                        ^\n      131 |     if (id === 'split_total') await expect(page.locator('#salesStreamsContext')).toHaveAttribute('open', '')\n      132 |     if (id === 'surge_alerts') await expect(page.getByRole('tab', {name: 'Stock estimates'})).toHaveAttribute('aria-selected', 'true')\n      133 |     if (id === 'abc_classifiers') {\n        at D:\\Medshield_Main\\frontend\\e2e\\research-outcomes.spec.ts:130:56\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    ..\\outputs\\nicolai_frontend_merge_20261124\\navigation-final\\research-outcomes-study-re-ecb35-eir-related-views-on-mobile-chromium\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: ..\\outputs\\nicolai_frontend_merge_20261124\\navigation-final\\research-outcomes-study-re-ecb35-eir-related-views-on-mobile-chromium\\error-context.md\n\n\n  1 failed\n    [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile \n"
+    },
+    {
+      "chunk_id": "2066cc",
+      "wall_time_seconds": 10.0055713,
+      "session_id": 89873,
+      "original_token_count": 83,
+      "output": "\nRunning 1 test using 1 worker\n\n(node:30552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n\n[1/1] [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile\n"
+    },
+    {
+      "chunk_id": "b420a7",
+      "wall_time_seconds": 1.8702334,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "  1 passed (17.5s)\n"
+    }
+  ],
+  "regression": {
+    "command": "node node_modules/@playwright/test/cli.js test e2e/research-outcomes.spec.ts e2e/nicolai-frontend-integration.spec.ts e2e/product-page-layout.spec.ts e2e/product-readability.spec.ts e2e/product-evidence-expansion.spec.ts e2e/catalog-area.spec.ts e2e/product-prioritization.spec.ts --workers=1 --reporter=line --output=../outputs/nicolai_frontend_merge_20261124/regression-browser",
+    "summary": "48 passed / 1 failed (catalog request-order assumption); not a green original combined run",
+    "chunks": [
+      {
+        "chunk_id": "67eb4e",
+        "wall_time_seconds": 10.0016136,
+        "session_id": 88353,
+        "original_token_count": 674,
+        "output": "\nRunning 49 tests using 1 worker\n\n(node:51148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n\n[1/49] [chromium] › e2e\\catalog-area.spec.ts:36:1 › Products shows top products by area and catalog activity with a full-list download\n  1) [chromium] › e2e\\catalog-area.spec.ts:36:1 › Products shows top products by area and catalog activity with a full-list download \n\n    Error: expect(received).toEqual(expected) // deep equality\n\n    - Expected  - 1\n    + Received  + 1\n\n      Array [\n    -   \"/api/sales/area-products\",\n        \"/api/sales/catalog-review\",\n    +   \"/api/sales/area-products\",\n      ]\n\n      58 |   await expect(page.locator('#caAreaTable tbody tr')).toHaveCount(1)\n      59 |   await expect(page.locator('#caLabels')).toHaveText('60')\n    > 60 |   expect(optionalReads).toEqual(['/api/sales/area-products', '/api/sales/catalog-review'])\n         |                         ^\n      61 |   await expect(page.locator('#caMapped')).toHaveText('5 (25% of sales)')\n      62 |   await expect(page.locator('#caCatalogActivity')).toBeVisible()\n      63 |   await expect(page.locator('#caCatalogActivityBars > li')).toHaveCount(4)\n        at D:\\Medshield_Main\\frontend\\e2e\\catalog-area.spec.ts:60:25\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    ..\\outputs\\nicolai_frontend_merge_20261124\\regression-browser\\catalog-area-Products-show-67f2e-y-with-a-full-list-download-chromium\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: ..\\outputs\\nicolai_frontend_merge_20261124\\regression-browser\\catalog-area-Products-show-67f2e-y-with-a-full-list-download-chromium\\error-context.md\n\n\n\n(node:17304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n[2/49] [chromium] › e2e\\catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 320px\n[3/49] [chromium] › e2e\\catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 580px\n[4/49] [chromium] › e2e\\catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 1024px\n"
+      },
+      {
+        "chunk_id": "c2dbea",
+        "wall_time_seconds": 5.0068663,
+        "session_id": 88353,
+        "original_token_count": 533,
+        "output": "[5/49] [chromium] › e2e\\catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 1440px\n[6/49] [chromium] › e2e\\catalog-area.spec.ts:104:1 › an unreconciled catalog summary shows unavailable without a chart or download\n[7/49] [chromium] › e2e\\catalog-area.spec.ts:114:1 › an empty catalog reports zero names and a clear empty state\n[8/49] [chromium] › e2e\\catalog-area.spec.ts:124:1 › catalog and area panels show an unavailable state with no values and fit a phone\n[9/49] [chromium] › e2e\\nicolai-frontend-integration.spec.ts:5:1 › Product keeps our three tabs and plain labels while omitting an empty adjustment series\n[10/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:14:3 › expanded product evidence uses a full-width row at 320px\n[11/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:14:3 › expanded product evidence uses a full-width row at 390px\n[12/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:14:3 › expanded product evidence uses a full-width row at 768px\n[13/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:14:3 › expanded product evidence uses a full-width row at 1024px\n[14/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:14:3 › expanded product evidence uses a full-width row at 1440px\n[15/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:14:3 › expanded product evidence uses a full-width row at 2148px\n[16/49] [chromium] › e2e\\product-evidence-expansion.spec.ts:63:1 › paging, search and source loss clear expanded evidence\n[17/49] [chromium] › e2e\\product-page-layout.spec.ts:27:1 › header shows scope, cutoff and status; Filters starts closed and returns focus\n[18/49] [chromium] › e2e\\product-page-layout.spec.ts:46:1 › three views, four figures and sales comparison use the selected source\n[19/49] [chromium] › e2e\\product-page-layout.spec.ts:73:1 › plain explanations stay closed until requested and preserve the purchase boundary\n[20/49] [chromium] › e2e\\product-page-layout.spec.ts:92:1 › category filter updates results; export keeps the full selected cohort\n"
+      },
+      {
+        "chunk_id": "92306b",
+        "wall_time_seconds": 5.0112089,
+        "session_id": 88353,
+        "original_token_count": 815,
+        "output": "[21/49] [chromium] › e2e\\product-page-layout.spec.ts:115:1 › tabs and supporting details work by keyboard without resetting the selected view\n[22/49] [chromium] › e2e\\product-page-layout.spec.ts:149:1 › phone width stacks cards in reading order without sideways scroll\n[23/49] [chromium] › e2e\\product-page-layout.spec.ts:171:1 › chart count and search leave the full sales-group population unchanged\n[24/49] [chromium] › e2e\\product-page-layout.spec.ts:186:1 › source loss clears displayed values and shares instead of retaining prior products\n[25/49] [chromium] › e2e\\product-page-layout.spec.ts:197:3 › all Product views and expanded evidence fit at 320px\n[26/49] [chromium] › e2e\\product-page-layout.spec.ts:197:3 › all Product views and expanded evidence fit at 580px\n[27/49] [chromium] › e2e\\product-page-layout.spec.ts:197:3 › all Product views and expanded evidence fit at 1024px\n[28/49] [chromium] › e2e\\product-page-layout.spec.ts:209:3 › Product Sales matches Overview typography and spacing at 320px\n[29/49] [chromium] › e2e\\product-page-layout.spec.ts:209:3 › Product Sales matches Overview typography and spacing at 390px\n[30/49] [chromium] › e2e\\product-page-layout.spec.ts:209:3 › Product Sales matches Overview typography and spacing at 580px\n[31/49] [chromium] › e2e\\product-page-layout.spec.ts:209:3 › Product Sales matches Overview typography and spacing at 1024px\n[32/49] [chromium] › e2e\\product-page-layout.spec.ts:209:3 › Product Sales matches Overview typography and spacing at 1440px\n[33/49] [chromium] › e2e\\product-prioritization.spec.ts:36:1 › observed revenue ranks and full-population ABC replace unsupported clinical claims\n[34/49] [chromium] › e2e\\product-prioritization.spec.ts:88:1 › corrected product CSV binds the active subset rather than only its predecessor dataset\n[35/49] [chromium] › e2e\\product-prioritization.spec.ts:108:1 › cohort preserves denominator; empty years do not fall back to historical products\n[36/49] [chromium] › e2e\\product-prioritization.spec.ts:133:1 › returns remain separate in positive-sales ABC; monthly aggregates cannot become partial-month sales\n[37/49] [chromium] › e2e\\product-prioritization.spec.ts:154:1 › source labels render as text and export uses selected scope\n[38/49] [chromium] › e2e\\product-prioritization.spec.ts:165:1 › a cutoff-crossing name stays in its starting group and CSV retains original codes\n[39/49] [chromium] › e2e\\product-prioritization.spec.ts:182:1 › table search and paging preserve charts and complete-cohort export; scope changes reset pages\n[40/49] [chromium] › e2e\\product-prioritization.spec.ts:215:1 › product controls and expanded row evidence fit a mobile viewport\n[41/49] [chromium] › e2e\\product-readability.spec.ts:15:3 › product and ingredient rankings are readable at 390px\n[42/49] [chromium] › e2e\\product-readability.spec.ts:15:3 › product and ingredient rankings are readable at 1440px\n[43/49] [chromium] › e2e\\product-readability.spec.ts:54:1 › missing ingredient sales leaves a compact unavailable state\n[44/49] [chromium] › e2e\\research-outcomes.spec.ts:21:1 › all ten methods show matched results, exact evidence and both source-bearing CSVs\n"
+      },
+      {
+        "chunk_id": "7ded66",
+        "wall_time_seconds": 5.0134336,
+        "session_id": 88353,
+        "original_token_count": 101,
+        "output": "[45/49] [chromium] › e2e\\research-outcomes.spec.ts:53:1 › each study result opens its original test with keyboard focus\n[46/49] [chromium] › e2e\\research-outcomes.spec.ts:65:1 › eleven retired tests are absent from the register and remain accessible in Research\n[47/49] [chromium] › e2e\\research-outcomes.spec.ts:107:1 › study results and archived research keep their related views on mobile\n"
+      }
+    ]
+  },
+  "catalog_retry": {
+    "chunk_id": "989097",
+    "wall_time_seconds": 5.1708169999999996,
+    "exit_code": 0,
+    "original_token_count": 89,
+    "output": "\nRunning 1 test using 1 worker\n\n\n(node:41124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n[1/1] [chromium] › e2e\\catalog-area.spec.ts:36:1 › Products shows top products by area and catalog activity with a full-list download\n  1 passed (4.4s)\n"
+  },
+  "frontend_types": {
+    "chunk_id": "adf8c2",
+    "wall_time_seconds": 9.7297861,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "focused_lint": {
+    "chunk_id": "bd8de2",
+    "wall_time_seconds": 0.0000105,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "whitespace": {
+    "chunk_id": "678775",
+    "wall_time_seconds": 1.824487,
+    "exit_code": 0,
+    "original_token_count": 238,
+    "output": "warning: in the working copy of 'frontend/e2e/full-model-review-live.spec.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'frontend/e2e/research-outcomes-live.spec.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'frontend/e2e/research-outcomes.spec.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'frontend/e2e/sarima-comparison-live.spec.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'frontend/e2e/seasonal-naive-live.spec.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'frontend/services/api/model-register-panel.ts', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'frontend/services/api/research-outcomes-panel.ts', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  "actual_renderer": {
+    "chunk_id": "052c37",
+    "wall_time_seconds": 2.1399867,
+    "exit_code": 0,
+    "original_token_count": 55,
+    "output": "PASS: plain four-field summary, closed complete technical evidence, conditional identity/unit notes, useful aliases, zero/unavailable distinction, full-width expansion/cleanup, drilldown parameters and legacy behavior.\n"
+  }
+}

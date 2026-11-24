@@ -1,0 +1,138 @@
+{
+  "recorded_at": "2026-11-24T16:27:58.0954879+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield_frontend_05",
+  "base": "13b0e5f289ebc33fdb0ed1ecc81ec96c9ae04af2",
+  "incoming": "cf44a060a25d77b82533627fb527ca9da13eb5d6",
+  "merge_base": "712c4589432e75fd7aec2e62c78492f8bfcec862",
+  "integration": "selective frontend; not a full-tree Git merge",
+  "source_files": [
+    {
+      "path": "frontend/services/api/model-register-panel.ts",
+      "sha256": "d01fe27d3b3a983bcef3e85afc8a683881b40ff9804afb23c45eeca582201bbe"
+    },
+    {
+      "path": "frontend/services/api/model-workarounds.ts",
+      "sha256": "6320ddddbe8525075e65e68defcabc719460766af017b9199e188ca757c0b29c"
+    },
+    {
+      "path": "frontend/services/api/research-outcomes-panel.ts",
+      "sha256": "1c041fb0bf62f8926a19fdfaeb6d016126ac267f972c3735e75b935f4d2510f0"
+    },
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "13a45fb27c5892067210664078f9c4c832731903153bcbf7db5f3609ee4a9a1b"
+    },
+    {
+      "path": "frontend/e2e/research-outcomes.spec.ts",
+      "sha256": "700aaa1c7bba11e8c6631d1f46a0e7a152924966e71546ee8db3b0470d78bc66"
+    },
+    {
+      "path": "frontend/e2e/nicolai-frontend-integration.spec.ts",
+      "sha256": "a5b1e9b83cd5857bfcb446d410e7468f558a2768b41e57d1a300d57c7eac60be"
+    },
+    {
+      "path": "frontend/e2e/capstone-panels.spec.ts",
+      "sha256": "25b0bd1559d0f46e72be73a0026afa93956df0677457e2d4124b7aaa73f3d4c2"
+    },
+    {
+      "path": "frontend/e2e/catalog-area.spec.ts",
+      "sha256": "6b2266c0892c84417d05478ec60d80e79985f16b868f1dc5acd06ae9b583f342"
+    },
+    {
+      "path": "frontend/e2e/full-model-review-live.spec.ts",
+      "sha256": "10c22e9922c2e83dac63228e279a0d9499aa0f0695e80bdfac0eb1618d7a6b96"
+    },
+    {
+      "path": "frontend/e2e/research-outcomes-live.spec.ts",
+      "sha256": "d76a28a7104da99428cdb5a64ce6a1cd842090dbc6f89326bf162edfee750ffb"
+    },
+    {
+      "path": "frontend/e2e/sarima-comparison-live.spec.ts",
+      "sha256": "298bf2da0d8ec6b357df5ab0c371dcfb73a2f9802cb0df01111bac002d4e9bc9"
+    },
+    {
+      "path": "frontend/e2e/seasonal-naive-live.spec.ts",
+      "sha256": "6eb862c018214c3090c9ee815ed069075432cce186ad82d483c79340779271a9"
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "f444130f009c6942f5a7309848954d4ac465e842077fe69c8f1788665c16f56e"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "sha256": "aaaf44fa81e3ab0cceb979270d307bcd682644533af40e1f3486195284b31f68"
+    },
+    {
+      "path": "docs/MODEL_REGISTER.md",
+      "sha256": "3d98d2054946fb087b3b2726d43df89c8b6f0b5a0f7756c9bc818798df66cf43"
+    }
+  ],
+  "preservation": {
+    "checked": 986,
+    "unchanged": 973,
+    "changed": [
+      "docs/CURRENT_STATE.md",
+      "docs/MODEL_REGISTER.md",
+      "docs/TESTING.md",
+      "frontend/e2e/capstone-panels.spec.ts",
+      "frontend/e2e/catalog-area.spec.ts",
+      "frontend/e2e/full-model-review-live.spec.ts",
+      "frontend/e2e/research-outcomes-live.spec.ts",
+      "frontend/e2e/research-outcomes.spec.ts",
+      "frontend/e2e/sarima-comparison-live.spec.ts",
+      "frontend/e2e/seasonal-naive-live.spec.ts",
+      "frontend/services/api/descriptive-products-runtime.ts",
+      "frontend/services/api/model-register-panel.ts",
+      "frontend/services/api/research-outcomes-panel.ts"
+    ],
+    "unexpected": []
+  },
+  "critical_unchanged": [
+    {
+      "path": "frontend/services/api/product-sales-workspace.ts",
+      "sha256": "9af899023b699e5a76cbcba8dd64d212219810fbcd09ee57c6c9434706686280"
+    },
+    {
+      "path": "frontend/services/api/product-page-layout.ts",
+      "sha256": "286a6c954714dc0e40162b83c7e42a6a33e3e5e7f97074c1bb1d6cbad12004ad"
+    },
+    {
+      "path": "frontend/services/api/management-summary-panel.ts",
+      "sha256": "807c73755062a36d930171f7f861c3bbfdb0136b65a23e4cf2f9131f3be001de"
+    },
+    {
+      "path": "frontend/app/overrides.css",
+      "sha256": "9b9179ea6edbc5d904e3f6cef88f7738825e756a505281b489ef515ef4f3111e"
+    },
+    {
+      "path": "frontend/services/api/catalog-area-panel.ts",
+      "sha256": "1a23d34c7b462f25fe41766902784a82a48e3daf8af906edf78a1dd05d02535e"
+    },
+    {
+      "path": "backend/src/itemizedPreview.ts",
+      "sha256": "3ed50afe66788bb9489d73d7f4299e0e502b4bd9f4f552c38df5612db96a7f0d"
+    },
+    {
+      "path": "backend/src/financialScope.ts",
+      "sha256": "c5b1ec070ee0825e7941a77b9f7b5b50ef76a2ffb45384b62be4416d1fa36ec1"
+    },
+    {
+      "path": "databricks_updated_2/medshield_project/original_layers.py",
+      "sha256": "047c34eab854c3c781b66241aa1ba06dad34ba77ac166abd1bcc68d0e051b7e3"
+    }
+  ],
+  "checks": {
+    "browser_distinct_regressions": "49 passed across original 48/49 and focused catalog retry",
+    "model_filter_smoke": "pass",
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "actual_renderer": "pass",
+    "whitespace": "pass"
+  },
+  "limits": [
+    "No signed-in live checks, production build, push, merge to another remote branch, deployment, warehouse write or model/publication approval.",
+    "No shared-memory connection; repository turn record saved.",
+    "Original failed attempts are retained; fixture tests do not establish live acceptance."
+  ]
+}

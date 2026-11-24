@@ -1,5 +1,11 @@
 # MedShield Current State
 
+## Selective medshieldnicolai frontend integration — 24 November 2026
+
+Integrated compatible additions from `medshieldnicolai` at `cf44a060a25d77b82533627fb527ca9da13eb5d6` into the `medshield_frontend_05` code based on `13b0e5f`. The model list gains Study focus, an original-test archive and links to existing supported planning/review views. Research keeps original verdicts and source-bearing exports. Product charts hide an empty adjustments series and show each sales group's amount alongside the existing name counts. The ABC shortcut was adapted to open the current Planning studies tab and wait for its live section to move before focusing it.
+
+Our three-tab Product Sales workspace, Planning brief, shared shell, current sales scopes and gateway/warehouse rules are preserved. The incoming contract-review page and multi-scope controls were superseded by decisions 026/029 and were not restored. This is a selective frontend integration, not a full-tree Git merge. Fresh browser regressions establish 49 passing cases across the combined run and focused catalog retry; a separate model-filter/readiness smoke passes. Original failures and navigation repairs remain recorded. Frontend types/lint and actual-renderer checks pass; live signed-in/model acceptance, deployment and publication remain separate. [Comparison, checked identities and limits](../outputs/nicolai_frontend_merge_20261124/README.md).
+
 ## Product catalog activity chart — 24 November 2026
 
 Following user approval, Product Sales → Find a product → Product catalog now shows one horizontal bar chart of four recorded-sales activity groups, with plain first/last-recorded labels and exact counts. Total product names and grouping coverage stay separate. A closed Details table retains exact group counts and source notes; the full-list CSV remains. Counts use the existing catalog gateway summary and must reconcile to the supplied total; invalid or unavailable data clears values and disables download. Confirmed zero/empty data has a separate state. The period comes from the response, and first recorded is explicitly distinguished from a product launch/current stock.

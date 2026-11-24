@@ -1,0 +1,250 @@
+[
+  {
+    "path": "backend/src/contractReview.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/contractReviewBinding.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/contractReviewRoutes.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/databricksDashboard.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/financialScope.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/itemizedPreview.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/originalItemizedSource.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/src/server.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/tests/contractReview.test.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/tests/financialScope.test.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/tests/originalItemizedSource.test.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "backend/tests/sourceMetadataHistory.test.ts",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/README.md",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/medshield_project/financial_scope_review.py",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/medshield_project/original_layers.py",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/medshield_project/render_original_layers.py",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/medshield_project/tests/test_financial_scope_review.py",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/medshield_project/tests/test_original_layer_cells.py",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "databricks_updated_2/medshield_project/tests/test_original_layers.py",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "docs/API.md",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "docs/CURRENT_STATE.md",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "docs/DATABASE.md",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "docs/MODEL_REGISTER.md",
+    "decision": "Kept current canonical/backend/warehouse contracts; no old contract-scope rollback"
+  },
+  {
+    "path": "docs/turns/2026-11-22-232627-backend-env-setup.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-22-232900-frontend-env-setup.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-22-233200-local-env-update.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-22-234300-local-runtime-verification.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-22-234900-fix-local-startup.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-24-1516-appendix-implementation-check.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-24-1526-live-appendix-check.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "docs/turns/2026-11-24-1544-push-medshieldnicolai.md",
+    "decision": "Not imported: older environment/publication history outside frontend integration"
+  },
+  {
+    "path": "frontend/app/contract-review/page.tsx",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/components/ContractReview.tsx",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/components/SalesScope.tsx",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/analytics-output-hub.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/capstone-panels.spec.ts",
+    "decision": "Kept our scope/layout test; adapted model filter assertions only"
+  },
+  {
+    "path": "frontend/e2e/diagnostic-drilldown.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/full-model-review-live.spec.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/e2e/overview-hero-layout.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/research-outcomes-live.spec.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/e2e/research-outcomes.spec.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/e2e/sales-data-view.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/sales-growth-layout.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/sarima-comparison-live.spec.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/e2e/seasonal-naive-live.spec.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/e2e/step3-visual-acceptance.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/e2e/ui-simplification-structure.spec.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/analytics-output-hub.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/contract-review.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/dashboard-enhancement-listeners.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/dashboard-enhancements.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/descriptive-products-runtime.ts",
+    "decision": "Combined chart additions manually with our current renderer"
+  },
+  {
+    "path": "frontend/services/api/financial-scope.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/model-register-panel.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/services/api/model-workarounds.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/services/api/overview-analytics-runtime.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/product-page-layout.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/research-outcomes-panel.ts",
+    "decision": "Integrated frontend addition; adapted for current workspace where necessary"
+  },
+  {
+    "path": "frontend/services/api/sales-growth-layout.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/sales-scope-control.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  },
+  {
+    "path": "frontend/services/api/sales-view-helpers.ts",
+    "decision": "Kept current frontend: incoming older scope/layout or its assertions"
+  }
+]

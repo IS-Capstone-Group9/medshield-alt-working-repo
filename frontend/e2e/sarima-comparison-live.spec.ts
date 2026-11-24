@@ -15,6 +15,7 @@ test('signed-in SARIMA comparison reconciles the Gold response, exact table and 
   expect(value.source.current_gold_reconciled).toBe(true)
   expect(value.activation_allowed).toBe(false)
   await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  await page.locator('#modelRegisterFilter [data-filter="benchmark"]').click()
   await page.locator('[data-open-sarima]').click()
   await expect(page.locator('#sarimaCards')).toContainText('38.3%')
   await expect(page.locator('#sarimaCards')).toContainText('32.7%')

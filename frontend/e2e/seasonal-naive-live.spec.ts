@@ -15,6 +15,7 @@ test('signed-in seasonal comparison matches Gold, table, window and all CSV rows
   expect(value.source.current_gold_validated).toBe(true)
   expect(value.activation_allowed).toBe(false)
   await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  await page.locator('#modelRegisterFilter [data-filter="benchmark"]').click()
   await page.locator('[data-open-seasonal]').click()
   await expect(page.locator('#seasonalCards')).toContainText('57.4%')
   await expect(page.locator('#seasonalCards')).toContainText('32.7%')

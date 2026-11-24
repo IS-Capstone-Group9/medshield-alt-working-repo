@@ -1,5 +1,9 @@
 # Model register
 
+## Dashboard review navigation — 24 November 2026
+
+The dashboard model list now defaults to Study focus for the recorded-sales breakdown, prior-year ABC comparison and seasonal preparedness views. Eleven failed research tests move out of the compact list into the Research archive; their original findings, verdicts and exact-evidence exports remain available. Other retained, waiting and benchmark entries remain filterable, with an All fallback for older registers without study IDs. These presentation changes add no accepted model, forecast activation or procurement approval. [Integration evidence](../outputs/nicolai_frontend_merge_20261124/README.md).
+
 ## Disease & Weather Medicine Outlook Stage 1 and seasonal timing test — 23 November 2026
 
 | Model | Job | Result against its rule | Evidence |

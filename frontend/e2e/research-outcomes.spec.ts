@@ -9,6 +9,15 @@ import {parseCsvRecords} from '../lib/utils/csv-parser'
 // Retained historical snapshots through a mocked transport: browser behavior only, not fresh source verification.
 const retained = JSON.parse(readFileSync(path.resolve('../outputs/research_outcomes_20261118/payload.json'), 'utf8'))
 const data: ResearchOutcomes = {...retained, binding: {table: 'fixture.outcomes', version: 0, payload_sha256: 'f'.repeat(64), current_gold_reconciled: true}}
+const fullReview: ResearchOutcomes = {
+  ...JSON.parse(readFileSync(path.resolve('../outputs/all_models_20261118/payload.json'), 'utf8')),
+  binding: data.binding,
+}
+const retainedRegister: {total: number; models: {name: string; status: string; result: string}[]} =
+  JSON.parse(readFileSync(path.resolve('../outputs/all_models_20261118/register.json'), 'utf8'))
+const methodIds = new Map(fullReview.methods.map(method => [method.name, method.id]))
+const register = {...retainedRegister, models: retainedRegister.models.map((model: {name: string; status: string; result: string}) =>
+  ({...model, research_method_id: methodIds.get(model.name)}))}
 test('all ten methods show matched results, exact evidence and both source-bearing CSVs', async ({page}) => {
   await mountDashboardHarness(page, {'/api/sales/research-outcomes': data})
   await page.locator('[data-dashboard-page="forecast"]').click()
@@ -41,18 +50,124 @@ test('all ten methods show matched results, exact evidence and both source-beari
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
   }
 })
-test('each model-list row selects its method with keyboard focus', async ({page}) => {
-  await mountDashboardHarness(page, {'/api/sales/research-outcomes': data, '/api/models/register': {version: 'fixture', total: 10, counts: {kept: 0, failed: 10, waiting: 0, benchmark: 0}, note: 'Retained research.',
-    models: data.methods.map(m => ({name: m.name, layer: 'Predictive', status: 'failed', result: 'Retained failed result', use: 'Research', evidence: 'fixture', research_method_id: m.id}))}})
+test('each study result opens its original test with keyboard focus', async ({page}) => {
+  await mountDashboardHarness(page, {'/api/sales/research-outcomes': fullReview, '/api/models/register': register})
   await page.locator('[data-dashboard-page="forecast"]').click()
-  for (const m of data.methods) {
+  for (const id of ['split_total', 'surge_alerts', 'abc_classifiers']) {
     await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
-    await page.locator(`[data-open-research-method="${m.id}"]`).press('Enter')
+    await page.locator(`[data-open-research-method="${id}"]`).press('Enter')
     await expect(page.getByRole('tab', {name: 'Research', exact: true})).toHaveAttribute('aria-selected', 'true')
     await expect(page.locator('#researchOutcomes h2')).toBeFocused()
-    await expect(page.locator('#outcomesMethod')).toHaveValue(m.id)
+    await expect(page.locator('#outcomesMethod')).toHaveValue(id)
     await expect(page.locator('#outcomesFinding')).toBeVisible()
   }
+})
+test('eleven retired tests are absent from the register and remain accessible in Research', async ({page}) => {
+  await mountDashboardHarness(page, {'/api/sales/research-outcomes': fullReview, '/api/models/register': register})
+  await page.locator('[data-dashboard-page="forecast"]').click()
+  await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  const filters = page.locator('#modelRegisterFilter')
+  const rows = page.locator('#modelRegisterRows tr')
+  await expect(filters.locator('[data-filter="focus"]')).toHaveAttribute('aria-pressed', 'true')
+  await expect(rows.locator('td:nth-child(3)')).toHaveText([
+    'SO1 · Recorded breakdown', 'SO3 · Seasonal preparedness', 'SO2 · ABC comparison',
+  ])
+  await expect(rows.locator('td:first-child')).toHaveText([
+    'Sales by delivery size', 'Disease and weather preparedness calendar', 'Prior-year ABC versus XGBoost',
+  ])
+  await expect(page.locator('#modelRegisterResultHeading')).toHaveText('Current result')
+  await expect(rows.getByRole('button', {name: 'View original test'})).toHaveCount(3)
+  await expect(page.locator('#modelRegister')).not.toContainText(/failed|failure/i)
+
+  await filters.locator('[data-filter="all"]').click()
+  await expect(rows).toHaveCount(25)
+  const archived = ['day15', 'signals', 'category_link', 'weather_ranges', 'typhoon_disruption', 'segment_chance',
+    'product_survival', 'readiness_reserve', 'calendar_timing', 'demand_profile', 'volatility_ranges']
+  for (const id of archived) {
+    await expect(rows.locator(`[data-open-research-method="${id}"]`)).toHaveCount(0)
+  }
+  await expect(rows.getByText('Sales by delivery size', {exact: true})).toBeVisible()
+  const search = page.locator('#modelRegisterSearch')
+  await search.fill('DII and RSI')
+  await expect(rows).toHaveText('No models match.')
+  await page.getByRole('button', {name: 'Open test archive'}).press('Enter')
+  await expect(page.locator('#researchOutcomes h2')).toBeFocused()
+  const methods = page.locator('#outcomesMethod')
+  await expect(methods.locator('option')).toHaveCount(36)
+  for (const id of archived) {
+    await methods.selectOption(id)
+    await expect(page.locator('#outcomesFinding')).toHaveText(fullReview.methods.find(m => m.id === id)!.finding)
+    await expect(page.locator('#outcomesVerdict')).toHaveText('Original test failed')
+    await expect(page.locator('#outcomesVerdict')).toBeVisible()
+  }
+  await methods.selectOption('mean6_reference')
+  await expect(page.locator('#outcomesVerdict')).toBeHidden()
+})
+
+test('study results and archived research keep their related views on mobile', async ({page}) => {
+  test.setTimeout(60_000)
+  await page.setViewportSize({width: 390, height: 900})
+  await mountDashboardHarness(page, {'/api/sales/research-outcomes': data, '/api/models/register': register})
+  const openPage = async (name: string) => {
+    await page.getByRole('button', {name: 'Open navigation', exact: true}).click()
+    await page.locator(`[data-dashboard-page="${name}"]`).click()
+  }
+  await openPage('inventory')
+  await page.getByRole('tab', {name: 'Build a scenario'}).click()
+  const rows = page.locator('#modelRegisterRows')
+  const destinations = [
+    ['split_total', '#salesStreams', 'forecast', 'SO1 · Recorded breakdown'],
+    ['surge_alerts', '#surgePrep', 'inventory', 'SO3 · Seasonal preparedness'],
+    ['abc_classifiers', '[data-abc-research]', 'products', 'SO2 · ABC comparison'],
+  ]
+  for (const [id, target, destination, status] of destinations) {
+    await openPage('forecast')
+    await page.getByRole('tab', {name: 'Past accuracy'}).click()
+    const row = rows.locator('tr').filter({has: page.locator(`[data-open-research-method="${id}"]`)})
+    await expect(row.locator('td').nth(2)).toHaveText(status)
+    await row.locator('[data-open-model-workaround]').press('Enter')
+    await expect(page.locator(`#page-${destination}`)).toHaveClass(/\bactive\b/)
+    await expect(page.locator(`${target} h2`).first()).toBeFocused()
+    if (id === 'split_total') await expect(page.locator('#salesStreamsContext')).toHaveAttribute('open', '')
+    if (id === 'surge_alerts') await expect(page.getByRole('tab', {name: 'Stock estimates'})).toHaveAttribute('aria-selected', 'true')
+    if (id === 'abc_classifiers') {
+      await expect(page.getByRole('tab', {name: 'Planning studies', exact: true})).toHaveAttribute('aria-selected', 'true')
+      await expect(page.locator('#productResearchDetails')).toHaveAttribute('open', '')
+      await expect(page.locator('[data-abc-research]')).toBeVisible()
+    }
+  }
+  for (const [id, target, destination] of [
+    ['day15', '#monthEndEstimate', 'forecast'],
+    ['signals', '#ewWarning', 'territory'],
+    ['category_link', '#dsDiseaseSales', 'weather-validation'],
+    ['weather_ranges', '#qrRange', 'forecast'],
+    ['typhoon_disruption', '#surgePrep', 'inventory'],
+    ['segment_chance', '#readinessPanel', 'forecast'],
+  ]) {
+    await openPage('forecast')
+    await page.getByRole('tab', {name: 'Past accuracy'}).click()
+    await page.getByRole('button', {name: 'Open test archive'}).press('Enter')
+    await page.locator('#outcomesMethod').selectOption(id)
+    await page.locator('#outcomesWorkaround button').press('Enter')
+    await expect(page.locator(`#page-${destination}`)).toHaveClass(/\bactive\b/)
+    await expect(page.locator(`${target} h2`).first()).toBeFocused()
+    if (destination === 'forecast') await expect(page.getByRole('tab', {name: 'Outlook'})).toHaveAttribute('aria-selected', 'true')
+    if (id === 'signals') await expect(page.getByRole('tab', {name: 'Seasonal context'})).toHaveAttribute('aria-selected', 'true')
+  }
+  await expect(page.locator('#readinessStatus')).toContainText('Readiness outputs unavailable')
+  await expect(page.locator('#readinessBody')).toBeHidden()
+  await page.getByRole('tab', {name: 'Past accuracy'}).click()
+  await page.getByRole('button', {name: 'Open test archive'}).click()
+  await page.locator('#outcomesMethod').selectOption('weather_ranges')
+  await expect(page.locator('#outcomesWorkaround')).toBeVisible()
+  await expect(page.locator('#outcomesFinding')).toHaveText(data.methods.find(m => m.id === 'weather_ranges')!.finding)
+  await page.locator('#outcomesMethod').selectOption('product_survival')
+  await expect(page.locator('#outcomesWorkaround')).toBeHidden()
+  await page.locator('#outcomesMethod').selectOption('weather_ranges')
+  await page.locator('#outcomesWorkaround button').press('Enter')
+  await expect(page.locator('#qrRange h2')).toBeFocused()
+  await expect(page.getByRole('tab', {name: 'Outlook'})).toHaveAttribute('aria-selected', 'true')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })
 test('source failure clears stale study values and exports, then retry restores selection', async ({page}) => {
   await mountDashboardHarness(page, {'/api/sales/research-outcomes': data})

@@ -411,7 +411,8 @@ function renderProductPrioritizationTimeline() {
   const tooltipWidth = compact ? 34 : 64;
   const barLow = Math.min(0, ...top.map(row => row.returnsValue));
   const barHigh = Math.max(0, ...top.map(row => row.positiveSales));
-  if (barCanvas) barCanvas.setAttribute('aria-label', 'Top ' + top.length + ' product names: positive amounts and negative adjustments. Exact values follow the chart.');
+  const hasNegativeAdjustments = !result.missingContributionRows && top.some(row => row.returnsValue < 0);
+  if (barCanvas) barCanvas.setAttribute('aria-label', 'Top ' + top.length + ' product names: ' + (workspace ? 'sales before adjustments' : 'positive amounts') + (hasNegativeAdjustments ? (workspace ? ' and adjustments' : ' and negative adjustments') : '') + '. Exact values follow the chart.');
   // Horizontal bar chart — product names as readable left-side row labels
   chart('productBarChart', {
     type: 'bar',
@@ -419,7 +420,7 @@ function renderProductPrioritizationTimeline() {
       labels: top.map(row => row.name),
       datasets: [
         { label: workspace ? 'Sales before adjustments (₱)' : 'Positive amounts (₱)', data: top.map(row => result.missingContributionRows ? null : row.positiveSales), backgroundColor: top.map((row, index) => index === 0 ? '#0F2A44' : '#5B7FA6'), borderRadius: 3, maxBarThickness: 25 },
-        { label: workspace ? 'Adjustments (₱)' : 'Negative adjustments (₱)', data: top.map(row => result.missingContributionRows ? null : row.returnsValue), backgroundColor: '#C0392B', borderRadius: 3, maxBarThickness: 25 }
+        ...(hasNegativeAdjustments ? [{ label: workspace ? 'Adjustments (₱)' : 'Negative adjustments (₱)', data: top.map(row => row.returnsValue), backgroundColor: '#C0392B', borderRadius: 3, maxBarThickness: 25 }] : [])
       ]
     },
     plugins: [productDirectValues],
@@ -436,16 +437,17 @@ function renderProductPrioritizationTimeline() {
         label: context => context.dataset.label + ': ' + formatCurrency(Number(context.raw))
       } } },
       scales: {
-        x: { beginAtZero: true, stacked: true, min: context => !result.missingContributionRows && context.chart.isDatasetVisible(1) && barLow < 0 ? barLow * 1.08 : 0, max: barHigh > 0 ? barHigh * 1.08 : barLow < 0 ? 0 : 1, ticks: { callback: productChartCurrency, maxTicksLimit: compact ? 4 : 6 }, grid: { display: true }, title: { display: true, text: 'Sales value (₱)' } },
+        x: { beginAtZero: true, stacked: true, min: context => hasNegativeAdjustments && context.chart.isDatasetVisible(1) ? barLow * 1.08 : 0, max: barHigh > 0 ? barHigh * 1.08 : barLow < 0 ? 0 : 1, ticks: { callback: productChartCurrency, maxTicksLimit: compact ? 4 : 6 }, grid: { display: true }, title: { display: true, text: 'Sales value (₱)' } },
         y: { stacked: true, ticks: { autoSkip: false, callback: function(value) { return productChartLabel(this.getLabelForValue(value), this.chart.width < 560 ? 20 : 34); } }, grid: { display: false } }
       }
     }
   }, rankingAvailable);
+  const adjustmentNames = top.filter(row => row.returnsValue < 0).length;
   const rankingStatus = loading ? 'Loading product sales…'
     : !hasSource ? 'Product ranking unavailable.'
     : result.missingContributionRows ? 'Positive sales and adjustments could not be reconciled.'
     : !top.length ? 'No product sales in this selection.'
-    : workspace ? 'Top ' + top.length + ' products · Sales before adjustments (₱)' : 'Top ' + top.length + ' selected names · Positive sales and adjustments in pesos';
+    : 'Top ' + top.length + (workspace ? ' products' : ' names') + ' · ' + (adjustmentNames ? adjustmentNames + (adjustmentNames === 1 ? ' has' : ' have') + ' negative adjustments' : 'No negative adjustments among these names');
   setTitle('productBarChart', 'Top products by sales', rankingStatus, 'Up to 6 names from the selected group. Positive amounts plus signed adjustments give net sales. Source identities require review.');
   let salesValues = document.getElementById('productSalesValues');
   if (!salesValues) {
@@ -507,8 +509,10 @@ function renderProductPrioritizationTimeline() {
     swatch.style.backgroundColor = productSalesGroupColors[group.code];
     swatch.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span');
+    label.className = 'product-share-label';
     label.textContent = productSalesGroupNames[group.code];
-    if (workspace) { const counts = document.createElement('small'); counts.textContent = group.labels.toLocaleString('en-PH') + ' names · ' + sharePercent(group.labelShare) + ' of names'; label.append(counts); }
+    const counts = document.createElement('small'); counts.className = 'product-share-meta'; counts.style.display = 'block';
+    counts.textContent = productChartCurrency(group.positiveSales) + ' · ' + group.labels.toLocaleString('en-PH') + ' names' + (workspace ? ' · ' + sharePercent(group.labelShare) + ' of names' : ''); label.append(counts);
     const value = document.createElement('strong');
     value.textContent = sharePercent(group.salesShare);
     item.append(swatch, label, value);

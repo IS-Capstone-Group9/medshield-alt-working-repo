@@ -1,6 +1,7 @@
 import Chart from 'chart.js/auto'
 import {getJson} from './api-client'
 import {esc, onPageOpen, PANEL_CSS} from './panel-kit'
+import {MODEL_WORKAROUNDS, followModelWorkaround, modelWorkaroundButton} from './model-workarounds'
 
 type Scalar = string | number | boolean | null
 type View = {title: string; unit: string; labels: string[]; observed: number[]; reference: number[]; observed_label: string; reference_label: string; caption: string}
@@ -53,7 +54,8 @@ export function installResearchOutcomesPanel(root: HTMLElement) {
     @media(max-width:600px){#researchOutcomes label{width:100%}#researchOutcomes select{width:100%}#researchOutcomes .ro-chart{height:390px}}</style>
     <h2 class="chart-title">Model results and test review</h2><p id="outcomesStatus" role="status">Open Forecast to load the original study outcomes.</p>
     <div class="ro-controls"><label>Method<select id="outcomesMethod" disabled></select></label><button type="button" class="btn btn-secondary" id="outcomesReload">Reload research</button><button type="button" class="btn btn-secondary" id="outcomesExport" disabled>Export comparison CSV</button></div>
-    <div id="outcomesBody" hidden><h3 id="outcomesName"></h3><p id="outcomesScope" class="pk-lead"></p><p id="outcomesFinding" class="pk-lead"></p><div class="pk-cards" id="outcomesMetrics"></div>
+    <div id="outcomesBody" hidden><h3 id="outcomesName"></h3><p id="outcomesVerdict" class="pk-lead" hidden>Original test failed</p><p id="outcomesScope" class="pk-lead"></p><p id="outcomesFinding" class="pk-lead"></p><div class="pk-cards" id="outcomesMetrics"></div>
+      <div id="outcomesWorkaround" class="ro-next" hidden><h3>What to use now</h3><p id="outcomesWorkaroundUse" class="pk-lead"></p><div id="outcomesWorkaroundAction"></div></div>
       <h3 id="outcomesChartTitle"></h3><div class="ro-chart" id="outcomesChartWrap"><canvas id="outcomesChart" role="img" aria-label="Selected method historical comparison"></canvas></div><p id="outcomesCaption" class="pk-lead"></p>
       <div class="ro-next"><h3>Next supported step</h3><p id="outcomesNext" class="pk-lead"></p></div>
       <p class="pk-lead">Historical research · Original verdicts retained · Fresh backtests are retrospective · No forecast activation or purchase approval.</p>
@@ -68,7 +70,8 @@ export function installResearchOutcomesPanel(root: HTMLElement) {
   const select = el<HTMLSelectElement>('Method'), reload = el<HTMLButtonElement>('Reload'), download = el<HTMLButtonElement>('Export'), exact = el<HTMLButtonElement>('EvidenceExport')
   let data: ResearchOutcomes | null = null, chart: Chart | null = null, desired = 'split_total', loaded = false, disposed = false, sequence = 0, controller: AbortController | null = null
   const clear = () => {data = null; chart?.destroy(); chart = null; el('Body').hidden = true; select.disabled = true; download.disabled = true; exact.disabled = true
-    for (const id of ['Name', 'Scope', 'Finding', 'Metrics', 'ChartTitle', 'Caption', 'Next', 'Reproduction', 'Assessment', 'Requires', 'Table', 'Limits', 'Sources', 'Identity']) el(id).replaceChildren()}
+    for (const id of ['Name', 'Scope', 'Finding', 'Metrics', 'ChartTitle', 'Caption', 'Next', 'WorkaroundUse', 'WorkaroundAction', 'Reproduction', 'Assessment', 'Requires', 'Table', 'Limits', 'Sources', 'Identity']) el(id).replaceChildren()
+    el('Workaround').hidden = true}
   const render = () => {
     if (!data) return
     const m = data.methods.find(m => m.id === select.value)!
@@ -76,6 +79,12 @@ export function installResearchOutcomesPanel(root: HTMLElement) {
     const x = m.views[0]
     el('Status').textContent = 'Historical research · Gold source controls verified'
     el('Name').textContent = m.name; el('Scope').textContent = m.scope; el('Finding').textContent = m.finding
+    const failed = m.status === 'failed_historical_test'
+    el('Verdict').hidden = !failed
+    const workaround = failed ? MODEL_WORKAROUNDS.get(m.id) : undefined
+    el('Workaround').hidden = !workaround
+    el('WorkaroundUse').textContent = workaround?.use ?? ''
+    el('WorkaroundAction').innerHTML = workaround ? modelWorkaroundButton(m.id, workaround) : ''
     el('Metrics').innerHTML = m.metrics.map(metric => {
       const label = x && [x.observed_label, x.reference_label].includes(metric.label) ? `${metric.label} · ${x.labels[0]}` : metric.label
       return `<div class="pk-card"><span>${esc(label)}</span><strong>${esc(format(metric.value, metric.unit))}</strong><small>${esc(metric.unit)}</small></div>`
@@ -137,8 +146,10 @@ export function installResearchOutcomesPanel(root: HTMLElement) {
     if (data?.methods.some(m => m.id === id)) {select.value = id; render()}
   }
   select.addEventListener('change', render); reload.addEventListener('click', load)
+  const openWorkaround = (event: Event) => followModelWorkaround(root, event)
+  el('WorkaroundAction').addEventListener('click', openWorkaround)
   download.addEventListener('click', () => exportCsv('comparison')); exact.addEventListener('click', () => exportCsv('evidence'))
   root.addEventListener('medshield:open-research-method', openMethod)
   const off = onPageOpen(root, host, 'forecast', () => {if (!loaded && !reload.disabled) void load()})
-  return () => {disposed = true; ++sequence; controller?.abort(); chart?.destroy(); off(); root.removeEventListener('medshield:open-research-method', openMethod); panel.remove()}
+  return () => {disposed = true; ++sequence; controller?.abort(); chart?.destroy(); off(); el('WorkaroundAction').removeEventListener('click', openWorkaround); root.removeEventListener('medshield:open-research-method', openMethod); panel.remove()}
 }

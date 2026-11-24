@@ -16,11 +16,12 @@ test('signed-in ten-method results reconcile every comparison and exact-evidence
   const value: ResearchOutcomes = await response.json()
   expect(value.binding.current_gold_reconciled).toBe(true)
   expect(value.activation_allowed).toBe(false)
+  await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  await page.getByRole('button', {name: 'Open test archive'}).press('Enter')
+  await expect(page.locator('#researchOutcomes h2')).toBeFocused()
   const checked = []
   for (const m of value.methods) {
-    await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
-    await page.locator(`[data-open-research-method="${m.id}"]`).press('Enter')
-    await expect(page.locator('#researchOutcomes h2')).toBeFocused()
+    await page.locator('#outcomesMethod').selectOption(m.id)
     await expect(page.locator('#outcomesMethod')).toHaveValue(m.id)
     await expect(page.locator('#outcomesFinding')).toHaveText(m.finding)
     await expect(page.locator('#outcomesScope')).toHaveText(m.scope)
