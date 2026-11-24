@@ -1,0 +1,57 @@
+{
+  "working_directory": "D:\\Medshield_Main\\frontend",
+  "checks": [
+    {
+      "key": "activity_contracts",
+      "command": "node --test e2e/catalog-activity-contracts.cjs",
+      "result": {
+        "chunk_id": "3e90d6",
+        "wall_time_seconds": 2.5712882,
+        "exit_code": 0,
+        "original_token_count": 236,
+        "output": "✔ four disjoint activity counts reconcile to total names on a shared zero-based scale (1.0928ms)\n✔ gateway omits empty groups; reconciled absent groups are real zeros (0.174ms)\n✔ future periods use supplied years and keys without a fixed 2026 chart label (0.1153ms)\n✔ missing, unknown and unreconciled groups are unavailable rather than guessed (0.2827ms)\n✔ negative, noninteger and unsafe counts cannot become chart bars (0.2924ms)\n✔ actual panel renders readable counts; grouping coverage is separate from the four bars (83.9278ms)\n✔ confirmed zero groups and an empty catalog stay distinct from unavailable data (41.278ms)\n✔ source outages and unreconciled activity leave no chart values or enabled download (80.2539ms)\n✔ a rendering failure after counts were assigned clears the partial results (17.1878ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 586.6265\n"
+      }
+    },
+    {
+      "key": "frontend_types",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "result": {
+        "chunk_id": "842416",
+        "wall_time_seconds": 9.9663012,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "key": "focused_lint",
+      "command": "node node_modules/eslint/bin/eslint.js services/api/catalog-activity.ts services/api/catalog-area-panel.ts e2e/catalog-area.spec.ts",
+      "result": {
+        "chunk_id": "cc8b25",
+        "wall_time_seconds": 9.9987165,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "key": "browser_test_discovery_only",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/catalog-area.spec.ts --list",
+      "result": {
+        "chunk_id": "b8b130",
+        "wall_time_seconds": 2.8150762,
+        "exit_code": 0,
+        "original_token_count": 249,
+        "output": "Listing tests:\n  [chromium] › catalog-area.spec.ts:36:1 › Products shows top products by area and catalog activity with a full-list download\n  [chromium] › catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 320px\n  [chromium] › catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 580px\n  [chromium] › catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 1024px\n  [chromium] › catalog-area.spec.ts:84:3 › catalog activity labels, common scale and exact counts fit at 1440px\n  [chromium] › catalog-area.spec.ts:104:1 › an unreconciled catalog summary shows unavailable without a chart or download\n  [chromium] › catalog-area.spec.ts:114:1 › an empty catalog reports zero names and a clear empty state\n  [chromium] › catalog-area.spec.ts:124:1 › catalog and area panels show an unavailable state with no values and fit a phone\nTotal: 8 tests in 1 file\n"
+      }
+    }
+  ],
+  "verification_note": "The first preservation script wrote verification.json and reported 19 unchanged files / zero mismatches, then emitted a nonterminating shell error from an accidental standalone text command. It did not change source files. A strict follow-up verified all six source/document hashes, the recorded preservation result, whitespace and the dated turn record.",
+  "final_packet_check": {
+    "chunk_id": "a3b5a7",
+    "wall_time_seconds": 2.1955125,
+    "exit_code": 0,
+    "original_token_count": 32,
+    "output": "Verified source/document hashes: 6\r\nVerified unrelated-file preservation result: 19\r\nWhitespace and dated turn record: pass\r\n"
+  }
+}

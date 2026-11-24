@@ -8,6 +8,7 @@ const productAbcDistribution = ${productAbcDistribution.toString()};
 const productChartLabel = ${productChartLabel.toString()};
 const productChartCurrency = ${productChartCurrency.toString()};` + String.raw`
 let productCohortPercent = 'all';
+let productChartCount = 6;
 let productCategory = 'All';
 let productExportRows = [];
 let productTableSearch = '';
@@ -53,9 +54,11 @@ const productDirectValues = { id: 'productDirectValues', afterDatasetsDraw(chart
 function renderProductPerformanceTable() {
   const table = document.getElementById('productTable'); if (!table) return;
   const query = productTableSearch.trim().toLocaleLowerCase();
+  const workspace = document.getElementById('page-products')?.dataset.productWorkspace === 'true';
+  const pageSize = workspace ? 5 : 10;
   const filtered = productExportRows.filter(row => !query || [row.name, ...row.aliases].some(value => String(value).toLocaleLowerCase().includes(query)));
-  const pages = Math.max(1, Math.ceil(filtered.length / 10)); productTablePage = Math.min(pages, Math.max(1, productTablePage));
-  const start = (productTablePage - 1) * 10, displayed = filtered.slice(start, start + 10);
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize)); productTablePage = Math.min(pages, Math.max(1, productTablePage));
+  const start = (productTablePage - 1) * pageSize, displayed = filtered.slice(start, start + pageSize);
   const status = document.getElementById('productTableStatus');
   if (status) status.textContent = filtered.length ? 'Showing ' + (start + 1) + '–' + (start + displayed.length) + ' of ' + filtered.length + (query ? ' matching names' : ' selected names') + '. Export includes all ' + productExportRows.length + ' selected names.' : !productTableHasSource ? 'Product data is loading or unavailable.' : query ? 'No product names match this search. Export still includes the complete selected cohort.' : 'No observed product sales for the selected scope.';
   const previous = document.getElementById('productTablePrevious'), next = document.getElementById('productTableNext');
@@ -64,7 +67,7 @@ function renderProductPerformanceTable() {
   table.replaceChildren();
   const caption = table.createCaption(); caption.className = 'sr-only'; caption.textContent = 'Selected product names ranked by positive sales. Search and paging affect only this table.';
   const head = table.createTHead().insertRow();
-  const headings = ['Rank','Product name from sales records','Net sales (₱)','Share of positive amounts (%)','Sales group (ABC)','Details'];
+  const headings = workspace ? ['Rank','Product name','Net sales (₱)','Sales share (%)','Sales group','Details'] : ['Rank','Product name from sales records','Net sales (₱)','Share of positive amounts (%)','Sales group (ABC)','Details'];
   const numericColumns = [0, 2, 3];
   headings.forEach((text, index) => {
     const th = document.createElement('th');
@@ -98,6 +101,7 @@ function renderProductPerformanceTable() {
     evidence.style.setProperty('outline-offset', '3px');
     for (const [name, value] of [
       ['Positive amounts', productTableBasisAvailable ? formatCurrency(row.positiveSales) : 'Unavailable: contribution basis does not reconcile'],
+      ['Sales group', productSalesGroupNames[row.abc] || productSalesGroupNames.Unclassified],
       ['Negative adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable: contribution basis does not reconcile'],
       ['Cumulative positive share', productTableBasisAvailable && row.cumulativeShare != null ? row.cumulativeShare.toFixed(2) + '%' : 'Unavailable'],
       ['Months with source records', row.observedMonths], ['Category', row.metadata.category || 'Unclassified'],
@@ -112,6 +116,58 @@ function renderProductPerformanceTable() {
     row.aliases.forEach(alias => { const value = document.createElement('p'); value.textContent = alias; details.append(value); });
     if (row.lineage.length) { const lineage = document.createElement('p'); lineage.textContent = 'Source-record lineage: ' + row.lineage.join('; '); details.append(lineage); }
     const inspect = document.createElement('button'); inspect.type = 'button'; inspect.className = 'btn btn-secondary'; inspect.textContent = 'Inspect records'; inspect.setAttribute('aria-label', 'Inspect records for ' + row.name); inspect.onclick = () => openDiagnosticDrilldown({ product_id: row.id, category: productCategory, label: row.name }); details.append(inspect);
+    if (workspace) {
+      const panel = document.createElement('section');
+      panel.id = 'product-evidence-' + row.rank;
+      panel.className = 'product-evidence-panel';
+      panel.setAttribute('role', 'region');
+      panel.setAttribute('aria-label', 'Evidence for ' + row.name);
+      const title = document.createElement('h3'); title.textContent = 'Evidence for ' + row.name;
+      panel.append(title);
+      const technical = document.createElement('details'); technical.className = 'product-evidence-technical';
+      const technicalTitle = document.createElement('summary'); technicalTitle.textContent = 'Technical details'; technical.append(technicalTitle);
+      inspect.remove();
+      // Keep the disclosure control in the compact product row; give its content all six columns.
+      while (summary.nextSibling) technical.append(summary.nextSibling);
+      for (const term of [...evidence.querySelectorAll('dt')]) {
+        const description = term.nextElementSibling;
+        const field = document.createElement('div');
+        evidence.insertBefore(field, term); field.append(term, description);
+      }
+      const sales = document.createElement('dl'); sales.className = 'product-evidence-summary';
+      for (const [name, value] of [
+        ['Sales before adjustments', productTableBasisAvailable ? formatCurrency(row.positiveSales) : 'Unavailable'],
+        ['Adjustments', productTableBasisAvailable ? formatCurrency(row.returnsValue) : 'Unavailable'],
+        ['Months with recorded sales', row.observedMonths],
+        ['Category', row.metadata.category || 'Unclassified'],
+      ]) {
+        const field = document.createElement('div'), term = document.createElement('dt'), description = document.createElement('dd');
+        term.textContent = name; description.textContent = String(value); field.append(term, description); sales.append(field);
+      }
+      panel.append(sales);
+      const note = message => { const p = document.createElement('p'); p.className = 'product-evidence-note'; p.textContent = message; panel.append(p); };
+      if (!row.metadata.identity_status || row.metadata.identity_status === 'needs_review') note('Product identity needs review.');
+      if (row.quantity == null || !row.metadata.packaging_unit || !row.metadata.contained_unit) note('Pack quantities are unavailable; these figures show sales value.');
+      if (!productTableBasisAvailable) note('Sales before adjustments and adjustments could not be reconciled.');
+      note('Recorded months may be incomplete. Adjustments are financial entries; physical returns are unverified.');
+      const otherNames = row.aliases.filter(alias => String(alias).trim().toLocaleLowerCase() !== String(row.name).trim().toLocaleLowerCase());
+      if (otherNames.length) {
+        const aliases = document.createElement('details'); aliases.className = 'product-evidence-aliases';
+        const aliasesSummary = document.createElement('summary'); aliasesSummary.textContent = 'Other recorded names (' + otherNames.length + ')'; aliases.append(aliasesSummary);
+        otherNames.forEach(alias => { const name = document.createElement('p'); name.textContent = alias; aliases.append(name); });
+        panel.append(aliases);
+      }
+      panel.append(inspect, technical);
+      const evidenceRow = document.createElement('tr'); evidenceRow.className = 'product-evidence-row';
+      const evidenceCell = evidenceRow.insertCell(); evidenceCell.colSpan = headings.length; evidenceCell.append(panel);
+      summary.setAttribute('aria-controls', panel.id); summary.setAttribute('aria-expanded', 'false');
+      details.addEventListener('toggle', () => {
+        if (!details.isConnected) return;
+        summary.setAttribute('aria-expanded', String(details.open));
+        if (details.open) tr.after(evidenceRow);
+        else evidenceRow.remove();
+      });
+    }
     cell.append(details);
   }
   if (!displayed.length) { const cell = body.insertRow().insertCell(); cell.colSpan = 6; cell.textContent = status?.textContent || 'No observed product sales for the selected scope.'; }
@@ -164,6 +220,8 @@ function renderProductPrioritizationTimeline() {
     return true;
   });
   const result = descriptivePortfolio(rows, 'positive_sales_candidate', productCategory);
+  const workspace = page.dataset.productWorkspace === 'true';
+  page.dataset.productNameCount = hasSource ? String(result.products.length) : '';
   const rate = ['5', '10', '20'].includes(String(productCohortPercent)) ? Number(productCohortPercent) : 100;
   const count = Math.ceil(result.products.length * rate / 100);
   const cohort = result.products.slice(0, count);
@@ -173,7 +231,7 @@ function renderProductPrioritizationTimeline() {
   productTableScope = tableScope; productTableSource = salesSectorsData;
   productTableHasSource = hasSource; productTableBasisAvailable = result.abcAvailable;
   // The chart previews the six leading names; the table and export keep the full selected cohort.
-  const top = cohort.slice(0, 6);
+  const top = cohort.slice(0, productChartCount);
   const thresholdLabel = result.products.find(row => row.cumulativeShare != null && row.cumulativeShare >= 80);
   const returnLabels = result.products.filter(row => row.returnsValue < 0).length;
   let scope = document.getElementById('productPriorityScope');
@@ -189,7 +247,7 @@ function renderProductPrioritizationTimeline() {
   finding.textContent = !hasSource ? 'Product data is loading or unavailable.'
     : !result.products.length ? 'No observed product sales in the selected period and category.'
       : result.missingContributionRows ? 'The product ranking is unavailable because sales and adjustments could not be reconciled.'
-        : top[0]?.positiveSales > 0 ? top[0].name + ' leads with ' + formatCurrency(top[0].positiveSales) + ' in sales before adjustments.'
+        : top[0]?.positiveSales > 0 ? top[0].name + ' leads with ' + (workspace ? productChartCurrency(top[0].positiveSales) : formatCurrency(top[0].positiveSales)) + ' in sales before adjustments.'
           : 'No positive sales in this selection.';
   const reviewPrompt = document.createElement('p'); reviewPrompt.id = 'productReviewPrompt'; reviewPrompt.className = 'analytical-review-prompt';
   reviewPrompt.textContent = !hasSource || !result.products.length ? 'Select a period with observed source records to review the portfolio.'
@@ -211,10 +269,11 @@ function renderProductPrioritizationTimeline() {
   const label = document.createElement('label'); label.htmlFor = 'productCohortSelect'; label.textContent = 'Products to include ';
   const select = document.createElement('select'); select.id = 'productCohortSelect'; select.className = 'topbar-select';
   for (const [value, text] of [['5','Top 5% of labels'],['10','Top 10% of labels'],['20','Top 20% of labels'],['all','All labels']]) {
-    select.add(new Option(text, value, false, String(productCohortPercent) === value));
+    const label = workspace ? value === 'all' ? 'All product names' : 'Top ' + value + '% of product names' : text;
+    select.add(new Option(label, value, false, String(productCohortPercent) === value));
   }
   select.onchange = () => setProductCohort(select.value);
-  const exportButton = document.createElement('button'); exportButton.id = 'productPriorityExport'; exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
+  const exportButton = document.getElementById('productPriorityExport') || document.createElement('button'); exportButton.id = 'productPriorityExport'; exportButton.type = 'button'; exportButton.className = 'btn btn-secondary';
   exportButton.textContent = 'Export selected rows'; exportButton.onclick = exportProductPriorityCSV;
   exportButton.disabled = !hasSource || !productExportRows.length;
   const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.hidden = !hasSource; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
@@ -227,7 +286,10 @@ function renderProductPrioritizationTimeline() {
   controls.className = 'product-ranking-controls';
   categoryLabel.append(categorySelect);
   label.append(select);
-  controls.append(categoryLabel, label, exportButton);
+  controls.append(categoryLabel, label);
+  const exportHost = workspace && document.getElementById('productNativeExports');
+  (exportHost || controls).append(exportButton);
+  if (exportHost) exportButton.tabIndex = -1;
   const evidenceDetails = document.createElement('details');
   const evidenceSummary = document.createElement('summary'); evidenceSummary.textContent = 'Evidence, ABC method and display limits';
   evidenceDetails.append(evidenceSummary, note);
@@ -248,6 +310,13 @@ function renderProductPrioritizationTimeline() {
     scope.after(analyticalLayout);
   }
   const rankingCard = document.getElementById('productBarChart')?.closest('.chart-card');
+  if (workspace && rankingCard && !document.getElementById('productChartCountSelect')) {
+    const label = document.createElement('label'); label.id = 'productChartCountLabel'; label.textContent = 'Show';
+    const select = document.createElement('select'); select.id = 'productChartCountSelect'; select.setAttribute('aria-label', 'Number of leading products');
+    [6,3].forEach(count => select.add(new Option('Top ' + count, String(count), false, count === productChartCount)));
+    select.addEventListener('change', () => { productChartCount = Number(select.value); renderProductPrioritizationTimeline(); });
+    label.append(select); rankingCard.querySelector('.chart-header')?.append(label);
+  }
   const abcCard = document.getElementById('abcChart')?.closest('.chart-card');
   const previousGrid = rankingCard?.closest('.chart-grid-2');
   if (rankingCard && rankingCard.parentElement !== analyticalLayout) analyticalLayout.append(rankingCard);
@@ -349,8 +418,8 @@ function renderProductPrioritizationTimeline() {
     data: {
       labels: top.map(row => row.name),
       datasets: [
-        { label: 'Positive amounts (₱)', data: top.map(row => result.missingContributionRows ? null : row.positiveSales), backgroundColor: top.map((row, index) => index === 0 ? '#0F2A44' : '#5B7FA6'), borderRadius: 3, maxBarThickness: 25 },
-        { label: 'Negative adjustments (₱)', data: top.map(row => result.missingContributionRows ? null : row.returnsValue), backgroundColor: '#C0392B', borderRadius: 3, maxBarThickness: 25 }
+        { label: workspace ? 'Sales before adjustments (₱)' : 'Positive amounts (₱)', data: top.map(row => result.missingContributionRows ? null : row.positiveSales), backgroundColor: top.map((row, index) => index === 0 ? '#0F2A44' : '#5B7FA6'), borderRadius: 3, maxBarThickness: 25 },
+        { label: workspace ? 'Adjustments (₱)' : 'Negative adjustments (₱)', data: top.map(row => result.missingContributionRows ? null : row.returnsValue), backgroundColor: '#C0392B', borderRadius: 3, maxBarThickness: 25 }
       ]
     },
     plugins: [productDirectValues],
@@ -376,7 +445,7 @@ function renderProductPrioritizationTimeline() {
     : !hasSource ? 'Product ranking unavailable.'
     : result.missingContributionRows ? 'Positive sales and adjustments could not be reconciled.'
     : !top.length ? 'No product sales in this selection.'
-    : 'Top ' + top.length + ' selected names · Positive sales and adjustments in pesos';
+    : workspace ? 'Top ' + top.length + ' products · Sales before adjustments (₱)' : 'Top ' + top.length + ' selected names · Positive sales and adjustments in pesos';
   setTitle('productBarChart', 'Top products by sales', rankingStatus, 'Up to 6 names from the selected group. Positive amounts plus signed adjustments give net sales. Source identities require review.');
   let salesValues = document.getElementById('productSalesValues');
   if (!salesValues) {
@@ -386,6 +455,10 @@ function renderProductPrioritizationTimeline() {
   }
   salesValues.replaceChildren();
   top.forEach(row => { const item = document.createElement('li'); item.textContent = row.name + ': ' + (result.missingContributionRows ? 'positive amounts and adjustments unavailable' : 'positive ' + formatCurrency(row.positiveSales) + ', negative adjustments ' + formatCurrency(row.returnsValue)) + ', net sales ' + formatCurrency(row.revenue) + '.'; salesValues.append(item); });
+  if (workspace) {
+    salesValues.parentElement.querySelectorAll('[data-product-evidence]').forEach(element => element.remove());
+    for (const element of [note, readCue, displayNote, reviewPrompt, limits]) { element.dataset.productEvidence = ''; salesValues.parentElement.append(element); }
+  }
   barCanvas?.setAttribute('aria-describedby', 'productSalesReadCue productSalesValues');
   const classes = result.abcAvailable ? ['A','B','C','Unclassified'] : ['Unclassified'];
   chart('abcChart', { type: 'bar', data: { labels: classes.map(code => productSalesGroupNames[code]), datasets: [{ label: 'Product names', data: classes.map(code => result.products.filter(row => row.abc === code).length), backgroundColor: ['#1E3A5F','#D97706','#64748B','#CBD5E1'] }] }, options: { ...options, scales: { x: { ticks: { callback: function(value) { return classes[value]; } } }, y: { beginAtZero: true, ticks: { precision: 0 } } } } });
@@ -411,7 +484,7 @@ function renderProductPrioritizationTimeline() {
     comparisonPlot.innerHTML = '<canvas id="productAbcShareChart" aria-label="ABC positive-sales share compared with product-name share" aria-describedby="productAbcShareScope productAbcShareValues"></canvas>';
     comparison.querySelector('summary').after(comparisonPlot);
   }
-  // The ABC share donut sits beside the top-10 ranking; the comparison chart and method stay in the concentration details.
+  // The workspace shows the full-population sales/name comparison; other consumers keep the donut.
   if (shareCard.parentElement !== analyticalLayout) analyticalLayout.append(shareCard);
   const shareCategory = productCategory === 'All' ? 'All categories' : productCategory + ' category';
   document.getElementById('productAbcShareScope').textContent = descriptivePeriodLabel() + ' · ' + shareCategory + ' · Candidate ABC';
@@ -422,11 +495,12 @@ function renderProductPrioritizationTimeline() {
     : showDonut ? 'Positive sales before adjustments · All matching products'
     : positiveGroups.length === 1 ? 'All positive sales in group ' + positiveGroups[0].code + ' · ' + productSharePeso.format(distribution.positiveTotal)
     : 'No positive sales in this selection.';
-  document.getElementById('productAbcDonutVisual').hidden = !showDonut;
+  const showGroups = workspace ? distribution.salesAvailable && distribution.population > 0 : showDonut;
+  document.getElementById('productAbcDonutVisual').hidden = !showGroups;
   document.getElementById('productAbcShareTotal').textContent = showDonut ? productChartCurrency(distribution.positiveTotal) : '';
   const sharePercent = value => value > 0 && value < 0.05 ? '<0.1%' : value.toFixed(1) + '%';
   const shareKey = document.getElementById('productSalesGroupKey');
-  shareKey.replaceChildren(...(showDonut ? positiveGroups.map(group => {
+  shareKey.replaceChildren(...(showGroups ? positiveGroups.map(group => {
     const item = document.createElement('li');
     const swatch = document.createElement('span');
     swatch.className = 'product-share-swatch';
@@ -434,11 +508,31 @@ function renderProductPrioritizationTimeline() {
     swatch.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span');
     label.textContent = productSalesGroupNames[group.code];
+    if (workspace) { const counts = document.createElement('small'); counts.textContent = group.labels.toLocaleString('en-PH') + ' names · ' + sharePercent(group.labelShare) + ' of names'; label.append(counts); }
     const value = document.createElement('strong');
     value.textContent = sharePercent(group.salesShare);
     item.append(swatch, label, value);
     return item;
   }) : []));
+  if (workspace) {
+    let spreadFinding = document.getElementById('productSpreadFinding');
+    let shareBasis = document.getElementById('productShareBasis');
+    if (!spreadFinding) { spreadFinding = document.createElement('p'); spreadFinding.id = 'productSpreadFinding'; spreadFinding.setAttribute('aria-live', 'polite'); shareStatus.after(spreadFinding); }
+    if (!shareBasis) { shareBasis = document.createElement('p'); shareBasis.id = 'productShareBasis'; shareCard.querySelector('#productAbcShareValues').before(shareBasis); }
+    const a = distribution.groups.find(group => group.code === 'A');
+    spreadFinding.replaceChildren();
+    spreadFinding.hidden = !distribution.salesAvailable;
+    if (distribution.salesAvailable && a?.labels) {
+      const count = document.createElement('strong'), contribution = document.createElement('span');
+      count.textContent = a.labels.toLocaleString('en-PH') + (a.labels === 1 ? ' product name' : ' product names');
+      contribution.textContent = (a.labels === 1 ? 'contributes ' : 'contribute ') + sharePercent(a.salesShare) + ' of sales before adjustments.';
+      spreadFinding.append(count, document.createTextNode(' '), contribution);
+    }
+    if (distribution.salesAvailable) shareStatus.textContent = 'Sales groups · ' + distribution.population.toLocaleString('en-PH') + ' recorded names · Candidate';
+    shareBasis.textContent = distribution.salesAvailable ? productChartCurrency(distribution.positiveTotal) + ' · Sales before adjustments' + (distribution.groups[3].labels ? ' · ' + distribution.groups[3].labels + ' names not grouped' : '') : '';
+    const comparisonPlot = document.getElementById('productAbcShareChart')?.parentElement;
+    if (comparisonPlot && comparisonPlot.parentElement !== shareCard) { comparisonPlot.classList.add('pp-share-chart'); spreadFinding.after(comparisonPlot); }
+  }
   chart('productAbcDonutChart', {
     type: 'doughnut',
     data: {
@@ -454,7 +548,7 @@ function renderProductPrioritizationTimeline() {
       legend: { display: false },
       tooltip: { callbacks: { label: context => productSharePeso.format(context.raw) + ' · ' + sharePercent(positiveGroups[context.dataIndex].salesShare) } },
     } },
-  }, showDonut);
+  }, showDonut && !workspace);
   const shareValues = document.getElementById('productAbcShareValues');
   const shareSummary = document.createElement('summary'); shareSummary.textContent = 'Exact shares and method';
   shareValues.replaceChildren(shareSummary);
@@ -476,7 +570,7 @@ function renderProductPrioritizationTimeline() {
   chart('productAbcShareChart', {
     type: 'bar',
     data: {
-      labels: ['Positive amounts', 'Product names'],
+      labels: workspace ? ['Sales value', 'Product names'] : ['Positive amounts', 'Product names'],
       datasets: distribution.groups.map(group => ({
         label: productSalesGroupNames[group.code], data: [group.salesShare, group.labelShare], backgroundColor: productSalesGroupColors[group.code], maxBarThickness: 42
       }))
@@ -484,12 +578,12 @@ function renderProductPrioritizationTimeline() {
     plugins: [productDirectValues],
     options: {
       ...options, indexAxis: 'y',
-      plugins: { ...options.plugins, tooltip: { callbacks: { label: context => {
+      plugins: { ...options.plugins, legend: { display: !workspace }, tooltip: { callbacks: { label: context => {
         const group = distribution.groups[context.datasetIndex];
         return group.code + ': ' + Number(context.raw).toFixed(1) + '%' + (context.dataIndex === 0 ? ' · ' + formatCurrency(group.positiveSales) : ' · ' + group.labels + ' labels');
       } } } },
       scales: {
-        x: { stacked: true, min: 0, max: 100, ticks: { callback: value => value + '%', stepSize: 25 }, title: { display: true, text: 'Share of each full-population total (%)' } },
+        x: { stacked: true, min: 0, max: 100, ticks: { callback: value => value + '%', stepSize: 25 }, title: { display: true, text: workspace ? 'Share of the total (%)' : 'Share of each full-population total (%)' } },
         y: { stacked: true, grid: { display: false } }
       }
     }

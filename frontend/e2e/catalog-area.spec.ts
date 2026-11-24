@@ -25,6 +25,7 @@ const catalog = {
 async function openProducts(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="products"]').click()
+  await page.getByRole('tab', { name: 'Find a product', exact: true }).click()
 }
 async function reveal(page: Page, id: string) {
   const context = page.locator(`#${id}Context`)
@@ -32,7 +33,7 @@ async function reveal(page: Page, id: string) {
   await expect(page.locator('#' + id)).toBeVisible()
 }
 
-test('Products shows top products by area and a searchable catalog review', async ({ page }) => {
+test('Products shows top products by area and catalog activity with a full-list download', async ({ page }) => {
   const optionalReads: string[] = []
   page.on('request', request => {
     const pathname = new URL(request.url()).pathname
@@ -40,15 +41,14 @@ test('Products shows top products by area and a searchable catalog review', asyn
   })
   await mountDashboardHarness(page, { '/api/sales/area-products': areaProducts, '/api/sales/catalog-review': catalog })
   await openProducts(page)
-  await expect(page.locator('#productTable tbody tr')).toHaveCount(10)
-  // The redesigned page shows these cards in its Sales Review and Breakdowns sections, so they load with the page.
+  await expect(page.locator('#productTable tbody tr')).toHaveCount(5)
+  // Existing cards preload with Products; Find a product makes the catalog and area review visible.
   await expect(page.locator('#caAreaProducts')).toBeVisible()
   await expect(page.locator('#caCatalog')).toBeVisible()
   for (const id of ['caAreaProducts', 'caCatalog']) await reveal(page, id)
   await expect(page.locator('#caYear')).toHaveValue('2026')
-  // Government is labelled as a buyer group; the compact card opens its chart from one action.
+  // Government is labelled as a buyer group; the chart is visible and its table starts closed.
   await expect(page.locator('#caAreaSummary')).toHaveText('Government (buyer group): ₱900 in 2026 (90% of sales). Top product: SYNTHETIC G1 (10%).')
-  await page.getByRole('button', { name: 'View products by area' }).click()
   await expect(page.locator('#caAreaChart')).toBeVisible()
   await expect(page.locator('#caAreaTable')).toBeHidden()
   await page.locator('#caAreaProductsDetails > summary').click()
@@ -59,7 +59,16 @@ test('Products shows top products by area and a searchable catalog review', asyn
   await expect(page.locator('#caLabels')).toHaveText('60')
   expect(optionalReads).toEqual(['/api/sales/area-products', '/api/sales/catalog-review'])
   await expect(page.locator('#caMapped')).toHaveText('5 (25% of sales)')
-  // The catalog card shows numbers only; the full list is a download, not a second on-screen table.
+  await expect(page.locator('#caCatalogActivity')).toBeVisible()
+  await expect(page.locator('#caCatalogActivityBars > li')).toHaveCount(4)
+  await expect(page.locator('#caCatalogActivityBars .ca-activity-count')).toHaveText(['0', '10', '0', '50'])
+  await expect(page.locator('#caCatalogActivityBars .ca-activity-label')).toHaveText(['Sold before and during 2026', 'First recorded in 2026', 'Last recorded in 2025', 'Last recorded in 2024 or earlier'])
+  await expect(page.locator('#caCatalogDetails')).not.toHaveAttribute('open', '')
+  await expect(page.locator('#caCatalogActivityTable')).toBeHidden()
+  await page.locator('#caCatalogDetails > summary').press('Enter')
+  await expect(page.locator('#caCatalogActivityTable tbody tr')).toHaveCount(4)
+  await expect(page.locator('#caCatalogActivityTable')).toBeVisible()
+  // The full list stays a download; the small Details table contains only the four activity groups.
   await expect(page.locator('#caCatalogTable')).toHaveCount(0)
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#caDownload').click()])
   expect(download.suggestedFilename()).toBe('medshield_product_catalog_2017_2026.csv')
@@ -68,7 +77,48 @@ test('Products shows top products by area and a searchable catalog review', asyn
   expect(lines).toHaveLength(61)
   expect(lines[0]).toContain('product,first_sold,last_sold')
   expect(lines[1]).toContain('SYNTHETIC LABEL 000')
-  expect(lines[1]).toContain('New in 2026')
+  expect(lines[1]).toContain('First recorded in 2026')
+})
+
+for (const width of [320, 580, 1024, 1440]) {
+  test(`catalog activity labels, common scale and exact counts fit at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 })
+    await mountDashboardHarness(page, { '/api/sales/catalog-review': catalog })
+    await openProducts(page)
+    await expect(page.locator('#caCatalogActivity')).toBeVisible()
+    await expect(page.locator('#caCatalogActivityBars .ca-activity-count')).toHaveText(['0', '10', '0', '50'])
+    const tracks = page.locator('#caCatalogActivityBars .ca-activity-track')
+    const first = (await tracks.first().boundingBox())!
+    for (let i = 1; i < 4; i++) {
+      const track = (await tracks.nth(i).boundingBox())!
+      expect(Math.abs(first.x - track.x)).toBeLessThanOrEqual(1)
+      expect(Math.abs(first.width - track.width)).toBeLessThanOrEqual(1)
+    }
+    const widths = await tracks.locator('i').evaluateAll(bars => bars.map(bar => Number.parseFloat((bar as HTMLElement).style.width)))
+    expect(widths).toEqual([0, 20, 0, 100])
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+    await page.locator('#caCatalog').screenshot({ path: info.outputPath(`catalog-${width}.png`) })
+  })
+}
+
+test('an unreconciled catalog summary shows unavailable without a chart or download', async ({ page }) => {
+  await mountDashboardHarness(page, { '/api/sales/catalog-review': { ...catalog, summary: { ...catalog.summary, labels: 61 } } })
+  await openProducts(page)
+  await expect(page.locator('#caCatalogStatus')).toContainText('unavailable')
+  await expect(page.locator('#caLabels')).toHaveText('–')
+  await expect(page.locator('#caCatalogActivity')).toBeHidden()
+  await expect(page.locator('#caCatalogActivityBars > li')).toHaveCount(0)
+  await expect(page.locator('#caDownload')).toBeDisabled()
+})
+
+test('an empty catalog reports zero names and a clear empty state', async ({ page }) => {
+  const empty = { ...catalog, source: { ...catalog.source, total_php: 0 }, rows: [], summary: { labels: 0, by_activity: {}, by_mapping: {} } }
+  await mountDashboardHarness(page, { '/api/sales/catalog-review': empty })
+  await openProducts(page)
+  await expect(page.locator('#caLabels')).toHaveText('0')
+  await expect(page.locator('#caCatalogActivity')).toBeHidden()
+  await expect(page.locator('#caCatalogActivityEmpty')).toBeVisible()
+  await expect(page.locator('#caDownload')).toBeEnabled()
 })
 
 test('catalog and area panels show an unavailable state with no values and fit a phone', async ({ page }) => {
@@ -81,5 +131,8 @@ test('catalog and area panels show an unavailable state with no values and fit a
   await expect(page.locator('#caAreaControls')).toBeHidden()
   await expect(page.locator('#caCatalogStatus')).toContainText('unavailable')
   await expect(page.locator('#caLabels')).toHaveText('–')
+  await expect(page.locator('#caCatalogActivity')).toBeHidden()
+  await expect(page.locator('#caCatalogActivityBars > li')).toHaveCount(0)
+  await expect(page.locator('#caDownload')).toBeDisabled()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })

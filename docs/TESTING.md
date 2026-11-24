@@ -1,5 +1,49 @@
 # Database migration regressions — 16 October 2026
 
+## Product catalog activity counts — 24 November 2026
+
+From `frontend/`, `node --test e2e/catalog-activity-contracts.cjs` passes nine contracts using the actual compiled model/panel renderer with an isolated DOM model. Coverage includes exact count reconciliation, mapping kept separate, future supplied periods, invalid/unknown/missing data, true zero, source outages and partial-render cleanup. Frontend TypeScript, focused ESLint and CRLF-aware diff checks pass. `catalog-area.spec.ts` now targets Find a product and includes four responsive chart cases plus Details/CSV, empty, inconsistent and unavailable source checks. Eight Chromium cases are discovered, but remain **unrun** because the earlier automatic approval-review account usage-limit failure is unresolved. [Exact commands, fixture scope and limits](../outputs/catalog_activity_chart_20261124/README.md).
+
+## Product Sales plain-language labels — 24 November 2026
+
+Frontend TypeScript, focused ESLint, actual Product table renderer/complete-script syntax and CRLF-aware diff checks pass. Prepared browser assertions now expect Sales summary / Find a product / Planning studies, the Product Sales title, plain table headings, a closed keyboard-accessible figure guide, candidate explanations and the purchase boundary. These browser checks remain **unrun** because automatic approval review previously failed on account usage limits. Existing numerical, export-population and source-failure assertions were retained. [Commands and source comparison](../outputs/product_plain_language_20261124/README.md).
+
+## Product evidence content hierarchy — 24 November 2026
+
+`node e2e/product-evidence-contracts.cjs` passes after adding checks for four plain summary fields, closed Technical details with all 15 original fields, conditional identity/unit notes, informative aliases, true zero versus unavailable amounts and unchanged expansion/drilldown behavior. Frontend TypeScript, focused ESLint and CRLF-aware diff checks pass. The seven prepared browser regressions now check the closed/open technical section and summary content too; they remain unrun because automatic approval review previously failed on account usage limits. [Commands and scope](../outputs/product_evidence_copy_20261124/README.md).
+
+## Product evidence full-width expansion — 24 November 2026
+
+From `frontend/`, `node e2e/product-evidence-contracts.cjs` passes using the actual compiled table renderer in an isolated DOM model, with no network/browser. It covers retained evidence values, six-column expansion, close/reopen, stale-control protection, paging/search/source cleanup, Inspect records parameters and unchanged legacy behavior. Frontend types, focused ESLint and CRLF-aware diff checks pass.
+
+`e2e/product-evidence-expansion.spec.ts` adds six responsive geometry/keyboard cases and one cleanup case; these are **unrun**, since automatic approval review failed on account usage limits before the browser command executed. Rerun it with `e2e/product-page-layout.spec.ts`, `e2e/product-readability.spec.ts`, `e2e/product-prioritization.spec.ts` and `e2e/diagnostic-drilldown.spec.ts` once browser authorization is available. [Exact commands and limits](../outputs/product_evidence_layout_20261124/README.md).
+
+## Shared header/sidebar alignment — 24 November 2026
+
+Run `e2e/dashboard-shell-alignment.spec.ts` from `frontend/` using the installed Playwright CLI with `--workers=1`. All five responsive cases pass at 320/390/768/1024/1440px, checking the solid sidebar/topbar color, aligned header rows and desktop edges, centered 44px toggle, drawer and collapsed rail, destination changes, retained Product tabs and overflow. The test uses the longer title from the user screenshot, while fixture analytical amounts remain explicitly synthetic. Frontend types and focused lint pass. Initial mobile centering failures and final passing logs/previews remain in the [evidence packet](../outputs/shell_alignment_20261124/README.md).
+
+## Product Sales three-tab restoration — 24 November 2026
+
+The Product layout/readability/prioritization/evidence-policy Chromium run passes 28/28. Tests cover the restored three views, four KPIs, Top 3/6, full-population sales/name shares, category/cohort filtering, unchanged CSV population, source loss, long ingredient names and expanded evidence at 320/390/580/1024/1440px. The final seven-case rerun adds tab retention across filters, Home/End focus, closed study evidence, uniform fonts/insets, equal mobile controls and clean previews. Overview grid/monthly, Area readability and capstone panels pass 36/36 after the shared runtime change. Frontend types, focused lint and CRLF-aware diff checks pass. [Exact commands, source identity and fixture limits](../outputs/product_three_tab_20261124/README.md).
+
+## Frontend 04 integration — 24 November 2026
+
+The combined capstone, Product layout/readability, Overview grid/monthly, Area readability and Medicine Outlook Chromium run passed 48/51. The three failures were stale tests for the retired Overview summary and nonexistent Seasonal plan tab; after updating the tests to the current recorded-sales KPI strip and visible Medicine Outlook, the focused rerun passes 3/3. Both UI fixes pass desktop/phone interaction, missing-source and responsive cases. Gateway source/adapter/retention/outlook tests pass 31/31 after rerunning with localhost permission (the initial sandboxed HTTP fixture failed with `EACCES`). Frontend/backend source types, focused frontend ESLint and CRLF-aware diff checks pass. [Exact commands, retained first attempts and limits](../outputs/frontend04_integration_20261124/README.md).
+
+## Product Sales uniform presentation — 24 November 2026
+
+Run `e2e/product-page-layout.spec.ts` and `e2e/product-readability.spec.ts` from `frontend/` using the installed Playwright CLI with `--workers=1`. The affected run passes 13/13. The five responsive layout cases additionally verify equal phone controls, export-menu fit, open tables/studies, shared fonts/type scale and viewport fit at 320/390/580/1024/1440px; their final rerun passes 5/5. The ingredient checks now use the current visible expansion action and verify the existing preloaded compact state. The broader Product evidence/prioritization, Overview grid/monthly and Area readability suites pass 34 reference/analytical cases; retain the original five visual failures separately. Frontend TypeScript and focused ESLint pass; no shared-cache build or live analytical acceptance is claimed. [Commands, results, previews and limitations](../outputs/product_sales_uniform_20261124/README.md).
+
+## Planning brief presentation — 24 November 2026
+
+Run `e2e/capstone-panels.spec.ts` with `--grep 'planning brief'`, plus `e2e/overview-dashboard-grid.spec.ts` and `e2e/overview-monthly.spec.ts`, from `frontend/` using the installed Playwright CLI. The combined scoped run passed 24/24 Chromium cases. The initial nine-case brief run exposed the inherited flat-Overview rule hiding the new explanation; adding the guide to its explicit keep-list resolved it. Five final responsive previews and the final print-source case pass. Tests preserve the fixed clock/source periods, live-value ownership, +40% assumption, lower–upper government range, stock/family evidence, loading/error states, zero versus missing values, keyboard access and printing. Frontend types and focused lint pass after regenerating stale route declarations from the branch switch. [Exact commands, preview artifacts and limits](../outputs/planning_brief_redesign_20261124/README.md).
+
+## Pinned-source zero-file cleanup — 24 November 2026
+
+Run from `backend/`: `node --import tsx --test tests/sourceMetadataHistory.test.ts tests/itemizedPreview.test.ts tests/originalItemizedSource.test.ts tests/snapshot-retention-plan.test.ts`.
+
+All 27 distinct cases pass after the affected retention-plan fixture rerun. The new tests reproduce the original failure before the fix, accept completed adjacent zero-file vacuum pairs and reject selected/deleted files, missing or malformed metrics, unfinished/unpaired cleanups and writes hidden elsewhere in the history. Actual source-reader fixtures still reject receipt/control changes and require `VERSION AS OF 0`; sealed maintenance plans retain the metrics. Backend source types and the changed maintenance script's focused type check pass. Full scripts checking remains blocked by existing references to retired contract modules/scopes. [Live Gold readback, exact commands, first-attempt failures and browser limitation](../outputs/source_history_recovery_20261124/README.md).
+
 ## Historical model synthesis — 19 November 2026
 
 [Packet and exact commands](../outputs/historical_model_closeout_20261119_7a5ab6d6/README.md):867 independent source/Decimal assertions,22 gateway/HTTP tests,15 new/shared browser fixtures and final3-case screenshot/export rerun pass. Nine monthly CSV exports and four other export kinds reconcile. Backend source/script types, frontend types and focused lint pass. Separate warehouse prepare/apply/readback checks107 Gold controls. Initial newline/hash mismatch was fixed by byte-stable writing. No new fits or accepted outcomes. Signed-in live/real-role UI, native manual QA, production build/deployment and formatted manuscript/adviser acceptance were not repeated; active dev cache preserved.

@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-11-24T13:36:07.856961+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "source_files": [
+    {
+      "path": "frontend/app/overrides.css",
+      "sha256": "9b9179ea6edbc5d904e3f6cef88f7738825e756a505281b489ef515ef4f3111e"
+    },
+    {
+      "path": "frontend/e2e/dashboard-shell-alignment.spec.ts",
+      "sha256": "8702bfdd9a13353d0056d1a145c58272eb06b486845e8e5d1e5548e6c59fa15e"
+    }
+  ],
+  "backup": ".cache/restore-points/shell-alignment-20261124-132057",
+  "checks": {
+    "final_browser": {
+      "passed": 5,
+      "failed": 0,
+      "widths": [
+        320,
+        390,
+        768,
+        1024,
+        1440
+      ]
+    },
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "whitespace": "pass",
+    "product_three_tab_sources_unchanged": [
+      "frontend/services/api/product-page-layout.ts",
+      "frontend/services/api/product-sales-workspace.ts",
+      "frontend/services/api/descriptive-products-runtime.ts",
+      "frontend/e2e/product-page-layout.spec.ts",
+      "frontend/e2e/product-readability.spec.ts"
+    ]
+  },
+  "limits": [
+    "Fixture data, not signed-in live analytical acceptance.",
+    "Production logo asset not loaded by test harness.",
+    "No production build while Next dev runs.",
+    "Local project memory pointer absent."
+  ]
+}

@@ -51,7 +51,23 @@ function validateBinding(binding: ItemizedBinding) {
   decimalMicros(binding.expectedNet)
 }
 
-/** Later commits may maintain metadata; analytical data remains pinned to Delta 0.
+function historyFields(row:Row,key:'operationMetrics'|'operationParameters'):Record<string,unknown>{
+  assert.ok(typeof row[key]==='string','Source maintenance evidence is missing')
+  const value:unknown=JSON.parse(row[key])
+  assert.ok(value!==null&&typeof value==='object'&&!Array.isArray(value),'Source maintenance evidence is invalid')
+  return value as Record<string,unknown>
+}
+
+function assertZeroFileVacuum(end:Row,start:Row|undefined){
+  assert.equal(start?.operation,'VACUUM START','Source vacuum requires an adjacent start/end pair')
+  const before=historyFields(start!,'operationMetrics'),after=historyFields(end,'operationMetrics')
+  const zero=(value:unknown)=>value==='0'||value===0
+  assert.ok(zero(before.numFilesToDelete)&&zero(before.sizeOfDataToDelete)&&zero(after.numDeletedFiles),
+    'Source vacuum selected or deleted files, or its metrics are unavailable; separate reconciliation required')
+  assert.equal(historyFields(end,'operationParameters').status,'COMPLETED','Source vacuum did not complete')
+}
+
+/** Later commits may maintain metadata or complete a verified zero-file vacuum; analytical data remains pinned to Delta 0.
  * Inspect the complete bounded chain so a later stats commit cannot hide a write.
  */
 export function assertMetadataOnlySourceHistory(rows:Row[],latestVersion:number){
@@ -60,7 +76,11 @@ export function assertMetadataOnlySourceHistory(rows:Row[],latestVersion:number)
   const allowed=new Set(['SET TBLPROPERTIES','COMPUTE STATS'])
   for(let i=0;i<rows.length;i++){
     assert.equal(rows[i].version,String(latestVersion-i),'Source history is missing, duplicated or out of order')
-    if(i<latestVersion)assert.ok(allowed.has(rows[i].operation??''),'Source data/schema operation requires separate reconciliation')
+    if(i===latestVersion||allowed.has(rows[i].operation??''))continue
+    if(rows[i].operation==='VACUUM END')assertZeroFileVacuum(rows[i],rows[i+1])
+    else if(rows[i].operation==='VACUUM START')
+      assert.equal(rows[i-1]?.operation,'VACUUM END','Source vacuum requires an adjacent start/end pair')
+    else assert.fail('Source data/schema operation requires separate reconciliation')
   }
 }
 

@@ -25,8 +25,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator(width < 560 ? '#productRankingList' : '#productBarChart')).toBeVisible()
     await expect(panel).toBeHidden()
     await expect(page.locator('#productTable')).toBeHidden()
-    expect(ingredientReads).toHaveLength(0)
-    await page.locator('#productIngredientDetails > summary').press('Enter')
+    await page.locator('#page-products').getByRole('tab', {name:'Find a product'}).click()
     await expect(panel.getByRole('heading', { name: 'Net sales by active ingredient' })).toBeVisible()
     await expect(panel.locator('#aiStatus')).toHaveText('Itemized sales · 2018–2025 · Candidate mapping')
     await expect(panel.locator('#aiExcluded')).toHaveText('26.0%')
@@ -39,7 +38,6 @@ for (const width of [390, 1440]) {
       await expect(panel.locator('#aiRankingList li').first()).toContainText(ingredientName)
       await expect(panel.locator('#aiChart')).toBeHidden()
     } else {
-      await expect(page.locator('#productBarChart')).toBeVisible()
       await expect(panel.getByRole('img', { name: /recorded net sales in pesos, 2018–2025/ })).toBeVisible()
       await expect(panel.locator('#aiRankingList')).toBeHidden()
     }
@@ -56,7 +54,7 @@ for (const width of [390, 1440]) {
 test('missing ingredient sales leaves a compact unavailable state', async ({ page }) => {
   await mountDashboardHarness(page)
   await page.locator('[data-dashboard-page="products"]').click()
-  await page.locator('#productIngredientDetails > summary').press('Enter')
+  await page.locator('#page-products').getByRole('tab', {name:'Find a product'}).click()
   await expect(page.locator('#aiStatus')).toContainText('Ingredient sales unavailable')
   for (const id of ['aiMetrics', 'aiPlot', 'aiRankingList']) await expect(page.locator('#' + id)).toBeHidden()
 })

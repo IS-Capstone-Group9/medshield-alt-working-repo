@@ -29,7 +29,7 @@ export function validateHistory(history:Row[]){
 }
 async function inspect(){
   const rows=(await execute(`DESCRIBE HISTORY ${quoted} LIMIT 26`,{rowLimit:26})).rows
-  const history=rows.map(({version,timestamp,operation})=>({version,timestamp,operation}))
+  const history=rows.map(({version,timestamp,operation,operationMetrics,operationParameters})=>({version,timestamp,operation,operationMetrics,operationParameters}))
   validateHistory(history)
   const properties=(await execute(`SHOW TBLPROPERTIES ${quoted}`,{rowLimit:100})).rows
     .filter(row=>row.key==='delta.logRetentionDuration'||row.key==='delta.deletedFileRetentionDuration')

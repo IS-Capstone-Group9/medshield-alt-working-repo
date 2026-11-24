@@ -25,7 +25,7 @@ import { installDashboardNavigation } from './dashboard-navigation'
 const DASHBOARD_PAGE_META = {
   overview: ['Recorded sales overview', 'Sales, profit and coverage'],
   revenue: ['Sales Diagnostics', 'Revenue, growth, and margin trends'],
-  products: ['Product Prioritization', 'ABC/Pareto product view'],
+  products: ['Product Sales', 'Compare product sales and check their records'],
   territory: ['Area Prioritization', 'Geographic performance, concentration, and evidence quality'],
   forecast: ['Forecast Modeling', 'Actual sales, baseline forecasts and historical validation'],
   inventory: ['Prescriptive Planning', 'Priority products, constrained allocation and scenario review'],

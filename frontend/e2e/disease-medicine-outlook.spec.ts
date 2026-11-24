@@ -21,15 +21,15 @@ function outlook() {
     territory_need: [...sums.values()], source: { payload_sha256: 'a'.repeat(64) }, sales_forecast: false, procurement_approved: false }
 }
 
-async function openSeasonalPlan(page: Page) {
+async function openMedicineOutlook(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
+  await expect(page.locator('#medicineOutlook')).toBeVisible()
 }
 
 test('medicine outlook: cases, territory need, honest labels and narrow layout', async ({ page }, info) => {
   await mountDashboardHarness(page, { '/api/planning/disease-medicine-outlook': outlook() })
-  await openSeasonalPlan(page)
+  await openMedicineOutlook(page)
   const panel = page.locator('#medicineOutlook')
   await expect(panel.locator('#medicineOutlookBody')).toBeVisible()
   await expect(panel.locator('#medicineOutlookTitle')).toHaveText('Medicine outlook · October 2026')
@@ -57,7 +57,7 @@ test('medicine outlook: cases, territory need, honest labels and narrow layout',
 
 test('medicine outlook shows an explicit unavailable state without substitute values', async ({ page }) => {
   await mountDashboardHarness(page, {})
-  await openSeasonalPlan(page)
+  await openMedicineOutlook(page)
   await expect(page.locator('#medicineOutlookStatus')).toContainText('unavailable')
   await expect(page.locator('#medicineOutlookStatus')).toContainText('No substitute cases or medicine needs were used')
   await expect(page.locator('#medicineOutlookBody')).toBeHidden()

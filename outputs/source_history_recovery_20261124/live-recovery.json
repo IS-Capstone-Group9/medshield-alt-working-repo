@@ -1,0 +1,31 @@
+{
+  "status": "PASS_LIVE_SOURCE_AND_DASHBOARD_RECOVERY",
+  "checked_at": "2026-11-24T02:16:53.129Z",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "analytical_version": 0,
+  "source_validation": "passed without diagnostic overrides",
+  "dashboard": {
+    "records": 40171,
+    "net_sales": 638015351.53,
+    "monthly_points": 120
+  },
+  "summary": {
+    "records": 40171,
+    "net_sales": 638015351.53
+  },
+  "histories": [
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "latest_version": "5",
+      "unchanged": true
+    },
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+      "latest_version": "0",
+      "unchanged": true
+    }
+  ],
+  "local_gateway_health": 200,
+  "anonymous_dashboard": 401,
+  "warehouse_writes": 0
+}

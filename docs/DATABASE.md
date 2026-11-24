@@ -159,6 +159,11 @@ validation permits later `SET TBLPROPERTIES`/`COMPUTE STATS` commits only after
 reading the complete contiguous descending chain to v0, bounded at 25 later
 commits. Unknown, data/schema-changing, missing or excessive history rejects;
 existing receipt hashes, source keys and full measure/count checks remain.
+The 24 November 2026 reader also accepts adjacent, completed `VACUUM START` /
+`VACUUM END` pairs only when their metrics explicitly report zero files selected,
+zero bytes selected and zero files deleted. Missing/malformed metrics, unfinished
+or unpaired cleanups and any file deletion still reject. Version-0 reads and every
+receipt/key/count/value check remain mandatory; vacuum is never broadly allowlisted.
 No migration or table write is introduced. The observed fact v1/v2 maintenance
 and fresh v0 read are retained in [WP3 evidence](../outputs/wp3_regional_anomaly_ledgers_20261030/README.md).
 

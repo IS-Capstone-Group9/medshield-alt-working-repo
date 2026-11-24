@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-11-24T10:42:51.119433+08:00",
+  "base_revision": "43dec99630e5d72b6e78e68c5c6548dab4a621e4",
+  "branch": "medshield/update_10",
+  "role": "Frontend Engineer",
+  "state": "done",
+  "review_mode": "implementer self-review",
+  "criteria": {
+    "overview_consistency": "pass",
+    "responsive_320_390_580_1024_1440": "pass",
+    "definition_and_example": "pass",
+    "keyboard_details": "pass",
+    "source_failure_and_null_zero": "pass",
+    "print_and_source_notes": "pass",
+    "overview_regressions": "pass"
+  },
+  "checks": {
+    "combined_chromium": {
+      "passed": 24,
+      "failed": 0,
+      "command": "node node_modules/@playwright/test/cli.js test e2e/capstone-panels.spec.ts e2e/overview-dashboard-grid.spec.ts e2e/overview-monthly.spec.ts --grep 'planning brief|Yearly|selected measure|switching intervals|history and planning|phone shares|both intervals|annual ticks|Sales outlook|Monthly layout|filters sit|chart:|exact values:|supporting rows|long history|phone:' --workers=1 --reporter=line --output=../outputs/planning_brief_redesign_20261124/final-browser"
+    },
+    "clean_preview_rerun": {
+      "passed": 5,
+      "failed": 0
+    },
+    "final_print_source_rerun": {
+      "passed": 1,
+      "failed": 0
+    },
+    "frontend_typecheck": "pass",
+    "focused_eslint": "pass"
+  },
+  "source_hashes": [
+    {
+      "path": "frontend/services/api/management-summary-panel.ts",
+      "sha256": "16ae5ccb021eb8ff3a4f9526bdddc76f114f9e3479ebf9723527d1528f634b9e"
+    },
+    {
+      "path": "frontend/services/api/overview-flat-layout.ts",
+      "sha256": "eeb4788e086164588f22e00dbdd16887442f26402bc8e90c32bac7c2cc4c833b"
+    },
+    {
+      "path": "frontend/app/overrides.css",
+      "sha256": "bfb34d66f949557eb0761eeb39b3512a27e21bace30c5d7ea930b89950c8d92c"
+    },
+    {
+      "path": "frontend/e2e/capstone-panels.spec.ts",
+      "sha256": "6c5e570cc4aa62877c030e96c4d64e619fa13e6354ae6650cb159e2ca9e42431"
+    }
+  ],
+  "limits": [
+    "synthetic fixtures only; no fresh authenticated Gold reconciliation",
+    "no application production build with active Next dev",
+    "no warehouse/model/source-date/input changes",
+    "missing Obsidian connection; repository turn record used"
+  ],
+  "initial_attempts": [
+    "brief-only browser run: 8 passed, 1 failed because old flat-layout CSS hid the new guide; keep-list corrected",
+    "initial frontend typecheck: stale generated declarations referenced removed contract-review page; old route types backed up, regenerated with next typegen, original dev reference restored"
+  ],
+  "previews": {
+    "desktop": "planning-brief-desktop.png",
+    "phone": "planning-brief-phone.png",
+    "data": "synthetic test fixtures"
+  },
+  "prior_backend_files_preserved": 4
+}

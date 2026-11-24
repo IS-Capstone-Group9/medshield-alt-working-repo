@@ -1,10 +1,10 @@
 /**
  * Overview without drop-downs. The three content sections stay open and their titles become plain
- * headings; every other disclosure (method notes, value tables, menus) is hidden. Help is kept.
+ * headings; other disclosures (method notes, value tables, menus) are hidden. Help and the Planning brief guide stay available.
  * Card chart toggles and the measure select are hidden too.
  */
 const SECTIONS = '#overviewAnalyticsDetails, #overviewSectorDetails, #overviewSalesDetails'
-const KEEP = `${SECTIONS}, .analytics-output-hub__help`
+const KEEP = `${SECTIONS}, .analytics-output-hub__help, #mgmtSummaryDetails`
 
 export const OVERVIEW_FLAT_STYLE = `
 #page-overview details:not(${KEEP}),

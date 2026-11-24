@@ -1,0 +1,56 @@
+{
+  "recorded_at": "2026-11-24T14:30:51.721992+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "source_files": [
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "d7de4c151e5a75e30ef03ddefd535fbdeafaebf2e68ea4d928a87ef903ed6495"
+    },
+    {
+      "path": "frontend/services/api/product-sales-workspace.ts",
+      "sha256": "6f8d0732eb7b3fc74e7fe03686f3b14e4b48d47f3b6bfcc92d94867cc94bc196"
+    },
+    {
+      "path": "frontend/e2e/product-evidence-contracts.cjs",
+      "sha256": "59a1f1e1c199c0bf297f5eff7654a9e828e02a729d202b1068edd7777c1eb2de"
+    },
+    {
+      "path": "frontend/e2e/product-evidence-expansion.spec.ts",
+      "sha256": "aa406e0baff852d1bb1988790bac489f05f4d174992397db5e9791151a1b9fb9"
+    }
+  ],
+  "checks": {
+    "actual_renderer_dom_contract": "pass",
+    "full_product_script_syntax": "pass",
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "whitespace": "pass",
+    "unrelated_files_unchanged": [
+      "backend/scripts/repair-original-snapshot-retention.ts",
+      "backend/src/itemizedPreview.ts",
+      "backend/tests/snapshot-retention-plan.test.ts",
+      "backend/tests/sourceMetadataHistory.test.ts",
+      "docs/DATABASE.md",
+      "frontend/app/overrides.css",
+      "frontend/e2e/capstone-panels.spec.ts",
+      "frontend/e2e/product-page-layout.spec.ts",
+      "frontend/e2e/product-readability.spec.ts",
+      "frontend/services/api/management-summary-panel.ts",
+      "frontend/services/api/overview-flat-layout.ts",
+      "frontend/services/api/product-page-layout.ts",
+      "frontend/e2e/disease-medicine-outlook.spec.ts",
+      "frontend/e2e/dashboard-shell-alignment.spec.ts"
+    ],
+    "browser": "unrun: prior automatic approval-review account usage-limit failure remains unresolved"
+  },
+  "browser_cases_prepared": 7,
+  "backup": ".cache/restore-points/product-evidence-copy-20261124-142720",
+  "limits": [
+    "Browser geometry/native keyboard behavior unverified.",
+    "No fresh screenshot.",
+    "No build/restart/commit/push/deployment.",
+    "Local project memory pointer absent."
+  ]
+}

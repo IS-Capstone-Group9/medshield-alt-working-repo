@@ -1,0 +1,34 @@
+{
+  "captured_at": "2026-11-24T10:20:10.045746+08:00",
+  "base": "43dec99630e5d72b6e78e68c5c6548dab4a621e4",
+  "files": [
+    {
+      "path": "backend/scripts/repair-original-snapshot-retention.ts",
+      "sha256": "85ec165cbc77699b859904b0d8515bcb361c5705b8d3c38d1378a6d311ec2e4b"
+    },
+    {
+      "path": "backend/src/itemizedPreview.ts",
+      "sha256": "3ed50afe66788bb9489d73d7f4299e0e502b4bd9f4f552c38df5612db96a7f0d"
+    },
+    {
+      "path": "backend/tests/snapshot-retention-plan.test.ts",
+      "sha256": "528b091264a42d9adbdd28512f3c63de9781d59a27f97744cd396b5766a4b524"
+    },
+    {
+      "path": "backend/tests/sourceMetadataHistory.test.ts",
+      "sha256": "348fbebcfe0cbc99d1093d4b7d90e69ff35e66819cd712d6412b963770191c1a"
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "ea2ab6b6c5e6feb32d1a901a4bdddbae935dda2070b5ee8c2dcd049eda0406ac"
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "sha256": "ba7de529159c63296e0634e2afe2035bc5788ea3fe7fa6e48efe9d9a68e441eb"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "sha256": "62a60f33cb6f8923b9c3563dc96fabb6160c18abb721bee18f837949dff52b35"
+    }
+  ]
+}

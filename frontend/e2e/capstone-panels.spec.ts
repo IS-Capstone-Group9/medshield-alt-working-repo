@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import { mountDashboardHarness } from './helpers/dashboard-harness'
+import { fixtureDashboard, mountDashboardHarness } from './helpers/dashboard-harness'
 
 // Synthetic amounts; presentation and interaction contracts only.
 const surgePayload = JSON.parse(readFileSync(path.resolve('../outputs/surge_preparedness_20261117/surge_payload.json'), 'utf8'))
@@ -101,19 +101,26 @@ test('planning brief loads with the Overview, degrades per section and prints on
   await expect(month.locator('.ms-amt').first()).toHaveText('+₱200,000')
   await expect(month.locator('.ms-axis span').last()).toHaveText('₱200K')
   const tender = m.locator('#mgmtSummaryTender')
-  await expect(tender).toContainText('Up to ₱6.00M')
-  await expect(tender).toContainText('January 2026 estimate')
-  await expect(tender).toContainText('December 2025 · ₱5.00M recorded')
-  await expect(tender).toContainText('12-month error · 9.1% vs 31.2% for six-month average')
+  await expect(tender).toContainText('₱0–₱6.00M')
+  await expect(tender).toContainText('Range for January 2026')
+  await expect(tender).toContainText('actual orders can exceed this range')
   await expect(tender).toContainText('Large government orders in 14 of 24 months')
   // The failed policy source affects only its own strip.
-  await expect(m.locator('#mgmtSummaryStock')).toContainText('Candidate stock estimate')
+  await expect(m.locator('#mgmtSummaryStock')).toContainText('Candidate stock target')
   await expect(m.locator('#mgmtSummaryStock')).toContainText('Unavailable')
   await expect(m.locator('#mgmtSummaryFoot')).toContainText('For planning review only')
   const box = async (sel: string) => (await m.locator(sel).boundingBox())!
   const [extra, gov] = [await box('#mgmtSummaryMonth'), await box('#mgmtSummaryTender')]
   expect(extra.width).toBeGreaterThan(gov.width)
   expect(Math.abs(extra.y - gov.y)).toBeLessThan(2)
+  await expect(m.locator('#mgmtSummaryTitle')).toHaveCSS('font-size', '17px')
+  await expect(m.locator('.ms-banner')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(m.locator('#mgmtSummaryPurpose')).toContainText('what to check before ordering')
+  const details = m.locator('#mgmtSummaryDetails')
+  await expect(details).not.toHaveAttribute('open', '')
+  await expect(details.locator('> summary')).toBeVisible()
+  await expect(m.locator('#mgmtSummaryScenarioDetails table')).toBeHidden()
+  await expect(m.locator('.ms-print-source')).toBeHidden()
   await m.screenshot({ path: info.outputPath('planning-brief-desktop.png') })
   await expect.poll(() => [...briefRequests].sort()).toEqual([
     '/api/sales/prescriptive-policy?lead_days=14', '/api/sales/readiness', '/api/sales/surge-preparedness',
@@ -130,9 +137,20 @@ test('planning brief loads with the Overview, degrades per section and prints on
   await expect(kpis).toHaveCSS('visibility', 'hidden')
   await expect(m).toBeVisible()
   await expect(m.locator('#mgmtSummaryPrint')).toBeHidden()
+  await expect(m.locator('.ms-print-source')).toBeVisible()
+  await expect(m.locator('.ms-print-source')).toContainText('Disease and weather inform preparation')
   await expect(page.locator('.sidebar, nav').first()).toHaveCSS('visibility', 'hidden')
   await expect(page.locator('.analytics-output-hub--overview')).toHaveCSS('visibility', 'hidden')
   await page.emulateMedia({ media: 'screen' })
+  await details.locator('> summary').press('Enter')
+  await expect(m.locator('#mgmtSummaryReadinessDetails')).toContainText('December 2025 · ₱5.00M recorded')
+  await expect(m.locator('#mgmtSummaryReadinessDetails')).toContainText('12-month error · 9.1% vs 31.2% for six-month average')
+  await expect(m.getByRole('heading', {name:'Example only',exact:true})).toBeVisible()
+  await expect(m.locator('.ms-example')).toContainText('₱100,000 historical monthly sales base')
+  await expect(m.locator('.ms-example')).toContainText('₱40,000 extra at sales value')
+  await expect(m.getByRole('region', {name:'Exact extra-stock scenario values'})).toBeVisible()
+  await expect(m.locator('#mgmtSummaryScenarioDetails tbody tr').first()).toHaveText('Antibacterials₱500,000.00₱200,000.00')
+  await details.locator('> summary').press('Space')
   expect(briefRequests).toHaveLength(3)
   await page.setViewportSize({ width: 390, height: 844 })
   await fits(page)
@@ -145,29 +163,72 @@ test('planning brief retains stock levels when other sources are unavailable', a
   await mountDashboardHarness(page, { '/api/sales/prescriptive-policy': policy })
   const stock = page.locator('#mgmtSummaryStock')
   await expect(stock).toContainText('₱5.00M')
-  await expect(stock).toContainText('3 product families · 14-day lead time')
+  await expect(stock).toContainText('3 product families · Assumed 14-day lead time')
   await expect(stock).toContainText('At sales value · December 2025')
-  await expect(stock).toContainText('FAMILY A, FAMILY B, FAMILY C')
-  await expect(stock).toContainText('Candidate for planning review')
+  await page.locator('#mgmtSummaryDetails > summary').press('Enter')
+  await expect(page.locator('#mgmtSummaryStockDetails')).toContainText('FAMILY A, FAMILY B, FAMILY C')
+  await expect(page.locator('#mgmtSummaryStockDetails')).toContainText('Candidate for planning review')
   await expect(page.locator('#mgmtSummarySeason')).toContainText('Unavailable')
   await expect(page.locator('#mgmtSummaryMonth')).toContainText('Unavailable')
   await expect(page.locator('#mgmtSummaryTender')).toContainText('Unavailable')
 })
 
-test('recorded sales summary sits below the brief with help and no drop-downs', async ({ page }, info) => {
+for (const width of [320, 390, 580, 1024, 1440]) test(`planning brief matches the Overview rhythm and fits at ${width}px`, async ({page}, info) => {
+  await page.setViewportSize({width,height:1000})
+  await page.clock.setFixedTime(new Date('2026-09-10T12:00:00+08:00'))
+  await mountDashboardHarness(page, {'/api/sales/surge-preparedness':surge,'/api/sales/readiness':readiness,'/api/sales/prescriptive-policy':policy})
+  const brief=page.locator('#mgmtSummary')
+  await expect(brief.locator('#mgmtSummaryGrid')).toBeVisible()
+  await expect(brief.locator('#mgmtSummaryMonth .ms-big')).toHaveText('₱200K')
+  await expect(brief.locator('#mgmtSummaryStock .ms-big')).toHaveText('₱5.00M')
+  await expect(brief.locator('.ms-banner')).toHaveCSS('background-color','rgb(255, 255, 255)')
+  await expect(brief.locator('#mgmtSummaryTitle')).toHaveCSS('font-size','17px')
+  await expect(brief).toHaveCSS('padding',width<=600?'16px':'20px')
+  await expect(brief.locator('#mgmtSummaryDetails')).not.toHaveAttribute('open','')
+  const a=await brief.boundingBox(),b=await page.locator('#overviewCalendarCard').boundingBox()
+  expect(Math.abs(a!.x-b!.x)).toBeLessThanOrEqual(1)
+  expect(Math.abs(a!.width-b!.width)).toBeLessThanOrEqual(1)
+  await fits(page)
+  // Keep the fixed global navigation out of this isolated component preview.
+  await brief.screenshot({path:info.outputPath(`planning-brief-${width}.png`),style:'.topbar{visibility:hidden!important}'})
+})
+
+test('planning brief keeps a missing scenario value unavailable and real zero visible', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2026-09-10T12:00:00+08:00'))
+  const partial={...surge,scenarios:[{...surge.scenarios[0],extra_stock_php:{'40':null}},
+    {...surge.scenarios[0],category:'RESPIRATORY',mean_routine_php:100000,extra_stock_php:{'40':40000}}]}
+  await mountDashboardHarness(page,{'/api/sales/surge-preparedness':partial})
+  await expect(page.locator('#mgmtSummaryMonth .ms-big')).toHaveText('Unavailable')
+  await expect(page.locator('#mgmtSummaryMonth .ms-amt')).toHaveText(['+₱40,000','Unavailable'])
+  await expect(page.locator('#mgmtSummaryMonth')).toContainText('Some category values are missing')
+  await page.locator('#mgmtSummaryDetails > summary').press('Enter')
+  await expect(page.locator('#mgmtSummaryScenarioDetails tbody')).toContainText('Unavailable')
+
+  await mountDashboardHarness(page,{'/api/sales/surge-preparedness':{...surge,scenarios:[{...surge.scenarios[0],extra_stock_php:{'40':0}}]}})
+  await expect(page.locator('#mgmtSummaryMonth .ms-big')).toHaveText('₱0')
+  await expect(page.locator('#mgmtSummaryMonth .ms-amt')).toHaveText('+₱0')
+})
+
+test('planning brief explains its purpose when all analytical sections are unavailable', async ({page}) => {
   await mountDashboardHarness(page)
-  const hub = page.locator('.analytics-output-hub--overview')
-  await expect(hub.getByRole('heading', { name: 'Recorded sales summary' })).toBeVisible()
-  const brief = await page.locator('#mgmtSummary').boundingBox()
-  expect((await hub.boundingBox())!.y).toBeGreaterThan(brief!.y)
-  const sales = hub.locator('[data-analytics-readout="Sales so far"]')
-  await expect(sales.locator('.analytics-output-hub__headline')).toHaveText(/^₱[\d,]+/)
-  await expect(sales.locator('.analytics-output-hub__note')).toHaveText(/^\d+ of \d+ months recorded$/)
-  const change = hub.locator('[data-analytics-readout="Largest month-to-month change"]')
-  await expect(change.locator('.analytics-output-hub__headline')).toHaveText(/^[+-]?₱[\d,]+/)
-  await expect(change.locator('.analytics-output-hub__note')).toHaveText(/^[A-Z][a-z]{2} .*to [A-Z][a-z]{2} \d{4}$/)
-  await expect(hub.locator('.analytics-output-hub__footnote')).toHaveText('Months without records are unknown. Peso figures show sales value.')
-  await expect(hub.locator('.analytics-output-hub__menu')).toBeHidden()
+  for(const id of ['Season','Month','Tender','Stock'])await expect(page.locator('#mgmtSummary'+id)).toContainText('Unavailable')
+  await expect(page.locator('#mgmtSummary .ms-big,#mgmtSummary .ms-mid')).toHaveCount(0)
+  await expect(page.locator('#mgmtSummaryPurpose')).toContainText('what to check before ordering')
+  await page.locator('#mgmtSummaryDetails > summary').press('Enter')
+  await expect(page.getByRole('heading',{name:'Example only',exact:true})).toBeVisible()
+  await expect(page.locator('#mgmtSummary .ms-example')).toContainText('not your stock recommendation or purchase budget')
+})
+
+test('Overview shows recorded sales once and keeps legacy notes hidden', async ({ page }, info) => {
+  await mountDashboardHarness(page)
+  const summary = page.locator('#ovmKpis')
+  await expect(summary).toHaveCount(1)
+  await expect(summary.locator('.ovm-kpilabel')).toHaveText(['Net sales', 'Sales growth', 'Latest gross margin', 'Sales records'])
+  const fixture = fixtureDashboard().snapshot
+  await expect(summary.locator('.ovm-kpivalue').first()).toHaveText(`₱${(fixture.totals.total_revenue / 1e6).toFixed(1)}M`)
+  await expect(summary.locator('.ovm-kpivalue').nth(3)).toHaveText(`${fixture.monthly.length} of ${fixture.monthly.length}`)
+  await expect(page.getByRole('heading', { name: 'Recorded sales summary', exact: true })).toHaveCount(0)
+  await expect(page.locator('#mgmtSummary')).toBeVisible()
   const overview = page.locator('#page-overview')
   await expect(overview.locator('#overviewTrendMeasureSelect')).toBeHidden()
   await expect(overview.locator('.overview-analytics-toggle:visible')).toHaveCount(0)
@@ -176,10 +237,7 @@ test('recorded sales summary sits below the brief with help and no drop-downs', 
     await expect(overview.locator(sel + ':visible')).toHaveCount(0)
   }
   await expect(overview.locator('#overviewSelectedTrendValues')).toBeHidden()
-  const help = hub.locator('.analytics-output-hub__help')
-  await help.locator('summary').click()
-  await expect(help.getByRole('heading', { name: 'Key terms' })).toBeVisible()
-  await hub.screenshot({ path: info.outputPath('recorded-sales-desktop.png') })
+  await summary.screenshot({ path: info.outputPath('recorded-sales-desktop.png') })
   await page.setViewportSize({ width: 390, height: 844 }); await fits(page)
-  await hub.screenshot({ path: info.outputPath('recorded-sales-mobile.png') })
+  await summary.screenshot({ path: info.outputPath('recorded-sales-mobile.png') })
 })

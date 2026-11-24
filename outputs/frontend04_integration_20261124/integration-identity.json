@@ -1,0 +1,94 @@
+{
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "previous_head": "43dec99630e5d72b6e78e68c5c6548dab4a621e4",
+  "preservation_stash": "d6688364c75a93cb34c000a8b62d0c71ef9cef8f",
+  "backup": ".cache\\restore-points\\before-frontend04-20261124-114152",
+  "checks": {
+    "incoming_current_state_body_preserved": true,
+    "unresolved_conflicts": false,
+    "head_matches_remote": true,
+    "carried_over_files_verified_before_test_updates": 13,
+    "final_browser_initial": {
+      "passed": 48,
+      "failed": 3,
+      "reason": "Retired summary / Seasonal plan test selectors"
+    },
+    "final_browser_affected_rerun": {
+      "passed": 3,
+      "failed": 0
+    },
+    "gateway_tests": {
+      "passed": 31,
+      "failed": 0
+    },
+    "frontend_types": "pass",
+    "backend_source_types": "pass",
+    "focused_lint": "pass",
+    "gateway_health": 200
+  },
+  "source_files": [
+    {
+      "path": "backend/scripts/repair-original-snapshot-retention.ts",
+      "sha256": "85ec165cbc77699b859904b0d8515bcb361c5705b8d3c38d1378a6d311ec2e4b"
+    },
+    {
+      "path": "backend/src/itemizedPreview.ts",
+      "sha256": "3ed50afe66788bb9489d73d7f4299e0e502b4bd9f4f552c38df5612db96a7f0d"
+    },
+    {
+      "path": "backend/tests/snapshot-retention-plan.test.ts",
+      "sha256": "528b091264a42d9adbdd28512f3c63de9781d59a27f97744cd396b5766a4b524"
+    },
+    {
+      "path": "backend/tests/sourceMetadataHistory.test.ts",
+      "sha256": "348fbebcfe0cbc99d1093d4b7d90e69ff35e66819cd712d6412b963770191c1a"
+    },
+    {
+      "path": "docs/CURRENT_STATE.md",
+      "sha256": "c667f0214434e433827fe26e07124ba82e140d162a18ee81c2562403777a8fb4"
+    },
+    {
+      "path": "docs/DATABASE.md",
+      "sha256": "ba7de529159c63296e0634e2afe2035bc5788ea3fe7fa6e48efe9d9a68e441eb"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "sha256": "7515f18c51d3edd44e7ec0cd19882ba00190f5456cacbfca19df1d7abe2841c3"
+    },
+    {
+      "path": "frontend/app/overrides.css",
+      "sha256": "bfb34d66f949557eb0761eeb39b3512a27e21bace30c5d7ea930b89950c8d92c"
+    },
+    {
+      "path": "frontend/e2e/capstone-panels.spec.ts",
+      "sha256": "07c335f502b5701eaa676e9e602413d83c2662166c86daf8990cfd37836d1748"
+    },
+    {
+      "path": "frontend/e2e/product-page-layout.spec.ts",
+      "sha256": "2b4a05dd6ff698a21971e0dca913d8917930f91b5d4d69d10c9abe4c408f25c9"
+    },
+    {
+      "path": "frontend/e2e/product-readability.spec.ts",
+      "sha256": "7bbd53caaffe25b6832f9fded6561eb22aa2ed765e6dba8d8d5cf3be74838023"
+    },
+    {
+      "path": "frontend/services/api/management-summary-panel.ts",
+      "sha256": "807c73755062a36d930171f7f861c3bbfdb0136b65a23e4cf2f9131f3be001de"
+    },
+    {
+      "path": "frontend/services/api/overview-flat-layout.ts",
+      "sha256": "0fe59e41ee29a6eba2bebd177250f51bff0f538c33f94a90ebef73a544d99cf8"
+    },
+    {
+      "path": "frontend/services/api/product-page-layout.ts",
+      "sha256": "d07616cf6fbce56cd869b190dc76df67b3a4c7a17a7d0d6147eeb69c8e78a978"
+    },
+    {
+      "path": "frontend/e2e/disease-medicine-outlook.spec.ts",
+      "sha256": "b1bb233a442038590594d6cb3b688d4ceefb23506db3404ac4610901e0a37682"
+    }
+  ],
+  "timestamp": "2026-11-24T11:49:55.103694+08:00",
+  "timezone": "Asia/Manila"
+}

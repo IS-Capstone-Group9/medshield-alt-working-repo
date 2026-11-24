@@ -1,0 +1,68 @@
+{
+  "recorded_at": "2026-11-24T15:16:32.7365104+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "source_files": [
+    {
+      "sha256": "bcba9f88878217acf12bcc5fe3e37c5dfd137163d93e2f59017a18b820f8a242",
+      "path": "frontend/services/api/catalog-activity.ts"
+    },
+    {
+      "sha256": "1a23d34c7b462f25fe41766902784a82a48e3daf8af906edf78a1dd05d02535e",
+      "path": "frontend/services/api/catalog-area-panel.ts"
+    },
+    {
+      "sha256": "047c9099ccda7c010c637c41f9158e9a7801807a8a3ae3a35e2ad043d86f90b9",
+      "path": "frontend/e2e/catalog-activity-contracts.cjs"
+    },
+    {
+      "sha256": "414fcacfefbf35932906d159c21f5a263f2db2a6a440af8f27f9a719e8ea826e",
+      "path": "frontend/e2e/catalog-area.spec.ts"
+    },
+    {
+      "sha256": "81765d2eb0bcc41b192fbbfb1ccb27700d7c9a391ffa1245b87577f0f4a53307",
+      "path": "docs/CURRENT_STATE.md"
+    },
+    {
+      "sha256": "efcad663aea22c9d87e0cfb4fcfb372af078691e51b1283aabd4afe7facb267d",
+      "path": "docs/TESTING.md"
+    }
+  ],
+  "checks": {
+    "activity_model_and_actual_renderer": "pass: 9 isolated contracts",
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "browser_discovery_only": "pass: 8 cases listed",
+    "whitespace_exit_code": 0,
+    "unrelated_files_preserved": [
+      "backend/scripts/repair-original-snapshot-retention.ts",
+      "backend/src/itemizedPreview.ts",
+      "backend/tests/snapshot-retention-plan.test.ts",
+      "backend/tests/sourceMetadataHistory.test.ts",
+      "docs/DATABASE.md",
+      "frontend/app/overrides.css",
+      "frontend/e2e/capstone-panels.spec.ts",
+      "frontend/e2e/dashboard-shell-alignment.spec.ts",
+      "frontend/e2e/disease-medicine-outlook.spec.ts",
+      "frontend/e2e/product-evidence-contracts.cjs",
+      "frontend/e2e/product-evidence-expansion.spec.ts",
+      "frontend/e2e/product-page-layout.spec.ts",
+      "frontend/e2e/product-readability.spec.ts",
+      "frontend/services/api/dashboard-enhancement-listeners.ts",
+      "frontend/services/api/descriptive-products-runtime.ts",
+      "frontend/services/api/management-summary-panel.ts",
+      "frontend/services/api/overview-flat-layout.ts",
+      "frontend/services/api/product-page-layout.ts",
+      "frontend/services/api/product-sales-workspace.ts"
+    ],
+    "preservation_mismatches": [],
+    "browser": "unrun: previous automatic approval-review account usage-limit failure unresolved"
+  },
+  "backup": ".cache/restore-points/catalog-activity-chart-20261124-150202",
+  "limits": [
+    "Synthetic counts and isolated DOM; no fresh browser geometry, keyboard, screenshot, CSV or signed-in acceptance.",
+    "No build or process restart; no commit, push, database or warehouse change.",
+    "Local memory connection absent; repository fallback turn record saved."
+  ]
+}

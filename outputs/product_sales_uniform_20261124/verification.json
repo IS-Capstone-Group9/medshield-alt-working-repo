@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-11-24T11:17:51.5310763+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/update_10",
+  "head": "43dec99630e5d72b6e78e68c5c6548dab4a621e4",
+  "sourceFiles": [
+    {
+      "path": "frontend/services/api/product-page-layout.ts",
+      "sha256": "D07616CF6FBCE56CD869B190DC76DF67B3A4C7A17A7D0D6147EEB69C8E78A978"
+    },
+    {
+      "path": "frontend/e2e/product-page-layout.spec.ts",
+      "sha256": "2B4A05DD6FF698A21971E0DCA913D8917930F91B5D4D69D10C9ABE4C408F25C9"
+    },
+    {
+      "path": "frontend/e2e/product-readability.spec.ts",
+      "sha256": "7BBD53CAAFFE25B6832F9FDED6561EB22AA2ED765E6DBA8D8D5CF3BE74838023"
+    }
+  ],
+  "checks": {
+    "productBrowser": "13/13 passed after font inheritance correction",
+    "finalResponsive": "5/5 passed after equal-width/equal-height phone controls and instant-scroll clean captures",
+    "referenceAndAnalytical": "34/34 passed within broad run before final Product-only font/control corrections",
+    "typescript": "pass",
+    "focusedLint": "pass"
+  },
+  "limitations": [
+    "Synthetic fixture UI verification, not signed-in live analytical acceptance.",
+    "No production build while Next dev is active.",
+    "Local Obsidian memory pointer absent; fallback turn record used."
+  ]
+}

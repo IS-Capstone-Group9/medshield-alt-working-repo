@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-24T02:14:48.127Z",
+  "status": "PASS_PINNED_SNAPSHOT_PREFLIGHT",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "source_version": 0,
+  "controls": {
+    "records": "40171",
+    "unique_records": "40171",
+    "keys_sha256": "da74cc50c67e22fd33928f5ca3faaebc3e21a6e1b76f7f169829bf6515d8c580",
+    "eligible_records": "39286",
+    "eligible_net": "638015351.530000"
+  },
+  "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+  "warehouse_writes": 0,
+  "history_guard_bypassed_for_dashboard": false
+}

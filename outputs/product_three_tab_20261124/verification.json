@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-11-24T12:11:19.373563+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "decision": "User chose the saved three-tab Product Sales design on 24 November 2026.",
+  "saved_design_sha256": "5afe4e539ef39da4eefe46e199411eb8dcd47126216f9a4164f6cac4e7bcf172",
+  "backup": ".cache/restore-points/product-three-tab-20261124-120025",
+  "source_files": [
+    {
+      "path": "frontend/services/api/product-page-layout.ts",
+      "sha256": "286a6c954714dc0e40162b83c7e42a6a33e3e5e7f97074c1bb1d6cbad12004ad"
+    },
+    {
+      "path": "frontend/services/api/product-sales-workspace.ts",
+      "sha256": "6b07377cc6d90a22b275965290adb702936dbb81e51e93b9c6d3b7f146b33c0e"
+    },
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "c528cd58f83f2d2465b194139e7d3fb7f6c5595023fe6abe8fa83bb3ac991a31"
+    },
+    {
+      "path": "frontend/e2e/product-page-layout.spec.ts",
+      "sha256": "b5298e48f4418e6492ad4abe916c85bcd223c2165140f41dfa76dc4f0502ac5a"
+    },
+    {
+      "path": "frontend/e2e/product-readability.spec.ts",
+      "sha256": "46083395d3eb75029ee861f15a0ddadb50c7037c681c60a98fe22878b008ef2e"
+    }
+  ],
+  "checks": {
+    "product_browser": {
+      "passed": 28,
+      "failed": 0
+    },
+    "final_tab_state_and_previews": {
+      "passed": 7,
+      "failed": 0
+    },
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "reference_browser": {
+      "passed": 36,
+      "failed": 0
+    },
+    "whitespace": "pass",
+    "unrelated_previous_changes_unchanged": [
+      "backend/scripts/repair-original-snapshot-retention.ts",
+      "backend/src/itemizedPreview.ts",
+      "backend/tests/snapshot-retention-plan.test.ts",
+      "backend/tests/sourceMetadataHistory.test.ts",
+      "docs/DATABASE.md",
+      "frontend/app/overrides.css",
+      "frontend/e2e/capstone-panels.spec.ts",
+      "frontend/services/api/management-summary-panel.ts",
+      "frontend/services/api/overview-flat-layout.ts",
+      "frontend/e2e/disease-medicine-outlook.spec.ts"
+    ]
+  },
+  "limits": [
+    "Synthetic fixtures are not fresh authenticated analytical acceptance.",
+    "No production build while Next dev is active.",
+    "No data/model/gateway change; no publication or purchase action."
+  ]
+}

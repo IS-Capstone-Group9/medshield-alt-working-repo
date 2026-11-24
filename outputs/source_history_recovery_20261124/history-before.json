@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-11-24T02:12:37.743Z",
+  "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+  "analytical_version": 0,
+  "histories": [
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "rows": [
+        {
+          "version": "5",
+          "timestamp": "2026-11-23T14:48:56.000Z",
+          "operation": "VACUUM END",
+          "operation_parameters": "{\"status\":\"COMPLETED\"}",
+          "operation_metrics": "{\"numDeletedFiles\":\"0\",\"numVacuumedDirectories\":\"1\"}"
+        },
+        {
+          "version": "4",
+          "timestamp": "2026-11-23T14:48:55.000Z",
+          "operation": "VACUUM START",
+          "operation_parameters": "{\"retentionCheckEnabled\":\"false\",\"defaultRetentionMillis\":\"31536000000\"}",
+          "operation_metrics": "{\"numFilesToDelete\":\"0\",\"sizeOfDataToDelete\":\"0\"}"
+        },
+        {
+          "version": "3",
+          "timestamp": "2026-11-02T12:54:54.000Z",
+          "operation": "SET TBLPROPERTIES",
+          "operation_parameters": "{\"properties\":\"{\\\"delta.logRetentionDuration\\\":\\\"interval 365 days\\\",\\\"delta.deletedFileRetentionDuration\\\":\\\"interval 365 days\\\"}\"}",
+          "operation_metrics": "{}"
+        },
+        {
+          "version": "2",
+          "timestamp": "2026-10-30T12:11:36.000Z",
+          "operation": "COMPUTE STATS",
+          "operation_parameters": "{\"predicate\":\"[\\\"true\\\"]\",\"incremental\":\"false\",\"buildFromFooter\":\"false\"}",
+          "operation_metrics": "{}"
+        },
+        {
+          "version": "1",
+          "timestamp": "2026-10-30T12:11:23.000Z",
+          "operation": "SET TBLPROPERTIES",
+          "operation_parameters": "{\"properties\":\"{\\\"delta.workloadBasedColumns.deltaFileStatistics\\\":\\\"`gross_margin_amount`\\\"}\"}",
+          "operation_metrics": "{}"
+        },
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:40:49.000Z",
+          "operation": "CREATE TABLE AS SELECT",
+          "operation_parameters": "{\"partitionBy\":\"[]\",\"clusterBy\":\"[]\",\"description\":null,\"isManaged\":\"true\",\"properties\":\"{\\\"delta.parquet.compression.codec\\\":\\\"zstd\\\",\\\"databricks.internal.autoUpgrades.delta.enableRowTracking\\\":\\\"true\\\",\\\"delta.parquet.format.version.afe.internal\\\":\\\"2.12.0\\\",\\\"delta.enableDeletionVectors\\\":\\\"true\\\",\\\"databricks.internal.autoUpgrades.delta.checkpointPolicy\\\":\\\"v2\\\",\\\"delta.parquet.format.version\\\":\\\"2.12.0\\\",\\\"delta.enableRowTracking\\\":\\\"true\\\",\\\"delta.checkpointPolicy\\\":\\\"v2\\\",\\\"io.unitycatalog.tableId\\\":\\\"edf7f524-209f-4c21-b877-1249079513a2\\\",\\\"delta.rowTracking.materializedRowCommitVersionColumnName\\\":\\\"_row-commit-version-col-f6396d64-42ef-4799-9ad9-08d0cbb29dae\\\",\\\"delta.rowTracking.materializedRowIdColumnName\\\":\\\"_row-id-col-fe2aa89d-8f10-468f-bc9b-ae16bb4f3c62\\\"}\",\"statsOnLoad\":\"true\"}",
+          "operation_metrics": "{\"numFiles\":\"8\",\"numOutputRows\":\"40171\",\"numOutputBytes\":\"2821909\"}"
+        }
+      ]
+    },
+    {
+      "table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_receipt",
+      "rows": [
+        {
+          "version": "0",
+          "timestamp": "2026-10-26T11:41:16.000Z",
+          "operation": "CREATE TABLE AS SELECT",
+          "operation_parameters": "{\"partitionBy\":\"[]\",\"clusterBy\":\"[]\",\"description\":null,\"isManaged\":\"true\",\"properties\":\"{\\\"delta.parquet.compression.codec\\\":\\\"zstd\\\",\\\"databricks.internal.autoUpgrades.delta.enableRowTracking\\\":\\\"true\\\",\\\"delta.parquet.format.version.afe.internal\\\":\\\"2.12.0\\\",\\\"delta.enableDeletionVectors\\\":\\\"true\\\",\\\"databricks.internal.autoUpgrades.delta.checkpointPolicy\\\":\\\"v2\\\",\\\"delta.parquet.format.version\\\":\\\"2.12.0\\\",\\\"delta.enableRowTracking\\\":\\\"true\\\",\\\"delta.checkpointPolicy\\\":\\\"v2\\\",\\\"io.unitycatalog.tableId\\\":\\\"3a867fdb-fec0-456b-9848-241e885e2d5c\\\",\\\"delta.rowTracking.materializedRowCommitVersionColumnName\\\":\\\"_row-commit-version-col-a97bd2b2-de2b-4b51-bbdd-f58189acfa30\\\",\\\"delta.rowTracking.materializedRowIdColumnName\\\":\\\"_row-id-col-b8326c74-e9ad-471b-8c5f-f1f77ac31eac\\\"}\",\"statsOnLoad\":\"true\"}",
+          "operation_metrics": "{\"numFiles\":\"1\",\"numOutputRows\":\"1\",\"numOutputBytes\":\"5461\"}"
+        }
+      ]
+    }
+  ],
+  "warehouse_writes": 0
+}

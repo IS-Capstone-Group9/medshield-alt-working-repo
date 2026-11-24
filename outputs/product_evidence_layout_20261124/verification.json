@@ -1,0 +1,59 @@
+{
+  "recorded_at": "2026-11-24T14:19:03.563823+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "source_files": [
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "e783afbfda467848aca2ea9d693c50fa95c1f26a38659a96aff1d47c5a6388ec"
+    },
+    {
+      "path": "frontend/services/api/product-sales-workspace.ts",
+      "sha256": "7303704b3c610289315ab850723ab14a3aa0c5d5827f0cb1e2b2f5a1e66367a8"
+    },
+    {
+      "path": "frontend/e2e/product-page-layout.spec.ts",
+      "sha256": "f6623ca4c6383b3e29fbdb34c623a36f48493c3f39f7c77fa0fd131252f1028e"
+    },
+    {
+      "path": "frontend/e2e/product-evidence-expansion.spec.ts",
+      "sha256": "413d68ddfef49cd43f95d72241d3a900e25736d7a543d74a81612055c44a631e"
+    },
+    {
+      "path": "frontend/e2e/product-evidence-contracts.cjs",
+      "sha256": "a0fb80bd23ba961543072f20788dbbfa414ab86e0e8d7e2509faea2b1f8e5634"
+    }
+  ],
+  "checks": {
+    "actual_renderer_dom_contract": "pass",
+    "full_product_script_syntax": "pass",
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "whitespace": "pass",
+    "unrelated_files_unchanged": [
+      "backend/scripts/repair-original-snapshot-retention.ts",
+      "backend/src/itemizedPreview.ts",
+      "backend/tests/snapshot-retention-plan.test.ts",
+      "backend/tests/sourceMetadataHistory.test.ts",
+      "docs/DATABASE.md",
+      "frontend/app/overrides.css",
+      "frontend/e2e/capstone-panels.spec.ts",
+      "frontend/e2e/product-readability.spec.ts",
+      "frontend/services/api/management-summary-panel.ts",
+      "frontend/services/api/overview-flat-layout.ts",
+      "frontend/services/api/product-page-layout.ts",
+      "frontend/e2e/disease-medicine-outlook.spec.ts",
+      "frontend/e2e/dashboard-shell-alignment.spec.ts"
+    ],
+    "browser": "not executed: automatic approval review failed on account usage limit"
+  },
+  "browser_cases_prepared": 7,
+  "backup": ".cache/restore-points/product-evidence-20261124-140925",
+  "limits": [
+    "Browser geometry/native keyboard behavior unverified.",
+    "No new live or fixture browser screenshot.",
+    "No build/commit/push/deployment.",
+    "Local memory pointer absent."
+  ]
+}

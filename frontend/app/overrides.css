@@ -344,7 +344,7 @@ html[data-theme="dark"] body {
   border-top: 1px solid var(--border);
 }
 body .topbar {
-  background: var(--shell-blue-gradient);
+  background: var(--dashboard-shell-navy, #0f2a44);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 2px 14px rgba(7, 29, 43, 0.22);
 }
@@ -3441,20 +3441,68 @@ body.nav-collapsed .nav-evidence-label {
    icon rail, mobile drawer and labeled account actions.
    ========================================================================== */
 /* The runtime stylesheet also sets --sidebar-w on :root and body.nav-collapsed, so win on specificity. */
-html body { --sidebar-w: 250px; }
+html body {
+  --sidebar-w: 250px;
+  --dashboard-shell-navy: #0f2a44;
+  --dashboard-shell-header-height: 80px;
+}
 html body.nav-collapsed { --sidebar-w: 72px; }
 html body.nav-hidden { --sidebar-w: 0px; }
 html body.nav-collapsed .medshield-root .sidebar { width: 72px; }
 .medshield-root .sidebar,
 html[data-theme="dark"] .medshield-root .sidebar {
-  background: #0f2a44 !important;
+  background: var(--dashboard-shell-navy) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
 }
 .medshield-root .sidebar .sidebar-brand {
-  padding: 16px 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--dashboard-shell-header-height);
+  min-height: var(--dashboard-shell-header-height);
+  flex: 0 0 var(--dashboard-shell-header-height);
+  padding: 12px 16px;
 }
 .medshield-root .sidebar .brand-logo {
   width: 100%;
+  min-width: 0;
+  flex: 1 1 0%;
+}
+.medshield-root .topbar {
+  min-height: var(--dashboard-shell-header-height) !important;
+  align-items: center !important;
+  padding: 12px 24px !important;
+}
+.medshield-root .topbar .topbar-left {
+  width: auto !important;
+  min-width: 0;
+  flex: 1 1 0%;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 12px !important;
+}
+.medshield-root .topbar .topbar-right {
+  width: auto !important;
+  min-width: 0;
+}
+.medshield-root .topbar .topbar-left > div {
+  min-width: 0;
+}
+.medshield-root .topbar .nav-toggle {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  flex: none;
+}
+.medshield-root .topbar .page-title {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .medshield-root .topbar {
+    padding-inline: 16px !important;
+  }
 }
 .medshield-root .sidebar .nav {
   flex: 1 1 auto;
@@ -3652,6 +3700,12 @@ body.nav-hidden.nav-open .medshield-root .sidebar {
 }
 body.nav-hidden .medshield-root .sidebar .sidebar-close {
   display: inline-flex;
+}
+body.nav-hidden .medshield-root .sidebar .brand-name {
+  font-size: 24px !important;
+}
+body.nav-hidden .medshield-root .sidebar .brand-sub {
+  font-size: 9px !important;
 }
 body.nav-hidden .sidebar-backdrop {
   background: rgba(6, 26, 44, 0.55);
@@ -3945,15 +3999,15 @@ body.nav-hidden .sidebar-backdrop {
   font-weight: 700;
 }
 .medshield-root .content #page-overview .oc-note { font-size: 13px; line-height: 1.6; }
-.medshield-root .content #page-overview #mgmtSummary { padding: 0 !important; }
+.medshield-root .content #page-overview #mgmtSummary { padding: var(--overview-inset) !important; }
 .medshield-root .content #page-overview #mgmtSummary :is(.ms-card, .ms-strip) { box-shadow: none !important; }
-.medshield-root .content #page-overview #mgmtSummary .ms-banner { padding: 20px; }
-.medshield-root .content #page-overview #mgmtSummary .ms-banner h2 { font-size: 24px; line-height: 1.3; }
-.medshield-root .content #page-overview #mgmtSummary .ms-body { padding: 20px; gap: 20px; }
-.medshield-root .content #page-overview #mgmtSummary :is(.ms-grid, .ms-cards) { gap: 20px; }
-.medshield-root .content #page-overview #mgmtSummary :is(.ms-strip, .ms-card) { padding: 20px; }
-.medshield-root .content #page-overview #mgmtSummary h3 { font-size: 16px !important; line-height: 1.5; }
-.medshield-root .content #page-overview #mgmtSummary .ms-big { font-size: clamp(26px, 2.5vw, 34px); }
+.medshield-root .content #page-overview #mgmtSummary .ms-banner { padding: 0; }
+.medshield-root .content #page-overview #mgmtSummary .ms-banner h2 { font-size: 17px; line-height: 1.4; }
+.medshield-root .content #page-overview #mgmtSummary .ms-body { padding: 0; gap: var(--overview-gap); }
+.medshield-root .content #page-overview #mgmtSummary :is(.ms-grid, .ms-cards) { gap: var(--overview-gap); }
+.medshield-root .content #page-overview #mgmtSummary :is(.ms-strip, .ms-card) { padding: 16px; }
+.medshield-root .content #page-overview #mgmtSummary h3 { font-size: 13px !important; line-height: 1.5; }
+.medshield-root .content #page-overview #mgmtSummary .ms-big { font-size: clamp(21px, 1.8vw, 28px); }
 .medshield-root .content #page-overview #mgmtSummary .ms-mid { font-size: 24px; }
 @media (max-width: 1100px) {
   .medshield-root .content #page-overview .overview-decision-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
@@ -3974,7 +4028,7 @@ body.nav-hidden .sidebar-backdrop {
     white-space: normal;
     font-size: 24px !important;
   }
-  .medshield-root .content #page-overview #mgmtSummary :is(.ms-banner, .ms-body, .ms-strip, .ms-card) { padding: 16px; }
+  .medshield-root .content #page-overview #mgmtSummary :is(.ms-strip, .ms-card) { padding: 16px; }
   .medshield-root .content #page-overview .overview-decision-kpis .kpi-value { font-size: 21px !important; }
 }
 

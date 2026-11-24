@@ -1,0 +1,70 @@
+{
+  "recorded_at": "2026-11-24T14:55:25.362264+08:00",
+  "timezone": "Asia/Manila",
+  "branch": "medshield/medshield_frontend_04",
+  "head": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "source_files": [
+    {
+      "path": "frontend/services/api/product-sales-workspace.ts",
+      "sha256": "9af899023b699e5a76cbcba8dd64d212219810fbcd09ee57c6c9434706686280"
+    },
+    {
+      "path": "frontend/services/api/descriptive-products-runtime.ts",
+      "sha256": "b415563616fa51e78d46692ae1efa37029caf6cb29bbfbcd041f72ca4b43c8aa"
+    },
+    {
+      "path": "frontend/services/api/dashboard-enhancement-listeners.ts",
+      "sha256": "e45adfbff23b63a66802131730b7e3e63d42da3cfec1b3a17093d937859775c4"
+    },
+    {
+      "path": "frontend/e2e/product-page-layout.spec.ts",
+      "sha256": "3be9848f11df4a8a4e1a99048fa7606ae2f5fc7bb61ecd47015f25386e039c37"
+    },
+    {
+      "path": "frontend/e2e/product-readability.spec.ts",
+      "sha256": "d2bc7fd3fe6c19e03ab71bcd3457e768ace913bdf81d7aecf70c31d7b03b027f"
+    },
+    {
+      "path": "frontend/e2e/product-evidence-expansion.spec.ts",
+      "sha256": "39be3794fd0eebd54d3835d4bf2ed3b4351dd98f225465162c66975986a54f17"
+    },
+    {
+      "path": "frontend/e2e/dashboard-shell-alignment.spec.ts",
+      "sha256": "690aa02ffda40e0a4961a0632c13034aea5074d61c1c62085abc9921215c7972"
+    }
+  ],
+  "checks": {
+    "actual_renderer_dom_contract": "pass",
+    "full_product_script_syntax": "pass",
+    "frontend_types": "pass",
+    "focused_lint": "pass",
+    "whitespace": "pass",
+    "unrelated_files_unchanged": [
+      "backend/scripts/repair-original-snapshot-retention.ts",
+      "backend/src/itemizedPreview.ts",
+      "backend/tests/snapshot-retention-plan.test.ts",
+      "backend/tests/sourceMetadataHistory.test.ts",
+      "docs/DATABASE.md",
+      "frontend/app/overrides.css",
+      "frontend/e2e/capstone-panels.spec.ts",
+      "frontend/services/api/management-summary-panel.ts",
+      "frontend/services/api/overview-flat-layout.ts",
+      "frontend/services/api/product-page-layout.ts",
+      "frontend/e2e/disease-medicine-outlook.spec.ts",
+      "frontend/e2e/product-evidence-contracts.cjs"
+    ],
+    "numerical_modules_unchanged_from_head": [
+      "frontend/services/api/descriptive-products.ts",
+      "frontend/services/api/product-chart-view.ts",
+      "frontend/services/api/product-commercial-review.ts"
+    ],
+    "browser": "unrun: previous automatic approval-review account usage-limit failure unresolved"
+  },
+  "backup": ".cache/restore-points/product-plain-language-20261124-144819",
+  "limits": [
+    "No fresh browser geometry/keyboard/screenshot/live acceptance.",
+    "Copy/reference-source review, not user research.",
+    "No build/restart/commit/push/deployment.",
+    "Local memory pointer absent."
+  ]
+}
