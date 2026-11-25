@@ -32,6 +32,7 @@ import { installMonthEndEstimatePanel } from '@/services/api/month-end-estimate-
 import { installSalesGrowthLayout } from '@/services/api/sales-growth-layout'
 import { installOverviewCompactCards } from '@/services/api/overview-compact-cards'
 import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-layout'
+import { installSalesMonthlyLayout } from '@/services/api/sales-monthly-layout'
 import { installDescriptiveSummaryLayout } from '@/services/api/descriptive-summary-layout'
 import { installPrescriptivePolicyPanel } from '@/services/api/prescriptive-policy-panel'
 import { installSurgePreparednessPanel } from '@/services/api/surge-preparedness-panel'
@@ -240,6 +241,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
           const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
+          disposers.push(installSalesMonthlyLayout(root))
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
         const disposePolicy = installPrescriptivePolicyPanel(root)

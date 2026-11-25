@@ -1,5 +1,9 @@
 # Database migration regressions — 16 October 2026
 
+## Monthly Sales trend parity — 26 November 2026
+
+From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/sales-monthly-trend.spec.ts e2e/overview-monthly.spec.ts --workers=2`. The isolated chart change passes all 13 cases: Sales/Overview data and measure parity at 1440/390/320px, long-history labels, prior-year overlays, keyboard/focus retention across repeated refreshes, exact values, negative/zero/missing amounts, filters, daily/yearly return and empty source. Fixture values are synthetic. Focused TypeScript/lint and production builds pass; the initial Windows sandbox builds failed on generated-file permissions and passed outside the sandbox. The isolated build uses linked existing dependencies and does not certify a standalone deployment package. [Exact scope, source identities and retained attempts](../outputs/monthly_sales_trend_20261126/README.md).
+
 ## medshieldnicolai frontend integration — 24 November 2026
 
 The combined Product/research/catalog/browser run records 48 passed and one stale request-order assertion failure. Sorting the two independent catalog reads preserves the exact-once checks; its focused Details/CSV retry passes. All 49 distinct cases therefore have passing results, covering our three tabs, plain wording, charts and signed adjustments, full-width evidence, 320–2148px layouts, complete-cohort exports, source failures and research shortcuts. The separate model-filter/readiness smoke also passes. Earlier navigation attempts exposed focus timing across the newer Product workspace; these were fixed without replacing that workspace. Frontend types, focused ESLint, actual-renderer syntax/evidence and CRLF-aware checks pass. Four updated signed-in live specs remain unrun. [Commands, original failures and source preservation](../outputs/nicolai_frontend_merge_20261124/README.md).

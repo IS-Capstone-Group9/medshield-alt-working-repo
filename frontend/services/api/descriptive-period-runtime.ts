@@ -484,7 +484,10 @@ function getDescriptiveMonthlyRows() {
 
 function descriptiveAxisPeriods() {
   const allowed = descriptiveAllowedDateBounds();
-  if (typeof overviewStudyActive === 'function' && overviewStudyActive()) {
+  // Monthly Sales trend and Overview use the same all-history calendar span.
+  const salesMonthlyHistory = dashboardPageIsActive('revenue') && descriptivePeriod === 'all'
+    && !descriptiveUsesYearlyGrain() && typeof overviewSectorData !== 'undefined' && Boolean(overviewSectorData);
+  if (typeof overviewStudyActive === 'function' && (overviewStudyActive() || salesMonthlyHistory)) {
     const firstYear = Math.max(overviewStudy.startYear,Number(allowed.start.slice(0,4)));
     const lastYear = Math.min(overviewStudy.endYear,Number(allowed.end.slice(0,4)));
     const years = Math.max(0,lastYear-firstYear+1);

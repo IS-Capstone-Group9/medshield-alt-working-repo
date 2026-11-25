@@ -1,5 +1,11 @@
 # MedShield Current State
 
+## Monthly Sales trend matches Overview — 26 November 2026
+
+Sales Analysis → Sales trend now reuses Overview's full-width Monthly performance card when the selected interval is monthly. Both use the same recorded-month adapter, columns, Net sales / Gross profit / Gross margin controls, year labels for long histories, peak label, prior-year overlay for short selections, keyboard targets and exact-value table. All-history monthly Sales starts at January of the first source year, matching Overview's calendar span; unavailable months remain blank. Daily and yearly Sales retain their existing charts.
+
+The isolated change over `a3e1b04` passes 13 Chromium cases at desktop and phone widths, focused TypeScript/lint and a production build. Repeated unchanged refreshes preserve chart focus. Checks use synthetic source rows and establish UI behavior, not fresh Gold/auth or client acceptance. Earlier unrelated local frontend edits are excluded from this publication. [Scope, commands and evidence](../outputs/monthly_sales_trend_20261126/README.md).
+
 ## Sales forecast challenger rule (SO3) — 24 November 2026
 
 [Decision 038](DECISIONS.md#038-sales-forecast-challenger-bias-limit-is-15) sets the absolute normalized bias

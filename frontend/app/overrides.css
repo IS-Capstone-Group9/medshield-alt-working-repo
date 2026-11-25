@@ -4190,11 +4190,24 @@ body.nav-hidden .sidebar-backdrop {
 .ovm-values summary::-webkit-details-marker, .ovm-sector-more summary::-webkit-details-marker, .ovm-history summary::-webkit-details-marker { display: none; }
 .ovm-values summary::before, .ovm-sector-more summary::before, .ovm-history summary::before { content: "▸"; } .ovm-values[open] summary::before, .ovm-sector-more[open] summary::before, .ovm-history[open] summary::before { content: "▾"; }
 .ovm-tablescroll { overflow-x: auto; }
-#ovmTable { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
-#ovmTable th, #ovmTable td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border, #D5DEE9); }
-#ovmTable th:first-child, #ovmTable td:first-child { text-align: left; } #ovmTable thead th { font-size: 13px; color: #51647A; font-weight: 800; }
-#ovmTable .up { color: #1F7A55; font-weight: 700; } #ovmTable .down { color: #B4422F; font-weight: 700; }
-#ovmTable caption { caption-side: bottom; text-align: left; padding-top: 8px; font-size: 13px; color: #51647A; }
+.ovm-table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+.ovm-table th, .ovm-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--border, #D5DEE9); }
+.ovm-table th:first-child, .ovm-table td:first-child { text-align: left; } .ovm-table thead th { font-size: 13px; color: #51647A; font-weight: 800; }
+.ovm-table .up { color: #1F7A55; font-weight: 700; } .ovm-table .down { color: #B4422F; font-weight: 700; }
+.ovm-table caption { caption-side: bottom; text-align: left; padding-top: 8px; font-size: 13px; color: #51647A; }
+
+/* Monthly Sales trend uses the same performance card as Overview. */
+#page-revenue[data-sales-monthly] .chart-card:has(#revenueDetailChart) { display: none !important; }
+#page-revenue[data-sales-monthly] [data-sales-output-panel="trend"] > .sales-feature-pair { grid-template-columns: minmax(0, 1fr); }
+#page-revenue #salesMonthlyPerformance { margin-bottom: 20px; padding: 20px; }
+.ovm-chartcard .ovm-cardhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px 20px; }
+.medshield-root .content .ovm-chartcard .ovm-cardhead h2 { font-size: 17px; line-height: 1.4; font-weight: 700; letter-spacing: -.015em; }
+.ovm-chartcard .ovm-cardhead p { margin-top: 6px; font-size: 13px; line-height: 1.5; color: #526477; }
+@media (max-width: 700px) {
+  .ovm-chartcard .ovm-cardhead { grid-template-columns: minmax(0, 1fr); }
+  .ovm-chartcard .ovm-seg { width: 100%; }
+  #page-revenue #salesMonthlyPerformance { padding: 16px; }
+}
 
 /* Sector panel (the existing section, restyled while Monthly is active) */
 .ovm-lower { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: stretch; min-width: 0; }
@@ -4262,7 +4275,7 @@ body.nav-hidden .sidebar-backdrop {
 }
 
 /* Monthly Overview: out-rank the global control-height rule and the flat layout's hidden <details> */
-#overviewMonthly .ovm-hit { left: var(--ovm-x); top: var(--ovm-y); width: var(--ovm-w); height: var(--ovm-h) !important; min-height: 0 !important; padding: 0 !important; }
+.medshield-root .content .ovm-chartcard .ovm-hit { left: var(--ovm-x); top: var(--ovm-y); width: var(--ovm-w); height: var(--ovm-h) !important; min-height: 0 !important; padding: 0 !important; }
 #overviewMonthly .ovm-row { height: auto !important; min-height: 88px !important; padding: 18px 20px !important; }
 #overviewPageHeader .ovm-filters .dashboard-filter-field select { height: 48px !important; min-height: 48px !important; padding: 0 12px !important; }
 #overviewPageHeader .ovm-seg button, #overviewMonthly .ovm-seg button { height: 40px !important; min-height: 40px !important; padding: 0 16px !important; }
@@ -4475,8 +4488,8 @@ body.nav-hidden .sidebar-backdrop {
 #page-overview .ovm-kpictx { font-size: 13px; line-height: 1.5; }
 #page-overview .ovm-row strong { font-size: 15px; line-height: 1.4; font-weight: 600; }
 #page-overview .ovm-row :is(small, em) { font-size: 13px; line-height: 1.5; }
-#page-overview #ovmMeasure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.medshield-root .content #ovmMeasure button { height: auto !important; min-height: 40px !important; padding: 8px 12px !important; font-size: 13px; line-height: 1.4; font-weight: 600; white-space: normal; }
+.ovm-chartcard .ovm-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.medshield-root .content .ovm-chartcard .ovm-seg button { height: auto !important; min-height: 40px !important; padding: 8px 12px !important; font-size: 13px; line-height: 1.4; font-weight: 600; white-space: normal; }
 @media (max-width: 700px) {
   .content:has(#page-overview[data-overview-interval]) #overviewPageHeader .overview-page-actions { flex: 1 1 100% !important; align-items: flex-start; }
   .content:has(#page-overview[data-overview-interval]) #ovmFilterGroup { justify-content: flex-start; }

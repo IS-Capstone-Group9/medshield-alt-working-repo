@@ -419,6 +419,10 @@ function renderSalesDiagnostics(opts) {
   const selectedRows = getDescriptiveDisplayRows();
   const priorDisplayRows = getDescriptivePriorDisplayRows();
   const yearly = descriptiveUsesYearlyGrain();
+  window.dispatchEvent(new CustomEvent('medshield:sales-monthly', { detail: {
+    active: !yearly && !daily, interval: 'monthly',
+    months: !yearly && !daily ? descriptivePerformanceMonths(selectedRows, priorDisplayRows) : []
+  } }));
   const priorPeriod = descriptivePreviousPeriod;
   const revenue = selectedRows.map(row => row.revenue == null ? null : row.revenue);
   const profit = selectedRows.map(row => row.income == null ? null : row.income);

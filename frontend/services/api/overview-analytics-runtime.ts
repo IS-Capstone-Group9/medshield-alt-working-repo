@@ -528,6 +528,19 @@ function renderOverviewHeader(summary, selectedMonths) {
 
 // Publishes the figures the Monthly Overview needs, from the same rows, prior-year rows and coverage the page already uses.
 // The shared layout draws monthly columns or the existing annual aggregation as a line; daily detail stays separate.
+function descriptivePerformanceMonths(rows, prior) {
+  const recorded = row => Boolean(row) && !row.missing && row.evidence !== 'estimate' && row.evidence !== 'unavailable' && row.revenue != null && Number.isFinite(Number(row.revenue));
+  const num = value => value != null && Number.isFinite(Number(value)) ? Number(value) : null;
+  const openMonth = descriptivePhtDate().slice(0, 7);
+  return rows.map((row, index) => {
+    const before = prior[index], ok = recorded(row), beforeOk = recorded(before);
+    return { period: String(row.period), recorded: ok, open: String(row.period) >= openMonth,
+      net: ok ? num(row.revenue) : null, profit: ok ? num(row.income) : null, basis: ok ? num(row.margin_revenue_basis) : null,
+      priorPeriod: String(before?.period || ''), priorNet: beforeOk ? num(before.revenue) : null,
+      priorProfit: beforeOk ? num(before.income) : null, priorBasis: beforeOk ? num(before.margin_revenue_basis) : null };
+  });
+}
+
 function overviewPublishMonthly(summary, selectedMonths) {
   let detail = { active: false };
   if (dashboardPageIsActive('overview') && !descriptiveUsesDailyGrain()) {
@@ -537,7 +550,6 @@ function overviewPublishMonthly(summary, selectedMonths) {
     const prior = yearly ? selectedMonths.map(period => source.get(String(Number(period.slice(0,4))-1)+period.slice(4))) : getDescriptivePriorDisplayRows();
     const recorded = row => Boolean(row) && !row.missing && row.evidence !== 'estimate' && row.evidence !== 'unavailable' && row.revenue != null && Number.isFinite(Number(row.revenue));
     const num = value => value != null && Number.isFinite(Number(value)) ? Number(value) : null;
-    const openMonth = descriptivePhtDate().slice(0, 7);
     detail = {
       active: true,
       interval: yearly ? 'yearly' : 'monthly',
@@ -548,13 +560,7 @@ function overviewPublishMonthly(summary, selectedMonths) {
       sector: typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector,
       approved: document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved',
       coverage: { recorded: summary.coverage.reduce((sum, row) => sum + row.observed, 0), elapsed: summary.coverage.reduce((sum, row) => sum + row.total, 0) },
-      months: rows.map((row, index) => {
-        const before = prior[index], ok = recorded(row), beforeOk = recorded(before);
-        return { period: String(row.period), recorded: ok, open: String(row.period) >= openMonth,
-          net: ok ? num(row.revenue) : null, profit: ok ? num(row.income) : null, basis: ok ? num(row.margin_revenue_basis) : null,
-          priorPeriod: String(before?.period || ''), priorNet: beforeOk ? num(before.revenue) : null,
-          priorProfit: beforeOk ? num(before.income) : null, priorBasis: beforeOk ? num(before.margin_revenue_basis) : null };
-      }),
+      months: descriptivePerformanceMonths(rows, prior),
     };
   }
   window.dispatchEvent(new CustomEvent('medshield:overview-monthly', { detail }));
