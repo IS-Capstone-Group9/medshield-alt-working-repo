@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-11-23T15:00:52.289Z",
+  "base_url": "http://localhost:3100",
+  "forecast": {
+    "receipts_range_278_378": true,
+    "routine_peso_range": "₱15.6M–₱36.8M",
+    "total_peso_range": "₱31.7M–₱113.2M",
+    "september_cutoff": null,
+    "day20_label": "          View day-20 results ›"
+  },
+  "planning": {
+    "lead_time_visible": true,
+    "pack_visible": true,
+    "cost_visible": true,
+    "outlook_candidate": true,
+    "outlook_clinical_limit": true,
+    "outlook_no_purchase": true
+  }
+}

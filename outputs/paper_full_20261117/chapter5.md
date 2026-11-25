@@ -33,8 +33,9 @@ before each test.
 
 1. **Retrospective evidence.** Every evaluated month had been inspected by earlier work. Pre-registration limits but
    cannot remove this bias. No sales after September 2026 were available, so prospective accuracy is unmeasured.
-2. **Accuracy target not reached.** No forecast reached the original 10–15% error target. The ceiling is structural:
-   erratic institutional orders dominate revenue, and the order and tender pipeline is commercially sensitive.
+2. **Accuracy depends on the target.** Monthly company sales in pesos missed the original 10–15% error target.
+   Quarterly private-account routine receipts met the registered 15% WAPE ceiling at 9.7%. The two area
+   series qualified for planning under the later decision 035 threshold.
 3. **Pesos, not units.** Recorded quantities do not use a consistent unit (4,504 of 5,717 labels unresolved; one label
    sold at ₱1,600 to ₱9,365 per recorded quantity within a year). Results are not purchase quantities.
 4. **Operating inputs unavailable.** The company does not record supplier lead times, holding or ordering costs, or batch
@@ -47,8 +48,8 @@ before each test.
 7. **Proxies.** The surge calendar uses two Metro Manila rainfall stations; the rain–disease tests use NASA POWER grid
    estimates per territory and four approved PAGASA stations, so three territories rely on modelled rainfall. Cyclone data
    cover entry into PAR, not landfall in the territory.
-8. **Acceptance pending.** Adviser approval of the revised objectives, the client usability survey, a hosted deployment
-   and an assistive-technology check were not complete at the time of writing.
+8. **Client and release acceptance pending.** The adviser approved the revised objectives under decision 034.
+   The client usability survey, hosted deployment and an assistive-technology check are pending.
 
 None of the results authorizes procurement or replaces business judgment.
 

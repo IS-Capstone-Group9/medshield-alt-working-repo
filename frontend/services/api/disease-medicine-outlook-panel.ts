@@ -71,8 +71,8 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
   <p id="medicineOutlookStatus" role="status">Open Inventory Planning to load the medicine outlook.</p>
   <div id="medicineOutlookBody" hidden>
     <div class="mo-cards" id="medicineOutlookCards"></div>
-    <div class="mo-table-wrap"><table id="medicineOutlookNeed"></table></div>
-    <details><summary>Cases by province</summary><div class="mo-table-wrap"><table id="medicineOutlookProvinces"></table></div></details>
+    <div class="mo-table-wrap" tabindex="0" role="region" aria-label="Estimated medicine need by product"><table id="medicineOutlookNeed"></table></div>
+    <details><summary>Cases by province</summary><div class="mo-table-wrap" tabindex="0" role="region" aria-label="Expected cases by province"><table id="medicineOutlookProvinces"></table></div></details>
     <p class="mo-note" id="medicineOutlookLimits">Reported cases only (true illness is higher). Doses come from Philippine and WHO guidelines, checked against the sources but not clinically reviewed. This is need across the whole territory, not MedShield's share, and it is not a purchase order.</p>
     <p class="mo-note" id="medicineOutlookSource"></p>
   </div>`

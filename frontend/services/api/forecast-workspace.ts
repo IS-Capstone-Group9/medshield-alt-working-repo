@@ -1,121 +1,213 @@
 const installations = new WeakMap<HTMLElement, () => void>()
 
-/** Separate the outlook, retrospective accuracy and independently scoped research. */
+type ForecastTask = 'outlook' | 'accuracy' | 'research'
+type OutlookView = 'quarterly' | 'monthly' | 'routine'
+
+/** Arrange the existing source-backed panels without recreating their controls or charts. */
 export function installForecastWorkspace(root: HTMLElement) {
   installations.get(root)?.()
   const page = root.querySelector<HTMLElement>('#page-forecast')
   const card = page?.querySelector<HTMLElement>('[data-forecast-validation]')
-  const outlook = card?.querySelector<HTMLElement>('#forecastOutlook')
+  const monthly = card?.querySelector<HTMLElement>('#forecastOutlook')
   const accuracy = card?.querySelector<HTMLElement>('#forecastAccuracy')
-  const research = page?.querySelector<HTMLDetailsElement>('#forecastResearchDetails')
-  if (!page || !card || !outlook || !accuracy || !research) return () => {}
+  const studies = page?.querySelector<HTMLDetailsElement>('#forecastResearchDetails')
+  if (!page || !card || !monthly || !accuracy || !studies) return () => {}
 
-  // Keep the original nodes and their live state; only their presentation moves.
+  const position = document.createComment('monthly forecast position')
+  card.before(position)
+  const workspace = document.createElement('div')
+  workspace.className = 'forecast-workspace'
+  position.after(workspace)
+  workspace.innerHTML = `
+    <div class="dashboard-task-tabs forecast-task-tabs" role="tablist" aria-label="Forecast task"></div>
+    <section id="forecastOutlookPanel">
+      <div class="forecast-outlook-nav" role="group" aria-label="Outlook views">
+        <button type="button" data-forecast-outlook="quarterly" aria-controls="forecastQuarterlyView">Quarterly outlook</button>
+        <button type="button" data-forecast-outlook="monthly" aria-controls="forecastMonthlyView">Monthly estimates</button>
+        <button type="button" data-forecast-outlook="routine" aria-controls="forecastRoutineView">Routine &amp; large orders</button>
+      </div>
+      <div id="forecastQuarterlyView" data-forecast-slot="quarterly">
+        <div class="chart-card forecast-day-link">
+          <h2 class="chart-title">Month-end estimate on day 20</h2>
+          <p data-forecast-day-status>See the current estimate and historical results.</p>
+          <button type="button" class="forecast-link" data-forecast-open="accuracy">See past accuracy <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <div id="forecastMonthlyView" data-forecast-slot="monthly"></div>
+      <div id="forecastRoutineView" data-forecast-slot="routine"></div>
+    </section>
+    <section id="forecastAccuracyPanel">
+      <div id="forecastAccuracySummary"></div>
+    </section>
+    <section id="forecastResearchPanel"></section>`
+  const q = <T extends HTMLElement = HTMLElement>(selector: string) => workspace.querySelector<T>(selector)!
+  const outlookPanel = q('#forecastOutlookPanel')
+  const accuracyPanel = q('#forecastAccuracyPanel')
+  const accuracySummary = q('#forecastAccuracySummary')
+  const researchPanel = q('#forecastResearchPanel')
+  const quarterlySlot = q('#forecastQuarterlyView')
+  const monthlySlot = q('#forecastMonthlyView')
+  const routineSlot = q('#forecastRoutineView')
   const moves: Array<{ element: HTMLElement; marker: Comment }> = []
-  const move = (element: HTMLElement, parent: HTMLElement) => {
-    const marker = document.createComment('forecast workspace position')
+  const move = (selector: string, parent: HTMLElement, before: ChildNode | null = null) => {
+    const element = page.querySelector<HTMLElement>(selector)
+    if (!element) return
+    const marker = document.createComment('forecast panel position')
     element.before(marker)
     moves.push({ element, marker })
-    parent.append(element)
+    parent.insertBefore(element, before)
   }
-  const researchPanel = document.createElement('section')
-  researchPanel.id = 'forecastResearchPanel'
-  card.after(researchPanel)
-  move(research, researchPanel)
-  const external = page.querySelector<HTMLElement>('#externalRegressionDetails')
-  if (external) move(external, researchPanel)
+  move('#rfReceipts', quarterlySlot, quarterlySlot.firstElementChild)
+  move('#qrRange', quarterlySlot, quarterlySlot.firstElementChild)
+  move('#fgGlance', routineSlot)
+  move('#monthEndEstimate', accuracyPanel)
+  move('#modelRegister', researchPanel)
+  move('#forecastResearchDetails', researchPanel)
+  move('#externalRegressionDetails', researchPanel)
 
-  const disclosures: HTMLDetailsElement[] = []
-  for (const [selector, label] of [
-    ['#salesStreams', 'Routine sales and large orders'],
-    ['#dxReadiness', 'Getting ready for large orders'],
+  for (const [id, label] of [
+    ['readinessPanel', 'Recorded government orders and method'],
+    ['salesStreams', 'Routine sales and large orders · Full evidence'],
+    ['dxReadiness', 'Readiness notes'],
   ]) {
-    const panel = page.querySelector<HTMLElement>(selector)
-    if (!panel) continue
+    if (!page.querySelector('#' + id)) continue
     const details = document.createElement('details')
     details.className = 'dashboard-supporting-evidence'
-    details.id = selector.slice(1) + 'Context'
+    details.id = id + 'Context'
     const summary = document.createElement('summary')
     summary.textContent = label
     details.append(summary)
-    outlook.append(details)
-    move(panel, details)
-    disclosures.push(details)
+    routineSlot.append(details)
+    move('#' + id, details)
   }
+  const quarterlyDayLink = q('.forecast-day-link')
+  const monthlyDayLink = quarterlyDayLink.cloneNode(true) as HTMLElement
+  const monthlyReplay = monthlyDayLink.querySelector<HTMLButtonElement>('[data-forecast-open]')!
+  monthlyReplay.dataset.forecastReplay = ''
+  monthlyReplay.replaceChildren('View day-20 results ', monthlyReplay.querySelector('span')!)
+  monthlySlot.append(card, monthlyDayLink)
+  quarterlySlot.querySelector('.forecast-quarter-followups')?.prepend(quarterlyDayLink)
 
-  const panels = [outlook, accuracy, researchPanel]
-  const previous = panels.map(panel => ({ role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), tabindex: panel.getAttribute('tabindex'), hidden: panel.hidden }))
-  const cardWasHidden = card.hidden
-  const researchWasOpen = research.open
-  let researchOpened = false
-  const tabs = document.createElement('div')
-  tabs.className = 'dashboard-task-tabs'
-  tabs.setAttribute('role', 'tablist')
-  tabs.setAttribute('aria-label', 'Forecast task')
-  const buttons = panels.map((panel, index) => {
+  const tabs = q('.forecast-task-tabs')
+  const tasks = [
+    { id: 'outlook', label: 'Outlook', panel: outlookPanel },
+    { id: 'accuracy', label: 'Past accuracy', panel: accuracyPanel },
+    { id: 'research', label: 'Research', panel: researchPanel },
+  ] as const
+  const buttons = tasks.map(({ id, label, panel }, index) => {
     const button = document.createElement('button')
     button.type = 'button'
     button.id = 'forecastTask-' + index
-    button.textContent = ['Outlook', 'Past accuracy', 'Research'][index]
+    button.dataset.forecastOpen = id
+    button.textContent = label
     button.setAttribute('role', 'tab')
     button.setAttribute('aria-controls', panel.id)
     panel.setAttribute('role', 'tabpanel')
     panel.setAttribute('aria-labelledby', button.id)
-    // Both non-research panels contain focusable controls; this also permits direct panel focus.
     panel.tabIndex = 0
     tabs.append(button)
     return button
   })
-  card.before(tabs)
-  let selected = 0
+  const outlookButtons = [...workspace.querySelectorAll<HTMLButtonElement>('[data-forecast-outlook]')]
+  const slots = [...workspace.querySelectorAll<HTMLElement>('[data-forecast-slot]')]
+  const heading = card.querySelector<HTMLElement>('[data-forecast-heading]')
+  const initialHeading = heading?.textContent
+  const initialVisibility = [monthly.hidden, accuracy.hidden]
+  const studyWasOpen = studies.open
+  let studyOpened = false
+  let selected: ForecastTask = 'outlook'
+  let view: OutlookView = quarterlySlot.querySelector('#qrRange') ? 'quarterly' : 'monthly'
   let frame = 0
-  let disposed = false
-  const select = (index: number, focus = false) => {
-    selected = index
-    card.hidden = index === 2
-    if (index === 2 && !researchOpened) { research.open = true; researchOpened = true }
-    panels.forEach((panel, i) => { panel.hidden = i !== index })
-    buttons.forEach((button, i) => {
-      button.setAttribute('aria-selected', String(i === index))
-      button.tabIndex = i === index ? 0 : -1
+
+  const select = (task: ForecastTask, focus?: HTMLElement) => {
+    selected = task
+    const reviewing = task === 'accuracy'
+    const host = reviewing ? accuracySummary : monthlySlot
+    if (card.parentElement !== host) host.prepend(card)
+    monthly.hidden = reviewing
+    accuracy.hidden = !reviewing
+    if (heading) heading.textContent = reviewing ? 'Monthly forecast accuracy' : 'Monthly sales estimates'
+    if (task === 'research' && !studyOpened) {
+      studyOpened = true
+      studies.open = true
+    }
+    tasks.forEach(({ id, panel }, index) => {
+      panel.hidden = id !== task
+      buttons[index].setAttribute('aria-selected', String(id === task))
+      buttons[index].tabIndex = id === task ? 0 : -1
     })
-    if (focus) buttons[index].focus()
+    slots.forEach(slot => { slot.hidden = slot.dataset.forecastSlot !== view })
+    outlookButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.forecastOutlook === view)))
+    focus?.focus()
     cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))
   }
   const click = (event: Event) => {
-    const index = buttons.indexOf(event.target as HTMLButtonElement)
-    if (index >= 0) select(index)
+    const button = (event.target as Element).closest<HTMLButtonElement>('button')
+    if (!button) return
+    const detail = button.dataset.forecastDetail && workspace.querySelector<HTMLDetailsElement>('#' + button.dataset.forecastDetail)
+    if (detail) {
+      detail.open = true
+      detail.querySelector<HTMLElement>('summary')?.focus()
+      return
+    }
+    const targetView = button.dataset.forecastOutlook as OutlookView | undefined
+    const targetTask = button.dataset.forecastOpen as ForecastTask | undefined
+    if (targetView) {
+      view = targetView
+      select('outlook')
+    } else if (targetTask) {
+      if (targetTask === 'accuracy' && workspace.querySelector('#meReplay:not([hidden])')) workspace.querySelector<HTMLButtonElement>('#meBack')?.click()
+      select(targetTask, button.matches('[role="tab"]') ? undefined : tasks.find(task => task.id === targetTask)?.panel)
+      if (button.hasAttribute('data-forecast-replay')) workspace.querySelector<HTMLButtonElement>('#meOpenReplay:not([hidden])')?.click()
+    }
   }
   const keydown = (event: KeyboardEvent) => {
-    if (!buttons.includes(event.target as HTMLButtonElement) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+    const from = buttons.indexOf(event.target as HTMLButtonElement)
+    if (from < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
     event.preventDefault()
-    const index = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (selected + (event.key === 'ArrowRight' ? 1 : 2)) % 3
-    select(index, true)
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
+      : (from + (event.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length
+    select(tasks[index].id, buttons[index])
   }
-  tabs.addEventListener('click', click)
+  // The page's export menu also links into hidden nested views.
+  const reveal = (event: Event) => {
+    const target = (event as CustomEvent<HTMLElement>).detail
+    if (!target || !workspace.contains(target)) return
+    if (monthly.contains(target)) view = 'monthly'
+    else if (routineSlot.contains(target)) view = 'routine'
+    else if (quarterlySlot.contains(target)) view = 'quarterly'
+    const task = accuracy.contains(target) || accuracyPanel.contains(target) && !monthly.contains(target) ? 'accuracy'
+      : researchPanel.contains(target) ? 'research' : 'outlook'
+    if (task !== selected || task === 'outlook') select(task)
+    if (accuracy.contains(target) && workspace.querySelector('#meReplay:not([hidden])')) workspace.querySelector<HTMLButtonElement>('#meBack')?.click()
+  }
+  const dayStatus = (event: Event) => {
+    const message = (event as CustomEvent<string>).detail
+    workspace.querySelectorAll<HTMLElement>('.forecast-day-link [data-forecast-day-status]').forEach(element => { element.textContent = message })
+  }
+  const initialDayStatus = workspace.querySelector<HTMLElement>('#monthEndEstimate')?.dataset.forecastDayStatus
+  if (initialDayStatus) dayStatus(new CustomEvent('medshield:forecast-day-status', {detail: initialDayStatus}))
+  page.addEventListener('medshield:reveal-forecast', reveal)
+  page.addEventListener('medshield:forecast-day-status', dayStatus)
+  workspace.addEventListener('click', click)
   tabs.addEventListener('keydown', keydown)
-  select(0)
+  select('outlook')
 
   const dispose = () => {
-    if (disposed) return
-    disposed = true
     cancelAnimationFrame(frame)
-    tabs.removeEventListener('click', click)
+    page.removeEventListener('medshield:reveal-forecast', reveal)
+    page.removeEventListener('medshield:forecast-day-status', dayStatus)
+    workspace.removeEventListener('click', click)
     tabs.removeEventListener('keydown', keydown)
-    tabs.remove()
-    card.hidden = cardWasHidden
-    research.open = researchWasOpen
-    panels.forEach((panel, i) => {
-      panel.hidden = previous[i].hidden
-      for (const [name, value] of [['role', previous[i].role], ['aria-labelledby', previous[i].label], ['tabindex', previous[i].tabindex]]) {
-        if (value === null) panel.removeAttribute(name!)
-        else panel.setAttribute(name!, value!)
-      }
-    })
-    moves.forEach(({ element, marker }) => { marker.replaceWith(element) })
-    disclosures.forEach(details => details.remove())
-    researchPanel.remove()
+    monthly.hidden = initialVisibility[0]
+    accuracy.hidden = initialVisibility[1]
+    if (heading && initialHeading !== undefined) heading.textContent = initialHeading
+    studies.open = studyWasOpen
+    quarterlyDayLink.remove()
+    moves.forEach(({ element, marker }) => { if (element.isConnected) marker.replaceWith(element); else marker.remove() })
+    position.replaceWith(card)
+    workspace.remove()
     if (installations.get(root) === dispose) installations.delete(root)
   }
   installations.set(root, dispose)

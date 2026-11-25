@@ -1,0 +1,524 @@
+{
+  "created_at": "2026-11-23T15:56:21.618Z",
+  "timezone": "Asia/Manila",
+  "objectives": "SO1–SO5 approved 23 Nov 2026 (decision 034)",
+  "build_revision": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "uncommitted_paths_at_run": 210,
+  "source_version": {
+    "view": "workspace.medshield_warehouse.sales_area_v1",
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0
+  },
+  "summary": {
+    "pass": 14,
+    "fail": 0,
+    "blocked": 5
+  },
+  "checks": [
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-01",
+      "objective": "SO1",
+      "check": "Approved total and line count, Jan 2017–Sep 2026",
+      "filters": "all; eligible net",
+      "expected": {
+        "lines": 40171,
+        "net_php": "638015351.53"
+      },
+      "observed": {
+        "n": "40171",
+        "net": "638015351.530000",
+        "gm_rev": "566954921.920000",
+        "gm": "334666271.550000",
+        "months": "107",
+        "first": "2017-01-01",
+        "last": "2026-09-01"
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1 (decision 030)",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-02",
+      "objective": "SO1",
+      "check": "Observed months and missing-period count",
+      "filters": "all",
+      "expected": {
+        "observed_months": 107,
+        "calendar_slots": 117
+      },
+      "observed": {
+        "observed_months": 107,
+        "calendar_slots": 117
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "note": "Calendar slots without a record stay unavailable, not zero (matrix source identity section).",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-03",
+      "objective": "SO1",
+      "check": "Gross-margin eligible revenue denominator",
+      "filters": "is_gross_margin_technically_eligible",
+      "expected": {
+        "gm_eligible_revenue_php": "566954921.92"
+      },
+      "observed": {
+        "gm_eligible_revenue_php": "566954921.92",
+        "margin_pct": "59.03"
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-04",
+      "objective": "SO1",
+      "check": "Jan–Sep 2026 vs Jan–Sep 2025 company Y/Y on matching observed months",
+      "filters": "Jan–Sep; 2025 vs 2026",
+      "expected": "both years observe the same months 1–9",
+      "observed": {
+        "rows": [
+          {
+            "y": "2025",
+            "net": "64499873.140000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          },
+          {
+            "y": "2026",
+            "net": "140199402.670000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          }
+        ],
+        "yoy_pct": 117.36
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-05",
+      "objective": "SO1",
+      "check": "Delivery-area filter Y/Y (Quezon, matched months)",
+      "filters": "area_label='QUEZON'; Jan–Sep 2025 vs 2026",
+      "expected": {
+        "yoy_pct": 45.55,
+        "source": "matrix SO2.2 / E02"
+      },
+      "observed": {
+        "rows": [
+          {
+            "y": "2025",
+            "net": "2869780.210000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          },
+          {
+            "y": "2026",
+            "net": "4176874.210000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          }
+        ],
+        "yoy_pct": 45.55,
+        "area_labels": [
+          {
+            "area_label": "GOVERNMENT",
+            "n": "8807"
+          },
+          {
+            "area_label": "HOSPITAL",
+            "n": "6090"
+          },
+          {
+            "area_label": "BATANGAS",
+            "n": "5358"
+          },
+          {
+            "area_label": "QUEZON",
+            "n": "5251"
+          },
+          {
+            "area_label": "ADMIN",
+            "n": "4441"
+          },
+          {
+            "area_label": "CAM SUR",
+            "n": "2163"
+          },
+          {
+            "area_label": "LAGUNA",
+            "n": "2071"
+          },
+          {
+            "area_label": "CAM NORTE",
+            "n": "1963"
+          },
+          {
+            "area_label": "CAVITE",
+            "n": "1082"
+          },
+          {
+            "area_label": "MARINDUQUE",
+            "n": "1081"
+          },
+          {
+            "area_label": "SUPPLIES",
+            "n": "572"
+          },
+          {
+            "area_label": "BICOL",
+            "n": "332"
+          },
+          {
+            "area_label": "LOWER CAVITE",
+            "n": "314"
+          },
+          {
+            "area_label": "ALBAY",
+            "n": "172"
+          },
+          {
+            "area_label": "SUPPLIES AND EQUIPMENT",
+            "n": "125"
+          },
+          {
+            "area_label": "EQUIPMENT",
+            "n": "113"
+          },
+          {
+            "area_label": "PHARMA",
+            "n": "96"
+          },
+          {
+            "area_label": "PERSONAL",
+            "n": "44"
+          },
+          {
+            "area_label": "MINDORO",
+            "n": "36"
+          },
+          {
+            "area_label": "LOSSES",
+            "n": "20"
+          },
+          {
+            "area_label": "EASTERN",
+            "n": "20"
+          },
+          {
+            "area_label": "EAST",
+            "n": "20"
+          }
+        ]
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "note": "Gold-side only. E02 compares common observed months; a mismatch in observed months would be reported, not hidden.",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-06",
+      "objective": "SO1",
+      "check": "Routine vs large orders; order count vs order size (saved study)",
+      "filters": "2020–Sep 2026",
+      "expected": {
+        "routine_php": 284517337.68,
+        "large_php": 229124850.74
+      },
+      "observed": {
+        "months": 81,
+        "routine_php_2020_on": 284517337.68,
+        "large_php_2020_on": 229124850.74,
+        "large_share_pct": 44.6
+      },
+      "source": "outputs/forecast_pipeline_20261123/forecast.json; outputs/activity_value_20261123/results.json",
+      "note": "activity_value keys: rules_sha256, self_check, years, monthly_cv, statements, s3_detail",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO2-01",
+      "objective": "SO2",
+      "check": "Ten-slot six-month activity watchlist replay vs last-month rule",
+      "filters": "10 slots; 32 months to Sep 2026",
+      "expected": {
+        "six_month": "301/320",
+        "last_month": "229/320"
+      },
+      "observed": {
+        "six_month": "301/320",
+        "last_month": "229/320",
+        "months": 32
+      },
+      "source": "outputs/stock_watchlist_20261122/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-01",
+      "objective": "SO3",
+      "check": "Quarterly routine delivery receipts WAPE, mean of last two quarters",
+      "filters": "test 2024Q1–2026Q3",
+      "expected": {
+        "wape_pct": 9.99,
+        "quarters": 11
+      },
+      "observed": {
+        "wape_pct": 9.994,
+        "coverage_pct": 81.8,
+        "quarters": 11
+      },
+      "source": "outputs/receipt_forecast_20261123/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-02",
+      "objective": "SO3",
+      "check": "Q4 2026 routine delivery receipts 80% range",
+      "filters": "2026Q4; actuals to Sep 2026",
+      "expected": "278–378",
+      "observed": "278–378 (point 328.5)",
+      "source": "outputs/receipt_forecast_20261123/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-03",
+      "objective": "SO3",
+      "check": "Q4 2026 routine peso 80% range (3 × mean_6)",
+      "filters": "2026Q4; data through 2026-09",
+      "expected": "₱15.61M–₱36.83M",
+      "observed": {
+        "range": "₱15.61M–₱36.83M",
+        "calibration_errors": 32
+      },
+      "source": "outputs/forecast_alternatives_20261119 part B; pinned Gold via backend/src/quarterlyRange.ts",
+      "note": "The pipeline variant calibrates on 2020-start history; this registered range uses 2017-start history.",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-04",
+      "objective": "SO3",
+      "check": "Monthly total-sales WAPE in pesos, mean_6 reference",
+      "filters": "company total PHP; lead 1; targets 2022-01..2026-09 (observed months)",
+      "expected": {
+        "wape_pct": 49.7
+      },
+      "observed": {
+        "wape_pct": 49.67,
+        "scored_months": 57,
+        "bias_pct": -10.76
+      },
+      "source": "outputs/model_scorecard_20261107/scorecard.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO4-01",
+      "objective": "SO4",
+      "check": "Large-order readiness reserve: original verdict preserved",
+      "filters": "W12_p90; hold-out 2024–2026",
+      "expected": {
+        "covered": "23/33",
+        "pct": 69.7,
+        "threshold_pct": 70,
+        "verdict": "missed"
+      },
+      "observed": {
+        "covered": "23/33",
+        "pct": 69.7,
+        "chosen_holdout_usable": false
+      },
+      "source": "outputs/all_models_20261118/reruns/readiness_sizing_20261115__run/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "In-process planner only; authenticated route BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO4-02",
+      "objective": "SO4",
+      "check": "Feasible synthetic allocation: budget used, demand covered, allocation",
+      "filters": "casebook budget 16, capacity 3, minimum 0",
+      "expected": {
+        "status": "scenario_allocation",
+        "spent_php": 16,
+        "packs": [
+          1,
+          1,
+          1
+        ],
+        "fulfillment_pct": 100
+      },
+      "observed": {
+        "status": "scenario_allocation",
+        "spent": 16,
+        "packs": [
+          1,
+          1,
+          1
+        ],
+        "fulfillment_pct": 100,
+        "proof": "optimal",
+        "assumptions_visible": [
+          "horizon",
+          "minimum_pct",
+          "scope",
+          "checksum",
+          "objective",
+          "method",
+          "weights",
+          "comparison_policy",
+          "operational_inputs_verified",
+          "procurement_execution_approved",
+          "expiry_outcome_measured",
+          "status"
+        ],
+        "row_fields": [
+          "product",
+          "demand",
+          "stock",
+          "reserve",
+          "pack",
+          "pack_cost_cents",
+          "max_packs",
+          "inventory_policy",
+          "priority",
+          "available",
+          "purchase_packs",
+          "fulfilled",
+          "purchase_units",
+          "unmet",
+          "expiry_screen",
+          "fulfillment_pct",
+          "spend",
+          "ending_stock",
+          "baseline_fulfilled",
+          "baseline_unmet",
+          "baseline_fulfillment_pct",
+          "additional_fulfilled",
+          "additional_fulfillment_pct",
+          "purchased_units_not_needed_for_entered_demand",
+          "unmet_reasons",
+          "binding"
+        ]
+      },
+      "source": "backend/src/planningScenario.ts (route /api/sales/planning-solve); inputs from outputs/system_first_20261102/planning/build-casebook.cjs",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "In-process planner only; authenticated route BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO4-03",
+      "objective": "SO4",
+      "check": "Infeasible synthetic scenario reports infeasibility and withholds allocation",
+      "filters": "budget 5, minimum 100%",
+      "expected": {
+        "status": "infeasible",
+        "allocated_units": 0
+      },
+      "observed": {
+        "status": "infeasible",
+        "allocated_units": 0
+      },
+      "source": "backend/src/planningScenario.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "SO1-B1",
+      "objective": "SO1",
+      "check": "Dashboard + gateway route + CSV agreement for Jan–Sep Y/Y and one delivery-area filter",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "source": "n/a",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "SO2-B1",
+      "objective": "SO2",
+      "check": "Product filter and area filter: ranking, dates, coverage, export agreement; watchlist replay date; unallocated-area labels",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "source": "n/a",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "SO3-B1",
+      "objective": "SO3",
+      "check": "Q4 2026 receipts/peso ranges on Forecast page and gateway; September actuals cutoff; day-20 replay label; Medicine Outlook candidate label and clinical-review limitation",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "source": "n/a",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "SO4-B1",
+      "objective": "SO4",
+      "check": "Planning page feasible/infeasible flow and export; lead time, pack size and cost visible",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "source": "n/a",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "SO5-B1",
+      "objective": "SO5",
+      "check": "Signed-in source-unavailable and recovery flow on the identified build",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "source": "n/a",
+      "status": "BLOCKED"
+    }
+  ]
+}

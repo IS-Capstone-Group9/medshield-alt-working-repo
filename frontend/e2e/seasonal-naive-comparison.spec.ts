@@ -76,7 +76,7 @@ test('Seasonal naive model row opens its comparison with keyboard focus', async 
     models: [{name: 'Seasonal naive', layer: 'Predictive', status: 'benchmark', result: 'Synthetic score', use: 'Benchmark', evidence: 'fixture'}],
   }})
   await page.locator('[data-dashboard-page="forecast"]').click()
-  await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  await page.getByRole('tab', {name: 'Research', exact: true}).click()
   await page.locator('[data-open-seasonal]').press('Enter')
   await expect(page.getByRole('tab', {name: 'Research', exact: true})).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#seasonalComparison h2')).toBeFocused()

@@ -218,7 +218,8 @@ function renderSalesMovement(opts) {
   if (!card) {
     card = document.createElement('section'); card.id = 'salesMovementCard'; card.className = 'chart-card';
     card.innerHTML = '<div class="chart-header"><div><h2 class="chart-title">Month-to-month net sales change</h2><p class="chart-subtitle" id="salesMovementCaption"></p></div></div><div class="chart-wrap descriptive-movement-wrap"><canvas id="salesMovementChart" role="img" aria-label="Net sales change between adjacent observed full calendar months"></canvas></div><details class="chart-method"><summary>Calculation and exact values</summary><p>Current month minus the preceding calendar month, in pesos. Both months must be observed within the selection. Estimates, missing months, current incomplete months and partial custom boundary months are excluded. This monthly view is independent of display grain and YoY matching. Percent change requires a positive preceding-month total; it is shown in the table and tooltip.</p><div class="table-responsive-wrap"><table id="salesMovementTable" class="product-table"></table></div></details>';
-    const comparison = document.getElementById('revenueDetailChart')?.closest('.chart-card');
+    const trend = document.getElementById('revenueDetailChart');
+    const comparison = trend?.closest('.sales-feature-pair') ?? trend?.closest('.chart-card');
     if (comparison) comparison.insertAdjacentElement('afterend', card); else host.append(card);
   }
   const source = descriptivePeriod === 'custom' ? descriptiveCustomMonthlyRows(customDateStart, customDateEnd) : dashboardMonthlyRows();
@@ -555,6 +556,16 @@ function renderSalesDiagnostics(opts) {
     };
   });
   const matched = rows.filter(row => row.current !== null && row.previous !== null);
+  const latestMatch = matched.at(-1);
+  const latestChange = latestMatch && Number.isFinite(latestMatch.delta) ? latestMatch.delta : null;
+  document.querySelectorAll('[data-sales-matched-value]').forEach(node => {
+    node.textContent = latestChange !== null && latestChange > 0 ? '+' + diagnosticCurrency(latestChange) : diagnosticCurrency(latestChange);
+  });
+  document.querySelectorAll('[data-sales-matched-scope]').forEach(node => {
+    node.textContent = latestMatch
+      ? latestMatch.label + ' vs ' + latestMatch.previousPeriod + '. Uses the same recorded periods.'
+      : 'No matching recorded periods in this selection.';
+  });
   const currentTotal = matched.reduce((sum, row) => sum + Number(row.current), 0);
   const previousTotal = matched.reduce((sum, row) => sum + Number(row.previous), 0);
   const totalDelta = matched.length ? currentTotal - previousTotal : null;

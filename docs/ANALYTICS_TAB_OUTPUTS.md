@@ -1,5 +1,107 @@
 # Analytics presentation and tab outputs
 
+## Visual rollout plan
+
+Keep the default views short across all nine pages. Reuse the MedShield
+navigation, cards, typography, color tokens and filter behavior. The result
+carries the dates, units and evidence status. Help and Details hold the longer
+explanation. [Dashboard visual policy](../.agents/rules/ux-ui-design-rules.md#5-default-results-and-text)
+
+### Page formats
+
+- **Overview.** Keep the KPI row, the recorded sales line and the short ranking. Use the existing compact phone layout.
+- **Sales Diagnostics.** Use a line for the trend and zero-centered bars for change or signed contributors. Match comparison dates and keep exact values in Details.
+- **Product Prioritization.** Keep horizontal bars or a ranked list for named products. **Product sales concentration** opens the positive-sales donut and its labeled shares. **Exact shares and method** opens exact pesos. **Compare sales and product counts** opens the existing sales-share and product-name-share comparison.
+- **Area Prioritization.** Use ranked province bars or a signed comparison with a zero line. Keep unresolved and region-only sales identified. Use a composition chart only for a reconciled nonnegative group of records or amounts.
+- **Forecast Modeling.** Show recorded sales and the dated candidate estimate on a shared time axis. Use the supplied range band and keep historical error and its scored dates in Past accuracy.
+- **Prescriptive Planning.** Use figures or horizontal bars for stock estimates and a labeled reference marker for a supported target. Identify sales-value pesos, acquisition cost, entered assumptions and scenario status beside their own outputs.
+- **Data Source.** Use compact status rows for latest recorded month, technical reconciliation, completeness and publication. Each check retains its own status.
+- **View Sales Data.** Keep the filtered ledger and matching record count primary. Keep signed financial amounts, source quantities, evidence and exact exports available.
+- **Weather API Validation.** Keep the provider, dates and observation table primary. Where a series helps, use columns for an existing monthly rainfall series with the displayed unit and provider scope. Label proxies and missing values. Weather and disease evidence supports seasonal planning. [Decision 017](DECISIONS.md#017-disease-and-weather-inform-planning-forecasts-stay-on-mean_6)
+
+### Implementation and checks
+
+1. **Capture the baseline.** Review the nine existing default views on desktop and phones. Record where the first useful result starts, what repeats, and which coverage or status labels readers need.
+2. **Products pilot.** The donut uses the existing positive-sales distribution for the selected period and category, before the top-product display filter is applied. Segment sizes use reconciled positive pesos. Exact figures retain zero groups. A single positive group shows its total as text, and an unavailable basis shows its status. [Existing ABC distribution](../frontend/services/api/product-chart-view.ts)
+3. **Apply in small page groups.** Review the Products pilot and the mobile Sales chart first, then Areas, Forecast and Planning, then the data and weather pages. Reuse the current Chart.js and page components. Move repetitive copy behind the existing disclosures and change each visual only when it makes the result easier to read.
+4. **Verify before spreading the pattern.** At 1440, 390 and 320 px, confirm readable labels, usable keyboard controls, visible scope and status, and page fit. Check that chart values, exact tables and CSVs agree for the same selection. Exercise signed adjustments, observed zero, missing and unavailable data, partial periods and a failed share denominator. QA checks the signed-in pages and Adrian reviews client readability. [Verification guide](TESTING.md)
+
+## Results across dashboard pages — 21 November 2026
+
+Each page shows its result in the chart, ranking, status card or ledger that
+owns it. **Help** holds the repeated readouts and interpretation. **Exports
+and links** still opens native downloads and jumps to the relevant evidence.
+On phones, Sales Diagnostics and Products open the shared controls from
+**Filters**, with the active dates still visible.
+
+Sales shows the recorded trend with its own dates and measure. Products
+ranks positive recorded sales and shows signed adjustments and net sales.
+Areas separates sales by delivery province from the confirmed-label analysis.
+Forecast marks quarterly ranges as candidates and shows unavailable requests
+without a chart. Planning distinguishes stock valued at sales prices from
+estimated acquisition cost at trade prices. Data Source shows serving
+evidence separately from intake review. The sales ledger reports its matching
+row count and the signed cost reconciliation beside the corresponding data.
+Weather counts monthly records separately from actual rainfall and sales
+pairs. PAGASA's join-ready records do not count as completed sales matches.
+
+## Default readings for Overview, Sales, and Products — 20 November 2026
+
+Overview leads with the sales KPIs and one recorded trend. The five highest
+recorded periods for net sales or gross profit sit beside the trend on wider
+screens and below it on narrow screens. When both measures are shown, the list
+ranks net sales. The list uses the chart's selected dates, buyer sector, and
+interval, including matched months in yearly year-over-year comparisons.
+On phones, **Filters** opens the financial scope, date, and chart controls. The
+current financial scope and dates stay visible when the controls are closed.
+**Explore sales, forecasts and planning** opens the four supporting analytics.
+**Print planning brief** loads the preparedness, readiness, and stock-value
+sources when opened.
+
+Sales Analysis opens on **Sales trend** with the latest matched comparison beside
+the recorded trend. **Growth & margin** shows comparable year-over-year changes
+and the largest recorded-cost margin drops. **Seasonality** pairs recorded sales
+with the historical fit and its monthly effects. **Investigate changes** places
+signed contributions beside the selected-period result and links to source
+transactions. **Territory baseline** supports year to date, a single month, a
+month range, and full history. Single-month bars compare that month across the
+chosen years. Changes use only months with records across the selected areas
+in both years. Monthly tables and exports use the selected period. **Regional
+review** uses the latest comparable periods supplied by the gateway for each
+region, with recorded net sales, leading products where available, and source
+details. **Disease & weather** retains
+its study controls. Product quantities are outside this workspace. Exact values
+and exports preserve their own scopes.
+
+Products names the leading seller for the selected scope. **Search products and
+exact sales** opens the existing paged table. Ingredient sales and ingredient
+planning research each load on demand. Family and sales-pattern analyses sit
+under their own disclosure.
+
+## Area and Products reading order — 20 November 2026
+
+Areas shows recorded itemized net sales by delivery province with the source
+mapping version. The rain and disease card uses separate observation months,
+shows missing rainfall comparisons explicitly, and supports seasonal
+preparedness under decision 017.
+
+On Products, the two rankings distinguish recorded product names and candidate
+active ingredients. At phone widths both use ranked lists with readable names.
+Ingredient sales show the recorded years and excluded share. Exact signed pesos
+are in Details. Products by area and the product catalog load when opened.
+
+## Routine sales outlook — 20 November 2026
+
+Forecast's lead card shows the dated candidate estimate and the latest recorded
+itemized sales month. It marks elapsed targets with unavailable sales. Past
+sales-weighted error (WAPE) shows the dates and count of scored recorded months.
+The chart and Details identify the estimate and recorded sales separately.
+
+The large-order rate describes historical frequency. The government large-order
+range shows its own target and cutoff. The card leaves incompatible feeds
+unavailable when source identity or the range's target differs from the sales
+history. A failed feed leaves the compatible figures visible.
+
 ## Evidence beside dashboard results — 17 November 2026
 
 The dashboard guides label the evidence users need for each result. Overview
@@ -64,13 +166,29 @@ Each page uses one analysis header. Its Help disclosure combines the page guide,
 interpretation and key terms; evidence tags and the Limit line stay visible while
 Help is closed. The separate Exports and links menu retains native outputs.
 
-Planning uses two task tabs: **Stock estimates** opens first; **Build a scenario**
-contains entered assumptions and allocation results. Its header keeps the limit
-visible and leaves the finding in the selected task, so the same result is not
-repeated above it. Switching tasks retains inputs and calculated results; editing
-inputs still invalidates the result and acknowledgement. Arrow keys and Home/End
-operate the task tabs. Page shortcuts select the appropriate task before focusing
-their target. Stock and scenario exports retain their separate meanings.
+Inventory Planning opens **Stock review** with the draft sales-value estimate,
+supplier delivery-time assumption, and selectable past-coverage explanations.
+The largest product families appear below the estimate. **Medicine watchlist**
+shows the searchable September 2026 replay and the two rules’ results over the
+full test period. **Seasonal plan** compares extra-stock options for the selected
+calendar month. Its area selector controls outbreak and weather context. The
+extra-stock values use company-wide routine sales.
+
+**Growth scenario** takes a planner-entered growth percentage and buyer segments
+and compares the projected workload and sales value under that assumption with
+the existing baseline. It also shows the readiness reserve proxy, how the
+receipt ranges overlap and the cost of preparing too much or too little. Staged
+stock shows the cost and remaining gap. The panel labels recent sales and receipt
+coverage as context. The CSV includes accepted inputs, calculation values,
+assumptions, source release and calculation time. Editing inputs or a source
+failure clears results and disables export.
+[Decision 037](DECISIONS.md#037-growth-scenario-supports-so4-what-if-planning)
+
+**Build a scenario** opens inside Seasonal plan and retains entered assumptions,
+allocation results, and the seasonal-buffer handoff. Editing inputs invalidates
+the result and acknowledgement. Arrow keys and Home/End operate the task tabs.
+Page shortcuts open the appropriate task and disclosure before focusing the
+target. Stock, seasonal, and allocation exports retain their separate scopes.
 
 Scenario examples open from one disclosure. Weighted scores/weights appear only
 in weighted mode; per-product unit labels appear when a shared cap is entered
@@ -78,23 +196,35 @@ in weighted mode; per-product unit labels appear when a shared cap is entered
 result tiles stay hidden until a scenario is calculated. Required scenario inputs,
 candidate labels and the reviewed-assumptions acknowledgement remain intact.
 
-Overview opens with the recorded sales trend. The four analytics cards link to
-their next actions and keep their chart previews closed. Buyer sector change
-and additional sales patterns are available on demand.
+Overview opens with the recorded sales trend. The four analytics cards sit
+inside **Explore sales, forecasts and planning** and link to their next
+actions. Buyer sector change and additional sales patterns are available on
+demand.
 
-Forecast uses three task tabs: **Outlook** (default), **Past accuracy**, and
-**Research**. Outlook shows the chart, dates and estimates; routine/large-order
-context and readiness open on demand. Past accuracy contains the historical
-finding, error cards, evaluation tables and method/source notes. Both tasks share
-buyer/product/target/model/window controls. Research shows fixed-scope studies
-and disease/weather research with their own controls; the main scope controls
-are hidden there. Switching retains loaded results and selections. Arrow keys
-and Home/End operate the tabs; page shortcuts reveal their task before focusing
-the target. Native evaluation CSV covers the same full evidence from either
-Outlook or Past accuracy, independent of which task is visible.
+Sales Forecasts opens on **Outlook → Quarterly outlook**. Recorded sales and the
+unpublished peso planning range share a scale with a marked cutoff. Order activity
+shows the monthly and quarterly routine delivery-receipt ranges and historical errors
+in the same view. **Monthly estimates** uses the six-month reference for benchmark-based
+estimates and shows the selected buyer, product, measure and window. The first
+three requested months lead the view. Recorded values and unpublished
+estimates have separate line styles, and missing months stay blank. Historical
+error sits beside the chart with the test period, scored month count and a
+matched-month example when available. Exact observations and estimates are
+available in a disclosure. **Routine & large orders** displays the sales mix and the dated
+Government large-order range, with recorded orders and readiness notes on demand.
+The reserve backtest is available in Research through the model register.
+
+**Past accuracy** shows errors for the monthly reference and retains the benchmark
+comparison table. The separate day-20 test windows and replay keep their own scope. The monthly replay has its
+own source-bearing CSV. **Research** opens the searchable, paginated model register
+and its selected-method details. Fixed-scope studies retain their own controls.
+Switching retains loaded results and selections. Arrow keys and Home/End operate
+the main tabs. Export-menu shortcuts open the appropriate view before focusing the
+target. The forecast evaluation CSV retains the full selected evidence in Outlook
+and Past accuracy.
 Area rainfall evidence is also closed initially
 and retains its proxy label. Planning keeps stock-policy totals, candidate status
-and the lead-time assumption visible in its Stock estimates task; family rows
+and the lead-time assumption visible in Stock review; family rows
 open on demand in pages of ten.
 Its CSV covers every returned family, independently of the visible page. Changing
 lead time clears old policy values and disables export until the new result is

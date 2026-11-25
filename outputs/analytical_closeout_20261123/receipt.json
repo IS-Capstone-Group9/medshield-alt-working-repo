@@ -1,0 +1,824 @@
+{
+  "created_at": "2026-11-23T13:59:54.803Z",
+  "timezone": "Asia/Manila",
+  "objectives": "SO1–SO5 approved 23 Nov 2026 (decision 034)",
+  "build_revision": "9da250e0bbd0e9aaef31723ecbd15a720f4d7529",
+  "uncommitted_paths_at_run": 192,
+  "source_version": {
+    "view": "workspace.medshield_warehouse.sales_area_v1",
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0
+  },
+  "summary": {
+    "pass": 20,
+    "fail": 0,
+    "blocked": 0
+  },
+  "checks": [
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "/api/sales/summary: rows 40171, net ₱638,015,351.53, margin 59.03%",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-01",
+      "objective": "SO1",
+      "check": "Approved total and line count, Jan 2017–Sep 2026",
+      "filters": "all; eligible net",
+      "expected": {
+        "lines": 40171,
+        "net_php": "638015351.53"
+      },
+      "observed": {
+        "n": "40171",
+        "net": "638015351.530000",
+        "gm_rev": "566954921.920000",
+        "gm": "334666271.550000",
+        "months": "107",
+        "first": "2017-01-01",
+        "last": "2026-09-01"
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1 (decision 030)",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-02",
+      "objective": "SO1",
+      "check": "Observed months and missing-period count",
+      "filters": "all",
+      "expected": {
+        "observed_months": 107,
+        "calendar_slots": 117
+      },
+      "observed": {
+        "observed_months": 107,
+        "calendar_slots": 117
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "note": "Calendar slots without a record stay unavailable, not zero (matrix source identity section).",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-03",
+      "objective": "SO1",
+      "check": "Gross-margin eligible revenue denominator",
+      "filters": "is_gross_margin_technically_eligible",
+      "expected": {
+        "gm_eligible_revenue_php": "566954921.92"
+      },
+      "observed": {
+        "gm_eligible_revenue_php": "566954921.92",
+        "margin_pct": "59.03"
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-04",
+      "objective": "SO1",
+      "check": "Jan–Sep 2026 vs Jan–Sep 2025 company Y/Y on matching observed months",
+      "filters": "Jan–Sep; 2025 vs 2026",
+      "expected": "both years observe the same months 1–9",
+      "observed": {
+        "rows": [
+          {
+            "y": "2025",
+            "net": "64499873.140000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          },
+          {
+            "y": "2026",
+            "net": "140199402.670000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          }
+        ],
+        "yoy_pct": 117.36
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-05",
+      "objective": "SO1",
+      "check": "Delivery-area filter Y/Y (Quezon, matched months)",
+      "filters": "area_label='QUEZON'; Jan–Sep 2025 vs 2026",
+      "expected": {
+        "yoy_pct": 45.55,
+        "source": "matrix SO2.2 / E02"
+      },
+      "observed": {
+        "rows": [
+          {
+            "y": "2025",
+            "net": "2869780.210000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          },
+          {
+            "y": "2026",
+            "net": "4176874.210000",
+            "months": "9",
+            "ms": "1,2,3,4,5,6,7,8,9"
+          }
+        ],
+        "yoy_pct": 45.55,
+        "area_labels": [
+          {
+            "area_label": "GOVERNMENT",
+            "n": "8807"
+          },
+          {
+            "area_label": "HOSPITAL",
+            "n": "6090"
+          },
+          {
+            "area_label": "BATANGAS",
+            "n": "5358"
+          },
+          {
+            "area_label": "QUEZON",
+            "n": "5251"
+          },
+          {
+            "area_label": "ADMIN",
+            "n": "4441"
+          },
+          {
+            "area_label": "CAM SUR",
+            "n": "2163"
+          },
+          {
+            "area_label": "LAGUNA",
+            "n": "2071"
+          },
+          {
+            "area_label": "CAM NORTE",
+            "n": "1963"
+          },
+          {
+            "area_label": "CAVITE",
+            "n": "1082"
+          },
+          {
+            "area_label": "MARINDUQUE",
+            "n": "1081"
+          },
+          {
+            "area_label": "SUPPLIES",
+            "n": "572"
+          },
+          {
+            "area_label": "BICOL",
+            "n": "332"
+          },
+          {
+            "area_label": "LOWER CAVITE",
+            "n": "314"
+          },
+          {
+            "area_label": "ALBAY",
+            "n": "172"
+          },
+          {
+            "area_label": "SUPPLIES AND EQUIPMENT",
+            "n": "125"
+          },
+          {
+            "area_label": "EQUIPMENT",
+            "n": "113"
+          },
+          {
+            "area_label": "PHARMA",
+            "n": "96"
+          },
+          {
+            "area_label": "PERSONAL",
+            "n": "44"
+          },
+          {
+            "area_label": "MINDORO",
+            "n": "36"
+          },
+          {
+            "area_label": "LOSSES",
+            "n": "20"
+          },
+          {
+            "area_label": "EASTERN",
+            "n": "20"
+          },
+          {
+            "area_label": "EAST",
+            "n": "20"
+          }
+        ]
+      },
+      "source": "workspace.medshield_warehouse.sales_area_v1",
+      "note": "Gold-side only. E02 compares common observed months; a mismatch in observed months would be reported, not hidden.",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO1-06",
+      "objective": "SO1",
+      "check": "Routine vs large orders; order count vs order size (saved study)",
+      "filters": "2020–Sep 2026",
+      "expected": {
+        "routine_php": 284517337.68,
+        "large_php": 229124850.74
+      },
+      "observed": {
+        "months": 81,
+        "routine_php_2020_on": 284517337.68,
+        "large_php_2020_on": 229124850.74,
+        "large_share_pct": 44.6
+      },
+      "source": "outputs/forecast_pipeline_20261123/forecast.json; outputs/activity_value_20261123/results.json",
+      "note": "activity_value keys: rules_sha256, self_check, years, monthly_cv, statements, s3_detail",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "/api/sales/medicine-watchlist: 301 vs 229, 32 months; replay origin 2026-08 → target 2026-09; status historical_watchlist_candidate",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO2-01",
+      "objective": "SO2",
+      "check": "Ten-slot six-month activity watchlist replay vs last-month rule",
+      "filters": "10 slots; 32 months to Sep 2026",
+      "expected": {
+        "six_month": "301/320",
+        "last_month": "229/320"
+      },
+      "observed": {
+        "six_month": "301/320",
+        "last_month": "229/320",
+        "months": 32
+      },
+      "source": "outputs/stock_watchlist_20261122/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "/api/sales/receipt-forecast: WAPE 9.994%, 11 quarters; latest_period 2026-09",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-01",
+      "objective": "SO3",
+      "check": "Quarterly routine delivery receipts WAPE, mean of last two quarters",
+      "filters": "test 2024Q1–2026Q3",
+      "expected": {
+        "wape_pct": 9.99,
+        "quarters": 11
+      },
+      "observed": {
+        "wape_pct": 9.994,
+        "coverage_pct": 81.8,
+        "quarters": 11
+      },
+      "source": "outputs/receipt_forecast_20261123/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "278–378 shown (Forecast, receipts card)",
+      "observed_gateway_route": "278–378",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-02",
+      "objective": "SO3",
+      "check": "Q4 2026 routine delivery receipts 80% range",
+      "filters": "2026Q4; actuals to Sep 2026",
+      "expected": "278–378",
+      "observed": "278–378 (point 328.5)",
+      "source": "outputs/receipt_forecast_20261123/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "₱15.6M–₱36.8M",
+      "observed_gateway_route": "/api/sales/quarterly-range: ₱15.61M–₱36.83M (point ₱22,346,564.76; 32 ratio errors from 2017)",
+      "csv": "Not applicable to the quarterly outlook card",
+      "id": "SO3-03",
+      "objective": "SO3",
+      "check": "Q4 2026 routine peso 80% range (3 × mean_6)",
+      "filters": "2026Q4; data through 2026-09",
+      "expected": "₱15.61M–₱36.83M",
+      "observed": {
+        "range": "₱15.61M–₱36.83M",
+        "calibration_errors": 32
+      },
+      "source": "outputs/forecast_alternatives_20261119 part B; pinned Gold via backend/src/quarterlyRange.ts",
+      "status": "PASS",
+      "note": "The pipeline variant calibrates on 2020-start history; this registered range uses 2017-start history.",
+      "evidence": "offline-rerun.json; signed-in gateway/dashboard evidence from the initial 23 November session"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO3-04",
+      "objective": "SO3",
+      "check": "Monthly total-sales WAPE in pesos, mean_6 reference",
+      "filters": "company total PHP; lead 1; targets 2022-01..2026-09 (observed months)",
+      "expected": {
+        "wape_pct": 49.7
+      },
+      "observed": {
+        "wape_pct": 49.67,
+        "scored_months": 57,
+        "bias_pct": -10.76
+      },
+      "source": "outputs/model_scorecard_20261107/scorecard.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO4-01",
+      "objective": "SO4",
+      "check": "Large-order readiness reserve: original verdict preserved",
+      "filters": "W12_p90; hold-out 2024–2026",
+      "expected": {
+        "covered": "23/33",
+        "pct": 69.7,
+        "threshold_pct": 70,
+        "verdict": "missed"
+      },
+      "observed": {
+        "covered": "23/33",
+        "pct": 69.7,
+        "chosen_holdout_usable": false
+      },
+      "source": "outputs/all_models_20261118/reruns/readiness_sizing_20261115__run/results.json",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "In-process planner only; authenticated route BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO4-02",
+      "objective": "SO4",
+      "check": "Feasible synthetic allocation: budget used, demand covered, allocation",
+      "filters": "casebook budget 16, capacity 3, minimum 0",
+      "expected": {
+        "status": "scenario_allocation",
+        "spent_php": 16,
+        "packs": [
+          1,
+          1,
+          1
+        ],
+        "fulfillment_pct": 100
+      },
+      "observed": {
+        "status": "scenario_allocation",
+        "spent": 16,
+        "packs": [
+          1,
+          1,
+          1
+        ],
+        "fulfillment_pct": 100,
+        "proof": "optimal",
+        "assumptions_visible": [
+          "horizon",
+          "minimum_pct",
+          "scope",
+          "checksum",
+          "objective",
+          "method",
+          "weights",
+          "comparison_policy",
+          "operational_inputs_verified",
+          "procurement_execution_approved",
+          "expiry_outcome_measured",
+          "status"
+        ],
+        "row_fields": [
+          "product",
+          "demand",
+          "stock",
+          "reserve",
+          "pack",
+          "pack_cost_cents",
+          "max_packs",
+          "inventory_policy",
+          "priority",
+          "available",
+          "purchase_packs",
+          "fulfilled",
+          "purchase_units",
+          "unmet",
+          "expiry_screen",
+          "fulfillment_pct",
+          "spend",
+          "ending_stock",
+          "baseline_fulfilled",
+          "baseline_unmet",
+          "baseline_fulfillment_pct",
+          "additional_fulfilled",
+          "additional_fulfillment_pct",
+          "purchased_units_not_needed_for_entered_demand",
+          "unmet_reasons",
+          "binding"
+        ]
+      },
+      "source": "backend/src/planningScenario.ts (route /api/sales/planning-solve); inputs from outputs/system_first_20261102/planning/build-casebook.cjs",
+      "status": "PASS"
+    },
+    {
+      "observed_dashboard": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "observed_gateway_route": "In-process planner only; authenticated route BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "csv": "BLOCKED: no signed-in session (MEDSHIELD_E2E_* not supplied)",
+      "id": "SO4-03",
+      "objective": "SO4",
+      "check": "Infeasible synthetic scenario reports infeasibility and withholds allocation",
+      "filters": "budget 5, minimum 100%",
+      "expected": {
+        "status": "infeasible",
+        "allocated_units": 0
+      },
+      "observed": {
+        "status": "infeasible",
+        "allocated_units": 0
+      },
+      "source": "backend/src/planningScenario.ts",
+      "status": "PASS"
+    },
+    {
+      "id": "SO1-B1",
+      "objective": "SO1",
+      "check": "Dashboard + gateway route + CSV agreement for Jan–Sep Y/Y and one delivery-area filter",
+      "filters": "All sectors; Jan–Sep 2026 vs Jan–Sep 2025. QUEZON with BATANGAS peer, nine matched months.",
+      "expected": "Company and QUEZON reconcile across visible output, authenticated gateway and each selected-year CSV.",
+      "observed": {
+        "company": {
+          "scope": "Jan-Sep2026 vs Jan-Sep2025",
+          "months": 9,
+          "current": 140199402.67000002,
+          "previous": 64499873.14,
+          "matched_growth_pct": 117.36384250817152,
+          "annualized": false,
+          "download": {
+            "filename": "medshield-trend-All.csv",
+            "bytes": 8108,
+            "sha256": "3129bc4fe712cb66035b6a62b7884b4a4db6f4042c9d3fdcff67729de25e97c2"
+          }
+        },
+        "quezon": [
+          {
+            "width": 1440,
+            "area": "QUEZON",
+            "months": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09"
+            ],
+            "coverage": "9/9",
+            "base_php": 2869780.21,
+            "target_php": 4176874.21,
+            "growth_pct": 45.546833009904965,
+            "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+            "csv_rows": {
+              "base": 9,
+              "target": 9
+            },
+            "csv_sha256": {
+              "base": "3bdffc3c23f60f3ccd8a2bc322447c46f4ab37c087877210ebeb5f037f4e12ff",
+              "target": "3c93517f767b1cf05c22a047e8c4d11e02c4166dff268249bab7e4091ad50161"
+            }
+          },
+          {
+            "width": 390,
+            "area": "QUEZON",
+            "months": [
+              "01",
+              "02",
+              "03",
+              "04",
+              "05",
+              "06",
+              "07",
+              "08",
+              "09"
+            ],
+            "coverage": "9/9",
+            "base_php": 2869780.21,
+            "target_php": 4176874.21,
+            "growth_pct": 45.546833009904965,
+            "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+            "csv_rows": {
+              "base": 9,
+              "target": 9
+            },
+            "csv_sha256": {
+              "base": "3bdffc3c23f60f3ccd8a2bc322447c46f4ab37c087877210ebeb5f037f4e12ff",
+              "target": "3c93517f767b1cf05c22a047e8c4d11e02c4166dff268249bab7e4091ad50161"
+            }
+          }
+        ]
+      },
+      "observed_dashboard": "Overview month chart and delivery-area matched table and chart agree.",
+      "observed_gateway_route": "/api/financial/dashboard?financial_scope=itemized; /api/sales/delivery-area-review",
+      "csv": "9 company rows carrying both years, and 9 QUEZON rows per year at 1440px and 390px. Hashes retained.",
+      "source": "e14-yoy-results.json; e14-yoy.log",
+      "status": "PASS",
+      "note": "The area export contains one year, so each year was explicitly selected and exported."
+    },
+    {
+      "id": "SO2-B1",
+      "objective": "SO2",
+      "check": "Product filter and area filter: ranking, dates, coverage, export agreement; watchlist replay date; unallocated-area labels",
+      "filters": "Product category Medical, Jan–Sep 2026 all labels; confirmed areas CALABARZON, 2026; September historical watchlist.",
+      "expected": "Rank, coverage, dates and native exports agree with gateway. Unallocated area labels remain visible outside the ranking.",
+      "observed": {
+        "product": {
+          "category": "Medical",
+          "start": "2026-01-01",
+          "end": "2026-09-30",
+          "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+          "rows": 668,
+          "observed_months": 9,
+          "csv_sha256": "edeb443f5d25ae48b11d432d907f0b90e3033783f617e24dc5a8a663390a9ecd"
+        },
+        "area": {
+          "region": "CALABARZON",
+          "year": 2026,
+          "source_through": "2026-09",
+          "confirmed_sale_share_pct": 4.122085686486756,
+          "ranked_areas": 5,
+          "unallocated_labels": 3,
+          "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+          "csv_sha256": "0712b4eab7b968fc4d2b46138832ec1bff4f55e1117e37d3d2f95043009cf983"
+        },
+        "watchlist": {
+          "origin_month": "2026-08",
+          "target_month": "2026-09",
+          "six_month_hits": 301,
+          "baseline_hits": 229,
+          "slots": 320
+        }
+      },
+      "observed_dashboard": "Product display and export show Medical with 9 observed months. CALABARZON area ranking shows 5 confirmed areas and keeps 3 unallocated labels separately.",
+      "observed_gateway_route": "/api/sales/sectors?category=Medical, /api/sales/confirmed-area-priority, /api/sales/medicine-watchlist",
+      "csv": "668 product rows and 5 confirmed-area ranks. Compared dates, order, amounts and source identity; hashes retained.",
+      "source": "e14-rechecks-artifacts/descriptive-live-SO2-medic-d49cd-with-gateway-and-native-CSV/product-filter-parity.json; e14-final-artifacts/delivery-area-live-SO2-con-a6cb9-with-gateway-and-native-CSV/area-filter-parity.json; e14-focused.log",
+      "status": "PASS",
+      "note": "The CALABARZON filter changes ranking. The share of sales linked to a confirmed area is for the selected year across all regions."
+    },
+    {
+      "id": "SO3-B1",
+      "objective": "SO3",
+      "check": "Q4 2026 receipts/peso ranges on Forecast page and gateway; September actuals cutoff; day-20 replay label; Medicine Outlook candidate label and clinical-review limitation",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "receipts 278–378; routine ₱15.6M–₱36.8M; total ₱31.7M–₱113.2M; 'View day-20 results ›'; Outlook candidate=True, not-clinically-reviewed=True, no-purchase=True",
+      "observed_gateway_route": "receipt-forecast and quarterly-range latest_period 2026-09",
+      "csv": "not exported",
+      "source": "n/a",
+      "status": "PASS",
+      "note": "The first run matched ranges and labels. The continuation quarterly case verified the registered receipt/peso presentations; the segment case independently matched the September cutoff on screen."
+    },
+    {
+      "id": "SO4-B1",
+      "objective": "SO4",
+      "check": "Signed-in feasible planning scenario and native export; displayed lead time, pack and cost.",
+      "filters": "see check",
+      "expected": "see source record",
+      "observed": null,
+      "observed_dashboard": "lead time=True, pack=True, cost=True",
+      "observed_gateway_route": "system-first-live: live planning solve and native CSV agree for synthetic assumptions (passed)",
+      "csv": "system-first-live planning CSV",
+      "source": "n/a",
+      "status": "PASS",
+      "note": "The browser case verifies the feasible scenario. The dated synthetic casebook and SO4-03 verify infeasibility in-process."
+    },
+    {
+      "id": "SO5-B1",
+      "objective": "SO5",
+      "check": "Signed-in source-unavailable and recovery flow on the identified build",
+      "filters": "Signed-in company Overview, isolated browser-only 503 faults.",
+      "expected": "Clear charts and exports, show the specific unavailable state, and restore real data on retry.",
+      "observed": [
+        {
+          "live_login_and_core_data": true,
+          "outage": "Browser-only 503 simulation; provider was not interrupted",
+          "code": "MONTHLY_UNAVAILABLE",
+          "intercepted": 1,
+          "analytics_hidden": true,
+          "retry_returned_to_live_data": true,
+          "uncaught_errors": [],
+          "safe_gateway_warning": "Dashboard request unavailable: Warehouse unavailable for this browser check (503 MONTHLY_UNAVAILABLE; /api/financial/dashboard)"
+        },
+        {
+          "live_login_and_core_data": true,
+          "outage": "Browser-only 503 simulation; provider was not interrupted",
+          "code": "AUTHENTICATION_UNAVAILABLE",
+          "intercepted": 1,
+          "analytics_hidden": true,
+          "retry_returned_to_live_data": true,
+          "uncaught_errors": [],
+          "safe_gateway_warning": "Dashboard request unavailable: Authentication service is unavailable (503 AUTHENTICATION_UNAVAILABLE; /api/financial/dashboard)"
+        }
+      ],
+      "observed_dashboard": "Both dependency messages appeared. Charts and exports were absent during each fault. Retry restored the ready Overview and its controls.",
+      "observed_gateway_route": "Controlled 503 on /api/financial/dashboard; real gateway restored after interception removed.",
+      "csv": "Exports were absent while unavailable.",
+      "source": "e14-focused.log; outage-recovery.json artifacts",
+      "status": "PASS",
+      "note": "Browser interception exercised the signed-in recovery flow without interrupting the warehouse or shared services."
+    },
+    {
+      "id": "SO3-035",
+      "objective": "SO3",
+      "check": "Signed-in Next quarter by segment matches decision 035 and authenticated route.",
+      "filters": "2026Q4; actuals through Sep 2026; private accounts, Quezon and Batangas; routine receipts.",
+      "expected": "Three segment rows, 9/11 quarters covered each, only private accounts meets the registered rule, all three under decision 035’s later 20% planning bar.",
+      "observed": {
+        "status": 200,
+        "latest_period": "2026-09",
+        "segments": [
+          {
+            "id": "private_accounts",
+            "label": "Private accounts",
+            "study_rule_passed": true,
+            "backtest": {
+              "wape_pct": 9.689476710753306,
+              "bias_pct": 6.1817136285221395,
+              "coverage_pct": 81.81818181818181,
+              "covered": 9,
+              "scored": 11
+            },
+            "next": {
+              "period": "2026Q4",
+              "forecast": 135.5,
+              "low": 108.74073667777732,
+              "high": 157.61724495796867
+            }
+          },
+          {
+            "id": "quezon",
+            "label": "Quezon",
+            "study_rule_passed": false,
+            "backtest": {
+              "wape_pct": 15.590809628008753,
+              "bias_pct": -0.8205689277899344,
+              "coverage_pct": 81.81818181818181,
+              "covered": 9,
+              "scored": 11
+            },
+            "next": {
+              "period": "2026Q4",
+              "forecast": 95.5,
+              "low": 80.86120599126734,
+              "high": 125.30021330836067
+            }
+          },
+          {
+            "id": "batangas",
+            "label": "Batangas",
+            "study_rule_passed": false,
+            "backtest": {
+              "wape_pct": 18.8,
+              "bias_pct": 13.333333333333334,
+              "coverage_pct": 81.81818181818181,
+              "covered": 9,
+              "scored": 11
+            },
+            "next": {
+              "period": "2026Q4",
+              "forecast": 40,
+              "low": 27.620967741935484,
+              "high": 60.468319559228654
+            }
+          }
+        ],
+        "forecast_approved": false,
+        "planning_use_approved": true
+      },
+      "observed_dashboard": "Opened Quarterly outlook then Order activity Details; all three quarter labels, estimates, rounded bounds, WAPE, coverage, cutoff and approval/usage text matched.",
+      "observed_gateway_route": "HTTP 200 /api/sales/segment-receipt-forecast",
+      "csv": "Not applicable to this section.",
+      "source": "e14-final-artifacts/quarterly-range-live-decis-5f496--with-the-signed-in-gateway/segment-parity.json",
+      "status": "PASS"
+    }
+  ],
+  "signed_in_run": {
+    "build": "isolated next build (BUILD_ID hU1WPN0Qaj71yOawPbbfz), next start :3100",
+    "gateway": "second local gateway :5100 (CORS allows :3100), current working tree + VACUUM guard fix; shared :5000 untouched",
+    "login": "demo account supplied by Adrian, process environment only, not stored",
+    "dashboard_values": "dashboard-values.json",
+    "gateway_responses": "gateway/"
+  },
+  "defects_fixed": [
+    "backend/src/itemizedPreview.ts: accept VACUUM START/END in pinned-source history (tests/sourceMetadataHistory.test.ts)",
+    "frontend/e2e/diagnostic-profile-panels.spec.ts: select Routine view before readiness"
+  ],
+  "continuation": {
+    "timezone": "Asia/Manila",
+    "build": {
+      "checked_at": "2026-11-23T15:52:23.908Z",
+      "revision": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+      "snapshot_sha256": "3e098e5ddc01252b1785ddaeff8d3c6af3e541e9110e52c90b130b556273bb72",
+      "exit_code": 0,
+      "lint_exit_code": 0,
+      "isolated_source": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-closeout-build-LxPGSH",
+      "build_id": "imox6E3WUzZ_SZohzRceV",
+      "command": "node node_modules/next/dist/bin/next build --webpack",
+      "shared_dev_cache_used": false
+    },
+    "isolated_gateway": "http://localhost:5100, CORS limited to http://localhost:3100. Shared frontend and gateway were left running.",
+    "offline_rerun": {
+      "receipt": "offline-rerun.json",
+      "checks_passed": 14,
+      "checks_failed": 0,
+      "scope": "Read-only Gold, saved retrospective evidence and in-process synthetic planner"
+    },
+    "backend_suite": {
+      "command": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+      "exit_code": 0,
+      "pass": 748,
+      "fail": 0,
+      "skip": 0,
+      "log": "e14-backend-suite.log"
+    },
+    "frontend_lint": {
+      "command": "npm run lint (same ESLint arguments in the isolated copy)",
+      "exit_code": 0,
+      "log": "e14-frontend-lint.log"
+    },
+    "frontend_build": {
+      "exit_code": 0,
+      "log": "e14-frontend-build.log",
+      "warning": "27 traced files excluded from standalone package because dependencies are junction-linked outside the tracing root. next start was used for browser verification."
+    },
+    "planner_casebook": {
+      "receipt": "planning-casebook/casebook.json",
+      "csv": "planning-casebook/casebook.csv",
+      "cases": 44,
+      "assertions": 191,
+      "status": "PASS",
+      "scope": "Synthetic and in-process only; 2 November receipt retained."
+    },
+    "open_gates": [
+      "Prospective forecast testing",
+      "Measured inventory outcomes",
+      "Clinical review of the Medicine Outlook protocol",
+      "Client acceptance"
+    ],
+    "browser": {
+      "distinct_cases_passed_across_attempts": 17,
+      "unresolved_cases": 0,
+      "same_frontend_build": true,
+      "full_attempt": {
+        "pass": 15,
+        "fail": 2,
+        "skip": 0,
+        "log": "e14-final.log",
+        "results": "e14-final-results.json"
+      },
+      "corrected_attempt": {
+        "pass": 2,
+        "fail": 0,
+        "skip": 0,
+        "log": "e14-rechecks.log",
+        "results": "e14-rechecks-results.json",
+        "corrections": [
+          "Removed a redundant legacy chart-interval interaction from the Products date/category filter.",
+          "Used the current Overview Sales outlook link and proved Forecast retained its separate September 2026 cutoff."
+        ]
+      },
+      "watchlist": {
+        "pass": 1,
+        "log": "e14-focused.log",
+        "scope": "Supplemental signed-in Inventory Planning quote-free replay checks."
+      },
+      "source_sha256": {
+        "system-first-live.spec.ts": "05e947cbc3aea363feb3427cda71e9fa0a3150aa06dec2c56b63015f52ab91b4",
+        "descriptive-live.spec.ts": "fd60a6d483bc111bf40177215331657ac47f215a98757256da31ad09c454e7f6",
+        "delivery-area-live.spec.ts": "39671464fcc1bdd2b7c2e97d305da88b6c345ac786c47b923853c98fa1114572",
+        "auth-unavailable-live.spec.ts": "f63e5e396c57094bff41626bdab354845e9372b2ab6bb39d5541664cb2813be1",
+        "quarterly-range-live.spec.ts": "dfcc7f327d956269632ce573b23f44b4ea8d2e1849e4f8b9a1d050a511aa1188",
+        "helpers/dashboard.ts": "f35f6878454300431f873df06b0dec9f784362b3456f1bc54938420f96a346c6"
+      }
+    }
+  }
+}

@@ -99,18 +99,20 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
     await expect(page.locator('#sectorScope')).toContainText('Private');
     await expect(page.locator('#sectorStatus')).toContainText('regional groups ranked');
 
-    // 2.4 Forecast Modeling
+    // 2.4 Sales Forecasts
     await page.locator('.nav-item', { hasText: 'Sales Forecasts' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Forecast Modeling');
+    await expect(page.locator('#topbar-title')).toHaveText('Sales Forecasts');
     await expectOnlyPageActive(page, 'page-forecast');
     await expect(salesDeepDive).not.toBeVisible();
+    await page.getByRole('button', { name: 'Monthly estimates', exact: true }).click();
     await expect(page.locator('#forecastChart')).toBeVisible();
-    await expect(page.locator('#forecastMetrics')).toContainText(/MAE|MAPE/, { timeout: 20000 });
     await expectChartRendered(page, 'forecastChart');
+    await page.getByRole('tab', { name: 'Past accuracy', exact: true }).click();
+    await expect(page.locator('#forecastMetrics')).toContainText('Average miss per month', { timeout: 20000 });
 
     // 2.5 Prescriptive Planning
     await page.locator('.nav-item', { hasText: 'Inventory Planning' }).click();
-    await expect(page.locator('#topbar-title')).toHaveText('Prescriptive Planning');
+    await expect(page.locator('#topbar-title')).toHaveText('Inventory Planning');
     await expectOnlyPageActive(page, 'page-inventory');
     await expect(salesDeepDive).not.toBeVisible();
     await page.selectOption('#planSector', 'Private');
@@ -272,6 +274,7 @@ test.describe('MedShield DSS Enterprise Dashboard E2E Suite', () => {
 
   test('4. Forecast horizon updates actual chart and CSV download', async ({ page }) => {
     await page.locator('.nav-item', { hasText: 'Sales Forecasts' }).click();
+    await page.getByRole('button', { name: 'Monthly estimates', exact: true }).click();
     await expectChartRendered(page, 'forecastChart');
     await page.selectOption('#forecastHorizon', '3');
     const currentMonth = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit' }).format(new Date());

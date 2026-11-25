@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import { mountDashboardHarness } from './helpers/dashboard-harness'
 
 // Invented fixture: exercises wiring, wording and layout only.
@@ -17,12 +18,13 @@ const payload = (state: 'estimate' | 'before_day' | 'waiting') => ({
 async function openForecast(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="forecast"]').first().click()
+  await page.getByRole('tab', { name: 'Past accuracy', exact: true }).click()
 }
 
 test('Forecast shows the day-20 estimate waiting for current-month sales', async ({ page }) => {
   await mountDashboardHarness(page, { '/api/forecast/month-end-estimate': payload('waiting') })
   await openForecast(page)
-  await expect(page.locator('#meFinding')).toHaveText("By the 20th, sales delivered so far estimate the month's total with 28.8% error, against 41.8% for the six-month average made before the month began (31% lower). Sales are available through December 2025, so it is shown for past months only.")
+  await expect(page.locator('#meFinding')).toContainText('Historical replay · Sales recorded through December 2025')
   await expect(page.locator('#meNow')).toContainText('No sales data for this month')
   await expect(page.locator('#meNowLabel')).toHaveText('This month (February 2026)')
   await expect(page.locator('#meEval')).toContainText('six-month average 41.8%')
@@ -30,7 +32,20 @@ test('Forecast shows the day-20 estimate waiting for current-month sales', async
   await expect(page.locator('#meTable tbody tr')).toHaveCount(12)
   await expect(page.locator('#meTable tbody tr').first()).toContainText('Dec 2025')
   await expect(page.locator('#meStatus')).toContainText('retrospective candidate')
+  await expect(page.locator('#meComparison')).toBeVisible()
+  await page.getByRole('button', { name: 'View monthly replay' }).click()
+  await expect(page.getByRole('heading', { name: 'Day-20 monthly replay' })).toBeFocused()
+  await expect(page.locator('#forecastAccuracySummary')).toBeHidden()
   await expect(page.locator('#meChart')).toBeVisible()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export replay CSV' }).click()
+  const csv = await readFile((await (await download).path())!, 'utf8')
+  expect(csv.split('\r\n')).toHaveLength(13)
+  expect(csv).toContain('"2025-12","21000000","22000000","9000000"')
+  expect(csv).toContain('"retrospective_candidate"')
+  await page.locator('#meBack').click()
+  await expect(page.locator('#forecastAccuracySummary')).toBeVisible()
+  await expect(page.locator('#meOpenReplay')).toBeFocused()
 })
 
 test('Forecast shows a live estimate from day 20 and a before-day message earlier', async ({ page }) => {

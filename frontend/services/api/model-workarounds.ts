@@ -68,7 +68,8 @@ export function followModelWorkaround(root: HTMLElement, event: Event) {
     const destination = page.id.slice('page-'.length)
     root.querySelector<HTMLElement>(`[data-dashboard-page="${CSS.escape(destination)}"]`)?.click()
   }
-  const tabPanel = workaround.tabPanel ?? (page.id === 'page-forecast' ? 'forecastOutlook' : target.closest<HTMLElement>('[role="tabpanel"][hidden]')?.id)
+  const tabPanel = workaround.tabPanel ?? (page.id === 'page-forecast' ? undefined : target.closest<HTMLElement>('[role="tabpanel"][hidden]')?.id)
+  if (page.id === 'page-forecast') page.dispatchEvent(new CustomEvent('medshield:reveal-forecast', {detail: target}))
   if (tabPanel) page.querySelector<HTMLButtonElement>(`[role="tab"][aria-controls="${CSS.escape(tabPanel)}"][aria-selected="false"]`)?.click()
   for (let details = target.closest('details:not([open])'); details; details = target.closest('details:not([open])')) {
     (details as HTMLDetailsElement).open = true
@@ -77,10 +78,16 @@ export function followModelWorkaround(root: HTMLElement, event: Event) {
   const heading = target.querySelector<HTMLElement>('h2') ?? target
   heading.tabIndex = -1
   if (!workaround.tabPanel) {
+    // A panel can hide its heading while loading or unavailable; its section still takes focus.
+    const focusTarget = () => {
+      const visible = heading.getClientRects().length ? heading : target
+      visible.tabIndex = -1
+      visible.focus()
+    }
     if (changesPage) window.setTimeout(() => {
-      if (heading.isConnected && page.classList.contains('active')) heading.focus()
+      if (target.isConnected && page.classList.contains('active')) focusTarget()
     }, 0)
-    else heading.focus()
+    else focusTarget()
     return
   }
   // The current Product workspace moves its live nodes after navigation. Wait until

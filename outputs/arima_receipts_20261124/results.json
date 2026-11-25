@@ -1,0 +1,106 @@
+{
+  "rules_sha256": "9ddf52225700401bf6e96789145e575f7dca694daf13c936591e5f4b6cf5673f",
+  "series": [
+    "total",
+    "government",
+    "hospital",
+    "private_accounts",
+    "house_accounts",
+    "QUEZON",
+    "BATANGAS"
+  ],
+  "test": [
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ],
+  "pooled_test": {
+    "ARIMA111": {
+      "wape_pct": 17.65442991188334,
+      "bias_pct": -0.3084363324000399
+    },
+    "MEAN2": {
+      "wape_pct": 15.980952380952381,
+      "bias_pct": -1.8857142857142857
+    }
+  },
+  "pooled_dev": {
+    "MEAN2": {
+      "wape_pct": 17.279360179598708,
+      "bias_pct": 0.6945418829802161
+    },
+    "ARIMA111": {
+      "wape_pct": 20.008906893139123,
+      "bias_pct": -5.4944518115446845
+    }
+  },
+  "interval_mean_abs_error_diff_per_quarter": [
+    1.3132175074517922,
+    22.340126884743537
+  ],
+  "halves": {
+    "first": [
+      693.9052533680683,
+      556.5
+    ],
+    "second": [
+      696.3811021927447,
+      702.0
+    ],
+    "both_better": false
+  },
+  "checks": {
+    "interval_below_zero": false,
+    "bias_within_5": true,
+    "both_halves": false
+  },
+  "ARIMA_WINS": false,
+  "per_series_test_wape": {
+    "total": {
+      "ARIMA111": 8.732403175336158,
+      "MEAN2": 9.993562922433215
+    },
+    "government": {
+      "ARIMA111": 56.13950535329373,
+      "MEAN2": 56.740196078431374
+    },
+    "hospital": {
+      "ARIMA111": 28.167791660963758,
+      "MEAN2": 27.476882430647294
+    },
+    "private_accounts": {
+      "ARIMA111": 18.350155448472847,
+      "MEAN2": 9.689476710753306
+    },
+    "house_accounts": {
+      "ARIMA111": 30.30404238602253,
+      "MEAN2": 28.25
+    },
+    "QUEZON": {
+      "ARIMA111": 18.514338255393316,
+      "MEAN2": 15.590809628008753
+    },
+    "BATANGAS": {
+      "ARIMA111": 17.03371793505361,
+      "MEAN2": 18.8
+    }
+  },
+  "share_series_arima_better_pct": 42.857142857142854,
+  "fit_failures": {},
+  "self_check_total_reproduces_redirect": {
+    "MEAN2": 9.993562922433215,
+    "ARIMA111": 8.732403175336158,
+    "expected": [
+      9.9936,
+      8.7324
+    ]
+  }
+}

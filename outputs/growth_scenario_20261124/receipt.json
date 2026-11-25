@@ -1,0 +1,271 @@
+{
+  "local_date": "2026-11-24",
+  "timezone": "Asia/Manila",
+  "recorded_at_utc": "2026-11-23T18:05:00.783Z",
+  "revision": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "review": "implementer self-review on the working tree",
+  "checked_files_sha256": {
+    "backend/src/growthScenario.ts": "6d7845118ebb838d6237513fad392118fe7bf19a532e56c326684c2b117dd795",
+    "backend/src/server.ts": "7fb95d0531d1906a6b2fc6622c83fede7ddda842df064032107cd1dbe08f1fd6",
+    "backend/src/quarterlyRange.ts": "0f3960b2e96da53c6ba5a2ebccdcd1db620ddea300d135c3c1349e95df659ec1",
+    "backend/src/prescriptivePolicy.ts": "f033383e3efec5f9b744a569efadf96869024ecb969c4198ec3273a4b5164f84",
+    "backend/src/itemizedPreview.ts": "2162b58d15a83280425bb60c574a111341ecb9dea347b6e2c80034393522f466",
+    "backend/tests/growthScenario.test.ts": "a99b811990e014c1a2006fd6704e16daa7a596e0d7a73dd0c3ce569ea5610aad",
+    "frontend/hooks/use-dashboard-runtime.ts": "cdde158e07612fb340bfb1ce1c3c52dcddc87b17ce2165d551db2d7121059f76",
+    "frontend/services/api/planning-workspace.ts": "a5f6d23ba49cadfe54571bb3a9a1c204320196992e970326ebbe853c690d2d28",
+    "frontend/services/api/growth-scenario-panel.ts": "f7662a08edfc38fdfd6bcc48ef5fa22417dc83d8ce0d377c05d088c2ea9c159e",
+    "frontend/e2e/growth-scenario.spec.ts": "2262a374a7fc3cb74f995c1148555d1917a38a8af40bfc52400475eaad684c16"
+  },
+  "source_release": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+    "policy_version": "original_source_layers_v1_candidate_only",
+    "publication_status": "CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE",
+    "sales_approval": {
+      "decision": "030",
+      "approved_by": "Adrian (project owner)",
+      "approved_on": "2026-11-23",
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+      "records": 40171,
+      "covers": "Recorded sales, January 2017 to September 2026, as held in pinned Gold v0",
+      "excludes": "NDA contract lines (decision 026) and lines without a product (decision 029)",
+      "not_covered": [
+        "forecasts",
+        "stock rules",
+        "billing units",
+        "geographic and product mappings"
+      ]
+    },
+    "segment_view": "workspace.medshield_warehouse.sales_area_v1",
+    "receipts_view": "workspace.medshield_warehouse.sales_routine_activity_v1",
+    "receipt_rules_sha256": "272081b0267f4e195dd32aebecb1e478d7e4d85867fb26fb9c89b6793daa75d7",
+    "quarterly_rules_sha256": "a0464609959ea275bed5bcc0bcf2a3f335bde8807cc80c28ce9c80c846643892"
+  },
+  "checks": [
+    {
+      "scope": "backend",
+      "command": "node --import tsx --test tests/growthScenario.test.ts",
+      "status": "pass",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "backend",
+      "command": "node --import tsx --test tests/*.test.ts",
+      "status": "pass",
+      "passed": 756,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "backend",
+      "command": "npx tsc --noEmit",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "scope": "frontend",
+      "command": "npm run lint",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "scope": "frontend",
+      "command": "npx playwright test e2e/growth-scenario.spec.ts e2e/planning-workspace.spec.ts --workers=2",
+      "status": "pass",
+      "passed": 15,
+      "growth_scenario": 6,
+      "planning_regression": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "repo root",
+      "command": "node frontend/e2e/dashboard-script-bindings.cjs",
+      "status": "pass",
+      "exit_code": 0
+    },
+    {
+      "scope": "isolated frontend",
+      "command": "outputs/analytical_closeout_20261123/isolated_build.cjs",
+      "status": "pass",
+      "exit_code": 0,
+      "build_id": "3jj59znXhfIWI0xCvWQAj",
+      "snapshot_sha256": "6fd7331ca99d400dab216f3448cb85fe553d11c6cd19e81eed29bd95c0cda0b3",
+      "evidence": "e14-frontend-build.json",
+      "warning": "Next.js tracing root excludes some junction-linked dependencies. next start smoke passed."
+    },
+    {
+      "scope": "isolated anonymous HTTP smoke",
+      "status": "pass",
+      "evidence": "anonymous-smoke.json",
+      "anonymous_scenario_http": 401,
+      "login_http": 200,
+      "compiled_asset_http": 200,
+      "anonymous_dashboard_http": 307
+    },
+    {
+      "scope": "gateway service reader against live Gold",
+      "status": "pass",
+      "passed": 2,
+      "failed": 0,
+      "evidence": "gold-reader-results.json"
+    },
+    {
+      "scope": "independent arithmetic, scenario flags and paper parity",
+      "status": "pass",
+      "numeric_checks": 38,
+      "paper_copies": 3
+    },
+    {
+      "scope": "signed-in isolated browser, live route and CSV parity",
+      "status": "blocked",
+      "reason": "No MEDSHIELD_E2E_USERNAME or MEDSHIELD_E2E_PASSWORD in the process environment."
+    }
+  ],
+  "results": [
+    {
+      "input": {
+        "growth_pct": 50,
+        "segments": [
+          "government",
+          "hospital"
+        ],
+        "acknowledged": true,
+        "prepare": "cash_first"
+      },
+      "quarter": "2026Q4",
+      "baseline": {
+        "receipts": {
+          "point": 328.5,
+          "low": 278.00576870715736,
+          "high": 378.04034483548537
+        },
+        "routine_php": {
+          "point": 22346564.76,
+          "low": 15610528.987827152,
+          "high": 36827102.825481914
+        },
+        "readiness_reserve_php": 6629989.738
+      },
+      "scenario": {
+        "receipts": {
+          "point": 483.89615758044994,
+          "low": 409.5157481357465,
+          "high": 556.8714468075484
+        },
+        "routine_php": {
+          "point": 32917555.01518018,
+          "low": 22995053.257253543,
+          "high": 54248077.78408167
+        },
+        "readiness_reserve_php": 9766290.895025918
+      },
+      "costs": {
+        "prepared_no_growth": {
+          "extra_stock_php": 0,
+          "carrying_php": 0,
+          "expiry_php": 0,
+          "total_stock_cost_php": 0,
+          "reserve_held_php": 3136301.1570259184
+        },
+        "not_prepared_growth": {
+          "shortfall_php": 10570990.25518018,
+          "shortfall_receipts": 155.39615758044994,
+          "reserve_gap_php": 3136301.1570259184
+        },
+        "staged": null
+      }
+    },
+    {
+      "input": {
+        "growth_pct": 50,
+        "segments": [
+          "government",
+          "hospital"
+        ],
+        "acknowledged": true,
+        "prepare": "staged",
+        "stage_pct": 20
+      },
+      "quarter": "2026Q4",
+      "baseline": {
+        "receipts": {
+          "point": 328.5,
+          "low": 278.00576870715736,
+          "high": 378.04034483548537
+        },
+        "routine_php": {
+          "point": 22346564.76,
+          "low": 15610528.987827152,
+          "high": 36827102.825481914
+        },
+        "readiness_reserve_php": 6629989.738
+      },
+      "scenario": {
+        "receipts": {
+          "point": 483.89615758044994,
+          "low": 409.5157481357465,
+          "high": 556.8714468075484
+        },
+        "routine_php": {
+          "point": 32917555.01518018,
+          "low": 22995053.257253543,
+          "high": 54248077.78408167
+        },
+        "readiness_reserve_php": 9766290.895025918
+      },
+      "costs": {
+        "prepared_no_growth": {
+          "extra_stock_php": 4330934.70754732,
+          "carrying_php": 270683.4192217075,
+          "expiry_php": 337812.90718869097,
+          "total_stock_cost_php": 608496.3264103985,
+          "reserve_held_php": 0
+        },
+        "not_prepared_growth": {
+          "shortfall_php": 10570990.25518018,
+          "shortfall_receipts": 155.39615758044994,
+          "reserve_gap_php": 3136301.1570259184
+        },
+        "staged": {
+          "stage_pct": 20,
+          "multiplier": 1.189219065546971,
+          "scenario": {
+            "receipts": {
+              "point": 390.65846303217995,
+              "low": 330.60976047859305,
+              "high": 449.5727856243106
+            },
+            "routine_php": {
+              "point": 26574960.862072073,
+              "low": 18564338.69559771,
+              "high": 43795492.808921814
+            },
+            "readiness_reserve_php": 7884510.200810367
+          },
+          "prepared_no_growth": {
+            "extra_stock_php": 1732373.8830189276,
+            "carrying_php": 108273.36768868298,
+            "expiry_php": 135125.16287547635,
+            "total_stock_cost_php": 243398.53056415933,
+            "reserve_held_php": 0
+          },
+          "not_prepared_growth": {
+            "shortfall_php": 4228396.102072071,
+            "shortfall_receipts": 62.15846303217995,
+            "reserve_gap_php": 1254520.4628103673
+          },
+          "remainder": {
+            "shortfall_php": 6342594.153108109,
+            "shortfall_receipts": 93.23769454826999,
+            "reserve_gap_php": 1881780.694215551
+          }
+        }
+      }
+    }
+  ]
+}

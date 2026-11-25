@@ -1,0 +1,131 @@
+{
+  "data": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "fact_version": 0,
+    "rows": 21688,
+    "total_net_php": 638015351.53,
+    "cells_sha256": "5f64c03cad884fd1d44ce8f2f282c8f434d28a494be552b9e23e3356975a0cd7",
+    "family_mapping_sha256": "8b96ff67b91346885ab569cbfde78ce02ef66e9c8beb1753dbdf3b2944b9edcf",
+    "category_table": "workspace.medshield_warehouse.reference_therapeutic_category_410dd95259ffd612_candidate",
+    "extracted_at": "2026-11-17T15:27:58.498Z"
+  },
+  "medicine_family_count": 1134,
+  "watchlist": {
+    "10": {
+      "six_month_activity": {
+        "months": 32,
+        "hits": 301,
+        "selected": 320,
+        "sellers": 1030,
+        "precision_pct": 94.0625,
+        "recall_pct": 29.223300970873787,
+        "first_half_hits": 152,
+        "second_half_hits": 149
+      },
+      "sold_last_month": {
+        "months": 32,
+        "hits": 229,
+        "selected": 320,
+        "sellers": 1030,
+        "precision_pct": 71.5625,
+        "recall_pct": 22.233009708737864,
+        "first_half_hits": 130,
+        "second_half_hits": 99
+      },
+      "trailing_value": {
+        "months": 32,
+        "hits": 157,
+        "selected": 320,
+        "sellers": 1030,
+        "precision_pct": 49.0625,
+        "recall_pct": 15.242718446601941,
+        "first_half_hits": 84,
+        "second_half_hits": 73
+      }
+    },
+    "20": {
+      "six_month_activity": {
+        "months": 32,
+        "hits": 572,
+        "selected": 640,
+        "sellers": 1030,
+        "precision_pct": 89.375,
+        "recall_pct": 55.53398058252427,
+        "first_half_hits": 297,
+        "second_half_hits": 275
+      },
+      "sold_last_month": {
+        "months": 32,
+        "hits": 472,
+        "selected": 640,
+        "sellers": 1030,
+        "precision_pct": 73.75,
+        "recall_pct": 45.8252427184466,
+        "first_half_hits": 263,
+        "second_half_hits": 209
+      },
+      "trailing_value": {
+        "months": 32,
+        "hits": 340,
+        "selected": 640,
+        "sellers": 1030,
+        "precision_pct": 53.125,
+        "recall_pct": 33.00970873786408,
+        "first_half_hits": 194,
+        "second_half_hits": 146
+      }
+    }
+  },
+  "unit_source_sha256": "3cc6a939806a84fbd2552ba1b210ed98edefff62f0c34d41057641af41f7a3e4",
+  "unit_replay": [
+    {
+      "lead_months": 1,
+      "method": "last_value",
+      "scored_months": 6,
+      "wape_pct": 52.0
+    },
+    {
+      "lead_months": 1,
+      "method": "mean_3",
+      "scored_months": 6,
+      "wape_pct": 40.0
+    },
+    {
+      "lead_months": 1,
+      "method": "mean_6",
+      "scored_months": 6,
+      "wape_pct": 37.333333333333336
+    },
+    {
+      "lead_months": 1,
+      "method": "seasonal_naive_12",
+      "scored_months": 6,
+      "wape_pct": 31.6
+    },
+    {
+      "lead_months": 3,
+      "method": "last_value",
+      "scored_months": 4,
+      "wape_pct": 53.84615384615385
+    },
+    {
+      "lead_months": 3,
+      "method": "mean_3",
+      "scored_months": 4,
+      "wape_pct": 41.02564102564103
+    },
+    {
+      "lead_months": 3,
+      "method": "mean_6",
+      "scored_months": 4,
+      "wape_pct": 32.05128205128205
+    },
+    {
+      "lead_months": 3,
+      "method": "seasonal_naive_12",
+      "scored_months": 4,
+      "wape_pct": 30.0
+    }
+  ],
+  "operational_approved": false
+}

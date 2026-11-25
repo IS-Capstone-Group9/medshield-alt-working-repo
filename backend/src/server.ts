@@ -31,6 +31,8 @@ import { readAreaClassification } from './areaClassification'
 import { readDecomposition } from './decompositionInsights'
 import { readQuarterlyRange } from './quarterlyRange'
 import { readReceiptForecast } from './receiptForecast'
+import { readSegmentReceiptForecast } from './segmentReceiptForecast'
+import { readMedicineWatchlist } from './medicineWatchlist'
 import { readActiveIngredientDemand } from './activeIngredientDemand'
 import { readIngredientSegments } from './ingredientSegments'
 import { readMonthEndEstimate, readMonthEndRows } from './monthEndEstimate'
@@ -40,6 +42,7 @@ import { readSurgePreparedness } from './surgePreparedness'
 import { readDiseaseMedicineOutlook } from './diseaseMedicineOutlook'
 import { cachedRead } from './readCache'
 import { readReadiness } from './readiness'
+import { growthScenarioHandler, growthScenarioJsonError } from './growthScenario'
 import { modelRegister } from './modelRegister'
 import { readSarimaComparison } from './sarimaComparison'
 import { readSeasonalNaiveComparison } from './seasonalNaiveComparison'
@@ -175,6 +178,7 @@ app.use((error: unknown, _req: Request, res: Response, next: NextFunction) => {
   next(error)
 })
 app.use(express.json())
+app.use('/api/planning/growth-scenario', growthScenarioJsonError)
 
 function validateScalarQuery(req: Request, res: Response, next: NextFunction) {
   const invalid = invalidScalarQueryKey(req.query)
@@ -826,6 +830,12 @@ app.get('/api/sales/area-classification', requireAuth, async (req: Request, res:
   catch { return res.status(503).json({code:'AREA_CLASSIFICATION_UNAVAILABLE',error:'Area classification or Gold sales unavailable or did not reconcile. No substitute values were used.'}) }
 })
 
+app.get('/api/sales/medicine-watchlist', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_MEDICINE_WATCHLIST_SCOPE',error:'The watchlist replays the fixed historical pilot.'})
+  try { return res.json(await cachedRead('medicine-watchlist', () => readMedicineWatchlist())) }
+  catch { return res.status(503).json({code:'MEDICINE_WATCHLIST_UNAVAILABLE',error:'The medicine watchlist evidence is unavailable or did not reconcile.'}) }
+})
+
 app.get('/api/sales/quarterly-range', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_QUARTERLY_RANGE_SCOPE',error:'The quarterly range uses the registered method and windows.'})
   try { return res.json(await cachedRead('quarterly-range', () => readQuarterlyRange())) }
@@ -836,6 +846,12 @@ app.get('/api/sales/receipt-forecast', requireAuth, async (req: Request, res: Re
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_RECEIPT_FORECAST_SCOPE',error:'The receipt forecast uses the registered method and windows.'})
   try { return res.json(await cachedRead('receipt-forecast', () => readReceiptForecast())) }
   catch { return res.status(503).json({code:'RECEIPT_FORECAST_UNAVAILABLE',error:'The routine activity view is unavailable or did not reproduce the registered test. No substitute values were used.'}) }
+})
+
+app.get('/api/sales/segment-receipt-forecast', requireAuth, async (req: Request, res: Response) => {
+  if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_SEGMENT_RECEIPT_SCOPE',error:'The segment receipt forecast uses the registered segments, method and windows.'})
+  try { return res.json(await cachedRead('segment-receipt-forecast', () => readSegmentReceiptForecast())) }
+  catch { return res.status(503).json({code:'SEGMENT_RECEIPT_FORECAST_UNAVAILABLE',error:'Gold sales are unavailable, the segment backtest did not reproduce, or a segment is above the 20% approval bar. No substitute values were used.'}) }
 })
 
 app.get('/api/sales/decomposition', requireAuth, async (req: Request, res: Response) => {
@@ -909,6 +925,8 @@ app.get('/api/sales/surge-preparedness', requireAuth, async (req: Request, res: 
   try { return res.json(await cachedRead('surge-preparedness', () => readSurgePreparedness())) }
   catch { return res.status(503).json({code:'SURGE_PREPAREDNESS_UNAVAILABLE',error:'Surge calendar, mappings or Gold sales unavailable or inconsistent. No substitute calendar or values were used.'}) }
 })
+
+app.post('/api/planning/growth-scenario', requireAuth, growthScenarioHandler())
 
 app.get('/api/planning/disease-medicine-outlook', requireAuth, async (req: Request, res: Response) => {
   if (Object.keys(req.query).length) return res.status(400).json({code:'INVALID_DISEASE_MEDICINE_OUTLOOK_SCOPE',error:'The outlook month, provinces and medicines are fixed.'})

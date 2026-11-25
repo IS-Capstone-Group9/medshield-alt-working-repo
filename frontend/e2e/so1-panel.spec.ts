@@ -99,8 +99,8 @@ test('source failure and invalid scope remove stale plots/table/export; recovery
 
 test('keyboard activation and navigation retain independent filters', async ({ page }) => {
   await page.selectOption('#so1Area', 'QUEZON'); await page.selectOption('#so1Year', '2025')
-  await page.getByRole('tab', { name: 'Change investigation', exact: true }).click()
-  await page.getByRole('tab', { name: 'Change investigation', exact: true }).press('ArrowRight')
+  await page.getByRole('tab', { name: 'Investigate changes', exact: true }).click()
+  await page.getByRole('tab', { name: 'Investigate changes', exact: true }).press('ArrowRight')
   await expect(page.getByRole('tab', { name: 'Territory baseline', exact: true })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#so1Area')).toHaveValue('QUEZON')
   await expect(page.locator('#so1Year')).toHaveValue('2025')

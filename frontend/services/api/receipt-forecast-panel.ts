@@ -4,6 +4,9 @@ import {monthLabel} from './panel-kit'
 type Point = {period: string; actual: number; forecast: number; low: number; high: number; covered: boolean}
 type Series = {test: Point[]; backtest: {wape_pct: number; bias_pct: number; coverage_pct: number; covered: number; scored: number}
   next: {period: string; forecast: number; low: number; high: number}}
+type Segment = {id: string; label: string; study_rule_passed: boolean; backtest: {wape_pct: number; coverage_pct: number; covered: number; scored: number}
+  next: {period: string; forecast: number; low: number; high: number}}
+type SegmentForecast = {latest_period: string; segments: Segment[]; notes: {method: string; approval: string; limits: string}}
 type ReceiptForecast = {latest_period: string; month: Series; quarter: Series; notes: {method: string; evidence: string; limits: string}}
 
 const QUARTER_MONTHS = ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec']
@@ -28,7 +31,11 @@ export function installReceiptForecastPanel(root: HTMLElement) {
       <div><dt>Past error</dt><dd id="rfError">–</dd></div></dl>
     <details class="chart-method" id="rfDetails" hidden><summary>Monthly values &amp; method</summary>
     <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly receipt forecast, range and actual receipts"><table id="rfTable" class="product-table"></table></div>
-    <p class="chart-subtitle" id="rfNote"></p></details></div>`
+    <p class="chart-subtitle" id="rfNote"></p></details>
+    <h3 class="chart-subtitle" id="rfSegHeading">Next quarter by segment</h3>
+    <p id="rfSegStatus" role="status">Open Forecast to load the segment forecast.</p>
+    <dl id="rfSegments" class="rf-metrics forecast-metrics" aria-labelledby="rfSegHeading" hidden></dl>
+    <p class="chart-subtitle" id="rfSegNote" hidden></p></div>`
   const anchor = page.querySelector('#qrRange')
   if (anchor) anchor.after(panel); else page.prepend(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
@@ -56,7 +63,33 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     q('rfMetrics').hidden = false; q('rfDetails').hidden = false; q('rfCandidate').hidden = false
     q('rfStatus').textContent = `Recorded sales through ${monthLabel(d.latest_period)}`
   }
+  const renderSegments = (d: SegmentForecast) => {
+    const list = q('rfSegments'); list.replaceChildren()
+    for (const s of d.segments) {
+      const item = document.createElement('div'); item.dataset.segment = s.id
+      const dt = document.createElement('dt'); dt.textContent = `${s.label} · ${quarterName(s.next.period)}`
+      const dd = document.createElement('dd')
+      dd.replaceChildren(`${n0(s.next.low)}–${n0(s.next.high)} receipts`,
+        small(`Estimate ${s.next.forecast.toFixed(1)} · past error ${s.backtest.wape_pct.toFixed(1)}% · range held ${s.backtest.covered} of ${s.backtest.scored} quarters`))
+      item.append(dt, dd); list.append(item)
+    }
+    q('rfSegNote').textContent = `${d.notes.method} ${d.notes.approval} ${d.notes.limits}`
+    list.hidden = false; q('rfSegNote').hidden = false
+    q('rfSegStatus').textContent = `Routine receipts, recorded sales through ${monthLabel(d.latest_period)}`
+  }
+  const loadSegments = () => {
+    const el = q('rfSegStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
+    el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
+    getJson<SegmentForecast>('/api/sales/segment-receipt-forecast', {signal: controller.signal}).then(d => { if (disposed) return; renderSegments(d); el.dataset.loaded = 'true' })
+      .catch(() => {
+        if (disposed || controller.signal.aborted) return
+        q('rfSegments').hidden = true; q('rfSegNote').hidden = true
+        el.textContent = 'Segment forecast unavailable. Reopen Forecast to retry.'
+      })
+      .finally(() => { delete el.dataset.loading })
+  }
   const load = () => {
+    loadSegments()
     const el = q('rfStatus'); if (el.dataset.loaded === 'true' || el.dataset.loading === 'true') return
     el.dataset.loading = 'true'; el.textContent = 'Loading from the warehouse…'
     getJson<ReceiptForecast>('/api/sales/receipt-forecast', {signal: controller.signal}).then(d => { if (disposed) return; render(d); el.dataset.loaded = 'true' })

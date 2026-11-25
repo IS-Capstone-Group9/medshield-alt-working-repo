@@ -117,7 +117,13 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     const coverage = paragraph(`Compared ${dateRange(data.scope.start_date, data.scope.end_date)} with ${dateRange(data.scope.prior_start_date, data.scope.prior_end_date)} · ${data.totals.matched_months} of ${data.totals.expected_months} months matched.`)
     coverage.className = 'chart-subtitle'
     const finding = paragraph(describeChange(data.totals)); finding.id = 'diagnosticFinding'
-    results.append(coverage, finding)
+    results.append(coverage)
+    const layout = document.createElement('div'); layout.className = 'sales-feature-pair'
+    const contributions = document.createElement('div'); contributions.className = 'sales-feature-panel'
+    const readout = document.createElement('aside'); readout.className = 'sales-feature-panel sales-feature-insight'
+    const readoutTitle = document.createElement('h3'); readoutTitle.textContent = 'Sales change'
+    readout.append(readoutTitle, finding)
+    layout.append(contributions, readout)
     const rows = [...data.contributions[dimension]].sort((a,b) => Math.abs(b.delta ?? 0) - Math.abs(a.delta ?? 0) || a.key.localeCompare(b.key))
     const chartRows = rows.filter(row => row.delta != null).slice(0, 12)
     if (data.totals.delta !== null) {
@@ -128,13 +134,13 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
         offset && `${offset.label} had the biggest decrease (${money(Math.abs(offset.delta!))})`,
       ].filter(Boolean).join(', and ') + (added || offset ? '.' : chartRows.length ? 'No groups changed.' : 'No group changes are available.'))
       groupFinding.id = 'diagnosticGroupFinding'
-      results.append(groupFinding)
+      readout.append(groupFinding)
       const metrics = document.createElement('div'); metrics.className = 'diagnostic-metrics'
       for (const [label, value] of [['Net sales last year', data.totals.prior], ['Net sales for selected dates', data.totals.current]] as const) {
         const card = document.createElement('div'); card.textContent = label
         const strong = document.createElement('strong'); strong.textContent = money(value); card.append(strong); metrics.append(card)
       }
-      results.append(metrics)
+      readout.append(metrics)
     }
     if (data.scope.prior_end_date >= data.scope.start_date) results.append(paragraph('These date ranges overlap. Choose a shorter range to compare separate periods.'))
     const details = document.createElement('details'); details.id = 'diagnosticDetails'; details.open = wasOpen
@@ -161,13 +167,18 @@ export function installDiagnosticPanel(root: HTMLElement): () => void {
     for (const key of dimensions) { const option = document.createElement('option'); option.value = key; option.textContent = dimensionLabels[key]; option.selected = key === dimension; picker.append(option) }
     picker.onchange = () => { dimension = picker.value as DiagnosticDimension; page = 1; render(); find('diagnosticDimension').focus() }
     label.append(picker); controls.append(label)
-    if (data.totals.delta !== null) results.append(controls)
+    if (data.totals.delta !== null) {
+      const heading = document.createElement('h3'); heading.textContent = 'What added to or reduced sales?'
+      contributions.append(heading, controls)
+    }
+    if (data.totals.delta === null) layout.classList.add('sales-feature-pair--single')
+    results.append(layout)
     if (chartRows.length && data.totals.delta !== null) {
       const chartWrap = document.createElement('div'); chartWrap.className = 'diagnostic-chart'
       chartWrap.style.height = `${Math.min(310, Math.max(145, chartRows.length * 27 + 55))}px`
       const canvas = document.createElement('canvas'); canvas.setAttribute('role', 'img')
       canvas.setAttribute('aria-label', 'Largest sales increases and decreases. Open Details for exact values and group links.')
-      chartWrap.append(canvas); results.append(chartWrap)
+      chartWrap.append(canvas); contributions.append(chartWrap)
       chart = new Chart(canvas, { type: 'bar', data: { labels: chartRows.map(row => row.label), datasets: [{ label: 'Change in net sales (₱)', data: chartRows.map(row => row.delta), backgroundColor: chartRows.map(row => (row.delta ?? 0) < 0 ? '#C0392B' : '#1E3A5F') }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, onClick: (_, elements) => { const row = chartRows[elements[0]?.index]; if (row) void request(narrowScope(currentScope, dimension, row)) }, scales: { x: { ticks: { callback: value => money(Number(value)) } }, y: { ticks: { callback: function(value) { const label = this.getLabelForValue(Number(value)); return label.length > 35 ? label.slice(0, 32) + '…' : label } } } }, plugins: { legend: { display: false } } } })
     }
     results.append(actions, paragraph('These records show where sales changed. More evidence is needed to confirm why.'))

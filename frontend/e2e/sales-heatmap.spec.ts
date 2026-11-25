@@ -1,102 +1,97 @@
 import { test, expect } from '@playwright/test'
-import path from 'node:path'
 import { readFile } from 'node:fs/promises'
-import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
-import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+import { mountDashboardHarness } from './helpers/dashboard-harness'
 
-test.beforeEach(async ({page})=>{
-  await page.route('http://medshield.test/**', route => route.fulfill({contentType:'text/html',body:'<html><body></body></html>'}))
-  await page.goto('http://medshield.test/')
-  await page.setContent(`<style>${MEDSHIELD_STYLE}</style>${MEDSHIELD_MARKUP}`)
-  await page.evaluate(()=>{window.fetch=async()=>new Response('{}',{status:503})})
-  await page.addScriptTag({path:path.resolve('node_modules/chart.js/dist/chart.umd.js')})
-  await page.evaluate(script=>new Function(script)(),getExecutableDashboardScript())
-  await page.waitForFunction(()=>typeof (window as any).setSalesHeatmapData==='function')
+test('Sales Analysis shows the six financial and historical views without requesting quantities', async ({ page }) => {
+  const quantityRequests: string[] = []
+  page.on('request', request => {
+    if (/heatmap|product-quantit/i.test(new URL(request.url()).pathname)) quantityRequests.push(request.url())
+  })
+  await mountDashboardHarness(page)
+  await page.locator('[data-dashboard-page="revenue"]').click()
+  await expect(page.locator('#salesOutputSections [role="tab"]')).toHaveText([
+    'Sales trend', 'Growth & margin', 'Seasonality', 'Disease & weather', 'Investigate changes', 'Territory baseline',
+  ])
+  await expect(page.locator('#quantityTrendChart, #heatmapProduct')).toHaveCount(0)
+  expect(quantityRequests).toEqual([])
+  const trend = page.getByRole('tabpanel', { name: 'Sales trend', exact: true })
+  await trend.getByRole('button', { name: 'Explore growth & margin' }).click()
+  await expect(page.getByRole('tabpanel', { name: 'Growth & margin', exact: true })).toBeVisible()
+  await expect(page.locator('#salesOutputPanel-growth [data-sales-matched-value]')).toHaveText(/^\+₱/)
 })
 
-test('quantity heat map follows the shared custom-year and daily period grain', async ({ page }, testInfo) => {
-  await page.evaluate(()=>{
-    const app=window as any
-    app.setDescriptivePeriod('custom');app.setCustomDateRange('2025-01-01','2025-12-31');app.setDescriptiveGranularity('monthly');app.showPage('revenue')
-    app.setSalesHeatmapData({products:[
-      {id:'A',label:'Medicine A',category:'Analgesics',mapping_status:'approved',unit:'source units'},
-      {id:'B',label:'Medicine B',category:'Antipyretics (proposed)',mapping_status:'proposed',unit:'source units'},
-    ],monthly:[
-      ...Array.from({length:12},(_,i)=>({product:'A',period:'2025-'+String(i+1).padStart(2,'0'),area:'Quezon',quantity:i===0?0:(i+1)*10,row_count:1})),
-      {product:'A',period:'2024-01',area:'Quezon',quantity:15,row_count:1},
-      {product:'B',period:'2025-01',area:'Quezon',quantity:900,row_count:1},
-      {product:'B',period:'2025-01',area:'Batangas',quantity:100,row_count:1},
-    ],daily:[],source:{file:'reviewed-test',generated_at:'2026-09-12',included_rows:15,excluded:{estimated:2}}})
+test('Territory baseline overlays only matched prior months and shows the mapping basis on mobile', async ({ page }) => {
+  const evidence = JSON.parse(await readFile('../outputs/final_qa_panels_20261031/regional/actual-response.json', 'utf8'))
+  const areas = JSON.parse(await readFile('../outputs/all_area_acceptance_20261102/all-nine-final-browser/all-delivery-areas-live-al-3b8e9--native-CSV-acceptance-1440-chromium/validated-api.json', 'utf8'))
+  await mountDashboardHarness(page, { '/api/sales/regional-source-review': evidence, '/api/sales/delivery-area-review': areas })
+  await page.locator('[data-dashboard-page="revenue"]').click()
+  await page.getByRole('tab', { name: 'Territory baseline', exact: true }).click()
+  await expect(page.locator('#salesGrowthFilters')).toBeHidden()
+  await expect(page.locator('#deliveryAreaTakeaway')).toContainText('in both 2025 and 2026')
+  await expect(page.locator('#deliveryAreaChanges dt')).toHaveText(['QUEZON', 'BATANGAS'])
+  await page.getByText('Optional regional summary and historical regional experiments', { exact: true }).click()
+  await expect(page.locator('#regionalYear')).toHaveValue('2026')
+  await expect(page.locator('#regionalChange')).toHaveText('+₱124,708.29')
+  await expect(page.locator('#regionalCoverage')).toContainText('4.12%')
+  await expect(page.locator('#regionalChartScope')).toContainText('matching recorded months')
+  const values = await page.locator('#regionalChart').evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    return { labels: chart.data.labels, series: chart.data.datasets.map((set: {data: number[]}) => set.data) }
   })
-  await page.getByRole('tab',{name:'Quantities',exact:true}).click()
-  await expect(page.locator('#revenueHeatmapGrid tbody tr').first().locator('th')).toHaveText('Units')
-  await expect(page.locator('[data-period="2025-01"]')).toHaveAttribute('data-value','0')
-  await expect(page.locator('[data-period="2024-02"]')).toHaveCount(0)
-  await page.locator('#quantityMoreFilters summary').click()
-  await page.selectOption('#heatmapMeasure','index')
-  await expect(page.locator('[data-period="2025-12"]')).not.toHaveAttribute('data-value','')
-  await expect(page.locator('#heatmapInsight')).toContainText('Highest within-year index: 2025-12, 1.87× the selected year’s monthly average')
-  await expect(page.locator('#heatmapInsight')).not.toContainText('source units')
-  await page.selectOption('#heatmapMeasure','units')
-  await page.locator('#quantityProductPicker summary').click()
-  await page.selectOption('#heatmapCategory','Antipyretics (proposed)')
-  await expect(page.locator('#heatmapProduct')).toHaveValue('B')
-  await expect(page.locator('#heatmapStatus')).toContainText('Medicine B')
-  await expect(page.locator('[data-period="2025-01"]')).toHaveAttribute('data-value','1000')
-  await page.locator('#quantityProductPicker summary').click()
-  await page.selectOption('#heatmapArea','Batangas')
-  await expect(page.locator('[data-period="2025-01"]')).toHaveAttribute('data-value','100')
-  expect(await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('quantityTrendChart')).data.datasets[0].data.filter((x:any)=>x!==null))).toEqual([100])
-  const downloadPromise=page.waitForEvent('download')
-  await page.getByRole('button',{name:'Export CSV',exact:true}).click()
-  const csv=await readFile((await (await downloadPromise).path())!,'utf8')
-  expect(csv).toContain('"B","Antipyretics (proposed)","Batangas","2025-01","100"')
-  expect(csv).not.toContain('1000')
-  await expect(page.locator('#revenueHeatmapGrid tbody tr')).toHaveCount(1)
-  await page.screenshot({path:testInfo.outputPath('product-quantities.png'),fullPage:true})
-  await page.evaluate(()=>{const app=window as any;app.setCustomDateRange('2025-01-01','2025-12-31');app.setDescriptiveGranularity('yearly')})
-  await expect(page.locator('[data-period="2025"]')).toHaveAttribute('data-value','100')
-  await expect(page.locator('#salesHeatmapTitle')).toContainText('Yearly')
-  const yearlyDownload = page.waitForEvent('download')
-  await page.getByRole('button',{name:'Export CSV',exact:true}).click()
-  const yearlyCsv=await readFile((await (await yearlyDownload).path())!,'utf8')
-  expect(yearlyCsv).toContain('"2025","100"')
-  await page.selectOption('#heatmapMeasure','index')
-  await expect(page.locator('[data-period="2025"]')).toHaveAttribute('data-value','')
-  await expect(page.locator('#heatmapInsight')).toContainText('Within-year index is unavailable')
-  await page.evaluate(()=>(window as any).setSalesHeatmapData(null,'Service unavailable'))
-  await expect(page.locator('#revenueHeatmapGrid')).toBeEmpty()
-  await expect(page.locator('#heatmapStatus')).toHaveText('Service unavailable')
-  expect(await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('quantityTrendChart'))===undefined)).toBe(true)
+  expect(values.labels).toHaveLength(9)
+  expect(values.series[0][5]).toBe(2019509.72)
+  expect(values.series[1][5]).toBe(613772.71)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+  await expect(page.locator('#deliveryAreaChart')).toBeVisible()
+  await expect(page.locator('#regionalChart')).toBeVisible()
 })
 
-test('picker selection persists across shared period changes and daily coverage matches exact dates',async ({page})=>{
-  await page.evaluate(()=>{
-    const app=window as any
-    app.showPage('revenue');app.setDescriptivePeriod('custom');app.setCustomDateRange('2025-01-01','2025-01-03');app.setDescriptiveGranularity('daily')
-    const data={products:[{id:'A',label:'Product A',category:'Medical'},{id:'B',label:'Product B',category:'Medical'}],monthly:[{product:'B',area:'Quezon',period:'2025-01',quantity:100,row_count:4}],daily:[
-      {product:'B',area:'Quezon',period:'2025-01-01',quantity:0,row_count:1},
-      {product:'B',area:'Quezon',period:'2025-01-02',quantity:20,row_count:1},
-      {product:'B',area:'Quezon',period:'2025-01-03',quantity:null,row_count:1},
-      {product:'B',area:'Quezon',period:'2025-01-04',quantity:80,row_count:1}
-    ],source:{file:'synthetic-picker-daily-fixture',included_rows:4,excluded:{}}}
-    app.__pickerData=data;app.setSalesHeatmapData(data)
+test('Territory baseline filters the chart, details and CSV by month and keeps regional review on its own period', async ({ page }) => {
+  const areas = JSON.parse(await readFile('../outputs/all_area_acceptance_20261102/all-nine-final-browser/all-delivery-areas-live-al-3b8e9--native-CSV-acceptance-1440-chromium/validated-api.json', 'utf8'))
+  const board = JSON.parse(await readFile('../outputs/wp2_regional_product_priority_20261030/live-final/board.json', 'utf8'))
+  await mountDashboardHarness(page, { '/api/sales/delivery-area-review': areas, '/api/sales/regional-decision-board': board })
+  await page.locator('[data-dashboard-page="revenue"]').click()
+  await page.getByRole('tab', { name: 'Territory baseline', exact: true }).click()
+  await expect(page.locator('[data-board-sales]')).toContainText('₱5.78M')
+  await page.getByText('View products', { exact: true }).click()
+  await expect(page.locator('[data-board-products] li').first()).toContainText('KZIDINE')
+  const selectPeriod = page.getByRole('combobox', { name: 'Sales period', exact: true })
+  await selectPeriod.selectOption('month')
+  await page.getByRole('combobox', { name: 'Month', exact: true }).selectOption('6')
+  await expect(page.locator('#deliveryAreaChartPeriod')).toHaveText('Jun 2026 vs Jun 2025')
+  await expect(page.locator('#deliveryAreaTakeaway')).toContainText('1 of 1 selected month')
+  const values = await page.locator('#deliveryAreaChart').evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    return { type: chart.config.type, labels: chart.data.labels, values: chart.data.datasets[0].data }
   })
-  await page.getByRole('tab',{name:'Quantities',exact:true}).click()
-  await expect(page.locator('#quantitySelectedProduct')).toHaveText('Product B')
-  await expect(page.locator('#quantityTotal')).toHaveText('20')
-  await expect(page.locator('#quantityCoverage')).toHaveText('2 / 3')
-  await page.locator('#quantityProductPicker summary').click()
-  await expect(page.locator('[data-product="B"]')).toContainText('2 of 3 days recorded')
-  await page.getByRole('searchbox').press('Escape')
-  await page.evaluate(()=>{
-    const app=window as any
-    app.setCustomDateRange('2025-01-02','2025-01-04');app.setSalesHeatmapData(app.__pickerData)
+  expect(values).toEqual({
+    type: 'bar', labels: ['2026', '2025'],
+    values: ['2026-06', '2025-06'].map(period => Number(areas.area_months.find((row: {area:string;period:string}) => row.area === 'QUEZON' && row.period === period).net_sales_php)),
   })
-  await expect(page.locator('#heatmapProduct')).toHaveValue('B')
-  await expect(page.locator('#quantityTotal')).toHaveText('100')
-  await page.evaluate(()=>(window as any).setDescriptiveGranularity('yearly'))
-  await expect(page.locator('#heatmapProduct')).toHaveValue('B')
-  await expect(page.locator('#quantityCoverage')).toHaveText('1 / 1')
-  await expect(page.locator('#quantityTotal')).toHaveText('100')
+  await page.getByRole('combobox', { name: 'Month', exact: true }).selectOption('10')
+  await expect(page.locator('#deliveryAreaTakeaway')).toContainText('No months with records')
+  await expect(page.locator('#deliveryAreaChanges dd')).toHaveCount(0)
+  await selectPeriod.selectOption('range')
+  await page.getByRole('combobox', { name: 'From month', exact: true }).selectOption('6')
+  await page.getByRole('combobox', { name: 'To month', exact: true }).selectOption('8')
+  await expect(page.locator('#deliveryAreaChartPeriod')).toHaveText('Jun–Aug 2026')
+  await expect(page.locator('#deliveryAreaTakeaway')).toContainText('3 of 3 selected months')
+  await page.getByText('Monthly observations and coverage', { exact: true }).click()
+  await expect(page.locator('#deliveryAreaMonths tbody tr')).toHaveCount(6)
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export area monthly CSV' }).click()
+  const csv = await readFile((await (await downloading).path())!, 'utf8')
+  expect(csv).toContain('"QUEZON","2026-06"')
+  expect(csv).toContain('"BATANGAS","2026-08"')
+  expect(csv).not.toContain('"2026-09"')
+  await expect(page.locator('[data-board-period]')).toHaveText('Jan–Sep · 2026 vs 2025')
+  await page.getByRole('button', { name: 'Bicol', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Bicol', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('[data-board-product-status]')).toContainText('unavailable')
+  await selectPeriod.selectOption('history')
+  await expect(page.locator('#deliveryAreaBase')).toBeHidden()
+  await expect(page.locator('#deliveryAreaChartPeriod')).toHaveText('Full recorded history')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })

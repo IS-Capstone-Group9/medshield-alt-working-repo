@@ -1,0 +1,60 @@
+{
+ "pooled_test": {
+  "ARIMA111": {
+   "wape_pct": 17.65442991188334,
+   "bias_pct": -0.3084363324000399
+  },
+  "MEAN2": {
+   "wape_pct": 15.980952380952381,
+   "bias_pct": -1.8857142857142857
+  }
+ },
+ "pooled_dev": {
+  "MEAN2": {
+   "wape_pct": 17.279360179598708,
+   "bias_pct": 0.6945418829802161
+  },
+  "ARIMA111": {
+   "wape_pct": 20.008906893139123,
+   "bias_pct": -5.4944518115446845
+  }
+ },
+ "interval_mean_abs_error_diff_per_quarter": [
+  1.3132175074517922,
+  22.340126884743537
+ ],
+ "halves": {
+  "first": [
+   693.9052533680683,
+   556.5
+  ],
+  "second": [
+   696.3811021927447,
+   702.0
+  ],
+  "both_better": false
+ },
+ "checks": {
+  "interval_below_zero": false,
+  "bias_within_5": true,
+  "both_halves": false
+ },
+ "ARIMA_WINS": false,
+ "share_series_arima_better_pct": 42.857142857142854,
+ "fit_failures": {},
+ "self_check_total_reproduces_redirect": {
+  "MEAN2": 9.993562922433215,
+  "ARIMA111": 8.732403175336158,
+  "expected": [
+   9.9936,
+   8.7324
+  ]
+ }
+}
+total              ARIMA   8.73  MEAN2   9.99
+government         ARIMA  56.14  MEAN2  56.74
+hospital           ARIMA  28.17  MEAN2  27.48
+private_accounts   ARIMA  18.35  MEAN2   9.69
+house_accounts     ARIMA  30.30  MEAN2  28.25
+QUEZON             ARIMA  18.51  MEAN2  15.59
+BATANGAS           ARIMA  17.03  MEAN2  18.80

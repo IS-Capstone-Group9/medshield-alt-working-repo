@@ -39,9 +39,17 @@ export function so1Table(release: DescriptiveRelease, hash: string) {
   assert.ok(match && release.fact_delta_version === 0, 'SO1 needs the isolated pinned source')
   return qualifiedTable(match[1], `so1_${hash.slice(0, 16)}_candidate`)
 }
+// Recorded-sales approval is attached by the gateway after the research package is sealed.
+function so1ReleaseIdentity(release: DescriptiveRelease) {
+  if (!release.original_itemized) return release
+  const originalItemized = { ...release.original_itemized }
+  delete originalItemized.sales_approval
+  return { ...release, original_itemized: originalItemized }
+}
+
 export function validateSo1Package(payload: So1Package, release: DescriptiveRelease) {
   assert.equal(payload.schema_version, 'medshield.so1.v1')
-  assert.deepEqual(payload.release, release, 'SO1 release/financial identity differs')
+  assert.deepEqual(so1ReleaseIdentity(payload.release), so1ReleaseIdentity(release), 'SO1 release/financial identity differs')
   assert.deepEqual(payload.population, DASHBOARD_POPULATION, 'SO1 sales population differs')
   for (const field of ['source_sha256', 'protocol_sha256', 'verification_sha256'] as const) assert.match(payload[field], HASH)
   assert.equal(payload.candidate_status, 'conditional_diagnostic_not_model_or_objective_approval')
@@ -242,7 +250,7 @@ export async function readSo1Diagnostics(input: Record<string, unknown>, env: No
   const view=so1View(payload,hash,input)
   if(release.original_itemized){
     const financial=await readSo1Financial(payload,execute)
-    return {...enrichSo1Financial(view,payload,financial),
+    return {...enrichSo1Financial(view,payload,financial),release,
       source:{system_of_record:'databricks',table,version:0,source_reconciled:true,...controls,financial:financial.source}}
   }
   return { ...view, source: { system_of_record: 'databricks', table, version: 0, source_reconciled: true, ...controls } }

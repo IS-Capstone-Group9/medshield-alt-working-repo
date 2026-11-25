@@ -32,6 +32,8 @@ const breakdowns = {
     tradeoff: { selected_usable: false, options: [12, 24].flatMap(window_months => [50, 75, 90, 100].map(percentile => ({ window_months, percentile, next_month_php: 1e6 * percentile / 10,
       holdout: { coverage_pct: percentile - 20, mean_reserve_php: 5e6, mean_unused_php: 2e6, mean_shortfall_php: 1e6 } }))) },
   },
+  government_range: { development_coverage_pct: 77.8, test_coverage_pct: 78.8, usable: true, months_with_large_last24: 18,
+    next_month: '2026-10', next_month_low_php: 0, next_month_high_php: 6_000_000 },
   day20: { evaluation: { estimate: { cases: 33, wape_pct: 28.8, bias_pct: -2.3 }, reference: { wape_pct: 41.8, bias_pct: -24 } },
     recent: [{ period: '2026-09', month_to_day20_php: 19e6, estimate_php: 25e6, reference_mean6_php: 20e6, actual_php: 26e6 }] },
 }
@@ -114,25 +116,29 @@ test('Products shows survival and the product-group profile as a description, no
   await expect(page.locator('#dpProfile')).toContainText('Nothing here authorizes a purchase')
 })
 
-test('Forecast shows readiness as a trade-off with no recommended amount and fits a phone', async ({ page }) => {
+test('Forecast and Inventory keep the Government range and omit the reserve table on a phone', async ({ page }) => {
   await mountDashboardHarness(page, responses())
   await openPage(page, 'forecast')
   await page.setViewportSize({ width: 390, height: 844 })
+  // Readiness notes live in the Outlook "Routine & large orders" view (forecast-workspace.ts).
+  await page.locator('[data-forecast-outlook="routine"]').click()
   await reveal(page, 'dxReadiness')
   await expect(page.locator('#dxChance')).toHaveText('67%')
   await expect(page.locator('#dxDay20')).toHaveText('28.8% vs 41.8%')
-  await expect(page.locator('#dxReadiness')).toContainText('No rule is recommended')
-  await expect(page.locator('#dxTradeoff tbody tr')).toHaveCount(8)
-  await expect(page.locator('#dxTradeoff tbody tr').nth(3)).toContainText('Highest of last 12 months')
+  await expect(page.locator('#dxGovRange')).toHaveText('Up to ₱6,000,000')
+  await expect(page.locator('#dxTradeoff')).toHaveCount(0)
   await expect(page.locator('#dxDay20Table')).toBeHidden()
   // Tables sit in the card's closed Details disclosure (summary-first rule); the day-20 table has its own toggle inside it.
   await page.locator('#dxReadinessDetails > summary').press('Enter')
   await page.locator('#dxReadinessDetails details', { hasText: 'Day-20 estimate of the month' }).locator('> summary').press('Enter')
   await expect(page.locator('#dxDay20Table tbody tr')).toHaveCount(1)
-  const region = page.getByRole('region', { name: 'Readiness options and their past coverage', exact: true })
+  const region = page.getByRole('region', { name: 'Day-20 estimates', exact: true })
   await region.focus()
   await expect(region).toBeFocused()
   await fits(page)
+  await openPage(page, 'inventory')
+  await expect(page.locator('#psMoney')).toContainText('up to ₱6.0M in October 2026')
+  await expect(page.locator('#psReady')).toHaveCount(0)
 })
 
 test('a failed source shows the unavailable state with no values, then recovers on reopening', async ({ page }) => {

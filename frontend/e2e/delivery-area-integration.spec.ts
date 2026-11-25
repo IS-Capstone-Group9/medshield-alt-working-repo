@@ -13,7 +13,7 @@ for(const width of [1440,390])test(`current area STL API/table accessibility and
   if(width<=1024)await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="revenue"]').click()
   await page.locator('[data-sales-output-tab="so1"]').click()
-  await expect(page.locator('#deliveryAreaStatus')).toContainText('9 common observed months',{timeout:90000})
+  await expect(page.locator('#deliveryAreaStatus')).toContainText('9 months with sales records',{timeout:90000})
   const panel=page.locator('.delivery-area-review')
   await panel.locator('details').evaluateAll(nodes=>nodes.forEach(node=>(node as HTMLDetailsElement).open=true))
   await page.locator('#deliveryAreaStlLoad').click()

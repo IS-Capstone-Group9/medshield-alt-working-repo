@@ -29,6 +29,7 @@ export function installSalesScopeControl(root:HTMLElement,_listeners:ListenerRec
 
   // A sibling of the filters stays visible when those controls are collapsed.
   const context=document.createElement('div');context.id='salesScopeContext';context.className='financial-scope-context'
+  context.setAttribute('role','group')
   context.setAttribute('aria-label','Sales scope')
   const status=document.createElement('span');status.id='salesScopeContextStatus';status.setAttribute('role','status')
   context.append(status);filters.after(context)

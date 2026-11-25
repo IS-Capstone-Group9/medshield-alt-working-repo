@@ -16,31 +16,52 @@ const stock = {
   origin_period: '2026-09', class_year: 2025, lead_days: 14,
   families: [{ family: 'SYNTHETIC FAMILY', xyz_class: 'X', service_target: .95, monthly_demand_php: 1000, safety_stock_php: 200, order_up_to_php: 1200, months_of_cover: 1.2 }],
   totals: { families: 1, monthly_demand_php: 1000, safety_stock_php: 200, order_up_to_php: 1200 },
-  backtest: { first_origin: '2024-01', last_origin: '2025-12', family_months: 24, cycle_service: .95, fill_rate: .98, pooled_target: .95, by_class: {}, uniform_rule: null },
+  backtest: { first_origin: '2024-01', last_origin: '2025-12', family_months: 24, cycle_service: .95, fill_rate: .98, pooled_target: .95,
+    by_class: { X: { family_months: 24, cycle_service: .95, fill_rate: .98 }, Z: { family_months: 10, cycle_service: .45, fill_rate: null } }, uniform_rule: null },
   mapping: { sha256: 'a'.repeat(64) },
 }
 async function setup(page: Page, available = true) {
-  await mountDashboardHarness(page, available ? { '/api/sales/prescriptive-policy': stock } : {})
+  await mountDashboardHarness(page, {
+    '/api/sales/planning-shortlist': shortlist,
+    ...available && { '/api/sales/prescriptive-policy': stock },
+  })
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
+}
+
+async function openScenario(page: Page) {
+  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
+  const builder = page.locator('#planningScenarioBuilder')
+  if (await builder.getAttribute('open') === null) await builder.locator(':scope > summary').click()
 }
 
 for (const width of [1440, 824, 390]) test(`Planning shows one task with visible limits and fits at ${width}px`, async ({ page }, info) => {
   await setup(page)
   await page.setViewportSize({ width, height: 900 })
-  const estimates = page.getByRole('tab', { name: 'Stock estimates', exact: true })
-  const scenario = page.getByRole('tab', { name: 'Build a scenario', exact: true })
+  await expect(page.locator('#topbar-title')).toHaveText('Inventory Planning')
+  const estimates = page.getByRole('tab', { name: 'Stock review', exact: true })
+  const scenario = page.getByRole('tab', { name: 'Seasonal plan', exact: true })
   await expect(estimates).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#stockPolicy')).toBeVisible()
   await expect(page.locator('[data-planning]')).toBeHidden()
   await expect(page.locator('#page-inventory > .analytics-output-hub dd')).toHaveCount(0)
   await expect(page.locator('#page-inventory .analytics-reading-guide__limit')).toBeVisible()
   await expect(page.locator('#page-inventory .analytics-reading-guide__limit')).toContainText('pesos, not packs')
+  await expect(page.locator('#stockPolicyInsight')).toContainText('₱98 of every ₱100')
+  await page.getByRole('button', { name: /Hard to predict.*Coverage unavailable/ }).click()
+  await expect(page.locator('#stockPolicyInsight')).toContainText('coverage is unavailable')
+  expect(await page.locator('.planning-task-tabs button, .policy-pattern').evaluateAll(buttons =>
+    buttons.every(button => button.scrollHeight <= button.clientHeight + 1))).toBe(true)
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: info.outputPath(`stock-estimates-${width}.png`), fullPage: true, animations: 'disabled' })
   await estimates.focus()
   await estimates.press('ArrowRight')
+  const watchlist = page.getByRole('tab', { name: 'Medicine watchlist', exact: true })
+  await expect(watchlist).toBeFocused()
+  await watchlist.press('ArrowRight')
   await expect(scenario).toBeFocused()
   await expect(scenario).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('[data-planning]')).toBeHidden()
+  await page.locator('#planningScenarioBuilder > summary').click()
   await expect(page.locator('[data-planning]')).toBeVisible()
   await expect(page.locator('#stockPolicy')).toBeHidden()
   await expect(page.locator('#planTakeaway')).toBeVisible()
@@ -63,12 +84,12 @@ test('task changes retain entered assumptions, draft identity and complete polic
   await page.locator('#stockPolicyExport').click()
   const csv = await readFile((await (await event).path())!, 'utf8')
   expect(csv).toContain('SYNTHETIC FAMILY,X,0.95,1000.00,200.00,1200.00')
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await openScenario(page)
   await page.locator('[data-plan-field="demand"]').fill('25')
   await page.locator('#planBudget').fill('300')
   const before = await page.evaluate(() => (window as any).getPlanningRequest(true))
-  await page.getByRole('tab', { name: 'Stock estimates', exact: true }).click()
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await page.getByRole('tab', { name: 'Stock review', exact: true }).click()
+  await openScenario(page)
   expect(await page.evaluate(() => (window as any).getPlanningRequest(true))).toEqual(before)
   await expect(page.locator('#planAcknowledged')).not.toBeChecked()
   await expect(page.locator('#planExport')).toBeDisabled()
@@ -81,7 +102,7 @@ test('task changes retain entered assumptions, draft identity and complete polic
 
 test('advanced fields follow selected method and shared cap without deleting assumptions', async ({ page }) => {
   await setup(page)
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await openScenario(page)
   await page.locator('#planAllocationMethod').selectOption('weighted')
   await expect(page.locator('#planWeights')).toBeVisible()
   await expect(page.locator('[data-plan-weighted]')).toBeVisible()
@@ -111,18 +132,18 @@ test('source failure stays explicit and page shortcuts open the right task', asy
   const menu = page.locator('#page-inventory .analytics-output-hub__menu')
   await menu.locator('> summary').click()
   await menu.getByRole('button', { name: 'Review entered assumptions', exact: true }).click()
-  await expect(page.getByRole('tab', { name: 'Build a scenario', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', { name: 'Seasonal plan', exact: true })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#planAssumptions')).toBeVisible()
   await expect(page.locator('#planAssumptions')).toBeFocused()
   await menu.locator('> summary').click()
   await menu.getByRole('button', { name: 'Review stock estimates', exact: true }).click()
-  await expect(page.getByRole('tab', { name: 'Stock estimates', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', { name: 'Stock review', exact: true })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#stockPolicyStatus')).toContainText('unavailable')
 })
 
 test('real solver result survives task changes and an edited input clears it', async ({ page }) => {
   await setup(page)
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await openScenario(page)
   for (const [field, value] of Object.entries({ demand: '4', stock: '0', reserve: '0', pack: '2', pack_cost: '1', max_packs: '2' })) {
     await page.locator(`[data-plan-field="${field}"]`).fill(value)
   }
@@ -138,8 +159,8 @@ test('real solver result survives task changes and an edited input clears it', a
   await expect(page.locator('.plan-hero-grid')).toBeVisible()
   await expect(page.locator('#planExport')).toBeEnabled()
   const before = await page.locator('#planTakeaway').textContent()
-  await page.getByRole('tab', { name: 'Stock estimates', exact: true }).click()
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await page.getByRole('tab', { name: 'Stock review', exact: true }).click()
+  await openScenario(page)
   await expect(page.locator('#planTakeaway')).toHaveText(before!)
   await expect(page.locator('#planExport')).toBeEnabled()
   await page.locator('#planBudget').fill('50')
@@ -150,7 +171,7 @@ test('real solver result survives task changes and an edited input clears it', a
 
 test('a solved scenario can record one review and an edited scenario clears the receipt', async ({ page }) => {
   await setup(page)
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await openScenario(page)
   for (const [field, value] of Object.entries({ demand: '4', stock: '0', reserve: '0', pack: '2', pack_cost: '1', max_packs: '2' })) {
     await page.locator(`[data-plan-field="${field}"]`).fill(value)
   }
@@ -223,9 +244,12 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
     scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9], months_used: 10, mean_routine_php: 100000, extra_stock_php: { '20': 20000, '40': 40000, '60': 60000 } }],
     source: { payload_sha256: 'c'.repeat(64), dataset_id: 'synthetic-dataset' },
   }
-  await mountDashboardHarness(page, { '/api/sales/prescriptive-policy': enrichedStock, '/api/sales/surge-preparedness': surgeFixture })
+  await mountDashboardHarness(page, {
+    '/api/sales/planning-shortlist': shortlist,
+    '/api/sales/prescriptive-policy': enrichedStock,
+    '/api/sales/surge-preparedness': surgeFixture,
+  })
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
 
   await expect(page.locator('#stockPolicyHero .policy-cost-summary')).toContainText('₱429 at recorded trade price')
   await page.locator('#stockPolicyFamilyDetails > summary').click()
@@ -239,9 +263,11 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
   expect(csvText).toContain('order_up_to_cost_php')
   expect(csvText).toContain('429.24,71.54,0.3577,recorded_family_tp,confirmed_scope')
 
+  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
   await expect(page.locator('#surgePrepApplyScenario')).toBeEnabled()
   await page.locator('#surgePrepApplyScenario').click()
-  await expect(page.getByRole('tab', { name: 'Build a scenario', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', { name: 'Seasonal plan', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#planningScenarioBuilder')).toHaveAttribute('open', '')
   await expect(page.locator('[data-plan-field="demand"]')).toHaveValue('84')
   await expect(page.locator('[data-plan-field="pack"]')).toHaveValue('10')
   await expect(page.locator('[data-plan-field="pack_cost"]')).toHaveValue('855.00')

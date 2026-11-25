@@ -7,7 +7,6 @@ type Unusual = {period: string; flag: string; value_php: number; usual_php: numb
   top_families: {family: string; deviation: number; new: boolean}[]}
 type Survival = {families: number; year2_known: number; survival_y2_pct: number | null; survival_y3_pct: number | null
   value_retention_y2_pct: number | null; one_month_pct: number | null}
-type Option = {window_months: number; percentile: number; holdout: {coverage_pct: number; mean_reserve_php: number; mean_unused_php: number; mean_shortfall_php: number}; next_month_php: number}
 type Breakdowns = {
   source: {dataset_id: string; fact_version: number; total_php: number}
   margin: {coverage: {year: number; cost_coverage_pct: number}[]; headline: {from: number; to: number; margin0_pct: number; margin1_pct: number
@@ -21,8 +20,7 @@ type Breakdowns = {
     size: {p50: number; p90: number; max: number; month_p10: number; month_p50: number; month_p90: number}
     calendar_timing_registered: {p_value: number}
     chance: {next_month_pct: number; usable: boolean; holdout: {brier: number; mean_predicted_pct: number; observed_pct: number}}
-    range: {development_coverage_pct: number; holdout_coverage_pct: number; misses_above: number; next_month_low_php: number; next_month_high_php: number}
-    tradeoff: {options: Option[]; selected_usable: boolean}}
+    range: {development_coverage_pct: number; holdout_coverage_pct: number; misses_above: number; next_month_low_php: number; next_month_high_php: number}}
   activity?: {year: number; months: number; pesos_php: number; receipts: number; pesos_per_receipt_php: number | null; lines_per_receipt: number | null
     large_orders: number; large_share_pct: number | null; products: number}[] | null
   government_range?: {development_coverage_pct: number | null; test_coverage_pct: number | null; usable: boolean; months_with_large_last24: number
@@ -116,9 +114,6 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     <p id="dxReadinessNote"></p>
     <p id="dxGovRangeNote"></p>
     <details><summary>Large orders by year</summary>${scroll('dxLargeYears', 'Large orders by year')}</details>
-    <h3>How much to be ready for: choose a risk level</h3>
-    <p>Each row is a rule based on past months, checked on January 2024 onward. Higher coverage leaves more unused on average. No rule is recommended: the rule picked in advance covered 69.7% of months, just under its 70% bar.</p>
-    ${scroll('dxTradeoff', 'Readiness options and their past coverage')}
     <details><summary>Day-20 estimate of the month's total, last 12 months</summary>
       <p>By the 20th, sales so far and the usual share delivered by that day give an estimate of the month's total. It needs sales entered within days of delivery.</p>
       ${scroll('dxDay20Table', 'Day-20 estimates')}</details>${LIMIT}`)
@@ -192,9 +187,6 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
     q('dxReadinessNote')!.textContent = `Both history-based estimates passed their checks narrowly and run low as large orders grow (chance: predicted ${pct(L.chance.holdout.mean_predicted_pct, 0)} vs ${pct(L.chance.holdout.observed_pct, 0)} observed; range: ${L.range.misses_above} misses, all above). One order is typically ${peso(L.size.p50)}; 1 in 10 is above ${peso(L.size.p90)}. Calendar month does not help: the registered test gave p = ${L.calendar_timing_registered.p_value}.`
     table(q('dxLargeYears') as HTMLTableElement, [['Year', false], ['Months with a large order', true], ['Large orders', true], ['Value', true], ['Share of sales', true]],
       L.by_year.map(y => [String(y.year), `${y.months_with_large} of ${y.months_recorded}`, String(y.documents), peso(y.large_php), pct(y.share_pct, 0)]))
-    table(q('dxTradeoff') as HTMLTableElement, [['Be ready for', false], ['Months covered', true], ['Average amount', true], ['Average unused', true], ['Average shortfall', true], ['Amount for next month', true]],
-      L.tradeoff.options.map(o => [`${o.percentile === 100 ? 'Highest' : o.percentile === 50 ? 'Median' : o.percentile + 'th percentile'} of last ${o.window_months} months`,
-        pct(o.holdout.coverage_pct, 0), peso(o.holdout.mean_reserve_php), peso(o.holdout.mean_unused_php), peso(o.holdout.mean_shortfall_php), peso(o.next_month_php)]))
     table(q('dxDay20Table') as HTMLTableElement, [['Month', false], ['Sales to day 20', true], ['Day-20 estimate', true], ['6-month mean', true], ['Actual', true]],
       d.day20.recent.slice().reverse().map(r => [r.period, peso(r.month_to_day20_php), peso(r.estimate_php), peso(r.reference_mean6_php), peso(r.actual_php)]))
     q('dxReadinessStatus')!.textContent = stamp(d)

@@ -24,6 +24,7 @@ async function setup(page: Page) {
 }
 
 const task = (page: Page, name: string) => page.getByRole('tab', { name, exact: true })
+const outlook = (page: Page, name: string) => page.getByRole('group', { name: 'Outlook views' }).getByRole('button', { name, exact: true })
 async function download(page: Page, selector: string) {
   const pending = page.waitForEvent('download')
   await page.locator(selector).click()
@@ -34,7 +35,9 @@ for (const width of [1440, 824, 390]) test(`Forecast tasks retain visible limits
   await setup(page)
   await page.setViewportSize({ width, height: 900 })
   await expect(task(page, 'Outlook')).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('#forecastOutlook')).toBeVisible()
+  await expect(outlook(page, 'Quarterly outlook')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('#qrRange')).toBeVisible()
+  await expect(page.locator('#forecastOutlook')).toBeHidden()
   await expect(page.locator('#forecastAccuracy')).toBeHidden()
   await expect(page.locator('#forecastResearchPanel')).toBeHidden()
   await expect(page.locator('#page-forecast > .analytics-output-hub dd')).toHaveCount(0)
@@ -70,23 +73,30 @@ for (const width of [1440, 824, 390]) test(`Forecast tasks retain visible limits
   await expect(task(page, 'Research')).toBeFocused()
 })
 
-test('task switches retain model, window, chart and full evidence CSV without requesting new evidence', async ({ page }) => {
+test('task switches keep the reference estimates and historical comparisons without requesting new evidence', async ({ page }) => {
   await setup(page)
-  await page.selectOption('#forecastModel', 'seasonal_naive')
+  await outlook(page, 'Monthly estimates').click()
+  await expect(page.getByRole('combobox', { name: 'Model', exact: true })).toHaveCount(0)
+  await expect(page.locator('#forecastMonthlyMethod')).toHaveText('Uses the average of the latest six calendar months.')
   await page.selectOption('#forecastHorizon', '6')
   const expected = await download(page, '#forecastExport')
+  expect(expected).toContain('"recent_mean_6","fixed_origin_multi_step"')
+  expect(expected).not.toContain('"seasonal_naive"')
   await page.evaluate(() => { (window as any).taskChart = (window as any).Chart.getChart(document.getElementById('forecastChart')) })
   const requests: string[] = []
   page.on('request', request => { if (request.url().includes('fixture.gateway')) requests.push(request.url()) })
-  await task(page, 'Past accuracy').click()
+  await page.locator('#forecastOutlook').getByRole('button', {name: 'See past accuracy'}).click()
   await expect(page.locator('#forecastMetrics')).toBeVisible()
+  await page.getByText('Compare historical models', { exact: true }).click()
+  await expect(page.locator('#forecastBenchmarkTable tbody tr')).toHaveCount(4)
+  await expect(page.locator('#forecastBenchmarkTable')).toContainText('Seasonal naive')
   expect(await download(page, '#forecastExport')).toBe(expected)
   await task(page, 'Research').click()
   await page.locator('#forecastResearchDetails > details:has(.unit-research) > summary').press('Enter')
   await expect(page.locator('.unit-research')).toBeVisible()
   await expect(page.locator('.unit-research')).toContainText(/independent|Fixed/i)
   await task(page, 'Outlook').click()
-  await expect(page.locator('#forecastModel')).toHaveValue('seasonal_naive')
+  await expect(page.locator('#forecastMonthlyMethod')).toBeVisible()
   await expect(page.locator('#forecastHorizon')).toHaveValue('6')
   await expect.poll(() => page.locator('#forecastChart').evaluate(canvas => canvas.getBoundingClientRect().width)).toBeGreaterThan(0)
   expect(await page.evaluate(() => (window as any).taskChart === (window as any).Chart.getChart(document.getElementById('forecastChart')))).toBe(true)
@@ -96,13 +106,29 @@ test('task switches retain model, window, chart and full evidence CSV without re
   await expect(page.locator('.unit-research')).toBeVisible()
 })
 
+test('benchmark-only evidence stays historical when the reference is unavailable', async ({ page }) => {
+  await setup(page)
+  await outlook(page, 'Monthly estimates').click()
+  const benchmarkOnly = structuredClone(evidence)
+  delete benchmarkOnly.views['3'].models.recent_mean_6
+  await page.evaluate(data => (window as any).setForecastValidationData(data), benchmarkOnly)
+  await expect(page.locator('#forecastAvailability')).toHaveText('No eligible model evidence for this scope.')
+  await expect(page.locator('#forecastMonthlyMetrics')).toBeHidden()
+  await expect(page.locator('#forecastEstimateTable')).toBeEmpty()
+  await expect(page.locator('#forecastExport')).toBeDisabled()
+  await task(page, 'Past accuracy').click()
+  await page.getByText('Compare historical models', { exact: true }).click()
+  await expect(page.locator('#forecastBenchmarkTable tbody tr')).toHaveCount(3)
+})
+
 test('menu links select the matching task and summary includes only its displayed finding', async ({ page }) => {
   await setup(page)
+  await outlook(page, 'Monthly estimates').click()
   const hub = page.locator('[data-analytics-tab="forecast"]')
   const summary = () => download(page, '[data-analytics-tab="forecast"] [data-analytics-summary]')
   await hub.locator('.analytics-output-hub__menu > summary').click()
-  const outlook = JSON.parse(await summary())
-  expect(outlook.displayed_readouts.map((r: { text: string }) => r.text)).toEqual([await page.locator('#forecastUseSummary').textContent()])
+  const outlookResult = JSON.parse(await summary())
+  expect(outlookResult.displayed_readouts.map((r: { text: string }) => r.text)).toEqual([await page.locator('#forecastUseSummary').textContent()])
   await task(page, 'Research').click()
   await hub.locator('.analytics-output-hub__menu > summary').click()
   await expect(hub.locator('[data-analytics-native-output="#forecastExport"]')).toBeDisabled()
@@ -118,12 +144,14 @@ test('menu links select the matching task and summary includes only its displaye
   await expect(page.locator('#forecastCalendar')).toBeFocused()
   await hub.locator('.analytics-output-hub__menu > summary').click()
   await hub.getByRole('button', { name: 'Review large-order readiness', exact: true }).click()
+  await expect(outlook(page, 'Routine & large orders')).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('#dxReadinessContext')).toHaveAttribute('open', '')
   await expect(page.locator('#dxReadinessContext > summary')).toBeFocused()
 })
 
 test('a scope refresh clears hidden accuracy and outlook values through failure and recovery', async ({ page }) => {
   await setup(page)
+  await outlook(page, 'Monthly estimates').click()
   const previous = await page.locator('#kpiForecastMae').textContent()
   let release!: () => void
   const held = new Promise<void>(resolve => { release = resolve })

@@ -10,8 +10,13 @@ export function installDashboardHelp(root: HTMLElement, listeners: ListenerRecor
   dialog.setAttribute('role', 'dialog')
   dialog.setAttribute('aria-modal', 'true')
   dialog.setAttribute('aria-labelledby', title.id)
+  const controls = window as unknown as { closeNavigation: () => void; closeHelpModal: () => void }
   let opener: HTMLElement | null = null
-  const restoreFocus = () => { if (opener?.isConnected) opener.focus() }
+  const restoreFocus = () => {
+    if (!opener?.isConnected) return
+    const target = opener.closest('[inert]') ? root.querySelector<HTMLElement>('.nav-toggle') : opener
+    target?.focus()
+  }
   const focusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(
     'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])',
   )).filter(element => element.getClientRects().length > 0)
@@ -20,6 +25,7 @@ export function installDashboardHelp(root: HTMLElement, listeners: ListenerRecor
     const trigger = event.target.closest<HTMLElement>('[aria-label="Open help"]')
     if (trigger) {
       opener = trigger
+      controls.closeNavigation()
       focusable()[0]?.focus()
     } else if (event.target === backdrop || event.target.closest('#helpGuidanceModal button')) {
       restoreFocus()
@@ -29,18 +35,21 @@ export function installDashboardHelp(root: HTMLElement, listeners: ListenerRecor
     if (backdrop.style.display === 'none') return
     if (event.key === 'Escape') {
       event.preventDefault()
-      ;(window as unknown as {closeHelpModal: () => void}).closeHelpModal()
+      controls.closeHelpModal()
       restoreFocus()
     } else if (event.key === 'Tab') {
-      const controls = focusable(), first = controls[0], last = controls.at(-1)
+      const focusTargets = focusable()
+      const first = focusTargets[0], last = focusTargets.at(-1)
       if (!first || !last) return
-      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+      const active = document.activeElement
+      const wraps = event.shiftKey ? active === first : active === last
+      if (!dialog.contains(active) || wraps) {
         event.preventDefault()
         ;(event.shiftKey ? last : first).focus()
       }
     }
   }
   root.addEventListener('click', click)
-  root.addEventListener('keydown', keydown)
-  listeners.push({target: root, type: 'click', listener: click}, {target: root, type: 'keydown', listener: keydown as EventListener})
+  document.addEventListener('keydown', keydown)
+  listeners.push({target: root, type: 'click', listener: click}, {target: document, type: 'keydown', listener: keydown as EventListener})
 }

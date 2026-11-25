@@ -16,6 +16,7 @@ const feeds = {
 async function openForecast(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="forecast"]').first().click()
+  await page.getByRole('button', { name: 'Routine & large orders', exact: true }).click()
 }
 
 test('Forecast dates the estimate and shows historical error as a score', async ({ page }) => {
@@ -32,6 +33,8 @@ test('Forecast dates the estimate and shows historical error as a score', async 
   await expect(page.locator('#fgChanceScope')).toHaveText('Last 12 recorded months')
   await expect(page.locator('#fgRange')).toHaveText('₱0–₱6.60M')
   await expect(page.locator('#fgRangeScope')).toHaveText('March 2026 · Sales through February 2026')
+  await expect(page.locator('#fgChart')).toHaveAccessibleName(/by quarter/)
+  await page.locator('#fgGroup').selectOption('month')
   await expect(page.getByRole('img', { name: /candidate routine estimate for March 2026/ })).toBeVisible()
   await expect(page.locator('#fgTable')).toBeHidden()
   await page.locator('#fgGlanceDetails > summary').click()
@@ -58,7 +61,7 @@ test('mismatched releases and cutoffs cannot relabel the routine estimate', asyn
   await expect(page.locator('#fgChance')).toHaveText('–')
   await expect(page.locator('#fgRange')).toHaveText('–')
   await expect(page.locator('#fgFinding')).toContainText('March 2026 estimate')
-  await expect(page.locator('#fgChart')).toHaveAccessibleName(/estimate for March 2026/)
+  await expect(page.locator('#fgChart')).toHaveAccessibleName(/by quarter/)
 })
 
 test('a missing source leaves only its number unavailable, and the card fits a phone', async ({ page }) => {

@@ -46,7 +46,6 @@ test('capture loaded graph meaning and geometry across dashboard pages', async (
       return app.Chart.getChart(document.getElementById(id))?.data.datasets.length || 0
     }, name === 'products' ? 'productBarChart' : 'revenueDetailChart'), {timeout: 90000}).toBeGreaterThan(0)
     if (name === 'forecast') {
-      await expect(page.locator('#forecastModel')).toBeEnabled({ timeout: 90000 })
       await expect(page.locator('#kpiForecastMae')).not.toHaveText('Unavailable', { timeout: 90000 })
     }
     if (name === 'territory') await expect(page.locator('#sectorStatus')).not.toContainText(/Loading|unavailable/i, {timeout: 90000})

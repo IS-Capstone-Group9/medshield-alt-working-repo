@@ -4,6 +4,7 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 test('Forecast scope labels fit at desktop, tablet and narrow widths', async ({ page }) => {
   await mountDashboardHarness(page)
   await page.locator('[data-dashboard-page="forecast"]').click()
+  await page.getByRole('button', { name: 'Monthly estimates', exact: true }).click()
   await expect(page.locator('.forecast-controls')).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
   for (const width of [1440, 1280, 1024, 824, 540, 390, 320]) {
@@ -19,7 +20,7 @@ test('Forecast scope labels fit at desktop, tablet and narrow widths', async ({ 
           return { id: select.id, room, needed: Math.max(...Array.from(select.options, option => measure.measureText(option.text).width)) }
         })
       })
-      expect(fit.length).toBe(4)
+      expect(fit.length).toBe(3)
       for (const control of fit) expect(control.needed, `${control.id} label fits at ${width}px`).toBeLessThanOrEqual(control.room + 1)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
     }).toPass({ timeout: 5000, intervals: [100] })

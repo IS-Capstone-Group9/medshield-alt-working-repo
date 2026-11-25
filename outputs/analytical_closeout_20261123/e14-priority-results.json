@@ -1,0 +1,88 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "../outputs/analytical_closeout_20261123/playwright.closeout.config.cjs",
+      "--output",
+      "../outputs/analytical_closeout_20261123/e14-priority-artifacts",
+      "--workers=2",
+      "--grep",
+      "outage hides analytics|decision 035 segment"
+    ],
+    "configFile": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\analytical_closeout_20261123\\playwright.closeout.config.cjs",
+    "rootDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/outputs/analytical_closeout_20261123/e14-priority-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: ENOENT: no such file or directory, open 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\current_integration_20261105\\final\\source-tournament.json'",
+      "stack": "Error: ENOENT: no such file or directory, open 'C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\current_integration_20261105\\final\\source-tournament.json'\n    at C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\e2e\\tournament-opening.spec.ts:9:32",
+      "location": {
+        "file": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\e2e\\tournament-opening.spec.ts",
+        "column": 32,
+        "line": 9
+      },
+      "snippet": "\u001b[90m   at \u001b[39mtournament-opening.spec.ts:9\n\n   7 |\n   8 | // Saved gateway capture replay. These tests do not establish a new live Gold read.\n>  9 | const captured = JSON.parse(fs.readFileSync(path.resolve('../outputs/current_integration_20261105/final/source-tournament.json'), 'utf8')) as TournamentResearch\n     |                                ^\n  10 | const compiled = ts.transpileModule(fs.readFileSync(path.resolve('services/api/tournament-research.ts'), 'utf8'), {\n  11 |   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },\n  12 | }).outputText"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-11-23T16:01:04.499Z",
+    "duration": 10096.672,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

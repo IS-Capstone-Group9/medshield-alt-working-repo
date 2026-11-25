@@ -5,13 +5,33 @@ export function installPlanningWorkspace(root: HTMLElement) {
   installations.get(root)?.()
   const page = root.querySelector<HTMLElement>('#page-inventory')
   const stock = page?.querySelector<HTMLElement>('#stockPolicy')
+  const watchlist = page?.querySelector<HTMLElement>('#medicineWatchlist')
+  const seasonal = page?.querySelector<HTMLElement>('#surgePrep')
   const scenario = page?.querySelector<HTMLElement>('[data-planning]')
-  if (!page || !stock || !scenario) return () => {}
+  const growth = page?.querySelector<HTMLElement>('#growthScenario')
+  if (!page || !stock || !watchlist || !seasonal || !scenario) return () => {}
   let disposed = false
 
-  const panels = [stock, scenario]
-  const previous = panels.map(panel => ({ id: panel.id, role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), hidden: panel.hidden }))
-  scenario.id = 'planningScenarioPanel'
+  const seasonalTask = document.createElement('div')
+  seasonalTask.id = 'planningSeasonalPanel'
+  const builder = document.createElement('details')
+  builder.id = 'planningScenarioBuilder'
+  builder.className = 'planning-builder chart-card'
+  const builderTitle = document.createElement('summary')
+  builderTitle.textContent = 'Build a scenario'
+  const scenarioPosition = document.createComment('scenario position')
+  scenario.before(scenarioPosition)
+  builder.append(builderTitle, scenario)
+  seasonal.before(seasonalTask)
+  seasonalTask.append(seasonal, builder)
+
+  const panels = [stock, watchlist, seasonalTask]
+  const labels = ['Stock review', 'Medicine watchlist', 'Seasonal plan']
+  if (growth) {
+    panels.push(growth)
+    labels.push('Growth scenario')
+  }
+  const previous = panels.map(panel => ({ role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), tabIndex: panel.getAttribute('tabindex'), hidden: panel.hidden }))
   const tabs = document.createElement('div')
   tabs.className = 'planning-task-tabs'
   tabs.setAttribute('role', 'tablist')
@@ -22,9 +42,10 @@ export function installPlanningWorkspace(root: HTMLElement) {
     button.id = 'planningTask-' + index
     button.setAttribute('role', 'tab')
     button.setAttribute('aria-controls', panel.id)
-    button.textContent = index === 0 ? 'Stock estimates' : 'Build a scenario'
+    button.textContent = labels[index]
     panel.setAttribute('role', 'tabpanel')
     panel.setAttribute('aria-labelledby', button.id)
+    panel.tabIndex = 0
     tabs.append(button)
     return button
   })
@@ -46,7 +67,8 @@ export function installPlanningWorkspace(root: HTMLElement) {
     const index = buttons.indexOf(event.target as HTMLButtonElement)
     if (index < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
     event.preventDefault()
-    select(event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index, true)
+    const step = event.key === 'ArrowRight' ? 1 : -1
+    select(event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + step + buttons.length) % buttons.length, true)
   }
   tabs.addEventListener('click', click)
   tabs.addEventListener('keydown', keydown)
@@ -92,13 +114,14 @@ export function installPlanningWorkspace(root: HTMLElement) {
     if (repeatedExample) repeatedExample.hidden = resetWasHidden
     for (const element of [weights, metrics, ...scenario.querySelectorAll<HTMLElement>('[data-plan-weighted], [data-plan-shared-unit]')]) if (element) element.hidden = false
     panels.forEach((panel, i) => {
-      panel.id = previous[i].id
       panel.hidden = previous[i].hidden
-      for (const [name, value] of [['role', previous[i].role], ['aria-labelledby', previous[i].label]]) {
+      for (const [name, value] of [['role', previous[i].role], ['aria-labelledby', previous[i].label], ['tabindex', previous[i].tabIndex]]) {
         if (value === null) panel.removeAttribute(name!)
         else panel.setAttribute(name!, value!)
       }
     })
+    scenarioPosition.replaceWith(scenario)
+    seasonalTask.replaceWith(seasonal)
     if (installations.get(root) === dispose) installations.delete(root)
   }
   installations.set(root, dispose)

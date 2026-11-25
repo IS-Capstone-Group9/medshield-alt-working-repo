@@ -1,5 +1,6 @@
-import Chart from 'chart.js/auto'
+import Chart, {type Plugin} from 'chart.js/auto'
 import {getJson} from './api-client'
+import {monthLabel} from './panel-kit'
 
 type TestQuarter = {quarter: string; actual: number; forecast: number; low: number; high: number; covered: boolean}
 type Series = {test_quarters: TestQuarter[]; coverage_pct: number; covered: number; wape_pct: number; mean_width_pct: number
@@ -19,45 +20,76 @@ const STYLE = `.qr-panel .qr-metrics{display:grid;grid-template-columns:repeat(a
 export function installQuarterlyRangePanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-forecast')
   if (!page) return () => {}
-  const panel = document.createElement('section'); panel.className = 'chart-card qr-panel'; panel.id = 'qrRange'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Quarterly sales range</h2>
+  const panel = document.createElement('section'); panel.className = 'qr-panel'; panel.id = 'qrRange'; panel.setAttribute('data-runtime-panel', '')
+  panel.innerHTML = `<style>${STYLE}</style><div class="chart-card forecast-lead-card">
+    <div class="forecast-heading"><h2 class="chart-title">Quarterly sales outlook</h2><span id="qrPeriod"></span><span id="qrCandidate" class="forecast-candidate" hidden>Unpublished candidate</span></div>
     <p id="qrStatus" role="status">Open Forecast to load the quarterly range.</p>
-    <div id="qrResult" hidden>
-    <dl class="qr-metrics"><div><dt id="qrTotalLabel">All sales, next quarter</dt><dd id="qrTotal">–</dd></div>
-      <div><dt id="qrRoutineLabel">Routine sales (no large orders), next quarter</dt><dd id="qrRoutine">–</dd></div>
-      <div><dt>Past quarters inside the range</dt><dd id="qrCoverage">–</dd></div>
-      <div><dt>Monthly reference (six-month average, routine)</dt><dd id="qrMonthly">–</dd></div></dl>
-    <div class="qr-controls" data-summary-keep><label for="qrSeries">Show</label><select id="qrSeries"><option value="total">All sales</option><option value="routine">Routine sales</option></select></div>
-    <div style="position:relative;height:280px"><canvas id="qrChart" role="img" aria-label="Quarterly sales against the forecast range, 2024 to next quarter"></canvas></div>
-    <details class="chart-method"><summary>Quarterly values and method</summary>
+    <dl id="qrMetrics" class="qr-metrics forecast-metrics" hidden><div><dt id="qrTotalLabel">All sales</dt><dd id="qrTotal">–</dd></div>
+      <div><dt id="qrRoutineLabel">Routine sales</dt><dd id="qrRoutine">–</dd></div>
+      <div><dt>Past quarters in range</dt><dd id="qrCoverage">–</dd></div></dl>
+    </div><div id="qrResult" hidden>
+    <div class="chart-card forecast-chart-card">
+    <div class="forecast-heading forecast-heading-between"><h3 class="chart-title">Sales by quarter</h3><div class="qr-controls"><label for="qrSeries">Show</label><select id="qrSeries"><option value="total">All sales</option><option value="routine">Routine sales</option></select></div></div>
+    <div class="forecast-plot"><canvas id="qrChart" role="img" aria-label="Recorded quarterly sales and the candidate planning range"></canvas></div>
+    <div class="forecast-chart-key"><span><i class="forecast-key-bar" aria-hidden="true"></i>Recorded sales</span><span><i class="forecast-key-range" aria-hidden="true">↕</i>80% planning range</span><span><i class="forecast-key-estimate" aria-hidden="true">◆</i>Candidate estimate</span></div>
+    <div class="forecast-card-footer"><span>For revenue planning only</span><details class="chart-method"><summary>Quarterly values &amp; method</summary>
     <div class="qr-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Quarterly forecast, range and actual sales"><table id="qrTable" class="product-table"></table></div>
-    <p class="chart-subtitle" id="qrNote"></p></details></div>`
+    <p class="chart-subtitle" id="qrNote"></p></details></div></div></div>
+    <div class="forecast-quarter-followups"><div class="chart-card forecast-routine-reference" id="qrReference" hidden><h3 class="chart-title">Monthly routine sales reference</h3><strong id="qrMonthly">–</strong><p>Six-month average, excluding large orders</p></div></div>`
   const lead = page.querySelector(':scope > .analytics-output-hub')
   if (lead) lead.after(panel); else page.prepend(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
-  const controller = new AbortController(); let disposed = false, chart: Chart | null = null, data: QuarterlyRange | null = null
+  type QuarterChart = Chart<'bar' | 'line', (number | null)[], string>
+  const controller = new AbortController(); let disposed = false, chart: QuarterChart | null = null, data: QuarterlyRange | null = null
 
   const drawChart = () => {
     if (!data) return
-    const s = data[q<HTMLSelectElement>('qrSeries').value === 'routine' ? 'routine' : 'total']
-    const rows = [...s.test_quarters.map(t => ({label: t.quarter, low: t.low, high: t.high, forecast: t.forecast, actual: t.actual as number | null})),
-      {label: s.next.quarter, low: s.next.low_php, high: s.next.high_php, forecast: s.next.point_php, actual: null}]
+    const routine = q<HTMLSelectElement>('qrSeries').value === 'routine'
+    const s = routine ? data.routine : data.total
+    const recent = s.test_quarters.slice(-4)
+    const labels = [...recent.map(t => quarterName(t.quarter)), [quarterName(s.next.quarter), 'Candidate']]
+    const low = s.next.low_php / 1e6, high = s.next.high_php / 1e6, point = s.next.point_php / 1e6
+    const estimate = (value: number) => [...recent.map(() => null), value]
+    const range: Plugin<'bar' | 'line'> = {
+      id: 'quarterCandidateRange',
+      beforeDatasetsDraw({ctx, chartArea: area, scales: {x, y}}) {
+        const center = x.getPixelForValue(recent.length)
+        const boundary = recent.length ? (x.getPixelForValue(recent.length - 1) + center) / 2 : area.left
+        ctx.save()
+        ctx.fillStyle = 'rgba(18, 109, 161, 0.08)'
+        ctx.fillRect(boundary, area.top, area.right - boundary, area.bottom - area.top)
+        ctx.strokeStyle = '#50718c'
+        ctx.setLineDash([4, 4])
+        ctx.beginPath(); ctx.moveTo(boundary, area.top); ctx.lineTo(boundary, area.bottom); ctx.stroke()
+        ctx.setLineDash([])
+        ctx.strokeStyle = '#1d6ca4'; ctx.lineWidth = 2
+        const top = y.getPixelForValue(high), bottom = y.getPixelForValue(low)
+        ctx.beginPath(); ctx.moveTo(center, top); ctx.lineTo(center, bottom)
+        for (const cap of [top, bottom]) { ctx.moveTo(center - 7, cap); ctx.lineTo(center + 7, cap) }
+        ctx.stroke(); ctx.restore()
+      },
+    }
+    const oldest = s.test_quarters[0], last = s.test_quarters.at(-1)
+    q('qrCoverage').replaceChildren(`${s.covered} of ${s.test_quarters.length}`,
+      Object.assign(document.createElement('small'), {textContent: oldest && last ? `${quarterName(oldest.quarter)} – ${quarterName(last.quarter)} · ${routine ? 'Routine sales' : 'All sales'}` : 'No scored quarters'}))
+    q('qrChart').setAttribute('aria-label', `${routine ? 'Routine' : 'All'} sales by quarter, ${quarterName(s.next.quarter)} candidate ${m(s.next.point_php)}, 80% range ${m(s.next.low_php)} to ${m(s.next.high_php)}`)
     chart?.destroy()
-    chart = new Chart(q<HTMLCanvasElement>('qrChart'), {type: 'line', data: {labels: rows.map(r => quarterName(r.label)), datasets: [
-      {label: '80% range', data: rows.map(r => r.high / 1e6), borderColor: 'rgba(79,124,172,0.4)', backgroundColor: 'rgba(79,124,172,0.18)', fill: '+1', pointRadius: 0, borderWidth: 1},
-      {label: '80% range (lower)', data: rows.map(r => r.low / 1e6), borderColor: 'rgba(79,124,172,0.4)', pointRadius: 0, borderWidth: 1, fill: false},
-      {label: 'Candidate estimate', data: rows.map(r => r.forecast / 1e6), borderColor: '#4F7CAC', borderDash: [5, 4], pointRadius: 2, fill: false},
-      {label: 'Recorded sales', data: rows.map(r => r.actual === null ? null : r.actual / 1e6), borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', showLine: false, pointRadius: 4, fill: false}]},
+    chart = new Chart<'bar' | 'line', (number | null)[], string>(q<HTMLCanvasElement>('qrChart'), {type: 'bar', plugins: [range], data: {labels: labels.map(label => Array.isArray(label) ? label.join(' · ') : label), datasets: [
+      {type: 'bar', label: 'Recorded sales', data: [...recent.map(t => t.actual / 1e6), null], backgroundColor: '#183b5b', borderRadius: 3, maxBarThickness: 104},
+      {type: 'line', label: 'Candidate estimate', data: estimate(point), showLine: false, pointStyle: 'rectRot', pointRadius: 6, pointHoverRadius: 8, backgroundColor: '#1d6ca4', borderColor: '#1d6ca4'}]},
       options: {responsive: true, maintainAspectRatio: false, animation: false,
-        plugins: {legend: {position: 'bottom', labels: {filter: item => item.text !== '80% range (lower)'}}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ₱${Number(c.raw).toFixed(1)}M`}}},
-        scales: {y: {ticks: {callback: v => '₱' + v + 'M'}}}}})
+        plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => c.dataset.type === 'line' ? [`Candidate estimate: ${m(s.next.point_php)}`, `80% range: ${m(s.next.low_php)}–${m(s.next.high_php)}`] : `Recorded sales: ${m(Number(c.raw) * 1e6)}`}}},
+        scales: {x: {title: {display: true, text: 'Quarter'}, ticks: {maxRotation: 0, callback: value => {
+          const label = labels[Number(value)]
+          return (Array.isArray(label) ? label : [label]).map(text => text.replace(/(20)(\d{2})$/, '’$2'))
+        }}, grid: {display: false}}, y: {beginAtZero: true, suggestedMax: high, suggestedMin: low, ticks: {callback: v => '₱' + v + 'M'}}}}})
   }
   const render = (d: QuarterlyRange) => {
     data = d; const t = d.total, r = d.routine, next = quarterName(t.next.quarter)
-    q('qrTotalLabel').textContent = `All sales, ${next}`; q('qrRoutineLabel').textContent = `Routine sales (no large orders), ${next}`
-    q('qrTotal').innerHTML = ''; q('qrTotal').append(`${m(t.next.low_php)}–${m(t.next.high_php)}`, Object.assign(document.createElement('small'), {textContent: `forecast ${m(t.next.point_php)}`}))
-    q('qrRoutine').innerHTML = ''; q('qrRoutine').append(`${m(r.next.low_php)}–${m(r.next.high_php)}`, Object.assign(document.createElement('small'), {textContent: `forecast ${m(r.next.point_php)}`}))
-    q('qrCoverage').innerHTML = ''; q('qrCoverage').append(`${t.covered} of ${t.test_quarters.length}`, Object.assign(document.createElement('small'), {textContent: `target 70–90%; routine ${r.covered} of ${r.test_quarters.length}`}))
+    q('qrPeriod').textContent = next
+    q('qrCandidate').hidden = false
+    q('qrTotal').replaceChildren(`${m(t.next.low_php)}–${m(t.next.high_php)}`, Object.assign(document.createElement('small'), {textContent: `Estimate ${m(t.next.point_php)}`}))
+    q('qrRoutine').replaceChildren(`${m(r.next.low_php)}–${m(r.next.high_php)}`, Object.assign(document.createElement('small'), {textContent: `Excludes large orders · Estimate ${m(r.next.point_php)}`}))
     q('qrMonthly').textContent = m(r.monthly_reference_php)
     const tb = q<HTMLTableElement>('qrTable'); tb.replaceChildren()
     const cols = ['Quarter', 'All sales: forecast', 'All sales: 80% range', 'All sales: actual', 'Routine: forecast', 'Routine: 80% range', 'Routine: actual']
@@ -68,9 +100,11 @@ export function installQuarterlyRangePanel(root: HTMLElement) {
     const nx = body.insertRow(); [`${next} (next)`, peso.format(t.next.point_php), `${peso.format(t.next.low_php)}–${peso.format(t.next.high_php)}`, 'Unavailable', peso.format(r.next.point_php), `${peso.format(r.next.low_php)}–${peso.format(r.next.high_php)}`, 'Unavailable']
       .forEach((v, i) => { const td = nx.insertCell(); td.textContent = v; td.classList.toggle('num', i > 0) })
     q('qrResult').hidden = false
+    q('qrMetrics').hidden = false
+    q('qrReference').hidden = false
     drawChart()
     q('qrNote').textContent = `${d.notes.method} ${d.notes.evidence} ${d.notes.limits}`
-    q('qrStatus').textContent = `Candidate 80% range · Recorded sales through ${d.latest_period}`
+    q('qrStatus').textContent = `Recorded sales through ${monthLabel(d.latest_period)}`
   }
   q<HTMLSelectElement>('qrSeries').addEventListener('change', drawChart)
   const load = () => {

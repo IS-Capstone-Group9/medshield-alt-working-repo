@@ -98,7 +98,7 @@ test('live tabs and analytical charts fit desktop, tablet and mobile', async ({p
       if (name==='products') await expect(page.locator(width <= 560 ? '#productRankingList' : '#productBarChart')).toBeVisible()
       if (name==='territory') await expect(page.locator('#sectorBuyerChart')).toBeVisible()
       if (name==='revenue') {
-        for (const [key,label] of [['growth','Growth'],['quantities','Quantities'],['seasonality','Seasonality']]) {
+        for (const [key,label] of [['growth','Growth & margin'],['seasonality','Seasonality']]) {
           await page.getByRole('tab',{name:label,exact:true}).click()
           await page.evaluate(()=>window.scrollTo(0,0))
           await expect(page.locator('#salesOutputPanel-'+key)).toBeVisible()
@@ -132,7 +132,7 @@ test('live tabs and analytical charts fit desktop, tablet and mobile', async ({p
         await setDetailsOpen(page.locator('#productConcentrationComparison'), false)
         await setDetailsOpen(page.locator('#productConcentrationDetails'), false)
       }
-      if (name==='revenue') await page.getByRole('tab',{name:'Sales Trend',exact:true}).click()
+      if (name==='revenue') await page.getByRole('tab',{name:'Sales trend',exact:true}).click()
     }
   }
   await writeFile(path.join(output,'live-layout.json'),JSON.stringify({runtimeErrors,result},null,2))

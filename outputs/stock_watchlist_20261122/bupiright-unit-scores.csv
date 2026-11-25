@@ -1,0 +1,9 @@
+lead_months,method,scored_months,wape_pct
+1,last_value,6,52.0
+1,mean_3,6,40.0
+1,mean_6,6,37.333333333333336
+1,seasonal_naive_12,6,31.6
+3,last_value,4,53.84615384615385
+3,mean_3,4,41.02564102564103
+3,mean_6,4,32.05128205128205
+3,seasonal_naive_12,4,30.0

@@ -134,24 +134,84 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
     .regional-decision-board button:disabled{opacity:.5;cursor:not-allowed}
     .regional-decision-board .board-bulletin{padding:10px;border-left:3px solid #b7791f;background:#fffaeb;color:#734a13}
     @media(max-width:600px){.regional-decision-board{padding:14px}.regional-decision-board .board-controls button{width:100%}}
-  </style><h2 class="chart-title">Regional decision board</h2>
-  <p>Three confirmed delivery regions · Recorded sales · All buyers. Analysis filters do not apply here.</p>
-  <p>Product sales priorities rank positive signed net sales over matched regional months. Names remain separate source labels; this is not clinical urgency or stock need. Missing product periods remain unavailable, not zero demand.</p>
-  <p class="board-bulletin"><strong>Official live bulletin unavailable.</strong> No verified official alert feed is connected. Historical observations and provider proxies do not supply an official warning.</p>
-  <div class="board-controls"><button type="button" class="btn btn-secondary" data-board-load>Load regional decision board</button>
-  <button type="button" class="btn btn-secondary" data-board-export disabled>Export decision board</button></div>
-  <p data-board-status role="status">Open Territory baseline or load the board to review source-matched domains.</p>
-  <p data-board-source></p><div class="board-scroll" tabindex="0" aria-label="Regional decision review table; scroll for source columns"><table class="cluster-table" data-board-table aria-label="Regional domain status, findings and source"></table></div>
-  <p data-board-limits></p>`
-  host.append(panel)
+  </style><div class="territory-heading"><div><h2 class="chart-title">Regional review</h2><p>Uses the latest comparable periods for each region.</p></div>
+  <button type="button" class="btn btn-secondary" data-board-export disabled>Export regional review</button></div>
+  <div class="board-controls" role="group" aria-label="Delivery region">
+    <button type="button" class="btn btn-secondary" data-board-region="CALABARZON" aria-pressed="true" disabled>CALABARZON</button>
+    <button type="button" class="btn btn-secondary" data-board-region="MIMAROPA" aria-pressed="false" disabled>MIMAROPA</button>
+    <button type="button" class="btn btn-secondary" data-board-region="BICOL" aria-pressed="false" disabled>Bicol</button>
+  </div>
+  <p data-board-status role="status">Open Territory baseline to load regional findings.</p>
+  <div class="territory-region-grid" data-board-summary hidden>
+    <section><h3>Recorded net sales</h3><p class="territory-region-value" data-board-sales></p><p data-board-period></p></section>
+    <section><h3>Leading products by sales</h3><p data-board-product-status></p>
+      <details data-board-product-details hidden><summary>View products</summary><ol data-board-products></ol><p data-board-product-period></p></details>
+    </section>
+  </div>
+  <p class="board-bulletin"><strong>Live bulletins unavailable.</strong> An official alert feed is needed.</p>
+  <details class="territory-board-evidence"><summary>Data coverage and sources</summary>
+    <p>Confirmed delivery labels only. Regional figures use their own matching months.</p>
+    <p>Product rankings use recorded sales in pesos. For stock decisions, use verified inventory and supplier data.</p>
+    <p data-board-source></p><p data-board-limits></p>
+    <div class="board-scroll" tabindex="0" aria-label="Regional decision review table; scroll for source columns"><table class="cluster-table" data-board-table aria-label="Regional domain status, findings and source"></table></div>
+  </details>
+  <button type="button" class="btn btn-secondary" data-board-load>Reload regional review</button>`
+  const deliveryAreas=host.querySelector(':scope > .delivery-area-review')
+  if(deliveryAreas)deliveryAreas.after(panel)
+  else host.append(panel)
   const loadButton=panel.querySelector<HTMLButtonElement>('[data-board-load]')!
   const exportButton=panel.querySelector<HTMLButtonElement>('[data-board-export]')!
   const status=panel.querySelector<HTMLElement>('[data-board-status]')!
   const source=panel.querySelector<HTMLElement>('[data-board-source]')!
   const limits=panel.querySelector<HTMLElement>('[data-board-limits]')!
   const table=panel.querySelector<HTMLTableElement>('[data-board-table]')!
+  const regions=[...panel.querySelectorAll<HTMLButtonElement>('[data-board-region]')]
+  const field=(name:string)=>panel.querySelector<HTMLElement>('[data-board-'+name+']')!
+  const exactCurrency=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'})
+  const currency=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',notation:'compact',maximumFractionDigits:2})
+  const monthFormat=new Intl.DateTimeFormat('en-PH',{month:'short',timeZone:'UTC'})
+  const periodLabel=(months:string[],base:number,target:number)=>{
+    if(!months.length)return 'No comparable months.'
+    const nums=months.map(Number)
+    const label=(n:number)=>monthFormat.format(Date.UTC(2000,n-1,1))
+    const first=nums[0],last=nums.at(-1)!
+    const display=first===last?label(first):nums.length===last-first+1?label(first)+'–'+label(last):nums.map(label).join(', ')
+    return display+' · '+target+' vs '+base
+  }
+  let region=REGIONS[0]
   let data:DecisionBoardResponse|null=null,loading=false,loaded=false,disposed=false,sequence=0
-  const clear=()=>{data=null;exportButton.disabled=true;table.replaceChildren();source.replaceChildren();limits.replaceChildren()}
+  const clear=()=>{
+    data=null;exportButton.disabled=true;table.replaceChildren();source.replaceChildren();limits.replaceChildren()
+    field('summary').hidden=true;field('products').replaceChildren()
+    regions.forEach(button=>button.disabled=true)
+  }
+  const render=()=>{
+    if(!data)return
+    for(const button of regions){button.disabled=false;button.setAttribute('aria-pressed',String(button.dataset.boardRegion===region))}
+    const sales=data.rows.find(row=>row.region===region&&row.domain==='sales_and_seasonality')
+    const product=data.product_priority?.regions.find(row=>row.region===region)
+    const amount=sales?.status==='unavailable'?null:sales?.target_net_sales_php
+    const amountEl=field('sales')
+    amountEl.textContent=amount==null?'Unavailable':currency.format(Number(amount))
+    amountEl.title=amount==null?'':exactCurrency.format(Number(amount))
+    if(amount!=null&&sales?.matched_yoy_pct!=null){
+      const change=document.createElement('span'),rate=sales.matched_yoy_pct
+      change.dataset.direction=rate>0?'up':rate<0?'down':'flat'
+      change.textContent=(rate>0?'+':'')+rate.toFixed(2)+'%'
+      amountEl.append(change)
+    }
+    field('period').textContent=periodLabel(sales?.matched_months??[],data.comparison.base_year,data.comparison.target_year)
+    const products=field('products'),productDetails=field('product-details') as HTMLDetailsElement
+    products.replaceChildren();productDetails.open=false;productDetails.hidden=!product?.top_products.length
+    field('product-status').textContent=productDetails.hidden?'Product results unavailable for this region.':'Based on positive recorded net sales.'
+    field('product-period').textContent=periodLabel(product?.matched_months??[],data.comparison.base_year,data.comparison.target_year)
+    for(const item of product?.top_products??[]){
+      const row=document.createElement('li')
+      row.textContent=item.product+' · '+exactCurrency.format(Number(item.target_net_sales_php))
+      products.append(row)
+    }
+    field('summary').hidden=false
+  }
   let loadController: AbortController | null = null
   const load=async()=>{
     if(disposed||loading)return
@@ -168,10 +228,11 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
       for(const record of value.records){const row=body.insertRow();for(const text of record)row.insertCell().textContent=text}
       source.textContent=`Dataset ${value.source.dataset_id} · policy ${value.source.policy_version} · Gold Delta ${value.source.fact_version}.`
       limits.textContent=value.limitations.join(' ')
-      status.textContent='18 region/domain reviews loaded. Unavailable means the required input or eligible comparison is absent, or validation failed; no substitute values were used.'
+      status.textContent=''
+      render()
       exportButton.disabled=false
     }catch{
-      if(!disposed&&request===sequence){clear();status.textContent='Regional decision board unavailable. Reload to retry; no substitute or previous values are shown.'}
+      if(!disposed&&request===sequence){clear();status.textContent='Regional review unavailable. Reload to try again.'}
     }finally{
       if(!disposed&&request===sequence){loading=false;loadButton.disabled=false}
     }
@@ -185,6 +246,7 @@ export function installRegionalDecisionBoard(root:HTMLElement):()=>void{
   const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load()}
   const invalidate=()=>{loadController?.abort();sequence++;loading=false;loaded=false;loadButton.disabled=false;clear();status.textContent='Source changed. Reload the decision board before reviewing or exporting.'}
   loadButton.addEventListener('click',load);exportButton.addEventListener('click',download)
+  for(const button of regions)button.addEventListener('click',()=>{region=button.dataset.boardRegion!;render()})
   root.addEventListener('medshield:sales-output-change',activate);root.addEventListener('medshield:source-reloaded',invalidate)
   return()=>{disposed=true;loadController?.abort();sequence++;clear();root.removeEventListener('medshield:sales-output-change',activate);
     root.removeEventListener('medshield:source-reloaded',invalidate);panel.remove()}

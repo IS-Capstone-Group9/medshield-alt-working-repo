@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-23T15:52:23.908Z",
+  "revision": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "snapshot_sha256": "3e098e5ddc01252b1785ddaeff8d3c6af3e541e9110e52c90b130b556273bb72",
+  "exit_code": 0,
+  "lint_exit_code": 0,
+  "isolated_source": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-closeout-build-LxPGSH",
+  "build_id": "imox6E3WUzZ_SZohzRceV",
+  "command": "node node_modules/next/dist/bin/next build --webpack",
+  "shared_dev_cache_used": false
+}

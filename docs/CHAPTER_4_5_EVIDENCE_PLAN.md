@@ -1,5 +1,9 @@
 # Chapter 4 and Chapter 5 Evidence Plan
 
+The 23 November additions distinguish the pre-registered activity study verdict from decision 035's later planning
+approval and connect both chapters to the E14 receipt. Use the source sections when integrating the draft into the
+institutional manuscript. [Chapter 4–5 additions](../outputs/paper_draft_20261112/analytical_closeout_sections_20261123.md)
+
 ## Local final integration evidence — 6 November 2026
 
 Use the [Phase 5 packet](../outputs/improvement_phase5_20261106/README.md) for current local engineering evidence: frontend/backend/offline cases, five 9.020–15.513-second Forecast loads, explicit failure probes, identity reconciliation and cleanup. These measurements support local implementation verification only, not future forecast accuracy, operational benefit, production capacity or formal acceptance. Preserve PD2 negative findings and PD3 pre-2026 sensitivity failure in any results discussion; no model was activated. Formal original 37.9%, proposed technical credit and adviser decisions remain separate. No manuscript text was rewritten; human/data/prospective gates remain open.

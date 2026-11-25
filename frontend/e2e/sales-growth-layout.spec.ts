@@ -107,10 +107,10 @@ test('phone layout stacks breakdowns, keeps axis labels apart and has no page ov
 
 test('every Sales Diagnostics tab has the compact header; Growth sections stay Growth-only', async ({ page }) => {
   await openGrowth(page, 1440)
-  await expect(page.locator('#salesGrowthTitle')).toHaveText('Sales diagnostics · Growth')
+  await expect(page.locator('#salesGrowthTitle')).toHaveText('Growth & margin')
   await page.locator('[data-sales-output-tab="trend"]').first().click()
   await expect(page.locator('#salesGrowthHeader')).toBeVisible()
-  await expect(page.locator('#salesGrowthTitle')).toHaveText('Sales diagnostics · Sales Trend')
+  await expect(page.locator('#salesGrowthTitle')).toHaveText('Sales performance')
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#salesGrowthBreakdowns')).toHaveCount(0)
   await expect(page.locator('#salesGrowthExports .analytics-output-hub__menu')).toHaveCount(0)

@@ -177,7 +177,7 @@ export const DASHBOARD_FILTER_PANEL_STYLE = `
 .analytics-reading-guide__types { display: inline-flex; flex-wrap: wrap; gap: var(--space-1, 4px); }
 .analytics-evidence-tag { padding: 0 var(--space-2, 8px); border: 1px solid var(--border-strong, var(--border)); border-radius: 999px; background: var(--bg-surface); font-size: 12px; font-weight: 600; line-height: 20px; color: var(--text-primary); white-space: nowrap; }
 .analytics-reading-guide__limit { flex: 1 1 320px; min-width: 0; }
-.analytics-reading-guide__more { font-weight: 600; color: var(--accent); white-space: nowrap; }
+.analytics-reading-guide__more { font-weight: 600; color: var(--blue); white-space: nowrap; }
 .analytics-reading-guide[open] > summary { margin-bottom: var(--space-2, 8px); }
 .analytics-reading-guide > .chart-title { margin: 0 0 var(--space-1, 4px); }
 .analytics-reading-guide > .chart-subtitle { margin: var(--space-1, 4px) 0 0; }

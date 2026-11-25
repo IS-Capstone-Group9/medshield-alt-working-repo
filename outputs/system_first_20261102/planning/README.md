@@ -2,6 +2,9 @@
 
 Executed 2 November 2026, Asia/Manila. Accountable subtask: Data Analyst, using Backend Engineer implementation guidance; integrated outcome remains with the root Orchestrator. Manuscript revision is deferred.
 
+The current builder includes the planner's per-item operating assumptions and writes to the E14 evidence folder.
+The original JSON, CSV and parity receipt below document the 2 November run. [Current rerun](../../analytical_closeout_20261123/planning-casebook/casebook.json)
+
 ## Outcome and acceptance
 
 Existing procurement scenario methods satisfy the tested numerical and isolated consumer contracts. No production defect was found and no production file was edited by this worker. The casebook is an offline verification artifact, never an analytical fallback or source of live dashboard values.

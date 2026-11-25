@@ -8,8 +8,8 @@ type Model = {name: string; layer: string; status: Status; result: string; use: 
 type Register = {version: string; models: Model[]; note: string}
 type FocusResult = {name: string; layer: string; status: string; result: string}
 const LABEL: Record<Status, string> = {kept: 'Retained method', failed: 'Failed test', waiting: 'Waiting for new months', benchmark: 'Benchmark (lost)'}
+const FILTER: Record<Filter, string> = {focus: 'Study focus', all: 'All', kept: 'Retained', waiting: 'Waiting', benchmark: 'Benchmarks'}
 const TAG: Record<Status, string> = {kept: 'pk-pass', failed: 'pk-fail', waiting: 'pk-wait', benchmark: ''}
-const FILTER_LABEL: Record<Filter, string> = {...LABEL, all: 'All', focus: 'Study focus'}
 const STUDY_FOCUS: ReadonlyMap<string, FocusResult> = new Map([
   ['split_total', {
     name: 'Sales by delivery size', layer: 'Descriptive', status: 'SO1 · Recorded breakdown',
@@ -35,34 +35,33 @@ const LEGACY_REVIEW_IDS: ReadonlyMap<string, string> = new Map([
   ['ABC classifiers (XGBoost, logistic)', 'abc_classifiers'],
   ['Volatility-scaled ranges (PD3)', 'volatility_ranges'],
 ])
+const PAGE_SIZE = 6
 
-/** Forecast page: selected study results and the remaining methods. Full test evidence is in Research. */
+/** Study focus and remaining methods, with results in context. Archived test evidence is in Research. */
 export function installModelRegisterPanel(root: HTMLElement) {
   const host = root.querySelector<HTMLElement>('#page-forecast')
   if (!host) return () => {}
   const panel = document.createElement('section')
   panel.className = 'chart-card'; panel.id = 'modelRegister'
   panel.innerHTML = `<style>${PANEL_CSS('modelRegister')}
-    #modelRegister .mr-controls{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;margin:var(--space-3) 0}
-    #modelRegister td:first-child{min-width:12rem;font-weight:600}#modelRegister td.mr-use{color:var(--text-secondary)}
-    #modelRegister .mr-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-    #modelRegister .mr-focus{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
-    #modelRegister .mr-count{font-variant-numeric:tabular-nums;opacity:.85;margin-left:4px}</style>
-    <h2 class="chart-title">Models tested</h2>
-    <p class="pk-lead">Study focus shows the current results for SO1–SO3. Open the test archive to review the original tests.</p>
-    <p id="modelRegisterStatus" role="status">Open Forecast Modeling to load the model list.</p>
+    #modelRegister .mr-focus{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent)}</style>
+    <div class="forecast-heading forecast-heading-between"><h2 class="chart-title">Model research</h2><p id="modelRegisterVersion"></p></div>
+    <div class="forecast-reference-note"><strong>Six-month average remains the sales reference</strong><p>Disease and weather inform planning.</p></div>
+    <p id="modelRegisterStatus" role="status">Open Sales Forecasts to load the model list.</p>
     <div id="modelRegisterBody" hidden>
-      <div class="pk-cards" id="modelRegisterCards"></div>
-      <div class="mr-controls"><div class="pk-seg" id="modelRegisterFilter" role="group" aria-label="Filter models"></div>
-        <label style="font-size:12px;font-weight:600;color:var(--text-secondary)">Search <input type="search" id="modelRegisterSearch" placeholder="e.g. forecast, weather"></label>
+      <div class="forecast-split forecast-register-layout"><div>
+      <div class="forecast-heading forecast-heading-between forecast-register-controls"><h3 class="chart-title">Methods tested</h3>
+        <label>Search methods <input type="search" id="modelRegisterSearch"></label>
         <button type="button" class="btn btn-secondary" data-open-test-archive>Open test archive</button></div>
-      <p id="modelRegisterShown" class="pk-lead" aria-live="polite"></p>
-      <div class="pk-scroll" tabindex="0" role="region" aria-label="Models tested table"><table><thead><tr><th scope="col" id="modelRegisterNameHeading">Model</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col" id="modelRegisterResultHeading">Result against its rule</th><th scope="col">Used for</th></tr></thead><tbody id="modelRegisterRows"></tbody></table></div>
-      <p class="pk-lead" id="modelRegisterNote" style="font-size:11px"></p>
+      <div class="pk-seg" id="modelRegisterFilter" role="group" aria-label="Filter models"></div>
+      <div class="pk-scroll" tabindex="0" role="region" aria-label="Models tested table"><table><thead><tr><th scope="col" id="modelRegisterNameHeading">Method</th><th scope="col">Status</th><th scope="col" id="modelRegisterResultHeading">Result</th></tr></thead><tbody id="modelRegisterRows"></tbody></table></div>
+      <div class="forecast-card-footer"><p id="modelRegisterShown" class="pk-lead" aria-live="polite"></p><div class="forecast-pagination"><button type="button" class="btn btn-secondary" id="modelRegisterPrev" aria-label="Previous methods">‹</button><button type="button" class="btn btn-secondary" id="modelRegisterNext" aria-label="Next methods">›</button></div></div>
+      </div><aside class="forecast-side-card" id="modelRegisterDetail" aria-label="Selected method details" hidden></aside></div>
+      <details class="chart-method"><summary>Register source and limits</summary><p class="pk-lead" id="modelRegisterNote"></p></details>
     </div>`
   ;(host.querySelector<HTMLElement>('#forecastAccuracy') ?? host).append(panel)
-  const el = (id: string) => panel.querySelector<HTMLElement>('#modelRegister' + id)!
-  const search = el('Search') as HTMLInputElement
+  const el = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#modelRegister' + id)!
+  const search = el<HTMLInputElement>('Search')
   const reviewRow = (model: Model) => {
     const id = model.research_method_id ?? ''
     const studyId = id || LEGACY_REVIEW_IDS.get(model.name) || ''
@@ -71,27 +70,47 @@ export function installModelRegisterPanel(root: HTMLElement) {
     const workaround = outcome ? MODEL_WORKAROUNDS.get(studyId) : undefined
     return {model, id, studyId, outcome, archived, workaround, display: outcome ?? model, status: outcome?.status ?? LABEL[model.status], use: workaround?.use ?? model.use}
   }
-  let listed: ReturnType<typeof reviewRow>[] = [], filter: Filter = 'focus', loaded = false, disposed = false, controller: AbortController | null = null
+  type Row = ReturnType<typeof reviewRow>
+  let listed: Row[] = [], filter: Filter = 'focus', loaded = false, disposed = false, controller: AbortController | null = null
+  let pageIndex = 0, selected: Row | undefined
+  const tag = (row: Row) => `<span class="pk-tag ${row.outcome ? 'mr-focus' : TAG[row.model.status]}">${esc(row.status)}</span>`
+  const action = ({model, id, studyId, outcome, workaround}: Row) => {
+    const benchmark = model.name === 'SARIMA' ? 'data-open-sarima' : model.name === 'Seasonal naive' ? 'data-open-seasonal' : ''
+    return (workaround ? modelWorkaroundButton(studyId, workaround) : '')
+      + (benchmark ? `<button type="button" class="forecast-link" ${benchmark}>View comparison</button>` : '')
+      + (id ? `<button type="button" class="forecast-link" data-open-research-method="${esc(id)}">${outcome ? 'View original test' : 'View results and next step'}</button>` : '')
+  }
+  const renderDetail = () => {
+    const detail = el('Detail')
+    detail.hidden = !selected
+    if (!selected) { detail.replaceChildren(); return }
+    const {display, use} = selected
+    detail.innerHTML = `<div class="forecast-heading forecast-heading-between"><h3 class="chart-title">${esc(display.name)}</h3><button type="button" class="btn btn-secondary" data-register-close aria-label="Close method details">×</button></div>
+      <p>${tag(selected)}</p>
+      <dl><dt>Used for</dt><dd>${esc(use)}</dd><dt>Historical result</dt><dd>${esc(display.result)}</dd><dt>Analysis type</dt><dd>${esc(display.layer)}</dd></dl>
+      <p class="forecast-candidate">Historical evidence · Separate approval required</p>`
+  }
   const renderRows = () => {
     const focusView = filter === 'focus'
-    el('NameHeading').textContent = focusView ? 'Study result' : 'Model or study result'
+    el('NameHeading').textContent = focusView ? 'Study result' : 'Method or study result'
     el('ResultHeading').textContent = focusView ? 'Current result' : 'Result'
     const term = search.value.trim().toLowerCase()
     const rows = listed.filter(({model, outcome, workaround, display, status, use}) =>
       (filter === 'all' || model.status === filter || (focusView && outcome))
       && (!term || `${model.name} ${display.name} ${display.layer} ${display.result} ${use} ${status} ${workaround?.label ?? ''}`.toLowerCase().includes(term)))
-    el('Rows').innerHTML = rows.map(({model: m, id, studyId, outcome, workaround, display, status, use}) => {
-      const comparison = m.name === 'SARIMA' ? '<button type="button" class="btn btn-secondary" data-open-sarima>View comparison</button>'
-        : m.name === 'Seasonal naive' ? '<button type="button" class="btn btn-secondary" data-open-seasonal>View comparison</button>' : ''
-      const evidence = id ? `<button type="button" class="btn btn-secondary" data-open-research-method="${esc(id)}">${outcome ? 'View original test' : 'View results and next step'}</button>` : ''
-      const action = workaround ? modelWorkaroundButton(studyId, workaround) : ''
-      const buttons = action + comparison + evidence
-      const tag = outcome ? 'mr-focus' : TAG[m.status]
-      return `<tr><td>${esc(display.name)}</td><td>${esc(display.layer)}</td><td><span class="pk-tag ${tag}">${esc(status)}</span></td><td><span class="mr-result">${esc(display.result)}</span></td><td class="mr-use">${esc(use)}${buttons ? `<div class="mr-actions">${buttons}</div>` : ''}</td></tr>`
-    }).join('')
-      || '<tr><td colspan="5">No models match.</td></tr>'
-    el('Shown').textContent = `Showing ${rows.length} of ${listed.length} models.`
+    const start = pageIndex * PAGE_SIZE
+    const visible = rows.slice(start, start + PAGE_SIZE)
+    if (!selected || !visible.includes(selected)) selected = visible[0]
+    el('Rows').innerHTML = visible.map(row => `<tr class="${row === selected ? 'forecast-register-selected' : ''}">
+      <th scope="row"><button type="button" class="forecast-link" data-register-model="${listed.indexOf(row)}" aria-controls="modelRegisterDetail" aria-pressed="${row === selected}">${esc(row.display.name)}</button></th>
+      <td>${tag(row)}</td>
+      <td>${esc(row.display.result)}<div class="forecast-register-actions">${action(row)}</div></td></tr>`).join('')
+      || '<tr><td colspan="3">No models match.</td></tr>'
+    el('Shown').textContent = rows.length <= PAGE_SIZE ? `Showing ${rows.length} of ${listed.length} models.` : `Showing ${start + 1}–${start + visible.length} of ${rows.length} matching methods.`
+    el<HTMLButtonElement>('Prev').disabled = pageIndex === 0
+    el<HTMLButtonElement>('Next').disabled = start + PAGE_SIZE >= rows.length
     el('Filter').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)))
+    renderDetail()
   }
   const render = (v: Register) => {
     listed = v.models.map(reviewRow).filter(row => !row.archived)
@@ -101,16 +120,43 @@ export function installModelRegisterPanel(root: HTMLElement) {
       else if (model.status !== 'failed') counts[model.status]++
     }
     if (!counts.focus && filter === 'focus') filter = 'all'
-    const card = (label: string, n: number, note: string) => `<div class="pk-card"><span>${label}</span><strong>${n}</strong><small>${note}</small></div>`
-    el('Cards').innerHTML = card('Study focus', counts.focus, 'Results selected for SO1–SO3')
-      + card('Moved to Research', v.models.length - listed.length, 'Original tests in the archive')
+    el('Version').textContent = `Recorded tests · Register ${v.version}`
     el('Filter').innerHTML = (['focus', 'all', 'kept', 'benchmark', 'waiting'] as const).map(s =>
-      `<button type="button" data-filter="${s}">${FILTER_LABEL[s]}<span class="mr-count">${counts[s]}</span></button>`).join('')
-    el('Note').textContent = `${v.note} Register version ${v.version}; full evidence in docs/MODEL_REGISTER.md.`
+      `<button type="button" data-filter="${s}">${FILTER[s]} ${counts[s]}</button>`).join('')
+    const archived = v.models.length - listed.length
+    el('Note').textContent = `${archived ? `${archived} original tests are in the test archive. ` : ''}${v.note} Register version ${v.version}; full evidence in docs/MODEL_REGISTER.md.`
     renderRows(); el('Body').hidden = false; el('Status').hidden = true
   }
-  el('Filter').addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]'); if (b) { filter = b.dataset.filter as Filter; renderRows() } })
-  search.addEventListener('input', renderRows)
+  el('Filter').addEventListener('click', event => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]')
+    if (!button) return
+    filter = button.dataset.filter as Filter
+    pageIndex = 0
+    renderRows()
+  })
+  search.addEventListener('input', () => { pageIndex = 0; renderRows() })
+  const turnPage = (by: number) => {
+    pageIndex += by
+    renderRows()
+    const same = el<HTMLButtonElement>(by > 0 ? 'Next' : 'Prev')
+    if (same.disabled) el<HTMLButtonElement>(by > 0 ? 'Prev' : 'Next').focus()
+  }
+  el('Prev').addEventListener('click', () => turnPage(-1))
+  el('Next').addEventListener('click', () => turnPage(1))
+  const rowButton = (index: number) => el('Rows').querySelector<HTMLElement>(`[data-register-model="${index}"]`)
+  el('Rows').addEventListener('click', event => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-register-model]')
+    if (!button) return
+    const index = Number(button.dataset.registerModel)
+    selected = listed[index]
+    renderRows()
+    rowButton(index)?.focus()
+  })
+  el('Detail').addEventListener('click', event => {
+    if (!(event.target as HTMLElement).closest('[data-register-close]')) return
+    el('Detail').hidden = true
+    if (selected) rowButton(listed.indexOf(selected))?.focus()
+  })
   const openComparison = (event: Event) => {
     const trigger = (event.target as HTMLElement).closest('[data-open-sarima], [data-open-seasonal], [data-open-research-method], [data-open-test-archive]')
     if (!trigger) return
@@ -118,14 +164,12 @@ export function installModelRegisterPanel(root: HTMLElement) {
     const study = trigger.getAttribute('data-open-research-method')
     const comparison = root.querySelector<HTMLElement>(study || trigger.hasAttribute('data-open-test-archive') ? '#researchOutcomes' : trigger.hasAttribute('data-open-seasonal') ? '#seasonalComparison' : '#sarimaComparison')
     if (study) root.dispatchEvent(new CustomEvent('medshield:open-research-method', {detail: {id: study}}))
-    const details = comparison?.closest('details')
-    if (details) details.open = true
+    for (let closed = comparison?.closest<HTMLDetailsElement>('details:not([open])'); closed; closed = comparison?.closest<HTMLDetailsElement>('details:not([open])')) closed.open = true
     const heading = comparison?.querySelector<HTMLElement>('h2')
-    if (heading) {heading.tabIndex = -1; heading.focus()}
+    if (heading) { heading.tabIndex = -1; heading.focus() }
   }
   panel.addEventListener('click', openComparison)
-  const openWorkaround = (event: Event) => followModelWorkaround(root, event)
-  el('Rows').addEventListener('click', openWorkaround)
+  el('Rows').addEventListener('click', event => followModelWorkaround(root, event))
   const load = async () => {
     if (disposed || loaded) return
     loaded = true; controller = new AbortController(); el('Status').hidden = false; el('Status').textContent = 'Loading the model list…'
@@ -133,5 +177,5 @@ export function installModelRegisterPanel(root: HTMLElement) {
     catch { if (disposed || controller.signal.aborted) return; loaded = false; el('Status').textContent = 'Model list unavailable. Please try again.' }
   }
   const off = onPageOpen(root, host, 'forecast', () => void load())
-  return () => { disposed = true; controller?.abort(); off(); panel.removeEventListener('click', openComparison); el('Rows').removeEventListener('click', openWorkaround); panel.remove() }
+  return () => { disposed = true; controller?.abort(); off(); panel.remove() }
 }

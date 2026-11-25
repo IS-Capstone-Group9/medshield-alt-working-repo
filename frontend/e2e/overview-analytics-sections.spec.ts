@@ -177,7 +177,7 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
         return {period: date.toISOString().slice(0, 7), actual: 100}
       }), origin: '2025-04', source: { as_of: '2025-05-01' },
       scope: { sector: 'Private', product: '', metric: 'revenue', unit: 'PHP' }, products: [],
-      models: { last_value: 'Last value' }, views: { '3': { models: { last_value: {
+      models: { recent_mean_6: 'Recent mean (6 months)' }, views: { '3': { models: { recent_mean_6: {
         candidate_estimates: [{ period: '2025-05', prediction: 100, actual: null, origin: '2025-04', lead: 1,
           evidence_role: 'unpublished_baseline_estimate', publication_approved: false, activation_allowed: false }],
         backtest: [], metrics: { wape: 20, n: 3 },
@@ -196,7 +196,7 @@ test('forecast summary loads in place, labels estimates and clears them on sourc
   expect(chart.smallMonths).toBe(18)
   expect(chart.fullMonths).toBe(25)
   expect(new Set(chart.legend).size).toBe(chart.legend.length)
-  expect(chart.legend).toEqual(['Observed actuals (PHP)', 'Last value estimate (unpublished)'])
+  expect(chart.legend).toEqual(['Observed actuals (PHP)', 'Recent mean (6 months) estimate (unpublished)'])
   expect(chart.markers).toEqual([2, 5])
   expect(chart.tickLimit).toBe(5)
   const bounds = await page.locator('#overviewForecastChart').boundingBox()

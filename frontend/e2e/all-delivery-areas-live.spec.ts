@@ -13,6 +13,7 @@ for(const width of [1440,390])test(`all nine areas live history and native CSV a
  let data:any
  page.on('response',async r=>{if(new URL(r.url()).pathname==='/api/sales/delivery-area-review'&&r.ok())data=await r.json()})
  await signInToReadyDashboard(page);await page.evaluate(()=>(window as any).showPage('revenue'));await page.locator('[data-sales-output-tab="so1"]').click()
+ await page.getByText('Coverage across all delivery areas', {exact:true}).click()
  await expect(page.locator('#deliveryAreaOverviewStatus')).toContainText('9 confirmed delivery labels',{timeout:90000})
  expect(data).toBeTruthy();await writeFile(info.outputPath('validated-api.json'),JSON.stringify(data,null,2))
  await expect(page.locator('#deliveryAreaOverview tbody tr')).toHaveCount(9)
@@ -23,9 +24,9 @@ for(const width of [1440,390])test(`all nine areas live history and native CSV a
  await page.locator('.delivery-area-review').screenshot({path:info.outputPath(`all-areas-${width}.png`),style:'.topbar, nextjs-portal { visibility: hidden !important; }'})
  for(const area of areas){
    const button=page.getByRole('button',{name:'View '+area+' historical sales',exact:true});await button.focus();await page.keyboard.press('Enter')
-   await expect(page.locator('#deliveryArea')).toHaveValue(area);await expect(page.locator('#deliveryAreaPeer')).toHaveValue(area);await expect(page.locator('#deliveryAreaYear')).toHaveValue('history');await expect(page.locator('#deliveryArea')).toBeFocused()
+   await expect(page.locator('#deliveryArea')).toHaveValue(area);await expect(page.locator('#deliveryAreaPeer')).toHaveValue(area);await expect(page.locator('#deliveryAreaPeriod')).toHaveValue('history');await expect(page.locator('#deliveryArea')).toBeFocused()
    const source=data.area_months.filter((r:any)=>r.area===area),eligible=source.filter((r:any)=>r.net_sales_php!==null)
-   await expect(page.locator('#deliveryAreaStatus')).toContainText(eligible.length+' common observed months')
+   await expect(page.locator('#deliveryAreaStatus')).toContainText(eligible.length+' months with sales records')
    const plotted=await page.locator('#deliveryAreaChart').evaluate(canvas=>{const c=(window as any).Chart.getChart(canvas);return {labels:c.data.labels,values:c.data.datasets[0].data,spanGaps:c.data.datasets[0].spanGaps}})
    expect(plotted.spanGaps).toBe(false)
    for(let i=0;i<plotted.labels.length;i++){const raw=source.find((r:any)=>r.period===plotted.labels[i]);expect(plotted.values[i]).toBe(raw?.net_sales_php==null?null:Number(raw.net_sales_php))}
@@ -36,7 +37,7 @@ for(const width of [1440,390])test(`all nine areas live history and native CSV a
    await writeFile(info.outputPath(area.replaceAll(' ','_')+'.csv'),bytes)
    await page.locator('#deliveryAreaYear').selectOption('2026');await page.locator('#deliveryAreaEnd').selectOption('9')
    const current=source.filter((r:any)=>r.period>='2026-01'&&r.period<='2026-09'&&r.net_sales_php!==null)
-   await expect(page.locator('#deliveryAreaStatus')).toContainText(current.length+' common observed months')
+   await expect(page.locator('#deliveryAreaStatus')).toContainText(current.length+' months with sales records')
    if(!current.length)await expect(page.locator('#deliveryAreaKpis dd').first()).toHaveText('Unavailable')
  }
  const scroll=page.locator('#deliveryAreaOverview').locator('..');await scroll.focus();await page.keyboard.press('ArrowRight');await expect.poll(()=>scroll.evaluate(el=>el.scrollWidth>el.clientWidth?el.scrollLeft>0:true)).toBe(true)

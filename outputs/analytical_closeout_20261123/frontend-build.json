@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "isolated_source": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-closeout-build-WSk4rg",
+  "command": "node node_modules/next/dist/bin/next build --webpack",
+  "shared_dev_cache_used": false
+}

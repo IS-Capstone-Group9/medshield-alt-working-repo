@@ -24,7 +24,7 @@ export function installStlPanel(root: HTMLElement): () => void {
   if (!host) return () => {}
   const section = document.createElement('section')
   section.className = 'chart-card'; section.id = 'descriptiveStlPanel'
-  const title = document.createElement('h2'); title.textContent = 'Sales patterns across the full history — STL'
+  const title = document.createElement('h2'); title.className = 'chart-title'; title.textContent = 'Sales patterns across the full history'
   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.textContent = 'Checking validated Databricks STL…'
   section.append(title, status); host.append(section)
   const controller = new AbortController()
@@ -49,10 +49,23 @@ export function installStlPanel(root: HTMLElement): () => void {
     const methodologyText = document.createElement('p')
     methodologyText.textContent = `Only contiguous segments meeting the minimum history are included. Fact version ${data.release.fact_delta_version}. Period ${data.parameters.period}, seasonal window ${data.parameters.seasonal_window}, robust ${data.parameters.robust}. Missing months are not filled. This decomposition uses the full qualifying history independently of the date filter. Revenue seasonality does not establish disease causality or medicine quantities.`+(data.candidate?` Itemized sales only; contracts excluded. Retrospective fitting uses later observations, so these components are not forecast-origin features. Forecast and financial publication remain unapproved. Candidate ${data.candidate.release_id}, Gold Delta${data.candidate.delta_version}.`:'')
     methodology.append(methodologyHeading, methodologyText)
+    const trendPair = document.createElement('div'); trendPair.className = 'sales-feature-pair'
+    const trendMain = document.createElement('div'); trendMain.className = 'sales-feature-panel'
+    const trendHeading = document.createElement('h3'); trendHeading.textContent = 'Recorded sales and the underlying trend'
+    const trendAside = document.createElement('aside'); trendAside.className = 'sales-feature-panel sales-feature-insight'
+    const trendTitle = document.createElement('h3'); trendTitle.textContent = 'Underlying monthly sales'
+    trendAside.append(trendTitle)
+    for (const row of view.first === view.latest ? [view.first] : [view.first, view.latest]) {
+      const amount = document.createElement('p'); amount.className = 'sales-feature-value'; amount.textContent = money(row.trend)
+      const period = document.createElement('p'); period.textContent = row.period
+      trendAside.append(amount, period)
+    }
     const trendNote = document.createElement('p'); trendNote.className = 'chart-subtitle'
-    trendNote.textContent = `Within the latest qualifying segment (${view.first.period}–${view.latest.period}), fitted trend moved from ${money(view.first.trend)} to ${money(view.latest.trend)}. Breaks separate missing months or independently fitted segments; no change across a break is inferred.`
-    const trendHeading = document.createElement('h3'); trendHeading.textContent = 'Underlying sales direction'
-    section.append(trendHeading, trendNote)
+    trendNote.textContent = 'Fitted from past sales in the latest segment. Missing months stay blank.'
+    trendAside.append(trendNote)
+    trendMain.append(trendHeading)
+    trendPair.append(trendMain, trendAside)
+    section.append(trendPair)
     const compactMoney = (value: string | number) => '₱' + Number(value).toLocaleString('en-PH', { notation: 'compact', maximumFractionDigits: 1 })
     const chartOptions = {
       responsive: true, maintainAspectRatio: false, animation: false as const,
@@ -64,20 +77,44 @@ export function installStlPanel(root: HTMLElement): () => void {
         y: { ticks: { callback: compactMoney }, title: { display: true, text: 'Revenue (₱)' } } },
     }
     const wrapper = document.createElement('div'); wrapper.className = 'chart-wrap stl-trend-wrap'
-    const canvas = document.createElement('canvas'); canvas.setAttribute('aria-label', 'Observed revenue and STL trend; component values are in the table below'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); section.append(wrapper)
+    const canvas = document.createElement('canvas'); canvas.setAttribute('aria-label', 'Observed revenue and STL trend; component values are in the table below'); canvas.setAttribute('role', 'img'); wrapper.append(canvas); trendMain.append(wrapper)
     charts.push(new Chart(canvas, { type: 'line', data: { labels: view.labels, datasets: [
       { label: 'Observed revenue (₱)', data: view.observed, borderColor: '#1E3A5F', pointRadius: 2, spanGaps: false },
       { label: 'Underlying direction — STL trend (₱)', data: view.trend, borderColor: '#D97706', pointRadius: 1, spanGaps: false },
     ] }, options: chartOptions }))
     for (const [key, label, color] of [['seasonal', 'Seasonal component (₱)', '#0F766E'], ['residual', 'Residual (₱)', '#64748B']] as const) {
       const heading = document.createElement('h3'); heading.textContent = key === 'seasonal'
-        ? 'Repeating monthly contribution — seasonal component'
+        ? 'Seasonal lift or dip'
         : 'Unusual periods — residual component'
       const note = document.createElement('p'); note.className = 'chart-subtitle'
       note.textContent = key === 'seasonal'
-        ? `Fitted seasonal contribution ranges from ${money(view.low.seasonal)} (${view.low.period}) to ${money(view.high.seasonal)} (${view.high.period}). Values above zero add to the fitted trend; below zero subtract. This is historical revenue structure, not evidence of disease causality.`
+        ? 'Above zero adds to the fitted trend. Below zero subtracts from it.'
         : `Largest unusual difference: ${money(view.unusual.residual)} in ${view.unusual.period}, selected by absolute residual size. Review source transactions and business context; a residual alone establishes neither a cause nor an error.`
       let target: HTMLElement = section
+      if (key === 'seasonal') {
+        const extremes = document.createElement('ul')
+        extremes.className = 'sales-seasonal-extremes'
+        const minimum = Math.min(0, view.low.seasonal), maximum = Math.max(0, view.high.seasonal)
+        const span = maximum - minimum || 1
+        for (const row of view.low === view.high ? [view.low] : [view.low, view.high]) {
+          const item = document.createElement('li')
+          const period = document.createElement('span'); period.textContent = row.period
+          const amount = document.createElement('strong'); amount.textContent = (row.seasonal > 0 ? '+' : '') + money(row.seasonal)
+          const track = document.createElement('span'); track.className = 'sales-seasonal-track'; track.setAttribute('aria-hidden', 'true')
+          track.style.setProperty('--zero', `${100 * -minimum / span}%`)
+          const fill = document.createElement('span')
+          fill.dataset.direction = row.seasonal < 0 ? 'negative' : 'positive'
+          fill.style.left = `${100 * (Math.min(0, row.seasonal) - minimum) / span}%`
+          fill.style.width = `${100 * Math.abs(row.seasonal) / span}%`
+          track.append(fill); item.append(period, track, amount); extremes.append(item)
+        }
+        const detail = document.createElement('details')
+        const summary = document.createElement('summary'); summary.textContent = 'See all monthly effects'
+        detail.append(summary)
+        detail.addEventListener('toggle', () => { if (detail.open) charts.forEach(chart => chart.resize()) })
+        section.append(heading, note, extremes, detail)
+        target = detail
+      }
       if (key === 'residual') {
         const detail = document.createElement('details'); detail.id = 'stlResidualDetail'
         const summary = document.createElement('summary'); summary.textContent = 'Inspect unusual periods — residual detail'
@@ -88,7 +125,9 @@ export function installStlPanel(root: HTMLElement): () => void {
       }
       const wrap = document.createElement('div'); wrap.className = 'chart-wrap stl-component-wrap'
       const componentCanvas = document.createElement('canvas'); componentCanvas.setAttribute('role', 'img'); componentCanvas.setAttribute('aria-label', label + '; exact values in the component table')
-      wrap.append(componentCanvas); target.append(heading, note, wrap)
+      wrap.append(componentCanvas)
+      if (key === 'seasonal') target.append(wrap)
+      else target.append(heading, note, wrap)
       charts.push(new Chart(componentCanvas, {type:'line', data:{labels:view.labels, datasets:[
         {label, data:view[key], borderColor:color, pointRadius:2, spanGaps:false},
         {label:'Zero deviation', data:view.labels.map(()=>0), borderColor:'#94A3B8',borderDash:[4,4],borderWidth:1,pointRadius:0},

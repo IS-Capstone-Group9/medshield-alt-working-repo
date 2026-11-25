@@ -22,6 +22,7 @@ import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
 import { installQuarterlyRangePanel } from '@/services/api/quarterly-range-panel'
 import { installReceiptForecastPanel } from '@/services/api/receipt-forecast-panel'
+import { installMedicineWatchlistPanel } from '@/services/api/medicine-watchlist-panel'
 import { installEarlyWarningPanel } from '@/services/api/early-warning-panel'
 import { installAreaClassificationPanel } from '@/services/api/area-classification-panel'
 import { installActiveIngredientPanel } from '@/services/api/active-ingredient-panel'
@@ -47,6 +48,7 @@ import { installManagementSummaryPanel } from '@/services/api/management-summary
 import { installPlanningDrafts } from '@/services/api/planning-drafts'
 import { installPlanningWorkspace } from '@/services/api/planning-workspace'
 import { installPlanningSummaryPanel } from '@/services/api/planning-summary-panel'
+import { installGrowthScenarioPanel } from '@/services/api/growth-scenario-panel'
 import { installForecastWorkspace } from '@/services/api/forecast-workspace'
 import { installSalesIntake } from '@/services/api/sales-intake-panel'
 import { installOperatingInputReview } from '@/services/api/operating-input-review'
@@ -126,6 +128,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
     let disposePageLayout: () => void = () => {}
     let disposePlanningWorkspace = () => {}
     let disposePlanningSummary = () => {}
+    let disposeGrowthScenario = () => {}
     let disposeForecastWorkspace = () => {}
     let disposed = false
     let activeListeners: ListenerRecord[] = []
@@ -239,7 +242,9 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
           const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }
-        disposeStockPolicy = installPrescriptivePolicyPanel(root)
+        const disposePolicy = installPrescriptivePolicyPanel(root)
+        const disposeWatchlist = installMedicineWatchlistPanel(root)
+        disposeStockPolicy = () => { disposeWatchlist(); disposePolicy() }
         {
           const disposeSurge = installSurgePreparednessPanel(root), disposeOutlook = installDiseaseMedicineOutlookPanel(root)
           disposeSurgePrep = () => { disposeOutlook(); disposeSurge() }
@@ -263,6 +268,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeSalesIntake = installIntake(root)
         disposeCsvPreview = installLocalCsvPreview(root)
         disposeOperatingInputs = installOperatingInputReview(root,(body,options)=>authenticatedJson('/api/sales/planning-dated-review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}),(body,options)=>authenticatedJson('/api/sales/planning-dated-select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:options.signal}))
+        disposeGrowthScenario = installGrowthScenarioPanel(root)
         disposePlanningWorkspace = installPlanningWorkspace(root)
         disposePlanningSummary = installPlanningSummaryPanel(root)
         disposeForecastWorkspace = installForecastWorkspace(root)
@@ -321,6 +327,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
       disposeBreakdowns()
       disposeDescriptiveProfile()
       disposePlanningWorkspace()
+      disposeGrowthScenario()
       disposePlanningSummary()
       disposeForecastWorkspace()
       disposeStockPolicy()

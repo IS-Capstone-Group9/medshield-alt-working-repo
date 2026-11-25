@@ -32,6 +32,9 @@ so3 = read('so3_disease_weather_outlook_sections.md').replace('Section 2.x', 'Se
 so3_ch2 = section(so3, '### 2.5.7 ', '## Chapter 4').rstrip('-\n') + '\n'
 so3_ch4 = '## 4.14 Disease, weather and the Medicine Outlook (SO3)\n\n' + section(so3, '### 4.x.1 ', '## Chapter 5').replace('### 4.x.', '### 4.14.').rstrip('-\n') + '\n'
 so3_ch5 = '## 5.2 Disease, weather and the Medicine Outlook (SO3)\n\n' + section(so3, '**Conclusion.**')
+closeout = read('analytical_closeout_sections_20261123.md')
+e14_ch4 = section(closeout, '## Chapter 4 evidence', '## Chapter 5 evidence').replace('## Chapter 4 evidence', '## 4.15 Activity breakdown and analytical closeout', 1)
+e14_ch5 = section(closeout, '## Chapter 5 evidence').replace('## Chapter 5 evidence', '## 5.3 Analytical closeout and remaining acceptance gates', 1)
 ch2_slice = section(ch2, '## 2.5 Climate, disease and pharmaceutical demand', '## References')
 assert ch2_slice.count('## 2.6 Synthesis') == 1
 ch2_slice = ch2_slice.replace('## 2.6 Synthesis', so3_ch2 + '\n## 2.6 Synthesis')
@@ -47,8 +50,9 @@ for name, old, new in (('four_branch_framework.md', '4.8', '4.10'), ('o4_prescri
     elif (D / name).exists(): pending.append(name)
 parts.append(read('results_jobs_and_procedure.md'))  # 4.12-4.13 follow the renumbered 4.10-4.11
 parts.append(so3_ch4)  # 4.14
+parts.append(e14_ch4)
 if pending: parts.append('> **Sections not yet merged:** ' + ', '.join(f'`{p}`' for p in pending) + ' (parallel workstream, not yet committed). Rebuild after they are committed, or run with `--with-untracked`.\n')
-parts += [section(res, '# Chapter 5. Limitations'), read('conclusions.md'), so3_ch5,
+parts += [section(res, '# Chapter 5. Limitations'), read('conclusions.md'), so3_ch5, e14_ch5,
           '# References (Chapter 2 supplement)\n', section(ch2, '## References', '## Sections 2.5.5 and 2.5.6').split('\n', 1)[1].strip() + '\n',
           '# References (Sections 2.5.7 and 4.14, Medicine Outlook)\n', read('so3_references.md'),
           '# Appendix A. Model and formula cross-reference\n', read('model_cross_reference.md').split('\n', 1)[1].strip() + '\n',

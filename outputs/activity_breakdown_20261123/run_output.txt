@@ -1,0 +1,17 @@
+T1a_buyer government: ref wape_pct 56.7 cov 90.9090909090909 usable=False best=last (49.3) winner=None
+T1a_buyer hospital: ref wape_pct 27.5 cov 63.63636363636363 usable=False best=same_last_year (21.9) winner=None
+T1a_buyer private_accounts: ref wape_pct 9.7 cov 81.81818181818183 usable=True best=reference_mean2 (9.7) winner=None
+T1a_buyer house_accounts: ref wape_pct 28.2 cov 81.81818181818183 usable=False best=reference_mean2 (28.2) winner=None
+T1b_area QUEZON: ref wape_pct 15.6 cov 81.81818181818183 usable=False best=reference_mean2 (15.6) winner=None
+T1b_area BATANGAS: ref wape_pct 18.8 cov 81.81818181818183 usable=False best=last (16.8) winner=None
+T1b_area CAM SUR: too sparse
+T1b_area CAM NORTE: too sparse
+T1b_area MARINDUQUE: ref wape_pct 80.0 cov 36.36363636363637 usable=False best=last (70.7) winner=None
+T1b_area CAVITE: too sparse
+T2a_lines_per_receipt: ref wape_pct 21.1 cov 84.84848484848484 usable=False best=reference_mean6 (21.1) winner=None
+T2b_distinct_products: ref wape_pct 28.8 cov 81.81818181818183 usable=False best=reference_mean6 (28.8) winner=None
+T3_large_chance government {'brier': 0.261, 'brier_last_month': 0.212, 'brier_coin': 0.25, 'mean_predicted_pct': 54.629, 'observed_pct': 51.515, 'months_with_large_in_test': 17, 'passes': False}
+T3_large_chance hospital {'brier': 0.329, 'brier_last_month': 0.212, 'brier_coin': 0.25, 'mean_predicted_pct': 24.0, 'observed_pct': 57.576, 'months_with_large_in_test': 19, 'passes': False}
+T3_large_chance private_accounts {'brier': 0.007, 'brier_last_month': 0.0, 'brier_coin': 0.25, 'mean_predicted_pct': 7.993, 'observed_pct': 0.0, 'months_with_large_in_test': 0, 'passes': False}
+T3_large_chance house_accounts {'brier': 0.0, 'brier_last_month': 0.0, 'brier_coin': 0.25, 'mean_predicted_pct': 0.0, 'observed_pct': 0.0, 'months_with_large_in_test': 0, 'passes': False}
+T4_margin_pct: ref mae_pts 4.8 cov 72.72727272727273 usable=False best=reference_mean2 (4.8) winner=None

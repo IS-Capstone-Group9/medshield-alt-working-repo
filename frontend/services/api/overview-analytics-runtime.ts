@@ -143,14 +143,15 @@ function renderOverviewPredictiveSummary() {
   const status = document.getElementById('forecastStatus').textContent;
   let errorNote = '';
   if (loaded) {
-    const modelSelect = document.getElementById('forecastModel');
-    const result = loaded.views[document.getElementById('forecastHorizon').value]?.models?.[modelSelect.value];
+    const result = loaded.views[document.getElementById('forecastHorizon').value]?.models?.[forecastValidationModel];
     const points = (result?.candidate_estimates?.length ? result.candidate_estimates : result?.forecast) || [];
     const estimated = points.filter(point => typeof point.prediction === 'number' && Number.isFinite(point.prediction)).length;
     const metrics = result?.metrics;
     if (tileResult) tileResult.textContent = points.length ? estimated + ' of ' + points.length + ' months estimated' : 'No estimates';
-    const modelName = modelSelect.selectedOptions?.[0]?.textContent?.trim() || modelSelect.value;
-    output.textContent = modelName + ' · ' + (Number.isFinite(metrics?.wape) ? 'Historical error ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1}) + '%' : 'Historical error unavailable');
+    const modelName = loaded.models[forecastValidationModel] || forecastValidationModel;
+    output.textContent = result
+      ? modelName + ' · ' + (Number.isFinite(metrics?.wape) ? 'Historical error ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1}) + '%' : 'Historical error unavailable')
+      : status;
     if (Number.isFinite(metrics?.wape)) errorNote = 'Past forecasts missed by ' + metrics.wape.toLocaleString('en-PH', {maximumFractionDigits: 1})
       + '% of the observed total (' + (metrics.n ?? 0) + ' scored observations checked). Historical WAPE; future accuracy is not established. ';
   } else {
@@ -164,9 +165,8 @@ function renderOverviewPredictiveSummary() {
     ? document.getElementById('forecastStatus').textContent
     : 'No approved published forecast is established by this overview. Research and baseline estimates require separate model acceptance.');
   if (loaded) {
-    const model = document.getElementById('forecastModel').value;
     const horizon = document.getElementById('forecastHorizon').value;
-    const result = loaded.views[horizon]?.models?.[model];
+    const result = loaded.views[horizon]?.models?.[forecastValidationModel];
     const approved = loaded.status === 'published' && loaded.publication_status === 'approved' && loaded.run_id && loaded.release_id;
     const estimates = approved ? [] : result?.candidate_estimates || [];
     const first = (estimates.length ? estimates : result?.forecast || []).find(point => typeof point.prediction === 'number' && Number.isFinite(point.prediction));

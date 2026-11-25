@@ -93,7 +93,7 @@ test('SARIMA row opens its research comparison with keyboard focus', async ({pag
     models: [{name: 'SARIMA', layer: 'Predictive', status: 'benchmark', result: 'Synthetic historical result', use: 'Comparison only', evidence: 'fixture'}],
   }})
   await page.locator('[data-dashboard-page="forecast"]').click()
-  await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  await page.getByRole('tab', {name: 'Research', exact: true}).click()
   await page.locator('[data-open-sarima]').press('Enter')
   await expect(page.getByRole('tab', {name: 'Research', exact: true})).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#sarimaComparison h2')).toBeFocused()

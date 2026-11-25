@@ -14,12 +14,12 @@ export function areaRows(data:DeliveryAreaData,area:string):AreaMonth[]{
   return [...new Set(selected.map(r=>r.period))].sort().map(period=>({area,...sumRegional(selected.filter(r=>r.period===period),selected[0].region,period)}))
 }
 /** Coverage is shown per source label, never ranked by unequal lifetime revenue. */
-export function deliveryAreaOverview(data:DeliveryAreaData,year:string,baseYear:string,endMonth=12){
+export function deliveryAreaOverview(data:DeliveryAreaData,year:string,baseYear:string,endMonth=12,startMonth=1){
   return DELIVERY_AREAS.map(area=>{
     const rows=areaRows(data,area).filter(r=>r.net_sales_php!==null)
     let run=0,longest=0,previous=-2
     for(const row of rows){const current=monthIndex(row.period);run=current===previous+1?run+1:1;longest=Math.max(longest,run);previous=current}
-    const selected=deliveryAreaView(data,[area],year,baseYear,endMonth)
+    const selected=deliveryAreaView(data,[area],year,baseYear,endMonth,startMonth)
     return {area,province:data.regional.mappings.find(m=>m.recorded_label===area)!.province,
       first:rows[0]?.period??null,latest:rows.at(-1)?.period??null,observed_months:rows.length,
       longest_contiguous_months:longest,stl_history_eligible:longest>=36,
@@ -27,9 +27,9 @@ export function deliveryAreaOverview(data:DeliveryAreaData,year:string,baseYear:
       own_matched_yoy_months:year==='history'?null:selected.matched.length}
   })
 }
-export function deliveryAreaCoverageCsv(data:DeliveryAreaData,year:string,baseYear:string,endMonth:number){
-  return [['area','province','first_eligible_month','latest_eligible_month','observed_history_months','longest_contiguous_months','stl_history_eligible','selected_observed_months','selected_calendar_months','own_matched_yoy_months','display_year','base_year','through_month','dataset_id','mapping_sha256','monthly_sha256','source_completeness'],
-    ...deliveryAreaOverview(data,year,baseYear,endMonth).map(r=>[r.area,r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,r.stl_history_eligible,r.selected_observed_months,r.selected_calendar_months,r.own_matched_yoy_months,year,baseYear,endMonth,data.regional.source.dataset_id,data.regional.source.mapping_sha256,data.regional.source.current_monthly_sha256,'unknown'])]
+export function deliveryAreaCoverageCsv(data:DeliveryAreaData,year:string,baseYear:string,endMonth:number,startMonth=1){
+  return [['area','province','first_eligible_month','latest_eligible_month','observed_history_months','longest_contiguous_months','stl_history_eligible','selected_observed_months','selected_calendar_months','own_matched_yoy_months','display_year','base_year','through_month','dataset_id','mapping_sha256','monthly_sha256','source_completeness','from_month'],
+    ...deliveryAreaOverview(data,year,baseYear,endMonth,startMonth).map(r=>[r.area,r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,r.stl_history_eligible,r.selected_observed_months,r.selected_calendar_months,r.own_matched_yoy_months,year,baseYear,endMonth,data.regional.source.dataset_id,data.regional.source.mapping_sha256,data.regional.source.current_monthly_sha256,'unknown',year==='history'?null:startMonth])]
 }
 export function validDeliveryAreaData(data:DeliveryAreaData){
   try{
@@ -52,12 +52,12 @@ export function validDeliveryAreaData(data:DeliveryAreaData){
   }catch{return false}
 }
 /** Both areas use the same observed period set; YoY also intersects both base years. */
-export function deliveryAreaView(data:DeliveryAreaData,areas:string[],year:string,baseYear:string,endMonth=12){
-  const rows=areas.map(area=>areaRows(data,area)),start=year==='history'?data.regional.source.calendar_start:year+'-01',end=year==='history'?data.regional.source.calendar_end:year+'-'+String(endMonth).padStart(2,'0')
+export function deliveryAreaView(data:DeliveryAreaData,areas:string[],year:string,baseYear:string,endMonth=12,startMonth=1){
+  const rows=areas.map(area=>areaRows(data,area)),start=year==='history'?data.regional.source.calendar_start:year+'-'+String(startMonth).padStart(2,'0'),end=year==='history'?data.regional.source.calendar_end:year+'-'+String(endMonth).padStart(2,'0')
   const calendar=Array.from({length:monthIndex(end)-monthIndex(start)+1},(_,i)=>monthLabel(monthIndex(start)+i))
   const common=calendar.filter(period=>rows.every(rs=>rs.some(r=>r.period===period&&r.net_sales_php!==null)))
-  const matched=year==='history'?[]:common.filter(period=>rows.every(rs=>rs.some(r=>r.period===baseYear+period.slice(4)&&r.net_sales_php!==null)))
-  return {year,baseYear,endMonth,calendar,common,matched,excluded:calendar.filter(p=>!common.includes(p)),excludedYoy:calendar.filter(p=>!matched.includes(p)),areas:areas.map((area,i)=>{
+  const matched=year==='history'||!baseYear||baseYear===year?[]:common.filter(period=>rows.every(rs=>rs.some(r=>r.period===baseYear+period.slice(4)&&r.net_sales_php!==null)))
+  return {year,baseYear,startMonth,endMonth,calendar,common,matched,excluded:calendar.filter(p=>!common.includes(p)),excludedYoy:calendar.filter(p=>!matched.includes(p)),areas:areas.map((area,i)=>{
     const rs=rows[i],observed=rs.filter(r=>r.net_sales_php!==null),selected=rs.filter(r=>common.includes(r.period)),current=sumRegional(rs.filter(r=>matched.includes(r.period))),previous=sumRegional(rs.filter(r=>matched.some(p=>baseYear+p.slice(4)===r.period)))
     const summary=sumRegional(selected),change=difference(previous.net_sales_php,current.net_sales_php)
     return {area,summary,first:observed[0]?.period??null,latest:observed.at(-1)?.period??null,observed:observed.length,

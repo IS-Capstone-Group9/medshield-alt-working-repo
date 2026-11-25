@@ -30,7 +30,7 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
   {
     page: 'revenue', name: 'Sales Diagnostic', evidence: 'Sales and profit',
     question: 'When did sales go up or down?',
-    scope: 'Use the seven output tabs below. Disease & weather and Territory baseline state their own historical controls.',
+    scope: 'Use the six output tabs below. Seasonality, Disease & weather and Territory baseline state their own scope.',
     readings: [
       { label: 'Showing', selectors: ['#salesOutputScope'] },
       { label: 'What we see', includeCollapsed: true, selectors: [
@@ -85,11 +85,11 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     interpretation: 'Mapped-record coverage is different from mapped sales value. Area ABC uses its stated signed-net basis; a hospital or government channel is not a province.',
   },
   {
-    page: 'forecast', name: 'Forecast Modeling', evidence: 'Forecast evidence',
+    page: 'forecast', name: 'Sales Forecasts', evidence: 'Forecast evidence',
     question: 'Review the outlook and past accuracy',
     scope: 'Check target, unit, evaluation window and actual lead. Fixed company, regional and unit research use their own controls.',
     readings: [
-      { label: 'Result', selectors: ['#forecastUseSummary', '#forecastTakeaway', '#forecastStatus', '[data-tournament-status]', '#unitResearchStatus'] },
+      { label: 'Result', headline: ['#qrTotal'], selectors: ['#qrStatus', '#fgFinding', '#forecastUseSummary', '#forecastTakeaway', '#meReplayScope', '#forecastStatus', '[data-tournament-status]', '#unitResearchStatus'] },
       { label: 'How it was tested', selectors: ['#forecastEvaluationScope', '#unitResearchStatus'] },
     ],
     outputs: [
@@ -117,12 +117,15 @@ export const TAB_ANALYTICS_PRESENTATION: readonly TabPresentation[] = [
     ],
     outputs: [
       { label: 'Stock estimates CSV', selector: '#stockPolicyExport' },
+      { label: 'Seasonal plan CSV', selector: '#surgePrepExport' },
       { label: 'Calculated scenario CSV', selector: '#planExport' },
       { label: 'Save entered draft', selector: '[data-draft-save]' },
       { label: 'Dated review snapshot', selector: '[data-supply-export]' },
     ],
     sections: [
       { label: 'Review stock estimates', selector: '#stockPolicy' },
+      { label: 'Open medicine watchlist', selector: '#medicineWatchlist' },
+      { label: 'Open seasonal plan', selector: '#surgePrep' },
       { label: 'Review entered assumptions', selector: '#planAssumptions' },
       { label: 'Inspect feasibility', selector: '#planFeasibilityTable' },
     ],
@@ -415,6 +418,9 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       const head = reading.headline && detail ? read(pick(reading.headline)) : ''
       return { label: reading.label, head, detail, text: [head, detail].filter(Boolean).join(' · ') }
     })
+    const exportVisible = (target: HTMLButtonElement | null, selector: string): target is HTMLButtonElement =>
+      target !== null && (visible(target) || (definition.page === 'forecast' && selector === '#forecastExport'
+        && Boolean(page.querySelector('#forecastOutlookPanel:not([hidden])'))))
     const refresh = () => {
       if (!hub.isConnected || disposed) return
       const ready = sourceReady()
@@ -434,7 +440,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       setText(note, loading ? 'Exports disabled while source evidence loads.' : !ready ? 'Exports disabled: source evidence is unavailable.' : 'The summary captures displayed text. Use each source-specific export for full values, identities and method details.')
       for (const { output, button } of outputButtons) {
         const target = page.querySelector<HTMLButtonElement>(output.selector)
-        const enabled = ready && visible(target) && !target.disabled && target.getAttribute('aria-disabled') !== 'true'
+        const enabled = ready && exportVisible(target, output.selector) && !target.disabled && target.getAttribute('aria-disabled') !== 'true'
         setDisabled(button, !enabled)
         button.title = enabled ? 'Use the existing output and its current controls.' : 'Open the relevant output panel and load its evidence first.'
       }
@@ -446,7 +452,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       const native = button.dataset.analyticsNativeOutput
       if (native) {
         const target = page.querySelector<HTMLButtonElement>(native)
-        if (visible(target) && !target.disabled && target.getAttribute('aria-disabled') !== 'true') {
+        if (exportVisible(target, native) && !target.disabled && target.getAttribute('aria-disabled') !== 'true') {
           menu.open = false
           menuTitle.focus()
           target.click()
@@ -457,6 +463,7 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
       if (section) {
         const target = page.querySelector<HTMLElement>(section)
         if (!target) return
+        if (definition.page === 'forecast') page.dispatchEvent(new CustomEvent('medshield:reveal-forecast', { detail: target }))
         const panel = target.closest<HTMLElement>('[role="tabpanel"][hidden]')
         if (panel) page.querySelector<HTMLButtonElement>(`[role="tab"][aria-controls="${panel.id}"]`)?.click()
         for (let closed = target.closest('details:not([open])'); closed; closed = target.closest('details:not([open])')) (closed as HTMLDetailsElement).open = true

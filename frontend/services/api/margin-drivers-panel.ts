@@ -78,6 +78,30 @@ export function installMarginDriversPanel(root: HTMLElement) {
     const ys = d.years, first = ys[0], last = ys.at(-1)!, changes = ys.filter(y => y.change)
     const byRate = (s: NonNullable<Split>) => [...s.segments].sort((a, c) => a.rate_pts - c.rate_pts)[0]
     const drop = changes.reduce<Year | null>((m, y) => !m || y.change!.change_pts < m.change!.change_pts ? y : m, null)
+    const highlights = growth.querySelector('#salesGrowthMarginHighlights')
+    if (highlights) {
+      const margin = document.createElement('p')
+      margin.textContent = `${last.year} gross margin: ${pct(last.margin_pct)} · ${last.months} recorded months with usable cost data`
+      const heading = document.createElement('h3')
+      heading.textContent = 'Where margin fell'
+      highlights.replaceChildren(margin, heading)
+      for (const year of changes.filter(y => y.change!.change_pts < 0).sort((a, b) => a.change!.change_pts - b.change!.change_pts).slice(0, 2)) {
+        const change = year.change!, buyers = change.by_buyer
+        const row = document.createElement('p')
+        const reason = buyers ? Math.abs(buyers.rate_pts) >= Math.abs(buyers.mix_pts)
+          ? ' · Lower margins within buyer groups' : ' · More sales from lower-margin buyers' : ''
+        row.textContent = `${year.year} · ${pts(change.change_pts)}${reason}`
+        highlights.append(row)
+      }
+      const link = document.createElement('button')
+      link.type = 'button'; link.className = 'btn btn-secondary'; link.textContent = 'View margin breakdown'
+      link.onclick = () => {
+        const details = q<HTMLDetailsElement>('mdMarginDriversDetails')
+        details.open = true
+        details.querySelector('summary')?.focus()
+      }
+      highlights.append(link)
+    }
     q('mdRange').textContent = `${pct(first.margin_pct, 0)} → ${pct(last.margin_pct, 0)}`
     if (drop?.change && drop.change.change_pts < 0) {
       q('mdDrop').textContent = `${Math.round(drop.change.change_pts)} pts (${drop.year})`

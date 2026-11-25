@@ -16,7 +16,7 @@ async function openStudy(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024) await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="revenue"]').click()
   await expect(page.locator('#dcWhyContext')).toBeHidden()
-  await page.getByRole('tab', { name: 'Change investigation', exact: true }).click()
+  await page.getByRole('tab', { name: 'Investigate changes', exact: true }).click()
   await expect(page.locator('#dcWhyContext > summary')).toBeVisible()
   await expect(page.locator('#dcWhy')).toBeHidden()
   await page.locator('#dcWhyContext > summary').press('Enter')

@@ -2,7 +2,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
 <style>
 [data-forecast-validation] { margin-top: 10px; max-width: 100%; box-sizing: border-box; overflow-x: hidden; }
 [data-forecast-validation] canvas { max-width: 100%; }
-[data-forecast-validation] .forecast-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2, 8px) var(--space-3, 12px); margin: var(--space-2, 8px) 0; align-items: end; max-width: 100%; }
+[data-forecast-validation] .forecast-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2, 8px) var(--space-3, 12px); margin: var(--space-2, 8px) 0; align-items: end; max-width: 100%; }
 [data-forecast-validation] label { font-size: 12px; font-weight: 600; color: var(--text-secondary); max-width: 100%; }
 [data-forecast-validation] .forecast-controls > label { min-width: 0; }
 [data-forecast-validation] select, [data-forecast-validation] input[type="text"] { display: block; width: 100%; max-width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-card,#fff); color: var(--text-primary); font-size: 12px; margin-top: 4px; }
@@ -34,7 +34,7 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
 [data-forecast-validation] .forecast-buyer-options input:focus-visible { outline: 2px solid var(--accent,#0ea5e9); outline-offset: 3px; }
 </style>
 <div class="chart-card" data-forecast-validation>
-  <div class="chart-header"><div><div class="chart-title">Monthly forecast evidence</div><div class="chart-subtitle">Observed sales, historical evaluation and publication status</div></div><button class="btn btn-secondary" id="forecastExport" onclick="exportForecastValidationCSV()" aria-describedby="forecastExportReason" disabled>Export displayed evidence CSV</button></div>
+  <div class="chart-header"><h2 class="chart-title" data-forecast-heading>Monthly sales estimates</h2><button class="btn btn-secondary" id="forecastExport" onclick="exportForecastValidationCSV()" aria-describedby="forecastExportReason" disabled>Export evidence CSV</button></div>
   <p id="forecastExportReason">Load source evidence to enable this export.</p>
   <progress id="forecastLoadingProgress" aria-label="Loading forecast evidence" hidden></progress>
   <div class="forecast-controls">
@@ -50,32 +50,62 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
     </fieldset>
     <label>Product scope<select id="forecastProduct" onchange="changeForecastScope('product')"><option value="">All products — revenue only</option></select></label>
     <label>Target measure<select id="forecastMetric" onchange="changeForecastScope('metric')"><option value="revenue">Recorded net sales (₱)</option><option value="quantity">Delivered source units — eligible only</option></select></label>
-    <label>Model<select id="forecastModel" onchange="renderForecastValidation()"><option value="">Unavailable</option></select></label>
     <label>Display window<select id="forecastHorizon" onchange="renderForecastValidation()"><option value="3" selected>3 months from current month</option><option value="6">6 months from current month</option><option value="12">12 months from current month</option></select></label>
   </div>
-  <section class="analytical-output-summary" aria-label="Forecast finding and evidence quality">
-    <p class="analytical-output-scope" id="forecastStatus" role="status">Validation status unavailable</p>
-  </section>
+  <p id="forecastAvailability" role="status" hidden></p>
+  <details class="analytical-output-notes" id="forecastSourceDetails"><summary>Source details</summary>
+    <p class="analytical-output-scope" id="forecastStatus">Validation status unavailable</p>
+    <p id="forecastSource"></p>
+  </details>
   <section id="forecastOutlook">
-    <p class="analytical-output-scope" id="forecastUseSummary">Forecast use unavailable.</p>
-    <p class="analytical-output-scope" id="forecastCalendar"></p>
-    <p class="chart-subtitle" id="forecastPastError"></p>
-    <div class="chart-wrap forecast-chart-wrap chart-hero" style="position:relative"><canvas id="forecastChart" role="img" aria-label="Observed actuals, historical backtests and available future predictions"></canvas></div>
-    <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
-  <section id="forecastEstimatePanel" hidden aria-label="Unpublished revenue baseline estimates">
-    <h3 class="chart-title">Estimated sales for coming months · Unpublished</h3>
-    <p id="forecastEstimateSummary" role="status"></p>
-    <div role="region" tabindex="0" aria-label="Missing-month revenue estimates" style="overflow-x:auto"><table id="forecastEstimateTable" class="product-table" aria-label="Missing-month revenue estimates"></table></div>
-  </section>
+    <div class="forecast-heading forecast-monthly-context">
+      <span id="forecastCandidateBadge" class="forecast-candidate" hidden>Unpublished candidate</span>
+      <p class="analytical-output-scope" id="forecastCalendar"></p>
+    </div>
+    <p id="forecastMonthlyMethod" hidden></p>
+    <p id="forecastMonthlyPreviewScope" hidden></p>
+    <dl class="forecast-metrics" id="forecastMonthlyMetrics" hidden></dl>
+    <div class="forecast-split forecast-monthly-results">
+      <section class="forecast-side-card" aria-labelledby="forecastChartHeading" id="forecastMonthlyChartCard" hidden>
+        <h3 class="chart-title" id="forecastChartHeading">Sales by month</h3>
+        <div id="forecastChartKey" class="forecast-chart-key forecast-monthly-key">
+          <span id="forecastRecordedKey"><i class="forecast-line-key" aria-hidden="true"></i><span id="forecastRecordedLabel">Recorded sales</span></span>
+          <span id="forecastUpcomingKey"><i class="forecast-line-key forecast-line-key-dashed" aria-hidden="true"></i><span id="forecastUpcomingLabel">Unpublished estimates</span></span>
+        </div>
+        <div class="chart-wrap forecast-chart-wrap forecast-monthly-plot"><canvas id="forecastChart" role="img" aria-label="Recorded and estimated values by month"></canvas></div>
+        <p class="chart-subtitle" id="forecastGapNote" hidden></p>
+        <p class="chart-subtitle" id="forecastPlotScope" role="status"></p>
+        <div class="forecast-card-footer"><p class="analytical-output-scope" id="forecastUseSummary">Forecast use unavailable.</p></div>
+        <details id="forecastMonthlyDetails" class="chart-method" hidden><summary>Exact values &amp; method</summary>
+          <section id="forecastRecordedDetails" hidden aria-label="Recorded values on the chart">
+            <div role="region" tabindex="0" aria-label="Recorded values on the chart" class="forecast-monthly-table"><table id="forecastRecordedTable" class="product-table" aria-label="Recorded values on the chart"></table></div>
+          </section>
+          <section id="forecastEstimatePanel" hidden aria-label="Monthly estimates">
+            <p id="forecastEstimateSummary"></p>
+            <div role="region" tabindex="0" aria-label="Monthly estimates" class="forecast-monthly-table"><table id="forecastEstimateTable" class="product-table" aria-label="Monthly estimates"></table></div>
+          </section>
+        </details>
+      </section>
+      <aside class="forecast-side-card forecast-error-card" aria-labelledby="forecastMonthlyErrorHeading">
+        <h3 class="chart-title" id="forecastMonthlyErrorHeading">Past forecast error</h3>
+        <strong id="forecastMonthlyError" class="forecast-error-value" aria-live="polite">Unavailable</strong>
+        <p id="forecastMonthlyErrorScope"></p><p id="forecastMonthlyErrorMeaning"></p>
+        <div id="forecastMonthlyErrorExample" hidden>
+          <h4 id="forecastMonthlyExampleTitle"></h4>
+          <dl><div><dt>Estimated</dt><dd id="forecastMonthlyExampleEstimate"></dd></div>
+            <div><dt>Recorded</dt><dd id="forecastMonthlyExampleActual"></dd></div>
+            <div><dt>Miss</dt><dd><strong id="forecastMonthlyExampleMiss"></strong></dd></div></dl>
+        </div>
+        <button type="button" class="forecast-link" data-forecast-open="accuracy">See past accuracy <span aria-hidden="true">›</span></button>
+      </aside>
+    </div>
   </section>
   <section id="forecastAccuracy">
     <p class="analytical-output-takeaway" id="forecastTakeaway">Loading forecast evidence…</p>
-    <details class="analytical-output-notes"><summary>How past accuracy was measured</summary><p class="analytical-output-scope" id="forecastErrorContext"></p></details>
   <div class="forecast-hero-grid" id="forecastMetrics">
-    <div class="forecast-hero-card"><div class="hero-label">Average miss</div><div class="hero-val" id="kpiForecastMae">Unavailable</div><div class="hero-sub">Average gap between forecast and actual (MAE)</div></div>
-    <div class="forecast-hero-card"><div class="hero-label" title="Total absolute prediction error divided by total absolute actual sales; lower is better.">Miss as % of sales</div><div class="hero-val" id="kpiForecastWape">Unavailable</div><div class="hero-sub">Total miss ÷ total actual sales (WAPE)</div></div>
-    <div class="forecast-hero-card"><div class="hero-label">Miss, big errors weighted</div><div class="hero-val" id="kpiForecastRmse">Unavailable</div><div class="hero-sub">Larger misses count more (RMSE)</div></div>
-    <div class="forecast-hero-card"><div class="hero-label" title="Mean prediction minus actual: positive means overforecast; negative means underforecast.">Too high or too low</div><div class="hero-val" id="kpiForecastBias">Unavailable</div><div class="hero-sub">Below zero means forecasts ran low (bias)</div></div>
+    <div class="forecast-hero-card"><div class="hero-label" title="Total absolute prediction error divided by total absolute recorded values; lower is better.">Total miss as % of recorded values</div><div class="hero-val" id="kpiForecastWape">Unavailable</div><div class="hero-sub">Lower is better</div></div>
+    <div class="forecast-hero-card"><div class="hero-label">Average miss per month</div><div class="hero-val" id="kpiForecastMae">Unavailable</div><div class="hero-sub">Average absolute gap</div></div>
+    <div class="forecast-hero-card"><div class="hero-label" title="Mean prediction minus actual: positive means overforecast; negative means underforecast.">Direction of error</div><div class="hero-val" id="kpiForecastBias">Unavailable</div><div class="hero-sub" id="forecastBiasDirection">Average per month</div></div>
   </div>
   <details><summary>Compare historical models</summary>
   <p class="chart-subtitle">Compare errors on common evaluation keys. A lower historical error does not establish future accuracy or model approval.</p>
@@ -84,13 +114,15 @@ export const FORECAST_VALIDATION_MARKUP = String.raw`
   <details><summary>Backtest error and bias by forecast lead</summary><div role="region" tabindex="0" aria-label="Backtest errors by forecast lead" style="overflow-x:auto"><table id="forecastLeadTable" class="product-table"></table></div></details>
   <details><summary>Monthly actuals, predictions and historical errors</summary><div role="region" tabindex="0" aria-label="Monthly actuals predictions and historical errors" style="overflow-x:auto"><table id="forecastEvidenceTable" class="product-table"></table></div></details>
   <details class="analytical-output-notes"><summary>Validation methods, coverage and source</summary>
+    <p id="forecastPastError"></p><p id="forecastErrorContext"></p>
+    <p>Larger misses count more (RMSE) · <strong id="kpiForecastRmse">Unavailable</strong></p>
     <p id="forecastWindow"></p>
     <p id="forecastAssumptions">Historical error is retrospective evidence. Revenue measures commercial sales; source units require product eligibility.</p>
     <p id="forecastErrorExplanation"></p>
     <p id="forecastBandNote"></p>
     <p id="forecastReview">Review validation and publication status before using any prediction.</p>
     <p id="forecastEvaluationScope"></p>
-    <p id="forecastCoverage"></p><p id="forecastSource"></p>
+    <p id="forecastCoverage"></p>
     <p>Revenue is a commercial measure. It does not establish medicine demand, stock positions or procurement requirements. Disease/weather effects and model decomposition are unavailable unless separately published.</p>
   </details>
   </section>
@@ -163,6 +195,50 @@ function renderForecastValidation(error) {
   finally { if (typeof renderOverviewPredictiveSummary === 'function') renderOverviewPredictiveSummary(); }
 }
 
+const forecastMonthFormat = new Intl.DateTimeFormat('en-PH', {month:'short', year:'numeric', timeZone:'UTC'});
+const forecastMonthLongFormat = new Intl.DateTimeFormat('en-PH', {month:'long', year:'numeric', timeZone:'UTC'});
+function forecastMonthText(period, long = false) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period || '')) return '';
+  return (long ? forecastMonthLongFormat : forecastMonthFormat).format(new Date(period + '-01T00:00:00Z'));
+}
+
+function forecastMonthRange(start, end) {
+  const first = forecastMonthText(start), last = forecastMonthText(end);
+  if (!first || !last || start === end) return last || first;
+  return (start.slice(0, 4) === end.slice(0, 4) ? first.replace(/ \d{4}$/, '') : first) + '–' + last;
+}
+
+function forecastShortValue(value, pesoTarget, unit) {
+  if (!Number.isFinite(value)) return 'Unavailable';
+  const sign = value < 0 ? '−' : '';
+  const amount = Math.abs(value).toLocaleString('en-PH', {notation:'compact', maximumFractionDigits:2});
+  return pesoTarget ? sign + '₱' + amount : sign + amount + ' ' + unit;
+}
+
+function renderMonthlyForecastError(el, metrics, view, matched, pesoTarget, unit) {
+  const scored = Number.isFinite(metrics.n) && metrics.n > 0;
+  const score = scored && Number.isFinite(metrics.wape) && metrics.wape >= 0 ? metrics.wape : null;
+  el('forecastMonthlyError').textContent = score === null ? 'Unavailable'
+    : score > 0 && score < 0.1 ? '<0.1%' : score.toLocaleString('en-PH', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
+  const ordered = [...matched].sort((a, b) => a.period.localeCompare(b.period));
+  const latest = ordered.at(-1);
+  const datesMatch = scored && ordered.length === metrics.n;
+  const dates = forecastMonthRange(datesMatch ? ordered[0].period : view.evaluation_start, datesMatch ? latest.period : view.evaluation_end);
+  el('forecastMonthlyErrorScope').textContent = scored ? [dates, metrics.n + (metrics.n === 1 ? ' month tested' : ' months tested')].filter(Boolean).join(' · ') : 'No scored months for this selection.';
+  const moneyExplanation = pesoTarget && datesMatch && ordered.every(p => p.actual >= 0) && (score === 0 || score >= 1);
+  el('forecastMonthlyErrorMeaning').textContent = score === null
+    ? metrics.unavailable_reason === 'zero_absolute_actual_denominator' ? 'The recorded values are zero across the test months.' : 'A percentage error is unavailable for this selection.'
+    : moneyExplanation ? 'About ₱' + Math.round(score).toLocaleString('en-PH') + ' of total miss per ₱100 in recorded sales.'
+      : 'Total size of the misses as a share of recorded values, measured across the test months.';
+  if (!latest) return;
+  const diff = latest.prediction - latest.actual;
+  el('forecastMonthlyExampleTitle').textContent = forecastMonthText(latest.period, true) + ' example';
+  el('forecastMonthlyExampleEstimate').textContent = forecastShortValue(latest.prediction, pesoTarget, unit);
+  el('forecastMonthlyExampleActual').textContent = forecastShortValue(latest.actual, pesoTarget, unit);
+  el('forecastMonthlyExampleMiss').textContent = diff === 0 ? 'Matched' : forecastShortValue(Math.abs(diff), pesoTarget, unit) + (diff < 0 ? ' low' : ' high');
+  el('forecastMonthlyErrorExample').hidden = false;
+}
+
 function renderForecastValidationContent(error) {
   const el = id => document.getElementById(id);
   if (!el('forecastStatus')) return;
@@ -170,8 +246,13 @@ function renderForecastValidationContent(error) {
   const finite = value => typeof value === 'number' && Number.isFinite(value);
   const fmt = value => finite(value) ? value.toLocaleString('en-PH', {maximumFractionDigits: 2}) : 'Unavailable';
   ['forecastChart', 'overviewForecastChart'].forEach(id => { const canvas = el(id); if (canvas) Chart.getChart(canvas)?.destroy(); });
-  ['forecastCalendar','forecastPastError','forecastWindow','forecastPlotScope','forecastBandNote','forecastEvaluationScope','forecastCoverage','forecastBenchmarkTable','forecastLeadTable','forecastEvidenceTable','forecastSource','forecastAssumptions','forecastErrorExplanation','forecastErrorContext'].forEach(id => { if(el(id)) el(id).textContent = ''; });
+  ['forecastCalendar','forecastPastError','forecastWindow','forecastPlotScope','forecastBandNote','forecastEvaluationScope','forecastCoverage','forecastBenchmarkTable','forecastLeadTable','forecastEvidenceTable','forecastSource','forecastAssumptions','forecastErrorExplanation','forecastErrorContext','forecastMonthlyMetrics','forecastMonthlyMethod','forecastMonthlyPreviewScope','forecastMonthlyErrorScope','forecastMonthlyErrorMeaning','forecastMonthlyExampleTitle','forecastMonthlyExampleEstimate','forecastMonthlyExampleActual','forecastMonthlyExampleMiss','forecastRecordedTable','forecastGapNote'].forEach(id => { if(el(id)) el(id).textContent = ''; });
   el('forecastUseSummary').textContent = 'Forecast use unavailable.';
+  delete el('forecastCalendar').dataset.lastActual;
+  ['forecastMonthlyMetrics','forecastMonthlyMethod','forecastMonthlyPreviewScope','forecastCandidateBadge','forecastMonthlyChartCard','forecastMonthlyErrorExample','forecastMonthlyDetails','forecastRecordedDetails','forecastAvailability','forecastGapNote'].forEach(id => { el(id).hidden = true; });
+  el('forecastMonthlyDetails').open = false;
+  el('forecastMonthlyError').textContent = 'Unavailable';
+  el('forecastBiasDirection').textContent = 'Average per month';
   el('forecastEstimatePanel').hidden = true;
   el('forecastEstimateSummary').textContent = '';
   el('forecastEstimateTable').textContent = '';
@@ -184,6 +265,7 @@ function renderForecastValidationContent(error) {
   el('forecastExport').disabled = true;
   const data = forecastValidationData;
   const loading = !data && forecastValidationState === 'loading';
+  if (loading) el('forecastMonthlyError').textContent = 'Loading…';
   const mainWrap = el('forecastChart').closest('.chart-wrap');
   if (mainWrap) {
     mainWrap.classList.toggle('skeleton', loading);
@@ -204,48 +286,55 @@ function renderForecastValidationContent(error) {
       : 'Forecast evidence not loaded. Refresh the forecast chart or open Forecast Modeling to load it.';
     el('forecastTakeaway').textContent = message;
     el('forecastUseSummary').textContent = loading ? 'Waiting for source evidence before evaluating a forecast.' : 'Forecast use unavailable.';
-    el('forecastModel').replaceChildren(new Option(loading ? 'Loading…' : forecastValidationState === 'idle' ? 'Not loaded' : 'Unavailable', ''));
-    el('forecastModel').disabled = true;
     el('forecastStatus').textContent = message;
+    el('forecastAvailability').textContent = message;
+    el('forecastAvailability').hidden = false;
     el('forecastReview').textContent = 'Restore source evidence before evaluating or using a forecast.';
     if (el('overviewForecastStatus')) el('overviewForecastStatus').textContent = el('forecastStatus').textContent;
     return;
   }
   const h = Number(el('forecastHorizon').value);
   const view = data.views[String(h)];
-  const previous = el('forecastModel').value;
-  el('forecastModel').replaceChildren();
-  Object.keys(view?.models || {}).forEach(key => el('forecastModel').add(new Option(data.models[key] || key, key)));
-  el('forecastModel').disabled = !Object.keys(view?.models || {}).length;
-  if (el('forecastModel').disabled) el('forecastModel').add(new Option(data.status === 'empty' ? 'No observations' : 'Unavailable', ''));
-  if (view?.models[previous]) el('forecastModel').value = previous;
-  // The 6-month mean is the registered reference forecast (MODEL_REGISTER); last value is a comparison benchmark.
-  else if (view?.models.recent_mean_6?.candidate_estimates) el('forecastModel').value = 'recent_mean_6';
-  else if (view?.models.last_value?.candidate_estimates) el('forecastModel').value = 'last_value';
-  const key = el('forecastModel').value;
-  forecastValidationModel = key;
+  const [releasedModel] = data.status === 'published' ? Object.keys(view?.models || {}) : [];
+  const key = releasedModel || 'recent_mean_6';
+  const result = view?.models?.[key];
+  forecastValidationModel = result ? key : '';
   const name = data.models[key] || key;
-  el('forecastModel').title = key === 'last_value' ? 'Repeats the latest recorded value available at the forecast origin.' : 'Choose a model to review its historical evidence.';
   const protocol = view?.evaluation_protocol || data.evaluation_protocol || 'Unavailable';
   const scope = data.scope.sector.split(',').join(' + ') + ' · ' + (data.scope.product || 'All products') + ' · ' + data.scope.unit;
   const approved = data.status === 'published' && data.publication_status === 'approved' && !!data.run_id && !!data.release_id;
-  el('forecastStatus').textContent = (approved ? 'Approved published forecast' : data.status === 'published' ? 'Published model evidence — approval not established' : view?.models[key] ? 'Tested on past months' : 'No eligible forecast evidence') + ' · ' + (data.publication_status || 'Publication status unavailable') + ' · ' + scope;
-  if (view?.models[key]) el('forecastStatus').textContent += ' · Origin: ' + (data.origin || 'Unavailable') + ' · ' + h + '-month horizon';
+  el('forecastStatus').textContent = (approved ? 'Approved published forecast' : data.status === 'published' ? 'Published model evidence — approval not established' : result ? 'Tested on past months' : 'No eligible forecast evidence') + ' · ' + (data.publication_status || 'Publication status unavailable') + ' · ' + scope;
+  if (result) el('forecastStatus').textContent += ' · Origin: ' + (data.origin || 'Unavailable') + ' · ' + h + '-month horizon';
   if (data.scope.sector !== 'All') el('forecastStatus').textContent += ' · Buyer mapping pending';
   el('forecastReview').textContent = approved ? 'Review supported leads, intervals and source freshness before applying the published forecast.' : 'Review benchmark errors and reporting coverage. No approved published forecast is established for this scope.';
   el('forecastAssumptions').textContent = (data.scope.metric === 'revenue' || data.scope.unit === 'PHP' ? 'Revenue research; medicine demand and stock requirements are unverified.' : 'Delivered units are specific to the eligible product and packaging.')
     + (data.scope.sector !== 'All' ? ' Buyer groups follow proposed reporting mappings.' : '') + ' Historical errors do not establish future accuracy.';
   if (el('overviewForecastStatus')) el('overviewForecastStatus').textContent = el('forecastStatus').textContent;
   el('forecastSource').textContent = 'Source: ' + (data.source.file || 'Unavailable') + ' · checksum ' + (data.source.checksum || 'Unavailable') + ' · reporting coverage: ' + (data.reporting_coverage_status || 'Unavailable') + ' · ' + (data.limitations || []).join(' ');
-  if (!view || !view.models[key]) {
+  const pesoTarget = data.scope.metric === 'revenue' || data.scope.unit === 'PHP';
+  const targetUnit = esc(pesoTarget ? '₱' : data.scope.unit);
+  const comparisons = view?.comparisons || view?.models;
+  if (comparisons) {
+    const rows = Object.entries(comparisons).map(([model, value]) => {
+      const metrics = value.comparison_metrics || {};
+      const cells = [esc(data.models[model] || model), fmt(metrics.n), fmt(metrics.mae), fmt(metrics.rmse),
+        fmt(metrics.wape), fmt(metrics.bias), esc(value.selection_reason || 'Exploratory benchmark; no champion approval')];
+      return '<tr><td>' + cells.join('</td><td>') + '</td></tr>';
+    });
+    el('forecastBenchmarkTable').innerHTML = '<thead><tr><th>Model</th><th>Common observations</th><th>MAE (' + targetUnit
+      + ')</th><th>RMSE (' + targetUnit + ')</th><th>WAPE (%)</th><th>Mean signed bias (' + targetUnit
+      + ')</th><th>Selection</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+  }
+  if (!result) {
     const unavailable = data.status === 'empty'
       ? 'No recorded net-sales observations for ' + data.scope.sector + ' in this source; missing months are not zero sales.'
       : 'No eligible model evidence for this scope.';
     el('forecastTakeaway').textContent = unavailable;
     el('forecastWindow').textContent = unavailable + ' ' + (data.limitations || []).join(' ');
+    el('forecastAvailability').textContent = unavailable;
+    el('forecastAvailability').hidden = false;
     return;
   }
-  const result = view.models[key];
   const estimates = approved ? [] : (result.candidate_estimates || []);
   const future = estimates.length ? estimates : result.forecast || [];
   const backtest = result.backtest || [];
@@ -255,21 +344,43 @@ function renderForecastValidationContent(error) {
   const periods = [...history, ...backtest, ...future].map(r => r.period).sort();
   const all = [];
   if (periods.length) for (let n = monthNo(periods[0]), last = monthNo(periods.at(-1)); n <= last; n++) all.push(periodName(n));
-  const actual = new Map(history.map(r => [r.period, r.actual]));
+  const actual = new Map(data.actuals.map(r => [r.period, r.actual]));
   const past = new Map(backtest.map(r => [r.period, r]));
   const next = new Map(future.map(r => [r.period, r]));
   const points = (map, field) => all.map(p => finite(map.get(p)?.[field]) ? map.get(p)[field] : null);
   const lead = p => p.lead ?? p.lead_months ?? (p.origin ? monthNo(p.period) - monthNo(p.origin) : null);
   el('forecastWindow').textContent = (future.length ? future[0].period + ' to ' + future.at(-1).period + ' · ' + h + ' displayed months · true forecast leads ' + lead(future[0]) + '–' + lead(future.at(-1)) : 'No future points published') + ' · last actual ' + (data.last_actual_period || data.origin || 'Unavailable') + ' · ' + (data.months_since_origin ?? 'Unavailable') + ' closed months behind source as-of ' + data.source.as_of + '.';
-  el('forecastCalendar').textContent = (future.length ? 'Requested: ' + future[0].period + ' – ' + future.at(-1).period : 'No future window published') + ' · Last actual: ' + (data.last_actual_period || data.origin || 'Unavailable');
+  const cutoff = data.last_actual_period || data.origin;
+  const targetLabel = pesoTarget ? 'Sales recorded through ' : 'Units recorded through ';
+  el('forecastCalendar').textContent = [forecastMonthRange(future[0]?.period, future.at(-1)?.period),
+    forecastMonthText(cutoff) ? targetLabel + forecastMonthText(cutoff) : 'Recorded data cutoff unavailable'].filter(Boolean).join(' · ');
+  el('forecastCalendar').dataset.lastActual = cutoff || '';
   if (estimates.length) {
     el('forecastEstimatePanel').hidden = false;
-    const method = {last_value:'Each estimate repeats the latest recorded month’s net sales.', seasonal_naive:'Each estimate repeats its matching prior-year month’s net sales.', recent_mean_3:'Each estimate averages the latest three calendar months.', recent_mean_6:'Each estimate averages the latest six calendar months.'};
-    el('forecastEstimateSummary').textContent = future[0].period + ' – ' + future.at(-1).period + ': ' + name + '. Uses recorded sales through ' + data.origin + '. ' + (method[key] || '') + ' Not an approved forecast.';
+    el('forecastCandidateBadge').hidden = false;
+    el('forecastEstimateSummary').textContent = future[0].period + ' – ' + future.at(-1).period + ': ' + name + '. Uses recorded sales through ' + data.origin + '. Unpublished planning estimate.';
     el('forecastEstimateTable').innerHTML = '<thead><tr><th>Month</th><th>Estimate (' + esc(data.scope.unit) + ')</th><th>Evidence</th></tr></thead><tbody>' + estimates.map(p => '<tr><th scope="row">' + esc(p.period) + '</th><td>' + fmt(p.prediction) + '</td><td>Unpublished' + (p.missing_reason ? ' · ' + esc(p.missing_reason.replace(/_/g, ' ')) : '') + '</td></tr>').join('') + '</tbody>';
+    if (key === 'recent_mean_6') {
+      el('forecastMonthlyMethod').textContent = 'Uses the average of the latest six calendar months.';
+      el('forecastMonthlyMethod').hidden = false;
+    }
   }
-  // Join adjacent forecast/actual segments using the observed endpoint only.
-  // This anchor is chart-only: it is not a prediction or an additional CSV row.
+  const forecastValues = future.filter(p => finite(p.prediction));
+  if (forecastValues.length || estimates.length) {
+    const preview = future.slice(0, 3);
+    const cards = preview.map(point => {
+      const tile = document.createElement('div'), month = document.createElement('dt'), value = document.createElement('dd');
+      month.textContent = forecastMonthText(point.period);
+      value.textContent = forecastShortValue(point.prediction, pesoTarget, data.scope.unit);
+      tile.append(month, value);
+      return tile;
+    });
+    el('forecastMonthlyMetrics').replaceChildren(...cards);
+    el('forecastMonthlyMetrics').hidden = false;
+    el('forecastMonthlyPreviewScope').hidden = future.length <= preview.length;
+    el('forecastMonthlyPreviewScope').textContent = 'First ' + preview.length + ' of ' + future.length + ' requested months';
+  }
+  // An adjacent recorded endpoint can anchor the line. Missing months remain gaps.
   const futurePlot = points(next,'prediction');
   const firstFuture = futurePlot.findIndex(finite);
   const joinsActual = firstFuture > 0 && finite(actual.get(all[firstFuture - 1]));
@@ -296,28 +407,80 @@ function renderForecastValidationContent(error) {
   const lastActual = all.slice(0, Math.max(0, firstFuture)).findLastIndex(period => finite(actual.get(period)));
   const estimateIndex = plotted.indexOf(datasets[2]);
   const actualIndex = plotted.indexOf(datasets[0]);
+  const hasIntervals = future.some(supported);
+  const gapStart = lastActual >= 0 && firstFuture - lastActual > 1 ? lastActual + 1 : -1;
+  const monthlyStart = firstFuture >= 0 && lastActual >= 0 ? Math.max(0, lastActual - 5) : 0;
+  const displayedActuals = plotLabels.slice(monthlyStart).filter(period => finite(actual.get(period)));
+  const monthlyHasPlot = actualIndex >= 0 || estimateIndex >= 0 || hasIntervals;
+  const gapNote = gapStart < 0 ? '' : forecastMonthText(all[gapStart], true)
+    + (firstFuture - gapStart > 1 ? '–' + forecastMonthText(all[firstFuture - 1], true) : '')
+    + ' · No recorded ' + (pesoTarget ? 'sales' : 'units');
+  el('forecastGapNote').textContent = gapNote;
+  el('forecastGapNote').hidden = !gapNote;
+  el('forecastChartHeading').textContent = pesoTarget ? 'Sales by month' : 'Recorded and estimated units by month';
+  el('forecastRecordedKey').hidden = actualIndex < 0;
+  el('forecastUpcomingKey').hidden = estimateIndex < 0 && !hasIntervals;
+  el('forecastRecordedLabel').textContent = pesoTarget ? 'Recorded sales' : 'Recorded units';
+  el('forecastUpcomingLabel').textContent = estimates.length ? 'Unpublished estimates' : approved ? 'Published forecast' : 'Future predictions';
+  el('forecastMonthlyChartCard').hidden = !monthlyHasPlot && !estimates.length;
+  el('forecastChartKey').hidden = !monthlyHasPlot;
+  if (displayedActuals.length) {
+    el('forecastRecordedDetails').hidden = false;
+    el('forecastRecordedTable').innerHTML = '<thead><tr><th>Month</th><th>Recorded (' + esc(data.scope.unit) + ')</th></tr></thead><tbody>'
+      + displayedActuals.map(period => '<tr><th scope="row">' + esc(forecastMonthText(period)) + '</th><td>' + fmt(actual.get(period)) + '</td></tr>').join('') + '</tbody>';
+  }
+  if (!estimates.length && forecastValues.length) {
+    el('forecastEstimatePanel').hidden = false;
+    el('forecastEstimateTable').innerHTML = '<thead><tr><th>Month</th><th>Prediction (' + esc(data.scope.unit) + ')</th><th>Evidence</th></tr></thead><tbody>'
+      + future.map(point => '<tr><th scope="row">' + esc(forecastMonthText(point.period)) + '</th><td>' + fmt(point.prediction) + '</td><td>'
+        + (finite(point.prediction) ? approved ? 'Approved forecast' : 'Approval unavailable' : 'Unavailable') + '</td></tr>').join('') + '</tbody>';
+  }
+  el('forecastMonthlyDetails').hidden = !displayedActuals.length && el('forecastEstimatePanel').hidden;
   ['forecastChart','overviewForecastChart'].forEach(id => {
     if (!el(id)) return;
     const overview = id === 'overviewForecastChart';
-    // The overview shows recent context; the detailed chart/table/CSV retain all months.
     const start = overview ? Math.max(0, plotLabels.length - 18) : 0;
     const chartOptions = overview ? {...options, scales: {...options.scales, x: {...options.scales.x, ticks: {maxTicksLimit: 5, maxRotation: 0}}},
-      plugins: {...options.plugins, legend: {...options.plugins.legend, labels: {...options.plugins.legend.labels, usePointStyle: true, filter: item => !/interval lower/.test(item.text)}}}} : options;
+      plugins: {...options.plugins, legend: {...options.plugins.legend, labels: {...options.plugins.legend.labels, usePointStyle: true, filter: item => !/interval lower/.test(item.text)}}}}
+      : {...options, animation:false, scales: {
+        x: {min: plotLabels[monthlyStart], offset:true, grid:{display:false}, ticks:{maxTicksLimit:14, maxRotation:0, callback: value => {
+          const period = plotLabels[Number(value)];
+          if (!period) return '';
+          const label = forecastMonthText(period);
+          return Number(value) === monthlyStart || period.endsWith('-01') ? label.replace(/ (\d{2})(\d{2})$/, ' ’$2') : label.replace(/ \d{4}$/, '');
+        }}},
+        y: {...options.scales.y, beginAtZero:true, title:{display:true,text:pesoTarget ? 'Net sales (₱)' : data.scope.unit},
+          ticks:{callback: value => pesoTarget ? (Number(value) < 0 ? '−' : '') + '₱' + compact(Math.abs(Number(value))) : compact(value)}},
+      }, plugins: {...options.plugins, legend:{display:false}}};
     const forecastPresentation = {
       id: 'forecastPresentation',
       beforeDatasetsDraw(chart) {
-        if (firstForecastMonth < 0 || estimateIndex < 0 || !chart.isDatasetVisible(estimateIndex)) return;
         const { ctx, chartArea: area, scales: { x } } = chart;
-        const startOfMonth = firstForecastMonth - start - 0.5;
-        const left = Math.max(area.left, x.getPixelForValue(startOfMonth));
+        if (!area) return;
+        const upcomingStart = overview ? firstForecastMonth - start : firstFuture >= 0 ? firstFuture : firstForecastMonth;
+        const visibleEstimate = estimateIndex >= 0 && chart.isDatasetVisible(estimateIndex);
+        if (overview ? firstForecastMonth < 0 || !visibleEstimate : upcomingStart < 0 || !visibleEstimate && !hasIntervals) return;
+        const left = Math.max(area.left, x.getPixelForValue(upcomingStart - 0.5));
         ctx.save();
-        ctx.fillStyle = 'rgba(18, 109, 161, 0.05)';
-        ctx.fillRect(left, area.top, area.right - left, area.bottom - area.top);
+        if (left < area.right) {
+          ctx.fillStyle = overview ? 'rgba(18, 109, 161, 0.05)' : 'rgba(18, 109, 161, 0.09)';
+          ctx.fillRect(left, area.top, area.right - left, area.bottom - area.top);
+        }
+        if (!overview && gapStart >= 0) {
+          const gapLeft = Math.max(area.left, x.getPixelForValue(gapStart - 0.5));
+          ctx.fillStyle = 'rgba(100, 116, 139, 0.12)';
+          ctx.fillRect(gapLeft, area.top, Math.max(0, left - gapLeft), area.bottom - area.top);
+          if (left - gapLeft >= 56) {
+            ctx.fillStyle = '#345164'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '600 11px system-ui, sans-serif';
+            const center = (gapLeft + left) / 2, mid = (area.top + area.bottom) / 2;
+            ctx.fillText('No data', center, mid);
+          }
+        }
         ctx.restore();
       },
       afterDatasetsDraw(chart) {
-        // Bridge just the visible boundary, keeping the missing month and source datasets intact.
-        if (joinsActual || lastActual < start || estimateIndex < 0 || actualIndex < 0
+        // Keep the Overview preview's bridge separate from detailed calendar evidence.
+        if (!overview || joinsActual || lastActual < start || estimateIndex < 0 || actualIndex < 0
           || !chart.isDatasetVisible(estimateIndex) || !chart.isDatasetVisible(actualIndex)) return;
         const observed = chart.getDatasetMeta(actualIndex).data[lastActual - start];
         const estimate = chart.getDatasetMeta(estimateIndex).data[firstFuture - start];
@@ -334,13 +497,15 @@ function renderForecastValidationContent(error) {
       }
     };
     const canvas = el(id);
-    new Chart(canvas, {type:'line',plugins:[forecastPresentation],data:{labels:plotLabels.slice(start),datasets:plotted.map(d => ({...d,
+    if (overview || monthlyHasPlot) new Chart(canvas, {type:'line',plugins:[forecastPresentation],data:{labels:plotLabels.slice(start),datasets:plotted.map(d => ({...d,
+      hidden: !overview && d === datasets[1],
+      ...(!overview && d === datasets[2] ? {borderColor:'#1478b9',backgroundColor:'#1478b9'} : {}),
       pointRadius: overview && !d.label.includes('interval') ? (d.label.startsWith('Observed') ? 2 : 5) : d.pointRadius,
-      pointStyle: d.label.includes('tested on past months') ? 'rectRot' : d.label.includes('estimate (unpublished)') || d.label.includes('future prediction') ? 'triangle' : 'circle',
-      data:d.data.slice(start,plotEnd + 1)}))},options:chartOptions});
+      pointStyle: d === datasets[2] ? (overview ? 'triangle' : 'rectRot') : d === datasets[1] ? 'rectRot' : 'circle',
+      data:d.data.slice(start,plotEnd + 1).map((value, index) => !overview && index < monthlyStart ? null : value)}))},options:chartOptions});
     const wrap = canvas.closest('.chart-wrap');
     if (wrap) {
-      wrap.hidden = !plotted.length;
+      wrap.hidden = overview ? !plotted.length : !monthlyHasPlot;
       wrap.dataset.state = 'ready';
     }
   });
@@ -348,22 +513,21 @@ function renderForecastValidationContent(error) {
   el('forecastPastError').textContent = finite(m.wape) && finite(m.n)
     ? 'Past error: ' + fmt(m.wape) + '% WAPE across ' + m.n + ' scored months.'
     : 'Past error is unavailable for this selection.';
-  const pesoTarget = data.scope.metric === 'revenue' || data.scope.unit === 'PHP';
-  const targetUnit = esc(pesoTarget ? '₱' : data.scope.unit);
   const fmtTarget = value => finite(value) ? (pesoTarget ? '₱' + value.toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : fmt(value) + ' ' + data.scope.unit) : 'Unavailable';
-  const futureCount = future.filter(p => finite(p.prediction)).length;
-  el('forecastPlotScope').textContent = futureCount || future.some(supported)
-    ? 'Chart: available actuals and predictions through ' + (plotLabels.at(-1) || 'Unavailable') + '. ' + (joinsActual ? 'Forecast line starts at the last adjacent observed actual. ' : '') + 'Missing months stay blank; full requested months remain in the evidence table and CSV.'
+  const futureCount = forecastValues.length;
+  el('forecastPlotScope').textContent = futureCount || hasIntervals
+    ? 'Values through ' + (forecastMonthText(plotLabels.at(-1)) || 'unavailable') + '. ' + (joinsActual ? 'Forecast line starts at the last adjacent observed actual. ' : '') + 'Missing months stay blank.'
     : 'Historical chart only' + (plotLabels.length ? ' · through ' + plotLabels.at(-1) : '') + '. Requested future predictions are unavailable; full requested months remain in the evidence table and CSV.';
   el('forecastTakeaway').textContent = name + ': ' + (finite(m.wape) && finite(m.n)
     ? 'historical WAPE ' + fmt(m.wape) + '% across ' + m.n + ' scored months.'
     : 'historical WAPE unavailable.') + ' ' + (futureCount ? futureCount + ' of ' + future.length + ' requested months have an estimate.' : 'No estimates are available for the requested months.');
-  el('forecastChart').setAttribute('aria-label', name + ' · monthly ' + data.scope.unit + ' · ' + scope + (futureCount || future.some(supported) ? ' · observed values, historical backtest and available future evidence' : ' · historical actuals and backtest only; requested future predictions unavailable'));
-  el('forecastChart').setAttribute('aria-describedby', 'forecastPlotScope forecastBandNote');
+  el('forecastChart').setAttribute('aria-label', name + ' · ' + scope + (futureCount || hasIntervals ? ' · recorded values and available estimates by month' : ' · recorded values by month. Future predictions unavailable'));
+  el('forecastChart').setAttribute('aria-describedby', 'forecastGapNote forecastPlotScope');
   el('kpiForecastMae').textContent = fmtTarget(m.mae);
   el('kpiForecastWape').textContent = finite(m.wape) ? fmt(m.wape) + '%' : 'Unavailable';
   el('kpiForecastRmse').textContent = fmtTarget(m.rmse);
   const bias = fmtTarget(m.bias);
+  if (finite(m.bias)) el('forecastBiasDirection').textContent = m.bias < 0 ? 'Ran low on average' : m.bias > 0 ? 'Ran high on average' : 'No average bias';
   const biasValue = el('kpiForecastBias');
   if (bias.startsWith('₱-')) {
     const signedPeso = document.createElement('span');
@@ -379,10 +543,11 @@ function renderForecastValidationContent(error) {
     node.textContent = node.textContent.replace(/ · n=.*$/, '') + ' · n=' + (m.n ?? 0);
   });
   const explained = backtest.filter(point => finite(point.actual) && finite(point.prediction) && actual.get(point.period) === point.actual);
+  renderMonthlyForecastError(el, m, view, explained, pesoTarget, data.scope.unit);
   el('forecastUseSummary').textContent = approved
     ? 'Published forecast · Review supported scope, leads and source freshness. Historical error does not guarantee future accuracy.'
     : pesoTarget
-      ? 'Exploratory revenue estimates · Sales outlook and revenue-budget discussion only; operational reliability is not established.'
+      ? 'Exploratory revenue estimates · Revenue planning only.'
       : 'Exploratory source-unit estimates · Review only; procurement use is not established.';
   const evaluatedOrigins = [...new Set(explained.map(point => point.origin).filter(Boolean))].sort();
   const evaluatedLeads = explained.map(lead).filter(value => Number.isInteger(value) && value > 0);
@@ -407,7 +572,6 @@ function renderForecastValidationContent(error) {
   el('forecastBandNote').textContent = future.filter(supported).length + '/' + future.length + ' future points have supported published intervals. ' + [...new Set(future.map(p => p.interval_reason).filter(Boolean))].map(reason => String(reason).replace(/_/g, ' ')).join('; ');
   el('forecastCoverage').textContent = 'Measured interval coverage: ' + fmt(result.band_coverage?.percent) + (finite(result.band_coverage?.percent) ? '%' : '') + ' · scored interval observations: ' + (result.band_coverage?.n ?? 0) + ' · exact common evaluation keys: ' + (view.common_scored_months ?? 'Unavailable') + '.';
   el('forecastEvaluationScope').textContent += ' ' + (view.comparison_label || '');
-  el('forecastBenchmarkTable').innerHTML = '<thead><tr><th>Model</th><th>Common observations</th><th>MAE (' + targetUnit + ')</th><th>RMSE (' + targetUnit + ')</th><th>WAPE (%)</th><th>Mean signed bias (' + targetUnit + ')</th><th>Selection</th></tr></thead><tbody>' + Object.entries(view.comparisons || view.models).map(([model, value]) => { const c = value.comparison_metrics || {}; return '<tr><td>' + esc(data.models[model] || model) + '</td><td>' + fmt(c.n) + '</td><td>' + fmt(c.mae) + '</td><td>' + fmt(c.rmse) + '</td><td>' + fmt(c.wape) + '</td><td>' + fmt(c.bias) + '</td><td>' + esc(value.selection_reason || 'Exploratory benchmark; no champion approval') + '</td></tr>'; }).join('') + '</tbody>';
   const historicalSummary = {
     historical_mae_target_units: finite(m.mae) ? m.mae : null,
     historical_rmse_target_units: finite(m.rmse) ? m.rmse : null,

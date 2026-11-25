@@ -488,3 +488,78 @@ pending in decision 018. Adrian confirmed the approved wording is the latest rev
 **Consequence:** SO1–SO5 are the approved scope for Chapter 4 and the defense, reported in
 [OBJECTIVE_EVALUATION_TABLE.md](OBJECTIVE_EVALUATION_TABLE.md). The Disease & Weather Medicine Outlook (decision 033)
 reports under SO3. Original-objective clause scores (12.5/33) remain the historical record of the original objectives.
+
+## 035. Segment receipt forecasts approved for planning under a 20% error bar
+
+**Decision (23 November 2026, Adrian):** next-quarter routine delivery receipts for **private accounts**, **Quezon** and
+**Batangas** are approved for planning use while their backtest error stays **under 20% WAPE**. Method: mean of the last
+two quarters with an 80% range from earlier ratio errors, from the pre-registered
+[activity breakdown study](../outputs/activity_breakdown_20261123/README.md) (rules `24cc63e0…`, one run).
+
+| Segment | WAPE 2024Q1–2026Q3 (11 quarters) | 80% coverage | Study rule (≤ 15%) | Q4 2026 |
+|---|---|---|---|---|
+| Private accounts (buyer type) | 9.7% | 81.8% | Passed | 135.5 (109–158) |
+| Quezon (recorded area label) | 15.6% | 81.8% | Failed | 95.5 (81–125) |
+| Batangas (recorded area label) | 18.8% | 81.8% | Failed | 40 (28–60) |
+
+- **The 20% bar was set after the results were seen.** The study's verdict is unchanged: only private accounts met its
+  pre-registered 15% rule. Quezon and Batangas are approved by business judgement under the later bar, and reports must
+  say so. No model was chosen after seeing scores: all three keep the registered simple method. The reporting rules in
+  decision 032 still apply.
+- Served live by `GET /api/sales/segment-receipt-forecast` (`backend/src/segmentReceiptForecast.ts`). The route recomputes
+  from the approved sales view and fails closed if a backtest does not reproduce or reaches 20%. The Forecast page shows
+  the three ranges in the "Order activity outlook" card.
+- Use: workload, staffing and delivery planning. Receipts count documents, not customers, pesos or units. Not an approved
+  forecast or purchase quantity. Government and hospital receipts (56.7%, 27.5%) are not forecast. Decision 017 is unchanged.
+
+## 036. Customer-level analysis is limited by source confidentiality
+
+**Decision (24 November 2026, Adrian):** client identification (O2.02) cannot be evaluated at customer level.
+The recorded sales have no customer field, the delivery receipt (DR) to customer link is confidential, and
+coded customer IDs are unavailable. DR numbers are document serials.
+
+- Eligible recorded net sales were ₱88,570,398.25 in 2025 versus ₱28,468,701.72 in 2024 (3.1×).
+  Government (+₱30.38M) and hospital (+₱29.86M) accounted for the increase, while private accounts were roughly flat.
+  Both 2024 and 2025 have partial itemization under decision 026. Recorded 2025 sales were 42% higher than 2023.
+  [Annual sales evidence](../outputs/activity_value_20261123/results.json)
+- The MS-series serial span rose from about 518 to 758 (+46%), a proxy for issued delivery documents. The
+  Government check counted 35 separate delivery blocks across 19 delivery days in 2024 and 101 across 22 days in 2025.
+  Recorded net sales per estimated issued document were roughly twice as high. [Driver checks](../outputs/client_inference_20261124/README.md) · [Counts](../outputs/client_inference_20261124/driver_checks.json)
+- New clients and increased ordering by existing clients can produce the same recorded pattern. The data establish
+  activity and value by buyer type. Attribution to customer acquisition or retention is unresolved.
+
+**Chapter 5 recommendation:** keep a stable coded customer ID with future sales records, including delivery receipts,
+with the identifying lookup kept in the company's restricted records.
+
+## 037. Growth Scenario supports SO4 what-if planning
+
+**Decision (24 November 2026, Adrian):** authorize a what-if planning tool under SO4. The planner supplies the
+growth percentage, buyer segments and preparation choice. The tool applies the selected segments' share of eligible
+net sales over the last four complete quarters to the existing receipt, routine peso and readiness baselines.
+The readiness input is the existing next-month Government P90 sales-value proxy for cash or credit exposure.
+
+The tool estimates the carrying and simulated expiry costs of preparing for growth that does not materialize and
+the workload and sales-value shortfall if growth arrives above preparation. Cash-first shows extra reserve held.
+Staged stock shows the stage's costs and any remaining shortfall at full growth. Cost assumptions use the
+recorded 40.97% company acquisition-cost share, 25% annual holding for three months from decision 019 and the
+simulated 7.8% expiry from the single policy at a 12-month shelf life.
+[Assumptions register](ASSUMPTIONS_REGISTER.md) · [Stock-policy replay](../outputs/so4_segment_policy_20261121/README.md)
+
+Recent Government and hospital sales and last-quarter receipt coverage are context. Scenario values are conditional
+on the entered growth assumption and the recorded sales mix. The tool authorizes no purchase.
+[Gateway contract](API.md#growth-scenario-so4)
+
+## 038. Sales forecast challenger bias limit is 15%
+
+**Decision (24 November 2026, Adrian):** For future sales forecast challenger studies,
+absolute normalized forecast bias on the held-out cases must be **15% or less**.
+Both underforecasting and overforecasting count toward the limit.
+
+The standard win rule also requires the pre-registered paired block-bootstrap error
+interval to lie entirely below zero and the challenger to improve on the reference
+in both halves of the test period. Use the 90% interval unless the protocol specifies
+a stricter level. Register the rule before judging held-out results.
+
+Completed studies and frozen protocols retain their original thresholds and verdicts.
+The [sales forecast reference](#017-disease-and-weather-inform-planning-forecasts-stay-on-mean_6)
+remains mean_6.

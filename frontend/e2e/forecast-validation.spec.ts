@@ -41,42 +41,86 @@ test('Q4 baseline estimates use latest actuals with chart, table and CSV parity'
   expect(await page.locator('#forecastHorizon option[value="3"]').evaluate((option: HTMLOptionElement) => option.defaultSelected)).toBe(true)
   await page.selectOption('#forecastHorizon', '3')
   await page.evaluate(data => (window as any).setForecastValidationData(data), evidence('2026-09', '2026-10', true))
-  // The registered reference (6-month mean) is the default; this test then checks the last-value benchmark explicitly.
-  await expect(page.locator('#forecastModel')).toHaveValue('recent_mean_6')
-  await page.selectOption('#forecastModel', 'last_value')
+  await expect(page.locator('#forecastMonthlyMethod')).toHaveText('Uses the average of the latest six calendar months.')
   await expect(page.locator('#forecastEstimateSummary')).toContainText('2026-10 – 2026-12')
   await expect(page.locator('#forecastEstimateSummary')).toContainText('recorded sales through 2026-09')
   await expect(page.locator('#forecastEstimateTable tbody tr')).toHaveCount(3)
   await expect(page.locator('#forecastEstimateTable tbody th')).toHaveText(['2026-10', '2026-11', '2026-12'])
-  await expect(page.locator('#forecastEstimateTable tbody td:nth-child(2)')).toHaveText(['1,710', '1,710', '1,710'])
+  await expect(page.locator('#forecastEstimateTable tbody td:nth-child(2)')).toHaveText(['1,685', '1,685', '1,685'])
   const chart = await page.evaluate(() => {
     const data = (window as any).Chart.getChart(document.getElementById('forecastChart')).data
     return {labels:data.labels.slice(-3), predictions:data.datasets.find((d: {label:string;data:number[]}) => d.label.includes('estimate (unpublished)')).data.slice(-3)}
   })
-  expect(chart).toEqual({labels:['2026-10', '2026-11', '2026-12'], predictions:[1710, 1710, 1710]})
+  expect(chart).toEqual({labels:['2026-10', '2026-11', '2026-12'], predictions:[1685, 1685, 1685]})
   const download = page.waitForEvent('download')
   await page.locator('#forecastExport').click()
   const csv = await readFile((await (await download).path())!, 'utf8')
   const estimates = csv.split('\r\n').filter(line => line.includes('Unpublished baseline estimate'))
   expect(estimates).toHaveLength(3)
-  expect(estimates[0]).toContain('"2026-10","Unpublished baseline estimate","","1710","","","2026-09","1"')
+  expect(estimates[0]).toContain('"2026-10","Unpublished baseline estimate","","1685","","","2026-09","1"')
   expect(estimates.every(row => row.includes('"unpublished"') && row.includes('future_prediction_not_scored'))).toBe(true)
-  await page.selectOption('#forecastModel', 'seasonal_naive')
-  await expect(page.locator('#forecastEstimateTable tbody td:nth-child(2)')).toHaveText(['1,600', '1,610', '1,620'])
+  await page.locator('#forecastMonthlyDetails > summary').click()
+  await expect(page.locator('#forecastEstimateTable')).toBeVisible()
   await page.setViewportSize({width:390, height:844})
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await expect.poll(() => page.locator('#forecastEstimateTable').evaluate(table => table.scrollWidth <= table.clientWidth + 1)).toBe(true)
-  await page.locator('[data-forecast-validation]').screenshot({path:testInfo.outputPath('q4-estimates-mobile.png')})
+  await page.locator('#forecastChart').scrollIntoViewIfNeeded()
+  await page.screenshot({path:testInfo.outputPath('q4-estimates-mobile.png')})
   await page.evaluate(() => (window as any).setForecastValidationData(null, 'Source unavailable'))
   await expect(page.locator('#forecastEstimatePanel')).toBeHidden()
   await expect(page.locator('#forecastEstimateTable')).toBeEmpty()
   await expect(page.locator('#forecastExport')).toBeDisabled()
 })
 
+test('monthly estimates keep the selected historical error, example and missing month visible by default', async ({ page }) => {
+  await page.selectOption('#forecastHorizon', '3')
+  const payload = evidence('2026-09', '2026-11', true)
+  await page.evaluate(data => (window as any).setForecastValidationData(data), payload)
+  await expect(page.locator('#forecastMonthlyMetrics dt')).toHaveText(['Nov 2026', 'Dec 2026', 'Jan 2027'])
+  await expect(page.locator('#forecastMonthlyMetrics dd')).toHaveText(['₱1.69K', '₱1.69K', '₱1.69K'])
+  await expect(page.locator('#forecastMonthlyError')).toBeVisible()
+  await expect(page.locator('#forecastMonthlyError')).toHaveText('2.6%')
+  await expect(page.locator('#forecastMonthlyErrorScope')).toContainText('3 months tested')
+  await expect(page.locator('#forecastMonthlyExampleTitle')).toHaveText('September 2026 example')
+  await expect(page.locator('#forecastMonthlyExampleMiss')).toHaveText('₱55 low')
+  await expect(page.locator('#forecastGapNote')).toHaveText('October 2026 · No recorded sales')
+  await expect(page.locator('#forecastMonthlyDetails')).not.toHaveAttribute('open')
+  const plot = await page.locator('#forecastChart').evaluate(canvas => {
+    const chart = (window as any).Chart.getChart(canvas)
+    const october = chart.data.labels.indexOf('2026-10')
+    const pointAt = (series: number, period: string) => {
+      const index = chart.data.labels.indexOf(period)
+      const point = chart.getDatasetMeta(series).data[index]
+      return [point.x - chart.scales.x.getPixelForValue(index), point.y - chart.scales.y.getPixelForValue(chart.data.datasets[series].data[index])]
+    }
+    return { datasetVisibility: chart.data.datasets.map((_d: unknown, i: number) => chart.isDatasetVisible(i)),
+      octoberActual: chart.data.datasets[0].data[october], octoberEstimate: chart.data.datasets[2].data[october],
+      firstVisible: chart.scales.x.min, labels: chart.data.labels, spanGaps: chart.options.spanGaps,
+      beforeVisible: chart.data.datasets[0].data[chart.scales.x.min - 1],
+      coordinates: [...pointAt(0, '2026-09'), ...pointAt(2, '2026-11')] }
+  })
+  expect(plot.datasetVisibility).toEqual([true, false, true])
+  expect(plot.octoberActual).toBeNull()
+  expect(plot.octoberEstimate).toBeNull()
+  expect(plot.labels[plot.firstVisible]).toBe('2026-04')
+  expect(plot.beforeVisible).toBeNull()
+  expect(plot.spanGaps).toBe(false)
+  plot.coordinates.forEach(value => expect(value).toBeCloseTo(0))
+  await page.selectOption('#forecastHorizon', '6')
+  await expect(page.locator('#forecastMonthlyErrorScope')).toContainText('6 months tested')
+  await expect(page.locator('#forecastMonthlyPreviewScope')).toHaveText('First 3 of 6 requested months')
+  await page.evaluate(() => (window as any).setForecastValidationData(null, 'Source unavailable'))
+  await expect(page.locator('#forecastMonthlyError')).toHaveText('Unavailable')
+  await expect(page.locator('#forecastMonthlyErrorExample')).toBeHidden()
+  await expect(page.locator('#forecastMonthlyExampleMiss')).toBeEmpty()
+  await expect(page.locator('#forecastMonthlyMetrics')).toBeHidden()
+  await expect(page.locator('#forecastMonthlyChartCard')).toBeHidden()
+})
+
 test('baseline estimates cannot overwrite recorded months or gain approval', async ({page}) => {
   for (const change of [{period:'2026-09'}, {publication_approved:true}, {actual:123}, {origin:'2025-12'}]) {
     const payload = evidence('2026-09', '2026-10', true)
-    Object.assign(payload.views['3'].models.last_value.candidate_estimates[0], change)
+    Object.assign(payload.views['3'].models.recent_mean_6.candidate_estimates[0], change)
     await page.evaluate(data => (window as any).setForecastValidationData(data), payload)
     await expect(page.locator('#forecastStatus')).toContainText('Revenue estimates rejected')
     await expect(page.locator('#forecastEstimatePanel')).toBeHidden()
@@ -96,7 +140,7 @@ test('TypeScript evidence renders real comparisons, fixed origins, unavailable f
   await expect(page.locator('#forecastCoverage')).toContainText('coverage: Unavailable')
   await expect(page.locator('#forecastStatus')).toContainText('unpublished')
   await expect(page.locator('#forecastUseSummary')).toContainText('Exploratory revenue estimates')
-  await expect(page.locator('#forecastUseSummary')).toContainText('operational reliability is not established')
+  await expect(page.locator('#forecastUseSummary')).toContainText('Revenue planning only')
   await expect(page.locator('#forecastErrorContext')).toContainText('2025-01 to 2025-12')
   await expect(page.locator('#forecastErrorContext')).toContainText('backtest origins: 2024-12')
   await expect(page.locator('#forecastErrorContext')).toContainText('actual leads: 1–12')
@@ -116,16 +160,15 @@ test('TypeScript evidence renders real comparisons, fixed origins, unavailable f
   await expect(page.locator('#forecastEvidenceTable tbody tr')).toHaveCount(44)
   await page.selectOption('#forecastHorizon','3')
   await expect(page.locator('#forecastWindow')).toContainText('true forecast leads 9–11')
-  await page.selectOption('#forecastModel','last_value')
   displayed = await chart()
-  expect(displayed.backtest.filter((v:any)=>v!==null)).toEqual(Array(3).fill(1680))
-  await expect(page.locator('#kpiForecastMae')).toHaveText('₱20.00')
+  expect(displayed.backtest.filter((v:any)=>v!==null)).toEqual(Array(3).fill(1655))
+  await expect(page.locator('#kpiForecastMae')).toHaveText('₱45.00')
   const downloadPromise = page.waitForEvent('download')
   await page.locator('#forecastExport').click()
   const csv = await readFile((await (await downloadPromise).path())!,'utf8')
   expect(csv).toContain('"2026-11","Future prediction","","","","","2025-12","11"')
   expect(csv).toContain('"unpublished_forecast"')
-  expect(csv).toContain('"last_value","fixed_origin_multi_step"')
+  expect(csv).toContain('"recent_mean_6","fixed_origin_multi_step"')
   expect(csv).not.toContain('Prophet')
   expect(csv).not.toContain('2026-12')
   await page.setViewportSize({width:390,height:844})
@@ -149,7 +192,6 @@ test('scope changes and failures clear old model metrics and charts', async ({ p
   expect(await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('forecastChart'))===undefined)).toBe(true)
   await page.evaluate(()=>(window as any).setForecastValidationData(null,'Source unavailable'))
   await expect(page.locator('#forecastStatus')).toContainText('Source unavailable:')
-  await expect(page.locator('#forecastModel')).toHaveText('Unavailable')
   await expect(page.locator('#forecastUseSummary')).toHaveText('Forecast use unavailable.')
   await expect(page.locator('#forecastErrorContext')).toBeEmpty()
 })
@@ -228,7 +270,7 @@ function errorOutputEvidence(unit = 'PHP') {
   ].map((p,i) => ({...p,origin:'2024-12',lead:i+1}))
   // Three matched finite pairs: errors 0, +10 and −3; hand-calculated metrics.
   data.views['12'] = {evaluation_protocol:'fixed_origin_multi_step',training_end:'2024-12',evaluation_start:'2025-01',evaluation_end:'2025-07',common_scored_months:3,
-    models:{last_value:{backtest,forecast:[{period:'2026-09',origin:'2025-12',lead:9,actual:999,prediction:100}],metrics:{n:3,mae:13/3,rmse:Math.sqrt(109/3),wape:260,bias:7/3},comparison_metrics:{n:3,mae:13/3,wape:260,bias:7/3}}}}
+    models:{recent_mean_6:{backtest,forecast:[{period:'2026-09',origin:'2025-12',lead:9,actual:999,prediction:100}],metrics:{n:3,mae:13/3,rmse:Math.sqrt(109/3),wape:260,bias:7/3},comparison_metrics:{n:3,mae:13/3,wape:260,bias:7/3}}}}
   return data
 }
 
@@ -237,15 +279,13 @@ test('buyer evidence explains matching historical errors and clears an empty sco
   data.scope.sector = 'Government'
   await page.evaluate(value => (window as any).setForecastValidationData(value), data)
   await expect(page.locator('#forecastSector')).toHaveValue('Government')
-  await expect(page.locator('#forecastModel')).toBeEnabled()
+  await expect(page.locator('#forecastExport')).toBeEnabled()
   await expect(page.locator('#forecastAssumptions')).toContainText('proposed reporting mappings')
   await expect(page.locator('#forecastErrorExplanation')).toContainText('₱-5.00 recorded versus ₱2.00 predicted over 3 matching months')
   await expect(page.locator('#forecastErrorExplanation')).toContainText('1 below actual; 1 above actual')
   const empty = {...data, status:'empty', scope:{...data.scope,sector:'Unknown'}, actuals:[], origin:null, last_actual_period:null, models:{}, views:{}}
   await page.evaluate(value => (window as any).setForecastValidationData(value), empty)
   await expect(page.locator('#forecastTakeaway')).toContainText('No recorded net-sales observations for Unknown')
-  await expect(page.locator('#forecastModel')).toHaveText('No observations')
-  await expect(page.locator('#forecastModel')).toBeDisabled()
   await expect(page.locator('#forecastExport')).toBeDisabled()
   await expect(page.locator('#forecastErrorExplanation')).toBeEmpty()
   await expect(page.locator('#forecastUseSummary')).toHaveText('Forecast use unavailable.')
@@ -254,13 +294,13 @@ test('buyer evidence explains matching historical errors and clears an empty sco
   data.scope.sector = 'Private'
   await page.evaluate(value => (window as any).setForecastValidationData(value), data)
   await expect(page.locator('#forecastSector')).toHaveValue('Private')
-  await expect(page.locator('#forecastModel')).toBeEnabled()
+  await expect(page.locator('#forecastExport')).toBeEnabled()
   await expect(page.locator('#kpiForecastMae')).toHaveText('₱4.33')
 })
 
 test('available zero and negative future predictions retain interior gaps and trailing evidence rows', async ({page}) => {
   const data = errorOutputEvidence()
-  data.views['12'].models.last_value.forecast = Array.from({length:12},(_,index) => ({
+  data.views['12'].models.recent_mean_6.forecast = Array.from({length:12},(_,index) => ({
     period:new Date(Date.UTC(2026,8+index,1)).toISOString().slice(0,7),origin:'2025-12',lead:index+9,
     prediction:index === 0 ? 0 : index === 2 ? -5 : null,
   }))
@@ -333,10 +373,11 @@ test('monthly evidence and CSV expose only matched historical errors and the his
   expect(row('2025-03').unit).toBe('PHP')
   expect(row('2025-03').forecast_use).toContain('Exploratory revenue estimates')
   expect(row('2026-09').error_context).toContain('Displayed future months have no measured error')
-  await page.locator('[data-forecast-validation]').screenshot({path:testInfo.outputPath('forecast-evidence-desktop.png')})
+  await page.locator('#forecastEvidenceTable').scrollIntoViewIfNeeded()
+  await page.screenshot({path:testInfo.outputPath('forecast-evidence-desktop.png')})
   await page.setViewportSize({width:390,height:844})
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
-  await page.locator('[data-forecast-validation]').screenshot({path:testInfo.outputPath('forecast-evidence-mobile.png')})
+  await page.screenshot({path:testInfo.outputPath('forecast-evidence-mobile.png')})
 })
 
 test('non-PHP targets retain unit labels and unavailable versus zero historical summaries', async ({ page }) => {
@@ -349,14 +390,14 @@ test('non-PHP targets retain unit labels and unavailable versus zero historical 
   await expect(page.locator('#forecastEvidenceTable thead')).toContainText('Signed error (boxes)')
   await expect(page.locator('#forecastBenchmarkTable thead')).toContainText('MAE (boxes)')
   expect((await exportedRows(page)).find(r => r.period === '2025-03')!.unit).toBe('boxes')
-  data.views['12'].models.last_value.metrics = {n:0,mae:null,rmse:null,wape:null,bias:null}
+  data.views['12'].models.recent_mean_6.metrics = {n:0,mae:null,rmse:null,wape:null,bias:null}
   await page.evaluate(value => (window as any).setForecastValidationData(value), data)
   await expect(page.locator('#kpiForecastMae')).toHaveText('Unavailable')
   const unavailable = (await exportedRows(page))[0]
   expect(unavailable.historical_mae_target_units).toBe('')
   expect(unavailable.historical_wape_percent).toBe('')
   expect(unavailable.historical_scored_count).toBe('0')
-  data.views['12'].models.last_value.metrics = {n:1,mae:0,rmse:0,wape:null,bias:0}
+  data.views['12'].models.recent_mean_6.metrics = {n:1,mae:0,rmse:0,wape:null,bias:0}
   await page.evaluate(value => (window as any).setForecastValidationData(value), data)
   await expect(page.locator('#kpiForecastMae')).toHaveText('0 boxes')
   await expect(page.locator('#kpiForecastBias')).toHaveText('0 boxes')
@@ -411,13 +452,12 @@ test('forecast joins the adjacent last actual without inventing evidence or brid
   await page.selectOption('#forecastHorizon','3');
   const payload = evidence('2026-09','2026-10',true);
   await page.evaluate(data => (window as any).setForecastValidationData(data),payload);
-  await page.selectOption('#forecastModel','last_value');
   const chart = await page.evaluate(() => {
     const chart = (window as any).Chart.getChart(document.getElementById('forecastChart'));
     const future = chart.data.datasets.find((d:any) => d.label.includes('estimate (unpublished)'));
     return {labels:chart.data.labels.slice(-4),values:future.data.slice(-4)};
   });
-  expect(chart).toEqual({labels:['2026-09','2026-10','2026-11','2026-12'],values:[1710,1710,1710,1710]});
+  expect(chart).toEqual({labels:['2026-09','2026-10','2026-11','2026-12'],values:[1710,1685,1685,1685]});
   await expect(page.locator('#forecastPlotScope')).toContainText('starts at the last adjacent observed actual');
   const rows = await exportedRows(page);
   expect(rows.filter(row => row.period === '2026-09').every(row => row.evidence_type !== 'Unpublished baseline estimate')).toBe(true);

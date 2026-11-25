@@ -19,7 +19,7 @@ test.beforeEach(async({page})=>{
     app.applyDatasetPatch({monthly:revenue.map((value,i)=>({period:String(2017+i)+'-01',revenue:value,income:value*margin[i]/100,margin_revenue_basis:value})),year_summary:[]})
     app.showPage('revenue');app.setDescriptivePeriod('all');app.setDescriptiveGranularity('yearly')
   })
-  await page.getByRole('tab',{name:'Growth',exact:true}).click()
+  await page.getByRole('tab',{name:'Growth & margin',exact:true}).click()
 })
 
 for(const width of [1440,390]) {

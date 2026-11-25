@@ -56,10 +56,12 @@ Before writing any figure, it reproduced the registered quarterly backtest exact
 | October 2026 routine sales | ₱7.45M | — | 32.7% (−20.0%) |
 | October 2026 routine delivery receipts | 109.5 | 83–140 | 14.0% (−3.7%) |
 | Q4 2026 routine delivery receipts | 328.5 | 278–378 | 10.0% (−3.7%) |
-| Q4 2026 routine sales | ₱22.35M | ₱15.64M–₱38.69M | 32.0% (−24.0%) |
+| Q4 2026 routine sales | ₱22.35M | ₱15.61M–₱36.83M (registered) | 32.0% (−24.0%) |
 | Q4 2026 all sales, including large orders | ₱55.57M | ₱26.65M–₱119.23M | 35.8% (−30.7%) |
 | Monthly chance of a large order | 66.7% | — | Long-run share (passed) |
 | Large-order reserve (90th percentile, last 24 months) | ₱13.91M | — | Covered 78.4% of months |
+
+The registered routine interval uses 2017-start calibration. The 2020-start pipeline variant uses fewer ratio errors.
 
 Because trailing averages ran low during growth, actual sales are more likely to land above the point forecasts than
 below. Planners should use the range and finance toward its upper half. These are planning figures, not approved

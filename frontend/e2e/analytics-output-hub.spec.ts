@@ -134,7 +134,7 @@ test('glossary explains key terms and pending panel exports remain disabled', as
   await activate(page, 'forecast')
   await page.evaluate(() => {
     document.querySelector<HTMLElement>('.medshield-root')!.dataset.sourceState = 'ready'
-    document.querySelector('#forecastUseSummary')!.textContent = 'Loading (can take up to a minute)'
+    document.querySelector('#qrStatus')!.textContent = 'Loading (can take up to a minute)'
   })
   const hub = page.locator('[data-analytics-tab="forecast"]')
   await hub.locator('.analytics-output-hub__menu > summary').click()

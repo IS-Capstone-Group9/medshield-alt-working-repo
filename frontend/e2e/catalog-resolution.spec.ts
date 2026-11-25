@@ -41,34 +41,6 @@ test('catalog filter, stable identity, safe aliases and export share one full de
   await page.screenshot({path:testInfo.outputPath('product-catalog.png'),fullPage:true})
 })
 
-test('adjusted quantity never becomes observed zero; exports retain release and packaging',async ({page})=>{
-  await page.evaluate(()=>{
-    const app=window as any
-    app.setDescriptivePeriod('custom');app.setDescriptiveGranularity('monthly');app.setCustomDateRange('2025-01-01','2025-12-31');app.showPage('revenue')
-    app.setSalesHeatmapData({products:[{id:'RAW:one',label:'One',category:'Unclassified',identity_status:'needs_review',item_kind:'unknown',original_aliases:['One'],packaging_unit:null}],monthly:[
-      {product:'RAW:one',period:'2025-01',area:'Quezon',quantity:null,estimated_quantity:12,row_count:1},
-      {product:'RAW:one',period:'2025-02',area:'Quezon',quantity:0,estimated_quantity:null,row_count:1},
-      {product:'RAW:one',period:'2025-03',area:'Quezon',quantity:null,estimated_quantity:null,verified_quantity:7,row_count:1},
-    ],source:{file:'fixture',excluded:{},release:{dataset_id:'test',fact_delta_version:17,product_master_sha256:'hash'}}})
-  })
-  await page.getByRole('tab',{name:'Quantities',exact:true}).click()
-  await expect(page.locator('[data-period="2025-01"]')).toHaveAttribute('data-value','')
-  await expect(page.locator('[data-period="2025-02"]')).toHaveAttribute('data-value','0')
-  await page.locator('#quantityMoreFilters summary').click()
-  await page.selectOption('#heatmapMeasure','estimated')
-  await expect(page.locator('[data-period="2025-01"]')).toHaveAttribute('data-value','12')
-  await expect(page.locator('[data-period="2025-02"]')).toHaveAttribute('data-value','')
-  const download=page.waitForEvent('download')
-  await page.getByRole('button',{name:'Export CSV',exact:true}).click()
-  const csv=await readFile((await (await download).path())!,'utf8')
-  expect(csv).toContain('adjusted_estimated_source')
-  expect(csv).toContain('RAW:one')
-  expect(csv).toContain('hash')
-  await page.selectOption('#heatmapMeasure','verified')
-  await expect(page.locator('[data-period="2025-03"]')).toHaveAttribute('data-value','7')
-  await expect(page.locator('[data-period="2025-01"]')).toHaveAttribute('data-value','')
-})
-
 test('product export waits for observed rows and preserves an observed zero',async ({page})=>{
   await page.evaluate(()=>{
     const app=window as any

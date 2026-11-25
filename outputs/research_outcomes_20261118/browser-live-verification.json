@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checked_at": "2026-11-18T08:29:41.943Z",
+  "checked_at": "2026-11-20T04:10:55.531Z",
   "source": {
     "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
     "fact_version": 0,
@@ -546,12 +546,131 @@
     "external_scope": "Historical provider/mapping vintages from source studies; not freshly revalidated live external joins."
   },
   "binding": {
-    "table": "workspace.medshield_warehouse.reference_research_outcomes_e06c9bb9d7beec7b_candidate",
+    "table": "workspace.medshield_warehouse.reference_model_review_da1f3ab0ab0190bd_candidate",
     "version": 0,
-    "payload_sha256": "e06c9bb9d7beec7b5c74abed0a47bfffade569dfd38d5e4891b9c3ad89fc5c9b",
+    "payload_sha256": "da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d",
     "current_gold_reconciled": true
   },
   "checked": [
+    {
+      "id": "mean6_reference",
+      "evidence_rows": 216,
+      "comparison_rows": 3,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "day20",
+      "evidence_rows": 18,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "large_frequency",
+      "evidence_rows": 10,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "large_range",
+      "evidence_rows": 63,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "government_range",
+      "evidence_rows": 15,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "late_reorder",
+      "evidence_rows": 54,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "family_classes",
+      "evidence_rows": 68,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "family_safety",
+      "evidence_rows": 11,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "order_up_to",
+      "evidence_rows": 201,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "margin_bridge",
+      "evidence_rows": 262,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "unusual_months",
+      "evidence_rows": 842,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "early_signal",
+      "evidence_rows": 43,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "risk_calendar",
+      "evidence_rows": 1175,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "seasonal_naive",
+      "evidence_rows": 634,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "sarima",
+      "evidence_rows": 2031,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "ml_benchmarks",
+      "evidence_rows": 118,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "simple_benchmarks",
+      "evidence_rows": 7135,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
     {
       "id": "split_total",
       "evidence_rows": 12,
@@ -619,6 +738,69 @@
       "id": "readiness_reserve",
       "evidence_rows": 8,
       "comparison_rows": 8,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "calendar_timing",
+      "evidence_rows": 26,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "demand_profile",
+      "evidence_rows": 291,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "abc_classifiers",
+      "evidence_rows": 224,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "volatility_ranges",
+      "evidence_rows": 501,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "hierarchical",
+      "evidence_rows": 45,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "company_intervals",
+      "evidence_rows": 60,
+      "comparison_rows": 0,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "unit_forecasts",
+      "evidence_rows": 42,
+      "comparison_rows": 1,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "tsb",
+      "evidence_rows": 21,
+      "comparison_rows": 2,
+      "finding_and_next_step_match": true,
+      "table_and_both_exports_match": true
+    },
+    {
+      "id": "registered_ets_blend_growth",
+      "evidence_rows": 16,
+      "comparison_rows": 0,
       "finding_and_next_step_match": true,
       "table_and_both_exports_match": true
     }

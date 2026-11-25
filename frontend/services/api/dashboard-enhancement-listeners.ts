@@ -27,8 +27,8 @@ const DASHBOARD_PAGE_META = {
   revenue: ['Sales Diagnostics', 'Revenue, growth, and margin trends'],
   products: ['Product Sales', 'Compare product sales and check their records'],
   territory: ['Area Prioritization', 'Geographic performance, concentration, and evidence quality'],
-  forecast: ['Forecast Modeling', 'Actual sales, baseline forecasts and historical validation'],
-  inventory: ['Prescriptive Planning', 'Priority products, constrained allocation and scenario review'],
+  forecast: ['Sales Forecasts', 'Quarterly outlook, monthly estimates and historical accuracy'],
+  inventory: ['Inventory Planning', 'Stock review, medicine watchlist and seasonal plans'],
   data: ['Databricks Source', 'Live Gold provenance and ingestion policy'],
   'sales-data': ['View Sales Data', 'Browse transactions and filtered sales totals'],
   'weather-validation': [

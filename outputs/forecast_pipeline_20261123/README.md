@@ -18,8 +18,11 @@ none improved accuracy (decision 017; PhilGEPS study 20 November).
 | Figure | Forecast | 80% range | Method | Backtest 2024–2026 |
 |---|---|---|---|---|
 | October 2026, routine | **₱7.45M** | — | Six-month mean (mean_6) | 32.7% error, bias −20.0% |
-| Q4 2026 (Oct–Dec), routine | **₱22.35M** | ₱15.64M – ₱38.69M | 3 × six-month mean | 32.0% error, 72.7% of quarters in range, bias −24.0% |
+| Q4 2026 (Oct–Dec), routine | **₱22.35M** | ₱15.61M–₱36.83M (registered) | 3 × six-month mean | 32.0% error, 72.7% of quarters in range, bias −24.0% |
 | Q4 2026, all sales incl. large orders | ₱55.57M | ₱26.65M – ₱119.23M | Same | 35.8% error, 72.7% in range, bias −30.7% |
+
+The registered interval uses 32 ratio errors from the 2017-start history. This pipeline's 2020-start variant uses 25 errors,
+and its original bounds remain in the raw JSON for reproducibility. [Registered study](../forecast_alternatives_20261119/README.md)
 
 The Q4 routine figure is also the next rolling three-month total, the grain with the lowest company-level error (27.8%
 in the decision-grain study).

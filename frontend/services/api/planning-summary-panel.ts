@@ -8,10 +8,8 @@ import {getJson} from './api-client'
 type Next = {period: string; forecast: number; low: number; high: number}
 type Receipts = {month: {next: Next}; quarter: {next: Next}}
 type Quarterly = {routine: {next: {quarter: string; low_php: number; high_php: number}}}
-type Option = {window_months: number; percentile: number; holdout: {coverage_pct: number; mean_unused_php: number}; next_month_php: number}
 type Breakdowns = {
   government_range?: {next_month: string; next_month_low_php: number; next_month_high_php: number; test_coverage_pct: number | null}
-  large_orders: {tradeoff: {options: Option[]}}
   survival: {by_early_months?: {months: number; families: number; survival_y2_pct: number | null}[]}
 }
 type Surge = {preparedness_window_months: number[]}
@@ -23,7 +21,6 @@ const quarterName = (q: string) => `${QUARTERS[Number(q.slice(-1)) - 1]} ${q.sli
 const n0 = (v: number) => Math.round(v).toLocaleString('en-PH')
 const php = (v: number) => v >= 1e6 ? `₱${(v / 1e6).toFixed(1)}M` : `₱${n0(v)}`
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]!))
-const READY_LABEL: Record<number, string> = {50: 'A typical month', 75: 'A busier-than-usual month', 90: 'A big month', 100: 'The biggest month of the past year'}
 const UNAVAILABLE = 'Unavailable right now. No substitute figure is shown.'
 
 const STYLE = `
@@ -33,9 +30,6 @@ const STYLE = `
   .ps-q{font-size:12px;color:var(--text-muted);margin:0 0 var(--space-2)}
   .ps-big{font-size:20px;font-weight:700;margin:0 0 var(--space-1);overflow-wrap:anywhere}
   .ps-card p{margin:var(--space-1) 0;line-height:1.5;font-size:13px}
-  .ps-card table{width:100%;border-collapse:collapse;font-size:12px;margin-top:var(--space-2)}
-  .ps-card th,.ps-card td{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left}
-  .ps-card td.num,.ps-card th.num{text-align:right}
   .ps-note{font-size:12px;color:var(--text-muted)}
   #planningSummary > h2{margin-bottom:var(--space-1)}`
 
@@ -55,15 +49,13 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
       ${card('psMoney', '2. Money to have ready', 'How much cash or credit should we prepare?')}
       ${card('psWhen', '3. When to prepare', 'Which months need extra attention?')}
     </div>
-    <h2 class="chart-title">How ready do you want to be for big orders?</h2>
-    <div class="ps-grid">${card('psReady', '4. Big-order readiness', 'Being ready more often means more money sitting idle. You choose.')}</div>
     <h2 class="chart-title">What to stock</h2>
     <div class="ps-grid">
-      ${card('psWatch', '5. Products to watch', 'What should we have on hand first?')}
-      ${card('psNew', '6. New products', 'Should we keep stocking a new item?')}
+      ${card('psWatch', '4. Products to watch', 'What should we have on hand first?')}
+      ${card('psNew', '5. New products', 'Should we keep stocking a new item?')}
     </div>
     <h2 class="chart-title">What would make this better</h2>
-    <div class="ps-grid">${card('psData', '7. The one thing to ask the client for', 'What information would improve planning the most?')}</div>`
+    <div class="ps-grid">${card('psData', '6. The one thing to ask the client for', 'What information would improve planning the most?')}</div>`
   const anchor = page.querySelector('.planning-task-tabs') ?? page.querySelector('#stockPolicy')
   if (anchor) anchor.before(panel); else page.prepend(panel)
 
@@ -101,18 +93,13 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
       const g = d.government_range
       money.push(g ? `<p><strong>Plus, if a Government big order comes:</strong> up to ${php(g.next_month_high_php)} in ${monthName(g.next_month)}.</p>` : `<p>Government big-order range: ${UNAVAILABLE}</p>`); showMoney()
 
-      const opts = d.large_orders.tradeoff.options.filter(o => o.window_months === 12).sort((a, b) => a.percentile - b.percentile)
-      set('psReady', opts.length ? `<table><thead><tr><th>Be ready for</th><th class="num">Months it was enough</th><th class="num">Amount next month</th><th class="num">Idle money (average)</th></tr></thead><tbody>
-        ${opts.map(o => `<tr><td>${READY_LABEL[o.percentile] ?? `${o.percentile}% level`}</td><td class="num">${Math.round(o.holdout.coverage_pct / 10)} in 10</td><td class="num">${php(o.next_month_php)}</td><td class="num">${php(o.holdout.mean_unused_php)}</td></tr>`).join('')}
-        </tbody></table><p class="ps-note">"Months it was enough" is from 2024–2026. No level is set as the default: it depends on how costly running short is for MedShield.</p>` : `<p>${UNAVAILABLE}</p>`)
-
       const rows = (d.survival.by_early_months ?? []).filter(r => r.families > 0 && r.survival_y2_pct !== null)
       const low = rows.find(r => r.months === 1), high = rows.filter(r => r.months >= 4)
       const highN = high.reduce((n, r) => n + r.families, 0), highSurv = highN ? high.reduce((n, r) => n + r.families * r.survival_y2_pct!, 0) / highN : null
       set('psNew', low && highSurv !== null ? `<p><strong>Sold in 4 or more of its first 6 months:</strong> about ${Math.round(highSurv / 10)} in 10 still sell a year later. Keep stocking.</p>
         <p><strong>Sold in only 1 month:</strong> about ${Math.max(1, Math.round(low.survival_y2_pct! / 10))} in 10 still sell. Stock to order.</p>
         <p class="ps-note">From products first sold since 2020. A guide for review, not a prediction for one product.</p>` : `<p>${UNAVAILABLE}</p>`)
-    }).catch(() => { if (!disposed) { money.push(`<p>Government big-order range: ${UNAVAILABLE}</p>`); showMoney(); set('psReady', `<p>${UNAVAILABLE}</p>`); set('psNew', `<p>${UNAVAILABLE}</p>`) } })
+    }).catch(() => { if (!disposed) { money.push(`<p>Government big-order range: ${UNAVAILABLE}</p>`); showMoney(); set('psNew', `<p>${UNAVAILABLE}</p>`) } })
 
     getJson<Surge>('/api/sales/surge-preparedness', {signal}).then(s => { if (disposed) return
       const w = [...s.preparedness_window_months].sort((a, b) => a - b)

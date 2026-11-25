@@ -53,9 +53,25 @@ test('all ten methods show matched results, exact evidence and both source-beari
 test('each study result opens its original test with keyboard focus', async ({page}) => {
   await mountDashboardHarness(page, {'/api/sales/research-outcomes': fullReview, '/api/models/register': register})
   await page.locator('[data-dashboard-page="forecast"]').click()
+  await page.getByRole('tab', {name: 'Research', exact: true}).click()
+  const panel = page.locator('#modelRegister')
+  const rows = panel.locator('#modelRegisterRows tr')
+  await expect(rows).toHaveCount(3)
+  await panel.locator('[data-filter="all"]').click()
+  await expect(rows).toHaveCount(6)
+  for (let i = 0; i < 4; i++) await panel.getByRole('button', {name: 'Next methods'}).click()
+  await expect(rows).toHaveCount(1)
+  await expect(panel.getByRole('button', {name: 'Next methods'})).toBeDisabled()
+  await panel.locator('[data-filter="focus"]').click()
+  await expect(panel.locator('#modelRegisterDetail')).toBeVisible()
+  await panel.getByRole('button', {name: 'Close method details'}).click()
+  await expect(panel.locator('#modelRegisterDetail')).toBeHidden()
+  await expect(rows.locator('[data-register-model][aria-pressed="true"]')).toBeFocused()
   for (const id of ['split_total', 'surge_alerts', 'abc_classifiers']) {
-    await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
-    await page.locator(`[data-open-research-method="${id}"]`).press('Enter')
+    const row = rows.filter({has: page.locator(`[data-open-research-method="${id}"]`)})
+    await row.locator('[data-register-model]').press('Enter')
+    await expect(panel.locator('#modelRegisterDetail h3')).toHaveText(await row.locator('[data-register-model]').innerText())
+    await row.locator('[data-open-research-method]').press('Enter')
     await expect(page.getByRole('tab', {name: 'Research', exact: true})).toHaveAttribute('aria-selected', 'true')
     await expect(page.locator('#researchOutcomes h2')).toBeFocused()
     await expect(page.locator('#outcomesMethod')).toHaveValue(id)
@@ -65,14 +81,14 @@ test('each study result opens its original test with keyboard focus', async ({pa
 test('eleven retired tests are absent from the register and remain accessible in Research', async ({page}) => {
   await mountDashboardHarness(page, {'/api/sales/research-outcomes': fullReview, '/api/models/register': register})
   await page.locator('[data-dashboard-page="forecast"]').click()
-  await page.getByRole('tab', {name: 'Past accuracy', exact: true}).click()
+  await page.getByRole('tab', {name: 'Research', exact: true}).click()
   const filters = page.locator('#modelRegisterFilter')
   const rows = page.locator('#modelRegisterRows tr')
   await expect(filters.locator('[data-filter="focus"]')).toHaveAttribute('aria-pressed', 'true')
-  await expect(rows.locator('td:nth-child(3)')).toHaveText([
+  await expect(rows.locator('td:nth-child(2)')).toHaveText([
     'SO1 · Recorded breakdown', 'SO3 · Seasonal preparedness', 'SO2 · ABC comparison',
   ])
-  await expect(rows.locator('td:first-child')).toHaveText([
+  await expect(rows.locator('th')).toHaveText([
     'Sales by delivery size', 'Disease and weather preparedness calendar', 'Prior-year ABC versus XGBoost',
   ])
   await expect(page.locator('#modelRegisterResultHeading')).toHaveText('Current result')
@@ -80,13 +96,23 @@ test('eleven retired tests are absent from the register and remain accessible in
   await expect(page.locator('#modelRegister')).not.toContainText(/failed|failure/i)
 
   await filters.locator('[data-filter="all"]').click()
-  await expect(rows).toHaveCount(25)
+  await expect(filters.locator('[data-filter="all"]')).toHaveText('All 25')
+  const names: string[] = []
+  const ids: (string | null)[] = []
+  for (;;) {
+    names.push(...await rows.locator('th').allInnerTexts())
+    ids.push(...await rows.locator('[data-open-research-method]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-open-research-method'))))
+    const next = page.getByRole('button', {name: 'Next methods'})
+    if (await next.isDisabled()) break
+    await next.click()
+  }
+  expect(names).toHaveLength(25)
   const archived = ['day15', 'signals', 'category_link', 'weather_ranges', 'typhoon_disruption', 'segment_chance',
     'product_survival', 'readiness_reserve', 'calendar_timing', 'demand_profile', 'volatility_ranges']
   for (const id of archived) {
-    await expect(rows.locator(`[data-open-research-method="${id}"]`)).toHaveCount(0)
+    expect(ids).not.toContain(id)
   }
-  await expect(rows.getByText('Sales by delivery size', {exact: true})).toBeVisible()
+  expect(names).toContain('Sales by delivery size')
   const search = page.locator('#modelRegisterSearch')
   await search.fill('DII and RSI')
   await expect(rows).toHaveText('No models match.')
@@ -113,7 +139,7 @@ test('study results and archived research keep their related views on mobile', a
     await page.locator(`[data-dashboard-page="${name}"]`).click()
   }
   await openPage('inventory')
-  await page.getByRole('tab', {name: 'Build a scenario'}).click()
+  await page.getByRole('tab', {name: 'Growth scenario'}).click()
   const rows = page.locator('#modelRegisterRows')
   const destinations = [
     ['split_total', '#salesStreams', 'forecast', 'SO1 · Recorded breakdown'],
@@ -122,14 +148,14 @@ test('study results and archived research keep their related views on mobile', a
   ]
   for (const [id, target, destination, status] of destinations) {
     await openPage('forecast')
-    await page.getByRole('tab', {name: 'Past accuracy'}).click()
+    await page.getByRole('tab', {name: 'Research', exact: true}).click()
     const row = rows.locator('tr').filter({has: page.locator(`[data-open-research-method="${id}"]`)})
-    await expect(row.locator('td').nth(2)).toHaveText(status)
+    await expect(row.locator('td').first()).toHaveText(status)
     await row.locator('[data-open-model-workaround]').press('Enter')
     await expect(page.locator(`#page-${destination}`)).toHaveClass(/\bactive\b/)
-    await expect(page.locator(`${target} h2`).first()).toBeFocused()
+    await expect(target === '#surgePrep' ? page.locator(target) : page.locator(`${target} h2`).first()).toBeFocused()
     if (id === 'split_total') await expect(page.locator('#salesStreamsContext')).toHaveAttribute('open', '')
-    if (id === 'surge_alerts') await expect(page.getByRole('tab', {name: 'Stock estimates'})).toHaveAttribute('aria-selected', 'true')
+    if (id === 'surge_alerts') await expect(page.getByRole('tab', {name: 'Seasonal plan'})).toHaveAttribute('aria-selected', 'true')
     if (id === 'abc_classifiers') {
       await expect(page.getByRole('tab', {name: 'Planning studies', exact: true})).toHaveAttribute('aria-selected', 'true')
       await expect(page.locator('#productResearchDetails')).toHaveAttribute('open', '')
@@ -145,18 +171,18 @@ test('study results and archived research keep their related views on mobile', a
     ['segment_chance', '#readinessPanel', 'forecast'],
   ]) {
     await openPage('forecast')
-    await page.getByRole('tab', {name: 'Past accuracy'}).click()
+    await page.getByRole('tab', {name: 'Research', exact: true}).click()
     await page.getByRole('button', {name: 'Open test archive'}).press('Enter')
     await page.locator('#outcomesMethod').selectOption(id)
     await page.locator('#outcomesWorkaround button').press('Enter')
     await expect(page.locator(`#page-${destination}`)).toHaveClass(/\bactive\b/)
-    await expect(page.locator(`${target} h2`).first()).toBeFocused()
-    if (destination === 'forecast') await expect(page.getByRole('tab', {name: 'Outlook'})).toHaveAttribute('aria-selected', 'true')
+    await expect(target === '#surgePrep' ? page.locator(target) : page.locator(`${target} h2`).first()).toBeFocused()
+    if (destination === 'forecast') await expect(page.getByRole('tab', {name: id === 'day15' ? 'Past accuracy' : 'Outlook', exact: true})).toHaveAttribute('aria-selected', 'true')
     if (id === 'signals') await expect(page.getByRole('tab', {name: 'Seasonal context'})).toHaveAttribute('aria-selected', 'true')
   }
   await expect(page.locator('#readinessStatus')).toContainText('Readiness outputs unavailable')
   await expect(page.locator('#readinessBody')).toBeHidden()
-  await page.getByRole('tab', {name: 'Past accuracy'}).click()
+  await page.getByRole('tab', {name: 'Research', exact: true}).click()
   await page.getByRole('button', {name: 'Open test archive'}).click()
   await page.locator('#outcomesMethod').selectOption('weather_ranges')
   await expect(page.locator('#outcomesWorkaround')).toBeVisible()
@@ -165,7 +191,7 @@ test('study results and archived research keep their related views on mobile', a
   await expect(page.locator('#outcomesWorkaround')).toBeHidden()
   await page.locator('#outcomesMethod').selectOption('weather_ranges')
   await page.locator('#outcomesWorkaround button').press('Enter')
-  await expect(page.locator('#qrRange h2')).toBeFocused()
+  await expect(page.locator('#qrRange h2').first()).toBeFocused()
   await expect(page.getByRole('tab', {name: 'Outlook'})).toHaveAttribute('aria-selected', 'true')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })

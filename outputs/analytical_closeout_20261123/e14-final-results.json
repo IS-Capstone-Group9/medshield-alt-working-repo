@@ -1,0 +1,753 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\analytical_closeout_20261123/playwright.closeout.config.cjs",
+      "--output",
+      "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\analytical_closeout_20261123/e14-final-artifacts",
+      "--workers=3",
+      "e2e/descriptive-live.spec.ts",
+      "e2e/delivery-area-live.spec.ts",
+      "e2e/quarterly-range-live.spec.ts",
+      "e2e/auth-unavailable-live.spec.ts",
+      "e2e/system-first-live.spec.ts"
+    ],
+    "configFile": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\analytical_closeout_20261123\\playwright.closeout.config.cjs",
+    "rootDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/outputs/analytical_closeout_20261123/e14-final-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/Adrian/projects/medshield-dss-migration-20261030/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 3,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth-unavailable-live.spec.ts",
+      "file": "auth-unavailable-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "authentication outage hides analytics, identifies the dependency and retries to live data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15958,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:08:47.754Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3f9d4d4d5fdc6e78bf7-33330e3e1fe9da2c49fb",
+          "file": "auth-unavailable-live.spec.ts",
+          "line": 12,
+          "column": 4
+        },
+        {
+          "title": "analytical source outage hides analytics, identifies the dependency and retries to live data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9293,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:09:04.821Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e3f9d4d4d5fdc6e78bf7-62d17a02df42c0e40c96",
+          "file": "auth-unavailable-live.spec.ts",
+          "line": 12,
+          "column": 4
+        }
+      ]
+    },
+    {
+      "title": "delivery-area-live.spec.ts",
+      "file": "delivery-area-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "delivery area live parity, keyboard, export, gaps and recovery 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 45322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:04.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe1eb7a78e528005c838-870b82ecd87ac11ed8a4",
+          "file": "delivery-area-live.spec.ts",
+          "line": 7,
+          "column": 31
+        },
+        {
+          "title": "delivery area live parity, keyboard, export, gaps and recovery 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 43669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:51.230Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe1eb7a78e528005c838-ef6c42394942369c19a6",
+          "file": "delivery-area-live.spec.ts",
+          "line": 7,
+          "column": 31
+        },
+        {
+          "title": "SO2 confirmed-area CALABARZON ranking, cutoff and coverage agree with gateway and native CSV",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 15053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:11:34.944Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe1eb7a78e528005c838-05abeec947496aeabfaf",
+          "file": "delivery-area-live.spec.ts",
+          "line": 110,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "descriptive-live.spec.ts",
+      "file": "descriptive-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "live descriptive views use Databricks candidate sales and no demonstration recommendations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 94894,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:08:47.804Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26c0dd3fad95afa14524-215c037b01b2ad6afc12",
+          "file": "descriptive-live.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "descriptive API rejects broadened filters and preserves future empty years",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:23.854Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26c0dd3fad95afa14524-7058b2327ae28ce8c7bc",
+          "file": "descriptive-live.spec.ts",
+          "line": 81,
+          "column": 1
+        },
+        {
+          "title": "authenticated descriptive endpoints identify the selected candidate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 21804,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:31.002Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "candidate-api-identities",
+                      "contentType": "application/json",
+                      "body": "ewogICIvZGFzaGJvYXJkX3N0YXR1cyI6IHsKICAgICJzdGF0dXMiOiAyMDAsCiAgICAiaWRlbnRpdHkiOiB7CiAgICAgICJmYWN0X2RlbHRhX3ZlcnNpb24iOiAwLAogICAgICAiZGF0YXNldF9pZCI6ICJlODdjYWUyMTk4NmRiMzJiY2FkZTI5OGQ2OWU2NTIyMzZiZTlkYjY1ZjI2ODVkYjUxMzU1MDAzZjE0MzlmZjEwIiwKICAgICAgInBvbGljeV92ZXJzaW9uIjogIm9yaWdpbmFsX3NvdXJjZV9sYXllcnNfdjFfY2FuZGlkYXRlX29ubHkiLAogICAgICAiYXJlYV9tYXBwaW5nX3NoYTI1NiI6IG51bGwsCiAgICAgICJwcm9kdWN0X21hc3Rlcl9zaGEyNTYiOiAiNDcwYWZiNTliNmVmM2Y3MjBjNTRjM2QxYmIyNzM0NWFlMTYyOTY2NTkxN2IzNjFjMTAzNjJmOGZiMmQ5Zjc0YyIsCiAgICAgICJwdWJsaWNhdGlvbl9zdGF0dXMiOiAiQ0FORElEQVRFX1BFTkRJTkdfRklOQU5DSUFMX1JFQ09OQ0lMSUFUSU9OX0FORF9SRUxFQVNFIiwKICAgICAgInNvdXJjZV90YWJsZSI6ICJ3b3Jrc3BhY2UubWVkc2hpZWxkX29yaWdpbmFsX2dvbGRfMjAyNjEwMjYub3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDFfaXRlbWl6ZWRfY2FuZGlkYXRlcyIsCiAgICAgICJzb3VyY2VfYXVkaXRfdGFibGUiOiAid29ya3NwYWNlLm1lZHNoaWVsZF9vcmlnaW5hbF9nb2xkXzIwMjYxMDI2Lm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxX3JlY2VpcHQiLAogICAgICAib3JpZ2luYWxfaXRlbWl6ZWQiOiB7CiAgICAgICAgImJhdGNoX2lkIjogIm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxIiwKICAgICAgICAiZGF0YXNldF9pZCI6ICJlODdjYWUyMTk4NmRiMzJiY2FkZTI5OGQ2OWU2NTIyMzZiZTlkYjY1ZjI2ODVkYjUxMzU1MDAzZjE0MzlmZjEwIiwKICAgICAgICAicG9saWN5X3ZlcnNpb24iOiAib3JpZ2luYWxfc291cmNlX2xheWVyc192MV9jYW5kaWRhdGVfb25seSIsCiAgICAgICAgInNvdXJjZV90YWJsZSI6ICJ3b3Jrc3BhY2UubWVkc2hpZWxkX29yaWdpbmFsX2dvbGRfMjAyNjEwMjYub3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDFfaXRlbWl6ZWRfY2FuZGlkYXRlcyIsCiAgICAgICAgImRlbHRhX3ZlcnNpb24iOiAwLAogICAgICAgICJyZWNlaXB0X3NoYTI1NiI6ICJkNjk0MTRkM2JiNzJjNzA2YmJhMzBmMjQ0ODkwNzRlNDY3N2Y0MDMyNzdlMThjNjRiYjhkMmU2NDNiMDAxMmRkIiwKICAgICAgICAic291cmNlX2tleXNfc2hhMjU2IjogImRhNzRjYzUwYzY3ZTIyZmQzMzkyOGY1Y2EzZmFhZWJjM2UyMWE2ZTFiNzZmN2YxNjk4MjliZjY1MTVkOGM1ODAiLAogICAgICAgICJzY29wZSI6ICJvcmlnaW5hbF9pdGVtaXplZF9zYWxlc19jb250cmFjdHNfZXhjbHVkZWQiLAogICAgICAgICJjb21wbGV0ZV9jb21wYW55X3NhbGVzIjogZmFsc2UsCiAgICAgICAgImNvbnRyYWN0c19leGNsdWRlZCI6IHRydWUsCiAgICAgICAgImZpbmFuY2lhbF9yZWxlYXNlX2FwcHJvdmVkIjogZmFsc2UsCiAgICAgICAgInVuaXRfYXBwcm92YWwiOiBmYWxzZSwKICAgICAgICAiZm9yZWNhc3RfYXBwcm92YWwiOiBmYWxzZSwKICAgICAgICAic2FsZXNfYXBwcm92YWwiOiB7CiAgICAgICAgICAiZGVjaXNpb24iOiAiMDMwIiwKICAgICAgICAgICJhcHByb3ZlZF9ieSI6ICJBZHJpYW4gKHByb2plY3Qgb3duZXIpIiwKICAgICAgICAgICJhcHByb3ZlZF9vbiI6ICIyMDI2LTExLTIzIiwKICAgICAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAgICAgInJlY2VpcHRfc2hhMjU2IjogImQ2OTQxNGQzYmI3MmM3MDZiYmEzMGYyNDQ4OTA3NGU0Njc3ZjQwMzI3N2UxOGM2NGJiOGQyZTY0M2IwMDEyZGQiLAogICAgICAgICAgInJlY29yZHMiOiA0MDE3MSwKICAgICAgICAgICJjb3ZlcnMiOiAiUmVjb3JkZWQgc2FsZXMsIEphbnVhcnkgMjAxNyB0byBTZXB0ZW1iZXIgMjAyNiwgYXMgaGVsZCBpbiBwaW5uZWQgR29sZCB2MCIsCiAgICAgICAgICAiZXhjbHVkZXMiOiAiTkRBIGNvbnRyYWN0IGxpbmVzIChkZWNpc2lvbiAwMjYpIGFuZCBsaW5lcyB3aXRob3V0IGEgcHJvZHVjdCAoZGVjaXNpb24gMDI5KSIsCiAgICAgICAgICAibm90X2NvdmVyZWQiOiBbCiAgICAgICAgICAgICJmb3JlY2FzdHMiLAogICAgICAgICAgICAic3RvY2sgcnVsZXMiLAogICAgICAgICAgICAiYmlsbGluZyB1bml0cyIsCiAgICAgICAgICAgICJnZW9ncmFwaGljIGFuZCBwcm9kdWN0IG1hcHBpbmdzIgogICAgICAgICAgXQogICAgICAgIH0sCiAgICAgICAgImFwcGxpY2F0aW9uX2Nvbm5lY3Rpb24iOiAibWFpbl9kYXNoYm9hcmRfY2FuZGlkYXRlIiwKICAgICAgICAibm90ZSI6ICJPcmlnaW5hbCBHb2xkIGl0ZW1pemVkIHNhbGVzLiBDb250cmFjdHMgZXhjbHVkZWQ7IG5vdCBjb21wbGV0ZSBjb21wYW55IHNhbGVzLiBUZWNobmljYWwgY2FuZGlkYXRlOyBmaW5hbmNpYWwgcmVsZWFzZSwgcGh5c2ljYWwgdW5pdHMsIGdlb2dyYXBoaWMgbWFwcGluZ3MgYW5kIG1vZGVscyByZXRhaW4gaW5kZXBlbmRlbnQgYWNjZXB0YW5jZS4iCiAgICAgIH0sCiAgICAgICJmaW5hbmNpYWxfc2NvcGUiOiB7CiAgICAgICAgImlkIjogIml0ZW1pemVkIiwKICAgICAgICAibGFiZWwiOiAiU2FsZXMiLAogICAgICAgICJjb250cmFjdHNfZXhjbHVkZWQiOiB0cnVlLAogICAgICAgICJjb250cmFjdHNfcG9saWN5IjogImV4Y2x1ZGVkX25kYV9kZWNpc2lvbl8wMjYiLAogICAgICAgICJ1bnJlY29uY2lsZWQiOiBmYWxzZSwKICAgICAgICAiYWRkaXRpdml0eSI6ICJub3RfYXBwbGljYWJsZSIsCiAgICAgICAgImNvbXBsZXRlX2NvbXBhbnlfc2FsZXMiOiBmYWxzZSwKICAgICAgICAiZmluYW5jaWFsX3JlbGVhc2VfYXBwcm92ZWQiOiBmYWxzZSwKICAgICAgICAicHJvZHVjdF9hbmFseXNpc19zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgImFyZWFfYW5hbHlzaXNfc2NvcGUiOiAiaXRlbWl6ZWQiLAogICAgICAgICJkaWFnbm9zdGljX2FuYWx5c2lzX3Njb3BlIjogIml0ZW1pemVkIiwKICAgICAgICAibW9kZWxfc2NvcGUiOiAiaXRlbWl6ZWQiLAogICAgICAgICJyZWNvcmRfY291bnRfc2VtYW50aWNzIjogInJlY29yZGVkX2VudHJpZXNfbm90X3VuaXF1ZV9lY29ub21pY190cmFuc2FjdGlvbnMiLAogICAgICAgICJkaW1lbnNpb25fcG9saWN5IjogIml0ZW1pemVkX29ubHkiLAogICAgICAgICJzb3VyY2VfdGFibGVzIjogWwogICAgICAgICAgIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIgogICAgICAgIF0sCiAgICAgICAgImRlbHRhX3ZlcnNpb24iOiAwLAogICAgICAgICJub3RlIjogIlJlY29yZGVkIHNhbGVzLiBOREEgY29udHJhY3QgbGluZXMgYW5kIGxpbmVzIHdpdGhvdXQgYSBwcm9kdWN0IGFyZSBleGNsdWRlZCAoZGVjaXNpb25zIDAyNiBhbmQgMDI5KS4iCiAgICAgIH0KICAgIH0sCiAgICAibWF0Y2hpbmdfaWRlbnRpdGllcyI6IDEKICB9LAogICIvc2FsZXMvc3RhdHVzIjogewogICAgInN0YXR1cyI6IDIwMCwKICAgICJpZGVudGl0eSI6IHsKICAgICAgImZhY3RfZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAicG9saWN5X3ZlcnNpb24iOiAib3JpZ2luYWxfc291cmNlX2xheWVyc192MV9jYW5kaWRhdGVfb25seSIsCiAgICAgICJhcmVhX21hcHBpbmdfc2hhMjU2IjogbnVsbCwKICAgICAgInByb2R1Y3RfbWFzdGVyX3NoYTI1NiI6ICI0NzBhZmI1OWI2ZWYzZjcyMGM1NGMzZDFiYjI3MzQ1YWUxNjI5NjY1OTE3YjM2MWMxMDM2MmY4ZmIyZDlmNzRjIiwKICAgICAgInB1YmxpY2F0aW9uX3N0YXR1cyI6ICJDQU5ESURBVEVfUEVORElOR19GSU5BTkNJQUxfUkVDT05DSUxJQVRJT05fQU5EX1JFTEVBU0UiLAogICAgICAic291cmNlX3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIiwKICAgICAgInNvdXJjZV9hdWRpdF90YWJsZSI6ICJ3b3Jrc3BhY2UubWVkc2hpZWxkX29yaWdpbmFsX2dvbGRfMjAyNjEwMjYub3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDFfcmVjZWlwdCIsCiAgICAgICJvcmlnaW5hbF9pdGVtaXplZCI6IHsKICAgICAgICAiYmF0Y2hfaWQiOiAib3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDEiLAogICAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAgICJwb2xpY3lfdmVyc2lvbiI6ICJvcmlnaW5hbF9zb3VyY2VfbGF5ZXJzX3YxX2NhbmRpZGF0ZV9vbmx5IiwKICAgICAgICAic291cmNlX3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIiwKICAgICAgICAiZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICAgInJlY2VpcHRfc2hhMjU2IjogImQ2OTQxNGQzYmI3MmM3MDZiYmEzMGYyNDQ4OTA3NGU0Njc3ZjQwMzI3N2UxOGM2NGJiOGQyZTY0M2IwMDEyZGQiLAogICAgICAgICJzb3VyY2Vfa2V5c19zaGEyNTYiOiAiZGE3NGNjNTBjNjdlMjJmZDMzOTI4ZjVjYTNmYWFlYmMzZTIxYTZlMWI3NmY3ZjE2OTgyOWJmNjUxNWQ4YzU4MCIsCiAgICAgICAgInNjb3BlIjogIm9yaWdpbmFsX2l0ZW1pemVkX3NhbGVzX2NvbnRyYWN0c19leGNsdWRlZCIsCiAgICAgICAgImNvbXBsZXRlX2NvbXBhbnlfc2FsZXMiOiBmYWxzZSwKICAgICAgICAiY29udHJhY3RzX2V4Y2x1ZGVkIjogdHJ1ZSwKICAgICAgICAiZmluYW5jaWFsX3JlbGVhc2VfYXBwcm92ZWQiOiBmYWxzZSwKICAgICAgICAidW5pdF9hcHByb3ZhbCI6IGZhbHNlLAogICAgICAgICJmb3JlY2FzdF9hcHByb3ZhbCI6IGZhbHNlLAogICAgICAgICJzYWxlc19hcHByb3ZhbCI6IHsKICAgICAgICAgICJkZWNpc2lvbiI6ICIwMzAiLAogICAgICAgICAgImFwcHJvdmVkX2J5IjogIkFkcmlhbiAocHJvamVjdCBvd25lcikiLAogICAgICAgICAgImFwcHJvdmVkX29uIjogIjIwMjYtMTEtMjMiLAogICAgICAgICAgImRhdGFzZXRfaWQiOiAiZTg3Y2FlMjE5ODZkYjMyYmNhZGUyOThkNjllNjUyMjM2YmU5ZGI2NWYyNjg1ZGI1MTM1NTAwM2YxNDM5ZmYxMCIsCiAgICAgICAgICAicmVjZWlwdF9zaGEyNTYiOiAiZDY5NDE0ZDNiYjcyYzcwNmJiYTMwZjI0NDg5MDc0ZTQ2NzdmNDAzMjc3ZTE4YzY0YmI4ZDJlNjQzYjAwMTJkZCIsCiAgICAgICAgICAicmVjb3JkcyI6IDQwMTcxLAogICAgICAgICAgImNvdmVycyI6ICJSZWNvcmRlZCBzYWxlcywgSmFudWFyeSAyMDE3IHRvIFNlcHRlbWJlciAyMDI2LCBhcyBoZWxkIGluIHBpbm5lZCBHb2xkIHYwIiwKICAgICAgICAgICJleGNsdWRlcyI6ICJOREEgY29udHJhY3QgbGluZXMgKGRlY2lzaW9uIDAyNikgYW5kIGxpbmVzIHdpdGhvdXQgYSBwcm9kdWN0IChkZWNpc2lvbiAwMjkpIiwKICAgICAgICAgICJub3RfY292ZXJlZCI6IFsKICAgICAgICAgICAgImZvcmVjYXN0cyIsCiAgICAgICAgICAgICJzdG9jayBydWxlcyIsCiAgICAgICAgICAgICJiaWxsaW5nIHVuaXRzIiwKICAgICAgICAgICAgImdlb2dyYXBoaWMgYW5kIHByb2R1Y3QgbWFwcGluZ3MiCiAgICAgICAgICBdCiAgICAgICAgfSwKICAgICAgICAiYXBwbGljYXRpb25fY29ubmVjdGlvbiI6ICJtYWluX2Rhc2hib2FyZF9jYW5kaWRhdGUiLAogICAgICAgICJub3RlIjogIk9yaWdpbmFsIEdvbGQgaXRlbWl6ZWQgc2FsZXMuIENvbnRyYWN0cyBleGNsdWRlZDsgbm90IGNvbXBsZXRlIGNvbXBhbnkgc2FsZXMuIFRlY2huaWNhbCBjYW5kaWRhdGU7IGZpbmFuY2lhbCByZWxlYXNlLCBwaHlzaWNhbCB1bml0cywgZ2VvZ3JhcGhpYyBtYXBwaW5ncyBhbmQgbW9kZWxzIHJldGFpbiBpbmRlcGVuZGVudCBhY2NlcHRhbmNlLiIKICAgICAgfSwKICAgICAgImZpbmFuY2lhbF9zY29wZSI6IHsKICAgICAgICAiaWQiOiAiaXRlbWl6ZWQiLAogICAgICAgICJsYWJlbCI6ICJTYWxlcyIsCiAgICAgICAgImNvbnRyYWN0c19leGNsdWRlZCI6IHRydWUsCiAgICAgICAgImNvbnRyYWN0c19wb2xpY3kiOiAiZXhjbHVkZWRfbmRhX2RlY2lzaW9uXzAyNiIsCiAgICAgICAgInVucmVjb25jaWxlZCI6IGZhbHNlLAogICAgICAgICJhZGRpdGl2aXR5IjogIm5vdF9hcHBsaWNhYmxlIiwKICAgICAgICAiY29tcGxldGVfY29tcGFueV9zYWxlcyI6IGZhbHNlLAogICAgICAgICJmaW5hbmNpYWxfcmVsZWFzZV9hcHByb3ZlZCI6IGZhbHNlLAogICAgICAgICJwcm9kdWN0X2FuYWx5c2lzX3Njb3BlIjogIml0ZW1pemVkIiwKICAgICAgICAiYXJlYV9hbmFseXNpc19zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgImRpYWdub3N0aWNfYW5hbHlzaXNfc2NvcGUiOiAiaXRlbWl6ZWQiLAogICAgICAgICJtb2RlbF9zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgInJlY29yZF9jb3VudF9zZW1hbnRpY3MiOiAicmVjb3JkZWRfZW50cmllc19ub3RfdW5pcXVlX2Vjb25vbWljX3RyYW5zYWN0aW9ucyIsCiAgICAgICAgImRpbWVuc2lvbl9wb2xpY3kiOiAiaXRlbWl6ZWRfb25seSIsCiAgICAgICAgInNvdXJjZV90YWJsZXMiOiBbCiAgICAgICAgICAid29ya3NwYWNlLm1lZHNoaWVsZF9vcmlnaW5hbF9nb2xkXzIwMjYxMDI2Lm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxX2l0ZW1pemVkX2NhbmRpZGF0ZXMiCiAgICAgICAgXSwKICAgICAgICAiZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICAgIm5vdGUiOiAiUmVjb3JkZWQgc2FsZXMuIE5EQSBjb250cmFjdCBsaW5lcyBhbmQgbGluZXMgd2l0aG91dCBhIHByb2R1Y3QgYXJlIGV4Y2x1ZGVkIChkZWNpc2lvbnMgMDI2IGFuZCAwMjkpLiIKICAgICAgfQogICAgfSwKICAgICJtYXRjaGluZ19pZGVudGl0aWVzIjogMQogIH0sCiAgIi9zYWxlcy9zZWN0b3JzIjogewogICAgInN0YXR1cyI6IDIwMCwKICAgICJpZGVudGl0eSI6IHsKICAgICAgImZhY3RfZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAicG9saWN5X3ZlcnNpb24iOiAib3JpZ2luYWxfc291cmNlX2xheWVyc192MV9jYW5kaWRhdGVfb25seSIsCiAgICAgICJhcmVhX21hcHBpbmdfc2hhMjU2IjogbnVsbCwKICAgICAgInByb2R1Y3RfbWFzdGVyX3NoYTI1NiI6ICI0NzBhZmI1OWI2ZWYzZjcyMGM1NGMzZDFiYjI3MzQ1YWUxNjI5NjY1OTE3YjM2MWMxMDM2MmY4ZmIyZDlmNzRjIiwKICAgICAgInB1YmxpY2F0aW9uX3N0YXR1cyI6ICJDQU5ESURBVEVfUEVORElOR19GSU5BTkNJQUxfUkVDT05DSUxJQVRJT05fQU5EX1JFTEVBU0UiLAogICAgICAic291cmNlX3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIiwKICAgICAgInNvdXJjZV9hdWRpdF90YWJsZSI6ICJ3b3Jrc3BhY2UubWVkc2hpZWxkX29yaWdpbmFsX2dvbGRfMjAyNjEwMjYub3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDFfcmVjZWlwdCIsCiAgICAgICJvcmlnaW5hbF9pdGVtaXplZCI6IHsKICAgICAgICAiYmF0Y2hfaWQiOiAib3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDEiLAogICAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAgICJwb2xpY3lfdmVyc2lvbiI6ICJvcmlnaW5hbF9zb3VyY2VfbGF5ZXJzX3YxX2NhbmRpZGF0ZV9vbmx5IiwKICAgICAgICAic291cmNlX3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIiwKICAgICAgICAiZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICAgInJlY2VpcHRfc2hhMjU2IjogImQ2OTQxNGQzYmI3MmM3MDZiYmEzMGYyNDQ4OTA3NGU0Njc3ZjQwMzI3N2UxOGM2NGJiOGQyZTY0M2IwMDEyZGQiLAogICAgICAgICJzb3VyY2Vfa2V5c19zaGEyNTYiOiAiZGE3NGNjNTBjNjdlMjJmZDMzOTI4ZjVjYTNmYWFlYmMzZTIxYTZlMWI3NmY3ZjE2OTgyOWJmNjUxNWQ4YzU4MCIsCiAgICAgICAgInNjb3BlIjogIm9yaWdpbmFsX2l0ZW1pemVkX3NhbGVzX2NvbnRyYWN0c19leGNsdWRlZCIsCiAgICAgICAgImNvbXBsZXRlX2NvbXBhbnlfc2FsZXMiOiBmYWxzZSwKICAgICAgICAiY29udHJhY3RzX2V4Y2x1ZGVkIjogdHJ1ZSwKICAgICAgICAiZmluYW5jaWFsX3JlbGVhc2VfYXBwcm92ZWQiOiBmYWxzZSwKICAgICAgICAidW5pdF9hcHByb3ZhbCI6IGZhbHNlLAogICAgICAgICJmb3JlY2FzdF9hcHByb3ZhbCI6IGZhbHNlLAogICAgICAgICJzYWxlc19hcHByb3ZhbCI6IHsKICAgICAgICAgICJkZWNpc2lvbiI6ICIwMzAiLAogICAgICAgICAgImFwcHJvdmVkX2J5IjogIkFkcmlhbiAocHJvamVjdCBvd25lcikiLAogICAgICAgICAgImFwcHJvdmVkX29uIjogIjIwMjYtMTEtMjMiLAogICAgICAgICAgImRhdGFzZXRfaWQiOiAiZTg3Y2FlMjE5ODZkYjMyYmNhZGUyOThkNjllNjUyMjM2YmU5ZGI2NWYyNjg1ZGI1MTM1NTAwM2YxNDM5ZmYxMCIsCiAgICAgICAgICAicmVjZWlwdF9zaGEyNTYiOiAiZDY5NDE0ZDNiYjcyYzcwNmJiYTMwZjI0NDg5MDc0ZTQ2NzdmNDAzMjc3ZTE4YzY0YmI4ZDJlNjQzYjAwMTJkZCIsCiAgICAgICAgICAicmVjb3JkcyI6IDQwMTcxLAogICAgICAgICAgImNvdmVycyI6ICJSZWNvcmRlZCBzYWxlcywgSmFudWFyeSAyMDE3IHRvIFNlcHRlbWJlciAyMDI2LCBhcyBoZWxkIGluIHBpbm5lZCBHb2xkIHYwIiwKICAgICAgICAgICJleGNsdWRlcyI6ICJOREEgY29udHJhY3QgbGluZXMgKGRlY2lzaW9uIDAyNikgYW5kIGxpbmVzIHdpdGhvdXQgYSBwcm9kdWN0IChkZWNpc2lvbiAwMjkpIiwKICAgICAgICAgICJub3RfY292ZXJlZCI6IFsKICAgICAgICAgICAgImZvcmVjYXN0cyIsCiAgICAgICAgICAgICJzdG9jayBydWxlcyIsCiAgICAgICAgICAgICJiaWxsaW5nIHVuaXRzIiwKICAgICAgICAgICAgImdlb2dyYXBoaWMgYW5kIHByb2R1Y3QgbWFwcGluZ3MiCiAgICAgICAgICBdCiAgICAgICAgfSwKICAgICAgICAiYXBwbGljYXRpb25fY29ubmVjdGlvbiI6ICJtYWluX2Rhc2hib2FyZF9jYW5kaWRhdGUiLAogICAgICAgICJub3RlIjogIk9yaWdpbmFsIEdvbGQgaXRlbWl6ZWQgc2FsZXMuIENvbnRyYWN0cyBleGNsdWRlZDsgbm90IGNvbXBsZXRlIGNvbXBhbnkgc2FsZXMuIFRlY2huaWNhbCBjYW5kaWRhdGU7IGZpbmFuY2lhbCByZWxlYXNlLCBwaHlzaWNhbCB1bml0cywgZ2VvZ3JhcGhpYyBtYXBwaW5ncyBhbmQgbW9kZWxzIHJldGFpbiBpbmRlcGVuZGVudCBhY2NlcHRhbmNlLiIKICAgICAgfSwKICAgICAgImZpbmFuY2lhbF9zY29wZSI6IHsKICAgICAgICAiaWQiOiAiaXRlbWl6ZWQiLAogICAgICAgICJsYWJlbCI6ICJTYWxlcyIsCiAgICAgICAgImNvbnRyYWN0c19leGNsdWRlZCI6IHRydWUsCiAgICAgICAgImNvbnRyYWN0c19wb2xpY3kiOiAiZXhjbHVkZWRfbmRhX2RlY2lzaW9uXzAyNiIsCiAgICAgICAgInVucmVjb25jaWxlZCI6IGZhbHNlLAogICAgICAgICJhZGRpdGl2aXR5IjogIm5vdF9hcHBsaWNhYmxlIiwKICAgICAgICAiY29tcGxldGVfY29tcGFueV9zYWxlcyI6IGZhbHNlLAogICAgICAgICJmaW5hbmNpYWxfcmVsZWFzZV9hcHByb3ZlZCI6IGZhbHNlLAogICAgICAgICJwcm9kdWN0X2FuYWx5c2lzX3Njb3BlIjogIml0ZW1pemVkIiwKICAgICAgICAiYXJlYV9hbmFseXNpc19zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgImRpYWdub3N0aWNfYW5hbHlzaXNfc2NvcGUiOiAiaXRlbWl6ZWQiLAogICAgICAgICJtb2RlbF9zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgInJlY29yZF9jb3VudF9zZW1hbnRpY3MiOiAicmVjb3JkZWRfZW50cmllc19ub3RfdW5pcXVlX2Vjb25vbWljX3RyYW5zYWN0aW9ucyIsCiAgICAgICAgImRpbWVuc2lvbl9wb2xpY3kiOiAiaXRlbWl6ZWRfb25seSIsCiAgICAgICAgInNvdXJjZV90YWJsZXMiOiBbCiAgICAgICAgICAid29ya3NwYWNlLm1lZHNoaWVsZF9vcmlnaW5hbF9nb2xkXzIwMjYxMDI2Lm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxX2l0ZW1pemVkX2NhbmRpZGF0ZXMiCiAgICAgICAgXSwKICAgICAgICAiZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICAgIm5vdGUiOiAiUmVjb3JkZWQgc2FsZXMuIE5EQSBjb250cmFjdCBsaW5lcyBhbmQgbGluZXMgd2l0aG91dCBhIHByb2R1Y3QgYXJlIGV4Y2x1ZGVkIChkZWNpc2lvbnMgMDI2IGFuZCAwMjkpLiIKICAgICAgfQogICAgfSwKICAgICJtYXRjaGluZ19pZGVudGl0aWVzIjogMQogIH0sCiAgIi9zYWxlcy9oZWF0bWFwIjogewogICAgInN0YXR1cyI6IDUwMywKICAgICJyZWFzb24iOiAiUGh5c2ljYWwgcXVhbnRpdHkgdW5pdHMgYXJlIHVuYXBwcm92ZWQgZm9yIHRoZSBvcmlnaW5hbC1pdGVtaXplZCByZWxlYXNlIgogIH0sCiAgIi9zZWFzb25hbGl0eS9zdGwiOiB7CiAgICAic3RhdHVzIjogMjAwLAogICAgImlkZW50aXR5IjogewogICAgICAiZmFjdF9kZWx0YV92ZXJzaW9uIjogMCwKICAgICAgImRhdGFzZXRfaWQiOiAiZTg3Y2FlMjE5ODZkYjMyYmNhZGUyOThkNjllNjUyMjM2YmU5ZGI2NWYyNjg1ZGI1MTM1NTAwM2YxNDM5ZmYxMCIsCiAgICAgICJwb2xpY3lfdmVyc2lvbiI6ICJvcmlnaW5hbF9zb3VyY2VfbGF5ZXJzX3YxX2NhbmRpZGF0ZV9vbmx5IiwKICAgICAgImFyZWFfbWFwcGluZ19zaGEyNTYiOiBudWxsLAogICAgICAicHJvZHVjdF9tYXN0ZXJfc2hhMjU2IjogIjQ3MGFmYjU5YjZlZjNmNzIwYzU0YzNkMWJiMjczNDVhZTE2Mjk2NjU5MTdiMzYxYzEwMzYyZjhmYjJkOWY3NGMiLAogICAgICAicHVibGljYXRpb25fc3RhdHVzIjogIkNBTkRJREFURV9QRU5ESU5HX0ZJTkFOQ0lBTF9SRUNPTkNJTElBVElPTl9BTkRfUkVMRUFTRSIsCiAgICAgICJzb3VyY2VfdGFibGUiOiAid29ya3NwYWNlLm1lZHNoaWVsZF9vcmlnaW5hbF9nb2xkXzIwMjYxMDI2Lm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxX2l0ZW1pemVkX2NhbmRpZGF0ZXMiLAogICAgICAic291cmNlX2F1ZGl0X3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9yZWNlaXB0IiwKICAgICAgIm9yaWdpbmFsX2l0ZW1pemVkIjogewogICAgICAgICJiYXRjaF9pZCI6ICJvcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MSIsCiAgICAgICAgImRhdGFzZXRfaWQiOiAiZTg3Y2FlMjE5ODZkYjMyYmNhZGUyOThkNjllNjUyMjM2YmU5ZGI2NWYyNjg1ZGI1MTM1NTAwM2YxNDM5ZmYxMCIsCiAgICAgICAgInBvbGljeV92ZXJzaW9uIjogIm9yaWdpbmFsX3NvdXJjZV9sYXllcnNfdjFfY2FuZGlkYXRlX29ubHkiLAogICAgICAgICJzb3VyY2VfdGFibGUiOiAid29ya3NwYWNlLm1lZHNoaWVsZF9vcmlnaW5hbF9nb2xkXzIwMjYxMDI2Lm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxX2l0ZW1pemVkX2NhbmRpZGF0ZXMiLAogICAgICAgICJkZWx0YV92ZXJzaW9uIjogMCwKICAgICAgICAicmVjZWlwdF9zaGEyNTYiOiAiZDY5NDE0ZDNiYjcyYzcwNmJiYTMwZjI0NDg5MDc0ZTQ2NzdmNDAzMjc3ZTE4YzY0YmI4ZDJlNjQzYjAwMTJkZCIsCiAgICAgICAgInNvdXJjZV9rZXlzX3NoYTI1NiI6ICJkYTc0Y2M1MGM2N2UyMmZkMzM5MjhmNWNhM2ZhYWViYzNlMjFhNmUxYjc2ZjdmMTY5ODI5YmY2NTE1ZDhjNTgwIiwKICAgICAgICAic2NvcGUiOiAib3JpZ2luYWxfaXRlbWl6ZWRfc2FsZXNfY29udHJhY3RzX2V4Y2x1ZGVkIiwKICAgICAgICAiY29tcGxldGVfY29tcGFueV9zYWxlcyI6IGZhbHNlLAogICAgICAgICJjb250cmFjdHNfZXhjbHVkZWQiOiB0cnVlLAogICAgICAgICJmaW5hbmNpYWxfcmVsZWFzZV9hcHByb3ZlZCI6IGZhbHNlLAogICAgICAgICJ1bml0X2FwcHJvdmFsIjogZmFsc2UsCiAgICAgICAgImZvcmVjYXN0X2FwcHJvdmFsIjogZmFsc2UsCiAgICAgICAgInNhbGVzX2FwcHJvdmFsIjogewogICAgICAgICAgImRlY2lzaW9uIjogIjAzMCIsCiAgICAgICAgICAiYXBwcm92ZWRfYnkiOiAiQWRyaWFuIChwcm9qZWN0IG93bmVyKSIsCiAgICAgICAgICAiYXBwcm92ZWRfb24iOiAiMjAyNi0xMS0yMyIsCiAgICAgICAgICAiZGF0YXNldF9pZCI6ICJlODdjYWUyMTk4NmRiMzJiY2FkZTI5OGQ2OWU2NTIyMzZiZTlkYjY1ZjI2ODVkYjUxMzU1MDAzZjE0MzlmZjEwIiwKICAgICAgICAgICJyZWNlaXB0X3NoYTI1NiI6ICJkNjk0MTRkM2JiNzJjNzA2YmJhMzBmMjQ0ODkwNzRlNDY3N2Y0MDMyNzdlMThjNjRiYjhkMmU2NDNiMDAxMmRkIiwKICAgICAgICAgICJyZWNvcmRzIjogNDAxNzEsCiAgICAgICAgICAiY292ZXJzIjogIlJlY29yZGVkIHNhbGVzLCBKYW51YXJ5IDIwMTcgdG8gU2VwdGVtYmVyIDIwMjYsIGFzIGhlbGQgaW4gcGlubmVkIEdvbGQgdjAiLAogICAgICAgICAgImV4Y2x1ZGVzIjogIk5EQSBjb250cmFjdCBsaW5lcyAoZGVjaXNpb24gMDI2KSBhbmQgbGluZXMgd2l0aG91dCBhIHByb2R1Y3QgKGRlY2lzaW9uIDAyOSkiLAogICAgICAgICAgIm5vdF9jb3ZlcmVkIjogWwogICAgICAgICAgICAiZm9yZWNhc3RzIiwKICAgICAgICAgICAgInN0b2NrIHJ1bGVzIiwKICAgICAgICAgICAgImJpbGxpbmcgdW5pdHMiLAogICAgICAgICAgICAiZ2VvZ3JhcGhpYyBhbmQgcHJvZHVjdCBtYXBwaW5ncyIKICAgICAgICAgIF0KICAgICAgICB9LAogICAgICAgICJhcHBsaWNhdGlvbl9jb25uZWN0aW9uIjogIm1haW5fZGFzaGJvYXJkX2NhbmRpZGF0ZSIsCiAgICAgICAgIm5vdGUiOiAiT3JpZ2luYWwgR29sZCBpdGVtaXplZCBzYWxlcy4gQ29udHJhY3RzIGV4Y2x1ZGVkOyBub3QgY29tcGxldGUgY29tcGFueSBzYWxlcy4gVGVjaG5pY2FsIGNhbmRpZGF0ZTsgZmluYW5jaWFsIHJlbGVhc2UsIHBoeXNpY2FsIHVuaXRzLCBnZW9ncmFwaGljIG1hcHBpbmdzIGFuZCBtb2RlbHMgcmV0YWluIGluZGVwZW5kZW50IGFjY2VwdGFuY2UuIgogICAgICB9CiAgICB9LAogICAgIm1hdGNoaW5nX2lkZW50aXRpZXMiOiAyCiAgfSwKICAiL3Byb2R1Y3RzIjogewogICAgInN0YXR1cyI6IDIwMCwKICAgICJpZGVudGl0eSI6IHsKICAgICAgImZhY3RfZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAicG9saWN5X3ZlcnNpb24iOiAib3JpZ2luYWxfc291cmNlX2xheWVyc192MV9jYW5kaWRhdGVfb25seSIsCiAgICAgICJhcmVhX21hcHBpbmdfc2hhMjU2IjogbnVsbCwKICAgICAgInByb2R1Y3RfbWFzdGVyX3NoYTI1NiI6ICI0NzBhZmI1OWI2ZWYzZjcyMGM1NGMzZDFiYjI3MzQ1YWUxNjI5NjY1OTE3YjM2MWMxMDM2MmY4ZmIyZDlmNzRjIiwKICAgICAgInB1YmxpY2F0aW9uX3N0YXR1cyI6ICJDQU5ESURBVEVfUEVORElOR19GSU5BTkNJQUxfUkVDT05DSUxJQVRJT05fQU5EX1JFTEVBU0UiLAogICAgICAic291cmNlX3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIiwKICAgICAgInNvdXJjZV9hdWRpdF90YWJsZSI6ICJ3b3Jrc3BhY2UubWVkc2hpZWxkX29yaWdpbmFsX2dvbGRfMjAyNjEwMjYub3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDFfcmVjZWlwdCIsCiAgICAgICJvcmlnaW5hbF9pdGVtaXplZCI6IHsKICAgICAgICAiYmF0Y2hfaWQiOiAib3JpZ2luYWxfZmQ5NWI5ZTNhYmFiMDI4YzhlNDEiLAogICAgICAgICJkYXRhc2V0X2lkIjogImU4N2NhZTIxOTg2ZGIzMmJjYWRlMjk4ZDY5ZTY1MjIzNmJlOWRiNjVmMjY4NWRiNTEzNTUwMDNmMTQzOWZmMTAiLAogICAgICAgICJwb2xpY3lfdmVyc2lvbiI6ICJvcmlnaW5hbF9zb3VyY2VfbGF5ZXJzX3YxX2NhbmRpZGF0ZV9vbmx5IiwKICAgICAgICAic291cmNlX3RhYmxlIjogIndvcmtzcGFjZS5tZWRzaGllbGRfb3JpZ2luYWxfZ29sZF8yMDI2MTAyNi5vcmlnaW5hbF9mZDk1YjllM2FiYWIwMjhjOGU0MV9pdGVtaXplZF9jYW5kaWRhdGVzIiwKICAgICAgICAiZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICAgInJlY2VpcHRfc2hhMjU2IjogImQ2OTQxNGQzYmI3MmM3MDZiYmEzMGYyNDQ4OTA3NGU0Njc3ZjQwMzI3N2UxOGM2NGJiOGQyZTY0M2IwMDEyZGQiLAogICAgICAgICJzb3VyY2Vfa2V5c19zaGEyNTYiOiAiZGE3NGNjNTBjNjdlMjJmZDMzOTI4ZjVjYTNmYWFlYmMzZTIxYTZlMWI3NmY3ZjE2OTgyOWJmNjUxNWQ4YzU4MCIsCiAgICAgICAgInNjb3BlIjogIm9yaWdpbmFsX2l0ZW1pemVkX3NhbGVzX2NvbnRyYWN0c19leGNsdWRlZCIsCiAgICAgICAgImNvbXBsZXRlX2NvbXBhbnlfc2FsZXMiOiBmYWxzZSwKICAgICAgICAiY29udHJhY3RzX2V4Y2x1ZGVkIjogdHJ1ZSwKICAgICAgICAiZmluYW5jaWFsX3JlbGVhc2VfYXBwcm92ZWQiOiBmYWxzZSwKICAgICAgICAidW5pdF9hcHByb3ZhbCI6IGZhbHNlLAogICAgICAgICJmb3JlY2FzdF9hcHByb3ZhbCI6IGZhbHNlLAogICAgICAgICJzYWxlc19hcHByb3ZhbCI6IHsKICAgICAgICAgICJkZWNpc2lvbiI6ICIwMzAiLAogICAgICAgICAgImFwcHJvdmVkX2J5IjogIkFkcmlhbiAocHJvamVjdCBvd25lcikiLAogICAgICAgICAgImFwcHJvdmVkX29uIjogIjIwMjYtMTEtMjMiLAogICAgICAgICAgImRhdGFzZXRfaWQiOiAiZTg3Y2FlMjE5ODZkYjMyYmNhZGUyOThkNjllNjUyMjM2YmU5ZGI2NWYyNjg1ZGI1MTM1NTAwM2YxNDM5ZmYxMCIsCiAgICAgICAgICAicmVjZWlwdF9zaGEyNTYiOiAiZDY5NDE0ZDNiYjcyYzcwNmJiYTMwZjI0NDg5MDc0ZTQ2NzdmNDAzMjc3ZTE4YzY0YmI4ZDJlNjQzYjAwMTJkZCIsCiAgICAgICAgICAicmVjb3JkcyI6IDQwMTcxLAogICAgICAgICAgImNvdmVycyI6ICJSZWNvcmRlZCBzYWxlcywgSmFudWFyeSAyMDE3IHRvIFNlcHRlbWJlciAyMDI2LCBhcyBoZWxkIGluIHBpbm5lZCBHb2xkIHYwIiwKICAgICAgICAgICJleGNsdWRlcyI6ICJOREEgY29udHJhY3QgbGluZXMgKGRlY2lzaW9uIDAyNikgYW5kIGxpbmVzIHdpdGhvdXQgYSBwcm9kdWN0IChkZWNpc2lvbiAwMjkpIiwKICAgICAgICAgICJub3RfY292ZXJlZCI6IFsKICAgICAgICAgICAgImZvcmVjYXN0cyIsCiAgICAgICAgICAgICJzdG9jayBydWxlcyIsCiAgICAgICAgICAgICJiaWxsaW5nIHVuaXRzIiwKICAgICAgICAgICAgImdlb2dyYXBoaWMgYW5kIHByb2R1Y3QgbWFwcGluZ3MiCiAgICAgICAgICBdCiAgICAgICAgfSwKICAgICAgICAiYXBwbGljYXRpb25fY29ubmVjdGlvbiI6ICJtYWluX2Rhc2hib2FyZF9jYW5kaWRhdGUiLAogICAgICAgICJub3RlIjogIk9yaWdpbmFsIEdvbGQgaXRlbWl6ZWQgc2FsZXMuIENvbnRyYWN0cyBleGNsdWRlZDsgbm90IGNvbXBsZXRlIGNvbXBhbnkgc2FsZXMuIFRlY2huaWNhbCBjYW5kaWRhdGU7IGZpbmFuY2lhbCByZWxlYXNlLCBwaHlzaWNhbCB1bml0cywgZ2VvZ3JhcGhpYyBtYXBwaW5ncyBhbmQgbW9kZWxzIHJldGFpbiBpbmRlcGVuZGVudCBhY2NlcHRhbmNlLiIKICAgICAgfSwKICAgICAgImZpbmFuY2lhbF9zY29wZSI6IHsKICAgICAgICAiaWQiOiAiaXRlbWl6ZWQiLAogICAgICAgICJsYWJlbCI6ICJTYWxlcyIsCiAgICAgICAgImNvbnRyYWN0c19leGNsdWRlZCI6IHRydWUsCiAgICAgICAgImNvbnRyYWN0c19wb2xpY3kiOiAiZXhjbHVkZWRfbmRhX2RlY2lzaW9uXzAyNiIsCiAgICAgICAgInVucmVjb25jaWxlZCI6IGZhbHNlLAogICAgICAgICJhZGRpdGl2aXR5IjogIm5vdF9hcHBsaWNhYmxlIiwKICAgICAgICAiY29tcGxldGVfY29tcGFueV9zYWxlcyI6IGZhbHNlLAogICAgICAgICJmaW5hbmNpYWxfcmVsZWFzZV9hcHByb3ZlZCI6IGZhbHNlLAogICAgICAgICJwcm9kdWN0X2FuYWx5c2lzX3Njb3BlIjogIml0ZW1pemVkIiwKICAgICAgICAiYXJlYV9hbmFseXNpc19zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgImRpYWdub3N0aWNfYW5hbHlzaXNfc2NvcGUiOiAiaXRlbWl6ZWQiLAogICAgICAgICJtb2RlbF9zY29wZSI6ICJpdGVtaXplZCIsCiAgICAgICAgInJlY29yZF9jb3VudF9zZW1hbnRpY3MiOiAicmVjb3JkZWRfZW50cmllc19ub3RfdW5pcXVlX2Vjb25vbWljX3RyYW5zYWN0aW9ucyIsCiAgICAgICAgImRpbWVuc2lvbl9wb2xpY3kiOiAiaXRlbWl6ZWRfb25seSIsCiAgICAgICAgInNvdXJjZV90YWJsZXMiOiBbCiAgICAgICAgICAid29ya3NwYWNlLm1lZHNoaWVsZF9vcmlnaW5hbF9nb2xkXzIwMjYxMDI2Lm9yaWdpbmFsX2ZkOTViOWUzYWJhYjAyOGM4ZTQxX2l0ZW1pemVkX2NhbmRpZGF0ZXMiCiAgICAgICAgXSwKICAgICAgICAiZGVsdGFfdmVyc2lvbiI6IDAsCiAgICAgICAgIm5vdGUiOiAiUmVjb3JkZWQgc2FsZXMuIE5EQSBjb250cmFjdCBsaW5lcyBhbmQgbGluZXMgd2l0aG91dCBhIHByb2R1Y3QgYXJlIGV4Y2x1ZGVkIChkZWNpc2lvbnMgMDI2IGFuZCAwMjkpLiIKICAgICAgfQogICAgfSwKICAgICJtYXRjaGluZ19pZGVudGl0aWVzIjogMTUKICB9Cn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "26c0dd3fad95afa14524-36d84547916135b50603",
+          "file": "descriptive-live.spec.ts",
+          "line": 99,
+          "column": 1
+        },
+        {
+          "title": "SO2 medical product ranking, Jan–Sep dates and coverage agree with gateway and native CSV",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "timedOut",
+                  "duration": 241562,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 240000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\e2e\\descriptive-live.spec.ts",
+                        "column": 14,
+                        "line": 158
+                      },
+                      "message": "Error: page.selectOption: Test timeout of 240000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#chartGranularitySelect')\u001b[22m\n\u001b[2m    - locator resolved to <select class=\"topbar-select\" id=\"chartGranularitySelect\" aria-label=\"Chart interval\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    415 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m        - element is not visible\u001b[22m\n\u001b[2m      - retrying select option action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible and enabled\u001b[22m\n\n\n  156 |   await openDashboardFilters(page,'productFiltersButton')\n  157 |   await page.selectOption('#descriptivePeriodSelect','custom')\n> 158 |   await page.locator('#customDateStart').fill('2026-01-01')\n      |              ^\n  159 |   await page.locator('#customDateStart').press('Tab')\n  160 |   await page.locator('#customDateEnd').fill('2026-09-30')\n  161 |   await page.locator('#customDateEnd').press('Tab')\n    at C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\e2e\\descriptive-live.spec.ts:158:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:52.883Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\analytical_closeout_20261123\\e14-final-artifacts\\descriptive-live-SO2-medic-d49cd-with-gateway-and-native-CSV\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "26c0dd3fad95afa14524-83b386d805954d54ef14",
+          "file": "descriptive-live.spec.ts",
+          "line": 142,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "quarterly-range-live.spec.ts",
+      "file": "quarterly-range-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "signed-in Sales Forecasts binds gateway evidence across the redesigned views",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 48190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:08:47.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1e6806b48eebaffc21e3-ea22d09cf287e48fb56e",
+          "file": "quarterly-range-live.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "decision 035 segment receipt outlook agrees with the signed-in gateway",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 20147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:09:37.832Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1e6806b48eebaffc21e3-965f1392d3f716226fe2",
+          "file": "quarterly-range-live.spec.ts",
+          "line": 74,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "system-first-live.spec.ts",
+      "file": "system-first-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "live study API, chart, table and native CSV agree through September 2026",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:09:14.594Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "82077e69b21bebddecae-f130a501509b8e406675",
+          "file": "system-first-live.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "live product, area and forecast native outputs retain current source and visible values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 69154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:09:30.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "82077e69b21bebddecae-34b66236b4f543e58eae",
+          "file": "system-first-live.spec.ts",
+          "line": 86,
+          "column": 1
+        },
+        {
+          "title": "live planning solve and native CSV agree for explicit synthetic assumptions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16745,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:40.280Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "82077e69b21bebddecae-c0b0fbfcc2792112e1a6",
+          "file": "system-first-live.spec.ts",
+          "line": 184,
+          "column": 1
+        },
+        {
+          "title": "live partial-year comparison uses January through September in both years",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:10:57.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "82077e69b21bebddecae-c4d4e30420dc2baf11d4",
+          "file": "system-first-live.spec.ts",
+          "line": 243,
+          "column": 1
+        },
+        {
+          "title": "live Overview forecast refresh loads separate source-backed evidence",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 150635,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 150000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 150000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 150000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\e2e\\system-first-live.spec.ts",
+                        "column": 61,
+                        "line": 285
+                      },
+                      "message": "Error: locator.click: Test timeout of 150000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#overviewAnalyticsDetails > summary')\u001b[22m\n\u001b[2m    - locator resolved to <summary tabindex=\"-1\">Explore sales, forecasts and planning</summary>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    278 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is not visible\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n\n  283 |   test.setTimeout(150000)\n  284 |   await signInToReadyDashboard(page)\n> 285 |   await openDashboardFilters(page,'overviewFiltersButton')\n      |                                                           ^\n  286 |   await selectOverviewFilter(page,'descriptivePeriodSelect','custom')\n  287 |   await page.locator('#customDateStart').fill('2025-01-01')\n  288 |   await page.locator('#customDateEnd').fill('2025-09-30')\n    at C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\frontend\\e2e\\system-first-live.spec.ts:285:61"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:11:06.572Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Adrian\\projects\\medshield-dss-migration-20261030\\outputs\\analytical_closeout_20261123\\e14-final-artifacts\\system-first-live-live-Ove-5b96b-rate-source-backed-evidence\\error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "82077e69b21bebddecae-459e568348d40df455d7",
+          "file": "system-first-live.spec.ts",
+          "line": 282,
+          "column": 1
+        },
+        {
+          "title": "live diagnostic margin export and complete filtered ledger reconcile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 54814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-23T16:13:40.013Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "82077e69b21bebddecae-1617a11d12473a85815f",
+          "file": "system-first-live.spec.ts",
+          "line": 300,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-23T16:08:45.482Z",
+    "duration": 370085.669,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

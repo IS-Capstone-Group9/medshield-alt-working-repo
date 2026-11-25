@@ -8,7 +8,7 @@ async function openProducts(page: Page, width: number) {
   await mountDashboardHarness(page)
   if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="products"]').click()
-  await expect(page.locator('#page-products .pp-kpi dd').first()).toHaveText(/^₱[\d,.]+/)
+  await expect(page.locator('#page-products .pp-kpi dd:not(.pp-note)').first()).toHaveText(/^₱[\d,.]+/)
 }
 const fits = (page: Page) => expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 async function preview(page: Page, path: string) {
@@ -51,7 +51,7 @@ test('three views, four figures and sales comparison use the selected source', a
   await expect(p.locator('.pp-tag:text-is("Blue")')).toHaveCount(0)
   await expect(p.locator('.pp-kpi dt')).toHaveText(['Net sales', 'Gross margin', 'Sales with cost records', 'Recorded product names'])
   await expect(p.locator('.pp-kpi').nth(1)).toContainText('Not enough matching sales and cost data.')
-  await expect(p.locator('.pp-kpi dd').nth(1)).toHaveText('Unavailable')
+  await expect(p.locator('.pp-kpi dd:not(.pp-note)').nth(1)).toHaveText('Unavailable')
   await expect.poll(async () => (await chartData(page, 'productBarChart'))?.labels.length).toBe(6)
   const bars = await chartData(page, 'productBarChart')
   expect(bars!.colors[0]).toBe('#0F2A44')
@@ -186,8 +186,8 @@ test('chart count and search leave the full sales-group population unchanged', a
 test('source loss clears displayed values and shares instead of retaining prior products', async ({page}) => {
   await openProducts(page, 1440)
   await page.evaluate(() => (window as any).setSalesSectorsData(null, 'Source unavailable'))
-  await expect(page.locator('.pp-kpi dd').first()).toHaveText('Unavailable')
-  await expect(page.locator('.pp-kpi dd').last()).toHaveText('Unavailable')
+  await expect(page.locator('.pp-kpi dd:not(.pp-note)').first()).toHaveText('Unavailable')
+  await expect(page.locator('.pp-kpi dd:not(.pp-note)').last()).toHaveText('Unavailable')
   await expect(page.locator('#productSpreadFinding')).toBeHidden()
   await expect(page.locator('#productAbcShareChart')).toBeHidden()
   await expect(page.locator('#productAbcShareStatus')).toContainText('unavailable')
@@ -216,7 +216,7 @@ for (const width of [320, 390, 580, 1024, 1440]) {
     })
     if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
     await page.locator('[data-dashboard-page="products"]').click()
-    await expect(page.locator('#page-products .pp-kpi dd').first()).toHaveText(/^₱[\d,]+/)
+    await expect(page.locator('#page-products .pp-kpi dd:not(.pp-note)').first()).toHaveText(/^₱[\d,]+/)
     const actual = await page.locator('#productPageHeader h1').evaluate(title => {
       const heading = getComputedStyle(title)
       const content = getComputedStyle(title.closest('.content')!)

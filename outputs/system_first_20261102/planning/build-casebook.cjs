@@ -5,7 +5,9 @@ const {solvePlanningScenario}=require('../../../backend/src/planningScenario.ts'
 const {reviewDatedPlan}=require('../../../backend/src/datedPlanReview.ts');
 const {selectDatedPlan}=require('../../../backend/src/datedPlanSelection.ts');
 const {allocateWeighted,planningWeights,planningPriority}=require('../../../backend/src/weightedPlanning.ts');
-const out=__dirname,cases=[];let checks=0;
+const root=path.resolve(__dirname,'../../..');
+const out=path.join(root,'outputs','analytical_closeout_20261123','planning-casebook');
+const cases=[];let checks=0;
 function eq(a,b){assert.deepEqual(a,b);checks++;}
 const scope={sector:'All',territory:'all'},checksum='synthetic_system_first_planning_v1';
 const shortlist=products=>({source:{checksum},scope,products:products.map(product=>({product}))});
@@ -18,8 +20,9 @@ eq(policy.continuous_eoq_units,500);eq(policy.reorder_point_units,294);eq(policy
 eq(policy.budget_covers_single_lot,false);eq(policy.supplier_covers_single_lot,false);eq(policy.eoq_lot_exceeds_gross_shelf_capacity,true);
 cases.push({id:'eoq_rop_budget_supplier_shelf',classification:'synthetic_entered_assumptions',input:policyInput,result:policy,expected:{lot_packs:5,annual_ordering_cycle_cost_php:80,rop_units:294,inventory_position:140},baseline:'EOQ compares integer-pack costs; reorder position is separate from allocation'});
 const products=['Synthetic A','Synthetic B','Synthetic C'];
+const allocationPolicy={...policyInput,on_order:0,backorders:0,shelf_life_days:365};
 const base={checksum,acknowledged:true,horizon:1,budget:10,minimum_pct:0,allocation_method:'weighted',revenue_weight:100,growth_weight:0,outbreak_weight:0,capacity_unit_label:'entered units',purchase_capacity_units:3,
- items:products.map((product,i)=>({product,demand:1,stock:0,reserve:0,pack:1,pack_cost:i?5:6,max_packs:1,revenue_score:i?50:60,unit_label:'entered units'}))};
+ items:products.map((product,i)=>({...allocationPolicy,product,demand:1,stock:0,reserve:0,pack:1,pack_cost:i?5:6,max_packs:1,revenue_score:i?50:60,unit_label:'entered units'}))};
 // Exhaust all eight pack vectors independently for each budget/capacity/minimum cell.
 for(const budget of [0,5,10,16])for(const capacity of [0,1,2,3])for(const minimum of [0,100]){
  const input={...base,budget,purchase_capacity_units:capacity,minimum_pct:minimum};const result=solvePlanningScenario(input,shortlist(products));
@@ -45,10 +48,12 @@ const selected=selectDatedPlan(dated(),shortlist(['Synthetic A']),dates[0]);eq(s
 cases.push({id:'dated_selection',classification:'synthetic_entered_assumptions',result:selected,independent_expected:'Only 3 packs covers all 6 entered units; cost is 3*PHP3=PHP9. Optimum applies to one fixed date slot and 0..3 packs only.'});
 const bound=selectDatedPlan(dated(),shortlist(['Synthetic A']),dates[0],0);eq(bound.proof_status,'feasible_bound');eq(bound.secondary_minimum_spend_proved,false);
 cases.push({id:'dated_selection_zero_node_limit',classification:'synthetic_entered_assumptions',result:bound});
-const files=['backend/src/planningScenario.ts','backend/src/inventoryPolicyScenario.ts','backend/src/weightedPlanning.ts','backend/src/inventoryFeasibility.ts','backend/src/datedPlanReview.ts','backend/src/datedPlanSelection.ts','frontend/services/api/prescriptive-planning-runtime.ts','frontend/services/api/operating-input-review.ts'];
-const evidence={status:'PASS_SYNTHETIC_PLANNING_CASEBOOK',checked_at:new Date().toISOString(),timezone:'Asia/Manila',checks,cases,source_identity:{type:'synthetic_no_business_records',checksum},source_hashes:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.resolve(out,'../../..',f))).digest('hex')])),limitations:['Offline numerical and isolated compiled UI/API/CSV checks do not establish native browser/live Databricks parity.','No verified operating inventory, supplier, lead-time or expiry facts; no procurement execution or measured benefit.','Ordinary expiry screen is advisory, not an allocator constraint; dated FEFO semantics and terminal censoring remain explicit.']};
-fs.writeFileSync(path.join(out,'casebook.json'),JSON.stringify(evidence,null,2)+'\n');
+const files=['outputs/system_first_20261102/planning/build-casebook.cjs','backend/src/planningScenario.ts','backend/src/inventoryPolicyScenario.ts','backend/src/weightedPlanning.ts','backend/src/inventoryFeasibility.ts','backend/src/datedPlanReview.ts','backend/src/datedPlanSelection.ts','frontend/services/api/prescriptive-planning-runtime.ts','frontend/services/api/operating-input-review.ts'];
 const rows=[['case_id','classification','status','spend_php','fulfillment_pct','proof_status','procurement_approved'],...cases.map(c=>[c.id,c.classification,c.result.status??c.result.policy,c.result.spend_php??c.result.spent??'',c.result.weighted_fulfillment_pct??c.result.mean_fulfillment_pct??'',c.result.proof_status??c.result.optimization?.proof_status??'',false])];
-fs.writeFileSync(path.join(out,'casebook.csv'),rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n');
-eq(fs.readFileSync(path.join(out,'casebook.csv'),'utf8').trim().split('\n').length,cases.length+1);
+const csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')+'\n';
+eq(csv.trim().split('\n').length,cases.length+1);
+const evidence={status:'PASS_SYNTHETIC_PLANNING_CASEBOOK',checked_at:new Date().toISOString(),timezone:'Asia/Manila',checks,cases,source_identity:{type:'synthetic_no_business_records',checksum},source_hashes:Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.resolve(root,f))).digest('hex')])),limitations:['Offline numerical rerun; signed-in UI and API checks are recorded separately.','No verified operating inventory, supplier, lead-time or expiry facts; no procurement execution or measured benefit.','Ordinary expiry screen is advisory; dated FEFO semantics and terminal censoring remain explicit.']};
+fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(path.join(out,'casebook.csv'),csv);
+fs.writeFileSync(path.join(out,'casebook.json'),JSON.stringify(evidence,null,2)+'\n');
 console.log(JSON.stringify({status:evidence.status,cases:cases.length,checks:evidence.checks,csv_rows:cases.length,actual_browser:false}));

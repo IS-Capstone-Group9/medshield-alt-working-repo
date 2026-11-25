@@ -55,16 +55,26 @@ export function installSalesGrowthLayout(root: HTMLElement) {
 
   const updateHeader = () => {
     if (!header) return
-    const scopeLabel = ''
+    const view = page.dataset.salesView
+    const fixed = view === 'seasonality' || view === 'external' || view === 'so1'
     const period = (content.querySelector('#dashboardFilterSummary')?.textContent || '').split(' · ')[0].trim()
     const approved = root.querySelector<HTMLElement>('.medshield-root')?.dataset.financialPublication === 'approved'
       || root.dataset.financialPublication === 'approved'
     const scopeLine = header.querySelector('#salesGrowthScope')!
     const title = header.querySelector('#salesGrowthTitle')!, name = tabName()
-    const titleText = name ? 'Sales diagnostics · ' + name : 'Sales diagnostics'
+    const titleText = !name || name === 'Sales trend' ? 'Sales performance' : name
     if (title.textContent !== titleText) title.textContent = titleText
-    const scopeText = [scopeLabel, period].filter(Boolean).join(' · ')
+    const scopeText = view === 'seasonality' ? 'Historical fit · Full qualifying history'
+      : view === 'external' ? 'Historical study · Study controls below'
+      : view === 'so1' ? 'Recorded deliveries · All buyers' : period
     if (scopeLine.textContent !== scopeText) scopeLine.textContent = scopeText
+    const filters = header.querySelector<HTMLButtonElement>('#salesGrowthFilters')!
+    if (fixed && !filters.hidden) {
+      filters.setAttribute('aria-expanded', 'false')
+      const filterBar = content.querySelector<HTMLElement>('#filterBar')
+      if (filterBar) filterBar.dataset.growthCollapsed = 'true'
+    }
+    if (filters.hidden !== fixed) filters.hidden = fixed
     const approval = header.querySelector<HTMLElement>('#salesGrowthApproval')!
     approval.dataset.state = approved ? 'approved' : 'pending'
     const status = approved ? 'Sales approved' : 'Approval pending'

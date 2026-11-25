@@ -23,7 +23,7 @@ Q4 pesos = receipt forecast × value-per-receipt 10th/50th/90th percentile of th
 
 It fails two of the three adoption conditions (coverage and error); only the width condition passes. The range is narrower but missed 7 of 11 quarters, because value
 per receipt kept rising, so last year's value range was too low. The registered quarterly peso range stays
-(₱15.64M–₱38.69M for Q4 2026; the run reproduces it exactly). Order size cannot be read from the recent past either.
+(the registered Q4 2026 range is ₱15.61M–₱36.83M using 2017-start history). The 2020-start pipeline variant uses a shorter calibration history. Order size cannot be read from the recent past either.
 
 ## Verification
 

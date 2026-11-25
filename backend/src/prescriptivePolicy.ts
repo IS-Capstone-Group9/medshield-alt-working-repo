@@ -10,6 +10,14 @@ import {
 import type {DescriptiveRelease} from './descriptiveSource'
 import {PRODUCT_EVIDENCE_POLICY, FAMILY_REFERENCE_LIMITATION} from './productEvidencePolicy'
 
+// SINGLE policy, 12-month shelf life. Rounded registered replay evidence, not a measured loss rate.
+export const SINGLE_POLICY_EXPIRY = {
+  rate: 0.078,
+  shelfLifeMonths: 12,
+  evidence: 'outputs/so4_segment_policy_20261121/results.json',
+  rulesSha256: 'a6308adc3372e9f8c8c949960fd9401ed5d92701c918f0e523bda782bb0537de',
+} as const
+
 /**
  * Data-driven order-up-to policy for A-class product families (O4 candidate; revised history rules need separate acceptance).
  * Extends outputs/o4_prescriptive_policy_20261113/run.py: demand = six-month mean; target from prior-year XYZ class;

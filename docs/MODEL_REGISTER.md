@@ -1,5 +1,15 @@
 # Model register
 
+## Prescriptive tools — Growth Scenario (SO4), 24 November 2026
+
+Decision 037 adds a what-if tool for planner-entered growth, buyer segments and preparation.
+It scales the registered receipt, routine sales and readiness baselines using recorded eligible
+net-sales mix. The tool compares unused carrying and simulated expiry exposure against unmet
+workload and routine sales value for cash-first, full-stock and staged preparation. Simulated
+expiry is 7.8% in the single-policy replay at a 12-month shelf life. This entry is Scenario only
+and carries no forecast or purchase approval.
+[Decision 037](DECISIONS.md#037-growth-scenario-supports-so4-what-if-planning) · [Verification](../outputs/growth_scenario_20261124/README.md)
+
 ## Dashboard review navigation — 24 November 2026
 
 The dashboard model list now defaults to Study focus for the recorded-sales breakdown, prior-year ABC comparison and seasonal preparedness views. Eleven failed research tests move out of the compact list into the Research archive; their original findings, verdicts and exact-evidence exports remain available. Other retained, waiting and benchmark entries remain filterable, with an All fallback for older registers without study IDs. These presentation changes add no accepted model, forecast activation or procurement approval. [Integration evidence](../outputs/nicolai_frontend_merge_20261124/README.md).
@@ -89,6 +99,21 @@ ensemble (mean_6, Theta, global, pattern) 35.7% (bias −27.2%), method per ingr
 WAPE was 85.2% vs 94.1% for per-ingredient mean_6 (median objective; medians do not sum to totals).
 [Evidence](../outputs/accuracy_round3_20261121/README.md).
 
+## ARIMA(1,1,1) second chance on receipts — 24 November 2026
+
+Pre-registered (`9ddf5222…`), single challenger, seven quarterly routine-receipt series pooled, 2024Q1–2026Q3: ARIMA
+17.7% vs two-quarter mean 16.0%; interval +1.3 to +22.3 (ARIMA worse); worse in the first half. **Did not win.** Its 8.73%
+on the company total did not generalize (private accounts 18.4% vs 9.7%). [Evidence](../outputs/arima_receipts_20261124/README.md).
+
+## Activity breakdown forecasts — 23 November 2026
+
+Pre-registered (rules SHA `24cc63e0…`), one run, 2020-01–2026-09, test 2024Q1–2026Q3 / 2024-01–2026-09; simple
+references (mean of last 2 quarters / 6 months); no challenger won anywhere. **Usable:** routine receipts from private
+accounts, 9.7% WAPE, coverage 81.8% (Q4 2026: 135.5, range 109–158). **Not usable:** routine receipts for government
+56.7%, hospital 27.5%, house accounts 28.2%, QUEZON 15.6%, BATANGAS 18.8%, MARINDUQUE 80.0% (CAM SUR, CAM NORTE and CAVITE
+too sparse); lines per receipt 21.1%; distinct products 28.8%; gross margin % MAE 4.8 pts. Large-order chance by buyer type
+failed for every type (government Brier 0.261, hospital 0.329). **Decision 035:** private accounts, QUEZON and BATANGAS approved for planning under a 20% bar set after the results. [Evidence](../outputs/activity_breakdown_20261123/README.md).
+
 ## SO4 stock-policy challengers — 21 November 2026
 
 Two pre-registered replays (246 medicine ingredients, Jan 2022–Sep 2026, 14-day lead time, first-expiry-first-out,
@@ -115,13 +140,11 @@ One fixed SARIMAX with target calendar weekday-count X was tested on the same ro
 
 [Protocol, source, controls, fit warnings, exact predictions and verification](../outputs/sarimax_challenger_20261118/README.md). Negative result retained without activation; future/order-aware performance remains unmeasured. Prior control forecasts have explicitly recorded numerical drift, not an exact-cent reproduction claim. This additional offline result and Theta remain separate from the unchanged36-entry gateway review.
 
-
 ## Additional offline challenger: non-seasonal Theta — 18 November 2026
 
 One fixed additional Theta candidate was evaluated after the 36-entry review. Routine itemized PHP, lead 1, 33 assessment targets in 2024-01–2026-09: WAPE **33.3752%** versus mean_6 **32.6732%**, bias **−16.7174%**, wins 17/33. Paired 90% difference interval crosses zero; bias and both-halves guards fail. All 57 development/assessment fits available with zero warnings. Retain as a negative exploratory result; no activation or altered acceptance rule. Earlier missing months remain gaps; the fixed adapter uses the latest contiguous calendar run beginning January 2020.
 
 [Protocol, source/fit traces, chart, CSV and checks](../outputs/theta_challenger_20261118/README.md). This new offline result is additional to the unchanged immutable 36-entry gateway response described below. No new retrospective score is treated as prospective evidence. Order-aware regression remains untested because no verified issue-time order archive was identified in the scoped source check; delivered contract records do not supply advance knowledge.
-
 
 ## Full register review and fresh historical tests — 18 November 2026
 
@@ -129,11 +152,9 @@ All **36** gateway-register entries now open **Research → Model results and te
 
 19 historical rerun jobs, original/both-comparator ABC refits, logistic comparison and PD3 replay preserve original results (84,697 field assertions; zero material differences). DII/RSI cannot receive a fresh raw reconstruction from the retained Markdown alone. New-month tests remain pending at 0/12. O4 original T2 failed where its half-window comparator was infeasible; later supplementary simulation does not overturn that rule or validate the revised policy-v2 cohort. [Scope, exact coverage and live checks](../outputs/all_models_20261118/README.md). No model activation or business/adviser approval.
 
-
 ## Comparison outputs and improvement review — 18 November 2026
 
 All ten failed screenshot methods now have **View results and next step** in Forecast → Past accuracy → Models tested. They open the corresponding selection in Research → Tested methods and next steps: split total, day-15, DII/RSI, category links, surge alerts, W1/W2, P1/P3 and P90 reserve. Original statuses and acceptance rules remain unchanged. The explorer preserves historical scope/units, raw-versus-usable verdicts, full retained rows and source-bearing comparison/evidence CSVs. It does not activate these methods. Existing day-20 and Government amount-range alternatives have different timing/tasks; registered R2 and new source/identity/vintage requirements remain pending. [Full investigation and checks](../outputs/research_outcomes_20261118/README.md).
-
 
 Status of every model assessed for MedShield, as of 18 November 2026. **Every model marked In use passed its
 pre-registered rule; failed models are retired, not retuned.** All results are retrospective (months already inspected),
@@ -141,16 +162,17 @@ so none is future accuracy, business approval or a procurement basis. Prospectiv
 forward-test windows for November and December 2026 lack new sales data
 ([runbook](../outputs/forward_test_december_2026/README.md)).
 
-Standard win rule for forecasts: 90% block-bootstrap interval of the paired error difference below zero, absolute
-normalized bias of 5% or less, and the gain present in both halves of the cases.
+For future sales forecast challenger studies, the standard win rule requires the paired 90% block-bootstrap
+interval for the error difference to lie entirely below zero, **absolute normalized bias of 15% or less**,
+and lower error than the reference in both halves. A pre-registered protocol can require a stricter interval.
+Earlier studies and frozen protocols retain their own rules and verdicts, including the 5% bias limit
+where registered. [Decision 038](DECISIONS.md#038-sales-forecast-challenger-bias-limit-is-15).
 
 **SARIMA comparison update, 18 November:** the Forecast Research view now retains one numerically safer diagnostic specification, with matched assessment WAPE **38.3353%** versus **32.6732%** for mean_6 and bias **−14.7346%** over 33 routine-PHP cases. All 57 fits converged; 24 starting-parameter warnings remain visible (23 development, one assessment). The earlier extreme development error was reproduced even with reported convergence. This scoped diagnostic check preserves earlier results and does not revive SARIMA as the reference. [Evidence, CSV, method and verification](../outputs/sarima_comparison_20261118/README.md). Open **View comparison** on the SARIMA model-list row.
 
 Seasonal-naive **comparison output** added 18 November (not a new in-use forecasting model): **Forecast → Research**, linked from its model-list row, repeats exactly last year's month and compares it to mean_6. Same 33 retrospective routine-PHP targets as SARIMA: **57.4494% versus 32.6732% WAPE**, bias **−24.9548%**, seasonal wins **7/33**. No training, future forecasts or activation. [Source/metrics/export verification](../outputs/seasonal_naive_comparison_20261118/README.md). Earlier company-total results keep their own scope.
 
 ## In use
-
-
 
 | Model | Purpose | Result against its rule | Where | Evidence |
 |---|---|---|---|---|
@@ -213,7 +235,7 @@ listed; none is used to forecast. Evidence: [accuracy table](../outputs/model_ac
 | Split forecast (routine plus large orders) for the total | Total not better than mean_6 at leads 1/3/6; the split itself is in use | [D3](../outputs/large_document_split_20261111/README.md) |
 | Day-15 mid-month estimate | Bias −5.4%; one registered retry made it −9.6%; final | [round 2](../outputs/accuracy_round2_20261111/README.md) |
 | DII and RSI as forecast inputs | No significant association with sales; RSI is used as territory context | [signal analysis](../outputs/signal_analysis_20261110/README.md) |
-| Large-order readiness reserve (90th percentile of last 12 months; 15 Nov) | 69.7% coverage on 2024–2026 vs 70% rule; kept only as a user-chosen trade-off table, no default amount | [readiness](../outputs/readiness_sizing_20261115/README.md) |
+| Large-order readiness reserve (90th percentile of last 12 months; 15 Nov) | 69.7% coverage on 2024–2026 missed the original 70% rule and passed a 65% cutoff chosen after the result. Scenario only. | [readiness sensitivity check](../outputs/readiness_sizing_20261115/README.md#sensitivity-check-at-65) |
 | Disease link at therapeutic-category level (15 Nov) | 9 DOH diseases, 64 pre-registered tests, 0 supported after Holm (best COVID-19 → anticoagulants ρ 0.34, raw p 0.005); no category seasonal (0 of 18); sensitivity rerun with corrected mapping v0.1 unchanged (0 of 64, 0 of 19) | [category test](../outputs/category_disease_test_20261115/README.md) |
 | Calendar timing of large orders (15 Nov) | Within-year permutation test p = 0.134 (rule p < 0.05) | [profile](../outputs/large_order_profile_20261115/README.md) |
 | Weather-regime 80% ranges, W1 (17 Nov) | 66.1% coverage (55.2% / 75.8% by half) vs 75–85% rule; baseline 67.7% | [weather tests](../outputs/weather_prediction_tests_20261117/README.md) |

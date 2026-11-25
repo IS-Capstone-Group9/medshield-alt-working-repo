@@ -34,6 +34,7 @@ test('season panel: Weather Help shortcut, month strip, buffer toggle, export an
   await page.locator('#weatherValidationNavItem').click()
   await page.locator('[data-analytics-reading="weather-validation"] > summary').click()
   await page.getByRole('button', { name: 'Open seasonal preparedness in Planning' }).press('Enter')
+  await expect(page.getByRole('tab', { name: 'Seasonal plan', exact: true })).toHaveAttribute('aria-selected', 'true')
   const panel = page.locator('#surgePrep')
   await expect(panel.locator('#surgePrepBody')).toBeVisible()
   await expect(panel.locator('#surgePrepNowTitle')).toHaveText('This month (August): High risk')
@@ -54,12 +55,12 @@ test('season panel: Weather Help shortcut, month strip, buffer toggle, export an
   await expect(panel.locator('.sp-month[data-month="12"]')).toHaveAttribute('aria-pressed', 'true')
 
   // Buffer toggle changes the amounts.
-  await expect(panel.locator('#surgePrepUplift [aria-checked="true"]')).toHaveText('+40%')
+  await expect(panel.locator('#surgePrepUplift [aria-checked="true"] strong')).toHaveText('+40%')
   await expect(panel.locator('.sp-bar').first().locator('.val')).toHaveText('₱200,000')
   await panel.locator('#surgePrepUplift [data-uplift="60"]').click()
   await expect(panel.locator('.sp-bar').first().locator('.val')).toHaveText('₱300,000')
   await panel.locator('#surgePrepUplift [data-uplift="60"]').press('ArrowLeft')
-  await expect(panel.locator('#surgePrepUplift [aria-checked="true"]')).toHaveText('+40%')
+  await expect(panel.locator('#surgePrepUplift [aria-checked="true"] strong')).toHaveText('+40%')
 
   // Area changes the calendar; collapsed sections open.
   await panel.locator('#surgePrepGeo').selectOption('Bicol')
@@ -74,6 +75,8 @@ test('season panel: Weather Help shortcut, month strip, buffer toggle, export an
 
   await page.setViewportSize({ width: 390, height: 844 })
   await fits(page)
+  expect(await panel.locator('.sp-month, #surgePrepUplift button').evaluateAll(buttons =>
+    buttons.every(button => button.scrollHeight <= button.clientHeight + 1))).toBe(true)
   await panel.scrollIntoViewIfNeeded()
   await panel.screenshot({ path: info.outputPath('mobile.png') })
 })
@@ -81,7 +84,24 @@ test('season panel: Weather Help shortcut, month strip, buffer toggle, export an
 test('season panel shows an explicit unavailable state without substitute values', async ({ page }) => {
   await mountDashboardHarness(page, {})
   await openPlanning(page)
+  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
   await expect(page.locator('#surgePrepStatus')).toContainText('unavailable')
   await expect(page.locator('#surgePrepBody')).toBeHidden()
   await expect(page.locator('#surgePrepStatus')).toBeVisible()
+})
+
+test('season plan keeps missing category amounts distinct from a month with no linked categories', async ({ page }) => {
+  const source = surge()
+  source.scenarios = [{ ...source.scenarios[0], surge_months: [11], extra_stock_php: { '20': 100000, '40': null, '60': 300000 } }]
+  await page.clock.setFixedTime(new Date('2026-11-15T08:00:00+08:00'))
+  await mountDashboardHarness(page, { '/api/sales/surge-preparedness': source })
+  await openPlanning(page)
+  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
+  await expect(page.locator('#surgePrepTotal strong')).toHaveText('Total unavailable')
+  await expect(page.locator('#surgePrepBars .val')).toHaveText('Unavailable')
+  await page.locator('#surgePrepUplift [data-uplift="60"]').click()
+  await expect(page.locator('#surgePrepTotal strong')).toHaveText('₱300,000')
+  await page.locator('#surgePrepMonths [data-month="3"]').click()
+  await expect(page.locator('#surgePrepTotal strong')).toHaveText('No linked categories')
+  await expect(page.locator('#surgePrepBars .val')).toHaveCount(0)
 })

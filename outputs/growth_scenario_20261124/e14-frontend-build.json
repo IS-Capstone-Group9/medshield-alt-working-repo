@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-23T18:01:00.149Z",
+  "revision": "2dca05cbc5be45572ef49eb7935fe8a47bbb4b3a",
+  "snapshot_sha256": "6fd7331ca99d400dab216f3448cb85fe553d11c6cd19e81eed29bd95c0cda0b3",
+  "exit_code": 0,
+  "lint_exit_code": 0,
+  "isolated_source": "C:\\Users\\Adrian\\AppData\\Local\\Temp\\medshield-closeout-build-SPL00a",
+  "build_id": "3jj59znXhfIWI0xCvWQAj",
+  "command": "node node_modules/next/dist/bin/next build --webpack",
+  "shared_dev_cache_used": false
+}

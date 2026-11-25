@@ -79,5 +79,7 @@ export function buildQuarterlyRange(rows: Row[]) {
 export async function readQuarterlyRange(execute = executeDatabricksStatement) {
   const release = await readOriginalItemizedRelease(execute)
   const r = await execute(quarterlyRangeSql(release), {rowLimit: 500, timeoutMs: 90_000})
-  return buildQuarterlyRange(r.rows)
+  return {...buildQuarterlyRange(r.rows), source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version,
+    fact_table: release.source_table, policy_version: release.policy_version,
+    publication_status: release.publication_status, sales_approval: release.original_itemized?.sales_approval}}
 }

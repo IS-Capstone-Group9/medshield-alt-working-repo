@@ -1,5 +1,54 @@
 # MedShield Current State
 
+## Sales forecast challenger rule (SO3) — 24 November 2026
+
+[Decision 038](DECISIONS.md#038-sales-forecast-challenger-bias-limit-is-15) sets the absolute normalized bias
+limit for future sales forecast challenger studies at **15%**. Completed studies retain their registered
+thresholds and verdicts. The sales forecast reference remains mean_6.
+
+## Client-growth limitation and Growth Scenario (SO1 and SO4) — 24 November 2026
+
+- **SO1, decision 036.** Eligible recorded net sales rose from ₱28,468,701.72 in 2024 to ₱88,570,398.25 in 2025 (3.1×).
+  Government (+₱30.38M) and hospital (+₱29.86M) account for the increase. Private accounts were roughly flat.
+  The MS-series document serial span rose from ~518 to ~758 (+46%). Government delivery blocks rose from 35
+  across 19 delivery days to 101 across 22 days. Value per order roughly doubled. Both years have partial
+  itemization (decision 026), and 2025 recorded net was 42% above 2023. Customer-level attribution (O2.02) remains
+  limited by source confidentiality. Chapter 5 recommends stable coded customer IDs in future sales records.
+  [Decision 036](DECISIONS.md#036-customer-level-analysis-is-limited-by-source-confidentiality)
+- **SO4, decision 037.** Inventory Planning › Growth scenario uses planner-entered growth and the selected buyer
+  segments' recorded net-sales share to scale existing routine receipt and peso baselines and the readiness
+  proxy. It compares the costs of preparing for growth that does not arrive and the gaps if growth arrives
+  above preparation. The reserve is the existing next-month Government large-order P90 sales-value proxy.
+  Live Gold reader checks passed for +50% cash-first and +50% with a +20% stock stage. Signed-in browser
+  verification remains open pending process-environment credentials. The scenario authorizes no purchase.
+  [Decision 037](DECISIONS.md#037-growth-scenario-supports-so4-what-if-planning) · [Verification](../outputs/growth_scenario_20261124/README.md)
+
+## ARIMA second chance (SO3) — 24 November 2026
+
+[Pre-registered test](../outputs/arima_receipts_20261124/README.md), one run: ARIMA(1,1,1) loses to the two-quarter mean on seven pooled receipt series (17.7% vs 16.0%; interval entirely above zero). The reference and decisions 032/035 are unchanged.
+
+## Activity breakdown forecasts (SO3) — 23 November 2026
+
+[Pre-registered study](../outputs/activity_breakdown_20261123/README.md), one run on the approved sales view. One new usable forecast: **private-account routine receipts per quarter, 9.7% WAPE** (coverage 81.8%; Q4 2026 135.5, range 109–158). Government (56.7%), hospital (27.5%) and house-account (28.2%) receipts, area receipts (QUEZON 15.6%, BATANGAS 18.8%), lines per receipt (21.1%), distinct products (28.8%), gross margin % (4.8 pts) and large-order chance by buyer type all failed their rules; no challenger beat the simple averages. **Decision 035:** Adrian approved private accounts, Quezon (15.6%) and Batangas (18.8%) for planning under a 20% bar set after the results; the study verdict stays (only private accounts met 15%). Live at `GET /api/sales/segment-receipt-forecast` with a section in the Forecast "Order activity outlook" card; backend 3/3 and Playwright fixtures 2/2 pass. Live Gold reproduces all three; Q4 2026: 135.5 (109–158), 95.5 (81–125), 40 (28–60). The shared :5000 gateway needs a restart to serve the route.
+
+## Analytical closeout under approved SO1–SO5 (E14) — 23 November 2026
+
+The initial 23 November run reconciled Gold and `/api/sales/summary` at 40,171 lines, ₱638,015,351.53 and a margin denominator of ₱566,954,921.92 (59.03%). Jan–Sep Y/Y: company +117.36% and QUEZON +45.55%, each across nine matched months. Signed-in Forecast showed 278–378 receipts and routine ₱15.6M–₱36.8M. Outlook retained the candidate, clinical and purchase limits. Planning showed lead time, pack and cost, and the live solve matched the CSV. The watchlist route reported 301 vs 229 across 32 months and replayed 2026-08 → 2026-09. Readiness missed its rule at 23/33 (69.7%). [Initial checks and continuation](../outputs/analytical_closeout_20261123/README.md)
+
+- **Source guard:** a predictive-optimization VACUUM on the pinned Gold table at 22:48 on 23 November caused the earlier gateway to reject fresh reads. The tested guard accepts VACUUM START/END and rejects OPTIMIZE and data/schema operations. E14 verified the current code on an isolated gateway.
+- **Registered range:** Q4 2026 routine sales are ₱15.61M–₱36.83M (32 ratio errors, 2017-start history, part B of `forecast_alternatives_20261119`). The 2020-start pipeline variant uses 25 errors. A fresh Gold-backed computation reproduced the registered range.
+- **24 November continuation:** E14 has 20 passed, 0 failed and 0 blocked. Browser, gateway and CSV agreed for the nine Jan–Sep company and QUEZON month pairs, 668 Medical product rows, and five CALABARZON area ranks. Both signed-in 503 simulations cleared analytics and recovered on retry. The five legacy specs have 17 distinct passing cases on one isolated build, including two corrected reruns. [E14 receipt](../outputs/analytical_closeout_20261123/receipt.json)
+- **Decision 035:** the signed-in Forecast page's Order activity Details matched the segment route for all three Q4 estimates, ranges, WAPE, coverage, recorded-sales cutoff and usage limits. Only private accounts passed the pre-registered 15% rule. The later 20% bar authorizes bounded planning use for all three. [Signed-in result](../outputs/analytical_closeout_20261123/README.md#e14-continuation--24-november-2026)
+- **Regression checks:** full backend suite 748 passed, 0 failed and 0 skipped. Isolated frontend lint and build exited 0. The dated planner casebook rerun passed 44 synthetic cases and 191 assertions. [Verification record](../outputs/analytical_closeout_20261123/README.md#e14-continuation--24-november-2026)
+
+## Local DSS defense verification — 23 November 2026
+
+Sales Diagnostics now compares the sealed SO1 research package with the pinned release independently of the recorded-sales approval annotation from decision 030. Databricks reconciled 1,032 area-month controls. Signed-in Chromium reconciled the matched-profit and 2026 ledger exports. The same pass verified the receipt outlook within Sales Forecasts, the three Inventory Planning views, the stock export, and the scenario calculation and export using synthetic inputs. Read-only source outage simulations verified explicit unavailability and recovery.
+
+Fixed sidebar and Area Help contrast, Products metric markup, scope-region labeling, keyboard access to seasonal tables, and focus in the Help dialog. Signed-in Chromium and axe passed nine pages at 1440, 824 and 390 px, with zero automated violations, document overflow or runtime errors in those default views. Expanded Planning and Research/Help checks passed at all three widths. Twenty focused workspace and Products browser fixtures and four current Overview fixtures passed. Backend passed 25 planning/receipt cases and 21 SO1/approval cases. Frontend and gateway type checks and focused frontend lint passed.
+
+An isolated Next.js build installed from the lockfile and produced a standalone package. The package served login and static assets and redirected anonymous requests. Signed-in checks used the local dev frontend and live gateway. One older Overview parity case still expects the retired global controls, so full-suite status remains open. Actual screen-reader review and the client walkthrough/SUS remain open. Medicine Outlook remains candidate preparedness evidence.
+
 ## Selective medshieldnicolai frontend integration — 24 November 2026
 
 Integrated compatible additions from `medshieldnicolai` at `cf44a060a25d77b82533627fb527ca9da13eb5d6` into the `medshield_frontend_05` code based on `13b0e5f`. The model list gains Study focus, an original-test archive and links to existing supported planning/review views. Research keeps original verdicts and source-bearing exports. Product charts hide an empty adjustments series and show each sales group's amount alongside the existing name counts. The ABC shortcut was adapted to open the current Planning studies tab and wait for its live section to move before focusing it.
@@ -80,9 +129,19 @@ Fresh read-only verification reproduces all 40,171 unique rows, 39,286 eligible 
 - [Pipeline value and planning amount](../outputs/pipeline_value_planning_20261123/README.md) (pre-registered `e216e79`, retrospective, one run): a perfect large-order pipeline would cut lead-1 WAPE from 49.7% to 20.7%; timing alone gives 45.7%. Cost-based planning amounts: only the 90% level is calibrated (87.9%) and lowers pinball loss; lower levels fail. mean_6 stays the reference.
 - Register adds XGBoost watchlist (P5, kept), the 90% planning amount (kept, scenario), global XGBoost forecast (benchmark, lost) and the perfect-pipeline bound (benchmark).
 
+## Inventory Planning redesign — 23 November 2026
+
+[Inventory Planning](ANALYTICS_TAB_OUTPUTS.md#presentation-and-downloads) opens on Stock review with interactive past-sales coverage. Medicine watchlist shows the searchable September replay and historical rule comparison. Seasonal plan pairs the selected calendar month with company-wide extra-stock estimates and the existing Scenario Builder handoff. The three views use the existing gateway contracts and candidate status. Eighteen focused Chromium fixture checks passed, including 390, 824 and 1440 px layouts, source unavailability, lead-time refresh, exports and scenario state retention. Frontend TypeScript and focused lint passed. Signed-in verification is recorded under Local DSS defense verification.
+
+## Sales Forecasts workspace redesign — 23 November 2026
+
+The [Sales Forecasts workspace](ANALYTICS_TAB_OUTPUTS.md#presentation-and-downloads) opens with the quarterly planning range. Monthly estimates and routine sales have dedicated Outlook views. Past accuracy separates the selected monthly evidence from the day-20 replay, which has a source-bearing CSV. Research opens with the searchable model register. All use the existing gateway contracts and publication labels. Signed-in Chromium checked the quarterly figures against the gateway and opened all six views at desktop or phone width. Focused browser fixtures covered filter and chart retention, exports, missing data, model navigation and keyboard access. Frontend type and focused lint checks passed.
+
+Monthly estimates now leads with dated amounts and displays the selected method’s historical error, test period and a matched-month example beside the chart. The chart keeps missing months blank and separates recorded sales from unpublished estimates. Signed-in Chromium checked the July–September repeat-last-year error and the visible October gap at 1440 and 390 px. Forecast fixtures passed 21 checks, including model and window changes, chart positions, CSV parity and source failure.
+
 ## Receipt forecast adopted for activity planning (decision 031) — 23 November 2026
 
-[Model redirect](../outputs/model_redirect_20261123/README.md): 23 model families on receipts, lines and pesos; none beat the simple averages on any target. [Receipt forecast](../outputs/receipt_forecast_20261123/README.md): October 2026 109.5 routine delivery receipts (80% range 83–140), Q4 2026 328.5 (278–378); backtest 14.0% / 10.0% error, ranges covered 81.8%. The receipts × value-per-receipt peso range failed (36.4% coverage); the registered quarterly peso range stays. View `workspace.medshield_warehouse.sales_routine_activity_v1` created and verified (107 months match). Paper §4.13 step 2b and recommendation 1 added. Not yet shown on the dashboard.
+[Model redirect](../outputs/model_redirect_20261123/README.md): 23 model families on receipts, lines and pesos; none beat the simple averages on any target. [Receipt forecast](../outputs/receipt_forecast_20261123/README.md): October 2026 109.5 routine delivery receipts (80% range 83–140), Q4 2026 328.5 (278–378); backtest 14.0% / 10.0% error, ranges covered 81.8%. The receipts × value-per-receipt peso range failed (36.4% coverage); the registered quarterly peso range stays. View `workspace.medshield_warehouse.sales_routine_activity_v1` created and verified (107 months match). Paper §4.13 step 2b and recommendation 1 added. Sales Forecasts shows the signed-in order activity outlook within Quarterly outlook.
 
 ## Count-target study: delivery receipts 14.0% vs pesos 32.7% — 23 November 2026
 
@@ -90,7 +149,7 @@ Pre-registered [study](../outputs/count_target_20261123/README.md) (`131db9a`). 
 
 ## Forecasting pipeline and Q4 2026 planning figures — 23 November 2026
 
-[`outputs/forecast_pipeline_20261123`](../outputs/forecast_pipeline_20261123/README.md) applies only rules that already passed, with no new model search. It reproduces the registered quarterly-range backtest before writing (routine 72.7% / 32.0%, total 72.7% / 35.8%). Figures from data through September 2026: October routine ₱7.45M (mean_6); Q4 routine ₱22.35M, 80% range ₱15.64M–₱38.69M; Q4 all sales ₱55.57M (₱26.65M–₱119.23M); large-order chance 66.7% a month, reserve ₱13.91M; October watchlist of 20 medicine families. Every figure carries its backtest bias (about −20% to −31%). No external factors, because all were tested without gain. Planning figures only; not approved forecasts. A byte-exact pre-028 catalog copy (`catalog_standardized_v2_pre028.csv`) lets five 21–22 November studies that pin the old catalog hash be rerun.
+[`outputs/forecast_pipeline_20261123`](../outputs/forecast_pipeline_20261123/README.md) applies previously tested rules. It reproduces the headline quarterly backtest scores (routine 72.7% coverage / 32.0% WAPE, total 72.7% / 35.8%). Figures from data through September 2026: October routine ₱7.45M (mean_6); Q4 routine point ₱22.35M and registered 80% range ₱15.61M–₱36.83M (2017-start calibration); Q4 all sales in the 2020-start pipeline variant ₱55.57M (₱26.65M–₱119.23M); large-order chance 66.7% a month, reserve ₱13.91M; October watchlist of 20 medicine families. Every figure carries its backtest bias (about −20% to −31%). External factors did not improve accuracy. These figures support planning within their stated limits. A byte-exact pre-028 catalog copy (`catalog_standardized_v2_pre028.csv`) lets five 21–22 November studies that pin the old catalog hash be rerun.
 
 ## Decision-grain study — 23 November 2026
 
@@ -128,6 +187,28 @@ Pre-registered [replay](../outputs/so4_occurrence_size_20261122/README.md) (`96c
 
 Pre-registered [round 4](../outputs/bias_correction_round4_20261122/README.md) (`f8f796f`) tested bias corrections for the two near-misses on the 33 routine-PHP lead-1 months. Smeared log mean_6 scored 31.2% (bias −16.9%), ratio-corrected global XGBoost 30.1% (−15.2%) and Tweedie global XGBoost 45.3% (+2.1%), against mean_6 at 32.7%. All failed, so mean_6 stays the reference (decision 017). Separate pandas code reproduces REF and LOG_SM to four decimals. [Decision 027](DECISIONS.md#027-models-move-to-decision-support-jobs-mean_6-stays-the-forecast-reference) gives each model a decision-support job (range baseline, current-month estimate, sell-next-month classification and watchlist, readiness, description, ABC–XYZ, buffers) instead of next-month forecasting.
 
+## Stock-preparation watchlist evaluation — 22 November 2026
+
+The [offline test](../outputs/stock_watchlist_20261122/README.md) ranks eligible medicine families by activity over six months. At 10 review slots monthly it captured 301/320 sellers versus 229/320 for last-month activity. At 20 slots it captured 572/640 versus 472/640. Both compare 32 historical months ending September 2026. BUPIRIGHT Hospital ampoule WAPE independently reproduced the archived scores on six one-month and four three-month targets.
+
+Prescriptive Planning includes a ten-family candidate watchlist replay for September 2026, ranked using sales through August. The gateway reads pinned itemized Gold and verifies the combined results against the pilot before returning the list. All ten families selected for September recorded a sale that month. This is historical review evidence. A current watchlist requires a newer reconciled basis, and operational replenishment requires separate approvals and verified inputs. The monthly routine mean_6 and quarterly planning range remain in Forecast for peso budgeting.
+
+## Medicine-family forecast aggregation test — 22 November 2026
+
+The [comparison](../outputs/family_forecast_comparison_20261122/README.md) applied 55 point-forecast settings to five medicine families and 14 component series. It compared direct forecasts with summed component forecasts on identical routine itemized peso actuals. Thirty-nine settings covered all 165 paired family-months. None passed the full historical rule for a winning grain. Mean-6 tied at 85.69% WAPE. Capped-history Theta had the lowest complete-case WAPE (77.81% direct, 79.05% rollup) with bias below −44% either way. The independent verifier reconciled 9,075 comparison cases. Zero cases satisfied the strict observed-component-history sensitivity; reported scores apply to the recorded-sales accounting target. Forecast reference and approvals remain unchanged.
+
+## Whole-catalog alias review — 22 November 2026
+
+The [offline crosswalk](../outputs/whole_catalog_alias_review_20261122/README.md) covers all 5,623 sold labels in Gold v0. It links 55 labels in 24 candidate groups, resulting in 5,592 provisional analysis keys. The separate queue flags 2,254 distinct labels in 902 overlapping sets for review. Independent reconstruction verifies all 21,662 monthly analysis cells against 39,286 source lines and ₱638,015,351.53 in signed sales. Exact sellable SKU count, billing-unit and publication approvals remain open.
+
+## Same-brand presentation alias pilot — 22 November 2026
+
+The [alias pilot](../outputs/presentation_alias_pilot_20261122/README.md) screened 13 medicine presentations and 29 raw labels. For routine recorded peso sales, the six-month forecast had 18 scorable linked-series cases versus zero using only the dominant pre-2024 label. The three-month comparison had four paired cases (50.53% pooled versus 51.89% dominant-label WAPE). Independent arithmetic verified 1,716 case records. This establishes a coverage gain. The paired sample is too small to establish an accuracy gain, and candidate aliases and pack units retain their separate review gates.
+
+## Forecast preprocessing and association retest — 21 November 2026
+
+The [retest](../outputs/pharma_retest_20261121/README.md) reconciles coverage and buyer totals and scores 188 method/scope settings on 33 held-out-in-time historical targets per scope. No challenger met the full rule. Routine medicine log mean-6 WAPE was 29.45% versus 31.94% raw, with −12.19% bias. Routine supply fixed-alpha smoothing was 63.13% versus 72.58%, with −7.45% bias. Alias sensitivity reproduced 204/297 medicine presentation-months. The mapped-month association screen returned 0 Holm-supported results across 120 estimable of 128 combinations. The evidence packet indexes all 36 earlier register entries and verifies 28 historical replay artifacts. Exact raw DII/RSI inputs and unseen outcomes remain unavailable. Decision 017 and forecast approval gates still apply.
+
 ## Contracts excluded at every layer — 21 November 2026
 
 [Decision 026](DECISIONS.md#026-contracts-excluded-at-every-layer) supersedes decision 009's scope switch. Databricks Gold
@@ -138,6 +219,10 @@ contract tables are kept but never read (option a). Dashboard totals are unchang
 remaining test, the role matrix, timed out under parallel load and passes 21/21 serially); Databricks suite 310 run, 0
 failed, 9 retired-scope tests skipped; lint clean. Playwright: affected specs pass except two Overview hero tests (evidence
 toggle and period ranking) that do not touch scope and were not checked against HEAD.
+
+## Medicine and medical-supply forecast pilot — 21 November 2026
+
+The [retrospective pilot](../outputs/pharma_scope_pilot_20261121/README.md) compared five lead-one methods on 33 matched months per scope (routine and all-itemized medicines and medical supplies). Routine medicine WAPE was 31.94% for `mean_6` and 30.85% for the three-month mean. Routine supply WAPE was 72.58% for `mean_6` and 63.13% for exponential smoothing. All 16 challengers failed the full guard. Ten frozen recorded labels had 0/330 matched cases. A post-hoc alias sensitivity recovered 204/297 medicine presentation-months across eight groups, at 44.73% `mean_6` WAPE. The supply anchor has no mapped presentation. Python checks and independent Decimal reconstruction verify the category and shortlist outputs. The itemized coverage gap and 2026-09 cutoff limit interpretation. Decision 017 and the data, model, and procurement gates still apply.
 
 ## Client data limits confirmed — 21 November 2026
 
@@ -245,13 +330,11 @@ Executed one pre-frozen SARIMAX(0,1,1)(0,1,1,12) with a known-in-advance Monday�
 
 Fresh read-only Gold capture,13 focused tests,1,852 current-experiment source/feature/metric/bootstrap/CSV and stored-parameter filtering assertions, script types and run-once refusal pass. Prior no-X forecasts are not cent-identical: older CSV/fresh Gold inputs differ at most₱0.000000004; maximum forecast drift₱1,173.75. Two fixed no-X diagnostic replays at the worst origin reproduce each respective stored forecast. Initial frozen-verifier equality failure is preserved; separate verifier reports the drift without changing candidate/guards. [Full result, warnings, numerical erratum, chart and CSV](../outputs/sarimax_challenger_20261118/README.md). No improvement/promotion, prospective result, source-fact/active-pointer or runtime/dashboard change. Working Chapter4§4.0.27 added; formal acceptance unchanged.
 
-
 ## Additional Theta challenger and order-input feasibility — 18 November 2026
 
 Executed one pre-frozen non-seasonal Theta specification (θ=2, OLS+SES, no seasonal adjustment/search) on the same routine-PHP one-month targets and mean_6 references. All 57 fits available, zero warnings. On 33 January 2024–September 2026 assessment targets, Theta WAPE **33.3752%** versus mean_6 **32.6732%**; bias **−16.7174%** versus **−20.0268%**. Theta wins 17/33 months, but the 90% paired mean absolute-error-difference interval spans **−₱155,134.30 to +₱185,914.80** and both-halves/bias guards fail. Numerical guard not met; no lower WAPE or promotion. Theta uses the latest contiguous calendar run from January 2020, rather than compressing earlier gaps.
 
 Fresh read-only Gold identity/history reconciles with earlier routine evidence. Scoped repository/warehouse metadata checks find no verified issue-time order archive: advance-event CSV is header-only and the matching contract table contains delivered financial outcomes, not advance snapshots. No order-aware regression fitted or confidential product details requested. Eight focused tests, 1,016 independent Decimal/source/origin/metric/bootstrap/CSV checks, script types and the actual run-once guard pass. [Frozen experiment, chart, CSV and feasibility](../outputs/theta_challenger_20261118/README.md). Offline result only; existing dashboard/API register, active pointers, source facts and approvals unchanged. Working Chapter 4 section 4.0.26 updated; zero new accepted months, prospective confirmation remains 0/12.
-
 
 ## Full model-register outputs and fresh backtests — 18 November 2026
 
@@ -261,7 +344,6 @@ Executed **19 isolated historical rerun jobs**, original ABC development and bot
 
 The authenticated research-outcomes route now reads `model_review_v2` from a new immutable Delta0 candidate, verifies its hash/history and reconciles 107 Gold monthly controls. Prepare/apply/readback and separate verify pass; no source fact or active pointer changed. 32 focused gateway/HTTP tests and comparison/full-register fixture checks pass; signed-in full review, exports and layout evidence are retained in the [full packet](../outputs/all_models_20261118/README.md). Lint/types and isolated compilation pass; dependency-junction standalone packaging remains unverified. The original O4 registered T2 failure and later supplementary simulation remain distinct, and the old cohort does not validate current policy v2. No forecast/model/business/adviser/procurement approval or original-objective credit changed. The earlier ten-method section below records its initial delivery, not the current response size.
 
-
 ## Ten-method research comparisons and improvement review — 18 November 2026
 
 Delivered **Forecast → Research → Tested methods and next steps**, with model-register links for all ten requested failed methods. Each retains its own population, metric, matched comparison, exact evidence/CSV, limitations and improvement dependencies. Split total, day-15, DII/RSI, category links, surge alerts, weather ranges, disruption, segment chance, product survival and readiness reserves are covered. No unlike-metric accuracy ranking or invented monthly predictions.
@@ -270,7 +352,6 @@ Improvement investigation preserves the final failed day-15 retry, identifies ex
 
 Authenticated fixed-scope `GET /api/sales/research-outcomes` verifies the new immutable Databricks candidate hash/Delta0 and all 107 original Gold monthly row/net controls. Staging and separate readback verification pass; runtime source failure returns 503 without substitute values. 522 source-field assertions, 17 gateway/HTTP cases, 24 fixture-browser cases and one signed-in live case pass. All ten exact tables and both CSV kinds reconcile live, with 1440/390px fit. Lint/types and isolated compilation pass; junction-related standalone tracing omissions leave deployment packaging unverified. [Protocol, evidence and full per-method next steps](../outputs/research_outcomes_20261118/README.md). Working Chapter 4 section 4.0.24 updated; no forecast activation, source-fact change, business/adviser approval, procurement authority or new objective credit.
 
-
 ## Sales-led product and pricelist logic — 18 November 2026
 
 Implemented `sales_led_product_reference_v1` across catalog review, Sales Diagnostics, original-itemized forecast research and stock-policy contracts. Eligible sales-only products remain included. Stock policy v2 separately reports unmapped labels, applies first-recorded-history gates, calculates costs from matching live Gold rows, and does not infer physical order quantities from family references. Dashboard and CSV retain reference-only and coverage limitations.
@@ -278,7 +359,6 @@ Implemented `sales_led_product_reference_v1` across catalog review, Sales Diagno
 Fresh read-only Gold verification for September 2026 yields **45** prescribed families, **45/45** cost-share arithmetic checks, **0** unmapped labels and **1,028** mapped families lacking the required prior-year/error history. The earlier 65-family implementation used different eligibility rules; its results do not validate this revision. All physical-order estimates remain null. 37 focused gateway tests, existing nine Planning fixture cases and two new desktop/mobile coverage/export cases pass; backend/frontend typechecks and scoped lint pass. No application build ran alongside the active development server.
 
 No forecast fit, accuracy improvement, new PDF extraction, product-identity promotion, warehouse write or operational approval. Existing catalog references were reused as dated assumptions/reference context. Saved forecast-score checks remain unchanged; independent acceptance of the revised planning policy and exact product/unit evidence remain open. [Scope, commands and live source identity](../outputs/product_evidence_policy_20261118/README.md).
-
 
 ## Five routine-PHP underforecast diagnosis — 18 November 2026
 
@@ -957,7 +1037,6 @@ operational benefit, production deployment or actual adviser/client signoff.
 Existing dashboard ABC remains its original frozen run; the separate SO2 extension
 is offline evidence, not a new runtime publication.
 
-
 ## Proposed SO2 comparative evaluation closed — 2 November 2026
 
 The [separately declared retrospective extension](../outputs/so2_closeout_20261102/README.md)
@@ -1263,7 +1342,6 @@ for this selected candidate only. No merge/deployment or full QA/business approv
 Adrian/reviewer assesses PR3;missing real-role/session and operational restore gates
 remain open under current silent-only accessibility scope.
 
-
 ## Final local revision checks pass — 1 November 2026
 
 [Fresh verification](../outputs/final_revision_checks_20261101/README.md) records
@@ -1272,7 +1350,6 @@ with zero failures/skips on the current dirty working tree. Logs and source hash
 are retained. No Next build ran alongside development; services and unrelated
 work remain unchanged. These local results do not replace matching hosted CI,
 real-role/session or operational restore checks, or reviewer acceptance.
-
 
 ## Engineering evidence consolidated; acceptance open — 1 November 2026
 
@@ -1285,7 +1362,6 @@ AT remains unverified under the current silent-only scope, real non-Admin/sessio
 and operational rollback/restore gates remain open, and reviewer acceptance has
 not been recorded. Consolidation is delivered; Step6 final closure is not granted.
 
-
 ## Step 5 local recovery checks — 1 November 2026
 
 [Recovery evidence](../outputs/step5_recovery_20261101/README.md) records passing
@@ -1297,7 +1373,6 @@ versions, controlled data correction/retry or managed backup/restore. The releas
 data operator still supplies the approved isolated target, artifact/backup/source
 identities and recovery procedure before full Step 5 acceptance. Step 6 closure
 must retain these unverified gates and real-role/reviewer limitations.
-
 
 ## Step 4 permission verification — 1 November 2026
 
@@ -1668,7 +1743,6 @@ warehouse/auth/model/approval or original-score change. Whole SO5 remains partia
 Next: consolidate system release readiness and original remaining gates, avoiding
 unchanged repeated module/BSG checks. Paper deferred.
 
-
 ## Research/planning separation checked — 30 October 2026
 
 [Boundary review](../outputs/planning_boundary_20261030/README.md) adds a compiled
@@ -1680,7 +1754,6 @@ scenario/no-calculated-result labels. No production repair, operational inputs,
 new actual allocation/export, approval or score change. Next engineering: remaining
 SO5 controlled-source validation/retry/provenance workflow; retain publication
 gates and rejection of direct dashboard CSV ingestion. Paper deferred.
-
 
 ## Forecast research review verified — 30 October 2026
 
@@ -1695,7 +1768,6 @@ registered window and fresh controlled history. Next: integrated decision-suppor
 review of explicit planning assumptions and research/operational separation.
 Descriptive/diagnostic delivery retained; paper deferred.
 
-
 ## Selected diagnostic transaction evidence verified — 30 October 2026
 
 [Transaction-level findings](../outputs/diagnostic_transactions_20261030/README.md)
@@ -1709,7 +1781,6 @@ verify existing Forecast review target/channel/lead/error and research labels;
 retain BUPIRIGHT HOSPITAL and operational/prospective gates. Descriptive delivery
 remains intact; paper deferred and operating records remain unavailable.
 
-
 ## Diagnostic contribution follow-up verified — 30 October 2026
 
 [Fresh source-bound findings and review actions](../outputs/diagnostic_follow_up_20261030/README.md)
@@ -1722,7 +1793,6 @@ cause confirmation. Next analyst/engineering: inspect transaction evidence for
 the leading recorded changes and retain unresolved explanations. Descriptive
 available-data delivery remains intact; no repeated BSG/operating-data intake.
 Paper deferred.
-
 
 ## Available-data descriptive delivery checked — 30 October 2026
 
@@ -1739,7 +1809,6 @@ original acceptance exits remain open. Next: supported diagnostic investigation;
 do not rebuild descriptive/BSG or repeat unavailable operating-data requests.
 Paper remains deferred.
 
-
 ## Bounded financial/diagnostic walkthrough verified — 30 October 2026
 
 [Signed-in desktop evidence](../outputs/descriptive_walkthrough_20261030/README.md)
@@ -1751,7 +1820,6 @@ This is engineering self-review. Next: investigate the July/April/August recorde
 contributions through supported product/buyer/transaction drilldowns; retain
 unverified causes and missing identities. Operating records remain unavailable;
 paper deferred.
-
 
 ## Recommendation clarity delivered — 30 October 2026
 
@@ -1765,7 +1833,6 @@ not client acceptance; policies, source/model/approval gates and original object
 scores unchanged. Current operating records remain unavailable; paper deferred.
 Next engineering: continue the supported descriptive/diagnostic walkthrough with
 period/scope and evidence interpretation; no repeated operating-data request.
-
 
 ## Operating records unavailable — user clarification, 30 October 2026
 
@@ -1790,7 +1857,6 @@ clear to a nontechnical reader, with selected period/scope, evidence, suggested
 owner and follow-up. Preserve current model errors, missingness and source labels.
 Do not present this follow-up policy as collaborative filtering or clinical urgency.
 
-
 ## Active Databricks sales folder validated — 30 October 2026
 
 [databricks_updated_2 validation](../outputs/databricks_updated_2_validation_20261030/README.md)
@@ -1806,7 +1872,6 @@ workspace validity, not current stock/lot/supplier/lead/EOQ-cost evidence.
 The user's nominated folder has been checked; those operating facts remain
 unestablished in it. Paper deferred; continue supported engineering without
 invented inventory or repeated BSG runs.
-
 
 ## Operating-input source discovery completed — 30 October 2026
 
@@ -1824,7 +1889,6 @@ product's dated stock/lots, billing/pack, supplier/lead/cost and demand-policy b
 engineering validates source binding and reconciliation. Existing intake reused;
 unknowns remain blank. Paper deferred.
 
-
 ## EOQ/ROP and weighted browser workflow verified — 30 October 2026
 
 [Actual signed-in checks](../outputs/policy_weighted_browser_20261030/README.md)
@@ -1841,7 +1905,6 @@ supplier/lead/cost inputs; engineering validates existing intake and provenance
 before a controlled operating pilot. Original identity/forecast/outcome and
 acceptance gates remain; paper deferred.
 
-
 ## Original objective coverage reassessed — 30 October 2026
 
 [Full 33-clause assessment](../outputs/objective_progress_20261030/README.md)
@@ -1857,7 +1920,6 @@ read, browser action, model training, runtime/source/approval change or paper ed
 this turn. Next ready engineering: actual EOQ/ROP and weighted-allocation UI/export
 verification; preserve source-dependent identity/forecast/input/outcome gates.
 
-
 ## Authenticated dated planning browser review — 30 October 2026
 
 [Actual signed-in browser evidence](../outputs/planning_browser_review_20261030/README.md)
@@ -1869,7 +1931,6 @@ measured expiry/turnover outcome, source/model/approval write or application pat
 The subsequent 30 October assessment above supersedes the then-pending score
 review. Browser results remain bounded engineering evidence.
 Paper remains deferred. Prior dated packets retain their historical scope.
-
 
 ## Dated bounded purchase selection connected — 29 October 2026
 
@@ -2168,7 +2229,6 @@ change or original score increase. Finance precision evidence/decision remains
 unrecorded; the working form has no runtime consumer. Supported SO3 evaluation
 can continue independently of this pending finance proposal.
 
-
 ## SO1–SO2 CSV content reconciliation and factual queues — 29 October 2026
 
 [Fresh original-source review](../outputs/so1_so2_data_gaps_20261029/FINDINGS.md)
@@ -2189,7 +2249,6 @@ physical/model use. Separate fixed-point checks and scoped TypeScript pass.
 No source/table/runtime/model/approval change or original-objective score increase.
 Working Chapter4 Section4.0.15/E36 is updated; formatted manuscript unchanged.
 
-
 ## Integrated operator walkthrough executed — 29 October 2026
 
 [Actual A1–A6 engineering review](../outputs/client_acceptance_20261029/operator/README.md)
@@ -2200,7 +2259,6 @@ draft-clearing states pass. This is signed-in Admin self-review, not client
 acceptance or a full role/coverage/usability study. No application defect or
 runtime fix, warehouse/model/approval change or BSG rerun. The prepared client
 record, original scores and operational/academic gates remain unchanged.
-
 
 ## Integrated client walkthrough prepared — 29 October 2026
 
@@ -2213,7 +2271,6 @@ and routes current execution to the original-source Delta0 guide. Original
 scores, release gates and manuscript results are unchanged. Client performs
 the review; engineering resolves reproducible defects; named factual and scope
 requirements remain open. [Preparation evidence](../outputs/client_acceptance_20261029/README.md).
-
 
 ## SO5 signed-in draft and module workflow verified — 29 October 2026
 
@@ -2275,7 +2332,6 @@ the superseding live evidence. No source/table/model/forecast/approval or origin
 objective-score change. This is technical consumer verification, not complete
 source coverage, measured client usability or business/academic acceptance.
 
-
 ## SO3 unit research readout and historical chart — 29 October 2026
 
 [Research review implementation and evidence](../outputs/so3_research_review_20261029/README.md)
@@ -2298,7 +2354,6 @@ September; the artifact contains no December prediction. No fit, future output,
 warehouse/approval change or score increase. SO3 remains 2/8 (25%) under the
 original criteria. Working Chapter4 Section4.0.11/E32 records the bounded result.
 
-
 ## SO2 confirmed-area review implemented — 29 October 2026
 
 [Confirmed delivery-area implementation and findings](../outputs/so2_area_completion_20261029/README.md)
@@ -2320,7 +2375,6 @@ from predictive XGBoost and from verified inventory slow movers. Working
 Chapter4 Section4.0.10/E31 is updated. No source/table/model/approval write or
 original-objective score change; SO2 remains 3/7 (42.9%). Stable accounts/SKU
 families, complete geography and inventory/target acceptance remain open.
-
 
 ## SO1 regional findings and system delivery — 29 October 2026
 
@@ -2346,7 +2400,6 @@ no regional mapping or visual evidence exists are historical; incomplete source
 attribution/history, origin-safe forecasting linkage and full original academic
 acceptance remain distinct. No source/table/model/approval write or BSG rerun.
 
-
 ## SO2 commercial client workflow verified — 29 October 2026
 
 [Bounded source-to-dashboard review](../outputs/so2_client_review_20261029/README.md)
@@ -2365,7 +2418,6 @@ Next analyst/finance owner reviews material unsupported-cost and negative-profit
 cases using the linked source evidence. Exact counts, source identity and limits
 are retained in the packet; formatted paper unchanged.
 
-
 ## SO1 client explanation, exports and Chapter 4 verified — 28 October 2026
 
 [Three-part client-view delivery](../outputs/so1_client_review_20261028/README.md)
@@ -2381,7 +2433,6 @@ acceptance. Working Chapter4 Section4.0.7 / E27–E28 integrates source/date/cos
 findings and consumer validation; formatted manuscript unchanged. Source tables,
 approvals, models and objective scores are unchanged. Existing completeness,
 full-region attribution, daily assumptions and origin-safe linkage gaps remain.
-
 
 ## June delivery-date interpretation retained; cost flags verified — 28 October 2026
 
@@ -2400,7 +2451,6 @@ approval or objective-score change. Actual delivery facts/completeness and new
 cost evidence remain distinct from technical source agreement. Next source/
 finance owner may resolve cost facts; engineering/QA continues bounded SO1 review.
 
-
 ## Territory baseline simplified and June exception traced — 28 October 2026
 
 [Executed source review and UI evidence](../outputs/regional_june_review_20261028/README.md)
@@ -2414,7 +2464,6 @@ This is localization, not a verified business cause or demand/forecast approval.
 Separate reconstruction and focused compiled UI/types/lint pass; the packet records
 actual browser scope and limitations. No source/table/model/approval or objective
 score change. Next source owner/analyst reviews date/formula/coverage evidence.
-
 
 ## Confirmed regional seasonality connected to SO1 - 28 October 2026
 
@@ -4643,7 +4692,6 @@ One actual warehouse mismatch remains: 81 percentage cells across four overlappi
 
 The live dashboard validator initially failed on its stale expectation of positive Unknown-buyer external coverage. It now checks Private/Quezon coverage separately from empty Unknown; live validation and 20 focused tests pass. The final broad backend suite passes 192 tests; the notebook package passes 90, including the actual Gold margin expression. Generated README/type/link/content-hash receipts are in the packet. 46 captured SQL failures are historical, latest 9 October; Workspace/Jobs APIs return 403 and browser automation is disabled, so notebook source-byte/cell-log parity is unverified. User reports no active notebook error. Warehouse operator owns applying and checking the bounded repair; all other source/model/business/academic gates remain separate.
 
-
 ## Five-page UI density cleanup — 20 October 2026
 
 The [follow-up delivery and checks](../outputs/ui_density_followup_20261020/README.md)
@@ -4661,7 +4709,6 @@ formula, source/model/publication or acceptance change; existing services reused
 The [source-bound audit](../outputs/analytics_external_audit_20261020/README.md) fixes external-analysis coverage/product queries ignoring buyer scope and adds Gold-backed, lag-aligned sales/disease/rainfall context charts, values and CSV. Current study remains 2017–2025; 2026 sales pending. Private/Quezon has 94 observed sales months and 79 co-observed one-month-lag Dengue/PAGASA months out of 108; 0 approved joins. Original/adjusted counts, missing values and mapping states remain explicit. No external model is fitted or published. The supplied PAGASA package lacks 2025 and DOH lacks reporting/revision timestamps. Requiring previous-month sales leaves 76 candidate feature-complete rows, only one in 2025; its holdout fails the six-case minimum. The [source-owner checklist and unfitted protocol](../outputs/analytics_external_audit_20261020/CLIENT_REVIEW.md) records a possible 12-case retrospective 2024 subset, still blocked by mapping/data review and explicitly not an untouched test set.
 
 Independent Decimal recomputation reconciles financial sector partitions, matching margin bases, current benchmark views and retained 21-model development/common/audit scores plus the robust-recipe report. The observed seasonal-naive 72.8909484% WAPE is reproduced, not repaired by changing its formula. Retained 2020–2025 STL components reconstruct and match fresh Gold. Existing saved model outputs/windows are preserved. Offline commercial ABC now follows 80%/95% crossing-inclusive positive-contribution classes (version 2.0.1); model comparison/calibration rejects contradictory evidence. A dated packet owns exact verification receipts and scope. All mappings, source/business/model publication and original objective acceptance gates remain separate.
-
 
 ## Dashboard text simplified — 20 October 2026
 
@@ -6080,7 +6127,6 @@ adapter probe passed all three new choices with complete January 2024 metrics.
 See [API](API.md#external-observations), [provider research](../outputs/weather_reliability_20261008/provider_research.md)
 and [verification](../outputs/weather_reliability_20261008/VALIDATION.md).
 
-
 ## Current accepted reporting categories — 8 October 2026
 
 Following Adrian's instruction, all 4,561 local product labels now have accepted
@@ -6105,7 +6151,6 @@ confirms 55 Silver source fields equal, 29 stable dependencies and two bridge vi
 The serving pin stays19. No cloud upload/run/activation was performed; Workspace/Jobs
 HTTP403 and unverified isolated recovery rehearsal remain operator dependencies.
 Earlier sections and packages below are dated prior states and retain their hashes.
-
 
 ## Latest medicine evidence update — 8 October 2026
 
@@ -6396,7 +6441,6 @@ Use documents in this order:
 
 See [DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) for the complete status policy.
 
-
 ## Catalog implementation prepared — 27 September 2026
 
 [Product catalog contract](PRODUCT_CATALOG.md) defines independent category,
@@ -6446,7 +6490,6 @@ migration file is prepared but not applied; live diagnostic SQL
 remains unverified while the configured warehouse is not RUNNING. Sales
 contributions do not establish disease, stockout, contract or pricing causes.
 
-
 ## Read-only schema snapshot — 17 October 2026, 09:09 Asia/Manila
 
 The [schema documentation receipt](../outputs/schema_documentation_20261017/README.md)
@@ -6492,9 +6535,7 @@ monthly reporting view with preserved label contributions and conservation check
 
 17 October 2026 grouped-table follow-up: the [combined monthly review](../outputs/pilot_evidence_step3_20261017/GROUPED_MONTHLY_REVIEW.md) now covers 36 observed months, January 2021–December 2023, with 193 rows retained. Seventeen checks reconcile source-label contributions and original quantities. Positive recorded Qty 2,163, adjustment −60, net 2,103. Every grouped month has records; completeness and physical equivalence remain unverified. This is offline reporting preparation, with no model fit or live mapping deployed. Next analyst action: pattern assessment and supported retrospective evaluation design.
 
-
 17 October 2026 pattern/design follow-up: [TRIVASC observed pattern and retrospective design](../outputs/pilot_evidence_step3_20261017/GROUP_PATTERN_AND_MODEL_PLAN.md) reconciles annual positive recorded quantities and enumerates 44 historical one/three-month cases; six checks pass. No model fitted, seasonality not established, 2023 audit explicitly previously inspected. Physical quantity gates remain open. Next practical independent route: prepare signed, financially eligible grouped-product monthly PHP sales research, retaining coverage limitations and avoiding any claim of verified medicine demand.
-
 
 ## Full 2017–2025 deployment-source verification — 17 October 2026
 
@@ -6682,13 +6723,11 @@ TypeScript compilation, Decimal control reconciliation, ABC boundary cases, a se
 
 Adrian confirms the already-available 2026 data must be included in current SO2 work. The [2026-inclusive SO2 update](../outputs/so2_2026_update_20261025/README.md) supersedes the earlier packet's 2025 cutoff for the working analysis: pinned Gold readback includes observed Jan–Sep 2026, separately ranked from full-history priorities, with matched-month 2025 comparisons. The prior evidence remains preserved at its actual scope; manuscript study-period text was not amended. Exact identities, results and limitations are in the new packet. Read-only release stability, Decimal aggregate controls, a second-language revenue recomputation, links and script compilation passed. No model fit, source/warehouse write, physical-unit/account approval or objective acceptance. Next analyst uses this 2026-inclusive scope in the retained classifier protocol and preserves temporal/product holdout integrity. Prior role/analytics/database/coding/testing/stack guidance was reused unchanged for this scoped correction.
 
-
 ## Unclassified-product research review — 25 October 2026
 
 The [offline review](../outputs/product_classification_20261025/README.md) covers all 4,110 previously unclassified/unmatched source labels (28,143 records) in the retained 2017–September 2026 extract. It proposes 132 medicine labels/5,936 records using product evidence, separates five food-supplement labels/500 records, and explicitly marks 1,373 labels/14,560 records as description-only possible medicines. Remaining supply/equipment/general-merchandise suggestions and unresolved products/services/mixed lines are itemized with evidence strength. These proposals are not canonical category approvals; not all labels have individually verified web matches. New food-supplement reporting retains an explicit subtype without changing the category schema.
 
 Eight boundary tests, exact affected-key and per-key signed-financial reconciliation, full-source 41,071-record control, unchanged input/master hashes, workbook formula/filter checks and visual review passed. No fresh Databricks query, runtime/master/warehouse write, SKU/unit approval, disease mapping or model activation. Direct FDA access and pharmacy bulk-feed access were limited; indexed regulator records, firsthand product listings and explicitly dated retained evidence support only the stated categories. Research can run offline; dashboard publication still requires the documented reviewed Databricks release. Next analyst/source owner resolves the specific evidence gaps before the catalog reviewer accepts changes and a publication is prepared.
-
 
 ## Pharmaceutical-context classification research continued — 25 October 2026
 

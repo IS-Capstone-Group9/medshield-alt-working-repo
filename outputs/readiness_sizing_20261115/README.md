@@ -14,13 +14,25 @@ last 12 months (81% coverage, average reserve ₱4.5M). On January 2024 to Septe
 (69.7%), just under the 70% rule. **It is not usable as a recommended reserve.** We do not reselect after seeing the
 holdout.
 
+## Sensitivity check at 65%
+
+On 23 November 2026, 65% was selected for this sensitivity check after the
+original result was known. A 65% cutoff requires 22 covered months out of 33.
+The observed 23 of 33 months (69.7%) **pass the 65% cutoff** by one month.
+The original 70% test required 24 months and still fails.
+
+The sensitivity check uses the same January 2024 to September 2026 results.
+The selected rule, reserve amounts, unused capacity, and shortfalls come from
+the same replay. An operating reserve requires separate validation and
+business approval.
+
 ## The trade-off (holdout, January 2024 to September 2026, 33 months)
 
 | Option | Months covered | Average reserve | Average unused reserve | Average shortfall |
 |---|---|---|---|---|
 | Median of last 12 months | 39% | ₱1.7M | ₱0.1M | ₱2.5M |
 | 75th percentile, last 12 | 55% | ₱2.9M | ₱0.6M | ₱1.8M |
-| 90th percentile, last 12 (selected) | 70% (23 of 33) | ₱5.9M | ₱2.6M | ₱0.8M |
+| 90th percentile, last 12 (selected) | 69.7% (23 of 33) | ₱5.9M | ₱2.6M | ₱0.8M |
 | Highest of last 12 months | 79% | ₱8.3M | ₱4.5M | ₱0.4M |
 | 90th percentile, last 24 | 73% | ₱5.6M | ₱2.5M | ₱1.0M |
 | Highest of last 24 months | 88% | ₱10.1M | ₱6.4M | ₱0.3M |

@@ -1,6 +1,6 @@
 # API Gateway
 
-## Analytical routes added 17–21 November 2026
+## Analytical routes added 17–22 November 2026
 
 All require a signed-in session, accept no query parameters (any parameter returns 400), and fail closed with 503 and no
 substitute values when their stored evidence does not match pinned Gold. Lineage and refresh:
@@ -8,8 +8,10 @@ substitute values when their stored evidence does not match pinned Gold. Lineage
 
 | Route | Returns | Reads | Errors |
 |---|---|---|---|
+| `GET /api/sales/medicine-watchlist` | Ten ranked medicine families in the September 2026 historical replay, ranked as of August 2026, with the six-month sales count, target-month occurrence and 32-month pilot results. Both approval flags are false. | Pinned itemized Gold, hash-verified catalog v2 reporting categories and version-0 candidate family mapping | `400 INVALID_MEDICINE_WATCHLIST_SCOPE`; `503 MEDICINE_WATCHLIST_UNAVAILABLE` |
 | `GET /api/sales/quarterly-range` | Next quarter's total and routine sales as a forecast with an 80% range, the 2024Q1–2026Q3 backtest (quarters, coverage, WAPE, width) and the monthly mean_6 reference. Recomputes the pre-registered method (rules SHA `a0464609…`) and refuses to serve unless coverage and WAPE reproduce the registered result. `forecast_approved` is false. | Pinned itemized Gold fact | `400 INVALID_QUARTERLY_RANGE_SCOPE`; `503 QUARTERLY_RANGE_UNAVAILABLE` |
 | `GET /api/sales/receipt-forecast` | Routine delivery receipts for next month (six-month mean) and next quarter (two-quarter mean) with 80% ranges, plus the 2024–2026 backtest (error, bias, coverage). Recomputes the pre-registered method (decision 031, rules SHA `272081b0…`) and refuses to serve unless the backtest reproduces the registered errors and coverage. `forecast_approved` is false. | View `medshield_warehouse.sales_routine_activity_v1` | `400 INVALID_RECEIPT_FORECAST_SCOPE`; `503 RECEIPT_FORECAST_UNAVAILABLE` |
+| `GET /api/sales/segment-receipt-forecast` | Next-quarter routine delivery receipts with 80% ranges for private accounts, QUEZON and BATANGAS, plus each 2024Q1–2026Q3 backtest. Recomputes the pre-registered method (rules SHA `24cc63e0…`) and refuses to serve unless every backtest reproduces and stays under the 20% approval bar (decision 035). `forecast_approved` is false; `planning_use_approved` is true. | View `medshield_warehouse.sales_area_v1` | `400 INVALID_SEGMENT_RECEIPT_SCOPE`; `503 SEGMENT_RECEIPT_FORECAST_UNAVAILABLE` |
 | `GET /api/sales/area-classification` | Sales by year, province and buyer type; province-known and Quezon shares (decisions 021–022). | `vw_itemized_area_classified_v2`, Gold | `400 INVALID_AREA_CLASSIFICATION_SCOPE`; `503 AREA_CLASSIFICATION_UNAVAILABLE` (unclassified label or total mismatch) |
 | `GET /api/sales/active-ingredients` | Top 15 active ingredients by sales, ATC group, the share with a known ingredient and the excluded share (unresolved and non-drug). | `vw_itemized_generic_v2`, Gold | `400 INVALID_ACTIVE_INGREDIENT_SCOPE`; `503 ACTIVE_INGREDIENT_UNAVAILABLE` |
 | `GET /api/sales/decomposition` | Margin mix vs rate (2019→2025, 2025→2026) with the products that lowered margin most, and sales change by buyer split into volume, price, new, lost, unit-unclear and no-unit (2024→2025, 2025→2026 January–September). | `reference_decomposition_v1` (SHA bound in code), Gold, area v2 | `400 INVALID_DECOMPOSITION_SCOPE`; `503 DECOMPOSITION_UNAVAILABLE` (hash or total mismatch) |
@@ -785,7 +787,11 @@ original-source conditional diagnostic candidate at Delta 0, verifies current so
 receipt/keys, package/row hashes and 1,032 fresh label-month controls. Area/year
 remain the only accepted scope fields; Financial scope cannot change this itemized
 all-buyers view. Missing/differing data returns safe 503 SO1_UNAVAILABLE, invalid
-scope 400 INVALID_SO1_SCOPE. No local/old-source/Python runtime fallback.
+scope 400 INVALID_SO1_SCOPE. No local/old-source/Python runtime fallback. Decision
+030's recorded-sales approval is attached at read time. The package comparison
+excludes that annotation and retains the checks on the dataset, receipt, mappings,
+financial source, and saved package. The response includes the verified live release
+alongside the immutable research package checksum.
 
 Original scopes include company and exact recorded labels, including channels,
 without regional/geographic approval. Response scope adds contracts_excluded and
@@ -1365,6 +1371,43 @@ The body must contain `acknowledged: true`, the matching shortlist `checksum`,
 and one item for every current shortlisted product exactly once. Item order may
 vary; duplicate, missing, or additional products fail validation. Each item uses
 its exact returned `product` text. An empty shortlist cannot produce a scenario.
+
+### Growth Scenario (SO4)
+
+`POST /api/planning/growth-scenario` requires authentication. Submit a JSON object with:
+
+- `growth_pct` as a number above 0 and at most 200.
+- `segments` as a non-empty, distinct subset of `government`, `hospital` and `private_accounts`.
+- `prepare` as `cash_first`, `stock` or `staged`. Include numeric `stage_pct` only for
+  `staged`, with `0 < stage_pct < growth_pct`.
+- `acknowledged: true`, confirming that the inputs are scenario assumptions.
+
+The response returns `status: "growth_scenario"`, the accepted `input`, `quarter`,
+`baseline`, `scenario`, `multiplier`, `share`, `costs`, `context`, `assumptions`,
+`source_release`, `scenario_only: true` and `procurement_execution_approved: false`.
+`baseline` and `scenario` each contain `receipts` and `routine_php` point/low/high ranges
+for the next quarter, and `readiness_reserve_php`. The reserve is the next-month Government
+large-order P90 from `GET /api/sales/readiness`, a sales-value proxy for cash or credit
+exposure with its own `assumptions.reserve_period`.
+
+The multiplier is `1 + growth_pct / 100 × share`. The denominator for the share is all
+eligible net sales from `workspace.medshield_warehouse.sales_area_v1` over the four complete
+quarters ending before the scenario quarter. The numerator selects the requested buyer types.
+The context compares the latest three recorded months of Government plus hospital sales to
+the same months a year earlier and records whether the last completed quarter's actual
+receipts fell inside its normal 80% range.
+
+`costs.prepared_no_growth` reports extra stock at acquisition cost, three months of carrying,
+simulated expiry, their combined cost and additional reserve held. Cash-first has zero
+stock costs. `costs.not_prepared_growth` reports routine sales value and receipts above
+baseline plus the reserve gap. In staged mode, `costs.staged` includes the scaled stage,
+the same two cost cases at the stage percentage and the remaining gap from stage to full
+growth. The top-level cost comparison uses the full growth percentage. The source release
+identifies pinned Gold, the approved recorded-sales annotation, the views and reader rules.
+
+Invalid inputs return `400 INVALID_GROWTH_SCENARIO`. Missing or inconsistent source
+evidence returns `503 GROWTH_SCENARIO_UNAVAILABLE` with no analytical values. Responses use
+`Cache-Control: no-store`. [Decision 037](DECISIONS.md#037-growth-scenario-supports-so4-what-if-planning)
 
 ### Planning decision log
 

@@ -74,7 +74,7 @@ ${P} .pp-kpi{display:flex;flex-direction:column;gap:6px;min-width:0;padding:var(
 ${P} .pp-kpi dt{font-size:13px;font-weight:600;color:#526477}
 ${P} .pp-kpi dd{margin:0;font-size:clamp(21px,1.8vw,28px);line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 ${P} .pp-kpi dd.pp-na{font-size:17px;letter-spacing:0;color:#486278}
-${P} .pp-note{font-size:13px;line-height:1.5;color:#486278}
+${P} .pp-note,${P} .pp-kpi dd.pp-note{font-size:13px;font-weight:400;line-height:1.5;color:#486278}
 ${P} #productAnalyticalLayout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:var(--product-gap);align-items:stretch}
 ${P} #productAnalyticalLayout>*{min-width:0;margin:0!important}
 ${P} #productPriorityScope>p:first-child{display:none}
@@ -249,7 +249,7 @@ export function installProductPageLayout(root: HTMLElement) {
     })
   }
   const kpis = document.createElement('dl'); kpis.className = 'pp-kpis'; kpis.setAttribute('aria-label', 'Sales figures')
-  const kpiValues = KPIS.map(k => { const item = document.createElement('div'); item.className = 'pp-kpi'; item.innerHTML = `<dt>${k.label}</dt><dd aria-live="polite">Loading…</dd><span class="pp-note">${k.note}</span>`; kpis.append(item); return item.querySelector('dd')! })
+  const kpiValues = KPIS.map(k => { const item = document.createElement('div'); item.className = 'pp-kpi'; item.innerHTML = `<dt>${k.label}</dt><dd aria-live="polite">Loading…</dd><dd class="pp-note">${k.note}</dd>`; kpis.append(item); return item.querySelector('dd')! })
   overview.append(kpis)
   const review = document.createElement('section'); review.id = 'ppReview'; review.className = 'pp-card'; review.setAttribute('aria-labelledby', 'ppReviewTitle')
   review.innerHTML = '<h3 id="ppReviewTitle">Products to review</h3><p class="pp-note">Open a product name to see what needs checking. Use View sales evidence for the full review.</p><ol id="ppReviewList" aria-label="Products to review"></ol>'

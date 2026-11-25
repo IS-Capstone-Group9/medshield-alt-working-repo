@@ -21,10 +21,10 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       meaning: 'Compare sales-only forecasts with their historical errors at the stated leads and number of scored cases.',
       label: 'Forecast use', limit: 'Check publication status and units. Past accuracy does not guarantee future accuracy or establish stock needs.',
       evidence: 'The selected-scope evidence table, model comparison and downloadable evidence identify the forecast periods and case counts.' },
-    { id: 'inventory', title: 'Compare planning choices under entered assumptions', kind: 'Scenario · Derived',
-      meaning: 'Explore reorder, allocation and dated supply options using the assumptions you enter.',
-      label: 'Scenario assumptions', limit: 'Stock estimates are in pesos, not packs. Check scenario stock, lead time, costs and expiry. This is not an approved purchase.',
-      evidence: 'Review the scenario inputs, feasibility messages and plan export together.' },
+    { id: 'inventory', title: 'Review stock and compare planning choices', kind: 'Scenario · Derived',
+      meaning: 'Review stock estimates, look up past medicine sales and compare extra-stock options for a selected month.',
+      label: 'Planning limits', limit: 'Stock estimates are in pesos, not packs. Check stock, delivery times, costs and expiry before buying.',
+      evidence: 'Use Scenario Builder to review entered assumptions, feasibility and allocation results.' },
     { id: 'data', title: 'Check the source and its review status', kind: 'Observed · Provenance',
       meaning: 'Check which analytical source is in use and which source-review or publication gates remain open.',
       label: 'Review status', limit: 'Technical checks, completeness and publication approval have separate statuses.',
@@ -90,11 +90,13 @@ export function installAnalyticsReadingGuide(root: HTMLElement) {
       planning.textContent = 'Open seasonal preparedness in Planning'
       planning.addEventListener('click', () => {
         root.querySelector<HTMLElement>('[data-dashboard-page="inventory"], .nav-item[onclick*="\'inventory\'"]')?.click()
+        const tab = root.querySelector<HTMLButtonElement>('[aria-controls="planningSeasonalPanel"]')
+        tab?.click()
         const heading = root.querySelector<HTMLElement>('#surgePrepTitle')
         if (heading?.getClientRects().length) {
           heading.tabIndex = -1
           heading.focus()
-        }
+        } else tab?.focus()
       })
       guide.append(planning)
     }

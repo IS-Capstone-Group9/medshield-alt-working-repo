@@ -5,6 +5,7 @@ import {deflateSync} from 'node:zlib'
 import {decodeSo1Rows,readSo1Diagnostics,so1Hash,so1View,validateSo1Package,so1Contributions,so1Table} from '../src/so1Diagnostics'
 import {ORIGINAL_SO1_SHA256 as hash} from '../src/originalSo1Binding'
 import {ITEMIZED_PREVIEW_BINDING as binding} from '../src/itemizedPreviewBinding'
+import {SALES_APPROVAL} from '../src/salesApproval'
 import {originalStlCanonical} from '../src/originalStl'
 import {withFinancialScope} from '../src/financialScope'
 import express from 'express'
@@ -74,6 +75,10 @@ test('actual original reader uses Delta0 source/candidate and is independent of 
   const data=await withFinancialScope('combined_unreconciled',()=>readSo1Diagnostics({area:'QUEZON',year:'2026'},
     {DATABRICKS_DESCRIPTIVE_ADAPTER:'original_itemized_v1'},f.execute))
   assert.equal(data.checksum,hash);assert.equal(data.source.rows,1032)
+  assert.deepEqual(data.release.original_itemized?.sales_approval, SALES_APPROVAL)
+  const mismatched = structuredClone(data.release)
+  mismatched.original_itemized!.receipt_sha256 = '0'.repeat(64)
+  assert.throws(() => validateSo1Package(payload, mismatched), /identity differs/)
   assert.ok(f.calls.every(sql=>!sql.includes('_contract_candidates')&&!sql.includes('medshield_gold_source_20261022')))
   assert.ok(data.components.every(row=>row.period.startsWith('2026-')))
 })

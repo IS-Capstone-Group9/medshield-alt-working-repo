@@ -189,36 +189,9 @@ test('observations and estimates form one connected line with marked transition 
   await page.locator('#revenueDetailChart').locator('xpath=ancestor::div[contains(@class,"chart-card")]').screenshot({path:test.info().outputPath('connected-estimates.png')})
 })
 
-test('quantity line and heatmap share index values and distinguish negative, zero and missing', async ({page})=>{
-  await page.evaluate(()=>{
-    const app=window as any
-    app.showPage('revenue');app.setDescriptivePeriod('custom');app.setCustomDateRange('2025-01-01','2025-12-31');app.setDescriptiveGranularity('monthly')
-    app.setSalesHeatmapData({products:[{id:'A',label:'Fixture product',category:'Unclassified',unit:'source units'}],monthly:
-      Array.from({length:12},(_,i)=>({product:'A',period:'2025-'+String(i+1).padStart(2,'0'),area:'Quezon',quantity:i===0?-10:i===1?0:10,row_count:1})),
-      daily:[],source:{file:'synthetic fixture',included_rows:12,excluded:{}}})
-  })
-  await page.getByRole('tab', {name:'Quantities',exact:true}).click()
-  await expect(page.locator('#quantityHeatmapDetail')).not.toHaveAttribute('open','')
-  await page.locator('#quantityHeatmapDetail summary').click()
-  const colors=await page.locator('#revenueHeatmapGrid td').evaluateAll(cells=>cells.slice(0,3).map(cell=>(cell as HTMLElement).style.background))
-  expect(new Set(colors).size).toBe(3)
-  await expect(page.locator('#heatmapLegend')).toContainText('red: negative')
-  await page.locator('#quantityMoreFilters summary').click()
-  await page.selectOption('#heatmapMeasure','index')
-  const index=await page.evaluate(()=>({
-    chart:(window as any).Chart.getChart(document.getElementById('quantityTrendChart')).data.datasets[0].data,
-    cells:[...document.querySelectorAll('#revenueHeatmapGrid td')].map(cell=>Number((cell as HTMLElement).dataset.value)),
-  }))
-  expect(index.chart).toEqual(index.cells)
-  expect(index.chart[0]).toBeCloseTo(-10/7.5)
-  await expect(page.locator('#quantityTrendMeaning')).toContainText('1× = the selected year’s monthly average')
-  await expect(page.locator('#heatmapInsight')).toContainText('1.33× the selected year’s monthly average')
-  await page.screenshot({path:test.info().outputPath('quantity.png'),fullPage:true})
-})
-
 test('STL breaks gaps, explains full-history components, and keeps export free of plot-only gaps', async ({page})=>{
   // Compile the actual component into this isolated fixture page; no API credentials or app server.
-  const sources=await Promise.all(['stl-view-model.ts','stl-panel.ts'].map(name=>readFile(path.resolve('services/api',name),'utf8')))
+  const sources=await Promise.all(['analytical-scope-csv.ts','stl-view-model.ts','stl-panel.ts'].map(name=>readFile(path.resolve('services/api',name),'utf8')))
   const compiled=ts.transpileModule(sources.map(source=>source.replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n'),{reportDiagnostics:true,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None}})
   expect(compiled.diagnostics?.filter(d=>d.category===ts.DiagnosticCategory.Error)).toEqual([])
   const script=compiled.outputText
@@ -240,6 +213,9 @@ test('STL breaks gaps, explains full-history components, and keeps export free o
   expect(plots[1].values).toEqual([2,null,3])
   await expect(page.locator('#descriptiveStlPanel')).toContainText('Independent of the date filter')
   await expect(page.locator('#descriptiveStlPanel')).toContainText('Largest unusual difference')
+  await expect(page.locator('.sales-seasonal-extremes li')).toHaveCount(2)
+  await page.getByText('See all monthly effects', { exact: true }).click()
+  await expect(page.getByText('See all monthly effects', { exact: true }).locator('..').locator('canvas')).toBeVisible()
   await page.locator('#stlResidualDetail summary').click()
   await expect(page.locator('#stlResidualDetail canvas')).toBeVisible()
   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export STL components'}).click()

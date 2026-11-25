@@ -1,5 +1,30 @@
 import { expect, type Page } from '@playwright/test'
 
+export async function openDashboardPage(page: Page, id: string) {
+  const navToggle = page.locator('.nav-toggle')
+  if (await navToggle.isVisible() && await navToggle.getAttribute('aria-expanded') !== 'true') {
+    await navToggle.click()
+  }
+  await page.locator(`[data-dashboard-page="${id}"]`).click()
+  await expect(page.locator(`#page-${id}`)).toHaveClass(/\bactive\b/)
+}
+
+export async function openDashboardFilters(page: Page, buttonId: string) {
+  const toggle = page.locator(`#${buttonId}`)
+  if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+}
+
+export async function selectOverviewFilter(page: Page, id: string, value: string) {
+  const choice = page.locator(`#choices-${id} button[data-value="${value}"]`)
+  if (await choice.isVisible()) {
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+  } else {
+    await page.locator(`#${id}`).selectOption(value)
+  }
+}
+
 export async function signInToReadyDashboard(page: Page) {
   const username = process.env.MEDSHIELD_E2E_USERNAME
   const password = process.env.MEDSHIELD_E2E_PASSWORD

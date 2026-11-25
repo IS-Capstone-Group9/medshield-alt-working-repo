@@ -15,7 +15,7 @@ type Readiness = {
   source: Source
   latest_period: string
   next_period: string
-  government_range: {for_period: string; p10_php: number; p90_php: number}
+  government_range: {for_period: string; p10_php: number; p90_php: number; months_with_large_order: number; window_months: number}
 }
 
 const PERIOD = /^\d{4}-(0[1-9]|1[0-2])$/
@@ -33,6 +33,23 @@ const nextPeriod = (period: string) => {
 }
 const sameSource = (a: Source | undefined, b: Source | undefined) =>
   !!a?.dataset_id && a.dataset_id === b?.dataset_id && Number.isInteger(a.fact_version) && a.fact_version === b?.fact_version
+const QUARTER_NAMES = ['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec']
+const recordedQuarters = (months: StreamMonth[]) => {
+  const quarters = new Map<string, StreamMonth[]>()
+  for (const row of months) {
+    const quarter = Math.floor((Number(row.period.slice(5)) - 1) / 3)
+    const key = `${QUARTER_NAMES[quarter]} ${row.period.slice(0, 4)}`
+    const group = quarters.get(key) ?? []
+    group.push(row)
+    quarters.set(key, group)
+  }
+  return [...quarters.entries()].filter(([, rows]) => rows.length === 3 && new Set(rows.map(row => row.period)).size === 3)
+    .slice(-3).map(([period, rows]) => ({
+      period,
+      base_php: rows.reduce((sum, row) => sum + row.base_php, 0),
+      large_php: rows.reduce((sum, row) => sum + row.large_php, 0),
+    }))
+}
 const STYLE = `.fg-panel .fg-metrics:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-3,12px);margin:var(--space-3,12px) 0}
   .fg-panel dt{font-size:12px;color:var(--text-secondary)}.fg-panel dd{margin:var(--space-1,4px) 0;font-size:20px;font-weight:600}
   .fg-panel dd small{display:block;font-size:12px;font-weight:400;color:var(--text-secondary)}
@@ -42,27 +59,67 @@ export function installForecastGlancePanel(root: HTMLElement) {
   const page = root.querySelector<HTMLElement>('#page-forecast')
   if (!page) return () => {}
   const panel = document.createElement('section'); panel.className = 'chart-card fg-panel'; panel.id = 'fgGlance'; panel.setAttribute('data-runtime-panel', '')
-  panel.innerHTML = `<style>${STYLE}</style><h2 class="chart-title">Routine sales outlook</h2>
+  panel.innerHTML = `<style>${STYLE}</style>
+    <div class="chart-card forecast-lead-card">
+    <div class="forecast-heading"><h2 class="chart-title">Routine sales &amp; large orders</h2><span id="fgCandidate" class="forecast-candidate" hidden>Unpublished candidate</span></div>
     <p id="fgStatus" role="status">Open Forecast to load the outlook.</p>
     <p id="fgFinding" class="analytical-finding"></p>
-    <dl class="fg-metrics" id="fgMetrics" hidden>
-      <div><dt>Routine sales estimate</dt><dd><span id="fgRoutine">–</span></dd></div>
+    <dl class="fg-metrics forecast-metrics" id="fgMetrics" hidden>
+      <div><dt>Routine sales estimate</dt><dd><span id="fgRoutine">–</span><small>Excludes large orders</small></dd></div>
       <div><dt>Past sales-weighted error</dt><dd><span id="fgError">–</span><small id="fgErrorScope"></small></dd></div>
-      <div><dt>Past large-order rate</dt><dd><span id="fgChance">–</span><small id="fgChanceScope"></small></dd></div>
-      <div><dt>Government large-order range</dt><dd><span id="fgRange">–</span><small id="fgRangeScope"></small></dd></div>
-    </dl>
-    <div id="fgPlot" style="position:relative;height:260px" hidden><canvas id="fgChart" role="img"></canvas></div>
-    <div id="fgEvidence" class="fg-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Routine sales and large orders by month" hidden><table id="fgTable" class="product-table"></table></div>
-    <p class="chart-subtitle">The routine estimate uses the six-month average of recorded itemized sales excluding delivery documents of ₱500,000 or more. The six-month average remains the reference. Past sales-weighted error divides total absolute error by total absolute recorded routine sales across scored months. Each test predicts the next recorded month. The large-order rate is the share of recorded months with a large order. The government large-order range uses 24 months and can be exceeded. Candidate figures support planning only.</p>`
+      <div><dt>Months with a large order</dt><dd><span id="fgChance">–</span><small id="fgChanceScope"></small></dd></div>
+    </dl></div>
+    <div class="forecast-split" id="fgContents" hidden>
+      <div class="chart-card forecast-chart-card" id="fgPlot" hidden>
+        <div class="forecast-heading forecast-heading-between"><h3 class="chart-title" id="fgChartHeading">Recorded sales mix</h3><label>Group by <select id="fgGroup"><option value="quarter">Quarter</option><option value="month">Month</option></select></label></div>
+        <div class="forecast-plot"><canvas id="fgChart" role="img"></canvas></div>
+        <details class="chart-method" id="fgGlanceDetails"><summary>Monthly breakdown &amp; method</summary>
+        <div id="fgEvidence" class="fg-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Routine sales and large orders by month" hidden><table id="fgTable" class="product-table"></table></div>
+        <p class="chart-subtitle">Routine estimates average the latest six months, excluding delivery documents of ₱500,000 or more. Sales-weighted error divides total absolute error by total absolute recorded routine sales. The large-order rate is the share of recorded months with a large order.</p></details>
+      </div>
+      <div class="chart-card forecast-side-card forecast-tender" id="fgTender">
+        <h3 class="chart-title">Government large-order range</h3><strong id="fgRange">–</strong><p id="fgRangeScope"></p>
+        <p id="fgRangeFrequency" hidden></p><p id="fgRangeLimit" hidden>Orders can exceed this range.</p>
+        <button type="button" class="forecast-link" data-forecast-detail="readinessPanelContext">Recorded orders &amp; method <span aria-hidden="true">›</span></button>
+      </div>
+    </div>`
   const lead = page.querySelector(':scope > .analytics-output-hub')
   if (lead) lead.after(panel); else page.prepend(panel)
   const q = <T extends HTMLElement = HTMLElement>(id: string) => panel.querySelector<T>('#' + id)!
   const controller = new AbortController(); let disposed = false, chart: Chart | null = null, loading = false
 
+  let recentMonths: StreamMonth[] = [], estimate: {period: string; value: number} | null = null
+  const drawChart = () => {
+    if (!recentMonths.length) return
+    const quarters = q<HTMLSelectElement>('fgGroup').value === 'quarter' ? recordedQuarters(recentMonths) : []
+    const grouped = quarters.length > 0
+    const rows = grouped ? quarters : recentMonths
+    const candidate = grouped ? null : estimate
+    q('fgChartHeading').textContent = grouped ? 'Recorded sales mix by quarter' : 'Sales mix by month'
+    const canvas = q<HTMLCanvasElement>('fgChart')
+    canvas.setAttribute('aria-label', grouped ? `Recorded routine sales and large orders by quarter, ${rows[0].period} to ${rows.at(-1)!.period}`
+      : `Recorded routine sales and large orders in pesos, ${monthName(rows[0].period)}–${monthName(rows.at(-1)!.period)}${candidate ? `, with a candidate routine estimate for ${monthName(candidate.period)}` : ''}`)
+    chart?.destroy()
+    chart = new Chart(canvas, {type: 'bar', data: {
+        labels: [...rows.map(row => grouped ? row.period : monthName(row.period)), ...(candidate ? [monthName(candidate.period)] : [])],
+        datasets: [
+          {label: 'Recorded routine sales', data: rows.map(m => m.base_php), backgroundColor: '#183b5b', stack: 's', maxBarThickness: 120},
+          {label: 'Recorded large orders', data: rows.map(m => m.large_php), backgroundColor: '#b97317', stack: 's'},
+          ...(candidate ? [{label: 'Candidate routine estimate', data: [...rows.map(() => null), candidate.value], backgroundColor: 'rgba(30,58,95,0.35)', borderColor: '#183b5b', borderWidth: 1, stack: 's'}] : []),
+        ]},
+        options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {
+          label: c => c.parsed.y === null ? '' : `${c.dataset.label}: ${exactPeso.format(c.parsed.y)}`,
+        }}},
+          scales: {x: {stacked: true, title: {display: true, text: grouped ? 'Quarter' : 'Month'}, ticks: {maxRotation: 0, maxTicksLimit: 8}}, y: {beginAtZero: true, stacked: true, ticks: {callback: v => pesoShort(Number(v))}}}}})
+  }
+  q('fgGroup').addEventListener('change', drawChart)
+
   const load = async () => {
     const st = q('fgStatus'); if (loading || st.dataset.loaded === 'true') return
     loading = true; st.textContent = 'Loading from Gold…'
     q('fgMetrics').hidden = true
+    q('fgContents').hidden = true
+    q('fgCandidate').hidden = true
     q('fgPlot').hidden = true
     q('fgEvidence').hidden = true
     q('fgFinding').textContent = ''
@@ -98,6 +155,8 @@ export function installForecastGlancePanel(root: HTMLElement) {
     const elapsed = target !== null && target < currentPeriod
 
     q('fgMetrics').hidden = false
+    q('fgContents').hidden = false
+    q('fgCandidate').hidden = routine === null && !range
     q('fgRoutine').textContent = displayPeso(routine)
     q('fgError').textContent = scored ? `${percent.format(error.wape_pct)}%` : '–'
     q('fgErrorScope').textContent = scored ? `${monthName(errorStart)}–${monthName(cutoff)} · ${error.cases} scored months` : ''
@@ -109,26 +168,19 @@ export function installForecastGlancePanel(root: HTMLElement) {
     q('fgRange').textContent = range && range.p10_php !== range.p90_php ? `${lower}–${upper}` : upper
     q('fgRangeScope').textContent = range && r
       ? `${monthName(range.for_period)}${range.for_period < currentPeriod ? ' · Past target' : ''} · Sales through ${monthName(r.latest_period)}` : ''
+    q('fgRangeLimit').hidden = !range
+    const hasFrequency = !!range && Number.isFinite(range.months_with_large_order) && range.window_months > 0
+    q('fgRangeFrequency').hidden = !hasFrequency
+    q('fgRangeFrequency').textContent = hasFrequency ? `${range.months_with_large_order} of ${range.window_months} months had a government large order` : ''
     q('fgFinding').textContent = target && cutoff
       ? `${elapsed ? 'Past target · ' : ''}${monthName(target)} ${routine === null ? 'estimate unavailable' : 'estimate'} · Sales recorded through ${monthName(cutoff)}${elapsed ? ' · Target-month sales unavailable' : ''}`
       : ''
 
     if (months.length) {
-      const estimate = target && routine !== null ? {period: target, value: routine} : null
-      const canvas = q<HTMLCanvasElement>('fgChart')
-      canvas.setAttribute('aria-label', `Recorded routine sales and large orders in pesos, ${monthName(months[0].period)}–${monthName(months.at(-1)!.period)}${estimate ? `, with a candidate routine estimate for ${monthName(estimate.period)}` : ''}`)
+      estimate = target && routine !== null ? {period: target, value: routine} : null
+      recentMonths = months
       q('fgPlot').hidden = false
-      chart = new Chart(canvas, {type: 'bar', data: {
-        labels: [...months.map(m => m.period), ...(estimate ? [estimate.period] : [])],
-        datasets: [
-          {label: 'Recorded routine sales', data: months.map(m => m.base_php), backgroundColor: '#1E3A5F', stack: 's'},
-          {label: 'Recorded large orders', data: months.map(m => m.large_php), backgroundColor: '#B45309', stack: 's'},
-          ...(estimate ? [{label: 'Candidate routine estimate', data: [...months.map(() => null), estimate.value], backgroundColor: 'rgba(30,58,95,0.35)', borderColor: '#1E3A5F', borderWidth: 1, stack: 's'}] : []),
-        ]},
-        options: {responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {
-          label: c => c.parsed.y === null ? '' : `${c.dataset.label}: ${exactPeso.format(c.parsed.y)}`,
-        }}},
-          scales: {x: {stacked: true, ticks: {maxRotation: 0}}, y: {stacked: true, ticks: {callback: v => pesoShort(Number(v))}}}}})
+      drawChart()
       const t = q<HTMLTableElement>('fgTable'); t.replaceChildren()
       const h = t.createTHead().insertRow()
       for (const [i, label] of ['Month', 'Evidence', 'Routine sales', 'Large orders'].entries()) {

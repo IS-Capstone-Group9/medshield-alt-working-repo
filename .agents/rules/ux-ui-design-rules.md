@@ -28,13 +28,22 @@ This document outlines constraints and design guidelines for creating highly fun
 *   **Interactive States:** Explicitly code styles for `:hover`, `:focus`, and `:disabled` states for all buttons and inputs.
 *   **Resilient UI:** Build with empty states, pagination, search results, and loading states in mind, rather than just the "happy path" of perfect data.
 
-## 5. Analytics Sections: Summary First, Detail on Request (adopted 17 Nov 2026)
-Applies to every descriptive analytics section on Overview, Sales Diagnostics, Products and Area Prioritization.
-*   **One question per section.** The card title is the question or plain topic (e.g. "Why gross margin moved").
-*   **Visible by default, in this order:** a status line (source and coverage), at most one or two sentences of finding, three to four headline numbers, and at most one chart. Nothing else is open on load.
-*   **Tables never show by default.** Every table, long breakdown and method note goes in one closed "Details" disclosure at the bottom of its card, with an exact-value table for any chart. Keep element IDs when moving content so renderers and tests still find them.
-*   **Findings come from live data.** Generate the sentence from the response; never hard-code numbers. On failure show the unavailable state with no values.
-*   **One caveat line.** Coverage, candidate status and "nothing here authorizes a purchase" go in a single short line, not paragraphs.
-*   **Plain and short (added 17 Nov 2026).** Title: a plain question or topic, at most six words ("Why margin fell"). Finding: one or two sentences, at most 25 words. Number labels: at most four words. Status: "Live data · period" only; dataset ids, versions and totals go in Details. No jargon on the visible card (mix/rate, CV, HHI, cohort, label); say "buyer shift", "steady", "top 10 share" instead.
-*   **Say each thing once per page.** Every measure has one owning card. If another card needs it, link to the owner or put the alternative cut in Details (e.g. margin by product family sits in Details of "Where sales growth came from"; the margin story itself is "Why margin fell").
-*   **Enforcement:** `frontend/services/api/descriptive-summary-layout.ts` moves tables and sub-disclosures of descriptive cards into the Details disclosure automatically; new panels need only render a summary and their tables.
+## 5. Default results and text
+
+Apply across all MedShield dashboard pages and their task views.
+
+- **Keep the MedShield design.** Reuse the existing typography, color and spacing tokens, card styles, navigation, filters and responsive layout. Keep chart controls next to the result they change.
+- **Lead with the result.** Give each task one primary chart, ranking, table or status panel. Use up to four headline metrics where they answer distinct questions. A short ranking can sit beside a trend when it adds information and stacks cleanly on a phone.
+- **Keep essential context visible.** Use a short title and labels. Put the unit, active dates or population, and any interpretation-critical coverage or evidence status next to the result. Add one short finding only when it helps the reader interpret the data.
+- **Use Details for depth.** Give each result one place on the page. Put repeated summaries, methods, secondary charts, source identities and exact chart values behind a named disclosure. Keep a table visible when inspecting records is the task. Reuse the existing control IDs, disclosures and export paths.
+- **Keep the data truthful.** Generate figures from the existing analytical source. Retain the evidence labels for recorded data, derived values, candidate forecasts, proxies and entered scenarios. Preserve signed adjustments, observed zeros, partial periods and missing values. Show the unavailable state when a required source fails.
+- **Make the result readable.** Give every chart readable labels, an accessible name and exact values available by keyboard. Distinguish series with text or line styles as well as color. Stack on narrow screens and use bounded scrolling for record tables.
+
+## 6. Chart choices
+
+- **Trends and ranges.** Use lines for ordered periods. Keep gaps visible. Distinguish recorded values from candidate estimates with labeled series and mark the forecast cutoff. Show a range band only when the source supplies bounds.
+- **Ranks and changes.** Use horizontal bars or a ranked list for named entities. Use columns for a few periods and signed bars with a zero line for increases, decreases and adjustments. Use a common scale for amounts that readers must compare.
+- **Parts of a whole.** Use a single-ring donut for two to four nonzero, mutually exclusive parts of one reconciled positive total with a common unit, population and period. Label the denominator and provide exact amounts and shares. Use raw amounts for segment sizes, keep observed zeros in Details and show unavailable when the basis fails. Use stacked bars for additive totals, 100% stacked bars for compatible composition comparisons, and signed bars when values cross zero.
+- **Targets and status.** Use a labeled value, a progress bar for a verified whole, or a bar with an explicit target marker. Use separate status rows for independent checks. Prefer simple charts and tables for multi-metric comparisons.
+
+Use the [page rollout plan](../../docs/ANALYTICS_TAB_OUTPUTS.md#visual-rollout-plan) when applying these rules to existing views.

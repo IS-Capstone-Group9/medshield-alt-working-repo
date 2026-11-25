@@ -17,6 +17,7 @@ draft = read('docs/chapters/MedShield_Chapters_1_to_5_Proposed_Objectives_Draft_
 merged = read('outputs/paper_draft_20261112/MedShield_paper_merged.md')
 o4 = read('outputs/paper_draft_20261112/o4_prescriptive_section.md')
 new = read('outputs/paper_full_20261117/new_sections.md'); ch5 = read('outputs/paper_full_20261117/chapter5.md')
+closeout = read('outputs/paper_draft_20261112/analytical_closeout_sections_20261123.md')
 
 def cut(text, start, end=None):
     i = text.index(start); j = text.index(end, i + len(start)) if end else len(text); return text[i:j].strip() + '\n'
@@ -33,9 +34,11 @@ supp = supp.replace('## 2.6 Synthesis and research gap (additions)', '## 2.5 Syn
 supp = headings(supp, lambda m: m.group(1) + ' ' + re.sub(r'^2\.5(?=[. ])', '2.3', m.group(2)) if not m.group(2).startswith('2.5 Synthesis') else m.group(0))
 ch2 = ch2_body.rstrip() + '\n\n' + supp.split('## 2.5 Synthesis and research gap (additions)')[0].strip() + '\n\n## 2.4 Synthesis and research gap' + ch2_synth.rstrip() + '\n\n### 2.4.1 Additions from the recent literature\n' + supp.split('## 2.5 Synthesis and research gap (additions)')[1].strip() + '\n'
 ch3 = drop_status(cut(draft, '# Chapter 3 — Methodology', '---\n\n# Chapter 4'))
-ch4 = cut(merged, '# Chapter 4. Results', '# Chapter 5. Limitations').replace('# Chapter 4. Results', '# Chapter 4. Results and Discussion', 1)
+ch4 = cut(merged, '# Chapter 4. Results', '## 4.10 The four branches of analytics').replace('# Chapter 4. Results', '# Chapter 4. Results and Discussion', 1)
 o4 = headings(o4.strip(), lambda m: '#' + m.group(1) + ' ' + re.sub(r'^4\.9(?=[. :])', '4.10', m.group(2)))
 new = headings(new.strip(), lambda m: '#' + m.group(1) + ' ' + m.group(2))
+new += '\n\n' + cut(closeout, '## Chapter 4 evidence', '## Chapter 5 evidence').replace('## Chapter 4 evidence', '## 4.17 Activity breakdown and analytical closeout', 1)
+ch5 += '\n\n' + cut(closeout, '## Chapter 5 evidence').replace('## Chapter 5 evidence', '## 5.6 Analytical closeout and remaining acceptance gates', 1)
 refs = cut(merged, '# References (Chapter 2 supplement)', '# Appendix A.').replace('# References (Chapter 2 supplement)', '# References')
 refs += """
 ## Sources for planning assumptions (Chapter 4.13)
@@ -51,8 +54,8 @@ appx = cut(merged, '# Appendix A.').replace('Sections 2.5.5 and 2.5.6', 'Section
 front = """# MedShield: A Decision-Support System for Pharmaceutical Distribution and Inventory Planning
 
 **Complete Chapters 1–5 reading copy, 17 November 2026.** Assembled by `outputs/paper_full_20261117/build_full.py` from
-the parts listed in that script; edit the parts, not this file. Objectives are the revised SO1–SO5 locked by the
-researchers (decision 018); **adviser approval is pending.** Items marked **[VERIFY]** need checking against the original
+the parts listed in that script. The adviser approved the revised SO1–SO5 on 23 November 2026 (decision 034).
+Items marked **[VERIFY]** need checking against the original
 manuscript or a source before submission. Format in the institutional Word/PDF template before submission.
 
 ---

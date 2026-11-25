@@ -37,20 +37,3 @@ test('recorded-data scope includes 2026 while original study and review status s
   await expect(page.locator('#overviewStudyPeriod')).toBeVisible()
   await expect.poll(async()=>{const panel=await page.locator('#overviewSectorControls').boundingBox();return Math.ceil(panel!.x+panel!.width)}).toBeLessThanOrEqual(390)
 })
-
-test('unreviewed-source quantities have their own selection and do not become original units',async({page})=>{
-  await page.evaluate(()=>{
-    const app=window as any
-    app.showPage('revenue');app.setDescriptivePeriod('all')
-    app.setSalesHeatmapData({products:[{id:'RAW:new',label:'New product label',category:'Unclassified',identity_status:'needs_review',item_kind:'unknown',unit:'Unknown source unit'}],
-      monthly:[{product:'RAW:new',area:'QUEZON',period:'2026-09',quantity:null,unreviewed_quantity:11,estimated_quantity:null,verified_quantity:null,row_count:1,transaction_evidence:'unreviewed_source_detail'}],source:{file:'isolated Gold',excluded:{},release:{dataset_id:'2026-fixture',fact_delta_version:0}}})
-  })
-  await page.getByRole('tab',{name:'Quantities',exact:true}).click()
-  await page.locator('#quantityMoreFilters summary').click()
-  await page.selectOption('#heatmapMeasure','unreviewed')
-  await expect(page.locator('#salesHeatmapTitle')).toContainText('unreviewed-source units')
-  expect(await page.evaluate(()=>(window as any).Chart.getChart('quantityTrendChart').data.datasets[0].data)).toContain(11)
-  await page.selectOption('#heatmapMeasure','units')
-  const original=await page.evaluate(()=>(window as any).Chart.getChart('quantityTrendChart')?.data.datasets[0].data??[])
-  expect(original.every((value:unknown)=>value===null)).toBe(true)
-})

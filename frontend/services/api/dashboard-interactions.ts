@@ -299,7 +299,6 @@ export function refreshDashboardModulesForPage(pageName: string): Promise<boolea
 
   let loaders: Array<() => Promise<boolean>> = []
   if (pageName === 'overview') loaders = [refreshForecastValidation]
-  if (pageName === 'revenue') loaders = [refreshSalesHeatmap]
   if (pageName === 'products') loaders = [refreshSalesSectors]
   if (pageName === 'territory') loaders = [refreshSalesSectors]
   if (pageName === 'forecast') loaders = [refreshForecastValidation, refreshExternalRegression]

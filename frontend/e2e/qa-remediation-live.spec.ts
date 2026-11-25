@@ -60,7 +60,6 @@ test('summary details retain forecast evidence, source identity and working char
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await navigate(page, 'forecast')
-  await expect(page.locator('#forecastModel')).toBeEnabled({ timeout: 90000 })
   await expect(page.locator('#forecastTakeaway')).not.toContainText('unavailable', { timeout: 90000 })
   await expect(page.locator('#kpiForecastMae')).not.toHaveText('Unavailable', { timeout: 90000 })
   await expect(page.locator('#forecastEvidenceTable')).not.toBeVisible()

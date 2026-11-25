@@ -4,7 +4,7 @@ import path from 'node:path'
 import { signInToReadyDashboard, waitForReadyDashboard } from './helpers/dashboard'
 
 // Real local frontend/gateway/Gold. axe checks supplement visual and human AT review.
-test('Step 3 current nine-page responsive accessibility audit', async ({ page }, info) => {
+for (const width of [1440, 824, 390]) test(`Step 3 current nine-page responsive accessibility audit at ${width}px`, async ({ page }, info) => {
   test.setTimeout(360000)
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -16,42 +16,42 @@ test('Step 3 current nine-page responsive accessibility audit', async ({ page },
   // Discover appended ledger/weather IDs from actual markup; never silently omit a page.
   expect(actualIds.length).toBe(9)
   expect(actualIds.slice(0, 7)).toEqual(ids.slice(0, 7))
-  for (const width of [1440, 824, 390]) {
-    await page.setViewportSize({ width, height: width === 1440 ? 900 : 1024 })
-    for (const id of actualIds) {
-      const nav = page.locator(`[data-dashboard-page="${id}"]`)
-      if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') {
-        await page.locator('.nav-toggle').click()
-      }
-      await nav.focus()
-      await nav.press('Enter')
-      await expect(page.locator('.page.active')).toHaveAttribute('id', `page-${id}`)
-      await expect(nav).toHaveAttribute('aria-current', 'page')
-      if (width <= 1024) await expect(page.locator('.sidebar')).toHaveAttribute('inert', '')
-      // Contrast must be measured after finite page-entry opacity transitions settle.
-      await page.locator(`#page-${id}`).evaluate(element => Promise.all(element.getAnimations({ subtree: true })
-        .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
-        .map(animation => animation.finished.catch(() => undefined))))
-      await page.evaluate(() => document.fonts.ready.then(() => undefined))
-      await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
-      const audit = await page.evaluate(async () => {
-        const result = await (window as any).axe.run('.medshield-root', {
-          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
-        })
-        return {
-          violations: result.violations.map((v: any) => ({ id: v.id, impact: v.impact,
-            help: v.help, nodes: v.nodes.map((n: any) => ({ target: n.target, summary: n.failureSummary })) })),
-          incomplete: result.incomplete.map((v: any) => ({ id: v.id, nodes: v.nodes.length })),
-          passes: result.passes.length,
-        }
-      })
-      const geometry = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }))
-      records.push({ id, width, geometry, ...audit })
-      await writeFile(info.outputPath('audit.json'), JSON.stringify({ records, errors }, null, 2))
-      await page.screenshot({ path: info.outputPath(`${id}-${width}.png`), fullPage: true, animations: 'disabled' })
-      expect.soft(geometry.documentWidth, `${id} document overflow at ${width}`).toBeLessThanOrEqual(width + 1)
-      expect.soft(audit.violations, `${id} automated WCAG violations at ${width}`).toEqual([])
+  await page.setViewportSize({ width, height: width === 1440 ? 900 : 1024 })
+  await expect(page.locator('body')).toHaveAttribute('data-nav-state', width <= 1024 ? 'hidden' : 'expanded')
+  for (const id of actualIds) {
+    const nav = page.locator(`[data-dashboard-page="${id}"]`)
+    if (width <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') {
+      await page.locator('.nav-toggle').click()
     }
+    await nav.focus()
+    await expect(nav).toBeFocused()
+    await nav.press('Enter')
+    await expect(page.locator('.page.active')).toHaveAttribute('id', `page-${id}`)
+    await expect(nav).toHaveAttribute('aria-current', 'page')
+    if (width <= 1024) await expect(page.locator('.sidebar')).toHaveAttribute('inert', '')
+    // Contrast must be measured after finite page-entry opacity transitions settle.
+    await page.locator(`#page-${id}`).evaluate(element => Promise.all(element.getAnimations({ subtree: true })
+      .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+      .map(animation => animation.finished.catch(() => undefined))))
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    await page.addScriptTag({ path: path.resolve('node_modules/axe-core/axe.min.js') })
+    const audit = await page.evaluate(async () => {
+      const result = await (window as any).axe.run('.medshield-root', {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] },
+      })
+      return {
+        violations: result.violations.map((v: any) => ({ id: v.id, impact: v.impact,
+          help: v.help, nodes: v.nodes.map((n: any) => ({ target: n.target, summary: n.failureSummary })) })),
+        incomplete: result.incomplete.map((v: any) => ({ id: v.id, nodes: v.nodes.length })),
+        passes: result.passes.length,
+      }
+    })
+    const geometry = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth }))
+    records.push({ id, width, geometry, ...audit })
+    await writeFile(info.outputPath('audit.json'), JSON.stringify({ records, errors }, null, 2))
+    await page.screenshot({ path: info.outputPath(`${id}-${width}.png`), fullPage: true, animations: 'disabled' })
+    expect.soft(geometry.documentWidth, `${id} document overflow at ${width}`).toBeLessThanOrEqual(width + 1)
+    expect.soft(audit.violations, `${id} automated WCAG violations at ${width}`).toEqual([])
   }
   expect(errors).toEqual([])
 })
@@ -107,7 +107,8 @@ test('Step 3 blank Planning expanded fields retain names and keyboard access', a
   page.setDefaultTimeout(15000)
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
-  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
+  await page.locator('#planningScenarioBuilder > summary').click()
   await page.selectOption('#planTerritory', 'all')
   await expect.poll(() => page.locator('#planInputs input').count(), { timeout: 90000 }).toBeGreaterThan(0)
   const records: unknown[] = []

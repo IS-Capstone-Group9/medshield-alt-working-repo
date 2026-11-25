@@ -1,7 +1,7 @@
 import {test,expect,type Page,type Locator} from '@playwright/test'
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
-import {signInToReadyDashboard} from './helpers/dashboard'
+import {openDashboardFilters, selectOverviewFilter, signInToReadyDashboard} from './helpers/dashboard'
 
 test.use({trace:'off',video:'off',screenshot:'off'})
 const dataset='e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10'
@@ -19,6 +19,7 @@ function csv(text:string){
   return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(header.map((h,i)=>[h,r[i]??''])))
 }
 async function download(page:Page,button:Locator){
+  await expect(button).toBeAttached({timeout:15000})
   await button.evaluate(element=>{for(let p=element.parentElement;p;p=p.parentElement)if(p instanceof HTMLDetailsElement)p.open=true})
   await expect(button).toBeEnabled({timeout:90000})
   const event=page.waitForEvent('download');await button.click();const file=await event
@@ -36,11 +37,14 @@ test('live study API, chart, table and native CSV agree through September 2026',
   await expect.poll(()=>!!financial,{timeout:90000}).toBe(true)
   expect(financial.snapshot.data_status.release.dataset_id).toBe(dataset)
   expect(financial.snapshot.data_status.release.fact_delta_version).toBe(0)
-  await page.selectOption('#analysisScopeSelect','capstone')
-  await page.selectOption('#descriptivePeriodSelect','all')
-  await page.selectOption('#chartGranularitySelect','monthly')
-  await page.selectOption('#descriptiveComparisonSelect','single')
-  await page.selectOption('#overviewBuyerSector','All')
+  await openDashboardFilters(page,'overviewFiltersButton')
+  await selectOverviewFilter(page,'descriptivePeriodSelect','custom')
+  await page.locator('#customDateStart').fill('2017-01-01')
+  await page.locator('#customDateEnd').fill('2026-09-30')
+  await page.locator('#customDateEnd').press('Tab')
+  await page.locator('#ovmInterval').getByRole('button',{name:'Monthly',exact:true}).click()
+  await selectOverviewFilter(page,'descriptiveComparisonSelect','single')
+  await expect(page.locator('#overviewBuyerSector')).toHaveValue('All')
   expect(await page.evaluate(()=>(window as any).getDiagnosticScope())).toMatchObject({start_date:'2017-01-01',end_date:'2026-09-30'})
   const result=await download(page,page.locator('#overviewTrendExport'))
   expect(result.rows).toHaveLength(117)
@@ -93,7 +97,9 @@ test('live product, area and forecast native outputs retain current source and v
   await signInToReadyDashboard(page)
   const receipts:any[]=[]
   await page.locator('[data-dashboard-page="products"]').click()
-  const products=await download(page,page.locator('#productPriorityExport'))
+  await page.locator('#productPageHeader .analytics-output-hub__menu > summary').click()
+  const products=await download(page,page.getByRole('button',{name:'Export Selected product rows CSV',exact:true}))
+  await page.locator('#productLookupDetails > summary').click()
   expect(products.rows.length).toBeGreaterThan(0)
   expect(products.rows.every(r=>r['Dataset ID']===dataset&&r['Fact Delta version']==='0')).toBe(true)
   const visibleProduct=await page.locator('#productTable tbody tr').first().innerText()
@@ -179,8 +185,8 @@ test('live planning solve and native CSV agree for explicit synthetic assumption
   test.setTimeout(180000)
   await signInToReadyDashboard(page)
   await page.locator('[data-dashboard-page="inventory"]').click()
-  const scenarioTab = page.getByRole('tab', { name: 'Build a scenario', exact: true })
-  if (await scenarioTab.count()) await scenarioTab.click()
+  await page.getByRole('tab', { name: 'Seasonal plan', exact: true }).click()
+  await page.locator('#planningScenarioBuilder > summary').click()
   await page.selectOption('#planTerritory','all')
   await expect.poll(()=>page.locator('[data-plan-field="demand"]').count(),{timeout:90000}).toBeGreaterThan(0)
   const count=await page.locator('[data-plan-field="demand"]').count()
@@ -240,13 +246,13 @@ test('live partial-year comparison uses January through September in both years'
   page.on('response',async r=>{if(r.url().includes('/api/financial/dashboard?financial_scope=itemized')&&r.status()===200)financial=await r.json()})
   await signInToReadyDashboard(page)
   await expect.poll(()=>!!financial).toBe(true)
-  await page.selectOption('#analysisScopeSelect','capstone')
-  await page.selectOption('#descriptivePeriodSelect','custom')
+  await openDashboardFilters(page,'overviewFiltersButton')
+  await selectOverviewFilter(page,'descriptivePeriodSelect','custom')
   await page.locator('#customDateStart').fill('2026-01-01');await page.locator('#customDateStart').press('Tab')
   await page.locator('#customDateEnd').fill('2026-09-30');await page.locator('#customDateEnd').press('Tab')
-  await page.selectOption('#chartGranularitySelect','monthly')
-  await page.selectOption('#descriptiveComparisonSelect','yoy')
-  await page.selectOption('#overviewBuyerSector','All')
+  await page.locator('#ovmInterval').getByRole('button',{name:'Monthly',exact:true}).click()
+  await selectOverviewFilter(page,'descriptiveComparisonSelect','yoy')
+  await expect(page.locator('#overviewBuyerSector')).toHaveValue('All')
   const output=await download(page,page.locator('#overviewTrendExport'))
   expect(output.rows).toHaveLength(9)
   const totals=new Map<string,number>()
@@ -259,28 +265,45 @@ test('live partial-year comparison uses January through September in both years'
     expect(Number(row.prior_net_sales)).toBeCloseTo(totals.get('2025-'+month)!,5)
     current+=Number(row.net_sales);previous+=Number(row.prior_net_sales)
   }
+  expect(current).toBeCloseTo(140199402.67,2)
+  expect(previous).toBeCloseTo(64499873.14,2)
+  const chart=await page.locator('#overviewBaselineChart').evaluate(canvas=>{
+    const c=(window as any).Chart.getChart(canvas)
+    return c.data.datasets.map((series:any)=>series.data)
+  })
+  expect(chart[0]).toEqual(output.rows.map(row=>nullable(row.net_sales)))
+  expect(chart).toContainEqual(output.rows.map(row=>nullable(row.prior_net_sales)))
   await page.setViewportSize({width:390,height:844})
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await page.screenshot({path:info.outputPath('partial-year-mobile.png'),animations:'disabled'})
   await writeFile(info.outputPath('partial-year-parity.json'),JSON.stringify({scope:'Jan-Sep2026 vs Jan-Sep2025',months:9,current,previous,matched_growth_pct:(current-previous)/previous*100,annualized:false,download:output.receipt},null,2))
 })
 
-test('live Overview forecast refresh loads separate source-backed evidence',async({page},info)=>{
+test('live Overview sales outlook opens separate source-backed forecast evidence',async({page},info)=>{
   test.setTimeout(150000)
   await signInToReadyDashboard(page)
-  await page.locator('#overviewAnalyticsDetails > summary').click()
-  await page.getByRole('button',{name:'Forecast evidence chart',exact:true}).click()
-  await page.getByRole('button',{name:'Refresh forecast chart',exact:true}).click()
-  await expect(page.locator('#overview-predictive-output')).not.toContainText('Forecast evidence unavailable here',{timeout:90000})
-  await expect.poll(()=>page.locator('#overviewForecastChart').evaluate(canvas=>{
+  await openDashboardFilters(page,'overviewFiltersButton')
+  await selectOverviewFilter(page,'descriptivePeriodSelect','custom')
+  await page.locator('#customDateStart').fill('2025-01-01')
+  await page.locator('#customDateEnd').fill('2025-09-30')
+  await page.locator('#customDateEnd').press('Tab')
+  await page.locator('#ovmInterval').getByRole('button',{name:'Monthly',exact:true}).click()
+  await expect.poll(()=>page.evaluate(()=>(window as any).getDiagnosticScope())).toMatchObject({start_date:'2025-01-01',end_date:'2025-09-30'})
+  await page.locator('#ovmRowOutlook').click()
+  await expect(page.locator('#page-forecast')).toHaveClass(/\bactive\b/)
+  await page.getByRole('button',{name:'Monthly estimates',exact:true}).click()
+  const forecast=page.locator('#forecastMonthlyView')
+  const chart=forecast.locator('#forecastChart')
+  await expect(forecast.locator('#forecastCalendar')).toHaveAttribute('data-last-actual','2026-09',{timeout:90000})
+  await expect.poll(()=>chart.evaluate(canvas=>{
     const chart=(window as any).Chart.getChart(canvas);return !!chart&&chart.data.datasets.some((d:any)=>d.data.some((v:any)=>v!==null))
   }),{timeout:90000}).toBe(true)
-  await expect(page.locator('#overview-predictive-limit')).toContainText('Overview filters do not change the Forecast Modeling scope')
   await page.setViewportSize({width:390,height:844})
-  const detail=page.getByRole('region',{name:'Forecast evidence chart',exact:true})
-  await expect(detail.locator('#overviewForecastChart')).toBeVisible()
-  await detail.screenshot({path:info.outputPath('overview-forecast-mobile.png'),animations:'disabled'})
-  await writeFile(info.outputPath('overview-forecast.json'),JSON.stringify({live_refresh:true,has_chart:true,independent_scope:true,readout:await page.locator('#overview-predictive-output').innerText(),publication_approval:false},null,2))
+  await expect(chart).toBeVisible()
+  await forecast.screenshot({path:info.outputPath('overview-forecast-mobile.png'),animations:'disabled'})
+  await writeFile(info.outputPath('overview-forecast.json'),JSON.stringify({live_forecast_navigation:true,has_chart:true,
+    overview_selected_end:'2025-09-30',forecast_last_actual:'2026-09',independent_scope:true,
+    readout:await forecast.locator('#forecastCalendar').innerText()},null,2))
 })
 
 test('live diagnostic margin export and complete filtered ledger reconcile',async({page},info)=>{

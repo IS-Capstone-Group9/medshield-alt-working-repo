@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-11-23T18:03:12.780Z",
+  "anonymous_scenario_http": 401,
+  "cors_origin_allowed": true,
+  "login_http": 200,
+  "compiled_asset_http": 200,
+  "anonymous_dashboard_http": 307,
+  "isolated_services": true
+}

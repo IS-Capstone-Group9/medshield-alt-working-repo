@@ -3,9 +3,10 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const root=path.resolve(__dirname,'../..'),ts=require('../node_modules/typescript')
 const fixture=JSON.parse(fs.readFileSync(process.argv[2]?path.resolve(process.argv[2]):path.join(root,'outputs/wp14_decision_board_20261030/response.json'),'utf8'))
 class NodeModel{
- constructor(tag){this.tag=tag;this.children=[];this.listeners={};this.textContent='';this.disabled=false}
- set innerHTML(html){this.html=html;this.selectors={};for(const m of html.matchAll(/<([a-z]+)[^>]*\b(data-board-[a-z]+)[^>]*>/g)){const node=new NodeModel(m[1]);node.disabled=/\bdisabled\b/.test(m[0]);this.selectors['['+m[2]+']']=node}}
+ constructor(tag){this.tag=tag;this.children=[];this.listeners={};this.dataset={};this.textContent='';this.disabled=false}
+ set innerHTML(html){this.html=html;this.selectors={};for(const m of html.matchAll(/<([a-z]+)[^>]*\b(data-board-[a-z-]+)[^>]*>/g)){const node=new NodeModel(m[1]);node.disabled=/\bdisabled\b/.test(m[0]);this.selectors['['+m[2]+']']=node}}
  querySelector(selector){return this.selectors?.[selector]??null}
+ querySelectorAll(){return []}
  setAttribute(){} append(...nodes){this.children.push(...nodes)} replaceChildren(){this.children=[];this.textContent=''}
  addEventListener(name,fn){this.listeners[name]=fn} removeEventListener(name){delete this.listeners[name]}
  createTHead(){const n=new NodeModel('thead');this.append(n);return n}createTBody(){const n=new NodeModel('tbody');this.append(n);return n}
@@ -13,7 +14,7 @@ class NodeModel{
  click(){return this.listeners.click?.()}remove(){this.removed=true}
 }
 let panel,offline=false,hold,calls=0;const events={},blobs=[]
-const rootModel={querySelector:()=>({append:n=>{panel=n}}),addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
+const rootModel={querySelector:()=>({querySelector:()=>null,append:n=>{panel=n}}),addEventListener:(n,f)=>events[n]=f,removeEventListener:n=>delete events[n]}
 const model={};const context=vm.createContext({AbortController,exports:model,require:()=>({getJson:async()=>{calls++;if(hold)await hold;if(offline)throw Error('outage');return fixture}}),
  document:{createElement:t=>new NodeModel(t)},Blob:class{constructor(parts){blobs.push(parts.join(''))}},URL:{createObjectURL:()=>'',revokeObjectURL:()=>{}},setTimeout:()=>{}})
 vm.runInContext(ts.transpileModule(fs.readFileSync(path.join(root,'frontend/services/api/regional-decision-board.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,context)
