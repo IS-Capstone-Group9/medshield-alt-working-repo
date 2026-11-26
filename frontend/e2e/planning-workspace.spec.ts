@@ -7,7 +7,7 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
 
 const shortlist = {
   source: { checksum: 'synthetic-workspace', file: 'Synthetic fixture', excluded: {} },
-  scope: { sector: 'Unknown', territory: 'Quezon' },
+  scope: { sector: 'All', territory: 'all' },
   products: [{ product: 'SYNTHETIC ITEM', revenue: 1000, quantity: 100, observed_months: 12, revenue_share_pct: 100 }],
   territories: ['Quezon'], period_start: '2025-01', period_end: '2025-12', months_stale: 0,
   eligible_products: 1, excluded_nonpositive_products: 0, shortlist_share_pct: 100,
@@ -26,6 +26,7 @@ async function setup(page: Page, available = true) {
     ...available && { '/api/sales/prescriptive-policy': stock },
   })
   await page.locator('[data-dashboard-page="inventory"]').click()
+  await expect(page.locator('#planInputs tbody tr')).toHaveCount(1)
 }
 
 async function openScenario(page: Page) {
@@ -250,6 +251,7 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
     '/api/sales/surge-preparedness': surgeFixture,
   })
   await page.locator('[data-dashboard-page="inventory"]').click()
+  await expect(page.locator('#planInputs tbody tr')).toHaveCount(1)
 
   await expect(page.locator('#stockPolicyHero .policy-cost-summary')).toContainText('₱429 at recorded trade price')
   await page.locator('#stockPolicyFamilyDetails > summary').click()

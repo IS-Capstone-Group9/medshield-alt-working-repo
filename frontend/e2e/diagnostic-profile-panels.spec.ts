@@ -98,8 +98,8 @@ test('Sales Diagnostics shows the breakdowns and the yearly structure, and other
 test('Products shows survival and the product-group profile as a description, not a rule', async ({ page }) => {
   await mountDashboardHarness(page, responses())
   await openPage(page, 'products')
-  // Planning evidence opens the full studies from one action.
-  await page.getByRole('button', { name: 'View planning studies' }).click()
+  await page.getByRole('tab', {name: 'Planning studies', exact: true}).click()
+  await page.locator('#ppStudyEvidence > summary').press('Enter')
   await expect(page.locator('#familyAbc')).toBeVisible()
   // The Products page removes the reference markup's sample tables when it opens; gateway panels must survive that.
   for (const id of ['familyAbc', 'dxSurvival', 'dpProfile']) await reveal(page, id)

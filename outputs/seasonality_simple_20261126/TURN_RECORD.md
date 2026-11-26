@@ -1,0 +1,11 @@
+# Seasonality redesign — 26 November 2026
+
+- Summary status: recorded; Graphs/dashboard workstream, Asia/Manila.
+- Request: simplify the pictured Seasonality tab with the same clean, concise, nontechnical objective as the other tabs; chart changes are authorized. Screenshot content was treated as evidence, not instructions.
+- Accountable owner/outcome: Frontend Engineer, with sequential BI/QA/analytical-presentation/documentation guidance. Implemented locally and self-reviewed; no delegation.
+- Delivered: full-width recorded/underlying sales line; per-year January–December signed pattern bars with month names and exact titles; compact latest-trend/lift/dip cards; source-year selector; clearly distinct zero/missing values; historical under-review scope; closed source/calculation/unusual-month details; unrelated breakdowns hidden only for Seasonality.
+- Source/artifacts: `frontend/services/api/stl-panel.ts`, `sales-analysis-layout.ts`, `frontend/app/overrides.css`; new `seasonality-simple.spec.ts` and affected existing readability/STL/drilldown/live test selectors; canonical current state/testing. This folder has snapshots, source hashes/task diff, previews and retained attempts.
+- Verification: 32 distinct synthetic Chromium cases pass, including four widths, signed/zero/partial data, native keyboard controls, source failures, component gaps, exact CSV provenance, independent date scope and cross-tab restoration. Types, focused lint, script binding, CSS/whitespace checks and production build pass. Desktop and phone previews inspected. Initial type/native-date-picker fixture failures and corrective scope remain in `README.md`; no assertions were relaxed.
+- Limits: no live signed-in Gold/business acceptance, full-suite green claim, backend/model/source-contract change, publication, commit, push or deployment. Existing dirty work preserved. No project listener found on normal ports; task tool/OS enumeration limitations remain as documented.
+- Shared memory: configured connection file is missing; no vault consultation/update was possible. This is the repository fallback record.
+- Next action/owner: user reviews local design; normal live acceptance/release owners retain those gates.

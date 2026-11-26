@@ -1,0 +1,9 @@
+{
+  "frontend/services/api/performance-chart.ts": "5abd7403b1b858516e06fad5c3c07262727d91ce93f14b23c32caca9d25e9546",
+  "frontend/services/api/sales-monthly-layout.ts": "204b8fb720c45c9a8c9f05ab179a6ec2ae805ea87169f6f1d93a5488350d06a0",
+  "frontend/services/api/current-year-runtime.ts": "f7d8a58f97c4ee9ff4d60fa4b0dcc56cf9b7b19159ac18beac10abca3d9ca656",
+  "frontend/app/overrides.css": "9f27fb1a001c62c0ffdab596d31ffe7c1b998a065ad72c8e35f57ab06ccf4d0f",
+  "frontend/e2e/sales-monthly-trend.spec.ts": "bd18377499aaa2bd38f5c08e2bf1ab0e777c611b474c52c03c50bfb21be27791",
+  "docs/CURRENT_STATE.md": "69e8b869dbeab4b7291621aafee6e91991083237cd4cc7c988762e0ce8a41d45",
+  "docs/TESTING.md": "1ec24a1b0c2a02e2c8be3f4305869cf04970c18d0067e2fd0f38f361d3b8faf7"
+}

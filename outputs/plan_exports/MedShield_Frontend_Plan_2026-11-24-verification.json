@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-11-23T21:05:21.906345+08:00",
+  "status": "PASS_PORTABLE_PLAN_PACKAGE",
+  "archive": "D:\\Medshield_Main\\outputs\\plan_exports\\MedShield_Frontend_Plan_2026-11-24.zip",
+  "archive_sha256": "bdcf3953e79dc171596111d5cc6a781a4bb97d5f49be6b6de4ca72a3721fe837",
+  "archive_bytes": 497532,
+  "payload_files": 43,
+  "zip_members": 44,
+  "crc_check": "PASS",
+  "payload_hash_checks": "PASS",
+  "plan_links_within_archive": "PASS",
+  "selected_snapshot_hashes_checked": 29,
+  "application_source_changed": false,
+  "application_tests_run": false,
+  "save_instruction": "Save a copy outside D:\\Medshield_Main before replacing the repository."
+}

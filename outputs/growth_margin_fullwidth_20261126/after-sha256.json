@@ -1,0 +1,50 @@
+[
+  {
+    "Path": "D:\\Medshield_Main\\docs\\CURRENT_STATE.md",
+    "Hash": "29E2A8267C67CC56A4EE4B3F2AE64B0BD0ECB5C53B22CA225D5DB366CD9650DC"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\TESTING.md",
+    "Hash": "C82D8524B6BA4322D1E0EB50F8B4FB6C5E7E264D0B6BEEE182E9C8DF540F0704"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\app\\overrides.css",
+    "Hash": "65323AD28D6D6051C29C7598FC8CB55BB9EE845E6EB80723DBE60507B189A41B"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\descriptive-live.spec.ts",
+    "Hash": "110BBFCA9A761525F840DB17B63C8CCA8A6592E62A163DEC861DD20113C45B3A"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\growth-presentation.spec.ts",
+    "Hash": "7CA4221BEAB5EC8A153851057B55E6B5927856A96667DBED2419C5B59396AEB1"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\margin-drivers.spec.ts",
+    "Hash": "D119EC4E1D36B284970D5C80799883FD98A2293CD8DDFD1792BF5220B0E3803E"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\sales-growth-layout.spec.ts",
+    "Hash": "E4AB1B556B388A3AEDF39CF406D4B0BB105A0AD3E49C7B86753757F4A4658C11"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\sales-monthly-trend.spec.ts",
+    "Hash": "C771DC4A2C1DB51E3CC4505B44B04A4F2C3841DA7F3F35813303F05C03CB40F0"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\current-year-runtime.ts",
+    "Hash": "8A7C4EEBA87705865C403FC80C8B57F67EC180DCB48DB9CAEE6CF9D78F6BA9D9"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-diagnostics-runtime.ts",
+    "Hash": "F296AF7860CF658D825E540C07DF26666A3E2217A26265DA48156F5685345B0C"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-growth-layout.ts",
+    "Hash": "022093B00E00DB3F3D6C4A2C3FDCDA0E911596197F1E36BDECCA9BA0F151E919"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\growth-simple-workspace.spec.ts",
+    "Hash": "B5EBDB4F73DD177FCA5BD5B3C134DCB8503FC4CCD314ECF82867DB30C41D12CC"
+  }
+]

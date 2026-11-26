@@ -2,7 +2,7 @@ import Chart from 'chart.js/auto'
 
 export type PerformanceMonth = { period: string; recorded: boolean; open: boolean; observedMonths?: number; net: number | null; profit: number | null; basis: number | null
   priorPeriod: string; priorNet: number | null; priorProfit: number | null; priorBasis: number | null }
-export type PerformancePayload = { active: boolean; interval?: 'monthly' | 'yearly'; years?: PerformanceMonth[]; months?: PerformanceMonth[]; coverage?: { recorded: number; elapsed: number }; sector?: string; approved?: boolean; periodMode?: string }
+export type PerformancePayload = { active: boolean; interval?: 'monthly' | 'yearly'; scopeLabel?: string; years?: PerformanceMonth[]; months?: PerformanceMonth[]; coverage?: { recorded: number; elapsed: number }; sector?: string; approved?: boolean; periodMode?: string }
 type Measure = 'net' | 'profit' | 'margin'
 
 const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -24,14 +24,14 @@ const peso = (v: number, digits = 1) => {
 const fmt = (v: number | null, measure: Measure, digits = 2) => v == null ? 'No record' : measure === 'margin' ? `${v.toFixed(1)}%` : peso(v, digits)
 const exact = (v: number) => (v < 0 ? '−' : '') + '₱' + Math.abs(v).toLocaleString('en-PH', { maximumFractionDigits: 2 })
 /** One renderer for the Overview and Sales trend, with independent controls and unique DOM IDs. */
-export function createPerformanceChart(prefix = 'ovm') {
+export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measure, ...Measure[]] = ['net', 'profit', 'margin'], presentation: { metricTitle?: boolean } = {}) {
   const box = document.createElement('section')
   box.className = 'ovm-card ovm-chartcard'
   box.id = prefix + 'Performance'
   box.setAttribute('aria-labelledby', prefix + 'ChartTitle')
   box.innerHTML = `        <div class="ovm-cardhead"><div><h2 id="ovmChartTitle">Monthly performance</h2><p id="ovmChartSub"></p></div>
           <div class="ovm-seg" role="group" aria-label="Measure" id="ovmMeasure">
-            <button type="button" data-m="net" aria-pressed="true">Net sales</button><button type="button" data-m="profit" aria-pressed="false">Gross profit</button><button type="button" data-m="margin" aria-pressed="false">Gross margin</button></div></div>
+            ${measures.map((key, index) => `<button type="button" data-m="${key}" aria-pressed="${index === 0}">${MEASURES[key].label}</button>`).join('')}</div></div>
         <p class="ovm-legend" id="ovmLegend"></p>
         <p class="ovm-unavailable" id="ovmUnavailable" hidden>Monthly performance is unavailable for this selection.</p>
         <div class="ovm-chart" id="ovmChartWrap"><canvas id="ovmChart" role="img" aria-label="Monthly performance chart; exact values in the table below"></canvas><div class="ovm-hits" id="ovmHits" role="group" aria-label="Exact values by month. Use the arrow keys to move between months."></div></div>
@@ -40,7 +40,7 @@ export function createPerformanceChart(prefix = 'ovm') {
 `.replace(/ovm(?=[A-Z])/g, prefix)
   const $ = <T extends HTMLElement = HTMLElement>(selector: string, root: ParentNode = box) => root.querySelector<T>(selector.replace(/#ovm/g, '#' + prefix))
   const h = (tag: string, props: Record<string, string> = {}) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) e.setAttribute(k, v); return e }
-  let chart: Chart | null = null, measure: Measure = 'net', data: PerformancePayload = { active: false }
+  let chart: Chart | null = null, measure: Measure = measures[0], data: PerformancePayload = { active: false }
   let highlight = -1, hitIndex = 0
   const yearly = () => data.interval === 'yearly'
   const plotRows = () => yearly() ? data.years ?? [] : data.months ?? []
@@ -58,21 +58,23 @@ export function createPerformanceChart(prefix = 'ovm') {
   const renderChart = () => {
     if (!box) return
     const months = plotRows(), values = months.map(m => current(m, measure)), priors = months.map(m => before(m, measure))
-    $('#ovmChartTitle', box)!.textContent = yearly() ? 'Yearly performance' : 'Monthly performance'
+    $('#ovmChartTitle', box)!.textContent = (yearly() ? 'Yearly ' : 'Monthly ') + (presentation.metricTitle ? MEASURES[measure].label.toLowerCase() : 'performance')
     $('#ovmValues summary', box)!.textContent = yearly() ? 'View yearly values' : 'View monthly values'
     $('.ovm-hint', box)!.textContent = `Hover, or focus a ${yearly() ? 'year' : 'month'} and use the arrow keys, for its exact value. Missing records stay blank; real zeros sit on the zero line.`
     $('#ovmUnavailable', box)!.textContent = `${yearly() ? 'Yearly' : 'Monthly'} performance is unavailable for this selection.`
     $('#ovmChart', box)!.setAttribute('aria-label', `${yearly() ? 'Yearly line' : 'Monthly column'} performance chart; exact values in the table below`)
+    $('#ovmHits')!.setAttribute('aria-label', `Exact values by ${yearly() ? 'year' : 'month'}. Use the arrow keys to move between ${yearly() ? 'years' : 'months'}.`)
     const any = values.some(v => v != null)
     $('#ovmUnavailable', box)!.hidden = any; $('#ovmChartWrap', box)!.hidden = !any
     $('#ovmLegend', box)!.hidden = !any
-    for (const b of box.querySelectorAll<HTMLButtonElement>('#ovmMeasure button')) b.setAttribute('aria-pressed', String(b.dataset.m === measure))
+    for (const b of $('#ovmMeasure')!.querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.m === measure))
     const first = months[0]?.period, last = months.at(-1)?.period, latestYear = last?.slice(0, 4) ?? ''
     const recordedLast = [...months].reverse().find(m => m.recorded)
     const partial = Boolean(recordedLast) && Number(recordedLast!.period.slice(5, 7)) < 12 && recordedLast!.period.slice(0, 4) === latestYear
     const unit = Math.max(...values.map(v => Math.abs(v ?? 0))) >= 1e6 || measure === 'margin' ? '₱ millions' : '₱ thousands'
     $('#ovmChartSub', box)!.textContent = `${MEASURES[measure].label} (${measure === 'margin' ? '%' : unit}) · recorded months only${partial ? ` · ${latestYear} is a partial year, ${monthName(first!)}–${monthName(recordedLast!.period)} recorded` : ''}`
     if (yearly()) $('#ovmChartSub', box)!.textContent = `${MEASURES[measure].label} · recorded months only · partial years are labelled; missing records are not zero`
+    if (presentation.metricTitle && data.scopeLabel) $('#ovmChartSub')!.textContent = `${data.scopeLabel} · Recorded months only${yearly() ? ' · Partial years are labelled; compare matching periods below.' : ' · Missing records stay blank.'}`
     const showPrior = !yearly() && months.length <= 24 && priors.some(v => v != null)
     const curLabel = measure === 'margin' ? 'margin' : MEASURES[measure].label.toLowerCase()
     $('#ovmLegend', box)!.innerHTML = `<span><i class="ovm-sw-col"></i><span class="ovm-lg-cur"></span></span>` + (showPrior ? `<span><i class="ovm-sw-line"></i><span class="ovm-lg-prior"></span></span>` : '')
@@ -129,7 +131,11 @@ export function createPerformanceChart(prefix = 'ovm') {
       },
     }
     if (yearly()) options.scales.x.title.text = 'Year · partial years contain recorded months only'
-    if (yearly()) { options.scales.x.ticks.autoSkip = true; options.scales.x.ticks.maxTicksLimit = narrow() ? 5 : 12 }
+    if (yearly()) {
+      const step = Math.max(1, Math.ceil(months.length / (narrow() ? 4 : 12)))
+      options.scales.x.ticks.autoSkip = false
+      options.scales.x.ticks.callback = (_: unknown, i: number) => i === months.length - 1 || i % step === 0 && months.length - 1 - i >= step ? labelFor(i) : ''
+    }
     chart?.destroy()
     chart = new Chart($('#ovmChart', box) as HTMLCanvasElement, { type: 'bar', data: { labels, datasets }, options, plugins: [peakPlugin, layoutPlugin] })
     renderTable(values, priors, unit)

@@ -39,31 +39,61 @@ export const salesPartialYearPlugin: Plugin<'bar'> = { id: 'salesPartialYear', b
 // Runs inside the existing dashboard closure, sharing DATA and filter state.
 // Calculations live here so the chart, explanatory table and export use identical rows.
 export const SALES_DIAGNOSTICS_SCRIPT = String.raw`
+let salesGrowthLatestComparison = null;
 const diagnosticMonthlyMovement = ${salesMonthlyMovement.toString()};
 const installSalesOutputSections = ${installSalesOutputSections.toString()};
 const salesPartialYearPlugin = { id: 'salesPartialYear', beforeDatasetsDraw: ${drawSalesPartialYears.toString()} };
 
+// Copy displayed series into the exact-value table; never recompute the measures.
+function renderSalesValueTable(card, id, labels, datasets, unit) {
+  if (!card) return;
+  let table = document.getElementById(id);
+  if (!table) {
+    const details = document.createElement('details'); details.className = 'chart-method';
+    const summary = document.createElement('summary'); summary.textContent = 'Exact values';
+    const wrap = document.createElement('div'); wrap.className = 'table-responsive-wrap';
+    wrap.tabIndex = 0; wrap.setAttribute('role','region'); wrap.setAttribute('aria-label','Exact chart values');
+    table = document.createElement('table'); table.id = id; table.className = 'product-table';
+    wrap.append(table); details.append(summary,wrap); card.append(details);
+  }
+  table.replaceChildren();
+  const visible = datasets.filter(dataset => !dataset.hidden);
+  const head = table.createTHead().insertRow();
+  ['Period',...visible.map(dataset => dataset.label+' ('+unit+')')].forEach(label => {
+    const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = label; head.append(cell);
+  });
+  const body = table.createTBody();
+  labels.forEach((label,index) => {
+    const row = body.insertRow(); row.insertCell().textContent = label;
+    visible.forEach(dataset => { row.insertCell().textContent = unit === '%' ? diagnosticRate(dataset.data[index]) : diagnosticCurrency(dataset.data[index]); });
+  });
+}
+
 function polishSalesGrowthChart(id, config) {
   if (id!=='growthChart' && id!=='marginChart') return;
   const AXIS='#1E293B', GRID='#E2E8F0', INCREASE='#2F6DB5', DECREASE='#B4462F', MARGIN='#3B6EA8';
-  const narrow=window.innerWidth<600;
+  const narrow=(document.getElementById(id)?.parentElement?.clientWidth || window.innerWidth)<600;
   config.options.plugins.legend=id==='growthChart'
     ? {display:true,position:'top',align:'start',onClick:()=>{},labels:{color:AXIS,usePointStyle:true,pointStyle:'rect',boxWidth:10,boxHeight:10,padding:14,font:{size:12},
-        generateLabels:()=>[{text:'Increase',fillStyle:INCREASE,strokeStyle:INCREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS},{text:'Decrease',fillStyle:DECREASE,strokeStyle:DECREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS}]}}
+        generateLabels:()=>[{text:'Higher sales',fillStyle:INCREASE,strokeStyle:INCREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS},{text:'Lower sales',fillStyle:DECREASE,strokeStyle:DECREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS}]}}
     : {display:false};
   config.data.datasets.forEach(dataset=>{
     dataset.maxBarThickness=44;dataset.borderRadius=3;dataset.borderWidth=0;
     dataset.backgroundColor=id==='marginChart'?MARGIN:dataset.data.map(value=>value<0?DECREASE:INCREASE);
+    if (id === 'marginChart') Object.assign(dataset, {type:'line',borderColor:MARGIN,borderWidth:2.5,pointRadius:dataset.data.length>24?2.5:4,pointHoverRadius:5,tension:0,fill:false,spanGaps:false});
   });
-  config.plugins=[...(config.plugins||[]).filter(plugin=>plugin?.id!=='salesPartialYear'),salesPartialYearPlugin];
+  if (id === 'marginChart') config.type = 'line';
+  config.plugins=[...(config.plugins||[]).filter(plugin=>plugin?.id!=='salesPartialYear'),...(id==='growthChart'?[salesPartialYearPlugin]:[])];
   const scales=config.options.scales, labels=config.data.labels||[];
-  const step=Math.max(1,Math.ceil(labels.length/(narrow?5:12)));
   const xTitle=descriptiveUsesYearlyGrain()?'Year':descriptiveUsesDailyGrain()?'Day':'Month';
   // Keep every partial-year label (e.g. "2026 YTD") and thin the rest evenly on narrow screens.
   scales.x={...scales.x,border:{display:true,color:AXIS,width:1.25},grid:{display:false,drawTicks:true,tickColor:AXIS,tickLength:5},
     title:{display:true,text:xTitle,color:AXIS,font:{size:12,weight:600}},
     ticks:{...scales.x?.ticks,color:AXIS,maxRotation:0,minRotation:0,autoSkip:false,
-      callback:(value,index)=>index===labels.length-1||/YTD/.test(String(labels[index]))||(index%step===0&&labels.length-1-index>=step)?labels[index]:null}};
+      callback:function(value,index){
+        const step=Math.max(1,Math.ceil(labels.length/(this.chart.width<600?5:12)));
+        return index===labels.length-1||/YTD/.test(String(labels[index]))||(index%step===0&&labels.length-1-index>=step)?labels[index]:null;
+      }}};
   const axis=id==='growthChart'?'growth':'y';
   const percent=value=>Number(value).toLocaleString('en-PH',{maximumFractionDigits:1})+'%';
   scales[axis]={...scales[axis],border:{display:true,color:AXIS,width:1.25},
@@ -150,7 +180,7 @@ function installSalesMeasureControls() {
   if (trendCard && !document.getElementById('salesTrendReading')) {
     const reading = document.createElement('p'); reading.id = 'salesTrendReading';
     reading.className = 'analytical-finding'; reading.setAttribute('aria-live','polite');
-    trendCard.querySelector('.chart-wrap')?.after(reading);
+    trendCard.querySelector('.chart-wrap')?.before(reading);
   }
   const marginCard = document.getElementById('marginChart')?.closest('.chart-card');
   if (marginCard && !document.getElementById('salesMarginDetails')) {
@@ -163,6 +193,10 @@ function installSalesMeasureControls() {
   if(growthCard) {
     growthCard.setAttribute('data-sales-growth-chart','');
     growthCard.querySelector('.chart-badge')?.remove();
+    if (!document.getElementById('salesGrowthFinding')) {
+      const finding = document.createElement('p'); finding.id = 'salesGrowthFinding'; finding.className = 'analytical-finding'; finding.setAttribute('aria-live','polite');
+      growthCard.querySelector('.chart-wrap')?.before(finding);
+    }
     if (!document.getElementById('salesGrowthCoverage')) {
       const coverage = document.createElement('p'); coverage.id = 'salesGrowthCoverage'; coverage.className = 'chart-subtitle'; coverage.hidden = true;
       growthCard.querySelector('.chart-wrap')?.after(coverage);
@@ -175,6 +209,10 @@ function installSalesMeasureControls() {
     }
   }
   if(marginCard) {
+    if (!document.getElementById('salesMarginFinding')) {
+      const finding = document.createElement('p'); finding.id = 'salesMarginFinding'; finding.className = 'analytical-finding'; finding.setAttribute('aria-live','polite');
+      marginCard.querySelector('.chart-wrap')?.before(finding);
+    }
     const grid=marginCard.closest('.chart-grid-2');
     if(grid && growthCard && growthCard.parentElement===grid.parentElement)grid.before(growthCard);
     marginCard.querySelector('.chart-badge')?.remove();
@@ -205,7 +243,7 @@ function salesTrendReading(rows, metric) {
   const label = metric === 'income' ? 'gross profit' : 'sales';
   if (observed.length < 2) return 'At least two recorded points are needed to describe the direction of ' + label + '.';
   const first = observed[0], last = observed[observed.length - 1], delta = Number(last[metric]) - Number(first[metric]);
-  if (descriptiveYearNeedsCoverageNote(first.period) || descriptiveYearNeedsCoverageNote(last.period)) return 'Recorded ' + label + ' totals: ' + descriptivePointLabel(first.period) + ' ' + diagnosticCurrency(first[metric]) + '; ' + descriptivePointLabel(last.period) + ' ' + diagnosticCurrency(last[metric]) + '. Totals use client-provided records; compare years using matched recorded months.';
+  if (descriptiveYearNeedsCoverageNote(first.period) || descriptiveYearNeedsCoverageNote(last.period)) return 'Yearly ' + label + ' includes partial coverage. Use Growth to compare matching recorded months.';
   return 'From ' + descriptivePointLabel(first.period) + ' to ' + descriptivePointLabel(last.period) + ', recorded ' + label
     + (delta === 0 ? ' stayed at ' + diagnosticCurrency(first[metric]) : (delta > 0 ? ' rose by ' : ' fell by ') + diagnosticCurrency(Math.abs(delta)))
     + '.';
@@ -217,7 +255,7 @@ function renderSalesMovement(opts) {
   let card = document.getElementById('salesMovementCard');
   if (!card) {
     card = document.createElement('section'); card.id = 'salesMovementCard'; card.className = 'chart-card';
-    card.innerHTML = '<div class="chart-header"><div><h2 class="chart-title">Month-to-month net sales change</h2><p class="chart-subtitle" id="salesMovementCaption"></p></div></div><div class="chart-wrap descriptive-movement-wrap"><canvas id="salesMovementChart" role="img" aria-label="Net sales change between adjacent observed full calendar months"></canvas></div><details class="chart-method"><summary>Calculation and exact values</summary><p>Current month minus the preceding calendar month, in pesos. Both months must be observed within the selection. Estimates, missing months, current incomplete months and partial custom boundary months are excluded. This monthly view is independent of display grain and YoY matching. Percent change requires a positive preceding-month total; it is shown in the table and tooltip.</p><div class="table-responsive-wrap"><table id="salesMovementTable" class="product-table"></table></div></details>';
+    card.innerHTML = '<div class="chart-header"><div><h2 class="chart-title">Monthly sales change</h2><p class="chart-subtitle" id="salesMovementCaption"></p></div></div><p id="salesMovementFinding" class="analytical-finding"></p><div class="chart-wrap descriptive-movement-wrap"><canvas id="salesMovementChart" role="img" aria-label="Net sales change between adjacent observed full calendar months"></canvas></div><details class="chart-method"><summary>Calculation and exact values</summary><p>Current month minus the preceding calendar month, in pesos. Both months must be observed within the selection. Estimates, missing months, current incomplete months and partial custom boundary months are excluded. This monthly view is independent of display grain and YoY matching. Percent change requires a positive preceding-month total; it is shown in the table and tooltip.</p><div class="table-responsive-wrap"><table id="salesMovementTable" class="product-table"></table></div></details>';
     const trend = document.getElementById('revenueDetailChart');
     const comparison = trend?.closest('.sales-feature-pair') ?? trend?.closest('.chart-card');
     if (comparison) comparison.insertAdjacentElement('afterend', card); else host.append(card);
@@ -235,6 +273,10 @@ function renderSalesMovement(opts) {
   }
   const rows = diagnosticMonthlyMovement(source, periods);
   const matches = rows.filter(row => row.delta !== null);
+  const largestMovement = matches.reduce((largest,row) => !largest || Math.abs(row.delta) > Math.abs(largest.delta) ? row : largest, null);
+  document.getElementById('salesMovementFinding').textContent = largestMovement
+    ? 'Largest monthly change: ' + diagnosticCurrency(largestMovement.delta) + ' in ' + descriptivePointLabel(largestMovement.period) + '.'
+    : 'No adjacent recorded full months are available to compare.';
   document.getElementById('salesMovementCaption').textContent = matches.length
     ? matches.length + ' adjacent observed month pairs. Blue = increase; red = decrease.'
     : 'No adjacent observed full-month pairs in this selection. Missing months remain unavailable.';
@@ -377,6 +419,53 @@ function diagnosticRate(value) {
   return value == null ? 'Unavailable' : value.toFixed(1) + '%';
 }
 
+function diagnosticCompactCurrency(value) {
+  if (value == null) return 'Unavailable';
+  const amount = Math.abs(value), sign = value < 0 ? '−' : '';
+  return amount >= 1e9 ? sign + '₱' + (amount / 1e9).toFixed(2) + 'B'
+    : amount >= 1e6 ? sign + '₱' + (amount / 1e6).toFixed(2) + 'M' : formatCurrency(value);
+}
+
+function diagnosticPeriodRange(periods) {
+  const first = periods[0], last = periods[periods.length - 1];
+  if (!first || !last) return '';
+  const label = period => {
+    const parts = new Intl.DateTimeFormat('en-PH', {month:'short',year:'numeric',...(period.length === 10 ? {day:'numeric'} : {}),timeZone:'UTC'})
+      .formatToParts(new Date(period + (period.length === 7 ? '-01' : '') + 'T00:00:00Z'));
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return (values.day ? values.day + ' ' : '') + values.month + ' ' + values.year;
+  };
+  return first === last ? label(first) : label(first) + '–' + label(last);
+}
+
+function diagnosticSelectedPeriodLabel() {
+  const scope = getDiagnosticScope();
+  if (!scope) return 'Selected period';
+  const lastDay = new Date(Date.UTC(Number(scope.end_date.slice(0,4)),Number(scope.end_date.slice(5,7)),0)).getUTCDate();
+  const fullMonths = scope.start_date.endsWith('-01') && Number(scope.end_date.slice(8,10)) === lastDay;
+  return diagnosticPeriodRange([fullMonths ? scope.start_date.slice(0,7) : scope.start_date, fullMonths ? scope.end_date.slice(0,7) : scope.end_date]);
+}
+
+function diagnosticMatchedScope(row, daily) {
+  if (!row) return 'No matching recorded periods in this selection.';
+  const periods = row.matchedPeriods || [row.period];
+  return diagnosticPeriodRange(periods) + ' vs ' + diagnosticPeriodRange(periods.map(descriptivePreviousPeriod)) + ' · ' + periods.length + ' matched ' + (daily ? 'day' : 'month') + (periods.length === 1 ? '' : 's') + (descriptivePeriod === 'custom' ? ' · Selected dates only' : '');
+}
+
+function renderSalesMetricContext(revenue, profit) {
+  const scope = diagnosticSelectedPeriodLabel();
+  for (const [id, value, meaning] of [['salesNetRevenue',revenue,'Selected-period total'],['salesGrossProfit',profit,'Before operating expenses']]) {
+    const node = document.getElementById(id);
+    if (!node) continue;
+    node.textContent = diagnosticCompactCurrency(value);
+    node.title = diagnosticCurrency(value);
+    const context = node.closest('.kpi-card')?.querySelector('.kpi-sub');
+    if (context) context.textContent = scope + ' · ' + meaning;
+  }
+  const marginContext = document.getElementById('salesGrossMargin')?.closest('.kpi-card')?.querySelector('.kpi-sub');
+  if (marginContext) marginContext.textContent = scope + ' · Gross profit ÷ net sales from the same margin-eligible records';
+}
+
 function diagnosticAxis(values, title, position, grid) {
   const finite = values.filter(value => value != null && Number.isFinite(value));
   const low = Math.min(0, ...finite), high = Math.max(0, ...finite);
@@ -411,7 +500,7 @@ function renderSalesDiagnostics(opts) {
   if (salesTitle) salesTitle.textContent = grainLabel + ' ' + trendLabel;
   const marginCard = document.getElementById('marginChart')?.closest('.chart-card');
   const marginTitle = marginCard?.querySelector('.chart-title');
-  if (marginTitle) marginTitle.textContent = grainLabel + ' Gross Margin %';
+  if (marginTitle) marginTitle.textContent = 'What is left after product costs?';
 
   const definitions = document.querySelector('[data-metric-definitions]');
   const marginDefinition = definitions && [...definitions.querySelectorAll('p')].find(p => p.textContent.startsWith('Gross margin %'));
@@ -420,7 +509,9 @@ function renderSalesDiagnostics(opts) {
   const priorDisplayRows = getDescriptivePriorDisplayRows();
   const yearly = descriptiveUsesYearlyGrain();
   window.dispatchEvent(new CustomEvent('medshield:sales-monthly', { detail: {
-    active: !yearly && !daily, interval: 'monthly',
+    active: !daily, interval: yearly ? 'yearly' : 'monthly',
+    scopeLabel: diagnosticSelectedPeriodLabel(),
+    years: yearly ? descriptivePerformanceMonths(selectedRows, []) : undefined,
     months: !yearly && !daily ? descriptivePerformanceMonths(selectedRows, priorDisplayRows) : []
   } }));
   const priorPeriod = descriptivePreviousPeriod;
@@ -469,9 +560,8 @@ function renderSalesDiagnostics(opts) {
     + (trendMeasure === 'both' ? ' Sales and gross profit share one peso scale.' : '')
     + (daily ? ' Daily views show sales only; dated gross-profit evidence is unavailable.' : '');
   const trendReading = document.getElementById('salesTrendReading');
-  if (trendReading) trendReading.textContent = trendMeasure === 'both'
-    ? salesTrendReading(selectedRows,'revenue') + ' ' + salesTrendReading(selectedRows,'income')
-    : salesTrendReading(selectedRows, trendMeasure === 'profit' ? 'income' : 'revenue');
+  if (trendReading) trendReading.textContent = salesTrendReading(selectedRows, trendMeasure === 'profit' ? 'income' : 'revenue');
+  renderSalesValueTable(document.getElementById('revenueDetailChart')?.closest('.chart-card'), 'salesTrendValues', detailLabels, detailDatasets, '₱');
 
   const subtitle = document.getElementById('salesComparisonSubtitle');
   if (subtitle) subtitle.textContent = dailyUnavailable
@@ -543,10 +633,10 @@ function renderSalesDiagnostics(opts) {
   const rows = selectedRows.map((row, index) => {
     const previousPeriod = priorPeriod(String(row.period));
     if (yearly) {
-      const { current, previous, matchedMonths } = descriptiveYearComparison(row.period);
+      const { current, previous, matchedMonths, matchedPeriods } = descriptiveYearComparison(row.period);
       const delta = matchedMonths ? current - previous : null;
       return { label: salesGrowthPointLabel(row.period) + ' · ' + matchedMonths + '/12 months matched', period: String(row.period), previousPeriod,
-        current: matchedMonths ? current : null, previous: matchedMonths ? previous : null,
+        current: matchedMonths ? current : null, previous: matchedMonths ? previous : null, matchedPeriods,
         delta, rate: delta != null && previous > 0 ? delta / previous * 100 : null };
     }
     const previous = priorDisplayRows[index];
@@ -561,12 +651,22 @@ function renderSalesDiagnostics(opts) {
   });
   const matched = rows.filter(row => row.current !== null && row.previous !== null);
   const latestMatch = matched.at(-1);
+  salesGrowthLatestComparison = latestMatch ? {...latestMatch, scopeLabel:diagnosticMatchedScope(latestMatch, daily)} : null;
   const latestChange = latestMatch && Number.isFinite(latestMatch.delta) ? latestMatch.delta : null;
   document.querySelectorAll('[data-sales-matched-value]').forEach(node => {
-    node.textContent = latestChange !== null && latestChange > 0 ? '+' + diagnosticCurrency(latestChange) : diagnosticCurrency(latestChange);
+    const compact = node.closest('.sales-trend-comparison');
+    const amount = compact ? diagnosticCompactCurrency(latestChange) : diagnosticCurrency(latestChange);
+    node.textContent = latestChange !== null && latestChange > 0 ? '+' + amount : amount;
+    node.title = diagnosticCurrency(latestChange);
+    if (compact) compact.dataset.direction = latestChange === null ? 'unavailable' : latestChange < 0 ? 'negative' : 'positive';
+  });
+  document.querySelectorAll('[data-sales-matched-rate]').forEach(node => {
+    node.textContent = latestMatch?.rate != null ? (latestMatch.rate > 0 ? '+' : '') + diagnosticRate(latestMatch.rate) : 'Growth rate unavailable';
   });
   document.querySelectorAll('[data-sales-matched-scope]').forEach(node => {
-    node.textContent = latestMatch
+    node.textContent = latestMatch && node.closest('.sales-trend-comparison')
+      ? diagnosticMatchedScope(latestMatch, daily)
+      : latestMatch
       ? latestMatch.label + ' vs ' + latestMatch.previousPeriod + '. Uses the same recorded periods.'
       : 'No matching recorded periods in this selection.';
   });
@@ -580,11 +680,16 @@ function renderSalesDiagnostics(opts) {
     : 'No same-period prior-year observations are available for ' + descriptivePeriodLabel() + '.';
   if (summary && yearly) summary.textContent = descriptivePeriodLabel() + ': Annual comparisons include only months observed in both years. Each year uses its preceding year. ' + matched.length + '/' + rows.length + ' yearly comparisons available. The table states the matched coverage; comparisons are not summed into an all-history growth rate.';
   const growthValues = rows.map(row => row.delta);
+  const latestComparison = matched.at(-1);
+  const growthFinding = document.getElementById('salesGrowthFinding');
+  if (growthFinding) growthFinding.textContent = latestComparison
+    ? salesGrowthPointLabel(latestComparison.period) + ': sales ' + (latestComparison.delta === 0 ? 'were unchanged' : (latestComparison.delta > 0 ? 'rose by ' : 'fell by ') + diagnosticCurrency(Math.abs(latestComparison.delta))) + ' against matching prior-year records.'
+    : 'No matching prior-year records are available for this selection.';
   const growthCard = document.getElementById('growthChart')?.closest('.chart-card');
   const growthTitle = growthCard?.querySelector('.chart-title');
-  if (growthTitle) growthTitle.textContent = 'Year-over-year sales change';
+  if (growthTitle) growthTitle.textContent = 'Are sales growing?';
   const growthCaption = growthCard?.querySelector('.chart-subtitle');
-  if (growthCaption) growthCaption.textContent = 'Matched calendar periods · '+growthValues.filter(value=>value!=null && Number.isFinite(value)).length+'/'+rows.length+' comparisons available';
+  if (growthCaption) growthCaption.textContent = 'Change from the same recorded '+(daily?'days':'months')+' last year · '+growthValues.filter(value=>value!=null && Number.isFinite(value)).length+'/'+rows.length+' comparisons available';
   const coverage = document.getElementById('salesGrowthCoverage');
   if (coverage) {
     const period = rows.at(-1)?.period, end = salesGrowthYearToDateEnd(period);

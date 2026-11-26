@@ -17,6 +17,7 @@ export function installSalesOutputSections(root: Element) {
       ['so1', 'Territory baseline', 'Monthly recorded sales, matched-year territory comparisons and conditional daily sensitivity. All buyer groups; this tab has its own territory and year controls.'],
     ]
     const activate = (name: string, focus = false) => {
+      page.dataset.salesOutput = name
       const scope = container!.querySelector<HTMLElement>('#salesOutputScope')!
       scope.hidden = true
       page.dataset.salesView = name
@@ -98,6 +99,9 @@ export function installSalesOutputSections(root: Element) {
     insight.className = 'chart-card sales-feature-insight'
     insight.innerHTML = '<h3>' + heading + '</h3><p class="sales-feature-value" data-sales-matched-value>Unavailable</p><p data-sales-matched-scope></p>'
     if (name === 'trend') {
+      const rate = document.createElement('p')
+      rate.dataset.salesMatchedRate = ''
+      insight.querySelector('[data-sales-matched-value]')!.after(rate)
       const button = document.createElement('button')
       button.className = 'btn btn-secondary'
       button.type = 'button'

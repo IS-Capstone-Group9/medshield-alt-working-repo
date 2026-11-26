@@ -8,9 +8,9 @@ const VIEWS = [
 type ProductView = typeof VIEWS[number]['key']
 const LOADED = ['#caCatalogContext', '#caAreaProductsContext', '#productIngredientDetails', '#productIngredientResearchDetails', '#productPatternsDetails']
 const KPIS = [
-  { source: 'Recorded net sales', label: 'Net sales', note: 'After recorded adjustments' },
-  { source: 'Margin on matching revenue', label: 'Gross margin', note: 'Gross profit as a share of sales with recorded costs' },
-  { source: 'Margin record coverage', label: 'Sales with cost records', note: 'How much of net sales can support a margin calculation' },
+  { source: 'Recorded net sales', label: 'Net sales', note: 'Recorded sales after adjustments' },
+  { source: 'Margin on matching revenue', label: 'Gross margin', note: 'Share left after product costs, before other expenses. Uses sales with recorded costs.' },
+  { source: 'Margin record coverage', label: 'Records with costs', note: 'Share of sales records with matching sales and cost figures' },
   { source: '', label: 'Recorded product names', note: 'Different recorded names may refer to the same item' },
 ]
 
@@ -100,6 +100,8 @@ ${P} #ppReviewList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));ga
 ${P} #ppReviewList li{min-width:0;padding-top:12px;border-top:1px solid #cbd2d9}
 ${P} #ppReviewList summary{cursor:pointer;font-size:14px;font-weight:600;overflow-wrap:anywhere}
 ${P} #ppReviewList details p{font-size:13px;color:#486278;line-height:1.5}
+${P} #ppReviewList strong{font-size:14px;overflow-wrap:anywhere}
+${P} #productGroupHelp{margin:12px 0;max-width:65ch}
 ${P} .pp-link{align-self:start;min-height:44px;margin-top:16px;padding:8px 14px;border:1px solid #cbd2d9;border-radius:6px;background:#fff;color:#1e3a5f;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 ${P} #productCommercialDetails{border:0;background:transparent;padding:0}
 ${P} #productCommercialDetails>summary{display:none}
@@ -252,7 +254,7 @@ export function installProductPageLayout(root: HTMLElement) {
   const kpiValues = KPIS.map(k => { const item = document.createElement('div'); item.className = 'pp-kpi'; item.innerHTML = `<dt>${k.label}</dt><dd aria-live="polite">Loading…</dd><dd class="pp-note">${k.note}</dd>`; kpis.append(item); return item.querySelector('dd')! })
   overview.append(kpis)
   const review = document.createElement('section'); review.id = 'ppReview'; review.className = 'pp-card'; review.setAttribute('aria-labelledby', 'ppReviewTitle')
-  review.innerHTML = '<h3 id="ppReviewTitle">Products to review</h3><p class="pp-note">Open a product name to see what needs checking. Use View sales evidence for the full review.</p><ol id="ppReviewList" aria-label="Products to review"></ol>'
+  review.innerHTML = '<h3 id="ppReviewTitle">Products to review</h3><p class="pp-note">Each item shows what to check next. Open View sales evidence to check its figures.</p><ol id="ppReviewList" aria-label="Products to review"></ol>'
   const reviewButton = document.createElement('button'); reviewButton.type = 'button'; reviewButton.className = 'pp-link'; reviewButton.textContent = 'View sales evidence'; reviewButton.setAttribute('aria-controls', 'productCommercialDetails'); reviewButton.setAttribute('aria-expanded', 'false'); review.append(reviewButton)
   reviewButton.addEventListener('click', () => {
     const details = page.querySelector<HTMLDetailsElement>('#productCommercialDetails'); if (!details) return
@@ -260,12 +262,23 @@ export function installProductPageLayout(root: HTMLElement) {
   })
   overview.append(review)
   const guide = document.createElement('details'); guide.id = 'productReadingGuide'; guide.className = 'pp-help'
-  guide.innerHTML = '<summary>What these figures mean</summary><dl><div><dt>Net sales</dt><dd>Recorded sales after financial adjustments.</dd></div><div><dt>Gross margin</dt><dd>The share of sales left as gross profit where matching costs are recorded. It is not net profit. Example: 20% means ₱20 gross profit for every ₱100 of those sales.</dd></div><div><dt>Sales with cost records</dt><dd>The percentage of net sales with matching cost data. Missing cost data limits the margin calculation.</dd></div><div><dt>Recorded product names</dt><dd>Names found in sales records. Multiple names may refer to the same product.</dd></div><div><dt>Sales groups A, B and C</dt><dd>Groups based on each product’s share of sales before adjustments. A contributes the most. These groups do not set buying priority.</dd></div><div><dt>Short amounts</dt><dd>K means thousand and M means million. Example: ₱1.5M means ₱1,500,000.</dd></div><div><dt>Candidate results</dt><dd>Results that still need review before being relied on for decisions.</dd></div></dl>'
+  guide.innerHTML = '<summary>What these figures mean</summary><dl><div><dt>Net sales</dt><dd>Recorded sales after financial adjustments. Rankings and sales groups use sales before negative adjustments, so their amounts can differ from net sales.</dd></div><div><dt>Gross margin</dt><dd>The share left after product costs, using sales with matching costs. It is not net profit. Example: 20% means ₱20 left from each ₱100 of those sales, before other expenses.</dd></div><div><dt>Records with costs</dt><dd>Out of all selected sales records, the percentage with matching sales and cost figures. Example: 60% means 60 of every 100 records support the margin calculation.</dd></div><div><dt>Recorded product names</dt><dd>Names found in sales records. Multiple names may refer to the same product.</dd></div><div><dt>Sales groups A, B and C</dt><dd>Groups based on each product’s share of sales before adjustments. A contributes the most. These groups do not set buying priority.</dd></div><div><dt>Short amounts</dt><dd>K means thousand and M means million. Example: ₱1.5M means ₱1,500,000.</dd></div><div><dt>Candidate results</dt><dd>Results that still need review before being relied on for decisions. A product family groups related names; proposed links between names still need review.</dd></div></dl>'
   overview.append(guide)
+  const groupHelp = document.createElement('p'); groupHelp.id = 'productGroupHelp'; groupHelp.className = 'pp-note'
+  groupHelp.textContent = 'Top bar: share of sales value. Bottom bar: share of recorded product names. A, B and C group products by sales contribution.'
+  cleanups.push(() => groupHelp.remove())
   const planning = document.createElement('section'); planning.id = 'ppPlanning'; planning.className = 'pp-card'; planning.setAttribute('aria-labelledby', 'ppPlanningTitle')
   planning.innerHTML = '<h3 id="ppPlanningTitle">Findings from past sales</h3><p class="pp-note">Studies may cover different dates. Open Study details and evidence for their full results and limits.</p><ul id="ppPlanningList"></ul><p class="pp-note">Before ordering, check current stock, supplier lead times and expiry dates.</p>'
   const studyEvidence = document.createElement('details'); studyEvidence.id = 'ppStudyEvidence'; studyEvidence.innerHTML = '<summary>Study details and evidence</summary>'
   studies.append(planning, studyEvidence)
+  const studyFocus = new Map<HTMLElement, string | null>()
+  const openStudy = (selector: string) => {
+    const target = page.querySelector<HTMLElement>(selector); if (!target) return
+    for (let parent = target.parentElement; parent && parent !== page; parent = parent.parentElement) if (parent instanceof HTMLDetailsElement) parent.open = true
+    if (!studyFocus.has(target)) studyFocus.set(target, target.getAttribute('tabindex'))
+    target.tabIndex = -1; target.focus(); target.scrollIntoView({block: 'start', behavior: 'smooth'})
+  }
+  cleanups.push(() => studyFocus.forEach((previous, target) => { if (previous === null) target.removeAttribute('tabindex'); else target.setAttribute('tabindex', previous) }))
   const opened = new Map<HTMLDetailsElement, boolean>()
   const keepOpen = (details: HTMLDetailsElement) => { if (!opened.has(details)) opened.set(details, details.open); details.removeAttribute('name'); details.open = true }
 
@@ -285,11 +298,13 @@ export function installProductPageLayout(root: HTMLElement) {
     for (const selector of LOADED) { const details = page.querySelector<HTMLDetailsElement>(selector); if (details && (!details.open || details.hasAttribute('name'))) keepOpen(details) }
     const lookup = page.querySelector<HTMLDetailsElement>('#productLookupDetails'); if (lookup && !lookup.open) keepOpen(lookup)
     move('#productAnalyticalLayout', overview)
+    const groupChart = page.querySelector('#productAbcShareCard .pp-share-chart')
+    if (groupChart && groupHelp.nextElementSibling !== groupChart) groupChart.before(groupHelp)
     if (review.previousElementSibling?.id !== 'productAnalyticalLayout') overview.append(review)
     move('#productCommercialDetails', overview)
     move('#productLookupDetails', explorer); move('#productIngredientDetails', explorer); move('#caCatalogContext', explorer); move('#caAreaProductsContext', explorer); move('#productConcentrationDetails', explorer)
     move('#productIngredientResearchDetails', studyEvidence); move('#productPatternsDetails', studyEvidence); move('#productResearchDetails', studies)
-    order(overview, [overview.querySelector('.pp-intro'), kpis, page.querySelector('#productAnalyticalLayout'), review, page.querySelector('#productCommercialDetails'), guide])
+    order(overview, [overview.querySelector('.pp-intro'), kpis, guide, page.querySelector('#productAnalyticalLayout'), review, page.querySelector('#productCommercialDetails')])
     order(explorer, [explorer.querySelector('.pp-intro'), ...['#productLookupDetails', '#productIngredientDetails', '#caCatalogContext', '#caAreaProductsContext', '#productConcentrationDetails'].map(selector => page.querySelector<HTMLElement>(selector))])
     order(studies, [studies.querySelector('.pp-intro'), planning, studyEvidence, page.querySelector('#productResearchDetails')])
     for (const [selector, label] of [['#productConcentrationDetails > summary', 'More about sales groups'], ['#productResearchDetails > summary', 'How sales grouping was tested'], ['#caCatalog > h2', 'Product catalog'], ['#caAreaProducts > h2', 'Products by recorded group'], ['#productLookupDetails .chart-title', 'Product sales records']]) {
@@ -313,7 +328,7 @@ export function installProductPageLayout(root: HTMLElement) {
       kpiValues[i].title = original
       kpiValues[i].classList.toggle('pp-na', !/[\d₱]/.test(value))
       const note = kpiValues[i].parentElement?.querySelector('.pp-note')
-      const explanation = unavailable(value) && (i === 1 || i === 2) ? 'Not enough matching sales and cost data.' : k.note
+      const explanation = unavailable(value) && i === 1 ? 'A margin needs matching sales and cost figures.' : unavailable(value) && i === 2 ? 'We do not have enough detail to count records with costs.' : k.note
       if (note && note.textContent !== explanation) note.textContent = explanation
     })
     const items = [...page.querySelectorAll<HTMLElement>('#productCommercialActions li > strong')].slice(0, 3).map(s => { const [name, ...reason] = (s.textContent ?? '').split(' — '); return { name: name.trim(), reason: reason.join(' — ').trim() } })
@@ -321,16 +336,24 @@ export function installProductPageLayout(root: HTMLElement) {
     if (list.getAttribute('data-key') !== listKey) {
       list.setAttribute('data-key', listKey)
       list.replaceChildren(...(items.length ? items.map(item => {
-        const li = document.createElement('li'), details = document.createElement('details'), title = document.createElement('summary'), reason = document.createElement('p')
-        title.textContent = item.name; reason.textContent = item.reason || 'Review the sales evidence'; details.append(title, reason); li.append(details); return li
+        const li = document.createElement('li'), title = document.createElement('strong'), reason = document.createElement('p')
+        title.textContent = item.name; reason.className = 'pp-note'; reason.textContent = item.reason || 'Review the sales evidence'; li.append(title, reason); return li
       }) : [Object.assign(document.createElement('li'), { textContent: reviewStatus ? 'Review queue unavailable.' : 'Loading review queue…' })]))
     }
-    const study = (label: string, panel: string, valueSel: string, labelSel: string, tag = '') => {
-      const el = page.querySelector(panel), value = el ? text(el, valueSel) : '', status = el ? text(el, '[role="status"], [id$="Status"]') : ''
+    const study = (label: string, panel: string, valueSel: string, metric: string, help: string, tag = '') => {
+      const el = page.querySelector(panel), valueNode = el?.querySelector(valueSel)
+      // Supporting <small> text is context, not part of the headline percentage.
+      const value = valueNode ? [...valueNode.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join(' ').trim() : ''
+      const status = el ? text(el, '[role="status"], [id$="Status"]') : ''
       const missing = unavailable(value) ? (/loading/i.test(status) || !el ? 'Loading…' : 'Unavailable') : ''
-      return { label, tag, isFamily: panel === '#familyAbc', metric: el ? text(el, labelSel) : '', value: missing || value, note: unavailable(value) ? status || 'Not loaded yet' : text(el!, '.analytical-finding') }
+      return { label, panel, tag, isFamily: panel === '#familyAbc', metric, value: missing || value, note: help }
     }
-    const results = [study('Ingredient sales patterns', '#ingredientSegments', '.seg-metrics dd', '.seg-metrics dt'), study('Related product groups', '#familyAbc', '#familyAbcFinding', 'h2', 'Candidate mapping'), study('Do new products keep selling?', '#dxSurvival', '#dxSurvY2', '#dxSurvival dl dt'), study('Sales patterns by product group', '#dpProfile', 'dl dd', 'dl dt')]
+    const results = [
+      study('Do big orders dominate sales?', '#ingredientSegments', '#segReadiness', 'Share of medicine sales', 'Ingredients led by large orders can make monthly sales uneven. Review the full study before choosing a stock buffer.'),
+      study('Which products belong together?', '#familyAbc', '#familyAbcFinding', '', 'Uses proposed links between product names. Check the links before treating them as one product family.', 'Product links need review'),
+      study('Do new groups keep selling?', '#dxSurvival', '#dxSurvY2', 'Sold in year two', 'Share of newly recorded product families still selling in year two. First recorded does not mean a product launch.'),
+      study('How do product groups sell?', '#dpProfile', '#dpClassLarge', 'Sales from big-order groups', 'Describes groups whose sales were led by large orders. These past patterns are not reliable stock rules.'),
+    ]
     const pl = planning.querySelector('#ppPlanningList')!, plKey = JSON.stringify(results)
     if (pl.getAttribute('data-key') !== plKey) {
       pl.setAttribute('data-key', plKey)
@@ -338,9 +361,13 @@ export function installProductPageLayout(root: HTMLElement) {
         const li = document.createElement('li'); li.innerHTML = '<span class="pp-label"></span><span class="pp-metric"></span><strong class="pp-value"></strong><span class="pp-note-text"></span>'
         li.querySelector('.pp-label')!.textContent = r.label
         li.querySelector('.pp-metric')!.textContent = /^(Unavailable|Loading…)$/.test(r.value) || r.isFamily ? '' : r.metric
-        li.querySelector('.pp-value')!.textContent = r.isFamily && !/^(Unavailable|Loading…)$/.test(r.value) ? 'See study details' : r.value
+        li.querySelector('.pp-value')!.textContent = r.isFamily && !/^(Unavailable|Loading…)$/.test(r.value) ? 'Suggested product groups' : r.value
         li.querySelector('.pp-note-text')!.textContent = r.value === 'Unavailable' ? 'We could not load this study. Refresh the page to try again.' : r.value === 'Loading…' ? 'Loading study results…' : r.note
         if (r.tag) { const tag = document.createElement('span'); tag.className = 'pp-tag'; tag.textContent = r.tag; li.append(tag) }
+        if (!/^(Unavailable|Loading…)$/.test(r.value)) {
+          const button = document.createElement('button'); button.type = 'button'; button.className = 'pp-link'; button.textContent = 'Read this study'; button.setAttribute('aria-controls', r.panel.slice(1)); button.setAttribute('aria-label', 'Read this study: ' + r.label)
+          button.addEventListener('click', () => openStudy(r.panel)); li.append(button)
+        }
         return li
       }))
     }

@@ -599,6 +599,7 @@ function descriptiveYearComparison(year, sector) {
     : dashboardRawMonthlyRows(sector);
   const prior = new Map(priorRows.map(row => [String(row.period), row]));
   let current = 0, previous = 0, currentIncome = 0, previousIncome = 0, matchedMonths = 0;
+  const matchedPeriods = [];
   let currentIncomeComplete = true, previousIncomeComplete = true;
   let currentMarginBasis=0, previousMarginBasis=0, currentBasisComplete=true, previousBasisComplete=true;
   const observed = row => row && !row.missing && row.evidence !== 'estimate'
@@ -607,6 +608,7 @@ function descriptiveYearComparison(year, sector) {
     const base = prior.get(descriptivePreviousPeriod(row.period));
     if (!observed(row) || !observed(base)) return;
     current += Number(row.revenue); previous += Number(base.revenue); matchedMonths++;
+    matchedPeriods.push(String(row.period));
     if (row.income == null || !Number.isFinite(Number(row.income))) currentIncomeComplete = false;
     else currentIncome += Number(row.income);
     if (base.income == null || !Number.isFinite(Number(base.income))) previousIncomeComplete = false;
@@ -614,7 +616,7 @@ function descriptiveYearComparison(year, sector) {
     if(row.margin_revenue_basis==null)currentBasisComplete=false;else currentMarginBasis+=Number(row.margin_revenue_basis);
     if(base.margin_revenue_basis==null)previousBasisComplete=false;else previousMarginBasis+=Number(base.margin_revenue_basis);
   });
-  return { current: matchedMonths ? current : null, previous: matchedMonths ? previous : null, matchedMonths,
+  return { current: matchedMonths ? current : null, previous: matchedMonths ? previous : null, matchedMonths, matchedPeriods,
     currentIncome: matchedMonths && currentIncomeComplete ? currentIncome : null,
     previousIncome: matchedMonths && previousIncomeComplete ? previousIncome : null,
     currentMarginBasis:matchedMonths&&currentBasisComplete?currentMarginBasis:null,
@@ -851,7 +853,7 @@ export function patchDescriptivePeriodFilters(script: string): string {
     : 'Observed sales only';
   const periodNote = document.querySelector('[data-sales-metric-period]');`,
     )
-    .replace("if (periodNote) periodNote.textContent = 'Selected years: ' + yearRowsForMode.map(row => row.year).join(', ') + (yearRowsForMode.some(row => row.missing) ? ' · Missing annual values excluded from totals' : '');", "if (periodNote) periodNote.textContent = 'Selected period: ' + descriptivePeriodLabel() + (descriptiveRows.length ? '' : ' · No observations available');")
+    .replace("if (periodNote) periodNote.textContent = 'Selected years: ' + yearRowsForMode.map(row => row.year).join(', ') + (yearRowsForMode.some(row => row.missing) ? ' · Missing annual values excluded from totals' : '');", "if (periodNote) periodNote.textContent = 'Selected period: ' + descriptivePeriodLabel() + (descriptiveRows.length ? '' : ' · No observations available');\n  renderSalesMetricContext(hasAnnualValues ? selectedRevenue : null, hasProfitValues ? selectedProfit : null);")
   if (!patched.includes(DESCRIPTIVE_SELECTED_METRICS)) throw new Error('Unable to patch descriptive KPI metrics.')
   patched = patched
     .replace(

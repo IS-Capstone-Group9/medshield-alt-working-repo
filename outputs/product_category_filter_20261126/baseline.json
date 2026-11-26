@@ -1,0 +1,12 @@
+{
+  "head": "a3e1b048d079fcd2334c8381bd9b22510c645002",
+  "files": {
+    "frontend/services/api/product-sales-workspace.ts": "dcb2583f305e6ede242f08d3c0dc88053944dd9c3ed0e2c7314256fd82ca1761",
+    "frontend/e2e/product-page-layout.spec.ts": "66769767f53874274772d4169cf6eeb97b85a566ceb271eb9fbbca77e2d5296a",
+    "docs/CURRENT_STATE.md": "976d6a44f63e743ee9f7ff0b6c52cf280f1634aedab46eb734841302e967141d",
+    "docs/TESTING.md": "c800b584080718b3f5c1dd07a0d833049cc1db9bac9bcc2a11b2ae3fbccb8f7a",
+    ".env": "4860e419d53aa7138b5e481b30007a5c752bc6aae80314b2ae834eb5064f3448",
+    "backend/.env": "20be8d7ed24204ac863c2df61765eb1ffabf76b928507c1676e4f8b6b2d18dc8",
+    "frontend/.env.local": "e23fab48087b4dfb168e626312b69b78cb8318efaaef2568f3a1849487fdd447"
+  }
+}

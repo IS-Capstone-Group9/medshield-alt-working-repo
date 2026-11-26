@@ -2,6 +2,8 @@ import {test,expect,type Page} from '@playwright/test'
 import {mountDashboardHarness} from './helpers/dashboard-harness'
 import {sumRegional} from '../services/api/regional-sales-model'
 import {areaFixture} from './helpers/area-review-fixture'
+import {readFile} from 'node:fs/promises'
+import {parseCsvRecords} from '../lib/utils/csv-parser'
 
 const classification={source:{total_php:1000,view:'fixture.area_v2',decision:'022'},years:[{year:2026,net_php:1000,quezon_pct:60,government_hospital_pct:30,unresolved_pct:10,provinces:{Quezon:600,Batangas:300,Unresolved:100},buyers:{government:300,private_accounts:700}}],provinces_all_years:[{province:'Quezon'},{province:'Batangas'},{province:'Unresolved'}],province_known_pct:90,notes:{basis:'Synthetic classification.',scope:'Interpreted province labels.'}}
 async function open(page:Page,width=1440){
@@ -11,6 +13,25 @@ async function open(page:Page,width=1440){
   await page.locator('[data-dashboard-page="territory"]').click()
   await expect(page.locator('#areaReviewBars li')).toHaveCount(9)
 }
+
+test('area CSV matches the selected region, observed year and source identity',async({page},info)=>{
+  await open(page)
+  await page.locator('#areaReviewYear').selectOption('2026')
+  await page.locator('#areaReviewRegion').selectOption('CALABARZON')
+  await expect(page.locator('#areaReviewBars li')).toHaveCount(5)
+  const pending=page.waitForEvent('download');await page.locator('#areaReviewExport').click()
+  const csvPath=info.outputPath('synthetic-area-2026-calabarzon.csv')
+  await(await pending).saveAs(csvPath)
+  const cells=parseCsvRecords(await readFile(csvPath,'utf8'))
+  const records=cells.slice(1).map(row=>Object.fromEntries(cells[0].map((name,index)=>[name,row[index]])))
+  expect(records.map(row=>row.raw_area).sort()).toEqual(['BATANGAS','CAVITE','LAGUNA','QUEZON','RIZAL'])
+  for(const row of records){
+    expect(row.year).toBe('2026');expect(row.region_filter).toBe('CALABARZON')
+    // Each synthetic area has exactly two recorded 2026 months, each worth ₱1.
+    expect(Number(row.net_sales_php)).toBe(2);expect(Number(row.records)).toBe(2)
+    expect(row.dataset_id).toBe('a'.repeat(64))
+  }
+})
 
 test('names are unchanged and the ranking is visible before details',async({page})=>{
   await open(page)

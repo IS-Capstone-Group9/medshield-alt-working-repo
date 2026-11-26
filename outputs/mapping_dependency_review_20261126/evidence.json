@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-11-26T00:14:13.821679+08:00",
+  "head": "a3e1b048d079fcd2334c8381bd9b22510c645002",
+  "scope": "Source and historical-evidence dependency review; no live warehouse or browser check",
+  "pre_existing_conflicted_paths": [
+    "docs/CURRENT_STATE.md",
+    "frontend/app/overrides.css",
+    "frontend/e2e/planning-workspace.spec.ts",
+    "frontend/e2e/product-page-layout.spec.ts",
+    "frontend/services/api/dashboard-enhancement-listeners.ts",
+    "frontend/services/api/delivery-area-panel.ts",
+    "frontend/services/api/planning-summary-panel.ts",
+    "frontend/services/api/sales-diagnostics-runtime.ts",
+    "frontend/services/api/sales-growth-layout.ts",
+    "frontend/services/api/stl-panel.ts"
+  ],
+  "dependencies": [
+    {
+      "output": "Recorded sales totals, paired gross margin, matched growth, company monthly seasonality",
+      "requires": "Recorded dates, eligible sales/cost fields and reporting scope",
+      "client_product_mapping_required": false,
+      "limit": "Not complete company revenue, medicine quantities or causal effects"
+    },
+    {
+      "output": "Product-label contribution/Pareto/ABC",
+      "requires": "Recorded product labels and eligible sales values",
+      "client_product_mapping_required": false,
+      "limit": "Ranks recorded names; aliases remain separate without verified equivalence"
+    },
+    {
+      "output": "Company receipt forecast and routine/large-order split",
+      "requires": "Document serial, month and recorded net sales",
+      "client_product_mapping_required": false,
+      "limit": "Document activity, not customer identities or medicine-unit demand; warehouse view availability is still required"
+    },
+    {
+      "output": "Family, ingredient, ATC/category analytics and family-based study findings",
+      "requires": "Specific versioned family/catalog crosswalk with evidence tier and coverage",
+      "client_product_mapping_required": "Some identities still unverified; existing research mappings may support bounded analysis",
+      "limit": "Candidate/public-source/label-derived grouping is not client-confirmed SKU identity"
+    },
+    {
+      "output": "Packs/pieces, operational SKU ordering and replenishment",
+      "requires": "Verified SKU/unit conversion, stock, supplier lead time and expiry inputs",
+      "client_product_mapping_required": true,
+      "limit": "Price-based estimates are approved for analysis only; decision 029 keeps SO4 in pesos"
+    },
+    {
+      "output": "Customer acquisition, retention or individual customer reorder claims",
+      "requires": "Stable customer identifier linked to sales/DR",
+      "client_product_mapping_required": true,
+      "limit": "Unavailable/confidential per decision 036; receipt number cannot substitute"
+    },
+    {
+      "output": "Disease cases/risk calendar versus catalog-specific medicine-need scenario",
+      "requires": "Province/provider mapping for cases; additional protocol/catalog mappings for medicine scenario",
+      "client_product_mapping_required": "Not for the case forecast; product matching needs supported identities",
+      "limit": "Case outlook is not MedShield sales or validated medicine procurement"
+    }
+  ],
+  "source_sha256": {
+    "docs/DECISIONS.md": "2e7338dfc932f15299af220530c8b34bfa11888b0dfca445e5e9f275d58a84c1",
+    "docs/ANALYTICS_EVIDENCE_MATRIX.md": "eb21cbdbd239eaaad67c73106fb1cd84af15f5ff1fb012b7536d581512d30473",
+    "docs/OBJECTIVE_EVALUATION_TABLE.md": "b4624ef67a4d6b70c37be9f53ea8b627a1ca498e29cd53ece016686a5ad4fcbf",
+    "backend/src/so1Financial.ts": "dfed7731d7d9af6c46955eb6f321c7b32ae3bf662feee8e2c2a13e43e2b984eb",
+    "backend/src/receiptForecast.ts": "c7b6cab46e190543f7ca785d51c93d3b7ae7aeb71e2a1fc3a81af2dbb5dea3a3",
+    "outputs/receipt_forecast_20261123/create_view.ts": "b14f9f382777bc9932817d7592c1de72806ce3afd9953f9d9b2ecca484d86484",
+    "backend/src/segmentReceiptForecast.ts": "030d35401714c1a6def5b2037dd8f8af1261b3188fde0a23e078e0276ad90519",
+    "backend/src/diseaseMedicineOutlook.ts": "ba77584b8e0a73603aa00e26fee30d0b44ace59dccf819bd64b001b69158e93b",
+    "outputs/unit_coverage_20261122/README.md": "27a6efc11af8512f26eb5bb1ebe12fc2615cbba29d908caa5e369b9ec9260c15",
+    "outputs/catalog_standardization_20261119/summary.json": "efedf5f6843ab6d755c9f1a6ae16988a5e1faae90a3d74e62b18394262e3b57b"
+  }
+}

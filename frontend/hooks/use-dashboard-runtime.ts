@@ -30,6 +30,7 @@ import { installDecompositionPanel } from '@/services/api/decomposition-panel'
 import { installIngredientSegmentPanel } from '@/services/api/ingredient-segment-panel'
 import { installMonthEndEstimatePanel } from '@/services/api/month-end-estimate-panel'
 import { installSalesGrowthLayout } from '@/services/api/sales-growth-layout'
+import { installSalesAnalysisLayout } from '@/services/api/sales-analysis-layout'
 import { installOverviewCompactCards } from '@/services/api/overview-compact-cards'
 import { installOverviewMonthlyLayout } from '@/services/api/overview-monthly-layout'
 import { installSalesMonthlyLayout } from '@/services/api/sales-monthly-layout'
@@ -264,7 +265,8 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeUnitResearch = installUnitResearchPanel(root)
         {
           const disposeLayout = installDashboardPageLayout(root), disposeSummary = installDescriptiveSummaryLayout(root)
-          disposePageLayout = () => { disposeSummary(); disposeLayout() }
+          const disposeSalesLayout = installSalesAnalysisLayout(root)
+          disposePageLayout = () => { disposeSalesLayout(); disposeSummary(); disposeLayout() }
         }
         disposePlanningDrafts = installPlanningDrafts(root)
         disposeSalesIntake = installIntake(root)

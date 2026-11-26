@@ -1,0 +1,42 @@
+{
+  "started_at": "2026-11-25T14:11:18.8683879+08:00",
+  "timezone": "Asia/Manila",
+  "workspace": "D:\\Medshield_Main",
+  "state": "verified running",
+  "services": [
+    {
+      "component": "backend",
+      "command": "npm run dev",
+      "launcher_pid": 50164,
+      "stdout": "D:\\Medshield_Main\\.cache\\runlogs\\20261125-141118\\backend.stdout.log",
+      "stderr": "D:\\Medshield_Main\\.cache\\runlogs\\20261125-141118\\backend.stderr.log",
+      "listener_pid": 12760,
+      "http_status": 200,
+      "port": 5000,
+      "verification_uri": "http://localhost:5000/api/health"
+    },
+    {
+      "component": "frontend",
+      "command": "npm run dev",
+      "launcher_pid": 47484,
+      "stdout": "D:\\Medshield_Main\\.cache\\runlogs\\20261125-141118\\frontend.stdout.log",
+      "stderr": "D:\\Medshield_Main\\.cache\\runlogs\\20261125-141118\\frontend.stderr.log",
+      "final_uri": "http://localhost:3000/login",
+      "listener_pid": 46064,
+      "verification_uri": "http://localhost:3000",
+      "http_status": 200,
+      "title": "MedShield Pharma Corp. - Decision Support System",
+      "port": 3000
+    }
+  ],
+  "verified_at": "2026-11-25T14:19:05.0828355+08:00",
+  "branch": "medshield_frontend_05",
+  "base_head": "d1bb3dc",
+  "source_validation": {
+    "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+    "candidate_only": true,
+    "event": "original_itemized_source_validated",
+    "delta_version": 0
+  },
+  "limitations": "Startup, API health, login HTTP response and source-validation log only; signed-in analytics not checked. Project-memory connection absent. No code/environment changes, build, or publication approval."
+}

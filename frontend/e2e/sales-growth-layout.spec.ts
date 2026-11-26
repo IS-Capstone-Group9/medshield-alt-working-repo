@@ -12,25 +12,23 @@ async function openGrowth(page: Page, width: number) {
 const chartInfo = (page: Page, id: string) => page.evaluate(chartId => {
   const chart = (window as any).Chart.getChart(document.getElementById(chartId))
   const axis = chartId === 'growthChart' ? 'growth' : 'y'
-  return { labels: chart.data.labels, data: chart.data.datasets[0].data, colors: chart.data.datasets[0].backgroundColor,
+  return { type: chart.config.type, width: chart.width, labels: chart.data.labels, data: chart.data.datasets[0].data, colors: chart.data.datasets[0].backgroundColor,
     xTitle: chart.options.scales.x.title.text, yTitle: chart.options.scales[axis].title.text, border: chart.options.scales[axis].border.display,
     legend: chart.options.plugins.legend.display ? chart.options.plugins.legend.labels.generateLabels(chart).map((item: any) => item.text) : [],
     shown: chart.scales.x.ticks.map((tick: any) => tick.label).filter(Boolean),
     partial: chart.config.plugins.some((plugin: any) => plugin.id === 'salesPartialYear') }
 }, id)
 
-test('Growth shows the header, all three charts and both breakdowns on entry in the required order', async ({ page }) => {
+test('Growth shows comparable KPIs and two full-width charts before optional breakdowns', async ({ page }) => {
   await openGrowth(page, 1440)
   await expect(page.locator('#salesGrowthScope')).not.toContainText('ontracts')
   await expect(page.locator('#salesGrowthApproval')).toHaveText('Approval pending')
   await expect(page.locator('#filterBar')).toBeHidden()
-  await expect(page.locator('#salesGrossMargin').locator('..')).toContainText('Selected period')
-  for (const id of ['#salesMarginDetails', '#mdMarginDrivers', '#salesGrowthBreakdowns']) {
-    await expect(page.locator(id)).toBeVisible()
-    await expect(page.locator(id)).not.toHaveJSProperty('tagName', 'DETAILS')
-  }
-  for (const id of ['#growthChart', '#marginChart', '#dxDiagnostics', '#dpStructure']) await expect(page.locator(id)).toBeVisible()
-  const order = await page.evaluate(() => ['#growthChart', '#marginChart', '#mdMarginDrivers', '#salesGrowthBreakdowns', '#salesSupportingEvidence']
+  await expect(page.locator('#page-revenue > .kpi-grid')).toBeHidden()
+  await expect(page.locator('#salesGrowthOverview')).toBeVisible()
+  for (const id of ['#mdMarginDrivers', '#salesGrowthBreakdowns', '#salesSupportingEvidence']) await expect(page.locator(id)).toBeHidden()
+  for (const id of ['#growthChart', '#marginChart']) await expect(page.locator(id)).toBeVisible()
+  const order = await page.evaluate(() => ['#salesGrowthOverview', '[data-sales-growth-chart]', '#salesMarginDetails', '#growthMarginMore', '#growthOrdersMore', '#growthEvidenceMore']
     .map(sel => document.querySelector(sel)!.getBoundingClientRect().top))
   expect([...order].sort((a, b) => a - b)).toEqual(order)
   await expect(page.locator('#salesMarginSnapshot')).toHaveText(/^[\d.]+% · 2026 YTD · through Sep$/)
@@ -42,12 +40,15 @@ test('Growth shows the header, all three charts and both breakdowns on entry in 
 test('chart colours, legends, axis titles, blank comparisons and the YTD label', async ({ page }) => {
   await openGrowth(page, 1440)
   const growth = await chartInfo(page, 'growthChart')
-  expect(growth.legend).toEqual(['Increase', 'Decrease'])
+  expect(growth.legend).toEqual(['Higher sales', 'Lower sales'])
   expect(growth.xTitle).toBe('Year'); expect(growth.yTitle).toBe('Net sales change (₱)'); expect(growth.border).toBe(true)
   expect(growth.data[0]).toBeNull()
   expect(growth.colors.every((colour: string, i: number) => colour === (growth.data[i] < 0 ? '#B4462F' : '#2F6DB5'))).toBe(true)
   expect(growth.shown).toContain('2026 YTD'); expect(growth.partial).toBe(true)
+  // Wide charts retain annual labels; smaller charts use the five-label limit.
+  expect(growth.shown.length).toBeLessThanOrEqual(growth.width < 600 ? 5 : 12)
   const margin = await chartInfo(page, 'marginChart')
+  expect(growth.type).toBe('bar'); expect(margin.type).toBe('line')
   expect(margin.yTitle).toBe('Gross margin (%)'); expect(margin.xTitle).toBe('Year')
   expect(margin.colors).toBe('#3B6EA8')
 })
@@ -68,10 +69,13 @@ test('Filters, Exports, Export CSV and detail tables work by keyboard; leaving G
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export Growth CSV' }).focus(); await page.keyboard.press('Enter')
   expect((await download).suggestedFilename()).toMatch(/\.csv$/)
-  await page.getByText('Exact values', { exact: true }).press('Enter')
+  await page.locator('[data-sales-growth-chart] > .sales-card-details > summary').press('Enter')
+  await page.locator('#salesGrowthDetails > summary').press('Enter')
   await expect(page.locator('#salesGrowthTable')).toBeVisible()
+  await page.locator('#growthEvidenceMore > summary').press('Enter')
   await page.getByText('Metric definitions', { exact: true }).press('Enter')
   await expect(page.locator('[data-metric-definitions]')).toHaveJSProperty('open', true)
+  await page.locator('#growthOrdersMore > summary').press('Enter')
   const tables = page.locator('#dxDiagnosticsDetails > summary')
   await tables.focus(); await page.keyboard.press('Enter')
   await expect(page.locator('#dxDiagnosticsDetails')).toHaveJSProperty('open', true)
@@ -88,6 +92,7 @@ test('Filters, Exports, Export CSV and detail tables work by keyboard; leaving G
 
 test('phone layout stacks breakdowns, keeps axis labels apart and has no page overflow', async ({ page }) => {
   await openGrowth(page, 390)
+  await page.locator('#growthOrdersMore > summary').press('Enter')
   const [a, b] = await Promise.all([page.locator('#dxDiagnostics').boundingBox(), page.locator('#dpStructure').boundingBox()])
   expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1)
   const growth = await chartInfo(page, 'growthChart')
@@ -113,8 +118,8 @@ test('every Sales Diagnostics tab has the compact header; Growth sections stay G
   await expect(page.locator('#salesGrowthTitle')).toHaveText('Sales performance')
   await expect(page.locator('#filterBar')).toBeHidden()
   await expect(page.locator('#salesGrowthBreakdowns')).toHaveCount(0)
-  await expect(page.locator('#salesGrowthExports .analytics-output-hub__menu')).toHaveCount(0)
-  await expect(page.locator('#page-revenue > .analytics-output-hub .analytics-output-hub__menu')).toHaveCount(1)
+  await expect(page.locator('#salesGrowthExports .analytics-output-hub__menu')).toHaveCount(1)
+  await expect(page.locator('#page-revenue > .analytics-output-hub .analytics-output-hub__menu')).toHaveCount(0)
   const filters = page.locator('#salesGrowthFilters')
   await filters.focus(); await page.keyboard.press('Enter')
   await expect(page.locator('#filterBar')).toBeVisible()

@@ -1,0 +1,38 @@
+[
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\stl-panel.ts",
+    "Hash": "FC30000389B97AE7D9CCE7E800A386E1511037A310AB3BDE74D732F037D7CE9D"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-analysis-layout.ts",
+    "Hash": "7E6D867BBFD60A4A8493E38C9629FA9C31B40F145CA26E58DACA05CAD61FEC6B"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\app\\overrides.css",
+    "Hash": "65323AD28D6D6051C29C7598FC8CB55BB9EE845E6EB80723DBE60507B189A41B"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\sales-analysis-readability.spec.ts",
+    "Hash": "36CFBE99112066ED166C1794F56B9D30150321C2DBB8A6806DD19A3FFED0A639"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\descriptive-chart-integrity.spec.ts",
+    "Hash": "A28A0A8350FC7209180C393F6753E47E7390B57B5A7BFC3D4D44232A42BF3FF4"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\descriptive-live.spec.ts",
+    "Hash": "110BBFCA9A761525F840DB17B63C8CCA8A6592E62A163DEC861DD20113C45B3A"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\diagnostic-drilldown.spec.ts",
+    "Hash": "EBB3C8B29029C1EDBC58F2FBBAE0D0DE86431235E9DD89014B22B0FD2EA91C1A"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\CURRENT_STATE.md",
+    "Hash": "29E2A8267C67CC56A4EE4B3F2AE64B0BD0ECB5C53B22CA225D5DB366CD9650DC"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\TESTING.md",
+    "Hash": "C82D8524B6BA4322D1E0EB50F8B4FB6C5E7E264D0B6BEEE182E9C8DF540F0704"
+  }
+]

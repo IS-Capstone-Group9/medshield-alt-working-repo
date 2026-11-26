@@ -21,10 +21,11 @@ test('live descriptive views use Databricks candidate sales and no demonstration
   await expect(page.locator('[data-metric-definitions]')).toContainText('same margin-eligible transactions')
   await page.getByRole('tab', { name: 'Seasonality', exact: true }).click()
   const qualifyingMonths = 81 // Continuous pinned Gold segment from January 2020 through September 2026.
-  await expect(page.locator('#descriptiveStlPanel')).toContainText(`${qualifyingMonths} qualifying months · 2020-01–2026-09`, {timeout:60000})
+  await expect(page.locator('#descriptiveStlPanel')).toContainText(`${qualifyingMonths} months analyzed · Jan 2020–Sep 2026`, {timeout:60000})
   await expect(page.locator('#descriptiveStlPanel')).toContainText(`Fact version ${expectedFactVersion}`)
   await expect(page.locator('#descriptiveStlPanel canvas')).toHaveCount(3)
   const stlDownload = page.waitForEvent('download')
+  await page.locator('#stlComponentDetails > summary').click()
   await page.getByRole('button',{name:'Export STL components'}).click()
   const stlCsv = await readFile((await (await stlDownload).path())!, 'utf8')
   expect(stlCsv.trim().split('\r\n')).toHaveLength(qualifyingMonths+1)
@@ -42,7 +43,7 @@ test('live descriptive views use Databricks candidate sales and no demonstration
 
   await page.getByRole('tab', { name: 'Growth & margin', exact: true }).click()
   await expect(page.locator('#marginChart')).toBeVisible()
-  await expect(page.locator('#marginChart').locator('xpath=ancestor::div[contains(@class,"chart-card")]')).toContainText('Yearly Gross Margin')
+  await expect(page.locator('#salesMarginDetails .chart-title')).toHaveText('What is left after product costs?')
   const margin = await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('marginChart')).data)
   expect(margin.labels).toHaveLength(10)
   await expect(page.getByRole('tab', { name: 'Quantities', exact: true })).toHaveCount(0)

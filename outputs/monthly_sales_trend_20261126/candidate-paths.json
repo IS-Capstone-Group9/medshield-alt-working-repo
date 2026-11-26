@@ -1,0 +1,14 @@
+[
+  "frontend/services/api/performance-chart.ts",
+  "frontend/services/api/sales-monthly-layout.ts",
+  "frontend/services/api/overview-monthly-layout.ts",
+  "frontend/services/api/overview-analytics-runtime.ts",
+  "frontend/services/api/descriptive-period-runtime.ts",
+  "frontend/services/api/sales-diagnostics-runtime.ts",
+  "frontend/app/overrides.css",
+  "frontend/hooks/use-dashboard-runtime.ts",
+  "frontend/e2e/sales-monthly-trend.spec.ts",
+  "docs/CURRENT_STATE.md",
+  "docs/TESTING.md",
+  "outputs/monthly_sales_trend_20261126/README.md"
+]

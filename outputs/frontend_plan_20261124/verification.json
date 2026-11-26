@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-11-23T20:51:46.076604+08:00",
+  "status": "PASS_PLAN_AND_BASELINE_VERIFICATION",
+  "plan_sha256": "25b9635cc49dec984a4f468f1775081cd11b9d2d461611ba59c021bf02e6952d",
+  "baseline_sha256": "05f36562bfe1905bde8f039953d5c660642bed5235f6103f7739e3858677ab94",
+  "frontend_hash_count": 345,
+  "snapshot_count": 29,
+  "snapshot_copy_hashes_match": true,
+  "source_snapshots_stable_during_capture": true,
+  "head_stable_during_capture": true,
+  "turn_record_completed": true,
+  "application_tests_run": false,
+  "live_verification_run": false
+}

@@ -1,0 +1,276 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: overview-monthly.spec.ts >> phone: Filters control with the active scope visible, title, KPIs and a tall chart with sparse labels
+- Location: e2e\overview-monthly.spec.ts:155:1
+
+# Error details
+
+```
+Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'data')
+    at eval (eval at evaluate (:311:30), <anonymous>:4:19)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e6]:
+      - img "MedShield logo" [ref=e8]
+      - generic [ref=e9]:
+        - generic [ref=e10]: MedShield
+        - generic [ref=e11]: Pharma Corp.
+      - button "Close navigation" [ref=e12]
+    - navigation "Main navigation" [ref=e15]:
+      - group "Overview" [ref=e16]:
+        - button "Overview" [ref=e17] [cursor=pointer]
+      - group "Sales" [ref=e24]:
+        - button "Sales Analysis" [ref=e26] [cursor=pointer]
+        - button "Product Sales" [ref=e31] [cursor=pointer]
+        - button "Sales by Area" [ref=e36] [cursor=pointer]
+      - group "Planning" [ref=e41]:
+        - button "Sales Forecasts" [ref=e43] [cursor=pointer]
+        - button "Inventory Planning" [ref=e48] [cursor=pointer]
+      - group "Data & checks" [ref=e54]:
+        - button "Data Sources" [ref=e56] [cursor=pointer]
+        - button "Sales Records" [ref=e62] [cursor=pointer]
+        - link "Itemized Sales Preview" [ref=e67] [cursor=pointer]:
+          - /url: /itemized-preview
+        - button "Weather Data Checks" [ref=e72] [cursor=pointer]
+    - generic [ref=e76]:
+      - group "Signed-in MedShield account" [ref=e78]:
+        - generic [ref=e79]: MS
+        - generic [ref=e80]:
+          - generic [ref=e81]: Workspace access
+          - generic [ref=e82]: Fixture
+          - generic [ref=e83]: fixture@example.test
+      - generic [ref=e86]:
+        - button "Open help" [ref=e87] [cursor=pointer]:
+          - generic [ref=e91]: Help
+        - button "Sign out" [ref=e92] [cursor=pointer]
+  - main [ref=e97]:
+    - generic [ref=e99]:
+      - button "Open navigation" [ref=e100] [cursor=pointer]
+      - heading "Overview" [level=1] [ref=e103]
+    - group [ref=e105]:
+      - generic "Source details" [ref=e106]
+    - generic [ref=e107]:
+      - generic [ref=e108]:
+        - generic [ref=e109]:
+          - heading "Sales overview" [level=1] [ref=e110]
+          - generic [ref=e111]: Candidate data · Approval pending
+        - generic [ref=e113]:
+          - paragraph [ref=e114]: Oct 2025–Sep 2026 · Monthly · All sectors
+          - group "Filters" [ref=e115]:
+            - generic [ref=e116]:
+              - generic [ref=e117]: Interval
+              - group "Interval" [ref=e118]:
+                - button "Yearly" [ref=e119] [cursor=pointer]
+                - button "Monthly" [pressed] [ref=e120] [cursor=pointer]
+          - button "Export CSV" [ref=e121] [cursor=pointer]
+          - button "Filters" [active] [ref=e122] [cursor=pointer]
+      - group "Sales scope"
+      - generic [ref=e126]:
+        - region "Monthly overview" [ref=e127]:
+          - group "Headline metrics" [ref=e128]:
+            - generic "₱75,000,000" [ref=e129]:
+              - generic [ref=e130]: Net sales
+              - generic [ref=e131]: ₱75.0M
+              - generic [ref=e132]: Oct 2025–Sep 2026
+            - generic "Oct 2025–Sep 2026 vs Oct 2024–Sep 2025" [ref=e133]:
+              - generic [ref=e134]: Sales growth
+              - generic [ref=e135]: ▲ +97.4%
+              - generic [ref=e136]: vs Oct 2024–Sep 2025
+            - generic "50.0%" [ref=e137]:
+              - generic [ref=e138]: Latest gross margin
+              - generic [ref=e139]: ≈50%
+              - generic [ref=e140]: September 2026
+            - generic [ref=e141]:
+              - generic [ref=e142]: Sales records
+              - generic [ref=e143]: 11 of 12
+              - generic [ref=e144]: months recorded · Oct 2025–Sep 2026
+          - region [ref=e147]:
+            - generic [ref=e148]:
+              - generic [ref=e149]:
+                - heading "Monthly performance" [level=2] [ref=e150]
+                - paragraph
+              - group "Measure" [ref=e151]:
+                - button "Net sales" [pressed] [ref=e152] [cursor=pointer]
+                - button "Gross profit" [ref=e153] [cursor=pointer]
+                - button "Gross margin" [ref=e154] [cursor=pointer]
+            - paragraph
+            - generic [ref=e155]:
+              - img "Monthly performance chart; exact values in the table below" [ref=e156]
+              - group "Exact values by month. Use the arrow keys to move between months."
+            - generic [ref=e157]:
+              - group [ref=e158]:
+                - generic "▸ View monthly values" [ref=e159] [cursor=pointer]
+              - generic [ref=e160]: Hover, or focus a month and use the arrow keys, for its exact value. Missing months stay blank; real zeros sit on the zero line.
+          - generic [ref=e161]:
+            - generic [ref=e162]:
+              - generic [ref=e163]:
+                - heading "Sales change by buyer sector" [level=2] [ref=e164]
+                - generic [ref=e165]:
+                  - paragraph
+                - paragraph [ref=e166]: Candidate · Buyer mapping under review
+              - status [ref=e167]: Fixture source unavailable (503; /api/sales/diagnostics)
+              - paragraph [ref=e168]
+              - group [ref=e169]:
+                - generic "▸ View sector details" [ref=e170] [cursor=pointer]
+                - text: ▸ ▸
+            - button "Sales outlook Estimates unavailable Forecast evidence · open for details" [ref=e172] [cursor=pointer]:
+              - generic [ref=e173]:
+                - strong [ref=e174]: Sales outlook
+                - generic [ref=e175]: Estimates unavailable
+                - emphasis [ref=e176]: Forecast evidence · open for details
+              - generic [ref=e177]: ›
+          - region [ref=e178]:
+            - heading "Sales history" [level=2] [ref=e179]
+            - region "Observed sales patterns and coverage" [ref=e181]:
+              - region [ref=e182]:
+                - heading "Monthly averages and coverage" [level=2] [ref=e183]
+                - generic [ref=e184]:
+                  - region [ref=e185]:
+                    - generic [ref=e187]:
+                      - heading "Average net sales by month" [level=2] [ref=e188]
+                      - paragraph [ref=e189]: 11 recorded months · Estimates excluded
+                    - img "Average observed net sales by calendar month; values and sample counts in the table below" [ref=e191]
+                    - group [ref=e192]:
+                      - generic "▸ Method and observed month counts" [ref=e193] [cursor=pointer]
+                  - region [ref=e194]:
+                    - generic [ref=e196]:
+                      - heading "Sales record coverage by year" [level=2] [ref=e197]
+                      - paragraph [ref=e198]: 11 of 12 elapsed months recorded
+                    - img "Observed and unavailable months by year within the selected elapsed period; exact counts in the table below" [ref=e200]
+                    - group [ref=e201]:
+                      - generic "▸ Coverage denominator and values" [ref=e202] [cursor=pointer]
+              - generic [ref=e203]:
+                - generic [ref=e205]:
+                  - heading "Monthly sales calendar" [level=2] [ref=e206]
+                  - paragraph [ref=e207]: "Highest observed month: 2026-05 · ₱12,000,000"
+                - generic [ref=e208]:
+                  - table "Monthly net sales calendar. Colour bands show sales amounts, not performance targets." [ref=e209]:
+                    - rowgroup [ref=e210]:
+                      - row [ref=e211]:
+                        - columnheader "Year" [ref=e212]
+                        - columnheader "Jan" [ref=e213]
+                        - columnheader "Feb" [ref=e214]
+                        - columnheader "Mar" [ref=e215]
+                        - columnheader "Apr" [ref=e216]
+                        - columnheader "May" [ref=e217]
+                        - columnheader "Jun" [ref=e218]
+                        - columnheader "Jul" [ref=e219]
+                        - columnheader "Aug" [ref=e220]
+                        - columnheader "Sep" [ref=e221]
+                        - columnheader "Oct" [ref=e222]
+                        - columnheader "Nov" [ref=e223]
+                        - columnheader "Dec" [ref=e224]
+                    - rowgroup [ref=e225]:
+                      - row [ref=e226]:
+                        - rowheader "2025 · selected dates" [ref=e227]
+                        - cell [ref=e228]:
+                          - 'button "2025-01: Outside the selected period" [ref=e229] [cursor=pointer]'
+                        - cell [ref=e230]:
+                          - 'button "2025-02: Outside the selected period" [ref=e231] [cursor=pointer]'
+                        - cell [ref=e232]:
+                          - 'button "2025-03: Outside the selected period" [ref=e233] [cursor=pointer]'
+                        - cell [ref=e234]:
+                          - 'button "2025-04: Outside the selected period" [ref=e235] [cursor=pointer]'
+                        - cell [ref=e236]:
+                          - 'button "2025-05: Outside the selected period" [ref=e237] [cursor=pointer]'
+                        - cell [ref=e238]:
+                          - 'button "2025-06: Outside the selected period" [ref=e239] [cursor=pointer]'
+                        - cell [ref=e240]:
+                          - 'button "2025-07: Outside the selected period" [ref=e241] [cursor=pointer]'
+                        - cell [ref=e242]:
+                          - 'button "2025-08: Outside the selected period" [ref=e243] [cursor=pointer]'
+                        - cell [ref=e244]:
+                          - 'button "2025-09: Outside the selected period" [ref=e245] [cursor=pointer]'
+                        - cell [ref=e246]:
+                          - 'button "2025-10: ₱4,000,000 observed net sales" [ref=e247] [cursor=pointer]'
+                        - cell [ref=e248]:
+                          - 'button "2025-11: ₱5,000,000 observed net sales" [ref=e249] [cursor=pointer]'
+                        - cell [ref=e250]:
+                          - 'button "2025-12: ₱6,000,000 observed net sales" [ref=e251] [cursor=pointer]'
+                      - row [ref=e252]:
+                        - rowheader "2026 · selected dates" [ref=e253]
+                        - cell [ref=e254]:
+                          - 'button "2026-01: ₱3,000,000 observed net sales" [ref=e255] [cursor=pointer]'
+                        - cell [ref=e256]:
+                          - 'button "2026-02: ₱8,000,000 observed net sales" [ref=e257] [cursor=pointer]'
+                        - cell [ref=e258]:
+                          - 'button "2026-03: ₱0 observed net sales" [ref=e259] [cursor=pointer]': "0"
+                        - cell [ref=e260]:
+                          - 'button "2026-04: No observation in selected scope" [ref=e261] [cursor=pointer]': –
+                        - cell [ref=e262]:
+                          - 'button "2026-05: ₱12,000,000 observed net sales" [ref=e263] [cursor=pointer]'
+                        - cell [ref=e264]:
+                          - 'button "2026-06: ₱9,000,000 observed net sales" [ref=e265] [cursor=pointer]'
+                        - cell [ref=e266]:
+                          - 'button "2026-07: ₱10,000,000 observed net sales" [ref=e267] [cursor=pointer]'
+                        - cell [ref=e268]:
+                          - 'button "2026-08: ₱7,000,000 observed net sales" [ref=e269] [cursor=pointer]'
+                        - cell [ref=e270]:
+                          - 'button "2026-09: ₱11,000,000 observed net sales" [ref=e271] [cursor=pointer]'
+                        - cell [ref=e272]:
+                          - 'button "2026-10: Outside the selected period" [ref=e273] [cursor=pointer]'
+                        - cell [ref=e274]:
+                          - 'button "2026-11: Outside the selected period" [ref=e275] [cursor=pointer]'
+                        - cell [ref=e276]:
+                          - 'button "2026-12: Outside the selected period" [ref=e277] [cursor=pointer]'
+                  - paragraph [ref=e278]: Hover or focus a month to see its exact value or status.
+                - paragraph [ref=e279]:
+                  - generic [ref=e280]: Low >₱0 and <₱5M
+                  - generic [ref=e282]: Mid ₱5M–<₱10M
+                  - generic [ref=e284]: High ≥₱10M
+                  - generic [ref=e286]:
+                    - generic [ref=e287]: "0"
+                    - text: Zero
+                  - generic [ref=e288]:
+                    - generic [ref=e289]: −
+                    - text: Negative
+                  - generic [ref=e290]:
+                    - generic [ref=e291]: –
+                    - text: Missing
+                  - generic [ref=e292]: Outside period
+                - paragraph [ref=e294]: Colour bands show sales amounts, not performance targets. Missing months have no recorded value.
+                - group [ref=e295]:
+                  - generic "▸ How to read this calendar" [ref=e296] [cursor=pointer]
+              - text: ▸
+        - region [ref=e297]:
+          - generic [ref=e298]:
+            - generic [ref=e299]:
+              - heading "Planning brief" [level=2] [ref=e300]
+              - paragraph [ref=e301]: A quick review of seasonal patterns, possible extra stock and cash readiness. Use it to decide what to check before ordering.
+              - paragraph [ref=e302]: Prepared November 26, 2026 · Independent of Overview filters
+            - button "Print or save as PDF" [ref=e303] [cursor=pointer]
+          - generic [ref=e305]:
+            - region "Season watch" [ref=e306]:
+              - generic [ref=e307]:
+                - heading "Season watch" [level=3] [ref=e308]
+                - paragraph [ref=e309]: Unavailable right now; no substitute values shown.
+            - generic [ref=e310]:
+              - region "Extra-stock scenario" [ref=e311]:
+                - generic [ref=e312]:
+                  - heading "Extra-stock scenario" [level=3] [ref=e313]
+                  - paragraph [ref=e314]: Unavailable right now; no substitute values shown.
+              - region "Government order range" [ref=e315]:
+                - generic [ref=e316]:
+                  - heading "Government order range" [level=3] [ref=e317]
+                  - paragraph [ref=e318]: Unavailable right now; no substitute values shown.
+            - region "Candidate stock target" [ref=e319]:
+              - generic [ref=e320]:
+                - heading "Candidate stock target" [level=3] [ref=e321]
+                - paragraph [ref=e322]: Unavailable right now; no substitute values shown.
+            - group [ref=e323]:
+              - generic "Details and simple example" [ref=e324] [cursor=pointer]
+            - paragraph [ref=e326]: For planning review only · Amounts show sales value, not a purchase budget.
+```

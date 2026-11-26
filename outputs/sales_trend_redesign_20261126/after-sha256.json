@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-11-26T22:03:58.463048+08:00",
+  "base_head": "987d953c5cdb927ed3cdcc33b0def539e39c091c",
+  "sha256": {
+    "frontend/services/api/performance-chart.ts": "62222c97a967849a9c82f518bb213db8fb68ebdf582201c96c28de5f6c5a405f",
+    "frontend/services/api/sales-monthly-layout.ts": "31d8df2619367584a3be100b101912d2bf83660f8a0f98a62e8b10ca45bdaed2",
+    "frontend/services/api/sales-analysis-layout.ts": "7e6d867bbfd60a4a8493e38c9629fa9c31b40f145ca26e58daca05cad61fec6b",
+    "frontend/services/api/sales-output-sections.ts": "753f8c87549027aee724e45af89dc2e0f6cb6f5f1a8592e23f77484f47f764bb",
+    "frontend/services/api/sales-diagnostics-runtime.ts": "0e294dec5004091c4872abe749c7db7a2a34c2b90e14e8d430f946977a7a12c3",
+    "frontend/services/api/descriptive-period-runtime.ts": "223cd187bbdf1e9648d6e3b471d5a10e6dab70bb433a206b4096e1f45273a2b7",
+    "frontend/app/overrides.css": "4e61d499709c7b31b0d237438775ed8395dc7146047beeab45d5e1b900d4ef4d",
+    "frontend/e2e/sales-monthly-trend.spec.ts": "e1fb2579ef9dda2052c3ab21071787b1cd748c9a0c211df3cc87fbcdf662843a",
+    "frontend/e2e/sales-trend-redesign.spec.ts": "631ced348b1ccc95db3de1d1fee51eab1ab413f11dc8cfed22955d23734b54a9",
+    "docs/CURRENT_STATE.md": "46c921230eafea7ec531bd15723d7cccdf1689cef55020fabb3621a42a633ad7",
+    "docs/TESTING.md": "25bd84592e7390079d1db15d051670ca5a065da8d173f7dac1cd819da4a5b6fc"
+  },
+  "checks": {
+    "focused_distinct_cases_with_passing_results": 34,
+    "combined_run_passed": 34,
+    "final_responsive_interaction_followup_passed": 6,
+    "supplementary_legacy_passed": 3,
+    "supplementary_legacy_failed_before_and_after": 2,
+    "typescript_exit": 0,
+    "focused_lint_exit": 0,
+    "binding_exit": 0,
+    "final_build_exit": 0
+  },
+  "scope": "Dirty checkout; task.patch isolates this turn. Self-review and synthetic fixtures; no live acceptance or publication."
+}

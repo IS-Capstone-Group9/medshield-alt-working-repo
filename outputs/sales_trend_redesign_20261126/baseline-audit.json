@@ -1,0 +1,39 @@
+{
+  "status": "PASS_UNCHANGED_LEGACY_FAILURES",
+  "checked_at": "2026-11-26T13:56:49.751Z",
+  "results": {
+    "before": {
+      "leap": {
+        "values": [
+          10,
+          null
+        ],
+        "label": "YoY net sales change (₱)"
+      },
+      "overview": {
+        "values": [
+          100,
+          200
+        ],
+        "evidence": "All Time · 2024–2025 · Yearly · Recorded net sales; gap estimates excluded"
+      }
+    },
+    "after": {
+      "leap": {
+        "values": [
+          10,
+          null
+        ],
+        "label": "YoY net sales change (₱)"
+      },
+      "overview": {
+        "values": [
+          100,
+          200
+        ],
+        "evidence": "All Time · 2024–2025 · Yearly · Recorded net sales; gap estimates excluded"
+      }
+    }
+  },
+  "explanation": "Both failures reproduce before this redesign. Leap-day chart is a peso delta of 10, while the old assertion expects percentage 100. Overview wording already says gap estimates excluded rather than no gap estimates."
+}

@@ -1,0 +1,67 @@
+{
+  "revision": "d1bb3dc3f65535ef19d89be0007ce552a3bce598",
+  "checkedAt": "2026-11-25T14:52:04.5868639+08:00",
+  "sourceKind": "Current dirty source; existing growth-presentation edits retained",
+  "files": [
+    {
+      "path": "frontend/app/overrides.css",
+      "sha256": "b9b1019e0cc6686c03bfdde85d18ee25692dd5e1a2a6496d98d19fd713ae0962"
+    },
+    {
+      "path": "frontend/hooks/use-dashboard-runtime.ts",
+      "sha256": "2224de38c31237d3ac34493328e63c4ac9770a95f1f358ae196b023f09788837"
+    },
+    {
+      "path": "frontend/services/api/sales-analysis-layout.ts",
+      "sha256": "9a39ae965253b988b7d871c7b37bc13b86685ec754b1d15e9c3ba592bfd9aaa6"
+    },
+    {
+      "path": "frontend/services/api/sales-growth-layout.ts",
+      "sha256": "341bfcb0e222a3dc004e52f2bc82fdcbfd8b00cc15d90f821cb7177ee7dde00c"
+    },
+    {
+      "path": "frontend/services/api/sales-output-sections.ts",
+      "sha256": "91f37a856e47f4c61b07b30b918f36351409707a2ebddf0651280daa5378b8af"
+    },
+    {
+      "path": "frontend/services/api/sales-diagnostics-runtime.ts",
+      "sha256": "d8731fb02cc7d04d8c0b0692a17d4ce26493a754eee3b999c5eb170bcf620739"
+    },
+    {
+      "path": "frontend/services/api/current-year-runtime.ts",
+      "sha256": "f7d8a58f97c4ee9ff4d60fa4b0dcc56cf9b7b19159ac18beac10abca3d9ca656"
+    },
+    {
+      "path": "frontend/services/api/so1-panel.ts",
+      "sha256": "1fd729492e9809598a3c8291e2b23095b5a52de8fa792285855e94dc98ce8136"
+    },
+    {
+      "path": "frontend/services/api/delivery-area-panel.ts",
+      "sha256": "f9954e311a1768ddabae286404b71d61d64013ea99c3c32331be34f0b63d0b79"
+    },
+    {
+      "path": "frontend/services/api/historical-comparison-panel.ts",
+      "sha256": "de060475fda66e7ccf27384fb49847b6cf41b7e40f04c59293c777866bf4663e"
+    },
+    {
+      "path": "frontend/services/api/stl-panel.ts",
+      "sha256": "3e9cd4ebc11efcefdc51779cf713138f069e71f05e663019f6ea339309ddaa19"
+    },
+    {
+      "path": "frontend/e2e/sales-analysis-readability.spec.ts",
+      "sha256": "7141424630b6f917fd66c3f95db81a72a03526a8bd60f9fa0a02c1d18630b336"
+    },
+    {
+      "path": "frontend/e2e/sales-growth-layout.spec.ts",
+      "sha256": "900f7ea2cf69966ec5f1772f207ccc55d548e7c40a18edad78feb814a15bce70"
+    },
+    {
+      "path": "frontend/e2e/growth-presentation.spec.ts",
+      "sha256": "463b09720609a0a08933dae93949e3c49292f3bb67cc5876c7fe18855ef5865f"
+    },
+    {
+      "path": "frontend/e2e/so1-panel.spec.ts",
+      "sha256": "7991950a0258b9b1642afa8ed680f9f411b954b80c466f59366f2abf9ad073dd"
+    }
+  ]
+}

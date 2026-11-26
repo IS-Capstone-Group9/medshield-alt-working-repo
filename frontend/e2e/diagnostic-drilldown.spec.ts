@@ -333,7 +333,7 @@ test('prior ledger dates and STL unusual-period investigation keep their documen
   expect((await scopeRequests(page, '/api/sales/transactions')).at(-1).query).toMatchObject({ start_date: '2024-01-10', end_date: '2024-04-20', product_id: 'RAW:PRODUCT_A' })
   await page.locator('#salesDrilldownBack').click()
   await page.evaluate(() => { (window as any).__installStl() })
-  await expect(page.locator('#descriptiveStlPanel')).toContainText('2 qualifying months')
+  await expect(page.locator('#descriptiveStlPanel')).toContainText('2 months analyzed')
   await page.locator('[data-sales-output-tab="seasonality"]').click()
   await page.locator('#stlResidualDetail > summary').click()
   await page.getByRole('button', { name: /Investigate.*2023-02/ }).click()

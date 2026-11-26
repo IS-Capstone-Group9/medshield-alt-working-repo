@@ -1,0 +1,62 @@
+ M docs/CURRENT_STATE.md
+ M docs/TESTING.md
+ M frontend/e2e/area-readability.spec.ts
+ M frontend/e2e/diagnostic-profile-panels.spec.ts
+ M frontend/e2e/growth-presentation.spec.ts
+ M frontend/e2e/ingredient-segments.spec.ts
+ M frontend/e2e/planning-release-integrity.spec.ts
+ M frontend/e2e/planning-workspace.spec.ts
+ M frontend/e2e/prescriptive-planning.spec.ts
+ M frontend/e2e/product-page-layout.spec.ts
+ M frontend/services/api/dashboard-enhancement-listeners.ts
+ M frontend/services/api/planning-summary-panel.ts
+ M frontend/services/api/planning-workspace.ts
+ M frontend/services/api/prescriptive-planning-runtime.ts
+ M frontend/services/api/product-sales-workspace.ts
+?? frontend/e2e/planning-guidance.spec.ts
+?? frontend/e2e/product-card-guidance.spec.ts
+?? frontend/services/api/planning-guidance.ts
+?? outputs/branch_review_update10_20261124/
+?? outputs/frontend04_integration_20261124/browser/
+?? outputs/frontend04_integration_20261124/verified-browser/
+?? outputs/frontend_plan_20261124/
+?? outputs/frontend_plan_review_20261124/
+?? outputs/nicolai_frontend_merge_20261124/catalog-retry/
+?? outputs/nicolai_frontend_merge_20261124/commit-receipt.json
+?? outputs/nicolai_frontend_merge_20261124/initial-browser/
+?? outputs/nicolai_frontend_merge_20261124/navigation-final/
+?? outputs/nicolai_frontend_merge_20261124/navigation-retry/
+?? outputs/nicolai_frontend_merge_20261124/navigation-verified/
+?? outputs/nicolai_frontend_merge_20261124/regression-browser/
+?? outputs/objective5_frontend_20261124/
+?? outputs/objective_progress_review_20261123/
+?? outputs/plan_exports/
+?? outputs/planning_brief_redesign_20261124/browser/
+?? outputs/planning_brief_redesign_20261124/final-browser/
+?? outputs/planning_brief_redesign_20261124/previews/
+?? outputs/planning_brief_redesign_20261124/print-source-check/
+?? outputs/product_card_clarity_20261124/
+?? outputs/product_sales_uniform_20261124/browser/
+?? outputs/product_sales_uniform_20261124/clean-previews/
+?? outputs/product_sales_uniform_20261124/final-browser/
+?? outputs/product_sales_uniform_20261124/final-previews/
+?? outputs/product_sales_uniform_20261124/previews/
+?? outputs/product_sales_uniform_20261124/reviewed-previews/
+?? outputs/product_sales_uniform_20261124/verified-browser/
+?? outputs/product_three_tab_20261124/browser/
+?? outputs/product_three_tab_20261124/final-previews/
+?? outputs/product_three_tab_20261124/reference-browser/
+?? outputs/push_frontend05_20261124/
+?? outputs/shell_alignment_20261124/browser/
+?? outputs/shell_alignment_20261124/clean-previews/
+?? outputs/shell_alignment_20261124/diagnostic-json/
+?? outputs/shell_alignment_20261124/diagnostic-results.json
+?? outputs/shell_alignment_20261124/diagnostic/
+?? outputs/shell_alignment_20261124/final-browser/
+?? outputs/shell_alignment_20261124/final-previews/
+?? outputs/shell_alignment_20261124/previews/
+?? outputs/shell_alignment_20261124/reviewed-browser/
+?? outputs/shell_alignment_20261124/verified-browser/
+?? outputs/source_history_recovery_20261124/diagnostics/
+?? outputs/system_run_20261124/
+?? outputs/system_run_20261125/

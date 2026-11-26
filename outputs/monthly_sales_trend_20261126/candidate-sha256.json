@@ -1,0 +1,14 @@
+{
+  "frontend/services/api/performance-chart.ts": "e82fb23a8a52f8743788405beb7c4143f6a09a90fb51720078c8c23bc4bc6a5b",
+  "frontend/services/api/sales-monthly-layout.ts": "3ec60ec3d9b864e6b7f1e9a2590263d0fbd7734c0a91cb80c39385cfdcac0cb4",
+  "frontend/services/api/overview-monthly-layout.ts": "7e997ab8ae6c6423b48aea2fe3ea9b1d1ff2bea3117ae4b530a516a6093caf48",
+  "frontend/services/api/overview-analytics-runtime.ts": "f9b86a9b7d7011fde9c4acd3ef22edb6c236b6ccc73ebc264b7fbee1b6144cb8",
+  "frontend/services/api/descriptive-period-runtime.ts": "88a5f67a2d9e2507f11419bd1edb1b7d366aed0fbce8cf87984b3943b26707c6",
+  "frontend/services/api/sales-diagnostics-runtime.ts": "8d4c0ae1ae3e9bb2d98f916482d17b74a81d5ab70d55a8b9d8eb5a606e77d9c4",
+  "frontend/app/overrides.css": "7cc97ca8699cdef93be05cc4e06544ccae829ea3df97da93541438f661369c58",
+  "frontend/hooks/use-dashboard-runtime.ts": "9c160019e61dffe9099d23c933a762fc654668bdcafc2deb6cc959432da33cc9",
+  "frontend/e2e/sales-monthly-trend.spec.ts": "806e3f76604d6686ba16f42e3a3bc779a106fd1d5e91f6d9e1ae4a803f37b544",
+  "docs/CURRENT_STATE.md": "141ccd2e08c5beb84cd7580f3cdee0862d451965c530f9454e758fa9d13d18f6",
+  "docs/TESTING.md": "a16431fb5500a3d42bea59cafb911b7a2a55e514013a94827b675bbd4f04f763",
+  "outputs/monthly_sales_trend_20261126/README.md": "f8cf1c60474f274a9343e7eaa14cc5e6a3a3591a33f8d7c95a97427eabbd2db1"
+}

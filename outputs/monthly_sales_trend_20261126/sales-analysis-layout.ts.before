@@ -1,0 +1,40 @@
+/** Presentation only: retain renderer-owned nodes, IDs, controls and export listeners. */
+export function installSalesAnalysisLayout(root: HTMLElement) {
+  const page = root.querySelector<HTMLElement>('#page-revenue')
+  if (!page) return () => {}
+
+  const collectDetails = (card: HTMLElement) => {
+    const children = [...card.children]
+    const supporting = children.filter(child => child.matches('details, .table-responsive-wrap, .so1-scroll, .area-scroll'))
+    let details = card.querySelector<HTMLDetailsElement>(':scope > .sales-card-details, :scope > .summary-layout-details')
+    if (!supporting.length) return
+    if (!details) {
+      details = document.createElement('details')
+      details.className = 'sales-card-details'
+      const summary = document.createElement('summary'); summary.textContent = 'Details'
+      details.append(summary); card.append(details)
+    }
+    details.classList.add('sales-card-details')
+    const summary = details.querySelector(':scope > summary')
+    if (summary && !summary.textContent?.startsWith('Details')) summary.textContent = 'Details'
+    supporting.filter(child => child !== details).forEach(child => details!.append(child))
+  }
+
+  const scan = () => {
+    const snapshot = page.querySelector('#salesMarginSnapshot')
+    const marginMethod = page.querySelector('#salesMarginMethod')
+    if (snapshot && marginMethod && !marginMethod.contains(snapshot)) marginMethod.querySelector('summary')?.after(snapshot)
+    page.querySelectorAll<HTMLElement>('[data-sales-output-panel] .chart-card:not(#salesSupportingEvidence)').forEach(collectDetails)
+    // The historical pilot has a result wrapper rather than direct card children.
+    const historical = page.querySelector<HTMLElement>('#historicalContextResult')
+    if (historical) collectDetails(historical)
+  }
+  let frame = 0
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; scan() })
+  }
+  const observer = new MutationObserver(schedule)
+  observer.observe(page, { childList: true, subtree: true })
+  scan()
+  return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+}

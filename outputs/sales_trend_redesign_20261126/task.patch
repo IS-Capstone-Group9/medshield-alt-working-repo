@@ -1,0 +1,572 @@
+--- a/frontend/services/api/performance-chart.ts
++++ b/frontend/services/api/performance-chart.ts
+@@ -2,7 +2,7 @@
+ 
+ export type PerformanceMonth = { period: string; recorded: boolean; open: boolean; observedMonths?: number; net: number | null; profit: number | null; basis: number | null
+   priorPeriod: string; priorNet: number | null; priorProfit: number | null; priorBasis: number | null }
+-export type PerformancePayload = { active: boolean; interval?: 'monthly' | 'yearly'; years?: PerformanceMonth[]; months?: PerformanceMonth[]; coverage?: { recorded: number; elapsed: number }; sector?: string; approved?: boolean; periodMode?: string }
++export type PerformancePayload = { active: boolean; interval?: 'monthly' | 'yearly'; scopeLabel?: string; years?: PerformanceMonth[]; months?: PerformanceMonth[]; coverage?: { recorded: number; elapsed: number }; sector?: string; approved?: boolean; periodMode?: string }
+ type Measure = 'net' | 'profit' | 'margin'
+ 
+ const NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+@@ -24,7 +24,7 @@
+ const fmt = (v: number | null, measure: Measure, digits = 2) => v == null ? 'No record' : measure === 'margin' ? `${v.toFixed(1)}%` : peso(v, digits)
+ const exact = (v: number) => (v < 0 ? '−' : '') + '₱' + Math.abs(v).toLocaleString('en-PH', { maximumFractionDigits: 2 })
+ /** One renderer for the Overview and Sales trend, with independent controls and unique DOM IDs. */
+-export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measure, ...Measure[]] = ['net', 'profit', 'margin']) {
++export function createPerformanceChart(prefix = 'ovm', measures: readonly [Measure, ...Measure[]] = ['net', 'profit', 'margin'], presentation: { metricTitle?: boolean } = {}) {
+   const box = document.createElement('section')
+   box.className = 'ovm-card ovm-chartcard'
+   box.id = prefix + 'Performance'
+@@ -58,7 +58,7 @@
+   const renderChart = () => {
+     if (!box) return
+     const months = plotRows(), values = months.map(m => current(m, measure)), priors = months.map(m => before(m, measure))
+-    $('#ovmChartTitle', box)!.textContent = yearly() ? 'Yearly performance' : 'Monthly performance'
++    $('#ovmChartTitle', box)!.textContent = (yearly() ? 'Yearly ' : 'Monthly ') + (presentation.metricTitle ? MEASURES[measure].label.toLowerCase() : 'performance')
+     $('#ovmValues summary', box)!.textContent = yearly() ? 'View yearly values' : 'View monthly values'
+     $('.ovm-hint', box)!.textContent = `Hover, or focus a ${yearly() ? 'year' : 'month'} and use the arrow keys, for its exact value. Missing records stay blank; real zeros sit on the zero line.`
+     $('#ovmUnavailable', box)!.textContent = `${yearly() ? 'Yearly' : 'Monthly'} performance is unavailable for this selection.`
+@@ -74,6 +74,7 @@
+     const unit = Math.max(...values.map(v => Math.abs(v ?? 0))) >= 1e6 || measure === 'margin' ? '₱ millions' : '₱ thousands'
+     $('#ovmChartSub', box)!.textContent = `${MEASURES[measure].label} (${measure === 'margin' ? '%' : unit}) · recorded months only${partial ? ` · ${latestYear} is a partial year, ${monthName(first!)}–${monthName(recordedLast!.period)} recorded` : ''}`
+     if (yearly()) $('#ovmChartSub', box)!.textContent = `${MEASURES[measure].label} · recorded months only · partial years are labelled; missing records are not zero`
++    if (presentation.metricTitle && data.scopeLabel) $('#ovmChartSub')!.textContent = `${data.scopeLabel} · Recorded months only${yearly() ? ' · Partial years are labelled; compare matching periods below.' : ' · Missing records stay blank.'}`
+     const showPrior = !yearly() && months.length <= 24 && priors.some(v => v != null)
+     const curLabel = measure === 'margin' ? 'margin' : MEASURES[measure].label.toLowerCase()
+     $('#ovmLegend', box)!.innerHTML = `<span><i class="ovm-sw-col"></i><span class="ovm-lg-cur"></span></span>` + (showPrior ? `<span><i class="ovm-sw-line"></i><span class="ovm-lg-prior"></span></span>` : '')
+@@ -130,7 +131,11 @@
+       },
+     }
+     if (yearly()) options.scales.x.title.text = 'Year · partial years contain recorded months only'
+-    if (yearly()) { options.scales.x.ticks.autoSkip = true; options.scales.x.ticks.maxTicksLimit = narrow() ? 5 : 12 }
++    if (yearly()) {
++      const step = Math.max(1, Math.ceil(months.length / (narrow() ? 4 : 12)))
++      options.scales.x.ticks.autoSkip = false
++      options.scales.x.ticks.callback = (_: unknown, i: number) => i === months.length - 1 || i % step === 0 && months.length - 1 - i >= step ? labelFor(i) : ''
++    }
+     chart?.destroy()
+     chart = new Chart($('#ovmChart', box) as HTMLCanvasElement, { type: 'bar', data: { labels, datasets }, options, plugins: [peakPlugin, layoutPlugin] })
+     renderTable(values, priors, unit)
+--- a/frontend/services/api/sales-monthly-layout.ts
++++ b/frontend/services/api/sales-monthly-layout.ts
+@@ -6,11 +6,42 @@
+   if (!page) return () => {}
+   let performance: ReturnType<typeof createPerformanceChart> | null = null
+   let signature = ''
++  let restoreComparison = () => {}
++  const buildControls = () => {
++    const controls = document.createElement('div')
++    controls.className = 'sales-trend-controls'
++    controls.innerHTML = '<div class="sales-trend-field"><span>Interval</span><div id="salesTrendInterval" class="ovm-seg" role="group" aria-label="Sales trend interval"><button type="button" data-interval="yearly" aria-pressed="false">Yearly</button><button type="button" data-interval="monthly" aria-pressed="false">Monthly</button></div></div><div class="sales-trend-field"><span>Measure</span></div>'
++    controls.lastElementChild!.append(performance!.element.querySelector('#salesMonthlyMeasure')!)
++    controls.addEventListener('click', event => {
++      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-interval]')
++      const select = root.querySelector<HTMLSelectElement>('#chartGranularitySelect')
++      if (!button || !select || select.disabled) return
++      select.value = button.dataset.interval!
++      select.dispatchEvent(new Event('change', { bubbles: true }))
++    })
++    performance!.element.querySelector('.ovm-cardhead')!.append(controls)
++  }
++  const placeComparison = (legacy: Element) => {
++    const comparison = legacy.closest('.sales-feature-pair')?.querySelector<HTMLElement>('.sales-feature-insight')
++    if (!comparison) return
++    const parent = comparison.parentNode!, next = comparison.nextSibling
++    comparison.classList.add('sales-trend-comparison')
++    comparison.querySelector('h3')!.textContent = 'Net sales · Matching recorded periods'
++    performance!.element.append(comparison)
++    restoreComparison = () => {
++      comparison.classList.remove('sales-trend-comparison')
++      comparison.querySelector('h3')!.textContent = 'Compare the same periods'
++      parent.insertBefore(comparison, next && next.parentNode === parent ? next : null)
++      restoreComparison = () => {}
++    }
++  }
+   const onMonthly = (event: Event) => {
+     const data = (event as CustomEvent<PerformancePayload>).detail
+     if (!data.active) {
+       delete page.dataset.salesMonthly
++      delete page.dataset.salesInterval
+       signature = ''
++      restoreComparison()
+       performance?.destroy()
+       return
+     }
+@@ -19,15 +50,21 @@
+     const nextSignature = JSON.stringify(data)
+     if (signature === nextSignature && performance?.element.isConnected) return
+     signature = nextSignature
+-    performance ??= createPerformanceChart('salesMonthly', ['net', 'profit'])
++    if (!performance) {
++      performance = createPerformanceChart('salesMonthly', ['net', 'profit'], { metricTitle: true })
++      buildControls()
++    }
+     const anchor = legacy.closest('.sales-feature-pair') ?? legacy
+     if (!performance.element.isConnected) anchor.before(performance.element)
+     page.dataset.salesMonthly = 'true'
++    page.dataset.salesInterval = data.interval ?? 'monthly'
++    placeComparison(legacy)
++    for (const button of performance.element.querySelectorAll<HTMLButtonElement>('[data-interval]')) button.setAttribute('aria-pressed', String(button.dataset.interval === data.interval))
+     performance.render(data)
+   }
+   window.addEventListener('medshield:sales-monthly', onMonthly)
+   return () => {
+     window.removeEventListener('medshield:sales-monthly', onMonthly)
+-    performance?.destroy(); delete page.dataset.salesMonthly
++    restoreComparison(); performance?.destroy(); delete page.dataset.salesMonthly; delete page.dataset.salesInterval
+   }
+ }
+--- a/frontend/services/api/sales-analysis-layout.ts
++++ b/frontend/services/api/sales-analysis-layout.ts
+@@ -2,6 +2,52 @@
+ export function installSalesAnalysisLayout(root: HTMLElement) {
+   const page = root.querySelector<HTMLElement>('#page-revenue')
+   if (!page) return () => {}
++  const homes = new Map<Element, { parent: Node; next: ChildNode | null }>()
++  let interval = ''
++  const disclose = (id: string, label: string) => {
++    let details = page.querySelector<HTMLDetailsElement>('#' + id)
++    if (!details) {
++      details = document.createElement('details')
++      details.id = id; details.className = 'sales-trend-disclosure'
++      const summary = document.createElement('summary'); summary.textContent = label
++      details.append(summary)
++      page.querySelector('[data-sales-output-panel="trend"]')!.append(details)
++      details.addEventListener('toggle', () => {
++        if (details!.open) details!.querySelectorAll('canvas').forEach(canvas => (window as any).Chart?.getChart(canvas)?.resize())
++      })
++    }
++    return details
++  }
++  const keepIn = (node: Element, target: Element) => {
++    if (target.contains(node)) return
++    if (!homes.has(node) && node.parentNode) homes.set(node, { parent: node.parentNode, next: node.nextSibling })
++    target.append(node)
++  }
++  const returnHome = (node: Element) => {
++    const home = homes.get(node)
++    if (home) home.parent.insertBefore(node, home.next?.parentNode === home.parent ? home.next : null)
++  }
++
++  const arrangeTrend = () => {
++    const panel = page.querySelector('[data-sales-output-panel="trend"]')
++    if (!panel) return
++    const movement = page.querySelector('#salesMovementCard')
++    if (movement) {
++      const details = disclose('salesMonthlyChanges', 'View monthly net sales changes')
++      keepIn(movement, details)
++      const nextInterval = page.dataset.salesInterval ?? 'daily'
++      if (nextInterval !== interval) { interval = nextInterval; details.open = interval !== 'yearly' }
++      const title = movement.querySelector('.chart-title')
++      if (title && title.textContent !== 'Monthly net sales change') title.textContent = 'Monthly net sales change'
++    }
++    const supporting = [page.querySelector('#salesSupportingEvidence'), page.querySelector('#salesBreakdownDetails')].filter((node): node is Element => Boolean(node))
++    if (page.dataset.salesOutput === 'trend') {
++      const details = disclose('salesTrendEvidence', 'Definitions, coverage & source details')
++      supporting.forEach(node => keepIn(node, details))
++    } else {
++      supporting.filter(node => node.closest('#salesTrendEvidence')).forEach(returnHome)
++    }
++  }
+ 
+   const collectDetails = (card: HTMLElement) => {
+     const children = [...card.children]
+@@ -21,6 +67,7 @@
+   }
+ 
+   const scan = () => {
++    arrangeTrend()
+     const snapshot = page.querySelector('#salesMarginSnapshot')
+     const marginMethod = page.querySelector('#salesMarginMethod')
+     if (snapshot && marginMethod && !marginMethod.contains(snapshot)) marginMethod.querySelector('summary')?.after(snapshot)
+@@ -34,7 +81,11 @@
+     if (!frame) frame = requestAnimationFrame(() => { frame = 0; scan() })
+   }
+   const observer = new MutationObserver(schedule)
+-  observer.observe(page, { childList: true, subtree: true })
++  observer.observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sales-output', 'data-sales-interval'] })
+   scan()
+-  return () => { observer.disconnect(); cancelAnimationFrame(frame) }
++  return () => {
++    observer.disconnect(); cancelAnimationFrame(frame)
++    for (const node of homes.keys()) if (node.closest('.sales-trend-disclosure')) returnHome(node)
++    page.querySelectorAll('.sales-trend-disclosure').forEach(node => node.remove())
++  }
+ }
+--- a/frontend/services/api/sales-output-sections.ts
++++ b/frontend/services/api/sales-output-sections.ts
+@@ -99,6 +99,9 @@
+     insight.className = 'chart-card sales-feature-insight'
+     insight.innerHTML = '<h3>' + heading + '</h3><p class="sales-feature-value" data-sales-matched-value>Unavailable</p><p data-sales-matched-scope></p>'
+     if (name === 'trend') {
++      const rate = document.createElement('p')
++      rate.dataset.salesMatchedRate = ''
++      insight.querySelector('[data-sales-matched-value]')!.after(rate)
+       const button = document.createElement('button')
+       button.className = 'btn btn-secondary'
+       button.type = 'button'
+--- a/frontend/services/api/sales-diagnostics-runtime.ts
++++ b/frontend/services/api/sales-diagnostics-runtime.ts
+@@ -416,6 +416,47 @@
+   return value == null ? 'Unavailable' : value.toFixed(1) + '%';
+ }
+ 
++function diagnosticCompactCurrency(value) {
++  if (value == null) return 'Unavailable';
++  const amount = Math.abs(value), sign = value < 0 ? '−' : '';
++  return amount >= 1e9 ? sign + '₱' + (amount / 1e9).toFixed(2) + 'B'
++    : amount >= 1e6 ? sign + '₱' + (amount / 1e6).toFixed(2) + 'M' : formatCurrency(value);
++}
++
++function diagnosticPeriodRange(periods) {
++  const first = periods[0], last = periods[periods.length - 1];
++  if (!first || !last) return '';
++  const label = period => {
++    const parts = new Intl.DateTimeFormat('en-PH', {month:'short',year:'numeric',...(period.length === 10 ? {day:'numeric'} : {}),timeZone:'UTC'})
++      .formatToParts(new Date(period + (period.length === 7 ? '-01' : '') + 'T00:00:00Z'));
++    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
++    return (values.day ? values.day + ' ' : '') + values.month + ' ' + values.year;
++  };
++  return first === last ? label(first) : label(first) + '–' + label(last);
++}
++
++function diagnosticSelectedPeriodLabel() {
++  const scope = getDiagnosticScope();
++  if (!scope) return 'Selected period';
++  const lastDay = new Date(Date.UTC(Number(scope.end_date.slice(0,4)),Number(scope.end_date.slice(5,7)),0)).getUTCDate();
++  const fullMonths = scope.start_date.endsWith('-01') && Number(scope.end_date.slice(8,10)) === lastDay;
++  return diagnosticPeriodRange([fullMonths ? scope.start_date.slice(0,7) : scope.start_date, fullMonths ? scope.end_date.slice(0,7) : scope.end_date]);
++}
++
++function renderSalesMetricContext(revenue, profit) {
++  const scope = diagnosticSelectedPeriodLabel();
++  for (const [id, value, meaning] of [['salesNetRevenue',revenue,'Selected-period total'],['salesGrossProfit',profit,'Before operating expenses']]) {
++    const node = document.getElementById(id);
++    if (!node) continue;
++    node.textContent = diagnosticCompactCurrency(value);
++    node.title = diagnosticCurrency(value);
++    const context = node.closest('.kpi-card')?.querySelector('.kpi-sub');
++    if (context) context.textContent = scope + ' · ' + meaning;
++  }
++  const marginContext = document.getElementById('salesGrossMargin')?.closest('.kpi-card')?.querySelector('.kpi-sub');
++  if (marginContext) marginContext.textContent = scope + ' · Gross profit ÷ net sales from the same margin-eligible records';
++}
++
+ function diagnosticAxis(values, title, position, grid) {
+   const finite = values.filter(value => value != null && Number.isFinite(value));
+   const low = Math.min(0, ...finite), high = Math.max(0, ...finite);
+@@ -460,6 +501,7 @@
+   const yearly = descriptiveUsesYearlyGrain();
+   window.dispatchEvent(new CustomEvent('medshield:sales-monthly', { detail: {
+     active: !daily, interval: yearly ? 'yearly' : 'monthly',
++    scopeLabel: diagnosticSelectedPeriodLabel(),
+     years: yearly ? descriptivePerformanceMonths(selectedRows, []) : undefined,
+     months: !yearly && !daily ? descriptivePerformanceMonths(selectedRows, priorDisplayRows) : []
+   } }));
+@@ -582,10 +624,10 @@
+   const rows = selectedRows.map((row, index) => {
+     const previousPeriod = priorPeriod(String(row.period));
+     if (yearly) {
+-      const { current, previous, matchedMonths } = descriptiveYearComparison(row.period);
++      const { current, previous, matchedMonths, matchedPeriods } = descriptiveYearComparison(row.period);
+       const delta = matchedMonths ? current - previous : null;
+       return { label: salesGrowthPointLabel(row.period) + ' · ' + matchedMonths + '/12 months matched', period: String(row.period), previousPeriod,
+-        current: matchedMonths ? current : null, previous: matchedMonths ? previous : null,
++        current: matchedMonths ? current : null, previous: matchedMonths ? previous : null, matchedPeriods,
+         delta, rate: delta != null && previous > 0 ? delta / previous * 100 : null };
+     }
+     const previous = priorDisplayRows[index];
+@@ -602,10 +644,20 @@
+   const latestMatch = matched.at(-1);
+   const latestChange = latestMatch && Number.isFinite(latestMatch.delta) ? latestMatch.delta : null;
+   document.querySelectorAll('[data-sales-matched-value]').forEach(node => {
+-    node.textContent = latestChange !== null && latestChange > 0 ? '+' + diagnosticCurrency(latestChange) : diagnosticCurrency(latestChange);
++    const compact = node.closest('.sales-trend-comparison');
++    const amount = compact ? diagnosticCompactCurrency(latestChange) : diagnosticCurrency(latestChange);
++    node.textContent = latestChange !== null && latestChange > 0 ? '+' + amount : amount;
++    node.title = diagnosticCurrency(latestChange);
++    if (compact) compact.dataset.direction = latestChange === null ? 'unavailable' : latestChange < 0 ? 'negative' : 'positive';
++  });
++  document.querySelectorAll('[data-sales-matched-rate]').forEach(node => {
++    node.textContent = latestMatch?.rate != null ? (latestMatch.rate > 0 ? '+' : '') + diagnosticRate(latestMatch.rate) : 'Growth rate unavailable';
+   });
+   document.querySelectorAll('[data-sales-matched-scope]').forEach(node => {
+-    node.textContent = latestMatch
++    const periods = latestMatch && (latestMatch.matchedPeriods || [latestMatch.period]);
++    node.textContent = latestMatch && node.closest('.sales-trend-comparison')
++      ? diagnosticPeriodRange(periods) + ' vs ' + diagnosticPeriodRange(periods.map(descriptivePreviousPeriod)) + ' · ' + periods.length + ' matched ' + (daily ? 'day' : 'month') + (periods.length === 1 ? '' : 's') + (descriptivePeriod === 'custom' ? ' · Selected dates only' : '')
++      : latestMatch
+       ? latestMatch.label + ' vs ' + latestMatch.previousPeriod + '. Uses the same recorded periods.'
+       : 'No matching recorded periods in this selection.';
+   });
+--- a/frontend/services/api/descriptive-period-runtime.ts
++++ b/frontend/services/api/descriptive-period-runtime.ts
+@@ -599,6 +599,7 @@
+     : dashboardRawMonthlyRows(sector);
+   const prior = new Map(priorRows.map(row => [String(row.period), row]));
+   let current = 0, previous = 0, currentIncome = 0, previousIncome = 0, matchedMonths = 0;
++  const matchedPeriods = [];
+   let currentIncomeComplete = true, previousIncomeComplete = true;
+   let currentMarginBasis=0, previousMarginBasis=0, currentBasisComplete=true, previousBasisComplete=true;
+   const observed = row => row && !row.missing && row.evidence !== 'estimate'
+@@ -607,6 +608,7 @@
+     const base = prior.get(descriptivePreviousPeriod(row.period));
+     if (!observed(row) || !observed(base)) return;
+     current += Number(row.revenue); previous += Number(base.revenue); matchedMonths++;
++    matchedPeriods.push(String(row.period));
+     if (row.income == null || !Number.isFinite(Number(row.income))) currentIncomeComplete = false;
+     else currentIncome += Number(row.income);
+     if (base.income == null || !Number.isFinite(Number(base.income))) previousIncomeComplete = false;
+@@ -614,7 +616,7 @@
+     if(row.margin_revenue_basis==null)currentBasisComplete=false;else currentMarginBasis+=Number(row.margin_revenue_basis);
+     if(base.margin_revenue_basis==null)previousBasisComplete=false;else previousMarginBasis+=Number(base.margin_revenue_basis);
+   });
+-  return { current: matchedMonths ? current : null, previous: matchedMonths ? previous : null, matchedMonths,
++  return { current: matchedMonths ? current : null, previous: matchedMonths ? previous : null, matchedMonths, matchedPeriods,
+     currentIncome: matchedMonths && currentIncomeComplete ? currentIncome : null,
+     previousIncome: matchedMonths && previousIncomeComplete ? previousIncome : null,
+     currentMarginBasis:matchedMonths&&currentBasisComplete?currentMarginBasis:null,
+@@ -851,7 +853,7 @@
+     : 'Observed sales only';
+   const periodNote = document.querySelector('[data-sales-metric-period]');`,
+     )
+-    .replace("if (periodNote) periodNote.textContent = 'Selected years: ' + yearRowsForMode.map(row => row.year).join(', ') + (yearRowsForMode.some(row => row.missing) ? ' · Missing annual values excluded from totals' : '');", "if (periodNote) periodNote.textContent = 'Selected period: ' + descriptivePeriodLabel() + (descriptiveRows.length ? '' : ' · No observations available');")
++    .replace("if (periodNote) periodNote.textContent = 'Selected years: ' + yearRowsForMode.map(row => row.year).join(', ') + (yearRowsForMode.some(row => row.missing) ? ' · Missing annual values excluded from totals' : '');", "if (periodNote) periodNote.textContent = 'Selected period: ' + descriptivePeriodLabel() + (descriptiveRows.length ? '' : ' · No observations available');\n  renderSalesMetricContext(hasAnnualValues ? selectedRevenue : null, hasProfitValues ? selectedProfit : null);")
+   if (!patched.includes(DESCRIPTIVE_SELECTED_METRICS)) throw new Error('Unable to patch descriptive KPI metrics.')
+   patched = patched
+     .replace(
+--- a/frontend/app/overrides.css
++++ b/frontend/app/overrides.css
+@@ -4273,6 +4273,26 @@
+ #page-revenue[data-sales-monthly] .chart-card:has(#revenueDetailChart) { display: none !important; }
+ #page-revenue[data-sales-monthly] [data-sales-output-panel="trend"] > .sales-feature-pair { grid-template-columns: minmax(0, 1fr); }
+ #page-revenue #salesMonthlyPerformance { margin-bottom: 20px; padding: 20px; }
++#page-revenue[data-sales-monthly] [data-sales-output-panel="trend"] > .sales-feature-pair:has(#revenueDetailChart) { display: none; }
++#salesMonthlyPerformance .sales-trend-controls { display: flex; align-items: end; gap: 16px; }
++#salesMonthlyPerformance .sales-trend-field { display: grid; gap: 5px; min-width: 0; }
++#salesMonthlyPerformance .sales-trend-field > span { font-size: 12px; font-weight: 600; color: #526477; }
++#page-revenue #salesMonthlyPerformance .sales-trend-comparison { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; margin-top: 16px; padding: 16px 18px !important; background: #f3f7fb !important; border-color: #d4dfeb; border-radius: 8px; }
++#salesMonthlyPerformance .sales-trend-comparison h3 { grid-column: 1 / 3; margin: 0; font-size: 13px; color: #173c5c; }
++#salesMonthlyPerformance .sales-trend-comparison [data-sales-matched-value] { grid-column: 1; margin: 0; font-size: 27px; line-height: 1.2; color: #19794f; }
++#salesMonthlyPerformance .sales-trend-comparison [data-sales-matched-rate] { grid-column: 2; margin: 0; font-size: 18px; font-weight: 700; color: #19794f; }
++#salesMonthlyPerformance .sales-trend-comparison[data-direction="negative"] :is([data-sales-matched-value], [data-sales-matched-rate]) { color: #b4462f; }
++#salesMonthlyPerformance .sales-trend-comparison[data-direction="unavailable"] :is([data-sales-matched-value], [data-sales-matched-rate]) { color: #526477; }
++#salesMonthlyPerformance .sales-trend-comparison [data-sales-matched-scope] { grid-column: 1 / 3; margin: 0; font-size: 12px; line-height: 1.5; color: #526477; }
++#salesMonthlyPerformance .sales-trend-comparison button { grid-column: 3; grid-row: 1 / 4; align-self: center; background: transparent; border-color: transparent; color: #174e7b; }
++#page-revenue .sales-trend-disclosure { min-width: 0; padding: 0 18px; border: 1px solid #d5dee9; border-radius: 10px; background: #fff; }
++#page-revenue .sales-trend-disclosure > summary { padding: 18px 0; min-height: 56px; cursor: pointer; font-size: 14px; font-weight: 600; color: #173c5c; }
++#page-revenue .sales-trend-disclosure > summary:focus-visible { outline: 3px solid #f4be47; outline-offset: 2px; }
++#page-revenue .sales-trend-disclosure > :is(#salesMovementCard, #salesSupportingEvidence) { padding: 0 0 18px !important; border: 0; border-radius: 0; box-shadow: none; }
++#salesTrendEvidence > #salesBreakdownDetails { margin-block: 0 18px; }
++#salesMonthlyChanges { order: 1; }
++#salesTrendEvidence { order: 2; }
++#page-revenue [data-sales-metric-period] { display: block !important; position: static !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; clip: auto !important; clip-path: none !important; white-space: normal !important; }
+ .ovm-chartcard .ovm-cardhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px 20px; }
+ .medshield-root .content .ovm-chartcard .ovm-cardhead h2 { font-size: 17px; line-height: 1.4; font-weight: 700; letter-spacing: -.015em; }
+ .ovm-chartcard .ovm-cardhead p { margin-top: 6px; font-size: 13px; line-height: 1.5; color: #526477; }
+@@ -4280,6 +4300,16 @@
+   .ovm-chartcard .ovm-cardhead { grid-template-columns: minmax(0, 1fr); }
+   .ovm-chartcard .ovm-seg { width: 100%; }
+   #page-revenue #salesMonthlyPerformance { padding: 16px; }
++  #salesMonthlyPerformance .sales-trend-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 12px; }
++  #salesMonthlyPerformance .sales-trend-controls .ovm-seg { min-width: 0; grid-auto-rows: minmax(56px, auto); }
++  #page-revenue #salesMonthlyPerformance .sales-trend-comparison { grid-template-columns: auto minmax(0, 1fr); padding: 14px !important; }
++  #salesMonthlyPerformance .sales-trend-comparison button { grid-column: 1 / -1; grid-row: auto; justify-self: start; padding-inline: 0 !important; }
++  #salesMonthlyPerformance .sales-trend-comparison [data-sales-matched-value] { font-size: 23px; }
++  #salesMonthlyPerformance .sales-trend-comparison [data-sales-matched-rate] { font-size: 16px; }
++  #page-revenue .sales-output-nav button { min-width: 0; white-space: normal !important; overflow-wrap: normal; }
++}
++@media (max-width: 380px) {
++  #salesMonthlyPerformance .sales-trend-controls { grid-template-columns: minmax(0, 1fr); }
+ }
+ 
+ /* Sector panel (the existing section, restyled while Monthly is active) */
+--- a/frontend/e2e/sales-monthly-trend.spec.ts
++++ b/frontend/e2e/sales-monthly-trend.spec.ts
+@@ -65,7 +65,7 @@
+     await expect(page.locator('#salesMonthlyMeasure button[data-m="margin"]')).toHaveCount(0)
+     await page.locator('#salesMonthlyMeasure button[data-m="net"]').click()
+     await expect(page.locator('#revenueDetailChart')).toBeHidden()
+-    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText(interval === 'yearly' ? 'Yearly performance' : 'Monthly performance')
++    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText(interval === 'yearly' ? 'Yearly net sales' : 'Monthly net sales')
+     if (interval === 'yearly') {
+       await expect(page.locator('#salesMonthlyHits')).toHaveAttribute('aria-label', /by year/)
+       await expect(page.locator('#salesMonthlyHits button').first()).toHaveAttribute('aria-label', /^2024 · 3\/12 months: ₱7.00M/)
+@@ -122,7 +122,7 @@
+   await page.locator('[data-sales-output-tab="trend"]').click()
+   await expect(page.locator('#salesMonthlyChart')).toBeVisible()
+   await page.evaluate(() => (window as any).setDescriptiveGranularity('yearly'))
+-  await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Yearly performance')
++  await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Yearly net sales')
+   await expect(page.locator('#revenueDetailChart')).toBeHidden()
+   expect((await chart(page, 'salesMonthlyChart')).datasets[0].type).toBe('line')
+   await page.evaluate(() => (window as any).setDescriptiveGranularity('monthly'))
+--- /dev/null
++++ b/frontend/e2e/sales-trend-redesign.spec.ts
+@@ -0,0 +1,129 @@
++import { test, expect, type Page } from '@playwright/test'
++import { mountDashboardHarness } from './helpers/dashboard-harness'
++
++async function open(page: Page, width = 1440) {
++  await page.setViewportSize({ width, height: 1050 })
++  await page.clock.setFixedTime(new Date('2026-11-26T04:00:00Z'))
++  await mountDashboardHarness(page)
++  await page.evaluate(() => { const app = window as any; app.showPage('revenue'); app.setDescriptiveGranularity('yearly') })
++  await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Yearly net sales')
++}
++const series = (page: Page) => page.evaluate(() => {
++  const chart = (window as any).Chart.getChart('salesMonthlyChart')
++  return { type: chart.data.datasets[0].type, values: chart.data.datasets[0].data }
++})
++
++for (const width of [1440, 824, 390, 320]) {
++  test(`approved Sales trend controls, context and disclosures fit at ${width}px`, async ({ page }, info) => {
++    await open(page, width)
++    const interval = page.locator('#salesTrendInterval')
++    await expect(interval).toBeVisible()
++    await expect(interval.locator('[aria-pressed="true"]')).toHaveText('Yearly')
++    await expect(page.locator('#salesMonthlyMeasure button')).toHaveText(['Net sales', 'Gross profit'])
++    for (const index of [0, 1, 2]) await expect(page.locator('#page-revenue > .kpi-grid > .kpi-card').nth(index).locator('.kpi-sub').first()).toContainText('Jan 2017–Sep 2026')
++    await expect(page.locator('[data-sales-metric-period]')).toBeVisible()
++    const { period, revenueCard } = await page.locator('[data-sales-metric-period]').evaluate(node => {
++      const period = node.getBoundingClientRect(), card = node.closest('.kpi-card')!.getBoundingClientRect()
++      return { period: { width: period.width, height: period.height, y: period.y }, revenueCard: { y: card.y, height: card.height } }
++    })
++    expect(period.width).toBeGreaterThan(100)
++    expect(period.height).toBeGreaterThanOrEqual(16)
++    expect(period.y + period.height).toBeLessThanOrEqual(revenueCard.y + revenueCard.height)
++    await expect(page.locator('#salesNetRevenue')).toHaveText(/^₱[\d,.]+[MB]$/)
++    await expect(page.locator('#salesNetRevenue')).toHaveAttribute('title', /^₱[\d,]+\.\d{2}$/)
++    await expect(page.locator('#salesMonthlyPerformance .sales-trend-comparison')).toHaveCount(1)
++    await expect(page.locator('#salesMonthlyPerformance [data-sales-matched-rate]')).toHaveText(/\+?[\d.]+%/)
++    await expect(page.locator('#salesMonthlyChanges')).not.toHaveAttribute('open')
++    await expect(page.locator('#salesMovementChart')).toBeHidden()
++    await expect(page.locator('#salesTrendEvidence')).not.toHaveAttribute('open')
++    await expect(page.locator('#salesTrendEvidence #salesSupportingEvidence')).toHaveCount(1)
++    await expect(page.locator('#salesTrendEvidence #salesBreakdownDetails')).toHaveCount(1)
++    await page.locator('#salesMonthlyChanges > summary').press('Enter')
++    await expect(page.locator('#salesMovementChart')).toBeVisible()
++    expect((await page.locator('#salesMovementChart').boundingBox())!.width).toBeGreaterThan(150)
++    await page.evaluate(() => (window as any).buildCharts())
++    await expect(page.locator('#salesMonthlyChanges')).toHaveJSProperty('open', true)
++    await page.locator('#salesMonthlyChanges > summary').press('Enter')
++    await interval.locator('[data-interval="monthly"]').press('Enter')
++    await expect(page.locator('#chartGranularitySelect')).toHaveValue('monthly')
++    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Monthly net sales')
++    await expect(interval.locator('[data-interval="monthly"]')).toBeFocused()
++    expect((await series(page)).type).toBe('bar')
++    await expect(page.locator('#salesMonthlyChanges')).toHaveJSProperty('open', true)
++    await page.locator('#salesMonthlyMeasure [data-m="profit"]').press('Enter')
++    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Monthly gross profit')
++    await expect(page.locator('#salesMonthlyPerformance .sales-trend-comparison h3')).toHaveText('Net sales · Matching recorded periods')
++    await interval.locator('[data-interval="yearly"]').press('Enter')
++    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Yearly gross profit')
++    await expect(page.locator('#salesMonthlyChanges')).toHaveJSProperty('open', false)
++    expect((await series(page)).type).toBe('line')
++    expect(await page.evaluate(() => (window as any).Chart.getChart('salesMonthlyChart').scales.x.ticks.map((tick: any) => tick.label))).toContain('2026 YTD')
++    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
++    const controls = await page.locator('#salesMonthlyPerformance .sales-trend-controls button').evaluateAll(nodes => nodes.map(node => {
++      const r = node.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom }
++    }))
++    controls.forEach((a, i) => controls.slice(i + 1).forEach(b => expect(a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1).toBe(true)))
++    await page.locator('#salesMonthlyMeasure [data-m="net"]').click()
++    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
++    await page.screenshot({ path: info.outputPath(`sales-trend-${width}.png`), fullPage: true })
++  })
++}
++
++test('matching-month comparison uses only real pairs, keeps zero-baseline rate unavailable, and clears empty source', async ({ page }) => {
++  await open(page)
++  const patch = async (monthly: Array<{ period: string; revenue: number; income: number; margin_revenue_basis: number }>) => page.evaluate(monthly => {
++    const app = window as any
++    const release = { dataset_id: 'fixture-dataset', fact_delta_version: 0, policy_version: 'fixture-policy', financial_scope: { id: 'itemized' } }
++    app.setOverviewSectorData({ daily: monthly.map(row => ({ ...row, date: row.period + '-15', sector: 'All', evidence: 'actual' })), source: { release }, observations: { start: '2024-01-01', end: '2025-03-31' } })
++    app.applyDatasetPatch({ release, monthly, year_summary: [] }); app.buildCharts()
++  }, monthly)
++  await patch([
++    { period: '2024-01', revenue: 100, income: 50, margin_revenue_basis: 100 },
++    { period: '2024-03', revenue: 300, income: 150, margin_revenue_basis: 300 },
++    { period: '2025-01', revenue: 200, income: 100, margin_revenue_basis: 200 },
++    { period: '2025-02', revenue: 900, income: 450, margin_revenue_basis: 900 },
++    { period: '2025-03', revenue: 500, income: 250, margin_revenue_basis: 500 },
++  ])
++  const comparison = page.locator('#salesMonthlyPerformance .sales-trend-comparison')
++  await expect(comparison.locator('[data-sales-matched-value]')).toHaveText('+₱300')
++  await expect(comparison.locator('[data-sales-matched-value]')).toHaveAttribute('title', '₱300.00')
++  await expect(comparison.locator('[data-sales-matched-rate]')).toHaveText('+75.0%')
++  await expect(comparison.locator('[data-sales-matched-scope]')).toHaveText('Jan 2025–Mar 2025 vs Jan 2024–Mar 2024 · 2 matched months')
++  await patch([
++    { period: '2024-01', revenue: 0, income: 0, margin_revenue_basis: 0 },
++    { period: '2025-01', revenue: 10, income: 5, margin_revenue_basis: 10 },
++  ])
++  await expect(comparison.locator('[data-sales-matched-value]')).toHaveText('+₱10')
++  await expect(comparison.locator('[data-sales-matched-rate]')).toHaveText('Growth rate unavailable')
++  await patch([])
++  await expect(comparison.locator('[data-sales-matched-value]')).toHaveText('Unavailable')
++  await expect(comparison.locator('[data-sales-matched-rate]')).toHaveText('Growth rate unavailable')
++  await expect(comparison.locator('[data-sales-matched-scope]')).toContainText('No matching recorded periods')
++  await expect(page.locator('#salesMonthlyUnavailable')).toBeVisible()
++  await expect(page.locator('#salesNetRevenue')).toHaveText('Unavailable')
++})
++
++test('definitions, export actions, Growth navigation and custom-date contexts retain their scope', async ({ page }) => {
++  await open(page)
++  await page.locator('#salesTrendEvidence > summary').press('Enter')
++  await page.locator('#salesTrendEvidence [data-metric-definitions] > summary').press('Enter')
++  await expect(page.locator('#salesTrendEvidence [data-metric-definitions]')).toHaveJSProperty('open', true)
++  await page.locator('#salesMonthlyPerformance .sales-trend-comparison button').press('Enter')
++  await expect(page.locator('[data-sales-output-panel="growth"]')).toBeVisible()
++  await expect(page.locator('#growthChart')).toBeVisible()
++  await expect(page.locator('#salesMonthlyPerformance')).toBeHidden()
++  await expect(page.locator('#salesMonthlyPerformance .sales-trend-comparison')).toHaveCount(1)
++  await expect(page.locator('[data-sales-output-panel="growth"] #salesSupportingEvidence')).toHaveCount(1)
++  const download = page.waitForEvent('download')
++  await page.locator('#salesGrowthExports .analytics-output-hub__menu > summary').click()
++  await page.getByRole('button', { name: 'Export Growth CSV', exact: true }).click()
++  expect((await download).suggestedFilename()).toMatch(/\.csv$/)
++  await page.locator('[data-sales-output-tab="trend"]').click()
++  await expect(page.locator('#salesTrendEvidence #salesSupportingEvidence')).toHaveCount(1)
++  await page.evaluate(() => {
++    const app = window as any
++    app.setCustomDateRange('2025-01-15', '2025-02-15'); app.setDescriptivePeriod('custom'); app.setDescriptiveGranularity('monthly')
++  })
++  await expect(page.locator('#salesMonthlyChartSub')).toContainText('15 Jan 2025–15 Feb 2025')
++  await expect(page.locator('#salesNetRevenue').locator('..').locator('.kpi-sub').first()).toContainText('15 Jan 2025–15 Feb 2025')
++})
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,10 +1,12 @@
+ # MedShield Current State
+ 
+-## Sales trend charts and dedicated margin analysis — 26 November 2026
+-
+-Sales Analysis → Sales trend reuses Overview's full-width performance card for monthly columns and yearly lines, with Net sales and Gross profit as its two peso measures. Following user approval, the duplicate Gross margin option is removed from Sales trend in both intervals. Growth & margin retains the margin-percentage chart, drivers and exact values; its caption explicitly states that it uses all selected recorded months. Overview retains all three summary measures. Controls share space evenly, and each chart updates its own selected state. The recorded-data adapter, partial-year labels, keyboard targets, exact values, missingness and daily Sales renderer are preserved.
+-
+-The current removal/scope-label change passes all 28 focused Chromium cases, TypeScript, focused lint, the executable-script binding check and the final production build. Tests cover two Sales measures versus three Overview measures at 1440/390/320px, no empty third slot, preserved Growth margins and scope, eligible margin bases, exact values, missing/zero/signed periods, interval switching and focus retention. Browser values are synthetic; live Gold/auth, client acceptance and publication remain separate. [Current scope and evidence](../outputs/sales_trend_margin_removal_20261126/README.md). Earlier [13-case monthly publication](../outputs/monthly_sales_trend_20261126/README.md), [23-case yearly/selection repair](../outputs/sales_yearly_metric_fix_20261126/README.md) and [duplication/scope review](../outputs/sales_margin_duplication_review_20261126/TURN_RECORD.md) remain dated historical evidence.
++## Approved Sales trend redesign — 26 November 2026
++
++The approved [Sales trend mockup](../outputs/sales_trend_mockup_20261126/sales-trend-yearly-mockup.png) is now implemented locally using the existing analytical inputs. Yearly/Monthly controls sit beside Net sales/Gross profit and update the existing interval filter. Chart titles name the selected measure. KPI amounts use compact notation with exact values in their title, and all three cards identify the selected date range; eligible-margin coverage remains visible. A compact, explicitly net-sales comparison below the chart shows the existing matched-period peso change, rate, actual matching month range/count and Growth & margin navigation. Nonpositive comparison baselines keep the rate unavailable.
++
++Monthly net-sales changes default closed in Yearly and open in Monthly; the disclosure retains user state across unchanged refreshes. Definitions, coverage, source notes and original breakdowns are consolidated without replacing their nodes or export handlers. The full-width trend, daily renderer, signed/missing/zero data and Growth & margin's dedicated percentage analysis remain. Overview keeps its three measures. Annual labels retain the final YTD year on narrow charts; phone controls and Sales tab labels wrap without overlap.
++
++All 34 focused Chromium cases have passing results; the final label-visibility change was rechecked by the affected readability/interaction cases and a six-case responsive follow-up. Types, focused lint, executable-script binding and the final production build pass. A separate five-case legacy integrity probe passes three cases; two existing assertion failures reproduce identically against the pre-edit snapshots (percentage expectation against a peso series, and stale Overview wording). They were not changed or counted as passes. Browser values are synthetic; fresh signed-in/Gold, client acceptance, remote publication and deployment remain separate. [Current scope, attempts and evidence](../outputs/sales_trend_redesign_20261126/README.md). Earlier [margin-option removal](../outputs/sales_trend_margin_removal_20261126/README.md), [yearly/selection repair](../outputs/sales_yearly_metric_fix_20261126/README.md) and [monthly publication](../outputs/monthly_sales_trend_20261126/README.md) remain dated historical evidence.
+ 
+ ## Product records category dropdown — 26 November 2026
+ 
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,8 +1,10 @@
+ # Database migration regressions — 16 October 2026
+ 
+-## Sales trend controls and dedicated margin analysis — 26 November 2026
+-
+-From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/sales-monthly-trend.spec.ts e2e/overview-monthly.spec.ts e2e/sales-analysis-readability.spec.ts e2e/sales-growth-layout.spec.ts --workers=2`. All 28 cases pass. Monthly/yearly Sales trend exposes only Net sales and Gross profit, while Overview retains Gross margin too; the controls have exactly two versus three equal columns at 1440/390/320px. Growth & margin retains yearly/monthly rates, eligible summed bases and its all-selected-recorded-months label, including in Y/Y mode. Coverage also includes partial years, long histories, prior-year monthly overlays, keyboard/focus retention, exact values, negative/zero/missing amounts, filters, daily detail, empty source and Growth exports. TypeScript, focused lint, executable-script binding and the final production build pass. Browser gateway values are synthetic. [Current commands, previews and scope](../outputs/sales_trend_margin_removal_20261126/README.md). Earlier [yearly/selection repair](../outputs/sales_yearly_metric_fix_20261126/README.md) and [initial monthly publication](../outputs/monthly_sales_trend_20261126/README.md) retain their separate attempts and build limitations.
++## Approved Sales trend redesign — 26 November 2026
++
++From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/sales-trend-redesign.spec.ts e2e/sales-monthly-trend.spec.ts e2e/overview-monthly.spec.ts e2e/sales-analysis-readability.spec.ts e2e/sales-growth-layout.spec.ts --workers=2`. The 34 distinct cases have passing results. The six new cases verify visible interval controls linked to the existing filter, metric-specific titles, compact KPI values with exact titles, visible date contexts, moved comparison/disclosures, matched-month amounts/rates, zero baseline, empty source, custom dates, keyboard state, Growth exports/navigation and 1440/824/390/320px layouts. The final label-visibility CSS was rechecked by the affected readability/interaction cases; six final cases pass after replacing a two-frame geometry assertion with an atomic measurement. Existing parity, margin eligibility, negative/zero/missing data, daily detail, focus and Overview cases remain covered. Types, focused lint, executable-script binding and the final production build pass. All gateway amounts in these browser tests are synthetic. [Exact commands, source identities, previews and retained attempts](../outputs/sales_trend_redesign_20261126/README.md).
++
++The supplementary five-case `descriptive-chart-integrity.spec.ts` probe passed three and failed two legacy assertions. The isolated `baseline-audit.cjs` in that packet proves identical before/after outputs: the leap-day chart has a ₱10 delta while its assertion expects 100 (a percentage), and Overview already says "gap estimates excluded" instead of "no gap estimates". No acceptance assertion was weakened; those tests remain separate QA maintenance work. This redesign does not claim a full green frontend suite or live Gold acceptance.
+ 
+ ## Product records category dropdown — 26 November 2026
+ 

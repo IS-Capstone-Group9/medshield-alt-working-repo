@@ -1,0 +1,22 @@
+{
+  "recorded_at": "2026-11-26T21:27:40.868214+08:00",
+  "base_head": "987d953c5cdb927ed3cdcc33b0def539e39c091c",
+  "sha256": {
+    "frontend/services/api/performance-chart.ts": "c7c45f202748763539f89a5703ae17be988f2904629e59345cfbdcfa2d8b23ee",
+    "frontend/services/api/sales-monthly-layout.ts": "cc882ef12da6b23841704e2497647495c2c0e8b1e4f31bfe21ef4f4ba5ce4c72",
+    "frontend/services/api/current-year-runtime.ts": "3e4f9b1bd8c8417db16891b429d37d9f2058cbc7787f0f590f1f5a176cafd611",
+    "frontend/app/overrides.css": "ecd1bafc9ceb3211a3aa29c7be0edc44d2ca834e1ef078d0a9a50e71fb5ea049",
+    "frontend/e2e/sales-monthly-trend.spec.ts": "878496f4e559f999f8b220262676694c3e52de90771ee9cf9120d609bb4d24d5",
+    "docs/CURRENT_STATE.md": "611dacd74108d1f7fad26ed2ff306f5cd76c07f417de6d601d230415b7076f2c",
+    "docs/TESTING.md": "547278cfac43303a029163cf5070c9b47ee737e704d6165fc8570df0bdc383ac"
+  },
+  "checks": {
+    "final_chromium_passed": 28,
+    "final_chromium_failed": 0,
+    "typescript_exit": 0,
+    "focused_lint_exit": 0,
+    "script_binding_exit": 0,
+    "final_build_exit": 0
+  },
+  "review": "self-review; fixture browser data; no fresh live reconciliation or publication"
+}

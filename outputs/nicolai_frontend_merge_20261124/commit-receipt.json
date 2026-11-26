@@ -1,0 +1,11 @@
+{
+  "commit": "d1bb3dc3f65535ef19d89be0007ce552a3bce598",
+  "branch": "medshield_frontend_05",
+  "upstream": "origin/medshield_frontend_05",
+  "incoming": "cf44a060a25d77b82533627fb527ca9da13eb5d6",
+  "integration": "selective frontend",
+  "tracked_worktree": "clean",
+  "ahead": 1,
+  "behind": 0,
+  "pushed": false
+}

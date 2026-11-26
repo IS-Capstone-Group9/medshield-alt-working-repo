@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-23T20:59:52.343572+08:00",
+  "status": "PASS_OBJECTIVE5_PLAN_DOCUMENT_VERIFICATION",
+  "local_links_checked": 6,
+  "missing_links": [],
+  "acceptance_checks": [
+    "O5-A",
+    "O5-B",
+    "O5-C",
+    "O5-D",
+    "O5-E",
+    "O5-F",
+    "O5-G",
+    "O5-H"
+  ],
+  "work_packages": 6,
+  "frontend_baseline_files_checked": 345,
+  "frontend_changed_by_planning": [],
+  "snapshot_copies_checked": 29,
+  "snapshot_copy_drift": [],
+  "plan_sha256": "8828130a79d805a61d5a4b55118ce4319ac0018e6249d560de418d4279778eb0",
+  "first_day_plan_sha256": "6eeafec3701bdb83295b620ff6e9fef134776a8e978d680edb3bc3fdc9904586",
+  "baseline_sha256": "05f36562bfe1905bde8f039953d5c660642bed5235f6103f7739e3858677ab94",
+  "backlog_sha256": "f7241a7994e9387c5ea75569e1298579bc14d2d03bd93c3f7e24e8d8210cc779",
+  "prior_verification_note": "verification.json retains the original first-day-plan hash before its deliberate cross-link addition. This receipt verifies the updated plan; the original code baseline and snapshots are unchanged.",
+  "application_tests_run": false,
+  "browser_or_live_acceptance": false
+}

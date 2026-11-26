@@ -1,3 +1,5 @@
+import {installPlanningGuidance} from './planning-guidance'
+
 const installations = new WeakMap<HTMLElement, () => void>()
 
 /** Keep source-derived stock estimates separate from user-entered scenarios. */
@@ -11,6 +13,8 @@ export function installPlanningWorkspace(root: HTMLElement) {
   const growth = page?.querySelector<HTMLElement>('#growthScenario')
   if (!page || !stock || !watchlist || !seasonal || !scenario) return () => {}
   let disposed = false
+  const previousTask = page.dataset.planningTask
+  const disposeGuidance = installPlanningGuidance(page, scenario, stock)
 
   const seasonalTask = document.createElement('div')
   seasonalTask.id = 'planningSeasonalPanel'
@@ -51,6 +55,7 @@ export function installPlanningWorkspace(root: HTMLElement) {
   })
   stock.before(tabs)
   const select = (index: number, focus = false) => {
+    page.dataset.planningTask = index === 0 ? 'stock' : 'scenario'
     panels.forEach((panel, i) => { panel.hidden = i !== index })
     buttons.forEach((button, i) => {
       button.setAttribute('aria-selected', String(i === index))
@@ -103,6 +108,9 @@ export function installPlanningWorkspace(root: HTMLElement) {
   const dispose = () => {
     if (disposed) return
     disposed = true
+    disposeGuidance()
+    if (previousTask === undefined) delete page.dataset.planningTask
+    else page.dataset.planningTask = previousTask
     observer.disconnect()
     scenario.removeEventListener('input', refresh)
     scenario.removeEventListener('change', refresh)

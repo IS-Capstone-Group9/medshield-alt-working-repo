@@ -1,0 +1,26 @@
+[
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\performance-chart.ts",
+    "Hash": "C7C45F202748763539F89A5703AE17BE988F2904629E59345CFBDCFA2D8B23EE"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-monthly-layout.ts",
+    "Hash": "CC882EF12DA6B23841704E2497647495C2C0E8B1E4F31BFE21EF4F4BA5CE4C72"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-diagnostics-runtime.ts",
+    "Hash": "79401C167E2450CBC0DC5A07106300FB054BAD2F1F95FF9420EB723B6566C8B3"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-output-sections.ts",
+    "Hash": "2B907D0D9713621F1F6A423A1FA04B93284EE6F5CB64E384AFE03EFDE2716622"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-growth-layout.ts",
+    "Hash": "6D20A304F14CD6F659D48353CA8BFC5612203A7F497D8FBE6FCA463233C4FFC6"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\app\\overrides.css",
+    "Hash": "ECD1BAFC9CEB3211A3AA29C7BE0EDC44D2CA834E1EF078D0A9A50E71FB5EA049"
+  }
+]

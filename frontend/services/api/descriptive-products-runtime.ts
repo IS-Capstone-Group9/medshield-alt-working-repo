@@ -10,6 +10,7 @@ const productChartCurrency = ${productChartCurrency.toString()};` + String.raw`
 let productCohortPercent = 'all';
 let productChartCount = 6;
 let productCategory = 'All';
+const productCategories = ['All', 'Medical', 'Non-Medical', 'Unclassified'];
 let productExportRows = [];
 let productTableSearch = '';
 let productTablePage = 1;
@@ -20,6 +21,13 @@ let productTableBasisAvailable = false;
 const productSalesGroupNames = { A: 'A · Largest contributors', B: 'B · Next contributors', C: 'C · Remaining contributors', Unclassified: 'Unclassified · Not grouped' };
 const productSalesGroupColors = { A: '#0F2A44', B: '#0F8A84', C: '#7A8794', Unclassified: '#CBD5E1' };
 const productSharePeso = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
+
+function createProductCategorySelect(id) {
+  const select = document.createElement('select'); select.id = id; select.className = 'topbar-select';
+  productCategories.forEach(value => select.add(new Option(value === 'All' ? 'All categories' : value, value, false, value === productCategory)));
+  select.onchange = () => { productCategory = select.value; renderProductPrioritizationTimeline(); };
+  return select;
+}
 
 function installProductClarityStyles() {
   if (document.getElementById('productClarityStyles')) return;
@@ -279,9 +287,7 @@ function renderProductPrioritizationTimeline() {
   const displayNote = document.createElement('p'); displayNote.id = 'productDisplayScope'; displayNote.hidden = !hasSource; displayNote.textContent = 'Ranking: top ' + top.length + ' of ' + cohort.length + ' selected names. Sales groups: all ' + result.products.length + ' names in this period and category. Pareto and export include the complete selected cohort. Search and 20-row paging affect only the table.';
   const readCue = document.createElement('p'); readCue.id = 'productSalesReadCue'; readCue.textContent = 'Positive amounts plus signed negative adjustments give net sales. Negative adjustments are financial records, not verified physical returns.';
   const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productCategorySelect'; categoryLabel.textContent = 'Category ';
-  const categorySelect = document.createElement('select'); categorySelect.id = 'productCategorySelect'; categorySelect.className = 'topbar-select';
-  ['All','Medical','Non-Medical','Unclassified'].forEach(value => categorySelect.add(new Option(value,value,false,value===productCategory)));
-  categorySelect.onchange = () => { productCategory = categorySelect.value; renderProductPrioritizationTimeline(); };
+  const categorySelect = createProductCategorySelect('productCategorySelect');
   const controls = document.createElement('div');
   controls.className = 'product-ranking-controls';
   categoryLabel.append(categorySelect);
@@ -630,14 +636,20 @@ function renderProductPrioritizationTimeline() {
     const card = table.closest('.chart-card');
     if (card && !document.getElementById('productTableSearch')) {
       const controls = document.createElement('div'); controls.className = 'product-table-controls';
+      const categoryLabel = document.createElement('label'); categoryLabel.htmlFor = 'productTableCategorySelect'; categoryLabel.textContent = 'Product category';
+      const categorySelect = createProductCategorySelect('productTableCategorySelect');
+      categorySelect.setAttribute('aria-describedby', 'productTableCategoryHelp');
       const label = document.createElement('label'); label.htmlFor = 'productTableSearch'; label.textContent = 'Search product names';
       const search = document.createElement('input'); search.id = 'productTableSearch'; search.type = 'search'; search.className = 'topbar-select'; search.placeholder = 'Name or original source label'; search.value = productTableSearch;
       search.addEventListener('input', () => { productTableSearch = search.value; productTablePage = 1; renderProductPerformanceTable(); });
       const previous = document.createElement('button'); previous.id = 'productTablePrevious'; previous.type = 'button'; previous.className = 'btn btn-secondary'; previous.textContent = 'Previous'; previous.setAttribute('aria-label', 'Previous product page'); previous.addEventListener('click', () => { productTablePage--; renderProductPerformanceTable(); });
       const next = document.createElement('button'); next.id = 'productTableNext'; next.type = 'button'; next.className = 'btn btn-secondary'; next.textContent = 'Next'; next.setAttribute('aria-label', 'Next product page'); next.addEventListener('click', () => { productTablePage++; renderProductPerformanceTable(); });
       const status = document.createElement('p'); status.id = 'productTableStatus'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-      controls.append(label, search, previous, next); table.parentElement.before(controls, status);
+      const categoryHelp = document.createElement('p'); categoryHelp.id = 'productTableCategoryHelp'; categoryHelp.className = 'pp-note'; categoryHelp.textContent = 'Category filters the sales summary, records and their export. Search narrows this table.';
+      controls.append(label, search, categoryLabel, categorySelect, previous, next); table.parentElement.before(controls, categoryHelp, status);
     }
+    const tableCategory = document.getElementById('productTableCategorySelect');
+    if (tableCategory) tableCategory.value = productCategory;
     card?.querySelectorAll('.chart-subtitle').forEach(sub => { sub.textContent = 'Search this table; export includes the full selected cohort.'; });
     renderProductPerformanceTable();
   }
@@ -651,7 +663,8 @@ function renderProductPrioritizationTimeline() {
     const summary = document.createElement('summary'); summary.textContent = 'Search products and exact sales';
     lookup.append(summary, tableCard);
   }
-  if (lookup && analyticalLayout.nextElementSibling !== lookup) analyticalLayout.after(lookup);
+  // The workspace owns the connected records panel; moving it out and back drops keyboard focus.
+  if (lookup && (!workspace || !page.contains(lookup)) && analyticalLayout.nextElementSibling !== lookup) analyticalLayout.after(lookup);
   renderProductCommercialReview(lookup || analyticalLayout, rows, source, productCategory,
     typeof getDiagnosticScope === 'function' ? getDiagnosticScope() : null,
     salesSectorsData?.source?.release || {}, hasSource);

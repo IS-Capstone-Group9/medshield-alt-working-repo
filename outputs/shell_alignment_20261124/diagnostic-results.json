@@ -1,0 +1,158 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "D:\\Medshield_Main\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/dashboard-shell-alignment.spec.ts",
+      "--grep",
+      "at 320px",
+      "--workers=1",
+      "--reporter=json",
+      "--output=../outputs/shell_alignment_20261124/diagnostic-json"
+    ],
+    "configFile": "D:\\Medshield_Main\\frontend\\playwright.config.ts",
+    "rootDir": "D:/Medshield_Main/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Medshield_Main/outputs/shell_alignment_20261124/diagnostic-json",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Medshield_Main/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "dashboard-shell-alignment.spec.ts",
+      "file": "dashboard-shell-alignment.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shell color and header alignment at 320px",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1395,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m6\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m6\u001b[39m\n    at D:\\Medshield_Main\\frontend\\e2e\\dashboard-shell-alignment.spec.ts:30:83",
+                    "location": {
+                      "file": "D:\\Medshield_Main\\frontend\\e2e\\dashboard-shell-alignment.spec.ts",
+                      "column": 83,
+                      "line": 30
+                    },
+                    "snippet": "  28 |     expect(toggle.width).toBeGreaterThanOrEqual(44)\n  29 |     expect(toggle.height).toBeGreaterThanOrEqual(44)\n> 30 |     expect(Math.abs(toggle.y + toggle.height / 2 - header.y - header.height / 2)).toBeLessThanOrEqual(1)\n     |                                                                                   ^\n  31 |     const inset = width <= 600 ? 16 : 24\n  32 |     expect(Math.abs(toggle.x - header.x - inset)).toBeLessThanOrEqual(1)\n  33 |     if (width > 1024) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\Medshield_Main\\frontend\\e2e\\dashboard-shell-alignment.spec.ts",
+                        "column": 83,
+                        "line": 30
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m6\u001b[39m\n\n  28 |     expect(toggle.width).toBeGreaterThanOrEqual(44)\n  29 |     expect(toggle.height).toBeGreaterThanOrEqual(44)\n> 30 |     expect(Math.abs(toggle.y + toggle.height / 2 - header.y - header.height / 2)).toBeLessThanOrEqual(1)\n     |                                                                                   ^\n  31 |     const inset = width <= 600 ? 16 : 24\n  32 |     expect(Math.abs(toggle.x - header.x - inset)).toBeLessThanOrEqual(1)\n  33 |     if (width > 1024) {\n    at D:\\Medshield_Main\\frontend\\e2e\\dashboard-shell-alignment.spec.ts:30:83"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-24T05:23:50.510Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "shell-geometry.json",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJjbGFzc05hbWUiOiAidG9wYmFyIiwKICAgICJyZWN0IjogewogICAgICAieCI6IDAsCiAgICAgICJ5IjogMCwKICAgICAgIndpZHRoIjogMzIwLAogICAgICAiaGVpZ2h0IjogODAsCiAgICAgICJ0b3AiOiAwLAogICAgICAicmlnaHQiOiAzMjAsCiAgICAgICJib3R0b20iOiA4MCwKICAgICAgImxlZnQiOiAwCiAgICB9LAogICAgImRpc3BsYXkiOiAiZmxleCIsCiAgICAiZGlyZWN0aW9uIjogInJvdyIsCiAgICAid3JhcCI6ICJ3cmFwIiwKICAgICJhbGlnbiI6ICJmbGV4LXN0YXJ0IiwKICAgICJhbGlnblNlbGYiOiAiYXV0byIsCiAgICAiYWxpZ25Db250ZW50IjogIm5vcm1hbCIsCiAgICAianVzdGlmeSI6ICJzcGFjZS1iZXR3ZWVuIiwKICAgICJmbGV4IjogIjAgMSBhdXRvIiwKICAgICJwYWRkaW5nIjogIjEycHggMTZweCIsCiAgICAid2lkdGgiOiAiMzIwcHgiCiAgfSwKICB7CiAgICAiY2xhc3NOYW1lIjogInRvcGJhci1sZWZ0IiwKICAgICJyZWN0IjogewogICAgICAieCI6IDE2LAogICAgICAieSI6IDEyLAogICAgICAid2lkdGgiOiAyNzgsCiAgICAgICJoZWlnaHQiOiA0NCwKICAgICAgInRvcCI6IDEyLAogICAgICAicmlnaHQiOiAyOTQsCiAgICAgICJib3R0b20iOiA1NiwKICAgICAgImxlZnQiOiAxNgogICAgfSwKICAgICJkaXNwbGF5IjogImZsZXgiLAogICAgImRpcmVjdGlvbiI6ICJyb3ciLAogICAgIndyYXAiOiAibm93cmFwIiwKICAgICJhbGlnbiI6ICJjZW50ZXIiLAogICAgImFsaWduU2VsZiI6ICJhdXRvIiwKICAgICJhbGlnbkNvbnRlbnQiOiAibm9ybWFsIiwKICAgICJqdXN0aWZ5IjogIm5vcm1hbCIsCiAgICAiZmxleCI6ICIxIDEgYXV0byIsCiAgICAicGFkZGluZyI6ICIwcHgiLAogICAgIndpZHRoIjogIjI3OHB4IgogIH0sCiAgewogICAgImNsYXNzTmFtZSI6ICJuYXYtdG9nZ2xlIiwKICAgICJyZWN0IjogewogICAgICAieCI6IDE2LAogICAgICAieSI6IDEyLAogICAgICAid2lkdGgiOiA0NCwKICAgICAgImhlaWdodCI6IDQ0LAogICAgICAidG9wIjogMTIsCiAgICAgICJyaWdodCI6IDYwLAogICAgICAiYm90dG9tIjogNTYsCiAgICAgICJsZWZ0IjogMTYKICAgIH0sCiAgICAiZGlzcGxheSI6ICJmbGV4IiwKICAgICJkaXJlY3Rpb24iOiAicm93IiwKICAgICJ3cmFwIjogIm5vd3JhcCIsCiAgICAiYWxpZ24iOiAiY2VudGVyIiwKICAgICJhbGlnblNlbGYiOiAiYXV0byIsCiAgICAiYWxpZ25Db250ZW50IjogIm5vcm1hbCIsCiAgICAianVzdGlmeSI6ICJjZW50ZXIiLAogICAgImZsZXgiOiAiMCAwIGF1dG8iLAogICAgInBhZGRpbmciOiAiMHB4IiwKICAgICJ3aWR0aCI6ICI0NHB4IgogIH0sCiAgewogICAgImNsYXNzTmFtZSI6ICJ0b3BiYXItcmlnaHQiLAogICAgInJlY3QiOiB7CiAgICAgICJ4IjogMzA0LAogICAgICAieSI6IDEyLAogICAgICAid2lkdGgiOiAwLAogICAgICAiaGVpZ2h0IjogMCwKICAgICAgInRvcCI6IDEyLAogICAgICAicmlnaHQiOiAzMDQsCiAgICAgICJib3R0b20iOiAxMiwKICAgICAgImxlZnQiOiAzMDQKICAgIH0sCiAgICAiZGlzcGxheSI6ICJmbGV4IiwKICAgICJkaXJlY3Rpb24iOiAicm93IiwKICAgICJ3cmFwIjogIndyYXAiLAogICAgImFsaWduIjogImNlbnRlciIsCiAgICAiYWxpZ25TZWxmIjogImF1dG8iLAogICAgImFsaWduQ29udGVudCI6ICJub3JtYWwiLAogICAgImp1c3RpZnkiOiAibm9ybWFsIiwKICAgICJmbGV4IjogIjAgMSBhdXRvIiwKICAgICJwYWRkaW5nIjogIjBweCIsCiAgICAid2lkdGgiOiAiMHB4IgogIH0KXQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\Medshield_Main\\outputs\\shell_alignment_20261124\\diagnostic-json\\dashboard-shell-alignment--2f6db-d-header-alignment-at-320px-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\Medshield_Main\\outputs\\shell_alignment_20261124\\diagnostic-json\\dashboard-shell-alignment--2f6db-d-header-alignment-at-320px-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\Medshield_Main\\frontend\\e2e\\dashboard-shell-alignment.spec.ts",
+                    "column": 83,
+                    "line": 30
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c2831edae77cef2b8f10-617b393cb404f7e0aa2f",
+          "file": "dashboard-shell-alignment.spec.ts",
+          "line": 8,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-24T05:23:50.131Z",
+    "duration": 2100.972,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

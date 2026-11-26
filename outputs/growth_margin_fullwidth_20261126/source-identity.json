@@ -1,0 +1,65 @@
+{
+  "base": "987d953c5cdb927ed3cdcc33b0def539e39c091c",
+  "files": [
+    {
+      "source": "docs/CURRENT_STATE.md",
+      "before_sha256": "46c921230eafea7ec531bd15723d7cccdf1689cef55020fabb3621a42a633ad7",
+      "after_sha256": "29e2a8267c67cc56a4ee4b3f2ae64b0bd0ecb5c53b22ca225d5db366cd9650dc"
+    },
+    {
+      "source": "docs/TESTING.md",
+      "before_sha256": "25bd84592e7390079d1db15d051670ca5a065da8d173f7dac1cd819da4a5b6fc",
+      "after_sha256": "c82d8524b6ba4322d1e0eb50f8b4fb6c5e7e264d0b6beee182e9c8df540f0704"
+    },
+    {
+      "source": "frontend/app/overrides.css",
+      "before_sha256": "4e61d499709c7b31b0d237438775ed8395dc7146047beeab45d5e1b900d4ef4d",
+      "after_sha256": "65323ad28d6d6051c29c7598fc8cb55bb9ee845e6eb80723dbe60507b189a41b"
+    },
+    {
+      "source": "frontend/e2e/descriptive-live.spec.ts",
+      "before_sha256": "fd6a815025254aecf260604b706952239f187f56e525621c6e6d1fcf429ef411",
+      "after_sha256": "110bbfca9a761525f840db17b63c8cca8a6592e62a163dec861dd20113c45b3a"
+    },
+    {
+      "source": "frontend/e2e/growth-presentation.spec.ts",
+      "before_sha256": "8ceee39b6bb3f44f00481f170741c7ce1214c2a4f26f36af86557a7a7ac5aabc",
+      "after_sha256": "7ca4221beab5ec8a153851057b55e6b5927856a96667dbed2419c5b59396aeb1"
+    },
+    {
+      "source": "frontend/e2e/margin-drivers.spec.ts",
+      "before_sha256": "e269e3db9ad5f66dd7995a948cfd82c8b8e771b4c250089f087ed04dcf4281f6",
+      "after_sha256": "d119ec4e1d36b284970d5c80799883fd98a2293cd8ddfd1792bf5220b0e3803e"
+    },
+    {
+      "source": "frontend/e2e/sales-growth-layout.spec.ts",
+      "before_sha256": "fa174d3e7a4bd126caadecfc4a241390b679b8ae5d1236721b46593f3029aa48",
+      "after_sha256": "e4ab1b556b388a3aedf39cf406d4b0bb105a0ad3e49c7b86753757f4a4658c11"
+    },
+    {
+      "source": "frontend/e2e/sales-monthly-trend.spec.ts",
+      "before_sha256": "e1fb2579ef9dda2052c3ab21071787b1cd748c9a0c211df3cc87fbcdf662843a",
+      "after_sha256": "c771dc4a2c1db51e3cc4505b44b04a4f2c3841da7f3f35813303f05c03cb40f0"
+    },
+    {
+      "source": "frontend/services/api/current-year-runtime.ts",
+      "before_sha256": "3e4f9b1bd8c8417db16891b429d37d9f2058cbc7787f0f590f1f5a176cafd611",
+      "after_sha256": "8a7c4eeba87705865c403fc80c8b57f67ec180dcb48db9caee6cf9d78f6ba9d9"
+    },
+    {
+      "source": "frontend/services/api/sales-diagnostics-runtime.ts",
+      "before_sha256": "0e294dec5004091c4872abe749c7db7a2a34c2b90e14e8d430f946977a7a12c3",
+      "after_sha256": "f296af7860cf658d825e540c07df26666a3e2217a26265da48156f5685345b0c"
+    },
+    {
+      "source": "frontend/services/api/sales-growth-layout.ts",
+      "before_sha256": "6d20a304f14cd6f659d48353ca8bfc5612203a7f497d8fbe6fca463233c4ffc6",
+      "after_sha256": "022093b00e00db3f3d6c4a2c3fdcda0e911596197f1e36bdecca9ba0f151e919"
+    },
+    {
+      "source": "frontend/e2e/growth-simple-workspace.spec.ts",
+      "before_sha256": null,
+      "after_sha256": "b5ebdb4f73dd177fca5bd5b3c134dcb8503fc4ccd314ecf82867db30c41d12cc"
+    }
+  ]
+}

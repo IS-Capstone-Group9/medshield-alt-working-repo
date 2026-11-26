@@ -29,7 +29,7 @@ export const PLANNING_MARKUP = String.raw`
     <div>
       <h2 class="chart-title" style="display:flex;align-items:center;gap:8px;margin:0;">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        Purchase allocation scenario
+        Compare a stock scenario
       </h2>
       <div class="chart-subtitle">Enter demand, stock, packaging and supplier costs.</div>
     </div>
@@ -66,7 +66,7 @@ export const PLANNING_MARKUP = String.raw`
   </div>
 
   <div class="plan-controls">
-    <label>Buyer Cluster
+    <label>Buyer group
       <select id="planSector" onchange="changePlanningScope()">
         <option>All</option>
         <option>Unknown</option>
@@ -75,13 +75,13 @@ export const PLANNING_MARKUP = String.raw`
         <option>Internal</option>
       </select>
     </label>
-    <label>Territory Scope
+    <label>Area
       <select id="planTerritory" onchange="changePlanningScope()">
         <option>Quezon</option>
         <option value="all" selected>All within selected cluster</option>
       </select>
     </label>
-    <label>Planning Horizon
+    <label>Months to cover
       <select id="planHorizon" onchange="document.getElementById('planAcknowledged').checked=false;invalidatePlan()">
         <option value="1">1 month</option>
         <option value="3" selected>3 months</option>
@@ -89,13 +89,13 @@ export const PLANNING_MARKUP = String.raw`
         <option value="12">12 months</option>
       </select>
     </label>
-    <label>Purchase Budget Cap (₱)
+    <label>Spending limit (₱)
       <input id="planBudget" type="number" min="0" step="1000" value="20000000" oninput="invalidatePlan(true)">
     </label>
-    <label>Minimum Fulfillment Target (%)
+    <label>Minimum demand covered (%)
       <input id="planMinimum" type="number" min="0" max="100" value="0" placeholder="0" oninput="invalidatePlan(true)">
     </label>
-    <label>Allocation method<select id="planAllocationMethod" onchange="invalidatePlan(true)"><option value="balanced">Balance fulfillment (greedy)</option><option value="weighted">Weighted priority (integer packs)</option></select></label>
+    <label>Share the budget by<select id="planAllocationMethod" onchange="invalidatePlan(true)"><option value="balanced">Balance product coverage</option><option value="weighted">Use entered priority scores</option></select></label>
   </div>
   <details><summary>Optional shared purchase capacity</summary><p>Limit newly purchased units across products with the same entered unit. Leave the cap blank to apply no shared limit; zero permits no purchases. Enter a matching unit label for every product below. This is a scenario assumption, not verified storage capacity; existing stock is excluded.</p><div class="plan-controls"><label>Shared purchase cap (units)<input id="planPurchaseCapacity" type="number" min="0" max="1000000000" step="1" oninput="invalidatePlan(true)"></label><label>Common unit label<input id="planCapacityUnit" type="text" maxlength="80" placeholder="e.g. ampoules" oninput="invalidatePlan(true)"></label></div></details>
   <details id="planWeights"><summary>Weights for weighted allocation</summary><p>Enter integer weights adding to 100. Higher normalized product scores mean higher priority. These are scenario assumptions; outbreak scores are not official alerts. A zero-weight criterion may stay blank in the product scores. Weights are unused in balanced mode.</p><div class="plan-controls"><label>Revenue contribution weight (%)<input id="planRevenueWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Demand growth weight (%)<input id="planGrowthWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Outbreak risk weight (%)<input id="planOutbreakWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label></div></details>
@@ -374,12 +374,12 @@ function setPlanningData(data, error) {
   el('planScope').textContent = data.scope.sector + ' · ' + data.scope.territory + ' · historical net sales in ₱ · ' + (data.period_start || 'Unavailable') + ' to ' + (data.period_end || 'Unavailable') + '. Scenario inputs are separate from the observed source values.';
 
   const fields = [
-    ['demand', 'Horizon Demand (Units)'],
+    ['demand', 'Demand for selected months (units)'],
     ['stock', 'Usable Stock (Units)'],
-    ['reserve', 'Safety Reserve (Units)'],
+    ['reserve', 'Stock to keep in reserve (units)'],
     ['pack', 'Units Per Pack'],
     ['pack_cost', 'Cost Per Pack (₱)'],
-    ['max_packs', 'Supplier Max Limit (Packs)']
+    ['max_packs', 'Supplier limit (packs)']
   ];
 
   const policyFields=[['annual_demand','Annual demand (product units)'],['order_cost','Cost per order (₱)'],['holding_cost','Holding cost per unit per year (₱)'],['lead_days','Lead time (calendar days)'],['on_order','Inbound due within lead time (units)'],['backorders','Backordered units'],['shelf_life_days','Optional usable shelf life after receipt (days)']];

@@ -1,0 +1,183 @@
+{
+  "head": "d1bb3dc3f65535ef19d89be0007ce552a3bce598",
+  "branch": "medshield_frontend_05",
+  "tracked_dirty": [
+    "docs/CURRENT_STATE.md",
+    "docs/TESTING.md",
+    "frontend/app/overrides.css",
+    "frontend/e2e/area-readability.spec.ts",
+    "frontend/e2e/diagnostic-profile-panels.spec.ts",
+    "frontend/e2e/growth-presentation.spec.ts",
+    "frontend/e2e/ingredient-segments.spec.ts",
+    "frontend/e2e/planning-release-integrity.spec.ts",
+    "frontend/e2e/planning-workspace.spec.ts",
+    "frontend/e2e/prescriptive-planning.spec.ts",
+    "frontend/e2e/product-page-layout.spec.ts",
+    "frontend/e2e/sales-growth-layout.spec.ts",
+    "frontend/e2e/so1-panel.spec.ts",
+    "frontend/hooks/use-dashboard-runtime.ts",
+    "frontend/services/api/current-year-runtime.ts",
+    "frontend/services/api/dashboard-enhancement-listeners.ts",
+    "frontend/services/api/delivery-area-panel.ts",
+    "frontend/services/api/historical-comparison-panel.ts",
+    "frontend/services/api/planning-summary-panel.ts",
+    "frontend/services/api/planning-workspace.ts",
+    "frontend/services/api/prescriptive-planning-runtime.ts",
+    "frontend/services/api/product-sales-workspace.ts",
+    "frontend/services/api/sales-diagnostics-runtime.ts",
+    "frontend/services/api/sales-growth-layout.ts",
+    "frontend/services/api/sales-output-sections.ts",
+    "frontend/services/api/so1-panel.ts",
+    "frontend/services/api/stl-panel.ts"
+  ],
+  "untracked_source": [
+    "frontend/e2e/planning-guidance.spec.ts",
+    "frontend/e2e/product-card-guidance.spec.ts",
+    "frontend/e2e/sales-analysis-readability.spec.ts",
+    "frontend/services/api/planning-guidance.ts",
+    "frontend/services/api/sales-analysis-layout.ts"
+  ],
+  "backup_path": "C:\\Users\\Kerr Atabelo\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{64520ccf-40a3-4ea6-b4b3-f54c4bc24c90}\\Temp\\medshield-frontend05-gc35l3fx",
+  "files": {
+    "docs/CURRENT_STATE.md": {
+      "sha256": "49b00b3bc5be6dbb043ed143f94ccb39171c0ecb158a849947e267920f25140d",
+      "bytes": 558337
+    },
+    "docs/TESTING.md": {
+      "sha256": "b9c9dd3ebcab8a30e12b6f47e87125d45309a94e269c0db8f8cdfd5761c5a676",
+      "bytes": 253336
+    },
+    "frontend/app/overrides.css": {
+      "sha256": "b9b1019e0cc6686c03bfdde85d18ee25692dd5e1a2a6496d98d19fd713ae0962",
+      "bytes": 180803
+    },
+    "frontend/e2e/area-readability.spec.ts": {
+      "sha256": "3cd6a2753028e3f49879fd3c15d4831eb651ad37397c15c7b8fb2491f0ddeb6b",
+      "bytes": 11050
+    },
+    "frontend/e2e/diagnostic-profile-panels.spec.ts": {
+      "sha256": "e145948668eed701fca6efd37b0c44a88a7310a7f10c9448aad62abc1a08cc12",
+      "bytes": 14568
+    },
+    "frontend/e2e/growth-presentation.spec.ts": {
+      "sha256": "463b09720609a0a08933dae93949e3c49292f3bb67cc5876c7fe18855ef5865f",
+      "bytes": 5890
+    },
+    "frontend/e2e/ingredient-segments.spec.ts": {
+      "sha256": "f8d99c79894d155c08101942139ea1fe5f10d17870b98ff8cab7c3591566bbe9",
+      "bytes": 5175
+    },
+    "frontend/e2e/planning-release-integrity.spec.ts": {
+      "sha256": "6eb3d0a98d114aa0723bed4c29784594cd84ca293cd7eea627a10a148e802c15",
+      "bytes": 6898
+    },
+    "frontend/e2e/planning-workspace.spec.ts": {
+      "sha256": "53ace36974fa421f8dcfd543d0868177c0d615166e6d8fc82422388a645a9b8b",
+      "bytes": 16479
+    },
+    "frontend/e2e/prescriptive-planning.spec.ts": {
+      "sha256": "63494ff9d591f17cce3b0247652644fa0679e199fb4d8c423cc42c2548dfd6c4",
+      "bytes": 6030
+    },
+    "frontend/e2e/product-page-layout.spec.ts": {
+      "sha256": "88431cd0462dc65ec1f275b5e00be32eee7d7438a61da8807ef3cd8ed01a19e5",
+      "bytes": 16726
+    },
+    "frontend/e2e/sales-growth-layout.spec.ts": {
+      "sha256": "900f7ea2cf69966ec5f1772f207ccc55d548e7c40a18edad78feb814a15bce70",
+      "bytes": 9021
+    },
+    "frontend/e2e/so1-panel.spec.ts": {
+      "sha256": "7991950a0258b9b1642afa8ed680f9f411b954b80c466f59366f2abf9ad073dd",
+      "bytes": 9009
+    },
+    "frontend/hooks/use-dashboard-runtime.ts": {
+      "sha256": "2224de38c31237d3ac34493328e63c4ac9770a95f1f358ae196b023f09788837",
+      "bytes": 21232
+    },
+    "frontend/services/api/current-year-runtime.ts": {
+      "sha256": "f7d8a58f97c4ee9ff4d60fa4b0dcc56cf9b7b19159ac18beac10abca3d9ca656",
+      "bytes": 5145
+    },
+    "frontend/services/api/dashboard-enhancement-listeners.ts": {
+      "sha256": "5f954967e9213539bda8e75e70384019f26c4fed1deb8376f093179729aa7557",
+      "bytes": 23335
+    },
+    "frontend/services/api/delivery-area-panel.ts": {
+      "sha256": "f9954e311a1768ddabae286404b71d61d64013ea99c3c32331be34f0b63d0b79",
+      "bytes": 19940
+    },
+    "frontend/services/api/historical-comparison-panel.ts": {
+      "sha256": "de060475fda66e7ccf27384fb49847b6cf41b7e40f04c59293c777866bf4663e",
+      "bytes": 14040
+    },
+    "frontend/services/api/planning-summary-panel.ts": {
+      "sha256": "c77c78e58a3713f98be2edbb67629e64376db7862e7933eb310d55b1579da710",
+      "bytes": 11405
+    },
+    "frontend/services/api/planning-workspace.ts": {
+      "sha256": "c01b116a205f4962314d51fa2306fa73b84368f0860fef1a5eb594d5519a8b2a",
+      "bytes": 5633
+    },
+    "frontend/services/api/prescriptive-planning-runtime.ts": {
+      "sha256": "c1db28741d2aa8987da9237f328c74a8ad4b7c4737bea99e2e5b080bb3383bdf",
+      "bytes": 55617
+    },
+    "frontend/services/api/product-sales-workspace.ts": {
+      "sha256": "ffa1c4f20fbe39b5eaa7b50cee0b8d956bb223f74161f83caa2b0e33c8622764",
+      "bytes": 39924
+    },
+    "frontend/services/api/sales-diagnostics-runtime.ts": {
+      "sha256": "d8731fb02cc7d04d8c0b0692a17d4ce26493a754eee3b999c5eb170bcf620739",
+      "bytes": 45559
+    },
+    "frontend/services/api/sales-growth-layout.ts": {
+      "sha256": "341bfcb0e222a3dc004e52f2bc82fdcbfd8b00cc15d90f821cb7177ee7dde00c",
+      "bytes": 10413
+    },
+    "frontend/services/api/sales-output-sections.ts": {
+      "sha256": "91f37a856e47f4c61b07b30b918f36351409707a2ebddf0651280daa5378b8af",
+      "bytes": 5680
+    },
+    "frontend/services/api/so1-panel.ts": {
+      "sha256": "1fd729492e9809598a3c8291e2b23095b5a52de8fa792285855e94dc98ce8136",
+      "bytes": 24143
+    },
+    "frontend/services/api/stl-panel.ts": {
+      "sha256": "3e9cd4ebc11efcefdc51779cf713138f069e71f05e663019f6ea339309ddaa19",
+      "bytes": 12759
+    },
+    "frontend/e2e/planning-guidance.spec.ts": {
+      "sha256": "7952602993aa6bebe32509d8e03d96d09805c90ec4d7da593fa3163195aa691c",
+      "bytes": 12425
+    },
+    "frontend/e2e/product-card-guidance.spec.ts": {
+      "sha256": "3b061a0ff6cae6504cd5a5f93a28ad214a861608178c0a62c863c3783ab68828",
+      "bytes": 5779
+    },
+    "frontend/e2e/sales-analysis-readability.spec.ts": {
+      "sha256": "7141424630b6f917fd66c3f95db81a72a03526a8bd60f9fa0a02c1d18630b336",
+      "bytes": 8121
+    },
+    "frontend/services/api/planning-guidance.ts": {
+      "sha256": "f336cf11079567092d621e775279c2aa7ff5d044b572f7e29620c3f655fc6506",
+      "bytes": 11275
+    },
+    "frontend/services/api/sales-analysis-layout.ts": {
+      "sha256": "9a39ae965253b988b7d871c7b37bc13b86685ec754b1d15e9c3ba592bfd9aaa6",
+      "bytes": 2131
+    },
+    ".env": {
+      "sha256": "4860e419d53aa7138b5e481b30007a5c752bc6aae80314b2ae834eb5064f3448",
+      "bytes": 1434
+    },
+    "backend/.env": {
+      "sha256": "20be8d7ed24204ac863c2df61765eb1ffabf76b928507c1676e4f8b6b2d18dc8",
+      "bytes": 3320
+    },
+    "frontend/.env.local": {
+      "sha256": "e23fab48087b4dfb168e626312b69b78cb8318efaaef2568f3a1849487fdd447",
+      "bytes": 1215
+    }
+  }
+}

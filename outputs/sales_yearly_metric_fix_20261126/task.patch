@@ -1,0 +1,275 @@
+--- a/frontend/services/api/performance-chart.ts
++++ b/frontend/services/api/performance-chart.ts
+@@ -63,10 +63,11 @@
+     $('.ovm-hint', box)!.textContent = `Hover, or focus a ${yearly() ? 'year' : 'month'} and use the arrow keys, for its exact value. Missing records stay blank; real zeros sit on the zero line.`
+     $('#ovmUnavailable', box)!.textContent = `${yearly() ? 'Yearly' : 'Monthly'} performance is unavailable for this selection.`
+     $('#ovmChart', box)!.setAttribute('aria-label', `${yearly() ? 'Yearly line' : 'Monthly column'} performance chart; exact values in the table below`)
++    $('#ovmHits')!.setAttribute('aria-label', `Exact values by ${yearly() ? 'year' : 'month'}. Use the arrow keys to move between ${yearly() ? 'years' : 'months'}.`)
+     const any = values.some(v => v != null)
+     $('#ovmUnavailable', box)!.hidden = any; $('#ovmChartWrap', box)!.hidden = !any
+     $('#ovmLegend', box)!.hidden = !any
+-    for (const b of box.querySelectorAll<HTMLButtonElement>('#ovmMeasure button')) b.setAttribute('aria-pressed', String(b.dataset.m === measure))
++    for (const b of $('#ovmMeasure')!.querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.m === measure))
+     const first = months[0]?.period, last = months.at(-1)?.period, latestYear = last?.slice(0, 4) ?? ''
+     const recordedLast = [...months].reverse().find(m => m.recorded)
+     const partial = Boolean(recordedLast) && Number(recordedLast!.period.slice(5, 7)) < 12 && recordedLast!.period.slice(0, 4) === latestYear
+--- a/frontend/services/api/sales-monthly-layout.ts
++++ b/frontend/services/api/sales-monthly-layout.ts
+@@ -1,6 +1,6 @@
+ import { createPerformanceChart, type PerformancePayload } from './performance-chart'
+ 
+-/** Use Overview's performance card for the monthly Sales trend only. */
++/** Share Overview's monthly/yearly performance card; retain the existing event and DOM IDs. */
+ export function installSalesMonthlyLayout(root: HTMLElement) {
+   const page = root.querySelector<HTMLElement>('#page-revenue')
+   if (!page) return () => {}
+--- a/frontend/services/api/sales-diagnostics-runtime.ts
++++ b/frontend/services/api/sales-diagnostics-runtime.ts
+@@ -459,7 +459,8 @@
+   const priorDisplayRows = getDescriptivePriorDisplayRows();
+   const yearly = descriptiveUsesYearlyGrain();
+   window.dispatchEvent(new CustomEvent('medshield:sales-monthly', { detail: {
+-    active: !yearly && !daily, interval: 'monthly',
++    active: !daily, interval: yearly ? 'yearly' : 'monthly',
++    years: yearly ? descriptivePerformanceMonths(selectedRows, []) : undefined,
+     months: !yearly && !daily ? descriptivePerformanceMonths(selectedRows, priorDisplayRows) : []
+   } }));
+   const priorPeriod = descriptivePreviousPeriod;
+--- a/frontend/services/api/overview-analytics-runtime.ts
++++ b/frontend/services/api/overview-analytics-runtime.ts
+@@ -535,6 +535,7 @@
+   return rows.map((row, index) => {
+     const before = prior[index], ok = recorded(row), beforeOk = recorded(before);
+     return { period: String(row.period), recorded: ok, open: String(row.period) >= openMonth,
++      observedMonths: row.observed_months,
+       net: ok ? num(row.revenue) : null, profit: ok ? num(row.income) : null, basis: ok ? num(row.margin_revenue_basis) : null,
+       priorPeriod: String(before?.period || ''), priorNet: beforeOk ? num(before.revenue) : null,
+       priorProfit: beforeOk ? num(before.income) : null, priorBasis: beforeOk ? num(before.margin_revenue_basis) : null };
+@@ -548,14 +549,10 @@
+     const source = new Map(getDescriptiveSourceRows().map(row => [String(row.period), row]));
+     const rows = yearly ? selectedMonths.map(period => source.get(period) || {period, missing:true}) : getDescriptiveDisplayRows();
+     const prior = yearly ? selectedMonths.map(period => source.get(String(Number(period.slice(0,4))-1)+period.slice(4))) : getDescriptivePriorDisplayRows();
+-    const recorded = row => Boolean(row) && !row.missing && row.evidence !== 'estimate' && row.evidence !== 'unavailable' && row.revenue != null && Number.isFinite(Number(row.revenue));
+-    const num = value => value != null && Number.isFinite(Number(value)) ? Number(value) : null;
+     detail = {
+       active: true,
+       interval: yearly ? 'yearly' : 'monthly',
+-      years: yearly ? getDescriptiveDisplayRows().map(row => ({period:String(row.period), recorded:recorded(row), open:false,
+-        net:num(row.revenue), profit:num(row.income), basis:num(row.margin_revenue_basis), observedMonths:row.observed_months,
+-        priorPeriod:'', priorNet:null, priorProfit:null, priorBasis:null})) : undefined,
++      years: yearly ? descriptivePerformanceMonths(getDescriptiveDisplayRows(), []) : undefined,
+       periodMode: descriptivePeriod,
+       sector: typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector,
+       approved: document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved',
+--- a/frontend/app/overrides.css
++++ b/frontend/app/overrides.css
+@@ -4269,7 +4269,7 @@
+ .ovm-table .up { color: #1F7A55; font-weight: 700; } .ovm-table .down { color: #B4422F; font-weight: 700; }
+ .ovm-table caption { caption-side: bottom; text-align: left; padding-top: 8px; font-size: 13px; color: #51647A; }
+ 
+-/* Monthly Sales trend uses the same performance card as Overview. */
++/* Monthly and yearly Sales trends use the same performance card as Overview. */
+ #page-revenue[data-sales-monthly] .chart-card:has(#revenueDetailChart) { display: none !important; }
+ #page-revenue[data-sales-monthly] [data-sales-output-panel="trend"] > .sales-feature-pair { grid-template-columns: minmax(0, 1fr); }
+ #page-revenue #salesMonthlyPerformance { margin-bottom: 20px; padding: 20px; }
+--- a/frontend/e2e/sales-monthly-trend.spec.ts
++++ b/frontend/e2e/sales-monthly-trend.spec.ts
+@@ -12,6 +12,7 @@
+ 
+ async function open(page: Page, width = 1440, period = '12') {
+   await page.setViewportSize({ width, height: 1000 })
++  await page.clock.setFixedTime(new Date('2026-11-26T04:00:00Z'))
+   await mountDashboardHarness(page)
+   await page.evaluate(({ months, period }) => {
+     const app = window as any
+@@ -33,24 +34,34 @@
+     ticks: c.scales.x.ticks.map((t: any) => t.label) }
+ }, id)
+ 
+-for (const width of [1440, 390, 320]) {
+-  test(`monthly Sales trend matches Overview measures and fits at ${width}px`, async ({ page }, info) => {
++for (const interval of ['monthly', 'yearly']) for (const width of [1440, 390, 320]) {
++  test(`${interval} Sales trend matches Overview measures and fits at ${width}px`, async ({ page }, info) => {
+     await open(page, width, 'all')
++    await page.evaluate(interval => (window as any).setDescriptiveGranularity(interval), interval)
+     for (const measure of ['net', 'profit', 'margin']) {
+       await page.locator(`#salesMonthlyMeasure button[data-m="${measure}"]`).click()
++      await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveAttribute('data-m', measure)
+       const sales = await chart(page, 'salesMonthlyChart')
+       expect(sales.type).toBe('bar')
+-      expect(sales.datasets[0].type).toBe('bar')
+-      expect(sales.datasets[0].data).toHaveLength(33)
+-      expect(sales.ticks.filter(Boolean).every((label: string) => /^\d{4}$/.test(label))).toBe(true)
++      expect(sales.datasets[0].type).toBe(interval === 'yearly' ? 'line' : 'bar')
++      expect(sales.datasets[0].data).toHaveLength(interval === 'yearly' ? 3 : 33)
++      expect(sales.ticks.filter(Boolean).every((label: string) => /^\d{4}( YTD)?$/.test(label))).toBe(true)
++      if (interval === 'yearly') expect(sales.datasets[0].data).toEqual(
++        measure === 'net' ? [7e6, 48e6, 51e6] : measure === 'profit' ? [3.5e6, 24e6, 25.5e6] : [50, 50, 50])
+       await page.evaluate(() => (window as any).showPage('overview'))
+       await page.locator(`#ovmMeasure button[data-m="${measure}"]`).click()
+       expect(await chart(page, 'ovmChart')).toEqual(sales)
+       await page.evaluate(() => (window as any).showPage('revenue'))
++      await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveAttribute('data-m', measure)
+     }
+     await page.locator('#salesMonthlyMeasure button[data-m="net"]').click()
+     await expect(page.locator('#revenueDetailChart')).toBeHidden()
+-    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Monthly performance')
++    await expect(page.locator('#salesMonthlyChartTitle')).toHaveText(interval === 'yearly' ? 'Yearly performance' : 'Monthly performance')
++    if (interval === 'yearly') {
++      await expect(page.locator('#salesMonthlyHits')).toHaveAttribute('aria-label', /by year/)
++      await expect(page.locator('#salesMonthlyHits button').first()).toHaveAttribute('aria-label', /^2024 · 3\/12 months: ₱7.00M/)
++      await expect(page.locator('#salesMonthlyHits button').last()).toHaveAttribute('aria-label', /^2026 YTD: ₱51.00M/)
++    }
+     const card = (await page.locator('#salesMonthlyPerformance').boundingBox())!
+     const panel = (await page.locator('[data-sales-output-panel="trend"]').boundingBox())!
+     expect(card.width).toBeCloseTo(panel.width, 0)
+@@ -59,7 +70,7 @@
+     const duplicateIds = await page.evaluate(() => [...document.querySelectorAll('[id]')].map(e => e.id).filter((id, i, ids) => ids.indexOf(id) !== i))
+     expect(duplicateIds.filter(id => /^(ovm|salesMonthly)/.test(id))).toEqual([])
+     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+-    await page.screenshot({ path: info.outputPath(`sales-monthly-${width}.png`), fullPage: true })
++    await page.screenshot({ path: info.outputPath(`sales-${interval}-${width}.png`), fullPage: true })
+   })
+ }
+ 
+@@ -101,9 +112,9 @@
+   await page.locator('[data-sales-output-tab="trend"]').click()
+   await expect(page.locator('#salesMonthlyChart')).toBeVisible()
+   await page.evaluate(() => (window as any).setDescriptiveGranularity('yearly'))
+-  await expect(page.locator('#salesMonthlyPerformance')).toHaveCount(0)
+-  await expect(page.locator('#revenueDetailChart')).toBeVisible()
+-  expect((await chart(page, 'revenueDetailChart')).type).toBe('line')
++  await expect(page.locator('#salesMonthlyChartTitle')).toHaveText('Yearly performance')
++  await expect(page.locator('#revenueDetailChart')).toBeHidden()
++  expect((await chart(page, 'salesMonthlyChart')).datasets[0].type).toBe('line')
+   await page.evaluate(() => (window as any).setDescriptiveGranularity('monthly'))
+   expect(await chart(page, 'salesMonthlyChart')).toEqual(filtered)
+   await page.evaluate(() => {
+@@ -116,6 +127,58 @@
+   await expect(page.locator('#salesMonthlyUnavailable')).toBeVisible()
+   await expect(page.locator('#salesMonthlyChartWrap')).toBeHidden()
+   expect((await chart(page, 'salesMonthlyChart')).datasets[0].data.every((v: unknown) => v == null)).toBe(true)
++  await page.evaluate(() => (window as any).setDescriptiveGranularity('yearly'))
++  await expect(page.locator('#salesMonthlyUnavailable')).toHaveText('Yearly performance is unavailable for this selection.')
++  await expect(page.locator('#salesMonthlyUnavailable')).toBeVisible()
++  await expect(page.locator('#salesMonthlyChartWrap')).toBeHidden()
++})
++
++test('yearly measures use eligible summed bases, preserve missing and signed years, and stay independent of Overview', async ({ page }) => {
++  await open(page, 1440, 'all')
++  await page.evaluate(() => {
++    const app = window as any
++    const monthly = [
++      { period: '2023-01', revenue: 100, income: 10, margin_revenue_basis: 20 },
++      { period: '2023-02', revenue: 300, income: 30, margin_revenue_basis: 100 },
++      { period: '2025-01', revenue: 0, income: 0, margin_revenue_basis: 0 },
++      { period: '2026-01', revenue: -20, income: -5, margin_revenue_basis: -10 },
++    ]
++    const release = { dataset_id: 'fixture-dataset', fact_delta_version: 0, policy_version: 'fixture-policy', financial_scope: { id: 'itemized' } }
++    app.setOverviewSectorData({ daily: monthly.map(row => ({ ...row, date: row.period + '-15', sector: 'All', evidence: 'actual' })),
++      source: { release }, observations: { start: '2023-01-01', end: '2026-09-30' } })
++    app.applyDatasetPatch({ release, monthly, year_summary: [] })
++    app.setDescriptiveGranularity('yearly')
++  })
++  expect((await chart(page, 'salesMonthlyChart')).datasets[0].data).toEqual([400, null, 0, -20])
++  await page.locator('#salesMonthlyMeasure button[data-m="profit"]').click()
++  await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveText('Gross profit')
++  expect((await chart(page, 'salesMonthlyChart')).datasets[0].data).toEqual([40, null, 0, -5])
++  await page.evaluate(() => (window as any).showPage('overview'))
++  await expect(page.locator('#ovmMeasure button[aria-pressed="true"]')).toHaveText('Net sales')
++  await page.evaluate(() => (window as any).showPage('revenue'))
++  await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveText('Gross profit')
++  await page.locator('#salesMonthlyMeasure button[data-m="margin"]').press('Enter')
++  const data = await chart(page, 'salesMonthlyChart')
++  expect(data.y).toBe('Gross margin (%)')
++  expect(data.datasets[0].data).toEqual([40 / 120 * 100, null, null, null])
++  await page.locator('#salesMonthlyValues > summary').click()
++  const rows = page.locator('#salesMonthlyTable tbody tr')
++  await expect(rows.first()).toContainText('33.33%')
++  await expect(rows.nth(1)).toContainText('No record')
++  await expect(page.locator('#salesMonthlyValues > summary')).toHaveText('View yearly values')
++  const hits = page.locator('#salesMonthlyHits button')
++  await hits.first().focus()
++  await page.evaluate(() => (window as any).buildCharts())
++  await expect(hits.first()).toBeFocused()
++  await page.keyboard.press('ArrowRight')
++  await expect(hits.nth(1)).toBeFocused()
++  await page.keyboard.press('End')
++  await expect(hits.last()).toBeFocused()
++  await page.evaluate(() => (window as any).setDescriptiveGranularity('monthly'))
++  await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveText('Gross margin')
++  await page.evaluate(() => (window as any).setDescriptiveGranularity('yearly'))
++  await expect(page.locator('#salesMonthlyMeasure button[aria-pressed="true"]')).toHaveText('Gross margin')
++  expect((await chart(page, 'salesMonthlyChart')).datasets[0].data).toEqual(data.datasets[0].data)
+ })
+ 
+ test('custom daily detail returns to the existing daily chart and monthly restores the shared chart', async ({ page }) => {
+--- a/frontend/e2e/sales-analysis-readability.spec.ts
++++ b/frontend/e2e/sales-analysis-readability.spec.ts
+@@ -43,26 +43,23 @@
+   await page.evaluate(() => (window as any).showPage('revenue'))
+   for (const interval of ['yearly', 'monthly']) {
+     await page.evaluate(value => (window as any).setDescriptiveGranularity(value), interval)
+-    const monthly = interval === 'monthly'
+-    const chartId = monthly ? 'salesMonthlyChart' : 'revenueDetailChart'
+-    const tableId = monthly ? 'salesMonthlyTable' : 'salesTrendValues'
++    const chartId = 'salesMonthlyChart'
++    const tableId = 'salesMonthlyTable'
+     await expect(page.locator('#' + chartId)).toBeVisible()
+-    await expect(page.locator(monthly ? '#salesMonthlyChartSub' : '#salesTrendReading')).not.toBeEmpty()
++    await expect(page.locator('#salesMonthlyChartSub')).not.toBeEmpty()
+     await expect(page.locator('#' + tableId)).toBeHidden()
+-    const details = monthly ? page.locator('#salesMonthlyValues')
+-      : page.locator('#revenueDetailChart').locator('..').locator('..').locator(':scope > .sales-card-details')
++    const details = page.locator('#salesMonthlyValues')
+     await details.locator(':scope > summary').click()
+-    if (!monthly) await page.locator('#salesTrendValues').locator('..').locator('..').locator(':scope > summary').click()
+-    const values = await page.evaluate(({ chartId, tableId, monthly }) => {
++    const values = await page.evaluate(({ chartId, tableId }) => {
+       const chart = (window as any).Chart.getChart(chartId)
+       const series = chart.data.datasets.filter((set: any) => !set.hidden && set.label !== 'halo').map((set: any) => set.data)
+       return { series, table: [...document.querySelectorAll('#' + tableId + ' tbody tr')].map(row =>
+-        [...row.querySelectorAll(monthly ? 'td' : 'td:not(:first-child)')].slice(0, series.length).map(cell => cell.textContent)) }
+-    }, { chartId, tableId, monthly })
++        [...row.querySelectorAll('td')].slice(0, series.length).map(cell => cell.textContent)) }
++    }, { chartId, tableId })
+     expect(values.table.length).toBe(values.series[0].length)
+     values.table.forEach((row, index) => row.forEach((text, series) => {
+       const expected = values.series[series][index]
+-      if (expected == null) expect(text).toBe(monthly ? 'No record' : 'Unavailable')
++      if (expected == null) expect(text).toBe('No record')
+       else expect(Number(text!.replace(/[^\d.-]/g, ''))).toBeCloseTo(expected, 2)
+     }))
+     await details.locator(':scope > summary').click()
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,10 +1,10 @@
+ # MedShield Current State
+ 
+-## Monthly Sales trend matches Overview — 26 November 2026
+-
+-Sales Analysis → Sales trend now reuses Overview's full-width Monthly performance card when the selected interval is monthly. Both use the same recorded-month adapter, columns, Net sales / Gross profit / Gross margin controls, year labels for long histories, peak label, prior-year overlay for short selections, keyboard targets and exact-value table. All-history monthly Sales starts at January of the first source year, matching Overview's calendar span; unavailable months remain blank. Daily and yearly Sales retain their existing charts.
+-
+-The isolated change over `a3e1b04` passes 13 Chromium cases at desktop and phone widths, focused TypeScript/lint and a production build. Repeated unchanged refreshes preserve chart focus. Checks use synthetic source rows and establish UI behavior, not fresh Gold/auth or client acceptance. Earlier unrelated local frontend edits are excluded from this publication. [Scope, commands and evidence](../outputs/monthly_sales_trend_20261126/README.md).
++## Monthly and yearly Sales trends match Overview — 26 November 2026
++
++Sales Analysis → Sales trend now reuses Overview's full-width performance card for monthly columns and yearly lines. Both use the same recorded-data adapter, Net sales / Gross profit / Gross margin controls, partial-year labels, keyboard targets and exact-value table. The measure buttons now update their selected state within each chart, fixing Sales Analysis retaining the Net sales highlight after choosing Gross profit or Gross margin. All-history monthly Sales starts at January of the first source year; unavailable months remain blank. Daily Sales retains its existing chart.
++
++The initial monthly change over `a3e1b04` passed 13 isolated Chromium cases; [its publication evidence](../outputs/monthly_sales_trend_20261126/README.md) remains separate. The yearly/selection follow-up on the current dirty checkout at `987d953` passes all 23 focused Chromium cases at desktop and phone widths, TypeScript, focused lint, the executable-script binding check and a production build. Checks cover independent measure state, exact values, summed eligible margin bases, missing/zero/signed periods, interval switching and focus retention. Browser values are synthetic; live Gold/auth, client acceptance and publication of this follow-up remain separate. [Current scope, commands and evidence](../outputs/sales_yearly_metric_fix_20261126/README.md).
+ 
+ ## Product records category dropdown — 26 November 2026
+ 
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,8 +1,8 @@
+ # Database migration regressions — 16 October 2026
+ 
+-## Monthly Sales trend parity — 26 November 2026
+-
+-From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/sales-monthly-trend.spec.ts e2e/overview-monthly.spec.ts --workers=2`. The isolated chart change passes all 13 cases: Sales/Overview data and measure parity at 1440/390/320px, long-history labels, prior-year overlays, keyboard/focus retention across repeated refreshes, exact values, negative/zero/missing amounts, filters, daily/yearly return and empty source. Fixture values are synthetic. Focused TypeScript/lint and production builds pass; the initial Windows sandbox builds failed on generated-file permissions and passed outside the sandbox. The isolated build uses linked existing dependencies and does not certify a standalone deployment package. [Exact scope, source identities and retained attempts](../outputs/monthly_sales_trend_20261126/README.md).
++## Sales trend metric selection and yearly parity — 26 November 2026
++
++From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/sales-monthly-trend.spec.ts e2e/overview-monthly.spec.ts e2e/sales-analysis-readability.spec.ts --workers=2`. The current checkout passes all 23 cases: monthly/yearly Sales and Overview parity at 1440/390/320px, selected measure state, independent page controls, partial years, long-history labels, prior-year monthly overlays, keyboard/focus retention, exact values, eligible margin bases, negative/zero/missing amounts, filters, daily detail and empty source. Two pre-fix checks reproduce the incorrect Net sales highlight and missing shared yearly chart. Fixture values are synthetic. TypeScript, focused lint, the generated-script binding check and the production build pass. The sandboxed build compiled but failed creating a generated login directory with EPERM; the reviewed build outside the sandbox passed. [Follow-up evidence and exact commands](../outputs/sales_yearly_metric_fix_20261126/README.md). The [original isolated monthly publication](../outputs/monthly_sales_trend_20261126/README.md) retains its separate 13-case result and build limitations.
+ 
+ ## Product records category dropdown — 26 November 2026
+ 

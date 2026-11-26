@@ -1,0 +1,251 @@
+import { test, expect, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { mountDashboardHarness } from './helpers/dashboard-harness'
+
+const shortlist = {
+  source: { checksum: 'synthetic-workspace', file: 'Synthetic fixture', excluded: {} },
+  scope: { sector: 'Unknown', territory: 'Quezon' },
+  products: [{ product: 'SYNTHETIC ITEM', revenue: 1000, quantity: 100, observed_months: 12, revenue_share_pct: 100 }],
+  territories: ['Quezon'], period_start: '2025-01', period_end: '2025-12', months_stale: 0,
+  eligible_products: 1, excluded_nonpositive_products: 0, shortlist_share_pct: 100,
+}
+const stock = {
+  origin_period: '2026-09', class_year: 2025, lead_days: 14,
+  families: [{ family: 'SYNTHETIC FAMILY', xyz_class: 'X', service_target: .95, monthly_demand_php: 1000, safety_stock_php: 200, order_up_to_php: 1200, months_of_cover: 1.2 }],
+  totals: { families: 1, monthly_demand_php: 1000, safety_stock_php: 200, order_up_to_php: 1200 },
+  backtest: { first_origin: '2024-01', last_origin: '2025-12', family_months: 24, cycle_service: .95, fill_rate: .98, pooled_target: .95, by_class: {}, uniform_rule: null },
+  mapping: { sha256: 'a'.repeat(64) },
+}
+async function setup(page: Page, available = true) {
+  await mountDashboardHarness(page, available ? { '/api/sales/prescriptive-policy': stock } : {})
+  await page.locator('[data-dashboard-page="inventory"]').click()
+  await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
+}
+
+for (const width of [1440, 824, 390]) test(`Planning shows one task with visible limits and fits at ${width}px`, async ({ page }, info) => {
+  await setup(page)
+  await page.setViewportSize({ width, height: 900 })
+  const estimates = page.getByRole('tab', { name: 'Stock estimates', exact: true })
+  const scenario = page.getByRole('tab', { name: 'Build a scenario', exact: true })
+  await expect(estimates).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#stockPolicy')).toBeVisible()
+  await expect(page.locator('[data-planning]')).toBeHidden()
+  await expect(page.locator('#page-inventory > .analytics-output-hub dd')).toHaveCount(0)
+  await expect(page.locator('#page-inventory .analytics-reading-guide__limit')).toBeVisible()
+  await expect(page.locator('#page-inventory .analytics-reading-guide__limit')).toContainText('pesos, not packs')
+  await page.screenshot({ path: info.outputPath(`stock-estimates-${width}.png`), fullPage: true, animations: 'disabled' })
+  await estimates.focus()
+  await estimates.press('ArrowRight')
+  await expect(scenario).toBeFocused()
+  await expect(scenario).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('[data-planning]')).toBeVisible()
+  await expect(page.locator('#stockPolicy')).toBeHidden()
+  await expect(page.locator('#planTakeaway')).toBeVisible()
+  await expect(page.locator('#planScope')).toBeVisible()
+  await expect(page.locator('#planningExampleInputs')).not.toHaveAttribute('open', '')
+  await expect(page.locator('.plan-hero-grid')).toBeHidden()
+  await expect(page.locator('#planWeights')).toBeHidden()
+  await expect(page.locator('[data-plan-shared-unit]').first()).toBeHidden()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  await page.screenshot({ path: info.outputPath(`scenario-${width}.png`), fullPage: true, animations: 'disabled' })
+  await scenario.press('Home')
+  await expect(estimates).toBeFocused()
+  await expect(estimates).toHaveAttribute('aria-selected', 'true')
+})
+
+test('task changes retain entered assumptions, draft identity and complete policy output', async ({ page }) => {
+  await setup(page)
+  await expect(page.locator('#stockPolicyExport')).toBeEnabled()
+  const event = page.waitForEvent('download')
+  await page.locator('#stockPolicyExport').click()
+  const csv = await readFile((await (await event).path())!, 'utf8')
+  expect(csv).toContain('SYNTHETIC FAMILY,X,0.95,1000.00,200.00,1200.00')
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await page.locator('[data-plan-field="demand"]').fill('25')
+  await page.locator('#planBudget').fill('300')
+  const before = await page.evaluate(() => (window as any).getPlanningRequest(true))
+  await page.getByRole('tab', { name: 'Stock estimates', exact: true }).click()
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  expect(await page.evaluate(() => (window as any).getPlanningRequest(true))).toEqual(before)
+  await expect(page.locator('#planAcknowledged')).not.toBeChecked()
+  await expect(page.locator('#planExport')).toBeDisabled()
+  const draftEvent = page.waitForEvent('download')
+  await page.locator('[data-draft-save]').click()
+  const draft = JSON.parse(await readFile((await (await draftEvent).path())!, 'utf8'))
+  expect(draft.request).toEqual({ ...before, acknowledged: false })
+  expect(draft.classification).toBe('unverified_scenario_assumptions')
+})
+
+test('advanced fields follow selected method and shared cap without deleting assumptions', async ({ page }) => {
+  await setup(page)
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await page.locator('#planAllocationMethod').selectOption('weighted')
+  await expect(page.locator('#planWeights')).toBeVisible()
+  await expect(page.locator('[data-plan-weighted]')).toBeVisible()
+  await page.locator('#planWeights > summary').click()
+  await page.locator('#planRevenueWeight').fill('100')
+  await page.locator('#planAllocationMethod').selectOption('balanced')
+  await expect(page.locator('#planWeights')).toBeHidden()
+  await page.locator('#planAllocationMethod').selectOption('weighted')
+  await expect(page.locator('#planRevenueWeight')).toHaveValue('100')
+  await page.getByText('Optional shared purchase capacity', { exact: true }).click()
+  await page.locator('#planPurchaseCapacity').fill('0')
+  await expect(page.locator('[data-plan-shared-unit]').first()).toBeVisible()
+  await page.locator('[data-plan-field="unit_label"]').fill('ampoules')
+  await page.locator('#planPurchaseCapacity').fill('')
+  await expect(page.locator('[data-plan-shared-unit]').first()).toBeHidden()
+  await page.locator('#planPurchaseCapacity').fill('5')
+  await expect(page.locator('[data-plan-field="unit_label"]')).toHaveValue('ampoules')
+  await page.locator('#planningExampleInputs > summary').click()
+  await page.locator('#chipScenarioNormal').click()
+  await expect(page.locator('#planAcknowledged')).not.toBeChecked()
+})
+
+test('source failure stays explicit and page shortcuts open the right task', async ({ page }) => {
+  await setup(page, false)
+  await expect(page.locator('#stockPolicyStatus')).toContainText('unavailable')
+  await expect(page.locator('#stockPolicyExport')).toBeDisabled()
+  const menu = page.locator('#page-inventory .analytics-output-hub__menu')
+  await menu.locator('> summary').click()
+  await menu.getByRole('button', { name: 'Review entered assumptions', exact: true }).click()
+  await expect(page.getByRole('tab', { name: 'Build a scenario', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#planAssumptions')).toBeVisible()
+  await expect(page.locator('#planAssumptions')).toBeFocused()
+  await menu.locator('> summary').click()
+  await menu.getByRole('button', { name: 'Review stock estimates', exact: true }).click()
+  await expect(page.getByRole('tab', { name: 'Stock estimates', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('#stockPolicyStatus')).toContainText('unavailable')
+})
+
+test('real solver result survives task changes and an edited input clears it', async ({ page }) => {
+  await setup(page)
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  for (const [field, value] of Object.entries({ demand: '4', stock: '0', reserve: '0', pack: '2', pack_cost: '1', max_packs: '2' })) {
+    await page.locator(`[data-plan-field="${field}"]`).fill(value)
+  }
+  await page.locator('#planBudget').fill('100')
+  await page.locator('#planAcknowledged').check()
+  const request = await page.evaluate(() => (window as any).getPlanningRequest())
+  const result = JSON.parse(execFileSync(process.execPath, ['--import', pathToFileURL(path.resolve('../backend/node_modules/tsx/dist/loader.mjs')).href, path.resolve('e2e/support/solve-planning.cjs')], {
+    input: JSON.stringify({ body: request, shortlist }), encoding: 'utf8', cwd: path.resolve('..'),
+  }))
+  expect(result.status).toBe('scenario_allocation')
+  expect(result.rows[0].purchase_packs).toBe(2)
+  await page.evaluate(result => (window as any).setPlanningResult(result), result)
+  await expect(page.locator('.plan-hero-grid')).toBeVisible()
+  await expect(page.locator('#planExport')).toBeEnabled()
+  const before = await page.locator('#planTakeaway').textContent()
+  await page.getByRole('tab', { name: 'Stock estimates', exact: true }).click()
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  await expect(page.locator('#planTakeaway')).toHaveText(before!)
+  await expect(page.locator('#planExport')).toBeEnabled()
+  await page.locator('#planBudget').fill('50')
+  await expect(page.locator('#planExport')).toBeDisabled()
+  await expect(page.locator('.plan-hero-grid')).toBeHidden()
+  await expect(page.locator('#planAcknowledged')).not.toBeChecked()
+})
+
+test('a solved scenario can record one review and an edited scenario clears the receipt', async ({ page }) => {
+  await setup(page)
+  await page.getByRole('tab', { name: 'Build a scenario', exact: true }).click()
+  for (const [field, value] of Object.entries({ demand: '4', stock: '0', reserve: '0', pack: '2', pack_cost: '1', max_packs: '2' })) {
+    await page.locator(`[data-plan-field="${field}"]`).fill(value)
+  }
+  await page.locator('#planBudget').fill('100')
+  await page.locator('#planAcknowledged').check()
+  const checksum = 'a'.repeat(64)
+  const calls: unknown[] = []
+  const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS' }
+  await page.route('http://fixture.gateway/api/sales/planning-solve', async route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    const body = route.request().postDataJSON()
+    const result = JSON.parse(execFileSync(process.execPath, [
+      '--import', pathToFileURL(path.resolve('../backend/node_modules/tsx/dist/loader.mjs')).href, path.resolve('e2e/support/solve-planning.cjs'),
+    ], { input: JSON.stringify({ body, shortlist }), encoding: 'utf8', cwd: path.resolve('..') }))
+    return route.fulfill({ headers: cors, json: { ...result, decision_receipt: { token: 'fixture-receipt', scenario_checksum: checksum } } })
+  })
+  await page.route('http://fixture.gateway/api/planning/decisions', async route => {
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
+    calls.push(route.request().postDataJSON())
+    if (calls.length === 1) return route.fulfill({ status: 503, headers: cors, json: { error: 'Decision store unavailable' } })
+    return route.fulfill({ headers: cors, json: { id: 'fixture-id', scenario_checksum: checksum, decision: 'deferred' } })
+  })
+  await expect(page.locator('#planDecisionPanel')).toBeHidden()
+  await page.locator('#planSolve').click()
+  await page.locator('#planDecisionPanel > summary').click()
+  await page.getByLabel('Decision', { exact: true }).selectOption('deferred')
+  await page.getByLabel('Review note (optional)').fill('Verify stock counts')
+  const save = page.getByRole('button', { name: 'Save decision' })
+  await save.click()
+  await expect(page.locator('#planDecisionStatus')).toHaveText('Decision store unavailable')
+  await save.click()
+  await expect(page.locator('#planDecisionStatus')).toHaveText('Decision recorded.')
+  await expect(save).toBeDisabled()
+  expect(calls).toEqual(Array(2).fill({ receipt: 'fixture-receipt', decision: 'deferred', note: 'Verify stock counts' }))
+  await page.locator('#planBudget').fill('50')
+  await expect(page.locator('#planDecisionPanel')).toBeHidden()
+  await expect(page.locator('#planDecisionStatus')).toBeEmpty()
+})
+
+test('trade-price stock cost, tiered unit references and surge-to-scenario preset work while keeping inputs unacknowledged', async ({ page }) => {
+  const enrichedStock = {
+    ...stock,
+    families: [{
+      ...stock.families[0],
+      cost_share: 0.3577, cost_basis: 'recorded_family_tp',
+      safety_stock_cost_php: 71.54, order_up_to_cost_php: 429.24,
+      unit_reference: {
+        tier: 'confirmed_scope', badge: 'Confirmed scope (HOSPITAL)',
+        presentation: '1 ampoule/box (confirmed HOSPITAL scope, ₱620 modal CP)',
+        reference_price_php: 620, units_per_pack: 1, implied_order_up_to_units: 2,
+      },
+    }],
+    totals: { ...stock.totals, safety_stock_cost_php: 71.54, order_up_to_cost_php: 429.24 },
+    unit_cost_reference: {
+      sha256: 'b'.repeat(64),
+      product_references: {
+        'SYNTHETIC ITEM': {
+          monthly_recorded_qty: 20, observed_months_12m: 12, median_tp_php: 85.5, median_cp_php: 120,
+          assumed_units_per_pack: 10, assumed_pack_cost_php: 855, assumed_unit_label: 'ampules',
+          reference_basis: '2026 Price List (Box of 10s) + recorded TP',
+        },
+      },
+    },
+  }
+  const surgeFixture = {
+    preparedness_window_months: [6, 7, 8, 9, 10, 11], surge_index_rule: 1.2, uplifts: [20, 40, 60], cover_months: 1,
+    calendar: [{ disease: 'Leptospirosis', geography: 'Territory', seasonal_index: Array(12).fill(1.3), surge_months: [8, 9], total_cases_2021_2025: 6000, pandemic_flag: false }],
+    weather: { cyclones_entering_par_by_month: Array(12).fill(2), cyclones_total: 24, rainfall_mm_mean_by_month: Array(12).fill(200), wet_months: [7, 8, 9], rainfall_stations: 'Tayabas' },
+    alerts: [], alert_note: 'Retrospective note.',
+    scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9], months_used: 10, mean_routine_php: 100000, extra_stock_php: { '20': 20000, '40': 40000, '60': 60000 } }],
+    source: { payload_sha256: 'c'.repeat(64), dataset_id: 'synthetic-dataset' },
+  }
+  await mountDashboardHarness(page, { '/api/sales/prescriptive-policy': enrichedStock, '/api/sales/surge-preparedness': surgeFixture })
+  await page.locator('[data-dashboard-page="inventory"]').click()
+  await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
+
+  await expect(page.locator('#stockPolicyHero .policy-cost-summary')).toContainText('₱429 at recorded trade price')
+  await page.locator('#stockPolicyFamilyDetails > summary').click()
+  await expect(page.locator('#stockPolicyTable thead')).toContainText('Est. stock cost (TP)')
+  await expect(page.locator('#stockPolicyTable thead')).toContainText('Pack / unit reference')
+  await expect(page.locator('#stockPolicyTable tbody')).toContainText('~2 · Confirmed scope (HOSPITAL)')
+
+  const csvDownload = page.waitForEvent('download')
+  await page.locator('#stockPolicyExport').click()
+  const csvText = await readFile((await (await csvDownload).path())!, 'utf8')
+  expect(csvText).toContain('order_up_to_cost_php')
+  expect(csvText).toContain('429.24,71.54,0.3577,recorded_family_tp,confirmed_scope')
+
+  await expect(page.locator('#surgePrepApplyScenario')).toBeEnabled()
+  await page.locator('#surgePrepApplyScenario').click()
+  await expect(page.getByRole('tab', { name: 'Build a scenario', exact: true })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('[data-plan-field="demand"]')).toHaveValue('84')
+  await expect(page.locator('[data-plan-field="pack"]')).toHaveValue('10')
+  await expect(page.locator('[data-plan-field="pack_cost"]')).toHaveValue('855.00')
+  await expect(page.locator('#planPresetNote')).toContainText('+40% seasonal buffer')
+  await expect(page.locator('#planPresetNote')).toContainText('not audited demand, stock or supplier quotes')
+  await expect(page.locator('#planAcknowledged')).not.toBeChecked()
+})

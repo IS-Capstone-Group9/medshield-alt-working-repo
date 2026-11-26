@@ -56,7 +56,7 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
     </div>
     <h2 class="chart-title">What would make this better</h2>
     <div class="ps-grid">${card('psData', '6. The one thing to ask the client for', 'What information would improve planning the most?')}</div>`
-  const anchor = page.querySelector('.planning-task-tabs') ?? page.querySelector('#stockPolicy')
+  const anchor = page.querySelector('#stockPolicy') ?? page.querySelector('.planning-task-tabs')
   if (anchor) anchor.before(panel); else page.prepend(panel)
 
   const body = (id: string) => panel.querySelector<HTMLElement>(`#${id} [data-body]`)!

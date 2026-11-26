@@ -1,0 +1,12 @@
+{
+  "frontend/services/api/performance-chart.ts": "c7c45f202748763539f89a5703ae17be988f2904629e59345cfbdcfa2d8b23ee",
+  "frontend/services/api/sales-monthly-layout.ts": "cc882ef12da6b23841704e2497647495c2c0e8b1e4f31bfe21ef4f4ba5ce4c72",
+  "frontend/services/api/sales-analysis-layout.ts": "e9d140fc2277b80d0f4187f9ba2265fb386ed2af33e3464e0dbf3a3898998193",
+  "frontend/services/api/sales-output-sections.ts": "2b907d0d9713621f1f6a423a1fa04b93284ee6f5cb64e384afe03efde2716622",
+  "frontend/services/api/sales-diagnostics-runtime.ts": "79401c167e2450cbc0dc5a07106300fb054bad2f1f95ff9420eb723b6566c8b3",
+  "frontend/services/api/descriptive-period-runtime.ts": "88a5f67a2d9e2507f11419bd1edb1b7d366aed0fbce8cf87984b3943b26707c6",
+  "frontend/app/overrides.css": "ecd1bafc9ceb3211a3aa29c7be0edc44d2ca834e1ef078d0a9a50e71fb5ea049",
+  "frontend/e2e/sales-monthly-trend.spec.ts": "878496f4e559f999f8b220262676694c3e52de90771ee9cf9120d609bb4d24d5",
+  "docs/CURRENT_STATE.md": "611dacd74108d1f7fad26ed2ff306f5cd76c07f417de6d601d230415b7076f2c",
+  "docs/TESTING.md": "547278cfac43303a029163cf5070c9b47ee737e704d6165fc8570df0bdc383ac"
+}

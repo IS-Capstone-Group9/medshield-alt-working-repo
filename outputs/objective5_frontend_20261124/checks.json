@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Asia/Manila",
+  "base_head": "d1bb3dc3f65535ef19d89be0007ce552a3bce598",
+  "binding": "verification.json records the dirty source; production source unchanged between common run and focused follow-up.",
+  "environment": {
+    "os": "Windows",
+    "node": "24.16.0",
+    "playwright": "1.62.1",
+    "typescript": "5.9.3",
+    "next": "16.4.6",
+    "browser": "Playwright Chromium",
+    "workers": 1
+  },
+  "checks": [
+    {
+      "id": "common_browser",
+      "cwd": "D:\\Medshield_Main\\frontend",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/overview-dashboard-grid.spec.ts e2e/overview-monthly.spec.ts e2e/sales-growth-layout.spec.ts e2e/growth-presentation.spec.ts e2e/area-readability.spec.ts e2e/forecast-workspace.spec.ts e2e/analytics-output-hub.spec.ts e2e/api-client-errors.spec.ts e2e/dashboard-shell-alignment.spec.ts e2e/product-page-layout.spec.ts e2e/planning-guidance.spec.ts e2e/planning-workspace.spec.ts e2e/prescriptive-planning.spec.ts e2e/planning-shared-capacity.spec.ts e2e/planning-release-integrity.spec.ts --workers=1 --reporter=line --output=../outputs/objective5_frontend_20261124/final-browser",
+      "exit_code": 0,
+      "result": {
+        "passed": 101,
+        "failed": 0,
+        "duration_display": "3.7m"
+      },
+      "evidence": "final-browser.log"
+    },
+    {
+      "id": "artifact_and_capacity_follow_up",
+      "cwd": "D:\\Medshield_Main\\frontend",
+      "environment": {
+        "PLAYWRIGHT_JSON_OUTPUT_NAME": "../outputs/objective5_frontend_20261124/artifact-checks.json"
+      },
+      "command": "node node_modules/@playwright/test/cli.js test e2e/planning-guidance.spec.ts e2e/area-readability.spec.ts e2e/prescriptive-planning.spec.ts --workers=1 --reporter=line,json --output=../outputs/objective5_frontend_20261124/artifact-browser",
+      "exit_code": 0,
+      "result": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "duration_display": "51.8s"
+      },
+      "evidence": "artifact-checks.json",
+      "overlaps_common_cases": true
+    },
+    {
+      "id": "frontend_types",
+      "cwd": "D:\\Medshield_Main\\frontend",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "id": "focused_lint",
+      "cwd": "D:\\Medshield_Main\\frontend",
+      "command": "node node_modules/eslint/bin/eslint.js services/api/planning-guidance.ts services/api/planning-workspace.ts services/api/planning-summary-panel.ts services/api/prescriptive-planning-runtime.ts services/api/dashboard-enhancement-listeners.ts e2e/planning-guidance.spec.ts e2e/planning-workspace.spec.ts e2e/prescriptive-planning.spec.ts e2e/planning-release-integrity.spec.ts e2e/growth-presentation.spec.ts e2e/area-readability.spec.ts",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "prior_attempts": [
+    {
+      "stage": "Initial baseline",
+      "passed": 7,
+      "failed": 3,
+      "limitation": "Two asynchronous shortlist fixture races; one retired Python fixture required SciPy.",
+      "artifacts": "baseline-browser/"
+    },
+    {
+      "stage": "Corrected baseline",
+      "passed": 10,
+      "failed": 0,
+      "artifacts": "corrected-baseline/"
+    },
+    {
+      "stage": "Planning improvement",
+      "passed": 22,
+      "failed": 1,
+      "limitation": "Historical local release fixture missing.",
+      "artifacts": "planning-browser/"
+    },
+    {
+      "stage": "Portable synthetic release retry",
+      "passed": 1,
+      "failed": 0,
+      "artifacts": "release-retry/"
+    },
+    {
+      "stage": "Initial common run",
+      "passed": 79,
+      "failed": 2,
+      "limitation": "Legacy Sales presentation harness omitted current layout controller.",
+      "artifacts": "common-revision-browser/"
+    },
+    {
+      "stage": "Focused repairs",
+      "passed": 12,
+      "failed": 0,
+      "artifacts": "focused-repairs/"
+    }
+  ],
+  "not_verified": [
+    "Signed-in current Gold and actual-role integration",
+    "Attributable client five-task acceptance and survey",
+    "Hosted deployment",
+    "Actual assistive-technology/zoom/contrast review",
+    "Operational outcomes or approval"
+  ],
+  "not_run": "No production build/restart, model fit, source/warehouse write, client survey submission or push."
+}

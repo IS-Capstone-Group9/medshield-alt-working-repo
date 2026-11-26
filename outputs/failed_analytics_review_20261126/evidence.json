@@ -1,0 +1,170 @@
+{
+  "checked_at": "2026-11-26T00:10:07.354720+08:00",
+  "head": "d1bb3dc3f65535ef19d89be0007ce552a3bce598",
+  "scope": "Read-only review of recorded studies, not a fresh model fit or live dashboard acceptance",
+  "failed_register_entries": [
+    {
+      "name": "Split forecast (routine + large) for the total",
+      "result": "Not better than mean_6 at leads 1/3/6",
+      "use": "Instead: Sales › routine vs large-order split to explain sales; mean_6 stays the total forecast",
+      "evidence": "outputs/large_document_split_20261111"
+    },
+    {
+      "name": "Day-15 mid-month estimate",
+      "result": "Bias −5.4% (retry −9.6%)",
+      "use": "Instead: Forecast › day-20 estimate (historical replay; passed 28.8% WAPE, −2.3% bias)",
+      "evidence": "outputs/accuracy_round2_20261111"
+    },
+    {
+      "name": "DII and RSI as forecast inputs",
+      "result": "No significant association",
+      "use": "Instead: DII and RSI as planning context in the area panels, with coverage limits",
+      "evidence": "outputs/signal_analysis_20261110"
+    },
+    {
+      "name": "Disease link by therapeutic category",
+      "result": "0 of 64 supported after Holm",
+      "use": "Instead: disease and category comparisons as description (surge preparedness)",
+      "evidence": "outputs/category_disease_test_20261115"
+    },
+    {
+      "name": "Disease and typhoon surge alerts",
+      "result": "0 usable of 8 (diarrhoeal pass trend-confounded)",
+      "use": "Instead: surge risk calendar and preparedness reminders; any uplift is a scenario",
+      "evidence": "outputs/surge_preparedness_20261117"
+    },
+    {
+      "name": "Weather-regime forecast ranges (W1)",
+      "result": "66.1% coverage vs 75–85% rule",
+      "use": "Instead: quarterly range for budgeting",
+      "evidence": "outputs/weather_prediction_tests_20261117"
+    },
+    {
+      "name": "Typhoon delivery-disruption flag (W2)",
+      "result": "Median ratio 1.03, p = 0.43",
+      "use": "Instead: preparedness reminders and confirmed local incidents",
+      "evidence": "outputs/weather_prediction_tests_20261117"
+    },
+    {
+      "name": "Large-order chance by segment, budget cycle (P1)",
+      "result": "Brier 0.261 / 0.329; calendar model worse",
+      "use": "Instead: Government large-order amount range (historical readiness candidate)",
+      "evidence": "outputs/new_prediction_targets_20261117"
+    },
+    {
+      "name": "New-product survival model (P3)",
+      "result": "AUC 0.662 vs 0.70; over-predicted",
+      "use": "Instead: Products › Do new products last? (survival by months sold)",
+      "evidence": "outputs/new_prediction_targets_20261117"
+    },
+    {
+      "name": "Large-order readiness reserve (P90, 12 months)",
+      "result": "69.7% vs 70% rule",
+      "use": "Instead: Forecast › Getting ready for large orders (trade-off table)",
+      "evidence": "outputs/readiness_sizing_20261115"
+    },
+    {
+      "name": "Calendar timing of large orders",
+      "result": "p = 0.134 (rule p < 0.05)",
+      "use": "Instead: large-order frequency and size (context); time by confirmed tenders and orders",
+      "evidence": "outputs/large_order_profile_20261115"
+    },
+    {
+      "name": "Demand profile as a planning guide",
+      "result": "7 of 13 groups kept class (53.8% vs 60%)",
+      "use": "Instead: demand profile as a description of the latest period; class changes flagged for review",
+      "evidence": "outputs/demand_profile_20261115"
+    },
+    {
+      "name": "ABC classifiers (XGBoost, logistic)",
+      "result": "Barely above majority floor",
+      "use": "Instead: descriptive ABC, with prior-year class as the benchmark",
+      "evidence": "docs/MODEL_REGISTER.md"
+    },
+    {
+      "name": "Volatility-scaled ranges (PD3)",
+      "result": "Narrow coverage; pre-2026 check failed",
+      "use": "Instead: quarterly range for budgeting",
+      "evidence": "docs/MODEL_REGISTER.md"
+    }
+  ],
+  "retained_improvement_statuses": [
+    {
+      "id": "split_total",
+      "status": "new_information_required",
+      "next_action": "Define a single order-aware challenger only after same-scope issue-time order snapshots exist; retain the total target and reconcile known orders without double counting."
+    },
+    {
+      "id": "day15",
+      "status": "existing_alternative",
+      "next_action": "Use the existing day-20 output only when timely entry and an in-month decision are suitable; assess prospective performance separately."
+    },
+    {
+      "id": "signals",
+      "status": "planning_context_only",
+      "next_action": "Retain disease/rainfall as planning context. Any future distinct challenger needs approved joins, issue-time vintages and a pre-registered held-out win."
+    },
+    {
+      "id": "category_link",
+      "status": "descriptive_only",
+      "next_action": "Keep category/disease displays descriptive. A new test requires verified medicine identity/units, delivery geography and a new pre-registered hypothesis."
+    },
+    {
+      "id": "surge_alerts",
+      "status": "planning_context_only",
+      "next_action": "Keep the observed calendar/reminders; any distinct predictor must address trend, comparator balance, local exposure and issue-time availability before held-out evaluation."
+    },
+    {
+      "id": "weather_ranges",
+      "status": "registered_alternative_pending",
+      "next_action": "Run the frozen R2 plan once at least 12 eligible unseen months are available; keep both interval coverage and width criteria."
+    },
+    {
+      "id": "typhoon_disruption",
+      "status": "new_information_required",
+      "next_action": "If local impact dates and order/delivery timestamps become available, register a new local disruption hypothesis with matched controls; retain planning reminders meanwhile."
+    },
+    {
+      "id": "segment_chance",
+      "status": "existing_narrower_alternative",
+      "next_action": "Use the existing Government readiness range for its stated scope. Better timing needs permissible order-calendar snapshots; do not relabel range coverage as occurrence accuracy."
+    },
+    {
+      "id": "product_survival",
+      "status": "identity_and_cohort_required",
+      "next_action": "Verify introduction/alias/discontinuation identities before any new registered survival or recalibration study on untouched cohorts. Keep early-activity rates descriptive."
+    },
+    {
+      "id": "readiness_reserve",
+      "status": "scenario_only",
+      "next_action": "Use the existing user-chosen trade-off table. Any new reserve policy needs explicit service/cost/credit constraints and an unseen evaluation; known orders can inform the scenario."
+    },
+    {
+      "id": "calendar_timing",
+      "status": "bounded_use_and_review",
+      "next_action": "Use permitted issue-time aggregate order schedules before proposing a distinct timing challenger."
+    },
+    {
+      "id": "demand_profile",
+      "status": "bounded_use_and_review",
+      "next_action": "Retain descriptions; verify mapping and later stability before using classes as policy rules."
+    },
+    {
+      "id": "abc_classifiers",
+      "status": "bounded_use_and_review",
+      "next_action": "Retain prior-year baseline and inspect held-out A recall and review workload; use new labels/cohorts for any new model."
+    },
+    {
+      "id": "volatility_ranges",
+      "status": "bounded_use_and_review",
+      "next_action": "Keep calibration/width evidence together and require untouched validation before any interval publication."
+    }
+  ],
+  "source_sha256": {
+    "backend/src/modelRegister.ts": "f5225b40f3545b3a8d756cfa4a73537aa551c78aa7649a1b8acfac73a0be75b2",
+    "frontend/services/api/model-workarounds.ts": "6320ddddbe8525075e65e68defcabc719460766af017b9199e188ca757c0b29c",
+    "docs/MODEL_REGISTER.md": "3d98d2054946fb087b3b2726d43df89c8b6f0b5a0f7756c9bc818798df66cf43",
+    "docs/DECISIONS.md": "226eba96b6a726946e6c5e33e39417b641e1ea4a4ec91e5d6296a6dc3b03d14f",
+    "outputs/all_models_20261118/payload.json": "da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d"
+  }
+}

@@ -30,7 +30,12 @@ async function phase(source, name, early = false, pending = false, unavailable =
     getElementById(id) {return [...styles].find(style => style.id === id)},
     body: {classList: {remove() {}}, dataset: {}}, querySelectorAll() {return []}}
   const window = {requestAnimationFrame(fn) {queueMicrotask(fn)}}
-  class Chart {static getChart(node) {return node === canvas ? chart : undefined}}
+  class Chart {
+    static defaults = {font: {}, set() {}}
+    static registry = {plugins: {get() {}}}
+    static register() {}
+    static getChart(node) {return node === canvas ? chart : undefined}
+  }
   const exports = {}
   const requireModel = name => {
     if (name === 'react') return {useEffect(fn) {effects.push(fn)}, useEffectEvent: fn => fn,

@@ -1,0 +1,12 @@
+[
+  {
+    "uri": "http://localhost:5000/api/health",
+    "status": 200,
+    "final": "http://localhost:5000/api/health"
+  },
+  {
+    "uri": "http://localhost:3000",
+    "status": 200,
+    "final": "http://localhost:3000/login"
+  }
+]

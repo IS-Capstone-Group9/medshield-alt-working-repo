@@ -59,18 +59,19 @@ function diagnosticMarginRows() {
   const totals = new Map();
   getDescriptiveMonthlyRows().forEach(row => {
     const period = descriptiveUsesYearlyGrain() ? String(row.period).slice(0,4) : row.period;
-    const total = totals.get(period) || {revenue:0,income:0,complete:true};
+    const total = totals.get(period) || {revenue:0,income:0,complete:true,months:0};
+    total.months++;
     if (row.margin_revenue_basis == null || row.income == null) total.complete = false;
     else {total.revenue += Number(row.margin_revenue_basis); total.income += Number(row.income);}
     totals.set(period,total);
   });
   const result = descriptiveAxisPeriods().map(period => {
     const row = totals.get(period);
-    return {period,year:salesGrowthPointLabel(period),revenue:row?.complete?row.revenue:null,income:row?.complete?row.income:null};
+    return {period,year:salesGrowthPointLabel(period),revenue:row?.complete?row.revenue:null,income:row?.complete?row.income:null,observedMonths:row?.months||0};
   });
   const available = result.map(row => ({ ...row, rate: grossMarginPercent(row.income, row.revenue) })).filter(row => row.rate != null);
   const caption = document.getElementById('marginChart')?.closest('.chart-card')?.querySelector('.chart-subtitle');
-  if (caption) caption.textContent = (descriptiveUsesYearlyGrain()?'Yearly':descriptiveUsesDailyGrain()?'Daily':'Monthly')+' · Gross profit ÷ eligible net sales · '+available.length+'/'+result.length+' periods available.';
+  if (caption) caption.textContent = 'Gross margin (%) · All selected recorded '+(descriptiveUsesDailyGrain()?'days':'months')+' with usable cost data · Before operating expenses · '+available.length+'/'+result.length+' periods available.';
   const snapshot=document.getElementById('salesMarginSnapshot');
   const latest=available[available.length-1];
   if (snapshot) {
@@ -80,6 +81,19 @@ function diagnosticMarginRows() {
       ? latest.rate.toFixed(1)+'% · '+latest.year+(end ? ' · through '+salesGrowthMonthLabel(end) : '')
       : 'No interpretable margin';
   }
+  const finding = document.getElementById('salesMarginFinding');
+  if (finding) finding.textContent = latest
+    ? 'Gross margin was ' + latest.rate.toFixed(1) + '% in ' + latest.year + ', before operating expenses.'
+    : 'Gross margin is unavailable without positive net sales and supported gross profit from the same records.';
+  renderSalesValueTable(document.getElementById('salesMarginDetails'), 'salesMarginValues', result.map(row => row.year), [{label:'Gross margin',data:result.map(row => grossMarginPercent(row.income,row.revenue))}], '%');
+  const comparison = salesGrowthLatestComparison;
+  const margin = comparison && result.find(row => row.period === comparison.period);
+  const marginRate = margin ? grossMarginPercent(margin.income, margin.revenue) : null;
+  window.dispatchEvent(new CustomEvent('medshield:sales-growth-summary', {detail:{
+    interval:descriptiveUsesYearlyGrain()?'yearly':descriptiveUsesDailyGrain()?'daily':'monthly',
+    selectionLabel:diagnosticSelectedPeriodLabel(), comparison,
+    margin:marginRate == null ? null : {rate:marginRate,period:margin.period,label:descriptiveUsesYearlyGrain()?margin.year:diagnosticPeriodRange([margin.period]),recordedMonths:margin.observedMonths}
+  }}));
   return result;
 }
 `

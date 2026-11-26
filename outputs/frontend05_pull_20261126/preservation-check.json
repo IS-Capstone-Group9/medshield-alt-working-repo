@@ -1,0 +1,32 @@
+{
+  "head": "a3e1b048d079fcd2334c8381bd9b22510c645002",
+  "env_unchanged": true,
+  "missing_original_files": [],
+  "unchanged_original_count": 11,
+  "changed_by_integration": [
+    "docs/CURRENT_STATE.md",
+    "frontend/app/overrides.css",
+    "frontend/e2e/area-readability.spec.ts",
+    "frontend/e2e/diagnostic-profile-panels.spec.ts",
+    "frontend/e2e/growth-presentation.spec.ts",
+    "frontend/e2e/planning-workspace.spec.ts",
+    "frontend/e2e/product-page-layout.spec.ts",
+    "frontend/e2e/sales-growth-layout.spec.ts",
+    "frontend/e2e/so1-panel.spec.ts",
+    "frontend/hooks/use-dashboard-runtime.ts",
+    "frontend/services/api/dashboard-enhancement-listeners.ts",
+    "frontend/services/api/delivery-area-panel.ts",
+    "frontend/services/api/planning-summary-panel.ts",
+    "frontend/services/api/planning-workspace.ts",
+    "frontend/services/api/product-sales-workspace.ts",
+    "frontend/services/api/sales-diagnostics-runtime.ts",
+    "frontend/services/api/sales-growth-layout.ts",
+    "frontend/services/api/sales-output-sections.ts",
+    "frontend/services/api/stl-panel.ts",
+    "frontend/e2e/planning-guidance.spec.ts",
+    "frontend/e2e/product-card-guidance.spec.ts",
+    "frontend/e2e/sales-analysis-readability.spec.ts",
+    "frontend/services/api/planning-guidance.ts",
+    "frontend/services/api/sales-analysis-layout.ts"
+  ]
+}

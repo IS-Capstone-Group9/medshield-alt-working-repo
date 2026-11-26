@@ -1,0 +1,18 @@
+[
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\performance-chart.ts",
+    "Hash": "5ABD7403B1B858516E06FAD5C3C07262727D91CE93F14B23C32CACA9D25E9546"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\overview-analytics-runtime.ts",
+    "Hash": "544B3BF93DD23E0B1416D0F14EDD32F90E5B9DB92D5B95D036C6C0E3FB3E8049"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\descriptive-period-runtime.ts",
+    "Hash": "88A5F67A2D9E2507F11419BD1EDB1B7D366AED0FBCE8CF87984B3943B26707C6"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\current-year-runtime.ts",
+    "Hash": "F7D8A58F97C4EE9FF4D60FA4B0DCC56CF9B7B19159AC18BEAC10ABCA3D9CA656"
+  }
+]

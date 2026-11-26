@@ -1,0 +1,38 @@
+[
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\performance-chart.ts",
+    "Hash": "E82FB23A8A52F8743788405BEB7C4143F6A09A90FB51720078C8C23BC4BC6A5B"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-monthly-layout.ts",
+    "Hash": "3EC60EC3D9B864E6B7F1E9A2590263D0FBD7734C0A91CB80C39385CFDCAC0CB4"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\sales-diagnostics-runtime.ts",
+    "Hash": "AB57DEB8B61DF45075E7AEA778EB1DA8A85DAE2DA79C32ACFBC584417909A0CE"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\services\\api\\overview-analytics-runtime.ts",
+    "Hash": "F9B86A9B7D7011FDE9C4ACD3EF22EDB6C236B6CCC73EBC264B7FBEE1B6144CB8"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\app\\overrides.css",
+    "Hash": "317271C80D7F3822F031291C67FE6B974D92679903A270B0008B7AE3BD68CF9B"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\sales-monthly-trend.spec.ts",
+    "Hash": "806E3F76604D6686BA16F42E3A3BC779A106FD1D5E91F6D9E1AE4A803F37B544"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\frontend\\e2e\\sales-analysis-readability.spec.ts",
+    "Hash": "62C4D7381C16D820A605F17F311983D69532FCEA6AB56F32EE4532F9ED6994C6"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\CURRENT_STATE.md",
+    "Hash": "1D49814FA0AE802CF72DFC5198C92E9EB4C0A5372AE900B9CF580B8122DB57D7"
+  },
+  {
+    "Path": "D:\\Medshield_Main\\docs\\TESTING.md",
+    "Hash": "F742347D428B53995D315F6C04FCDE519E886C2EB3A91D2D37AAC22E1CA5CB50"
+  }
+]

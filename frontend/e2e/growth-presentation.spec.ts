@@ -3,6 +3,7 @@ import path from 'node:path'
 import {readFile} from 'node:fs/promises'
 import {MEDSHIELD_MARKUP,MEDSHIELD_STYLE} from '../lib/medshieldReference'
 import {getExecutableDashboardScript} from '../services/api/dashboard-engine'
+import ts from 'typescript'
 
 test.beforeEach(async({page})=>{
   await page.route('http://medshield.test/**',route=>route.fulfill({contentType:'text/html',body:'<html><body></body></html>'}))
@@ -12,6 +13,9 @@ test.beforeEach(async({page})=>{
   await page.evaluate(()=>{window.fetch=async()=>new Response('{}',{status:503})})
   await page.addScriptTag({path:path.resolve('node_modules/chart.js/dist/chart.umd.js')})
   await page.evaluate(script=>new Function(script)(),getExecutableDashboardScript())
+  // The current spacing is owned by this controller, which the bare runtime does not install.
+  const layout=ts.transpileModule(await readFile(path.resolve('services/api/sales-growth-layout.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText
+  await page.evaluate(code=>{const exports:any={};new Function('exports',code)(exports);exports.installSalesGrowthLayout(document.querySelector('.medshield-root'))},layout)
   await page.evaluate(()=>{
     const app=window as any
     const revenue=[100,400,600,300,450,350,350,300,900,990]
@@ -44,10 +48,13 @@ for(const width of [1440,390]) {
     await expect(page.locator('#salesMarginDetails .chart-card')).toHaveCount(0)
     const box=await page.locator('[data-sales-output-panel="growth"]').boundingBox()
     expect(box!.x+box!.width).toBeLessThanOrEqual(width+1)
-    const growthBox=await page.locator('[data-sales-growth-chart]').boundingBox()
-    const marginBox=await page.locator('#salesMarginDetails').boundingBox()
+    const [growthBox, marginBox] = await page.evaluate(() => ['[data-sales-growth-chart]', '#salesMarginDetails'].map(selector => {
+      const rect = document.querySelector(selector)!.getBoundingClientRect()
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
+    }))
     expect(growthBox!.y).toBeLessThan(marginBox!.y)
     expect(marginBox!.y-growthBox!.y-growthBox!.height).toBeGreaterThanOrEqual(15)
+    expect(Math.abs(growthBox!.width - marginBox!.width)).toBeLessThanOrEqual(1)
     await expect(page.locator('#salesGrowthSummary')).not.toBeVisible()
     await page.locator('[data-sales-output-panel="growth"]').screenshot({path:testInfo.outputPath(`growth-${width}.png`),style:'.topbar{visibility:hidden!important;}'})
     expect(await page.evaluate(()=>(window as any).Chart.getChart('growthChart').data.datasets[0].data.slice(0,5))).toEqual([null,300,200,-300,150])

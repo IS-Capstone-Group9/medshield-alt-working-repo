@@ -55,6 +55,9 @@ for (const width of [1440, 390]) test(`territory/year controls, primary chart, u
   expect(rows).toHaveLength(10)
   for (let i = 0; i < 9; i++) { expect(rows[i + 1][0]).toBe(chart.labels[i]); expect(Number(rows[i + 1][1])).toBe(chart.values[i]) }
   expect(rows[1][rows[0].indexOf('diagnostic_sha256')]).toBe(fixture.checksum)
+  await expect(page.locator('#so1MonthlyChart')).toBeVisible()
+  await expect(page.locator('#so1MonthlyTable')).toBeHidden()
+  await page.locator('#so1SupportingDetails > summary').click()
   const dailyDownload = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export daily comparison values' }).click()
   const dailyCsv = await readFile((await (await dailyDownload).path())!, 'utf8')
   expect(dailyCsv).toContain('conditional_diagnostic_not_verified_actual_sales')

@@ -1,0 +1,369 @@
+diff --git a/docs/CURRENT_STATE.md b/docs/CURRENT_STATE.md
+index 0df5231..4855d92 100644
+--- a/docs/CURRENT_STATE.md
++++ b/docs/CURRENT_STATE.md
+@@ -1,5 +1,13 @@
+ # MedShield Current State
+ 
++## Objective 5 Planning guidance and common frontend review — 24 November 2026
++
++Inventory Planning now puts its task tabs before the long overview and keeps Build a scenario focused on scenario inputs. Three plain steps, clearer field labels, explicit blank-versus-zero guidance, linked/focused field errors and a Reload product list action support the existing calculate → compare → edit → export flow. Source refresh removes obsolete field errors; source failure clears dependent results/exports. Calculations, entered-assumption acknowledgment, source/version boundaries, draft handling and procurement limits are preserved. No gateway, warehouse, model or analytical-policy change.
++
++The common controlled Chromium run passes 101/101 cases across Sales, Product, Area, Forecast, Planning and the shell/output hub. A 20/20 focused follow-up retains matching synthetic Planning/Area CSVs and adds shared-capacity field assertions; it repeats cases rather than adding to the distinct count. Frontend types/lint pass. Initial fixture-race, missing historical/Python fixture and omitted-layout-controller failures are recorded with their fixes; no Sales production change was needed. Current dirty-source identities and preservation checks are in the [Objective 5 packet](../outputs/objective5_frontend_20261124/README.md).
++
++The frontend is ready for signed-in current-source and actual client task review. Controlled fixtures use the actual TypeScript scenario solver but do not establish live Gold/auth acceptance or client interpretation. The [five-task checklist](../outputs/objective5_frontend_20261124/ACCEPTANCE_CHECKLIST.md) leaves actual client responses/survey, hosted staging and assistive-technology checks open. Approved objective scope follows decision 034; no new percentage or full Objective 5 sign-off is assigned. Local shared memory is unavailable; a dated repository turn record preserves the handoff. Changes remain local and uncommitted.
++
+ ## Selective medshieldnicolai frontend integration — 24 November 2026
+ 
+ Integrated compatible additions from `medshieldnicolai` at `cf44a060a25d77b82533627fb527ca9da13eb5d6` into the `medshield_frontend_05` code based on `13b0e5f`. The model list gains Study focus, an original-test archive and links to existing supported planning/review views. Research keeps original verdicts and source-bearing exports. Product charts hide an empty adjustments series and show each sales group's amount alongside the existing name counts. The ABC shortcut was adapted to open the current Planning studies tab and wait for its live section to move before focusing it.
+diff --git a/docs/TESTING.md b/docs/TESTING.md
+index 6fe12e0..8684425 100644
+--- a/docs/TESTING.md
++++ b/docs/TESTING.md
+@@ -1,5 +1,11 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Objective 5 common frontend and Planning guidance — 24 November 2026
++
++The common current-source run passes 101/101 Chromium cases covering Overview grid/monthly, Sales Growth/layout/presentation, Product page, Area readability, Forecast workspace, Planning guidance/workspace/solver/shared capacity/source-bound drafts, API failures, shell alignment and the output hub. The subsequent 20/20 focused run repeats guidance/Area/prescriptive cases, adds shared-capacity field-focus checks and saves native illustrative CSVs; it is not 121 distinct cases. Exact commands, source hashes, first-attempt failures, screenshots/exports and the client checklist are in the [Objective 5 packet](../outputs/objective5_frontend_20261124/README.md). Final frontend TypeScript (`--noEmit --incremental false`), focused ESLint and scope/whitespace checks pass.
++
++Planning fixtures now mock the asynchronous shortlist request instead of racing a manual data injection. The old Python/SciPy fixture and missing historical release files are replaced by explicitly synthetic inputs solved by the current TypeScript gateway; version/checksum/draft/error/CSV assertions remain. The legacy Growth presentation harness now installs the actual current layout controller before checking spacing; numerical assertions and production Sales code remain unchanged. These repairs do not establish fresh Gold, production authentication, Python optimality, live operating inputs or client acceptance. Source loss/reload, blank versus zero, linked validation, before/after comparison, edit invalidation, retained page/tab state and exact native Planning/Area export controls are checked. No shared-cache build or service restart.
++
+ ## medshieldnicolai frontend integration — 24 November 2026
+ 
+ The combined Product/research/catalog/browser run records 48 passed and one stale request-order assertion failure. Sorting the two independent catalog reads preserves the exact-once checks; its focused Details/CSV retry passes. All 49 distinct cases therefore have passing results, covering our three tabs, plain wording, charts and signed adjustments, full-width evidence, 320–2148px layouts, complete-cohort exports, source failures and research shortcuts. The separate model-filter/readiness smoke also passes. Earlier navigation attempts exposed focus timing across the newer Product workspace; these were fixed without replacing that workspace. Frontend types, focused ESLint, actual-renderer syntax/evidence and CRLF-aware checks pass. Four updated signed-in live specs remain unrun. [Commands, original failures and source preservation](../outputs/nicolai_frontend_merge_20261124/README.md).
+diff --git a/frontend/e2e/area-readability.spec.ts b/frontend/e2e/area-readability.spec.ts
+index 05a4d86..5a6c1d8 100644
+--- a/frontend/e2e/area-readability.spec.ts
++++ b/frontend/e2e/area-readability.spec.ts
+@@ -2,6 +2,8 @@ import {test,expect,type Page} from '@playwright/test'
+ import {mountDashboardHarness} from './helpers/dashboard-harness'
+ import {sumRegional} from '../services/api/regional-sales-model'
+ import {areaFixture} from './helpers/area-review-fixture'
++import {readFile} from 'node:fs/promises'
++import {parseCsvRecords} from '../lib/utils/csv-parser'
+ 
+ const classification={source:{total_php:1000,view:'fixture.area_v2',decision:'022'},years:[{year:2026,net_php:1000,quezon_pct:60,government_hospital_pct:30,unresolved_pct:10,provinces:{Quezon:600,Batangas:300,Unresolved:100},buyers:{government:300,private_accounts:700}}],provinces_all_years:[{province:'Quezon'},{province:'Batangas'},{province:'Unresolved'}],province_known_pct:90,notes:{basis:'Synthetic classification.',scope:'Interpreted province labels.'}}
+ async function open(page:Page,width=1440){
+@@ -12,6 +14,25 @@ async function open(page:Page,width=1440){
+   await expect(page.locator('#areaReviewBars li')).toHaveCount(9)
+ }
+ 
++test('area CSV matches the selected region, observed year and source identity',async({page},info)=>{
++  await open(page)
++  await page.locator('#areaReviewYear').selectOption('2026')
++  await page.locator('#areaReviewRegion').selectOption('CALABARZON')
++  await expect(page.locator('#areaReviewBars li')).toHaveCount(5)
++  const pending=page.waitForEvent('download');await page.locator('#areaReviewExport').click()
++  const csvPath=info.outputPath('synthetic-area-2026-calabarzon.csv')
++  await(await pending).saveAs(csvPath)
++  const cells=parseCsvRecords(await readFile(csvPath,'utf8'))
++  const records=cells.slice(1).map(row=>Object.fromEntries(cells[0].map((name,index)=>[name,row[index]])))
++  expect(records.map(row=>row.raw_area).sort()).toEqual(['BATANGAS','CAVITE','LAGUNA','QUEZON','RIZAL'])
++  for(const row of records){
++    expect(row.year).toBe('2026');expect(row.region_filter).toBe('CALABARZON')
++    // Each synthetic area has exactly two recorded 2026 months, each worth ₱1.
++    expect(Number(row.net_sales_php)).toBe(2);expect(Number(row.records)).toBe(2)
++    expect(row.dataset_id).toBe('a'.repeat(64))
++  }
++})
++
+ test('names are unchanged and the ranking is visible before details',async({page})=>{
+   await open(page)
+   await expect(page.locator('#topbar-title')).toHaveText('Area Prioritization')
+diff --git a/frontend/e2e/growth-presentation.spec.ts b/frontend/e2e/growth-presentation.spec.ts
+index 41af6b1..34a2e1f 100644
+--- a/frontend/e2e/growth-presentation.spec.ts
++++ b/frontend/e2e/growth-presentation.spec.ts
+@@ -3,6 +3,7 @@ import path from 'node:path'
+ import {readFile} from 'node:fs/promises'
+ import {MEDSHIELD_MARKUP,MEDSHIELD_STYLE} from '../lib/medshieldReference'
+ import {getExecutableDashboardScript} from '../services/api/dashboard-engine'
++import ts from 'typescript'
+ 
+ test.beforeEach(async({page})=>{
+   await page.route('http://medshield.test/**',route=>route.fulfill({contentType:'text/html',body:'<html><body></body></html>'}))
+@@ -12,6 +13,9 @@ test.beforeEach(async({page})=>{
+   await page.evaluate(()=>{window.fetch=async()=>new Response('{}',{status:503})})
+   await page.addScriptTag({path:path.resolve('node_modules/chart.js/dist/chart.umd.js')})
+   await page.evaluate(script=>new Function(script)(),getExecutableDashboardScript())
++  // The current spacing is owned by this controller, which the bare runtime does not install.
++  const layout=ts.transpileModule(await readFile(path.resolve('services/api/sales-growth-layout.ts'),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText
++  await page.evaluate(code=>{const exports:any={};new Function('exports',code)(exports);exports.installSalesGrowthLayout(document.querySelector('.medshield-root'))},layout)
+   await page.evaluate(()=>{
+     const app=window as any
+     const revenue=[100,400,600,300,450,350,350,300,900,990]
+diff --git a/frontend/e2e/planning-release-integrity.spec.ts b/frontend/e2e/planning-release-integrity.spec.ts
+index b64878e..0bb3edd 100644
+--- a/frontend/e2e/planning-release-integrity.spec.ts
++++ b/frontend/e2e/planning-release-integrity.spec.ts
+@@ -1,14 +1,20 @@
+ import {test,expect} from '@playwright/test'
+ import {readFile} from 'node:fs/promises'
++import {execFileSync} from 'node:child_process'
++import {pathToFileURL} from 'node:url'
+ import path from 'node:path'
+ import ts from 'typescript'
+ import {MEDSHIELD_STYLE,MEDSHIELD_MARKUP} from '../lib/medshieldReference'
+ import {getExecutableDashboardScript} from '../services/api/dashboard-engine'
+ 
+-test('fresh Gold shortlist, synthetic gateway allocation, CSV and draft identities agree through source changes',async({page})=>{
+-  const directory='../outputs/planning_release_integrity_20261025/'
+-  const shortlist=JSON.parse(await readFile(directory+'warehouse-shortlist.json','utf8'))
+-  const scenario=JSON.parse(await readFile(directory+'synthetic-scenario-control.json','utf8'))
++test('synthetic source-bound gateway allocation, CSV and draft identities agree through source changes',async({page},info)=>{
++  // Portable fixture, not a fresh Gold acceptance claim. The real gateway solves the entered inputs.
++  const shortlist={source:{checksum:'a'.repeat(64),file:'Synthetic release fixture',excluded:{},release:{dataset_id:'synthetic-release',fact_delta_version:0}},scope:{sector:'All',territory:'all'},
++    products:[{product:'SYNTHETIC RELEASE ITEM',revenue:100,quantity:100,observed_months:12,revenue_share_pct:100}],territories:['Quezon'],period_start:'2025-01',period_end:'2025-12',months_stale:0,eligible_products:1,excluded_nonpositive_products:0,shortlist_share_pct:100}
++  const body={scope:shortlist.scope,checksum:shortlist.source.checksum,acknowledged:true,horizon:3,budget:100,minimum_pct:100,
++    items:[{product:'SYNTHETIC RELEASE ITEM',demand:4,stock:0,reserve:0,pack:2,pack_cost:1,max_packs:2}]}
++  const allocation=JSON.parse(execFileSync(process.execPath,['--import',pathToFileURL(path.resolve('../backend/node_modules/tsx/dist/loader.mjs')).href,path.resolve('e2e/support/solve-planning.cjs')],{input:JSON.stringify({body,shortlist}),encoding:'utf8',cwd:path.resolve('..')}))
++  const scenario={body,allocation}
+   await page.route('http://planning-integrity.test/**',r=>r.fulfill({contentType:'text/html',body:'<html><body></body></html>'}));await page.goto('http://planning-integrity.test/')
+   const overrides=await readFile('app/overrides.css','utf8')
+   await page.setContent('<style>'+MEDSHIELD_STYLE+overrides+'</style><main class="medshield-root">'+MEDSHIELD_MARKUP+'</main>')
+@@ -17,11 +23,11 @@ test('fresh Gold shortlist, synthetic gateway allocation, CSV and draft identiti
+   await page.evaluate(({script,shortlist})=>{const w=window as any;w.showPage('inventory');w.setPlanningData(shortlist);const exports:any={};new Function('exports',script)(exports);exports.installPlanningDrafts(document.querySelector('.medshield-root'))},{script,shortlist})
+   await expect(page.locator('#planInputs tbody tr')).toHaveCount(shortlist.products.length)
+   for(let i=0;i<shortlist.products.length;i++)for(const key of ['demand','stock','reserve','pack','pack_cost','max_packs'])await expect(page.locator(`[data-plan-index="${i}"][data-plan-field="${key}"]`)).toHaveValue('')
+-  for(let i=0;i<scenario.body.items.length;i++)for(const key of ['demand','stock','reserve','pack','pack_cost','max_packs'])await page.locator(`[data-plan-index="${i}"][data-plan-field="${key}"]`).fill(String(scenario.body.items[i][key]))
++  for(let i=0;i<scenario.body.items.length;i++)for(const key of ['demand','stock','reserve','pack','pack_cost','max_packs'] as const)await page.locator(`[data-plan-index="${i}"][data-plan-field="${key}"]`).fill(String(scenario.body.items[i][key]))
+   await page.locator('#planHorizon').selectOption('3');await page.locator('#planBudget').fill(String(scenario.body.budget));await page.locator('#planMinimum').fill('100');await page.locator('#planAcknowledged').check()
+   const request=await page.evaluate(()=>(window as any).getPlanningRequest())
+   expect(request.checksum).toBe(shortlist.source.checksum);expect(request.scope).toEqual(shortlist.scope)
+-  for(let i=0;i<request.items.length;i++)for(const key of ['demand','stock','reserve','pack','pack_cost','max_packs'])expect(Number(request.items[i][key])).toBe(scenario.body.items[i][key])
++  for(let i=0;i<request.items.length;i++)for(const key of ['demand','stock','reserve','pack','pack_cost','max_packs'] as const)expect(Number(request.items[i][key])).toBe(scenario.body.items[i][key])
+   await page.evaluate(result=>(window as any).setPlanningResult(result),scenario.allocation)
+   await expect(page.locator('#kpiPlanServiceLevel')).toContainText('100%')
+   const csvDownload=page.waitForEvent('download');await page.locator('#planExport').click()
+@@ -43,7 +49,7 @@ test('fresh Gold shortlist, synthetic gateway allocation, CSV and draft identiti
+   await page.evaluate(data=>(window as any).setPlanningData(data),shortlist)
+   await page.locator('[data-draft-file]').setInputFiles({name:'same-release.json',mimeType:'application/json',buffer:Buffer.from(draft)})
+   await expect(page.locator('[data-draft-status]')).toContainText('Draft loaded');await expect(page.locator('#planBudget')).toHaveValue('1e3');await expect(page.locator('[data-plan-index="0"][data-plan-field="pack_cost"]')).toHaveValue('.25');await expect(page.locator('#planAcknowledged')).not.toBeChecked();await expect(page.locator('#planExport')).toBeDisabled()
+-  await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:directory+'planning-desktop.png',fullPage:true})
++  await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:info.outputPath('planning-desktop.png'),fullPage:true})
+   await page.setViewportSize({width:490,height:1000});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+-  await page.screenshot({path:directory+'planning-side-panel.png',fullPage:true})
++  await page.screenshot({path:info.outputPath('planning-side-panel.png'),fullPage:true})
+ })
+diff --git a/frontend/e2e/planning-workspace.spec.ts b/frontend/e2e/planning-workspace.spec.ts
+index d467f8f..828c7a7 100644
+--- a/frontend/e2e/planning-workspace.spec.ts
++++ b/frontend/e2e/planning-workspace.spec.ts
+@@ -7,7 +7,7 @@ import { mountDashboardHarness } from './helpers/dashboard-harness'
+ 
+ const shortlist = {
+   source: { checksum: 'synthetic-workspace', file: 'Synthetic fixture', excluded: {} },
+-  scope: { sector: 'Unknown', territory: 'Quezon' },
++  scope: { sector: 'All', territory: 'all' },
+   products: [{ product: 'SYNTHETIC ITEM', revenue: 1000, quantity: 100, observed_months: 12, revenue_share_pct: 100 }],
+   territories: ['Quezon'], period_start: '2025-01', period_end: '2025-12', months_stale: 0,
+   eligible_products: 1, excluded_nonpositive_products: 0, shortlist_share_pct: 100,
+@@ -20,9 +20,9 @@ const stock = {
+   mapping: { sha256: 'a'.repeat(64) },
+ }
+ async function setup(page: Page, available = true) {
+-  await mountDashboardHarness(page, available ? { '/api/sales/prescriptive-policy': stock } : {})
++  await mountDashboardHarness(page, { '/api/sales/planning-shortlist': shortlist, ...(available ? { '/api/sales/prescriptive-policy': stock } : {}) })
+   await page.locator('[data-dashboard-page="inventory"]').click()
+-  await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
++  await expect(page.locator('#planInputs tbody tr')).toHaveCount(1)
+ }
+ 
+ for (const width of [1440, 824, 390]) test(`Planning shows one task with visible limits and fits at ${width}px`, async ({ page }, info) => {
+@@ -223,9 +223,9 @@ test('trade-price stock cost, tiered unit references and surge-to-scenario prese
+     scenarios: [{ category: 'ANTIBACTERIAL', diseases: ['Leptospirosis'], surge_months: [8, 9], months_used: 10, mean_routine_php: 100000, extra_stock_php: { '20': 20000, '40': 40000, '60': 60000 } }],
+     source: { payload_sha256: 'c'.repeat(64), dataset_id: 'synthetic-dataset' },
+   }
+-  await mountDashboardHarness(page, { '/api/sales/prescriptive-policy': enrichedStock, '/api/sales/surge-preparedness': surgeFixture })
++  await mountDashboardHarness(page, { '/api/sales/planning-shortlist': shortlist, '/api/sales/prescriptive-policy': enrichedStock, '/api/sales/surge-preparedness': surgeFixture })
+   await page.locator('[data-dashboard-page="inventory"]').click()
+-  await page.evaluate(data => (window as any).setPlanningData(data), shortlist)
++  await expect(page.locator('#planInputs tbody tr')).toHaveCount(1)
+ 
+   await expect(page.locator('#stockPolicyHero .policy-cost-summary')).toContainText('₱429 at recorded trade price')
+   await page.locator('#stockPolicyFamilyDetails > summary').click()
+diff --git a/frontend/e2e/prescriptive-planning.spec.ts b/frontend/e2e/prescriptive-planning.spec.ts
+index 900f380..0f7ec9e 100644
+--- a/frontend/e2e/prescriptive-planning.spec.ts
++++ b/frontend/e2e/prescriptive-planning.spec.ts
+@@ -2,16 +2,23 @@ import { test, expect } from '@playwright/test'
+ import path from 'node:path'
+ import { execFileSync } from 'node:child_process'
+ import { readFile } from 'node:fs/promises'
++import { pathToFileURL } from 'node:url'
+ import { MEDSHIELD_MARKUP, MEDSHIELD_STYLE } from '../lib/medshieldReference'
+ import { getExecutableDashboardScript } from '../services/api/dashboard-engine'
+ 
+ function fixture() {
+-  const data = JSON.parse(execFileSync('python', ['-c', "import json; from services.tests.test_prescriptive_planning import planning_fixture; from services.analytics_service.prescriptive_planning import solve_plan; s,b=planning_fixture(); print(json.dumps(dict(shortlist=s,body=b,result=solve_plan(b,s))))"], { cwd: path.resolve('..'), encoding: 'utf8' }))
+-  data.result.status = 'scenario_allocation'
+-  return data
++  // Invented inputs, solved by the actual gateway implementation used by the dashboard.
++  const shortlist = {source: {checksum: 'fixture', file: 'controlled fixture', excluded: {}}, scope: {sector: 'Unknown', territory: 'Quezon'},
++    products: ['A', 'B'].map(product => ({product, revenue: 100, quantity: 100, observed_months: 12, revenue_share_pct: 40})),
++    territories: ['Quezon'], period_start: '2025-01', period_end: '2025-12', months_stale: 8, eligible_products: 10, excluded_nonpositive_products: 0, shortlist_share_pct: 80}
++  const body = {scope: shortlist.scope, checksum: 'fixture', acknowledged: true, horizon: 3, budget: 100, minimum_pct: 0,
++    items: [{product: 'A', demand: 10, stock: 0, reserve: 0, pack: 3, pack_cost: 20, max_packs: 4}, {product: 'B', demand: 20, stock: 5, reserve: 2, pack: 5, pack_cost: 30, max_packs: 4}]}
++  const result = JSON.parse(execFileSync(process.execPath, ['--import', pathToFileURL(path.resolve('../backend/node_modules/tsx/dist/loader.mjs')).href, path.resolve('e2e/support/solve-planning.cjs')],
++    {input: JSON.stringify({body, shortlist}), cwd: path.resolve('..'), encoding: 'utf8'}))
++  return {shortlist, body, result}
+ }
+ 
+-test('planning inputs, real solver allocation, chart and exported assumptions agree', async ({ page }) => {
++test('planning inputs, real solver allocation, chart and exported assumptions agree', async ({ page }, info) => {
+   await page.route('http://medshield.test/**', r => r.fulfill({ contentType: 'text/html', body: '<html><body></body></html>' }))
+   await page.goto('http://medshield.test/')
+   await page.setContent(`<style>${MEDSHIELD_STYLE}</style>${MEDSHIELD_MARKUP}`)
+@@ -32,7 +39,7 @@ test('planning inputs, real solver allocation, chart and exported assumptions ag
+   await expect(page.locator('#kpiPlanExpiryRate')).toHaveText('Unavailable')
+   await expect(page.locator('#planCalculatedResults')).not.toBeVisible()
+ 
+-  for (let i = 0; i < 2; i++) for (const key of ['demand', 'stock', 'reserve', 'pack', 'pack_cost', 'max_packs']) await page.locator(`[data-plan-index="${i}"][data-plan-field="${key}"]`).fill(String(data.body.items[i][key]))
++  for (let i = 0; i < 2; i++) for (const key of ['demand', 'stock', 'reserve', 'pack', 'pack_cost', 'max_packs'] as const) await page.locator(`[data-plan-index="${i}"][data-plan-field="${key}"]`).fill(String(data.body.items[i][key]))
+   await page.locator('#planBudget').fill('100')
+   await page.locator('#planAcknowledged').check()
+   const request = await page.evaluate(() => (window as any).getPlanningRequest())
+@@ -56,7 +63,7 @@ test('planning inputs, real solver allocation, chart and exported assumptions ag
+   expect(csv).toContain('units_per_pack')
+ 
+   await page.evaluate(() => window.scrollTo(0, 0))
+-  await page.screenshot({ path: 'test-results/section-7-planning.png', fullPage: true })
++  await page.screenshot({ path: info.outputPath('section-7-planning.png'), fullPage: true })
+ 
+   await page.locator('#planBudget').fill('50')
+   await expect(page.locator('#planExport')).toBeDisabled()
+diff --git a/frontend/services/api/dashboard-enhancement-listeners.ts b/frontend/services/api/dashboard-enhancement-listeners.ts
+index c0e75b7..2bdbbda 100644
+--- a/frontend/services/api/dashboard-enhancement-listeners.ts
++++ b/frontend/services/api/dashboard-enhancement-listeners.ts
+@@ -28,7 +28,7 @@ const DASHBOARD_PAGE_META = {
+   products: ['Product Sales', 'Compare product sales and check their records'],
+   territory: ['Area Prioritization', 'Geographic performance, concentration, and evidence quality'],
+   forecast: ['Forecast Modeling', 'Actual sales, baseline forecasts and historical validation'],
+-  inventory: ['Prescriptive Planning', 'Priority products, constrained allocation and scenario review'],
++  inventory: ['Inventory Planning', 'Review stock estimates and compare entered scenarios'],
+   data: ['Databricks Source', 'Live Gold provenance and ingestion policy'],
+   'sales-data': ['View Sales Data', 'Browse transactions and filtered sales totals'],
+   'weather-validation': [
+diff --git a/frontend/services/api/planning-summary-panel.ts b/frontend/services/api/planning-summary-panel.ts
+index a3b4a9b..e22baa4 100644
+--- a/frontend/services/api/planning-summary-panel.ts
++++ b/frontend/services/api/planning-summary-panel.ts
+@@ -64,7 +64,7 @@ export function installPlanningSummaryPanel(root: HTMLElement) {
+     </div>
+     <h2 class="chart-title">What would make this better</h2>
+     <div class="ps-grid">${card('psData', '7. The one thing to ask the client for', 'What information would improve planning the most?')}</div>`
+-  const anchor = page.querySelector('.planning-task-tabs') ?? page.querySelector('#stockPolicy')
++  const anchor = page.querySelector('#stockPolicy') ?? page.querySelector('.planning-task-tabs')
+   if (anchor) anchor.before(panel); else page.prepend(panel)
+ 
+   const body = (id: string) => panel.querySelector<HTMLElement>(`#${id} [data-body]`)!
+diff --git a/frontend/services/api/planning-workspace.ts b/frontend/services/api/planning-workspace.ts
+index bd6e5d6..1b95c16 100644
+--- a/frontend/services/api/planning-workspace.ts
++++ b/frontend/services/api/planning-workspace.ts
+@@ -1,3 +1,5 @@
++import {installPlanningGuidance} from './planning-guidance'
++
+ const installations = new WeakMap<HTMLElement, () => void>()
+ 
+ /** Keep source-derived stock estimates separate from user-entered scenarios. */
+@@ -8,6 +10,8 @@ export function installPlanningWorkspace(root: HTMLElement) {
+   const scenario = page?.querySelector<HTMLElement>('[data-planning]')
+   if (!page || !stock || !scenario) return () => {}
+   let disposed = false
++  const previousTask = page.dataset.planningTask
++  const disposeGuidance = installPlanningGuidance(page, scenario, stock)
+ 
+   const panels = [stock, scenario]
+   const previous = panels.map(panel => ({ id: panel.id, role: panel.getAttribute('role'), label: panel.getAttribute('aria-labelledby'), hidden: panel.hidden }))
+@@ -30,6 +34,7 @@ export function installPlanningWorkspace(root: HTMLElement) {
+   })
+   stock.before(tabs)
+   const select = (index: number, focus = false) => {
++    page.dataset.planningTask = index === 0 ? 'stock' : 'scenario'
+     panels.forEach((panel, i) => { panel.hidden = i !== index })
+     buttons.forEach((button, i) => {
+       button.setAttribute('aria-selected', String(i === index))
+@@ -81,6 +86,9 @@ export function installPlanningWorkspace(root: HTMLElement) {
+   const dispose = () => {
+     if (disposed) return
+     disposed = true
++    disposeGuidance()
++    if (previousTask === undefined) delete page.dataset.planningTask
++    else page.dataset.planningTask = previousTask
+     observer.disconnect()
+     scenario.removeEventListener('input', refresh)
+     scenario.removeEventListener('change', refresh)
+diff --git a/frontend/services/api/prescriptive-planning-runtime.ts b/frontend/services/api/prescriptive-planning-runtime.ts
+index 082b364..5bda39e 100644
+--- a/frontend/services/api/prescriptive-planning-runtime.ts
++++ b/frontend/services/api/prescriptive-planning-runtime.ts
+@@ -29,7 +29,7 @@ export const PLANNING_MARKUP = String.raw`
+     <div>
+       <h2 class="chart-title" style="display:flex;align-items:center;gap:8px;margin:0;">
+         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+-        Purchase allocation scenario
++        Compare a stock scenario
+       </h2>
+       <div class="chart-subtitle">Enter demand, stock, packaging and supplier costs.</div>
+     </div>
+@@ -66,7 +66,7 @@ export const PLANNING_MARKUP = String.raw`
+   </div>
+ 
+   <div class="plan-controls">
+-    <label>Buyer Cluster
++    <label>Buyer group
+       <select id="planSector" onchange="changePlanningScope()">
+         <option>All</option>
+         <option>Unknown</option>
+@@ -75,13 +75,13 @@ export const PLANNING_MARKUP = String.raw`
+         <option>Internal</option>
+       </select>
+     </label>
+-    <label>Territory Scope
++    <label>Area
+       <select id="planTerritory" onchange="changePlanningScope()">
+         <option>Quezon</option>
+         <option value="all" selected>All within selected cluster</option>
+       </select>
+     </label>
+-    <label>Planning Horizon
++    <label>Months to cover
+       <select id="planHorizon" onchange="document.getElementById('planAcknowledged').checked=false;invalidatePlan()">
+         <option value="1">1 month</option>
+         <option value="3" selected>3 months</option>
+@@ -89,13 +89,13 @@ export const PLANNING_MARKUP = String.raw`
+         <option value="12">12 months</option>
+       </select>
+     </label>
+-    <label>Purchase Budget Cap (₱)
++    <label>Spending limit (₱)
+       <input id="planBudget" type="number" min="0" step="1000" value="20000000" oninput="invalidatePlan(true)">
+     </label>
+-    <label>Minimum Fulfillment Target (%)
++    <label>Minimum demand covered (%)
+       <input id="planMinimum" type="number" min="0" max="100" value="0" placeholder="0" oninput="invalidatePlan(true)">
+     </label>
+-    <label>Allocation method<select id="planAllocationMethod" onchange="invalidatePlan(true)"><option value="balanced">Balance fulfillment (greedy)</option><option value="weighted">Weighted priority (integer packs)</option></select></label>
++    <label>Share the budget by<select id="planAllocationMethod" onchange="invalidatePlan(true)"><option value="balanced">Balance product coverage</option><option value="weighted">Use entered priority scores</option></select></label>
+   </div>
+   <details><summary>Optional shared purchase capacity</summary><p>Limit newly purchased units across products with the same entered unit. Leave the cap blank to apply no shared limit; zero permits no purchases. Enter a matching unit label for every product below. This is a scenario assumption, not verified storage capacity; existing stock is excluded.</p><div class="plan-controls"><label>Shared purchase cap (units)<input id="planPurchaseCapacity" type="number" min="0" max="1000000000" step="1" oninput="invalidatePlan(true)"></label><label>Common unit label<input id="planCapacityUnit" type="text" maxlength="80" placeholder="e.g. ampoules" oninput="invalidatePlan(true)"></label></div></details>
+   <details id="planWeights"><summary>Weights for weighted allocation</summary><p>Enter integer weights adding to 100. Higher normalized product scores mean higher priority. These are scenario assumptions; outbreak scores are not official alerts. A zero-weight criterion may stay blank in the product scores. Weights are unused in balanced mode.</p><div class="plan-controls"><label>Revenue contribution weight (%)<input id="planRevenueWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Demand growth weight (%)<input id="planGrowthWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label><label>Outbreak risk weight (%)<input id="planOutbreakWeight" type="number" min="0" max="100" step="1" oninput="invalidatePlan(true)"></label></div></details>
+@@ -374,12 +374,12 @@ function setPlanningData(data, error) {
+   el('planScope').textContent = data.scope.sector + ' · ' + data.scope.territory + ' · historical net sales in ₱ · ' + (data.period_start || 'Unavailable') + ' to ' + (data.period_end || 'Unavailable') + '. Scenario inputs are separate from the observed source values.';
+ 
+   const fields = [
+-    ['demand', 'Horizon Demand (Units)'],
++    ['demand', 'Demand for selected months (units)'],
+     ['stock', 'Usable Stock (Units)'],
+-    ['reserve', 'Safety Reserve (Units)'],
++    ['reserve', 'Stock to keep in reserve (units)'],
+     ['pack', 'Units Per Pack'],
+     ['pack_cost', 'Cost Per Pack (₱)'],
+-    ['max_packs', 'Supplier Max Limit (Packs)']
++    ['max_packs', 'Supplier limit (packs)']
+   ];
+ 
+   const policyFields=[['annual_demand','Annual demand (product units)'],['order_cost','Cost per order (₱)'],['holding_cost','Holding cost per unit per year (₱)'],['lead_days','Lead time (calendar days)'],['on_order','Inbound due within lead time (units)'],['backorders','Backordered units'],['shelf_life_days','Optional usable shelf life after receipt (days)']];

@@ -1,0 +1,79 @@
+{
+  "checked_revision": "d1bb3dc3f65535ef19d89be0007ce552a3bce598",
+  "previous_revision": "d1bb3dc^",
+  "previous_default_filter_all": true,
+  "previous_failed_filter_present": true,
+  "current_default_filter_focus": true,
+  "archived_count": 11,
+  "all_archived_present_in_retained_review": true,
+  "current_register_counts": {
+    "benchmark": 7,
+    "failed": 14,
+    "kept": 18,
+    "waiting": 5
+  },
+  "retained_review_method_count": 36,
+  "archived_methods": [
+    {
+      "id": "day15",
+      "name": "Day-15 mid-month estimate",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "signals",
+      "name": "DII and RSI as forecast inputs",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "category_link",
+      "name": "Disease link by therapeutic category",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "weather_ranges",
+      "name": "Weather-regime forecast ranges (W1)",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "typhoon_disruption",
+      "name": "Typhoon delivery-disruption flag (W2)",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "segment_chance",
+      "name": "Large-order chance by segment, budget cycle (P1)",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "product_survival",
+      "name": "New-product survival model (P3)",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "readiness_reserve",
+      "name": "Large-order readiness reserve (P90, 12 months)",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "calendar_timing",
+      "name": "Calendar timing of large orders",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "demand_profile",
+      "name": "Demand profile as a planning guide",
+      "status": "failed_historical_test"
+    },
+    {
+      "id": "volatility_ranges",
+      "name": "Volatility-scaled ranges (PD3)",
+      "status": "failed_historical_test"
+    }
+  ],
+  "source_hashes": {
+    "frontend\\services\\api\\model-register-panel.ts": "d01fe27d3b3a983bcef3e85afc8a683881b40ff9804afb23c45eeca582201bbe",
+    "frontend\\services\\api\\research-outcomes-panel.ts": "1c041fb0bf62f8926a19fdfaeb6d016126ac267f972c3735e75b935f4d2510f0",
+    "backend\\src\\modelRegister.ts": "f5225b40f3545b3a8d756cfa4a73537aa551c78aa7649a1b8acfac73a0be75b2",
+    "outputs\\all_models_20261118\\payload.json": "da1f3ab0ab0190bdda0176a6b397e30a03e83728a69186dabe3c0de29525472d"
+  }
+}

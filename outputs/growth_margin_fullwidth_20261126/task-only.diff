@@ -1,0 +1,562 @@
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\docs__CURRENT_STATE.md.before" "b/D:\\Medshield_Main\\docs\\CURRENT_STATE.md"
+index 1ce161a..1e7c4d1 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\docs__CURRENT_STATE.md.before"
++++ "b/D:\\Medshield_Main\\docs\\CURRENT_STATE.md"
+@@ -1,5 +1,11 @@
+ # MedShield Current State
+ 
++## Growth & margin full-width redesign — 26 November 2026
++
++The approved plain-language mockup is implemented locally, with the user's full-width chart adjustment. Growth & margin now starts with the latest matched sales period, Net sales, Sales growth and a separately scoped Gross margin card. The margin example explains pesos remaining per ₱100 of sales before operating expenses, using the existing eligible cost basis. The sales-change bar chart and gross-margin line chart each occupy a separate full-width section in Yearly and Monthly views. Visible interval controls update the existing filters; Monthly offers explicit Last 12 months and All history choices without silently truncating the selected range. Margin changes, sales/order contributions and definitions/source notes start collapsed; existing exact-value tables and exports remain available.
++
++All 46 distinct scoped synthetic Chromium cases have passing results across the combined run and focused fixes, including 1440/824/390/320px layouts, interval/range controls, keyboard/export/navigation, unequal matched-month and margin populations, negative/zero/missing inputs, source unavailability and the supporting margin chart. Types, focused lint, generated-script binding and production build pass. Two first-attempt failures (a non-atomic layout measurement and a retired detail-summary selector) are retained with their corrections. Self-review includes desktop and phone previews. These fixture checks do not establish fresh signed-in Gold or client acceptance; no hosted publication/deployment is claimed. [Source identity, commands, previews and limitations](../outputs/growth_margin_fullwidth_20261126/README.md). This supersedes the wide-screen side-by-side Growth chart layout described in the 25 November presentation entry below.
++
+ ## Approved Sales trend redesign — 26 November 2026
+ 
+ The approved [Sales trend mockup](../outputs/sales_trend_mockup_20261126/sales-trend-yearly-mockup.png) is now implemented locally using the existing analytical inputs. Yearly/Monthly controls sit beside Net sales/Gross profit and update the existing interval filter. Chart titles name the selected measure. KPI amounts use compact notation with exact values in their title, and all three cards identify the selected date range; eligible-margin coverage remains visible. A compact, explicitly net-sales comparison below the chart shows the existing matched-period peso change, rate, actual matching month range/count and Growth & margin navigation. Nonpositive comparison baselines keep the rate unavailable.
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\docs__TESTING.md.before" "b/D:\\Medshield_Main\\docs\\TESTING.md"
+index 6876d8a..8cb34b4 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\docs__TESTING.md.before"
++++ "b/D:\\Medshield_Main\\docs\\TESTING.md"
+@@ -1,5 +1,9 @@
+ # Database migration regressions — 16 October 2026
+ 
++## Growth & margin full-width redesign — 26 November 2026
++
++From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/growth-simple-workspace.spec.ts e2e/sales-growth-layout.spec.ts e2e/growth-presentation.spec.ts e2e/sales-monthly-trend.spec.ts e2e/sales-trend-redesign.spec.ts e2e/sales-analysis-readability.spec.ts e2e/margin-drivers.spec.ts e2e/overview-monthly.spec.ts --workers=2`. All 46 distinct cases have passing results across scoped runs/focused fixes. The seven new cases cover stacked full-width bar/line sections at 1440/824/390/320px, visible Yearly/Monthly controls, explicit 12-month/all-history selection, matched-sales versus eligible-margin scope, missing costs, signed returns, nonpositive growth baselines, empty/source-failure clearing and restoration on leaving Growth. Existing supporting chart, exact tables, keyboard exports, Overview and Sales trend parity remain checked. Initial failures are retained: chart bounds now use one atomic measurement without relaxing spacing; the margin-driver test uses the existing detail ID after the summary's earlier rename to Details. Types, focused lint, script binding and production build pass. The live descriptive test's heading selector is updated but its signed-in warehouse flow was not run. [Commands, independent numerical controls and evidence](../outputs/growth_margin_fullwidth_20261126/README.md).
++
+ ## Approved Sales trend redesign — 26 November 2026
+ 
+ From `frontend/`, run `node node_modules/@playwright/test/cli.js test e2e/sales-trend-redesign.spec.ts e2e/sales-monthly-trend.spec.ts e2e/overview-monthly.spec.ts e2e/sales-analysis-readability.spec.ts e2e/sales-growth-layout.spec.ts --workers=2`. The 34 distinct cases have passing results. The six new cases verify visible interval controls linked to the existing filter, metric-specific titles, compact KPI values with exact titles, visible date contexts, moved comparison/disclosures, matched-month amounts/rates, zero baseline, empty source, custom dates, keyboard state, Growth exports/navigation and 1440/824/390/320px layouts. The final label-visibility CSS was rechecked by the affected readability/interaction cases; six final cases pass after replacing a two-frame geometry assertion with an atomic measurement. Existing parity, margin eligibility, negative/zero/missing data, daily detail, focus and Overview cases remain covered. Types, focused lint, executable-script binding and the final production build pass. All gateway amounts in these browser tests are synthetic. [Exact commands, source identities, previews and retained attempts](../outputs/sales_trend_redesign_20261126/README.md).
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__app__overrides.css.before" "b/D:\\Medshield_Main\\frontend\\app\\overrides.css"
+index d48ecc4..286d4cd 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__app__overrides.css.before"
++++ "b/D:\\Medshield_Main\\frontend\\app\\overrides.css"
+@@ -3527,6 +3527,51 @@ body.nav-collapsed .nav-evidence-label {
+ }
+ #salesGrowthExports:empty { display: none; }
+ 
++/* Growth & margin: comparable sales first, cost-supported margin separately scoped. */
++.content[data-sales-growth="active"] #page-revenue > .kpi-grid { display: none !important; }
++.content[data-sales-growth="active"] #page-revenue [data-sales-output-panel="growth"] .sales-feature-pair,
++.content[data-sales-growth="active"] #page-revenue [data-sales-output-panel="growth"] .chart-grid-2 { grid-template-columns: minmax(0, 1fr); }
++.content[data-sales-growth="active"] [data-sales-output-panel="growth"] .sales-feature-insight { display: none; }
++.content[data-sales-growth="active"] :is(#salesGrowthFinding, #salesMarginFinding) { display: none; }
++.content[data-sales-growth="active"] [data-sales-growth-chart] .chart-wrap,
++.content[data-sales-growth="active"] #salesMarginDetails .chart-wrap { height: 330px !important; }
++#salesGrowthOverview { display: grid; gap: 18px; color: #0f2a44; }
++.growth-overview-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
++#salesGrowthOverview h2 { margin: 0 0 5px; font-size: 20px; font-weight: 700; }
++#salesGrowthOverview p { margin: 0; line-height: 1.5; font-size: 13px; }
++#growthComparisonScope { color: #435b73; }
++.growth-view { display: flex; align-items: center; gap: 10px; font-size: 13px; }
++.growth-view .ovm-seg { display: flex; }
++.growth-view button { min-width: 78px; }
++.growth-month-range { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: #435b73; }
++.growth-month-range[hidden] { display: none !important; }
++.growth-month-range > div { display: flex; flex-wrap: wrap; gap: 6px; }
++.growth-month-range button { min-height: 36px; padding: 7px 12px; border: 1px solid #bdccdd; background: #fff; border-radius: 6px; color: #18436c; font: inherit; cursor: pointer; }
++.growth-month-range button[aria-pressed="true"] { background: #e5eef8; border-color: #4977a6; font-weight: 600; }
++.growth-summary-kpis { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 16px; }
++.growth-summary-kpi { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid #c8d6e5; border-radius: 10px; background: #fff; }
++#salesGrowthOverview .growth-summary-kpi h3 { margin: 0; font-size: 14px; font-weight: 600; }
++.growth-summary-kpi strong { font-size: clamp(25px, 2.5vw, 32px); line-height: 1.2; font-weight: 750; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
++#salesGrowthOverview .growth-summary-kpi p { font-size: 12px; color: #435b73; }
++.growth-summary-kpi small { color: #586c82; font-size: 11px; line-height: 1.5; }
++#growthChangeCard[data-direction="positive"] #growthRateValue { color: #17754f; }
++#growthChangeCard[data-direction="negative"] #growthRateValue { color: #b4462f; }
++#salesGrowthOverview #growthMarginPlain { color: #0f2a44; font-weight: 600; }
++.content[data-sales-growth="active"] #page-revenue .growth-more { min-width: 0; padding: 0; border: 1px solid #c8d6e5; border-radius: 9px; background: #fff; }
++.content[data-sales-growth="active"] #page-revenue .growth-more > summary { padding: 18px 20px; color: #0f2a44; cursor: pointer; font-size: 14px; }
++.content[data-sales-growth="active"] #page-revenue .growth-more > :not(summary) { margin: 0 !important; padding: 4px 20px 20px !important; border: 0; box-shadow: none; }
++.content[data-sales-growth="active"] #page-revenue .growth-more > #salesSupportingEvidence { display: block; }
++.content[data-sales-growth="active"] #page-revenue #salesSupportingEvidence > details { padding-block: 8px !important; }
++#salesGrowthOverview button:focus-visible, .growth-more > summary:focus-visible { outline: 3px solid #f4be47; outline-offset: 3px; }
++@media (max-width: 760px) {
++  .growth-overview-head { align-items: flex-start; flex-wrap: wrap; }
++  .growth-summary-kpis { grid-template-columns: minmax(0, 1fr); gap: 12px; }
++  .growth-summary-kpi { padding: 16px; }
++  .growth-summary-kpi strong { font-size: 28px; }
++  .content[data-sales-growth="active"] [data-sales-growth-chart] .chart-wrap,
++  .content[data-sales-growth="active"] #salesMarginDetails .chart-wrap { height: 290px !important; }
++}
++
+ #page-revenue .sales-output-nav {
+   display: grid;
+   grid-template-columns: repeat(6, minmax(0, 1fr));
+@@ -3686,15 +3731,12 @@ body.nav-collapsed .nav-evidence-label {
+ #page-revenue :is(.table-responsive-wrap, .so1-scroll, .history-table-wrap) { max-width: 100%; overflow-x: auto; }
+ #page-revenue :is(input, select, button) { font-family: inherit; }
+ #page-revenue :is(.diagnostic-controls, .so1-controls, .history-controls) { gap: 12px; }
+-/* Complementary charts share a row only when both retain enough label space. */
++/* Primary Growth charts each keep the full available width. */
+ @media (min-width: 1250px) {
+-  #page-revenue [data-sales-output-panel="growth"]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
++  #page-revenue [data-sales-output-panel="growth"]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+   #page-revenue [data-sales-output-panel="growth"] > * { grid-column: 1 / -1; }
+-  #page-revenue [data-sales-output-panel="growth"] > :is([data-sales-growth-chart], .chart-grid-2) { grid-column: auto; }
+   #page-revenue [data-sales-output-panel="growth"] > .chart-grid-2 { grid-template-columns: minmax(0, 1fr); }
+   #page-revenue :is([data-sales-growth-chart], #salesMarginDetails) { display: flex; flex-direction: column; }
+-  #page-revenue :is([data-sales-growth-chart], #salesMarginDetails) > .chart-header { min-height: 64px; }
+-  #page-revenue :is([data-sales-growth-chart], #salesMarginDetails) > .analytical-finding { min-height: 44px; }
+   #page-revenue :is([data-sales-growth-chart], #salesMarginDetails) > .sales-card-details { margin-top: auto; padding-top: 8px; }
+ }
+ @media (max-width: 600px) {
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__descriptive-live.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\descriptive-live.spec.ts"
+index 1b3cdac..db8b384 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__descriptive-live.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\descriptive-live.spec.ts"
+@@ -42,7 +42,7 @@ test('live descriptive views use Databricks candidate sales and no demonstration
+ 
+   await page.getByRole('tab', { name: 'Growth & margin', exact: true }).click()
+   await expect(page.locator('#marginChart')).toBeVisible()
+-  await expect(page.locator('#marginChart').locator('xpath=ancestor::div[contains(@class,"chart-card")]')).toContainText('Yearly Gross Margin')
++  await expect(page.locator('#salesMarginDetails .chart-title')).toHaveText('What is left after product costs?')
+   const margin = await page.evaluate(()=>(window as any).Chart.getChart(document.getElementById('marginChart')).data)
+   expect(margin.labels).toHaveLength(10)
+   await expect(page.getByRole('tab', { name: 'Quantities', exact: true })).toHaveCount(0)
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__growth-presentation.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\growth-presentation.spec.ts"
+index 1617712..6ecc918 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__growth-presentation.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\growth-presentation.spec.ts"
+@@ -48,15 +48,13 @@ for(const width of [1440,390]) {
+     await expect(page.locator('#salesMarginDetails .chart-card')).toHaveCount(0)
+     const box=await page.locator('[data-sales-output-panel="growth"]').boundingBox()
+     expect(box!.x+box!.width).toBeLessThanOrEqual(width+1)
+-    const growthBox=await page.locator('[data-sales-growth-chart]').boundingBox()
+-    const marginBox=await page.locator('#salesMarginDetails').boundingBox()
+-    if (width >= 1250) {
+-      expect(Math.abs(growthBox!.y - marginBox!.y)).toBeLessThanOrEqual(1)
+-      expect(marginBox!.x - growthBox!.x - growthBox!.width).toBeGreaterThanOrEqual(15)
+-    } else {
+-      expect(growthBox!.y).toBeLessThan(marginBox!.y)
+-      expect(marginBox!.y-growthBox!.y-growthBox!.height).toBeGreaterThanOrEqual(15)
+-    }
++    const [growthBox, marginBox] = await page.evaluate(() => ['[data-sales-growth-chart]', '#salesMarginDetails'].map(selector => {
++      const rect = document.querySelector(selector)!.getBoundingClientRect()
++      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height }
++    }))
++    expect(growthBox!.y).toBeLessThan(marginBox!.y)
++    expect(marginBox!.y-growthBox!.y-growthBox!.height).toBeGreaterThanOrEqual(15)
++    expect(Math.abs(growthBox!.width - marginBox!.width)).toBeLessThanOrEqual(1)
+     await expect(page.locator('#salesGrowthSummary')).not.toBeVisible()
+     await page.locator('[data-sales-output-panel="growth"]').screenshot({path:testInfo.outputPath(`growth-${width}.png`),style:'.topbar{visibility:hidden!important;}'})
+     expect(await page.evaluate(()=>(window as any).Chart.getChart('growthChart').data.datasets[0].data.slice(0,5))).toEqual([null,300,200,-300,150])
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__margin-drivers.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\margin-drivers.spec.ts"
+index 7b79df2..ab5cc47 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__margin-drivers.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\margin-drivers.spec.ts"
+@@ -26,6 +26,8 @@ async function openRevenue(page: Page) {
+ async function openGrowth(page: Page) {
+   await expect(page.locator('#mdMarginDrivers')).toBeHidden()
+   await page.getByRole('tab', { name: 'Growth & margin', exact: true }).click()
++  await expect(page.locator('#growthMarginMore')).not.toHaveAttribute('open')
++  await page.locator('#growthMarginMore > summary').press('Enter')
+   await expect(page.locator('#mdMarginDrivers')).toBeVisible()
+ }
+ 
+@@ -53,13 +55,13 @@ test('Sales Diagnostics explains margin change by buyer and product type', async
+     partial: true,
+   })
+   await expect(page.locator('#mdSegments')).toBeHidden()  // tables sit in the closed Details disclosure
+-  await page.getByText('View detail tables', { exact: true }).press('Enter')
++  await page.locator('#mdMarginDriversDetails > summary').press('Enter')
+   await expect(page.locator('#mdSegments tbody tr')).toHaveCount(3)
+   await expect(page.locator('#mdSegments tbody tr').last()).toContainText('−15.0 pts')
+   await page.locator('#mdDim').selectOption('by_category')
+   await expect(page.locator('#mdSegments tbody tr').first()).toContainText('Medical supply')
+   await expect(page.locator('#mdStatus')).toHaveText('Itemized sales with usable recorded costs · 2024–2025 (2025: 9 months)')
+-  await page.getByText('View detail tables', { exact: true }).press('Enter')
++  await page.locator('#mdMarginDriversDetails > summary').press('Enter')
+   await page.setViewportSize({ width: 390, height: 844 })
+   await expect.poll(() => page.locator('#mdChart').evaluate(canvas => {
+     const chart = (window as any).Chart.getChart(canvas)
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__sales-growth-layout.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\sales-growth-layout.spec.ts"
+index ed2f562..d34b2c3 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__sales-growth-layout.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\sales-growth-layout.spec.ts"
+@@ -12,25 +12,23 @@ async function openGrowth(page: Page, width: number) {
+ const chartInfo = (page: Page, id: string) => page.evaluate(chartId => {
+   const chart = (window as any).Chart.getChart(document.getElementById(chartId))
+   const axis = chartId === 'growthChart' ? 'growth' : 'y'
+-  return { width: chart.width, labels: chart.data.labels, data: chart.data.datasets[0].data, colors: chart.data.datasets[0].backgroundColor,
++  return { type: chart.config.type, width: chart.width, labels: chart.data.labels, data: chart.data.datasets[0].data, colors: chart.data.datasets[0].backgroundColor,
+     xTitle: chart.options.scales.x.title.text, yTitle: chart.options.scales[axis].title.text, border: chart.options.scales[axis].border.display,
+     legend: chart.options.plugins.legend.display ? chart.options.plugins.legend.labels.generateLabels(chart).map((item: any) => item.text) : [],
+     shown: chart.scales.x.ticks.map((tick: any) => tick.label).filter(Boolean),
+     partial: chart.config.plugins.some((plugin: any) => plugin.id === 'salesPartialYear') }
+ }, id)
+ 
+-test('Growth shows the header, all three charts and both breakdowns on entry in the required order', async ({ page }) => {
++test('Growth shows comparable KPIs and two full-width charts before optional breakdowns', async ({ page }) => {
+   await openGrowth(page, 1440)
+   await expect(page.locator('#salesGrowthScope')).not.toContainText('ontracts')
+   await expect(page.locator('#salesGrowthApproval')).toHaveText('Approval pending')
+   await expect(page.locator('#filterBar')).toBeHidden()
+-  await expect(page.locator('#salesGrossMargin').locator('..')).toContainText('Selected period')
+-  for (const id of ['#salesMarginDetails', '#mdMarginDrivers', '#salesGrowthBreakdowns']) {
+-    await expect(page.locator(id)).toBeVisible()
+-    await expect(page.locator(id)).not.toHaveJSProperty('tagName', 'DETAILS')
+-  }
+-  for (const id of ['#growthChart', '#marginChart', '#dxDiagnostics', '#dpStructure']) await expect(page.locator(id)).toBeVisible()
+-  const order = await page.evaluate(() => ['[data-sales-growth-chart]', '#salesMarginDetails', '#mdMarginDrivers', '#salesGrowthBreakdowns', '#salesSupportingEvidence']
++  await expect(page.locator('#page-revenue > .kpi-grid')).toBeHidden()
++  await expect(page.locator('#salesGrowthOverview')).toBeVisible()
++  for (const id of ['#mdMarginDrivers', '#salesGrowthBreakdowns', '#salesSupportingEvidence']) await expect(page.locator(id)).toBeHidden()
++  for (const id of ['#growthChart', '#marginChart']) await expect(page.locator(id)).toBeVisible()
++  const order = await page.evaluate(() => ['#salesGrowthOverview', '[data-sales-growth-chart]', '#salesMarginDetails', '#growthMarginMore', '#growthOrdersMore', '#growthEvidenceMore']
+     .map(sel => document.querySelector(sel)!.getBoundingClientRect().top))
+   expect([...order].sort((a, b) => a - b)).toEqual(order)
+   await expect(page.locator('#salesMarginSnapshot')).toHaveText(/^[\d.]+% · 2026 YTD · through Sep$/)
+@@ -42,7 +40,7 @@ test('Growth shows the header, all three charts and both breakdowns on entry in
+ test('chart colours, legends, axis titles, blank comparisons and the YTD label', async ({ page }) => {
+   await openGrowth(page, 1440)
+   const growth = await chartInfo(page, 'growthChart')
+-  expect(growth.legend).toEqual(['Increase', 'Decrease'])
++  expect(growth.legend).toEqual(['Higher sales', 'Lower sales'])
+   expect(growth.xTitle).toBe('Year'); expect(growth.yTitle).toBe('Net sales change (₱)'); expect(growth.border).toBe(true)
+   expect(growth.data[0]).toBeNull()
+   expect(growth.colors.every((colour: string, i: number) => colour === (growth.data[i] < 0 ? '#B4462F' : '#2F6DB5'))).toBe(true)
+@@ -50,6 +48,7 @@ test('chart colours, legends, axis titles, blank comparisons and the YTD label',
+   // Wide charts retain annual labels; smaller charts use the five-label limit.
+   expect(growth.shown.length).toBeLessThanOrEqual(growth.width < 600 ? 5 : 12)
+   const margin = await chartInfo(page, 'marginChart')
++  expect(growth.type).toBe('bar'); expect(margin.type).toBe('line')
+   expect(margin.yTitle).toBe('Gross margin (%)'); expect(margin.xTitle).toBe('Year')
+   expect(margin.colors).toBe('#3B6EA8')
+ })
+@@ -73,8 +72,10 @@ test('Filters, Exports, Export CSV and detail tables work by keyboard; leaving G
+   await page.locator('[data-sales-growth-chart] > .sales-card-details > summary').press('Enter')
+   await page.locator('#salesGrowthDetails > summary').press('Enter')
+   await expect(page.locator('#salesGrowthTable')).toBeVisible()
++  await page.locator('#growthEvidenceMore > summary').press('Enter')
+   await page.getByText('Metric definitions', { exact: true }).press('Enter')
+   await expect(page.locator('[data-metric-definitions]')).toHaveJSProperty('open', true)
++  await page.locator('#growthOrdersMore > summary').press('Enter')
+   const tables = page.locator('#dxDiagnosticsDetails > summary')
+   await tables.focus(); await page.keyboard.press('Enter')
+   await expect(page.locator('#dxDiagnosticsDetails')).toHaveJSProperty('open', true)
+@@ -91,6 +92,7 @@ test('Filters, Exports, Export CSV and detail tables work by keyboard; leaving G
+ 
+ test('phone layout stacks breakdowns, keeps axis labels apart and has no page overflow', async ({ page }) => {
+   await openGrowth(page, 390)
++  await page.locator('#growthOrdersMore > summary').press('Enter')
+   const [a, b] = await Promise.all([page.locator('#dxDiagnostics').boundingBox(), page.locator('#dpStructure').boundingBox()])
+   expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1)
+   const growth = await chartInfo(page, 'growthChart')
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__sales-monthly-trend.spec.ts.before" "b/D:\\Medshield_Main\\frontend\\e2e\\sales-monthly-trend.spec.ts"
+index 452c20b..d93a667 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__e2e__sales-monthly-trend.spec.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\e2e\\sales-monthly-trend.spec.ts"
+@@ -192,12 +192,12 @@ test('yearly sales amounts and Growth margins preserve their scopes and independ
+   expect(data.y).toBe('Gross margin (%)')
+   expect(data.datasets[0].data).toEqual([40 / 120 * 100, null, null, null])
+   const marginCard = page.locator('#salesMarginDetails')
+-  await expect(marginCard.locator('.chart-title')).toHaveText('Yearly Gross Margin %')
++  await expect(marginCard.locator('.chart-title')).toHaveText('What is left after product costs?')
+   await expect(marginCard.locator('.chart-subtitle').first()).toContainText('All selected recorded months')
+   await page.evaluate(() => (window as any).setDescriptiveComparisonMode('yoy'))
+   expect((await chart(page, 'marginChart')).datasets[0].data).toEqual(data.datasets[0].data)
+   await page.evaluate(() => (window as any).setDescriptiveGranularity('monthly'))
+-  await expect(marginCard.locator('.chart-title')).toHaveText('Monthly Gross Margin %')
++  await expect(marginCard.locator('.chart-title')).toHaveText('What is left after product costs?')
+   await expect(marginCard.locator('.chart-subtitle').first()).toContainText('All selected recorded months')
+   expect((await chart(page, 'marginChart')).datasets[0].data[0]).toBe(50)
+ })
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__services__api__current-year-runtime.ts.before" "b/D:\\Medshield_Main\\frontend\\services\\api\\current-year-runtime.ts"
+index 1bc25f5..eb849a1 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__services__api__current-year-runtime.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\services\\api\\current-year-runtime.ts"
+@@ -59,18 +59,19 @@ function diagnosticMarginRows() {
+   const totals = new Map();
+   getDescriptiveMonthlyRows().forEach(row => {
+     const period = descriptiveUsesYearlyGrain() ? String(row.period).slice(0,4) : row.period;
+-    const total = totals.get(period) || {revenue:0,income:0,complete:true};
++    const total = totals.get(period) || {revenue:0,income:0,complete:true,months:0};
++    total.months++;
+     if (row.margin_revenue_basis == null || row.income == null) total.complete = false;
+     else {total.revenue += Number(row.margin_revenue_basis); total.income += Number(row.income);}
+     totals.set(period,total);
+   });
+   const result = descriptiveAxisPeriods().map(period => {
+     const row = totals.get(period);
+-    return {period,year:salesGrowthPointLabel(period),revenue:row?.complete?row.revenue:null,income:row?.complete?row.income:null};
++    return {period,year:salesGrowthPointLabel(period),revenue:row?.complete?row.revenue:null,income:row?.complete?row.income:null,observedMonths:row?.months||0};
+   });
+   const available = result.map(row => ({ ...row, rate: grossMarginPercent(row.income, row.revenue) })).filter(row => row.rate != null);
+   const caption = document.getElementById('marginChart')?.closest('.chart-card')?.querySelector('.chart-subtitle');
+-  if (caption) caption.textContent = (descriptiveUsesYearlyGrain()?'Yearly':descriptiveUsesDailyGrain()?'Daily':'Monthly')+' · All selected recorded '+(descriptiveUsesDailyGrain()?'days':'months')+' · Gross profit ÷ eligible net sales · '+available.length+'/'+result.length+' periods available.';
++  if (caption) caption.textContent = 'Gross margin (%) · All selected recorded '+(descriptiveUsesDailyGrain()?'days':'months')+' with usable cost data · Before operating expenses · '+available.length+'/'+result.length+' periods available.';
+   const snapshot=document.getElementById('salesMarginSnapshot');
+   const latest=available[available.length-1];
+   if (snapshot) {
+@@ -85,6 +86,14 @@ function diagnosticMarginRows() {
+     ? 'Gross margin was ' + latest.rate.toFixed(1) + '% in ' + latest.year + ', before operating expenses.'
+     : 'Gross margin is unavailable without positive net sales and supported gross profit from the same records.';
+   renderSalesValueTable(document.getElementById('salesMarginDetails'), 'salesMarginValues', result.map(row => row.year), [{label:'Gross margin',data:result.map(row => grossMarginPercent(row.income,row.revenue))}], '%');
++  const comparison = salesGrowthLatestComparison;
++  const margin = comparison && result.find(row => row.period === comparison.period);
++  const marginRate = margin ? grossMarginPercent(margin.income, margin.revenue) : null;
++  window.dispatchEvent(new CustomEvent('medshield:sales-growth-summary', {detail:{
++    interval:descriptiveUsesYearlyGrain()?'yearly':descriptiveUsesDailyGrain()?'daily':'monthly',
++    selectionLabel:diagnosticSelectedPeriodLabel(), comparison,
++    margin:marginRate == null ? null : {rate:marginRate,period:margin.period,label:descriptiveUsesYearlyGrain()?margin.year:diagnosticPeriodRange([margin.period]),recordedMonths:margin.observedMonths}
++  }}));
+   return result;
+ }
+ `
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__services__api__sales-diagnostics-runtime.ts.before" "b/D:\\Medshield_Main\\frontend\\services\\api\\sales-diagnostics-runtime.ts"
+index 3cbb7c1..61cf954 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__services__api__sales-diagnostics-runtime.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\services\\api\\sales-diagnostics-runtime.ts"
+@@ -39,6 +39,7 @@ export const salesPartialYearPlugin: Plugin<'bar'> = { id: 'salesPartialYear', b
+ // Runs inside the existing dashboard closure, sharing DATA and filter state.
+ // Calculations live here so the chart, explanatory table and export use identical rows.
+ export const SALES_DIAGNOSTICS_SCRIPT = String.raw`
++let salesGrowthLatestComparison = null;
+ const diagnosticMonthlyMovement = ${salesMonthlyMovement.toString()};
+ const installSalesOutputSections = ${installSalesOutputSections.toString()};
+ const salesPartialYearPlugin = { id: 'salesPartialYear', beforeDatasetsDraw: ${drawSalesPartialYears.toString()} };
+@@ -74,13 +75,15 @@ function polishSalesGrowthChart(id, config) {
+   const narrow=(document.getElementById(id)?.parentElement?.clientWidth || window.innerWidth)<600;
+   config.options.plugins.legend=id==='growthChart'
+     ? {display:true,position:'top',align:'start',onClick:()=>{},labels:{color:AXIS,usePointStyle:true,pointStyle:'rect',boxWidth:10,boxHeight:10,padding:14,font:{size:12},
+-        generateLabels:()=>[{text:'Increase',fillStyle:INCREASE,strokeStyle:INCREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS},{text:'Decrease',fillStyle:DECREASE,strokeStyle:DECREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS}]}}
++        generateLabels:()=>[{text:'Higher sales',fillStyle:INCREASE,strokeStyle:INCREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS},{text:'Lower sales',fillStyle:DECREASE,strokeStyle:DECREASE,lineWidth:0,pointStyle:'rect',fontColor:AXIS}]}}
+     : {display:false};
+   config.data.datasets.forEach(dataset=>{
+     dataset.maxBarThickness=44;dataset.borderRadius=3;dataset.borderWidth=0;
+     dataset.backgroundColor=id==='marginChart'?MARGIN:dataset.data.map(value=>value<0?DECREASE:INCREASE);
++    if (id === 'marginChart') Object.assign(dataset, {type:'line',borderColor:MARGIN,borderWidth:2.5,pointRadius:dataset.data.length>24?2.5:4,pointHoverRadius:5,tension:0,fill:false,spanGaps:false});
+   });
+-  config.plugins=[...(config.plugins||[]).filter(plugin=>plugin?.id!=='salesPartialYear'),salesPartialYearPlugin];
++  if (id === 'marginChart') config.type = 'line';
++  config.plugins=[...(config.plugins||[]).filter(plugin=>plugin?.id!=='salesPartialYear'),...(id==='growthChart'?[salesPartialYearPlugin]:[])];
+   const scales=config.options.scales, labels=config.data.labels||[];
+   const xTitle=descriptiveUsesYearlyGrain()?'Year':descriptiveUsesDailyGrain()?'Day':'Month';
+   // Keep every partial-year label (e.g. "2026 YTD") and thin the rest evenly on narrow screens.
+@@ -443,6 +446,12 @@ function diagnosticSelectedPeriodLabel() {
+   return diagnosticPeriodRange([fullMonths ? scope.start_date.slice(0,7) : scope.start_date, fullMonths ? scope.end_date.slice(0,7) : scope.end_date]);
+ }
+ 
++function diagnosticMatchedScope(row, daily) {
++  if (!row) return 'No matching recorded periods in this selection.';
++  const periods = row.matchedPeriods || [row.period];
++  return diagnosticPeriodRange(periods) + ' vs ' + diagnosticPeriodRange(periods.map(descriptivePreviousPeriod)) + ' · ' + periods.length + ' matched ' + (daily ? 'day' : 'month') + (periods.length === 1 ? '' : 's') + (descriptivePeriod === 'custom' ? ' · Selected dates only' : '');
++}
++
+ function renderSalesMetricContext(revenue, profit) {
+   const scope = diagnosticSelectedPeriodLabel();
+   for (const [id, value, meaning] of [['salesNetRevenue',revenue,'Selected-period total'],['salesGrossProfit',profit,'Before operating expenses']]) {
+@@ -491,7 +500,7 @@ function renderSalesDiagnostics(opts) {
+   if (salesTitle) salesTitle.textContent = grainLabel + ' ' + trendLabel;
+   const marginCard = document.getElementById('marginChart')?.closest('.chart-card');
+   const marginTitle = marginCard?.querySelector('.chart-title');
+-  if (marginTitle) marginTitle.textContent = grainLabel + ' Gross Margin %';
++  if (marginTitle) marginTitle.textContent = 'What is left after product costs?';
+ 
+   const definitions = document.querySelector('[data-metric-definitions]');
+   const marginDefinition = definitions && [...definitions.querySelectorAll('p')].find(p => p.textContent.startsWith('Gross margin %'));
+@@ -642,6 +651,7 @@ function renderSalesDiagnostics(opts) {
+   });
+   const matched = rows.filter(row => row.current !== null && row.previous !== null);
+   const latestMatch = matched.at(-1);
++  salesGrowthLatestComparison = latestMatch ? {...latestMatch, scopeLabel:diagnosticMatchedScope(latestMatch, daily)} : null;
+   const latestChange = latestMatch && Number.isFinite(latestMatch.delta) ? latestMatch.delta : null;
+   document.querySelectorAll('[data-sales-matched-value]').forEach(node => {
+     const compact = node.closest('.sales-trend-comparison');
+@@ -654,9 +664,8 @@ function renderSalesDiagnostics(opts) {
+     node.textContent = latestMatch?.rate != null ? (latestMatch.rate > 0 ? '+' : '') + diagnosticRate(latestMatch.rate) : 'Growth rate unavailable';
+   });
+   document.querySelectorAll('[data-sales-matched-scope]').forEach(node => {
+-    const periods = latestMatch && (latestMatch.matchedPeriods || [latestMatch.period]);
+     node.textContent = latestMatch && node.closest('.sales-trend-comparison')
+-      ? diagnosticPeriodRange(periods) + ' vs ' + diagnosticPeriodRange(periods.map(descriptivePreviousPeriod)) + ' · ' + periods.length + ' matched ' + (daily ? 'day' : 'month') + (periods.length === 1 ? '' : 's') + (descriptivePeriod === 'custom' ? ' · Selected dates only' : '')
++      ? diagnosticMatchedScope(latestMatch, daily)
+       : latestMatch
+       ? latestMatch.label + ' vs ' + latestMatch.previousPeriod + '. Uses the same recorded periods.'
+       : 'No matching recorded periods in this selection.';
+@@ -678,9 +687,9 @@ function renderSalesDiagnostics(opts) {
+     : 'No matching prior-year records are available for this selection.';
+   const growthCard = document.getElementById('growthChart')?.closest('.chart-card');
+   const growthTitle = growthCard?.querySelector('.chart-title');
+-  if (growthTitle) growthTitle.textContent = 'Year-over-year sales change';
++  if (growthTitle) growthTitle.textContent = 'Are sales growing?';
+   const growthCaption = growthCard?.querySelector('.chart-subtitle');
+-  if (growthCaption) growthCaption.textContent = 'Matched calendar periods · '+growthValues.filter(value=>value!=null && Number.isFinite(value)).length+'/'+rows.length+' comparisons available';
++  if (growthCaption) growthCaption.textContent = 'Change from the same recorded '+(daily?'days':'months')+' last year · '+growthValues.filter(value=>value!=null && Number.isFinite(value)).length+'/'+rows.length+' comparisons available';
+   const coverage = document.getElementById('salesGrowthCoverage');
+   if (coverage) {
+     const period = rows.at(-1)?.period, end = salesGrowthYearToDateEnd(period);
+diff --git "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__services__api__sales-growth-layout.ts.before" "b/D:\\Medshield_Main\\frontend\\services\\api\\sales-growth-layout.ts"
+index 47ef4dc..c98b555 100644
+--- "a/D:\\Medshield_Main\\outputs\\growth_margin_fullwidth_20261126\\frontend__services__api__sales-growth-layout.ts.before"
++++ "b/D:\\Medshield_Main\\frontend\\services\\api\\sales-growth-layout.ts"
+@@ -1,11 +1,17 @@
++type GrowthSummary = {
++  interval: 'yearly' | 'monthly' | 'daily'
++  selectionLabel: string
++  comparison: { period: string; current: number; previous: number; delta: number; rate: number | null; scopeLabel: string } | null
++  margin: { rate: number; period: string; label: string; recordedMonths: number } | null
++}
++
+ /**
+  * Sales Diagnostics layout. The compact header (scope, period, approval, Filters, Exports) applies to every Sales
+  * Diagnostics tab; the Growth section layout applies only while the Growth tab is showing. Every change is undone when the
+  * user leaves its scope. It rearranges existing elements and never recalculates values:
+  * - a shared compact header with the selected scope, period, approval status, Filters and Exports;
+- * - Year-over-year change, Yearly gross margin, Gross margin drivers, then Sales and order breakdowns, all shown on
+- *   entry with plain section headings instead of accordion toggles;
+- * - metric definitions moved after the breakdowns as a compact action.
++ * - latest comparable sales and separately scoped gross margin headline figures;
++ * - full-width sales-change bars and gross-margin line, followed by supporting disclosures.
+  */
+ export function installSalesGrowthLayout(root: HTMLElement) {
+   const page = root.querySelector<HTMLElement>('#page-revenue')
+@@ -16,6 +22,7 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+   let header: HTMLElement | null = null
+   let cleanupFilters = () => {}
+   let on = false, headerOn = false, frame = 0
++  let summary: GrowthSummary | null = null
+ 
+   const growthPanel = () => page.querySelector<HTMLElement>('[data-sales-output-panel="growth"]')
+   const isActive = () => page.classList.contains('active') && growthPanel()?.hidden === false
+@@ -29,6 +36,74 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+     undo.push(() => { if (node.isConnected) parent.insertBefore(node, next && next.parentNode === parent ? next : null) })
+   }
+ 
++  const disclosure = (id: string, label: string, panel: HTMLElement) => {
++    let details = panel.querySelector<HTMLDetailsElement>('#' + id)
++    if (!details) {
++      details = document.createElement('details'); details.id = id; details.className = 'growth-more'
++      const title = document.createElement('summary'); title.textContent = label
++      details.append(title); panel.append(details)
++      details.addEventListener('toggle', () => {
++        if (details!.open) details!.querySelectorAll('canvas').forEach(canvas => (window as any).Chart?.getChart(canvas)?.resize())
++      })
++      restore.push(() => details!.remove())
++    }
++    return details
++  }
++
++  const renderSummary = (panel: HTMLElement) => {
++    let overview = panel.querySelector<HTMLElement>('#salesGrowthOverview')
++    if (!overview) {
++      overview = document.createElement('section'); overview.id = 'salesGrowthOverview'
++      overview.setAttribute('aria-label', 'Latest sales comparison and gross margin')
++      overview.innerHTML = '<div class="growth-overview-head"><div><h2>Latest sales comparison</h2><p id="growthComparisonScope"></p></div><div class="growth-view"><span>View</span><div class="ovm-seg" role="group" aria-label="Growth interval"><button type="button" data-growth-interval="yearly" aria-pressed="false">Yearly</button><button type="button" data-growth-interval="monthly" aria-pressed="false">Monthly</button></div></div></div>'
++        + '<div class="growth-month-range" id="growthMonthRange"><span id="growthSelectionScope"></span><div role="group" aria-label="Monthly date range"><button type="button" data-growth-period="12" aria-pressed="false">Last 12 months</button><button type="button" data-growth-period="all" aria-pressed="false">All history</button></div></div>'
++        + '<div class="growth-summary-kpis"><div class="growth-summary-kpi"><h3>Net sales</h3><strong id="growthCurrentValue">Unavailable</strong><p>Recorded sales in the matching periods</p></div><div class="growth-summary-kpi" id="growthChangeCard"><h3>Sales growth</h3><strong id="growthRateValue">Unavailable</strong><p id="growthChangeValue"></p><p>Compared with the same periods last year</p></div><div class="growth-summary-kpi"><h3>Gross margin</h3><strong id="growthMarginValue">Unavailable</strong><p id="growthMarginPlain"></p><p id="growthMarginScope"></p><small>Sales with usable cost records. Before operating expenses.</small></div></div>'
++      overview.addEventListener('click', event => {
++        const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-growth-interval], button[data-growth-period]')
++        if (!button) return
++        const select = content.querySelector<HTMLSelectElement>(button.dataset.growthInterval ? '#chartGranularitySelect' : '#descriptivePeriodSelect')
++        if (!select || select.disabled) return
++        select.value = button.dataset.growthInterval ?? button.dataset.growthPeriod!
++        select.dispatchEvent(new Event('change', { bubbles: true }))
++      })
++      panel.prepend(overview)
++      restore.push(() => overview!.remove())
++    }
++    const state = root.dataset.sourceState
++    const data = state && state !== 'ready' ? null : summary
++    const current = data?.comparison, margin = data?.margin
++    const exact = (value: number | null | undefined) => value == null ? 'Unavailable' : value.toLocaleString('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 })
++    const short = (value: number | null | undefined) => {
++      if (value == null) return 'Unavailable'
++      const amount = Math.abs(value), sign = value < 0 ? '−' : ''
++      return amount >= 1e9 ? `${sign}₱${(amount / 1e9).toFixed(2)}B` : amount >= 1e6 ? `${sign}₱${(amount / 1e6).toFixed(2)}M` : amount >= 1e3 ? `${sign}₱${(amount / 1e3).toFixed(2)}K` : exact(value)
++    }
++    const text = (id: string, value: string, title?: string) => {
++      const node = overview!.querySelector<HTMLElement>('#' + id)!
++      if (node.textContent !== value) node.textContent = value
++      if (title && node.title !== title) node.title = title
++    }
++    text('growthComparisonScope', state === 'unavailable' ? 'Sales comparison unavailable. Check the source status.' : state === 'loading' ? 'Loading sales comparison…' : current?.scopeLabel ?? 'No matching recorded periods in this selection.')
++    text('growthSelectionScope', data?.selectionLabel ?? 'Selected date range')
++    text('growthCurrentValue', short(current?.current), exact(current?.current))
++    text('growthRateValue', current?.rate == null ? 'Unavailable' : `${current.rate > 0 ? '+' : ''}${current.rate.toFixed(1)}%`)
++    text('growthChangeValue', current ? `${current.delta > 0 ? '+' : ''}${short(current.delta)} in sales` : 'Sales change unavailable', exact(current?.delta))
++    text('growthMarginValue', margin ? margin.rate.toFixed(1) + '%' : 'Unavailable')
++    text('growthMarginPlain', margin ? margin.rate >= 0
++      ? `About ₱${Math.round(margin.rate)} left from each ₱100 of sales`
++      : `Product costs exceed sales by about ₱${Math.round(Math.abs(margin.rate))} per ₱100`
++      : 'No usable cost comparison for this period')
++    const unit = data?.interval === 'daily' ? 'day' : 'month'
++    text('growthMarginScope', margin ? `${margin.label} · ${margin.recordedMonths} recorded ${unit}${margin.recordedMonths === 1 ? '' : 's'}` : '')
++    overview.querySelector<HTMLElement>('#growthChangeCard')!.dataset.direction = current ? current.delta < 0 ? 'negative' : 'positive' : 'unavailable'
++    const interval = summary?.interval ?? page.dataset.salesInterval ?? 'daily'
++    const period = content.querySelector<HTMLSelectElement>('#descriptivePeriodSelect')?.value
++    for (const button of overview.querySelectorAll<HTMLButtonElement>('[data-growth-interval]')) button.setAttribute('aria-pressed', String(button.dataset.growthInterval === interval))
++    for (const button of overview.querySelectorAll<HTMLButtonElement>('[data-growth-period]')) button.setAttribute('aria-pressed', String(button.dataset.growthPeriod === period))
++    const range = overview.querySelector<HTMLElement>('#growthMonthRange')!
++    if (range.hidden !== (interval !== 'monthly')) range.hidden = interval !== 'monthly'
++  }
++
+   const buildHeader = () => {
+     const filters = content.querySelector<HTMLElement>('#filterBar')
+     if (!filters) return null
+@@ -106,6 +181,7 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+   const arrangeSections = () => {
+     const panel = growthPanel()
+     if (!panel) return
++    renderSummary(panel)
+     const definitions = page.querySelector('#salesSupportingEvidence')
+ 
+     const original = page.querySelector<HTMLDetailsElement>('#salesBreakdownDetails')
+@@ -120,8 +196,15 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+       restore.push(() => { original.hidden = wasHidden; section.remove() })
+       original.querySelectorAll(':scope > section').forEach(card => move(card, node => section.lastElementChild!.append(node)))
+     }
+-    if (definitions && definitions.parentElement !== panel) {
+-      move(definitions, node => panel.append(node))
++    const marginMore = disclosure('growthMarginMore', 'What changed in margins?', panel)
++    const drivers = panel.querySelector('#mdMarginDrivers')
++    if (drivers && !marginMore.contains(drivers)) move(drivers, node => marginMore.append(node))
++    const ordersMore = disclosure('growthOrdersMore', 'Where did sales growth come from?', panel)
++    const breakdowns = panel.querySelector('#salesGrowthBreakdowns')
++    if (breakdowns && !ordersMore.contains(breakdowns)) move(breakdowns, node => ordersMore.append(node))
++    const evidenceMore = disclosure('growthEvidenceMore', 'Definitions, exact values & source notes', panel)
++    if (definitions && !evidenceMore.contains(definitions)) {
++      move(definitions, node => evidenceMore.append(node))
+       const label = definitions.querySelector('[data-metric-definitions] > summary')
+       if (label) {
+         const previous = label.textContent
+@@ -129,6 +212,7 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+         restore.push(() => { label.textContent = previous })
+       }
+     }
++    page.querySelector('#marginChart')?.setAttribute('aria-label', 'Line chart showing gross margin over time; exact values are available in Details')
+     updateHeader()
+   }
+ 
+@@ -150,12 +234,6 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+   const enter = () => {
+     on = true
+     content.dataset.salesGrowth = 'active'
+-    const marginNote = page.querySelector('#salesGrossMargin')?.closest('.kpi-card')?.querySelector('.kpi-sub')
+-    if (marginNote) {
+-      const previous = marginNote.textContent
+-      marginNote.textContent = 'Selected period · ' + previous
+-      restore.push(() => { marginNote.textContent = previous })
+-    }
+     arrangeSections()
+   }
+   const leave = () => {
+@@ -183,12 +261,15 @@ export function installSalesGrowthLayout(root: HTMLElement) {
+   observer.observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] })
+   const filterSummary = content.querySelector('#dashboardFilterSummary')
+   if (filterSummary) observer.observe(filterSummary, { childList: true, characterData: true, subtree: true })
+-  observer.observe(root, { attributes: true, attributeFilter: ['data-financial-publication'] })
++  observer.observe(root, { attributes: true, attributeFilter: ['data-financial-publication', 'data-source-state'] })
++  const onSummary = (event: Event) => { summary = (event as CustomEvent<GrowthSummary>).detail; sync() }
++  window.addEventListener('medshield:sales-growth-summary', onSummary)
+   content.addEventListener('change', sync)
+   sync()
+   return () => {
+     observer.disconnect(); cancelAnimationFrame(frame)
+     content.removeEventListener('change', sync)
++    window.removeEventListener('medshield:sales-growth-summary', onSummary)
+     cleanupFilters()
+     if (on) leave()
+     if (headerOn) leaveHeader()

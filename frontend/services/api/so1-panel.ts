@@ -16,7 +16,7 @@ export function installSo1Panel(root: HTMLElement): () => void {
   .so1-panel select:focus-visible,.so1-panel button:focus-visible{outline:2px solid #365D80;outline-offset:3px}.so1-panel button:disabled{opacity:.5;cursor:not-allowed}
   @media(max-width:600px){.so1-panel{padding:14px!important}.so1-panel .so1-controls>label{width:100%}.so1-panel .so1-chart{height:250px}}
   </style>
-  <details id="so1AnalystDetails"><summary style="cursor:pointer;font-weight:600;padding:8px 0">Company and recorded-area detail</summary>
+  <section id="so1AnalystDetails">
   <h2 class="chart-title">Company and recorded-area history</h2>
   <p>Recorded monthly sales are the main result. Geographic source labels retain their review limits; channel sales are not assigned to guessed locations.</p>
   <div class="so1-controls"><label>Recorded area label / company<select id="so1Area"><option value="COMPANY">Company · all recorded areas</option></select></label>
@@ -24,9 +24,11 @@ export function installSo1Panel(root: HTMLElement): () => void {
   <button type="button" class="btn btn-secondary" id="so1Reload">Reload source</button>
   <button type="button" class="btn btn-secondary" id="so1Export" disabled>Export monthly baseline</button></div>
   <p id="so1Status" role="status">Open this tab to load validated territorial diagnostics.</p>
-  <div id="so1Result" hidden><p id="so1Scope"></p><p id="so1Mapping"></p><p id="so1Summary"></p><p id="so1FinancialSummary"></p><p>Gross margin uses gross profit and net sales from the same margin-eligible records. Missing costs stay unsupported; gross profit is before operating expenses, not net profit.</p>
+  <div id="so1Result" hidden><p id="so1Scope" class="chart-subtitle"></p><p id="so1Mapping" class="chart-subtitle"></p><p id="so1Summary" class="analytical-finding"></p>
   <div class="so1-chart"><canvas id="so1MonthlyChart" role="img" aria-label="Recorded monthly sales and primary historical trend; exact values in the monthly table"></canvas></div>
-  <details><summary>Monthly values and source coverage</summary><div class="so1-scroll"><table id="so1MonthlyTable" aria-label="Monthly recorded sales and source evidence"></table></div></details>
+  <details id="so1SupportingDetails" class="sales-card-details"><summary>Details</summary>
+  <p id="so1FinancialSummary"></p><p>Gross margin uses gross profit and net sales from the same margin-eligible records. Missing costs stay unsupported; gross profit is before operating expenses, not net profit.</p>
+  <h3>Monthly values and source coverage</h3><div class="so1-scroll"><table id="so1MonthlyTable" aria-label="Monthly recorded sales and source evidence"></table></div>
   <h3>Year-over-year · matching recorded months</h3><p>Each pair uses only months recorded in both years. No-entry months stay unavailable; record presence does not independently establish completeness.</p>
   <div class="so1-scroll"><table id="so1YoyTable" aria-label="Territorial matching-month year-over-year"></table></div>
   <h3>Gross profit · matching margin-supported months</h3><button type="button" class="btn btn-secondary" id="so1FinancialExport" disabled>Export matched profit comparisons</button><div class="so1-scroll"><table id="so1FinancialYoyTable" aria-label="Gross profit and same-population margin year-over-year"></table></div><h3>Signed company change by recorded label</h3><p>Company-common recorded months only, independent of selected area. No recorded contribution for an absent label does not prove zero actual sales. Unknown and channel labels stay separate.</p>
@@ -38,9 +40,9 @@ export function installSo1Panel(root: HTMLElement): () => void {
   <div class="so1-chart"><canvas id="so1DailyChart" role="img" aria-label="Same-month trends from monthly primary, daily assumed zero and hypothetical missed-sales stress"></canvas></div>
   <button type="button" class="btn btn-secondary" id="so1DailyExport">Export daily comparison values</button>
   <details><summary>Exact monthly sums of daily components</summary><div class="so1-scroll"><table id="so1DailyTable" aria-label="Conditional daily trend comparison in PHP per month"></table></div></details></div>
-  <details><summary>Source identity, scope and interpretation</summary><p id="so1Source"></p><p id="so1Limits"></p></details></div></details>`
+  <details><summary>Source identity, scope and interpretation</summary><p id="so1Source"></p><p id="so1Limits"></p></details></details></div></section>`
   host.append(section)
-  section.querySelector('#so1AnalystDetails')?.addEventListener('toggle', () => { monthlyChart?.resize(); dailyChart?.resize() })
+  section.querySelector('#so1SupportingDetails')?.addEventListener('toggle', () => { dailyChart?.resize() })
   const el = <T extends HTMLElement>(id: string) => section.querySelector<T>('#' + id)!
   const area = el<HTMLSelectElement>('so1Area'), year = el<HTMLSelectElement>('so1Year'), segment = el<HTMLSelectElement>('so1Segment')
   const exportButton = el<HTMLButtonElement>('so1Export')

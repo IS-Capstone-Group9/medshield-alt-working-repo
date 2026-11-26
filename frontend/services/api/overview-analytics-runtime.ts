@@ -535,6 +535,7 @@ function descriptivePerformanceMonths(rows, prior) {
   return rows.map((row, index) => {
     const before = prior[index], ok = recorded(row), beforeOk = recorded(before);
     return { period: String(row.period), recorded: ok, open: String(row.period) >= openMonth,
+      observedMonths: row.observed_months,
       net: ok ? num(row.revenue) : null, profit: ok ? num(row.income) : null, basis: ok ? num(row.margin_revenue_basis) : null,
       priorPeriod: String(before?.period || ''), priorNet: beforeOk ? num(before.revenue) : null,
       priorProfit: beforeOk ? num(before.income) : null, priorBasis: beforeOk ? num(before.margin_revenue_basis) : null };
@@ -548,14 +549,10 @@ function overviewPublishMonthly(summary, selectedMonths) {
     const source = new Map(getDescriptiveSourceRows().map(row => [String(row.period), row]));
     const rows = yearly ? selectedMonths.map(period => source.get(period) || {period, missing:true}) : getDescriptiveDisplayRows();
     const prior = yearly ? selectedMonths.map(period => source.get(String(Number(period.slice(0,4))-1)+period.slice(4))) : getDescriptivePriorDisplayRows();
-    const recorded = row => Boolean(row) && !row.missing && row.evidence !== 'estimate' && row.evidence !== 'unavailable' && row.revenue != null && Number.isFinite(Number(row.revenue));
-    const num = value => value != null && Number.isFinite(Number(value)) ? Number(value) : null;
     detail = {
       active: true,
       interval: yearly ? 'yearly' : 'monthly',
-      years: yearly ? getDescriptiveDisplayRows().map(row => ({period:String(row.period), recorded:recorded(row), open:false,
-        net:num(row.revenue), profit:num(row.income), basis:num(row.margin_revenue_basis), observedMonths:row.observed_months,
-        priorPeriod:'', priorNet:null, priorProfit:null, priorBasis:null})) : undefined,
+      years: yearly ? descriptivePerformanceMonths(getDescriptiveDisplayRows(), []) : undefined,
       periodMode: descriptivePeriod,
       sector: typeof overviewBuyerSector === 'undefined' ? 'All' : overviewBuyerSector,
       approved: document.querySelector('.medshield-root')?.dataset.financialPublication === 'approved',

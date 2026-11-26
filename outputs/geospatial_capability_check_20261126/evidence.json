@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-26T00:53:21.273413+08:00",
+  "timezone": "Asia/Manila",
+  "head": "a3e1b048d079fcd2334c8381bd9b22510c645002",
+  "source_sha256": {
+    "frontend/services/api/area-workspace.ts": "aeb1628240d7f7d027c53e163d2351422b4c92a3431397f08f95de066bd38e0b",
+    "frontend/services/api/area-priority-panel.ts": "4f1132cbe2b4a0b9cbd58022f773bda4cb67e8367583bd8a5765616420ef9ffb",
+    "backend/src/weatherAreas.ts": "cb4cf4341ea32805020746c9d4d75666eb0b607f2243f4f43fbac4ddebb12fca",
+    "docs/DECISIONS.md": "2e7338dfc932f15299af220530c8b34bfa11888b0dfca445e5e9f275d58a84c1",
+    "frontend/package.json": "5e8190407676a4728f4350c60c7022a63857aaca59d973c252cba97f7fd3db36"
+  },
+  "scope": "Repository capability inspection; no fresh runtime or warehouse verification"
+}

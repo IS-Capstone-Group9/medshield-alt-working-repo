@@ -23,8 +23,8 @@ const payload = {
 async function openProducts(page: Page) {
   if ((page.viewportSize()?.width ?? 0) <= 1024 && await page.locator('.nav-toggle').getAttribute('aria-expanded') !== 'true') await page.locator('.nav-toggle').click()
   await page.locator('[data-dashboard-page="products"]').first().click()
-  // Planning evidence opens the full studies from one action.
-  await page.getByRole('button', { name: 'View planning studies' }).click()
+  await page.getByRole('tab', {name: 'Planning studies', exact: true}).click()
+  await page.locator('#ppStudyEvidence > summary').press('Enter')
   await expect(page.locator('#ingredientSegments')).toBeVisible()
 }
 

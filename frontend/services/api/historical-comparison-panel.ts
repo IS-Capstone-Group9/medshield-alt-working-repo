@@ -72,9 +72,13 @@ export function installHistoricalComparisonPanel(root:HTMLElement):()=>void {
       const title=document.createElement('h3');title.textContent=metric.label
       const note=document.createElement('p');const count=rows.filter(row=>row[metric.key]!=null).length
       note.textContent=count+'/'+rows.length+' observed months · '+metric.unit
+      const observed = rows.filter(row => row[metric.key] !== null)
+      const peak = observed.reduce<Row | null>((highest, row) => !highest || row[metric.key]! > highest[metric.key]! ? row : highest, null)
+      const finding = document.createElement('p'); finding.className = 'analytical-finding'
+      finding.textContent = peak ? 'Highest recorded value: '+formatted(peak[metric.key],metric.key==='sales')+(metric.key==='sales'?'':' '+metric.unit)+' in '+peak.period+'.' : 'No recorded observations in this selection.'
       const wrap=document.createElement('div');wrap.className='history-canvas'
       const canvas=document.createElement('canvas');canvas.id='historicalChart-'+metric.key;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',metric.label+' in '+metric.unit+'; exact monthly values in the table')
-      wrap.append(canvas);card.append(title,note)
+      wrap.append(canvas);card.append(title,note,finding)
       element('historicalContextCharts').append(card)
       if(count){
         card.append(wrap)

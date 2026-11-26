@@ -1,0 +1,168 @@
+import Chart from 'chart.js/auto'
+import {getJson} from './api-client'
+import {DELIVERY_AREAS,CAVITE_ROLLUP,validDeliveryAreaData,deliveryAreaView,deliveryAreaCsv,deliveryAreaOverview,deliveryAreaCoverageCsv,type DeliveryAreaData} from './delivery-area-model'
+
+const pesos=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'})
+const compactPesos=new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP',notation:'compact',maximumFractionDigits:2})
+const monthName=new Intl.DateTimeFormat('en-PH',{month:'short',timeZone:'UTC'})
+const monthLabel=(month:number)=>monthName.format(Date.UTC(2000,month-1,1))
+const money=(v:string|null)=>v===null?'Unavailable':pesos.format(Number(v))
+const pct=(v:number|null)=>v===null?'Unavailable':v.toFixed(2)+'%'
+export function installDeliveryAreaPanel(root:HTMLElement){
+  const host=root.querySelector<HTMLElement>('[data-sales-output-panel="so1"]');if(!host)return()=>{}
+  const panel=document.createElement('section');panel.className='chart-card delivery-area-review';panel.setAttribute('aria-label','Delivery area sales comparison')
+  panel.innerHTML=`<style>.delivery-area-review{min-width:0;overflow-wrap:anywhere}.delivery-area-review .area-controls{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.delivery-area-review select,.delivery-area-review button{padding:8px;border:1px solid var(--border,#cad2da);border-radius:6px;background:var(--bg-card,#fff);color:inherit;max-width:100%}.delivery-area-review :focus-visible{outline:2px solid #335f78;outline-offset:3px}.delivery-area-review :disabled{opacity:.55}.delivery-area-review .area-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.delivery-area-review .area-kpis article{padding:14px;border:1px solid var(--border,#cad2da);border-radius:6px}.delivery-area-review dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.delivery-area-review dd{margin:0}.delivery-area-review .area-scroll{overflow-x:auto}.delivery-area-review th,.delivery-area-review td{padding:10px;white-space:nowrap;text-align:left}.delivery-area-review .area-chart{height:280px;position:relative}.delivery-area-review p{line-height:1.6}@media(max-width:600px){.delivery-area-review .area-kpis{grid-template-columns:1fr}.delivery-area-review .area-controls label{width:100%}}</style>
+    <div class="territory-heading"><div><h2>Delivery area sales</h2><p>Compare recorded sales in pesos by delivery area.</p></div><button id="deliveryAreaExport" class="btn btn-secondary" type="button" disabled>Export area monthly CSV</button></div>
+    <div class="area-controls territory-filter-grid" role="group" aria-label="Delivery area filters">
+      <label>Delivery area <select id="deliveryArea" disabled></select></label>
+      <label>Compare with <select id="deliveryAreaPeer" disabled></select></label>
+      <label>Sales period <select id="deliveryAreaPeriod" disabled><option value="ytd">Year to date</option><option value="month">Single month</option><option value="range">Month range</option><option value="history">Full history</option></select></label>
+      <label>Sales year <select id="deliveryAreaYear" disabled></select></label>
+      <label>Comparison year <select id="deliveryAreaBase" disabled></select></label>
+      <label id="deliveryAreaStartField" hidden>From month <select id="deliveryAreaStart" disabled></select></label>
+      <label id="deliveryAreaEndField"><span id="deliveryAreaEndLabel">Through month</span> <select id="deliveryAreaEnd" disabled></select></label>
+    </div>
+    <div class="territory-status"><p id="deliveryAreaStatus" role="status">Open Territory baseline to load delivery areas.</p><button id="deliveryAreaReload" class="btn btn-secondary" type="button">Reload areas</button></div>
+    <div class="sales-feature-pair" id="deliveryAreaChartWrap" hidden>
+      <section class="sales-feature-panel"><h3 id="deliveryAreaChartTitle">Monthly net sales</h3><p id="deliveryAreaChartPeriod"></p><div class="area-chart"><canvas id="deliveryAreaChart" role="img" aria-label="Recorded delivery area net sales in pesos. Gaps are unavailable."></canvas></div><p id="deliveryAreaChartNote"></p></section>
+      <aside class="sales-feature-panel sales-feature-insight"><h3>Change from comparison year</h3><p id="deliveryAreaTakeaway"></p><dl id="deliveryAreaChanges" class="territory-changes"></dl><h3>Delivery mapping</h3><p>Only confirmed delivery labels count toward an area.</p></aside>
+    </div>
+    <details><summary>Sales, profit, margin and exact comparison months</summary><p id="deliveryAreaBasis"></p><p id="deliveryAreaBasisMonths"></p><div id="deliveryAreaKpis" class="area-kpis"></div><div class="area-scroll"><table id="deliveryAreaTable" aria-label="Common-period delivery area comparison"></table></div></details>
+    <details><summary>Coverage across all delivery areas</summary><p>Coverage shows available sales records. Cavite province combines Cavite and Lower Cavite.</p><p id="deliveryAreaOverviewStatus" role="status">Coverage unavailable until source validation completes.</p><button id="deliveryAreaCoverageExport" type="button" disabled>Export all-area coverage CSV</button><div class="area-scroll"><table id="deliveryAreaOverview" aria-label="All nine supported delivery areas and analysis availability"></table></div></details>
+    <details><summary>Monthly observations and coverage</summary><div class="area-scroll"><table id="deliveryAreaMonths" aria-label="Delivery area monthly observations"></table></div></details>
+    <details><summary>Historical patterns and methods</summary><p>This historical analysis needs 36 continuous months. It leaves gaps blank. Pattern measures use the full fitted window.</p><button id="deliveryAreaStlLoad" type="button" disabled>Load area STL</button><button id="deliveryAreaStlExport" type="button" disabled>Export selected area STL</button><p id="deliveryAreaStl" role="status">Load area sales first. Regional STL remains a separate experiment.</p><div class="area-scroll"><table id="deliveryAreaStlTable" aria-label="Full-window area STL strengths"></table></div><div class="area-scroll"><table id="deliveryAreaStlPoints" aria-label="Selected area STL components"></table></div></details>
+    <details><summary>Source and excluded labels</summary><p id="deliveryAreaSource"></p><p id="deliveryAreaExcluded"></p></details>`
+  host.prepend(panel)
+  for(const wrapper of panel.querySelectorAll<HTMLElement>('.area-scroll')){
+    wrapper.tabIndex=0;wrapper.setAttribute('role','region')
+    wrapper.setAttribute('aria-label',wrapper.querySelector('table')?.getAttribute('aria-label')??'Delivery area table')
+  }
+  const el=<T extends HTMLElement>(id:string)=>panel.querySelector<T>('#deliveryArea'+id)!
+  const area=el<HTMLSelectElement>(''),peer=el<HTMLSelectElement>('Peer'),year=el<HTMLSelectElement>('Year'),base=el<HTMLSelectElement>('Base'),end=el<HTMLSelectElement>('End'),download=el<HTMLButtonElement>('Export')
+  const period=el<HTMLSelectElement>('Period'),start=el<HTMLSelectElement>('Start'),reload=el<HTMLButtonElement>('Reload')
+  for(const select of [area,peer])for(const label of [...DELIVERY_AREAS,CAVITE_ROLLUP])select.add(new Option(label===CAVITE_ROLLUP?'Cavite province (Cavite + Lower Cavite)':label,label))
+  area.value='QUEZON';peer.value='BATANGAS'
+  for(const select of [start,end])for(let m=1;m<=12;m++)select.add(new Option(monthLabel(m),String(m)))
+  type StlPoint={period:string;observed_net_sales_php:string;trend_php:number;seasonal_php:number;residual_php:number;segment_start:string;segment_end:string}
+  type AreaStl={status:string;source:DeliveryAreaData['regional']['source'];artifact_sha256:string;candidate_table:string;candidate_version:number;series:Array<{area:string;maximum_contiguous_months:number;components:StlPoint[];fitted_segments:Array<{start:string;end:string;months:number;trend_strength:number|null;seasonal_strength:number|null}>}>}
+  let data:DeliveryAreaData|null=null,chart:Chart|null=null,disposed=false,sequence=0,controller:AbortController|null=null,loaded=false,stl:AreaStl|null=null,stlController:AbortController|null=null,stlSequence=0
+  const controls=[area,peer,period,year,base,start,end,download,el<HTMLButtonElement>('CoverageExport')]
+  const table=(target:HTMLTableElement,headers:string[],rows:unknown[][])=>{target.replaceChildren();const head=target.createTHead().insertRow();for(const label of headers){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th)}for(const row of rows){const tr=(target.tBodies[0]??target.createTBody()).insertRow();for(const value of row)tr.insertCell().textContent=String(value??'Unavailable')}}
+  const clear=()=>{data=null;chart?.destroy();chart=null;stl=null;stlController?.abort();++stlSequence;el<HTMLButtonElement>('StlLoad').disabled=true;el<HTMLButtonElement>('StlExport').disabled=true;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el('Stl').textContent='Area STL unavailable until current source is revalidated.';el('ChartWrap').hidden=true;for(const id of ['Basis','BasisMonths','Kpis','Table','Months','Source','Excluded','Overview'])el(id).replaceChildren();el('OverviewStatus').textContent='Coverage unavailable until source validation completes.';controls.forEach(c=>c.disabled=true)}
+  const viewYear=()=>period.value==='history'?'history':year.value
+  const fromMonth=()=>period.value==='month'?Number(end.value):period.value==='range'?Number(start.value):1
+  const view=()=>deliveryAreaView(data!,[...new Set([area.value,peer.value])],viewYear(),base.value,Number(end.value),fromMonth())
+  const updateComparisonYears=(previous:string)=>{
+    const options=Array.from(year.options,option=>option.value).filter(value=>value!==year.value)
+    base.replaceChildren(...options.map(value=>new Option(value,value)))
+    if(!options.length)base.add(new Option('Unavailable',''))
+    base.value=options.includes(previous)?previous:options.filter(value=>value<year.value).at(-1)??options[0]??''
+  }
+  const selectedStl=()=>stl?.series.filter(s=>[area.value,peer.value].includes(s.area))??[]
+  const selectedPoints=()=>selectedStl().flatMap(s=>s.components.filter(p=>viewYear()==='history'||p.period.startsWith(year.value+'-')&&Number(p.period.slice(5))>=fromMonth()&&Number(p.period.slice(5))<=Number(end.value)).map(p=>({area:s.area,...p})))
+  const renderStl=()=>{
+    el<HTMLButtonElement>('StlExport').disabled=!selectedPoints().length
+    if(!stl)return
+    table(el<HTMLTableElement>('StlTable'),['Area','Full fitted window','Months','Trend strength','Seasonal strength'],selectedStl().flatMap(s=>s.fitted_segments.length?s.fitted_segments.map(f=>[s.area,f.start+' – '+f.end,f.months,f.trend_strength?.toFixed(4)??'Unavailable',f.seasonal_strength?.toFixed(4)??'Unavailable']):[[s.area,'Unavailable: maximum continuous history '+s.maximum_contiguous_months+' months','—','Unavailable','Unavailable']]))
+    table(el<HTMLTableElement>('StlPoints'),['Area','Month','Recorded net','Trend','Seasonal','Residual','Full fitted window'],selectedPoints().map(p=>[p.area,p.period,money(p.observed_net_sales_php),money(String(p.trend_php)),money(String(p.seasonal_php)),money(String(p.residual_php)),p.segment_start+' – '+p.segment_end]))
+    el('Stl').textContent=`${selectedPoints().length} fitted components in selected display period. No components are substituted for unfitted areas/years. Warehouse candidate ${stl.candidate_table} @ ${stl.candidate_version}; artifact ${stl.artifact_sha256}. Forecast/publication approval remains false.`
+  }
+  const render=()=>{
+    if(!data)return
+    // A rollup replaces its members; never present duplicate populations as additive areas.
+    if((area.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(peer.value))||(peer.value===CAVITE_ROLLUP&&['CAVITE','LOWER CAVITE'].includes(area.value)))peer.value=area.value
+    const v=view(),history=v.year==='history',single=v.calendar.length===1,range=period.value==='range'
+    year.disabled=end.disabled=history
+    base.disabled=history||!base.value
+    year.closest('label')!.hidden=base.closest('label')!.hidden=el('EndField').hidden=history
+    start.disabled=el('StartField').hidden=!range
+    el('EndLabel').textContent=period.value==='month'?'Month':range?'To month':'Through month'
+    const months=v.startMonth===v.endMonth?monthLabel(v.endMonth):monthLabel(v.startMonth)+'–'+monthLabel(v.endMonth)
+    const scope=history?'Full recorded history':months+' '+v.year
+    const overview=deliveryAreaOverview(data,v.year,v.baseYear,v.endMonth,v.startMonth)
+    el('OverviewStatus').textContent=`${overview.length} confirmed delivery labels · ${new Set(overview.map(r=>r.province)).size} provinces · ${scope}. Matching months in this table are counted separately for each area.`
+    table(el<HTMLTableElement>('Overview'),['Delivery area','Explore','Province','First eligible month','Latest eligible month','Observed history months','Longest continuous months','Selected observed / calendar','Own matched YoY months','STL history'],overview.map(r=>[r.area,'',r.province,r.first,r.latest,r.observed_months,r.longest_contiguous_months,`${r.selected_observed_months}/${r.selected_calendar_months}`,r.own_matched_yoy_months,r.stl_history_eligible?'Eligible ≥36 months; load STL results':'Below 36 continuous months']))
+    for(const [i,row] of [...el<HTMLTableElement>('Overview').tBodies[0].rows].entries()){const button=document.createElement('button');button.type='button';button.textContent='View history';button.setAttribute('aria-label','View '+overview[i].area+' historical sales');button.dataset.areaHistory=overview[i].area;row.cells[1].append(button)}
+    el('Status').textContent=`${v.common.length} ${v.common.length===1?'month':'months'} with sales records in every selected area.`
+    el('Takeaway').textContent=history?'Choose a sales period to compare years.':!base.value?'A comparison year is unavailable.':v.matched.length?`${v.matched.length} of ${v.calendar.length} selected ${single?'month':'months'} with records across the selected areas in both ${base.value} and ${v.year}.`:'No months with records across all selected areas in both years.'
+    el('Changes').replaceChildren()
+    if(v.matched.length)for(const a of v.areas){
+      const label=document.createElement('dt'),value=document.createElement('dd')
+      label.textContent=a.area
+      const change=Number(a.change)
+      value.dataset.direction=change>0?'up':change<0?'down':'flat'
+      const amount=document.createElement('strong')
+      amount.textContent=a.change===null?'Unavailable':(change>0?'+':'')+compactPesos.format(change)
+      if(a.change!==null)amount.title=money(a.change)
+      value.append(amount)
+      if(a.growth_pct!==null){const percent=document.createElement('span');percent.textContent=(a.growth_pct>0?'+':'')+pct(a.growth_pct);value.append(percent)}
+      el('Changes').append(label,value)
+    }
+    el('Basis').textContent=`Sales totals use ${v.common.length} months with sales records across all selected areas. ${history||!base.value?'':`Year-over-year changes use the ${v.matched.length} months also recorded in ${base.value} for all selected areas.`}`.trim()
+    el('BasisMonths').textContent=`Common months: ${v.common.join(', ')||'Unavailable'}. Excluded months: ${v.excluded.join(', ')||'none'}. Matched YoY months: ${v.matched.join(', ')||'Unavailable'}; excluded YoY months: ${v.excludedYoy.join(', ')||'none'}.`
+    el('Kpis').replaceChildren()
+    for(const a of v.areas){const card=document.createElement('article'),h=document.createElement('h3'),dl=document.createElement('dl');h.textContent=a.area;card.append(h,dl);for(const [name,value] of [['Common-period net sales',money(a.summary.net_sales_php)],['Supported gross profit',money(a.summary.gross_profit_php)],['Paired gross margin',pct(a.margin_pct)],['Cost-supported records',`${a.summary.margin_eligible_records}/${a.summary.records} (${pct(a.financial_support_pct)})`],['Net-eligible records',`${a.summary.net_eligible_records}/${a.summary.records}`]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;dl.append(dt,dd)}el('Kpis').append(card)}
+    table(el<HTMLTableElement>('Table'),['Area','First / latest eligible','Observed history months','Selected observed / calendar','Common net sales','Paired margin','Base matched net','Target matched net','YoY change','YoY %'],v.areas.map(a=>[a.area,a.first+' / '+a.latest,a.observed,`${a.selectedObserved}/${v.calendar.length}`,money(a.summary.net_sales_php),pct(a.margin_pct),money(a.previous),money(a.current),money(a.change),pct(a.growth_pct)]))
+    table(el<HTMLTableElement>('Months'),['Area','Month','Status','Common KPI month','Records','Net sales','Supported gross profit','Paired revenue'],v.areas.flatMap(a=>a.months.map(m=>[a.area,m.period,m.status,v.common.includes(m.period)?'Yes':'No',m.row?.records??null,money(m.row?.net_sales_php??null),money(m.row?.gross_profit_php??null),money(m.row?.margin_revenue_basis_php??null)])))
+    el('ChartTitle').textContent=single?'Net sales for '+monthLabel(v.endMonth):'Monthly net sales'
+    el('ChartPeriod').textContent=single&&base.value?`${scope} vs ${monthLabel(v.endMonth)} ${base.value}`:scope
+    const points=v.areas.flatMap(a=>a.months.flatMap(m=>m.row?.net_sales_php!=null?[{area:a.area,period:m.period,value:Number(m.row.net_sales_php)}]:[]))
+    const peak=points.reduce<(typeof points)[number]|null>((max,point)=>!max||point.value>max.value?point:max,null)
+    el('ChartNote').textContent=!peak?'No eligible sales records for this selection.':single&&!base.value?'':single&&!v.matched.length?'The comparison month is unavailable for at least one selected area.':single?'Both years use the same month.':history?'Gaps mark months without eligible records.':`Highest recorded month · ${peak.area} · ${monthLabel(Number(peak.period.slice(5)))} · ${compactPesos.format(peak.value)}`
+    chart?.destroy();el('ChartWrap').hidden=false
+    chart=new Chart(el<HTMLCanvasElement>('Chart'),{
+      type:single?'bar':'line',
+      data:{labels:single?[v.year,...(base.value?[v.baseYear]:[])]:history?v.calendar:v.calendar.map(p=>monthLabel(Number(p.slice(5)))),datasets:v.areas.map((a,i)=>{
+        const color=i?'#a16d33':'#335f78'
+        const current=a.months.map(m=>m.row?.net_sales_php==null?null:Number(m.row.net_sales_php))
+        return {label:a.area,data:single&&base.value?[current[0],a.previous===null?null:Number(a.previous)]:current,spanGaps:false,borderColor:color,backgroundColor:color,borderDash:i?[6,4]:[]}
+      })},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,scales:{y:{beginAtZero:true,ticks:{callback:value=>compactPesos.format(Number(value))}}},plugins:{tooltip:{callbacks:{label:item=>item.parsed.y===null?'Unavailable':item.dataset.label+' · '+pesos.format(item.parsed.y)}}}}
+    })
+    el('Source').textContent=JSON.stringify(data.regional.source)+' · Paired margin = supported gross profit / its paired eligible revenue; gross profit is before operating expenses. Candidate only; source completeness unknown.'
+    el('Excluded').textContent='Separate unallocated source categories (not delivery areas): '+data.regional.unallocated_labels.join(', ')+'. No inferred Bicol/Mindoro/East territory assignment. Cavite province is a replacement rollup, never added to constituent totals.'
+    el<HTMLButtonElement>('StlLoad').disabled=false;renderStl()
+  }
+  const load=async()=>{
+    controller?.abort();controller=new AbortController()
+    const request=++sequence
+    loaded=true;clear();reload.disabled=true;el('Status').textContent='Loading delivery area sales…'
+    try{
+      const value=await getJson<DeliveryAreaData>('/api/sales/delivery-area-review',{signal:controller.signal})
+      if(disposed||request!==sequence)return
+      if(!validDeliveryAreaData(value))throw Error('Invalid area contract')
+      data=value
+      const years=[...new Set(value.area_months.map(r=>r.period.slice(0,4)))].sort()
+      const last=value.regional.source.calendar_end
+      if(!year.value)end.value=String(Number(last.slice(5)))
+      const previous=year.value
+      year.replaceChildren(...years.map(y=>new Option(y,y)))
+      year.value=years.includes(previous)?previous:years.at(-1)!
+      updateComparisonYears(base.value)
+      controls.forEach(c=>c.disabled=false);render()
+    }catch{
+      if(!disposed&&request===sequence){clear();el('Status').textContent='Delivery area source unavailable. Reload to try again.'}
+    }finally{if(!disposed&&request===sequence)reload.disabled=false}
+  }
+  for(const select of [area,peer,period,year,base,start,end])select.addEventListener('change',()=>{
+    if(period.value==='range'&&Number(start.value)>Number(end.value)){
+      if(select===start)end.value=start.value
+      else start.value=end.value
+    }
+    if(select===year){
+      updateComparisonYears('')
+      if(period.value==='ytd'&&data)end.value=year.value===data.regional.source.calendar_end.slice(0,4)?String(Number(data.regional.source.calendar_end.slice(5))):'12'
+    }
+    render()
+  })
+  el('Reload').addEventListener('click',load)
+  el('Overview').addEventListener('click',event=>{const target=(event.target as Element).closest<HTMLButtonElement>('button[data-area-history]');if(!data||!target)return;area.value=target.dataset.areaHistory!;peer.value=area.value;period.value='history';render();area.focus()})
+  el('CoverageExport').addEventListener('click',()=>{if(!data||el<HTMLButtonElement>('CoverageExport').disabled)return;const records=deliveryAreaCoverageCsv(data,viewYear(),base.value,Number(end.value),fromMonth()),url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-all-area-coverage-${viewYear()}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
+  download.addEventListener('click',()=>{if(!data||download.disabled)return;const records=deliveryAreaCsv(data,view()),quote=(v:unknown)=>'"'+String(v??'').replace(/"/g,'""')+'"';const url=URL.createObjectURL(new Blob(['\uFEFF'+records.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-delivery-areas-${area.value}-${peer.value}-${viewYear()}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
+  el('StlLoad').addEventListener('click',async()=>{if(!data)return;stlController?.abort();stlController=new AbortController();const current=data,request=++stlSequence;stl=null;el('StlTable').replaceChildren();el('StlPoints').replaceChildren();el<HTMLButtonElement>('StlExport').disabled=true;el('Stl').textContent='Loading verified area STL…';try{const value=await getJson<AreaStl>('/api/sales/delivery-area-stl',{signal:stlController.signal});if(disposed||request!==stlSequence||data!==current)return;if(value.status!=='delivery_area_stl_review'||JSON.stringify(value.source)!==JSON.stringify(current.regional.source))throw Error('Source mismatch');stl=value;renderStl()}catch{if(!disposed&&request===stlSequence)el('Stl').textContent='Area STL unavailable. No local files or regional components substituted.'}})
+  el('StlExport').addEventListener('click',()=>{if(!data||!stl||el<HTMLButtonElement>('StlExport').disabled)return;const records:unknown[][]=[['area','period','observed_net_sales_php','trend_php','seasonal_php','residual_php','segment_start','segment_end','dataset_id','mapping_sha256','artifact_sha256','forecast_approved'],...selectedPoints().map(p=>[p.area,p.period,p.observed_net_sales_php,p.trend_php,p.seasonal_php,p.residual_php,p.segment_start,p.segment_end,data!.regional.source.dataset_id,data!.regional.source.mapping_sha256,stl!.artifact_sha256,false])];const url=URL.createObjectURL(new Blob([records.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=`medshield-area-stl-${area.value}-${peer.value}-${year.value}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)})
+  const activate=(event:Event)=>{if((event as CustomEvent).detail?.name==='so1'&&!loaded)void load()}
+  root.addEventListener('medshield:sales-output-change',activate)
+  if(!host.hidden)void load()
+  return()=>{disposed=true;++sequence;++stlSequence;controller?.abort();stlController?.abort();chart?.destroy();root.removeEventListener('medshield:sales-output-change',activate);panel.remove()}
+}
