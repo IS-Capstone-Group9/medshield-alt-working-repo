@@ -70,14 +70,16 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
   const diag = section('dxDiagnostics', 'Where sales growth came from', `
     <p id="dxDiagnosticsStatus" role="status">Open Sales Diagnostics to load the breakdowns.</p>
     <p id="dxDiagnosticsFinding" class="analytical-finding"></p>
-    <dl class="dx-metrics"><div><dt>Latest change</dt><dd id="dxGrowth">Unavailable</dd></div>
-      <div><dt>From big orders</dt><dd id="dxFromLarge">Unavailable</dd></div>
-      <div><dt>From new products</dt><dd id="dxFromNew">Unavailable</dd></div>
+    <dl class="dx-metrics"><div><dt>Net sales change</dt><dd id="dxGrowth">Unavailable</dd><dd id="dxGrowthPeriod" class="sales-breakdown-period" hidden></dd></div>
+      <div><dt>Large-order contribution</dt><dd id="dxFromLarge">Unavailable</dd></div>
+      <div><dt>New-product contribution</dt><dd id="dxFromNew">Unavailable</dd></div>
       <div><dt>Unusual months</dt><dd id="dxUnusualCount">Unavailable</dd></div></dl>
-    <h4>More orders, or bigger orders?</h4>
-    <p id="dxActivityFinding" class="analytical-finding"></p>
-    ${scroll('dxActivity', 'Orders and order size by year')}
-    <p class="chart-subtitle">Receipts count delivery documents, not customers. 2024–2025 records are partly itemized; the latest year may be partial. Product counts are recorded labels with aliases unmerged.</p>
+    <section aria-labelledby="dxActivityTitle">
+      <h3 id="dxActivityTitle">Order volume and value</h3>
+      <p id="dxActivityFinding"></p>
+      ${scroll('dxActivity', 'Orders and order size by year')}
+      <p class="chart-subtitle">Receipts count delivery documents. 2024–2025 records are partly itemized, and the latest year may be partial. Product counts use recorded labels with aliases unmerged.</p>
+    </section>
     <details><summary>Margin by product family</summary>
       <p>The margin story is in "Why margin fell"; this splits the same fall by product family.</p>
       <dl class="dx-metrics"><div><dt>Margin, then → now</dt><dd id="dxMargin">Unavailable</dd></div>
@@ -141,19 +143,28 @@ export function installDiagnosticBreakdownsPanels(root: HTMLElement) {
       d.unusual.total.slice().reverse().map(u => [u.period, u.flag === 'HIGH' ? 'High' : 'Low', peso(u.value_php), peso(u.usual_php),
         u.value_php < 0.01 * u.usual_php ? 'Data gap (nearly empty month)' : u.cause.charAt(0) + u.cause.slice(1).toLowerCase(),
         u.top_families.map(t => t.family + (t.new ? ' (new)' : '')).join(', ')]))
-    const high = d.unusual.total.filter(u => u.flag === 'HIGH'), byLarge = high.filter(u => /LARGE/i.test(u.cause)).length
-    const recent = d.bridge.filter(b => b.matched_months >= 9).at(-1), bigNew = recent ? recent.large_orders_php + recent.new_families_php : 0
-    if (recent) { q('dxGrowth')!.textContent = `${mPeso(recent.change_php)} (${recent.from}→${recent.to})`; q('dxFromLarge')!.textContent = mPeso(recent.large_orders_php); q('dxFromNew')!.textContent = mPeso(recent.new_families_php) }
-    q('dxDiagnosticsFinding')!.textContent = recent ? `Sales ${recent.change_php >= 0 ? 'grew' : 'fell'} ${'₱' + (Math.abs(recent.change_php) / 1e6).toFixed(1) + 'M'} from ${recent.from} to ${recent.to}${recent.change_php > 0 && bigNew > 0.5 * recent.change_php ? ', mostly from big orders and new products' : ''}.` : ''
-      + (high.length ? ` Most sales spikes came from big orders (${byLarge} of ${high.length}).` : '')
+    const recent = d.bridge.filter(b => b.matched_months >= 9).at(-1)
+    if (recent) {
+      q('dxGrowth')!.textContent = mPeso(recent.change_php)
+      const period = q('dxGrowthPeriod')!
+      period.textContent = `${recent.from} → ${recent.to} · ${recent.matched_months} matched months`
+      period.hidden = false
+      q('dxFromLarge')!.textContent = mPeso(recent.large_orders_php)
+      q('dxFromNew')!.textContent = mPeso(recent.new_families_php)
+      const majorDrivers = recent.change_php > 0 && recent.large_orders_php > 0 && recent.new_families_php > 0
+        && recent.large_orders_php + recent.new_families_php > 0.5 * recent.change_php
+      q('dxDiagnosticsFinding')!.textContent = majorDrivers
+        ? 'Large orders and new products accounted for most of the latest matched-period growth.'
+        : 'The sales change compares the same recorded months in both years.'
+    }
     const act = d.activity ?? []
     if (act.length) {
       table(q('dxActivity') as HTMLTableElement, [['Year', false], ['Sales', true], ['Receipts', true], ['Sales per receipt', true], ['Items per receipt', true], ['Large orders', true], ['Large-order share', true], ['Products sold', true]],
         act.map(a => [a.months < 12 ? `${a.year} (${a.months} mo)` : String(a.year), peso(a.pesos_php), a.receipts.toLocaleString(), peso(a.pesos_per_receipt_php),
           a.lines_per_receipt === null ? 'Unavailable' : a.lines_per_receipt.toFixed(1), a.large_orders.toLocaleString(), pct(a.large_share_pct, 1), a.products.toLocaleString()]))
       const first = act[0], last = act.at(-1)!
-      q('dxActivityFinding')!.textContent = first.pesos_per_receipt_php && last.pesos_per_receipt_php
-        ? `Sales per receipt went from ${peso(first.pesos_per_receipt_php)} in ${first.year} to ${peso(last.pesos_per_receipt_php)} in ${last.year}, while receipts stayed between ${Math.min(...act.map(a => a.receipts)).toLocaleString()} and ${Math.max(...act.map(a => a.receipts)).toLocaleString()} a year. Growth came from bigger orders, not more orders, which is why receipts forecast well and pesos do not.`
+      q('dxActivityFinding')!.textContent = first !== last && first.pesos_per_receipt_php != null && last.pesos_per_receipt_php != null
+        ? `Sales per receipt were ${peso(first.pesos_per_receipt_php)} in ${first.year} and ${peso(last.pesos_per_receipt_php)} in ${last.year}. Recorded receipt counts ranged from ${Math.min(...act.map(a => a.receipts)).toLocaleString()} to ${Math.max(...act.map(a => a.receipts)).toLocaleString()} across the periods shown.`
         : ''
     }
     q('dxDiagnosticsStatus')!.textContent = stamp(d)

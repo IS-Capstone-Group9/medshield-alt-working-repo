@@ -53,10 +53,10 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
   const structure = section('dpStructure', 'How orders changed', `
     <p id="dpStructureStatus" role="status">Open Sales Diagnostics to load the yearly structure.</p>
     <p id="dpStructureFinding" class="analytical-finding"></p>
-    <dl class="dp-metrics"><div><dt>Typical order</dt><dd id="dpMedian">Unavailable</dd></div>
-      <div><dt>Big orders (₱500K+)</dt><dd id="dpLarge">Unavailable</dd></div>
-      <div><dt>From new products</dt><dd id="dpNew">Unavailable</dd></div>
-      <div><dt>Top 10 products</dt><dd id="dpTop10">Unavailable</dd></div></dl>
+    <dl class="dp-metrics"><div><dt>Typical order value</dt><dd id="dpMedian">Unavailable</dd><dd id="dpMedianPeriod" class="sales-breakdown-period" hidden></dd></div>
+      <div><dt>Sales from ₱500K+ orders</dt><dd id="dpLarge">Unavailable</dd><dd id="dpLargePeriod" class="sales-breakdown-period" hidden></dd></div>
+      <div><dt>Sales from new products</dt><dd id="dpNew">Unavailable</dd><dd id="dpNewPeriod" class="sales-breakdown-period" hidden></dd></div>
+      <div><dt>Sales from top 10 products</dt><dd id="dpTop10">Unavailable</dd><dd id="dpTop10Period" class="sales-breakdown-period" hidden></dd></div></dl>
     <h3>Order size and timing</h3>${scroll('dpOrders', 'Order size and within-month timing by year')}
     <h3>Products: new, lost and concentration</h3>${scroll('dpPortfolio', 'Product turnover and concentration by year')}
     <details><summary>Sales by buyer label</summary><p id="dpChannelNote"></p>${scroll('dpChannels', 'Share of sales by recorded label')}</details>
@@ -85,6 +85,14 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
     q('dpLarge')!.textContent = `${pct(big(first), 0)} → ${pct(big(last), 0)}`
     q('dpNew')!.textContent = pct(lastFull.portfolio?.new_net_share_pct, 0)
     q('dpTop10')!.textContent = pct(last.concentration.top10_share_pct, 0)
+    const latestPeriod = d.latest_year_months < 12 ? `${last.year} · ${d.latest_year_months} months` : String(last.year)
+    const comparedPeriods = first === last ? latestPeriod : `${first.year} → ${latestPeriod}`
+    for (const [id, value] of [['dpMedianPeriod', comparedPeriods], ['dpLargePeriod', comparedPeriods],
+      ['dpNewPeriod', lastFull === last ? latestPeriod : String(lastFull.year)], ['dpTop10Period', latestPeriod]]) {
+      const note = q(id)!
+      note.textContent = value
+      note.hidden = false
+    }
     const bands = Object.keys(last.order_size?.band_share_pct ?? {})
     table(q('dpOrders') as HTMLTableElement, [['Year', false], ['Orders', true], ['Typical order', true], ['Average order', true], ...bands.map(b => [b, true] as [string, boolean]), ['Delivered by day 20', true]],
       ys.map(y => [String(y.year), y.order_size?.documents.toLocaleString() ?? '–', peso(y.order_size?.median_php), peso(y.order_size?.mean_php), ...bands.map(b => pct(y.order_size?.band_share_pct[b], 0)), pct(y.timing?.median_by_day20_pct, 0)]))
@@ -97,7 +105,12 @@ export function installDescriptiveProfilePanels(root: HTMLElement) {
       ys.map(y => [String(y.year), ...cats.map(c => { const v = y.category.find(k => k.category === c); return v ? `${pct(v.share_pct, 0)} · ${pct(v.margin_pct, 0)}` : '–' })]))
     table(q('dpReturns') as HTMLTableElement, [['Year', false], ['Return lines', true], ['Returns vs sales', true], ['Discount rate', true]],
       ys.map(y => [String(y.year), y.returns.negative_lines.toLocaleString(), pct(y.returns.share_of_positive_pct), pct(y.discount_rate_pct)]))
-    q('dpStructureFinding')!.textContent = `Orders got bigger: the typical order grew from ${peso(first.order_size?.median_php)} to ${peso(last.order_size?.median_php)}, and big orders are now ${pct(big(last), 0)} of sales.`
+    const firstMedian = first.order_size?.median_php, lastMedian = last.order_size?.median_php
+    const firstShare = big(first), lastShare = big(last)
+    q('dpStructureFinding')!.textContent = firstMedian != null && lastMedian != null && lastMedian > firstMedian
+      && firstShare != null && lastShare != null && lastShare > firstShare
+      ? 'The typical order grew, and large orders accounted for a bigger share of sales.'
+      : 'Order values and shares use the recorded months shown below.'
     q('dpChannelNote')!.textContent = d.notes.channel; q('dpMarginNote')!.textContent = d.notes.margin
     q('dpStructureStatus')!.textContent = `Live data · ${first.year}–${last.year}${d.latest_year_months < 12 ? ` (${last.year}: ${d.latest_year_months} months)` : ''}`
   }

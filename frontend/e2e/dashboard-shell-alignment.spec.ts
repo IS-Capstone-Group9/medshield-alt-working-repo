@@ -14,6 +14,11 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     const color = await sidebar.evaluate(el => getComputedStyle(el).backgroundColor)
     await expect(bar).toHaveCSS('background-color', color)
     await expect(bar).toHaveCSS('background-image', 'none')
+    await expect(sidebar).toHaveCSS('border-right-width', '0px')
+    await expect(sidebar).toHaveCSS(
+      'background-image',
+      'linear-gradient(rgb(11, 26, 40) 80px, rgb(22, 47, 64) 60%, rgb(31, 66, 84) 100%)',
+    )
     const header = (await bounds(page, '.topbar'))!
     const brand = (await bounds(page, '.sidebar-brand'))!
     await info.attach('shell-geometry.json', {

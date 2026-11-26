@@ -87,7 +87,7 @@ Local verification passes: the actual renderer executes against an isolated DOM 
 
 ## Shared navigation color and header alignment — 24 November 2026
 
-The top header and sidebar now share the same solid navy token (`#0f2a44`). The logo row and topbar share an 80px height, with centered 44px menu controls, consistent horizontal insets and wrapped long titles. Mobile drawer branding fits beside its close button; expanded/collapsed desktop navigation and source-details placement remain functional. The Product Sales tabs and earlier Planning brief changes are retained.
+The top bar and sidebar logo row share deep navy (`#0b1a28`). The gradient fades to slate blue below the logo row in the desktop sidebar and mobile drawer. The logo row and topbar share an 80px height, with centered 44px menu controls, consistent horizontal insets and wrapped long titles. Mobile drawer branding fits beside its close button, and expanded/collapsed desktop navigation and source-details placement remain functional. The Product Sales tabs and earlier Planning brief changes are retained.
 
 Fresh shell checks pass at 320/390/768/1024/1440px, covering matching colors, header edges/heights, mobile drawer closure, the desktop icon rail, all dashboard destinations and no sideways page overflow. Final desktop/phone/drawer previews were self-reviewed; frontend TypeScript, focused lint and CRLF-aware whitespace checks pass. No shared-cache build, commit/push or fresh signed-in analytical acceptance. [Evidence and recovery](../outputs/shell_alignment_20261124/README.md).
 

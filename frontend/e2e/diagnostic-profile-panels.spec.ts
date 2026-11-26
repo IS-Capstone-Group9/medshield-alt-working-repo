@@ -17,6 +17,10 @@ const breakdowns = {
     { from: 2017, to: 2018, matched_months: 5, change_php: 1e6, large_orders_php: 1e6, continuing_families_php: 0, new_families_php: 0, lost_families_php: 0 },
     { from: 2024, to: 2025, matched_months: 12, change_php: 60e6, large_orders_php: 36e6, continuing_families_php: 8e6, new_families_php: 21e6, lost_families_php: -5e6 },
   ],
+  activity: [
+    { year: 2024, months: 12, pesos_php: 40e6, receipts: 1000, pesos_per_receipt_php: 40000, lines_per_receipt: 2, large_orders: 20, large_share_pct: 30, products: 200 },
+    { year: 2025, months: 12, pesos_php: 100e6, receipts: 1250, pesos_per_receipt_php: 80000, lines_per_receipt: 2, large_orders: 40, large_share_pct: 45, products: 230 },
+  ],
   unusual: { months_scored: 101, routine: [], total: [
     { period: '2017-12', flag: 'LOW', value_php: 3900, usual_php: 2_400_000, cause: 'BROAD', top_families: [] },
     { period: '2025-09', flag: 'HIGH', value_php: 16e6, usual_php: 3.5e6, cause: 'LARGE ORDERS', top_families: [{ family: 'SYNTHETIC A', deviation: 1e6, new: true }] },
@@ -77,9 +81,10 @@ test('Sales Diagnostics shows the breakdowns and the yearly structure, and other
   await expect(page.locator('#dxMargin')).toHaveText('70% → 50%')
   await expect(page.locator('#dxMix')).toHaveText('−15.0 pts')
   await expect(page.locator('#dxUnusualCount')).toHaveText('2 of 101')
-  await expect(page.locator('#dxGrowth')).toHaveText('+₱60.0M (2024→2025)')
+  await expect(page.locator('#dxGrowth')).toHaveText('+₱60.0M')
+  await expect(page.locator('#dxGrowthPeriod')).toHaveText('2024 → 2025 · 12 matched months')
   await expect(page.locator('#dxFromLarge')).toHaveText('+₱36.0M')
-  await expect(page.locator('#dxDiagnosticsFinding')).toContainText('Sales grew ₱60.0M from 2024 to 2025, mostly from big orders and new products.')
+  await expect(page.locator('#dxDiagnosticsFinding')).toHaveText('Large orders and new products accounted for most of the latest matched-period growth.')
   await expect(page.locator('#dxMarginNote')).toContainText('60.0% of 2019 sales against 90.0% of 2025')
   // Year pairs with fewer than nine matched months are not shown.
   await expect(page.locator('#dxBridge tbody tr')).toHaveCount(1)
@@ -91,15 +96,35 @@ test('Sales Diagnostics shows the breakdowns and the yearly structure, and other
   await expect(page.locator('#dpLarge')).toHaveText('49% → 60%')
   await expect(page.locator('#dpOrders tbody tr')).toHaveCount(2)
   await expect(page.locator('#dpStructureStatus')).toContainText('2026: 9 months')
+  await expect(page.locator('#dpNewPeriod')).toHaveText('2025')
+  await expect(page.locator('#dpTop10Period')).toHaveText('2026 · 9 months')
   await expect(page.locator('#dxSurvivalStatus')).toHaveText('Open Products to load survival.')
   await expect(page.locator('#dpProfileStatus')).toHaveText('Open Products to load the profile.')
+})
+
+test('Growth breakdowns show compact figures and keep the receipt reading with its table', async ({ page }, info) => {
+  await mountDashboardHarness(page, responses())
+  await openPage(page, 'revenue')
+  await page.locator('[data-sales-output-tab="growth"]').first().click()
+  const group = page.locator('#salesGrowthBreakdowns')
+  await expect(group.locator('#dxGrowth')).toHaveText('+₱60.0M')
+  await expect(group.locator('#dpStructureFinding')).toHaveText('The typical order grew, and large orders accounted for a bigger share of sales.')
+  await expect(group.locator('#dxActivityFinding')).toBeHidden()
+  await expect(group.locator('#dxDiagnosticsDetails > summary')).toHaveText('Details · 5 tables')
+  await expect(group.locator('#dpStructureDetails > summary')).toHaveText('Details · 5 tables')
+  await group.screenshot({ path: info.outputPath('sales-order-breakdowns.png') })
+  await group.locator('#dxDiagnosticsDetails > summary').press('Enter')
+  await expect(group.locator('#dxActivityFinding')).toContainText('Recorded receipt counts ranged from 1,000 to 1,250')
+  await expect(group.locator('#dxActivity tbody tr')).toHaveCount(2)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await fits(page)
 })
 
 test('Products shows survival and the product-group profile as a description, not a rule', async ({ page }) => {
   await mountDashboardHarness(page, responses())
   await openPage(page, 'products')
-  // Planning evidence opens the full studies from one action.
-  await page.getByRole('button', { name: 'View planning studies' }).click()
+  await page.getByRole('tab', { name: 'Planning studies', exact: true }).click()
+  await page.locator('#ppStudyEvidence > summary').press('Enter')
   await expect(page.locator('#familyAbc')).toBeVisible()
   // The Products page removes the reference markup's sample tables when it opens; gateway panels must survive that.
   for (const id of ['familyAbc', 'dxSurvival', 'dpProfile']) await reveal(page, id)
@@ -137,7 +162,8 @@ test('Forecast and Inventory keep the Government range and omit the reserve tabl
   await expect(region).toBeFocused()
   await fits(page)
   await openPage(page, 'inventory')
-  await expect(page.locator('#psMoney')).toContainText('up to ₱6.0M in October 2026')
+  await page.locator('#psMoney summary').getByText('Separate government-order scenario').press('Enter')
+  await expect(page.locator('#psMoney').getByText('Up to ₱6.0M in October 2026', { exact: false })).toBeVisible()
   await expect(page.locator('#psReady')).toHaveCount(0)
 })
 
@@ -153,7 +179,7 @@ test('a failed source shows the unavailable state with no values, then recovers 
   await openPage(page, 'revenue')
   await expect(page.locator('#dxMargin')).toHaveText('70% → 50%')
   await openPage(page, 'products')
-  await expect(page.locator('#dpProfileStatus')).toHaveText('Demand profile unavailable. Reopen the page to retry; no substitute values were used.')
+  await expect(page.locator('#dpProfileStatus')).toHaveText('Demand profile unavailable. Reload the page to retry; no substitute values were used.')
   await expect(page.locator('#dpProfileTable tbody tr')).toHaveCount(0)
 })
 

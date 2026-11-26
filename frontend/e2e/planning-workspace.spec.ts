@@ -34,6 +34,58 @@ async function openScenario(page: Page) {
   if (await builder.getAttribute('open') === null) await builder.locator(':scope > summary').click()
 }
 
+test('inventory outlook leads with source values and opens the relevant tasks', async ({ page }, info) => {
+  await mountDashboardHarness(page, {
+    '/api/sales/receipt-forecast': {
+      quarter: { next: { period: '2026Q4', forecast: 329, low: 278, high: 378 } },
+      month: { next: { period: '2026-10', forecast: 110, low: 83, high: 140 } },
+    },
+    '/api/sales/quarterly-range': { routine: { next: { quarter: '2026Q4', low_php: 15600000, high_php: 36800000 } } },
+    '/api/sales/surge-preparedness': { preparedness_window_months: Array.from({ length: 11 }, (_, i) => i + 2) },
+    '/api/sales/prescriptive-policy': stock,
+  })
+  await page.locator('[data-dashboard-page="inventory"]').click()
+  await page.setViewportSize({ width: 955, height: 830 })
+  const outlook = page.locator('#planningSummary')
+  await expect(outlook.getByRole('heading', { level: 2 })).toHaveText([
+    'Next quarter at a glance', 'What to stock', 'What would make this better',
+  ])
+  const headers = outlook.locator('.ps-header')
+  await expect(headers.nth(0)).toHaveCSS('background-color', 'rgb(15, 42, 68)')
+  for (const index of [1, 2]) {
+    await expect(headers.nth(index)).toHaveCSS('background-color', 'rgb(11, 34, 56)')
+    await expect(headers.nth(index).getByRole('heading')).toHaveCSS('color', 'rgb(255, 255, 255)')
+  }
+  const checkHeadingAlignment = async () => {
+    const positions = await outlook.locator('.ps-section').evaluateAll(sections => sections.map(section => ({
+      heading: section.querySelector('h2')!.getBoundingClientRect().left,
+      card: section.querySelector('.ps-card')!.getBoundingClientRect().left,
+    })))
+    expect(positions).toEqual(positions.map(() => ({ heading: positions[0].heading, card: positions[0].heading })))
+  }
+  await checkHeadingAlignment()
+  await expect(outlook.locator('#psOrders .ps-value')).toHaveText('329 deliveries')
+  await expect(outlook.locator('#psMoney .ps-value')).toHaveText('₱15.6M–₱36.8M')
+  await expect(outlook.locator('#psWhen .ps-value')).toHaveText('February–December')
+  await expect(outlook.getByText('Government-order scenario unavailable.')).toBeVisible()
+  await page.screenshot({ path: info.outputPath('inventory-outlook-desktop.png'), animations: 'disabled' })
+  await outlook.getByText('Monthly estimate and past error').click()
+  await expect(outlook.getByText('October 2026: about 110 deliveries (83–140).')).toBeVisible()
+  await outlook.getByRole('button', { name: 'Open medicine watchlist' }).click()
+  await expect(page.getByRole('tab', { name: 'Medicine watchlist' })).toBeFocused()
+  await expect(page.locator('#medicineWatchlist')).toBeVisible()
+  await outlook.getByRole('button', { name: 'Open seasonal plan' }).click()
+  await expect(page.getByRole('tab', { name: 'Seasonal plan' })).toBeFocused()
+  await expect(page.locator('#planningSeasonalPanel')).toBeVisible()
+  await outlook.getByRole('button', { name: 'Review stock estimates' }).click()
+  await expect(page.locator('#stockPolicy')).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await checkHeadingAlignment()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.screenshot({ path: info.outputPath('inventory-outlook-mobile.png'), animations: 'disabled', fullPage: true })
+})
+
 for (const width of [1440, 824, 390]) test(`Planning shows one task with visible limits and fits at ${width}px`, async ({ page }, info) => {
   await setup(page)
   await page.setViewportSize({ width, height: 900 })
