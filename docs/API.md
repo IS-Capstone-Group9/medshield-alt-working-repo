@@ -238,6 +238,24 @@ identity/unit flags. Reload/source change/failure clears prior results and expor
 
 ## Optional shared purchase capacity — 30 October 2026
 
+## Capability-review additions — 27 November 2026
+
+`POST /api/sales/planning-robustness` (G09) accepts the same body as
+`planning-solve` and uses the same auth, scope and shortlist checks. It returns
+`rows` (base = unchanged solver result, then one-at-a-time budget ×0.5/0.75/1.25/1.5,
+A3 lead days and A6 shelf-life days for items with EOQ/ROP inputs) and
+`thresholds` (`changes_at`, `robust_across_tested_range`). `?format=csv`
+downloads the rows. If the base scenario is unsolved it returns `base_not_solved`.
+It issues no decision receipt; `company_benefit_claimed` and
+`procurement_execution_approved` are false.
+
+`GET /api/sales/prescriptive-policy` includes `validation_crosswalk` (G05):
+per retained study, `claim`, `differences` and `claim_status`
+(`not_evaluated_for_this_cohort` unless the population matches).
+`GET /api/sales/margin-drivers` years include `coverage` (G08).
+`GET /api/sales/receipt-forecast` series include `reliability.windows` (G10).
+The model register includes `reviewed`, `study_date`, `status_authority` and approval flags (G01).
+
 `POST /api/sales/planning-solve` retains authentication/current-source shortlist
 validation. Optional `purchase_capacity_units` is a nonnegative integer (zero is
 explicit); `capacity_unit_label` is required and every item must supply the exact

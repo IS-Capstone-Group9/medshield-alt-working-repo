@@ -35,6 +35,39 @@ export const POLICY = {
   errorWindow: 24,
 } as const
 
+/**
+ * G05 validation crosswalk. Each retained policy study is compared with the served v2 policy on the settings that define
+ * its population. A study's benefit carries over only when every dimension matches; otherwise the claim is shown as
+ * "not evaluated for this cohort". Values are copied from each study's results.json / README; the studies stay unchanged.
+ */
+export const POLICY_STUDIES = [
+  {study: 'outputs/o4_prescriptive_policy_20261113', claim: '94.4% cycle service vs 91.1% target (14 days)', grain: 'family', mapping_sha256: 'df9050d7fd7745ea63a2ab4e9035a3f9a8a1b143f2f73a6ad306a1ddab3a823d',
+    families: 65, start: '2020-01', origins: '2021-12..2026-07', cost_basis: 'not_used', history_gates: false},
+  {study: 'outputs/benefit_sensitivity_20261117', claim: '15–52% less stock than a uniform rule; 34.1% at 14 days (simulated)', grain: 'family', mapping_sha256: 'df9050d7fd7745ea63a2ab4e9035a3f9a8a1b143f2f73a6ad306a1ddab3a823d',
+    families: 65, start: '2020-01', origins: '2021-12..2026-07', cost_basis: 'company_share_0.4097', history_gates: false},
+  {study: 'outputs/family_rerun_20261111', claim: '96.2% service for per-family 95% safety stock', grain: 'family', mapping_sha256: 'df9050d7fd7745ea63a2ab4e9035a3f9a8a1b143f2f73a6ad306a1ddab3a823d',
+    families: null, start: '2020-01', origins: 'prior-year A families', cost_basis: 'not_used', history_gates: false},
+  {study: 'outputs/so4_segment_policy_20261121', claim: 'Single reference: 87.0% routine fill, 7.8% simulated expiry (12-month shelf life)', grain: 'ingredient', mapping_sha256: null,
+    families: null, start: '2020-01', origins: '2022-07..2026-09', cost_basis: 'ingredient_dominant_product', history_gates: false},
+] as const
+
+export function policyValidationCrosswalk(served: {mapping_sha256: string; families: number; start: string; lead_days: number}) {
+  const rows = POLICY_STUDIES.map(st => {
+    const differences: string[] = []
+    if (st.grain !== 'family') differences.push(`grain: ${st.grain} vs family`)
+    if (st.mapping_sha256 !== served.mapping_sha256) differences.push(`family mapping: ${st.mapping_sha256 ? st.mapping_sha256.slice(0, 8) : 'none'} vs ${served.mapping_sha256.slice(0, 8)}`)
+    if (st.families !== null && st.families !== served.families) differences.push(`families: ${st.families} vs ${served.families}`)
+    if (st.start !== served.start) differences.push(`history start: ${st.start} vs ${served.start}`)
+    if (!st.history_gates) differences.push('first-observation history gates: absent in study, applied in v2')
+    if (st.cost_basis !== 'not_used') differences.push(`cost basis: ${st.cost_basis} vs recorded family TP ratio`)
+    return {study: st.study, claim: st.claim, differences,
+      claim_status: differences.length ? 'not_evaluated_for_this_cohort' : 'evaluated_on_matching_population'}
+  })
+  return {served: {...served, policy_version: POLICY.version}, studies: rows,
+    transferable_claims: rows.filter(r => r.claim_status === 'evaluated_on_matching_population').map(r => r.claim),
+    note: 'A study claim applies to the served policy only when its population matches. Differences are listed rather than reconciled; the live backtest above is retrospective, on months already inspected, and not an R6 revalidation.'}
+}
+
 type Mapping = ReturnType<typeof parseFamilyMapping>
 type Case = {o: number; xyz: string; q: number; d: number; s: number; a: number}
 
@@ -222,6 +255,7 @@ export function buildPrescriptivePolicy(mapping: Mapping, rows: Array<Record<str
       uniform_rule: uniform,
       evidence: 'retrospective_exploratory_gateway_v2_not_R6_revalidation',
     },
+    validation_crosswalk: policyValidationCrosswalk({mapping_sha256: FAMILY_BINDING.mappingSha256, families: families.length, start: POLICY.start, lead_days: leadDays}),
     assumptions: {lead_days: 'researcher_assumption_A3', service_targets: 'stated_policy_choice'},
     history_rules: 'Prior-year classification requires history from January; error windows start after six recorded-history calendar months. Later family absence within observed company months is an accounting zero, not proof of zero demand.',
     units: 'php_sales_value_not_purchase_quantities',

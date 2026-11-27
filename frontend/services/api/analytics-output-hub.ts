@@ -494,6 +494,20 @@ export function installAnalyticsOutputHub(root: HTMLElement) {
         provenance_note: note.textContent,
         source_identity: null,
         source_identity_note: 'Use the source-specific export for its source/run/assumption identities.',
+        // G11: point every reader of this summary to the authoritative native exports. Identities are not inferred here:
+        // each native export carries its own source/release, so the summary never claims one common release.
+        native_outputs: definition.outputs.map(output => {
+          const target = page.querySelector<HTMLButtonElement>(output.selector)
+          const available = exportVisible(target, output.selector) && !target.disabled && target.getAttribute('aria-disabled') !== 'true'
+          return {
+            label: output.label,
+            control_id: output.selector.replace(/^#/, ''),
+            available_at_capture: available,
+            unavailable_reason: available ? null : target ? 'Panel not loaded or export disabled when the summary was captured.' : 'Export control not present on this page.',
+            source_identity: null,
+          }
+        }),
+        native_outputs_note: 'Values and source identities are authoritative only in these native exports. Panels on one page can use different source cutoffs.',
         approval_granted_by_export: false,
       }
       const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json;charset=utf-8' }))

@@ -32,3 +32,18 @@ test('reads the verified warehouse view only', async () => {
   assert.match(sql, /medshield_warehouse\.sales_routine_activity_v1/); assert.equal(sql, receiptForecastSql())
   assert.equal(d.status, 'receipt_forecast')
 })
+
+test('G10: calendar-year reliability windows reconcile to the registered backtest and keep every miss', () => {
+  const d = buildReceiptForecast(rows)
+  for (const s of [d.month, d.quarter]) {
+    const w = s.reliability.windows
+    assert.deepEqual(w.map(x => x.window), ['2024', '2025', '2026'])
+    assert.equal(w.reduce((n, x) => n + x.scored, 0), s.backtest.scored)
+    assert.equal(w.reduce((n, x) => n + x.covered, 0), s.backtest.covered)
+    const actualTotal = s.test.reduce((n, p) => n + p.actual, 0)
+    const pooled = w.reduce((n, x) => n + x.wape_pct * s.test.filter(p => p.period.startsWith(x.window)).reduce((m, p) => m + p.actual, 0), 0) / actualTotal
+    assert.ok(Math.abs(pooled - s.backtest.wape_pct) < 1e-9)
+  }
+  assert.deepEqual(d.quarter.reliability.windows.map(x => x.low_count), [false, false, true])   // 2026 has 3 quarters
+  assert.ok(d.month.reliability.windows.every(x => !x.low_count))
+})

@@ -6,6 +6,7 @@ import {readOriginalStl} from './originalStl'
 import {currentFinancialScope, financialScopeMetadata, scopedFinancialRelease, withFinancialScope, FinancialScopeError} from './financialScope'
 import {originalItemizedFactSql} from './originalItemizedSource'
 import { planningHistoryClause, PlanningScenarioInputError, solvePlanningScenario } from './planningScenario'
+import { planningRobustness } from './planningRobustness'
 import { planningEvidenceChecksum, PLANNING_EVIDENCE_VERSION } from './planningEvidence'
 import { catalogProjection } from './catalogContract'
 import { CATALOG_POLICIES, descriptiveBinding, descriptiveSiblingTable, readDescriptiveRelease, qualifiedTable, type DescriptiveRelease } from './descriptiveSource'
@@ -1161,6 +1162,25 @@ export async function solveDatabricksPlanningScenario(body: Record<string, unkno
       ...result,
       source_release: { dataset_id: release.dataset_id, fact_delta_version: release.fact_delta_version },
     } : result
+  } catch (error) {
+    if (error instanceof PlanningScenarioInputError) throw new DatabricksDashboardInputError(error.message)
+    throw error
+  }
+}
+
+/** G09: the same validated scope and shortlist as planning-solve, re-solved across the fixed assumption grid. */
+export async function robustDatabricksPlanningScenario(body: Record<string, unknown>) {
+  if (body.acknowledged !== true) throw new DatabricksDashboardInputError('Confirm that inputs are scenario assumptions for review')
+  if (!body.scope || typeof body.scope !== 'object' || Array.isArray(body.scope)) throw new DatabricksDashboardInputError('Planning scope is required')
+  const scope = body.scope as { sector?: string; territory?: string }
+  if ((scope.sector !== undefined && typeof scope.sector !== 'string') || (scope.territory !== undefined && typeof scope.territory !== 'string')) {
+    throw new DatabricksDashboardInputError('Planning scope must contain valid text filters')
+  }
+  const shortlist = await getDatabricksPlanningShortlist(scope)
+  try {
+    const result = planningRobustness(body, shortlist)
+    const release = shortlist.source.release
+    return { ...result, source_release: release ? { dataset_id: release.dataset_id, fact_delta_version: release.fact_delta_version } : null }
   } catch (error) {
     if (error instanceof PlanningScenarioInputError) throw new DatabricksDashboardInputError(error.message)
     throw error

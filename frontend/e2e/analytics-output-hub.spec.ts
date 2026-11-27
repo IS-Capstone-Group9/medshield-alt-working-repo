@@ -271,6 +271,12 @@ test('every tab downloads only current displayed text and clearly incomplete pro
     expect(result.timezone).toBe('Asia/Manila')
     expect(result.displayed_readouts[0].text).toContain('₱0')
     expect(result.provenance_note).toContain('displayed text')
+    // G11: every native output is listed with availability, a reason when absent, and no inferred identity.
+    expect(Array.isArray(result.native_outputs)).toBe(true)
+    for (const output of result.native_outputs) {
+      expect(output.source_identity).toBeNull()
+      expect(output.available_at_capture === true ? output.unavailable_reason : typeof output.unavailable_reason).toBe(output.available_at_capture ? null : 'string')
+    }
   }
   await expect(page.locator('[data-analytics-tab="weather-validation"] [data-analytics-native-output]')).toHaveCount(0)
 })

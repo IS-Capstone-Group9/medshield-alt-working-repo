@@ -203,6 +203,61 @@ export async function refreshPlanning(): Promise<boolean> {
   }
 }
 
+type RobustRow = { label: string; status: string; spend_php: number | null; mean_fulfillment_pct: number | null; unmet_units: number | null; products_exceeding_shelf_screen: number | null; decision_changed: boolean }
+type Robust = { status: string; rows: RobustRow[]; thresholds: { dimension: string; changes_at: (number | null)[]; robust_across_tested_range: boolean }[]; note: string }
+let robustCsv: string | null = null
+function robustnessPanel() {
+  let panel = document.getElementById('planRobustness') as HTMLDetailsElement | null
+  if (!panel) {
+    const anchor = document.getElementById('planSummary')
+    if (!anchor) return null
+    panel = document.createElement('details'); panel.id = 'planRobustness'; panel.hidden = true
+    panel.innerHTML = '<summary>Does the plan hold if assumptions change?</summary><p id="planRobustnessStatus" role="status"></p>'
+      + '<div class="table-responsive-wrap" tabindex="0" role="region" aria-label="Scenario outcomes as one assumption changes"><table id="planRobustnessTable" class="product-table"></table></div>'
+      + '<p id="planRobustnessNote" class="chart-subtitle"></p><button type="button" class="btn btn-secondary" id="planRobustnessExport" disabled>Download sensitivity CSV</button>'
+    anchor.after(panel)
+    panel.querySelector('#planRobustnessExport')!.addEventListener('click', () => {
+      if (!robustCsv) return
+      const url = URL.createObjectURL(new Blob([robustCsv], { type: 'text/csv;charset=utf-8' }))
+      const a = Object.assign(document.createElement('a'), { href: url, download: 'medshield-planning-robustness.csv' }); a.click(); URL.revokeObjectURL(url)
+    })
+  }
+  return panel
+}
+function clearRobustness() {
+  robustCsv = null
+  const panel = document.getElementById('planRobustness')
+  if (panel) { panel.hidden = true; (panel.querySelector('#planRobustnessTable') as HTMLTableElement | null)?.replaceChildren(); (panel.querySelector('#planRobustnessExport') as HTMLButtonElement).disabled = true }
+}
+const DIMENSION: Record<string, string> = { budget: 'Budget', lead_days: 'Lead time', shelf_life_days: 'Shelf life' }
+/** G09: re-solve the identical entered request across the fixed assumption grid; scenario rows only. */
+async function runRobustness(body: unknown, request: number, signal: AbortSignal) {
+  const panel = robustnessPanel(); if (!panel) return
+  const status = panel.querySelector('#planRobustnessStatus')!
+  panel.hidden = false; status.textContent = 'Testing the plan against other assumptions…'
+  try {
+    const r = await authenticatedJson<Robust>('/api/sales/planning-robustness', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
+    if (request !== planningSolve) return
+    if (r.status !== 'planning_robustness') { status.textContent = 'The entered scenario could not be solved, so no sensitivity was calculated.'; return }
+    const t = panel.querySelector('#planRobustnessTable') as HTMLTableElement; t.replaceChildren()
+    const h = t.createTHead().insertRow()
+    ;['Assumption', 'Result', 'Spend', 'Average coverage', 'Unmet units', 'Over shelf-life screen', 'Purchase changes?'].forEach(l => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = l; h.append(th) })
+    const b = t.createTBody(), peso = (v: number | null) => v === null ? '–' : '₱' + Math.round(v).toLocaleString('en-PH')
+    for (const x of r.rows) { const row = b.insertRow()
+      ;[x.label, x.status === 'scenario_allocation' ? 'Feasible' : x.status === 'infeasible' ? 'Not feasible' : x.status, peso(x.spend_php),
+        x.mean_fulfillment_pct === null ? '–' : x.mean_fulfillment_pct.toFixed(1) + '%', x.unmet_units === null ? '–' : x.unmet_units.toLocaleString('en-PH'),
+        x.products_exceeding_shelf_screen === null ? '–' : String(x.products_exceeding_shelf_screen), x.decision_changed ? 'Yes' : 'No'].forEach(v => { row.insertCell().textContent = v }) }
+    const fragile = r.thresholds.filter(x => !x.robust_across_tested_range).map(x => `${DIMENSION[x.dimension] ?? x.dimension} (changes at ${x.changes_at.join(', ')})`)
+    status.textContent = fragile.length ? `The purchase plan changes with: ${fragile.join('; ')}.` : 'The purchase plan stays the same across every tested assumption.'
+    panel.querySelector('#planRobustnessNote')!.textContent = r.note
+    robustCsv = [['Assumption', 'Result', 'Spend PHP', 'Average coverage %', 'Unmet units', 'Over shelf-life screen', 'Purchase changes'].join(','),
+      ...r.rows.map(x => [x.label, x.status, x.spend_php ?? '', x.mean_fulfillment_pct?.toFixed(2) ?? '', x.unmet_units ?? '', x.products_exceeding_shelf_screen ?? '', x.decision_changed].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))].join('\n')
+    ;(panel.querySelector('#planRobustnessExport') as HTMLButtonElement).disabled = false
+  } catch (error) {
+    if (request === planningSolve && !signal.aborted) status.textContent = 'Sensitivity unavailable: ' + (error instanceof Error ? error.message : 'request failed') + '. The plan above is unchanged.'
+  }
+}
+
 async function solvePlanning() {
   cancelPlanningSolve()
   const request = planningSolve
@@ -217,6 +272,7 @@ async function solvePlanning() {
       apply(result)
       const panel = document.getElementById('planDecisionPanel')
       if (panel && !panel.hidden) planningDecisionReceipt = result.decision_receipt ?? null
+      if ((result as { status?: string }).status === 'scenario_allocation') void runRobustness(body, request, controller.signal)
     }
   } catch (error) { if (request === planningSolve && (window as any).setPlanningResult === apply) apply(null, error instanceof Error ? error.message : 'Planning failed') }
   finally { if (planningSolveController === controller) planningSolveController = null }
@@ -249,7 +305,7 @@ async function recordPlanningDecision(form: HTMLFormElement) {
 }
 
 export function installCommonInteractions(root: HTMLElement, activeListeners: any[] = []) {
-  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': cancelPlanningSolve })) {
+  for (const [type, listener] of Object.entries({ 'medshield:planning-change': () => { void refreshPlanning() }, 'medshield:planning-solve': () => { void solvePlanning() }, 'medshield:plan-invalidated': () => { cancelPlanningSolve(); clearRobustness() } })) {
     window.addEventListener(type, listener)
     activeListeners.push({ target: window, type, listener })
   }

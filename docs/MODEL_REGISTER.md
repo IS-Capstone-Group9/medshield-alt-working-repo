@@ -278,3 +278,15 @@ new months can confirm them.
 
 A retired model may get one new pre-registered attempt with a stated reason, and the outcome is final. Promotion to an
 operational forecast or stock rule needs prospective evidence and business approval, neither of which exists today.
+
+## Predictive strengthening study — 27 November 2026 (retrospective)
+
+Pre-registered and hashed before scoring ([outputs/predictive_strengthening_20261127](../outputs/predictive_strengthening_20261127/README.md)). Standard win rule (decision 038).
+
+| Candidate | Target | Result | Outcome |
+|---|---|---|---|
+| Receipts mean_6 × 3-month value per receipt + 12-month large-order mean | Total pesos, monthly, 57 targets | 50.8% vs mean_6 49.7%; routine part 37.9% vs 38.4% (not significant) | Failed |
+| Growth-adjusted mean_6 (R5 formula) | Routine receipts, monthly | 17.7% vs 16.6% | Failed |
+| Growth-adjusted mean_2 | Routine receipts, quarterly, 11 targets | 11.6% vs 9.99% | Failed |
+
+Registered R5 (total pesos, new months only) is unchanged and still pending.

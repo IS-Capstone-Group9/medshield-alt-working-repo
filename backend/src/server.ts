@@ -57,6 +57,7 @@ import path from 'node:path'
 import { existsSync } from 'node:fs'
 import { config as loadDotenv } from 'dotenv'
 import cors from 'cors'
+import { robustnessCsv } from './planningRobustness'
 import express, { NextFunction, Request, Response } from 'express'
 import rateLimit from 'express-rate-limit'
 
@@ -87,6 +88,7 @@ import {
   getDatabricksSalesDiagnostics,
   getDatabricksWeatherEffects,
   solveDatabricksPlanningScenario,
+  robustDatabricksPlanningScenario,
 } from './databricksDashboard'
 import {
   DatabricksYearlySyncInProgressError,
@@ -1059,6 +1061,17 @@ app.post('/api/sales/planning-solve', requireAuth, async (req: AuthenticatedRequ
         secret.length < 32 || !('source_release' in result) || !result.source_release) return res.json(result)
     const receipt = createPlanningReceipt(req.user.account_id, req.body.checksum, result.source_release, result, req.body, secret)
     return res.set('Cache-Control', 'no-store').json({ ...result, decision_receipt: receipt })
+  } catch (error) { return databricksDashboardFailure(res, error) }
+})
+
+// G09: assumption-robustness pack for the entered scenario. Scenario rows only; no receipt, decision or purchase.
+app.post('/api/sales/planning-robustness', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const result = await robustDatabricksPlanningScenario(req.body ?? {})
+    if (req.query.format === 'csv' && result.status === 'planning_robustness') {
+      return res.set('Cache-Control', 'no-store').type('text/csv').attachment('medshield-planning-robustness.csv').send(robustnessCsv(result))
+    }
+    return res.set('Cache-Control', 'no-store').json(result)
   } catch (error) { return databricksDashboardFailure(res, error) }
 })
 

@@ -1,5 +1,56 @@
 # MedShield Current State
 
+## Peso plan card on Forecast — 27 November 2026
+
+`frontend/services/api/peso-plan-panel.ts` adds a **Peso plan** card at the top of Forecast → Quarterly outlook. It combines three tested outputs without adding a model:
+- the routine-sales quarterly range
+- the next-quarter routine receipt workload
+- the Government large-order P10–P90 readiness range
+
+Value per receipt is derived (routine point ÷ receipt point) and labelled. If the routine range or receipts fail, the card is unavailable with no substitute; if readiness fails, only that figure says unavailable. Signed-in live check passed: Q4 2026 routine ₱15.6M–₱36.8M (point ₱22.3M), 278–378 receipts, Government large orders in 17 of the last 24 months with October P10–P90 ₱0.0M–₱6.6M.
+
+## Predictive strengthening study — 27 November 2026
+
+Two pre-registered, retrospective studies ([outputs/predictive_strengthening_20261127](../outputs/predictive_strengthening_20261127/README.md); registration hashed before scoring) tested whether the predictive layer could be made stronger from the existing ledger. **No candidate passed the standard win rule.**
+
+- Split peso forecast (receipts × recent value per receipt + expected large orders): 50.8% vs mean_6 49.7%.
+- Growth-adjusted receipts: monthly 17.7% vs 16.6%; quarterly 11.6% vs 9.99%. It reduced the 2026 under-forecast but over-corrected 2024.
+
+mean_6 and mean_2 remain the references. Forecasts from the September cutoff are unchanged: October 109.5 receipts, Q4 328.5. The main remaining lever is data, not models: dated large-order pipeline data would bring total-peso error toward the 20.7% bound ([docs/FORECAST_DATA_REQUIREMENTS.md](FORECAST_DATA_REQUIREMENTS.md)). Two failed entries were added to `modelRegister.ts` and `docs/MODEL_REGISTER.md`.
+
+## Signed-in live checks for G02/G12 and the new gap outputs — 27 November 2026
+
+`frontend/e2e/capability-gaps-live.spec.ts` ran signed in as the local test account (credentials from git-ignored `frontend/.env.e2e.local`) against the running `next dev` and `tsx watch` gateway on live Databricks Gold (dataset `e87cae21986d…` v0). **7 of 7 passed in one run (72 s).**
+
+- **G02 STL:** 81 fitted months (2020-01 to 2026-09). For four source months (latest 2026-09, largest positive and negative residuals, a negative seasonal month), all four displayed component amounts match the gateway rows to the centavo, the +/− operators match the signs, trend + seasonal + residual = recorded, and the chart highlight moves to the selected month.
+- **G02 Growth Scenario:** live 2026Q4, +20% Government, cash-first calculated 362.1 receipts against a 328.5 baseline. The CSV contains the quarter, and editing an input clears the result and disables export.
+- **G08 live:** missing-cost sales reconcile with value coverage every year. Value and row coverage differ, and the cohort-shift flag fires for 2019, 2020, 2021 and 2025. In 2025, value coverage fell from 98.9% to 90.3% while row coverage fell only from 99.4% to 97.7%, so part of that year's margin change reflects which sales have costs.
+- **G10 live:** the receipt forecast reproduces the registered result, and the yearly reliability table matches the response.
+- **G05 live:** no earlier benefit is transferable, and all retained studies are listed.
+- **G11 live:** the Forecast summary JSON lists native outputs with null identity and reasons when unavailable.
+- **G12 recovery:** a simulated 503 on the receipt forecast hides metrics and reliability with no substitute; after the route is restored and the page reloaded, values return.
+
+Not covered: the G09 robustness section in a live scenario (it needs entered product inputs), screen-reader navigation, hosted staging, the full frontend suite, and user comprehension of the STL explanation (G02's human part).
+
+## Capability-review gaps G05, G07, G09 implemented — 27 November 2026
+
+- **G05 policy-cohort crosswalk:** `/api/sales/prescriptive-policy` now returns `validation_crosswalk`, comparing the served `sales_led_family_policy_v2` with four retained studies (O4, benefit sensitivity, family rerun, SO4 segment replay). Every family study used mapping v1 `df9050d7…`; the served policy uses `8b96ff67…`, adds first-observation history gates and uses family TP cost ratios. The result: no earlier benefit figure (94.4% service, 15–52% less stock, 96.2% safety-stock service) carries over to the current cohort; each is labelled "not evaluated for this cohort" with its differences. Shown under Inventory Planning → Stock review → "Which earlier studies apply to these levels?".
+- **G09 robustness pack:** new `POST /api/sales/planning-robustness` (same auth, scope and Databricks shortlist as planning-solve; `?format=csv` downloads the grid). It re-solves the entered scenario while one assumption moves at a time: budget ×0.5/0.75/1.25/1.5, plus A3 lead time (7–30 days) and A6 shelf life (180–1,095 days) for products with EOQ/ROP inputs. The base row is the unchanged solver result. It reports feasibility, spend, coverage, unmet units, the shelf-life screen, whether the purchase changes, and the values where it changes. Shown after each successful scenario calculation as "Does the plan hold if assumptions change?", with a CSV, and cleared when inputs change. Scenario rows only: no receipt, decision, benefit or purchase.
+- **G07 mapping sensitivity:** offline study [outputs/mapping_sensitivity_20261127](../outputs/mapping_sensitivity_20261127/README.md) compares raw labels with candidate alias keys. Company A items 627 → 608; 27 labels (₱2.61M) change class company-wide, 30 within medicines; no change outside medicines. Linked top-50 labels move a median 26 ranks, unlinked labels at most 3. 71.2% of company A-class value (83.8% for medicines) is in open review sets. The dashboard is unchanged. The whole-catalog alias packet is present locally.
+
+Validation: full backend suite 770/770 pass (new `planningRobustness.test.ts`, G05 case in `prescriptivePolicy.test.ts`); frontend typecheck and focused lint clean. New panels and the robustness route are not browser- or live-Databricks-verified.
+
+## Capability-review gaps G01, G08, G10, G11 implemented — 27 November 2026
+
+Follows the 27 November capability review (gaps G01–G12). No study, formula, model or warehouse object changed; no analytical fallback was added.
+
+- **G01 register metadata:** `modelRegister.ts` version 2026-11-27 with a `reviewed` block (date, decisions checked, sales cutoff 2026-09). Each entry now carries `study_date` (from its dated evidence folder, null when undated), `status_authority` (named decision or study verdict), `planning_use_approved`, and `forecast_approved`/`procurement_approved` fixed at false.
+- **G08 cost coverage:** `/api/sales/margin-drivers` years now return `coverage` with value coverage, row coverage, missing-cost sales split by sign, year-on-year value-coverage change and a cohort-shift flag (above 5 points). The Growth & margin year table previously labelled value coverage as "Rows with margin"; it now shows "Sales with cost (value)", "Lines with cost" and "Sales without cost" separately. Unknown costs are not imputed.
+- **G10 time-local reliability:** `/api/sales/receipt-forecast` month and quarter series return calendar-year windows (WAPE, bias, coverage, range width, under-forecast count, low-count flag) that reconcile exactly to the registered backtest. Shown under Forecast → Order activity outlook → Past error by year. Historical finding: bias moves from +2.8% (2024) to −9.1% (Jan–Sep 2026) monthly and +3.4% to −10.3% quarterly; 2026 quarterly coverage is 2 of 3. This is historical description, not future performance.
+- **G11 summary manifest:** displayed-summary JSON adds `native_outputs` (label, control, availability at capture, reason when unavailable, `source_identity: null`). Top-level `source_identity` stays null; no common release is inferred.
+
+Validation: full backend suite 766/766 pass (new tests in `modelRegisterMetadata.test.ts`, `marginDrivers.test.ts`, `receiptForecast.test.ts`); backend and frontend typecheck and focused lint clean. The updated Playwright assertion in `e2e/analytics-output-hub.spec.ts` and the new panel rows have **not** been run in a browser, and no live Databricks query was made. Gaps G02–G07, G09 and G12 remain open (G03/G04/G06 need people).
+
 ## Selected STL month highlighted — 27 November 2026
 
 Selecting a source month now highlights its position on all three STL charts with an amber band, dashed guide, month label and outlined source-value points. Both month selectors and chart clicks share this state; the highlight survives opening the residual chart and resizing. Canvas descriptions name the selected month. Full-history components, source data and exports are unchanged.

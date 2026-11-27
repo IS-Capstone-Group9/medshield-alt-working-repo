@@ -12,7 +12,8 @@ type PolicyFamily = {family: string; xyz_class: string; service_target: number; 
   order_up_to_php: number; months_of_cover: number; cost_share?: number | null; cost_basis?: string; safety_stock_cost_php?: number | null
   order_up_to_cost_php?: number | null; monthly_demand_recorded_qty?: number | null; unit_reference?: UnitReference}
 type ClassSummary = {family_months: number; cycle_service: number; fill_rate: number | null}
-type PolicyData = {origin_period: string; class_year: number; lead_days: number; families: PolicyFamily[]
+type Crosswalk = {studies: {study: string; claim: string; differences: string[]; claim_status: string}[]; transferable_claims: string[]; note: string}
+type PolicyData = {origin_period: string; class_year: number; lead_days: number; families: PolicyFamily[]; validation_crosswalk?: Crosswalk
   totals: {families: number; monthly_demand_php: number; safety_stock_php: number; order_up_to_php: number
     safety_stock_cost_php?: number | null; order_up_to_cost_php?: number | null}
   backtest: ClassSummary & {first_origin: string; last_origin: string; pooled_target: number; by_class: Record<string, ClassSummary>
@@ -77,6 +78,9 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
         <details id="stockPolicyBacktestMore" hidden><summary>What do the bars and marks mean?</summary>
           <p>The bar shows past sales value covered. The vertical mark is the reference target used to set stock levels.</p>
           <p id="stockPolicyBacktest" hidden></p><p id="stockPolicyBacktestDetail"></p>
+        </details>
+        <details id="stockPolicyCrosswalk" hidden><summary>Which earlier studies apply to these levels?</summary>
+          <p id="stockPolicyCrosswalkNote"></p><ul id="stockPolicyCrosswalkList"></ul>
         </details>
       </section>
       <section class="chart-card planning-card planning-detail">
@@ -221,6 +225,19 @@ export function installPrescriptivePolicyPanel(root: HTMLElement) {
     const uniform = b.uniform_rule ? ` A single "keep k months of stock" rule would need ${b.uniform_rule.months_of_cover.toFixed(1)} months of stock for the same coverage; these levels hold ${pct(b.uniform_rule.stock_saving)} less.` : ''
     el('Backtest').textContent = `Tested on past months: these levels covered ${pct(b.cycle_service)} of months (target ${pct(b.pooled_target)}). Exploratory; to be re-tested on new months.`; el('BacktestDetail').textContent = `Checked ${b.first_origin} to ${b.last_origin}, ${b.family_months.toLocaleString('en-PH')} family-months, using only data known at each date. Share of demand value covered: ${classes}.${uniform} Erratic families are often driven by large institutional orders that stock cannot cover; plan those from advance notice and the large-order signal on the Forecast page.`
     el('Backtest').hidden = false; el('BacktestMore').hidden = false; el('FamilyDetails').hidden = false
+    // G05: earlier study results apply only when their population matches the families served here.
+    const cw = value.validation_crosswalk, list = el('CrosswalkList'); list.replaceChildren()
+    if (cw) {
+      for (const r of cw.studies) {
+        const li = document.createElement('li'), strong = document.createElement('strong')
+        strong.textContent = r.claim_status === 'evaluated_on_matching_population' ? 'Applies: ' : 'Not evaluated for these families: '
+        li.append(strong, `${r.claim} (${r.study.replace('outputs/', '')})`)
+        if (r.differences.length) li.append(Object.assign(document.createElement('small'), {textContent: ` Differs in ${r.differences.join('; ')}.`}))
+        list.append(li)
+      }
+      el('CrosswalkNote').textContent = `${cw.transferable_claims.length ? '' : 'No earlier benefit figure carries over to the current families. '}${cw.note}`
+    }
+    el('Crosswalk').hidden = !cw
     renderFamilies()
     exportButton.disabled = false
     el('Status').textContent = `As of ${value.origin_period} · Sales value in pesos · ${value.lead_days}-day lead time`

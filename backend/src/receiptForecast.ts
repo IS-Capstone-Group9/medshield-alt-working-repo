@@ -32,6 +32,24 @@ function score(points: Point[]) {
     bias_pct: 100 * points.reduce((n, p) => n + p.forecast - p.actual, 0) / den,
     coverage_pct: 100 * points.filter(p => p.covered).length / points.length, covered: points.filter(p => p.covered).length, scored: points.length}
 }
+/**
+ * G10 time-local reliability: the same backtest points split into fixed, non-overlapping calendar-year windows
+ * (pre-specified; no window is chosen for its score and no miss is dropped). Window absolute errors sum to the whole-study
+ * total, so the windows reconcile to the registered WAPE. Windows with fewer than 4 points are flagged low_count.
+ */
+export function reliabilityWindows(points: Point[]) {
+  const years = [...new Set(points.map(p => p.period.slice(0, 4)))].sort()
+  const windows = years.map(y => { const pts = points.filter(p => p.period.startsWith(y)), s = score(pts)
+    return {window: y, from: pts[0].period, to: pts.at(-1)!.period, scored: s.scored, wape_pct: s.wape_pct, bias_pct: s.bias_pct,
+      coverage_pct: s.coverage_pct, covered: s.covered, mean_range_width_pct: 100 * pts.reduce((n, p) => n + (p.high - p.low) / p.forecast, 0) / pts.length,
+      under_forecast_periods: pts.filter(p => p.forecast < p.actual).length, low_count: pts.length < 4} })
+  const absWindows = years.reduce((n, y) => n + points.filter(p => p.period.startsWith(y)).reduce((m, p) => m + Math.abs(p.forecast - p.actual), 0), 0)
+  const absAll = points.reduce((n, p) => n + Math.abs(p.forecast - p.actual), 0)
+  if (Math.abs(absWindows - absAll) > 1e-6) throw new Error('Reliability windows do not reconcile')
+  return {grain: 'calendar_year', windows, reconciles_to_whole_study: true,
+    note: 'Historical windows of the registered backtest. They show where error, bias and range coverage changed over time; they do not measure future performance.'}
+}
+
 /** Forecasts for every period, ranges from ratio errors of earlier periods >= firstErr; returns backtest and next. */
 function series(periods: string[], y: number[], fc: (t: number) => number, history: number, firstErr: string, testFrom: string, next: string) {
   const f: number[] = []; for (let t = history; t <= y.length; t++) f[t] = fc(t)
@@ -40,7 +58,7 @@ function series(periods: string[], y: number[], fc: (t: number) => number, histo
   const test: Point[] = []
   for (let t = history; t < y.length; t++) if (periods[t] >= testFrom) { const [low, high] = range(t); test.push({period: periods[t], actual: y[t], forecast: f[t], low, high, covered: low <= y[t] && y[t] <= high}) }
   const [low, high] = range(y.length)
-  return {test, backtest: score(test), next: {period: next, forecast: f[y.length], low, high}}
+  return {test, backtest: score(test), reliability: reliabilityWindows(test), next: {period: next, forecast: f[y.length], low, high}}
 }
 
 export function buildReceiptForecast(rows: Row[]) {

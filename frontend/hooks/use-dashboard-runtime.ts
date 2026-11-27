@@ -22,6 +22,7 @@ import { installDiseaseSalesPanel } from '@/services/api/disease-sales-panel'
 import { installForecastGlancePanel } from '@/services/api/forecast-glance-panel'
 import { installQuarterlyRangePanel } from '@/services/api/quarterly-range-panel'
 import { installReceiptForecastPanel } from '@/services/api/receipt-forecast-panel'
+import { installPesoPlanPanel } from '@/services/api/peso-plan-panel'
 import { installMedicineWatchlistPanel } from '@/services/api/medicine-watchlist-panel'
 import { installEarlyWarningPanel } from '@/services/api/early-warning-panel'
 import { installAreaClassificationPanel } from '@/services/api/area-classification-panel'
@@ -238,7 +239,7 @@ export function useDashboardRuntime(onLogout: () => Promise<void>, user: User | 
         disposeFamilyAbc = installFamilyAbcPanel(root)
         disposeBreakdowns = installDiagnosticBreakdownsPanels(root)
         {
-          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
+          const disposers = [installDescriptiveProfilePanels(root), installMarginDriversPanel(root), installCatalogAreaPanels(root), installDiseaseSalesPanel(root), installForecastGlancePanel(root), installQuarterlyRangePanel(root), installReceiptForecastPanel(root), installPesoPlanPanel(root), installEarlyWarningPanel(root), installAreaClassificationPanel(root), installActiveIngredientPanel(root), installDecompositionPanel(root), installIngredientSegmentPanel(root), installMonthEndEstimatePanel(root), installSalesGrowthLayout(root), installOverviewCompactCards(root), installOverviewMonthlyLayout(root)]
           disposers.push(installSalesMonthlyLayout(root))
           disposeDescriptiveProfile = () => disposers.forEach(dispose => dispose())
         }

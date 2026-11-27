@@ -7,7 +7,22 @@ import {MODEL_REVIEW_NAMES} from './fullModelReview'
 export type ModelStatus = 'kept' | 'failed' | 'waiting' | 'benchmark'
 export type ModelEntry = {name: string; layer: 'Descriptive' | 'Diagnostic' | 'Predictive' | 'Prescriptive'; status: ModelStatus; result: string; use: string; evidence: string}
 
-export const MODEL_REGISTER_VERSION = '2026-11-18'
+// Version = date the register entries were last reconciled against docs/MODEL_REGISTER.md and decisions 028–038 (G01).
+export const MODEL_REGISTER_VERSION = '2026-11-27'
+export const MODEL_REGISTER_REVIEWED = {date: '2026-11-27', against: 'docs/MODEL_REGISTER.md; docs/DECISIONS.md 017, 028–038', sales_cutoff: '2026-09'} as const
+
+// Named decisions that permit planning use of a kept method. Absent = study verdict only, no planning permission recorded here.
+const PLANNING_AUTHORITY: Record<string, string> = {
+  'Quarterly delivery receipts, mean of last 2 quarters (headline forecast)': 'Decisions 031, 032',
+  'Monthly delivery receipts, 6-month mean': 'Decision 031',
+  '6-month mean (mean_6)': 'Decisions 017, 027 (reference forecast)',
+  'Surge risk calendar (DOH, PAGASA)': 'Decision 017',
+}
+/** Study date from a dated evidence folder (outputs/<name>_YYYYMMDD); null for undated sources such as docs/MODEL_REGISTER.md. */
+export function studyDate(evidence: string) {
+  const m = /_(20\d{2})(\d{2})(\d{2})(?:\/|$)/.exec(evidence)
+  return m ? `${m[1]}-${m[2]}-${m[3]}` : null
+}
 export const MODELS: ModelEntry[] = [
   {name: 'Quarterly delivery receipts, mean of last 2 quarters (headline forecast)', layer: 'Predictive', status: 'kept', result: '9.99% WAPE (under 10%); 80% range coverage 81.8%; no model beat it', use: 'Headline forecast: next quarter’s delivery workload (Q4 2026: 328.5, range 278–378)', evidence: 'outputs/model_redirect_20261123'},
   {name: 'Monthly delivery receipts, 6-month mean', layer: 'Predictive', status: 'kept', result: '14.0% WAPE, bias −3.7%; coverage 81.8%', use: 'Next month’s delivery workload (Oct 2026: 109.5, range 83–140)', evidence: 'outputs/receipt_forecast_20261123'},
@@ -48,6 +63,8 @@ export const MODELS: ModelEntry[] = [
   {name: 'Demand profile as a planning guide', layer: 'Descriptive', status: 'failed', result: '7 of 13 groups kept class (53.8% vs 60%)', use: 'Instead: demand profile as a description of the latest period; class changes flagged for review', evidence: 'outputs/demand_profile_20261115'},
   {name: 'ABC classifiers (XGBoost, logistic)', layer: 'Predictive', status: 'failed', result: 'Barely above majority floor', use: 'Instead: descriptive ABC, with prior-year class as the benchmark', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'Volatility-scaled ranges (PD3)', layer: 'Predictive', status: 'failed', result: 'Narrow coverage; pre-2026 check failed', use: 'Instead: quarterly range for budgeting', evidence: 'docs/MODEL_REGISTER.md'},
+  {name: 'Split peso forecast: receipts × 3-month value per receipt + large-order mean', layer: 'Predictive', status: 'failed', result: '50.8% vs mean_6 49.7% WAPE (57 months, retrospective); routine part 37.9% vs 38.4%, not significant', use: 'Instead: mean_6 with ranges; large-order timing needs pipeline data (docs/FORECAST_DATA_REQUIREMENTS.md)', evidence: 'outputs/predictive_strengthening_20261127'},
+  {name: 'Growth-adjusted receipt forecast (monthly and quarterly)', layer: 'Predictive', status: 'failed', result: 'Monthly 17.7% vs 16.6%; quarterly 11.6% vs 9.99%; reduced 2026 bias but over-corrected 2024', use: 'Instead: mean_6 / mean_2 receipts and their 80% ranges (decisions 031–032)', evidence: 'outputs/predictive_strengthening_20261127'},
   {name: 'Hierarchical reconciliation', layer: 'Predictive', status: 'waiting', result: 'No change while every level uses mean_6', use: 'Needs new months', evidence: 'docs/MODEL_REGISTER.md'},
   {name: 'Company 80% prediction ranges', layer: 'Predictive', status: 'waiting', result: '69–71% coverage (rule 75–85%)', use: 'Routine version queued (R2)', evidence: 'outputs/retest_queue_20261112'},
   {name: 'Unit (quantity) forecasts', layer: 'Predictive', status: 'waiting', result: '18% worse than pesos', use: 'Needs verified units', evidence: 'outputs/accuracy_round2_20261111'},
@@ -59,6 +76,13 @@ export function modelRegister() {
   const counts = {kept: 0, failed: 0, waiting: 0, benchmark: 0} as Record<ModelStatus, number>
   for (const m of MODELS) counts[m.status]++
   const ids = new Map(Object.entries(MODEL_REVIEW_NAMES).map(([id, name]) => [name, id]))
-  return {version: MODEL_REGISTER_VERSION, counts, total: MODELS.length, models: MODELS.map(m => ({...m, ...(ids.has(m.name) ? {research_method_id: ids.get(m.name)} : {})})), source: 'docs/MODEL_REGISTER.md',
-    note: 'Recorded test outcomes. Passing a test is not business approval; no model authorizes purchases.'}
+  return {version: MODEL_REGISTER_VERSION, reviewed: MODEL_REGISTER_REVIEWED, counts, total: MODELS.length,
+    models: MODELS.map(m => ({...m, ...(ids.has(m.name) ? {research_method_id: ids.get(m.name)} : {}),
+      study_date: studyDate(m.evidence),
+      status_authority: PLANNING_AUTHORITY[m.name] ?? 'Study verdict (pre-registered rule in the evidence folder)',
+      planning_use_approved: m.status === 'kept' && m.name in PLANNING_AUTHORITY,
+      // Planning permission never becomes forecast or procurement approval.
+      forecast_approved: false, procurement_approved: false})),
+    source: 'docs/MODEL_REGISTER.md',
+    note: 'Recorded test outcomes. Passing a test is not business approval; no model authorizes purchases. Study dates come from the evidence folder; undated entries cite the register document.'}
 }

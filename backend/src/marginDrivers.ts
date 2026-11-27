@@ -25,7 +25,10 @@ export function marginDriverSql(release: DescriptiveRelease) {
   return {
     yearly: `SELECT CAST(calendar_year AS STRING) AS year, CAST(COUNT(DISTINCT DATE_FORMAT(month_start,'yyyy-MM')) AS STRING) AS months,
       CAST(SUM(net_sales) AS STRING) AS net_php, CAST(SUM(CASE WHEN ${gm} THEN net_sales END) AS STRING) AS gm_net_php,
-      CAST(SUM(CASE WHEN ${gm} THEN gross_margin_amount END) AS STRING) AS gm_php FROM ${f} GROUP BY 1`,
+      CAST(SUM(CASE WHEN ${gm} THEN gross_margin_amount END) AS STRING) AS gm_php,
+      CAST(COUNT(*) AS STRING) AS rows, CAST(SUM(CASE WHEN ${gm} THEN 1 ELSE 0 END) AS STRING) AS gm_rows,
+      CAST(COALESCE(SUM(CASE WHEN NOT (${gm}) AND net_sales > 0 THEN net_sales END), 0) AS STRING) AS missing_pos_php,
+      CAST(COALESCE(SUM(CASE WHEN NOT (${gm}) AND net_sales < 0 THEN net_sales END), 0) AS STRING) AS missing_neg_php FROM ${f} GROUP BY 1`,
     cells: `SELECT CAST(calendar_year AS STRING) AS year, ${area} AS buyer, COALESCE(NULLIF(product_category, ''), 'unclassified') AS category,
       CAST(SUM(net_sales) AS STRING) AS gm_net_php, CAST(SUM(gross_margin_amount) AS STRING) AS gm_php FROM ${f} WHERE ${gm} GROUP BY 1, 2, 3`,
     products: `SELECT CAST(calendar_year AS STRING) AS year, normalized_product, CAST(SUM(net_sales) AS STRING) AS net_php,
@@ -51,6 +54,19 @@ export function splitMarginChange(before: Map<string, Seg>, after: Map<string, S
   }
   rows.sort((x, y) => Math.abs(y.mix_pts + y.rate_pts) - Math.abs(x.mix_pts + x.rate_pts))
   return {mix_pts: rows.reduce((n, r) => n + r.mix_pts, 0), rate_pts: rows.reduce((n, r) => n + r.rate_pts, 0), segments: rows}
+}
+
+/**
+ * G08 cost-coverage sensitivity. Value coverage (share of net sales with usable cost) and row coverage (share of lines)
+ * are named separately; sales without usable cost are split by sign. Unknown costs are never imputed. A year-on-year
+ * value-coverage change above COVERAGE_SHIFT_PTS flags that a margin change may partly reflect which records have costs.
+ */
+export const COVERAGE_SHIFT_PTS = 5
+const optNum = (v: string | null | undefined) => v === undefined || v === null || v === '' ? null : num(v)
+function costCoverage(r: Row, net: number, gmNet: number) {
+  const rows = optNum(r.rows), gmRows = optNum(r.gm_rows)
+  return {value_coverage_pct: net > 0 ? 100 * gmNet / net : null, row_coverage_pct: rows && gmRows !== null ? 100 * gmRows / rows : null,
+    rows, cost_rows: gmRows, missing_cost_positive_php: optNum(r.missing_pos_php), missing_cost_negative_php: optNum(r.missing_neg_php)}
 }
 
 const yearOf = (r: Row) => { const y = Number(r.year); if (!Number.isInteger(y) || y < 2000) throw new Error('Invalid year'); return y }
@@ -81,7 +97,12 @@ export function buildMarginDrivers(release: DescriptiveRelease, q: Record<keyof 
     const prev = i ? years[i - 1] : null, m = marginOf(y), m0 = prev === null ? null : marginOf(prev)
     const change = prev === null || m === null || m0 === null ? null : {from_year: prev, change_pts: m - m0,
       by_buyer: splitMarginChange(segments(prev, 'buyer'), segments(y, 'buyer')), by_category: splitMarginChange(segments(prev, 'category'), segments(y, 'category'))}
-    return {year: y, months: num(r.months), net_php: net, gross_margin_php: cellSum.get(y)?.gm ?? 0, margin_pct: m, margin_coverage_pct: net > 0 ? 100 * gmNet / net : null, change}
+    const coverage = costCoverage(r, net, gmNet)
+    return {year: y, months: num(r.months), net_php: net, gross_margin_php: cellSum.get(y)?.gm ?? 0, margin_pct: m, margin_coverage_pct: net > 0 ? 100 * gmNet / net : null, coverage, change}
+  }).map((row, i, all) => {
+    const prev = i ? all[i - 1].coverage.value_coverage_pct : null, cur = row.coverage.value_coverage_pct
+    const shift = prev === null || cur === null ? null : cur - prev
+    return {...row, coverage: {...row.coverage, value_coverage_change_pts: shift, cohort_shift_flag: shift !== null && Math.abs(shift) > COVERAGE_SHIFT_PTS}}
   })
 
   // Products for the latest year: top by sales, plus high-sales labels well below the company margin.
@@ -114,6 +135,7 @@ export function buildMarginDrivers(release: DescriptiveRelease, q: Record<keyof 
     notes: {margin: 'Gross margin before operating expenses, using only rows whose cost and sales pass quality checks; coverage shows the share of net sales included.',
       split: 'Mix: margin change from sales moving between buyer labels or product types. Rate: margin change inside each label or type. The two add up to the full change.',
       labels: 'Buyer labels follow source-workbook conventions that changed between years; product names are source labels, not verified SKUs.',
+      coverage: `Value coverage is the share of net sales whose cost passes checks; row coverage is the share of lines. Sales without a usable cost are shown by sign and their margin is unknown, not zero. A coverage change above ${COVERAGE_SHIFT_PTS} points between years is flagged because part of the margin change may come from which records have costs.`,
       regularity: 'Occasional: orders in fewer than half the months. Lumpy: monthly sales vary more than their average (CV above 1). Regular: otherwise.'},
     interpretation: 'recorded_counts_and_ratios_only', forecast_approved: false, procurement_approved: false}
 }

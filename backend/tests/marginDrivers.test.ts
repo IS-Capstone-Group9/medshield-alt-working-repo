@@ -40,3 +40,28 @@ test('margin drivers reconcile with yearly totals and classify order regularity'
   assert.throws(() => buildMarginDrivers(release, {...q, cells: q.cells.slice(1)}), /do not reconcile/)
   assert.throws(() => buildMarginDrivers(release, {...q, orders: q.orders.slice(1)}), /Order query does not reconcile/)
 })
+
+test('G08: cost coverage separates value and row shares, splits missing-cost sales by sign and flags cohort shifts', () => {
+  const q = {
+    yearly: [{year: '2024', months: '12', net_php: '1000', gm_net_php: '900', gm_php: '540', rows: '10', gm_rows: '8', missing_pos_php: '120', missing_neg_php: '-20'},
+      {year: '2025', months: '12', net_php: '1000', gm_net_php: '600', gm_php: '300', rows: '10', gm_rows: '9', missing_pos_php: '400', missing_neg_php: '0'}],
+    cells: [{year: '2024', buyer: 'G', category: 'medicine', gm_net_php: '900', gm_php: '540'}, {year: '2025', buyer: 'G', category: 'medicine', gm_net_php: '600', gm_php: '300'}],
+    products: [], orders: [{period: '2024-01', buyer: 'G', orders: '1', net_php: '1000'}, {period: '2025-01', buyer: 'G', orders: '1', net_php: '1000'}],
+  }
+  const [a, b] = buildMarginDrivers(release, q).years
+  assert.equal(a.coverage.value_coverage_pct, 90); assert.equal(a.coverage.row_coverage_pct, 80)
+  assert.equal(a.coverage.missing_cost_positive_php, 120); assert.equal(a.coverage.missing_cost_negative_php, -20)
+  // Missing-cost sales by sign reconcile to the uncovered value.
+  assert.equal(a.coverage.missing_cost_positive_php! + a.coverage.missing_cost_negative_php!, 1000 - 900)
+  assert.equal(a.coverage.cohort_shift_flag, false); assert.equal(a.coverage.value_coverage_change_pts, null)
+  // Rows rise (80% → 90%) while value falls (90% → 60%): the two shares are distinct and the shift is flagged.
+  assert.equal(b.coverage.row_coverage_pct, 90); assert.equal(b.coverage.value_coverage_pct, 60)
+  assert.equal(b.coverage.value_coverage_change_pts, -30); assert.equal(b.coverage.cohort_shift_flag, true)
+})
+
+test('G08: older payloads without row counts keep coverage fields null rather than zero', () => {
+  const q = {yearly: [{year: '2024', months: '12', net_php: '100', gm_net_php: '100', gm_php: '50'}], cells: [{year: '2024', buyer: 'G', category: 'm', gm_net_php: '100', gm_php: '50'}],
+    products: [], orders: [{period: '2024-01', buyer: 'G', orders: '1', net_php: '100'}]}
+  const [a] = buildMarginDrivers(release, q).years
+  assert.equal(a.coverage.row_coverage_pct, null); assert.equal(a.coverage.missing_cost_positive_php, null); assert.equal(a.coverage.value_coverage_pct, 100)
+})

@@ -2,7 +2,9 @@ import {getJson} from './api-client'
 import {monthLabel} from './panel-kit'
 
 type Point = {period: string; actual: number; forecast: number; low: number; high: number; covered: boolean}
+type Window = {window: string; scored: number; wape_pct: number; bias_pct: number; coverage_pct: number; covered: number; mean_range_width_pct: number; under_forecast_periods: number; low_count: boolean}
 type Series = {test: Point[]; backtest: {wape_pct: number; bias_pct: number; coverage_pct: number; covered: number; scored: number}
+  reliability?: {windows: Window[]; note: string}
   next: {period: string; forecast: number; low: number; high: number}}
 type Segment = {id: string; label: string; study_rule_passed: boolean; backtest: {wape_pct: number; coverage_pct: number; covered: number; scored: number}
   next: {period: string; forecast: number; low: number; high: number}}
@@ -32,6 +34,9 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     <details class="chart-method" id="rfDetails" hidden><summary>Monthly values &amp; method</summary>
     <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Monthly receipt forecast, range and actual receipts"><table id="rfTable" class="product-table"></table></div>
     <p class="chart-subtitle" id="rfNote"></p></details>
+      <details class="chart-method" id="rfReliability" hidden><summary>Past error by year</summary>
+      <div class="rf-scroll table-responsive-wrap" tabindex="0" role="region" aria-label="Receipt forecast error, bias and range coverage by year"><table id="rfReliabilityTable" class="product-table"></table></div>
+      <p class="chart-subtitle" id="rfReliabilityNote"></p></details>
     <h3 class="chart-subtitle" id="rfSegHeading">Next quarter by segment</h3>
     <p id="rfSegStatus" role="status">Open Forecast to load the segment forecast.</p>
     <dl id="rfSegments" class="rf-metrics forecast-metrics" aria-labelledby="rfSegHeading" hidden></dl>
@@ -60,6 +65,19 @@ export function installReceiptForecastPanel(root: HTMLElement) {
     const nx = body.insertRow(); [`${monthLabel(m.next.period)} (next)`, m.next.forecast.toFixed(1), `${n0(m.next.low)}–${n0(m.next.high)}`, 'Unavailable']
       .forEach((v, i) => { const td = nx.insertCell(); td.textContent = v; td.classList.toggle('num', i > 0) })
     q('rfNote').textContent = `${d.notes.method} ${d.notes.evidence} ${d.notes.limits}`
+    // G10: time-local reliability from the same backtest; hidden when the gateway does not supply it.
+    const rt = q<HTMLTableElement>('rfReliabilityTable'); rt.replaceChildren()
+    const rows = [['Monthly', m] as const, ['Quarterly', qt] as const].flatMap(([k, s]) => (s.reliability?.windows ?? []).map(w => ({k, w, unit: k === 'Monthly' ? 'months' : 'quarters'})))
+    if (rows.length) {
+      const rh = rt.createTHead().insertRow()
+      ;['Forecast', 'Year', 'Error (WAPE)', 'Bias', 'Range held', 'Under-forecast'].forEach((l, i) => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = l; th.classList.toggle('num', i > 1); rh.append(th) })
+      const rb = rt.createTBody()
+      for (const {k, w, unit} of rows) { const row = rb.insertRow()
+        ;[k, w.window + (w.low_count ? ' (few periods)' : ''), `${w.wape_pct.toFixed(1)}%`, `${w.bias_pct > 0 ? '+' : ''}${w.bias_pct.toFixed(1)}%`, `${w.covered} of ${w.scored} ${unit}`, `${w.under_forecast_periods} of ${w.scored}`]
+          .forEach((v, i) => { const td = row.insertCell(); td.textContent = v; td.classList.toggle('num', i > 1) }) }
+      q('rfReliabilityNote').textContent = `${m.reliability?.note ?? ''} Negative bias means the forecast was below actual receipts.`
+    }
+    q('rfReliability').hidden = !rows.length
     q('rfMetrics').hidden = false; q('rfDetails').hidden = false; q('rfCandidate').hidden = false
     q('rfStatus').textContent = `Recorded sales through ${monthLabel(d.latest_period)}`
   }

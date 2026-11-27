@@ -1,0 +1,160 @@
+import { test, expect, type Page, type Response } from '@playwright/test'
+import fs from 'node:fs'
+import { openDashboardPage, signInToReadyDashboard } from './helpers/dashboard'
+
+/**
+ * G02/G12 signed-in checks against the live gateway and Databricks Gold (27 Nov 2026 capability review).
+ * Each check compares what the dashboard displays with the gateway response it received in the same session.
+ * Credentials come from the process environment (frontend/.env.e2e.local); nothing is mocked except the explicit
+ * 503 recovery case.
+ */
+test.describe.configure({ timeout: 240_000 })
+
+const json = async (r: Response) => r.json() as Promise<any>
+const waitApi = (page: Page, path: string) => page.waitForResponse(r => new URL(r.url()).pathname === path && r.request().method() === 'GET', { timeout: 120_000 })
+const salesTab = async (page: Page, name: string) => { await page.locator(`#salesOutputTab-${name}`).click(); await expect(page.locator(`#salesOutputPanel-${name}`)).toBeVisible() }
+const peso = (v: number) => v.toLocaleString('en-PH', { style: 'currency', currency: 'PHP', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+
+
+const openAncestors = (page: Page, selector: string) => page.evaluate(sel => { for (let d = document.querySelector(sel)?.parentElement?.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])') ?? null) (d as HTMLDetailsElement).open = true }, selector)
+
+test.beforeEach(async ({ page }) => { await signInToReadyDashboard(page) })
+
+test('G02 STL: equation, all four components and source rows agree for several months', async ({ page }) => {
+  const stl = waitApi(page, '/api/seasonality/stl')
+  await openDashboardPage(page, 'revenue')
+  await salesTab(page, 'seasonality')
+  const data = await json(await stl)
+  const rows: { period: string; observed: number; trend: number; seasonal: number; residual: number }[] = data.rows
+  expect(rows.length).toBeGreaterThan(24)
+  const select = page.locator('#stlExampleMonth')
+  await expect(select).toHaveValue(rows.at(-1)!.period)
+  // Latest month, the largest positive and negative residual months, and one with seasonal below zero.
+  const byRes = [...rows].sort((a, b) => a.residual - b.residual)
+  const months = [...new Set([rows.at(-1)!, byRes[0], byRes.at(-1)!, rows.find(r => r.seasonal < 0)!].map(r => r.period))]
+  for (const period of months) {
+    const row = rows.find(r => r.period === period)!
+    await select.selectOption(period)
+    for (const key of ['trend', 'seasonal', 'residual', 'observed'] as const)
+      await expect(page.locator(`#stlMonthExample [data-stl-part="${key}"]`)).toHaveAttribute('title', peso(row[key]))
+    for (const key of ['seasonal', 'residual'] as const)
+      await expect(page.locator(`#stlMonthExample [data-stl-operator="${key}"]`)).toHaveText(row[key] < 0 ? '−' : '+')
+    expect(Math.abs(row.trend + row.seasonal + row.residual - row.observed)).toBeLessThan(0.01)
+    await expect(page.locator('#descriptiveStlPanel canvas').first()).toHaveAttribute('data-selected-month', period)
+  }
+  test.info().annotations.push({ type: 'stl', description: `${rows.length} fitted months ${rows[0].period}..${rows.at(-1)!.period}; checked ${months.join(', ')}; release ${data.release?.dataset_id?.slice(0, 12)} v${data.release?.fact_delta_version}` })
+})
+
+test('G08 live: margin years carry value and row coverage and the table names them separately', async ({ page }) => {
+  const md = waitApi(page, '/api/sales/margin-drivers')
+  await openDashboardPage(page, 'revenue')
+  await salesTab(page, 'growth')
+  const data = await json(await md)
+  for (const y of data.years) {
+    expect(y.coverage.row_coverage_pct, `year ${y.year}`).not.toBeNull()
+    const uncovered = y.net_php - y.net_php * y.coverage.value_coverage_pct / 100
+    expect(Math.abs(y.coverage.missing_cost_positive_php + y.coverage.missing_cost_negative_php - uncovered), `year ${y.year} missing-cost reconciliation`).toBeLessThan(1)
+  }
+  const table = page.locator('#mdYears')
+  await expect(table.locator('th', { hasText: 'Sales with cost (value)' })).toHaveCount(1)
+  await expect(table.locator('th', { hasText: 'Lines with cost' })).toHaveCount(1)
+  test.info().annotations.push({ type: 'coverage', description: data.years.map((y: any) => `${y.year}: value ${y.coverage.value_coverage_pct?.toFixed(1)}% rows ${y.coverage.row_coverage_pct?.toFixed(1)}%${y.coverage.cohort_shift_flag ? ' FLAG' : ''}`).join('; ') })
+})
+
+test('G10 live: receipt forecast reproduces and the yearly reliability table matches the response', async ({ page }) => {
+  const rf = waitApi(page, '/api/sales/receipt-forecast')
+  await openDashboardPage(page, 'forecast')
+  const data = await json(await rf)
+  expect(data.reproduces_registered).toBe(true)
+  const windows = [...data.month.reliability.windows, ...data.quarter.reliability.windows]
+  await expect(page.locator('#rfStatus')).toHaveText(/Recorded sales through/, { timeout: 60_000 })
+  await openAncestors(page, '#rfReliability')
+  const details = page.locator('#rfReliability')
+  await expect(details).toBeVisible()
+  await details.locator('summary').click()
+  const body = page.locator('#rfReliabilityTable tbody tr')
+  await expect(body).toHaveCount(windows.length)
+  await expect(body.first()).toContainText(`${windows[0].wape_pct.toFixed(1)}%`)
+  test.info().annotations.push({ type: 'reliability', description: windows.map((w: any) => `${w.window} ${w.wape_pct.toFixed(1)}%/${w.bias_pct.toFixed(1)}%`).join('; ') })
+})
+
+test('G05 live: stock review lists every retained study and carries no earlier benefit onto v2', async ({ page }) => {
+  const pp = page.waitForResponse(r => new URL(r.url()).pathname === '/api/sales/prescriptive-policy', { timeout: 120_000 })
+  await openDashboardPage(page, 'inventory')
+  const data = await json(await pp)
+  expect(data.validation_crosswalk.transferable_claims).toEqual([])
+  const panel = page.locator('#stockPolicyCrosswalk')
+  await expect(panel).toBeVisible()
+  await panel.locator('summary').click()
+  await expect(page.locator('#stockPolicyCrosswalkList li')).toHaveCount(data.validation_crosswalk.studies.length)
+})
+
+test('G02 Growth Scenario: live calculation, editing invalidation and export', async ({ page }) => {
+  await openDashboardPage(page, 'inventory')
+  await page.getByRole('tab', { name: 'Growth scenario' }).click()
+  const panel = page.locator('#growthScenario')
+  await panel.getByRole('radio', { name: '+20%', exact: true }).check()
+  await panel.getByRole('checkbox', { name: 'Government', exact: true }).check()
+  await panel.getByRole('radio', { name: 'Cash or credit first', exact: true }).check()
+  await panel.getByRole('checkbox', { name: /I acknowledge/ }).check()
+  const res = page.waitForResponse(r => new URL(r.url()).pathname === '/api/planning/growth-scenario', { timeout: 120_000 })
+  await panel.getByRole('button', { name: 'Calculate' }).click()
+  const r = await res
+  expect(r.status()).toBe(200)
+  const data = await r.json()
+  expect(data.status).toBe('growth_scenario'); expect(data.procurement_execution_approved).toBe(false)
+  await expect(panel.getByText(`Planning quarter · ${data.quarter}`)).toBeVisible()
+  await expect(panel.getByRole('heading', { name: 'What it would take' })).toBeVisible()
+  const exportButton = panel.getByRole('button', { name: /CSV/ })
+  await expect(exportButton).toBeEnabled()
+  const download = page.waitForEvent('download'); await exportButton.click()
+  const csv = fs.readFileSync((await (await download).path())!, 'utf8')
+  expect(csv).toContain(data.quarter)
+  await panel.getByRole('radio', { name: '+50%', exact: true }).check()
+  await expect(panel.getByRole('heading', { name: 'What it would take' })).toBeHidden()
+  await expect(exportButton).toBeDisabled()
+  test.info().annotations.push({ type: 'growth', description: `${data.quarter} +20% government: receipts ${data.scenario.receipts.point} (base ${data.baseline.receipts.point}); release ${data.source_release?.dataset_id?.slice(0, 12)}` })
+})
+
+test('G11 live: displayed summary lists native outputs without inventing identity', async ({ page }) => {
+  await openDashboardPage(page, 'forecast')
+  await expect(page.locator('#rfStatus')).toHaveText(/Recorded sales through/, { timeout: 120_000 })
+  const hub = page.locator('[data-analytics-tab="forecast"]')
+  await hub.locator('.analytics-output-hub__menu > summary').click()
+  const button = hub.getByRole('button', { name: 'Download displayed summary' })
+  await expect(button).toBeEnabled({ timeout: 60_000 })
+  const download = page.waitForEvent('download'); await button.click()
+  const result = JSON.parse(fs.readFileSync((await (await download).path())!, 'utf8'))
+  expect(result.source_identity).toBeNull()
+  expect(result.native_outputs.length).toBeGreaterThan(0)
+  for (const o of result.native_outputs) { expect(o.source_identity).toBeNull(); if (!o.available_at_capture) expect(typeof o.unavailable_reason).toBe('string') }
+})
+
+test('G12 503 recovery: a failed forecast source shows unavailable with no substitute, then recovers', async ({ page }) => {
+  await page.route('**/api/sales/receipt-forecast', route => route.fulfill({ status: 503, json: { code: 'DATABRICKS_UNAVAILABLE', error: 'Simulated outage' } }))
+  await openDashboardPage(page, 'forecast')
+  await expect(page.locator('#rfStatus')).not.toHaveText(/Recorded sales through/, { timeout: 60_000 })
+  await expect(page.locator('#rfMetrics')).toHaveAttribute('hidden', '')
+  await expect(page.locator('#rfReliability')).toHaveAttribute('hidden', '')
+  await page.unroute('**/api/sales/receipt-forecast')
+  const ok = waitApi(page, '/api/sales/receipt-forecast')
+  await page.reload(); await expect(page.locator('.medshield-root')).toHaveAttribute('data-source-state', 'ready', { timeout: 120_000 })
+  await openDashboardPage(page, 'forecast'); await ok
+  await expect(page.locator('#rfStatus')).toHaveText(/Recorded sales through/, { timeout: 60_000 })
+  await openAncestors(page, '#rfMetrics')
+  await expect(page.locator('#rfMetrics')).toBeVisible({ timeout: 60_000 })
+})
+
+test('Peso plan live: card matches routine range, receipts and large-order readiness', async ({ page }) => {
+  const qr = waitApi(page, '/api/sales/quarterly-range'), rf = waitApi(page, '/api/sales/receipt-forecast'), rd = waitApi(page, '/api/sales/readiness')
+  await openDashboardPage(page, 'forecast')
+  const [r, w, g] = await Promise.all([qr.then(json), rf.then(json), rd.then(json)])
+  await expect(page.locator('#ppStatus')).toHaveText(/Recorded sales through/, { timeout: 120_000 })
+  await openAncestors(page, '#pesoPlan')
+  const mm = (v: number) => `₱${(v / 1e6).toFixed(1)}M`
+  await expect(page.locator('#ppRoutine')).toContainText(`${mm(r.routine.next.low_php)}–${mm(r.routine.next.high_php)}`)
+  await expect(page.locator('#ppLarge')).toContainText(`Keep up to ${mm(g.government_range.p90_php)} ready`)
+  await expect(page.locator('#ppDriver')).toContainText(`${Math.round(w.quarter.next.low)}–${Math.round(w.quarter.next.high)} receipts`)
+  expect(r.routine.next.quarter).toBe(w.quarter.next.period)
+  test.info().annotations.push({ type: 'peso-plan', description: `${r.routine.next.quarter} routine ${mm(r.routine.next.low_php)}–${mm(r.routine.next.high_php)} (point ${mm(r.routine.next.point_php)}); gov P10–P90 ${mm(g.government_range.p10_php)}–${mm(g.government_range.p90_php)} for ${g.government_range.for_period}, ${g.government_range.months_with_large_order}/${g.government_range.window_months} months; receipts ${w.quarter.next.low.toFixed(0)}–${w.quarter.next.high.toFixed(0)}` })
+})

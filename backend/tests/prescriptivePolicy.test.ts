@@ -146,3 +146,17 @@ test('malformed or unpaired cost evidence fails instead of becoming zero cost', 
     assert.throws(() => buildPrescriptivePolicy(mapping, rows().map(r => ({...r, ...extra}))), /Invalid paired Gold cost evidence/)
   }
 })
+
+test('G05: retained policy benefits are not carried onto the served v2 cohort unless the population matches', async () => {
+  const {policyValidationCrosswalk, POLICY_STUDIES} = await import('../src/prescriptivePolicy')
+  const {FAMILY_BINDING} = await import('../src/familyAbcXyz')
+  const x = policyValidationCrosswalk({mapping_sha256: FAMILY_BINDING.mappingSha256, families: 70, start: '2020-01', lead_days: 14})
+  assert.equal(x.studies.length, POLICY_STUDIES.length)
+  // Served mapping differs from the v1 mapping all family studies used, so no benefit transfers.
+  assert.deepEqual(x.transferable_claims, [])
+  for (const r of x.studies) { assert.equal(r.claim_status, 'not_evaluated_for_this_cohort'); assert.ok(r.differences.length > 0) }
+  assert.ok(x.studies.find(r => r.study.includes('benefit_sensitivity'))!.differences.some(d => d.startsWith('family mapping')))
+  // A hypothetically matching population with history gates would still be blocked by the gates difference only.
+  const o4 = policyValidationCrosswalk({mapping_sha256: POLICY_STUDIES[0].mapping_sha256, families: 65, start: '2020-01', lead_days: 14}).studies[0]
+  assert.deepEqual(o4.differences, ['first-observation history gates: absent in study, applied in v2'])
+})

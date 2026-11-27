@@ -1,0 +1,176 @@
+{
+  "study": "mapping_sensitivity_20261127",
+  "gap": "G07",
+  "rules": "run.py docstring",
+  "inputs": {
+    "crosswalk_sha256": "841baca2eb229d00b9dcc43a0e1c1a5213b9a5c852a28e8dbfbdd07734987c4f",
+    "review_queue_sha256": "b0596f0d75014affa1952c76fd44cd6a5924eb5f39b270dd5fd3945709241a1b",
+    "alias_results": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_version": 0,
+      "rows": 21688,
+      "total_net_php": 638015351.53,
+      "cells_sha256": "3eb6d0fda374f80791f49c22ae2d02d269259783a57918ab1ff0e5648eb6b589",
+      "extracted_at": "2026-11-18T03:59:39.753Z"
+    }
+  },
+  "total_net_php": "638015351.530000",
+  "reconciles": true,
+  "scopes": {
+    "company": {
+      "raw_items": 5623,
+      "candidate_items": 5592,
+      "raw_counts": {
+        "A": 627,
+        "B": 1220,
+        "C": 3748,
+        "Unclassified": 28
+      },
+      "candidate_counts": {
+        "A": 608,
+        "B": 1213,
+        "C": 3743,
+        "Unclassified": 28
+      },
+      "labels_changing_class": 27,
+      "value_changing_class_php": "2607534.350000",
+      "queued_value_share_pct_by_raw_class": {
+        "A": 71.18924666483471,
+        "B": 53.8417018421864,
+        "C": 36.170968921914955
+      }
+    },
+    "medical_equipment": {
+      "raw_items": 199,
+      "candidate_items": 199,
+      "raw_counts": {
+        "A": 42,
+        "B": 60,
+        "C": 94,
+        "Unclassified": 3
+      },
+      "candidate_counts": {
+        "A": 42,
+        "B": 60,
+        "C": 94,
+        "Unclassified": 3
+      },
+      "labels_changing_class": 0,
+      "value_changing_class_php": "0",
+      "queued_value_share_pct_by_raw_class": {
+        "A": 0.0,
+        "B": 7.897315742657644,
+        "C": 2.5509514901699135
+      }
+    },
+    "medical_supply": {
+      "raw_items": 1363,
+      "candidate_items": 1363,
+      "raw_counts": {
+        "A": 190,
+        "B": 351,
+        "C": 810,
+        "Unclassified": 12
+      },
+      "candidate_counts": {
+        "A": 190,
+        "B": 351,
+        "C": 810,
+        "Unclassified": 12
+      },
+      "labels_changing_class": 0,
+      "value_changing_class_php": "0",
+      "queued_value_share_pct_by_raw_class": {
+        "A": 22.820722412572184,
+        "B": 23.740792485892364,
+        "C": 17.834602381718007
+      }
+    },
+    "medicine": {
+      "raw_items": 2327,
+      "candidate_items": 2296,
+      "raw_counts": {
+        "A": 296,
+        "B": 522,
+        "C": 1497,
+        "Unclassified": 12
+      },
+      "candidate_counts": {
+        "A": 280,
+        "B": 513,
+        "C": 1491,
+        "Unclassified": 12
+      },
+      "labels_changing_class": 30,
+      "value_changing_class_php": "3684385.140000",
+      "queued_value_share_pct_by_raw_class": {
+        "A": 83.84233067870912,
+        "B": 81.1234543607224,
+        "C": 70.15783605477573
+      }
+    },
+    "non_medical": {
+      "raw_items": 878,
+      "candidate_items": 878,
+      "raw_counts": {
+        "A": 104,
+        "B": 172,
+        "C": 602,
+        "Unclassified": 0
+      },
+      "candidate_counts": {
+        "A": 104,
+        "B": 172,
+        "C": 602,
+        "Unclassified": 0
+      },
+      "labels_changing_class": 0,
+      "value_changing_class_php": "0",
+      "queued_value_share_pct_by_raw_class": {
+        "A": 8.117817162828558,
+        "B": 4.2519038676649545,
+        "C": 5.335867892764843
+      }
+    },
+    "unclassified": {
+      "raw_items": 856,
+      "candidate_items": 856,
+      "raw_counts": {
+        "A": 151,
+        "B": 218,
+        "C": 486,
+        "Unclassified": 1
+      },
+      "candidate_counts": {
+        "A": 151,
+        "B": 218,
+        "C": 486,
+        "Unclassified": 1
+      },
+      "labels_changing_class": 0,
+      "value_changing_class_php": "0",
+      "queued_value_share_pct_by_raw_class": {
+        "A": 49.41219655482858,
+        "B": 30.666312188178917,
+        "C": 20.53809368232519
+      }
+    }
+  },
+  "top50": {
+    "labels_considered": 63,
+    "rank_changed": 58,
+    "max_abs_rank_change": 3328,
+    "in_review_queue": 48,
+    "linked": {
+      "labels": 24,
+      "median_abs_rank_change": 26.0,
+      "max_abs_rank_change": 3328
+    },
+    "unlinked": {
+      "labels": 39,
+      "median_abs_rank_change": 2,
+      "max_abs_rank_change": 3
+    }
+  },
+  "interpretation": "Candidate links are unreviewed. A class change shows sensitivity to identity, not which view is correct. Queued value share is the part of each raw class whose identity is still open in the review queue."
+}

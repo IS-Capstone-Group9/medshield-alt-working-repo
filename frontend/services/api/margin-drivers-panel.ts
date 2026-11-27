@@ -5,12 +5,13 @@ import {salesPartialYearPlugin} from './sales-diagnostics-runtime'
 type Segment = {segment: string; share_before_pct: number; share_after_pct: number; margin_before_pct: number | null; margin_after_pct: number | null; mix_pts: number; rate_pts: number}
 type Split = {mix_pts: number; rate_pts: number; segments: Segment[]} | null
 type Year = {year: number; months: number; net_php: number; gross_margin_php: number; margin_pct: number | null; margin_coverage_pct: number | null
+  coverage?: {row_coverage_pct: number | null; missing_cost_positive_php: number | null; missing_cost_negative_php: number | null; value_coverage_change_pts: number | null; cohort_shift_flag: boolean}
   change: {from_year: number; change_pts: number; by_buyer: Split; by_category: Split} | null}
 type Product = {product: string; net_php: number; margin_pct: number | null; prior_net_php: number | null; prior_margin_pct: number | null}
 type Buyer = {buyer: string; share_pct: number; active_months: number; months: number; total_orders: number; median_orders_per_active_month: number | null; monthly_sales_cv: number | null; pattern: string}
 type Drivers = {source: {dataset_id: string; fact_version: number}; latest_year: number; latest_year_months: number; years: Year[]
   products: {year: number; compared_with: number | null; company_margin_pct: number | null; top: Product[]; low_margin: Product[]}
-  regularity: {from: string | null; to: string | null; buyers: Buyer[]}; notes: Record<'margin' | 'split' | 'labels' | 'regularity', string>}
+  regularity: {from: string | null; to: string | null; buyers: Buyer[]}; notes: Record<'margin' | 'split' | 'labels' | 'regularity', string> & {coverage?: string}}
 
 const peso = (v: number | null | undefined) => v === null || v === undefined || !Number.isFinite(v) ? '–' : '₱' + Math.round(v).toLocaleString('en-PH')
 const pct = (v: number | null | undefined, d = 1) => v === null || v === undefined || !Number.isFinite(v) ? '–' : v.toFixed(d) + '%'
@@ -134,8 +135,10 @@ export function installMarginDriversPanel(root: HTMLElement) {
           y: {stacked: true, beginAtZero: true, border: {display: true, color: '#334155'}, grid: {color: c => c.tick.value === 0 ? '#475569' : '#E2E8F0', lineWidth: c => c.tick.value === 0 ? 1.5 : 1},
             title: {display: true, text: 'Margin change (pts)'}, ticks: {callback: v => `${v} pts`}},
         }}}) : null
-    table(q<HTMLTableElement>('mdYears'), [['Year', false], ['Months recorded', true], ['Net sales', true], ['Gross margin', true], ['Margin', true], ['Rows with margin', true], ['Change', true], ['Mix (buyer)', true], ['Rate (buyer)', true]],
-      ys.map(y => [String(y.year), String(y.months), peso(y.net_php), peso(y.gross_margin_php), pct(y.margin_pct), pct(y.margin_coverage_pct, 0), pts(y.change?.change_pts), pts(y.change?.by_buyer?.mix_pts), pts(y.change?.by_buyer?.rate_pts)]))
+    table(q<HTMLTableElement>('mdYears'), [['Year', false], ['Months recorded', true], ['Net sales', true], ['Gross margin', true], ['Margin', true], ['Sales with cost (value)', true], ['Lines with cost', true], ['Sales without cost', true], ['Change', true], ['Mix (buyer)', true], ['Rate (buyer)', true]],
+      ys.map(y => [String(y.year), String(y.months), peso(y.net_php), peso(y.gross_margin_php), pct(y.margin_pct),
+        pct(y.margin_coverage_pct, 0) + (y.coverage?.cohort_shift_flag ? ' ⚠' : ''), pct(y.coverage?.row_coverage_pct ?? null, 0),
+        y.coverage?.missing_cost_positive_php == null ? '–' : peso(y.coverage.missing_cost_positive_php + (y.coverage.missing_cost_negative_php ?? 0)), pts(y.change?.change_pts), pts(y.change?.by_buyer?.mix_pts), pts(y.change?.by_buyer?.rate_pts)]))
     const sel = q<HTMLSelectElement>('mdYear'); sel.replaceChildren(...changes.map(y => new Option(`${y.change!.from_year} → ${y.year}`, String(y.year))))
     sel.value = String((drop ?? changes.at(-1))?.year ?? ''); renderSegments()
     const prodHead: [string, boolean][] = [['Product (source label)', false], [`Sales ${d.products.year}`, true], ['Margin', true], [`Sales ${d.products.compared_with ?? ''}`, true], ['Margin before', true]]
@@ -145,7 +148,7 @@ export function installMarginDriversPanel(root: HTMLElement) {
     table(q<HTMLTableElement>('mdRegularity'), [['Buyer label', false], ['Share of sales', true], ['Months with orders', true], ['Orders', true], ['Typical orders a month', true], ['Monthly sales variation (CV)', true], ['Pattern', false]],
       d.regularity.buyers.map(b => [title(b.buyer), pct(b.share_pct, 0), `${b.active_months} of ${b.months}`, b.total_orders.toLocaleString(), b.median_orders_per_active_month?.toString() ?? '–', b.monthly_sales_cv?.toFixed(2) ?? '–', b.pattern]))
     q('mdRegNote').textContent = `${d.regularity.from} to ${d.regularity.to}. ${d.notes.regularity}`
-    q('mdNotes').textContent = `${d.notes.margin} ${d.notes.split} ${d.notes.labels} Source: dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version}. Description only; not a purchase instruction.`
+    q('mdNotes').textContent = `${d.notes.margin} ${d.notes.coverage ?? ''} ⚠ marks a flagged coverage change. ${d.notes.split} ${d.notes.labels} Source: dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version}. Description only; not a purchase instruction.`
     q('mdStatus').textContent = `Itemized sales with usable recorded costs · ${first.year}–${last.year}${d.latest_year_months < 12 ? ` (${last.year}: ${d.latest_year_months} months)` : ''}`
   }
   const onSelect = () => renderSegments()
