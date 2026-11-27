@@ -188,10 +188,11 @@ test('Items 5–6 live: each territory shows its own rain season, prepare-by mon
   await openDashboardPage(page, 'territory')
   const data = await json(await res)
   for (const t of data.territories) expect(t.climate.observed_season, t.territory).not.toBeNull()
+  for (const t of data.territories) expect(t.temperature?.mean_c, `${t.territory} temperature`).toBeGreaterThan(15)
   const shown = page.locator('#ewSeason')
   await openAncestors(page, '#ewSeason')
   await expect(shown).toContainText('prepare by')
-  test.info().annotations.push({ type: 'seasons', description: data.territories.map((t: any) => `${t.territory}: ${t.climate.observed_season.peak_label} (${t.climate.observed_season.peak_share_pct.toFixed(0)}%), prepare by ${t.climate.observed_season.prepare_by}`).join('; ') + ` | ENSO: ${data.enso?.phase ?? 'none'} — ${data.enso?.context ?? ''}` })
+  test.info().annotations.push({ type: 'seasons', description: data.territories.map((t: any) => `${t.territory}: ${t.climate.observed_season.peak_label} (${t.climate.observed_season.peak_share_pct.toFixed(0)}%), prepare by ${t.climate.observed_season.prepare_by}`).join('; ') + ` | temp: ${data.territories.map((t: any) => `${t.territory} ${t.temperature.mean_c.toFixed(1)}°C (${t.temperature.anomaly_c?.toFixed(1)})${t.temperature.watch_dengue_from ? ' watch ' + t.temperature.watch_dengue_from : ''}`).join(', ')} | ENSO: ${data.enso?.phase ?? 'none'} — ${data.enso?.context ?? ''}` })
 })
 
 test('Items 7–8 live: watchlist season badges by exact generic; outlook month placed on province rain seasons', async ({ page }) => {

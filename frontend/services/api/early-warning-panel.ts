@@ -6,6 +6,7 @@ type Disease = {month: string; dii: number | null; normal_dii: number | null; ra
 type Point = {month: string; rsi: number | null; rain_mm: number | null; dengue_dii: number | null; leptospirosis_dii: number | null}
 type Territory = {territory: string; rain_month: string; rsi: number | null; rsi_threshold: number | null;
   disease: {Dengue: Disease; Leptospirosis: Disease}; series: Point[]
+  temperature?: {month: string; mean_c: number; normal_c: number | null; anomaly_c: number | null; watch_dengue_from: string | null} | null
   climate?: {pagasa_type: string | null; observed_season: {years: number; peak_label: string; prepare_by: string; peak_share_pct: number} | null}}
 type Enso = {month: string; season: string; oni: number; phase: string; strength: string; context?: string} | null
 type EarlyWarning = {latest_rain_month: string; latest_disease_month: string; territories: Territory[]; enso?: Enso}
@@ -55,6 +56,8 @@ export function installEarlyWarningPanel(root: HTMLElement) {
     q('ewSeason').textContent = season
       ? `Rain season here: wettest ${season.peak_label} (${season.peak_share_pct.toFixed(0)}% of yearly rain, ${season.years} years) · prepare by ${season.prepare_by}${t.climate?.pagasa_type ? ` · PAGASA ${t.climate.pagasa_type}` : ''}${enso ? ` · ${enso}` : ''}`
       : enso ?? ''
+    const tp = t.temperature
+    if (tp && tp.anomaly_c !== null) q('ewSeason').textContent += ` · Temperature ${tp.mean_c.toFixed(1)} °C (${tp.anomaly_c >= 0 ? '+' : '−'}${Math.abs(tp.anomaly_c).toFixed(1)} °C vs usual for ${monthLabel(tp.month)})${tp.watch_dengue_from ? `; warmer than usual has preceded more dengue about two months later, so watch from ${monthLabel(tp.watch_dengue_from)}` : ''}`
     q('ewSeason').hidden = !q('ewSeason').textContent
     chart?.destroy(); rainChart?.destroy()
     const labels = t.series.map(p => monthLabel(p.month))

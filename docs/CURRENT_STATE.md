@@ -1,5 +1,14 @@
 # MedShield Current State
 
+## Phase 3 and 6 preparation: temperature context, protocol v1 review pack, client facilitator sheet — 27 November 2026
+
+- **Temperature:** `avg_temperature_c` was already in `medshield_silver.weather_nasa_power_monthly_candidate`; no ingestion was needed. Early warning now returns each territory's latest temperature, its usual value for that calendar month (historical median) and the anomaly. When the anomaly is +0.5 °C or more (a fixed descriptive threshold, not tested), it gives a "watch dengue from" month two months later, reflecting the passed temperature → dengue lead (ρ +0.41, `climate_disease_test_20261118`). This is context only; the dengue case model found no added weather skill. Live October 2026: Cavite +0.6, Quezon +0.6 and Marinduque +0.5 °C, so watch from December.
+- **Protocol v1 review pack (G04 preparation):** [outputs/protocol_v1_review_pack_20261127](../outputs/protocol_v1_review_pack_20261127/README.md) has 31 rows: 12 from v0.1, plus 19 candidates for ILI/SARI, diarrhoea and animal bite. It holds catalog facts and MedShield patterns only, and every clinical field is left blank for the reviewer. 15 of 19 candidates are in catalog v2 by exact name. Awaiting clinical review.
+- **G06:** a read-only check confirms `public.planning_decisions` does not exist in Supabase; migration `20261117020000_planning_decisions.sql` is still unapplied. Applying it needs explicit approval.
+- **G03 preparation:** [outputs/client_session_pack_20261127/FACILITATOR_SHEET.md](../outputs/client_session_pack_20261127/FACILITATOR_SHEET.md) gives current task locations, optional tasks 6–7 and reference values for checking exports. The existing checklist remains the record.
+
+Backend 778/778; signed-in live check passed.
+
 ## Products that come in large orders — 27 November 2026
 
 New `GET /api/sales/large-order-products` and an Inventory Planning → Stock review panel list the products that repeatedly arrived inside large orders. A large order is a delivery receipt (month + DR) of ₱500,000 or more, the same rule as the registered routine/large split. Products need at least 2 large orders; the top 25 are shown. The large-order total must reconcile or the route fails with no substitute. Live check: 231 large orders since January 2020, **₱229.12M, matching the registered SO1 figure exactly**. The top 25 products carry 33% of that value; leaders include SPEEDA, SEROALBUMIN, MONOWEL 1G IV, SHARJVAX and CEFOXITIN, several 88–100% sold through large orders. This is descriptive history for pre-positioning review, not a forecast or purchase quantity.

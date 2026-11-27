@@ -44,3 +44,14 @@ test('item 6: ENSO phase maps to context text only', async () => {
   const {ensoContext} = await import('../src/earlyWarning')
   assert.match(ensoContext('El Nino'), /dengue/); assert.match(ensoContext('La Niña'), /leptospirosis/); assert.match(ensoContext('Neutral'), /no ENSO-driven/)
 })
+
+test('phase 3: temperature anomaly vs the same calendar month, with a dengue watch month two months later', () => {
+  const f = fixture(0.5)
+  const rain = f.rain.map(r => ({...r, temp_c: r.month === '2026-10' ? (r.territory === 'Quezon' ? '28.6' : '28.0') : '28.0'}))
+  const out = buildEarlyWarning('5df98130b9ec13ef', rain, f.cases, f.population)
+  const q = out.territories.find(t => t.territory === 'Quezon')!.temperature!, b = out.territories.find(t => t.territory === 'Batangas')!.temperature!
+  assert.ok(Math.abs(q.anomaly_c! - 0.6) < 1e-9); assert.equal(q.watch_dengue_from, '2026-12')
+  assert.equal(b.anomaly_c, 0); assert.equal(b.watch_dengue_from, null)
+  // Without a temperature column the field is null, not zero.
+  assert.equal(buildEarlyWarning('5df98130b9ec13ef', f.rain, f.cases, f.population).territories[0].temperature, null)
+})

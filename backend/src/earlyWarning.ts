@@ -61,7 +61,8 @@ export function earlyWarningSql(releaseId: string) {
   const names = Object.keys(EW_TERRITORIES).map(t => `'${t}'`).join(',')
   const pairs = Object.entries(EW_TERRITORIES).flatMap(([t, v]) => v.region.map(r => `('${r}','${v.province}','${t}')`)).join(',')
   return {
-    rain: `SELECT territory, DATE_FORMAT(period_start,'yyyy-MM') AS month, CAST(rainfall_severity_proxy AS STRING) AS rsi, CAST(rainfall_mm AS STRING) AS rain_mm
+    rain: `SELECT territory, DATE_FORMAT(period_start,'yyyy-MM') AS month, CAST(rainfall_severity_proxy AS STRING) AS rsi, CAST(rainfall_mm AS STRING) AS rain_mm,
+      CAST(avg_temperature_c AS STRING) AS temp_c
       FROM workspace.medshield_silver.weather_nasa_power_monthly_candidate WHERE provider='nasa_power' AND territory IN (${names})`,
     cases: `WITH m AS (SELECT * FROM VALUES ${pairs} AS m(region, province, territory))
       SELECT m.territory, DATE_FORMAT(d.date,'yyyy-MM') AS month, d.disease_name AS disease, CAST(SUM(d.case_count) AS STRING) AS cases
@@ -82,7 +83,9 @@ const monthsBetween = (a: string, b: string) => { const out: string[] = []; let 
 export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], population: Row[], enso: Row[] = []) {
   const pop = new Map(population.map(r => [`${r.territory_id}|${r.year}`, num(r.population)]))
   const rsi = new Map<string, number>(), mm = new Map<string, number>()
-  for (const r of rain) { rsi.set(`${r.territory}|${r.month}`, num(r.rsi)); mm.set(`${r.territory}|${r.month}`, num(r.rain_mm)) }
+  const temp = new Map<string, number>()
+  for (const r of rain) { rsi.set(`${r.territory}|${r.month}`, num(r.rsi)); mm.set(`${r.territory}|${r.month}`, num(r.rain_mm))
+    if (r.temp_c !== undefined && r.temp_c !== null && r.temp_c !== '') temp.set(`${r.territory}|${r.month}`, num(r.temp_c)) }
   const caseMap = new Map<string, number>(); let lastCase = ''
   for (const r of cases) { caseMap.set(`${r.territory}|${r.disease}|${r.month}`, num(r.cases)); if (String(r.month) > lastCase) lastCase = String(r.month) }
   const territories = Object.keys(EW_TERRITORIES)
@@ -101,8 +104,14 @@ export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], 
     }))
     const series = monthsBetween('2000-01', lastRain).slice(-EW_RULE.seriesMonths).map(m => ({month: m, rsi: rsi.get(`${t}|${m}`) ?? null, rain_mm: mm.get(`${t}|${m}`) ?? null,
       dengue_dii: dii(t, 'Dengue', m), leptospirosis_dii: dii(t, 'Leptospirosis', m)}))
+    // Phase 3: temperature context. Passed test: temperature leads dengue by 2 months (rho +0.41; outputs/climate_disease_test_20261118).
+    // Correlation only; the dengue case model found no added skill from weather, so this is context, never a forecast input.
+    const tNow = temp.get(`${t}|${lastRain}`) ?? null
+    const tNormal = median(sameMonth(lastRain).map(m => temp.get(`${t}|${m}`)).filter((v): v is number => v !== undefined))
+    const temperature = tNow === null ? null : {month: lastRain, mean_c: tNow, normal_c: tNormal, anomaly_c: tNormal === null ? null : tNow - tNormal,
+      watch_dengue_from: tNormal !== null && tNow - tNormal >= 0.5 ? monthsBetween(lastRain, `${Number(lastRain.slice(0, 4)) + 1}-12`)[2] : null}
     const mine = new Map([...mm].filter(([k]) => k.startsWith(t + '|')).map(([k, v]) => [k.split('|')[1], v]))
-    return {territory: EW_TERRITORIES[t].label, climate: {pagasa_type: PAGASA_TYPE[t] ?? null, observed_season: rainSeason(mine, EW_RULE.firstYear), basis: 'NASA POWER monthly rainfall for this province'}, rain_month: lastRain, rsi: now, rain_mm: mm.get(`${t}|${lastRain}`) ?? null, rsi_threshold: threshold,
+    return {territory: EW_TERRITORIES[t].label, climate: {pagasa_type: PAGASA_TYPE[t] ?? null, observed_season: rainSeason(mine, EW_RULE.firstYear), basis: 'NASA POWER monthly rainfall for this province'}, temperature, rain_month: lastRain, rsi: now, rain_mm: mm.get(`${t}|${lastRain}`) ?? null, rsi_threshold: threshold,
       rain_flag: now !== null && threshold !== null && now >= threshold, history_years: history.length, disease, series}
   })
   return {status: 'early_warning_context', source: {warehouse_release: releaseId, rain: 'NASA POWER rainfall severity proxy (decision 012)', disease: 'DOH cases per 100,000, decision-020 mapping'},

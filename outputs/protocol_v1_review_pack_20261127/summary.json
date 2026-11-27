@@ -1,0 +1,19 @@
+{
+  "rows": 31,
+  "v01_rows": 12,
+  "v1_candidate_rows": 19,
+  "candidates_in_catalog": 15,
+  "candidates_not_in_catalog": [
+    "dextromethorphan",
+    "equine rabies immunoglobulin",
+    "human rabies immunoglobulin",
+    "lagundi"
+  ],
+  "inputs_sha256": {
+    "catalog_v2": "4d1b602bdbbe865ccf6525d7e8d8d7bb7c74f3a271934707235119223e98d249",
+    "ingredient_segments": "1849f8f8021e428cd5d442c9217c8191ee5c2947943ea132562a3b5e70acd5c7",
+    "protocol_v0_1": "cb47062178a9fe2ea5e2a0c3a1d9b9b87ac2957eb64185b424939becce4d416e"
+  },
+  "clinical_fields_filled_by_script": 0,
+  "status": "awaiting_clinical_review"
+}
