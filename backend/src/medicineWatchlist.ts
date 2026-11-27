@@ -29,6 +29,15 @@ function readCategories(rows: Row[]) {
   return categories
 }
 
+/**
+ * Item 7 (disease preparedness plan): the active ingredients behind each watchlist family, read exactly from the catalog
+ * (family mapping label → catalog generic_inn). Used only for context badges; the ranking and pilot counts are unchanged.
+ */
+export function familyGenerics(family: string, families: Record<string, string>, catalog: Row[]) {
+  const generic = new Map(catalog.map(r => [String(r.product_label ?? '').trim().toUpperCase(), String(r.generic_inn ?? '').trim().toLowerCase()]))
+  return [...new Set(Object.entries(families).filter(([, f]) => f === family).map(([label]) => generic.get(label.trim().toUpperCase()) ?? '').filter(Boolean))].sort()
+}
+
 export function buildMedicineWatchlist(rows: Row[], families: Record<string, string>, catalog: Row[]) {
   const categories = readCategories(catalog)
   const series = new Map<string, Map<number, bigint>>()
@@ -104,14 +113,15 @@ export async function readMedicineWatchlist(execute = executeDatabricksStatement
         CAST(SUM(net_sales) AS STRING) AS net_php
       FROM ${originalItemizedFactSql(release, 'itemized')} WHERE is_net_sales_eligible GROUP BY 1, 2`,
     {rowLimit: 30000, timeoutMs: 90000}),
-    execute(`SELECT product_label, reporting_category FROM ${CATALOG_TABLE}`, {rowLimit: 7000}),
+    execute(`SELECT product_label, reporting_category, generic_inn FROM ${CATALOG_TABLE}`, {rowLimit: 7000}),
     execute(`SELECT mapping_sha256, payload_json FROM ${FAMILY_BINDING.table} VERSION AS OF 0`, {rowLimit: 2}),
   ])
   const saved = mapping.rows[0]
   if (mapping.rows.length !== 1 || saved?.mapping_sha256 !== FAMILY_BINDING.mappingSha256 || !saved.payload_json)
     throw new Error('Candidate family mapping unavailable')
+  const families = parseFamilyMapping(saved.payload_json).families, built = buildMedicineWatchlist(sales.rows, families, catalog.rows)
   return {
-    ...buildMedicineWatchlist(sales.rows, parseFamilyMapping(saved.payload_json).families, catalog.rows),
+    ...built, families: built.families.map(f => ({...f, generics: familyGenerics(f.family, families, catalog.rows)})),
     source: {dataset_id: release.dataset_id, fact_version: release.fact_delta_version, policy_version: release.policy_version,
       catalog_table: CATALOG_TABLE, catalog_categories_sha256: CATEGORY_SHA, family_mapping_sha256: FAMILY_BINDING.mappingSha256},
   }

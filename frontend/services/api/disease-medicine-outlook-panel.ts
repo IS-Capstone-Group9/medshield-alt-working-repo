@@ -79,6 +79,7 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
   <p id="medicineOutlookStatus" role="status">Open Inventory Planning to load the medicine outlook.</p>
   <div id="medicineOutlookBody" hidden>
     <div class="mo-cards" id="medicineOutlookCards"></div>
+    <p class="mo-note" id="medicineOutlookSeason" hidden></p>
     <div class="mo-table-wrap" tabindex="0" role="region" aria-label="Estimated medicine need by product"><table id="medicineOutlookNeed"></table></div>
     <details><summary>Cases by province</summary><div class="mo-table-wrap" tabindex="0" role="region" aria-label="Expected cases by province"><table id="medicineOutlookProvinces"></table></div></details>
     <p class="mo-note" id="medicineOutlookLimits">Reported cases only (true illness is higher). Doses come from Philippine and WHO guidelines, checked against the sources but not clinically reviewed. This is need across the whole territory, not MedShield's share, and it is not a purchase order.</p>
@@ -105,11 +106,32 @@ export function installDiseaseMedicineOutlookPanel(root: HTMLElement) {
     el('Source').textContent = `Source: candidate outlook ${v.source.payload_sha256.slice(0, 12)}… (decision 033). Preparation guidance comes from MedShield's own sales pattern for the same generic, matched by exact name (ingredient segments, decision 024, Oct 2024–Sep 2026). Planning aid for preparedness; authorizes no purchase.`
     el('Status').textContent = ''; el('Body').hidden = false
   }
+  // Item 8: place the outlook month on each territory's own rain season (early-warning item 5). Failure hides the line only.
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  const season = async (month: string, signal: AbortSignal) => {
+    const line = el('Season'); line.hidden = true
+    try {
+      const ew = await getJson<{territories: {territory: string; climate?: {observed_season: {peak_months: string[]; prepare_by: string} | null}}[]}>('/api/external/early-warning', {signal})
+      if (disposed || signal.aborted) return
+      const m = MON[Number(month.slice(5)) - 1], idx = MON.indexOf(m)
+      const groups: Record<string, string[]> = {in: [], soon: [], past: []}
+      for (const t of ew.territories) {
+        const s = t.climate?.observed_season; if (!s) continue
+        const start = MON.indexOf(s.peak_months[0]), dist = (start - idx + 12) % 12
+        groups[s.peak_months.includes(m) ? 'in' : dist <= 3 ? 'soon' : 'past'].push(t.territory)
+      }
+      const parts = [groups.in.length ? `inside the wettest window for ${groups.in.join(', ')}` : '', groups.soon.length ? `wettest window starts within 3 months for ${groups.soon.join(', ')}` : '',
+        groups.past.length ? `past the wettest window for ${groups.past.join(', ')}` : ''].filter(Boolean)
+      if (!parts.length) return
+      line.textContent = `${monthLabel(month)} on each province's own rain season (NASA POWER): ${parts.join('; ')}. Prepare-by months are on Sales by Area → Seasonal context.`
+      line.hidden = false
+    } catch { /* season context is optional; the outlook stands on its own */ }
+  }
   const load = async () => {
     if (disposed || loaded) return
     controller?.abort(); controller = new AbortController(); const signal = controller.signal
     loaded = true; el('Status').textContent = 'Loading the medicine outlook…'
-    try { const v = await getJson<OutlookData>('/api/planning/disease-medicine-outlook', {signal}); if (!disposed && !signal.aborted) render(v) }
+    try { const v = await getJson<OutlookData>('/api/planning/disease-medicine-outlook', {signal}); if (!disposed && !signal.aborted) { render(v); void season(v.month, signal) } }
     catch {
       if (disposed || signal.aborted) return
       loaded = false; el('Body').hidden = true

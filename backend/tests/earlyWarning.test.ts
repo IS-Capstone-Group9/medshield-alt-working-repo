@@ -29,3 +29,18 @@ test('a territory missing from rainfall fails instead of being left out', () => 
   const f = fixture(0.9)
   assert.throws(() => buildEarlyWarning('5df98130b9ec13ef', f.rain.filter(r => r.territory !== 'Laguna'), f.cases, f.population), /Territory missing/)
 })
+
+test('item 5: observed rain season wraps Dec→Jan and prepare-by is one quarter earlier', async () => {
+  const {rainSeason} = await import('../src/earlyWarning')
+  const m = new Map<string, number>()
+  for (const y of [2019, 2020, 2021]) for (let i = 1; i <= 12; i++) m.set(`${y}-${String(i).padStart(2, '0')}`, [12, 1, 2].includes(i) ? 500 : i === 11 ? 300 : 100)
+  m.set('2022-01', 999)   // incomplete year is ignored
+  const s = rainSeason(m, 2018)!
+  assert.deepEqual(s.peak_months, ['Dec', 'Jan', 'Feb']); assert.equal(s.prepare_by, 'Sep'); assert.equal(s.years, 3)
+  assert.equal(rainSeason(new Map([['2020-01', 1]]), 2018), null)
+})
+
+test('item 6: ENSO phase maps to context text only', async () => {
+  const {ensoContext} = await import('../src/earlyWarning')
+  assert.match(ensoContext('El Nino'), /dengue/); assert.match(ensoContext('La Niña'), /leptospirosis/); assert.match(ensoContext('Neutral'), /no ENSO-driven/)
+})

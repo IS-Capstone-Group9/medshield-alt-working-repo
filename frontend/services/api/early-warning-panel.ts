@@ -5,8 +5,9 @@ import {monthLabel} from './panel-kit'
 type Disease = {month: string; dii: number | null; normal_dii: number | null; ratio: number | null}
 type Point = {month: string; rsi: number | null; rain_mm: number | null; dengue_dii: number | null; leptospirosis_dii: number | null}
 type Territory = {territory: string; rain_month: string; rsi: number | null; rsi_threshold: number | null;
-  disease: {Dengue: Disease; Leptospirosis: Disease}; series: Point[]}
-type Enso = {month: string; season: string; oni: number; phase: string; strength: string} | null
+  disease: {Dengue: Disease; Leptospirosis: Disease}; series: Point[]
+  climate?: {pagasa_type: string | null; observed_season: {years: number; peak_label: string; prepare_by: string; peak_share_pct: number} | null}}
+type Enso = {month: string; season: string; oni: number; phase: string; strength: string; context?: string} | null
 type EarlyWarning = {latest_rain_month: string; latest_disease_month: string; territories: Territory[]; enso?: Enso}
 
 const isReading = (value: number | null): value is number => value !== null && Number.isFinite(value)
@@ -32,6 +33,7 @@ export function installEarlyWarningPanel(root: HTMLElement) {
       <div><dt>Dengue above normal</dt><dd id="ewDengue">–</dd><small class="ew-disease-period"></small></div><div><dt>Leptospirosis above normal</dt><dd id="ewLepto">–</dd><small class="ew-disease-period"></small></div></dl>
     <p>Counts cover areas with usable comparisons.</p>
     <div class="ew-controls" data-summary-keep><label for="ewTerritory">Area</label><select id="ewTerritory" disabled></select></div>
+    <p id="ewSeason" class="area-coverage-note" data-summary-keep hidden></p>
     <div id="ewPlot" class="ew-charts" hidden>
       <figure><figcaption>Rainfall indicator</figcaption><p>NASA POWER estimate · 0–1 scale</p><div class="ew-chart"><canvas id="ewRainChart" role="img" aria-label="NASA POWER rainfall indicator, zero to one scale"></canvas></div></figure>
       <figure><figcaption>Reported disease cases</figcaption><p>Cases per 100,000 people</p><div class="ew-chart"><canvas id="ewChart" role="img" aria-label="Dengue and leptospirosis cases per 100,000 people on a shared scale"></canvas></div></figure>
@@ -48,6 +50,12 @@ export function installEarlyWarningPanel(root: HTMLElement) {
 
   const renderChart = () => {
     const t = data?.territories.find(x => x.territory === q<HTMLSelectElement>('ewTerritory').value); if (!t) return
+    // Items 5–6: this area's own rain season (NASA POWER), the cited PAGASA type where named, and ENSO context.
+    const season = t.climate?.observed_season, enso = data?.enso?.context
+    q('ewSeason').textContent = season
+      ? `Rain season here: wettest ${season.peak_label} (${season.peak_share_pct.toFixed(0)}% of yearly rain, ${season.years} years) · prepare by ${season.prepare_by}${t.climate?.pagasa_type ? ` · PAGASA ${t.climate.pagasa_type}` : ''}${enso ? ` · ${enso}` : ''}`
+      : enso ?? ''
+    q('ewSeason').hidden = !q('ewSeason').textContent
     chart?.destroy(); rainChart?.destroy()
     const labels = t.series.map(p => monthLabel(p.month))
     rainChart = new Chart(q<HTMLCanvasElement>('ewRainChart'), {type: 'bar', data: {labels, datasets: [

@@ -1,5 +1,14 @@
 # MedShield Current State
 
+## Disease preparedness Phase 2 (items 5–8) — 27 November 2026
+
+- **Item 5, province rain seasons:** `/api/external/early-warning` territories carry `climate.observed_season` from each province's own NASA POWER rainfall. The rule: the 3 consecutive calendar months with the highest mean over complete years since 2018, and "prepare by" one quarter earlier (RA 12009 planning lead). The PAGASA type appears only where the RRL (B1) names the province. Live result: Batangas, Laguna, Quezon, Camarines Norte, Camarines Sur and Marinduque are wettest **Oct–Dec** (prepare by July); Cavite **Jul–Sep** (prepare by April). The earlier risk calendar's Jun–Oct Metro Manila proxy is too early for most of the territory. Shown under Sales by Area → Seasonal context.
+- **Item 6, ENSO context:** the early-warning response adds `enso.context` text (El Niño: heat and water storage, dengue context; La Niña: floods, leptospirosis and water-borne context). This is context only, with no skill claimed. Live phase: El Niño.
+- **Item 7, watchlist season badges:** each watchlist family carries its catalog generics (exact label → `generic_inn`), and the panel's "Season need" column matches them exactly to Medicine Outlook diseases. Ranking and pilot counts are unchanged. Live: no current watchlist family contains an outlook generic, so the badges read "–" (the paracetamol + B-vitamin combination is correctly not matched).
+- **Item 8, calendar ↔ outlook:** Medicine Outlook places its month on each province's season. October 2026 is inside the wettest window for 6 provinces and past it for Cavite.
+
+Signed-in live checks passed; outlook UI 2/2; backend 774/774. Seasons are historical rainfall description, not forecasts; decision 017 is unchanged.
+
 ## Medicine Outlook shows how MedShield should prepare — 27 November 2026
 
 Item 4 of the disease-preparedness plan. `GET /api/planning/disease-medicine-outlook` now attaches MedShield's own demand pattern to each needed generic. The pattern comes from ingredient segments v1 (decision 024 candidate attribute, Oct 2024–Sep 2026), matched by **exact generic name only**: no fuzzy match, unmatched rows say `not_classified`, and if the segments table cannot be read every row says `unavailable` while the outlook still serves. The Seasonal plan → Medicine Outlook table adds "How MedShield should prepare".

@@ -3,7 +3,7 @@ import {getJson} from './api-client'
 type Watchlist = {
   origin_month: string
   target_month: string
-  families: Array<{family: string; months_with_sales: number; recorded_sale: boolean}>
+  families: Array<{family: string; months_with_sales: number; recorded_sale: boolean; generics?: string[]}>
   evaluation: {first_target: string; last_target: string; hits: number; baseline_hits: number; slots: number; eligible_sellers: number}
 }
 
@@ -28,7 +28,7 @@ export function installMedicineWatchlistPanel(root: HTMLElement) {
           <p class="planning-meta" data-watchlist-count aria-live="polite"></p>
           <div class="table-responsive-wrap" role="region" aria-label="Ranked medicine families" tabindex="0">
             <table class="product-table">
-              <thead><tr><th scope="col">Family</th><th scope="col">Prior months sold (of 6)</th><th scope="col">Sold again?</th></tr></thead>
+              <thead><tr><th scope="col">Family</th><th scope="col">Prior months sold (of 6)</th><th scope="col">Sold again?</th><th scope="col">Season need</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -78,8 +78,12 @@ export function installMedicineWatchlistPanel(root: HTMLElement) {
     loading = true
     status.textContent = 'Loading the historical watchlist…'
     try {
-      const data = await getJson<Watchlist>('/api/sales/medicine-watchlist', {signal: controller.signal})
+      // Item 7: season context from Medicine Outlook (exact generic match). Its failure only removes the badges.
+      const [data, outlook] = await Promise.all([getJson<Watchlist>('/api/sales/medicine-watchlist', {signal: controller.signal}),
+        getJson<{territory_need: {disease: string; generic: string}[]}>('/api/planning/disease-medicine-outlook', {signal: controller.signal}).catch(() => null)])
       if (controller.signal.aborted) return
+      const seasonOf = new Map<string, Set<string>>()
+      for (const n of outlook?.territory_need ?? []) { const g = n.generic.trim().toLowerCase(); seasonOf.set(g, (seasonOf.get(g) ?? new Set()).add(n.disease)) }
       for (const item of data.families) {
         const row = body.insertRow()
         const name = document.createElement('th')
@@ -88,6 +92,8 @@ export function installMedicineWatchlistPanel(root: HTMLElement) {
         row.append(name)
         row.insertCell().textContent = String(item.months_with_sales)
         row.insertCell().textContent = item.recorded_sale ? 'Yes' : 'No'
+        const seasons = [...new Set((item.generics ?? []).flatMap(g => [...(seasonOf.get(g) ?? [])]))].sort()
+        row.insertCell().textContent = !outlook ? 'Unavailable' : seasons.length ? `${seasons.join(', ')} season` : '–'
       }
       const e = data.evaluation
       find('hit').textContent = `${data.families.filter(item => item.recorded_sale).length} of ${data.families.length}`

@@ -21,6 +21,39 @@ export const EW_TERRITORIES: Record<string, {region: string[]; province: string;
   'Marinduque': {region: ['MIMAROPA REGION', 'REGION IV-B (MIMAROPA)'], province: 'MARINDUQUE', label: 'Marinduque'},
 }
 export const EW_RULE = {rainPercentile: 75, firstYear: 2018, seriesMonths: 24, diseases: ['Dengue', 'Leptospirosis']} as const
+/**
+ * Item 5 (disease preparedness plan): each territory's own rain season from NASA POWER, not Metro Manila stations.
+ * Rule fixed here: mean rainfall per calendar month over complete years from EW_RULE.firstYear; the peak window is the
+ * 3 consecutive calendar months (wrapping Dec→Jan) with the highest mean; "prepare by" is one quarter before the window
+ * starts, matching the hospital/LGU planning lead (RA 12009, docs/RRL_REGIONAL_DISEASE_WEATHER_2020_2026.md B2).
+ * PAGASA Modified Coronas type is shown only where that reference (B1) names the province; otherwise null.
+ */
+export const PAGASA_TYPE: Record<string, string | null> = {
+  'Quezon': 'Type II in the east (no dry season, peak Nov–Jan); partly Type III in the south',
+  'Camarines Sur': 'Type II in the east and north; Type IV in the west',
+  'Marinduque': 'Type IV (rain fairly even all year)',
+  'Batangas': null, 'Cavite': null, 'Laguna': null, 'Camarines Norte': null,
+}
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export function rainSeason(byMonth: Map<string, number>, firstYear: number) {
+  const years = new Map<string, number>()
+  for (const k of byMonth.keys()) if (Number(k.slice(0, 4)) >= firstYear) years.set(k.slice(0, 4), (years.get(k.slice(0, 4)) ?? 0) + 1)
+  const complete = new Set([...years].filter(([, n]) => n === 12).map(([y]) => y))
+  if (complete.size < 3) return null
+  const mean = Array.from({length: 12}, (_, i) => { const xs = [...complete].map(y => byMonth.get(`${y}-${String(i + 1).padStart(2, '0')}`)!); return xs.reduce((a, b) => a + b, 0) / xs.length })
+  let start = 0, best = -1
+  for (let i = 0; i < 12; i++) { const v = mean[i] + mean[(i + 1) % 12] + mean[(i + 2) % 12]; if (v > best) { best = v; start = i } }
+  const peak = [start, (start + 1) % 12, (start + 2) % 12]
+  return {years: complete.size, monthly_mean_mm: mean.map(v => Math.round(v * 10) / 10), peak_months: peak.map(i => MONTH[i]),
+    peak_label: `${MONTH[peak[0]]}–${MONTH[peak[2]]}`, prepare_by: MONTH[(start + 9) % 12], peak_share_pct: 100 * best / mean.reduce((a, b) => a + b, 0)}
+}
+/** Item 6: ENSO phase as planning context only (B5). No forecast skill is claimed. */
+export function ensoContext(phase: string) {
+  const p = phase.toLowerCase()
+  if (p.includes('nino') || p.includes('niño')) return 'El Niño: heat and household water storage raise dengue context; drought-hardened soil can worsen flash floods when rain returns.'
+  if (p.includes('nina') || p.includes('niña')) return 'La Niña: more cyclones and flooding raise leptospirosis and water-borne disease context.'
+  return 'Neutral: no ENSO-driven change to the usual seasonal context.'
+}
 const POPULATION_ID = (t: string) => 'PH-PROVINCE-' + t.toUpperCase().replace(/ /g, '-')
 
 export function earlyWarningSql(releaseId: string) {
@@ -68,13 +101,14 @@ export function buildEarlyWarning(releaseId: string, rain: Row[], cases: Row[], 
     }))
     const series = monthsBetween('2000-01', lastRain).slice(-EW_RULE.seriesMonths).map(m => ({month: m, rsi: rsi.get(`${t}|${m}`) ?? null, rain_mm: mm.get(`${t}|${m}`) ?? null,
       dengue_dii: dii(t, 'Dengue', m), leptospirosis_dii: dii(t, 'Leptospirosis', m)}))
-    return {territory: EW_TERRITORIES[t].label, rain_month: lastRain, rsi: now, rain_mm: mm.get(`${t}|${lastRain}`) ?? null, rsi_threshold: threshold,
+    const mine = new Map([...mm].filter(([k]) => k.startsWith(t + '|')).map(([k, v]) => [k.split('|')[1], v]))
+    return {territory: EW_TERRITORIES[t].label, climate: {pagasa_type: PAGASA_TYPE[t] ?? null, observed_season: rainSeason(mine, EW_RULE.firstYear), basis: 'NASA POWER monthly rainfall for this province'}, rain_month: lastRain, rsi: now, rain_mm: mm.get(`${t}|${lastRain}`) ?? null, rsi_threshold: threshold,
       rain_flag: now !== null && threshold !== null && now >= threshold, history_years: history.length, disease, series}
   })
   return {status: 'early_warning_context', source: {warehouse_release: releaseId, rain: 'NASA POWER rainfall severity proxy (decision 012)', disease: 'DOH cases per 100,000, decision-020 mapping'},
     rule: EW_RULE, latest_rain_month: lastRain, latest_disease_month: lastCase, territories: out,
     enso: enso[0] ? {month: String(enso[0].month), season: String(enso[0].season), oni: num(enso[0].oni), phase: String(enso[0].phase), strength: String(enso[0].strength ?? ''),
-      source: 'NOAA CPC Oceanic Nino Index'} : null,
+      source: 'NOAA CPC Oceanic Nino Index', context: ensoContext(String(enso[0].phase))} : null,
     evidence: 'outputs/rain_disease_test_20261118 (pre-registered; leptospirosis rho +0.46, dengue +0.25 one month after rain)',
     interpretation: 'planning_context_not_sales_forecast', forecast_approved: false, procurement_approved: false}
 }
