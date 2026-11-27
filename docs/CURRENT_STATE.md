@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Quarterly peso model tournament — 28 November 2026
+
+Pre-registered and hashed before scoring ([outputs/quarterly_peso_tournament_20261128](../outputs/quarterly_peso_tournament_20261128/README.md)); retrospective, test 2024 Q1–2026 Q3. Ten methods were compared with the 2-quarter mean on routine and total quarterly pesos. **No method passed the standard win rule.** For total pesos, ARIMA(1,1,1) (26.0%), Holt damped (27.9%) and last quarter (28.5%) reduced error significantly against the reference (35.8%), but every method under-forecast by 17–31% and failed the 15% bias limit. Growth-driven bias, not model choice, is the main problem. The reference stays; the planning message ("plan toward the upper end while growth continues") is reinforced. Adoption of a faster-reacting method would need a new pre-registered test on future quarters.
+
 ## G02 technical checks complete; comprehension check ready — 27 November 2026
 
 Signed-in live checks on Gold now cover all of G02's technical scope:
