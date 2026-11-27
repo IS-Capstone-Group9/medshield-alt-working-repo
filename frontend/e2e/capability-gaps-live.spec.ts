@@ -246,7 +246,7 @@ test('Simplified headlines live: overview, forecast, research and seasonal summa
     const p = info.outputPath(id + '.png'); await node.screenshot({ path: p }); shots.push(p)
   }
   await openDashboardPage(page, 'overview'); await check('msOverview', /Recorded sales, 20\d\d–2026/)
-  await openDashboardPage(page, 'forecast'); await check('msForecast', /Routine sales · Oct–Dec 2026/)
+  await openDashboardPage(page, 'forecast'); await check('msForecast', /Faster-reacting comparison · Oct–Dec 2026/)
   await page.getByRole('tab', { name: 'Research' }).click(); await check('msResearch', /register entries/)
   await openDashboardPage(page, 'inventory'); await page.getByRole('tab', { name: 'Seasonal plan' }).click(); await check('msSeasonal', /inside the wettest window/)
   test.info().annotations.push({ type: 'shots', description: shots.join(' | ') })

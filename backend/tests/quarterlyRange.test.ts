@@ -13,3 +13,12 @@ test('a backtest that does not reproduce the registered result fails with no sub
   assert.throws(() => buildQuarterlyRange(rows), /does not reproduce/)
   assert.throws(() => buildQuarterlyRange([]), /No monthly sales/)
 })
+
+test('last-quarter comparison uses the previous quarter actual, scores the same test quarters and stays research only', async () => {
+  const {lastQuarterComparison} = await import('../src/quarterlyRange')
+  const q = [{quarter: '2023Q4', actual: 100}, {quarter: '2024Q1', actual: 120}, {quarter: '2024Q2', actual: 90}]
+  const c = lastQuarterComparison(q, ['2024Q1', '2024Q2'], '2024Q3')
+  assert.equal(c.scored, 2); assert.equal(c.next.point_php, 90)
+  assert.ok(Math.abs(c.wape_pct - 100 * (20 + 30) / 210) < 1e-9); assert.ok(Math.abs(c.bias_pct - 100 * (-20 + 30) / 210) < 1e-9)
+  assert.equal(c.status, 'research_only_not_adopted')
+})

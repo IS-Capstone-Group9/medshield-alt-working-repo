@@ -112,6 +112,8 @@ export function installOverviewSummary(root: HTMLElement) {
 
 // ---- Forecasts: delivery workload headline and past error by year ----------------------------------------------
 type Window = {window: string; scored: number; wape_pct: number; bias_pct: number; covered: number; low_count: boolean}
+type LastQ = {wape_pct: number; bias_pct: number; scored: number; next: {quarter: string; point_php: number}}
+type QSeries = {next: {quarter: string; point_php: number; low_php: number; high_php: number}; covered: number; test_quarters: unknown[]; wape_pct: number; last_quarter_comparison?: LastQ}
 type Receipts = {latest_period: string; quarter: {next: {period: string; forecast: number; low: number; high: number}; backtest: {wape_pct: number; scored: number}; reliability?: {windows: Window[]}}}
 export function installForecastSummary(root: HTMLElement) {
   return mount(root, 'forecast', 'msForecast', (page, node) => {
@@ -120,7 +122,7 @@ export function installForecastSummary(root: HTMLElement) {
   }, async (node, signal) => {
     // Two headlines: workload (most accurate) and routine pesos (what budgets ask). Pesos failing removes only that card.
     const [d, pr] = await Promise.all([getJson<Receipts>('/api/sales/receipt-forecast', {signal}),
-      getJson<{routine: {next: {quarter: string; point_php: number; low_php: number; high_php: number}; covered: number; test_quarters: unknown[]; wape_pct: number}}>('/api/sales/quarterly-range', {signal}).catch(() => null)])
+      getJson<{routine: QSeries; total: QSeries}>('/api/sales/quarterly-range', {signal}).catch(() => null)])
     const q = d.quarter, w = q.reliability?.windows ?? []
     const qn = q.next.period, quarter = `${['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec'][Number(qn.slice(-1)) - 1]} ${qn.slice(0, 4)}`
     const lastW = w.at(-1), low = lastW && lastW.bias_pct <= -5
@@ -133,6 +135,15 @@ export function installForecastSummary(root: HTMLElement) {
         `For budgets. Most likely ${m1(rn.point_php)}; past error ${pr!.routine.wape_pct.toFixed(1)}%, range held ${pr!.routine.covered} of ${pr!.routine.test_quarters.length} quarters. Excludes large orders, which are planned as readiness.`)
       : card(null, `Routine sales · ${quarter}`, 'Unavailable', 'The routine sales range did not load or describes another quarter. No substitute figure is shown.'))
     node.append(heads)
+    // Research comparison from the quarterly peso tournament: shown beside, never replacing, the official range.
+    const lr = pr?.routine.last_quarter_comparison, lt = pr?.total.last_quarter_comparison
+    if (lr && lt && pr && lr.next.quarter === qn) {
+      const c = el('section', 'ms-card'), ch = chip('research'); ch.dataset.label = 'research'
+      c.append(ch, el('h2', 'ms-kicker', `Faster-reacting comparison · ${quarter}`),
+        el('p', 'ms-mid', `Routine ${m1(lr.next.point_php)} · Total ${m1(lt.next.point_php)}`),
+        el('p', 'ms-text', `Using last quarter's level instead of the two-quarter average. Past error ${pct(lr.wape_pct)} routine and ${pct(lt.wape_pct)} total (official: ${pct(pr.routine.wape_pct)} and ${pct(pr.total.wape_pct)}), but it still ran ${Math.abs(lr.bias_pct).toFixed(0)}–${Math.abs(lt.bias_pct).toFixed(0)}% low, beyond the 15% bias limit, so it is not adopted. It shows how far the upper end of the official range may be needed while growth continues.`))
+      node.append(c)
+    }
     if (w.length) {
       const c = el('section', 'ms-card'); c.append(el('h2', 'ms-kicker', 'Past error by year · quarterly receipts'),
         bars(w.map(x => ({label: `${x.window} · bias ${x.bias_pct >= 0 ? '+' : '−'}${Math.abs(x.bias_pct).toFixed(1)}% · held ${x.covered} of ${x.scored}${x.low_count ? ' (few)' : ''}`, value: x.wape_pct, text: pct(x.wape_pct), flag: x.bias_pct <= -5})), 'Quarterly receipt forecast error by year'),

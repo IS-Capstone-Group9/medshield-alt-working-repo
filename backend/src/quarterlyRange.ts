@@ -33,6 +33,16 @@ export function percentile(values: number[], p: number) {
 const monthsBetween = (a: string, b: string) => { let [y, m] = a.split('-').map(Number); const out: string[] = []
   while (`${y}-${String(m).padStart(2, '0')}` <= b) { out.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m === 13) { y++; m = 1 } } return out }
 
+/** Last-quarter-level comparison over the same test quarters. Research only: never replaces the registered range. */
+export function lastQuarterComparison(quarters: {quarter: string; actual: number}[], testQuarters: string[], nextQuarter: string) {
+  const at = new Map(quarters.map((q, i) => [q.quarter, i]))
+  const pts = testQuarters.flatMap(t => { const i = at.get(t)!; return i > 0 ? [{quarter: t, actual: quarters[i].actual, forecast: quarters[i - 1].actual}] : [] })
+  const den = pts.reduce((n, p) => n + Math.abs(p.actual), 0)
+  return {method: 'last_full_quarter', status: 'research_only_not_adopted', evidence: 'outputs/quarterly_peso_tournament_20261128',
+    wape_pct: 100 * pts.reduce((n, p) => n + Math.abs(p.forecast - p.actual), 0) / den, bias_pct: 100 * pts.reduce((n, p) => n + p.forecast - p.actual, 0) / den,
+    scored: pts.length, next: {quarter: nextQuarter, point_php: quarters.at(-1)!.actual}}
+}
+
 export function buildQuarterlyRange(rows: Row[]) {
   if (!rows.length) throw new Error('No monthly sales')
   const byPeriod = new Map(rows.map(r => [String(r.period), {lines: num(r.lines), total: num(r.total_php), routine: num(r.routine_php)}]))
@@ -61,7 +71,10 @@ export function buildQuarterlyRange(rows: Row[]) {
       wape_pct: 100 * test.reduce((n, t) => n + Math.abs(t.forecast - t.actual), 0) / den,
       mean_width_pct: test.reduce((n, t) => n + 100 * (t.high - t.low) / t.forecast, 0) / test.length,
       next: {quarter: nq, point_php: nextPoint, low_php: nextPoint * (1 + percentile(errs, 10)), high_php: nextPoint * (1 + percentile(errs, 90)), quarters_used: errs.length},
-      monthly_reference_php: nextPoint / 3}
+      monthly_reference_php: nextPoint / 3,
+      // Research comparison (outputs/quarterly_peso_tournament_20261128): next quarter = the last full quarter's actual.
+      // Significantly lower error than the reference on total pesos but still beyond the 15% bias limit, so not adopted.
+      last_quarter_comparison: lastQuarterComparison(quarters, test.map(t => t.quarter), nq)}
   }
   const routine = series('routine'), total = series('total')
   for (const [k, s] of [['routine', routine], ['total', total]] as const) {

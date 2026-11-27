@@ -1,5 +1,9 @@
 # MedShield Current State
 
+## Faster-reacting quarterly comparison shown; adoption and PhilGEPS proposals — 28 November 2026
+
+`/api/sales/quarterly-range` routine and total series now include `last_quarter_comparison` (next quarter = last full quarter's actual; research only, not adopted). It reproduces the tournament live on Gold: routine 28.8% (bias −20.4%), total 28.5% (−24.0%), against the official 32.0% and 35.8%. The Forecasts headline shows it as a "Research only" card (2026 Q4: routine ₱29.5M, total ₱67.1M), beside, never replacing, the official range. Proposals for decision: [quarterly peso method](proposals/QUARTERLY_PESO_FORECAST_PROPOSAL.md) (keep, adopt with a bias exception, or prospective test, recommended) and [PhilGEPS tender signal](proposals/PHILGEPS_TENDER_SIGNAL_SCOPE.md) (aggregate public awards only, no buyer matching).
+
 ## Quarterly peso model tournament — 28 November 2026
 
 Pre-registered and hashed before scoring ([outputs/quarterly_peso_tournament_20261128](../outputs/quarterly_peso_tournament_20261128/README.md)); retrospective, test 2024 Q1–2026 Q3. Ten methods were compared with the 2-quarter mean on routine and total quarterly pesos. **No method passed the standard win rule.** For total pesos, ARIMA(1,1,1) (26.0%), Holt damped (27.9%) and last quarter (28.5%) reduced error significantly against the reference (35.8%), but every method under-forecast by 17–31% and failed the 15% bias limit. Growth-driven bias, not model choice, is the main problem. The reference stays; the planning message ("plan toward the upper end while growth continues") is reinforced. Adoption of a faster-reacting method would need a new pre-registered test on future quarters.
