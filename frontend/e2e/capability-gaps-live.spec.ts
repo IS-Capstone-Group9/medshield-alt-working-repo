@@ -246,8 +246,17 @@ test('Simplified headlines live: overview, forecast, research and seasonal summa
     const p = info.outputPath(id + '.png'); await node.screenshot({ path: p }); shots.push(p)
   }
   await openDashboardPage(page, 'overview'); await check('msOverview', /Recorded sales, 20\d\d–2026/)
-  await openDashboardPage(page, 'forecast'); await check('msForecast', /Delivery workload next quarter/)
+  await openDashboardPage(page, 'forecast'); await check('msForecast', /Routine sales · Oct–Dec 2026/)
   await page.getByRole('tab', { name: 'Research' }).click(); await check('msResearch', /register entries/)
   await openDashboardPage(page, 'inventory'); await page.getByRole('tab', { name: 'Seasonal plan' }).click(); await check('msSeasonal', /inside the wettest window/)
   test.info().annotations.push({ type: 'shots', description: shots.join(' | ') })
+})
+
+test('Past accuracy live: monthly forecast accuracy loads (decision 039 estimates start after the latest sales month)', async ({ page }) => {
+  await openDashboardPage(page, 'forecast')
+  await page.getByRole('tab', { name: 'Past accuracy' }).click()
+  const status = page.locator('#forecastStatus')
+  await expect(status).not.toContainText('Revenue estimates rejected', { timeout: 120_000 })
+  await expect(page.locator('#forecastExport')).toBeEnabled({ timeout: 120_000 })
+  test.info().annotations.push({ type: 'status', description: (await status.textContent())?.slice(0, 200) ?? '' })
 })

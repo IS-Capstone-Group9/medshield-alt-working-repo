@@ -9,24 +9,24 @@ import {monthLabel} from './panel-kit'
 type Label = 'kept' | 'estimate' | 'research'
 const LABEL: Record<Label, string> = {kept: 'Tested and kept', estimate: 'Planning estimate (assumed inputs)', research: 'Research only'}
 const STYLE = `.ms-sum{display:flex;flex-direction:column;gap:16px;margin:0 0 var(--space-4,16px)}
-.ms-card{background:var(--surface,#fff);border:1px solid var(--border,#d5e0e7);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-.ms-chip{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
-.ms-chip[data-label=kept]{color:#0b5d3b;background:#dff3e8}.ms-chip[data-label=estimate]{color:#7a4b00;background:#fdf0d8}.ms-chip[data-label=research]{color:#3b4a8a;background:#e5e9fa}
-.ms-kicker{margin:0;font-size:15px;font-weight:600;color:var(--text-secondary,#4a5c6a)}
-.ms-big{margin:0;font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.ms-mid{margin:0;font-size:26px;font-weight:700}
-.ms-text{margin:0;font-size:14px;color:var(--text-primary,#33434f)}
-.ms-note{margin:0;font-size:12px;color:var(--text-secondary,#4a5c6a)}
-.ms-bars{display:grid;gap:12px;align-items:end;height:150px;border-bottom:1px solid #b9c7d1}
-.ms-bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px;font-size:12px;text-align:center}
-.ms-bar>div{border-radius:4px 4px 0 0;background:#0e6b6f}.ms-bar>div[data-flag]{background:#e7a33e}
-.ms-split{display:flex;height:36px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
-.ms-split>div{display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
-.ms-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-.ms-steps li{border:1px solid var(--border,#d5e0e7);border-radius:10px;padding:12px 14px;font-size:14px;background:var(--surface,#fff)}
-.ms-steps strong{display:block;font-size:12px;color:#0e6b6f}
-@media (prefers-color-scheme:dark){.ms-bar>div{background:#3aa6a8}}`
+.ms-sum .ms-card{background:var(--surface,#fff);border:1px solid var(--border,#d5e0e7);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ms-sum .ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.ms-sum .ms-chip{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
+.ms-sum .ms-chip[data-label=kept]{color:#0b5d3b;background:#dff3e8}.ms-sum .ms-chip[data-label=estimate]{color:#7a4b00;background:#fdf0d8}.ms-sum .ms-chip[data-label=research]{color:#3b4a8a;background:#e5e9fa}
+.ms-sum .ms-kicker{margin:0;font-size:15px;font-weight:600;color:var(--text-secondary,#4a5c6a)}
+.ms-sum .ms-big{margin:0;font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.ms-sum .ms-mid{margin:0;font-size:26px;font-weight:700}
+.ms-sum .ms-text{margin:0;font-size:14px;color:var(--text-primary,#33434f)}
+.ms-sum .ms-note{margin:0;font-size:12px;color:var(--text-secondary,#4a5c6a)}
+.ms-sum .ms-bars{display:grid;gap:12px;align-items:end;height:150px;border-bottom:1px solid #b9c7d1}
+.ms-sum .ms-bar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px;font-size:12px;text-align:center}
+.ms-sum .ms-bar>div{border-radius:4px 4px 0 0;background:#0e6b6f}.ms-sum .ms-bar>div[data-flag]{background:#e7a33e}
+.ms-sum .ms-split{display:flex;height:36px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
+.ms-sum .ms-split>div{display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden}
+.ms-sum .ms-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.ms-sum .ms-steps li{border:1px solid var(--border,#d5e0e7);border-radius:10px;padding:12px 14px;font-size:14px;background:var(--surface,#fff)}
+.ms-sum .ms-steps strong{display:block;font-size:12px;color:#0e6b6f}
+@media (prefers-color-scheme:dark){.ms-sum .ms-bar>div{background:#3aa6a8}}`
 
 const m1 = (v: number) => `₱${(v / 1e6).toFixed(1)}M`
 const pct = (v: number | null | undefined, d = 1) => v === null || v === undefined ? '–' : `${v.toFixed(d)}%`
@@ -118,11 +118,21 @@ export function installForecastSummary(root: HTMLElement) {
     const host = page.querySelector<HTMLElement>('#forecastQuarterlyView') ?? page
     if (node.parentElement !== host || host.firstElementChild !== node) host.prepend(node)
   }, async (node, signal) => {
-    const d = await getJson<Receipts>('/api/sales/receipt-forecast', {signal}), q = d.quarter, w = q.reliability?.windows ?? []
+    // Two headlines: workload (most accurate) and routine pesos (what budgets ask). Pesos failing removes only that card.
+    const [d, pr] = await Promise.all([getJson<Receipts>('/api/sales/receipt-forecast', {signal}),
+      getJson<{routine: {next: {quarter: string; point_php: number; low_php: number; high_php: number}; covered: number; test_quarters: unknown[]; wape_pct: number}}>('/api/sales/quarterly-range', {signal}).catch(() => null)])
+    const q = d.quarter, w = q.reliability?.windows ?? []
     const qn = q.next.period, quarter = `${['Jan–Mar', 'Apr–Jun', 'Jul–Sep', 'Oct–Dec'][Number(qn.slice(-1)) - 1]} ${qn.slice(0, 4)}`
     const lastW = w.at(-1), low = lastW && lastW.bias_pct <= -5
-    node.append(card('kept', `Delivery workload next quarter · ${quarter}`, `${Math.round(q.next.low)}–${Math.round(q.next.high)} receipts`,
-      `Most likely ${q.next.forecast.toFixed(1)}. Past error ${q.backtest.wape_pct.toFixed(1)}% over ${q.backtest.scored} quarters.${low ? ` Recent quarters ran low (${lastW!.window} bias ${lastW!.bias_pct.toFixed(1)}%), so plan staffing toward the upper end while growth continues.` : ''}`))
+    const heads = el('div', 'ms-grid')
+    heads.append(card('kept', `Delivery workload · ${quarter}`, `${Math.round(q.next.low)}–${Math.round(q.next.high)} receipts`,
+      `For staffing and delivery runs. Most likely ${q.next.forecast.toFixed(1)}; past error ${q.backtest.wape_pct.toFixed(1)}% over ${q.backtest.scored} quarters.${low ? ` Recent quarters ran low (${lastW!.window} bias ${lastW!.bias_pct.toFixed(1)}%), so plan toward the upper end while growth continues.` : ''}`))
+    const rn = pr?.routine.next
+    heads.append(rn && rn.quarter === qn
+      ? card('estimate', `Routine sales · ${quarter}`, `${m1(rn.low_php)}–${m1(rn.high_php)}`,
+        `For budgets. Most likely ${m1(rn.point_php)}; past error ${pr!.routine.wape_pct.toFixed(1)}%, range held ${pr!.routine.covered} of ${pr!.routine.test_quarters.length} quarters. Excludes large orders, which are planned as readiness.`)
+      : card(null, `Routine sales · ${quarter}`, 'Unavailable', 'The routine sales range did not load or describes another quarter. No substitute figure is shown.'))
+    node.append(heads)
     if (w.length) {
       const c = el('section', 'ms-card'); c.append(el('h2', 'ms-kicker', 'Past error by year · quarterly receipts'),
         bars(w.map(x => ({label: `${x.window} · bias ${x.bias_pct >= 0 ? '+' : '−'}${Math.abs(x.bias_pct).toFixed(1)}% · held ${x.covered} of ${x.scored}${x.low_count ? ' (few)' : ''}`, value: x.wape_pct, text: pct(x.wape_pct), flag: x.bias_pct <= -5})), 'Quarterly receipt forecast error by year'),

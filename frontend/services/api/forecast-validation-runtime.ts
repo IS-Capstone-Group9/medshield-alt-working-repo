@@ -162,9 +162,10 @@ function setForecastValidationData(data, error) {
   const period = value => typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
   const asOf = data?.source?.as_of?.slice(0, 7);
   // A review estimate cannot overwrite an observed month or masquerade as publication.
+  // Decision 039: estimates start the month after the latest recorded sales (origin), even when that month is already past.
   const invalidEstimates = data?.views && Object.values(data.views).some(view => Object.values(view.models || {}).some(model =>
     model.candidate_estimates !== undefined && (!Array.isArray(model.candidate_estimates) || model.candidate_estimates.some(p =>
-      !period(p.period) || p.period <= data.origin || (asOf && p.period < asOf) || p.origin !== data.origin
+      !period(p.period) || p.period <= data.origin || p.origin !== data.origin
       || p.actual !== null || p.evidence_role !== 'unpublished_baseline_estimate' || p.publication_approved !== false || p.activation_allowed !== false
       || (p.prediction !== null && (typeof p.prediction !== 'number' || !Number.isFinite(p.prediction)))))));
   if (invalidEstimates) { data = null; error = 'Revenue estimates rejected: source origin, missing-month scope or unpublished status is invalid.'; }
