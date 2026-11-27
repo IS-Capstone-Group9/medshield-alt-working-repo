@@ -219,3 +219,18 @@ test('Large-order products live: reconciles to the registered large-order total 
   await expect(page.locator('#loTable tbody tr')).toHaveCount(data.products.length, { timeout: 60_000 })
   test.info().annotations.push({ type: 'large', description: `${data.totals.large_orders} orders, ₱${(data.totals.large_order_php / 1e6).toFixed(2)}M, top ${data.products.length} = ${data.totals.top_products_share_pct.toFixed(0)}% | ` + data.products.slice(0, 10).map((p: any) => `${p.product} ₱${(p.large_order_php / 1e6).toFixed(1)}M (${p.share_of_product_sales_pct?.toFixed(0)}% of own, ${p.large_orders} orders, ${p.main_buyer_label})`).join('; ') })
 })
+
+test('Recommendations live: province-based risk calendar, register dates, peso plan labels, drift and margin caveats', async ({ page }) => {
+  await openDashboardPage(page, 'forecast')
+  await expect(page.locator('#ppStatus')).toHaveText(/Recorded sales through/, { timeout: 120_000 })
+  await expect(page.locator('#ppLargeLabel')).toContainText('Government large-order readiness')
+  await expect(page.locator('#ppReading')).toContainText('Recent forecasts ran low')
+  const peso = await page.locator('#ppLarge').textContent()
+  await openDashboardPage(page, 'revenue'); await salesTab(page, 'growth')
+  await expect(page.locator('#mdCoverageWarn')).toContainText('Read margin changes', { timeout: 120_000 })
+  const margin = await page.locator('#mdCoverageWarn').textContent()
+  await openDashboardPage(page, 'inventory'); await page.getByRole('tab', { name: 'Seasonal plan' }).click()
+  await openAncestors(page, '#surgePrep table')
+  await expect(page.locator('#surgePrep th', { hasText: 'Provinces in wettest window' })).toHaveCount(1, { timeout: 120_000 })
+  test.info().annotations.push({ type: 'recs', description: `peso: ${peso} | margin: ${margin}` })
+})

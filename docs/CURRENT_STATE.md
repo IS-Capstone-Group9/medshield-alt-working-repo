@@ -1,5 +1,17 @@
 # MedShield Current State
 
+## System recommendations 1–4 and 10–12 — 27 November 2026
+
+1. **Risk calendar on province seasons:** Seasonal plan's calendar now calls a month rainy when at least 4 of 7 provinces are in their own wettest window (NASA POWER, early warning). It adds a "Provinces in wettest window" row and keeps Metro Manila rainfall only as a labelled proxy row. If province seasons cannot load, the existing proxy stays, labelled. Surge spec 3/3.
+2. **Frozen forecasts:** [outputs/frozen_forecasts_20261127](../outputs/frozen_forecasts_20261127/README.md) freezes the September-cutoff forecasts for October 2026 and 2026 Q4 (receipts, peso ranges, segments, Government readiness range, 21 province disease rows), read live and read-only (SHA-256 `a4d0d39d…`). Committing it timestamps the freeze for any later prospective scoring.
+3. **Register dates in the UI:** Forecast → Research method details show study date, status authority and planning-use status; the version line shows the review date, the decisions checked and the sales cutoff.
+4. **Peso plan readiness labelled:** the figure is now "Government large-order readiness". An all-buyer context line follows: 231 large orders, ₱229.1M, in 54 of 81 months since January 2020; only the Government range is tested.
+10. **Catalog review priority:** [outputs/catalog_review_priority_20261127](../outputs/catalog_review_priority_20261127/README.md) ranks the 902 open review sets by value. The top 20 reach 38.7% of A-class value (of 71.2% in the queue); the top 50 reach 48.1%.
+11. **Margin caveat on screen:** Growth & margin states in words which years' margin changes need care (2019, 2020, 2021, 2025), not only with ⚠.
+12. **Forecast drift warning:** the Peso plan opens with "Recent forecasts ran low (2026 workload bias −10.3% over 3 quarters)…" whenever the latest yearly window's bias is −5% or lower.
+
+Signed-in live check passed for 1, 4, 11 and 12; frontend typecheck and focused lint clean.
+
 ## Phase 3 and 6 preparation: temperature context, protocol v1 review pack, client facilitator sheet — 27 November 2026
 
 - **Temperature:** `avg_temperature_c` was already in `medshield_silver.weather_nasa_power_monthly_candidate`; no ingestion was needed. Early warning now returns each territory's latest temperature, its usual value for that calendar month (historical median) and the anomaly. When the anomaly is +0.5 °C or more (a fixed descriptive threshold, not tested), it gives a "watch dengue from" month two months later, reflecting the passed temperature → dengue lead (ρ +0.41, `climate_disease_test_20261118`). This is context only; the dengue case model found no added weather skill. Live October 2026: Cavite +0.6, Quezon +0.6 and Marinduque +0.5 °C, so watch from December.

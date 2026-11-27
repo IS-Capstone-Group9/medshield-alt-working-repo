@@ -4,7 +4,9 @@ type CalendarRow = {disease: string; geography: string; seasonal_index: (number 
 type AlertRow = {alert: string; hit_rate_alert: number | null; hit_rate_no_alert: number | null; p_holm: number; useful: boolean; alert_months: number}
 type Scenario = {category: string; diseases: string[]; surge_months: number[]; months_used: number; mean_routine_php: number | null; extra_stock_php: Record<string, number | null>}
 export type SurgeData = {preparedness_window_months: number[]; surge_index_rule: number; calendar: CalendarRow[]; alerts: AlertRow[]; alert_note: string; scenarios: Scenario[]; uplifts: number[]
-  weather: {cyclones_entering_par_by_month: number[]; cyclones_total: number; rainfall_mm_mean_by_month: (number | null)[]; wet_months: number[]; rainfall_stations: string}
+  weather: {cyclones_entering_par_by_month: number[]; cyclones_total: number; rainfall_mm_mean_by_month: (number | null)[]; wet_months: number[]; rainfall_stations: string
+    // Set from /api/external/early-warning: provinces (of 7) in their own wettest 3-month window, per calendar month.
+    province_peak_counts?: number[]; province_count?: number}
   source: {payload_sha256: string; dataset_id: string}}
 type Level = 'high' | 'medium' | 'low'
 
@@ -27,7 +29,8 @@ export function monthOutlook(data: SurgeData, geo: string, m: number) {
     .map(c => ({disease: c.disease, index: c.seasonal_index[m - 1]!, major: c.total_cases_2021_2025 >= MAJOR_CASES}))
     .sort((a, b) => b.index - a.index)
   const typhoons = data.weather.cyclones_entering_par_by_month[m - 1] ?? 0, rain = data.weather.rainfall_mm_mean_by_month[m - 1] ?? null
-  const wet = data.weather.wet_months.includes(m), stormy = typhoons >= 8
+  // Rainy = at least 4 of the 7 provinces in their own wettest window (NASA POWER); Metro Manila proxy only if unavailable.
+  const pc = data.weather.province_peak_counts, wet = pc ? (pc[m - 1] ?? 0) >= 4 : data.weather.wet_months.includes(m), stormy = typhoons >= 8
   const major = peaks.some(p => p.major)
   const level: Level = major && (wet || stormy) ? 'high' : peaks.length || wet || stormy ? 'medium' : 'low'
   const products = data.scenarios.filter(s => s.surge_months.includes(m))
@@ -209,7 +212,8 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     el('Calendar').innerHTML = head + '<tbody>' + rows.map(c => `<tr><th scope="row">${esc(c.disease)}${c.pandemic_flag ? ' (pandemic)' : ''}</th>${c.seasonal_index.map((v, i) =>
       cell(v !== null && v >= data!.surge_index_rule ? 'hot' : v !== null && v >= 1 ? 'warm' : '', i, v === null ? '—' : v.toFixed(1))).join('')}</tr>`).join('')
       + `<tr><th scope="row">Typhoons (count)</th>${w.cyclones_entering_par_by_month.map((n, i) => cell(n >= 8 ? 'hot' : n >= 4 ? 'warm' : '', i, String(n))).join('')}</tr>`
-      + `<tr><th scope="row">Rainfall (mm)</th>${w.rainfall_mm_mean_by_month.map((r, i) => cell(w.wet_months.includes(i + 1) ? 'hot' : '', i, r === null ? '—' : String(Math.round(r)))).join('')}</tr></tbody>`
+      + (w.province_peak_counts ? `<tr><th scope="row">Provinces in wettest window (of ${w.province_count})</th>${w.province_peak_counts.map((n, i) => cell(n >= 4 ? 'hot' : n >= 1 ? 'warm' : '', i, String(n))).join('')}</tr>` : '')
+      + `<tr><th scope="row">Rainfall, Metro Manila proxy (mm)</th>${w.rainfall_mm_mean_by_month.map((r, i) => cell(!w.province_peak_counts && w.wet_months.includes(i + 1) ? 'hot' : '', i, r === null ? '—' : String(Math.round(r)))).join('')}</tr></tbody>`
   }
   const renderAll = () => { renderNow(); renderMonths(); renderDetail(); renderBars(); renderCalendar() }
   const select = (m: number, focus = false) => {
@@ -233,11 +237,24 @@ export function installSurgePreparednessPanel(root: HTMLElement, now = () => new
     el('Status').textContent = ''; el('Loading').hidden = true
     el('Source').textContent = `Source: candidate calendar ${v.source.payload_sha256.slice(0, 12)}… · sales dataset ${v.source.dataset_id}. Planning aid, not a purchase order.`
   }
+  // Item 1: replace the Metro Manila wet season with each province's own wettest window.
+  const provinceSeasons = async (signal: AbortSignal) => {
+    try {
+      const ew = await getJson<{territories: {climate?: {observed_season: {peak_months: string[]} | null}}[]}>('/api/external/early-warning', {signal})
+      if (disposed || signal.aborted || !data) return
+      const seasons = ew.territories.map(t => t.climate?.observed_season?.peak_months).filter((p): p is string[] => Array.isArray(p))
+      if (!seasons.length) return
+      data.weather.province_peak_counts = MON.map(m => seasons.filter(p => p.includes(m)).length)
+      data.weather.province_count = seasons.length
+      el('WeatherNote').textContent = `${data.weather.cyclones_total} tropical cyclones entered PAR in 2021–2024 (PAGASA). "Rainy" now means at least 4 of ${seasons.length} provinces are in their own wettest three months (NASA POWER); Metro Manila station rainfall is kept only as a proxy row.`
+      renderAll()
+    } catch { /* keep the labelled Metro Manila proxy */ }
+  }
   const load = async () => {
     if (disposed || loaded) return
     controller?.abort(); controller = new AbortController(); const signal = controller.signal
     loaded = true; el('Loading').hidden = false; el('Status').textContent = 'Loading the season calendar…'
-    try { const v = await getJson<SurgeData>('/api/sales/surge-preparedness', {signal}); if (!disposed && !signal.aborted) render(v) }
+    try { const v = await getJson<SurgeData>('/api/sales/surge-preparedness', {signal}); if (!disposed && !signal.aborted) { render(v); void provinceSeasons(signal) } }
     catch {
       if (disposed || signal.aborted) return
       loaded = false; data = null; el('Body').hidden = true; exportButton.disabled = true; applyScenarioButton.disabled = true

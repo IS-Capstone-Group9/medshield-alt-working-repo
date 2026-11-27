@@ -45,6 +45,7 @@ export function installMarginDriversPanel(root: HTMLElement) {
   panel.setAttribute('aria-labelledby', 'mdHeading')
   panel.innerHTML = `<style>${STYLE}</style><h2 id="mdHeading" class="chart-title">Gross margin drivers</h2>
     <p id="mdStatus" role="status">Open Sales Diagnostics to load margin drivers.</p>
+    <p id="mdCoverageWarn" class="chart-subtitle" hidden></p>
     <p id="mdFinding" class="analytical-finding"></p>
     <dl class="md-metrics"><div><dt>Margin, then → now</dt><dd id="mdRange">–</dd></div>
       <div><dt>Biggest drop</dt><dd id="mdDrop">–</dd></div>
@@ -148,6 +149,10 @@ export function installMarginDriversPanel(root: HTMLElement) {
     table(q<HTMLTableElement>('mdRegularity'), [['Buyer label', false], ['Share of sales', true], ['Months with orders', true], ['Orders', true], ['Typical orders a month', true], ['Monthly sales variation (CV)', true], ['Pattern', false]],
       d.regularity.buyers.map(b => [title(b.buyer), pct(b.share_pct, 0), `${b.active_months} of ${b.months}`, b.total_orders.toLocaleString(), b.median_orders_per_active_month?.toString() ?? '–', b.monthly_sales_cv?.toFixed(2) ?? '–', b.pattern]))
     q('mdRegNote').textContent = `${d.regularity.from} to ${d.regularity.to}. ${d.notes.regularity}`
+    // Recommendation 11: say on screen, not only with ⚠, when a year's costed share moved enough to colour its margin change.
+    const shifted = ys.filter(y => y.coverage?.cohort_shift_flag)
+    q('mdCoverageWarn').textContent = shifted.length ? `Read margin changes in ${shifted.map(y => y.year).join(', ')} with care: the share of sales with a usable cost moved more than 5 points from the year before (${shifted.map(y => `${y.year}: ${y.margin_coverage_pct?.toFixed(0)}%`).join(', ')}), so part of the change may reflect which sales have costs.` : ''
+    q('mdCoverageWarn').hidden = !shifted.length
     q('mdNotes').textContent = `${d.notes.margin} ${d.notes.coverage ?? ''} ⚠ marks a flagged coverage change. ${d.notes.split} ${d.notes.labels} Source: dataset ${d.source.dataset_id.slice(0, 12)}… v${d.source.fact_version}. Description only; not a purchase instruction.`
     q('mdStatus').textContent = `Itemized sales with usable recorded costs · ${first.year}–${last.year}${d.latest_year_months < 12 ? ` (${last.year}: ${d.latest_year_months} months)` : ''}`
   }

@@ -1,0 +1,16 @@
+{
+  "review_sets": 902,
+  "a_class_labels": 627,
+  "a_class_value_php": "510455811.860000",
+  "a_class_value_in_queue_pct": 71.2,
+  "a_value_reviewed_by_top_n_pct": {
+    "10": 31.3,
+    "20": 38.7,
+    "50": 48.1,
+    "100": 59.4
+  },
+  "inputs_sha256": {
+    "product-crosswalk.csv": "841baca2eb229d00b9dcc43a0e1c1a5213b9a5c852a28e8dbfbdd07734987c4f",
+    "review-queue.csv": "b0596f0d75014affa1952c76fd44cd6a5924eb5f39b270dd5fd3945709241a1b"
+  }
+}

@@ -4,8 +4,9 @@ import {MODEL_WORKAROUNDS, followModelWorkaround, modelWorkaroundButton} from '.
 
 type Status = 'kept' | 'failed' | 'waiting' | 'benchmark'
 type Filter = Exclude<Status, 'failed'> | 'all' | 'focus'
-type Model = {name: string; layer: string; status: Status; result: string; use: string; evidence: string; research_method_id?: string}
-type Register = {version: string; models: Model[]; note: string}
+type Model = {name: string; layer: string; status: Status; result: string; use: string; evidence: string; research_method_id?: string
+  study_date?: string | null; status_authority?: string; planning_use_approved?: boolean}
+type Register = {version: string; models: Model[]; note: string; reviewed?: {date: string; against: string; sales_cutoff: string}}
 type FocusResult = {name: string; layer: string; status: string; result: string}
 const LABEL: Record<Status, string> = {kept: 'Retained method', failed: 'Failed test', waiting: 'Waiting for new months', benchmark: 'Benchmark (lost)'}
 const FILTER: Record<Filter, string> = {focus: 'Study focus', all: 'All', kept: 'Retained', waiting: 'Waiting', benchmark: 'Benchmarks'}
@@ -87,7 +88,10 @@ export function installModelRegisterPanel(root: HTMLElement) {
     const {display, use} = selected
     detail.innerHTML = `<div class="forecast-heading forecast-heading-between"><h3 class="chart-title">${esc(display.name)}</h3><button type="button" class="btn btn-secondary" data-register-close aria-label="Close method details">×</button></div>
       <p>${tag(selected)}</p>
-      <dl><dt>Used for</dt><dd>${esc(use)}</dd><dt>Historical result</dt><dd>${esc(display.result)}</dd><dt>Analysis type</dt><dd>${esc(display.layer)}</dd></dl>
+      <dl><dt>Used for</dt><dd>${esc(use)}</dd><dt>Historical result</dt><dd>${esc(display.result)}</dd><dt>Analysis type</dt><dd>${esc(display.layer)}</dd>`
+      + `<dt>Study date</dt><dd>${esc(selected.model.study_date ?? 'Undated register entry')}</dd>`
+      + `<dt>Status authority</dt><dd>${esc(selected.model.status_authority ?? '—')}</dd>`
+      + `<dt>Planning use</dt><dd>${selected.model.planning_use_approved ? 'Permitted for planning (not forecast or purchase approval)' : 'Not approved for planning'}</dd></dl>
       <p class="forecast-candidate">Historical evidence · Separate approval required</p>`
   }
   const renderRows = () => {
@@ -120,7 +124,7 @@ export function installModelRegisterPanel(root: HTMLElement) {
       else if (model.status !== 'failed') counts[model.status]++
     }
     if (!counts.focus && filter === 'focus') filter = 'all'
-    el('Version').textContent = `Recorded tests · Register ${v.version}`
+    el('Version').textContent = `Recorded tests · Register ${v.version}${v.reviewed ? ` · reviewed ${v.reviewed.date} against ${v.reviewed.against} · sales through ${v.reviewed.sales_cutoff}` : ''}`
     el('Filter').innerHTML = (['focus', 'all', 'kept', 'benchmark', 'waiting'] as const).map(s =>
       `<button type="button" data-filter="${s}">${FILTER[s]} ${counts[s]}</button>`).join('')
     const archived = v.models.length - listed.length

@@ -1,0 +1,275 @@
+{
+  "schema": "medshield_frozen_forecasts_v1",
+  "frozen_at": "2026-11-27T12:03:46.730Z",
+  "timezone": "Asia/Manila",
+  "sales_cutoff": "2026-09",
+  "purpose": "Forecasts issued from the September 2026 cutoff, frozen before any October-December 2026 outcome exists, for later prospective scoring.",
+  "forecasts": {
+    "routine_receipts_month": {
+      "target": "2026-10",
+      "point": 109.5,
+      "low_80": 83.07105360002387,
+      "high_80": 140.2367704231105,
+      "method": "mean_6 routine receipts (decision 031)",
+      "registered_wape_pct": 14.01673640167364
+    },
+    "routine_receipts_quarter": {
+      "target": "2026Q4",
+      "point": 328.5,
+      "low_80": 278.00576870715736,
+      "high_80": 378.04034483548537,
+      "method": "mean_2 quarterly routine receipts (decision 032)",
+      "registered_wape_pct": 9.993562922433215
+    },
+    "routine_php_quarter": {
+      "target": "2026Q4",
+      "point": 22346564.76,
+      "low_80": 15610528.987827152,
+      "high_80": 36827102.825481914,
+      "method": "registered quarterly routine range"
+    },
+    "total_php_quarter": {
+      "target": "2026Q4",
+      "point": 55574249.725,
+      "low_80": 31720332.826221563,
+      "high_80": 113246836.38355032,
+      "method": "registered quarterly total range"
+    },
+    "segment_receipts_quarter": [
+      {
+        "segment": "private_accounts",
+        "target": "2026Q4",
+        "point": 135.5,
+        "low_80": 108.74073667777732,
+        "high_80": 157.61724495796867
+      },
+      {
+        "segment": "quezon",
+        "target": "2026Q4",
+        "point": 95.5,
+        "low_80": 80.86120599126734,
+        "high_80": 125.30021330836067
+      },
+      {
+        "segment": "batangas",
+        "target": "2026Q4",
+        "point": 40,
+        "low_80": 27.620967741935484,
+        "high_80": 60.468319559228654
+      }
+    ],
+    "government_large_order_month": {
+      "target": "2026-10",
+      "p10_php": 0,
+      "p90_php": 6629989.738,
+      "method": "24-month P10-P90 (readiness range)"
+    },
+    "disease_cases_month": {
+      "target": "2026-10",
+      "provinces": [
+        {
+          "province": "PH-PROVINCE-BATANGAS",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 110,
+          "mid": 266.4,
+          "high": 453
+        },
+        {
+          "province": "PH-PROVINCE-CAMARINES-NORTE",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 21,
+          "mid": 51.8,
+          "high": 89
+        },
+        {
+          "province": "PH-PROVINCE-CAMARINES-SUR",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 48,
+          "mid": 117.8,
+          "high": 201
+        },
+        {
+          "province": "PH-PROVINCE-CAVITE",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 69,
+          "mid": 167.3,
+          "high": 285
+        },
+        {
+          "province": "PH-PROVINCE-LAGUNA",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 126,
+          "mid": 304,
+          "high": 517
+        },
+        {
+          "province": "PH-PROVINCE-MARINDUQUE",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 3,
+          "mid": 8.5,
+          "high": 16
+        },
+        {
+          "province": "PH-PROVINCE-QUEZON",
+          "disease": "Dengue",
+          "basis": "CASE_FORECAST_NO_WEATHER (Stage 1: weather adds no skill)",
+          "low": 116,
+          "mid": 278.5,
+          "high": 474
+        },
+        {
+          "province": "PH-PROVINCE-BATANGAS",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 2.9,
+          "high": 12
+        },
+        {
+          "province": "PH-PROVINCE-CAMARINES-NORTE",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 1.2,
+          "high": 3
+        },
+        {
+          "province": "PH-PROVINCE-CAMARINES-SUR",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 3,
+          "mid": 13.6,
+          "high": 23
+        },
+        {
+          "province": "PH-PROVINCE-CAVITE",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 9.9,
+          "high": 27
+        },
+        {
+          "province": "PH-PROVINCE-LAGUNA",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 1,
+          "mid": 12,
+          "high": 47
+        },
+        {
+          "province": "PH-PROVINCE-MARINDUQUE",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 2.4,
+          "high": 11
+        },
+        {
+          "province": "PH-PROVINCE-QUEZON",
+          "disease": "Leptospirosis",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 4.1,
+          "high": 14
+        },
+        {
+          "province": "PH-PROVINCE-BATANGAS",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 1,
+          "mid": 14.1,
+          "high": 28
+        },
+        {
+          "province": "PH-PROVINCE-CAMARINES-NORTE",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 5.6,
+          "high": 14
+        },
+        {
+          "province": "PH-PROVINCE-CAMARINES-SUR",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 1,
+          "mid": 6.2,
+          "high": 15
+        },
+        {
+          "province": "PH-PROVINCE-CAVITE",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 2,
+          "mid": 18.6,
+          "high": 63
+        },
+        {
+          "province": "PH-PROVINCE-LAGUNA",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 1,
+          "mid": 30.2,
+          "high": 68
+        },
+        {
+          "province": "PH-PROVINCE-MARINDUQUE",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 0.2,
+          "high": 1
+        },
+        {
+          "province": "PH-PROVINCE-QUEZON",
+          "disease": "Typhoid",
+          "basis": "RISK_CALENDAR_SCENARIO (no adopted forecast)",
+          "low": 0,
+          "mid": 11.5,
+          "high": 26
+        }
+      ]
+    }
+  },
+  "sources": {
+    "receipt_view": "workspace.medshield_warehouse.sales_routine_activity_v1",
+    "receipt_rules_sha256": "272081b0267f4e195dd32aebecb1e478d7e4d85867fb26fb9c89b6793daa75d7",
+    "quarterly_range_source": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_version": 0,
+      "fact_table": "workspace.medshield_original_gold_20261026.original_fd95b9e3abab028c8e41_itemized_candidates",
+      "policy_version": "original_source_layers_v1_candidate_only",
+      "publication_status": "CANDIDATE_PENDING_FINANCIAL_RECONCILIATION_AND_RELEASE",
+      "sales_approval": {
+        "decision": "030",
+        "approved_by": "Adrian (project owner)",
+        "approved_on": "2026-11-23",
+        "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+        "receipt_sha256": "d69414d3bb72c706bba30f24489074e4677f403277e18c64bb8d2e643b0012dd",
+        "records": 40171,
+        "covers": "Recorded sales, January 2017 to September 2026, as held in pinned Gold v0",
+        "excludes": "NDA contract lines (decision 026) and lines without a product (decision 029)",
+        "not_covered": [
+          "forecasts",
+          "stock rules",
+          "billing units",
+          "geographic and product mappings"
+        ]
+      }
+    },
+    "outlook_payload_sha256": "3aa6f7a932a7c4a10c142066d5282e31f9390992eb5ed84505b653557ba15b65",
+    "readiness_source": {
+      "dataset_id": "e87cae21986db32bcade298d69e652236be9db65f2685db51355003f1439ff10",
+      "fact_version": 0
+    }
+  },
+  "forecast_approved": false,
+  "procurement_approved": false
+}
